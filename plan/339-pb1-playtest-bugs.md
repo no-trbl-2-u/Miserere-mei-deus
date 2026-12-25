@@ -1,14 +1,15 @@
 # 339 — Playtest bugs: the game does what its own rules say
 
-> A hand is never all Barnacles, nothing the player earned is lost by closing the game, no screen traps them, and no unfinished text or false alarm is shown. Fourteen bugs from the first two Chapter 1 playtests, in eleven chunks, worst first.
+> A Barnacle can always be paid off, nothing the player earned is lost by closing the game, no screen traps them, and no unfinished text or false alarm is shown. Fourteen bugs from the first two Chapter 1 playtests, in eleven chunks, worst first.
 
 ## Why
 
 ### Sources
 
 - **T, 2026-12-25:** "first, make sure to separate the bugs from the pitches. The bugs, just plot a spec to fix those."
+- **T, 2026-12-25, on the Barnacle, in answer to a limit of 3 or 4:** "Keep barnacles, but playing one costs something. Either discard a non-barnacle card, n VITAE, n Conviction, something."
 - **The playtests:** two series of 24 testers each, 2026-12-25. Evidence is on the branch `playtest/chapter-1-2026-12-25` (PR #2337), the findings on `playtest/chapter-1-findings-2026-12-25` (PR #2336). Neither merges, so this spec quotes what it needs.
-- **The pictures:** [`today.webp`](../docs/reports/playtest-bugs/today.webp) (six of the bugs as testers saw them) and [`barnacle-limit.webp`](../docs/reports/playtest-bugs/barnacle-limit.webp).
+- **The pictures:** [`today.webp`](../docs/reports/playtest-bugs/today.webp) (six of the bugs as testers saw them) and [`barnacle-play.webp`](../docs/reports/playtest-bugs/barnacle-play.webp).
 
 A bug here is the game doing something other than its code, its spec or its own rules text intend. A thing that works as built but reads badly is a design idea and is not here.
 
@@ -18,7 +19,7 @@ Severity is 1 to 4, 4 the worst. "Both" is the web build and the phone app: the 
 
 | # | What the player sees | Cause | Sev | Where | Chunk |
 |---|---|---|---|---|---|
-| 1 | The hand fills with Barnacles until no card can be played | Both places that add a Barnacle add it with no limit, and the refill counts Barnacles as cards held | 4 | both | 339.1 |
+| 1 | The hand fills with Barnacles until no card can be played | A Barnacle leaves only when a body die is spent on another card, the refill counts Barnacles as cards held, and a hand of nothing else has no other card to spend it on | 4 | both | 339.1 |
 | 2 | After each load, the dice and the deals start over the same way | `save()` writes the random state the run was born with, never the live one | 3 | both | 339.2 |
 | 3 | Close the game on an open chest, hazard or rest: the place is spent and gave nothing | The place is marked spent before the player chooses, and the open screen is never saved | 4 | both | 339.3 |
 | 4 | Close the game on the card pick after a won fight: the pick is gone | `combatReward` is not in the save | 3 | both | 339.4 |
@@ -38,21 +39,28 @@ One more, too small for a row of its own: the fight summary's "plays" counts par
 ### What was run
 
 - **The Barnacle lock.** In the engine with a five-card hand: 3 held gives 4 Barnacles and 1 real card next turn; 4 gives 5 and none; 7 gives 8 and none. All six defeats in both series came with five or more in hand.
+- **The way out.** Against the Saint, from a hand of five Barnacles and his own moves: with none paid off, eight turns in a row have no card to play. With three paid off a turn, the next turn has three and none after it had fewer than two in that run. A foe that adds three to a hand still holding two fills it again; a turn that ends holding none always leaves at least two. The player's VITAE was raised for that run so it would last; it shows the hand, not who wins.
+- **The cost.** The engine's own SACRIFICE payment, asked for 5: at 120 VITAE it leaves 115, at 5 or at 3 it leaves 1, at 1 it leaves 1. It never ends the fight.
 - **The dice.** A new run, saved after 500 rolls, held the same random state it was born with. Three fights against three foes, one after each of three loads, all opened on the same four dice.
 - **The inn.** With a scar and full VITAE it refuses. With a scar and low VITAE it heals and the scar stays.
 - **The roads.** The road from Gallows Crossroads to West Cliff Road passes 18 units from the middle of the Windmill. The road from Fishing Hamlet to Cliff Crossroads passes 14 units from the Boat Sheds. The next closest pair on that map is 39. A count over the layouts finds five more under 30 on later maps: three on the Charcoal Wood, two on the Beacon Crags, none on the Lantern Deep (counted by a script, not seen in play).
 
 ## Design
 
-No screen is redesigned. The fight screen and the hazard screen keep their look (T, 2026-12-24). No card, foe, price or reward number changes except the Barnacle limit.
+No screen is redesigned. The fight screen and the hazard screen keep their look (T, 2026-12-24). No card, foe, price or reward number changes except the Barnacle's.
 
-### A Barnacle limit (339.1)
+### A Barnacle can be paid off (339.1)
 
-- A hand holds at most three Barnacles. A move that would add more adds only up to three. [T to confirm #1]
-- A move that adds none says nothing and gives no event.
-- The rest of such a move still lands: its damage, its TANGLE and its MEND are untouched.
-- Two of a five-card hand are always real cards.
-- **What it costs.** Twelve testers of series 2 played with this limit. The eleven who met the Saint all beat him on the first try. Without it, 6 of 10 did. So the limit also makes him easier than T's target (about 70%, counting one retry). The lock was the only thing that beat anyone, and it beat them by taking their turn away. How hard he should be is a tuning question, and it is not answered here.
+- Playing a Barnacle is a SACRIFICE 5, and the Barnacle is gone from the fight. It takes no die. [T to confirm #1]
+- **Why VITAE.** It is the only one of T's three the player always has. A discard needs a card that is not a Barnacle, and a locked hand has none. Conviction can be 0: a new fight starts there, and some foes take it.
+- **It can always be done.** Under 5 VITAE it takes what is there and leaves 1. It can never kill. Every other SACRIFICE is refused at that point; this one is not, or the lock would come back when the player is weakest.
+- **It is not a card play.** TANGLE and the curfew do not stop it, it moves no momentum, and it counts toward no "cards played". Paying the Toll-Keeper's toll works the same way today. This matters: the Saint's Swell gives 3 Barnacles and TANGLE in one move, and TANGLE refuses every FREE line.
+- **It is a real SACRIFICE.** What answers a SACRIFICE answers this one (TETHER, a Global, worn gear, a WAIVE), so a Blood Price deck gets something back. That is how the Grey Curse and the toll already behave.
+- **The old way off stays.** A body die spent on another card still knocks one off for nothing. It is the better answer when the hand has a card to spend it on; the VITAE is for when it has none, or for speed.
+- There is no limit on how many a hand holds. A foe's move adds what its text says.
+- **5 is a tuning value** (confidence 60). It is what the Grey Curse, the game's other card that sits in a hand until paid off, costs on its FREE line. Clearing five costs 25, about an eighth of a level 8 player's VITAE. The Saint's Communion does 8 for each one left in hand at his level, so paying first is worth it.
+- **One turn can still pass empty.** Cards are drawn at the start of a turn, so a player who lets the hand fill pays it off this turn and plays again the next. Before, no turn ever came.
+- **The Saint.** Nobody has played this. Series 2 tried a limit of three: 11 of 11 beat him on the first try, against 6 of 10 without it. That result does not carry over. This should sit between the two, since the way out now costs VITAE (confidence 65). Measure him against T's target (about 70%, counting one retry) once it is built, and tune the 5 there.
 
 ### Closing the game loses nothing (339.2, 339.3, 339.4)
 
@@ -70,9 +78,12 @@ No screen is redesigned. The fight screen and the hazard screen keep their look 
 
 ### A Barnacle says what it is (339.6)
 
-- The Barnacle's detail shows its own written rule, which exists today and is never shown.
-- It reads as a card that cannot be played: the same mark, the same refusal line and the same spoken label every other blocked card has.
-- The two lines that tell the player to play a Curse to be rid of it no longer show for a Barnacle.
+- Its face and its detail print the cost the way every SACRIFICE card prints one: SACRIFICE 5 on the line that needs no die. No die line shows, because it takes none.
+- It is played as any card is with no die: drag it up or stage it, then APPLY. The price shows before APPLY, and shows what will really be paid under 5 VITAE.
+- It never wears the TANGLE or curfew mark. A die dropped on it is refused with a reason.
+- Its written rule, which no screen shows today, is shown and brought up to date. Draft, T's to edit: "A dead card that holds a hand slot. SACRIFICE 5 to be rid of it, or spend a body die on another card to knock it off. It cannot be scrapped."
+- "Holds a hand slot until played" and "play it to be rid of it", which the game says of every Curse and which are false of a Barnacle today, become true.
+- Nothing on the fight screen moves or changes shape.
 
 ### No false alarm (339.7)
 
@@ -110,8 +121,10 @@ Everything here is removed or reuses words the game already has. [T to confirm #
 
 ### Decisions made upfront (do not ask)
 
-- The limit counts Barnacles only, not the Pledge or another Curse.
-- A saved fight with more than three Barnacles cannot exist: a fight is not saved.
+- Only the Barnacle changes. The Grey Curse and the Pledge play as they do now.
+- The Barnacle leaves the fight, as a knocked-off one does. It does not go to the discard.
+- A foe's move that reads "unplayed cards" or "cards played" still does not count a Barnacle. One that counts the hand or its Curses sees fewer after one is paid off, which is the point.
+- The simulator's player and the CLI learn to pay one off, or every measured rate reads the old lock.
 - An old save has no saved card pick: absent means none. A saved offer whose card no longer exists is dropped.
 - The random state is one number already in the save. An old save loads as it does now, once, then keeps the live state.
 - Fixes go where the cause is. A screen does not get its own patch when the shared rule is wrong.
@@ -127,8 +140,14 @@ Everything here is removed or reuses words the game already has. [T to confirm #
 ## Contracts
 
 ```ts
-/** The most Barnacles a hand holds; a move adds only up to this. */
-export const BARNACLE_HAND_CAP = 3;
+/** What playing a Barnacle costs, as a SACRIFICE. A tuning value. */
+export const BARNACLE_SACRIFICE = 5;
+
+/** What paying one off costs now: at most `BARNACLE_SACRIFICE`, never the last VITAE, 0 under a WAIVE. */
+export function barnaclePayCost(state: CombatEncounterState): number;
+
+/** Pays one Barnacle off, on the player's turn. Not a card play. Modelled on `payTheToll`. */
+export function payOffBarnacle(state: CombatEncounterState, uid: string): CombatTransition;
 
 interface GameState {
     // ...
@@ -152,8 +171,8 @@ interface MapLayout {
 
 ## Acceptance
 
-- **A1** For every foe move that adds Barnacles, with 0 to 5 already held, the hand never passes three, and at three no Barnacle event is given and the move's other effects still land.
-- **A2** Over a full simulated fight with each foe that adds Barnacles, every hand refilled to five holds at least two cards that are not Barnacles.
+- **A1** Playing a Barnacle removes that one, costs 5 VITAE and spends no die, with a deck that holds trial cards and with one that does not. At 5, 3 and 1 VITAE it still works, leaves 1 and does not end the fight.
+- **A2** From a hand of only Barnacles, under TANGLE, under a spent curfew, with no dice left and at 1 VITAE, every one can be paid off, and none of these moves the momentum, TANGLE or the curfew's count. Against each foe that adds Barnacles, a player who ends each turn holding none starts the next with at least two other cards.
 - **A3** Save, roll, save and load: the next roll equals the one an unbroken run gives. Two loads made at two points of a run do not open on the same dice.
 - **A4** A reload during a fight, or on an open chest, hazard or rest, deals the same foe, hand, dice, offers and hazard as before it.
 - **A5** For a chest, a hazard and a rest: close the store with the screen open, load, and the same screen opens again with the place unspent and nothing paid.
@@ -163,8 +182,8 @@ interface MapLayout {
 - **A9** With each kind of session open, Android's back is held. With none open it works as today.
 - **A10** With each kind of session open, a browser Back leaves the player on that session's screen, and after it is finished the next arrival opens as usual.
 - **A11** Each session screen, opened by its address with no session and no history, ends on the map. Character select ends on the title.
-- **A12** A Barnacle's detail shows its written rule and neither "utility" nor "minor for now". No card in the game reaches that placeholder.
-- **A13** A Barnacle in hand shows the blocked mark, and APPLY gives the refusal line. Its spoken label says it cannot be played. No line tells the player to play it.
+- **A12** A Barnacle's face and detail show SACRIFICE 5 and its written rule, and neither "utility" nor "minor for now". No card in the game reaches that placeholder.
+- **A13** In the app, a Barnacle dragged up and applied with no die leaves the hand and takes the VITAE shown beside it, also under TANGLE. The spoken label says the cost. A body die spent on another card still knocks one off for nothing.
 - **A14** A stopped sound files no crash. A thrown error and any other rejected promise still file one.
 - **A15** With a long report at 360 by 740, a close button is in view without scrolling.
 - **A16** No text on a screen holds "sub-lane", "trial card", "player.", "experimental" or a card id. A lint over the card library, the tooltips and the refusals keeps it so.
@@ -179,15 +198,15 @@ interface MapLayout {
 
 Each has a default. T's merge accepts the default.
 
-1. [T to confirm #1] The Barnacle limit. Default: 3, the number that was played. A limit of 4 leaves one real card and keeps the Saint harder, but nobody has played it.
+1. [T to confirm #1] What a Barnacle costs to play. Default: 5 VITAE, as a SACRIFICE. A discard or Conviction alone leaves the lock in place, for the reasons above; either could be offered beside the VITAE as a second way to pay. The number is tuned after it is played.
 2. [T to confirm #2] The builder's notes are taken off with nothing in their place. Default: yes. The other way is a line of T's own for each card family.
 
 ## Chunks
 
 Measure: 22 open · 0 closed · next A23
 
-- [ ] **339.1** A hand holds at most three Barnacles · S · closes A1, A2 · needs — · alias: PB1a
-  - Owns: `BARNACLE_HAND_CAP` in `Cards/library/enemy-curses.cards.ts`, `addBarnacles` in `combat.enemy-riders.ts`, the barnacle step in `combat.enemy-words.resolve.ts`, their pinned tests, and the BARNACLE line in `docs/game-model.md`. The trial commit 6c91ac93 on `playtest/chapter-1-s2-2026-12-25` is a working sketch; do not merge from that branch.
+- [ ] **339.1** A Barnacle can be paid off · M · closes A1, A2 · needs — · alias: PB1a
+  - Owns: `BARNACLE_SACRIFICE` and the card's text in `Cards/library/enemy-curses.cards.ts`, the refusal in `playCombatCard` and the new action beside `payTheToll` in `combat.engine.ts` (`programPaySacrifice` already stops at 1 VITAE), the simulator's player, the CLI, their pinned tests, and the BARNACLE line in `docs/game-model.md`.
 - [ ] **339.2** The save keeps the live dice · M · closes A3, A4 · needs — · alias: PB1b
   - Owns: `save()` and the load in `axiomancer-mechanics/src/Game/store.ts`, `hydrateStoreWithGameState` in the app's `state/menu/store-actions.ts`, and the held state from just before a place opens. The state is taken before `resolveMapEvent`, so the foe is the same too.
 - [ ] **339.3** An unfinished chest, hazard or rest is still there · M · closes A5, A6, A7 · needs 339.2 · alias: PB1c
@@ -196,8 +215,8 @@ Measure: 22 open · 0 closed · next A23
   - Owns: `owedCardReward` in the engine's `GameState`, its save list and its load check in `game.migrate.ts`, and the `combatReward` slice.
 - [ ] **339.5** Back never strands the player, and no screen is a dead end · M · closes A9, A10, A11 · needs — · alias: PB1e
   - Owns: `HardwareBackHandler.tsx`, the `*Gate.tsx` files, the empty view of each session screen, the X on character select.
-- [ ] **339.6** The Barnacle says what it is · S · closes A12, A13 · needs — · alias: PB1f
-  - Owns: `freeLineBlock` and `programLineBlock` for a Barnacle, `handVM` and the detail in `combat-encounter.engine.ts`, the Curse line in `card-program.engine.ts`. The fight screen's layout does not change.
+- [ ] **339.6** The Barnacle shows its cost and its rule · S · closes A12, A13 · needs 339.1 · alias: PB1f
+  - Owns: `handVM`, the card's lines and the detail in `combat-encounter.engine.ts`, the APPLY of a Barnacle in `CombatEncounterPanel.tsx`, its spoken label. Until it lands the app still shows the old placeholder, so build it next after 339.1.
 - [ ] **339.7** A stopped sound is not a crash · S · closes A14, A15 · needs — · alias: PB1g
   - Owns: the `play()` calls in `lib/platform/audio.ts` and `BackgroundMusic.tsx`, `installWebErrorHandlers` in `state/logging.ts`, `PrevSessionCrashPrompt.tsx`.
 - [ ] **339.8** No builder's notes on screen · M · closes A16, A17 · needs — · alias: PB1h
