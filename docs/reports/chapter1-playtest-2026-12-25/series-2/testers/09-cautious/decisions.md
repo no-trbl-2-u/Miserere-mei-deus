@@ -26,3 +26,8 @@
 ## Fight 6, Brine-Widow (Town Gate, level 5, 105 VITAE)
 - Same engine: LEECH, Steady Pulse, Open Hand clock. 10 rounds, VITAE never below 159.
 - Reward: Scarred Resolve / Sanctuary / Twin Mending. Took Sanctuary (GUARD). Again: yes.
+
+## Village, Harbour Town (86 shillings)
+- Shop: Bulwark Mace 40 (GUARD 6 on special faces). Harness (lose VITAE per held card) refused. Again: yes.
+- Remove Rose Wrap for 5 (self damage). Again: yes.
+- Forge: 8 faces honed, 1 tempered, Siphon+ (LEECH 4->5), 34 shillings. Again: yes. Rest refused at 162/164.
