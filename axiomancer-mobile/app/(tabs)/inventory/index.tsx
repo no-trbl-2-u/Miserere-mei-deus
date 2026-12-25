@@ -37,9 +37,11 @@ export default function InventoryScreen() {
     const [openItemId, setOpenItemId] = useState<string | null>(null);
     const [givenUpRow, setGivenUpRow] = useState<DockRowId | null>(null);
     const openItem = useCallback((itemId: string) => {
+        // Held again on its own previewed pane, the open piece keeps its choice.
+        if (itemId === openItemId) return;
         setOpenItemId(itemId);
         setGivenUpRow(null);
-    }, []);
+    }, [openItemId]);
     const closePanel = useCallback(() => setOpenItemId(null), []);
     usePanelBack(openItemId !== null, closePanel);
     // Tap a window pane (weapon, armor or one relic position) to filter the sack

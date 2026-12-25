@@ -123,6 +123,14 @@ describe('which relic comes off (A12)', () => {
     });
 });
 
+it('a hold on the previewed pane keeps the relic chosen to come off', () => {
+    const s = open([RING, ELEMENTAL, RUBY], [CIRCLET]);
+    s.press(`item-${CIRCLET.id}`);
+    s.press('panel-choice-relic-0');
+    fireEvent(s.tree.getByTestId('dock-slot-relic-0'), 'longPress');
+    expect(s.tree.getByTestId('panel-choice-relic-0').props.accessibilityState.selected).toBe(true);
+});
+
 describe('every action from the one panel (A13)', () => {
     it('a long press on a pane opens the worn piece, and Unequip takes it off', () => {
         const s = open([RUBY, MAIL]);
