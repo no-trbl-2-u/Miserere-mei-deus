@@ -35,3 +35,4 @@
 33. Keep road: the black road from the windmill area was invisible as walkable until standing on the node EAST of the windmill (I tapped its bends for ~15 min thinking it was the windmill node). West Cliff Road rest: free upgrade Offer of Peace+ (mercy 8).
 34. Wreckmaster: all FREE lines when dice were blank; die to Twin Mending/Searing/Dawn Bulwark/Draw the Fever. Leech + thorns (Rose Wrap) did most damage; never below 185. Reward: Absolve at Dawn (Merciful) over Open Vein/Steady Pulse/nothing.
 35. Keep Gate: turned in Paid Key, wore Mirror Brooch (empty slot, +5 mind, Borrowed Light). Gate open. Repeat: yes.
+36. Saint Beneath attempt 1: 640 -> 222 over ~45 turns; MERCY bursts and 3 Absolve globals did the work; Barnacles filled the hand; soft-locked. Not a defeat. Retrying after reload.
