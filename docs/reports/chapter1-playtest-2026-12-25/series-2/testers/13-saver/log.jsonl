@@ -5862,3 +5862,47 @@
 {"t":"2026-12-25T14:00:33.146Z","screen":"/combat-encounter","action":"look","args":[]}
 {"t":"2026-12-25T14:00:37.345Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T14:00:41.066Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:00:47.813Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T14:00:50.070Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:00:50.217Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T14:00:52.983Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:00:53.241Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T14:00:54.772Z","screen":"/character","action":"tap","args":["355","364"]}
+{"t":"2026-12-25T14:00:56.442Z","screen":"/character","action":"wait","args":["900"]}
+{"t":"2026-12-25T14:00:57.433Z","screen":"/character","action":"drag","args":["195","520","195","200"]}
+{"t":"2026-12-25T14:00:58.896Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T14:01:00.116Z","screen":"/character","action":"drag","args":["195","520","195","200"]}
+{"t":"2026-12-25T14:01:01.777Z","screen":"/character","action":"wait","args":["900"]}
+{"t":"2026-12-25T14:01:01.938Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T14:01:02.674Z","screen":"/character","action":"note","text":"Body +1 at level 10"}
+{"t":"2026-12-25T14:01:05.176Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T14:01:07.211Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T14:01:09.450Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:01:12.284Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T14:01:15.306Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:01:15.427Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:01:17.285Z","screen":"/exploration","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T14:01:19.814Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T14:01:20.048Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:01:21.606Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T14:01:26.320Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:01:26.346Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T14:01:28.055Z","screen":"/cutscene","action":"wait","args":["1000"]}
+{"t":"2026-12-25T14:01:28.168Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T14:01:29.786Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T14:01:31.699Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:01:31.779Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T14:01:33.689Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:01:33.762Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T14:01:36.974Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T14:01:38.602Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T14:01:43.322Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:01:43.418Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T14:01:45.244Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T14:01:45.955Z","screen":"/quest","action":"note","text":"Mirror Brooch: free slot, +5 Mind"}
+{"t":"2026-12-25T14:01:49.956Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:01:50.050Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T14:01:52.532Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T14:01:56.746Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:01:56.794Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T14:02:01.016Z","screen":"/exploration","action":"wait","args":["3500"]}

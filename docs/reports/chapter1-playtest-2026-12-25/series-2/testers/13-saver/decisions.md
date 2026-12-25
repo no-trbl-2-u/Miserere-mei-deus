@@ -23,3 +23,4 @@
 | 19 | Wrecker reward | take nothing | saver, thin deck | | Yes |
 | 20 | Siphoning Blade | wear | heal per DEAL card, saver keeps VITAE | | Yes |
 | 21 | Bloodward Mail / card | satchel; take nothing | no sacrifice cards | | Yes |
+| 22 | Mirror Brooch | wear (empty slot) | free | | Yes |
