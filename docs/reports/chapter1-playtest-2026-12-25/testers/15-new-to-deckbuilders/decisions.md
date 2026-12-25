@@ -30,3 +30,4 @@ Put Siphon on a die early. Play Word before attacks. Red then blue then purple d
 - Keep Causeway elite (264 vitae): spared; Draw the Fever+ did 109. Never in danger.
 - River Meadow hazard: fell short 55%, two separate meters (both required); dice colours matched no card I wanted. 0 of 4 hazards passed.
 - Riverbank treasure: goods (2 minor potions, Flame Guard, 6 shillings).
+- Manor Road hazard: 76%, fail (-VITAE, potions). 0 of 5 hazards passed.
