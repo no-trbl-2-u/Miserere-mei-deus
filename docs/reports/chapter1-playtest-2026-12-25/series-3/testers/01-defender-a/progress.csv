@@ -7,3 +7,4 @@ stop,level,health,money,deck,relics_and_gear
 "crane quay",2,"149/164",42,"15 (+Studded Guard)","Opening Blade, Bracing Coat, Suppliant ring"
 "harbour light pier",2,"157/164",51,"15 (took nothing)","Opening Blade, Bracing Coat, Suppliant ring"
 "the wreck (hazard)",2,"164/164",63,"15","potion +1; Opening Blade, Bracing Coat, Suppliant ring"
+"moored ship (rest)",2,"164/164",63,"15 (Studded Guard+)","potion; Opening Blade, Bracing Coat, Suppliant ring"

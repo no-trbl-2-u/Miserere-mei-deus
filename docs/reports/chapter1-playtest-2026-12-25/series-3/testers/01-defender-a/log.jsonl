@@ -1385,3 +1385,59 @@
 {"t":"2026-12-25T17:25:33.476Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:25:33.477Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:25:36.902Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:25:42.905Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:25:46.913Z","screen":"/exploration","action":"note","text":"Wreck is a dead end: back one hop to Light Pier"}
+{"t":"2026-12-25T17:25:46.978Z","screen":"/exploration","action":"tap","args":["131","310"]}
+{"t":"2026-12-25T17:25:50.302Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:25:50.630Z","screen":"/exploration","action":"tap","args":["185","283"]}
+{"t":"2026-12-25T17:25:52.951Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:25:53.338Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:25:56.390Z","screen":"/exploration","action":"shot","args":["map","at-lightpier"],"file":"shots/045-map-at-lightpier.webp"}
+{"t":"2026-12-25T17:26:00.311Z","screen":"/exploration","action":"note","text":"Wreck has a second road east along the harbour; back to it"}
+{"t":"2026-12-25T17:26:00.376Z","screen":"/exploration","action":"tap","args":["47","269"]}
+{"t":"2026-12-25T17:26:03.699Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:26:04.052Z","screen":"/exploration","action":"tap","args":["185","283"]}
+{"t":"2026-12-25T17:26:06.390Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:26:08.419Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:26:12.639Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:26:15.444Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:26:17.062Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:26:17.089Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:26:18.707Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:26:18.739Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:26:20.356Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:26:20.389Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:26:24.106Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:26:24.175Z","screen":"/rest","action":"shot","args":["rest","moored-ship"],"file":"shots/046-rest-moored-ship.webp"}
+{"t":"2026-12-25T17:26:24.242Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:26:26.563Z","screen":"/rest","action":"note","text":"full VITAE: upgrade, not rest"}
+{"t":"2026-12-25T17:26:26.635Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:26:29.356Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:26:29.462Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:26:32.271Z","screen":"/rest","action":"tap","args":["44","540"]}
+{"t":"2026-12-25T17:26:33.794Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:26:33.882Z","screen":"/rest","action":"tap","args":["116","540"]}
+{"t":"2026-12-25T17:26:35.405Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:26:38.232Z","screen":"/rest","action":"tap","args":["272","540"]}
+{"t":"2026-12-25T17:26:39.756Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:26:39.853Z","screen":"/rest","action":"tap","args":["340","540"]}
+{"t":"2026-12-25T17:26:41.376Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:26:42.453Z","screen":"/rest","action":"drag","args":["340","540","40","540","500"]}
+{"t":"2026-12-25T17:26:43.974Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:26:44.079Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:26:47.235Z","screen":"/rest","action":"tap","args":["272","540"]}
+{"t":"2026-12-25T17:26:48.757Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:26:48.852Z","screen":"/rest","action":"tap","args":["340","540"]}
+{"t":"2026-12-25T17:26:50.373Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:26:50.534Z","screen":"/rest","action":"tap","args":["272","540"]}
+{"t":"2026-12-25T17:26:52.056Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:26:52.149Z","screen":"/rest","action":"tap","args":["340","540"]}
+{"t":"2026-12-25T17:26:53.673Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:26:56.426Z","screen":"/rest","action":"shot","args":["choice","upgrade-studded"],"file":"shots/047-choice-upgrade-studded.webp"}
+{"t":"2026-12-25T17:26:56.426Z","screen":"/rest","action":"note","text":"upgrade Studded Guard: GUARD 10->14 THORNS 3->4"}
+{"t":"2026-12-25T17:26:56.440Z","screen":"/rest","action":"tap","args":["195","666"]}
+{"t":"2026-12-25T17:27:00.165Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:27:04.321Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T17:27:08.038Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:27:11.059Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:27:14.903Z","screen":"/exploration","action":"wait","args":["3000"]}

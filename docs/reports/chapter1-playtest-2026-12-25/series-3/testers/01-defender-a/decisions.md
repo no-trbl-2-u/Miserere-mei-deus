@@ -33,3 +33,5 @@
 - Spread the Mantle (needs MERCY), Open the Wound (SACRIFICE), Full Tally. Took nothing: none fits, deck already 15.
 ## D17 The Wreck (timed hazard, goal 27, 60s)
 - Oath + gold (12), Iron Grip + red (9), Sure Footing free (4), Headlong free (2) = 27 exactly, 17s left. Skipped Wayfarer's Tithe / Turn the Stones (negative free lines). +8 XP, potion, 12 shillings.
+## D18 Moored Ship rest
+- Options: REST (nothing to heal) or UPGRADE. Upgraded Studded Guard (GUARD 10->14, THORNS 3->4) over Siphon+ (LEECH 4->5): defender line. Would repeat.
