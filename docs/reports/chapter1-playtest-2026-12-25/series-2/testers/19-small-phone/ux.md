@@ -1,0 +1,18 @@
+# UX (360x740)
+
+| # | Screen | Expected | What happened | Sev | Shot | Fix |
+|---|---|---|---|---|---|---|
+| 1 | Fight hand | card names readable | 5-6 cards overlap; names cut ("Draw t", "Barnac", "Sipho"); PAID text covered | 3 | 016, 026 | fan less, smaller art, or scroll; put name on the exposed edge |
+| 2 | Fight intent | learn what the foe will do | icon only; tap and hold give no name or explanation | 2 | 017, 018 | popup on tap like the status chips |
+| 3 | Fight, turn 4 | know why a die is gone | 3 dice shown, no placeholder for the SEIZED one | 2 | 026 | greyed, locked die in its slot |
+| 4 | Fight hints | clear hint | hint text drawn over art and footer ("unusable dice are discarded" on the VITAE bar) | 2 | 020 | one hint slot with a background |
+| 5 | Fight | finger-size button | APPLY is 112x27px | 2 | 019 | at least 44px tall |
+| 6 | Map | tappable nodes | node targets 28x28px, many close together; full map is very small | 2 | 009 | 44px hit area |
+| 7 | Map first visit | see the map | place text covers the top half until tapped; no close hint | 2 | 008 | a close mark |
+| 8 | Node panel | read the description | cut to 2 lines with "..." | 2 | gallows panel (log) | grow the panel |
+| 9 | Reward | see cards on arrival | the 3 cards are below the fold; only their tops show | 2 | 030 | shorter victory art and text |
+
+## Delights
+- Character select and cutscenes fit 360px cleanly; art is strong.
+- WARD chip popup: plain words plus the counter (023).
+- Victory line written for the foe.
