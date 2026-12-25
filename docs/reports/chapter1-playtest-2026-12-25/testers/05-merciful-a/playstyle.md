@@ -18,3 +18,5 @@ How it ended: stopped early on the parent session's instruction, mid-fight 11 (Q
 - Which reward card was the Merciful one was not marked; some picks are GUESS.
 - Notes on data: fights.csv rounds are "?" (not counted reliably); danger is my own 0-4 rating; deck_size is derived from rewards taken (GUESS); progress.csv deck contents were not recorded ("?").
 - Upgrade, shop and gear choices are in decisions.md.
+
+stopped: series 1 closed by owner
