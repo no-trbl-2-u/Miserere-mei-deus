@@ -2544,3 +2544,77 @@
 {"t":"2026-12-25T17:59:01.515Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
 {"t":"2026-12-25T17:59:06.267Z","screen":"/cutscene","action":"wait","args":["4000"]}
 {"t":"2026-12-25T17:59:06.400Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T17:59:10.119Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:59:10.600Z","screen":"/combat-encounter","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:59:10.600Z","screen":"/combat-encounter","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:59:14.857Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:59:14.972Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:59:23.384Z","screen":"/combat-encounter","action":"tap","args":["195","725"]}
+{"t":"2026-12-25T17:59:27.660Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:59:27.962Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:59:32.817Z","screen":"/combat-encounter","action":"note","text":"Bilge t1: Rose Wrap thorns; Word+purple Vulnerable"}
+{"t":"2026-12-25T17:59:34.259Z","screen":"/combat-encounter","action":"drag","args":["250","690","195","300","700"]}
+{"t":"2026-12-25T17:59:36.223Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:59:36.511Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:59:38.769Z","screen":"/combat-encounter","action":"note","text":"drag at Rose Wrap position picked Word (hit area mismatch)"}
+{"t":"2026-12-25T17:59:39.909Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","336","600"]}
+{"t":"2026-12-25T17:59:41.500Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:59:41.726Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:59:43.995Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:59:44.215Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:59:46.574Z","screen":"/combat-encounter","action":"note","text":"t1 Rose Wrap free, then Open Vein with red die"}
+{"t":"2026-12-25T17:59:47.742Z","screen":"/combat-encounter","action":"drag","args":["310","690","195","300","700"]}
+{"t":"2026-12-25T17:59:49.727Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:59:50.976Z","screen":"/combat-encounter","action":"drag","args":["150","690","195","300","700"]}
+{"t":"2026-12-25T17:59:52.738Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:59:54.259Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","336","600"]}
+{"t":"2026-12-25T17:59:55.842Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:59:56.010Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"APPLY\"","line":"note \"t1 Rose Wrap free, then Open Vein with red die\"; drag 310 690 195 300 700; wait 1200; drag 150 690 195 300 700; wait 1000; drag 81 511 195 336 600; wait 800; tap \"APPLY\"; wait 1500; see"}
+{"t":"2026-12-25T17:59:57.583Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:00:00.428Z","screen":"/combat-encounter","action":"note","text":"t1 Scar Tissue + Word free (no matching die)"}
+{"t":"2026-12-25T18:00:01.592Z","screen":"/combat-encounter","action":"drag","args":["135","690","195","300","700"]}
+{"t":"2026-12-25T18:00:03.569Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:00:04.827Z","screen":"/combat-encounter","action":"drag","args":["195","690","195","300","700"]}
+{"t":"2026-12-25T18:00:06.808Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:00:06.965Z","screen":"/combat-encounter","action":"tap","args":["368","828"]}
+{"t":"2026-12-25T18:00:13.734Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:00:14.030Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:00:19.368Z","screen":"/combat-encounter","action":"note","text":"Bilge t2: BfB X15 with banked red die while Vulnerable 84%"}
+{"t":"2026-12-25T18:00:20.807Z","screen":"/combat-encounter","action":"drag","args":["185","690","195","300","700"]}
+{"t":"2026-12-25T18:00:22.386Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:00:23.874Z","screen":"/combat-encounter","action":"drag","args":["343","499","195","336","600"]}
+{"t":"2026-12-25T18:00:25.453Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:00:28.492Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:29.358Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:30.224Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:31.086Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:31.939Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:32.815Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:33.654Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:34.495Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:35.374Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:36.207Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:37.041Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:37.855Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:38.718Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:39.611Z","screen":"/combat-encounter","action":"tap","args":["234","332"]}
+{"t":"2026-12-25T18:00:40.886Z","screen":"/combat-encounter","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:00:41.208Z","screen":"/combat-encounter","action":"tap","args":["APPLY · BODY DIE"]}
+{"t":"2026-12-25T18:00:43.975Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:00:46.377Z","screen":"/combat-encounter","action":"note","text":"Bilge at 2: Draw the Fever free to finish"}
+{"t":"2026-12-25T18:00:47.540Z","screen":"/combat-encounter","action":"drag","args":["234","690","195","300","700"]}
+{"t":"2026-12-25T18:00:53.300Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:00:53.544Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:00:55.870Z","screen":"/combat-encounter","action":"tap","args":["APPLY · FREE"]}
+{"t":"2026-12-25T18:01:01.674Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:01:01.983Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:01:03.846Z","screen":"/combat-encounter","action":"note","text":"mercy prompt: chose Spare this time"}
+{"t":"2026-12-25T18:01:03.906Z","screen":"/combat-encounter","action":"shot","args":["combat","mercy-prompt-bilge"],"file":"shots/136-combat-mercy-prompt-bilge.webp"}
+{"t":"2026-12-25T18:01:04.050Z","screen":"/combat-encounter","action":"tap","args":["Spare"]}
+{"t":"2026-12-25T18:01:09.829Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:01:10.096Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:01:12.826Z","screen":"/combat-encounter","action":"tap","args":["CONTINUE"]}
+{"t":"2026-12-25T18:01:13.300Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:01:13.300Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:01:17.868Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:01:18.646Z","screen":"/exploration","action":"look","args":[]}
