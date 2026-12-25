@@ -2087,3 +2087,6 @@
 {"t":"2026-12-25T17:43:52.765Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:43:54.910Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T17:43:55.407Z","screen":"/exploration","action":"shot","args":["map","at-approach"],"file":"shots/092-map-at-approach.webp"}
+{"t":"2026-12-25T17:44:02.079Z","screen":"/exploration","action":"tap","args":["145","370"]}
+{"t":"2026-12-25T17:44:04.567Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:44:05.208Z","screen":"/exploration","action":"look","args":[]}
