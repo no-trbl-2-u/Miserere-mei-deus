@@ -30,3 +30,5 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 23. Combat, staging | staging a second card replaces or clearly queues the first | two cards sit staged side by side with two APPLY buttons; the die went to neither on the first try | 2 | shots none | allow one staged card, or label which die goes where
 24. Delight: a wrong die says why ("only a MIND or WILD die can power Dawn Bulwark").
 25. Mercy summary "Damage by card" | lists thorns from Rose Wrap, my main damage | lists Fever, Blow, Bulwark, Word only; "Direct damage 139" with no thorns line | 2 | - | add a thorns/global row
+26. Hazard with four cards | the two pink-arrow cards say what die they want | Iron Grip and Dead-Man Haul refuse the blue die with no message; the APPLY button stays | 3 | - | name the die on the card, or say why it refused
+27. Hazard failure | cost is readable | +13 XP and a potion for failing, -4 VITAE; failing is the better deal than the time it takes | 2 | - | raise the cost or drop the potion
