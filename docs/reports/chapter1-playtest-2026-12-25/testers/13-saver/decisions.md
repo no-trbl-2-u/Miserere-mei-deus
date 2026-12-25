@@ -52,3 +52,6 @@
 - Walked the visited nodes back to the start (taps on visited neighbours move at once). Foothills: 84%, -1 VITAE, Healing Potion, +15 XP.
 ## High Pass treasure
 - Goods (Minor potion, Scavenger's Coat, +6 sh) over a card. Kept Bracing Coat.
+## Finding the Wreck, and the hazard
+- Walking back to the Harbour Light Pier showed a new road (a green node) that was not there before (GUESS: opened by level or quest progress). It led to the Wreck, the main quest.
+- Unbroken Oath with the gold die (+12), Iron Grip with the red die, Sure Footing and Headlong Dive free = exactly 27. Cleared. Best hazard of the run.
