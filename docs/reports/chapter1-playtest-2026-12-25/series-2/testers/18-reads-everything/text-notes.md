@@ -51,3 +51,7 @@
 - Back Lanes node: "Lanes behind the shutters. The hungry here are polite about it."
 - Back Lanes hazard: "The back lanes run steep and unlit, and no lamp hangs at any corner, for a lamp is owed for. The cobbles are greased with fish oil. The shutters stay closed whatever you call out." Headline "NO SHUTTER OPENS - run the steep lane blind, both meters". Result "FELL SHORT / 66% OF THE GOAL".
 - Goal line "Goal: Force 18 | Escape 4" vs board label "FOR 18 ESC 4" (abbreviated differently).
+- Upper Town node: "Good houses, every window turned to the keep. None looks at the sea."
+- Upper Town scene: "Above the lanes the houses are tall and built of dressed stone. Every window in the street looks west along the shore toward the keep, and in each a chair is set, and at evening the chairs are filled." / "In one window the chair is empty. That house put its grandmother out in the hard winter to save the fire, and she has come back up the hill changed."
+- CONTRADICTION: the scene sets up the returned grandmother; the fight is a Coralback (a crab). SEEN.
+- Coralback death text identical to the Harbour Steps one, "bottom step" included (3rd time seen).
