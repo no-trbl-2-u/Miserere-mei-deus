@@ -13,3 +13,7 @@ Options: which cards to stage for Force+Escape 19. Picked: Iron Grip + die, Sure
 Take a card or take the goods. Picked goods (2 Greater Healing Potions, 6 shillings). Would do again: yes.
 ## The River Meadow (hazard, both meters)
 Picked: Dead-Man Haul + die, Oath and Sure free. Got Force 8/18, Escape 2/10: failed (44%). Lost 7 VITAE, -5 max VITAE until rest, got 3 XP + Minor Healing Potion. Would do again: no, unless forced; touch drag cost about 40 s.
+## The Riverbank (treasure)
+Card or goods. Picked card (Dawn Bulwark; the card is fixed, not a choice).
+## The Manor Road (hazard, total 13)
+Picked: Read the Wind + gold die (converts blank), Headlong Dive + blue, Breakneck + conjured die, Turn the Stones + gold. 9/13, failed (69%); got 2 potions and 3 XP, lost 2 VITAE. Would do again: yes, failing still pays.
