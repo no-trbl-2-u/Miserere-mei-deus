@@ -101,3 +101,6 @@
 
 ## D32 Cliff Road rest (190/200)
 - Options: rest (+10), upgrade a card. Picked: upgrade Steady Pulse (heal 4/7 per turn). Again: yes.
+
+## D33 Elite Glass-Boy, its reward
+- Picked: THORNS plus stacked VULNERABLE again; reward a second Steady Pulse. Level 6 point: BODY.

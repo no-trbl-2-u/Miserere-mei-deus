@@ -5,3 +5,4 @@
 - Honing is very cheap (3 shillings, no price rise): 27 shillings takes all four dice to 1 miss face. One village visit removes most of the dice risk.
 - Elite Saltwick Swarm (row: 6 rounds, 194 to 194): too easy. THORNS under 140%+ VULNERABLE did most of the damage on its 5-hit move.
 - Bilge-Stalker 156 VITAE: 12 rounds, low danger (200 to 187). Long and repetitive; banked dice pile up with nothing to do.
+- The Glass-Boy 240 VITAE: 7 rounds, VITAE 190 to 197 (ended higher than it began). Too easy: heal-per-turn, DEAL heal and THORNS outran it. VULNERABLE reached 340%.
