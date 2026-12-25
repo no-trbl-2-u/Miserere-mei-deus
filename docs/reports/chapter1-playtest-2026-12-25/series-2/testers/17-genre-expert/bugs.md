@@ -13,8 +13,5 @@
 - How often: both level-ups.
 - Recurred again on a reload at the Fishermen's camp (~12:35, third banner). Same text.
 
-## B3 Barnacle curse: paying a die on it sometimes does nothing
-- Steps: Saint Beneath fight, hand full of Barnacles; drag one up, put a die on it, tap "APPLY - BODY DIE".
-- Expected: the curse is used up (it was earlier in the same fight, paid with gold dice).
-- Actual: the card went back to the hand, the die stayed lit, hand still held 5 Barnacles. SEEN screen reads ~13:46, shot 148 (the turn after).
-- How often: twice in one turn. Cause unknown; GUESS: the tap missed, or a die colour that cannot pay it.
+## B3 (withdrawn) Barnacle curse
+- I first filed "paying a die on a Barnacle does nothing" as a bug. HOWTOPLAY.md (corrected during my run, read only afterwards) says a Barnacle cannot be played; one falls off each time a BODY die is spent on a card. Not a bug. The UI issue is in ux.md.

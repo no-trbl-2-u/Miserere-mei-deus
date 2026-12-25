@@ -21,3 +21,4 @@
 - [1] delight: death is forgiving once and says so plainly ("Sleep before you go on"). (SEEN /death-return)
 - [2] After the last turn-in there is no "chapter complete" moment; the map just says "walk the roads from where you stand". (SEEN /exploration ~14:05)
 - Correction: a staged card can be unstaged by tapping it; my earlier entry about not being able to drag it off is only about dragging. (SEEN)
+- [3] A Barnacle can be dragged up, takes a die and shows an "APPLY" button, although it cannot be played. Its text (": utility") never says that spending a BODY die on another card sheds one. I lost the boss fight without learning this. Expected: the card says how to shed it and refuses staging. (SEEN combat ~13:45; rule from HOWTOPLAY.md)

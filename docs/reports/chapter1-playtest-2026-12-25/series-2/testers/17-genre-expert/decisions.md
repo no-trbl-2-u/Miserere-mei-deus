@@ -145,3 +145,7 @@
 7. Drink potions before a boss; they cannot be used in the fight.
 8. Saint Beneath: VULN, then Blood for Blood; end it by turn 6 before Barnacles clog the hand. Rose Wrap's THORNS helps. Sleep at once after a first defeat.
 9. Map: the keep road leaves from the node east of the windmill; gold-ringed nodes are new ones.
+
+## Correction (after the run, ~14:06 UTC)
+- F18/F19 notes on Barnacles were wrong: they cannot be played; each BODY die spent on a card sheds one. In the boss fight, spend the body die every turn.
+- The lead's HOWTOPLAY.md updates (queued 11:26, 12:59, 13:01 UTC) reached my reading only after the run ended. I played without them.
