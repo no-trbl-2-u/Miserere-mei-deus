@@ -61,3 +61,5 @@
 - Rested (6, cleared scar, 167/167). Removed a Ward (10). Skipped Stormcaller Staff (40; weather not in my deck). Would repeat.
 ## Riverbank cache
 - Card vs goods: took goods (deck lean). Would repeat.
+## Hazard: Foothills
+- Dice onto cards first (14/19), then unstaged the Pawned Coat (it lowered the total): 18/19, short by one; lost nothing, got potions. Would repeat the unstage trick.
