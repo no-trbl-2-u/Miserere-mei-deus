@@ -1723,3 +1723,41 @@
 {"t":"2026-12-25T12:11:40.520Z","screen":"/exploration","action":"tap","args":["324","543"]}
 {"t":"2026-12-25T12:11:42.798Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:11:42.966Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:19.275Z","screen":"/exploration","action":"tap","args":["94","360"]}
+{"t":"2026-12-25T12:12:21.533Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:21.782Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:24.564Z","screen":"/exploration","action":"note","text":"Chapel is a dead end: back to Cliff Crossroads"}
+{"t":"2026-12-25T12:12:24.610Z","screen":"/exploration","action":"tap","args":["204","384"]}
+{"t":"2026-12-25T12:12:27.866Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:12:27.993Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T12:12:30.252Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:30.501Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:33.968Z","screen":"/exploration","action":"tap","args":["70","321"]}
+{"t":"2026-12-25T12:12:36.537Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:12:36.795Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:39.068Z","screen":"/exploration","action":"note","text":"Road: Cliff Road rest site"}
+{"t":"2026-12-25T12:12:39.210Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:12:43.927Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:12:45.489Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T12:12:46.256Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T12:12:49.468Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:12:49.504Z","screen":"/rest","action":"shot","args":["rest","first"],"file":"shots/127-rest-first.webp"}
+{"t":"2026-12-25T12:12:52.905Z","screen":"/rest","action":"note","text":"Rest: free upgrade over 13 VITAE heal (near full)"}
+{"t":"2026-12-25T12:12:52.934Z","screen":"/rest","action":"tap","args":["180","667"]}
+{"t":"2026-12-25T12:12:55.151Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:56.876Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:12:59.357Z","screen":"/rest","action":"shot","args":["rest","problem-not-this-one-clipped"],"file":"shots/128-rest-problem-not-this-one-clipped.webp"}
+{"t":"2026-12-25T12:12:59.384Z","screen":"/rest","action":"tap","args":["28","565"]}
+{"t":"2026-12-25T12:13:01.002Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:13:01.097Z","screen":"/rest","action":"tap","args":["256","549"]}
+{"t":"2026-12-25T12:13:02.716Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:13:04.595Z","screen":"/rest","action":"tap","args":["104","549"]}
+{"t":"2026-12-25T12:13:06.214Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:13:07.781Z","screen":"/rest","action":"note","text":"Upgrade Siphon (LEECH 4->5)"}
+{"t":"2026-12-25T12:13:10.335Z","screen":"/rest","action":"hold","args":["180","666","2500"]}
+{"t":"2026-12-25T12:13:13.050Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:13:17.953Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:13:21.771Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:13:21.909Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T12:13:24.170Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:24.430Z","screen":"/exploration","action":"look","args":[]}

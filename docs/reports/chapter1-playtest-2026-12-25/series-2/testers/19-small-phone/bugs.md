@@ -35,3 +35,6 @@ Village shop "Remove a card": only 3.5 rows of the list fit above LEAVE THE SHOP
 
 ## B8. Scene text does not match the foe (SEEN)
 Upper Town: cutscene says a grandmother "has come back up the hill changed"; the fight is a Coralback (coral crab). Shot: prelude-uppertown-mismatch.
+
+## B9. "NOT THIS ONE" clipped on the upgrade screen at 360x740 (SEEN)
+Steps: rest site > Upgrade a card. Expected: button fully visible. Actual: cut by the bottom edge. Shot: 128.
