@@ -19,3 +19,5 @@ Card or goods. Picked card (Dawn Bulwark; the card is fixed, not a choice).
 Picked: Read the Wind + gold die (converts blank), Headlong Dive + blue, Breakneck + conjured die, Turn the Stones + gold. 9/13, failed (69%); got 2 potions and 3 XP, lost 2 VITAE. Would do again: yes, failing still pays.
 ## Walled Manor (village)
 Options: Rest (6 sh, +5 VITAE), card shop (6 sh each), gear (40 sh), remove card (5 sh), blacksmith (hone 3, temper 5, upgrade 5). Picked: Cracking Swing, removed Rose Wrap, honed Heart and Body dice (MISS to MANA). Skipped Rest (cannot afford after). Would do again: yes, honing first; misses hurt most.
+## Coralback
+Cracking Swing + red die (discards junk), leech Siphon through its guard. 148 to 153 in 5 rounds. Reward: Steady Pulse (rare global) over Draw the Fever / Hedge Strike.
