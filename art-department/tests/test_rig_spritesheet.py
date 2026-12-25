@@ -13,6 +13,9 @@ quietly stops reproducing the master a reviewer compares against.
 
 from __future__ import annotations
 
+import importlib.util
+import io
+import re
 import subprocess
 import sys
 import tempfile
@@ -119,6 +122,40 @@ class TheRigRefusesAnEnemyItHasNoRigFor(unittest.TestCase):
             self.assertNotEqual(done.returncode, 0)
             self.assertIn("no rig for 'hag'", done.stderr)
             self.assertEqual(list(Path(tmp).iterdir()), [])
+
+
+class EveryRiggedCellFitsTheAppsByteCeiling(unittest.TestCase):
+    """Guards footgun frame-set-per-painting: a new painting's rig settings are
+    its own. A busy or opaque-on-black painting trial-encodes far heavier than
+    the float-eye did at the same edge, so the cell edge is checked here, at
+    rig time, against the ceiling the app enforces on shipped cells."""
+
+    Q = 44
+
+    @staticmethod
+    def _ceiling():
+        src = (DEPT.parent / "axiomancer-mobile" / "assets" / "images" / "enemies" / "frames.ts").read_text()
+        m = re.search(r"FRAME_CELL_MAX_BYTES\s*=\s*(\d+)", src)
+        assert m, "frames.ts no longer declares FRAME_CELL_MAX_BYTES"
+        return int(m.group(1))
+
+    def test_each_rig_row_trial_encodes_every_cell_under_the_ceiling(self):
+        spec = importlib.util.spec_from_file_location("rig", DEPT / "tools" / "rig-spritesheet.py")
+        rig = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rig)
+        ceiling = self._ceiling()
+        over = []
+        for enemy, row in rig.RIGS.items():
+            src = Image.open(rig.SRC_DIR / f"{enemy}.webp").convert("RGBA")
+            body, eye = row["layers"](src)
+            for clip, c in row["clips"].items():
+                for i, key in enumerate(c["frames"]):
+                    f = rig.render_frame(body, eye, key, row["frame"], row["pad"], row["crop"], row.get("pivot"))
+                    buf = io.BytesIO()
+                    f.save(buf, "WEBP", quality=self.Q)
+                    if buf.tell() > ceiling:
+                        over.append(f"{enemy}/{clip}/{i}: {buf.tell()} B > {ceiling} B at frame {row['frame']}")
+        self.assertEqual(over, [], "change the enemy's RIGS frame edge, not the ceiling")
 
 
 class TheToolLivesHereNow(unittest.TestCase):
