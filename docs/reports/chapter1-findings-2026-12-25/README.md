@@ -7,7 +7,7 @@ Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-20
 
 ## State of Chapter 1 today
 
-Series 1 is running. One tester has finished (01-defender-a): level 6, twenty-three stops, twelve fights won, no defeat, and the run ended lost on the map before the keep (F16). Testers 02 to 24 are launched and have not pushed yet.
+Series 1 is running. One tester has finished (01-defender-a): level 6, twenty-three stops, twelve fights won, no defeat, and the run ended lost on the map before the keep (F16). Six more have started (02, 06, 08, 19, 22, 23), none past the first stops. The breaker (23) found two navigation bugs at once: Back skips a fight for good (F18) and a reload in a cutscene leaves a dead screen (F17).
 
 Biggest problem so far: the map does not say where the quest leads or which roads are open (F16, F10, pitch P03).
 
@@ -32,13 +32,16 @@ All of this is one deck, one playstyle, one road. No tuning conclusion yet.
 | F07 | Village buttons show no prices | 2 | 65 | S1: 01 |
 | F08 | Audio error shown as "previous session crashed" | 3 | 85 | S1: 01 |
 | F09 | Level up: COMMIT below the fold, stats unexplained | 3 | 70 | S1: 01 |
-| F10 | Map does not mark reachable nodes | 2 | 55 | S1: 01 |
+| F10 | Map marks reachable nodes too faintly | 2 | 55 | S1: 01, 19 |
 | F11 | WARD turns make long, safe fights | 2 | 40 | S1: 01 |
 | F12 | Bought weapon is not equipped, unsaid | 2 | 50 | S1: 01 |
 | F13 | Same four foes fill nine fights | 2 | 45 | S1: 01 |
 | F14 | Cliff: normal fights cost nothing, the elite 82% of VITAE | 3 | 45 | S1: 01 |
 | F15 | Help popup close sits next to END | 3 | 45 | S1: 01 |
-| F16 | Run ended lost on the map; boss never reached | 4 | 50 | S1: 01 |
+| F16 | Run ended lost on the map; boss never reached | 4 | 50 | S1: 01 (19 on tracker text) |
+| F17 | Reload in a cutscene leaves a dead screen | 3 | 75 | S1: 23 |
+| F18 | Back on the encounter screen skips and spends the fight | 4 | 70 | S1: 23 |
+| F19 | Inventory and deck cut off what things do | 3 | 75 | S1: 19, 22 |
 
 ## Pitches, ranked
 
@@ -46,17 +49,26 @@ All of this is one deck, one playstyle, one road. No tuning conclusion yet.
 |---|---|---|---|---|---|
 | 1 | [P03](pitches/P03-map-shows-where-to-go.md) Make the map say where the quest is and which roads are open | UX | medium | 55 | S1 |
 | 2 | [P01](pitches/P01-audio-rejection-not-a-crash.md) Stop calling an interrupted sound a crash | bug | small | 80 | S1 |
-| 3 | [P02](pitches/P02-level-up-commit-in-view.md) Keep COMMIT on screen when spending a level point | UX | small | 60 | S1 |
+| 3 | [P04](pitches/P04-back-and-reload-keep-the-game-whole.md) Back and reload must not skip a fight or strand a cutscene | bug | small | 65 | S1 |
+| 4 | [P02](pitches/P02-level-up-commit-in-view.md) Keep COMMIT on screen when spending a level point | UX | small | 60 | S1 |
 
-All three rest on one tester and one clear picture or log each. F01, F02, F04, F06, F07 wait for a second tester.
+Each rests on one tester and a clear picture or log; P03 now has a second tester on part of it. F01, F02, F04, F06, F07 wait for a second tester.
 
 ## Testers read so far
 
-S1: 01-defender-a, finished: stuck, 0 defeats, level 6, 12 fights, 5 hazards, 2.3 h; fun 7, clarity 4, difficulty 4 (239 shots, 17 opened). The tester discloses a shell loop used only to open and close map panels to read node names; it chose nothing, so no fight row is excluded.
+| Tester | Group | State at last read |
+|---|---|---|
+| S1 01-defender-a | deck: Defender | finished: stuck, 0 defeats, level 6, 12 fights, 5 hazards, 2.3 h; fun 7, clarity 4, difficulty 4 (239 shots, 17 opened) |
+| S1 02-defender-b | deck: Defender | started |
+| S1 06-merciful-b | deck: Merciful | started |
+| S1 08-elementalist-b | deck: Elementalist | started |
+| S1 19-small-phone | screen: 360x740 | first sheets (2 shots opened) |
+| S1 22-cards-and-shop | screen: owned things | first sheets |
+| S1 23-breaker-reload | breaker: reload/back | 2 bugs (2 shots opened); its fights are not tuning evidence |
 
 ## Evidence commit last read
 
-`c467e8e` (2026-12-25 08:48 UTC).
+`b715c81` (2026-12-25 08:53 UTC).
 
 ## Still unknown
 

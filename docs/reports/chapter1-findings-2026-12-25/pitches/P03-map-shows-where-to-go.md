@@ -15,6 +15,8 @@ Series: S1. Findings: F16, F10.
 - [shot 238](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/238-map-far-bank-shut.webp): the model to copy. A shut road that names its reason and its quest.
 - One tester so far. Pitched because the run ended on it.
 
+- Update (b715c81): tester 19 confirms the cut-off tracker and 28 px node targets ([19 shot 015](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/015-map-zoomed-out.webp), [19 ux.md 1, 3](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/ux.md)). The same picture shows adjacent nodes already have a thin gold ring: item 2 below becomes "make the existing ring readable", not "add one".
+
 ## The change
 
 1. Quest node glows or carries a pennant; if off screen, an arrow at the screen edge points to it.

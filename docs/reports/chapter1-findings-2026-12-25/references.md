@@ -115,6 +115,18 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) items 27, 28 | F16 |
 | [01 playstyle.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/playstyle.md) end state | F16 |
 
+## Evidence (S1), commit b715c81
+
+| Source | Used by |
+|---|---|
+| [23 shots/009-bug-reload-intro-stuck.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/009-bug-reload-intro-stuck.webp) | F17, P04 |
+| [23 shots/024-map-gallows-revisit-no-fight.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/024-map-gallows-revisit-no-fight.webp) | F18, F10, P04 |
+| [23 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/bugs.md) B1, B2 | F17, F18, P04 |
+| [19 shots/011-sheet-inventory.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/011-sheet-inventory.webp) | F19 |
+| [19 shots/015-map-zoomed-out.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/015-map-zoomed-out.webp) | F10, F16, F19, P03 |
+| [19 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/ux.md) items 1, 3-8 | F10, F19, P03 |
+| [22 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/ux.md) items 1, 4, 5, 6 | F19 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
