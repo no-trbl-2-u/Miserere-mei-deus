@@ -22,3 +22,6 @@
 - Lines: Rose Wrap/heart, then die-paid cards; free Searing Mend when hurt; Draw the Fever to finish.
 - Reward: Purifying Light over Grace Called Due and Spiked Shell (cleanse plus damage).
 - Spender note: 38 shillings and nowhere to spend them after four fights.
+## 9. Fight 5 (Bilge-Stalker, level 5, 105 VITAE) and reward 4
+- Lines: leech under the ward (Siphon, Draw the Fever); banked wild dice let every card take a die; Searing Mend healed 8 and hit 8.
+- Reward: Salve (heal 5, draw 2) over Name Your Price and Twin Mending: card draw for a 15-card deck.
