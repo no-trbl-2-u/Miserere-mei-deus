@@ -17,3 +17,6 @@
 
 ## Level 5
 - Options: HEART/BODY/MIND +1. Picked BODY (7): red cards are the damage. VITAE max 194>206. Again: yes.
+
+## Coralback 2 reward
+- Options: Returned Twofold, Repaid in Kind, Turn the Blow, nothing. Picked nothing: 13-card deck already cycles damage. Again: yes.
