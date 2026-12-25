@@ -3997,3 +3997,5 @@
 {"t":"2026-12-25T10:42:34.292Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T10:42:34.568Z","screen":"/exploration","action":"tap","args":["110","360"]}
 {"t":"2026-12-25T10:42:37.618Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:42:47.542Z","screen":"/item-reward","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T10:42:51.772Z","screen":"/item-reward","action":"wait","args":["3500"]}
