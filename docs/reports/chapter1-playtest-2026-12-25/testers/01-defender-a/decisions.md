@@ -105,3 +105,6 @@ Gold die on Wayfarer (draw 2), red dice on Iron Grip and Breakneck Haul, Dive fr
 ## 32. Crane Quay and Light Pier (fights 11-12)
 - Level 6 point: BODY. Rewards offered were no guard cards (What Grace Owes, Quiet Breath, Crimson Pact): took nothing.
 - Scarred Resolve at low VITAE makes 120+ GUARD; with it, fights are safe.
+
+## 33. The Wreck hazard (shots/232-234)
+Goal 27 combined. Gold die on Unbroken Oath (12, draw 2), red die on Iron Grip (9), two free positive lines. Skipped negative cards. 27/27: first cleared hazard. +23 XP, 12 shillings, potion. Rule: draw card first, only positive lines.
