@@ -25,6 +25,7 @@ import {
 } from '@mechanics';
 import type { Character, Equipment, GameState, Item } from '@mechanics';
 
+import { selectSatchelWindow } from '@/state/presenters/satchel-window.engine';
 import {
     confirmItemRewardAction,
     dismissItemRewardAction,
@@ -285,18 +286,17 @@ describe('committing the reward', () => {
 
         const after = player(store);
         const satchel = selectInventoryViewModel(store.getState(), {});
-        const wornRows = satchel.items
-            .filter((r) => r.category === 'equipment' && r.equipped)
-            .map((r) => r.id);
+        const shown = selectSatchelWindow(after).panes.flatMap((d) => (d.item ? [d.item.id] : []));
         const loadoutIds = [
             after.equipment.weapon?.id,
             after.equipment.armor?.id,
             ...after.equipment.relics.flatMap((a) => (a ? [a.id] : [])),
         ].filter((id): id is string => typeof id === 'string');
-        expect([...wornRows].sort()).toEqual([...loadoutIds].sort());
-        expect(wornRows).toContain(BENCHED_ACCESSORY);
-        // The SATCHEL must not draw the displaced piece as still worn.
-        expect(satchel.items.find((r) => r.id === displaced.id)?.equipped).toBe(false);
+        expect([...shown].sort()).toEqual([...loadoutIds].sort());
+        expect(shown).toContain(BENCHED_ACCESSORY);
+        // A worn piece leaves the list; the displaced one comes back to it.
+        expect(satchel.items.map((r) => r.id)).not.toContain(BENCHED_ACCESSORY);
+        expect(satchel.items.map((r) => r.id)).toContain(displaced.id);
     });
 
     it('CONFIRM: the item arrives carried and unworn, and the satchel shows it unworn', () => {
@@ -307,7 +307,7 @@ describe('committing the reward', () => {
         const after = player(store);
         expect(after.equipment.relics.flatMap((a) => (a ? [a.id] : []))).not.toContain(BENCHED_ACCESSORY);
         const row = selectInventoryViewModel(store.getState(), {}).items.find((r) => r.id === BENCHED_ACCESSORY);
-        expect(row?.equipped).toBe(false);
+        expect(row).toBeDefined();
     });
 
     it('EQUIP on a weapon swap returns the old weapon to the satchel instead of dropping it', () => {

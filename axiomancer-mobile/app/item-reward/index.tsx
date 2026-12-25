@@ -267,7 +267,7 @@ const useStyles = makeStyles((AXM) => ({
         color: AXM.sulfur,
         marginTop: 10,
     },
-    // The one unbordered block, matching EquipmentDetailModal's flavour rule.
+    // The one unbordered block: flavour sits bare.
     flavor: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
         fontSize: 12,

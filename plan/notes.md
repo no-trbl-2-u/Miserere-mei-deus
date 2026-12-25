@@ -1,22 +1,3 @@
-- Defaults taken (no T in the loop): the EPERM half of the trap is guarded by config plus test; the one-off e2e flake has no mechanical guard, its rule stays in the footgun text. Shown failing with the cacheDirectory line removed.
-
-- Defaults taken (no T in the loop): the test lists the keys of `CreateEnemyOptions` and `Enemy` as `Record<keyof …, true>` objects (a new field is a type error, no disk read, so it stays off the hermeticity IO allowlist), fails when an Enemy field has no option (health, maxHealth, authoredDifficulty exempt: derived or set by a node), and builds a foe with every option set to a sentinel, failing when one does not come back. Shown failing with `portraitAsset` taken out of the returned object.
-
-- Defaults taken (no T in the loop): the lint flags any `*Gate.tsx` under axiomancer-mobile/components that calls `router.push` or `router.replace` with no `useRef` in the file. Four gates (Rest, Cache, Blacksmith, ItemReward) had no latch and now push once per open, re-armed when their slice empties, as QuestGate does.
-
-- Defaults taken (no T in the loop): the guard is a settle fixture in `scripts/pr-resolve.test.mjs`: two parallel closes of one two-chunk spec, neither with `absorb:`, strand the second (held); each carrying `absorb: none` settles and retires the spec. Adding plan-check to the merge-tree lints was not done: it needs a git checkout the scratch tree lacks, and `pr-merge.mjs` is a review-pipeline path that waits for T.
-
-- Defaults taken: the attempt count stays (label returns on a later red, no new autofix run); the builder-versus-autofix race stays out of scope; check-run fixtures are hand-built from the PRs' recorded heads.
-
-The version bump and agreement test landed in 2a38721fb; tag `v1.9.8`, the
-GitHub release and the six closed issues (#337, #338, #339, #340, #147,
-#468) were done by hand before this tick. This close only records it.
-
-- Stand-in for T (2026-12-21) proposes this close; it is not T's word until T merges the PR. The command exists and runs (sheet and report dry-run in the PR); what is missing is only T's first played session, which needs no further build.
-- Stand-in for T (2026-12-21): the survivors are, per Act 1 foe, the ledger fight where the measured new-run deck (grey, even, grey pair worn) gets closest to death, plus every door: 14 fights today. Why: one fight per foe at its sharpest, and the doors are the fights that should bite.
-- Stand-in for T (2026-12-21): the matrix measures what R12a measures, lowest VITAE included; the command reads it and changes nothing in it. Why: R12a already records lowest VITAE per fight, and the brief keeps the matrix CLI.
-- Stand-in for T (2026-12-21): verdicts land only in `axiomancer-mechanics/docs/reports/combat-playtest/`, no AUDIT row. Why: report-only, and T routes any fix through `/plot`.
-
 Default taken: reward-lane shares credit a two-lane card to both lanes, so a state's shares can sum above 1. The pool dedupe and the character deck check already handled two lanes; tests now pin them.
 
 Defaults taken (no question asked):
@@ -155,3 +136,48 @@ Defaults taken: the guard step sits right after Checkout (it needs the script), 
 
 - On a shared home colour, a set's place is its leftmost worn relic.
 - `wornSets`, `ownedSets` and `pieceSet` take optional registry arguments so tests can pass invented sets.
+
+- The sign table moved here from 336.3 (T, 2026-12-25): `components/icons/set-signs.ts`, `setSign(laneId)`; 336.3 reuses it.
+- The window's data is `selectSatchelWindow(player, previewRow)`; 336.5 previews by passing a copied player and the row to outline.
+- `no-inline-svg.IT2b` exempts `SatchelWindow.tsx`: its glass, arches and lead lines are a surface drawn in code, not an icon.
+- Pane names use the card-name face, stepping from 12 down to a floor of 8 on up to three lines.
+- The slot rows' "grants" and effect lines left the screen; a long press shows them.
+- The draft words ship (Satchel, Empty), and the header's eyebrow and PURSE label are gone.
+- The old dock, its slots and the slot banner are unmounted and stay until 336.6, which also edits `scripts/experience-kit.test.mjs`.
+
+Defaults taken under the loop:
+
+- The stray white mark on `saint-beneath.webp` is NOT cleared here. Any byte change to the portrait trips `frame-set-portraits.test.mjs` (the Saint's frame set was drawn from it) and moves the byte totals in `frames.ts` and the anim provenance. Clearing it means retiring or redrawing that set, which is T's art call. Left for a follow-up.
+- The `combat-boss` baseline screenshot is not regenerated: no browser in this run. It needs `baseline:approve` where a browser exists.
+- A2 is pinned by a layout-props test (hint in flow, after the stage, 44 pt tall); the 360x740 and 390x844 pixels are not measured.
+
+- The satchel opens on Gear; the All tab is gone and the set row's All covers gear.
+- On Phials, Sealed or Stuff the set row dims but still answers: a press goes back to the gear with that filter.
+- The satchel no longer draws the B-05 vellum tabs; `LOOKS['B-05']` and `HUE.vellumInkQuiet` are left for 336.6.
+- `act1-walk-e2e.mjs` taps the Phials tab before it drinks.
+
+- The satchel's `items` hold carried pieces only; ask `equipmentDock.slots` or `player.equipment` what is worn.
+- Until 336.5, a tapped phial or sealed thing opens the old expanded card above the grid.
+- With nothing carried the grid gives way to "nothing in the satchel.", so `inventory-scroll` is absent; aim a walk at `satchel-drop-zone`.
+- A cell stops growing at 72 points and the grid is centred on a wide window.
+- The row fields `equipped` and `wornLabel`, and ItemCard's badges, are no longer drawn in the satchel and are left for 336.6.
+
+- The panel is `SatchelPanel.tsx` over `selectSatchelPanel`; the window's preview is `selectSatchelPreview`, a `{ player, row }` handed to `selectSatchelWindow`.
+- With a relic place free, a relic fills it and nothing comes off, even with a full pane picked.
+- The button says Wear, Equip, Unequip or Drink; "In place of" names the piece it replaces.
+- A worn piece cannot be discarded until it comes off.
+- A set the swap would stop counting keeps its line at "0 of 5" in the preview.
+- Gear, Phials and Sealed are hidden while a weapon, armor or relic is open; the previewed pane cannot be dragged.
+- Below 780 points tall the panel closes up, so the swap shows without a scroll.
+- Discard takes one tap, as the picture shows it; T is asked on the PR.
+- The next tier of a set ("At 3: ...") is no longer said in the satchel; T is asked on the PR.
+- For 336.6: `ItemModal`, `EquipmentDetailModal` and the presenter's `expandedItemId` are unused now; keep `phialLines` and `selectEquipmentDetailViewModel`.
+
+Defaults taken: black means max channel 30 or less; edge softened with a Gaussian of sigma 0.8 on the alpha; WebP q80 with lossless alpha; the shadow hides in the card moment's whole picture. The `cache` visual baseline is re-stamped by CI.
+
+- State fixtures gained `character`, `player.gear` and `player.worn`; `satchel-run-start` and `satchel-full` use them.
+- The old dock, its slots, the slot banner, both pop-ups, `ItemCard` and `rarityAffordance` are deleted; `ItemCard.tsx` holds only `ItemGlyph`.
+- The inventory view model no longer carries the dock or the row fields `equipped`, `wornLabel`, `replacePreview` and `equipDelta`; ask `selectSatchelWindow` or `player.equipment` what is worn.
+- `LOOKS['B-04']` is `normal` with no pieces; B-05 stays vellum, because the Foes region tabs draw its piece.
+- `selectItemModalViewModel` is now read only by tests; its suite is the broad cover for `phialLines`.
+- A comment in `lane-set.copy.ts` still names the dock: that path is game writing, so it was left alone.

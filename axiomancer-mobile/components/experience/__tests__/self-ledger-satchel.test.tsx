@@ -1,12 +1,10 @@
 /**
- * UK1e: Self in brass, the Ledger on vellum and ink, the Satchel's
- * gear rows in brass and its filter tabs on vellum. Each place reads its look
+ * UK1e: Self in brass, the Ledger on vellum and ink. Each place reads its look
  * from `LOOKS`; the places T kept Normal keep today's code.
  */
 
 import React from 'react';
 import { render } from '@testing-library/react-native';
-import { StyleSheet } from 'react-native';
 import { applyEffect, effectsLibrary } from '@mechanics';
 
 jest.mock('@/lib/platform/router', () => ({
@@ -15,15 +13,12 @@ jest.mock('@/lib/platform/router', () => ({
 
 import { KIT, type KitPiece } from '@/assets/images/experience/kit';
 import { StatBar } from '@/components/StatBar';
-import { EquipmentSlot } from '@/components/inventory/EquipmentSlot';
-import { InventoryTabs, VELLUM_EMPTY_OPACITY, VELLUM_INK_QUIET } from '@/components/inventory/InventoryTabs';
 import { VELLUM_INK, VELLUM_OXBLOOD } from '@/components/experience/KitBackdrop';
 import { LOOKS } from '@/components/experience/looks';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
-import { withAllProviders } from '@/test-utils/withAllProviders';
 
 import CharacterScreen from '@/app/(tabs)/character';
 import MemoirScreen from '@/app/(tabs)/memoir';
@@ -58,9 +53,9 @@ function afflictedSelf() {
 
 describe('the picks this chunk wires', () => {
     it('are the ones T made', () => {
-        for (const id of ['F-01', 'F-02', 'F-03', 'F-05', 'F-06', 'B-04'] as const) expect(LOOKS[id]).toBe('brass');
+        for (const id of ['F-01', 'F-02', 'F-03', 'F-05', 'F-06'] as const) expect(LOOKS[id]).toBe('brass');
         for (const id of ['L-01', 'B-05'] as const) expect(LOOKS[id]).toBe('vellum');
-        for (const id of ['F-04', 'B-01', 'B-02', 'B-03', 'B-06'] as const) expect(LOOKS[id]).toBe('normal');
+        for (const id of ['F-04', 'B-01', 'B-02', 'B-03', 'B-04', 'B-06'] as const) expect(LOOKS[id]).toBe('normal');
     });
 });
 
@@ -109,39 +104,6 @@ describe('The Ledger (A7)', () => {
     });
 });
 
-describe('The Satchel (A7)', () => {
-    const slot = { id: 'weapon' as const, key: 'weapon' as const, label: 'Weapon', item: null };
-
-    it('wears the gear rows in brass, the selected row in its selected piece', () => {
-        const idle = piecesDrawn(render(<EquipmentSlot slot={slot} bareLabel="bare" selected={false} onPress={jest.fn()} />).UNSAFE_root);
-        expect(idle.has('equipment-slot-dark')).toBe(true);
-        const picked = piecesDrawn(render(<EquipmentSlot slot={slot} bareLabel="bare" selected onPress={jest.fn()} />).UNSAFE_root);
-        expect(picked.has('equipment-slot-selected')).toBe(true);
-    });
-
-    it('puts every filter tab on vellum', () => {
-        const tabs = [
-            { key: 'all' as const, label: 'All', count: 5 },
-            { key: 'equipment' as const, label: 'Gear', count: 0 },
-        ];
-        const { tree } = withAllProviders(<InventoryTabs tabs={tabs} activeTab="all" onTabPress={jest.fn()} />);
-        const drawn = render(tree).UNSAFE_root.findAll((n: Node) => n.props.source === KIT['filter-tab-vellum'].source);
-        expect(drawn.length).toBeGreaterThanOrEqual(tabs.length);
-    });
-
-    it('draws the oxblood rule under the picked vellum tab only', () => {
-        const tabs = [
-            { key: 'all' as const, label: 'All', count: 5 },
-            { key: 'equipment' as const, label: 'Gear', count: 0 },
-        ];
-        const { tree } = withAllProviders(<InventoryTabs tabs={tabs} activeTab="all" onTabPress={jest.fn()} />);
-        const view = render(tree);
-        const rule = (id: string) => StyleSheet.flatten(view.getByTestId(id).props.style) as { borderBottomWidth: number; borderBottomColor: string };
-        expect(rule('tab-all')).toMatchObject({ borderBottomWidth: 2, borderBottomColor: VELLUM_OXBLOOD });
-        expect(rule('tab-equipment').borderBottomColor).toBe('transparent');
-    });
-});
-
 /** The vellum pieces' darkest parchment, measured at the 10th percentile of their opaque pixels. */
 const DARKEST_PARCHMENT = [204, 180, 142] as const;
 
@@ -168,7 +130,6 @@ describe('ink on vellum', () => {
         for (const ink of [VELLUM_INK, VELLUM_OXBLOOD]) {
             expect(contrast(ink)).toBeGreaterThanOrEqual(4.5);
         }
-        expect(contrast(VELLUM_INK_QUIET, VELLUM_EMPTY_OPACITY)).toBeGreaterThanOrEqual(4.5);
     });
 
     it('keeps oxblood the accent T chose, not a gold or amber', () => {

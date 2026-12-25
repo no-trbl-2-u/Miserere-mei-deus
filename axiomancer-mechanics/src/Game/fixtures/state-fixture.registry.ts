@@ -18,6 +18,8 @@
  *   listStateFixtureIds()       ids in declaration order
  */
 
+import { armorLibrary, weaponLibrary } from '../../Items/equipment.library';
+import { relicLibrary } from '../../Items/relic.library';
 import type { StateFixture } from './state-fixture.types';
 import { FIXTURE_CUTSCENE_EVENT, FIXTURE_NPC, FIXTURE_QUEST_EVENT, FIXTURE_VILLAGE_EVENT } from './fixture-content';
 
@@ -238,6 +240,29 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         player: { health: 1 },
         dying: true,
         arrive: true,
+    },
+    {
+        id: 'satchel-run-start',
+        description: 'The first moment of a run as The Chosen: the grey weapon and armor and the Suppliant\'s Ring worn, two relic places empty. The satchel\'s bare window and empty grid.',
+        seed: 'fixture-satchel-run-start',
+        character: 'the-chosen',
+    },
+    {
+        id: 'satchel-full',
+        description: 'Wanderer (L8) with every weapon, armor and relic in the libraries, the Cradle Hammer, Bloodward Mail and three relics of two sets worn. The satchel full: coloured panes, every set sign, a grid that scrolls.',
+        seed: 'fixture-satchel-full',
+        preset: 'wanderer',
+        player: {
+            currency: 75,
+            gear: [...weaponLibrary, ...armorLibrary, ...relicLibrary].map(piece => piece.id),
+            worn: [
+                'weapon-cradle-hammer',
+                'armor-bloodward-mail',
+                'relic-thornback-signet',
+                'relic-mirror-brooch',
+                'relic-ruby-signet',
+            ],
+        },
     },
 ]);
 

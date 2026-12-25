@@ -80,7 +80,7 @@ No engine rule, no number and no save field changes. Every chunk leaves a whole,
 
 ### T's phone (336.7, attended)
 
-T opens the satchel on a preview build at the start of a run and with a full bag, and says whether it feels right. What does not comes back through `/plot` or `/bug`.
+T opens the satchel on a preview build at the start of a run and with a full bag, and says whether it feels right. T also rules there on one line the panel left out: what a set gives next, such as "At 3: two of the three card rewards are Blood Price." (T, 2026-12-25: "Decide after phone test"). What does not comes back through `/plot` or `/bug`.
 
 ### Decisions made upfront (do not ask)
 
@@ -95,25 +95,25 @@ T opens the satchel on a preview build at the start of a run and with a full bag
 - The fight and hazard screens, and the SELF sheet.
 - A bonus for a full set (`plan/revamp/sets.md`, call 1: "For now, no").
 
+### The panel, tidied (336.8)
+
+T, 2026-12-25, once 336.1 to 336.6 had merged: "Second tap" for Discard, and "Yes, plot it" for the two faults the build's reviews and shots found.
+
+- **Discard asks once.** On a carried weapon, armor or relic, the first tap changes the word to "Discard for good?" and destroys nothing. A second tap on it destroys the piece. Any other tap in the satchel, opening another piece, closing the panel or leaving the screen puts the word back. There is no timer and no pop-up. A phial's Discard stays at one tap.
+- **An empty filter says why.** The grid's message shows today only when the whole satchel is empty (`isEmpty` in `inventory.engine.ts`), so a set whose pieces are all worn opens a ruled blank. When the filters leave nothing, the panel says so: "every piece of this set is worn." for a set filter when that is the reason, else "nothing here fits." An empty satchel keeps "nothing in the satchel." The set's button stays, because the row lists every set the player owns.
+- **The cost of a swap is always in view.** The "In place of" row and its losses leave the panel's scroll and stand just above the buttons. What scrolls is the text above them. At 360 by 740 with three relics worn, every loss line can be read without scrolling.
+- `GridLines` in `ItemGrid.tsx` draws nothing for a width of 0, so a hidden tab cannot ask for an endless list of lines.
+
 ## Contracts
 
 - `WornSet` (`laneId`, `name`, `worn`, `total`, `glass`), `wornSets`, `ownedSets` and `pieceSet` in `axiomancer-mobile/state/presenters/lane-set.engine.ts`. 336.2 to 336.5 all read them.
 
 ## Acceptance
 
-- **A3** The window shows five panes in order (weapon, three relics, armor), each empty, clear, coloured or dark by its piece and what counts.
-- **A4** A tap picks a pane, a long press opens its piece, and a drag wears, moves, swaps, takes off and refuses with the same results as before.
-- **A5** At 360 and at 390 wide, no piece name in a pane is cut off.
-- **A6** The set row lists All, No set and only the sets the player owns a piece of; each filters the gear to exactly those pieces.
-- **A7** With twelve invented sets the row scrolls sideways and every sign can be reached.
-- **A8** A lane that has relics and no sign fails a test that names the lane.
-- **A9** The grid holds carried pieces only, six across, with a hairline between cells and none round the outside.
-- **A10** At 360 × 740 at least three full rows of pieces show under the window, and 36 pieces scroll.
-- **A11** Opening a carried piece shows the change in the window and the counts, and nothing in the save changes until the button is pressed.
-- **A12** With three relics worn, the player chooses which one comes off, and that one does.
-- **A13** Wear, equip, unequip, drink and discard all work from the panel, and no other pop-up opens on this screen.
-- **A14** The start-of-run and full-satchel fixtures each have a visual baseline at 390 × 844, and no file in the app imports a deleted component.
 - **A15** (attended) T says the satchel feels right on a phone, at the start of a run and with a full bag.
+- **A16** One tap on Discard for carried gear destroys nothing and asks; the second destroys the piece; any other tap in between puts the question away.
+- **A17** A set filter or a picked pane that leaves no pieces shows a line saying so, never a blank grid.
+- **A18** At 360 by 740, with a carried relic open and three relics worn, the relic choices, every loss line, Wear and Discard are all in view without scrolling, measured in a browser on the `satchel-full` fixture.
 
 ## Open questions
 
@@ -122,20 +122,15 @@ Each has a default. T's merge accepts the default.
 1. [T to confirm #1] The words the picture adds: "Satchel" as the title (today "INVENTORY"), "No set", "Empty", "In place of", "worn", "carried" and "now". Default: ship them as drafts T can edit on the build's own PR.
 2. [T to confirm #2] The set signs. Default: the four stand-in icons above until T makes signs.
 3. [T to confirm #3] The brass slot rows and vellum tabs T picked for this screen in the kit mixer go, because the picture has neither. Default: yes, on this screen only.
+4. [T to confirm #4] The new words: "Discard for good?", "every piece of this set is worn." and "nothing here fits." Default: ship them as drafts T can edit on the build's own PR.
+5. [T to confirm #5] Does a phial's Discard ask too? Default: no, only weapons, armor and relics ask.
 
 ## Chunks
 
-Measure: 13 open · 2 closed · next A16
+Measure: 4 open · 14 closed · next A19
 
-- [ ] **336.2** The window takes the place of the slot rows · M · closes A3, A4, A5 · needs — · alias: SW1b
-  - Owns: new `SatchelWindow.tsx` and its test, `app/(tabs)/inventory/index.tsx`, `useDockDrag.tsx` (the targets only), `axiomancer-mobile/scripts/equipment-dock-drag-e2e.mjs`.
-  - Carry over the cases in `EquipmentDock.drag.test.tsx` and `EquipmentDock.rows.test.tsx`; do not drop one.
-- [ ] **336.3** The set row, and Gear, Phials and Sealed as words · M · closes A6, A7, A8 · needs 336.2 · alias: SW1c
-  - Owns: new `SetRow.tsx`, `InventoryTabs.tsx`, the filters in `inventory.engine.ts`, the sign table and its test.
-- [ ] **336.4** Carried pieces on a very light grid · M · closes A9, A10 · needs 336.3 · alias: SW1d
-  - Owns: `ItemGrid.tsx`, a new cell component, the rows in `inventory.engine.ts`, the NOT WORN line in `docs/game-model.md`.
-- [ ] **336.5** One panel for the swap, previewed in the window · L · closes A11, A12, A13 · needs 336.4 · alias: SW1e
-  - Owns: new `SatchelPanel.tsx` and its presenter, `inventory.modal.engine.ts`, the preview input of `SatchelWindow.tsx`, `index.tsx`.
-- [ ] **336.6** A new run and a full bag, pictured; the old parts deleted · S · closes A14 · needs 336.5 · alias: SW1f
-  - Owns: `state-fixture.registry.ts`, `axiomancer-mobile/scripts/fixture-gallery.mjs`, the visual set, the deletions, `axiomancer-mobile/docs/VISUAL_LANGUAGE.md`, `looks.ts`.
-- [ ] **336.7** T tries it on a phone (attended) · S · closes A15 · needs 336.6 · alias: SW1g
+- [ ] **336.7** T tries it on a phone (attended) · S · closes A15 · needs — · alias: SW1g
+- [ ] **336.8** Discard asks once, an empty filter says why, and a swap's cost stays in view · S · closes A16, A17, A18 · needs — · alias: SW1h
+  - The words go in `axiomancer-mobile/state/presenters/satchel-panel.copy.ts`, a content path, so T merges the PR by hand.
+  - Every filter case that can leave the grid empty has a test: a set worn whole, a picked pane, both together, and No set.
+  - Closes the AUDIT row from PR #2352 on `inventory.engine.ts:665`: tick it in the same PR.

@@ -1,22 +1,22 @@
 /**
- * Hermetic component test: drag and drop on the satchel dock.
+ * Hermetic component test: drag and drop on the satchel window.
  *
- * Drives the dock's drag controller the way the hazard board's tests do:
- * `begin` with a payload, then `end(x, y)` on measured rects (a stand-in
- * `measure` gives every row and the satchel list a fixed rect). The harness
- * mounts the real dock over the real app store and actions, so each drop is
- * read back from `player.equipment`.
+ * Drives the drag controller the way the hazard board's tests do: `begin` with
+ * a payload, then `end(x, y)` on measured rects (a stand-in `measure` gives
+ * every pane and the satchel list a fixed rect). The harness mounts the real
+ * window over the real app store and actions, so each drop is read back from
+ * `player.equipment`.
  *
- * Covers wearing onto each of the five rows, every wrong-kind refusal, a drop
- * outside, taking off onto the satchel list, moving and swapping between
- * relic rows, the lit rows while dragging, and the real pan gesture beside the
- * row's tap and long press.
+ * Covers wearing onto each of the five panes, every wrong-kind refusal, a drop
+ * outside, taking off onto the satchel list, moving and swapping between relic
+ * panes, the outlined panes while dragging, and the real pan gesture beside the
+ * pane's tap and long press.
  */
 
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { processColor, StyleSheet } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import {
@@ -26,10 +26,11 @@ import {
     type Equipment,
 } from '@mechanics';
 
-import { EquipmentDock } from '../EquipmentDock';
+import { SatchelWindow } from '../SatchelWindow';
 import { useDockDrag, type DockDragController, type DockMeasureTarget, type Rect } from '../useDockDrag';
 import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
-import { selectInventoryViewModel, type DockRowId } from '@/state/presenters/inventory.engine';
+import type { DockRowId } from '@/state/presenters/loadout';
+import { selectSatchelWindow } from '@/state/presenters/satchel-window.engine';
 import {
     applyDockDrop,
     dockDragPayloadForItem,
@@ -39,10 +40,6 @@ import {
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { withAllProviders } from '@/test-utils/withAllProviders';
-
-jest.mock('@/components/art/PlayerPortraitImage', () => ({
-    PlayerPortraitImage: () => null,
-}));
 
 const piece = (id: string, slot: Equipment['slot']): Equipment => ({
     id, name: `${slot} ${id}`, description: 'A fixture piece.', category: 'equipment', slot,
@@ -74,7 +71,7 @@ const OUTSIDE = { x: 300, y: 500 };
 const fakeMeasure = async (target: DockMeasureTarget) => RECTS[target];
 
 /** A store whose player carries every fixture piece and wears `wear` (relics at the given positions). */
-function makeStore(wear: ReadonlyArray<[Equipment, number?]>) {
+function makeStore(wear: readonly [Equipment, number?][]) {
     const store = createAppStore({ adapter: createMemoryAdapter() });
     const state = store.getState();
     const clean = createCharacter({
@@ -105,14 +102,9 @@ function Harness() {
     const player = useGameState((s) => s.player);
     const dock = useDockDrag({ onDrop: (o) => applyDockDrop(actions, o), measure: fakeMeasure });
     drag = dock.drag;
-    const vm = React.useMemo(
-        () => selectInventoryViewModel(store.getState()).equipmentDock,
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-        [store, player],
-    );
     return (
-        <EquipmentDock
-            vm={vm}
+        <SatchelWindow
+            vm={selectSatchelWindow(player)}
             selectedRow={null}
             onSelectRow={onSelectRow}
             onShowItemDetail={onShowItemDetail}
@@ -122,7 +114,7 @@ function Harness() {
     );
 }
 
-function mount(wear: ReadonlyArray<[Equipment, number?]> = []) {
+function mount(wear: readonly [Equipment, number?][] = []) {
     const store = makeStore(wear);
     const { tree } = withAllProviders(<Harness />, { store });
     const screen = render(tree);
@@ -144,10 +136,10 @@ async function dragTo(payload: DockDragPayload, to: { x: number; y: number }) {
     await act(async () => { await drag.end(to.x, to.y); });
 }
 
-const rowStyle = (screen: ReturnType<typeof render>, id: DockRowId) =>
-    StyleSheet.flatten(screen.getByTestId(`dock-slot-${id}`).props.style);
+const outline = (screen: ReturnType<typeof render>, id: DockRowId) =>
+    screen.queryByTestId(`pane-outline-${id}`, { includeHiddenElements: true });
 const litRows = (screen: ReturnType<typeof render>) =>
-    ROWS.filter((id) => rowStyle(screen, id).borderWidth === 2);
+    ROWS.filter((id) => outline(screen, id) !== null);
 
 beforeEach(() => {
     onShowItemDetail.mockClear();
@@ -197,8 +189,11 @@ describe('drag to wear (A7)', () => {
         expect(loadout()).toEqual(before);
         const refusal = screen.getByTestId('dock-drop-refusal');
         expect(refusal.props.children).toBe(line);
-        // The refused row flashes in the refusal's colour.
-        expect(rowStyle(screen, row).borderColor).toBe(StyleSheet.flatten(refusal.props.style).color);
+        // The refused pane is outlined in the refusal's colour.
+        expect(outline(screen, row)!.props.stroke.payload).toBe(
+            processColor(StyleSheet.flatten(refusal.props.style).color),
+        );
+        expect(litRows(screen)).toEqual([row]);
     });
 
     it('a drop outside every row does nothing', async () => {
@@ -330,7 +325,7 @@ describe('the real pan gesture beside the tap and long press (A9)', () => {
         await act(async () => { await Promise.resolve(); });
     };
 
-    it('the pan on a filled row moves the relic, through the controller', async () => {
+    it('the pan on a filled pane moves the relic, through the controller', async () => {
         const { loadout } = mount([[R1, 0], [R2, 1]]);
         await fire('relic-1', at('relic-1'), at('relic-0'));
         expect(loadout().relics).toEqual(['r2', 'r1', null]);

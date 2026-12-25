@@ -354,18 +354,18 @@ async function mendIfLow(page, what) {
     if (!before || before[0] * 2 >= before[1]) return
     await page.locator('[aria-label="Inventory tab"]:visible').first().click({ timeout: 5000 })
         .catch(() => fail(`${what}: no satchel tab to mend from`))
+    // The satchel opens on the gear; the phials are listed behind their own word.
+    await waitFor(page, 'tab-consumable', `${what}: the Phials tab`, 5000)
+    await tap(page, 'tab-consumable')
+    await sleep(200)
     let drunk = 0
     for (const id of POTIONS) {
         for (let k = 0; k < 5; k++) {
             if (!(await page.getByTestId(`item-${id}`).count())) break
-            if (!(await tap(page, `use-${id}`))) {
-                await tap(page, `item-${id}`)
-                await sleep(200)
-                if (!(await tap(page, `use-${id}`))) break
-            }
-            // USE opens the item modal; its confirm drinks the potion.
-            await waitFor(page, 'modal-confirm', `${what}: the ${id} modal`, 5000)
-            await tap(page, 'modal-confirm')
+            // A tap opens the panel; its button drinks the potion.
+            await tap(page, `item-${id}`)
+            await waitFor(page, 'panel-action', `${what}: the ${id} panel`, 5000)
+            await tap(page, 'panel-action')
             drunk += 1
             await sleep(250)
         }

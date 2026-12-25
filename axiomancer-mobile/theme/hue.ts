@@ -168,5 +168,4 @@ export const HUE = {
     vellumVictory: '#16401c',
     vellumMercy: '#3a2557',
     // The vellum looks' quiet ink (UK1e).
-    vellumInkQuiet: '#4a3826',
 } as const;

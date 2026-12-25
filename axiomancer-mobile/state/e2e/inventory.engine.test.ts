@@ -17,6 +17,7 @@ import {
     weaponLibrary,
     getRelicById,
     type Consumable,
+    type GameStore,
     type Equipment,
     type Item,
     type Material,
@@ -24,6 +25,7 @@ import {
 } from '@mechanics';
 
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
+import { wornRows } from '@/test-utils/wornRows';
 import { createAppActions, parseHealAmount } from '@/state/actions';
 import { createAppStore } from '@/state/store';
 import {
@@ -146,15 +148,14 @@ describe('selectInventoryViewModel: signet relic granted signature (Phase 19)', 
         const row = vm.items.find((r) => r.id === 'long-blade');
         expect(row?.grantsSignature ?? null).toBeNull();
     });
-
-    it('threads the granted signature into the worn equipment dock', () => {
-        const relic = getRelicById('relic-disarming-plea')!;
-        const vm = selectInventoryViewModel(makeStore([relic], [relic]).getState());
-        const ringSlot = vm.equipmentDock.slots.find((s) => s.item?.id === 'relic-disarming-plea');
-        // A lone worn trinket relic surfaces its signature in the dock slot.
-        expect(ringSlot?.item?.grantsSignature).toBe('The Open Hand');
-    });
 });
+
+/** The rows of every tab: the screen lists one kind at a time. */
+function everyRow(state: GameStore) {
+    return (['equipment', 'consumable', 'material', 'quest'] as const).flatMap(
+        (activeTab) => selectInventoryViewModel(state, { activeTab }).items.filter((r) => r.category === activeTab),
+    );
+}
 
 // ---------------------------------------------------------------------------
 // Shape contract — preserved from the stub
@@ -171,16 +172,15 @@ describe('selectInventoryViewModel: shape contract', () => {
         expect(typeof vm.shilling).toBe('number');
         expect(typeof vm.isEmpty).toBe('boolean');
         expect(typeof vm.emptyMessage).toBe('string');
-        expect(['all', 'equipment', 'consumable', 'material', 'quest']).toContain(vm.activeTab);
+        expect(['equipment', 'consumable', 'material', 'quest']).toContain(vm.activeTab);
     });
 
-    it('exposes the five canonical tab keys in display order', () => {
+    it('exposes the four tab keys in display order', () => {
         const store = makeStore([ash()]);
 
         const vm = selectInventoryViewModel(store.getState());
 
         expect(vm.tabs.map((t) => t.key)).toEqual([
-            'all',
             'equipment',
             'consumable',
             'material',
@@ -198,13 +198,12 @@ describe('selectInventoryViewModel: shape contract', () => {
 // ---------------------------------------------------------------------------
 
 describe('selectInventoryViewModel: localUi argument', () => {
-    it('defaults activeTab to "all" when no localUi is provided', () => {
+    it('defaults activeTab to the gear when no localUi is provided', () => {
         const store = createGameStore(createMemoryAdapter());
 
         const vm = selectInventoryViewModel(store.getState());
 
-        expect(vm.activeTab).toBe('all');
-        expect(vm.expandedItemId).toBeNull();
+        expect(vm.activeTab).toBe('equipment');
     });
 
     it('respects an injected activeTab', () => {
@@ -215,16 +214,6 @@ describe('selectInventoryViewModel: localUi argument', () => {
         });
 
         expect(vm.activeTab).toBe('consumable');
-    });
-
-    it('respects an injected expandedItemId', () => {
-        const store = createGameStore(createMemoryAdapter());
-
-        const vm = selectInventoryViewModel(store.getState(), {
-            expandedItemId: 'long-blade',
-        });
-
-        expect(vm.expandedItemId).toBe('long-blade');
     });
 });
 
@@ -259,7 +248,7 @@ describe('selectInventoryViewModel: the Stuff tab hides while empty', () => {
     it('shows no Stuff tab with no material held, and keeps the other empty tabs', () => {
         const vm = selectInventoryViewModel(makeStore([sword()]).getState());
 
-        expect(keys(vm)).toEqual(['all', 'equipment', 'consumable', 'quest']);
+        expect(keys(vm)).toEqual(['equipment', 'consumable', 'quest']);
     });
 
     it('shows it with one held, and drops it again when the last is dropped', () => {
@@ -286,7 +275,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('renders one row per unique item id with name + description', () => {
         const store = makeStore([sword(), potion()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = { ...selectInventoryViewModel(store.getState()), items: everyRow(store.getState()) };
 
         expect(vm.items).toHaveLength(2);
         const byId = Object.fromEntries(vm.items.map((i) => [i.id, i]));
@@ -298,7 +287,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('maps engine category "quest-item" to presenter "quest"', () => {
         const store = makeStore([tooth()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'quest' });
 
         expect(vm.items[0].category).toBe('quest');
     });
@@ -322,7 +311,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('leaves `rarity` null on non-equipment rows (Phase 135)', () => {
         const store = makeStore([potion(), tooth(), ash()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = { ...selectInventoryViewModel(store.getState()), items: everyRow(store.getState()) };
 
         for (const row of vm.items) {
             expect(row.rarity).toBeNull();
@@ -332,7 +321,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('marks consumables as canUse and canDiscard', () => {
         const store = makeStore([potion()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
 
         expect(vm.items[0].canUse).toBe(true);
         expect(vm.items[0].canDiscard).toBe(true);
@@ -341,7 +330,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('marks quest items as !canDiscard', () => {
         const store = makeStore([tooth()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'quest' });
 
         expect(vm.items[0].canDiscard).toBe(false);
     });
@@ -355,7 +344,7 @@ describe('selectInventoryViewModel: stacking', () => {
     it('three potions of the same id collapse into a single row with quantity=3', () => {
         const store = makeStore([potion('phial', 4, 3)]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
 
         expect(vm.items).toHaveLength(1);
         expect(vm.items[0].id).toBe('phial');
@@ -365,7 +354,7 @@ describe('selectInventoryViewModel: stacking', () => {
     it('combines duplicate ids that arrive as separate inventory entries', () => {
         const store = makeStore([potion('phial', 4, 2), potion('phial', 4, 1)]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
 
         expect(vm.items).toHaveLength(1);
         expect(vm.items[0].quantity).toBe(3);
@@ -382,8 +371,9 @@ describe('selectInventoryViewModel: stacking', () => {
 
         expect(result.added).toBe(true);
         expect(result.name).not.toBeNull();
-        const vm = selectInventoryViewModel(store.getState());
-        expect(vm.items.some((i) => i.name === result.name)).toBe(true);
+        // The spare is a second copy of a relic already worn: the slots show
+        // that one, and the list holds carried pieces only.
+        expect(wornRows(store.getState().player).some((d) => d.item?.name === result.name)).toBe(true);
     });
 });
 
@@ -402,7 +392,6 @@ describe('selectInventoryViewModel: categories', () => {
         expect(counts.consumable).toBe(2);
         expect(counts.material).toBe(3);
         expect(counts.quest).toBe(1);
-        expect(counts.all).toBe(1 + 2 + 3 + 1);
     });
 
     it('filters items to the active tab', () => {
@@ -419,13 +408,13 @@ describe('selectInventoryViewModel: categories', () => {
 // ---------------------------------------------------------------------------
 
 describe('selectInventoryViewModel: equipped flag (EQ1 A1)', () => {
-    it('marks the pieces player.equipment wears, wherever they sit in the inventory', () => {
+    it('leaves the pieces player.equipment wears out of the list, wherever they sit in the inventory', () => {
         const store = makeStore([sword('a'), dagger('b')], [dagger('b')]);
 
         const vm = selectInventoryViewModel(store.getState());
 
-        expect(vm.items.find((i) => i.id === 'a')!.equipped).toBe(false);
-        expect(vm.items.find((i) => i.id === 'b')!.equipped).toBe(true);
+        expect(vm.items.map((i) => i.id)).toEqual(['a']);
+        expect(wornRows(store.getState().player).find((d) => d.key === 'weapon')!.item?.id).toBe('b');
     });
 
     it('marks nothing worn when the loadout is empty, however much is carried', () => {
@@ -433,8 +422,8 @@ describe('selectInventoryViewModel: equipped flag (EQ1 A1)', () => {
 
         const vm = selectInventoryViewModel(store.getState());
 
-        expect(vm.items.filter((i) => i.equipped)).toHaveLength(0);
-        expect(vm.equipmentDock.slots.every((s) => s.item === null)).toBe(true);
+        expect(vm.items.map((i) => i.id)).toEqual(['a', 'r1', 'r2']);
+        expect(wornRows(store.getState().player).every((s) => s.item === null)).toBe(true);
     });
 });
 
@@ -458,7 +447,7 @@ describe('selectInventoryViewModel: invariants', () => {
             player: { ...store.getState().player, inventory },
         });
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
         expect(vm.items).toHaveLength(60);
         expect(Object.keys(vm).join(' ')).not.toMatch(/burd|weight|capacity/i);
     });
@@ -589,8 +578,7 @@ describe('equipItem action: wears the piece in player.equipment (EQ1 A3)', () =>
         expect(player.equipment.weapon?.id).toBe('second');
         expect(player.inventory.map((i: Item) => i.id)).toEqual(before);
         const vm = selectInventoryViewModel(store.getState());
-        expect(vm.items.find((i) => i.id === 'second')!.equipped).toBe(true);
-        expect(vm.items.find((i) => i.id === 'first')!.equipped).toBe(false);
+        expect(vm.items.map((i) => i.id)).toEqual(['first']);
     });
 
     it('fills a free relic position', () => {
@@ -631,8 +619,7 @@ describe('unequipItem action: leaves the position empty (EQ1 A2, A3)', () => {
         expect(player.equipment.weapon).toBeNull();
         expect(player.inventory.map((i: Item) => i.id)).toEqual(['alone']);
         const vm = selectInventoryViewModel(store.getState());
-        expect(vm.items.find((i) => i.id === 'alone')!.equipped).toBe(false);
-        expect(vm.equipmentDock.slots.find((s) => s.key === 'weapon')!.item).toBeNull();
+        expect(vm.items.map((i) => i.id)).toEqual(['alone']);
     });
 
     it('takes one relic off of two, wearing fewer than are carried', () => {
@@ -766,138 +753,21 @@ describe('inventory lifecycle: persistence hook', () => {
 // ---------------------------------------------------------------------------
 
 describe('selectInventoryViewModel: chrome strings', () => {
-    it('exposes the section eyebrow and per-category headers on the VM', () => {
+    it('exposes the section eyebrow and purse strings on the VM', () => {
         const store = createAppStore({ adapter: createMemoryAdapter() });
         const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
 
         expect(vm.sectionHeader).toBe('SATCHEL · PURSE');
         expect(vm.purseLabel).toBe('PURSE');
         expect(vm.purseLine).toBe(`${vm.shilling} SHILLINGS`);
-        expect(vm.categoryHeaders.equipment).toBe('✠ GEAR & GIRDING');
-        expect(vm.categoryHeaders.consumable).toBe('✠ PHIALS & SOPS');
-        expect(vm.categoryHeaders.material).toBe('✠ STUFF');
-        expect(vm.categoryHeaders.quest).toBe('✠ SEALED');
     });
 });
 
 // ---------------------------------------------------------------------------
-// Equipment Dock
+// Picked-pane filter
 // ---------------------------------------------------------------------------
 
-describe('selectInventoryViewModel: equipmentDock', () => {
-    // The dock renders the full loadout: Weapon, Armor, and the 3 interchangeable
-    // relic positions (Trinket I/II/III). The three relic rows share
-    // `key: 'relic'` and disambiguate via `relicIndex`.
-    const expectedSlotOrder: ReadonlyArray<{
-        key: string;
-        label: string;
-        relicIndex?: number;
-    }> = [
-        { key: 'weapon', label: 'WEAPON' },
-        { key: 'armor', label: 'ARMOR' },
-        { key: 'relic', label: 'RELIC I', relicIndex: 0 },
-        { key: 'relic', label: 'RELIC II', relicIndex: 1 },
-        { key: 'relic', label: 'RELIC III', relicIndex: 2 },
-    ];
-
-    it('ships 5 slots in the design grid order with chrome labels and null items by default', () => {
-        // Force an empty inventory to exercise the bare-dock default.
-        const store = makeStore([]);
-        const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
-
-        expect(vm.equipmentDock.headerLabel).toBe('✠ WORN UPON THE BODY');
-        // FE-027: the hint names the tap — the worn-vs-unworn comparison is not
-        // on screen until a slot is tapped.
-        expect(vm.equipmentDock.hintLabel).toBe('CHOOSE A SLOT TO SEE WHAT ELSE FITS');
-        expect(vm.equipmentDock.bareLabel).toBe('— bare —');
-        expect(vm.equipmentDock.slots).toHaveLength(5);
-        vm.equipmentDock.slots.forEach((slot, i) => {
-            expect(slot.key).toBe(expectedSlotOrder[i].key);
-            expect(slot.label).toBe(expectedSlotOrder[i].label);
-            expect(slot.relicIndex).toBe(expectedSlotOrder[i].relicIndex);
-            expect(slot.item).toBeNull();
-        });
-    });
-
-    it('fills all three relic positions with the worn relics in order', () => {
-        const rings = [
-            trinket('ring-1', 'Iron Ring'),
-            trinket('ring-2', 'Bone Charm'),
-            trinket('ring-3', 'Copper Band'),
-        ];
-        const store = makeStore(rings, rings);
-        const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
-
-        const accessorySlots = vm.equipmentDock.slots.filter((s) => s.key === 'relic');
-        expect(accessorySlots).toHaveLength(3);
-        expect(accessorySlots.map((s) => s.item?.id)).toEqual(['ring-1', 'ring-2', 'ring-3']);
-    });
-
-    it('leaves later relic positions bare when fewer than three are worn', () => {
-        const store = makeStore([trinket('ring-1', 'Iron Ring')], [trinket('ring-1', 'Iron Ring')]);
-        const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
-
-        const accessorySlots = vm.equipmentDock.slots.filter((s) => s.key === 'relic');
-        expect(accessorySlots.map((s) => s.item?.id ?? null)).toEqual(['ring-1', null, null]);
-    });
-
-    it('fills the weapon slot with the equipped weapon row when one is in inventory', () => {
-        const store = makeStore([sword('long-blade-1')], [sword('long-blade-1')]);
-        const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
-
-        const weaponSlot = vm.equipmentDock.slots.find((s) => s.key === 'weapon');
-        expect(weaponSlot).toBeDefined();
-        expect(weaponSlot!.item).toEqual({
-            id: 'long-blade-1',
-            name: 'Long Blade',
-            sub: 'Weapon',
-            grantsSignature: null, // non-relic gear grants no signature
-            effectLine: null, // and this one carries no effect
-        });
-    });
-
-    it('shows the worn weapon, not the first one carried (EQ1 A1)', () => {
-        const store = makeStore([sword('long-blade-1'), dagger('bone-dagger-1')], [dagger('bone-dagger-1')]);
-        const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
-
-        const weaponSlot = vm.equipmentDock.slots.find((s) => s.key === 'weapon');
-        expect(weaponSlot!.item?.id).toBe('bone-dagger-1');
-        expect(vm.items.find((i) => i.id === 'long-blade-1')!.equipped).toBe(false);
-    });
-
-    it('leaves slots null when the player carries no equipment in that slot', () => {
-        const store = makeStore([potion('phial-1'), ash('ash-1', 3)]);
-        const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
-        for (const slot of vm.equipmentDock.slots) {
-            expect(slot.item).toBeNull();
-        }
-    });
-});
-
-// ---------------------------------------------------------------------------
-// Equipment Dock slot-filter
-// ---------------------------------------------------------------------------
-
-describe('selectInventoryViewModel: equipmentDock slot-filter', () => {
-    it('echoes the picked slot + emits the banner chrome strings when selectedRow is set', () => {
-        const store = makeStore([sword('long-blade-1'), potion('phial-1')]);
-        const vm: InventoryViewModel = selectInventoryViewModel(store.getState(), {
-            selectedRow: 'weapon',
-        });
-
-        expect(vm.equipmentDock.selectedRow).toBe('weapon');
-        expect(vm.equipmentDock.bannerEyebrow).toBe('FITTING SLOT');
-        expect(vm.equipmentDock.bannerSlotLabel).toBe('WEAPON');
-        expect(vm.equipmentDock.bannerClearLabel).toBe('CLEAR ✕');
-    });
-
-    it('null selectedRow ships empty bannerSlotLabel and null on the dock VM', () => {
-        const store = createGameStore(createMemoryAdapter());
-        const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
-        expect(vm.equipmentDock.selectedRow).toBeNull();
-        expect(vm.equipmentDock.bannerSlotLabel).toBe('');
-    });
-
+describe('selectInventoryViewModel: the picked pane filters the list', () => {
     it('filters items to compatible equipment when selectedRow is set, overriding the tab pick', () => {
         const store = makeStore([
             sword('long-blade-1'),
@@ -937,182 +807,6 @@ describe('selectInventoryViewModel: equipmentDock slot-filter', () => {
 // ---------------------------------------------------------------------------
 // Equip-preview stat deltas
 // ---------------------------------------------------------------------------
-
-function swordWithStats(
-    id: string,
-    name: string,
-    stats: ReadonlyArray<{ stat: string; value: number }>,
-): Equipment {
-    return {
-        id,
-        name,
-        description: 'A blade.',
-        category: 'equipment',
-        slot: 'weapon',
-        
-        
-        // Test fixtures use synthetic stat names ('attack', 'stamina', etc.)
-        // rather than the engine's tight `StatModifier` (`maxHp`-only) type. The
-        // presenter under test only diffs by stat name, so the broader
-        // type is safe here.
-        statModifiers: stats.map((s) => ({ ...s })) as unknown as Equipment['statModifiers'],
-    };
-}
-
-describe('selectInventoryViewModel: equip-preview replacePreview', () => {
-    it('is null on non-equipment rows', () => {
-        const store = makeStore([potion('phial-1', 6, 2), ash('ash-1', 3)]);
-        const vm = selectInventoryViewModel(store.getState());
-        for (const row of vm.items) {
-            expect(row.replacePreview).toBeNull();
-        }
-    });
-
-    it('is null on the equipped equipment row itself (no self-replacement preview)', () => {
-        const store = makeStore([sword('long-blade-1')], [sword('long-blade-1')]);
-        const vm = selectInventoryViewModel(store.getState());
-        const row = vm.items.find((r) => r.id === 'long-blade-1')!;
-        expect(row.equipped).toBe(true);
-        expect(row.replacePreview).toBeNull();
-    });
-
-    it('is null on non-equipped equipment when the slot is empty (no equipped sibling)', () => {
-        // A carried, unworn armor in an empty armor slot.
-        const armor: Equipment = {
-            id: 'cuirass',
-            name: 'Brass Cuirass',
-            description: 'Heavy.',
-            category: 'equipment',
-            slot: 'armor',
-            
-            
-        };
-        const store = makeStore([armor]);
-        const vm = selectInventoryViewModel(store.getState());
-        const row = vm.items.find((r) => r.id === 'cuirass')!;
-        expect(row.equipped).toBe(false);
-        expect(row.replacePreview).toBeNull();
-    });
-
-    it('computes signed net deltas vs the equipped sibling in the same slot', () => {
-        // Two weapons: long-blade equipped (+4 attack, -1 stamina);
-        // steel-edge in inventory (+5 attack, +1 stamina, +2 defense).
-        const equipped = swordWithStats('long-blade', 'Long Blade', [
-            { stat: 'attack', value: 4 },
-            { stat: 'stamina', value: -1 },
-        ]);
-        const replacer = swordWithStats('steel-edge', 'Steel Edge', [
-            { stat: 'attack', value: 5 },
-            { stat: 'stamina', value: 1 },
-            { stat: 'defense', value: 2 },
-        ]);
-        const store = makeStore([equipped, replacer], [equipped]);
-        const vm = selectInventoryViewModel(store.getState());
-
-        const replacerRow = vm.items.find((r) => r.id === 'steel-edge')!;
-        expect(replacerRow.equipped).toBe(false);
-        expect(replacerRow.replacePreview).not.toBeNull();
-        expect(replacerRow.replacePreview!.replacing).toEqual({
-            id: 'long-blade',
-            name: 'Long Blade',
-        });
-
-        // Sort deltas for deterministic comparison.
-        const sorted = [...replacerRow.replacePreview!.deltas].sort((a, b) =>
-            a.stat.localeCompare(b.stat),
-        );
-        expect(sorted).toEqual([
-            { stat: 'attack', delta: 1 },   // 5 - 4
-            { stat: 'defense', delta: 2 },  // 2 - 0
-            { stat: 'stamina', delta: 2 },  // 1 - (-1)
-        ]);
-    });
-
-    it('drops zero-delta entries from the preview', () => {
-        const equipped = swordWithStats('long-blade', 'Long Blade', [
-            { stat: 'attack', value: 4 },
-        ]);
-        const replacer = swordWithStats('iron-edge', 'Iron Edge', [
-            { stat: 'attack', value: 4 }, // identical → delta 0, should be dropped
-            { stat: 'reach', value: 1 },  // new stat → delta +1
-        ]);
-        const store = makeStore([equipped, replacer], [equipped]);
-        const vm = selectInventoryViewModel(store.getState());
-
-        const row = vm.items.find((r) => r.id === 'iron-edge')!;
-        expect(row.replacePreview).not.toBeNull();
-        expect(row.replacePreview!.deltas).toHaveLength(1);
-        expect(row.replacePreview!.deltas[0]).toEqual({ stat: 'reach', delta: 1 });
-    });
-});
-
-describe('selectInventoryViewModel: equipDelta surface (Phase 133)', () => {
-    it('is null on non-equipment rows', () => {
-        const store = makeStore([potion('phial-1', 6, 2), ash('ash-1', 3)]);
-        const vm = selectInventoryViewModel(store.getState());
-        for (const row of vm.items) {
-            expect(row.equipDelta).toBeNull();
-        }
-    });
-
-    it('is unequip mode (lost only) on the lone worn item', () => {
-        const equipped = swordWithStats('long-blade', 'Long Blade', [
-            { stat: 'attack', value: 4 },
-        ]);
-        const store = makeStore([equipped], [equipped]);
-        const vm = selectInventoryViewModel(store.getState());
-        const row = vm.items.find((r) => r.id === 'long-blade')!;
-        expect(row.equipDelta).not.toBeNull();
-        expect(row.equipDelta!.mode).toBe('unequip');
-        expect(row.equipDelta!.stats).toEqual([{ stat: 'attack', delta: -4 }]);
-    });
-
-    it('is equip mode (gained only) on a carried, unworn item in an empty slot', () => {
-        const carried = swordWithStats('long-blade', 'Long Blade', [
-            { stat: 'attack', value: 4 },
-        ]);
-        const store = makeStore([carried]);
-        const row = selectInventoryViewModel(store.getState()).items.find((r) => r.id === 'long-blade')!;
-        expect(row.equipDelta!.mode).toBe('equip');
-        expect(row.equipDelta!.stats).toEqual([{ stat: 'attack', delta: 4 }]);
-    });
-
-    it('is swap mode with gained/lost split for a non-equipped sibling', () => {
-        const equipped = swordWithStats('long-blade', 'Long Blade', [
-            { stat: 'attack', value: 4 },
-            { stat: 'stamina', value: -1 },
-        ]);
-        const replacer = swordWithStats('steel-edge', 'Steel Edge', [
-            { stat: 'attack', value: 5 },
-            { stat: 'defense', value: 2 },
-        ]);
-        const store = makeStore([equipped, replacer], [equipped]);
-        const vm = selectInventoryViewModel(store.getState());
-        const row = vm.items.find((r) => r.id === 'steel-edge')!;
-        expect(row.equipDelta).not.toBeNull();
-        expect(row.equipDelta!.mode).toBe('swap');
-        expect(row.equipDelta!.against).toEqual({ id: 'long-blade', name: 'Long Blade' });
-        const sorted = [...row.equipDelta!.stats].sort((a, b) => a.stat.localeCompare(b.stat));
-        expect(sorted).toEqual([
-            { stat: 'attack', delta: 1 },
-            { stat: 'defense', delta: 2 },
-            { stat: 'stamina', delta: 1 },
-        ]);
-    });
-
-    // Equipment carries no passive effects; the equip-delta surfaces
-    // stat + signature changes only. A plain-gear swap surfaces just the stat diff.
-    it('surfaces the stat diff on a plain-gear swap', () => {
-        const store = makeStore([sword('worn-blade'), dagger('new-fang')], [sword('worn-blade')]);
-        const vm = selectInventoryViewModel(store.getState());
-        const row = vm.items.find((r) => r.id === 'new-fang')!;
-        expect(row.equipDelta!.mode).toBe('swap');
-        expect(row.equipDelta!.signatures.gained).toEqual([]);
-        expect(row.equipDelta!.signatures.lost).toEqual([]);
-    });
-});
-
-// ---------------------------------------------------------------------------
 // A loaded save (EQ1 A5)
 // ---------------------------------------------------------------------------
 
@@ -1128,7 +822,7 @@ describe('a save carrying a relic the loadout lacks (EQ1 A5)', () => {
         expect(store.getState().player.equipment).toEqual(player.equipment);
 
         const row = selectInventoryViewModel(store.getState()).items.find((r) => r.id === signet.id)!;
-        expect(row.equipped).toBe(false);
+        expect(row).toBeDefined();
         expect(selectItemModalViewModel(store.getState(), signet.id)!.mode).toBe('equip');
 
         actions.equipItem(signet.id);
@@ -1146,21 +840,18 @@ describe('selectInventoryViewModel: what a piece does (EQ3 A15)', () => {
     const blade = weaponLibrary.find((w) => w.id === GREY_WEAPON_ID)!;
     const coat = armorLibrary.find((a) => a.id === GREY_ARMOR_ID)!;
 
-    it('a satchel row and a dock row for the grey pair carry the same effect line', () => {
-        const vm = selectInventoryViewModel(makeStore([blade, coat], [blade, coat]).getState());
-        expect(vm.items.find((r) => r.id === blade.id)?.effectLine).toBe('First DEAL +2 · Special: +2 Conviction');
-        expect(vm.items.find((r) => r.id === coat.id)?.effectLine).toBe('First GUARD: GUARD 2 · Gold die: +1 hit');
-        const weapon = vm.equipmentDock.slots.find((d) => d.key === 'weapon')!;
-        const armor = vm.equipmentDock.slots.find((d) => d.key === 'armor')!;
-        expect(weapon.item?.effectLine).toBe(vm.items.find((r) => r.id === blade.id)?.effectLine);
-        expect(armor.item?.effectLine).toBe(vm.items.find((r) => r.id === coat.id)?.effectLine);
+    it('a satchel row for the grey pair carries its effect line', () => {
+        const carried = selectInventoryViewModel(makeStore([blade, coat]).getState());
+        const lineOf = (id: string) => carried.items.find((r) => r.id === id)?.effectLine;
+        expect(lineOf(blade.id)).toBe('First DEAL +2 · Special: +2 Conviction');
+        expect(lineOf(coat.id)).toBe('First GUARD: GUARD 2 · Gold die: +1 hit');
     });
 
     it('a piece with no effect, a relic and a consumable have a null line', () => {
         const relic = getRelicById('relic-disarming-plea')!;
-        const vm = selectInventoryViewModel(makeStore([sword(), relic, potion()], [relic]).getState());
+        const vm = selectInventoryViewModel(makeStore([sword(), relic, potion()]).getState());
         expect(vm.items.find((r) => r.id === 'long-blade')?.effectLine).toBeNull();
         expect(vm.items.find((r) => r.id === relic.id)?.effectLine).toBeNull();
-        expect(vm.items.find((r) => r.id === 'potion-of-heart')?.effectLine).toBeNull();
+        expect(everyRow(makeStore([potion()]).getState())[0].effectLine).toBeNull();
     });
 });

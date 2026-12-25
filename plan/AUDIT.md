@@ -101,6 +101,41 @@
 
 ## Pending
 
+### [ ] [process] `index.tsx:151`: The shadow guard `picture !== null && !wholePicture` also draws it under the goods moment's gold… (PR #2356 review, 2026-12-25)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2356 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2356#issuecomment-8072120484). `axiomancer-mobile/app/cache/index.tsx:151`: [control][tests] The shadow guard `picture !== null && !wholePicture` also draws it under the goods moment's gold hoard, and `cache-goods.png` was not re-stamped; the `cache-shadow` view and its condition also have no test. Gate on `vm.moment === 'choice'` or re-stamp, and pin it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `inventory.engine.ts:665`: The set row still offers sets whose pieces are all worn (`ownedSets` counts worn), but… (PR #2352 review, 2026-12-25)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2352 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2352#issuecomment-8068997660). `axiomancer-mobile/state/presenters/inventory.engine.ts:665`: [a2:logic][a2:seams] The set row still offers sets whose pieces are all worn (`ownedSets` counts worn), but `carriedRows` drops worn rows, so picking such a set shows a blank grid with no empty message.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] The satchel's reviews: ten MEDs in one row (PR #2344, #2345, #2349, #2352 and #2353 reviews, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MEDs from five `pass` verdicts, word for word: `scripts/pr-file-meds.mjs` files a finding again unless its `file:line` and text both stand here, so do not reword them while those merges are recent. From #2344 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2344#issuecomment-8065916590): (1) `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:94`: [tests] A5 (no piece name cut off) is only checked by pane-width arithmetic and a constant `numberOfLines`; nothing measures a name against the pane or the 12pt to 8pt step-down. The browser e2e that does is run by no `verify-*` workflow. (2) `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:63`: [tests] The pane accessibility label and the set-line `a11yLabel` are rendered but never asserted; a wording change or duplicated labels would pass. From #2345 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2345#issuecomment-8067442937): (3) `axiomancer-mobile/state/presenters/inventory.engine.ts:667`: [control] `isEmpty` is still `rows.length === 0` over all tabs, but the satchel now opens on Gear. A player holding only phials, sealed things or stuff, or a set filter that matches nothing, gets empty `items` with `isEmpty` false, so `ItemGrid.tsx:60` draws a blank panel with no empty-sack message. No test or baseline covers it. (4) `axiomancer-mobile/scripts/act1-walk-e2e.mjs:357`: [tests] The new `tab-consumable` tap has no test beside it, and the PR body says the walk never drank, so the added lines never ran. Two readers confirmed the testID matches `InventoryTabs` on reading. From #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991): (5) `axiomancer-mobile/components/inventory/ItemGrid.tsx:100`: [a1:logic][control] The open ItemCard renders above the scroll box as an unconstrained non-scrolling sibling; a tall card at 360/375 can squeeze the grid or push USE/DISCARD under the dock. Untested at small viewports. (6) `axiomancer-mobile/components/inventory/ItemGrid.tsx:90`: [control] The empty line is driven only by the presenter `isEmpty` (all tabs); a tab or set filter with no carried pieces (all gear worn, only phials carried; a set chip whose pieces are all worn) renders a blank panel with no message. (7) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:170`: [tests] A10 "three full rows at 360 by 740" is not derived (panel height hand-set to 3*57), and "36 pieces scroll" is not asserted (RN renders every child). (8) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:140`: [tests] A9 "six across" is checked only via container and cell width; no test shows a seventh cell wrapping to a second row. From #2352 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2352#issuecomment-8068997660): (9) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:1`: [tests] `parent-tests` reports `could-not-fail`: the diff only drops removed props, so the test passes on the old code and pins nothing new. From #2353 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2353#issuecomment-8072939095): (10) `PR body:Acceptance A14`: [tests] The named test (`state-fixture.engine.test.ts`) checks only the two fixtures' contents in the registry. It does not check that `fixture-gallery.mjs`, `smoke-screens.mjs` or `smoke-routes-for.mjs` list them, so dropping either from the gallery or the visual set would still pass. "No file imports a deleted component" is proven only by the typecheck, not by that test.
+- next: `/iterate`: verify each finding on `main` (336.5 removed the card in 5; #2352's review found 6 again for a set worn whole), then fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatEncounterPanel.boss-card.test.tsx:69`: Expected level and VITAE are read from the card's own accessibilityLabel, so the test never checks… (PR #2347 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2347 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2347#issuecomment-8068052386). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.boss-card.test.tsx:69`: [tests] Expected level and VITAE are read from the card's own accessibilityLabel, so the test never checks them against the enemy's real values; `toContain` on single digits is loose.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatEncounterPanel.boss-card.test.tsx:79`: A2 is pinned only by style and child-order props; nothing renders or measures at 360x740 or 390x844. (PR #2347 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2347 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2347#issuecomment-8068052386). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.boss-card.test.tsx:79`: [tests] A2 is pinned only by style and child-order props; nothing renders or measures at 360x740 or 390x844.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `release-apk.mjs:64`: `eas build:list` has no `--limit`, so only about 10 builds are listed; a tag whose production build… (PR #2334 review, 2026-12-25) (shipped: `--limit 100`, pinned by `buildListArgs`)
 - category: finding
 - impact: 5
@@ -1527,28 +1562,6 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: already fixed on main: 27d56e064 restored the rows.
 
-### [x] [user-issue #2108] [HIGH] pr-resolve: 27 pending files will not settle on main (settle holds back 177.7, 196.4, 316.9, 317.2)
-- category: external-issue
-- impact: 8
-- ease: 6
-- detail: every pr-resolve run on main has failed since 2026-12-21 07:02Z. `node scripts/pr-merge.mjs settle` holds back plan/pending/177.7, 196.4, 316.9 and 317.2 because each would leave its spec (177, 196, 316, 317) with no chunk and carries no `absorb:` key; the rest of the batch then retires spec 177 while plan/README.md:70 still lists 177.3 in the Held lane, so plan-check goes red and nothing settles. plan-check is green on main today, so the fault is in the settle's partial application, not the tree.
-- issue: #2108 (shipped on `loop/iterate-absorb-held-closes`)
-- next: `/iterate`: give those four closes an `absorb:` key (or absorb the specs by hand), and make settle either hold the whole spec's closes together or drop Held lines of a spec it retires; then confirm a pr-resolve run settles the 27 files and close #2108.
-
-### [x] [debt] `playtest-session.mjs:418`: `chromium.executablePath()` is the full chromium build, but headless launch uses… (PR #2070 review, 2026-12-21)
-- category: debt
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2070 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2070#issuecomment-7880717859). `axiomancer-mobile/scripts/playtest-session.mjs:418`: [a1:seams] `chromium.executablePath()` is the full chromium build, but headless launch uses `chromium_headless_shell`; the fallback check tests a different binary than the one launched
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `playtest-session.test.mjs:121`: Tests cover pure `resolveChromePath` only, not the `serve()` wiring that caused the footgun (PR #2070 review, 2026-12-21)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2070 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2070#issuecomment-7880717859). `axiomancer-mobile/scripts/playtest-session.test.mjs:121`: [tests] Tests cover pure `resolveChromePath` only, not the `serve()` wiring that caused the footgun
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [ ] [finding] `content.ts:942`: The Beacon Crags stair prompt says "I have counted them" without placing the count before the fall, as its siblings at 829 and 1137 now do (PR #2088 review, 2026-12-21)
 - category: content
 - impact: 4
@@ -1609,14 +1622,6 @@
 - next: T marks each as resolve or keep as a mystery; the resolve set goes into the chapter 2 to 4 pass, (1) into a chapter 1 swap.
 - answered: T, 2026-12-21: "write whatever keeps everything consistent". Spec 318.1 answers all eight in the canon folder; this row closes when 318.1 merges.
 - closed 2026-12-24: done: spec 318.1 merged (#2136) and the canon folder answers all eight.
-
-### [x] [process] `story-overview.md:49`: Ruling 9 still says "Every other enemy name is open to change, and none is changed yet", but this… (PR #2088 review, 2026-12-21)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2088 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2088#issuecomment-7899497267). `axiomancer-mechanics/content/story/story-overview.md:49`: [control] Ruling 9 still says "Every other enemy name is open to change, and none is changed yet", but this PR renames the Lamplighter to The Glass-Boy and the new ruling near line 451 relies on it; the overview contradicts itself and the code.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-- closed: 2026-12-21, ruling 9 records the Glass-Boy rename (branch loop/next-317.2, PR #2089)
 
 ### [ ] [process] `2026-12-20-oracle-diff.md:56`: NC-06 (class A, Half-Taken spared) has no SC row in the ballot and is not listed under "Findings… (PR #2085 review, 2026-12-20)
 - category: process
@@ -1736,13 +1741,6 @@
 - detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7872235141). `scripts/pr-unstick.mjs:81`: [a1:logic][a1:seams][control] `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced `cancelled` run, so a failure re-run green on the same head never unsticks (use `filter=latest`)
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: a red run is forgiven once a newer run of its name succeeded.
-
-### [x] [user-issue #2060] [MED] pr-resolve: pending file `plan/pending/212.1.md` will not settle on main — not reproduced on main 2026-12-21 (212.1 settled in 2785f4a5a; the Held-line stall that still strands other pending files is #2081, PR #2086)
-- category: external-issue
-- impact: 6
-- ease: 8
-- detail: settle holds `plan/pending/212.1.md` back: closing it would leave `plan/212-ps1-stuck-label-clears.md` with no chunk. Fix: give the close an `absorb:` key (where the spec's lasting rules went: `D?<slug>` decisions in the file, a file named, or `none`) so settle retires spec 212, or absorb the spec by hand. See `plan/pending/README.md`. Same shape as #2006 (209.4), which closed once settle retired the spec; verify on `main` first.
-- next: /iterate will pick up; reference #2060 in commit body.
 
 ### [x] [finding] `pr-unstick.mjs:81`: check-runs is read with `filter=all`, but `checksGreen` forgives only a `cancelled` run replaced by… (PR #2048 review, 2026-12-19)
 - category: finding

@@ -5,9 +5,10 @@
  * encodes the state shape and never needs a migration:
  *
  *   seedRng          → `setSeed` (global engine RNG; run id + rngState follow)
- *   createNewGameState
+ *   createNewGameState  → as the `character`'s new run when one is named
  *   applyPreset      → `buildCharacterFromPreset`
  *   applyPlayer      → `createCharacter` rebuild for level / stats, then clamps
+ *   applyGear        → gear into the satchel, worn pieces on
  *   applyWorld       → `changeContinent` / `unlockMap` / `changeMap` / `completeMap` / `placeOnNode`
  *   applyFlags       → deduped append
  *   applyQuestsCompleted → deduped append to the quest log's completed list
@@ -23,9 +24,11 @@
 
 import { createCharacter } from '../../Character';
 import { equipItem } from '../../Character/equipment.reducer';
+import { cloneEquipmentPiece, getEquipmentPieceById } from '../../Items/equipment.library';
 import { cloneRelic, getRelicById } from '../../Items/relic.library';
 import { buildCharacterFromPreset, getPresetById, DEV_PRESET_LANE_IDS } from '../../Character/presets';
 import type { Character } from '../../Character/types';
+import type { Equipment } from '../../Items/types';
 import { getRng, setSeed } from '../../Utils/rng';
 import { getMapDefinition, createMapState } from '../../World/map.registry';
 import { registerQuestline } from '../../World/questline';
@@ -41,6 +44,28 @@ import type { StateFixture, StateFixturePlayer, StateFixtureWorld } from './stat
 
 const clamp = (n: number, lo: number, hi: number): number => Math.min(hi, Math.max(lo, n));
 const dedupe = <T>(xs: readonly T[]): T[] => [...new Set(xs)];
+
+/** A fresh copy of the weapon, armor or relic with this id. */
+const gearPiece = (id: string): Equipment => {
+    const relic = getRelicById(id);
+    if (relic) return cloneRelic(relic);
+    const piece = getEquipmentPieceById(id);
+    if (!piece) throw new Error(`buildStateFromFixture: unknown gear '${id}'.`);
+    return cloneEquipmentPiece(piece);
+};
+
+/** Puts `worn` on, and `gear` and `worn` into the satchel, one of each piece. */
+const applyGear = (overrides: StateFixturePlayer | undefined) => (state: GameState): GameState => {
+    const worn = overrides?.worn ?? [];
+    const ids = dedupe([...(overrides?.gear ?? []), ...worn]);
+    if (ids.length === 0) return state;
+    const held = new Set(state.player.inventory.map(item => item.id));
+    const inventory = [...state.player.inventory, ...ids.filter(id => !held.has(id)).map(gearPiece)];
+    const player = worn.reduce<Character>((c, id) => equipItem(c, gearPiece(id)), { ...state.player, inventory });
+    // As `player.health` promises: the override clamps against the worn max.
+    const health = overrides?.health === undefined ? player.health : clamp(Math.floor(overrides.health), 1, player.maxHealth);
+    return { ...state, player: { ...player, health } };
+};
 
 /** Player from the preset, or the new-game player when none is named. */
 const applyPreset = (fixture: StateFixture) => (state: GameState): GameState => {
@@ -151,11 +176,12 @@ export function buildStateFromFixture(fixture: StateFixture): GameState {
     return pipe(
         applyPreset(fixture),
         applyPlayer(fixture.player),
+        applyGear(fixture.player),
         applyWorld(fixture.world),
         applyDying(fixture.dying),
         applyFlags(fixture.flags),
         applyQuestsCompleted(fixture.questsCompleted),
         withRewardLanes,
         stampRng,
-    )(createNewGameState());
+    )(createNewGameState(fixture.character === undefined ? {} : { characterId: fixture.character }));
 }

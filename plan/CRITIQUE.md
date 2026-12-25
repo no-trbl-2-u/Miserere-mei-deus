@@ -149,15 +149,6 @@
 - suggested fix: let the grant line wrap to two lines in the relic row, or shorten the label, instead of truncating.
 - source: critique:drive
 
-### [LOW] /cache — the chest art sits in a hard black square over the parchment map band, so it reads as a pasted image
-- pass: 125 (commit ceb3bb7f5)
-- viewport: mobile
-- category: visual
-- observation: the red chest is drawn on an opaque black 160px square centred on the sepia map header; the square's edges cut across the map at both viewports.
-- evidence: `mobile/12-cache.png`, the square at roughly x 108-267, y 65-222.
-- suggested fix: ship the chest with a transparent background (or mask it to the band's vignette) so it sits on the map like the arena plates do.
-- source: critique:drive
-
 ### [MED] quest / card offer, village shop — the 80px vellum offer tile and the ~84px shop peek faces cannot hold VULNERABLE at a readable size, so the keyword still clips
 - pass: 119 (commit 4ab7d18d)
 - viewport: mobile (375x812)
@@ -506,6 +497,15 @@
 - source: loop
 
 ## Done
+
+### [x] [LOW] /cache — the chest art sits in a hard black square over the parchment map band, so it reads as a pasted image — RESOLVED 2026-12-25 (commit 367eee2a6, branch loop/next-337.2; the chest is re-keyed clear of its black box and a soft shadow is drawn under it)
+- pass: 125 (commit ceb3bb7f5)
+- viewport: mobile
+- category: visual
+- observation: the red chest is drawn on an opaque black 160px square centred on the sepia map header; the square's edges cut across the map at both viewports.
+- evidence: `mobile/12-cache.png`, the square at roughly x 108-267, y 65-222.
+- suggested fix: ship the chest with a transparent background (or mask it to the band's vignette) so it sits on the map like the arena plates do.
+- source: critique:drive
 
 ### [x] [MED] docs / loop — four files still say the loop is off until NX1i, which T closed — RESOLVED 2026-12-24 (branch loop/iterate-nx1i-wording)
 - pass: `/oversight`, 2026-12-23

@@ -619,8 +619,8 @@ levels under each lord; their numbers were set against a player at the lord's le
   Signet, the Carapace Belt and the Suppliant's Ring) the player does not carry and no quest pays
   in that same fight, unless the fight lists drops of its own; the dev menu's relic chips, which wear the relic while a
   position is free, hand over the rest; a relic
-  carried unworn shows NOT WORN in the satchel, its signature off until the
-  player taps WEAR. A new run also wears the grey pair, the Opening Blade and
+  carried unworn sits in the satchel's grid, which lists carried pieces only,
+  its signature off until the player taps WEAR. A new run also wears the grey pair, the Opening Blade and
   the Bracing Coat (`createNewGameState`; a save made before them is not
   granted them). A character wears one weapon, one armor and up to three
   relics (`SLOT_CAPACITY.relic`); any relic fits any relic slot, a relic keeps

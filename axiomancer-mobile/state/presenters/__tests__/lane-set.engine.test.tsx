@@ -1,5 +1,5 @@
 /**
- * The lane sets on screen: the item detail's set lines, each set the dock names
+ * The lane sets on screen: the item detail's set lines, each worn set
  * and the draft's lane line, each string pinned.
  */
 
@@ -18,11 +18,7 @@ import {
 } from '@mechanics';
 
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
-import { EquipmentDetailModal } from '@/components/inventory/EquipmentDetailModal';
-import { EquipmentDock } from '@/components/inventory/EquipmentDock';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
-import { selectEquipmentDetailViewModel } from '@/state/presenters/equipment-detail.engine';
-import { selectInventoryViewModel } from '@/state/presenters/inventory.engine';
 import {
     itemSetLines,
     ownedSets,
@@ -34,8 +30,6 @@ import { rollCombatRewardAction } from '@/state/combat/store-actions';
 import { createAppStore } from '@/state/store';
 import { HUE } from '@/theme/axm';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
-
-jest.mock('@/components/art/PlayerPortraitImage', () => ({ PlayerPortraitImage: () => null }));
 
 const CIRCLET = getRelicById('relic-crimson-circlet')!;
 const RUBY = getRelicById('relic-ruby-signet')!;
@@ -88,13 +82,7 @@ describe('item detail set lines', () => {
         expect(itemSetLines(playerWith([GREY_BLADE]), GREY_BLADE)).toBeNull();
     });
 
-    it('the detail card draws both lines', () => {
-        const store = storeWith([CIRCLET, BLADE, MAIL]);
-        const vm = selectEquipmentDetailViewModel(store.getState(), MAIL.id)!;
-        render(<EquipmentDetailModal vm={vm} onClose={() => {}} />);
-        expect(screen.getByTestId('equip-detail-set-line')).toHaveTextContent('Set: Blood Price, 3 of 5 worn');
-        expect(screen.getByTestId('equip-detail-set-next')).toHaveTextContent(NEXT_5);
-    });
+
 });
 
 describe('every worn set', () => {
@@ -103,6 +91,14 @@ describe('every worn set', () => {
             { laneId: 'blood-price', name: 'Blood Price', worn: 3, total: 5, glass: HUE.glassRed },
             { laneId: 'merciful', name: 'Merciful', worn: 1, total: 5, glass: HUE.glassUltramarine },
         ]);
+    });
+
+    it('a set later in the registry leads when more of it is worn, and the tied rest keep registry order', () => {
+        const thornback = getRelicById('relic-thornback-signet')!;
+        const rod = getEquipmentPieceById('weapon-humbling-rod')!;
+        const vestments = getEquipmentPieceById('armor-mending-vestments')!;
+        const sets = wornSets(playerWith([thornback, RING, CIRCLET, rod, vestments]));
+        expect(sets.map(set => [set.laneId, set.worn])).toEqual([['merciful', 3], ['blood-price', 1], ['defender', 1]]);
     });
 
     it('a tie goes in registry order, not the order worn', () => {
@@ -196,28 +192,6 @@ describe('the set a piece is in', () => {
             { laneId: 'merciful', name: 'Merciful' },
         ]);
         expect(ownedSets(playerWith([GREY_BLADE]))).toEqual([]);
-    });
-});
-
-describe('the dock set lines', () => {
-    const draw = (worn: readonly Equipment[]) => {
-        const vm = selectInventoryViewModel(storeWith(worn).getState()).equipmentDock;
-        render(<EquipmentDock vm={vm} selectedRow={null} onSelectRow={() => {}} />);
-    };
-
-    it('names each counted set with five pips', () => {
-        draw([CIRCLET, RING, BLADE]);
-        expect(screen.getAllByTestId('equipment-dock-set-name').map(node => node.props.children))
-            .toEqual(['Blood Price', 'Merciful']);
-        expect(screen.getByLabelText('Set: Blood Price, 2 of 5 worn')).toBeTruthy();
-        expect(screen.getByLabelText('Set: Merciful, 1 of 5 worn')).toBeTruthy();
-        expect(screen.getAllByTestId('equipment-dock-pip-filled')).toHaveLength(3);
-        expect(screen.getAllByTestId('equipment-dock-pip-empty')).toHaveLength(7);
-    });
-
-    it('draws no set line when nothing counts', () => {
-        draw([BLADE]);
-        expect(screen.queryByTestId('equipment-dock-set')).toBeNull();
     });
 });
 

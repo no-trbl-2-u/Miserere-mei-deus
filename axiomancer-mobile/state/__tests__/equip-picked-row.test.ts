@@ -188,25 +188,13 @@ describe('no row picked: the engine default stands', () => {
 });
 
 describe('the picked row in the inventory view model', () => {
-    it('names the picked relic row in the banner and filters the satchel to relics', () => {
+    it('filters the satchel to relics while a relic row is picked', () => {
         const store = makeStore([relic('a'), relic('b'), weapon('w')], [['a', 0]]);
         const vm = selectInventoryViewModel(store.getState(), { selectedRow: 'relic-1' });
 
-        expect(vm.equipmentDock.selectedRow).toBe('relic-1');
-        expect(vm.equipmentDock.bannerSlotLabel).toBe('RELIC II');
-        expect(vm.items.map((i) => i.id).sort()).toEqual(['a', 'b']);
-        expect(vm.equipmentDock.slots.map((s) => s.id)).toEqual(ROWS);
+        // 'a' is worn, so only the carried relic is listed.
+        expect(vm.items.map((i) => i.id)).toEqual(['b']);
     });
 
-    it('previews the trade against the picked row, not the default', () => {
-        const store = makeStore(
-            [relic('a'), relic('b'), relic('c'), relic('d')],
-            [['a', 0], ['b', 1], ['c', 2]],
-        );
-        const vm = selectInventoryViewModel(store.getState(), { selectedRow: 'relic-0' });
-        expect(vm.items.find((i) => i.id === 'd')!.replacePreview?.replacing.name).toBe('Relic a');
 
-        const unpicked = selectInventoryViewModel(store.getState());
-        expect(unpicked.items.find((i) => i.id === 'd')!.replacePreview?.replacing.name).toBe('Relic c');
-    });
 });
