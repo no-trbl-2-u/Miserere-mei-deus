@@ -18,3 +18,4 @@
 16. Fight 7 reward: Salve (HEAL 5, DRAW 2, Merciful) over Don the Brambles / Turn the Blow (Defender). Draft after wearing Belt shows "Defender set" line, not "Merciful set".
 17. Level 3: HEART again (MERCY/LEECH).
 18. Coralback mercy check: Spare (persona) over Finish. Cost XP and card; got +18 shillings and "Blow becomes Brace in Rime". Would do again: yes, though I did not know a card would be swapped before choosing.
+19. Fight 9 draft was all Blood Price (Ruby Signet): took nothing to keep the deck Merciful.
