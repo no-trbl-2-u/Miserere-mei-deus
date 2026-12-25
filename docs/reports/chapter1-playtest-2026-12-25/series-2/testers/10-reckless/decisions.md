@@ -32,3 +32,16 @@
 - Harbour Town (SEEN, second visit): smith upgraded Forfeit Strike (16 to 22). Shop sold no attack cards I wanted; bought nothing.
 - Lighthouse (SEEN): quest step 2 handed Paid Key + a second Siphoning Blade (I already own it; duplicate reward, ux note). Took to satchel.
 - Keep Gate (SEEN): Paid Key turned in; Mirror Brooch (+5 Mind, REFLECT signature), worn as the slot was empty.
+- Boss (SEEN): spent Red/Wild dice on the biggest sacrifice card each turn; used Owed in Blood once; drank 3 potions before. Would do again.
+- River Bridge: turned in the boss quest, Scavenger's Coat to satchel, crossed. Chapter ended.
+
+## How to play Chapter 1 my way
+
+1. Always FINISH. Take an attack card or nothing.
+2. Level points into BODY.
+3. Buy the Siphoning Blade and wear it at once.
+4. Never sleep; upgrade at every rest.
+5. Word (Vulnerable) first, then the big sacrifice card.
+6. Sacrifice the maximum on Blood for Blood; leech pays it back.
+7. Wreck, then The Moored Ship, then the sea cave. Do not hunt for it anywhere else.
+8. Turn in the last quest at the River Bridge.

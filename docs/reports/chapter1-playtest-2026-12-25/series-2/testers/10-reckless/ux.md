@@ -10,3 +10,11 @@
 - [sev 3] Map (shots 105, 108, 109): tapping any node that is not next to you shows "This path is sealed. I will not say for how long." That reads as a story lock, not "not next to you", and it is gone in under 2.5 s. I believed the sea cave road was sealed and spent ~25 minutes circling (SEEN; I first recorded it as a sealed quest road, which was my own wrong reading). Fix: say "walk there first", keep real shut-road panels for real locks.
 - [sev 3] Map: the only road to the sea cave starts at The Moored Ship (a rest node past the Wreck, which I had never stepped on). It is drawn as its own separate path, so the camp looks unreachable, and the quest text ('Past the wreck, through the sea cave') does not name the ship. About 40 minutes lost (SEEN shots 092-124). Fix: draw the link, or name the ship in the quest text.
 | sev2 | Lighthouse quest reward offered Siphoning Blade, a weapon already owned and worn (bought at Harbour Town); no notice it is a duplicate | shots/138-quest-duplicate-blade.webp | reward something else or say "you already own this" |
+- [sev 3] Quest "The Saint Beneath": after the boss the banner says "Ready to turn in" but not to whom. The Keep Gate (where it was given) does nothing; the taker is Tolliver Pease at the River Bridge, the chapter exit (SEEN). Fix: name the person in the banner.
+
+## What delighted me
+
+- The narration: the Fishermen's Camp and the far-bank ending landed hard (SEEN).
+- The first Wrecker fight at 67 VITAE: every card mattered (SEEN).
+- Sacrifice attacks (Uneven Trade, Blood for Blood) let a reckless player buy damage with health. The persona felt served.
+- "WEAR IT NOW" on quest rewards, with the swap stated (SEEN).
