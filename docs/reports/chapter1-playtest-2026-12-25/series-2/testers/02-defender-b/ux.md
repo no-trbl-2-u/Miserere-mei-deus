@@ -11,3 +11,4 @@
 - [2] /hazard: the meter text "PASS 27" and "either type counts" is clear. Delight: the fell-short screen still pays XP and potions.
 - [3] /hazard: APPLY on a staged card did not respond to taps (tried twice, no Locked state), time ran down. SEEN shots 059 and log 2026-12-25. Cause unknown (GUESS: driver tap vs board).
 - [3] /hazard result: "FELL SHORT 0% OF THE GOAL" although FORCE was 5/19; negative ESCAPE (-1) zeroed it and it scarred max VITAE -5. Expected: a number that matches what I built. SEEN log, shot hazard3-result.
+- Delight: Read the Wind converting a blank die into a third die, landing exactly 13/13. shots/084
