@@ -14,5 +14,5 @@
 ## B3 (question) Village card shop shows 5 offers
 docs/game-model.md says three cards per village; screen shows "1 of 5" (SEEN 172-180). Gear counter shows 3 pieces (doc: two, plus Harness in the harbour town = 3: consistent).
 
-## B4 "play error: unknown combat error" style banner (question)
-- Fight 9 after Blow: a red line appeared over the momentum strip (SEEN 269, text partly hidden behind wheel). Could not read it. Page errors: check log.
+## B4 Unhandled rejection "play() request was interrupted by a call to pause()"
+- Console error on many screen changes (map to combat, combat). No visible effect. (SEEN log.jsonl 11:36, 11:40, 11:41, 11:45, 11:46)
