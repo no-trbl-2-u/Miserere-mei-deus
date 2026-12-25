@@ -8,6 +8,8 @@
 | R3 (Net-Mender) | Dawn Bulwark, Scar Tissue, Transfusion, nothing | nothing | Merciful again, no Elementalist | deck 10 | unsure |
 | R4 (Coralback 4) | What Grace Owes, Nothing Wasted, Mended Wrath, nothing | nothing | still no Elementalist | level 2 | unsure: deck is still the starting 10 |
 | R5 (Bilge-Stalker) | Grace Called Due, What Grace Owes, Overgrowth, nothing | nothing | no Elementalist | deck 10 | yes while nothing threatens |
+| Spare or Finish (Brine-Widow) | Spare, Finish | Finish | hoped the offered family would change | reward header still "Merciful set" | unsure |
+| R6 (Brine-Widow) | Weight of Grace, Call Back a Kindness, Open Vein, nothing | nothing | no Elementalist | deck 10 | yes |
 
 ## Fights
 - LEECH carries fights: Siphon / Draw the Fever early, Word (Vulnerable) before hits, then END.
