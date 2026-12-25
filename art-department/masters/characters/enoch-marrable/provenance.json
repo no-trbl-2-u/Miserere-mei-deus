@@ -62,5 +62,64 @@
     "used_by": [
       "Art review only. No in-game variant selected."
     ]
+  },
+  {
+    "generated_by": "AI (ChatGPT built-in image generator), derived from original variation 05",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable-closed.sheet.webp",
+      "enoch-marrable-closed-01.webp",
+      "enoch-marrable-closed-02.webp",
+      "enoch-marrable-closed-03.webp",
+      "enoch-marrable-closed-04.webp",
+      "enoch-marrable-closed-05.webp",
+      "enoch-marrable-closed-06.webp"
+    ],
+    "source": "enoch-marrable-05.webp",
+    "prompt": "Change the open logbook to a huge closed, strapped leather ledger with brass buckle, hung by one taut short chain at Enoch's left hip; restore the coat and buttons behind the old book. Six binding variations, all based on original portrait 05.",
+    "method": "Generated six book variants together from a tiled reference of original portrait 05; composited the revised book and adjacent coat/belt areas onto the original to preserve the rest of the figure. Split the approved 1344 × 1344 sheet into equal 448 × 672 portraits in reading order; lossless WebP with no resizing or color changes. Reassembled decoded crops and verified zero differing pixels against the approved sheet.",
+    "source_rectangles_xywh": [
+      [
+        0,
+        0,
+        448,
+        672
+      ],
+      [
+        448,
+        0,
+        448,
+        672
+      ],
+      [
+        896,
+        0,
+        448,
+        672
+      ],
+      [
+        0,
+        672,
+        448,
+        672
+      ],
+      [
+        448,
+        672,
+        448,
+        672
+      ],
+      [
+        896,
+        672,
+        448,
+        672
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
   }
 ]
