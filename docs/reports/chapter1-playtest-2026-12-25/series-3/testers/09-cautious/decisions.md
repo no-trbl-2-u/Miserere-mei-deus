@@ -104,3 +104,6 @@
 
 ## D33 Elite Glass-Boy, its reward
 - Picked: THORNS plus stacked VULNERABLE again; reward a second Steady Pulse. Level 6 point: BODY.
+
+## D34 River Meadow hazard (Force 18, Escape 10)
+- Outcome: failed (55%), -5 VITAE, +18 XP, a potion. I could not attach the purple die to Unbroken Oath in time. Again: yes; failure is cheap.

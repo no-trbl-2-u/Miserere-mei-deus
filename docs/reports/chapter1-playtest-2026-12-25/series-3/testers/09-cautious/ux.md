@@ -59,3 +59,10 @@
 
 ## U14 A foe move limiting plays ("2 of 2 plays left") has only a tiny label (severity 2)
 - SEEN shot 089.
+
+## U15 Hazard die drop target is unclear (severity 3)
+- River Meadow: purple die dragged onto the staged card four times, never attached; no message. SEEN shot after result. Force 10/18 as a result.
+
+## U16 Finding the next quest place (severity 4)
+- "Ready to turn in at The Keep Gate" with no marker, arrow or distance. I walked about 20 hops and reloads to find the road. SEEN log 18:40-18:55.
+- Fix: mark the quest node on the map and let the player tap to route.
