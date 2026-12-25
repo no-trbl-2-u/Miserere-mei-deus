@@ -45,3 +45,5 @@
 - Staged four cards, converted nothing in time: Read the Wind's conversion never happened on my APPLY taps, and there was only one wild option. Ended at Force 12/18, Escape 4/4. Lost 4 VITAE, got potions anyway. Again: I would power Iron Grip first.
 ## 16. Town, second spend (51 shillings)
 - Forge: honed all four dice again (12), upgraded the second Draw the Fever (5), tempered heart/body/mind (15). Shop: Steady Pulse (6). Inn: rest (6), restored 40. Left with 7.
+## 17. Cliff Road rest
+- Options: Rest (free, restore VITAE) or Upgrade a card (free). At 146/158 took the upgrade: Gorge to Gorge+. Again: yes.
