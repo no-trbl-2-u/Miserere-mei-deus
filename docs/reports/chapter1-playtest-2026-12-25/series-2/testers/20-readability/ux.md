@@ -22,3 +22,12 @@ Top-right circle: swords (attack, red), shield (defend, blue), skull (danger, pu
 - Status chips open a clear gloss with numbers (LEECH, momentum) (shot 021, 035).
 - "BARNACLE 1 if WARD holds" spelled out in text next to chips (shot 027).
 - Story text is large, high contrast, on parchment (shot 006).
+
+## 7. Upgrade picker: unlabelled thumbnails that re-centre (sev 3) SEEN
+Screen: rest, upgrade a card. Five round 54px thumbnails, no names; the strip re-centres on each tap so positions move. I meant Draw the Fever and held Siphon (shots 041, 042). HOLD to confirm then settles with no undo. Fix: names under thumbnails, keep positions fixed, confirm sheet with name.
+
+## 8. Footer nav icons unlabelled (sev 3) SEEN
+Six 41x41 icons (eye, crown, scroll, satchel, hand, gear), no text, no selected-state beyond red tint (colour only) (shots 048, 049). Fix: short labels, non-colour selected marker.
+
+## 9. Grey low-contrast secondary text (sev 2) SEEN
+"NOT THIS ONE" on the upgrade screen and "WITHDRAW" on the fight intro are dim grey on near-black (shots 012, 041). Gear descriptions in satchel about 8-9px and clipped (shot 049). Fix: raise contrast, min 12px.
