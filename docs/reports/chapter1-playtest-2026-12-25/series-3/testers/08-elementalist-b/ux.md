@@ -15,3 +15,5 @@
 - Shop (sev 1): the deck-floor refusal text ends with two periods and uses the id 'grey-ward' (shot 138). Show the card name.
 - Smith (sev 2): leaving the smith takes two screens and the confirm button sits below the fold (shots 132-133).
 - Delight: dragging a staged card back down returns it to hand (severity 1, keep).
+- Clifftop chapel hazard: expected a partial-result percent; screen says '0% OF THE GOAL' with Force 12/19 played. Severity 2. Fix: show per-meter progress.
+- Hazard 60s timer while reading unfamiliar card faces (tiny numbers, icons unlabeled) is severity 3 for a first read. Fix: pause until first drag, or label FREE vs die values.
