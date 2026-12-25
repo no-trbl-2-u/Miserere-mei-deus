@@ -9,3 +9,13 @@
 - Reward: Steady Pulse over Returned Twofold (needs SACRIFICE cards I lack) and Prickly Resolve.
 - Level 2: +1 Heart (8), +6 max VITAE.
 - Harbour Town shop: removed Rose Wrap (5 shillings). Would repeat: self-damage.
+- Deck trims: removed Rose Wrap. Took Turn the Blow (defence) and Dawn Bulwark (damage plus guard).
+- Brine-Widow: Siphon early, Cracking Swing+ into stacked Word. Fastest fight. Would repeat.
+
+## How to play Chapter 1 my way
+1. Word or Cracking Swing first, then hit into Vulnerable.
+2. Siphon early; it keeps ticking through blank dice.
+3. Never reload on a reward, treasure, village or dialogue screen.
+4. Do not press Back on a reward screen.
+5. Scroll down on reward and level-up screens for the confirm button.
+6. Shop: card removal (5 shillings). Blacksmith: upgrade Cracking Swing.

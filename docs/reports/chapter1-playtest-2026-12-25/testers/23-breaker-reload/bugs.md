@@ -73,3 +73,13 @@ Card removal at the shop survives reopen (13 cards). No bug.
 
 ## B15. Reload on the Spare / Finish choice throws the won fight away (severity 3). SEEN
 - Coralback L5 downed, "Spare / Finish" shown, reload: ENTER COMBAT again, foe at 105 (shots 155, 156). 5 turns of play lost. 1/1.
+
+## Corrections after review
+- B3: the Field Road fight skipped by SKIP was offered again on a later visit (Coralback). So SKIP postpones the fight rather than deleting it: severity 3, not 4.
+
+## Summary (lost / doubled / stuck)
+- Doubled: nothing seen (card take, level point, treasure card, rewards).
+- Lost: card reward (B5 reload, B9 Back), whole win (B12 reopen, B15 reload on Spare/Finish), treasure (B7), hazard (B6).
+- Stuck (no button, needs browser Back): B1, B6, B7, B8, B13.
+- Free escape or retry: B2, B4, B11, B14.
+- A browser Back button is how I left the dead screens. On a phone app without it they may be hard locks: GUESS.

@@ -8,3 +8,8 @@ Delight: the converted-die combo to hit 13 exactly; story prose per place.
 | combat | one way to play a card | with a fitting die: stage then APPLY; with none: dragging fires it at once, no confirm | 2 | 033 | always stage, or say so |
 | level up (Ascend) | Commit visible | the scroll area ends mid-screen, COMMIT is clipped off with black space below; I backed out and lost the choice twice | 3 | 135, 137 | pin Commit, use the full height |
 | hazard | APPLY under a staged card is tappable | the fanned hand covers the APPLY buttons; taps did nothing for ~20 s of a 60 s timer and the run fell short | 3 | 149-153 | keep the hand below the play area |
+| map | node preview says whether it is cleared | cannot tell; old fight nodes look like new ones | 2 | 148 | mark cleared nodes |
+| dead screens | a button back to the map | text only ("Nothing here", "No one is waiting here", black) | 4 | 009, 042, 062, 069, 118 | resume the event, or add a Continue button |
+
+## Delight
+- Place text and art on arrival. The "Spare / Finish" choice. "The fight begins again" tells you what reload does.
