@@ -17,3 +17,4 @@
 16. Fight: die assignment (drag card up, then drag die onto it, then APPLY) is not explained by the "drag a card up to play it" hint; my first die drags failed. Sev 2.
 17. Fight: dragging a card up sometimes plays it free at once (no die step), sometimes stages it with APPLY. Once Siphon went free with a matching die ready. Sev 3. shots/042. Fix: always stage, then confirm.
 18. Fight: banked die adds a second dice row and moves the others up ~85px mid-fight; muscle memory breaks. Sev 1.
+19. Fight: the dove button (left, small, no label) spends all 4 Conviction on one tap, no confirm, no label; it applies MERCY (heals foe 7, later bursts for twice the total). The only explanation is a long-press on the status icon afterwards. Sev 3. shots/050. Fix: label + confirm sheet.

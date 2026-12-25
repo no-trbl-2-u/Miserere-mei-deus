@@ -9,3 +9,7 @@
 - Words for Vulnerable before Blows; Leech from Siphon finished. Would repeat.
 ## Reward: Call Back a Kindness / Spite Growth / Forfeit Strike
 - Picked Forfeit Strike (damage). Would repeat.
+## Fight 3 Net-Mender (win)
+- Rose Wrap with a die (thorns all fight): yes. Dove button (MERCY) spent 4 Conviction by curiosity; it healed foe then burst. Would repeat only knowing the effect.
+## Reward: Mended Wrath / Dawn Bulwark / Briar Surge
+- Picked Briar Surge (thorns synergy). Would repeat.
