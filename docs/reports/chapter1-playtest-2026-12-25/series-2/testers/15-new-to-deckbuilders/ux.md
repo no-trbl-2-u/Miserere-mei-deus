@@ -52,3 +52,5 @@
 | Hazard unstage | Tap a staged card to take it back | Pawned Breath (-2/-2) picked by mistake from the fan; first tap did not unstage, second did | 3 | - | clear remove control |
 | Shop remove card | Tap a card, confirm, gone | Banner "Bought..." pushed the list down as I tapped; Word was removed instead of Rose Wrap, instantly, no confirm, no undo | 4 | log 13:0x | confirm dialog; fixed banner space |
 | Anvil exit | Leaving keeps what I bought | "LET THE COALS DIE" sits where an exit button would and cancels every purchase; lost 9 hones and an upgrade twice. Keeping them needs TAKE THEM AND GO then PAY AND POCKET THEM | 4 | 051, 053 | label it CANCEL, or confirm "discard N purchases?" |
+| Keep Gate | Told where the key is | "you have no key" with no pointer; quest card at bottom of map still says find the boat men | 3 | 075+ | name who holds the key |
+| Momentum popup | Delighted: the wheel finally explained in plain words | Found only by tapping the small wheel by accident, fight 14 | 1 | momentum-help | show it the first time momentum breaks |

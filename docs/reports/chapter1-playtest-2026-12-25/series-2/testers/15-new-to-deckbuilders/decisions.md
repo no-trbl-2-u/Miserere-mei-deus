@@ -63,3 +63,7 @@
 ## Fight: The Half-Taken (elite, Keep Causeway), win in 8 rounds, no potion
 - Plan: stack LEECH (Siphon, Draw the Fever), Steady Pulse+ and Rose Wrap early, guard on warning turns. LEECH reached 21 a turn and finished it.
 - Armor reward Bloodward Mail: wear / satchel. Pick: satchel (needs SACRIFICE cards). Card reward: second Steady Pulse (heal stacks). Would repeat: yes.
+- Level 7 point: +1 BODY.
+
+## Fight: The Glass-Boy (elite, Lighthouse Path), win in 11 rounds
+- Plan: Word for VULNERABLE, LEECH stacking, Steady Pulse. VITAE stayed full. Reward: third Steady Pulse (Open Vein needs SACRIFICE, Absolve needs MERCY).
