@@ -31,3 +31,5 @@
 - Rose Wrap FREE (paid costs 3 VITAE/turn for the whole fight); Shed FREE turned out to be GUARD only; Siphon/Fever/Blow; final Shed paid with a GHOST die. Won, about 13 turns. Would do again but never play Shed free.
 ## D16 Reward 6
 - Spread the Mantle (needs MERCY), Open the Wound (SACRIFICE), Full Tally. Took nothing: none fits, deck already 15.
+## D17 The Wreck (timed hazard, goal 27, 60s)
+- Oath + gold (12), Iron Grip + red (9), Sure Footing free (4), Headlong free (2) = 27 exactly, 17s left. Skipped Wayfarer's Tithe / Turn the Stones (negative free lines). +8 XP, potion, 12 shillings.

@@ -12,3 +12,4 @@
 - [2] Combat: Dawn Bulwark's RADIANCE did no damage at full VITAE (it hits only for what it heals); the card face does not say so. I learned it from the foe's VITAE.
 - [2] END often needs a second tap right after a card (first tap swallowed, no feedback).
 - [3] Combat: card faces print only the PAID line; the FREE line is a small unlabeled badge. Shed the Shell FREE gave GUARD 4 (no discard, no THORNS) though the face only says "DISCARD your hand, THORNS 3 for each". I wasted its once-per-fight value. Suggested: print "FREE: GUARD 4" on the face. shot bug-shed-free-is-guard.
+- [2] Hazard: cards need drag, die drag, APPLY each under a 60s clock; APPLY buttons are small (70x24) and shift as cards stage. Readable rules card first is good (delight).
