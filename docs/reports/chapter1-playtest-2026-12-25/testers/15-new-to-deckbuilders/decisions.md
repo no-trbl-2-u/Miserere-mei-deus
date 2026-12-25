@@ -12,3 +12,4 @@
 - Level 2 reward: Shield Bash (GUARD 8, DEAL = Guard) over Deep Well and Barbed Wall. Again: yes.
 - Level 2 point: BODY (+12 max VITAE shown). HEART/MIND showed no effect text, so chose the visible one. Again: yes.
 - Harbour Steps Coralback L4: first try softlocked with Barnacles; reopened the app; second try with early damage won. Reward: Steady Pulse.
+- Bilge-Stalker L5 (105) at level 2: won on first try with Shield Bash + Leech + Rose Wrap. Reward: took nothing.

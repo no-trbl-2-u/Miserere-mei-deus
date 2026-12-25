@@ -5,3 +5,4 @@ Coralback,1,12,154,?,6,"spared (win)",0,low,hand
 Net-Mender,1,12,158,155,7,win,0,low,hand
 Quay-Crab,1,12,157,155,7,win,0,low,hand
 Coralback,2,13,170,167,7,win,1,"softlock first try",hand
+Bilge-Stalker,2,14,170,~170,10,win,0,low,hand
