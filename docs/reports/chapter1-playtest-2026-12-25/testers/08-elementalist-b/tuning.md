@@ -4,3 +4,6 @@
 - Banked dice stack up unused when the hand is junk (shots/038).
 
 - Word -> Word+ upgrade is VULNERABLE 25% -> 26% (shots/184): a whole rest for +1 point. Too weak.
+
+- Whole run: 14 wins, 0 defeats, every fight danger low, including elites lvl 7 and 8 (fights.csv). Too easy.
+- Hazards: all 5 fell short (38%, 37%, 27%, 0%, 94%). Much harder than fights. Web driver latency contributes (GUESS).

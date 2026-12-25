@@ -54,3 +54,11 @@
 
 ## Pier End (treasure)
 - Card or goods. Picked goods: card was a fixed Merciful card last time; shillings can buy Elementalist gear. Would again: yes.
+
+## How to play Chapter 1 my way
+1. New game, take the starting deck; skip reward cards outside your family.
+2. Buy Stormcaller Staff (Harbour Town) and Flame Guard (Walled Manor), then EQUIP it: bought gear goes to the satchel.
+3. Each turn: Word first (VULNERABLE), big die on Blow+ or Draw the Fever+, LEECH to stay full, Ward against the sword intent.
+4. No matching die: drag the card up to play its FREE line (it plays at once).
+5. At rest sites with full health, upgrade; check the centre card before HOLD.
+6. Hold a map node to see its type. The keep gate needs a key I did not get.

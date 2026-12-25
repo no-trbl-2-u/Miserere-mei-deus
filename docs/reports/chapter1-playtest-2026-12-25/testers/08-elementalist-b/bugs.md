@@ -11,3 +11,9 @@
 
 ## Drag on a FREE card plays it at once
 - Steps: with no matching die, drag a card upward. Expected: stage with APPLY FREE, as when a die matches. Actual: card plays immediately (GLOBAL card Rose Wrap went into play by accident). How often: every time. Screenshot: shots/151.
+
+## Barnacle card: APPLY FREE does nothing
+- Steps: stage a Barnacle, press APPLY FREE. Expected: card resolves. Actual: nothing, several tries. How often: repeatedly in one Quay-Crab fight. Page error: none noted.
+
+## Stuck on character select after reload
+- Steps: reload after Harbour Town. Expected: back on the map. Actual: character select, close button did nothing; app reopen plus CONTINUE recovered. How often: once. Screenshot: shots/071.

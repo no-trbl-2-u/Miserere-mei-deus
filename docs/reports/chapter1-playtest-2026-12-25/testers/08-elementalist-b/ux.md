@@ -18,3 +18,8 @@
 | 3 | hazard | score reflects cards played | Manor Road ended "0% of the goal" with four cards locked in; penalty faces cancel; no way to see which staged card subtracts, locked cards cannot be removed | shots/112 | show per-card signed contribution, allow unlock |
 | 2 | treasure cache "Take a card" | see the card, then accept or leave | card is granted on tap, one fixed Merciful card, no skip | shots/138 | offer Take / Leave |
 | 3 | combat mercy | understand what peace/mercy does before using | playing a Mercy card healed the foe, then a burst took 90+ HP off with no explanation on screen | shots/150, 152 | show the mercy countdown and the burst amount |
+
+## What delighted me
+- Place narration and foe death lines (e.g. moored hulk, the keep gate serjeant).
+- Map art and per-place pictures.
+- Rest choice (sleep or work a card) reads at once.
