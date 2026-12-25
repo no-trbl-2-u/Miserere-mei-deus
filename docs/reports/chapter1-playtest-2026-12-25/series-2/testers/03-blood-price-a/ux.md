@@ -22,3 +22,5 @@
 - Screen: combat, 5+ cards. Expected: the card under the finger shows before commit. Happened: several drags took the card drawn on top of the one aimed at (Ward for Fever, Name Your Price for Slow Drip+ at X=1, Full Tally FREE which EXILEd it). Free plays and EXILE are not undoable. SEEN log. Fix: tap to lift and confirm; no instant play on drop.
 ## 7. Lane of a gear piece is not on its reward screen (sev 2)
 - Mending Vestments screen (shot 043) names no lane; the set bar later says "Merciful set". Expected lane line as on Ruby Signet (shot 048). Fix: print lane on equipment rewards.
+## 8. HONE is silent about value: it took a full-screen confirm per face (sev 2)
+- 9 hones = 9 "GOOD" dialogs. Fix: hone without a modal, or show the face change in place.

@@ -42,3 +42,5 @@
 ## Town Gate (Brine-Widow, 140)
 - Burst: Word (VULNERABLE 75%), Blood for Blood X=12, Name Your Price X=21; free Full Tally closed it before the DANGER. VITAE 128 to 99. Again: yes.
 - Reward: Binding Vow (Blood Price). Took it; unsure, deck is getting big.
+## Harbour Town (village, 116 shillings)
+- Bought Open Vein (6); removed Blow x2 and Ward x1 (5+10+15); HONE x9 (27: every die down to 1 miss); upgraded Slow Drip+ to ++ (5); paid rest (6). HONE is the best buy: all-miss turns were my main problem. Again: yes.
