@@ -48,3 +48,7 @@ SKIP works on a village intro (Walled Manor, shot 068), so B3 is about fight nod
 - Actual: "No settlement here. Only the road." no buttons; Back gives the map. Village re-enterable by walking off and back (shots 069 to 072), so nothing lost but it looks broken. 1/1.
 Shop: a bought card survives reload (shot 079). Reload in the shop shows the B8 screen; Back from it goes to the earlier village history entry (still empty), twice Back to the map.
 Blacksmith: reload on "Worked sharper" before GOOD rolls back both the upgrade and the 5 shillings (deck unchanged, purse 12). No loss; SEEN shot 082 + deck shot.
+Correction to B2 (09:2x): a later TRAVEL HERE to the Gallows Crossroads offered the Quay-Crab again, so the dodge postpones the fight rather than always deleting it. Severity 3.
+
+## B9. Back on the victory screen loses the card reward (severity 4). SEEN
+- Back, then Forward: map, no reward screen (shots 087 to 089). 1/1. Same loss as B5 by the phone's own back button.
