@@ -67,3 +67,6 @@ B4 addendum (Coralback): reload right after END restarted the fight with a DIFFE
 ## B13. Reload on a dialogue / quest card: dead screen "No one is waiting here." (severity 3). SEEN
 - River Bridge, Tolliver Pease, quest card "The Saint Beneath" + LEAVE: reload. No buttons; Back gives the map. The quest was already in the journal (shots 117 to 119). 1/1.
 Card removal at the shop survives reopen (13 cards). No bug.
+
+## B14. Back then Forward mid-hazard restarts it with a full timer (severity 2). SEEN
+- Back Lanes: FACE IT, Back, Forward: the rules card again, then the same hand and dice with 60 s again (shots 149 to 152). Free time and a free look.
