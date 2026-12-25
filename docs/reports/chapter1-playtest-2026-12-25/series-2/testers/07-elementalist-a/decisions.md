@@ -24,3 +24,5 @@ Pick: wear now (+5 Heart boosts LEECH). Signature Owed in Blood is useless (no S
 Options: take a card, take the goods (shillings; maybe gear). Pick: goods (chance of lane gear).
 ## D12 Harbour Town (116 shillings)
 Bought: Flame Guard armor (Elementalist set piece; 40), removed 2 Blows (5+10), Anvil upgrade Siphon to ++ (5), then dice HONE. Why: persona + thinner deck + engine card. Flame Guard's INFERNO bonus does nothing (no INFERNO cards); it loses the Bracing Coat GUARD 2.
+## D13 Cliff Road rest
+Pick: upgrade Draw the Fever (DEAL 4->6, LEECH 2->3) over +5 VITAE. Level 5 and 6 points: Heart.
