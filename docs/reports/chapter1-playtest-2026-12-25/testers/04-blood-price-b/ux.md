@@ -21,3 +21,4 @@
 17. [3] Combat: with free cards staged, taps on the top-row APPLY toggle a help popup or nothing; stale staged cards cover the foe. Also "2 plays left / curfew" appears with no explanation of the cause. SEEN shots/136-137.
 18. [2] Quest reward was a second Siphoning Blade, identical to the weapon already worn; the screen says "takes off Siphoning Blade". Expected a different reward. SEEN shots/150.
 19. [4] Boss: "drag a card onto SCRAP for Conviction" but no SCRAP target is visible anywhere; Barnacles stay in hand, play does nothing, and the hand locks. I tried 6 drop points. Expected a visible SCRAP zone. SEEN shots/163-167, log 10:45-10:52. Fix: draw the zone; let Barnacles be discarded.
+20. [2] Satchel: potion USE opens a sheet far below the slot; the first tap on USE appeared to do nothing until the confirm dialog showed. SEEN shots/170.

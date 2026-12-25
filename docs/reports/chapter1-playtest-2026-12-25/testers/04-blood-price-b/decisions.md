@@ -87,3 +87,5 @@
 - Word, LEECH, four Blood for Blood plays (276 dmg), Rose Wrap, thorns. Lost around 240 boss VITAE (GUESS from last reading 248).
 - Cause: Barnacle cards filled the hand (3-4 of 5); I never found how to scrap them; self-damage cards kept costing VITAE.
 - Again: would learn SCRAP first, and stop paying VITAE under 100.
+## After defeat 1
+- Returned at VITAE 1/254. Drank potions from the satchel (PHIALS): greater heals 75 when badly wounded. Again: yes.
