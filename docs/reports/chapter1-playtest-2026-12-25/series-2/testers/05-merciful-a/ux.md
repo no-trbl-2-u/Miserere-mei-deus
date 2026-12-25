@@ -30,3 +30,4 @@
 | Boss fight runs 60+ turns with a Merciful deck and no danger (VITAE rarely under 110) | Saint Beneath | a climax | a grind | 3 | log 14:12-14:40 | cap MERCY healing on bosses or add a damage payoff |
 | BARNACLE shed rule (spend a body die) was not noticed in play; I learned it from the doc | combat | card says how to remove it | card shows only "utility" (SEEN) | 3 | shots/145 era, log 14:15 | print the rule on the Barnacle card |
 | RADIANCE at full VITAE does nothing and nothing says so | combat | a warning or some damage | silent | 2 | log 14:12 | grey the number at full VITAE |
+| Village rest repeats if you step one node away and back: 1 -> 200 VITAE for 4 x 6 shillings in a few taps (SEEN). Makes village rest stronger than rest sites | village | once per visit means something | free reset | 2 | log 14:45-14:47 | reset only after a fight |
