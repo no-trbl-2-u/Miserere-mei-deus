@@ -18,3 +18,7 @@
 ## 7. Fight 3 (Net-Mender, level 3)
 - All four dice: Rose Wrap/heart, Draw the Fever/body, Blow/mind to try the wheel. Vulnerable plus Searing Mend hit for 14.
 - Spare or Finish: nothing on screen says what each pays. Picked Spare. Got a Minor Healing Potion, +14 shillings, no card pick. Again: yes for the potion.
+## 8. Fight 4 and reward 3
+- Lines: Rose Wrap/heart, then die-paid cards; free Searing Mend when hurt; Draw the Fever to finish.
+- Reward: Purifying Light over Grace Called Due and Spiked Shell (cleanse plus damage).
+- Spender note: 38 shillings and nowhere to spend them after four fights.

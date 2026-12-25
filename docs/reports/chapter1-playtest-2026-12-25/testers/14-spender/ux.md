@@ -7,3 +7,5 @@
 - [2] Momentum wheel: "MOMENTUM BROKEN" appears with no reason (card colour vs die colour is not explained at the moment it breaks).
 - [2] Spare or Finish: no hint of what either pays or costs (shots/035).
 - Delight: the mercy summary with damage by card and "Best card"; the closing line about the net.
+- [3] Combat with a second dice row (banked ghost dice): the drag-to-play zone moves to the very top; drags that worked before (to mid screen) do nothing and no hint says so (shots/044). The staged card then covers the foe's HP (shots/045). Fix: keep the drop zone in place.
+- [2] Momentum: the wheel counts the card corner colour, not the die colour; I learned it by trial over two fights.
