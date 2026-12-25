@@ -23,3 +23,6 @@ Options: Heart, Body, Mind. Heart (LEECH and THORNS scale on it; my engine). Aga
 
 ## D8. Fight 4 reward
 Options: Mended Wrath, Searing Mend, Thorn Lash. Took Thorn Lash (THORNS fits Rose Wrap). Again: yes.
+
+## D9. The Wreck hazard (Force+Escape 27, 60 s)
+Options: any order of five cards, two dice (gold, red). Unbroken Oath with gold (12, draws), Iron Grip with red (9), Sure Footing free (4), Headlong Dive free (2) = 27 exactly, 27 s left. Cleared. Again: yes.

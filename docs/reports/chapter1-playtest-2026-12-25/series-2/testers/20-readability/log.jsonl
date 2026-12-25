@@ -1219,3 +1219,59 @@
 {"t":"2026-12-25T11:59:39.853Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T11:59:39.857Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T11:59:41.732Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:59:52.231Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T11:59:53.992Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:59:54.315Z","screen":"/exploration","action":"shot","args":["map","after5"],"file":"shots/115-map-after5.webp"}
+{"t":"2026-12-25T11:59:58.507Z","screen":"/exploration","action":"tap","args":["126","283"]}
+{"t":"2026-12-25T12:00:00.274Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:00:00.621Z","screen":"/exploration","action":"shot","args":["node","around"],"file":"shots/116-node-around.webp"}
+{"t":"2026-12-25T12:00:00.872Z","screen":"/memoir","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:00:02.229Z","screen":"/memoir","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:00:02.510Z","screen":"/memoir","action":"tap","args":["22","272"]}
+{"t":"2026-12-25T12:00:04.342Z","screen":"/memoir","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:00:04.750Z","screen":"/memoir","action":"shot","args":["node","around"],"file":"shots/117-node-around.webp"}
+{"t":"2026-12-25T12:00:05.008Z","screen":"/memoir","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:00:06.368Z","screen":"/memoir","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:00:08.607Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:00:11.062Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:00:12.231Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T12:00:14.009Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:00:14.239Z","screen":"/exploration","action":"tap","args":["126","283"]}
+{"t":"2026-12-25T12:00:16.010Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:00:16.261Z","screen":"/exploration","action":"shot","args":["node","campfire"],"file":"shots/118-node-campfire.webp"}
+{"t":"2026-12-25T12:00:19.621Z","screen":"/exploration","action":"tap","args":["22","272"]}
+{"t":"2026-12-25T12:00:21.429Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:00:21.707Z","screen":"/exploration","action":"shot","args":["node","elite"],"file":"shots/119-node-elite.webp"}
+{"t":"2026-12-25T12:00:23.764Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:00:28.000Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:00:28.154Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T12:00:29.880Z","screen":"/cutscene","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:00:33.612Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:00:33.691Z","screen":"/hazard","action":"shot","args":["hazard","wreck"],"file":"shots/120-hazard-wreck.webp"}
+{"t":"2026-12-25T12:00:33.725Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:00:35.862Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T12:00:38.100Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:00:38.178Z","screen":"/hazard","action":"shot","args":["hazard","board"],"file":"shots/121-hazard-board.webp"}
+{"t":"2026-12-25T12:00:38.262Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:00:45.433Z","screen":"/hazard","action":"note","text":"Unbroken Oath: gold die 6+6 and draw"}
+{"t":"2026-12-25T12:00:46.046Z","screen":"/hazard","action":"drag","args":["195","750","195","560","300"]}
+{"t":"2026-12-25T12:00:49.662Z","screen":"/hazard","action":"drag","args":["160","437","195","560","300"]}
+{"t":"2026-12-25T12:00:50.433Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T12:00:53.600Z","screen":"/hazard","action":"note","text":"Iron Grip: red die 9"}
+{"t":"2026-12-25T12:00:54.212Z","screen":"/hazard","action":"drag","args":["195","760","195","560","300"]}
+{"t":"2026-12-25T12:00:54.987Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:00:57.729Z","screen":"/hazard","action":"drag","args":["232","437","232","540","300"]}
+{"t":"2026-12-25T12:01:01.438Z","screen":"/hazard","action":"tap","args":["234","639"]}
+{"t":"2026-12-25T12:01:02.178Z","screen":"/hazard","action":"note","text":"Sure Footing +4 free, Headlong +2 free = 27"}
+{"t":"2026-12-25T12:01:02.812Z","screen":"/hazard","action":"drag","args":["295","782","300","560","300"]}
+{"t":"2026-12-25T12:01:05.945Z","screen":"/hazard","action":"drag","args":["300","745","250","560","400"]}
+{"t":"2026-12-25T12:01:08.896Z","screen":"/hazard","action":"drag","args":["129","750","250","560","400"]}
+{"t":"2026-12-25T12:01:11.330Z","screen":"/hazard","action":"shot","args":["hazard","before-confirm"],"file":"shots/122-hazard-before-confirm.webp"}
+{"t":"2026-12-25T12:01:11.382Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T12:01:15.122Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:01:15.205Z","screen":"/hazard","action":"shot","args":["hazard","result"],"file":"shots/123-hazard-result.webp"}
+{"t":"2026-12-25T12:01:15.237Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:01:20.928Z","screen":"/hazard","action":"tap","args":["195","667"]}
+{"t":"2026-12-25T12:01:21.407Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:01:21.409Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:01:25.847Z","screen":"/exploration","action":"wait","args":["4000"]}

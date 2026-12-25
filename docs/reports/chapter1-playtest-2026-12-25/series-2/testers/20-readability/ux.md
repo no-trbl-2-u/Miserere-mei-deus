@@ -43,3 +43,12 @@ When tangled, FREE plays are refused; drag snaps back and the reason is ~9px red
 
 ## 12. With a die available, several cards stack up staged; labels overlap (sev 2) SEEN
 Screen: combat. Dragging more cards while one die is left stages all of them; three 20px-high "APPLY - FREE" buttons side by side (shot 096), target 92x20 (below 44). Fix: 44px buttons, one staged at a time.
+
+## 13. Hazard board: 60-second clock with small dense text (sev 4 for readers) SEEN
+Screen: /hazard (The Wreck), shots 120-122. Five cards in a fan, card names clipped ("WAY... RCB"), numbers about 9px, card colour (which die fits) shown by frame colour only; intro says "Yellow fits any" (colour word). Timer auto-confirms. Fix: no timer or an accessibility option to stop it; colour symbol on each card and die; wrap the fan to two rows.
+
+## 14. Story narration block overlaps hazard header (sev 1) SEEN
+The italic story paragraph sits above the board and takes about 10% of the screen (shot 121).
+
+## Delighted
+- "CLEARED 100% of the goal" summary is large and clear (shot 123).
