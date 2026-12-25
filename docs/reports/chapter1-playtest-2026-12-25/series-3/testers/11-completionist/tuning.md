@@ -17,3 +17,6 @@
 
 ## T6 The first elite was the easiest hard fight
 - Glass-Boy 240 VITAE, level 7: 0 VITAE lost net (175 to 198 with level-up and leech). Rose Wrap (global, -3 VITAE a turn) cost nothing because Siphoning Blade and LEECH outheal it.
+
+## T7 Potions never needed
+- By the Watchtower: 9+ healing, 5+ minor, 4 greater potions, none used in 3 hours; VITAE stayed above 70%. Treasure potions feel like filler.

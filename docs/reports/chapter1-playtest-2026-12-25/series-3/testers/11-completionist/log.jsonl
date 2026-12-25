@@ -3654,3 +3654,21 @@
 {"t":"2026-12-25T18:34:49.287Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:34:51.608Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T18:34:52.112Z","screen":"/exploration","action":"shot","args":["map","after-switchbacks"],"file":"shots/115-map-after-switchbacks.webp"}
+{"t":"2026-12-25T18:35:28.078Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:35:30.442Z","screen":"/exploration","action":"tap","args":["207","340"]}
+{"t":"2026-12-25T18:35:33.103Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:35:34.581Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:35:39.825Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:35:41.858Z","screen":"/cutscene","action":"shot","args":["cutscene","watchtower"],"file":"shots/116-cutscene-watchtower.webp"}
+{"t":"2026-12-25T18:35:41.873Z","screen":"/cutscene","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T18:35:43.809Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:35:43.919Z","screen":"/cutscene","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T18:35:47.148Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:35:48.780Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T18:35:52.526Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:35:56.243Z","screen":"/cache","action":"shot","args":["cache","watchtower"],"file":"shots/117-cache-watchtower.webp"}
+{"t":"2026-12-25T18:35:56.350Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:36:00.452Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:36:00.827Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:36:03.110Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:36:03.705Z","screen":"/exploration","action":"shot","args":["map","watchtower"],"file":"shots/118-map-watchtower.webp"}
