@@ -17,3 +17,4 @@
 - [sev 2] shop card carousel: swipes past card 2 of 5 did not advance. SEEN shots/107. GUESS: the swipe zone is narrow.
 - [sev 3] hazard (Back Lanes): 60 s; a die dropped on a card whose colour it cannot pay gives no refusal message (red Iron Grip took neither die, silently). After Read the Wind was powered, the blank die never became wild. Needed: "cannot power: needs red" text, and pause while reading. shots/114-116.
 - [sev 3] combat: the APPLY button floats at different heights and the MOMENTUM indicator sits where APPLY was; mistaps open the MOMENTUM help repeatedly (5+ times in one fight). Fix: APPLY in a fixed place, help behind a clear ⓘ only.
+- Open Hand rules (heal 15, MERCY +15, burst = 2x total) SEEN only when tapped while short of Conviction (shot openhand-help-only-on-short). Severity 2. Fix: hold-to-read any time, and show MERCY clock on the foe.

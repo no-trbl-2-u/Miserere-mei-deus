@@ -76,3 +76,8 @@ Correction: the card actually added at Harbour Steps is Rummage, not Shared Mend
 - Options: fight or turn back. Pick: fight at full VITAE; it is the only road to the Keep Gate (SEEN shot 126).
 - Turn 1: all four dice MISS; only FREE plays (SEEN). Later: MERCY stack, LEECH through WARD, Sanctuary vs UNBROKEN, Rummage to recover Grace Called Due, finisher. Won, VITAE 197/200. Would repeat: yes.
 - Reward: Stormcaller Staff to satchel (keep Opening Blade); card reward skipped (no Merciful card). Level 10: 2 points into Heart.
+
+## The Saint Beneath (boss, won first try)
+- Pick: go straight from the Keep Gate at full VITAE (no rest or shop first). Would repeat: yes.
+- Plan used: MERCY stacks + VULNERABLE + LEECH/RADIANCE; spend BODY dice to shed Barnacles; Open Hand whenever 4 Conviction. Won with VITAE left 189 (before reward screen), ~18 turns (GUESS on the count).
+- Boss card: Spread the Mantle (Merciful).
