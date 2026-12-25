@@ -37,3 +37,5 @@
 
 35. Level 6 point: Heart / Body / Mind -> Heart. LEECH scales with it. Result: max VITAE 182>188. Would repeat: yes.
 36. Cliff Road rest: sleep / upgrade -> upgrade (VITAE full). Upgraded Draw the Fever (DEAL 4>6, LEECH 2>3). Would repeat: yes.
+
+37. Glass-Boy reward: Steady Pulse / Open Vein / Absolve -> Open Vein (second LEECH source for the boss). Level 7 point -> Heart. Would repeat: yes.

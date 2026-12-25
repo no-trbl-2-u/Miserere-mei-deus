@@ -11,3 +11,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Brine-Widow",4,17,170,176,12,win,0,low,hand
 "Coralback",5,14,181,173,6,win,0,low,hand
 "Bilge-Stalker",5,16,176,182,6,win,0,low,hand
+"The Glass-Boy",6,16,188,184,9,win,0,low,hand
