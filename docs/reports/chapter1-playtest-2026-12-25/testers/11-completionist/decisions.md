@@ -33,3 +33,5 @@ Absolve early so Cracking cannot discard it, vuln before Blows, hit SURGE twice.
 Tolliver Pease; reward card The Saint Beneath shown, no accept. Left.
 ## Brine-Widow (level 5)
 Vuln and globals (Steady Pulse, Absolve), Open Hand. Order dice on Blows before Cracking Swing so discard cannot take them. Won, 170/170. Reward: Kind Cut (Merciful).
+## The Harbour Town (village)
+Bought Mending Vestments (40, heals give guard) over Stormcaller Staff and Wreck-Salvor's Harness (unclear text). Removed a Blow, upgraded Cracking Swing (VULNERABLE 75 to 105, DEAL 8 to 11), honed Mind and Wild, tempered Heart. 10 shillings left. Would do again: yes.
