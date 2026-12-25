@@ -18,3 +18,4 @@
 17. Swarm mercy check: Finish (XP + reward) over Spare (shillings + loot roll).
 18. Elite reward: three rares (Blood for Blood / Steady Pulse / Open Vein) or upgrade; took UPGRADE INSTEAD on Steady Pulse (HEAL 2 to 4). Would repeat.
 19. Quest step 1 paid Ruby Signet: wore it (+5 Heart, raises THORNS; signature Owed in Blood unused).
+20. Brine-Widow: LEECH + Vulnerable + THORNS; VITAE rose 150 to 167 during the fight (Steady Pulse+). Took no Blood Price card. Level 4 point into HEART.
