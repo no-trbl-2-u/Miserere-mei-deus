@@ -9,3 +9,9 @@ Screen: combat. Expected: colour = HEART/BODY/MIND legend. Happened: card shows 
 Dim die vs gold/lit die hard to tell at phone size. SEEN shots/027.
 ## Delights
 Cutscene art and writing (shots/007, 018). Card detail shows free vs die effect clearly (shots/021).
+## Hand re-flows after each play (sev 2)
+Cards slide to new positions after each play; SCRAP target invisible. SEEN shots/026. Fix: keep slots steady.
+## Dev wording on card detail (sev 2)
+Screen: reward card detail. "Defender trial card, Engine sub-lane." SEEN shots/038. Fix: hide designer notes.
+## Reward: single tap selects, second tap opens detail (sev 1)
+SEEN log 09:0x. Fix: add an info button.
