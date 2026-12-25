@@ -3,3 +3,6 @@
 - Open Hand: cast as soon as Conviction 4 (vs hold). Result: foe healed ~7, mercy countdown. Again: no, early mercy slows the kill.
 - Spare vs Finish: Spare (shillings + loot; no XP/card). Got Bulwark Mace. Again: yes.
 - Mace: worn at once over Opening Blade.
+## F2 Coralback
+- Ward free line first so GUARD holds for Mace +2; Siphon LEECH past WARD; LEECH ticks finished it. Again: yes.
+- Card reward: Crack the Armour (vs Hastened Reckoning, Rummage). Spender takes every card. Again: yes.
