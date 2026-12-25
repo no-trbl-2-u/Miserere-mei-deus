@@ -2,3 +2,5 @@
 - U1 sev 2: fanned hand overlaps; a drag on a middle card often grabs the neighbour on top (Siphon covered by Barnacle). SEEN shots/010. Fix: spread the hand or raise the touched card.
 - U2 sev 1: opening story is one long click-through; SKIP is clear (good).
 - Delight: map and card art; LEECH numbers on the foe chips read at a glance; die-to-card drag is clear.
+- U3 sev 3: hazard puzzle 60 s timer; first contact with unexplained APPLY buttons and FREE/+ columns; a first-time player cannot read the cards in time (I could not). SEEN shots/016,017. Fix: start the clock after the first card move.
+- U4 sev 1: a card stays in "APPLY - FREE" stage for some drags and auto-plays for others; same gesture, two results (log 11:30-11:40).
