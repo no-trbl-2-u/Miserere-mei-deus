@@ -4558,3 +4558,86 @@
 {"t":"2026-12-25T18:52:44.783Z","screen":"/exploration","action":"reload","args":[]}
 {"t":"2026-12-25T18:52:50.811Z","screen":"/exploration","action":"wait","args":["6000"]}
 {"t":"2026-12-25T18:52:50.917Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:52:56.223Z","screen":"/exploration","action":"tap","args":["160","325"]}
+{"t":"2026-12-25T18:52:59.468Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:53:01.726Z","screen":"/exploration","action":"note","text":"Walled Manor: village"}
+{"t":"2026-12-25T18:53:01.856Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:53:06.071Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:53:06.098Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:53:07.712Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:53:07.736Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:53:09.351Z","screen":"/village","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:53:09.398Z","screen":"/village","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:53:11.016Z","screen":"/village/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:53:11.053Z","screen":"/village/rest","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:53:14.770Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:53:14.834Z","screen":"/village/rest","action":"shot","args":["village","manor"],"file":"shots/107-village-manor.webp"}
+{"t":"2026-12-25T18:53:16.975Z","screen":"/village/rest","action":"tap","args":["195","223"]}
+{"t":"2026-12-25T18:53:20.696Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:53:20.740Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T18:53:23.457Z","screen":"/village","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:53:23.586Z","screen":"/blacksmith","action":"tap","args":["224","681"]}
+{"t":"2026-12-25T18:53:26.310Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:53:26.389Z","screen":"/blacksmith","action":"shot","args":["village","manor-smith"],"file":"shots/108-village-manor-smith.webp"}
+{"t":"2026-12-25T18:53:28.715Z","screen":"/blacksmith","action":"tap","args":["195","782"]}
+{"t":"2026-12-25T18:53:31.932Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:53:33.702Z","screen":"/blacksmith","action":"tap","args":["115","586"]}
+{"t":"2026-12-25T18:53:35.334Z","screen":"/blacksmith","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:53:35.414Z","screen":"/blacksmith","action":"tap","args":["115","586"]}
+{"t":"2026-12-25T18:53:37.042Z","screen":"/blacksmith","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:53:37.123Z","screen":"/blacksmith","action":"tap","args":["115","586"]}
+{"t":"2026-12-25T18:53:38.741Z","screen":"/blacksmith","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:53:40.624Z","screen":"/blacksmith","action":"tap","args":["115","586"]}
+{"t":"2026-12-25T18:53:42.253Z","screen":"/blacksmith","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:53:42.332Z","screen":"/blacksmith","action":"tap","args":["115","586"]}
+{"t":"2026-12-25T18:53:43.959Z","screen":"/blacksmith","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:53:44.030Z","screen":"/blacksmith","action":"tap","args":["115","586"]}
+{"t":"2026-12-25T18:53:45.655Z","screen":"/blacksmith","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:53:47.647Z","screen":"/blacksmith","action":"note","text":"upgrade Sanctuary again: GUARD 14 or 21"}
+{"t":"2026-12-25T18:53:47.701Z","screen":"/blacksmith","action":"shot","args":["village","manor-upgrade"],"file":"shots/109-village-manor-upgrade.webp"}
+{"t":"2026-12-25T18:53:50.246Z","screen":"/blacksmith","action":"hold","args":["195","687","2500"]}
+{"t":"2026-12-25T18:53:53.963Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:53:54.030Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T18:53:56.267Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:53:59.076Z","screen":"/blacksmith","action":"drag","args":["195","700","195","300","500"]}
+{"t":"2026-12-25T18:54:00.705Z","screen":"/blacksmith","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:54:00.772Z","screen":"/blacksmith","action":"tap","args":["TAKE THEM AND GO"]}
+{"t":"2026-12-25T18:54:03.486Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:54:03.555Z","screen":"/blacksmith","action":"tap","args":["PAY AND POCKET THEM"]}
+{"t":"2026-12-25T18:54:06.769Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:54:06.824Z","screen":"/village/shop","action":"tap","args":["224","541"]}
+{"t":"2026-12-25T18:54:09.557Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:54:09.641Z","screen":"/village/shop","action":"shot","args":["village","manor-shop"],"file":"shots/110-village-manor-shop.webp"}
+{"t":"2026-12-25T18:54:12.554Z","screen":"/village/shop","action":"tap","args":["315","78"]}
+{"t":"2026-12-25T18:54:14.772Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:54:14.826Z","screen":"/village/shop","action":"tap","args":["370","250"]}
+{"t":"2026-12-25T18:54:16.448Z","screen":"/village/shop","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:54:16.502Z","screen":"/village/shop","action":"tap","args":["370","250"]}
+{"t":"2026-12-25T18:54:18.122Z","screen":"/village/shop","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:54:19.866Z","screen":"/village/shop","action":"tap","args":["20","250"]}
+{"t":"2026-12-25T18:54:21.486Z","screen":"/village/shop","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:54:25.459Z","screen":"/village/shop","action":"note","text":"buy Mending Vestments: heals become guard"}
+{"t":"2026-12-25T18:54:25.513Z","screen":"/village/shop","action":"tap","args":["195","447"]}
+{"t":"2026-12-25T18:54:28.729Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:54:28.767Z","screen":"/village/shop","action":"note","text":"remove one plain Blow"}
+{"t":"2026-12-25T18:54:28.785Z","screen":"/village/shop","action":"tap","args":["260","702"]}
+{"t":"2026-12-25T18:54:31.510Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:54:31.575Z","screen":"/village/shop","action":"shot","args":["village","remove-card"],"file":"shots/111-village-remove-card.webp"}
+{"t":"2026-12-25T18:54:33.567Z","screen":"/village/shop","action":"tap","args":["195","570"]}
+{"t":"2026-12-25T18:54:36.288Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:54:39.152Z","screen":"/village/shop","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T18:54:41.868Z","screen":"/village","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:54:41.913Z","screen":"/village","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T18:54:45.653Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:54:45.767Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T18:54:48.549Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:54:48.678Z","screen":"/inventory","action":"tap","args":["273","206"]}
+{"t":"2026-12-25T18:54:50.976Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:54:51.233Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T18:54:53.152Z","screen":"/inventory","action":"tap","args":["191","714"]}
+{"t":"2026-12-25T18:54:55.422Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:54:55.636Z","screen":"/inventory","action":"tap","args":["EQUIP · REPLACE"]}
+{"t":"2026-12-25T18:54:58.415Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:54:58.584Z","screen":"/inventory","action":"shot","args":["satchel","equipped-vestments"],"file":"shots/112-satchel-equipped-vestments.webp"}
+{"t":"2026-12-25T18:55:02.747Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:55:05.519Z","screen":"/exploration","action":"wait","args":["2000"]}

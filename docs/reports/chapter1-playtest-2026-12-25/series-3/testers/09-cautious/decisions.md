@@ -110,3 +110,6 @@
 
 ## D35 Manor Road hazard (13 of Force+Escape)
 - Outcome: 46%, -3 VITAE and -5 max until rest. Cost cards only; no way found to reach 13. Again: no choice about entering it (only road I found).
+
+## D36 Walled Manor (101 shillings)
+- Picked: rest (6, clears the scar), upgrade Sanctuary again (5), buy Mending Vestments (40), remove a Blow (5). Again: yes.
