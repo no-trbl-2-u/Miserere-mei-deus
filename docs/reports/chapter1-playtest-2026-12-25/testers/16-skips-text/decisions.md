@@ -28,3 +28,5 @@ Options: Grace Called Due, Spread the Mantle, Brimming. Picked: Grace Called Due
 - Keep Wards: Bulwark Mace adds damage while guard holds.
 ## 11. Hazard: Back Lanes
 Staged all four cards, tried blank-to-wild conversion on Read the Wind, ran out of time. Result: fell short (66%), some XP and a potion, a little VITAE lost. Again: no; stage force cards first.
+## 12. Riverbank treasure
+Options: take a card / take the goods. Picked: goods. Why: deck already slow. Again: yes.

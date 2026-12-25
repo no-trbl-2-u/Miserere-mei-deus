@@ -2647,3 +2647,129 @@
 {"t":"2026-12-25T10:07:54.639Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:07:54.878Z","screen":"/exploration","action":"shot","args":["map","after-southfork"],"file":"shots/057-map-after-southfork.webp"}
 {"t":"2026-12-25T10:07:54.997Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:08:02.622Z","screen":"/exploration","action":"tap","args":["236","270"]}
+{"t":"2026-12-25T10:08:05.386Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:08:07.704Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:08:10.926Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:08:11.040Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:08:13.233Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T10:08:14.561Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:08:14.745Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:08:18.766Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:18.992Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:08:23.045Z","screen":"/hazard","action":"note","text":"hazard3: stage all cards, dice onto Haul (red) and another"}
+{"t":"2026-12-25T10:08:23.562Z","screen":"/hazard","action":"drag","args":["291","760","195","570","200"]}
+{"t":"2026-12-25T10:08:24.780Z","screen":"/hazard","action":"drag","args":["243","760","195","570","200"]}
+{"t":"2026-12-25T10:08:25.996Z","screen":"/hazard","action":"drag","args":["195","750","195","570","200"]}
+{"t":"2026-12-25T10:08:27.032Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:08:27.221Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:08:30.828Z","screen":"/hazard","action":"drag","args":["228","750","195","570","200"]}
+{"t":"2026-12-25T10:08:32.061Z","screen":"/hazard","action":"drag","args":["162","750","195","570","200"]}
+{"t":"2026-12-25T10:08:33.264Z","screen":"/hazard","action":"drag","args":["232","480","195","611","200"]}
+{"t":"2026-12-25T10:08:34.297Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:08:34.436Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:08:37.911Z","screen":"/hazard","action":"drag","args":["160","480","311","611","200"]}
+{"t":"2026-12-25T10:08:38.941Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:08:41.327Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:08:41.485Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:08:44.198Z","screen":"/hazard","action":"tap","args":["319","114"]}
+{"t":"2026-12-25T10:08:45.463Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:08:45.635Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:08:48.316Z","screen":"/hazard","action":"tap","args":["80","682"]}
+{"t":"2026-12-25T10:08:49.050Z","screen":"/hazard","action":"tap","args":["234","682"]}
+{"t":"2026-12-25T10:08:49.809Z","screen":"/hazard","action":"tap","args":["195","828"]}
+{"t":"2026-12-25T10:08:50.838Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:08:51.021Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:08:53.680Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T10:08:55.944Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:56.029Z","screen":"/hazard","action":"shot","args":["hazard-rivermeadow","result"],"file":"shots/058-hazard-rivermeadow-result.webp"}
+{"t":"2026-12-25T10:08:56.194Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T10:08:56.685Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:08:56.686Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:08:59.935Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:09:00.192Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:02.729Z","screen":"/exploration","action":"tap","args":["236","306"]}
+{"t":"2026-12-25T10:09:05.475Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:09:07.809Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:09:11.026Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:11.085Z","screen":"/cache","action":"shot","args":["treasure","riverbank"],"file":"shots/059-treasure-riverbank.webp"}
+{"t":"2026-12-25T10:09:11.203Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:09:14.058Z","screen":"/cache","action":"note","text":"take the goods: keep deck lean"}
+{"t":"2026-12-25T10:09:14.098Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T10:09:17.316Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:17.385Z","screen":"/cache","action":"shot","args":["treasure","riverbank-goods"],"file":"shots/060-treasure-riverbank-goods.webp"}
+{"t":"2026-12-25T10:09:17.525Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:09:19.668Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:09:23.425Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:09:23.655Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:26.099Z","screen":"/exploration","action":"tap","args":["236","270"]}
+{"t":"2026-12-25T10:09:29.329Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:29.455Z","screen":"/exploration","action":"tap","args":["190","212"]}
+{"t":"2026-12-25T10:09:32.712Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:32.997Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:35.276Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:09:38.494Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:38.567Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T10:09:41.494Z","screen":"/hazard","action":"wait","args":["2200"]}
+{"t":"2026-12-25T10:09:41.655Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:09:45.771Z","screen":"/hazard","action":"note","text":"hazard4: stage Read the Wind, Breakneck, Headlong"}
+{"t":"2026-12-25T10:09:46.229Z","screen":"/hazard","action":"drag","args":["195","750","195","570","200"]}
+{"t":"2026-12-25T10:09:47.461Z","screen":"/hazard","action":"drag","args":["165","750","195","570","200"]}
+{"t":"2026-12-25T10:09:48.679Z","screen":"/hazard","action":"drag","args":["243","750","195","570","200"]}
+{"t":"2026-12-25T10:09:49.708Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:09:49.853Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:09:52.988Z","screen":"/hazard","action":"tap","args":["272","560"]}
+{"t":"2026-12-25T10:09:53.933Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:09:54.491Z","screen":"/hazard","action":"drag","args":["228","750","195","570","200"]}
+{"t":"2026-12-25T10:09:55.641Z","screen":"/hazard","action":"drag","args":["120","436","118","568","200"]}
+{"t":"2026-12-25T10:09:56.574Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:09:57.110Z","screen":"/hazard","action":"drag","args":["265","436","195","568","200"]}
+{"t":"2026-12-25T10:09:58.042Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:09:58.184Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:01.136Z","screen":"/hazard","action":"tap","args":["272","568"]}
+{"t":"2026-12-25T10:10:02.069Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:10:02.641Z","screen":"/hazard","action":"drag","args":["228","750","195","570","200"]}
+{"t":"2026-12-25T10:10:03.581Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:10:04.111Z","screen":"/hazard","action":"drag","args":["195","436","118","568","200"]}
+{"t":"2026-12-25T10:10:05.050Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:10:05.236Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:08.507Z","screen":"/hazard","action":"drag","args":["272","560","290","780","300"]}
+{"t":"2026-12-25T10:10:09.559Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:10:10.093Z","screen":"/hazard","action":"drag","args":["228","750","195","570","200"]}
+{"t":"2026-12-25T10:10:11.139Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:10:11.268Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:14.146Z","screen":"/hazard","action":"tap","args":["272","530"]}
+{"t":"2026-12-25T10:10:15.181Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:10:15.724Z","screen":"/hazard","action":"drag","args":["228","750","195","570","200"]}
+{"t":"2026-12-25T10:10:16.757Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:10:17.276Z","screen":"/hazard","action":"drag","args":["195","436","195","568","200"]}
+{"t":"2026-12-25T10:10:18.225Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:10:18.402Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:22.023Z","screen":"/hazard","action":"tap","args":["118","639"]}
+{"t":"2026-12-25T10:10:23.071Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:10:23.789Z","screen":"/hazard","action":"drag","args":["228","750","195","600","200"]}
+{"t":"2026-12-25T10:10:24.852Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:10:25.377Z","screen":"/hazard","action":"drag","args":["195","436","272","568","200"]}
+{"t":"2026-12-25T10:10:26.265Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:32.143Z","screen":"/hazard","action":"drag","args":["194","430","312","550","200"]}
+{"t":"2026-12-25T10:10:33.184Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:10:33.693Z","screen":"/hazard","action":"drag","args":["126","430","312","550","200"]}
+{"t":"2026-12-25T10:10:34.722Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:10:34.794Z","screen":"/hazard","action":"tap","args":["154","639"]}
+{"t":"2026-12-25T10:10:35.828Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:10:36.002Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:39.408Z","screen":"/hazard","action":"drag","args":["294","436","312","550","200"]}
+{"t":"2026-12-25T10:10:40.339Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:10:40.772Z","screen":"/hazard","action":"drag","args":["196","440","312","550","200"]}
+{"t":"2026-12-25T10:10:41.713Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:10:41.883Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:44.372Z","screen":"/hazard","action":"tap","args":["312","639"]}
+{"t":"2026-12-25T10:10:45.300Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:10:45.414Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T10:10:47.662Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:10:47.739Z","screen":"/hazard","action":"shot","args":["hazard-manorroad","result"],"file":"shots/061-hazard-manorroad-result.webp"}
+{"t":"2026-12-25T10:10:47.892Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T10:10:48.384Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:10:48.385Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:10:51.642Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:10:51.889Z","screen":"/exploration","action":"look","args":[]}

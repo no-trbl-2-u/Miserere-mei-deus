@@ -14,3 +14,4 @@
 - [3] A player who skips text is told the last session "crashed" when nothing did. SEEN shots/038. Fix: do not report a rejected audio play() as a crash.
 - [3] Map: no legend or route to the objective. After "go down under the keep" nothing marks the keep; distant nodes do nothing when tapped, visited ones move you at once with no confirm. SEEN shots/037.
 - [3] Hazard "Back Lanes": the convert card (blank die to wild) plus per-card APPLY buttons are unexplained under a 60 s timer; a tap on a staged card takes it back. Ended 66%. SEEN shots/043, 044.
+- [3] Hazards 3 and 4 (River Meadow, Manor Road): staged cards count only after APPLY or a die; a negative card staged by mistake could not be taken back by tap or drag. Fell short 55% and 53%. SEEN shots/059, log 10:10-10:12.
