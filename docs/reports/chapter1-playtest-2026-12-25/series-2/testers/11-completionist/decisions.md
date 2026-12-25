@@ -78,3 +78,11 @@
 - Options: fight, turn back. Pick: fight (only road seen to the keep gate; completionist).
 - Line: Siphon+ first, Word for VULNERABLE, then Blood for Blood+ at X=15 (264 -> dead in 4 turns). Yes, again.
 - Loot: Stormcaller Staff kept in satchel (no weather in my deck). Card: Steady Pulse (heals the Harness tax).
+
+## Stop 35: Keep Gate
+- Turned in the Paid Key (+20 XP, Mirror Brooch: +5 Mind, Borrowed Light). Wore it (empty slot). Accepted The Saint Beneath. 2 points into Heart (VITAE 200).
+
+## Stop 36: Sea Keep, the Saint Beneath (boss)
+- Line: Word (VULNERABLE) on a heart die, Blood for Blood+ X=15 behind it, Steady Pulse once, Siphon+/Draw the Fever+ for leech, Ward on spare dice vs the warned hit. Barnacle junk: free-play or leave.
+- Result: win in 10 turns, VITAE 183 -> 85. Never used a signature (no Conviction: I could not find the SCRAP target). Again: yes.
+- Card reward: Not Yet.
