@@ -4,3 +4,4 @@
 - Vulnerable stacks past 250% (Crack the Armour+ after level 3) and a 93 VITAE foe died in 3 rounds (fights.csv row 7). Too strong.
 - F9: many hands held no attack card at all (deck bloated to 19); LEECH still won. Card rewards with no upside: take fewer.
 - Vuln reached 432%: stacking is unbounded (fights.csv row 10, shots/reward brine2).
+- Elite (240 VITAE, fights.csv row 13) died in 6 turns with HP 202/206 floor. Vuln reached 744%. +126 XP = 2 levels at once. Far too easy.
