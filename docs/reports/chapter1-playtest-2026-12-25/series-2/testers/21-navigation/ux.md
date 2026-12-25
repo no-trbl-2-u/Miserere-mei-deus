@@ -17,6 +17,10 @@
 
 | Harbour Steps | same "find the men" | map only; nodes not adjacent give no response (no "not reachable" text) |
 
+| Bridge Approach | River Bridge sheet labelled QUEST (gold marker) | finally: gold ring = quest node; learned by tapping, no legend |
+
+| River Bridge | gold quest nodes seen on zoomed-out map (NW, W, S) | zoom out; guessed camp = gold node on the west branch off the windmill |
+
 ## Problems
 
 ## Delights
@@ -28,3 +32,5 @@
 - [3] quest tracker: "Find the men of the boat" never says where; after clearing The Wreck (the boat itself) tracker unchanged, no log line, no marker. Camp is not named on screen. SEEN map shots. Fix: add a heading ("north, past the harbour") or a marker.
 - [2] map: tapping a non-adjacent unexplored node sometimes does nothing at all, sometimes prints "This path is sealed. I will not say for how long." Expected: node name and "not reachable from here". No legend for node icons. SEEN map shots.
 - [3] node sheet says only "BATTLE"; level (Bilge-Stalker level 5 vs me 2) shows only after travelling and watching 4 story panels. Fix: show foe level on the sheet.
+- [3] River Bridge offers quest "The Saint Beneath" (step 4) with no lock text while step 1 is open; tracker order unclear. SEEN shots bridge-*.
+- [2] map: at default zoom no quest marker is on screen; the three gold nodes are visible only after pinching fully out. Fix: edge arrows toward the active quest node.
