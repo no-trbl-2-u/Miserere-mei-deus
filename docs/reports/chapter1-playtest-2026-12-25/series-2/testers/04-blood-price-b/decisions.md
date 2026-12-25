@@ -14,3 +14,8 @@
 - Gold die on Rose Wrap turn 1 (long fight, 81 VITAE). THORNS stacked to 14 and did real damage. Again: yes.
 - Its SCOUR removed my LEECH once. Used The Open Hand once (conviction 4): foe healed 58 from 51, later burst. Unclear payoff; would not again without reading the number first.
 - Reward: Slow Drip (Blood Price global) over Mended Wrath and Thornwall: persona. Again: yes.
+
+## Fight 4: Quay-Crab (level 3)
+- Turn 1: Slow Drip on the purple die, then draw. LEECH plus two THORNS engines carried it. Again: yes, globals first.
+- Reward: second Rose Wrap (copies stack) over Shared Mending, Feeding Mark. No Blood Price card offered.
+- Level 2: +1 Heart (LEECH, THORNS, Open Hand scale with it). Again: yes.
