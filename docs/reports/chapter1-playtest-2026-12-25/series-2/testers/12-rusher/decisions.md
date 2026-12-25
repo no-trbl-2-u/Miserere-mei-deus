@@ -13,3 +13,6 @@
 | The Wreck hazard | play it | staged by hand | only road | fell short 62%, -2 VITAE, +potion | - |
 | Moored Ship | Rest (+10) / Upgrade | Upgrade | at 154/164 | Draw the Fever+ | yes |
 | Upgrade | Siphon+ (LEECH 4 to 5) / Draw the Fever+ (DEAL +2, LEECH +1) / Blow+ | Draw the Fever+ | more total | - | yes |
+| Sea Cave elite | fight (required) | fight | - | win 7 rounds, 154 to 164 VITAE | yes |
+| Elite reward | Steady Pulse / Absolve / Blood for Blood / upgrade Siphon / nothing | upgrade Siphon | no dilution | - | yes |
+| Level 3 point | Heart / Body / Mind | Heart 9 | LEECH scaling | 170 VITAE | yes |
