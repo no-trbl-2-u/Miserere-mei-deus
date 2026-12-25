@@ -3,7 +3,7 @@
 - Series: S1
 - Where: every screen change with sound (fight, hazard, map); the banner shows on the next load.
 - What happens: an unhandled promise rejection (AbortError: "The play() request was interrupted by a call to pause()") is logged about once per scene change. The game keeps running. After a reload the top of the screen says "previous session crashed - view / copy report", and the report page ("The previous chronicle's tear") shows the audio message and raw log lines, with no close button in view.
-- Testers: 13 of 24 (S1).
+- Testers: 15 of 24 (S1); 3 trapped (03, 05, 18).
 - Severity: 3-4
 - Confidence: 95
 - Proof: [shot 105](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/105-character-crash-banner.webp) (banner on a working character screen); [shot 106](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/106-crash-report.webp) (report: UNHANDLED-REJECTION, the play()/pause() text, 40 raw log lines, no close control visible); [bugs.md B1](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/bugs.md); [log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/log.jsonl) `page-error` at 06:54:21, 06:55:32, 06:56:55, 06:58:00, 07:04:18, 07:09:19, 07:09:53, 07:14:48, 07:15:35, 07:21:19 UTC.
@@ -12,4 +12,5 @@
 - Update (d5502c6): three more (08, 10, 15). [08 shot 070](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/shots/070-bug-crash-banner.webp). Tester 10: the crash report has no close, and browser Back from it lands on New Game over a running game.
 - Update (e3080e8): 05 too; the audio error is in many logs.
 - Update (39c81b0): six more (03, 15, 16, 18, 22, 23); 03 counted 24 page-error lines. The report screen traps the player: no close (05), or close lands on New Game "WHO WALKS" whose X does nothing; only reopening escaped ([18 shot 139](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/shots/139-bug-close-goes-to-newgame.webp)). 18 rates the risk 4: "player may think the run is lost or overwrite it".
+- Update (f153c51): 03: report page has no close; Back led to New Game; needed close and Load Game ([03 shot 160](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/f153c51/docs/reports/chapter1-playtest-2026-12-25/testers/03-blood-price-a/shots/160-bug-crash-report.webp)). AbortError lines in the new logs of 18 testers.
 - Against it: the play()/pause() rejection is a browser behaviour; the native build plays sound another way and may never raise it. The tester runs headless. Still, any web tester or web demo meets the banner.

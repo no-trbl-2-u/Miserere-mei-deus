@@ -17,6 +17,8 @@ Series: S1. Findings: F37, F23.
 
 - Update (e3080e8): third lock (05, fourteen Barnacles, reload). All three on the Coralback, whose Coral Grows Over also deals 3 per Curse. 13 won the rematch with body dice once the counter was known, so the card text matters as much as the cap.
 
+- Update (f153c51): the engine card already says how a Barnacle falls off; the fight shows a default line instead. Showing the real text is the cheapest part of this pitch.
+
 ## The change (pick one)
 
 ```

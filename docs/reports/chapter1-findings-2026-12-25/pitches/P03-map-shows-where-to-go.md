@@ -27,6 +27,8 @@ Series: S1. Findings: F16, F10.
 
 - Update (39c81b0): now the most important pitch for finishing the chapter: nobody has the key after 4.5 hours. Three concrete fixes from the leaks in F16: (1) when the Wreck is cleared, change the errand line to point at the sea cave ("Her men went in by the sea door"); (2) call the place by one name: the quest says "dark tower", the node says "The Lighthouse"; (3) a card for a later step says where the earlier one is ("The fishermen at the camp know who was paid it").
 
+- Update (f153c51): one tester now has the key (04, level 8, 15 fights); 19 of 24 are still on step 1.
+
 ## The change
 
 1. Quest node glows or carries a pennant; if off screen, an arrow at the screen edge points to it.

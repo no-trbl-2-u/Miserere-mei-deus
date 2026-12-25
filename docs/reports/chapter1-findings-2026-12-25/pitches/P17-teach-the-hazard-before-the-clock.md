@@ -17,6 +17,8 @@ Series: S1. Finding: F05.
 
 - Update (39c81b0): a half-filled route reads "0% OF THE GOAL"; later tries clear more often than first ones (13 of about 58 overall), which fits teaching, not difficulty.
 
+- Update (f153c51): by hazard: Back Lanes 1 of 20, Clifftop Chapel 0 of 5, River Meadow 0 of 6; the Wreck, Tower Switchbacks and Manor Road clear about half the time. A part-filled route prints "0% OF THE GOAL".
+
 ## The change
 
 ```
