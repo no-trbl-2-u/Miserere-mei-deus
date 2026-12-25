@@ -80,3 +80,5 @@
 ## Delights (anvil)
 - Dice faces drawn on a grid with a one-line rule (MANA/BOON/MISS): best dice teaching in the game. shots/135.
 - Upgrade preview "LEECH 4 -> 5", HOLD to confirm, "Worked sharper: -5 shillings, upgraded Siphon -> Siphon+". shots/138-139.
+43. **Hazard: after dropping a die on READ THE WIND, APPLY would not lock it** (three taps, clock ran from 0:38 to 0:27). Sev 3, GUESS whether my tap or the game. shots/149.
+44. **Hazard dice icons (eye, moon) are not tied to card colours anywhere on screen.** Sev 2.
