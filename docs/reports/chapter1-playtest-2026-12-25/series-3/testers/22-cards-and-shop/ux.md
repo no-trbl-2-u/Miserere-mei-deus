@@ -82,3 +82,8 @@
 - Upgrade preview "LEECH 4 -> 5", HOLD to confirm, "Worked sharper: -5 shillings, upgraded Siphon -> Siphon+". shots/138-139.
 43. **Hazard: after dropping a die on READ THE WIND, APPLY would not lock it** (three taps, clock ran from 0:38 to 0:27). Sev 3, GUESS whether my tap or the game. shots/149.
 44. **Hazard dice icons (eye, moon) are not tied to card colours anywhere on screen.** Sev 2.
+45. **Level-up rewards push TAKE NOTHING / TAKE CARD / UPGRADE below the fold** with no scroll hint. Sev 3. shots/157, 176.
+46. **After the upgrade HOLD the app landed on the memoir screen**, not the map. Sev 2, once. shots/179.
+
+## Delights (elite)
+- UPGRADE INSTEAD with the card named; BAIT warning "End your turn with GUARD up" is plain. shots/177, 170.

@@ -14,3 +14,4 @@ stop,level,health,money,deck,relics_and_gear
 "after fight 9 Upper Town",3,185,72,"unchanged (12)","unchanged"
 "after fight 10 Cliff Crossroads",3,190,90,"unchanged (12)","unchanged"
 "after rest Cliff Road",3,190,90,"Blow x2, Draw the Fever, Siphon+ x2, Ward x2, Word x2, Rose Wrap, Steady Pulse, Briar Surge (12)","unchanged"
+"after fight 11 Lighthouse Path",5,193,111,"Blow x2, Draw the Fever, Siphon+ x2, Ward x2, Word x2, Rose Wrap, Steady Pulse+, Briar Surge (12)","unchanged"

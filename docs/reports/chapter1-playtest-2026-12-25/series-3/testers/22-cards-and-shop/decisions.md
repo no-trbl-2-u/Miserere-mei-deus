@@ -43,3 +43,5 @@
 
 ## Cliff Road rest
 - Free upgrade (LEECH 4->5) over 12 VITAE of rest. Yes.
+## Elite reward: Absolve at Dawn / Blood for Blood / Weave the Three / Upgrade instead
+- Took UPGRADE INSTEAD (Steady Pulse HEAL 2/5 -> 4/7). Deck stays 12; all three rares need other engines. Yes.
