@@ -15,3 +15,6 @@
 - Leech (Siphon, Draw the Fever) ignored the foe's ward and finished it while the hand was full of Barnacle junk.
 ## 6. Card reward 2
 - Options: Weight of Grace, Swelling Grace, Draw the Fever, take nothing. Picked Draw the Fever. Why: leech won both fights. Again: yes.
+## 7. Fight 3 (Net-Mender, level 3)
+- All four dice: Rose Wrap/heart, Draw the Fever/body, Blow/mind to try the wheel. Vulnerable plus Searing Mend hit for 14.
+- Spare or Finish: nothing on screen says what each pays. Picked Spare. Got a Minor Healing Potion, +14 shillings, no card pick. Again: yes for the potion.

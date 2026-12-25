@@ -3,3 +3,7 @@
 - [2] Card reward detail: text "Merciful trial card, Payoff sub-lane." reads as a developer note. SEEN shots/023. Fix: remove it from the player card.
 - [1] Map: tapping a node that is not a direct road does nothing, with no message. SEEN log ~08:53Z. Fix: a short "no road yet" preview.
 - Delight: the engraved art, the victory line about the claw and the buckle, the wrong-die message that says exactly which die is needed.
+- [2] Combat: TANGLE status is shown only as "# 1"; its meaning needs a long hold on a small icon (shots/034). The refusal message when dragging a card is clear.
+- [2] Momentum wheel: "MOMENTUM BROKEN" appears with no reason (card colour vs die colour is not explained at the moment it breaks).
+- [2] Spare or Finish: no hint of what either pays or costs (shots/035).
+- Delight: the mercy summary with damage by card and "Best card"; the closing line about the net.
