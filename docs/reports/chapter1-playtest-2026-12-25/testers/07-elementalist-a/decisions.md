@@ -56,3 +56,6 @@ Staged all four cards: Force 12/18, Escape 4/4. Could not power any card further
 
 ## 19. Fight 7 (Coralback, level 5, 105)
 Both globals on matching dice (Steady Pulse, Rose Wrap permanent), Siphon stacking. Win, level 3. Reward (Absolve at Dawn / Barbed Wall / Double-Edged): no Elementalist, took nothing.
+
+## 20. Cliff Road rest: REST or UPGRADE (both free)
+Full HP, so upgraded Draw the Fever (deal 4->6, leech 2->3). Again: yes.
