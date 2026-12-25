@@ -121,5 +121,68 @@
     "used_by": [
       "Art review only. No in-game variant selected."
     ]
+  },
+  {
+    "generated_by": "AI (ChatGPT built-in image generator) and compositing",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable-chain.sheet.webp",
+      "enoch-marrable-chain-01.webp",
+      "enoch-marrable-chain-02.webp",
+      "enoch-marrable-chain-03.webp",
+      "enoch-marrable-chain-04.webp",
+      "enoch-marrable-chain-05.webp",
+      "enoch-marrable-chain-06.webp"
+    ],
+    "source": [
+      "enoch-marrable-05.webp",
+      "enoch-marrable-closed-05.webp",
+      "enoch-marrable-closed-03.webp"
+    ],
+    "prompt": "Six closed logbooks at Enoch's left hip. One taut chain passes through the binding and emerges below with visible links and a crosspin in 01–04. Horizontal books 01–02 hang from the middle of the upper spine. Vertical books 03–04 hang at an angle from a channel beside the spine. Two alternative bindings hang from a single ring in 05–06.",
+    "method": "Generated six isolated book and chain illustrations using the previous designs as references. Aligned the belt attachment, hand and coat to the original tower-cage portrait. Kept the hanging chain ends vertical as the off-center books tilt. Assembled six opaque lossless 448 × 672 WebPs in reading order. Verified pixel equality between the reassembled portraits and the 1344 × 1344 master.",
+    "source_rectangles_xywh": [
+      [
+        0,
+        0,
+        448,
+        672
+      ],
+      [
+        448,
+        0,
+        448,
+        672
+      ],
+      [
+        896,
+        0,
+        448,
+        672
+      ],
+      [
+        0,
+        672,
+        448,
+        672
+      ],
+      [
+        448,
+        672,
+        448,
+        672
+      ],
+      [
+        896,
+        672,
+        448,
+        672
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
   }
 ]
