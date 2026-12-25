@@ -62,3 +62,7 @@
 
 ## Cliff Road campfire
 - Rest (+31) or free card upgrade. Upgraded the second Forfeit Strike (16 to 22): VITAE was 163/194. Again: yes.
+
+## The Wrecker (elite, 240)
+- Two Forfeit Strike+ did most of the work (240 to 88 by turn 4). Held a Ward for the anchor (End your turn with GUARD up). Killed turn 7.
+- Level 5 point: BODY. Reward: Blood for Blood over Steady Pulse and Open Vein (biggest single hit). Again: yes.

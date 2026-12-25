@@ -20,3 +20,4 @@
 10. Blacksmith "BOON / MANA / MISS" die grid is small and the die tabs do not say which cards use them. Severity 1. SEEN shots/120.
 Delight: the forge showed the exact before and after number of an upgrade (DEAL 16 to 22). SEEN shots/122.
 11. Back Lanes hazard: a 60-second timer on a screen with rules I had never seen (stage, dice, APPLY, convert). I ran out of time and fell short at 66%. Staged cards sit un-applied with small APPLY buttons, taps on them showed no visible change. Severity 3. SEEN shots/130, 131, log. Fix: untimed first hazard, or start the clock on the first card touched; show what each staged card is adding.
+12. Elite mechanic "End your turn with GUARD up" (anchor) and the "?" intent: no explanation of what happens if I fail, and tapping or holding them printed nothing. Severity 3. SEEN shots/156-158. Fix: tap opens a plain description.
