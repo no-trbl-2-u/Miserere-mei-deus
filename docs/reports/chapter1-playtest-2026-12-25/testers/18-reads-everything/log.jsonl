@@ -3350,3 +3350,48 @@
 {"t":"2026-12-25T10:32:46.629Z","screen":"/inventory","action":"look","args":[]}
 {"t":"2026-12-25T10:32:51.229Z","screen":"/inventory","action":"tap","args":["EQUIP"]}
 {"t":"2026-12-25T10:32:53.981Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:32:57.460Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:33:00.219Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:33:00.359Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:33:12.053Z","screen":"/exploration","action":"pinch","args":["195","420","0.3"]}
+{"t":"2026-12-25T10:33:14.017Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:33:14.753Z","screen":"/exploration","action":"pinch","args":["195","420","0.4"]}
+{"t":"2026-12-25T10:33:16.722Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:33:18.202Z","screen":"/exploration","action":"drag","args":["195","500","195","380","500"]}
+{"t":"2026-12-25T10:33:19.773Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:33:19.957Z","screen":"/exploration","action":"shot","args":["map","overview"],"file":"shots/152-map-overview.webp"}
+{"t":"2026-12-25T10:33:20.017Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:33:22.996Z","screen":"/exploration","action":"drag","args":["120","250","300","450","600"]}
+{"t":"2026-12-25T10:33:24.563Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:33:24.699Z","screen":"/exploration","action":"shot","args":["map","overview2"],"file":"shots/153-map-overview2.webp"}
+{"t":"2026-12-25T10:33:24.774Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:33:32.646Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:33:34.907Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:35.152Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:33:38.621Z","screen":"/exploration","action":"tap","args":["229","465"]}
+{"t":"2026-12-25T10:33:41.383Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:33:41.531Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:33:43.797Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:43.920Z","screen":"/exploration","action":"tap","args":["100","495"]}
+{"t":"2026-12-25T10:33:46.703Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:33:46.812Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:33:49.112Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:49.336Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:33:51.892Z","screen":"/exploration","action":"tap","args":["268","484"]}
+{"t":"2026-12-25T10:33:54.696Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:33:54.800Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:33:57.064Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:57.223Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:33:59.352Z","screen":"/exploration","action":"tap","args":["197","455"]}
+{"t":"2026-12-25T10:34:02.109Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:34:02.370Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:34:04.264Z","screen":"/exploration","action":"note","text":"Riverbank treasure"}
+{"t":"2026-12-25T10:34:04.384Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:34:08.598Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:34:08.662Z","screen":"/cache","action":"shot","args":["treasure","riverbank"],"file":"shots/154-treasure-riverbank.webp"}
+{"t":"2026-12-25T10:34:10.543Z","screen":"/cache","action":"note","text":"take the goods from the jar; deck is fine"}
+{"t":"2026-12-25T10:34:10.560Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T10:34:14.276Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:34:14.359Z","screen":"/cache","action":"shot","args":["treasure","result"],"file":"shots/155-treasure-result.webp"}
+{"t":"2026-12-25T10:34:17.500Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:34:21.262Z","screen":"/exploration","action":"wait","args":["3000"]}
