@@ -8,3 +8,6 @@ Start: 2026-12-25T11:24:39Z UTC.
 ## Plan
 - Thin, upgrade, and keep the deck at the 10-card floor where possible; take only cards that are clearly better than grey.
 - Find the best engine (Blood Price SACRIFICE+Globals, Defender THORNS, Merciful RADIANCE are candidates) from what the run offers.
+
+## Deviation to report
+While looking for the lighthouse (about 12:10-12:35 UTC) I sometimes put several map-node taps in one shell `for` loop to read node names. The brief forbids tapping in a loop; some of those taps moved me to already-visited neighbours. No card, die, reward or fight choice was ever looped or scripted. From 12:43 UTC on: one tap per command.

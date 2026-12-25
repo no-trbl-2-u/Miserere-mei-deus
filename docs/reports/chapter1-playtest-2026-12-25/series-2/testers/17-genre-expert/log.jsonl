@@ -2891,3 +2891,63 @@
 {"t":"2026-12-25T12:43:26.632Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T12:43:26.811Z","screen":"/deck","action":"tap","args":["237","831"]}
 {"t":"2026-12-25T12:43:29.172Z","screen":"/deck","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:43:36.329Z","screen":"/deck","action":"tap","args":["93","831"]}
+{"t":"2026-12-25T12:43:38.649Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:43:38.811Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:43:40.838Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:43:41.849Z","screen":"/exploration","action":"pinch","args":["195","450","0.5"]}
+{"t":"2026-12-25T12:43:43.571Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:43:43.951Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:43:50.507Z","screen":"/exploration","action":"tap","args":["253","467"]}
+{"t":"2026-12-25T12:43:53.857Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:43:54.200Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:43:56.286Z","screen":"/exploration","action":"tap","args":["276","424"]}
+{"t":"2026-12-25T12:43:59.122Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:44:01.056Z","screen":"/exploration","action":"note","text":"Back Lanes hazard: unexplored road north"}
+{"t":"2026-12-25T12:44:01.242Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:44:01.742Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:44:01.743Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:44:05.960Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:44:06.003Z","screen":"/hazard","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"Back Lanes hazard: unexplored road north\"; tap \"TRAVEL HERE\"; wait 4000; tap \"SKIP\"; wait 2500; see"}
+{"t":"2026-12-25T12:44:09.583Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T12:44:11.512Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:44:11.638Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:44:15.607Z","screen":"/hazard","action":"note","text":"Sure Footing powered first for 2 draws before deciding the rest"}
+{"t":"2026-12-25T12:44:16.198Z","screen":"/hazard","action":"drag","args":["162","770","195","530","300"]}
+{"t":"2026-12-25T12:44:17.225Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T12:44:17.848Z","screen":"/hazard","action":"drag","args":["200","460","157","580","300"]}
+{"t":"2026-12-25T12:44:19.080Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:44:20.787Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:44:22.750Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T12:44:24.274Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:44:26.919Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T12:44:28.544Z","screen":"/hazard","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:44:28.654Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:44:32.030Z","screen":"/hazard","action":"drag","args":["200","460","195","600","400"]}
+{"t":"2026-12-25T12:44:33.362Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:44:33.398Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T12:44:35.024Z","screen":"/hazard","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:44:38.130Z","screen":"/hazard","action":"drag","args":["130","460","195","600","400"]}
+{"t":"2026-12-25T12:44:39.457Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:44:39.569Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:44:43.034Z","screen":"/hazard","action":"note","text":"short on red dice: stage everything for max Force"}
+{"t":"2026-12-25T12:44:43.630Z","screen":"/hazard","action":"drag","args":["129","777","195","530","250"]}
+{"t":"2026-12-25T12:44:44.556Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T12:44:45.180Z","screen":"/hazard","action":"drag","args":["261","777","195","530","250"]}
+{"t":"2026-12-25T12:44:46.123Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T12:44:46.730Z","screen":"/hazard","action":"drag","args":["195","768","195","530","250"]}
+{"t":"2026-12-25T12:44:47.653Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T12:44:50.102Z","screen":"/hazard","action":"note","text":"Read the Wind: convert the blank die, then power a Haul"}
+{"t":"2026-12-25T12:44:50.115Z","screen":"/hazard","action":"tap","args":["311","682"]}
+{"t":"2026-12-25T12:44:51.342Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:44:51.453Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:44:54.264Z","screen":"/hazard","action":"tap","args":["80","682"]}
+{"t":"2026-12-25T12:44:55.689Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:44:57.376Z","screen":"/hazard","action":"note","text":"12/18 Force: confirm before time runs out"}
+{"t":"2026-12-25T12:44:57.405Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T12:45:00.630Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:45:00.687Z","screen":"/hazard","action":"shot","args":["hazard","backlanes-result"],"file":"shots/129-hazard-backlanes-result.webp"}
+{"t":"2026-12-25T12:45:03.214Z","screen":"/hazard","action":"tap","args":["195","646"]}
+{"t":"2026-12-25T12:45:03.703Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:45:03.704Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:45:07.069Z","screen":"/exploration","action":"wait","args":["3000"]}
