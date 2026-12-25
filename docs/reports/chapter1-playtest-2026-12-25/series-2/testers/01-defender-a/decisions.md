@@ -98,3 +98,6 @@ Rose Wrap+ PAID turn 1, Barbed Wall, Spiked Shell+ on the attack turn. THORNS re
 
 ## 33. Bilge-Stalker (Bridge Approach, L5 foe 140)
 Spiked Shell+ with 33 THORNS: 117 damage on one enemy attack. 5 rounds. Reward: Loose the Barbs (THORNS). Level 5: Heart.
+
+## 34. Brine-Widow (Town Gate, 140 VITAE)
+Overgrowth at THORNS 27 -> 54. Ended at THORNS 68. Again: yes. Reward skipped (no Defender).
