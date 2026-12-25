@@ -84,3 +84,7 @@
 
 ## Quest 3 turn-in (Keep Gate)
 - Mirror Brooch (MIND +5, Borrowed Light). Empty slot, wore it. Again: yes.
+
+## Fight: The Saint Beneath (boss, 640 VITAE)
+- T1 Siphon+, Rose Wrap, guard. Then second Rose Wrap, Open Vein, Slow Drip+. LEECH: 13, 28, 33, 56. Blood for Blood X=12 and Full Tally+ as extras. About 9 rounds, never under 154 of 212. Barnacle junk only clogged the hand. Again: yes; the globals plus LEECH decide it, the rest is waiting.
+- Reward: Returned Twofold (Blood Price) over Reclaim and Overgrowth.
