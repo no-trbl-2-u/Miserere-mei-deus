@@ -83,3 +83,7 @@
 - Two Blood for Blood+ did ~200 of 264. Reward: Open Vein. Again: yes.
 ## Keep Gate
 - Turned in the Paid Key: Mirror Brooch (Defender relic, +5 Mind). Wore it (second slot empty; nothing given up). Accepted "The Saint Beneath".
+## Boss: The Saint Beneath, try 1 (640 VITAE, SEEN shots/161-168)
+- Word, LEECH, four Blood for Blood plays (276 dmg), Rose Wrap, thorns. Lost around 240 boss VITAE (GUESS from last reading 248).
+- Cause: Barnacle cards filled the hand (3-4 of 5); I never found how to scrap them; self-damage cards kept costing VITAE.
+- Again: would learn SCRAP first, and stop paying VITAE under 100.
