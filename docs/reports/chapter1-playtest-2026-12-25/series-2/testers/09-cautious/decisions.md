@@ -34,3 +34,7 @@
 
 ## Hazard, Back Lanes (puzzle, 60 s)
 - Goal Force 18 / Escape 4. Staged all four cards (12/4). My dice (blue, purple, blank) could not power the red Force cards. Confirmed: fell short, -4 VITAE, two potions. Again: I would read the converter text first; the 60 s clock is too short to read four cards.
+
+## Fight 7, Coralback (Upper Town, level 5, 105 VITAE)
+- Upgraded dice (mostly all 4 live) + Siphon+ (LEECH 6). Once LEECH 13 was up I only pressed END for the last 5 turns. 10 rounds, 164/164 at the end.
+- Reward: Searing Mend / Forfeit Strike / Weight of Grace. Took Searing Mend. Level 3: +1 Heart.
