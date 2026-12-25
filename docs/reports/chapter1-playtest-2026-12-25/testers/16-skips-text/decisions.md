@@ -15,3 +15,5 @@ Options: Scarred Resolve, Hedge Strike, Absolve at Dawn (rare). Picked: Absolve 
 Staged Unbroken Oath + Iron Grip with the two dice (21), then Sure Footing and Headlong Dive free (27), confirm. Result: cleared, +XP, Greater Healing Potion, +12 shillings. Again: yes.
 ## 8. Bulwark Mace (sparing Coralback)
 Options: wear now / satchel. Picked: wear now (DEAL +2 while GUARD holds). Why: my deck has Wards. Takes off Opening Blade. Again: yes (GUESS).
+## 9. Reward after Bilge-Stalker
+Options: Weight of Grace, Rummage, Barbed Wall. Picked: Barbed Wall (Guard 5, Thorns 3). Why: guard feeds the mace. Again: yes (GUESS).
