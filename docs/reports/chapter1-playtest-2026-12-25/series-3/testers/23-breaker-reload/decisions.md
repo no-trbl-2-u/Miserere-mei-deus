@@ -33,3 +33,6 @@
 
 ## Siphoning Blade
 - Options: wear now (HEAL 3 per DEAL) or satchel. Picked wear: VITAE 100, deck is all DEAL. Again: yes.
+
+## Coralback (Field Road) reward
+- Options: Uneven Trade, Drink the Rain, Slow Drip, nothing. Nothing: deck is enough.
