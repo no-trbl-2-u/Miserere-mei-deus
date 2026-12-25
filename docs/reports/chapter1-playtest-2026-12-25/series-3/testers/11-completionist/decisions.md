@@ -47,3 +47,6 @@
 
 ## D14 Crane Quay
 - Forfeit Strike + thorns + LEECH ended a 81-VITAE crab in about 6 turns, no VITAE lost net. Reward skipped to keep the deck at 17.
+
+## D15 Harbour Light Pier
+- Second Net-Mender. Exiled the dead Reckoning mid-fight. Skipped the reward again.
