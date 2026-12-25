@@ -6,3 +6,4 @@
 | 2 | Rose Wrap in play (turn 2) | hold / play | play with purple die | blood for thorns | thorns chipped the crab | yes |
 | 3 | Bird button (44,204) | ignore / tap | tapped | expected info or attack | The Open Hand fired at once: foe healed 7 | no |
 | 4 | Reward 1 | Grace Called Due / Kindled Prayer / Dawn Bulwark | Dawn Bulwark | RADIANCE 10 | taken | tbd |
+| 5 | Reward 2 | Absolve at Dawn / Offer of Peace / Steady Pulse / nothing | Offer of Peace | MERCY burst is the only damage | taken | tbd |

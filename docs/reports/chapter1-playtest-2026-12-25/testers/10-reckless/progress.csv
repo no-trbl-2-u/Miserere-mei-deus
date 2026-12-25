@@ -1,3 +1,4 @@
 stop,level,health,money,deck,relics_and_gear
 start,1,158/158,0,"Draw the Fever,Blow x3,Siphon,Ward x2,Word x2,Rose Wrap","Opening Blade,Bracing Coat,Suppliants Ring"
 after Quay-Crab,1,155/158,6,"Draw the Fever,Blow x3,Siphon,Ward x2,Word x2,Rose Wrap,Dawn Bulwark","Opening Blade,Bracing Coat,Suppliants Ring"
+after Coralback,1,155/158,12,"Draw the Fever,Blow x3,Siphon,Ward x2,Word x2,Rose Wrap,Dawn Bulwark,Offer of Peace","Opening Blade,Bracing Coat,Suppliants Ring"
