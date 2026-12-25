@@ -13,3 +13,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Bilge-Stalker",5,11,177,177,6,win,0,1,hand
 "The Wrecker (elite)",6,11,183,171,8,win,0,2,hand
 "The Wreckmaster (elite)",7,11,194,184,?,win,0,2,hand
+"The Saint Beneath (boss)",8,11,190,142,11,win,0,3,hand

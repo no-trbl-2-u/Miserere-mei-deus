@@ -12,3 +12,6 @@ Screen: combat. Expected: see what dealt the last damage. Happened: foe showed 2
 
 ## SCRAP target not visible (severity 2)
 Screen: combat, hand with only Barnacles. Expected: a SCRAP zone to drop on, since the text says "drag a card onto SCRAP for Conviction". Happened: no element labelled SCRAP on screen (SEEN, log ~13:40, boss turn 2); dragging onto CONVICTION did nothing. Fix: draw the SCRAP target whenever the hint is shown.
+
+## Signature skill icons have no names until used (severity 2)
+Screen: combat, left column (dove, diamond, mirror). Expected: tap or hold shows what a skill does before spending. Happened: hold showed nothing; dove spent 4 Conviction at once and foe VITAE read 569 then 583 (SEEN log boss turn 6; why it rose is a GUESS). Fix: hold-to-read with name and effect.
