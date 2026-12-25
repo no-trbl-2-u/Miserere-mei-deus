@@ -36,3 +36,10 @@ SEEN: log fights 1 and 3 (Siphon staged instead of Grace, Ward instead of Fever)
 ## U11 Level-up sheet: COMMIT is below the fold with no scroll cue (sev 3)
 Saw only points and stats; the confirm button needed a drag. Screenshot: shots/041-character-ascend-heart.webp
 ## U12 Stats HEART/BODY/MIND give no explanation of effect on the level-up sheet (sev 2)
+
+## U13 Shop carousel: swipe stops at card 2 of 5; tapping the side card is the only way on (sev 3, SEEN, shots/059 and log)
+## U14 Shop gear and cards carry no family tag, so "set" collecting is guesswork (sev 2)
+
+## Delights
+- Blacksmith die faces drawn as a net; hone and temper read at a glance; one-card upgrade shows before and after numbers.
+- Level-3 boss-like MERCY bursts feel great.

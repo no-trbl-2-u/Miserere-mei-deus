@@ -55,3 +55,9 @@ Grace burst early, Open Hand, let the MERCY clock run (76 to 29) instead of spen
 
 ## D18 Reward 7: Searing Mend / Nettle Poke / Callus
 Picked: Searing Mend. Why: heal that damages; likely the Merciful offer (GUESS, unmarked).
+
+## D19 Harbour Town shop (69 sh)
+Options: Lacquer the Plate, Vigil, Cracking Swing, Collect the Debt, Don the Brambles (6 sh); gear Bloodward Mail, Bulwark Mace, Wreck-Salvor's Harness (40 sh); remove card (5 sh). Picked: Vigil (MERCY each turn) and removed Rose Wrap. No gear named Merciful. Again: yes.
+
+## D20 Blacksmith
+Upgraded Vigil (MERCY 1 to 2, HEAL 1 to 3), honed HEART die 3 times (4 MISS to 1), tempered once (2 BOON). Skipped Boat-Breaker's Hook (40 sh, weapon, not Merciful). Why: Merciful cards use the heart die. Again: yes.
