@@ -23,3 +23,4 @@
 - High Pass cache: goods (2 potions + 6 shillings) over a card.
 - Sealed cave: took the Keep Causeway elite (reckless) after one healing potion (140->160).
 - Elite reward: Bloodward Mail (GUARD 2 per SACRIFICE) worn; card: Blood for Blood (X SACRIFICE, DEAL 3X). Would do again.
+- Levels 7-8 points: BODY, BODY.
