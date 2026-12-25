@@ -1,0 +1,14 @@
+# UX (severity 1-4)
+
+## Next goal log
+
+| stop | next goal | what told me |
+|---|---|---|
+
+| Gallows Crossroads | Find the men of the boat (tracker + memoir) | bottom-left quest card; no direction, no map marker |
+
+## Problems
+
+## Delights
+- [2] combat, Barnacle card. Face says "utility"; dragging it does nothing, no refusal message. Expected: play it, or a reason. HOWTOPLAY says "clear them". SEEN fight1 turn 4 (log ~11:4x). Fix: print "falls off when you spend a body die".
+- [2] combat, Dawn Bulwark (paid, gold die) at 158/158 VITAE: foe stayed 56. RADIANCE hits only for what it healed; nothing on the card or board warned. SEEN fight2 t3, log. Fix: show "0 (full VITAE)" on the card.
