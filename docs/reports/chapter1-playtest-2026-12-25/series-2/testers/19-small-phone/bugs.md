@@ -24,3 +24,11 @@ How often: 1/1. Shot: 038.
 Steps: Coralback turn 4: Rose Wrap with "APPLY HEART DIE", then Word with "APPLY BODY DIE".
 Expected: chain step 2 of 3 (heart, body, mind per the game model). Actual: "MOMENTUM BROKEN".
 How often: 1/1. Shot: 042.
+
+## B6. Hazard: CONFIRM sits on top of the fourth staged/hand card (SEEN)
+Steps: Back Lanes hazard at 360x740, stage four cards, then drag the rightmost card.
+Expected: CONFIRM clear of cards. Actual: the CONFIRM disc covers the right card and its APPLY button; my drag starting there ended the round early ("FELL SHORT", 0:15 left).
+How often: 1/1. Shots: 123, 124. (That the drag triggered CONFIRM is GUESS; the overlap is SEEN.)
+
+## B7. Removal list and buttons crowd at 360px (SEEN)
+Village shop "Remove a card": only 3.5 rows of the list fit above LEAVE THE SHOP, no scroll cue. Shot: 112.

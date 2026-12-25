@@ -25,3 +25,5 @@
 | 16 | Fight | SCRAP target visible when the hint says "drag a card onto SCRAP" | no SCRAP zone or label on screen at 360x740; dragging just played the card | 4 | 097, 098 | show a fixed SCRAP slot |
 | 17 | Fight turn 1 | some die to use | 4 of 4 dice missed (seen once in 6 fights) | 2 | 097 | guarantee one live die on turn 1 |
 | 18 | Map | current zoom shows neighbours | after tabs/fights the map re-frames; the recenter button zooms in, which helps a lot; default zoom is too far for 360px | 2 | 009, 093 | open the map at the recenter zoom |
+| 19 | Hazard | time to read | 60s clock starts on a screen with 4 cards of 70px and unlabelled card colours; could not read text in time | 3 | 122, 123 | pause until first card move, or longer on first hazard |
+| 20 | Map | tap reads a node | tapping a visited neighbour moves at once, with no panel | 3 | log 2026-12-25 | confirm like new nodes |
