@@ -26,3 +26,5 @@ Options: Grace Called Due, Spread the Mantle, Brimming. Picked: Grace Called Due
 - Do not drag near Rose Wrap when no die fits.
 - Play Overflowing Cup while the foe is hurt for Mercy; Absolve at Dawn then deals damage each turn.
 - Keep Wards: Bulwark Mace adds damage while guard holds.
+## 11. Hazard: Back Lanes
+Staged all four cards, tried blank-to-wild conversion on Read the Wind, ran out of time. Result: fell short (66%), some XP and a potion, a little VITAE lost. Again: no; stage force cards first.

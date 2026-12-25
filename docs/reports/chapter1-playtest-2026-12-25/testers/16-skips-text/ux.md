@@ -13,3 +13,4 @@
 - [1] Delight: the hazard is tense and clear once the progress bar moves. SEEN.
 - [3] A player who skips text is told the last session "crashed" when nothing did. SEEN shots/038. Fix: do not report a rejected audio play() as a crash.
 - [3] Map: no legend or route to the objective. After "go down under the keep" nothing marks the keep; distant nodes do nothing when tapped, visited ones move you at once with no confirm. SEEN shots/037.
+- [3] Hazard "Back Lanes": the convert card (blank die to wild) plus per-card APPLY buttons are unexplained under a 60 s timer; a tap on a staged card takes it back. Ended 66%. SEEN shots/043, 044.
