@@ -13,6 +13,7 @@ import type { GameState, RunLogEntry } from '../types';
 import type { PersistenceAdapter } from '../persistence/types';
 import { FloatEye, QuayCrab } from '../../Enemy/enemy.library';
 import { createMapState } from '../../World/map.registry';
+import { AUTHORED_QUESTLINES } from '../../World/quest.library';
 import { resolveMapEvent } from '../../World/MapEvents/resolve-map-event';
 import { walkRoadTo } from '../../World/world.reducer';
 import { mockSequentialRng } from '../../test-utils/rng';
@@ -133,6 +134,14 @@ describe('A1: what the run log records', () => {
         s = turnIn(arrive(s, 'qA'), MAIN_LINE, 1);
         expect(s.quests.completed).toContain(MAIN_STEP_1);
         expect(errands(s)).toEqual([]);
+    });
+
+    // Only `turnInQuestStep` logs an errand: a shipped line ending any other way would log none.
+    it('every authored questline ends on a turn-in, so finishing it logs its errand', () => {
+        for (const line of AUTHORED_QUESTLINES) {
+            const last = line.steps.reduce((a, b) => (b.step > a.step ? b : a));
+            expect([line.id, last.settle]).toEqual([line.id, 'turn-in']);
+        }
     });
 
     it('a death that ends the run leaves an empty log, on the disk too', () => {

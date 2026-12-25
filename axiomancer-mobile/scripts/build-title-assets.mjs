@@ -98,7 +98,7 @@ export function wordmarkTextOptions() {
   }
 }
 
-async function renderWordmark(sharp, widthPx) {
+export async function renderWordmark(sharp, widthPx) {
   // Render large, trim to ink, then fit to the target width.
   const big = await sharp({ text: wordmarkTextOptions() }).png().toBuffer()
   return sharp(big).trim({ threshold: 1 }).resize({ width: widthPx }).png().toBuffer()

@@ -10,6 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import SettingsTabScreen from '@/app/(tabs)/settings/index';
 import SettingsScreen from '@/app/settings/index';
 import { createMemorySlotStore } from '@/state/persistence/memorySlotStore';
+import { FEEDBACK_COPY } from '@/state/presenters/settings.engine';
 import { DEFAULT_SETTINGS, createSettingsStore } from '@/state/settings';
 import { createAppStore } from '@/state/store';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -220,6 +221,38 @@ describe('SEND FEEDBACK', () => {
         expect(mockSendFeedback).toHaveBeenCalledTimes(2);
         expect(screen.queryByTestId('feedback-sheet-text')).toBeNull();
         expect(screen.getByTestId('settings-feedback-thanks')).toBeTruthy();
+    });
+
+    const typeAndPick = () => {
+        act(() => { fireEvent.changeText(screen.getByTestId('feedback-sheet-text'), 'the map jumps'); });
+        act(() => { fireEvent.press(screen.getByTestId('feedback-sheet-kind-bug')); });
+    };
+
+    it('while the post is pending it says so, disables SUBMIT and ignores a second press', async () => {
+        let resolve: (sent: boolean) => void = () => undefined;
+        mockSendFeedback.mockReturnValueOnce(new Promise<boolean>((r) => { resolve = r; }));
+        mount(false);
+        open();
+        typeAndPick();
+        act(() => { fireEvent.press(screen.getByTestId('feedback-sheet-submit')); });
+        expect(screen.getByTestId('feedback-sheet-status').props.children).toBe(FEEDBACK_COPY.sending);
+        expect(screen.getByTestId('feedback-sheet-submit').props.accessibilityState?.disabled).toBe(true);
+        act(() => { fireEvent.press(screen.getByTestId('feedback-sheet-submit')); });
+        expect(mockSendFeedback).toHaveBeenCalledTimes(1);
+        await act(async () => { resolve(true); });
+        expect(screen.queryByTestId('feedback-sheet-text')).toBeNull();
+    });
+
+    it('a post that rejects keeps the draft, says it was not sent and re-arms SUBMIT', async () => {
+        mockSendFeedback.mockRejectedValueOnce(new Error('offline'));
+        mount(false);
+        open();
+        typeAndPick();
+        await act(async () => { fireEvent.press(screen.getByTestId('feedback-sheet-submit')); });
+        expect(screen.getByTestId('feedback-sheet-status').props.children).toBe(FEEDBACK_COPY.failed);
+        expect(screen.getByTestId('feedback-sheet-text').props.value).toBe('the map jumps');
+        expect(screen.getByTestId('feedback-sheet-submit').props.accessibilityState?.disabled).toBe(false);
+        expect(screen.queryByTestId('settings-feedback-thanks')).toBeNull();
     });
 
     it('CANCEL and the back gesture close it and the text is gone on reopening', () => {

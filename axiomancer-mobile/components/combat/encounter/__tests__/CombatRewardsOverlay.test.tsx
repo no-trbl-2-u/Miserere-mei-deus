@@ -148,6 +148,14 @@ describe('CombatRewardsOverlay', () => {
         expect(screen.getByTestId('combat-reward-preview-flavor')).toBeTruthy();
     });
 
+    it('the preview of a marked card explains its mark', () => {
+        const salve = cardLibrary.find((c) => c.name === 'Salve')!.id;
+        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([salve])} onPick={() => undefined} />).tree);
+        fireEvent.press(screen.getByTestId(`combat-reward-${salve}`));
+        fireEvent.press(screen.getByTestId(`combat-reward-${salve}`));
+        expect(within(screen.getByTestId('combat-reward-preview')).getByTestId('combat-free-mark-legend')).toHaveTextContent(/^SPLIT TILE: /);
+    });
+
     it('the preview floats the keyword ledger above and outside the card panel', () => {
         renderOverlay();
         fireEvent.press(screen.getByTestId(`combat-reward-${OFFER_IDS[2]}`));
