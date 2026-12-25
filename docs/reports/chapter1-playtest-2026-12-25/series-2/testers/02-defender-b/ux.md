@@ -19,3 +19,4 @@
 - Wreckmaster stands again at the Keep Causeway after "you cut him down" (no notice this time; Glass-Boy respawn was announced at a fire). Feels like lost progress. Severity 2. shots/110.
 - [3] /exploration: "The Saint Beneath: Ready to turn in" gives no place; the turn-in is at the River Bridge, about 10 single-node moves from the boss. Expected: place named, or travel to visited nodes. SEEN shots 115-125.
 - Delight: each story entry in the Book of Deeds retells the quest step plainly; the ending lands.
+- [2] /exploration: tapping a node that is not adjacent gave no feedback that I saw (lead says "This path is sealed" shows; I did not observe it). I reloaded, thinking the map had frozen. SEEN shots/118.

@@ -32,7 +32,5 @@ Steps: play past Walled Manor, reload the page. Expected: normal load. Actual: b
 ## B7 Browser Back/close on New Game screen does not return to the game
 Steps: on the crash report press browser Back > "NEW GAME / WHO WALKS" opens; tap the X. Expected: previous screen. Actual: nothing; browser Forward was needed. How often: 1. GUESS only reachable by browser history on web.
 
-## B8 Map ignores node taps after a long session (second time); reload fixes it
-Steps: after the boss, tap adjacent visited nodes on the map (tried 8+). Expected: move. Actual: nothing; only some taps moved. Reload, then the same tap moved at once. Crash banner appeared again after reload. How often: 2 (B6 case too). shots/118. GUESS the earlier "non-adjacent node" reading in B6 was wrong for part of it.
-
-Frequency update B8: reload confirmed to fix it twice, both after the boss. The B6 occurrence may have been my tapping a non-adjacent node.
+## B8 RETRACTED: map "ignoring taps"
+The taps were on nodes not next to me. After a reload the same far tap still did nothing; the adjacent one moved. Map rule confirmed by the lead after the run. Not a bug. See ux.md (no feedback seen). The same likely explains the Walled Manor case in B6; the audio-rejection crash report there stands.
