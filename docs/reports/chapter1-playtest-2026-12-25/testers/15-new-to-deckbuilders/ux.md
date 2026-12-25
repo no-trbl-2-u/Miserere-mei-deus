@@ -1,0 +1,14 @@
+# UX problems (screen / expected / happened / severity 1-4 / shot / fix)
+1. Character select (shot 004): HEART/BODY/MIND, relic have no explanation; tapping relic does nothing. Sev 2. Fix: tap for tooltip.
+2. All menus (007-012): no tutorial or help; bottom tab icons have no labels. Sev 3. Fix: labels and a how-to-play page.
+3. Map (013-015): node icons have no legend. Sev 2. Fix: legend.
+4. Combat start (018): no explanation of dice, die faces (blank ring vs gem), costs 1/3/14% on card corners, red sword intent with no number. Sev 4 for a first-timer. Fix: first-fight coach marks.
+5. Momentum help (019): names HEART/BODY/MIND but never which colour is which; learned by dropping a blue die and seeing "APPLY MIND". Sev 3. Fix: colour + icon in the help.
+6. Conviction popup (022): button reads GLOSSARY but I saw no glossary open. Sev 2.
+7. The Open Hand (023): "MERCY 7 on the foe: it heals 7... when the clock runs out": could not understand what clock or why heal the foe. Sev 3.
+8. Playing a card: drag, then drag a die, then APPLY; some drags of a free card played at once, others waited on APPLY (035, 038). Sev 2. GUESS on cause.
+9. "BARNACLE 1 if WARD holds" (034): did not understand WARD vs my Ward card. Tapping it says nothing. Sev 3.
+10. Momentum broken after playing Rose Wrap with the gold die (033), no explanation why. Sev 2.
+
+## Delights
+- Art and mood; node preview with BACK / TRAVEL HERE (014); card inspect with plain keyword tooltips (020); reward hold shows both free and die values.
