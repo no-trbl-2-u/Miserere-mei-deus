@@ -49,3 +49,9 @@ Mistake: Reckoning once applied free by overlap.
 
 ## D16 Reward 6: Open the Wound / Crack the Armour / Quiet Breath
 Picked: Open the Wound (tagged "Merciful trial card, Engine sub-lane"). Why: family. Doubt: it is SACRIFICE + DRAW, no MERCY. 
+
+## D17 Fight 7 (Brine-Widow 105, Town Gate)
+Grace burst early, Open Hand, let the MERCY clock run (76 to 29) instead of spending Reckoning. Level 3. Again: yes.
+
+## D18 Reward 7: Searing Mend / Nettle Poke / Callus
+Picked: Searing Mend. Why: heal that damages; likely the Merciful offer (GUESS, unmarked).
