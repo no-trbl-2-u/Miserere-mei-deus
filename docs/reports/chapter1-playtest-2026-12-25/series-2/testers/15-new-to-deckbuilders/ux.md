@@ -41,3 +41,4 @@
 | 23 | combat | card stages before commit | cards with no matching die play FREE the moment they are dragged up; several cards were spent by accident (Hunker Down, Not Yet, Dawn Bulwark) | 3 | - | always show APPLY/cancel |
 | 24 | smith upgrade | tap HOLD to confirm | HOLD needs a long press; tapping did nothing and said nothing | 3 | - | label it "press and hold" |
 | 25 | village | spend money wisely | honing miss faces is huge but nothing tells a new player | 2 | 050 | hint |
+| 26 | hazard | converted die and APPLY understandable | 60s clock; "convert X to gold" and APPLY buttons under cards unclear; fell short at 66% | 4 | - | tutorial or pause |
