@@ -4031,3 +4031,43 @@
 {"t":"2026-12-25T18:43:47.838Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
 {"t":"2026-12-25T18:43:48.015Z","screen":"/combat-encounter","action":"look","args":[]}
 {"t":"2026-12-25T18:43:52.417Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"TAKE NOTHING\"","line":"tap \"TAKE NOTHING\"; wait 3000; see"}
+{"t":"2026-12-25T18:43:55.618Z","screen":"/combat-encounter","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:43:57.878Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:43:58.064Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:44:01.493Z","screen":"/combat-encounter","action":"drag","args":["195","600","195","300","600"]}
+{"t":"2026-12-25T18:44:03.049Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:44:03.231Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
+{"t":"2026-12-25T18:44:07.001Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:44:07.275Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:44:15.177Z","screen":"/exploration","action":"tap","args":["269","424"]}
+{"t":"2026-12-25T18:44:18.948Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:44:19.294Z","screen":"/exploration","action":"tap","args":["289","496"]}
+{"t":"2026-12-25T18:44:23.059Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:44:25.094Z","screen":"/exploration","action":"tap","args":["328","473"]}
+{"t":"2026-12-25T18:44:28.880Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:44:29.192Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:44:33.009Z","screen":"/exploration","action":"tap","args":["144","536"]}
+{"t":"2026-12-25T18:44:36.807Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:44:37.132Z","screen":"/exploration","action":"tap","args":["185","478"]}
+{"t":"2026-12-25T18:44:40.923Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:44:41.238Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:44:45.250Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T18:44:46.856Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:44:47.020Z","screen":"/exploration","action":"tap","args":["179","404"]}
+{"t":"2026-12-25T18:44:50.795Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:44:51.210Z","screen":"/exploration","action":"tap","args":["111","369"]}
+{"t":"2026-12-25T18:44:55.004Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:44:58.775Z","screen":"/exploration","action":"tap","args":["237","534"]}
+{"t":"2026-12-25T18:45:02.546Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:45:02.931Z","screen":"/exploration","action":"tap","args":["287","556"]}
+{"t":"2026-12-25T18:45:06.753Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:45:07.060Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:45:09.081Z","screen":"/exploration","action":"note","text":"treasure: Pier End"}
+{"t":"2026-12-25T18:45:09.216Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:45:13.437Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:45:13.491Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:45:16.145Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T18:45:19.862Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:45:19.924Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:45:22.649Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:45:25.924Z","screen":"/exploration","action":"wait","args":["2500"]}

@@ -25,3 +25,4 @@ stop,level,health,money,deck,relics_and_gear
 "after fight 16 Sea Cave",8,235,192,"unchanged (13)","unchanged"
 "after quest step 1 (Fishermen Camp)",8,?,192,"unchanged (13)","+Ruby Signet (worn)"
 "after fight 17 Long Pier",8,253,204,"unchanged (13)","+Ruby Signet (worn)"
+"after treasure Pier End",8,?,212,"unchanged (13)","+healing potion"
