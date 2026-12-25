@@ -3416,3 +3416,12 @@
 {"t":"2026-12-25T13:09:51.624Z","screen":"/exploration","action":"tap","args":["224","344"]}
 {"t":"2026-12-25T13:09:53.702Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T13:09:54.196Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:09:58.684Z","screen":"/exploration","action":"note","text":"Keep Causeway elite"}
+{"t":"2026-12-25T13:09:58.969Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:10:03.709Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:10:03.808Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T13:10:04.292Z","screen":"/combat-encounter","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T13:10:04.293Z","screen":"/combat-encounter","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T13:10:09.033Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T13:10:09.107Z","screen":"/combat-encounter","action":"shot","args":["causeway","prelude"],"file":"shots/108-causeway-prelude.webp"}
+{"t":"2026-12-25T13:10:09.172Z","screen":"/combat-encounter","action":"look","args":[]}
