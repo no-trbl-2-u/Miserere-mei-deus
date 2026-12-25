@@ -67,3 +67,4 @@ Left it in the satchel: Opening Blade's +2 Conviction special fuels The Open Han
 28. Elite The Half-Taken (264 HP): Rose Wrap++ and Crack the Armour+ early, then Mended Wrath under VULNERABLE did about 45 in one card, Owed in Blood. Bulwark Mace to the satchel (keep Opening Blade). Card reward Steady Pulse over Absolve at Dawn / Open Vein. Again: yes.
 29. Mirror Brooch (+5 MIND, REFLECT signature) vs keeping Ruby Signet (+5 HEART, Owed in Blood). Pick: satchel. Why: HEART build, Owed in Blood is the finisher. Again: yes.
 30. Level 8 point: HEART (14). VITAE 200.
+31. Boss The Saint Beneath (640 HP). Plan: VULNERABLE to the cap, Rose Wrap++ THORNS, heal to stay full, spend BODY dice to shed BARNACLE, Owed in Blood at 4 Conviction. TANGLE blocked free plays twice; paying with dice worked. THORNS under VULNERABLE took 198 in one foe turn. Won first try, never below 165 VITAE. Again: yes.
