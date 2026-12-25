@@ -21,4 +21,5 @@ stop,level,health,money,deck,relics_and_gear
 "Harbour Town (village)",5,200/200,29,"Blow x1, Ward x1, Word x2, Rose Wrap, Siphon, Spread the Mantle, Sanctuary, Weight of Grace+, Bristling Blow, Offer of Peace, Grace Called Due x2, Steady Pulse, Blood for Blood, Crack the Armour+","Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Ruby Signet; potions; dice honed/tempered"
 "Back Lanes (hazard fell short, -4 VITAE, +13 XP, potion)",5,196/200,29,"as before","as before"
 "Upper Town (fight)",5,200/200,44,"as before (16-17 cards)","Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Ruby Signet; potions"
-"Cliff Crossroads (fight, level 6)",6,?,62,"as before","Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Ruby Signet; potions"
+"Cliff Crossroads (fight, level 6)",6,203/212,62,"as before","Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Ruby Signet; potions"
+"Cliff Road (rest: upgrade Offer of Peace+)",6,203/212,62,"as before","as before"
