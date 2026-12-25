@@ -53,3 +53,8 @@
 - Steps: travel to The Back Lanes (HAZARD), on the intro card reload the page.
 - Expected: the hazard returns.
 - Actual: black screen with no text (SEEN shots/057); Back shows the map standing on the node; a further reload does not reopen the hazard. VITAE unchanged (157/158), so it is dodged for free. SEEN shots/056, 057. 1/1.
+
+## B10. Blood for Blood PAID uses X = 1 (severity 3)
+- Steps: stage Blood for Blood, drag a body or gold die onto it, APPLY.
+- Expected: a way to choose X (max 12), or X = max affordable.
+- Actual: VITAE drops 1 and the foe loses about 1 (SEEN 148 to 147, foe 139 to 138; earlier 155 to 154, 93 to 90, and 158 to 157, 28 to 24). FREE (SACRIFICE 3, DEAL 9) is far better than PAID. No stepper seen. 3/3.
