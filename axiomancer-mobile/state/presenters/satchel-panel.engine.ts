@@ -95,11 +95,11 @@ export interface SatchelPanelViewModel {
     canDiscard: boolean;
 }
 
-/** The window while a carried piece is open: the body as it would be. */
+/** The window while a piece is open. */
 export interface SatchelPreview {
-    /** A copy of the player with the piece worn. Never written to the store. */
+    /** The body as it would be: a copy wearing a carried piece, or the player as is for a worn one. */
     player: Character;
-    /** The pane the piece would take. */
+    /** The open piece's pane. */
     row: DockRowId;
 }
 
@@ -272,14 +272,15 @@ export function selectSatchelPanel(
     return isEquipment(item) ? equipmentPanel(state, item, picks) : otherPanel(state.player, item);
 }
 
-/** What the window shows while a carried piece is open; null for anything else. */
+/** What the window shows while a weapon, armor or relic is open; null for anything else. */
 export function selectSatchelPreview(
     player: Character,
     itemId: string,
     picks: SatchelPanelPicks = {},
 ): SatchelPreview | null {
     const item = ownedItem(player, itemId);
-    if (item === null || !isEquipment(item) || isWornId(player.equipment, item.id)) return null;
+    if (item === null || !isEquipment(item)) return null;
+    if (isWornId(player.equipment, item.id)) return { player, row: rowWearing(player, item.id) };
     const { after, row } = wear(player, item, picks);
     return { player: after, row };
 }
