@@ -24,3 +24,4 @@
 22. Sev 3. Hazard: Back Lanes needed FORCE 18 with no red die and no red-free way; APPLY unresponsive; lost 11 VITAE and -5 max. SEEN log.
 23. Note: after a rest the screen said "The Cave Choir is back at The Sea Cave" (elite respawn). Clear and useful. SEEN log.
 24. High Pass cache: "TAKE THE GOODS" does not say what the goods are before choosing against a card. Severity 2. Fix: list the goods on the option.
+25. Manor Road hazard: meter shows 23 boxes and reads "0 / 23" at first but the line says PASS 13; two totals for one goal. Severity 2. Fix: draw the pass mark on the bar. SEEN log about 18:22 UTC.
