@@ -53,3 +53,7 @@
 
 ## F9 Coralback, Harbour Steps (SEEN steps-*)
 - Ruby Signet: LEECH 4 (Fever) / 8 (Siphon). Potency 16 after two cards; fight over by round 4 of dealing. Took Open Vein (more LEECH + SACRIFICE).
+
+## F10 Bilge-Stalker, Bridge Approach (SEEN bridge-*, fight blood-for-blood-x12)
+- THE COMBO, confirmed: arm Owed in Blood (3 Conviction), play Blood for Blood with a red die, raise X to 12 (the stepper): ~29 damage now plus LEECH +12 (potency 6 to 18). VITAE cost 12, healed back by LEECH. Fight over from that moment.
+- Rose Wrap (PAID, purple die): permanent THORNS 6 at 3 VITAE a turn; LEECH heals it.
