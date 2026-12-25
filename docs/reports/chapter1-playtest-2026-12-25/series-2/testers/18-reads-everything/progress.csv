@@ -12,3 +12,4 @@ stop,level,health,money,deck,relics_and_gear
 "Back Lanes (hazard, 66%)",3,139/182,76,"same","same; 3 potions (minor, healing, greater)"
 "The Upper Town",3,126/182,108,"Blow x2, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood+, Blood for Blood, Gather Thistles, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; 3 potions"
 "The Cliff Crossroads",4,"?",126,"Blow x2, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood+, Blood for Blood, Gather Thistles, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; 3 potions"
+"The Cliff Road (rest: upgrade)",4,111/194,126,"+ 2x Blood for Blood+","Opening Blade, Bracing Coat, Suppliant's Ring; 3 potions"
