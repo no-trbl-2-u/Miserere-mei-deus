@@ -14,3 +14,5 @@
 - Delight: the town. Inn, shop, forge in one screen, the forge shows the die faces and the before/after of each card.
 - [2] Forge: "UPGRADE A CARD" is a hold button ("HOLD") while everything else taps; the weapon trade also starts on a hold. SEEN shots/070. Fix: say "hold to work".
 - [1] Forge: confirmation steps repeat (hone, then "Good", then "Take them and go", then "Pay and pocket them"), payment only happens at the last one.
+- [3] Hazard: a 60 s timer starts on "FACE IT" for a system never explained before (cards with two numbers each, APPLY, LOCKED, die colours), and the intro card is small. A slow reader would lose it. SEEN shots/088. Fix: untimed first hazard, or start the timer on first drag.
+- Delight: the Wreck text and art; the CLEARED screen listing gains and "Nothing lost".

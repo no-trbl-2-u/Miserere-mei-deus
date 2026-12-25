@@ -38,3 +38,6 @@
 ## 13. Fight 7 and reward 6
 - After honing, banked ghost dice piled up (seven dice on screen at once, shots/082). Nearly every card could be paid.
 - Took nothing (Absolve at Dawn, Kindled Prayer, Thornwall): keep the deck at 15. Again: yes.
+## 14. The Wreck (timed card puzzle, 60 s, goal 27 Force+Escape)
+- Staged Unbroken Oath (gold die, draws 2), Iron Grip (red die), Headlong Dive, then Sure Footing; took Turn the Stones out because its free line was negative. Hit exactly 27 with about 25 s left.
+- Result: 2 Greater Healing Potions, XP, shillings. Again: yes.
