@@ -14,3 +14,4 @@
 - Delight: hazard result screen lists GAINED and LOST plainly (shot 056).
 - Shop (sev 1): the deck-floor refusal text ends with two periods and uses the id 'grey-ward' (shot 138). Show the card name.
 - Smith (sev 2): leaving the smith takes two screens and the confirm button sits below the fold (shots 132-133).
+- Delight: dragging a staged card back down returns it to hand (severity 1, keep).
