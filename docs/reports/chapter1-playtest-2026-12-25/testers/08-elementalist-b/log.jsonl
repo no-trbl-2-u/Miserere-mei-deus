@@ -2888,3 +2888,18 @@
 {"t":"2026-12-25T10:21:49.476Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:21:54.729Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T10:21:54.861Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:22:09.716Z","screen":"/exploration","action":"hold","args":["155","409","1200"]}
+{"t":"2026-12-25T10:22:10.535Z","screen":"/exploration","action":"tap","args":["155","409"]}
+{"t":"2026-12-25T10:22:12.793Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:22:20.065Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:22:25.280Z","screen":"/cache","action":"wait","args":["4500"]}
+{"t":"2026-12-25T10:22:27.225Z","screen":"/cache","action":"shot","args":["cache","riverbank"],"file":"shots/110-cache-riverbank.webp"}
+{"t":"2026-12-25T10:22:27.273Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:22:29.337Z","screen":"/cache","action":"note","text":"take a card: chance of an Elementalist card"}
+{"t":"2026-12-25T10:22:29.360Z","screen":"/cache","action":"tap","args":["TAKE","1"]}
+{"t":"2026-12-25T10:22:34.071Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:22:34.125Z","screen":"/cache","action":"shot","args":["cache","take-card"],"file":"shots/111-cache-take-card.webp"}
+{"t":"2026-12-25T10:22:34.174Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:22:37.886Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:22:43.625Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:22:43.757Z","screen":"/exploration","action":"look","args":[]}

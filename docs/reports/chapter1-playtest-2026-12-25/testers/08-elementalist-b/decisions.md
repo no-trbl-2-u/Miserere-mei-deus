@@ -25,3 +25,4 @@
 | Bulwark Mace | wear now, satchel | satchel | keep Stormcaller Staff (Elementalist) | - | yes |
 | Cliff Road rest | rest, upgrade a card | upgrade Siphon (LEECH 4->5) | full VITAE | done | yes |
 | R9 (Glass-Boy elite) | Absolve at Dawn, Open Vein, Steady Pulse, nothing | nothing | no Elementalist; deck wins as is | level 5 | yes |
+| Riverbank jar | take a card, take the goods | take the goods (my "TAKE" tap picked the second button; I had meant the card) | - | Scavenger's Coat, potion, 6 shillings | label the TAKE buttons differently |
