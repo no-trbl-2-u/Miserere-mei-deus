@@ -11,6 +11,8 @@
 
 | Crane Quay | same "find the men" | nothing new; west read as Harbour Light Pier, chosen to sweep the coast |
 
+| Harbour Light Pier | The Wreck (sheet: "town's own boat") | node description matched quest text; first real pointer |
+
 ## Problems
 
 ## Delights
@@ -18,3 +20,4 @@
 - [2] combat, Dawn Bulwark (paid, gold die) at 158/158 VITAE: foe stayed 56. RADIANCE hits only for what it healed; nothing on the card or board warned. SEEN fight2 t3, log. Fix: show "0 (full VITAE)" on the card.
 - [2] combat momentum meter: heart die paid earlier, then body then mind paid; meter still "♥ · · → ⚡", no surge die, no explanation. Unsure of the rule (needs long-press). SEEN fight3 t4, log. Fix: highlight the next colour wanted.
 - [2] level-up screen (390x844): COMMIT is below the fold, no scroll hint; driver "see" listed it while invisible. Tap did nothing until scrolled. SEEN shots ascend-*. Fix: pin COMMIT.
+- [2] hazard: 60s timer starts at FACE IT before the board is read; card applies lock with no undo. SEEN hazard shots. Fix: start timer on first drag, or allow unstage.

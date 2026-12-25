@@ -6,3 +6,4 @@
 4. Fight3 reward: took Forfeit Strike (9 dmg for 4 VITAE) over Purifying Light / Full Tally. Deck lacks damage (Blow is 3). Again: yes.
 5. Fight4 reward: nothing (Shed the Shell, Spread the Mantle need enablers). Again: yes.
 6. Level 2: BODY (damage stat, +12 VITAE) over HEART/MIND. Again: yes.
+7. The Wreck hazard (60s): used gold on Unbroken Oath, red on Turn the Stones; fell 2 short (25/27). Staged cards lock with no undo; dice must be applied after staging. Next time: keep the die for Iron Grip.

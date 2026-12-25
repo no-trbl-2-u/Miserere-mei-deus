@@ -5,3 +5,4 @@ stop,level,health,money,deck,relics_and_gear
 "Crane Quay (fight)",1,"132/158",30,"12","?"
 "level up",2,"132/170",30,"12","?"
 "Harbour Light Pier (fight)",2,"144/170",39,"12","?"
+"The Wreck (hazard, 25/27)",2,"144/170",39,"12","+greater healing potion"
