@@ -5443,3 +5443,23 @@
 {"t":"2026-12-25T11:33:01.907Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
 {"t":"2026-12-25T11:33:11.683Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
 {"t":"2026-12-25T11:33:11.889Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:33:17.187Z","screen":"/combat-encounter","action":"note","text":"Turn 12: only 2 dice. Hedge Strike+ red, Dawn gold"}
+{"t":"2026-12-25T11:33:18.617Z","screen":"/combat-encounter","action":"drag","args":["260","656","195","250","600"]}
+{"t":"2026-12-25T11:33:20.295Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:33:20.534Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:33:23.767Z","screen":"/combat-encounter","action":"drag","args":["233","497","195","250","600"]}
+{"t":"2026-12-25T11:33:25.438Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:33:25.545Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:33:28.794Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:33:30.284Z","screen":"/combat-encounter","action":"drag","args":["310","656","195","250","600"]}
+{"t":"2026-12-25T11:33:31.944Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:33:33.433Z","screen":"/combat-encounter","action":"drag","args":["157","497","195","250","600"]}
+{"t":"2026-12-25T11:33:35.126Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:33:35.292Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:33:38.551Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:33:38.766Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:33:41.760Z","screen":"/combat-encounter","action":"shot","args":["fight17","turn12-250"],"file":"shots/263-fight17-turn12-250.webp"}
+{"t":"2026-12-25T11:33:41.761Z","screen":"/combat-encounter","action":"note","text":"250, hero full, guard high. End turn"}
+{"t":"2026-12-25T11:33:41.825Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:33:51.572Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
+{"t":"2026-12-25T11:33:51.786Z","screen":"/combat-encounter","action":"look","args":[]}
