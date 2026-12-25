@@ -21,3 +21,4 @@
 20. Walked back to the Crane Quay because the wreck is drawn off the harbour. Fight 10 won in 5, VITAE full. No card taken.
 21. Light Pier Net-Mender: won in 5 at full VITAE. No card taken. Fights are no longer dangerous.
 22. The Wreck (the quest node): hazard Force+Escape 27 in 60s; reached about 70%. Gained 13 XP and two potions, lost 2 VITAE.
+23. Moored Ship camp: upgraded Blow. Quest step still unticked; heading to the ruined keep.
