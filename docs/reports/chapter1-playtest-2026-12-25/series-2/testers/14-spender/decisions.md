@@ -45,3 +45,6 @@
 ## Fights 7 and 8: Harbour Steps done; Light Pier Net-Mender (win, 6 rounds)
 - Grace Called Due PAID as direct damage (net about 16), VULNERABLE stacked by Word, final MERCY clock burst did the kill. Again: yes.
 - Reward: took Steady Pulse (rare global heal) over Spread the Mantle. Again: unsure; deck now 16.
+
+## Hazard: The Wreck (cleared 27/27)
+- Oath with gold die (12, draws), Grip with red die, Dive free: exactly 27. Again: yes. Dice on the biggest cards first.
