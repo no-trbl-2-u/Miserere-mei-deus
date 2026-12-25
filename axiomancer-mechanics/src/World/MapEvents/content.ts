@@ -387,16 +387,16 @@ export const BW_ENCOUNTER_FOES: Readonly<Record<string, ActOneFoe>> = {
  * elite. Levels are T's Breakwater table, every foe under level 10.
  */
 export const BW_ELITE_DRAWS: Readonly<Record<string, readonly ActOneFoe[]>> = {
-    // The sea cave, level 5: the Cave Choir (EN1j), the Tithe-Collector (EN1h) or Saltwick Swarm (MV1d), a third each.
+    // The sea cave, level 7: the Cave Choir (EN1j), the Tithe-Collector (EN1h) or Saltwick Swarm (MV1d), a third each.
     'bw-c1': [
-        { slug: 'cave-choir', level: 5 },
-        { slug: 'tithe-collector', level: 5, difficulty: 'elite' },
-        { slug: 'saltwick-swarm', level: 5 },
+        { slug: 'cave-choir', level: 7 },
+        { slug: 'tithe-collector', level: 7, difficulty: 'elite' },
+        { slug: 'saltwick-swarm', level: 7 },
     ],
-    // The lighthouse path, level 7: the Lamplighter or the Wrecker (EN1k).
-    'bw-l4': [{ slug: 'lamplighter', level: 7 }, { slug: 'wrecker', level: 7 }],
-    // The keep causeway, level 8 (phase EN1l): the Wreckmaster or the Tide-Gate.
-    'bw-w5': [{ slug: 'wreckmaster', level: 8 }, { slug: 'tide-gate', level: 8 }],
+    // The lighthouse path, level 9: the Lamplighter or the Wrecker (EN1k).
+    'bw-l4': [{ slug: 'lamplighter', level: 9 }, { slug: 'wrecker', level: 9 }],
+    // The keep causeway, level 9 (phase EN1l): the Wreckmaster or the Tide-Gate.
+    'bw-w5': [{ slug: 'wreckmaster', level: 9 }, { slug: 'tide-gate', level: 9 }],
 };
 
 /**
