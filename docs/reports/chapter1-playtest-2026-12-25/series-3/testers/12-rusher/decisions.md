@@ -11,3 +11,5 @@
 10. Net-Mender mercy: Finish. Reward 5 (MERCY/THORNS/LEECH cards): took nothing.
 11. Wreck hazard (goal 27): Oath powered first (draws the reserve card), Grip on red, Sure Footing + Headlong Dive free. Exactly 27. Again: yes.
 12. Moored Ship rest: upgraded Thorn Lash (not heal; 147/170). Again: yes.
+13. Cave Choir reward: Blood for Blood (burst) over two Globals and a Siphon upgrade. Again: yes.
+14. Level 3: HEART. Why: THORNS/LEECH decide fights. Again: yes.

@@ -5,3 +5,4 @@
 - Quay-Crab (row 4): Rose Wrap (permanent THORNS) made it trivial; THORNS reached 21. SEEN shots 062-069.
 - Net-Mender 2 (row 5): permanent Rose Wrap again decided it; THORNS 22. SCOUR cleared debuffs once. SEEN shots 078-085.
 - Wreck hazard: 60s is comfortable once cards are read; margin zero. SEEN shots 087-091.
+- Cave Choir (elite, row 6): easy. Rose Wrap permanent THORNS (31 by turn 5) took 70 VITAE in one foe turn. Permanent THORNS with +3 per turn looks overtuned. SEEN shots 105-108.
