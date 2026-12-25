@@ -33,6 +33,8 @@
 
 | Lighthouse | screen offers "The Paid Key" (step 3) while step 1 unfinished; tracker still "find the men" | quest screen confuses order |
 
+| Cliff Crossroads (2nd visit) | The Fishing Hamlet (sheet, by sweeping unvisited nodes) | not from any quest text; found only by exhaustive sweep |
+
 ## Problems
 
 ## Delights
