@@ -81,3 +81,9 @@
 ## D25 Harbour Town with 105 shillings
 - Options: paid rest (full already), cards, gear (Siphoning Blade, Mending Vestments, Harness at 40), card removal, anvil.
 - Picked: HONE 9 miss faces (3 each, down to 1 miss per die), TEMPER 3, upgrade Sanctuary, buy Siphoning Blade. Again: yes, honing first; it is the best buy in the game so far.
+
+## D26 Elite Saltwick Swarm
+- Picked: Rose Wrap PAID for THORNS against its many small hits, VULNERABLE stacked, everything else into guard and DEAL (heals 3 with the Siphoning Blade). Outcome: won without falling below 183/194. Again: yes.
+
+## D27 Elite reward
+- Options: Steady Pulse, Absolve at Dawn, Blood for Blood, nothing. Picked: Steady Pulse (heal each turn). Again: yes.
