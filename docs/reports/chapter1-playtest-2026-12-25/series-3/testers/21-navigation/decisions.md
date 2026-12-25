@@ -72,3 +72,7 @@
 
 ## Harbour Town (village)
 - Paid rest 6 (+47), smith: Blood for Blood+ to ++ (cap 18), honed BODY twice and WILD once (miss to mana, 3 each). Shop: bought Wreck-Salvor's Harness 40, removed a Ward 5. Why: more dice and more cards for Blood for Blood. Would repeat.
+
+## Route to the Lighthouse
+- Village -> Town Gate -> Back Lanes -> Upper Town. Harbour Town is a dead end (one link only).
+- Level 5: BODY +1.
