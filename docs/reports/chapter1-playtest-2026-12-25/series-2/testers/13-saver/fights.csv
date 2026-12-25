@@ -11,3 +11,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "back lanes (hazard)",3,11,173,169,1,lost,0,low,hand
 "Quay-Crab (south fork)",3,11,169,182,5,won,0,low,hand
 "foothills (hazard)",3,11,182,182,1,lost,0,low,hand
+"river meadow (hazard)",3,11,182,177,1,lost,0,low,hand
