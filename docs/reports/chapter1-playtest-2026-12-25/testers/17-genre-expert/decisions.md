@@ -67,3 +67,7 @@
 
 ## 21. Reward 8: Crack the Armour over Kind Cut and Reclaim
 - VULNERABLE 120% to multiply Blood for Blood. Result: ?
+
+## 22. Harbour Town: how to spend 87 shillings
+- Wreck-Salvor's Harness (40; hand of 6), Hunker Down (6; draw 2), removed both Wards (5+10), upgraded Draw the Fever (5), honed dice (3 each). Skipped the 6-shilling bed (6 VITAE).
+- Would do again: the die-face view at the smith explains the whole dice system; visit him first.

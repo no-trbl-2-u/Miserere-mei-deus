@@ -19,3 +19,5 @@
 | 9 | level up | say what HEART, BODY, MIND do | three numbers and "+6 max VITAE"; no text on what a point changes (SEEN) | 3 | 060 | one line per stat |
 | 10 | combat | know which cards are which die colour | a card's colour is only a tiny cube; dragging a card with no matching die fires it free at once, with no undo (SEEN several times) | 3 | 054 | colour the card frame; ask before a free fire |
 | 11 | combat | X cost card asks for X | Blood for Blood stages with X = 1 and small - / + buttons; getting to 12 takes 11 taps (SEEN) | 2 | 072 | default to max affordable, or a slider |
+| 12 | combat | die faces explained before the first fight | "1 BOON, 2 MANA, 3 MISS" is only shown at the blacksmith, mid-chapter (SEEN) | 3 | 093 | show it in the first fight |
+| 13 | shop | browse all cards for sale | a 5-card carousel shows one and a half cards; gear and cards share one unlabeled toggle (SEEN) | 2 | 087 | list them |
