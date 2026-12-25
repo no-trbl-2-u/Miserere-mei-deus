@@ -113,3 +113,9 @@
 
 ## 37. River Meadow hazard
 - Free plays plus two dice: 55%. Failing still gave +15 XP, a Greater and a Minor Healing Potion, -5 VITAE. Again: yes, the fail reward is generous.
+
+## 38. Riverbank treasure
+- Card or goods; took goods: Minor Healing Potion and 6 shillings. The card is random, so goods are the safer pick.
+
+## 39. Manor Road hazard (Force+Escape 13, 75 s)
+- 8/13, "fell short 61%": XP, a Minor Potion, -2 VITAE. Negative cards in the fan cost me time (staged two by mistake). Again: stage positives only, die first.

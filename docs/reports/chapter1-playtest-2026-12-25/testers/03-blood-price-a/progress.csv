@@ -19,3 +19,4 @@ stop,level,health,money,deck,relics_and_gear
 "The Lighthouse (quest)",6,126,122,"as above","as above"
 "Crane Quay",6,120,131,"as above plus Open Vein","as above, Greater Healing Potion"
 "River Meadow (hazard)",6,155,157,"as above","Greater Healing Potion, Minor Healing Potion"
+"Manor Road (hazard)",6,153,163,"as above","Greater Healing Potion, Minor Healing Potion x3"
