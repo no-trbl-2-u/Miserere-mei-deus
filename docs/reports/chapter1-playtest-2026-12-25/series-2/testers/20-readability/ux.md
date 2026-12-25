@@ -55,3 +55,6 @@ The italic story paragraph sits above the board and takes about 10% of the scree
 
 ## 15. Five dice and banked labels crowd the tray (sev 2) SEEN
 With a banked die the row has five 62px cubes and a "BANKED +1" label about 8px (shot 138). Fix: larger label, separate bank slot.
+
+## 16. Chronicle lines read "a foe falls." for every fight (sev 2) SEEN
+Memoir/CHRONICLE: each entry "FELLED <FOE>" + "a foe falls." with no difference (screen after Coralback). Also a tooltip box "COMBAT - ENDED: a fight you won. the entry reads felled or spared..." reads like an internal description. Fix: foe-specific line; rewrite the tooltip.
