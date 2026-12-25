@@ -18,7 +18,6 @@ One line each, at most 500 bytes, never wrapped:
 
 ## Open (a rule, not yet automated)
 
-- **settle-import-copy-list** · `scripts/pr-resolve.test.mjs` copies the plan modules into a scratch repo by a hand list (`COPIED_SCRIPTS`), so a new import in `scripts/plan/settle.mjs` or `pending.mjs` fails seven pr-resolve tests with ERR_MODULE_NOT_FOUND → add the new module to that list in the same commit · seen 1× · last 2026-11-09 · open
 - **prose-lint-per-literal** · check-prose judges each string literal alone, so a long `'a' + 'b'` description passed MB-1 piece by piece → on a Narrator field the pieces are joined and judged whole; a new Narrator field goes in `NARRATOR_FIELDS` by key or by the constant or function that holds it · seen 1× · last 2026-11-12 · open
 - **scene-before-node-event** · a node with a scene in its slot resolves to the scene first, so a test that walks to it and expects the node's own event gets a cutscene → resolve through `test-utils/past-scene.ts` (`resolvePastScene`) · seen 1× · last 2026-11-12 · open
 - **mobile-mutation-config-fixed-test-list** · the mobile Stryker config found its related tests once, from two fixed presenter files, so a PR mutating any other mobile file ran no test → `mutation-pr.mjs` hands the changed files to the config in `EVAL_STRYKER_MUTATE`; keep that when editing either file · seen 1× · last 2026-11-12 · open
@@ -48,6 +47,7 @@ One line each, at most 500 bytes, never wrapped:
 - **smallcaps-zero-reads-o** · the small-capital face (the eyebrow role) draws a zero that reads as the letter O ("Sealed O") → draw counts with the count role's face · seen 1× · last 2026-12-25 · open
 - **img-eats-pan-drag** · on web an `<img>` under a pan gesture starts the browser's own image drag, so the pan never begins and only a browser walk shows it → wrap draggable art in a View with `pointerEvents="none"` · seen 1× · last 2026-12-25 · open
 - **fold-refiles-meds** · a session folded eight filed review MEDs into two reworded AUDIT rows; `scripts/pr-file-meds.mjs` rescans the last 30 merges on each push and matches `file:line` and text exactly, so it filed all eight again and put `main` over budget (#2351) → fold with each finding word for word, and check with its `alreadyFiled` · seen 1× · last 2026-12-25 · open
+- **stryker-wraps-worklet** · Stryker's wrappers hide a worklet written inside `useAnimatedStyle` from Reanimated's Babel plugin, so the mobile mutation run dies on its first test run while CI's `mutation` check reads success (#2352) → put `// Stryker disable next-line all` above the call, or have `mobile.config.mjs` skip worklets · seen 1× · last 2026-12-25 · open
 ## Watch (seen once: searched before adding a line, not read before building)
 
 - **minigame-pin-masks-puzzle** · the Playwright minigame-seed injector pins `hazard.hazardId` (and `__AXM_HAZARD_ID__`) for every page, and a pinned id draws the three-round board, so a harness at a Breakwater hazard never sees the puzzle → strip both pins (see `puzzleNode` in `scripts/smoke-screens.mjs`) for a puzzle shot · seen 1× · last 2026-11-01 · watch
@@ -100,6 +100,7 @@ One line each, at most 500 bytes, never wrapped:
 - **partial-raster-nondeterminism** · Chromium's partial raster left the fading hand and the foe's edge pixels a few levels different load to load, so `SMOKE_RUNS` called `combat-board` nondeterministic (exit 4) → the harness launches with `--disable-partial-raster`; a new live route that fails the five-load check should try that before changing the page · seen 1× · last 2026-11-08 · watch
 - **dispatch-unregistered-workflow** · a `workflow_dispatch` on a workflow file that exists only on a branch answers 404 until GitHub has registered it from some event on that branch → push once with a temporary `push: branches: [<branch>]` trigger and a job `if: github.event_name == 'workflow_dispatch'`, dispatch, then drop the trigger before the PR opens · seen 1× · last 2026-11-09 · watch
 - **owed-arrival-eats-deferred-resolve** · the exploration screen's mount effect resolves any owed arrival a tick after a move commits, so a walk that defers its resolve (the map ink) is resolved behind its back → a deferred resolve must hold the screen's guard (`inkOwes`) until it fires itself · seen 1× · last 2026-11-09 · watch
+- **settle-import-copy-list** · `scripts/pr-resolve.test.mjs` copies the plan modules into a scratch repo by a hand list (`COPIED_SCRIPTS`), so a new import in `scripts/plan/settle.mjs` or `pending.mjs` fails seven pr-resolve tests with ERR_MODULE_NOT_FOUND → add the new module to that list in the same commit · seen 1× · last 2026-11-09 · watch
 
 ## Guarded (automated: the line says by what)
 

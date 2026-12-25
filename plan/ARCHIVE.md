@@ -1076,3 +1076,4 @@
 - 2026-12-25 · 99.39 · A rig-time test fails a RIGS cell edge that encodes over the ceiling · bb6a2045..5c3d6682 (#2355)
 - 2026-12-25 · 336.5 (alias: SW1e) · One panel previews a swap in the satchel's window · ad3df8bc..94f86bcd (#2352)
 - 2026-12-25 · 337.2 (alias: TS1b) · The chest stands cut out of its black box, with a shadow · 367eee2a..84e20559 (#2356)
+- 2026-12-25 · 336.6 (alias: SW1f) · A new run and a full bag are fixtures · bb481541..6e071274 (#2353)

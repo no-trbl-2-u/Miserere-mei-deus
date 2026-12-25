@@ -101,7 +101,6 @@ T opens the satchel on a preview build at the start of a run and with a full bag
 
 ## Acceptance
 
-- **A14** The start-of-run and full-satchel fixtures each have a visual baseline at 390 × 844, and no file in the app imports a deleted component.
 - **A15** (attended) T says the satchel feels right on a phone, at the start of a run and with a full bag.
 
 ## Open questions
@@ -114,8 +113,6 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 2 open · 13 closed · next A16
+Measure: 1 open · 14 closed · next A16
 
-- [ ] **336.6** A new run and a full bag, pictured; the old parts deleted · S · closes A14 · needs — · alias: SW1f
-  - Owns: `state-fixture.registry.ts`, `axiomancer-mobile/scripts/fixture-gallery.mjs`, the visual set, the deletions, `axiomancer-mobile/docs/VISUAL_LANGUAGE.md`, `looks.ts`.
-- [ ] **336.7** T tries it on a phone (attended) · S · closes A15 · needs 336.6 · alias: SW1g
+- [ ] **336.7** T tries it on a phone (attended) · S · closes A15 · needs — · alias: SW1g
