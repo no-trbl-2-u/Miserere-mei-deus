@@ -126,3 +126,5 @@
 - Result: won ~10 rounds. One burst 231 -> 113. Lowest VITAE ~183.
 - Again? Yes.
 ## D46 Loot Humbling Rod -> satchel (not compared yet). D47 Level 8: card Absolve at Dawn, point HEART.
+
+## D48 Mirror Brooch (quest 3 pay): WEAR IT NOW (empty slot; +5 MIND, Borrowed Light reflect).

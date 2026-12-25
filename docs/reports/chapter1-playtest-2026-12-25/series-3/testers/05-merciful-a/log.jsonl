@@ -3876,3 +3876,21 @@
 {"t":"2026-12-25T18:45:18.906Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T18:45:21.913Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T18:45:22.371Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:45:32.384Z","screen":"/exploration","action":"tap","args":["102","254"]}
+{"t":"2026-12-25T18:45:35.418Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:45:37.999Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:45:42.726Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:45:44.688Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:45:49.413Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:45:49.538Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:45:51.353Z","screen":"/quest","action":"note","text":"turn in quest 3"}
+{"t":"2026-12-25T18:45:51.442Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T18:45:56.168Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:45:56.322Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:45:58.840Z","screen":"/item-reward","action":"note","text":"empty slot: free +5 MIND and signature"}
+{"t":"2026-12-25T18:45:58.906Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T18:46:03.634Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:46:03.773Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:46:07.408Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:46:12.134Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:46:12.271Z","screen":"/quest","action":"look","args":[]}
