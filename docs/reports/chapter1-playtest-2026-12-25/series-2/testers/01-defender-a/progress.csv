@@ -14,3 +14,4 @@ stop,level,health,money,deck,relics_and_gear
 "Fishermen's camp (quest 1 turned in)",3,170/170,60,14 cards,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat"
 "The Long Pier (fight)",4,161/176,72,14 cards,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat"
 "The Pier End (treasure)",4,161/176,80,14 cards,"Bulwark Mace (worn), Bracing Coat, Suppliant's Ring, Ruby Signet; potions"
+"River Meadow (hazard, fell short)",4,"154/171 ?",80,14 cards,"same; scar -5 max"

@@ -80,3 +80,9 @@ Heart 10.
 
 ## 27. Pier End cache
 Took the goods: Bulwark Mace (DEAL +2 while GUARD holds; special GUARD 6). Wore it over the Opening Blade. Again: yes, Defender gear.
+
+## 28. Map search for the dark tower
+Nothing on screen marks the tower; walked the whole visited graph back to the windmill area. Went east by River Meadow.
+
+## 29. River Meadow hazard (Force 18 AND Escape 10, 60 s)
+44%. -7 VITAE and SCARRED (-5 max until rest). Would do: place dice before APPLY.
