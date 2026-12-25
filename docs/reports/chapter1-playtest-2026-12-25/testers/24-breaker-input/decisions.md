@@ -48,3 +48,11 @@
 
 ## The Boat on the Rocks
 - Turned in at the Fishermen camp: Ruby Signet, +20 XP. Accepted The Light He Saw (Paid Key).
+
+## How to play Chapter 1 my way
+1. Play Rose Wrap early with a die; dig for it with Quiet Breath.
+2. Words for Vulnerable, then Bristling Blow once thorns are high.
+3. Steady Pulse and leech to pay the Blood Price.
+4. Rest below about 2/3 VITAE, otherwise upgrade Rose Wrap.
+5. Ascend: Heart each level.
+6. Errand order: wreck, Sea Cave, Fishermen's camp, then the lighthouse (not done).
