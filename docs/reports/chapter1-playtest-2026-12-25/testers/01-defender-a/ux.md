@@ -24,3 +24,4 @@
 17. [sev 2] Combat. The momentum wheel's lit nodes do not say which card gives which colour; the surge felt random. SEEN shots/082, 085.
 18. [sev 3] Level up. The only visible effect of HEART/BODY/MIND is MAX VITAE; nothing says what each stat does. Fix: one line per stat. SEEN shots/101.
 19. [sev 2] Map. Which nodes are reachable is unmarked; I tapped node after node to find roads (20+ dead taps), and tapping a visited neighbour moves at once with no panel. SEEN log throughout.
+20. [sev 3] Level up. COMMIT and "keep deliberating" sit below the fold; nothing hints the ledger scrolls. I first reported it as a dead button (my error). Fix: pin COMMIT or fit one screen. SEEN shots/103, 107.
