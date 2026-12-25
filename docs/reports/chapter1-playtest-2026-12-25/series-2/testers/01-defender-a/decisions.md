@@ -8,3 +8,12 @@ Picked: Word (VULNERABLE) then damage; LEECH on siphon; Rose Wrap FREE; broke no
 
 ## 3. Reward 1
 Options: Offer of Peace (MERCY), Barbed Wall (GUARD 5, THORNS 3), Crack the Armour (GUARD 6, VULNERABLE 105%), nothing. Picked: Barbed Wall. Why: Defender THORNS. Again: yes so far.
+
+## 4. South Fork battle (second Quay-Crab)
+Picked: Rose Wrap PAID (heart die) turn 1. THORNS climbed 3 -> 16 (net +2 per turn). Mostly guard-and-wait, LEECH past WARD. Again: yes; Rose Wrap PAID early is the plan.
+
+## 5. Mercy check (Spare / Finish)
+Picked: Finish. Why: card offer + XP. Again: yes while the deck is thin.
+
+## 6. Reward 2
+Options: Vigil, Steady Pulse (rare), Prickly Resolve (Defender). Picked: Prickly Resolve (persona). Doubt: Conviction has only The Open Hand (heals the foe) as a sink.
