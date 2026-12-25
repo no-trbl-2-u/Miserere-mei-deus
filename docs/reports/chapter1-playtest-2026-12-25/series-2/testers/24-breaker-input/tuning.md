@@ -1,2 +1,3 @@
 # Tuning (running)
 - Fight 1 Quay-Crab: 6 rounds, never below 150/158. Easy, slow.
+- Fight 2 Coralback: 7 rounds, 155/158. Rose Wrap PAID plus LEECH carried it; the foe barely hurt.

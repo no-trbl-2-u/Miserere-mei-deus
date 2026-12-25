@@ -9,3 +9,6 @@
 - Steps: scroll victory screen, double-tap TAKE CARD.
 - Expected: map. Actual: SETTINGS tab (icon sits under the button).
 - Seen 1/1.
+
+## B3 Audio AbortError on re-entering a fight (SEEN log)
+- Steps: WITHDRAW from a prelude, travel to the node again. Page error: "AbortError: The play() request was interrupted by a call to pause()". 1/1. No visible effect.
