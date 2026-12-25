@@ -27,3 +27,7 @@
 - Entered. Same engine: Rose Wrap+ on turn 1, Words for Vulnerable, Bristling Blow once thorns passed 10.
 - Open Hand once; it healed the foe 7 and barely paid off. Would skip next time.
 - Result: won in about 8 rounds. Reward: Bloodward Mail (wore it: Rose Wrap sacrifices each turn) and Steady Pulse (heals against that cost).
+
+## Brine-Widow (L5) at level 3
+- Same engine; Steady Pulse heals the Rose Wrap cost; momentum surged once. Won, 143/170.
+- Reward: Hastened Reckoning / Turn the Blow / Remission: took nothing to keep the deck lean.
