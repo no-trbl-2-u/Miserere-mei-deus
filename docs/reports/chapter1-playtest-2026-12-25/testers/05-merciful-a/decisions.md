@@ -82,3 +82,6 @@ Picked: Deep Well. Why: the only healing one; which card was Merciful was not sh
 
 ## D27 Hazard Clifftop Chapel (Force 19, Escape 1)
 Fell short: -12 VITAE, -5 max until rest, +10 XP, minor potion. Again: no; avoid hazards, they are not worth it at this skill.
+
+## D28 Cliff-top rest: rest (+7) vs upgrade a card (free)
+Picked: upgrade Grace Called Due (MERCY 8 to 9). Why: VITAE 166/173, burst card. Again: yes.
