@@ -27,6 +27,8 @@
 
 | Windmill again | REST node on the west branch unresponsive | camp blocked from this side; checking the town side for another road |
 
+| Upper Town | Cliff Crossroads: "see the dark tower and the keep at once" | node flavour text is the only pointer |
+
 ## Problems
 
 ## Delights

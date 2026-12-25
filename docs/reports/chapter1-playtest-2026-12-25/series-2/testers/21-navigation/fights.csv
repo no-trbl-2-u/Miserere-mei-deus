@@ -9,3 +9,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Quay-Crab",3,12,162,170,5,"victory",0,"low","hand"
 "Brine-Widow",3,10,170,176,6,"victory",0,"low","hand"
 "Coralback",4,10,182,178,7,"victory",0,"low","hand"
+"Bilge-Stalker",4,10,179,191,8,"victory",0,"low","hand"
