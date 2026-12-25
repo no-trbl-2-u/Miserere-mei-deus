@@ -26,3 +26,4 @@
 | 22 | Mirror Brooch | wear (empty slot) | free | | Yes |
 | 23 | Boss defeat 1 | retry; spend body dice early, scrap for Conviction | Barnacle lock | | No |
 | 24 | Heal after defeat | 2 Greater + 5 Healing potions | no rest node unused nearby | 266 max | Yes |
+| 25 | Boss retry | body die every turn; Rose Wrap thorns | sheds Barnacles | | Yes |

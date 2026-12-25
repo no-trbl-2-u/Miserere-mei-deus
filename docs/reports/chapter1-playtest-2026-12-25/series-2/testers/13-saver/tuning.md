@@ -7,3 +7,4 @@
 - Wreckmaster (L8, 264 VITAE) vs me L6: 19 rounds, VITAE never under 190 of 218. LEECH + Steady Pulse + GUARD: no risk. Long, repetitive (fights.csv).
 - Fights: elite L7-L8 ended with 229-252/254 VITAE; LEECH drain alone nearly finishes them (fights.csv rows Wrecker, Half-Taken). Too easy.
 - Boss Saint Beneath: unfair. BARNACLE can lock the whole hand with no out (SEEN shots/145).
+- Boss second try: Rose Wrap THORNS stacked to 60+ and did most damage (boss 285 to 153 to 25 on its own turns). One card carries the fight (SEEN).
