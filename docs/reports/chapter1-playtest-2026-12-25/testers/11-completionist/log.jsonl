@@ -3168,3 +3168,46 @@
 {"t":"2026-12-25T10:28:33.119Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:28:33.514Z","screen":"/exploration","action":"shot","args":["map","switchbacks"],"file":"shots/134-map-switchbacks.webp"}
 {"t":"2026-12-25T10:28:33.605Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:28:46.206Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T10:28:49.234Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:28:53.102Z","screen":"/character","action":"tap","args":["195","395"]}
+{"t":"2026-12-25T10:28:56.728Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:28:57.234Z","screen":"/character","action":"tap","args":["354","248"]}
+{"t":"2026-12-25T10:28:59.169Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:29:00.434Z","screen":"/character","action":"drag","args":["195","500","195","150","400"]}
+{"t":"2026-12-25T10:29:02.460Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:29:03.818Z","screen":"/character","action":"drag","args":["195","500","195","150","400"]}
+{"t":"2026-12-25T10:29:05.923Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:29:06.535Z","screen":"/character","action":"tap","args":["120","499"]}
+{"t":"2026-12-25T10:29:10.557Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:29:10.985Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:29:14.043Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:29:14.507Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:29:18.021Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:29:20.660Z","screen":"/exploration","action":"hold","args":["208","341","700"]}
+{"t":"2026-12-25T10:29:21.822Z","screen":"/exploration","action":"shot","args":["map","tower-top"],"file":"shots/135-map-tower-top.webp"}
+{"t":"2026-12-25T10:29:21.874Z","screen":"/exploration","action":"tap","args":["208","341"]}
+{"t":"2026-12-25T10:29:25.985Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:29:29.712Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:29:36.439Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T10:29:36.491Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:29:38.425Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:29:38.465Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:29:40.398Z","screen":"/cache","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:29:40.442Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:29:42.368Z","screen":"/cache","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:29:42.395Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:29:44.328Z","screen":"/cache","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:29:44.366Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:29:47.590Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:29:47.717Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:29:50.608Z","screen":"/cache","action":"note","text":"Card: the log page"}
+{"t":"2026-12-25T10:29:50.622Z","screen":"/cache","action":"tap","args":["318","413"]}
+{"t":"2026-12-25T10:29:55.367Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:29:55.418Z","screen":"/cache","action":"shot","args":["treasure","watchtower"],"file":"shots/136-treasure-watchtower.webp"}
+{"t":"2026-12-25T10:29:55.555Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:30:00.646Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:30:01.101Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:30:04.751Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:30:05.250Z","screen":"/exploration","action":"shot","args":["map","watchtower"],"file":"shots/137-map-watchtower.webp"}
+{"t":"2026-12-25T10:30:05.336Z","screen":"/exploration","action":"look","args":[]}

@@ -47,3 +47,5 @@ Heart again (max VITAE up). Bilge-Stalker at level 6, 117 VITAE: hardest so far,
 Card or goods: goods (collection rule: goods hold money and potions).
 ## Tower Switchbacks (hazard, total 17)
 Sure Footing + die (draw), Breakneck + wild, Read the Wind + die, Scramble + die: 17/17. Cleared; big reward. Order: draw first, apply each die.
+## Level 5 ascend
+Heart again.
