@@ -66,3 +66,6 @@
 
 ## Fight 8 Brine-Widow (win)
 - Two Blood for Bloods drawn (Salve draw). X stepper; VULNERABLE + THORNS finished. Guard before DANGER. Reward Uneven Trade. Level 4: BODY +1.
+
+## Fights 9-10 (Bilge-Stalker, Brine-Widow 140)
+- With two Blood for Bloods in hand and red plus gold dice: 105 damage in one turn. Would repeat. Took no more cards (deck 17).
