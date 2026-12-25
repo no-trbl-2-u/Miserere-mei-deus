@@ -1618,3 +1618,33 @@
 {"t":"2026-12-25T12:12:58.220Z","screen":"/character","action":"shot","args":["levelup2","commit-visible"],"file":"shots/086-levelup2-commit-visible.webp"}
 {"t":"2026-12-25T12:12:58.269Z","screen":"/character","action":"tap","args":["120","516"]}
 {"t":"2026-12-25T12:13:02.085Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:13:08.223Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:13:10.543Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:10.720Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:13:12.401Z","screen":"/exploration","action":"tap","args":["236","404"]}
+{"t":"2026-12-25T12:13:14.685Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:16.581Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:13:21.799Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T12:13:21.872Z","screen":"/cutscene","action":"shot","args":["quest1","camp"],"file":"shots/087-quest1-camp.webp"}
+{"t":"2026-12-25T12:13:23.772Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:13:25.390Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:13:25.501Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:13:27.119Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:13:27.241Z","screen":"/quest","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:13:31.463Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:13:33.092Z","screen":"/quest","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T12:13:37.326Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:13:37.391Z","screen":"/item-reward","action":"shot","args":["quest1","turnin"],"file":"shots/088-quest1-turnin.webp"}
+{"t":"2026-12-25T12:13:40.079Z","screen":"/item-reward","action":"note","text":"wear Ruby Signet: +5 heart scales THORNS"}
+{"t":"2026-12-25T12:13:40.119Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T12:13:44.339Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:13:46.078Z","screen":"/quest","action":"tap","args":["288","779"]}
+{"t":"2026-12-25T12:13:50.305Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:13:50.375Z","screen":"/quest","action":"shot","args":["map","quest2"],"file":"shots/089-map-quest2.webp"}
+{"t":"2026-12-25T12:13:50.468Z","screen":"/quest","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T12:13:52.684Z","screen":"/quest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:54.334Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:13:58.114Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:13:58.292Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T12:14:00.984Z","screen":"/inventory","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:14:01.209Z","screen":"/inventory","action":"shot","args":["satchel","after-signet"],"file":"shots/090-satchel-after-signet.webp"}

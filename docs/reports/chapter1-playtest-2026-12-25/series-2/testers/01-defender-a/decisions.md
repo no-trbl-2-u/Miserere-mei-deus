@@ -68,3 +68,6 @@ Three rares (Blood for Blood, Open Vein, Absolve at Dawn), none Defender. Picked
 
 ## 23. Levels 2-3
 2 points to Heart (7 -> 9).
+
+## 24. Quest 1 payment
+Ruby Signet: wore it at once (+5 Heart, scales THORNS/LEECH).
