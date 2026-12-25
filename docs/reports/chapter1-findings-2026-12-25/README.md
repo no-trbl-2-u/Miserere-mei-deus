@@ -8,40 +8,40 @@ Everything below is series 1 (S1) unless marked.
 
 ## State of Chapter 1 today
 
-Series 1 is running: 24 testers, about 100 hand-played fights, one run finished (01, lost on the map after 2.3 hours). Most testers are 3 to 6 stops in. Nobody but 01 has met an elite; nobody has reached the keep or the Saint.
+Series 1 is running: 24 testers, 146 hand-played fights, 0 defeats, one run finished (01, lost on the map). Most testers are level 2 to 3, 5 to 9 fights in, ten have used the town. Two reached the Fishermen's Camp and turned the first quest in (04, 10); one reached the Lighthouse (24). Nobody has entered the keep or met the Saint.
 
-What works: art, writing and cutscenes are praised by nearly everyone. Spare/Finish, the node preview with BACK / TRAVEL HERE, keyword popups, the card zoom and free plays on a bad roll earn praise. The dove button is rated strong by the five who learned it.
+What works: art, writing and voices; the town hub (inn, shop, forge on one screen, before and after numbers); Spare/Finish; the node preview; free plays on a bad roll; the momentum surge; the dove button once learned.
 
-What is broken or blocks: the first finished run ended lost on the map (F16). Back and reload can walk past a fight or destroy a reward (F18, F28, web build). Placeholder and developer text shows in the first fight of every run (F23). At level up, 12 testers could not find COMMIT (F09).
+What is broken or blocks: Barnacles can fill the hand so the fight cannot be finished (F37, one tester). At level up, 22 of 24 could not find COMMIT (F09). The smith's second exit undoes all work (F38). Back, reload and reopen walk past fights, roll back wins and lose rewards (F18, F28, web build). At 360x740 a weapon cannot be equipped (F42). Placeholder and developer text shows in every run (F23).
 
-The fight is hard to read, in every tester group: hand mis-grabs (19 testers), foe intent without a number (15), unnamed dice (15), TANGLE invisible (10), momentum unexplained (11), deck and fight numbers differ (11).
+The fight is hard to read in every group: hand mis-grabs (19), foe intent without a number (15), unnamed dice (15), TANGLE invisible (10), momentum (11).
 
-Difficulty: normal fights carry no danger. About 100 fights, 0 defeats; worst normal fight cost 27% of VITAE, most under 12% (F03). Rose Wrap and Siphon, both in the start deck, win fights by themselves while the player presses END (F34). The only danger seen is one elite at about 80% (F14, one tester). Against the provisional target (each play-built deck type wins 50 to 85%), the first roads sit far above it, but no boss fight exists yet to judge.
+Difficulty: no danger in normal fights; most cost under 10% of VITAE (F03). Thorns, leech and mercy each win alone (F34). Three of four elite fights cost 0 to 7%, one cost 80% (F14). Hazards are the reverse: 21 of 24 tries fell short (F05). Against the provisional targets (deck types win 50 to 85%; an elite costs a third), fights sit far on the easy side; the Saint is untested.
 
-Deck families: rewards offer Merciful, Defender and Blood Price only; Elementalist cannot be built on the first roads (F31).
-
-Not ready for outside players today, on clarity and the map, not on difficulty.
+Not ready for outside players today, on clarity and bugs, not on difficulty.
 
 ## Pitches, ranked (effect against effort)
 
 | Rank | Pitch | Kind | Effort | Conf | Testers (S1) |
 |---|---|---|---|---|---|
-| 1 | [P06](pitches/P06-remove-placeholder-and-developer-text.md) Replace placeholder and developer text | bug | small | 95 | 12 + 8 |
-| 2 | [P02](pitches/P02-level-up-commit-in-view.md) Keep COMMIT on screen at level up | UX | small | 90 | 14 |
-| 3 | [P03](pitches/P03-map-shows-where-to-go.md) Make the map say where the quest is and which roads are open | UX | medium | 75 | 12; ended 1 run |
-| 4 | [P09](pitches/P09-pick-the-card-you-touch.md) Lift the touched card; always confirm a play | UX | medium | 85 | 19 |
-| 5 | [P12](pitches/P12-show-tangle-on-the-board.md) Show TANGLE on the board before a card is staged | UI | small | 80 | 10 |
-| 6 | [P08](pitches/P08-name-the-dice-and-mark-a-miss.md) Name each die and mark a miss; say what momentum follows | UI | small | 80 | 15 + 11 |
-| 7 | [P05](pitches/P05-dove-button-name-and-confirm.md) Name the dove button and ask before it spends | UX | small | 80 | 11 |
-| 8 | [P07](pitches/P07-show-what-the-foe-will-do.md) Number and tap help on the foe's next move | UI | medium | 75 | 15 |
-| 9 | [P04](pitches/P04-back-and-reload-keep-the-game-whole.md) Back and reload must not skip a fight or lose a reward | bug | small to medium | 65 | 1 (+1) |
-| 10 | [P14](pitches/P14-reward-family-on-the-card.md) Mark each reward card with its family; reword the set header | rewards | small | 70 | 6 (+11) |
-| 11 | [P10](pitches/P10-one-number-per-card.md) Same card numbers in deck, reward and fight | UI | small | 70 | 11 |
-| 12 | [P11](pitches/P11-show-the-scrap-target.md) Draw the SCRAP target | UI | small | 65 | 8 |
-| 13 | [P01](pitches/P01-audio-rejection-not-a-crash.md) Stop calling an interrupted sound a crash | bug | small | 80 | 3 |
-| 14 | [P13](pitches/P13-say-what-spare-and-finish-give.md) Say, after the first time, what Spare and Finish gave | clarity | small | 60 | 6 |
+| 1 | [P02](pitches/P02-level-up-commit-in-view.md) Keep the finishing button on screen (level up and four more screens) | UX | small | 95 | 22 |
+| 2 | [P06](pitches/P06-remove-placeholder-and-developer-text.md) Replace placeholder and developer text | bug | small | 95 | 12 + 8 + 5 |
+| 3 | [P15](pitches/P15-barnacles-cannot-lock-the-hand.md) Barnacles must not be able to fill the whole hand | bug | small | 70 | 1 locked, 4 piled |
+| 4 | [P16](pitches/P16-smith-exit-says-what-it-keeps.md) Make the smith exits say what each keeps | UX | small | 85 | 4 |
+| 5 | [P03](pitches/P03-map-shows-where-to-go.md) Make the map say where the quest is and which roads are open | UX | medium | 80 | 12; ended 1 run |
+| 6 | [P09](pitches/P09-pick-the-card-you-touch.md) Lift the touched card; always confirm a play | UX | medium | 85 | 19 |
+| 7 | [P12](pitches/P12-show-tangle-on-the-board.md) Show TANGLE on the board before a card is staged | UI | small | 80 | 10 |
+| 8 | [P08](pitches/P08-name-the-dice-and-mark-a-miss.md) Name each die and mark a miss; say what momentum follows | UI | small | 80 | 15 + 11 |
+| 9 | [P05](pitches/P05-dove-button-name-and-confirm.md) Name the dove button and ask before it spends | UX | small | 80 | 11 |
+| 10 | [P07](pitches/P07-show-what-the-foe-will-do.md) Number and tap help on the foe's next move | UI | medium | 75 | 15 |
+| 11 | [P04](pitches/P04-back-and-reload-keep-the-game-whole.md) Back, reload and reopen must not skip a fight or lose a win | bug | small to medium | 70 | 1 (+1) |
+| 12 | [P14](pitches/P14-reward-family-on-the-card.md) Mark each reward card with its family; reword the set header | rewards | small | 70 | 6 (+11) |
+| 13 | [P10](pitches/P10-one-number-per-card.md) Same card numbers in deck, reward and fight | UI | small | 70 | 12 |
+| 14 | [P01](pitches/P01-audio-rejection-not-a-crash.md) Stop calling an interrupted sound a crash | bug | small | 85 | 6 |
+| 15 | [P11](pitches/P11-show-the-scrap-target.md) Draw the SCRAP target | UI | small | 65 | 9 |
+| 16 | [P13](pitches/P13-say-what-spare-and-finish-give.md) Say, after the first time, what Spare and Finish gave | clarity | small | 60 | 9 |
 
-P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for the series adjustments; they are for the owner. No tuning pitch yet: F34 and F03 point at Rose Wrap, Siphon and foe damage, but no tester has reached a boss, so the size of any change cannot be judged.
+P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for the series adjustments; they are for the owner. No tuning pitch yet: F03, F14 and F34 say fights are too safe, but no tester has met the Saint, so the size of a change cannot be judged; the series-2 adjustment file will carry the tuning proposal once series 1 is complete.
 
 ## Findings
 
@@ -49,40 +49,47 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 |---|---|---|---|---|
 | F01 | Dice unnamed; a miss looks usable | 3 | 90 | 15 |
 | F02 | Hand overlap hides text, mis-grabs, plays the wrong card | 3 | 90 | 19 |
-| F03 | Normal fights on the first roads carry no danger | 3 | 85 / 55 | 24 / 1 |
+| F03 | Normal fights carry no danger | 3 | 85 | 24, 146 fights; 2 bleed (12, 19) |
 | F04 | Reward cards: tiny text, hidden reader, confusing set header | 2 | 80 | 11 |
-| F05 | Most first hazards fall just short; failing costs almost nothing | 2 | 60 | 9 (12 of 15 tries short) |
+| F05 | First hazards fall short; Back Lanes stops six at 12 of 18 | 2 | 75 | 18 (21 of 24 tries short) |
 | F06 | Cache choice is blind | 2 | 70 | 3 |
 | F07 | Village buttons show no prices | 2 | 70 | 2 |
-| F08 | Audio error shown as "previous session crashed" | 3 | 85 | 3 |
-| F09 | Level up: COMMIT below the fold, stats unexplained | 3 | 90 | 14 |
+| F08 | Audio error shown as "previous session crashed" | 3 | 90 | 6 |
+| F09 | Level up: COMMIT below the fold, stats unexplained | 3 | 95 | 22 |
 | F10 | Map: far nodes silent, no legend, reachable ring faint | 2 | 80 | 12 |
-| F11 | WARD turns make long, safe fights | 2 | 55 | 3 |
+| F11 | WARD turns make long, safe fights | 2 | 60 | 4 |
 | F12 | Bought weapon is not equipped, unsaid | 2 | 50 | 1 |
-| F13 | Same few foes repeat | 2 | 55 | 3 |
-| F14 | Cliff: normal fights cost nothing, the elite about 80% of VITAE | 3 | 45 | 1 |
+| F13 | Same few foes repeat | 2 | 60 | 5 |
+| F14 | Elite danger swings: one took 80% of VITAE, three took 0 to 7% | 3 | 60 | 4 |
 | F15 | Detail close button sits where END is; turns lost | 3 | 75 | 2 |
-| F16 | Run ended lost on the map; boss never reached | 4 | 50 | 1 (+3 on guidance) |
-| F17 | Reload in a cutscene or village leaves a dead screen | 3 | 75 | 1 |
+| F16 | One run ended lost on the map; the road was open and unmarked | 3 | 75 | 1 (+3 on guidance; 2 found the road) |
+| F17 | Reload in a cutscene, village or quest card leaves a dead screen | 3 | 85 | 1 |
 | F18 | Back on the encounter screen walks past the fight | 3 | 70 | 1 (+1) |
-| F19 | Inventory, deck and labels cut off their text | 3 | 75 | 5 |
+| F19 | Inventory, deck, shop and labels cut off their text | 3 | 80 | 6 |
 | F20 | Foe intent has no number and no tap help | 3 | 85 | 15 (2 disagree) |
 | F21 | Dove button spends 4 Conviction on one blind tap | 3 | 85 | 11 (5 like it once learned) |
-| F22 | SCRAP target cannot be found | 3 | 75 | 8 |
-| F23 | Placeholder and developer text shown to players | 3 | 95 | 12 + 8 |
-| F24 | Deck, reward and fight print different card numbers | 2 | 85 | 11 |
+| F22 | SCRAP target cannot be found | 3 | 75 | 9 |
+| F23 | Placeholder and developer text shown to players | 3 | 95 | 12 + 8 + 5 |
+| F24 | Deck, reward and fight print different card numbers | 2 | 85 | 12 |
 | F25 | MOMENTUM BROKEN with no reason | 2 | 80 | 11 |
-| F26 | APPLY and the dice strip move; drag target shifts | 2 | 65 | 9 |
+| F26 | APPLY and the dice strip move; drag target shifts | 2 | 65 | 10 |
 | F27 | Icons without words; controls under thumb size | 2-3 | 80 | 6 |
-| F28 | Reload or Back destroys reward, hazard, treasure; mid-fight is a free retry | 4 | 70 | 1 |
+| F28 | Reload, Back or reopen rolls back wins, rewards, hazards; mid-fight is a free retry | 4 | 75 | 1 |
 | F29 | Fight summary play counts wrong | 1 | 50 | 1 |
-| F30 | Spare or Finish does not say what either gives | 2 | 85 | 6 |
+| F30 | Spare or Finish does not say what either gives | 2 | 85 | 9 |
 | F31 | Rewards never offer Elementalist; no family mark on cards | 3 | 85 | 6 |
 | F32 | TANGLE blocks free plays, nearly invisible | 3 | 90 | 10 |
 | F33 | Staged cards pile over the foe's VITAE and statuses | 2-3 | 90 | 6 |
-| F34 | Rose Wrap and Siphon win alone; turns are END | 3 | 65 | 9 |
+| F34 | Thorns, leech and mercy each win alone; turns are END | 3 | 75 | 12 |
 | F35 | VITAE on the map differs from fight end, unexplained | 2 | 50 | 3 |
 | F36 | Input oddities: END ignored once, double taps fall through | 2 | 40 | 4 |
+| F37 | Barnacles fill the hand; the fight cannot be finished | 4 | 75 | 1 (+4 pile-ups) |
+| F38 | Smith: "LET THE COALS DIE" undoes all work, reads as leave | 3 | 90 | 4 |
+| F39 | "The Saint Beneath" card offers only LEAVE | 3 | 80 | 2 (+4) |
+| F40 | A cleared neighbour travels on one tap | 2-3 | 85 | 9 |
+| F41 | Finishing button below the fold on four more screens | 2-3 | 75 | 5 |
+| F42 | At 360x740 a bought weapon cannot be equipped | 4 | 90 | 1 of 1 |
+| F43 | Small items seen once or twice | 1-2 | 20-60 | 6 |
 
 Files: `findings/FNN-*.md`.
 
@@ -91,23 +98,23 @@ Files: `findings/FNN-*.md`.
 | Group | Testers | State at last read |
 |---|---|---|
 | Deck family | 01 defender-a | finished: stuck on the map, 0 defeats, level 6, 12 fights, 2.3 h; fun 7, clarity 4, difficulty 4 |
-| Deck family | 02, 03, 04, 05, 06, 07, 08 | 3 to 6 fights each, all won; 04, 05 met a hazard; 07, 08 found no Elementalist cards |
-| Playstyle | 09 cautious, 10 reckless, 11 completionist, 12 rusher, 13 saver, 14 spender | 3 to 6 fights each, all won; 12 lost 27% in one fight; 11 met three hazards |
-| Player type | 15 new-to-deckbuilders, 16 skips-text, 17 genre-expert, 18 reads-everything | 3 to 6 fights each, all won; 15, 16, 17 met a hazard (16 cleared it) |
-| Screen | 19 small-phone (360x740), 20 readability, 21 navigation, 22 cards-and-shop | 3 to 5 fights each, all won; 19 down to 116 of 158 after four |
-| Breaker | 23 reload/back, 24 input | bug hunting; their fight rows are not tuning evidence |
+| Deck family | 02, 03, 04, 05, 06, 07, 08 | level 2 to 3, 5 to 7 fights, all won; 04 beat a sea cave elite and turned in the first quest at the camp; 03, 07, 08 used the town |
+| Playstyle | 09 cautious, 10 reckless, 11 completionist, 12 rusher, 13 saver, 14 spender | level 2 to 3, 5 to 9 fights, all won; 10 beat an elite and reached the camp; 12 bled to 91 of 170 and rested |
+| Player type | 15 new-to-deckbuilders, 16 skips-text, 17 genre-expert, 18 reads-everything | level 2 to 3, 6 to 8 fights, all won; 15 was locked by Barnacles and reopened |
+| Screen | 19 small-phone (360x740), 20 readability, 21 navigation, 22 cards-and-shop | level 2 to 3, 5 to 6 fights, all won; 19 fell to 99 of 164 and could not equip a weapon |
+| Breaker | 23 reload/back, 24 input | bug hunting; 24 beat an L7 elite at level 2 and reached the Lighthouse; their fight rows are not tuning evidence |
 
-Read in full each check: every tester's ux.md, bugs.md, tuning.md, fights.csv. Screenshots opened so far: 25 by the watcher, 15 more by a Sonnet reader that digests new notes each check (from 09:23 UTC). Tester 01 disclosed a shell loop that only opened map panels to read node names; it chose nothing.
+Read in full each check: every tester's ux.md, bugs.md, tuning.md, fights.csv. Screenshots opened so far: 27 by the watcher, 31 more by a Sonnet reader that digests new notes each check (from 09:23 UTC). Tester 01 disclosed a shell loop that only opened map panels to read node names; it chose nothing.
 
 Tuning evidence excluded: tester 23 (voluntary reload restarts, Back) and 24 (input breaking); the lead's scripted warm-up fights (not in any folder). No `scripted` or `tainted` rows so far.
 
 ## Evidence commit last read
 
-`3100a6d` (2026-12-25 09:23 UTC).
+`d5502c6` (2026-12-25 09:39 UTC).
 
 ## Still unknown
 
-Whether the road past the Wreck was open for tester 01 (F16). Elites, the keep, the Saint, defeat and retry for 23 testers: the Saint target (about 70% counting one retry) and the elite target (about a third of VITAE) cannot be judged yet. Whether Elementalist is meant to be closed at the start (F31). How Rose Wrap and Siphon fare against harder foes (F34). Whether Back, reload and the audio error exist on a phone build. Touch feel, sound and phone speed cannot be judged here at all.
+The keep and the Saint for everyone: the Saint target (about 70% counting one retry) cannot be judged. Defeat and retry: nobody has lost. Whether seven Barnacles is a true lock in the rules (F37). Whether Elementalist is meant to be closed until its relic is found (F31). Whether "The Saint Beneath" is meant to refuse until the keep key (F39). How the thorns, leech and mercy lines fare against the Saint (F34). Whether Back, reload, the audio error and the below-the-fold buttons exist on a phone build. Touch feel, sound and phone speed cannot be judged here at all.
 
 ## How this is kept
 

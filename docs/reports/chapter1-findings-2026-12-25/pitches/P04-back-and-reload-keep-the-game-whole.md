@@ -17,6 +17,8 @@ Series: S1. Findings: F17, F18.
 
 - Update (3100a6d): Back on the victory screen also loses the card pick; a village reload gives a dead screen; a reload after END can re-roll the opening hand. Softer than first reported: a fight dodged with Back comes back on a later visit (23).
 
+- Update (d5502c6): closing and reopening on the victory screen rolls back the whole win; reload on a quest card gives a dead screen; Back mid-fight is a free retry.
+
 ## The change
 
 1. Encounter screen: intercept Back. Either ignore it or treat it as WITHDRAW with its normal cost. A battle node left this way stays unspent.

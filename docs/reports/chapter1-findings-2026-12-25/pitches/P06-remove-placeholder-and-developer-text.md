@@ -15,6 +15,8 @@ Series: S1. Finding: F23.
 
 - Update (3100a6d): Barnacle 12 testers, design note 8.
 
+- Update (d5502c6): new strings: raw card id "df-e-09c" in a shop refusal; "progress lives in player.quests" in a journal tooltip; "Your stats unlock nothing here."
+
 ## The change
 
 1. Barnacle: one true line in the game's voice. If it does nothing but clog the hand, say so, and say how it leaves.

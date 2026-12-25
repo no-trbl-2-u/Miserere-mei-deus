@@ -2,7 +2,7 @@ Title: Keep COMMIT on screen when spending a level point
 Summary: After the point is spent the level-up screen shows empty space and no way to finish; COMMIT sits below a scroll nothing hints at, and no stat says what it does beyond max VITAE. Pin COMMIT above the nav bar and add one line per stat.
 Kind: UX
 Effort: small
-Confidence: 90
+Confidence: 95
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/103-character-points-spent-no-commit.webp
 
 Series: S1. Finding: F09.
@@ -14,6 +14,8 @@ Series: S1. Finding: F09.
 - [shot 103](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/103-character-points-spent-no-commit.webp): points 0/1, RESET visible, no COMMIT, about 250 px empty above the nav bar.
 - [ux.md 18, 20](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md): tester reported a dead button, then found the scroll.
 - One tester so far; pitched on the strength of the picture.
+
+- Update (d5502c6): 22 of 24 testers. The same fault sits on four more screens (F41): reward after a level-up victory, smith exit, shop remove, satchel. Treat as one rule: the button that finishes a screen is always in view.
 
 ## The change
 

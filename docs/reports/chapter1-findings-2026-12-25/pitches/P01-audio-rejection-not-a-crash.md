@@ -2,7 +2,7 @@ Title: Stop calling an interrupted sound a crash
 Summary: On the web build every scene change logs an audio "play() was interrupted by pause()" rejection, and the next load tells the player the previous session crashed. Catch the audio promise and keep expected rejections out of the crash report.
 Kind: bug
 Effort: small
-Confidence: 80
+Confidence: 85
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/105-character-crash-banner.webp
 
 Series: S1. Finding: F08.
@@ -13,6 +13,8 @@ Series: S1. Finding: F08.
 - [shot 106](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/106-crash-report.webp): the report is the audio message plus raw log lines; no close control in view.
 - [log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/log.jsonl): ten `page-error` AbortErrors in 27 minutes, one per scene change.
 - Cause: `installWebErrorHandlers` (`axiomancer-mobile/state/logging.ts`) reports every `unhandledrejection` as a crash.
+
+- Update (d5502c6): 6 testers now. The report overlay has no close for 10, and Back from it lands on New Game over a running game.
 
 ## The change
 

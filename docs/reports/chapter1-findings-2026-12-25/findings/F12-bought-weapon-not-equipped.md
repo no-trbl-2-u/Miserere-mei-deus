@@ -7,4 +7,5 @@
 - Severity: 2
 - Confidence: 50 (pictures 141, 151 not yet opened)
 - Proof: [ux.md 22](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b2722fc/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md); [decisions.md 22](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b2722fc/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md).
+- Update (d5502c6): against (weak): 07, 08, 14 bought gear and ended wearing it. Worse at 360x740: see F42.
 - Against it: one tester; a "new" mark on the inventory icon may exist and have been missed. Check the pictures and a second tester.

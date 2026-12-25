@@ -2,7 +2,7 @@ Title: Make the map say where the quest is and which roads are open
 Summary: The first tester ended the run lost: the quest line is cut off, nothing marks where it leads, and open and shut nodes look alike. Mark the quest's next node on the map, mark the nodes one step away, and give every shut node a reason like the Far Bank already has.
 Kind: UX
 Effort: medium
-Confidence: 75
+Confidence: 80
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/239-map-stuck-keep-road.webp
 
 Series: S1. Findings: F16, F10.
@@ -18,6 +18,8 @@ Series: S1. Findings: F16, F10.
 - Update (b715c81): tester 19 confirms the cut-off tracker and 28 px node targets ([19 shot 015](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/015-map-zoomed-out.webp), [19 ux.md 1, 3](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/ux.md)). The same picture shows adjacent nodes already have a thin gold ring: item 2 below becomes "make the existing ring readable", not "add one".
 
 - Update (097f0a8): now 10 testers on the map's silence (F10): a tap on a far node does nothing (05, 09, 11, 14), no legend (11, 15, 18, 20, 21), and the navigation specialist asks for exactly item 1: "no marker, no direction, no place name" (21).
+
+- Update (d5502c6): F16 corrected: the road past the Wreck is open (04 and 10 reached the camp), so tester 01 missed it. That makes the case for marking the quest node stronger, not weaker. Add two small things: a visited neighbour should not travel on one tap without at least an undo (F40, 9 testers), and the "The Saint Beneath" card should say why it offers only LEAVE (F39).
 
 ## The change
 

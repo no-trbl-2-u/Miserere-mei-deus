@@ -15,6 +15,8 @@ Series: S1. Findings: F02, F26.
 
 - Update (3100a6d): 19 of 24 testers now; Rose Wrap by accident for 6. A drag-up also plays free at once with a matching die live ([20 shot 085](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/085-fight4-bash-autoplayed.webp)). Several staged cards cover the foe (F33).
 
+- Update (d5502c6): the last card in hand plays free the moment it is dragged up, even with a live die (20 three times, 15, 23).
+
 ## The change
 
 1. On touch-down the card under the finger rises above the fan and shows whole; neighbours spread.

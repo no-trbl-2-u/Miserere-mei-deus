@@ -1,11 +1,11 @@
-# F16: The first run ended lost on the map: the next quest place could not be found
+# F16: One run ended lost on the map; the road was open and unmarked
 
 - Series: S1
 - Where: exploration map, after The Wreck hazard (stop 23, level 6, 2.3 hours in).
 - What happens: the tester still held quest step 1, "The Boat on the Rocks" (find the fishermen), had already walked to the lighthouse and the river bridge, and could not find any road that led on. About 60 map taps in the last 6 minutes of the log opened no new road. The only reason the map ever gave was at The Far Bank ("The road is shut ... Held by: The Saint Beneath"). The tester stopped: "stuck, no road to the keep opens". Would have quit here.
 - Testers: 1 of 1 finished (S1: 01-defender-a). Zero defeats, boss never reached.
-- Severity: 4 (ends the run)
-- Confidence: 50 that a player can get lost here; 20 that the road is truly shut (not checked)
+- Severity: 3 (was 4)
+- Confidence: 75 that the map can lose a player; 5 that the road was shut
 - What the pictures show:
   - [shot 235](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/235-map-after-wreck.webp): at the Wreck, the tracker reads "The Boat on the Rocks / Find the men of the boat that did not come in. Ann Greave's brot..." (cut off). Nothing on the map points at where that is. Half the view is fog.
   - [shot 239](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/239-map-stuck-keep-road.webp): several drawn nodes and roads, two with a gold mark; no sign which can be walked to now.
@@ -15,5 +15,6 @@
 - Update (b715c81): tester 19 also reports the cut-off tracker line at the very first map view ([19 shot 015](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/015-map-zoomed-out.webp)); a tap on it opens the journal, which works.
 - Update (097f0a8): the navigation specialist (21) reports at the first map view: "quest card says find the men; no marker, no direction, no place name" ([21 ux.md 1, 4](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/ux.md)). Nobody else is far enough to test the road itself.
 - Update (3100a6d): the navigation specialist (21) still has no direction after four fights: "travel is guesswork"; the quest card text never changes ([21 shot 071](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/shots/071-map-after-netmender.webp)). Against: 12-rusher picked the west road from the quest text (a boat) without trouble. Nobody but 01 has reached the lighthouse; nobody names the camp or the sea cave yet.
+- Update (d5502c6): corrected. The road is open: 04 and 10 went through the sea cave, beat its elite, reached the Fishermen's Camp and turned the quest in ([04 shot 078](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/078-quest-turnin.webp)); 24 reached the Lighthouse. Tester 01 missed a road that exists. What stands: one of 24 ended a run lost, and 21 (navigation specialist) still has "no direction" at step 1 after six fights. Chance the road was truly shut for 01: 5.
 - Against it: tester 01 had no pinch zoom (added to the driver for testers 02 to 24) and tapped by coordinates; a person reads road lines. The tester also wandered off the quest order early. If testers 02 to 24 reach the camp, this falls to severity 2 (guidance) and the "truly shut" reading is dead.
 - Also seen: travel is one hop per tap, so recrossing the chapter is slow ([ux.md 28](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md)).

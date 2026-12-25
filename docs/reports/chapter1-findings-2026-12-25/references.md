@@ -248,6 +248,50 @@ Read through a Sonnet digest of all new notes (15 pictures opened by it, listed 
 | [24 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/bugs.md) | F09, F23, F36, P02, P06 |
 | [24 shots/073-fight2-four-staged-cover-hp.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/shots/073-fight2-four-staged-cover-hp.webp) | F33 |
 
+## Evidence (S1), commit d5502c6
+
+Read through a Sonnet digest of all new notes (16 pictures opened by it); the watcher opened 15/068 and 20/153 itself.
+
+| Source | Used by |
+|---|---|
+| [02 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/02-defender-b/tuning.md) | F03, F34 |
+| [03 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/03-blood-price-a/ux.md) | F41, P02 |
+| [04 shots/078-quest-turnin.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/078-quest-turnin.webp) | F16, P03 |
+| [04 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/tuning.md) | F03, F34 |
+| [07 shots/083-village-after-smith.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/shots/083-village-after-smith.webp) | F38 |
+| [07 shots/092-hazard-stuck.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/shots/092-hazard-stuck.webp) | F05 |
+| [07 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/ux.md) | F38, P16 |
+| [08 shots/061-bug-shop-raw-id.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/shots/061-bug-shop-raw-id.webp) | F23, P06 |
+| [08 shots/070-bug-crash-banner.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/shots/070-bug-crash-banner.webp) | F08, P01 |
+| [08 shots/074-hazard-result-fail.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/shots/074-hazard-result-fail.webp) | F05 |
+| [09 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/tuning.md) | F03, F34 |
+| [11 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/11-completionist/bugs.md) | F43 |
+| [13 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/tuning.md) | F03, F34 |
+| [14 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/ux.md) | F40, P03 |
+| [15 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/bugs.md) | F37, P15 |
+| [15 shots/068-combat-softlock-seven-barnacles.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/shots/068-combat-softlock-seven-barnacles.webp) | F37, P15 |
+| [16 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/16-skips-text/tuning.md) | F03, F34 |
+| [17 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/17-genre-expert/bugs.md) | F43 |
+| [17 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/17-genre-expert/tuning.md) | F03, F34 |
+| [18 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/bugs.md) | F43 |
+| [18 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/tuning.md) | F03, F34 |
+| [19 shots/094-town-bought-blade.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/094-town-bought-blade.webp) | F41 |
+| [19 shots/095-town-remove-card.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/095-town-remove-card.webp) | F19 |
+| [19 shots/101-sheet-weapon-list.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/101-sheet-weapon-list.webp) | F42 |
+| [19 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/ux.md) | F41, P02 |
+| [20 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/bugs.md) | F43 |
+| [20 shots/153-smith-exit-buttons.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/153-smith-exit-buttons.webp) | F38, P16 |
+| [20 shots/160-hazard-board.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/160-hazard-board.webp) | F05 |
+| [20 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/ux.md) | F38, F40, P03, P16 |
+| [21 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/bugs.md) | F39 |
+| [21 shots/107-ascend-commit-invisible.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/shots/107-ascend-commit-invisible.webp) | F09, P02 |
+| [21 shots/112-quest-saint-beneath.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/shots/112-quest-saint-beneath.webp) | F39, P03 |
+| [21 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/ux.md) | F40, P03 |
+| [22 shots/076-fight4-barnacles-piling.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/076-fight4-barnacles-piling.webp) | F37 |
+| [22 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/ux.md) | F41, P02 |
+| [23 shots/111-reward-after-reopen.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/111-reward-after-reopen.webp) | F28, P04 |
+| [23 shots/118-bridge-after-reload.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/118-bridge-after-reload.webp) | F17, P04 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
@@ -258,3 +302,4 @@ Read through a Sonnet digest of all new notes (15 pictures opened by it, listed 
 | axiomancer-mechanics/src/World/breakwater-chapter.questline.ts (step order) at main 571a047 | F16 |
 | axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-chapter.ts (roads, holds, gates) at main 571a047 | F16 |
 | docs/game-model.md, "Rewards" (`rewardPoolFor`, `rewardLaneSlots`) at main 571a047 | F31, P14 |
+| docs/game-model.md, BARNACLE and `COMBAT_HAND_SIZE` at main 571a047 | F37, P15 |
