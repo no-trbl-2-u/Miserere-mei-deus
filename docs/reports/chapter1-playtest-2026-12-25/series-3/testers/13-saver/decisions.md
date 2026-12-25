@@ -43,3 +43,6 @@
 ## 13. Cliff Road rest: upgraded Steady Pulse (HEAL 2>4, 5>7). Full VITAE so sleep was useless. Again: yes.
 ## 14. Mercy on The Wrecker (elite) -> Spare
 - Got +32 shillings and the Bleeding Signet (+5 Mind, Settle Up). Wore it. Again: yes.
+## 15. Siphoning Blade (quest reward)
+- Options: wear (HEAL 3 per card DEAL; special heals 4) or keep Opening Blade (Conviction).
+- Picked: wear. Saver prefers healing. Again: yes (Conviction was idle anyway).

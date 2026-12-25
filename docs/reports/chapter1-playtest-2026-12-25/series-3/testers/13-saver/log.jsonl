@@ -2877,3 +2877,27 @@
 {"t":"2026-12-25T17:57:48.359Z","screen":"/item-reward","action":"note","text":"wear Bleeding Signet: Settle Up cashes LEECH"}
 {"t":"2026-12-25T17:57:48.399Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
 {"t":"2026-12-25T17:57:52.141Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:58:00.583Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:58:02.821Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:58:02.951Z","screen":"/exploration","action":"shot","args":["map","lighthouse-path"],"file":"shots/104-map-lighthouse-path.webp"}
+{"t":"2026-12-25T17:58:07.045Z","screen":"/exploration","action":"tap","args":["110","360"]}
+{"t":"2026-12-25T17:58:08.692Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:58:08.862Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:58:12.080Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:58:12.117Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:58:13.336Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:58:13.365Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:58:14.580Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:58:14.617Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:58:15.833Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:58:15.864Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:58:18.083Z","screen":"/item-reward","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:58:20.840Z","screen":"/item-reward","action":"shot","args":["reward","siphoning-blade"],"file":"shots/105-reward-siphoning-blade.webp"}
+{"t":"2026-12-25T17:58:20.840Z","screen":"/item-reward","action":"note","text":"wear Siphoning Blade: heal 3 per DEAL card"}
+{"t":"2026-12-25T17:58:20.884Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:58:24.601Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:58:27.610Z","screen":"/quest","action":"shot","args":["quest","paid-key"],"file":"shots/106-quest-paid-key.webp"}
+{"t":"2026-12-25T17:58:27.663Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:58:30.889Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:58:31.015Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:58:34.254Z","screen":"/exploration","action":"wait","args":["2500"]}
