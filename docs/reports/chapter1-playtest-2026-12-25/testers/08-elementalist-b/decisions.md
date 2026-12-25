@@ -1,0 +1,11 @@
+# Decision manual - Elementalist aim
+
+## Fight rewards
+| # | Options | Picked | Why | Result | Again? |
+|---|---|---|---|---|---|
+| R1 (Quay-Crab) | Spread the Mantle (Merciful), Open Vein, Searing Mend, nothing | nothing | no card shown as Elementalist; keep deck lean | deck stays 10 | unsure: deck gained no power |
+| R2 (Coralback) | Weight of Grace, Crimson Pact, Reclaim, nothing | nothing | header says "one card from Merciful"; none Elementalist | deck stays 10 | yes |
+
+## Fights
+- LEECH carries fights: Siphon / Draw the Fever early, Word (Vulnerable) before hits, then END.
+- Skipped Rose Wrap: lose 3 VITAE per turn for THORNS 3.
