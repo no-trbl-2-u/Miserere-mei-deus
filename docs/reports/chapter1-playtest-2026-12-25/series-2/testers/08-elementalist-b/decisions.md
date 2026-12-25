@@ -13,3 +13,5 @@ Options: take a card (offered: Weight of Grace) or the goods (may hold lane gear
 Open Hand (MERCY 6+) then Weight of Grace FREE (DEAL = MERCY). Worked. Would repeat.
 ## D7 Coralback reward
 Scarred Resolve, Crack the Armour, Shed the Shell: none Elementalist. Picked nothing.
+## D8 Net-Mender mercy: Spare or Finish
+Spare pays +14 and +9 shillings, no XP, no card. Picked Spare: the spare table is the only non-elite chance of a relic. Got no relic.

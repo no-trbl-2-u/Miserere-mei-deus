@@ -1,3 +1,4 @@
 # Tuning
 - Quay-Crab (row 1): long (9 rounds) and no danger (158 to 158). Shell Up WARD plus many miss dice made turns with nothing to do.
 - Quay-Crab 2 and Coralback: no damage taken worth noting (health within 8). Early fights are safe but long (7 to 9 rounds) because a turn often has 1 to 2 usable dice. Barnacles clogged the hand (3 at once) in Coralback.
+- Net-Mender (81 VITAE): Open Hand then Weight of Grace dealt 57 of 101 damage; one starter signature + one cache card ended the fight in 6 rounds.
