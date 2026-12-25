@@ -20,3 +20,9 @@ Options: Vigil, Steady Pulse (rare), Prickly Resolve (Defender). Picked: Prickly
 
 ## 7. Foothills hazard (puzzle, 60 s, goal FORCE+ESCAPE 19)
 Staged Iron Grip + red die, Sure Footing, both Breakneck Hauls (one powered, conjuring a blue die). Reached 18/19 ("94%"). Paid: 3 XP, two healing potions, nothing lost. Would do: power order differently; the draw only fires on APPLY, which I learned late.
+
+## 8. High Pass cache
+Options: a card, or goods. Picked: card (Deep Well: +6 max VITAE, full heal, EXILE). Gear may have been the better Defender pick (GUESS).
+
+## 9. West Cliff Road rest
+Options: rest (25% heal) or upgrade. Full health: upgrade. Picked Rose Wrap (THORNS 3 -> 4). Again: yes, it is the engine.

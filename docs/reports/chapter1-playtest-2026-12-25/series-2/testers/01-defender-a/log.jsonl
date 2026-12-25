@@ -479,3 +479,71 @@
 {"t":"2026-12-25T11:38:32.634Z","screen":"/hazard","action":"shot","args":["hazard1","result"],"file":"shots/034-hazard1-result.webp"}
 {"t":"2026-12-25T11:38:36.758Z","screen":"/hazard","action":"tap","args":["195","656"]}
 {"t":"2026-12-25T11:38:41.195Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T11:38:46.754Z","screen":"/exploration","action":"shot","args":["map","after-hazard"],"file":"shots/035-map-after-hazard.webp"}
+{"t":"2026-12-25T11:38:46.836Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:38:48.841Z","screen":"/exploration","action":"tap","args":["153","512"]}
+{"t":"2026-12-25T11:38:50.949Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:38:53.129Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:38:57.869Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:38:57.991Z","screen":"/cutscene","action":"shot","args":["treasure","arrive"],"file":"shots/036-treasure-arrive.webp"}
+{"t":"2026-12-25T11:39:02.589Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T11:39:04.524Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:39:04.622Z","screen":"/cache","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T11:39:08.356Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:39:08.446Z","screen":"/cache","action":"shot","args":["treasure","loot"],"file":"shots/037-treasure-loot.webp"}
+{"t":"2026-12-25T11:39:10.667Z","screen":"/cache","action":"note","text":"cache: card for Defender deck"}
+{"t":"2026-12-25T11:39:10.698Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T11:39:14.438Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:39:14.541Z","screen":"/cache","action":"shot","args":["treasure","cards"],"file":"shots/038-treasure-cards.webp"}
+{"t":"2026-12-25T11:39:16.388Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T11:39:20.816Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T11:39:21.356Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T11:39:23.862Z","screen":"/deck","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:39:27.332Z","screen":"/deck","action":"tap","args":["90","800"]}
+{"t":"2026-12-25T11:39:29.736Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:39:31.129Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T11:39:33.226Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:39:33.553Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:39:37.757Z","screen":"/exploration","action":"tap","args":["134","446"]}
+{"t":"2026-12-25T11:39:39.855Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:39:40.386Z","screen":"/exploration","action":"tap","args":["74","350"]}
+{"t":"2026-12-25T11:39:42.474Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:39:48.075Z","screen":"/exploration","action":"note","text":"retrace to Foothills"}
+{"t":"2026-12-25T11:39:48.139Z","screen":"/exploration","action":"tap","args":["205","474"]}
+{"t":"2026-12-25T11:39:51.549Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:39:52.436Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:39:55.617Z","screen":"/exploration","action":"note","text":"retrace South Fork"}
+{"t":"2026-12-25T11:39:55.675Z","screen":"/exploration","action":"tap","args":["237","436"]}
+{"t":"2026-12-25T11:39:59.084Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:39:59.686Z","screen":"/exploration","action":"note","text":"retrace Gallows"}
+{"t":"2026-12-25T11:39:59.755Z","screen":"/exploration","action":"tap","args":["214","395"]}
+{"t":"2026-12-25T11:40:03.147Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:40:03.703Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:40:06.533Z","screen":"/exploration","action":"tap","args":["110","390"]}
+{"t":"2026-12-25T11:40:08.819Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:40:09.380Z","screen":"/exploration","action":"tap","args":["232","363"]}
+{"t":"2026-12-25T11:40:11.497Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:40:14.308Z","screen":"/exploration","action":"tap","args":["110","390"]}
+{"t":"2026-12-25T11:40:16.232Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:40:16.452Z","screen":"/exploration","action":"note","text":"rest: upgrade a Defender card"}
+{"t":"2026-12-25T11:40:16.773Z","screen":"/rest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:40:21.501Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:40:21.572Z","screen":"/rest","action":"shot","args":["rest1","arrive"],"file":"shots/039-rest1-arrive.webp"}
+{"t":"2026-12-25T11:40:22.935Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T11:40:26.179Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:40:26.257Z","screen":"/rest","action":"shot","args":["rest1","upgrade-list"],"file":"shots/040-rest1-upgrade-list.webp"}
+{"t":"2026-12-25T11:40:28.209Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:40:30.450Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T11:40:31.999Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:40:32.157Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:40:33.880Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T11:40:35.411Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:40:35.591Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:40:37.661Z","screen":"/rest","action":"shot","args":["rest1","rosewrap-plus"],"file":"shots/041-rest1-rosewrap-plus.webp"}
+{"t":"2026-12-25T11:40:37.661Z","screen":"/rest","action":"note","text":"upgrade Rose Wrap: THORNS engine"}
+{"t":"2026-12-25T11:40:37.685Z","screen":"/rest","action":"tap","args":["195","666"]}
+{"t":"2026-12-25T11:40:40.918Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:40:48.714Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T11:40:51.941Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:40:55.958Z","screen":"/rest","action":"tap","args":["195","261"]}
+{"t":"2026-12-25T11:41:00.364Z","screen":"/exploration","action":"wait","args":["3500"]}
