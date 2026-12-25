@@ -10,3 +10,6 @@
 8. [sev 2] Momentum chain carries across turns with no reminder; "MOMENTUM BROKEN" on the first card of a new turn surprised me. shots/025/026.
 9. [sev 1] Delight: Barnacles visibly crowd the hand, clear threat; the drain/THORNS plan reads well once learned.
 10. [sev 3] Momentum ignores grey cards, but the help text says "Play cards around the wheel: HEART, BODY, MIND" and never says grey cards do not count; my body/mind die plays on grey cards gave nothing (shots/038).
+11. [sev 2] After the SURGE banner appeared, dragging a card up did nothing several times (needed a second drag from another spot). shots/surge-stuck.
+12. [sev 2] Banked die moves position between renders; dice are hard to tell apart (bank vs rolled). 
+13. [sev 1] Delight: the GHOST die surge felt great once it happened.

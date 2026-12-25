@@ -24,3 +24,10 @@
 ## Fight 4, Quay-Crab (level 3)
 - Stacked LEECH (ignores WARD), Rose Wrap and Steady Pulse Globals. VITAE ended full.
 - R4: Hunker Down (draw 2, GUARD 8) over Kindled Prayer / Twin Mending. Would repeat.
+
+## Level 2
+- Point into HEART (7->8): LEECH is how I kill. Would repeat.
+
+## Fight 5, Net-Mender
+- A MOMENTUM SURGE at last (Siphon completed the chain): the GHOST die. Play coloured cards in heart-body-mind order.
+- R5: took nothing (deck 14, draws too slow). Would repeat.
