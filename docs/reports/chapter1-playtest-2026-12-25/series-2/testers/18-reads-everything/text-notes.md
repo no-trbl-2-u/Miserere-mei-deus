@@ -55,3 +55,6 @@
 - Upper Town scene: "Above the lanes the houses are tall and built of dressed stone. Every window in the street looks west along the shore toward the keep, and in each a chair is set, and at evening the chairs are filled." / "In one window the chair is empty. That house put its grandmother out in the hard winter to save the fire, and she has come back up the hill changed."
 - CONTRADICTION: the scene sets up the returned grandmother; the fight is a Coralback (a crab). SEEN.
 - Coralback death text identical to the Harbour Steps one, "bottom step" included (3rd time seen).
+- Cliff Crossroads node: "Three roads part on the cliff. From here you see the dark tower and the keep at once." Scene: "Three roads part here, and I can tell you where each goes. The thing coming out of the gorse took none of them. It came up out of a hull."
+- Bilge-Stalker (2nd) death: "A light blow fells it. It came up out of the dark of a hull to hunt the open road, and the open road was the end of it."
+- Level 3 quote "the page turned itself."; level 4 quote "something in the marrow learned its own name."
