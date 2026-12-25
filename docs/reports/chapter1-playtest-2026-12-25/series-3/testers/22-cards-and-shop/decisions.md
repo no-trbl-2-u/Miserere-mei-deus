@@ -9,3 +9,7 @@
 - Took nothing. Two are RADIANCE (deals nothing at full VITAE, per the keyword gloss) and Brimming is healing at full VITAE. Lean deck. Would do again: yes.
 ## Fight 2: Coralback
 - Body die on a body card sheds the Barnacle: worked (Draw the Fever + red).
+## Fight 3: Net-Mender
+- Siphon first (LEECH), then paid cards. LEECH and Steady Pulse carried it; a full all-miss tangled turn cost nothing. Again: yes.
+## Reward 3: Spread the Mantle / Hastened Reckoning / Briar Surge
+- Took Briar Surge (discard 2 for THORNS 9) to pair with Rose Wrap. Mercy cards need MERCY, I have only the dove. Again: probably not; a larger deck dilutes Siphon.

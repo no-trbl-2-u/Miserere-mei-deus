@@ -35,3 +35,10 @@
 ## Delights (more)
 - Brimming detail explains the hexagon icon; keyword glosses stack above the card. shots/043.
 - TAKE NOTHING is offered plainly.
+20. **Keyword gloss box clips** on reward detail (EXILE text cut at the second line). Sev 2. shots/057.
+21. **Staging the wrong card is hard to undo**: dragging it back down did not unstage; APPLY then spent my die on it (Rose Wrap instead of Word). Sev 3. shots/049-050.
+22. **Dice boon vs mana faces look alike** on the tray. Sev 1. GUESS.
+
+## Delights (more)
+- TANGLE refusal text ("tangled, the next cards cannot use their FREE line, pay with a die") is excellent. shots/049.
+- "no die matches your hand — FREE plays still work" is a good hint.
