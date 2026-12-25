@@ -1006,3 +1006,61 @@
 {"t":"2026-12-25T11:53:25.499Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T11:53:25.907Z","screen":"/exploration","action":"note","text":"14 cards; none looked better than what I have"}
 {"t":"2026-12-25T11:53:28.907Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:53:34.506Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T11:53:36.184Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:53:37.127Z","screen":"/exploration","action":"pinch","args":["195","400","0.55"]}
+{"t":"2026-12-25T11:53:38.799Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:53:39.134Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:53:41.208Z","screen":"/exploration","action":"tap","args":["88","345"]}
+{"t":"2026-12-25T11:53:43.297Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:53:45.461Z","screen":"/exploration","action":"note","text":"Wreck: the lost boat"}
+{"t":"2026-12-25T11:53:45.817Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:53:49.549Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:53:51.362Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T11:53:52.787Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:53:52.824Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T11:53:54.246Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:53:54.281Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T11:53:55.128Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T11:53:55.128Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T11:53:57.504Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:53:57.562Z","screen":"/hazard","action":"shot","args":["hazard","wreck"],"file":"shots/038-hazard-wreck.webp"}
+{"t":"2026-12-25T11:53:57.662Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T11:53:59.865Z","screen":"/hazard","action":"tap","args":["FACE IT ›"]}
+{"t":"2026-12-25T11:54:01.108Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:54:04.220Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:54:04.343Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T11:54:09.820Z","screen":"/hazard","action":"drag","args":["195","768","195","540","300"]}
+{"t":"2026-12-25T11:54:10.864Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T11:54:11.519Z","screen":"/hazard","action":"drag","args":["171","430","195","540","300"]}
+{"t":"2026-12-25T11:54:12.753Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:54:14.879Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:54:16.037Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:54:16.686Z","screen":"/hazard","action":"drag","args":["228","773","195","540","300"]}
+{"t":"2026-12-25T11:54:17.833Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:54:20.957Z","screen":"/hazard","action":"tap","args":["234","568"]}
+{"t":"2026-12-25T11:54:22.100Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:54:22.736Z","screen":"/hazard","action":"drag","args":["228","773","195","540","300"]}
+{"t":"2026-12-25T11:54:23.986Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:54:27.181Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:54:28.215Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T11:54:28.836Z","screen":"/hazard","action":"drag","args":["228","773","195","540","300"]}
+{"t":"2026-12-25T11:54:29.877Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T11:54:30.535Z","screen":"/hazard","action":"drag","args":["215","430","195","540","300"]}
+{"t":"2026-12-25T11:54:31.766Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:54:34.775Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T11:54:38.401Z","screen":"/hazard","action":"drag","args":["230","430","272","568","300"]}
+{"t":"2026-12-25T11:54:39.556Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:54:39.625Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:54:40.756Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:54:41.385Z","screen":"/hazard","action":"drag","args":["129","777","195","540","300"]}
+{"t":"2026-12-25T11:54:42.632Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:54:44.610Z","screen":"/hazard","action":"note","text":"27/27 reached: confirm"}
+{"t":"2026-12-25T11:54:44.676Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T11:54:48.420Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:54:48.478Z","screen":"/hazard","action":"shot","args":["hazard","result"],"file":"shots/039-hazard-result.webp"}
+{"t":"2026-12-25T11:54:53.136Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
+{"t":"2026-12-25T11:54:53.617Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T11:54:53.617Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T11:54:56.988Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:54:57.227Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/040-map-after-wreck.webp"}

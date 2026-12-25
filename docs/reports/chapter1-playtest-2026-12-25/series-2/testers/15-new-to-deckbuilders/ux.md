@@ -31,3 +31,7 @@
 | 17 | level up entry | prompt after level | no prompt; found the character tab by trying unlabelled icons | 3 | 033 | badge or prompt |
 | 18 | quest | know where the camp is | objective names "the men" but no map marker or direction | 3 | 025 | mark the direction |
 | 19 | sealed node | understand why | "This path is sealed. I will not say for how long." | 2 | 029 | say what opens it |
+
+## Hazard (The Wreck)
+| 20 | hazard intro | a chance to learn | 60s clock, a new deck of cards, no tutorial beyond 4 lines; reading the board ate 30s | 4 | 038 | pause the clock until first move, or show a practice |
+| 21 | hazard board | unstage a card | tapping the staged card unstaged it, but dragging near the hand staged a neighbour (Turn the Stones) | 2 | - | larger separation |

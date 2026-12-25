@@ -18,3 +18,5 @@
 ## F4 (Quay-Crab, Crane Quay)
 - Siphon then vulnerable stacking; free cards when dice miss. Again: yes.
 - Reward: second Draw the Fever over Grim Resolve/Cracking Swing: the simplest damage.
+## Hazard: The Wreck
+- Powered Unbroken Oath with the yellow die (+12, draw 2), Sure Footing free, Iron Grip with the red die: 27/27. Again: yes, and draw cards first.
