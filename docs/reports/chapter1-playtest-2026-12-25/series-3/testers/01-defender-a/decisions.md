@@ -37,3 +37,5 @@
 - Options: REST (nothing to heal) or UPGRADE. Upgraded Studded Guard (GUARD 10->14, THORNS 3->4) over Siphon+ (LEECH 4->5): defender line. Would repeat.
 ## D19 Sea Cave elite (level 5) on quest path
 - At level 2 with VITAE 164, the only route to the fishermen's camp is through an ELITE. Chose to go back and clear other nodes first (cautious Defender; a second loss before resting ends the run).
+## D20 Leveling before the elite
+- Took Long Pier (Brine-Widow) instead of the Sea Cave elite. Won, level 3. Reward (Absolve at Dawn, Forfeit Strike, Remission) took nothing. Level point: HEART (9).
