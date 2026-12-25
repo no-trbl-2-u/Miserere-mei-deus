@@ -1,5 +1,5 @@
 # Bugs
 1. Journal tooltip shows developer text. Steps: journal tab, tap the active quest. Expected: player text. Actual: "progress lives in player.quests". Seen once (tried once). shots/079. Page error: none seen.
-2. Cannot equip bought gear at 360x740. Steps: buy Siphoning Blade, open satchel, tap WEAPON slot. Expected: list of weapons to pick. Actual: the list is squeezed to a sliver under the Fitting Slot panel and category tabs; cards not visible, dragging does not reveal them, taps do nothing. Seen at default text size. shots/100, 101, 102. No page error seen.
+2. Cannot equip bought gear at 360x740. Steps: buy Siphoning Blade, open satchel, tap WEAPON slot. Expected: list of weapons to pick. Actual: the list is squeezed to a sliver under the Fitting Slot panel and category tabs; cards not visible, dragging does not reveal them, taps do nothing. Seen at default text size. shots/100, 101, 102. No page error seen. Workaround: Settings text size SMALL makes the list partly visible and equipping works (shots/105-107).
 3. Shop: after buying, the "Bought ..." line pushes the REMOVE A CARD price under the LEAVE THE SHOP button. shots/094.
 4. Shop gear carousel does not respond to swipe (card carousel does); only tapping the neighbour card works. shots/092, 093.
