@@ -38,3 +38,5 @@
 - Options: take a card / take the goods (Healing Potion, +12 shillings). Picked goods: saver. Again: yes.
 ## Tower Switchbacks hazard
 - Goal Force+Escape 17. Staged cards, powered two with dice; 58%. Lost 2 VITAE, gained a second Greater Healing Potion and 13 XP. Hoarded it.
+## Old Watchtower treasure
+- Goods (Greater Healing Potion, Flame Guard armor, +12 sh) over a card. Kept Bracing Coat on (Flame Guard rewards INFERNO, which I have none of).

@@ -3117,3 +3117,30 @@
 {"t":"2026-12-25T10:18:32.185Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:18:36.606Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T10:18:36.901Z","screen":"/exploration","action":"shot","args":["map","after-hazard2"],"file":"shots/225-map-after-hazard2.webp"}
+{"t":"2026-12-25T10:18:40.281Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:18:43.187Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:18:45.555Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:18:46.611Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T10:18:48.971Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:18:49.243Z","screen":"/exploration","action":"shot","args":["map","tower-top"],"file":"shots/226-map-tower-top.webp"}
+{"t":"2026-12-25T10:18:49.521Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:18:51.903Z","screen":"/exploration","action":"tap","args":["203","362"]}
+{"t":"2026-12-25T10:18:54.279Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:18:54.589Z","screen":"/exploration","action":"shot","args":["map","tower-top-preview"],"file":"shots/227-map-tower-top-preview.webp"}
+{"t":"2026-12-25T10:18:56.869Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:19:01.592Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:19:01.666Z","screen":"/cutscene","action":"shot","args":["stop","watchtower"],"file":"shots/228-stop-watchtower.webp"}
+{"t":"2026-12-25T10:19:03.819Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:19:06.042Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:06.130Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:19:08.858Z","screen":"/cache","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:19:08.914Z","screen":"/cache","action":"shot","args":["watchtower","cache"],"file":"shots/229-watchtower-cache.webp"}
+{"t":"2026-12-25T10:19:10.845Z","screen":"/cache","action":"note","text":"saver: the pay box, of course"}
+{"t":"2026-12-25T10:19:10.876Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T10:19:15.101Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:19:15.162Z","screen":"/cache","action":"shot","args":["watchtower","goods"],"file":"shots/230-watchtower-goods.webp"}
+{"t":"2026-12-25T10:19:18.547Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:19:22.919Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:19:23.132Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:19:25.512Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:25.779Z","screen":"/exploration","action":"shot","args":["map","after-watchtower"],"file":"shots/231-map-after-watchtower.webp"}
