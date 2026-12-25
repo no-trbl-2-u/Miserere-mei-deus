@@ -17,3 +17,4 @@
 
 ## Route note
 - Finding the Lighthouse took much walking with no direction on the map (all roads look alike; a tap on a far node says only "No road reaches this").
+- [UX] Signature buttons move when conviction changes (dove at y170 or y204, gem 220 or 254), so a muscle-memory tap casts the wrong one or opens a popup. Severity 2.
