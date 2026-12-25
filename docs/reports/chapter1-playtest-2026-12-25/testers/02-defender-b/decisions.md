@@ -41,3 +41,5 @@
 ## D21 Fight Coralback L5: thorns stacked to 17 (Rose Wrap + Briar + Spiked)
 - One foe turn took 48 to 9. The clearest moment the deck felt like a deck.
 ## D22 Reward: Purifying Light / Sanctuary / Overflowing Cup -> nothing (Merciful, not Defender). Ascend: Body 6.
+## D23 Fight Bilge-Stalker L6 (156): same plan
+- Reflect + thorns: 120 to 82 in one foe turn. 7 foe turns. Won at 170/194 (healed by Siphon/leech).
