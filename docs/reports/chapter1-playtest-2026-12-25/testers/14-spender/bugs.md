@@ -1,0 +1,1 @@
+- Deck screen vs combat: Deck screen lists "Blow: Deal 5 VITAE" (shots/008); in combat Blow reads DEAL 3 with a die, 1 free (shots/015). Steps: open Deck, then enter a fight. Expected: same number. Once observed (every Blow). GUESS that the deck screen shows another rank. No page error seen.

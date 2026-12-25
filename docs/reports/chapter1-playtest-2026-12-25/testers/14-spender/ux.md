@@ -1,0 +1,5 @@
+- [2] Combat, dice: expected each die to name its stat. Saw four coloured cubes with icons only; holding a die shows nothing. I guessed red = heart and was refused ("only a HEART or WILD die can power Rose Wrap"). SEEN shots/017. Fix: label the die, or show its name on hold.
+- [3] Combat, dove button (bottom of the CONVICTION column, "4"): no label; holding it shows nothing; one tap spends 4 Conviction at once. Foe went 29 to 36 VITAE and got a status. SEEN shots/021. Fix: confirm step and a name.
+- [2] Card reward detail: text "Merciful trial card, Payoff sub-lane." reads as a developer note. SEEN shots/023. Fix: remove it from the player card.
+- [1] Map: tapping a node that is not a direct road does nothing, with no message. SEEN log ~08:53Z. Fix: a short "no road yet" preview.
+- Delight: the engraved art, the victory line about the claw and the buckle, the wrong-die message that says exactly which die is needed.
