@@ -53,3 +53,5 @@
 19. West Cliff Road rest (free). Options: rest (+23 VITAE, would clear the -5 max scar) or upgrade a card. Pick: upgrade Steady Pulse (HEAL 2 -> 4 each turn) - the spender takes the permanent gain. Result: applied (shot 142). Would do again: yes.
 
 20. Half-Taken (elite). Line: VULNERABLE (Word) first, leech cards, both Globals (Steady Pulse+, Rose Wrap), Ward when spare. Result: win in about 6 rounds, never below 130. Reward: took a second Steady Pulse (stacks the start-of-turn heal). Would do again: yes.
+
+21. Keep Gate (quest "The Saint Beneath", Serjeant Dunmore): only LEAVE; "None to pass without the key ... you have no key". Nothing on screen says where the key is. Next: try the cave quest site.
