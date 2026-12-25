@@ -21,3 +21,4 @@
 20. Brine-Widow: LEECH + Vulnerable + THORNS; VITAE rose 150 to 167 during the fight (Steady Pulse+). Took no Blood Price card. Level 4 point into HEART.
 21. Pier End cache: took the goods (Healing Potion, +8 shillings).
 22. Bilge-Stalker: Word then free Ward, END into THORNS 25; foe wore itself down. Took no reward (Merciful set, no Defender fit). Would repeat.
+23. River Bridge (Tolliver Pease): read the Saint Beneath card (+20 XP, Scavenger Coat reward shown), left; bridge is for after the lord.
