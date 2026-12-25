@@ -26,3 +26,5 @@
 24. High Pass cache: "TAKE THE GOODS" does not say what the goods are before choosing against a card. Severity 2. Fix: list the goods on the option.
 25. Manor Road hazard: meter shows 23 boxes and reads "0 / 23" at first but the line says PASS 13; two totals for one goal. Severity 2. Fix: draw the pass mark on the bar. SEEN log about 18:22 UTC.
 26. Shop remove-a-card list: the lower rows (Scar Tissue+, Steady Pulse) sit under the LEAVE THE SHOP button, so a tap there can leave the shop instead. Severity 2. Fix: end the list above the button. SEEN log about 18:25 UTC.
+27. Harbour Town forge: the leave button (TAKE THEM AND GO) is below the fold once the smith sells a weapon; no visible hint to scroll. Severity 2. Fix: pin the exit button. SEEN log about 18:28 UTC.
+28. Map: after zooming out, then visiting a village, the node you are on and the dark keep road are hard to tell apart; the Keep Gate road is only visible far north of the Cliff Crossroads and the quest text never names the Chapel. Severity 3. Fix: draw a marker or arrow toward the turn-in node. SEEN shots, log 18:18-18:32 UTC.
