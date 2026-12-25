@@ -34,3 +34,7 @@
 
 ## West Cliff Road rest
 - 111/182: rested (+46) instead of upgrading; no upgrade changes the plan much.
+
+## The Half-Taken (elite, L8, 264) at level 5
+- Drew Rose Wrap+ via Quiet Breath; Words stacked Vulnerable to 110; Open Hand x3 for MERCY bursts.
+- Result: won in about 7 rounds; from 194 to 0 in two turns. Again: yes.
