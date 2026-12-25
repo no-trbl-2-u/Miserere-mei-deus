@@ -15,3 +15,4 @@ For study only. Do not merge.
 - Screenshots: WebP at 2x, at most 150 KB.
 - Each tester stops at 6 hours of play.
 - The repository's hook adds `telemetry/` shards to commits; left as is.
+- Tester 01 ran alone first and ended stuck (no road to the keep). The driver had no pinch zoom then (drag worked and it used it); pinch was added before testers 02 to 24.

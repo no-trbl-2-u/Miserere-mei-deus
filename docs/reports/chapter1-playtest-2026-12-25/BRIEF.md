@@ -17,6 +17,7 @@ Use `look` often and open the image: `see` lists text only, not art, colour or i
 ## No autoplay
 
 - No script, loop or random pick may choose cards, dice, targets, rewards or roads. No helper script that plays, even your own.
+- Never tap in a loop, on the map or anywhere: one tap can move you.
 - The driver only carries out moves. One `do` command may hold the moves of **one turn**, decided by you after reading the screen that turn.
 - Log each card played with a short reason: `note "Blow + blue die: finish it"` inside the same `do` line writes it to `log.jsonl`.
 - `fights.csv` column `played_by` is `hand`. If any script ever chose a move, write `scripted`: that row is left out of the tuning evidence.
