@@ -55,6 +55,15 @@ Heal 13 or free upgrade. Upgrade Siphon (+1 LEECH). Again: yes.
 ## 18. Searching for the camp
 Options at each fork: any open road; repeat hazards are spent. Tried lighthouse, south fork, river meadow, high pass, crane quay, pier, wreck, river bridge. Camp not found. Again: no, I would want a map marker.
 
+## 19. Resume: finding the road
+The Fishermen's Camp road runs Wreck > Moored Ship > Sea Cave Mouth > Cave Face > Sea Cave (elite) > camp. The keep road leaves the junction east of the windmill. Again: yes.
+
+## 20. Boss: The Saint Beneath
+Options each turn: LEECH cards, Ward, attacks, The Open Hand. Picked: keep LEECH up, Rose Wrap in play, spend body dice to shed Barnacles, never cast The Open Hand. Reward: took no card. Again: yes, and shed Barnacles earlier.
+
+## 21. Turn-in
+Scavenger's Coat: to the satchel (chapter over).
+
 ## How to play Chapter 1 my way
 1. The Chosen: Rose Wrap on a heart die turn 1; every heart die on Siphon or Draw the Fever. LEECH does not decay.
 2. Level stat: Heart (after one Body).
@@ -62,3 +71,6 @@ Options at each fork: any open road; repeat hazards are spent. Tried lighthouse,
 4. First village: HONE every die to one miss face.
 5. Finish on mercy while you want XP.
 6. Hazard: stage fast, power the biggest card, watch negative numbers.
+7. Walk one hop at a time. If a road looks sealed, you are probably not next to it.
+8. Boss: put Rose Wrap in play early, keep LEECH up, shed every Barnacle as it arrives, and let its big hits run into the thorns.
+

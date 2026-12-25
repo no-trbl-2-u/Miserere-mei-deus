@@ -43,12 +43,22 @@ Steps: rest site > Upgrade a card. Expected: button fully visible. Actual: cut b
 Steps: pilgrim tab > book of deeds > scroll to ERRANDS > tap "The Boat on the Rocks".
 Expected: quest text. Actual: "ACTIVE QUEST ... progress lives in player.quests". Shot: 136.
 
-## B11. Road from The Wreck to the sea cave answers "sealed" (SEEN)
-Steps: play Chapter 1; fail The Wreck hazard (51%); stand on The Wreck; tap the marker to the south-west ruin.
-Expected (corrected HOWTOPLAY): the road past the Wreck leads to the cave mouth and camp. Actual: "This path is sealed. I will not say for how long." The windmill's west road answers the same. Quest step 1 cannot be finished.
-How often: every try in one run. Shots: 137, 138. Page error: none seen.
-Cause: GUESS (confidence 30/100) that the failed hazard keeps the onward road shut. Not proven: the tapped marker may not be the Wreck's direct neighbour (no road line is drawn to it; no other marker near the Wreck opened a panel).
+## B11. RETRACTED: "road from The Wreck is sealed"
+My error. The road goes through Moored Ship, east of the Wreck, to the Sea Cave Mouth. My "sealed" taps were on nodes not next to me. The same was true of the keep road (it leaves the junction east of the windmill). Kept as a readability finding (ux.md rows 25, 27).
 
 ## B12. Lighthouse Path offers a new elite after its elite was beaten (SEEN)
 Steps: beat The Wrecker on Lighthouse Path, reach the lighthouse, leave, return later via the Cliff Road.
 Expected: cleared node. Actual: node shows ELITE BATTLE again and stages The Glass-Boy (level 7). How often: 1/1. Shot: 148.
+
+## B13. Card drags stopped staging for one turn (SEEN, cause unknown)
+Steps: The Cave Choir fight; drag cards up from the hand.
+Expected: card stages. Actual: nothing staged; taps still worked. How often: 1 turn in one run. Shot: 143.
+
+## B14. Hand fills with Barnacles; nothing playable (SEEN; HOWTOPLAY says this is possible)
+Steps: Saint Beneath, turns 14-16. Draws brought 5 then 7 Barnacles.
+Expected: some way out. Actual: Barnacles cannot be played or scrapped and fall off only when a body die pays a card, so only END remains. The fight ended by thorns and LEECH. Shot: the boss-allbarnacle shot.
+
+## B15. Map toast reads only "walked already" (SEEN)
+Steps: tap a walked node that is not next to you.
+Expected: a sentence saying why it did not move. Actual: the toast box shows only "walked already" at 360px. That the first words are cut off is GUESS (confidence 40/100).
+

@@ -33,3 +33,9 @@
 | 24 | Map | find the quest goal | no marker or direction for "the fishermen's camp"; I walked the wrong way for about 15 minutes | 4 | 134 | mark the objective node or name a direction |
 | 25 | Map | tell roads apart | open, walked and sealed roads differ only by line shade; a sealed node answers "This path is sealed. I will not say for how long." with no cause | 4 | log 12:4x | name the condition that opens it |
 | 26 | Chronicle | a record of the run | every entry reads "a foe falls." | 1 | 075 | write one line per foe |
+| 27 | Map | see which nodes are next to me | a road passes close under the player and under a spur node; the node it reaches is off screen; I judged the run stuck twice | 4 | log 2026-12-25 | highlight neighbours; end roads visibly on their nodes; allow zoom out |
+| 28 | Boss fight | keep a playable hand | 7 Barnacles, only END usable; won by passive damage | 4 | boss-allbarnacle | cap Barnacles in hand below hand size |
+| 29 | Boss fight | (delight) thorns payoff | the boss's big hit took about 150 of its own VITAE through thorns |  | log | |
+| 30 | Turn-in | (delight) payment screen | Scavenger's Coat screen says what comes off before you choose |  | log | |
+| 31 | Map, walking back | travel home quickly | turn-in after the boss took about 10 one-hop taps and map drags | 3 | log 13:40 | tap a walked node to walk the whole path |
+
