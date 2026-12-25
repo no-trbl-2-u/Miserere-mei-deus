@@ -1746,6 +1746,12 @@
       "kind": "coupling",
       "from": "area:Combat",
       "to": "area:Cards",
+      "file": "axiomancer-mechanics/src/Combat/combat.turn-records.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Cards",
       "file": "axiomancer-mechanics/src/Combat/combat.upgradeable-dice.ts"
     },
     {
@@ -2035,6 +2041,12 @@
       "from": "area:Combat",
       "to": "area:Enemy",
       "file": "axiomancer-mechanics/src/Combat/combat.threat.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Enemy",
+      "file": "axiomancer-mechanics/src/Combat/combat.turn-records.ts"
     },
     {
       "kind": "coupling",
