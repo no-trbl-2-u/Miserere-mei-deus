@@ -12,3 +12,4 @@
 - [3] Hazard puzzle: 60 s timer covers reading five card faces, staging and dice. One round only. Ran out at 66% with a wild die unspent (shots 128-129). Fix: pause timer until first card is staged, or no timer on story nodes.
 - [2] Hazard: dragging a die onto a staged card often did nothing (2 of 3 drags), no feedback. GUESS: drop target smaller than the card.
 - Delight: reload with a level-up point staged but not committed keeps the level and the unspent point (shot 136).
+- [2] Combat: "only a BODY or WILD die can power Blood for Blood" shown on a wrong die (shot wrong-card-body-die-msg). Delight: says exactly why.

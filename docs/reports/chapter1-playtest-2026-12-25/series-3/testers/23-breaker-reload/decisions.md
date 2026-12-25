@@ -20,3 +20,6 @@
 
 ## Coralback 2 reward
 - Options: Returned Twofold, Repaid in Kind, Turn the Blow, nothing. Picked nothing: 13-card deck already cycles damage. Again: yes.
+
+## Bilge-Stalker 2 reward
+- Options: Nothing Wasted, Spread the Mantle, Turn the Blow, nothing. Picked nothing (thin deck).
