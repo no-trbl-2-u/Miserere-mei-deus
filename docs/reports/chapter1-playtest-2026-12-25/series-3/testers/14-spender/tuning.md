@@ -6,3 +6,4 @@
 - Vuln reached 432%: stacking is unbounded (fights.csv row 10, shots/reward brine2).
 - Elite (240 VITAE, fights.csv row 13) died in 6 turns with HP 202/206 floor. Vuln reached 744%. +126 XP = 2 levels at once. Far too easy.
 - Blood for Blood under VULNERABLE 195% + Callus: one card removes 150+ HP. Elite dies turn 3. Hard cap or per-turn SACRIFICE limit worth a look. SEEN shots (half-taken blood for blood X12).
+- Boss reward text says Level 15 (+1280 XP): jumps from 9 to 15 in one screen. SEEN shots (saint beneath victory).

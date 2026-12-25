@@ -36,3 +36,4 @@
 - Riverbank: goods over a card (deck already good). +Healing Potion, +6 shillings. Would again.
 - West Cliff Road: rest over free upgrade (boss next). Would again.
 - Half-Taken (elite): Rose Wrap + Don the Brambles globals, Cracking Swing VULNERABLE, then Blood for Blood X=12 (killed from 154). Took a second Blood for Blood. Would again.
+- Saint Beneath: Callus + Blood for Blood X=12 + Cracking Swing VULNERABLE; finished with Repaid in Kind from 17. Never below ~213/248. Would again.
