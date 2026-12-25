@@ -14,3 +14,5 @@
 - [2] Cache "Take a card" gives one fixed card with no preview or refuse; I cannot thin around it. Expected: show the card before choosing, or a skip. (SEEN /cache ~13:11)
 - [3] No marker or hint for where the active quest step is. "The Paid Key / Ready to turn in" names no place; tapping it opens the memoir, which names no place either. I spent ~15 minutes searching the map. Expected: a pin or a "go to" on the tracker. (SEEN /exploration, /memoir)
 - [2] Far nodes say "This path is sealed. I will not say for how long." even when simply not adjacent; it reads as locked, not "too far". The toast also fades fast. (SEEN)
+- [2] The village map icon looks like a skull/enemy marker; I passed it several times looking for the village. Expected: a house/lamp icon or a name label. (SEEN /exploration)
+- [3] In battle there is no way to use a potion; potions only work from the satchel. With 10 potions unused I lost the boss. Expected: a potion slot in combat, or a pre-fight "drink" prompt. (SEEN combat, /inventory)

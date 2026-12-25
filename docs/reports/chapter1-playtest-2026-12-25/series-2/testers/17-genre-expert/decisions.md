@@ -120,3 +120,9 @@
 - Worked: stack Word+/Word (VULN 204%), Blood for Blood+ X15, Siphon+ LEECH, Mirror Brooch reflect, Rose Wrap thorns (the Saint lost ~48 in one turn to it).
 - Failed: Barnacle curses piled up (hand 5-6 curses, deck nearly gone), no damage left in hand; they could not be cleared (APPLY with a die returned them). Communion hit ~96.
 - Retry plan: full heal first, open with VULN and Blood for Blood, save Borrowed Light for Communion, avoid letting the fight run past ~6 turns.
+
+## Harbour Town village, second visit (~13:52 UTC) - prep after the loss
+- Paid rest 6 sh (cleared "dying", VITAE 201 to 206). The village's skull icon did not read as a village to me.
+- Removed Gentle Debt (20), Blow (25), Ward (30): deck 14 to 11. All Barnacle curses had already left the deck.
+- Anvil: dice already at the cap; upgraded Blood for Blood+ to ++ (max X 18), 5 sh.
+- Skipped Dawn Bulwark copy, gear (40 sh).
