@@ -2054,3 +2054,20 @@
 {"t":"2026-12-25T17:51:14.479Z","screen":"/character","action":"wait","args":["800"]}
 {"t":"2026-12-25T17:51:15.499Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T17:51:18.481Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:51:26.279Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:51:29.235Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:51:29.542Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:51:31.989Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:51:32.321Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:51:34.276Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T17:51:36.739Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:51:39.557Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:51:43.283Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:51:43.525Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:51:45.153Z","screen":"/cache","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:51:47.265Z","screen":"/cache","action":"shot","args":["treasure","pier-end"],"file":"shots/084-treasure-pier-end.webp"}
+{"t":"2026-12-25T17:51:47.265Z","screen":"/cache","action":"note","text":"Take goods: lean deck, shillings for village"}
+{"t":"2026-12-25T17:51:47.302Z","screen":"/cache","action":"tap","args":["TAKE","2"]}
+{"t":"2026-12-25T17:51:51.025Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:51:55.790Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:51:59.732Z","screen":"/exploration","action":"wait","args":["3000"]}

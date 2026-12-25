@@ -32,3 +32,4 @@
 16. **Momentum panel opens by accident** | The APPLY button's position moves as the board grows; a tap just below the staged card hits the momentum ⓘ and opens its full-screen panel. Sev 2. SEEN (log).
 17. **Conviction gloss** | Says it is banked "from unspent dice and overflow"; the how-to and hints say scrap and special faces. Sev 2. SEEN.
 18. **After upgrade it drops me on the Memoir** | Elite upgrade flow ends on the Book of Deeds instead of the map. Sev 1. SEEN.
+19. **Treasure buttons** | Two buttons both labelled TAKE; the section headings (TAKE A CARD / TAKE THE GOODS) are what differ. I tapped the second-listed one and got the card, not the goods. Sev 2. SEEN. Fix: "TAKE CARD" / "TAKE SHILLINGS".
