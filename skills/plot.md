@@ -241,6 +241,7 @@ git add plan/<NN>-<slug>.md plan/pending/plot-<slug>.md
 git commit -m "plan: plot <NN> — <title>" -m "<k> chunk(s): <aliases>. <asap|anytime> because <reason>."
 git push -u origin "loop/plot-<slug>"
 # one chunk: size:S|M|L (its size); several chunks: size:multi-phase
+node scripts/loop-land.mjs check --title "plot: <NN> — <title>" --body-file "$body" || exit 1   # no attribution, no emoji
 node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-gate would fail: fix the body first
 gh pr create --repo "$GH_REPO" --base main --head "loop/plot-<slug>" \
   --label plot --label "<size:S|size:M|size:L|size:multi-phase>" \
