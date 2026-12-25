@@ -56,3 +56,6 @@
 
 ## D17 Level 3 point
 - HEART to 8 (scales LEECH/Word, the kill engine). Harbour Steps reward skipped to keep 17 cards.
+
+## D18 Bilge-Stalker
+- Momentum surge fired once (ghost die). Won without losing VITAE net (leech heals). Took a second Draw the Fever.

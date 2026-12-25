@@ -6,3 +6,4 @@ Net-Mender,1,15,146,148,9,win,0,"none: thorns + LEECH; DANGER (skull) blocked",h
 Quay-Crab,2,17,160,160,6,win,0,"none",hand
 Net-Mender,2,17,159,152,8,win,0,"none",hand
 Coralback,2,17,143,158,9,win,0,"low: DANGER (skull) x1 blocked",hand
+Bilge-Stalker,3,17,160,173,8,win,0,"low: DANGER blocked, 2-card limit once",hand
