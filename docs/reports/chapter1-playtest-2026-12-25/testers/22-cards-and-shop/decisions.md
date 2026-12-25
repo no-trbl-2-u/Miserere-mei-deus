@@ -33,3 +33,9 @@
 ## Fight 5 (Bilge-Stalker 105)
 - Ordered dice Heart, Body, Mind to fire Momentum Surge: it worked (ghost die). Shield Bash after Draw In and Guard cards: biggest hits (31 damage over 2 plays per summary).
 - Spare or Finish: Spared. Screen gives no consequence; outcome: Minor Healing Potion, +23 shillings, no card offer. Again: yes for the potion; unsure what Finish gives.
+
+## Fight 6 (Brine-Widow 105)
+- Held Shield Bash until the full dice turn (Word, Ward, Draw In first): one Bash took 63 to 25. Again: yes.
+
+## Reward 6
+- Options: Spread the Mantle (GUARD = foe's MERCY), Grim Resolve (GUARD 3, CONVICTION), Pinpricks (TETHER, SACRIFICE x3). Took nothing: none served Guard + Bash; a thinner deck draws Bash more. Again: yes.
