@@ -14,3 +14,10 @@
 ## Fights
 - LEECH carries fights: Siphon / Draw the Fever early, Word (Vulnerable) before hits, then END.
 - Skipped Rose Wrap: lose 3 VITAE per turn for THORNS 3.
+
+## Harbour Town (first shop, 63 shillings)
+| Choice | Options | Picked | Why | Result | Again? |
+|---|---|---|---|---|---|
+| shop | Rose Wrap, Brimming, Scar Tissue, Gentle Debt, Barbed Wall (cards); Siphoning Blade, Stormcaller Staff, Wreck-Salvor's Harness (40 each) | Stormcaller Staff | only item with weather / INFERNO: first Elementalist piece seen | bought | yes |
+| remove card (5) | Rose Wrap | refused: deck floor 10 | - | - | - |
+| smith | hone, temper, upgrade, hook (40) | hone all 4 dice, temper HEART, upgrade Draw the Fever | staff special fires on BOON; fewer blank faces | 22 shillings spent | yes |

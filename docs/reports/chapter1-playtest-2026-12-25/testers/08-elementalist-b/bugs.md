@@ -3,3 +3,4 @@
 2. Developer text on reward card detail: "Merciful trial card, Payoff sub-lane." Steps: victory reward, hold Searing Mend. Expected: player-facing text only. SEEN once. shots/023-bug-devtext-searing-mend.webp.
 3. (withdrawn) Barnacles stay only inside the fight: deck screen after fight 4 shows the 10 starting cards. See tuning.md.
 4. Banked dice add a second row of dice that covers the momentum wheel and the foe. Steps: end turns with unused dice. shots/038-bug-banked-dice-overlap.webp.
+5. Shop remove card shows an internal id: "Refused: Cannot remove 'df-e-09c': the deck is at its floor of 10 cards". Steps: Harbour Town shop, REMOVE A CARD, tap Rose Wrap with a 10-card deck. Expected: card name, and the option disabled up front. SEEN once. shots/061-bug-shop-raw-id.webp. No page error.
