@@ -1003,3 +1003,12 @@
 {"t":"2026-12-25T17:12:14.198Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
 {"t":"2026-12-25T17:12:16.006Z","screen":"/exploration","action":"wait","args":["800"]}
 {"t":"2026-12-25T17:12:16.416Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:12:24.950Z","screen":"/exploration","action":"note","text":"walk back one hop (cleared neighbour)"}
+{"t":"2026-12-25T17:12:25.023Z","screen":"/exploration","action":"tap","args":["250","375"]}
+{"t":"2026-12-25T17:12:28.488Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:12:28.818Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:12:32.897Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:12:34.878Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:12:36.528Z","screen":"/exploration","action":"drag","args":["250","420","130","450","500"]}
+{"t":"2026-12-25T17:12:38.257Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:12:38.661Z","screen":"/exploration","action":"look","args":[]}
