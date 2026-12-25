@@ -5539,3 +5539,23 @@
 {"t":"2026-12-25T13:51:50.873Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T13:51:54.096Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T13:51:54.252Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:52:01.375Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:52:03.595Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:52:03.773Z","screen":"/exploration","action":"shot","args":["map-lighthouse"],"file":"shots/142-map-lighthouse.webp"}
+{"t":"2026-12-25T13:52:06.485Z","screen":"/exploration","action":"tap","args":["110","361"]}
+{"t":"2026-12-25T13:52:09.009Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:52:09.143Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:52:10.712Z","screen":"/item-reward","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:52:15.426Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:52:15.451Z","screen":"/item-reward","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:52:17.362Z","screen":"/item-reward","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:52:17.483Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:52:19.662Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T13:52:20.376Z","screen":"/quest","action":"note","text":"Siphoning Blade: sustain"}
+{"t":"2026-12-25T13:52:23.376Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:52:23.473Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:52:25.190Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T13:52:29.405Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:52:29.507Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:52:32.878Z","screen":"/exploration","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T13:52:37.100Z","screen":"/exploration","action":"wait","args":["3500"]}

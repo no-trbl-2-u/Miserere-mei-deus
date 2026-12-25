@@ -18,3 +18,4 @@
 - Delight: the rest site shows before/after for each upgrade. Problem: Word upgrade reads 25% -> 26% (shots 'upgrade word-1pct'), which looks like nothing (severity 2).
 - [4] Quest step 1 (the camp): the only way in is a 'travel' node in the harbour (Sea Cave Mouth). Nothing on the map or tracker says so; I spent about 25 minutes searching and the camp looked sealed (SEEN, log 13:05-13:30; shots map-*). Fix: draw the cave link, or name the harbour in the objective.
 - [3] Fight hand with 2 rows of dice: cards cannot be staged reliably once a reserve die and 5 cards are up; drags silently do nothing for several tries (SEEN, fights at cave and quay). Fix: larger drag targets, feedback on a failed drop.
+- [delight] Lighthouse warden text and the Paid Key hand-off read well; the map gold marker made this leg clear (SEEN shots/142).

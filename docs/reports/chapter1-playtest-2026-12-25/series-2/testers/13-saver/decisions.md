@@ -21,3 +21,4 @@
 | 17 | Level 9 point | Body | damage | | Yes |
 | 18 | Cache: card / goods | goods | saver | potions, Stormcaller Staff, 8 shillings | Yes |
 | 19 | Wrecker reward | take nothing | saver, thin deck | | Yes |
+| 20 | Siphoning Blade | wear | heal per DEAL card, saver keeps VITAE | | Yes |
