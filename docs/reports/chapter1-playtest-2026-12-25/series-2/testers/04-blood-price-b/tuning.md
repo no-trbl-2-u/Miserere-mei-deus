@@ -14,3 +14,4 @@
 - Bilge-Stalker (L6 vs player 4): 156 VITAE, 8 rounds, 170 to 151. Never in danger. VULNERABLE from two Words plus Uneven Trade stacked to +120%.
 - Elite The Wrecker (L9, 286 VITAE, player 4): 171 to 173 (ended higher than started, LEECH heals). About 10 turns. Elite is no threat to a LEECH deck; rewards are large (XP 162, two levels).
 - Hazards are the only thing that has beaten this build (Wreck 33%, Back Lanes 66%, Chapel 0%): 60 s on a new board. Fights carry no risk; hazards carry all of it.
+- Elite Saltwick Swarm (L7, 240 VITAE, player 6): 171 to 178, 11 rounds, never below 154. Two permanent globals (Slow Drip+, Rose Wrap) end any long fight; two of the turns had no usable die and still did not matter.

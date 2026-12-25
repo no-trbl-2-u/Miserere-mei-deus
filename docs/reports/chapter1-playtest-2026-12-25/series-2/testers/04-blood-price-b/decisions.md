@@ -51,3 +51,7 @@
 
 ## Moored Ship (rest)
 - Upgrade Siphon over 12 VITAE sleep. Again: yes.
+
+## Saltwick Swarm (elite)
+- Permanent Rose Wrap early vs multi-hit, then Slow Drip+. Again: yes.
+- Reward: second Open Vein over Absolve at Dawn, Steady Pulse.
