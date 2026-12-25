@@ -6,3 +6,6 @@
 - [2] Fight 2: four blank dice on several turns in a row; the turn becomes "drag everything up". SEEN shots/011.
 - [2] "Tangled" blocks FREE lines; the red text is cut off on the raised card ("tangled, the next cards..."). SEEN shots/015.
 - [1] Delight: Spare/Finish choice and the per-card damage summary after a spare. SEEN shots/020, 021.
+- [2] Card fan re-arranges after every play and rotated cards overlap: a tap on a visible edge picks the neighbour. SEEN across fights 4-5.
+- [2] "Tangled" shows on the card as cut-off red text; the free button vanishes; a new player cannot tell which die is needed until trying. SEEN shots/015.
+- [2] Same foes repeat (Quay-Crab x2, Net-Mender x2 in five fights). SEEN fights.csv.

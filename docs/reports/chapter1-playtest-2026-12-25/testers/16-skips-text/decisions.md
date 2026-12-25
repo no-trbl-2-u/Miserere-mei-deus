@@ -7,3 +7,7 @@ Options: Offer of Peace (Mercy 8), Steady Shell (GLOBAL, draw 1 per turn), Scar 
 Options: Deep Well, Mended Wrath, Dawn Bulwark. Picked: Dawn Bulwark (Radiance 10 + Guard 5). Why: attack and defence in one. Again: yes (GUESS until seen in play).
 ## 4. Reward after Net-Mender
 Options: Overflowing Cup, Kindled Prayer, Raised Stakes. Picked: Overflowing Cup (deal 5 at full VITAE, else heal). Why: I am nearly always full. Kindled Prayer/Raised Stakes need combos I do not have. Again: yes.
+## 5. Spare or Finish (Quay-Crab at Crane Quay, 1 health)
+Picked: Spare. Why: green button, my reward cards are the Merciful set. Result: +14 shillings, +9 mercy bonus, no card reward shown. Again: yes.
+## 6. Reward at level 2
+Options: Scarred Resolve, Hedge Strike, Absolve at Dawn (rare). Picked: Absolve at Dawn. Why: rare, pairs with mercy from Overflowing Cup.
