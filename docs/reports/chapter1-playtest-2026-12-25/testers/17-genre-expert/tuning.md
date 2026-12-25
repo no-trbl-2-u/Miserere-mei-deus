@@ -8,3 +8,4 @@
 - Hazards 3 of 3 failed (78%, 66%, 55%). My command latency counts against the 60 s timer, so the failure rate is partly an artifact of this driver; a human may do better (GUESS).
 - Hazard 4 (Manor Road, 75 s): 53%, timer ran out. Learned: APPLY on a card locks it, tapping a staged card unstages it. None of this is explained on screen; with the driver latency 75 s is not enough to learn it.
 - Half-Taken elite (L8, 264 VITAE): dead on turn 2, 0 damage taken. Vulnerable above 300% turns a 37-MERCY burst into 350+. Too easy (SEEN halftaken-pre-burst / kill shots).
+- The Wreck hazard (goal 27, 60 s): FELL SHORT 0 percent, -6 VITAE, -5 max VITAE scar. Goal twice earlier goals; a strong combat deck gives no edge in hazards (SEEN wreck-hazard shot).
