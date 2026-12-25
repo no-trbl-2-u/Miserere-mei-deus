@@ -66,3 +66,4 @@
 - D18 Riverbank cache: card vs goods. Took the card (persona). Got Weight of Grace (DEAL 2x foe MERCY), not a Defender card and no choice of which. Would again: no, goods likely better.
 - H6 Manor Road hazard (13 Force+Escape): converted the blank die with Read the Wind, powered Haul/Dive/Turn the Stones. CLEARED 13/13. Would again: yes.
 - D19 Walled Manor: bought second Overgrowth (6 sh) for THORNS doubling; skipped weapons (Humbling Rod/Stormcaller, 40 sh, not Defender); rested (6 sh, 130->176). Would again: yes.
+- D20 West Cliff Road fire (176/183): upgrade over sleep. Picked Rose Wrap+ -> ++ (THORNS 4->5) over Ward/Word/Siphon. Would again: yes.
