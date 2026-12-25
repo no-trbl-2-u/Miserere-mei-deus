@@ -76,3 +76,5 @@
 - Two Blood for Blood+ X=15 in one turn: 175 to 30. Again: yes.
 ## Reward
 - Took the third Blood for Blood. Again: yes for this deck.
+## The Lighthouse (quest, SEEN shots/149-151)
+- Got The Paid Key and a second Siphoning Blade (duplicate reward). Accepted the follow-on.

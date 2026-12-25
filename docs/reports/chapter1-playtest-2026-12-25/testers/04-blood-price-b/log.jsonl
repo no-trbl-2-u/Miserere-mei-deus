@@ -3796,3 +3796,23 @@
 {"t":"2026-12-25T10:31:12.632Z","screen":"/exploration","action":"tap","args":["100","360"]}
 {"t":"2026-12-25T10:31:15.596Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T10:31:16.135Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:31:22.788Z","screen":"/exploration","action":"note","text":"Lighthouse quest"}
+{"t":"2026-12-25T10:31:23.087Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:31:26.818Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:31:26.944Z","screen":"/cutscene","action":"shot","args":["quest","lighthouse"],"file":"shots/149-quest-lighthouse.webp"}
+{"t":"2026-12-25T10:31:26.985Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T10:31:29.035Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T10:31:32.764Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:31:32.843Z","screen":"/item-reward","action":"shot","args":["quest","lighthouse-turnin"],"file":"shots/150-quest-lighthouse-turnin.webp"}
+{"t":"2026-12-25T10:31:32.897Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T10:31:34.803Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T10:31:38.538Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:31:38.608Z","screen":"/quest","action":"shot","args":["quest","after-turnin"],"file":"shots/151-quest-after-turnin.webp"}
+{"t":"2026-12-25T10:31:38.657Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:31:42.796Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T10:31:46.522Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:31:46.622Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:31:49.038Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T10:31:53.135Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:31:53.462Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:31:55.874Z","screen":"/exploration","action":"wait","args":["1500"]}
