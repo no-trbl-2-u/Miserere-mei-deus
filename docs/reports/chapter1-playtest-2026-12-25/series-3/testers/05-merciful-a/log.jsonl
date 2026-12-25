@@ -1062,3 +1062,28 @@
 {"t":"2026-12-25T17:15:22.141Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:15:25.552Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T17:15:26.099Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:15:34.166Z","screen":"/exploration","action":"tap","args":["251","308"]}
+{"t":"2026-12-25T17:15:36.315Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:15:38.521Z","screen":"/exploration","action":"note","text":"Moored Ship rest node on quest route"}
+{"t":"2026-12-25T17:15:38.814Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:15:42.534Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:15:44.160Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:15:47.880Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:15:47.985Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:15:50.767Z","screen":"/rest","action":"shot","args":["rest","moored-ship"],"file":"shots/027-rest-moored-ship.webp"}
+{"t":"2026-12-25T17:15:50.767Z","screen":"/rest","action":"note","text":"upgrade over heal: VITAE 136/164 is enough"}
+{"t":"2026-12-25T17:15:50.809Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T17:15:53.533Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:15:53.655Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:15:55.612Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:15:57.138Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:15:58.096Z","screen":"/rest","action":"drag","args":["320","565","60","565","500"]}
+{"t":"2026-12-25T17:15:59.619Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:16:02.979Z","screen":"/rest","action":"drag","args":["60","565","320","565","500"]}
+{"t":"2026-12-25T17:16:04.506Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:16:04.603Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:16:06.627Z","screen":"/rest","action":"note","text":"upgrade Overflowing Cup: DEAL 9->13, MERCY 5->6"}
+{"t":"2026-12-25T17:16:08.681Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T17:16:12.401Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:16:15.930Z","screen":"/rest","action":"tap","args":["195","261"]}
+{"t":"2026-12-25T17:16:19.881Z","screen":"/exploration","action":"wait","args":["3000"]}
