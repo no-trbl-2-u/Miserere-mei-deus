@@ -101,47 +101,19 @@
 
 ## Pending
 
-### [ ] [finding] `ItemGrid.tsx:100`: The open ItemCard renders above the scroll box as an unconstrained non-scrolling sibling; a tall… (PR #2349 review, 2026-12-25)
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991). `axiomancer-mobile/components/inventory/ItemGrid.tsx:100`: [a1:logic][control] The open ItemCard renders above the scroll box as an unconstrained non-scrolling sibling; a tall card at 360/375 can squeeze the grid or push USE/DISCARD under the dock. Untested at small viewports.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [ ] [process] `ItemGrid.tsx:90`: The empty line is driven only by the presenter `isEmpty` (all tabs); a tab or set filter with no… (PR #2349 review, 2026-12-25)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991). `axiomancer-mobile/components/inventory/ItemGrid.tsx:90`: [control] The empty line is driven only by the presenter `isEmpty` (all tabs); a tab or set filter with no carried pieces (all gear worn, only phials carried; a set chip whose pieces are all worn) renders a blank panel with no message.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [ ] [tests] `ItemGrid.test.tsx:170`: A10 "three full rows at 360 by 740" is not derived (panel height hand-set to 3*57), and "36 pieces… (PR #2349 review, 2026-12-25)
+### [ ] [tests] The satchel grid's review: small phones, empty filters and two layout proofs (PR #2349 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
-- detail: MED from the `pass` verdict on #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991). `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:170`: [tests] A10 "three full rows at 360 by 740" is not derived (panel height hand-set to 3*57), and "36 pieces scroll" is not asserted (RN renders every child).
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- detail: four MEDs from the `pass` verdict on #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991), folded into one row. (1) `axiomancer-mobile/components/inventory/ItemGrid.tsx:100`: the open ItemCard renders above the scroll box as an unconstrained non-scrolling sibling; a tall card at 360/375 can squeeze the grid or push USE/DISCARD under the dock; untested at small viewports (336.5 removes this card). (2) `ItemGrid.tsx:90`: the empty line is driven only by the presenter's `isEmpty` (all tabs); a tab or set filter with no carried pieces renders a blank panel with no message (the 336.6 build drew the grid in all eight browser checks of this). (3) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:170`: A10's three full rows at 360 by 740 are not derived (the panel height is hand-set to 3*57), and "36 pieces scroll" is not asserted. (4) the same file, line 140: A9's six across is checked only by container and cell width; no test shows a seventh cell wrapping to a second row.
+- next: `/iterate`: verify each finding on `main` after spec 336's last build chunk merges; fix it or close it as not reproduced.
 
-### [ ] [tests] `ItemGrid.test.tsx:140`: A9 "six across" is checked only via container and cell width; no test shows a seventh cell wrapping… (PR #2349 review, 2026-12-25)
+### [ ] [tests] The satchel's tests leave four gaps the reviews named (PR #2344 and PR #2345 reviews, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
-- detail: MED from the `pass` verdict on #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991). `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:140`: [tests] A9 "six across" is checked only via container and cell width; no test shows a seventh cell wrapping to a second row.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [ ] [process] `inventory.engine.ts:667`: `isEmpty` is still `rows.length === 0` over all tabs, but the satchel now opens on Gear. (PR #2345 review, 2026-12-25)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2345 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2345#issuecomment-8067442937). `axiomancer-mobile/state/presenters/inventory.engine.ts:667`: [control] `isEmpty` is still `rows.length === 0` over all tabs, but the satchel now opens on Gear. A player holding only phials, sealed things or stuff, or a set filter that matches nothing, gets empty `items` with `isEmpty` false, so `ItemGrid.tsx:60` draws a blank panel with no empty-sack message. No test or baseline covers it.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [ ] [tests] `act1-walk-e2e.mjs:357`: The new `tab-consumable` tap has no test beside it, and the PR body says the walk never drank, so… (PR #2345 review, 2026-12-25)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2345 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2345#issuecomment-8067442937). `axiomancer-mobile/scripts/act1-walk-e2e.mjs:357`: [tests] The new `tab-consumable` tap has no test beside it, and the PR body says the walk never drank, so the added lines never ran. Two readers confirmed the testID matches `InventoryTabs` on reading.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- detail: four MEDs from two `pass` verdicts, folded into one row. From #2344 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2344#issuecomment-8065916590): (1) `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:94`: A5 (no piece name cut off) is only checked by pane-width arithmetic and a constant `numberOfLines`; nothing measures a name against the pane or the 12pt to 8pt step-down, and the browser e2e that does is run by no `verify-*` workflow. (2) the same file, line 63: the pane accessibility label and the set-line `a11yLabel` are rendered but never asserted; a wording change or duplicated labels would pass. From #2345 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2345#issuecomment-8067442937): (3) `axiomancer-mobile/state/presenters/inventory.engine.ts:667`: `isEmpty` is still `rows.length === 0` over all tabs, but the satchel opens on Gear, so a player holding only phials, sealed things or stuff, or a set filter that matches nothing, gets empty `items` with `isEmpty` false, and `ItemGrid.tsx:60` draws a blank panel with no empty-sack message; no test or baseline covers it. The 336.6 build (branch, not merged yet) drew the light grid in all eight browser checks of this, so look again once it lands. (4) `axiomancer-mobile/scripts/act1-walk-e2e.mjs:357`: the new `tab-consumable` tap has no test beside it, and the walk never drank, so the added lines never ran; two readers confirmed the testID matches `InventoryTabs` on reading.
+- next: `/iterate`: verify each finding on `main` after spec 336's last build chunk merges; fix it or close it as not reproduced.
 
 ### [ ] [tests] `CombatEncounterPanel.boss-card.test.tsx:69`: Expected level and VITAE are read from the card's own accessibilityLabel, so the test never checks… (PR #2347 review, 2026-12-25)
 - category: tests
@@ -155,20 +127,6 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2347 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2347#issuecomment-8068052386). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.boss-card.test.tsx:79`: [tests] A2 is pinned only by style and child-order props; nothing renders or measures at 360x740 or 390x844.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [ ] [tests] `SatchelWindow.test.tsx:94`: A5 (no piece name cut off) is only checked by pane-width arithmetic and a constant `numberOfLines`… (PR #2344 review, 2026-12-25)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2344 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2344#issuecomment-8065916590). `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:94`: [tests] A5 (no piece name cut off) is only checked by pane-width arithmetic and a constant `numberOfLines`; nothing measures a name against the pane or the 12pt to 8pt step-down. The browser e2e that does is run by no `verify-*` workflow.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [ ] [tests] `SatchelWindow.test.tsx:63`: The pane accessibility label and the set-line `a11yLabel` are rendered but never asserted; a… (PR #2344 review, 2026-12-25)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2344 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2344#issuecomment-8065916590). `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:63`: [tests] The pane accessibility label and the set-line `a11yLabel` are rendered but never asserted; a wording change or duplicated labels would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [x] [finding] `release-apk.mjs:64`: `eas build:list` has no `--limit`, so only about 10 builds are listed; a tag whose production build… (PR #2334 review, 2026-12-25) (shipped: `--limit 100`, pinned by `buildListArgs`)
