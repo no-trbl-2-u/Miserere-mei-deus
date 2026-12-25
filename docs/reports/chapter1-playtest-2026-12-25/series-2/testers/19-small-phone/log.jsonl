@@ -3883,3 +3883,14 @@
 {"t":"2026-12-25T13:16:27.890Z","screen":"/exploration","action":"tap","args":["324","543"]}
 {"t":"2026-12-25T13:16:30.152Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T13:16:30.397Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:17:01.127Z","screen":"/exploration","action":"note","text":"Lighthouse, step 2"}
+{"t":"2026-12-25T13:17:01.181Z","screen":"/exploration","action":"tap","args":["103","312"]}
+{"t":"2026-12-25T13:17:04.451Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:17:06.612Z","screen":"/item-reward","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:17:11.830Z","screen":"/item-reward","action":"wait","args":["4500"]}
+{"t":"2026-12-25T13:17:11.924Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:17:15.722Z","screen":"/item-reward","action":"note","text":"Wear Siphoning Blade: heal on DEAL, pairs with Vestments"}
+{"t":"2026-12-25T13:17:15.762Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T13:17:19.483Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:17:19.546Z","screen":"/quest","action":"shot","args":["quest","paid-key"],"file":"shots/150-quest-paid-key.webp"}
+{"t":"2026-12-25T13:17:19.620Z","screen":"/quest","action":"look","args":[]}
