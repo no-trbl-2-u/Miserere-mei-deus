@@ -1,2 +1,3 @@
 # Tuning
 - Quay-Crab (fight row 1): no threat; lost 3 VITAE of 158 over 6 rounds. SEEN.
+- Coralback (row 2): no danger; LEECH from two LEECH cards did most of the 69 VITAE; finished at 158/158. SEEN shots 041-049.

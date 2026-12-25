@@ -4,3 +4,4 @@
 3. First road: only Gallows Crossroads is reachable from the windmill (west node: "No road reaches this"). Took it.
 4. Quay-Crab: Siphon on the boon die early; LEECH outlasts WARD. Won, lost 3 VITAE. Again: yes.
 5. Reward 1: Merciful cards (heal-based) or nothing. Took nothing. Again: yes (no damage card offered that works without healing).
+6. Coralback mercy check: Finish (XP) over Spare. Why: boss needs levels. Again: yes.
