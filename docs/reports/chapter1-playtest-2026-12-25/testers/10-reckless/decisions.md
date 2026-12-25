@@ -15,3 +15,5 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 9 | The Moored Ship camp | Rest / Upgrade | Upgrade Blow (5 to 7) | never rest | done | yes |
 | 10 | Elite relic Elementalist's Brooch | wear / satchel | wear | free slot, nothing given up | worn | tbd |
 | 11 | Quest relic Ruby Signet | wear / satchel | wear | free slot, +5 Heart | worn | yes |
+| 12 | Brine-Widow at 1 VITAE | Spare / Finish | Finish | persona: always attack | see next | yes |
+| 13 | Reward 4 | Call Back a Kindness / Siphon / Study in Frost | Siphon | attack | taken | yes |
