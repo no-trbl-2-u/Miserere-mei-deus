@@ -76,3 +76,17 @@
 - Siphoning Blade: kept Opening Blade (Conviction drives Open Hand). Again: yes.
 
 - Walled Manor (before the keep): rest 6 (VITAE 153 to 211), removed Blow 20, upgraded Grace Called Due 5, honed the wild die twice 6. Skipped gear (40 each, no clear gain). Why: spender; thinner deck and a sharper finisher for the boss.
+
+## Keep road and the boss
+- Old Watchtower, Boat Sheds: took goods over cards (spender, lean deck).
+- West Cliff Road: free upgrade (Steady Pulse) over 19 VITAE rest; potions cover healing.
+- Wreckmaster: Finish, not Spare (XP before the boss). Took Absolve at Dawn.
+- Saint Beneath: MERCY first, Absolve and Rose Wrap as Globals, BODY dice to shed Barnacles, VULNERABLE then Grace Called Due, thorns and Borrowed Light at the end. Again: yes.
+
+## How to play Chapter 1 my way
+1. Clear the Wreck road; spend the first village money on dice (HONE, then TEMPER).
+2. Buy the Harness (hand of 6). Remove Ward and Blow. Upgrade Weight of Grace, Grace Called Due, Crack the Armour.
+3. Fight: VULNERABLE first, add MERCY, then Weight of Grace, then burst with Grace Called Due.
+4. Remember MERCY heals the foe by the same number.
+5. Pinch out the map to find quest places; the keep is far south-west past the windmill.
+6. Boss: keep BODY dice for Barnacles, keep thorns running, guard the danger turns.
