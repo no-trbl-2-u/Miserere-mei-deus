@@ -126,3 +126,8 @@
 - Removed Gentle Debt (20), Blow (25), Ward (30): deck 14 to 11. All Barnacle curses had already left the deck.
 - Anvil: dice already at the cap; upgraded Blood for Blood+ to ++ (max X 18), 5 sh.
 - Skipped Dawn Bulwark copy, gear (40 sh).
+
+## F19 The Saint Beneath, second try - WIN in 5 turns (~13:57-14:02 UTC)
+- T1 Word (VULN), Blood for Blood X12, Rose Wrap, Dawn, Fever. T2 Fever+, Open Vein. T3 Word+, Blood for Blood++ X18, Siphon+. T4 Word+, Blood for Blood X12, Open Vein, Fever. T5 Siphon+, Blood for Blood++ X18, END.
+- Thinning 14 to 11 cards is what did it: Blood for Blood came back about every other turn.
+- XP +1280, level 9 to 15 from one kill.
