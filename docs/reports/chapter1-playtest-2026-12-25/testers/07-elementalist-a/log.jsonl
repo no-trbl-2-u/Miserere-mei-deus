@@ -4022,3 +4022,81 @@
 {"t":"2026-12-25T10:36:28.021Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:36:28.267Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:36:30.343Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:36:33.440Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:36:37.089Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:36:38.862Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:36:39.736Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T10:36:41.516Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:36:41.770Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:36:43.718Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:36:45.052Z","screen":"/exploration","action":"drag","args":["80","300","250","350","600"]}
+{"t":"2026-12-25T10:36:46.871Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:36:47.124Z","screen":"/exploration","action":"shot","args":["map","south-east"],"file":"shots/145-map-south-east.webp"}
+{"t":"2026-12-25T10:36:47.202Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:36:49.271Z","screen":"/exploration","action":"note","text":"walk west via South Fork"}
+{"t":"2026-12-25T10:36:49.315Z","screen":"/exploration","action":"tap","args":["148","426"]}
+{"t":"2026-12-25T10:36:52.202Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:36:52.479Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:36:54.549Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:36:54.821Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:36:56.760Z","screen":"/exploration","action":"tap","args":["16","376"]}
+{"t":"2026-12-25T10:36:59.733Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:36:59.974Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:37:02.043Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:37:02.554Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:37:05.483Z","screen":"/exploration","action":"tap","args":["191","338"]}
+{"t":"2026-12-25T10:37:08.350Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:37:08.578Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:37:10.650Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:37:10.924Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:37:10.982Z","screen":"/exploration","action":"tap","args":["4","385"]}
+{"t":"2026-12-25T10:37:13.361Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:37:13.703Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:37:16.205Z","screen":"/exploration","action":"tap","args":["14","440"]}
+{"t":"2026-12-25T10:37:19.123Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:37:19.384Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:37:21.454Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:37:22.136Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:37:25.650Z","screen":"/exploration","action":"drag","args":["60","400","260","390","600"]}
+{"t":"2026-12-25T10:37:27.525Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:37:28.138Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:37:30.554Z","screen":"/exploration","action":"tap","args":["179","436"]}
+{"t":"2026-12-25T10:37:33.428Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:37:33.711Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:37:35.785Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:37:36.073Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:37:38.248Z","screen":"/exploration","action":"note","text":"Foothills hazard: road south-west"}
+{"t":"2026-12-25T10:37:38.299Z","screen":"/exploration","action":"tap","args":["114","494"]}
+{"t":"2026-12-25T10:37:40.804Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:37:41.388Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:37:41.888Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:37:41.888Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:37:46.112Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:37:48.107Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T10:37:52.357Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:37:52.474Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:37:54.523Z","screen":"/hazard","action":"note","text":"stage Grip, Sure, both Breakneck"}
+{"t":"2026-12-25T10:37:55.000Z","screen":"/hazard","action":"drag","args":["195","768","195","580","200"]}
+{"t":"2026-12-25T10:37:56.222Z","screen":"/hazard","action":"drag","args":["291","786","195","580","200"]}
+{"t":"2026-12-25T10:37:57.437Z","screen":"/hazard","action":"drag","args":["243","777","195","580","200"]}
+{"t":"2026-12-25T10:37:58.566Z","screen":"/hazard","action":"drag","args":["99","786","195","580","200"]}
+{"t":"2026-12-25T10:38:02.389Z","screen":"/hazard","action":"note","text":"red die on Grip, yellow on Sure Footing for draws"}
+{"t":"2026-12-25T10:38:02.869Z","screen":"/hazard","action":"drag","args":["156","466","118","575","200"]}
+{"t":"2026-12-25T10:38:03.616Z","screen":"/hazard","action":"tap","args":["118","639"]}
+{"t":"2026-12-25T10:38:04.758Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T10:38:05.266Z","screen":"/hazard","action":"drag","args":["232","466","195","575","200"]}
+{"t":"2026-12-25T10:38:06.033Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T10:38:07.970Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:38:08.122Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:38:11.628Z","screen":"/hazard","action":"note","text":"add 2nd Breakneck; no dice left"}
+{"t":"2026-12-25T10:38:12.232Z","screen":"/hazard","action":"drag","args":["129","777","195","575","250"]}
+{"t":"2026-12-25T10:38:13.763Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:38:13.828Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T10:38:17.061Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:38:17.122Z","screen":"/hazard","action":"shot","args":["hazard","foothills-result"],"file":"shots/146-hazard-foothills-result.webp"}
+{"t":"2026-12-25T10:38:17.286Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T10:38:17.768Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:38:17.768Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:38:21.730Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:38:21.964Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:38:24.048Z","screen":"/exploration","action":"wait","args":["1200"]}
