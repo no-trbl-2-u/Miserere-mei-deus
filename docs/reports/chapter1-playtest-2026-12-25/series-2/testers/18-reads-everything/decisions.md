@@ -18,3 +18,4 @@
 17. Harbour Town: rest (6), remove a Blow (5), HONE wild/body/heart/mind (3 each; a miss face becomes mana), upgrade Blood for Blood (5). Skipped all gear (40 each). Best-value spend of the run so far; would again.
 18. Level 4: BODY 6.
 19. Cliff Road rest: upgraded the second Blood for Blood instead of healing; three potions (10/20/50) cover health. Would again.
+20. Moored Ship: upgraded Steady Pulse (heal 4, or 7 below half) over healing 49. Aimed at the long boss fights.

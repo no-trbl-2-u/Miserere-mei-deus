@@ -32,3 +32,4 @@
 | 2 | hazard | a card is applied in one obvious step | a die on a card still needs its small APPLY; the CONVERT card's effect was not visible on the X die | hazard-backlanes-stuck | auto-apply; animate the conversion |
 | 1 | hazard | fail hurts | both fails paid potions and XP for -2/-4 VITAE: failing is profitable | hazard-backlanes-result | pay less on a fail |
 | 4 | Upper Town | the scene's foe appears | grandmother "come back up the hill changed" leads into a Coralback crab | upper-coralback | give the node its own foe or rewrite the scene |
+| 3 | map | new roads are visible when you stand there | the Moored Ship only showed after returning to the Wreck (fogged until then); quest says "Past the wreck, through the sea cave" with no marker | wreck-new-nodes | mark the objective on the map |
