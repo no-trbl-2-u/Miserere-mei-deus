@@ -21,3 +21,5 @@ Options heart/body/mind. Picked body (DEAL and max VITAE). Heart would scale the
 Shared Mending, Gather Thistles (DRAW 2, THORNS 2), Open the Wound. Picked Gather Thistles: draw.
 ## D11 Quay-Crab 3 reward
 Kindled Prayer, Raised Stakes, Studded Guard: none Elementalist. Nothing.
+## D12 The Wreck hazard (safe route)
+Oath+gold die (draw), Iron Grip+red die, Headlong Dive free, then drawn Sure Footing: 27/27, cleared, +8 XP. Would repeat: power the draw card first.
