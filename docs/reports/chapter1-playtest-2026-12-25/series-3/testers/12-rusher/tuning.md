@@ -3,3 +3,4 @@
 - Coralback (row 2): no danger; LEECH from two LEECH cards did most of the 69 VITAE; finished at 158/158. SEEN shots 041-049.
 - Net-Mender (row 3): 7 turns, no danger; SCOUR removed LEECH once; TANGLE barely mattered. SEEN shots 052-059.
 - Quay-Crab (row 4): Rose Wrap (permanent THORNS) made it trivial; THORNS reached 21. SEEN shots 062-069.
+- Net-Mender 2 (row 5): permanent Rose Wrap again decided it; THORNS 22. SCOUR cleared debuffs once. SEEN shots 078-085.

@@ -8,3 +8,4 @@
 7. Reward 3: Thorn Lash (DEAL 3 + THORNS 6) over GUARD/DRAW cards. Why: only damage in the offer. Again: yes.
 8. Level 2: BODY over HEART/MIND. Why: most of the deck is Blows; +12 VITAE. Again: unsure (HEART scales LEECH).
 9. Reward 4: Deep Well / Cornered / Salve: took nothing (no unconditional damage). Again: yes.
+10. Net-Mender mercy: Finish. Reward 5 (MERCY/THORNS/LEECH cards): took nothing.
