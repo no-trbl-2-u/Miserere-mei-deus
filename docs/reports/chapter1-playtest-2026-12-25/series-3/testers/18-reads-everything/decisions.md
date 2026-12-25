@@ -93,3 +93,7 @@
 ## 26. Clifftop Chapel hazard
 - Pick: visit (reading everything). Powered Wayfarer's Tithe, Iron Grip, Breakneck Haul.
 - Happened: Force 15/19, Escape -3/1. Result 0%. Again: no, keep Escape above the goal before chasing Force.
+
+## 27. Walled Manor
+- Pick: rest (13 VITAE, 6s), hone WILD and MIND, upgrade Steady Pulse++, remove Ward. Skipped Bloodward Mail (needs SACRIFICE).
+- Why: keep gate may be the boss. Again: yes.

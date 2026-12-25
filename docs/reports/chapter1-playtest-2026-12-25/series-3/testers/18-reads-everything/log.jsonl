@@ -3446,3 +3446,78 @@
 {"t":"2026-12-25T18:40:24.993Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:40:27.555Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:40:28.242Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:40:33.437Z","screen":"/exploration","action":"tap","args":["161","329"]}
+{"t":"2026-12-25T18:40:36.421Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:40:38.693Z","screen":"/exploration","action":"note","text":"Walled Manor village"}
+{"t":"2026-12-25T18:40:38.785Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:40:44.510Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:40:46.694Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:40:48.917Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:40:49.156Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:40:54.885Z","screen":"/village","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:40:57.039Z","screen":"/village","action":"shot","args":["village","walled-manor"],"file":"shots/124-village-walled-manor.webp"}
+{"t":"2026-12-25T18:40:57.075Z","screen":"/village/rest","action":"tap","args":["224","423"]}
+{"t":"2026-12-25T18:41:00.806Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:41:02.646Z","screen":"/village/rest","action":"note","text":"Rest before the keep: VITAE 170 of 183"}
+{"t":"2026-12-25T18:41:02.695Z","screen":"/village/rest","action":"tap","args":["195","223"]}
+{"t":"2026-12-25T18:41:06.417Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:41:06.551Z","screen":"/village/rest","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T18:41:10.277Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:41:10.338Z","screen":"/blacksmith","action":"tap","args":["224","659"]}
+{"t":"2026-12-25T18:41:14.074Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:41:18.534Z","screen":"/blacksmith","action":"tap","args":["333","78"]}
+{"t":"2026-12-25T18:41:20.266Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:41:20.376Z","screen":"/blacksmith","action":"note","text":"Hone WILD miss to mana"}
+{"t":"2026-12-25T18:41:20.400Z","screen":"/blacksmith","action":"tap","args":["103","632"]}
+{"t":"2026-12-25T18:41:23.156Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:41:23.224Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T18:41:25.978Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:41:27.832Z","screen":"/blacksmith","action":"tap","args":["149","78"]}
+{"t":"2026-12-25T18:41:29.566Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:41:29.678Z","screen":"/blacksmith","action":"note","text":"Hone BODY"}
+{"t":"2026-12-25T18:41:29.702Z","screen":"/blacksmith","action":"tap","args":["103","632"]}
+{"t":"2026-12-25T18:41:32.435Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:41:32.497Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"GOOD\"","line":"note \"Hone BODY\"; tap 103 632; wait 2000; tap \"GOOD\"; wait 2000; see"}
+{"t":"2026-12-25T18:41:32.566Z","screen":"/blacksmith","action":"tap","args":["241","78"]}
+{"t":"2026-12-25T18:41:34.301Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:41:36.671Z","screen":"/blacksmith","action":"note","text":"Hone MIND"}
+{"t":"2026-12-25T18:41:36.699Z","screen":"/blacksmith","action":"tap","args":["103","632"]}
+{"t":"2026-12-25T18:41:39.447Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:41:39.521Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T18:41:42.258Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:41:42.413Z","screen":"/blacksmith","action":"tap","args":["195","772"]}
+{"t":"2026-12-25T18:41:45.144Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:41:47.957Z","screen":"/blacksmith","action":"tap","args":["347","586"]}
+{"t":"2026-12-25T18:41:49.490Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:41:49.620Z","screen":"/blacksmith","action":"tap","args":["347","586"]}
+{"t":"2026-12-25T18:41:51.156Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:41:51.319Z","screen":"/blacksmith","action":"tap","args":["347","586"]}
+{"t":"2026-12-25T18:41:52.863Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:41:54.572Z","screen":"/blacksmith","action":"note","text":"Upgrade Steady Pulse again: more heal for the boss"}
+{"t":"2026-12-25T18:41:56.119Z","screen":"/blacksmith","action":"hold","args":["195","687","1500"]}
+{"t":"2026-12-25T18:41:59.848Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:42:01.529Z","screen":"/blacksmith","action":"tap","args":["195","192"]}
+{"t":"2026-12-25T18:42:05.271Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:42:07.481Z","screen":"/blacksmith","action":"drag","args":["195","800","195","100"]}
+{"t":"2026-12-25T18:42:09.213Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:42:10.925Z","screen":"/blacksmith","action":"tap","args":["195","734"]}
+{"t":"2026-12-25T18:42:14.178Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:42:14.354Z","screen":"/blacksmith","action":"tap","args":["195","165"]}
+{"t":"2026-12-25T18:42:18.080Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:42:18.221Z","screen":"/village","action":"shot","args":["village","walled-manor-done"],"file":"shots/125-village-walled-manor-done.webp"}
+{"t":"2026-12-25T18:42:19.953Z","screen":"/village/shop","action":"tap","args":["224","541"]}
+{"t":"2026-12-25T18:42:23.685Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:42:25.579Z","screen":"/village/shop","action":"tap","args":["345","78"]}
+{"t":"2026-12-25T18:42:28.320Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:42:30.675Z","screen":"/village/shop","action":"tap","args":["195","692"]}
+{"t":"2026-12-25T18:42:33.407Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:42:35.154Z","screen":"/village/shop","action":"note","text":"Remove Ward: weakest card"}
+{"t":"2026-12-25T18:42:35.208Z","screen":"/village/shop","action":"tap","args":["195","588"]}
+{"t":"2026-12-25T18:42:38.439Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:42:38.547Z","screen":"/village/shop","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T18:42:40.274Z","screen":"/village","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:42:44.111Z","screen":"/village","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T18:42:48.106Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:42:48.449Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:42:50.935Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:42:51.598Z","screen":"/exploration","action":"look","args":[]}
