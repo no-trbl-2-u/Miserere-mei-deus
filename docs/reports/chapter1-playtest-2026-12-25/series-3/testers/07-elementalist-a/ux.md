@@ -11,3 +11,8 @@
 6. (sev 1, SEEN shots/046) TANGLE pop-up reads "intensity 1 · 0 turns left" and a "CONTROL" tag: unclear. Fix: print the plain count.
 7. (sev 2, SEEN fights 2-3) "MOMENTUM BROKEN" shows after a die use with no earlier warning of which colour was expected. Fix: highlight the next colour.
 8. (sev 2, SEEN shots/095) Repaid in Kind shows "2x damage you took last turn" but no number on the card; it did nothing and was exiled. Fix: print the current value and block or warn at 0.
+9. (sev 3, SEEN log 17:5x, shot 114 then next state) Dragging near a fanned hand played Repaid in Kind for FREE on release; it was EXILED and did nothing. Fix: never play an EXILE card on a plain release; ask first.
+10. (sev 2, SEEN shot 119) Spare "Mercy pays: Ward becomes Strike the Burning" is a surprise swap: it removed a card I did not choose. Fix: say it before the choice.
+
+## More delights
+- Spare/Finish screen text is plain and strong (shot 117). The damage-by-card summary (shot 119) is useful.

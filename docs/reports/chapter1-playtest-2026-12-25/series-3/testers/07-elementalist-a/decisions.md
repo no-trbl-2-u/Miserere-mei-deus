@@ -25,5 +25,8 @@
 17. Elite reward: Steady Pulse, second Open Vein, Absolve at Dawn, or upgrade. Upgraded Open Vein (LEECH 2 to 3). No relic dropped, so no Elementalist lane.
 18. Level 3: BODY again.
 
+19. Fishermen's Camp turn-in: Ruby Signet, worn at once (+5 Heart, Owed in Blood).
+20. Brine-Widow at 0: Spare or Finish. Spared for the loot roll (only way to get Elementalist items). Payout: Ward became Strike the Burning, an Elementalist card. Would I again: yes.
+
 ## How to play Chapter 1 my way
 (filled at end)
