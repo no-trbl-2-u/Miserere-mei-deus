@@ -26,3 +26,4 @@
 24. **Upper Town.** BfB++ X=18 under VULN 80: 97 damage in one card. No reward (thin deck).
 25. **Level 6.** Heart. No card.
 26. **Cliff Road rest.** Meant to choose upgrade; the story-advance tap hit REST (+2). Cave Choir respawns at the Sea Cave.
+27. **Glass-Boy reward.** Upgrade (Open Vein) instead of a rare card: keeps the deck small. Level 7 Heart.
