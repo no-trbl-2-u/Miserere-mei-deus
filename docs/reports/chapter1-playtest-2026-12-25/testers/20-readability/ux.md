@@ -38,3 +38,4 @@
 - S3 Hazard: 60 second limit with rules on a card; text fine size. Timer and drag play are hard under time. shots/159.
 - S4 Hazard: dice and cards are colour-coded only (blue/purple/red), drag targets are 70x112 cards and ~55px dice, a 60s clock with no pause; "APPLY" strips 70x24. Most of my time went on finding how to power a card. shots/160-162.
 - S2 Hazard result "66% OF THE GOAL" is clear. shots/162.
+- S3 Combat: with banked and ghost dice the tray takes two rows and pushes the card drop zone; drags that worked before did nothing until I dropped much higher. shots/168.

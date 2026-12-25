@@ -13,3 +13,4 @@
 12. Town Gate, Brine-Widow (105): Words, guard, leech. Won in 7. Level 3: +1 Body again (+12 max VITAE). Took no card.
 13. Harbour Town: bought Polished Shell (6), removed Rose Wrap (5), smith: 9 hones (all dice 1 boon 4 mana 1 miss) and Shield Bash+ (32). Left 20 shillings. Again: yes, honing first; dead dice were the main problem.
 14. Back Lanes hazard (Force 18, Escape 4, 60s): staged all cards, escape met, force 12. Fell short: +8 XP, a minor healing potion, -4 VITAE. Again: power the big force card with its die first.
+15. Upper Town Coralback: honed dice meant all four live; Shield Bash+ did 23 in one card. Won in 5. No card taken.
