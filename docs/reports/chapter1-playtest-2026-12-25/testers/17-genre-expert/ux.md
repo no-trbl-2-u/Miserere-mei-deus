@@ -14,3 +14,5 @@
 - WARD that is bypassed by Vulnerable and LEECH, with a clause that punishes leaving it up: a real decision each turn (shot 017).
 - Engraving-style art and the writing.
 | 6 | map / combat end | sparing says what it costs | "Spare / Finish" shows no consequences; I got no card after sparing (SEEN) | 2 | 031 | state the reward of each |
+| 7 | hazard | take a staged card back before CONFIRM | a staged card that lowered FORCE/ESCAPE (17 to 15) could not be dragged or tapped back (SEEN, shot 037 and log 09:1x) | 3 | 037 | allow un-staging; preview the change before drop |
+| 8 | hazard | time to read | 60 s timer for a first-time system with 5 unexplained cards, no tutorial (SEEN, shots 035-036) | 3 | 036 | no timer on the first hazard |

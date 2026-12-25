@@ -31,3 +31,6 @@
 
 ## 8. Spare or Finish (Crab at 1 VITAE)
 - Picked Spare, to feed the Merciful set. Got +6 extra shillings ("Mercy pays"); went straight to the map with no card reward (SEEN). ? whether Finish would have given one.
+
+## 9. Hazard "Foothills" (goal 19, 60 s)
+- Staged Iron Grip + red die, Sure Footing + yellow die (drew 2), both Breakneck Hauls: 17/19. Added "Turn The..." hoping for +2; it lowered the total to 15 and would not come back. Fell short (78%): +3 XP, +2 Healing Potion, -1 VITAE (SEEN, shot 037). Would not add a card without reading it again.
