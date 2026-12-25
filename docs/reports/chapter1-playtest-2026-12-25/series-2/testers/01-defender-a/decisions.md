@@ -119,3 +119,12 @@ Rose Wrap+ and Barbed Wall+ turn 2, Briar Surge, Overgrowth to THORNS 80, Word, 
 
 ## 40. Lighthouse
 Paid: keep key, Siphoning Blade (satchel; Bulwark Mace is the Defender weapon). Level 7: Heart 13.
+
+## 41. Road to the Keep Gate
+Options: tap the west road from where I stood (refused, toast "walked already"), or walk via another node. Picked: walk to Gallows Crossroads, then West Cliff Road, Keep Causeway. Why: the long road starts at the Gallows and only passes near the windmill. Cost: about 15 minutes of map probing. Again: yes, follow lines from their real ends.
+
+## 42. The Wreckmaster (elite L8 on the causeway)
+Plan: Rose Wrap+ first, momentum heart-body-mind for the ghost die, Briar Surge, Spiked Shell+ on an attack turn. Result: won in 5 rounds, VITAE 193 to 191. Again: yes.
+
+## 43. Keep Gate reward
+Options: wear Mirror Brooch now or satchel. Picked: wear (Defender relic, slot III empty, +5 Mind). Accepted The Saint Beneath.
