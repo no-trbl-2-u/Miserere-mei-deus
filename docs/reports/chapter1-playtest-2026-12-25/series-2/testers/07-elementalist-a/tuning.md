@@ -1,2 +1,3 @@
 - Early normals (fights 1-3, 69 to 81 VITAE) took 5 to 6 rounds with almost no damage taken (lowest VITAE 149/158): no danger, slow. Boredom risk. LEECH did most of the work.
 - Fight 6 (Quay-Crab, turns 1 and 2, SEEN shots ~045): all four dice rolled MISS two turns running. Odds about 8% per turn by the listed faces. A turn of only FREE lines is dead air; consider a floor of one usable die.
+- All-miss tray again in fight 7 (turn 4); third time in two fights.

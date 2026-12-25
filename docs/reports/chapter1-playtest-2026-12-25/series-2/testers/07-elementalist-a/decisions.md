@@ -9,3 +9,7 @@ Options: Dawn Bulwark, Crimson Pact, Barbed Wall (Merciful set), nothing. Pick: 
 Options: Heart, Body, Mind. Pick: Heart (7 -> 8). Why: LEECH/VULNERABLE/THORNS scale with heart, and LEECH is the deck's finisher.
 ## D4 Fights 3-4 rewards
 No Elementalist cards offered (Merciful slot only). Took nothing both times to keep the deck thin.
+## D5 Fight 7 reward
+Options: Quiet Breath (2nd), What Grace Owes, Studded Guard, nothing. Pick: Quiet Breath. Why: draw finds Siphon/Draw the Fever faster.
+## D6 Level 3 stat point
+Heart again (LEECH).
