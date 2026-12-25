@@ -13,6 +13,7 @@ For study only. Do not merge.
 - 09:49 UTC: tester 16 stopped early for "session length"; sent back once.
 - 09:56 UTC: tester 23 stopped by its own choice; sent back once.
 - 10:14 UTC: tester 22 stopped by its own choice; sent back once. The 20 still playing were reminded of the stop conditions.
+- 10:15 UTC: tester 15 stopped by its own choice; sent back once.
 
 ## Defaults the lead chose
 
