@@ -54,3 +54,6 @@
 ## 14. Brine-Widow and level 4
 - Engine pieces in order: Slow Drip+, Siphon, Rose Wrap, Nothing Wasted. Win in 7 rounds, 165 VITAE.
 - Reward: Callus (SACRIFICE also deals damage). Level 4: HEART again (10), VITAE 176. Again: yes.
+
+## 15. Pier End cache
+- Options: card (knots) or goods (purse). Picked card: got Name Your Price (SACRIFICE X, TETHER). Again: unsure; 15 cards dilutes Globals.
