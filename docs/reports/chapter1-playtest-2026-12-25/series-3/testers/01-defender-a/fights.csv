@@ -7,3 +7,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Net-Mender (Light Pier)",2,15,149,157,13,win,0,low,hand
 "Brine-Widow (Long Pier)",2,15,164,152,13,win,0,low,hand
 "The Cave Choir (elite, sea cave)",3,15,170,170,17,win,0,medium,hand
+"Bilge-Stalker (Bridge Approach)",4,16,176,164,8,win,0,low,hand

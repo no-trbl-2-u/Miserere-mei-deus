@@ -45,3 +45,5 @@
 - Absolve at Dawn, Blood for Blood (SACRIFICE), Steady Pulse (heal 2/5 per turn). Took Steady Pulse. Level point HEART.
 ## D23 Ruby Signet
 - WEAR over satchel: +5 heart scales THORNS/LEECH/VULNERABLE; cost: signature is SACRIFICE-based (unused) and it adds Blood Price cards to reward offers.
+## D24 Bilge-Stalker (Bridge Approach)
+- Word (VULNERABLE 75%) then Shed PAID with 4 cards: THORNS 32. THORNS x VULNERABLE took 82 -> 6 in one foe turn. This is the Defender engine once HEART is high (level 4 + Ruby Signet). Would repeat.

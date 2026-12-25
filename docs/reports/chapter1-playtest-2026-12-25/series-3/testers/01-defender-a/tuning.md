@@ -1,1 +1,2 @@
 - [early] Six fights to level 2 (Quay-Crab, Coralback x2, Net-Mender): all won, 0-15 VITAE lost per fight, 7-10 turns each. Low danger, long. See fights.csv rows 1-6. Fight length drags once LEECH/THORNS are up.
+- [Ruby Signet spike] Once HEART = 15 (level 4 + Ruby Signet +5), Shed the Shell gives 6 THORNS per card and Word VULNERABLE 75%: one foe turn took 76 VITAE (Bilge-Stalker, fights.csv row "Bridge Approach"). Fight ended in ~8 turns vs 13-17 before. Feels very swingy next to early fights.
