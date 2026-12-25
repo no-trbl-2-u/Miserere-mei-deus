@@ -16,6 +16,7 @@
 | 2 | hazard | result explains what counted | FELL SHORT shows 85% but not which card failed to apply | 049 | list applied cards |
 | 2 | rest upgrade | upgrade picker lists all cards at once | 6 icons visible, a carousel of 12; steps skip cards if you tap the far icons | 054 | list view |
 ## Delights
+- Quest reward screen previews the stat delta and signature before WEAR.
 - Card preview with NO DIE vs +DIE lines and keyword gloss (shot mended-wrath).
 - Momentum SURGE granting a GHOST die (fight 4) turned a hand into 3 paid plays; strong payoff.
 - Open Hand MERCY burst took Quay-Crab 59 to 5 in one foe turn (SEEN fight 1 T4). Clear payoff.
