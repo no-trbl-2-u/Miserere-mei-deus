@@ -37,3 +37,6 @@ Note on B7: two later surges (fights 5 and 7) dragged normally, so it happened 1
 
 ## B12 (sev 2) "previous session crashed" banner after reopening
 Steps: close the browser mid-run, open again. Actual: title shows "previous session crashed"; report says unhandled-rejection "The play() request was interrupted by a call to pause()". 1/1. shots/173, 174. GUESS: an audio promise, not a real crash.
+
+## B13 (sev 3) Read the Wind: CONVERT never visibly applied
+Steps: Back Lanes hazard, stage Read the Wind, drop the purple die on it, press APPLY twice. Expected: blank die becomes usable. Actual: blank die stayed, FORCE unchanged, no message. 1/1. shots/192. GUESS: it may apply only at CONFIRM.

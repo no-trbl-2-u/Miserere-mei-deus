@@ -83,3 +83,6 @@
 
 ## Harbour Town visit 2
 - Removed a Blow (10), upgraded Hedge Strike (5), honed all four dice (12). Boat-Breaker Hook: declined; its weapon-choice screen is clear. Again: yes.
+
+## Back Lanes (hazard, on the road north)
+- Goal FORCE 18 and ESCAPE 4. Staged four cards, got 12/18. One die fit a card (Read the Wind); CONVERT did not visibly turn the blank die. Fell short (66%). Cost VITAE, still got XP and potions. Again: would stage and apply faster.

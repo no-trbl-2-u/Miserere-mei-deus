@@ -78,3 +78,4 @@
 40. [sev 2] Map zoomed out is mostly fog and node icons are unreadable. SEEN shots/170, 171.
 41. [sev 2] Cache choice "Take the goods" does not say what the goods are before taking. SEEN shots/180.
 42. [sev 2] Shop card stock identical on the second visit (same 5 cards, gear changed). SEEN shop second. GUESS intended.
+43. [sev 3] "Fell short" shows rewards and "-N VITAE" but no explanation of what was missing. SEEN shots/193.
