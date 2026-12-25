@@ -7,3 +7,10 @@
 - Coralback L5 (row 8): 9 rounds, never below 171/182. WARD turns are dead turns for a guard deck.
 - Bilge-Stalker L6 (row 9): with the Bulwark Mace the Defender kills in 6 turns instead of 8-9; still never in danger.
 - The Wrecker elite (row 10): first real danger (35/199). Good fight: the Bait forces a choice for a guard deck. 16 turns felt long; 6 of them had no useful card (guard-only hands).
+
+## Summary
+- Too easy: normal fights 1-9 and 11-12 (rows 1-9, 11-12): VITAE stayed above 85% until the elite.
+- Hard and good: The Wrecker elite (row 10): 35/199.
+- Too hard or unfair: timed hazards on first contact (4 of 5 fell short; latency of an agent makes this a weak signal).
+- Boring: WARD turns (Coralback) with a guard hand; 16-turn elite with six dead hands.
+- Defender identity: THORNS and REFLECT matter only when the foe strikes; most early kills came from MERCY/LEECH.

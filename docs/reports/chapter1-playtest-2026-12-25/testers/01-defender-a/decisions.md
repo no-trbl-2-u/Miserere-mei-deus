@@ -108,3 +108,16 @@ Gold die on Wayfarer (draw 2), red dice on Iron Grip and Breakneck Haul, Dive fr
 
 ## 33. The Wreck hazard (shots/232-234)
 Goal 27 combined. Gold die on Unbroken Oath (12, draw 2), red die on Iron Grip (9), two free positive lines. Skipped negative cards. 27/27: first cleared hazard. +23 XP, 12 shillings, potion. Rule: draw card first, only positive lines.
+
+## 34. Finding the keep (shots/235-239)
+After the Wreck: tried every drawn road near the Wreck, the pier, the start windmill and the River Bridge. Far Bank says the chain stays while the keep's lord lives. Nodes toward the keep gave no panel and no reason. Stopped: stuck.
+
+## How to play Chapter 1 my way
+1. First nodes: fights are safe; take guard/thorns cards only, skip the rest.
+2. Fight: Rose Wrap early; GUARD before DEAL once you own the Bulwark Mace; Riposte on attack turns; Draw In keeps GUARD.
+3. Low VITAE: Scarred Resolve with a die, then Draw In.
+4. Foe WARD up: wait, or use LEECH / THORNS / MERCY.
+5. MERCY early on a full-VITAE foe: the heal is wasted and the burst is damage.
+6. Shop: Bulwark Mace (40), Riposte, Draw In, Thorn Lash. Equip the mace by hand. Upgrade Riposte twice.
+7. Level points into BODY (+12 max VITAE).
+8. Hazard: draw card on a die first, then only positive lines.
