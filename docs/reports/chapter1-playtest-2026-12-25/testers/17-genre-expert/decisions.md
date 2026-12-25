@@ -83,3 +83,6 @@
 - Upgraded Blood for Blood (max 12 to 15) at full health. Would do again.
 27. Elite Glass-Boy (L7, 240): stack MERCY (Offer x2, Twin Mending, dove), Call Back a Kindness to replay, Vulnerable 200% (Word + Crack the Armour). Burst took it from 234 to 0 in one foe turn. Strongest combo seen.
 28. Glass-Boy reward: Dumbling Rod worn (Vulnerable special). Card: Absolve at Dawn over Steady Pulse and a 2nd Blood for Blood (repeat RADIANCE 7 while foe has MERCY).
+29. Lighthouse opened "The Paid Key" (bring the Paid Key; reward Mirror Brooch). Not pursued yet.
+30. Net-Mender L6 (156): Vulnerable + MERCY + Blood for Blood at max; took Absolve at Dawn into play when drawn. Card reward: Hastened Reckoning (burst on demand) over Spiked Shell and Open Vein.
+31. Hand drags with a 600 ms drag sometimes did nothing late in the fight; 900-1200 ms worked.

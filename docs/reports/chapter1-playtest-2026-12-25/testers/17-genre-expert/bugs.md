@@ -23,3 +23,4 @@ None confirmed yet. No page errors in log.jsonl so far.
 - Expected: 6 cards. Actual: 5 (discard 11, draw pile 0 shown; shot 106). GUESS: draw pile ran short or the effect starts later. Once.
 ## 6. Blood for Blood short again (see 4)
 - Coralback 105: Vulnerable 45%, X=12: VITAE 105 to 72 (33) where about 52 was expected (shot 107). Twice now.
+- Third sighting (Net-Mender): X=15 picked, VITAE 182 to 167, foe 104 to 75 (29, card text implies 45). No visible reducer on the foe. Shots *bfb-picker*.
