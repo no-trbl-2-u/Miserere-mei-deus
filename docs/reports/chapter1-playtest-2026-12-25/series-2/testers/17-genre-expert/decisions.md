@@ -95,3 +95,6 @@
 
 ## H4 Tower switchbacks (hazard, safe route) - 16/17 (94%), nothing lost, +20 XP, 2 potions
 - Sure Footing powered (mind die) first for draw 2, Scramble powered (wild die, +6), Breakneck Haul free, Read the Wind free. Left Pawned Breath unplayed: its card shows -2/-2 and I could not tell what the powered side did.
+
+## Cache: The Old Watchtower
+- "Take a card" over shillings (had 145). The card was not a choice: Gentle Debt (MERCY 7, DRAW 1) was added outright. Expected: a pick of three, or the card shown before committing (also filed in ux.md).

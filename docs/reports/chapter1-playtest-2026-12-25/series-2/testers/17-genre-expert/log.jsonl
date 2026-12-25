@@ -3859,3 +3859,22 @@
 {"t":"2026-12-25T13:10:51.260Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T13:10:51.260Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:10:53.602Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:11:09.808Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:11:11.455Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:11:12.450Z","screen":"/exploration","action":"pinch","args":["195","450","0.5"]}
+{"t":"2026-12-25T13:11:13.769Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:11:15.335Z","screen":"/exploration","action":"drag","args":["320","420","160","420","500"]}
+{"t":"2026-12-25T13:11:16.967Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:11:17.234Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:11:18.939Z","screen":"/exploration","action":"tap","args":["102","380"]}
+{"t":"2026-12-25T13:11:21.774Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:11:23.648Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:11:27.365Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:11:27.446Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T13:11:31.170Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:11:33.264Z","screen":"/cache","action":"note","text":"cache: take card, combo over shillings (145 already)"}
+{"t":"2026-12-25T13:11:33.284Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T13:11:37.007Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:11:37.131Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:11:41.085Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T13:11:44.410Z","screen":"/exploration","action":"wait","args":["2500"]}

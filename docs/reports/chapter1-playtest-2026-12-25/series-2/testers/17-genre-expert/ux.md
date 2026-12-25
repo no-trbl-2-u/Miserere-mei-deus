@@ -11,3 +11,4 @@
 - [2] Story page opens scrolled to the bottom (newest entry), so the "‹ BACK" control at the very top is off screen; I thought there was no way out until I dragged to the top. Expected: a pinned back button. Screenshot: story-no-back-button. Fix: pin BACK. (SEEN)
 - [2] Hazard cards are too small to read at 390x844 (Pawned Breath shows "-2 -2 ... +" with no text; I never learned what it does mid-run). Expected: hold-to-read without spending the 60-75s timer, or a short label. Screenshot: hazard-chapel-timeout. (SEEN on screen reads)
 - [1] "Fell short" at 94% still pays XP and potions and loses nothing on the safe route: friendly (delight).
+- [2] Cache "Take a card" gives one fixed card with no preview or refuse; I cannot thin around it. Expected: show the card before choosing, or a skip. (SEEN /cache ~13:11)
