@@ -5,3 +5,6 @@
 - Level 5 normals (Bilge-Stalker, Brine-Widow, 105 VITAE) take 9 to 10 rounds with a heal/guard deck, VITAE lost 0 to 5. Long and safe: boring rather than hard (fights.csv rows 5, 6). Player is level 2 against level 5 foes and never in danger.
 - After 8 honed faces and Siphon+, a level 5 Coralback is pure waiting: LEECH 13 per turn, END 5 times, VITAE full (fights.csv row 7). The village (41 shillings of forge) removes all dice scarcity.
 - Elite Glass-Boy: 19 rounds, lost 2 VITAE (fights.csv). Not dangerous for a heal/guard deck, very long. Dark-lamp phase hides intents but with permanent heal it made no difference.
+
+## Hazards (unfair for me): fell short 3 of 4 played (Back Lanes 12/18, Wreck 21/27 = 77%, River Meadow 55%, Manor Road 38%)
+- SEEN shots/078, 107, 126, 128. 60-75 s clock; starter-style hands had mostly negative unpowered values.
