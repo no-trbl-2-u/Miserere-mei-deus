@@ -40,3 +40,6 @@
 
 ## Card reward 6
 - Options: Swelling Grace (double heals), Double-Edged (damage and SACRIFICE), Brimming (HEAL 10, GUARD from overheal). Picked: Brimming. Why: no option named MERCY; a heal card reads closest to Merciful (GUESS). Again: ?
+
+## The Wreck (hazard, 60 s timer)
+- Options: which cards get the two mana dice. Picked: Unbroken Oath (yellow die), Iron Grip (red die), Headlong Dive and Sure Footing free. Outcome: FELL SHORT at 23/27 (85%), still got 5 XP and two Greater Healing Potions, lost 1 VITAE. Again: I would not play Wayfarer's Tithe (it cost -2 to draw).
