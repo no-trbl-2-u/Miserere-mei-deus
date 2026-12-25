@@ -64,3 +64,6 @@
 
 ## 18. Ruby Signet: wear or satchel
 - Wore it: +5 HEART, scales LEECH and VULNERABLE. Its signature needs SACRIFICE cards (I have none). Again: yes.
+
+## 19. Long Pier Brine-Widow and level 4
+- LEECH 12 + VULNERABLE 280% + THORNS from Rose Wrap. Took no card (Blood Price set does not fit). HEART +1.
