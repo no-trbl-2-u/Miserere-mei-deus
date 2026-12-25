@@ -2208,3 +2208,20 @@
 {"t":"2026-12-25T12:32:22.101Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:32:22.101Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:32:25.708Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:32:30.232Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:32:32.831Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:32:33.282Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:32:36.070Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T12:32:38.686Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:32:41.335Z","screen":"/exploration","action":"note","text":"treasure at pier end"}
+{"t":"2026-12-25T12:32:41.420Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:32:45.644Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:32:45.699Z","screen":"/cache","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"treasure at pier end\"; tap 270 702; wait 3500; tap \"SKIP\"; wait 3500"}
+{"t":"2026-12-25T12:32:47.746Z","screen":"/cache","action":"note","text":"take goods: money and maybe gear"}
+{"t":"2026-12-25T12:32:47.870Z","screen":"/cache","action":"doubletap","args":["316","486"]}
+{"t":"2026-12-25T12:32:51.596Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:32:54.836Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:32:58.879Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:32:59.279Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:33:01.886Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:33:02.397Z","screen":"/exploration","action":"look","args":[]}
