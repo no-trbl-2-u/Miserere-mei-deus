@@ -57,3 +57,7 @@
 ## Keep Causeway elite (The Half-Taken, level 8, 264 VITAE; I am level 5)
 - Options: fight, withdraw.
 - Pick: withdraw. Why: cautious, three levels above me. Plan: level on the south roads first.
+
+## Walled Manor shop (96 shillings)
+- Rest 6 (cleared the max VITAE scar). Bought Siphoning Blade 40 (HEAL 3 per DEAL) and Scavenger's Coat 40. Removed one Blow (10). Refused SACRIFICE cards.
+- Would do again: yes; heal on every hit suits a cautious player.

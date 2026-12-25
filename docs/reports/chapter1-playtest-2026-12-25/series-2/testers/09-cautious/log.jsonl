@@ -3808,3 +3808,54 @@
 {"t":"2026-12-25T13:20:00.054Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
 {"t":"2026-12-25T13:20:04.321Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T13:20:04.472Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:20:09.901Z","screen":"/exploration","action":"tap","args":["88","194"]}
+{"t":"2026-12-25T13:20:13.195Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:20:13.388Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:20:15.895Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:20:20.110Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:20:20.182Z","screen":"/village","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T13:20:23.897Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:20:23.956Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T13:20:25.971Z","screen":"/village","action":"shot","args":["village","walled-manor"],"file":"shots/129-village-walled-manor.webp"}
+{"t":"2026-12-25T13:20:26.002Z","screen":"/village/rest","action":"tap","args":["224","423"]}
+{"t":"2026-12-25T13:20:29.227Z","screen":"/village/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:20:29.292Z","screen":"/village/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:20:31.446Z","screen":"/village/rest","action":"tap","args":["195","223"]}
+{"t":"2026-12-25T13:20:35.162Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:20:35.223Z","screen":"/village/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:20:37.178Z","screen":"/village/rest","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T13:20:40.395Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:20:40.437Z","screen":"/village/shop","action":"tap","args":["224","541"]}
+{"t":"2026-12-25T13:20:43.661Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:20:43.735Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T13:20:45.452Z","screen":"/village/shop","action":"shot","args":["shop","walled-manor-cards"],"file":"shots/130-shop-walled-manor-cards.webp"}
+{"t":"2026-12-25T13:20:45.477Z","screen":"/village/shop","action":"tap","args":["355","78"]}
+{"t":"2026-12-25T13:20:48.196Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:20:50.433Z","screen":"/village/shop","action":"shot","args":["shop","walled-manor-gear"],"file":"shots/131-shop-walled-manor-gear.webp"}
+{"t":"2026-12-25T13:20:50.459Z","screen":"/village/shop","action":"tap","args":["359","244"]}
+{"t":"2026-12-25T13:20:52.686Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:20:56.073Z","screen":"/village/shop","action":"note","text":"buy Siphoning Blade: heal on every DEAL, fits cautious"}
+{"t":"2026-12-25T13:20:56.112Z","screen":"/village/shop","action":"tap","args":["195","447"]}
+{"t":"2026-12-25T13:20:59.832Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:20:59.899Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T13:21:01.783Z","screen":"/village/shop","action":"shot","args":["shop","blade-sold"],"file":"shots/132-shop-blade-sold.webp"}
+{"t":"2026-12-25T13:21:01.808Z","screen":"/village/shop","action":"tap","args":["30","244"]}
+{"t":"2026-12-25T13:21:04.026Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:21:06.099Z","screen":"/village/shop","action":"drag","args":["100","244","320","244","400"]}
+{"t":"2026-12-25T13:21:08.317Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:21:10.260Z","screen":"/village/shop","action":"tap","args":["195","470"]}
+{"t":"2026-12-25T13:21:13.980Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:21:14.035Z","screen":"/village/shop","action":"shot","args":["shop","coat-bought"],"file":"shots/133-shop-coat-bought.webp"}
+{"t":"2026-12-25T13:21:14.060Z","screen":"/village/shop","action":"tap","args":["260","702"]}
+{"t":"2026-12-25T13:21:17.793Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:21:17.897Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T13:21:20.004Z","screen":"/village/shop","action":"note","text":"remove one Blow: weakest card, lean deck"}
+{"t":"2026-12-25T13:21:20.048Z","screen":"/village/shop","action":"tap","args":["195","570"]}
+{"t":"2026-12-25T13:21:23.765Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:21:23.831Z","screen":"/village/shop","action":"shot","args":["shop","blow-removed"],"file":"shots/134-shop-blow-removed.webp"}
+{"t":"2026-12-25T13:21:23.863Z","screen":"/village/shop","action":"tap","args":["LEAVE THE SHOP"]}
+{"t":"2026-12-25T13:21:27.583Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:21:27.659Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T13:21:31.535Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T13:21:35.797Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:21:35.954Z","screen":"/exploration","action":"look","args":[]}
