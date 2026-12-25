@@ -5,7 +5,7 @@
 - Start: 2026-12-25 08:48 UTC
 - Defaults taken: chose Spare on the first Spare/Finish prompt (to see the Mercy track).
 - End: 2026-12-25 11:00 UTC (about 2.2 h)
-- How it ended: stopped on the coordinating session's instruction. Chapter 1 not finished: reached the chapter boss, one defeat, no retry. At stop: level 9, VITAE 76/254, potion dialog open.
+- How it ended: stopped: series 1 closed by owner (relayed by the coordinating session). Chapter 1 not finished: reached the chapter boss, one defeat, no retry. At stop: level 9, VITAE 76/254, potion dialog open.
 - Plan change: Blood Price set offers appeared after the Ruby Signet (GUESS on cause). Deck became Blood for Blood x3 plus LEECH and THORNS.
 
 ## Disclosures
