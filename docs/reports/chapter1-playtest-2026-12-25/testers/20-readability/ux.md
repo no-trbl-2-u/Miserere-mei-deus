@@ -33,3 +33,5 @@
 - S3 Ascend: COMMIT sits below the fold with no scroll cue. shots/102.
 - S2 Map: tapping a cleared node walks there at once (no preview); an uncleared node shows a preview. shots/119.
 - S3 Combat: (again) a tap at the APPLY spot opened MOMENTUM help because the strip had moved. shots/121.
+- S3 Shop: remove-card list rows 35px tall, one tap deletes with no confirm (checked next). shots/142.
+- S3 Smith upgrade: cards to pick are 54px art circles with no names; you learn which by tapping each. shots/149.

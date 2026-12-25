@@ -11,3 +11,4 @@
 10. Bridge Approach, Bilge-Stalker (105): Word, two walls, Shield Bash last = 27 damage in one card. Won in 6. Took nothing from Salve / Blood for Blood / Open Vein (all cost VITAE or cycle).
 11. River Bridge quest: Tolliver Pease keeps the chain; quest "The Saint Beneath" given. Only option LEAVE.
 12. Town Gate, Brine-Widow (105): Words, guard, leech. Won in 7. Level 3: +1 Body again (+12 max VITAE). Took no card.
+13. Harbour Town: bought Polished Shell (6), removed Rose Wrap (5), smith: 9 hones (all dice 1 boon 4 mana 1 miss) and Shield Bash+ (32). Left 20 shillings. Again: yes, honing first; dead dice were the main problem.
