@@ -7,3 +7,4 @@ stop,level,health,money,deck,relics_and_gear
 "6 Crane Quay (fight)",2,"161/164",57,"start deck + Quiet Breath","Suppliant Ring, Opening Blade, Bracing Coat"
 "7 Harbour Light Pier (fight)",3,"159/164",66,"start deck + Quiet Breath x2","Suppliant Ring, Opening Blade, Bracing Coat; Heart 9"
 "8 The Wreck (hazard, short)",3,"164/170",66,"start deck + Quiet Breath x2","Suppliant Ring, Opening Blade, Bracing Coat; potion"
+"9 Moored Ship (rest)",3,"164/170",66,"start deck + Quiet Breath x2; Siphon+","Suppliant Ring, Opening Blade, Bracing Coat; potion"

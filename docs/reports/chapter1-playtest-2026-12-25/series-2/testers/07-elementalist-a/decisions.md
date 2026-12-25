@@ -13,3 +13,5 @@ No Elementalist cards offered (Merciful slot only). Took nothing both times to k
 Options: Quiet Breath (2nd), What Grace Owes, Studded Guard, nothing. Pick: Quiet Breath. Why: draw finds Siphon/Draw the Fever faster.
 ## D6 Level 3 stat point
 Heart again (LEECH).
+## D7 Moored Ship (rest)
+Options: rest (+6 VITAE), upgrade one card. Pick: upgrade Siphon (LEECH 4 -> 5). Why: VITAE 164/170, rest nearly worthless; LEECH wins fights.
