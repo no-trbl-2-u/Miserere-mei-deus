@@ -29,3 +29,4 @@
 27. Cliff Road rest at full HP: upgraded one Absolve at Dawn.
 28. Glass-Boy elite: TANGLE and UNKNOWN intents; kept Mending Vestments over Scavenger Coat; reward Steady Pulse. Open Hand x2 with 10 Conviction finished it.
 29. Lighthouse: wore Siphoning Blade over Opening Blade (heal on each DEAL, procs Vestments). Accepted The Paid Key.
+30. River Meadow hazard fell short (7/18, 7/10): the Oath was applied free; dice did not attach by drag. -7 VITAE, -5 max.
