@@ -656,3 +656,8 @@
 {"t":"2026-12-25T17:04:44.745Z","screen":"/character","action":"shot","args":["levelup","body"],"file":"shots/038-levelup-body.webp"}
 {"t":"2026-12-25T17:04:45.069Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T17:04:47.964Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:04:54.096Z","screen":"/character","action":"tap","args":["93","831"]}
+{"t":"2026-12-25T17:04:56.238Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:04:56.493Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:04:58.384Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:04:58.673Z","screen":"/exploration","action":"shot","args":["map","crane"],"file":"shots/039-map-crane.webp"}
