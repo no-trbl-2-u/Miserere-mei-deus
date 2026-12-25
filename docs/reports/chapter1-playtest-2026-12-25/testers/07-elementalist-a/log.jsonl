@@ -3901,3 +3901,91 @@
 {"t":"2026-12-25T10:32:49.414Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T10:32:49.850Z","screen":"/exploration","action":"tap","args":["100","192"]}
 {"t":"2026-12-25T10:32:52.272Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:05.266Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:33:08.577Z","screen":"/exploration","action":"tap","args":["161","329"]}
+{"t":"2026-12-25T10:33:11.016Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:13.168Z","screen":"/exploration","action":"note","text":"Walled Manor: village/shop, check for Elementalist"}
+{"t":"2026-12-25T10:33:13.421Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:33:18.141Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:33:19.917Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:33:22.137Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:22.165Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:33:25.898Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:33:25.956Z","screen":"/village","action":"shot","args":["manor","arrive"],"file":"shots/140-manor-arrive.webp"}
+{"t":"2026-12-25T10:33:27.797Z","screen":"/village/shop","action":"tap","args":["SHOP"]}
+{"t":"2026-12-25T10:33:31.530Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:33:31.589Z","screen":"/village/shop","action":"shot","args":["manor","shop"],"file":"shots/141-manor-shop.webp"}
+{"t":"2026-12-25T10:33:31.697Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T10:33:34.493Z","screen":"/village/shop","action":"drag","args":["330","244","40","244","300"]}
+{"t":"2026-12-25T10:33:36.724Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:37.459Z","screen":"/village/shop","action":"drag","args":["330","244","40","244","300"]}
+{"t":"2026-12-25T10:33:39.697Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:40.360Z","screen":"/village/shop","action":"drag","args":["330","244","40","244","300"]}
+{"t":"2026-12-25T10:33:42.588Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:43.243Z","screen":"/village/shop","action":"drag","args":["330","244","40","244","300"]}
+{"t":"2026-12-25T10:33:45.470Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:45.608Z","screen":"/village/shop","action":"tap","args":["345","78"]}
+{"t":"2026-12-25T10:33:47.832Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:47.886Z","screen":"/village/shop","action":"shot","args":["manor","shop-gear"],"file":"shots/142-manor-shop-gear.webp"}
+{"t":"2026-12-25T10:33:48.509Z","screen":"/village/shop","action":"drag","args":["330","244","40","244","300"]}
+{"t":"2026-12-25T10:33:50.730Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:51.409Z","screen":"/village/shop","action":"drag","args":["330","244","40","244","300"]}
+{"t":"2026-12-25T10:33:53.640Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:54.292Z","screen":"/village/shop","action":"drag","args":["330","244","40","244","300"]}
+{"t":"2026-12-25T10:33:56.528Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:33:58.930Z","screen":"/village/shop","action":"tap","args":["375","244"]}
+{"t":"2026-12-25T10:34:01.163Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:01.289Z","screen":"/village/shop","action":"tap","args":["345","78"]}
+{"t":"2026-12-25T10:34:03.519Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:03.573Z","screen":"/village/shop","action":"tap","args":["375","244"]}
+{"t":"2026-12-25T10:34:05.801Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:05.904Z","screen":"/village/shop","action":"tap","args":["375","244"]}
+{"t":"2026-12-25T10:34:08.131Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:08.238Z","screen":"/village/shop","action":"tap","args":["375","244"]}
+{"t":"2026-12-25T10:34:10.478Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:14.013Z","screen":"/village/shop","action":"note","text":"No Elementalist in Manor shop. Upgrade at smith"}
+{"t":"2026-12-25T10:34:14.062Z","screen":"/village/shop","action":"tap","args":["LEAVE THE SHOP"]}
+{"t":"2026-12-25T10:34:17.283Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:34:17.366Z","screen":"/blacksmith","action":"tap","args":["BLACKSMITH"]}
+{"t":"2026-12-25T10:34:21.094Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:34:21.168Z","screen":"/blacksmith","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T10:34:24.390Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:34:24.512Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T10:34:26.221Z","screen":"/blacksmith","action":"tap","args":["271","570"]}
+{"t":"2026-12-25T10:34:27.957Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:34:28.087Z","screen":"/blacksmith","action":"tap","args":["271","570"]}
+{"t":"2026-12-25T10:34:29.811Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:34:29.921Z","screen":"/blacksmith","action":"tap","args":["271","570"]}
+{"t":"2026-12-25T10:34:31.657Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:34:31.809Z","screen":"/blacksmith","action":"tap","args":["271","570"]}
+{"t":"2026-12-25T10:34:33.532Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:34:35.785Z","screen":"/blacksmith","action":"note","text":"Upgrade Siphon 4->5"}
+{"t":"2026-12-25T10:34:37.831Z","screen":"/blacksmith","action":"hold","args":["195","687","2000"]}
+{"t":"2026-12-25T10:34:40.563Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:34:40.619Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T10:34:43.344Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:34:43.456Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T10:34:46.120Z","screen":"/blacksmith","action":"note","text":"Hone HEART once (Siphon colour), then leave with TAKE THEM AND GO"}
+{"t":"2026-12-25T10:34:46.154Z","screen":"/blacksmith","action":"tap","args":["HONE"]}
+{"t":"2026-12-25T10:34:49.372Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:34:49.418Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T10:34:52.144Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:34:52.209Z","screen":"/blacksmith","action":"tap","args":["TAKE THEM AND GO"]}
+{"t":"2026-12-25T10:34:55.926Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:34:56.000Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"TAKE THE ROAD\"","line":"tap \"TAKE THE ROAD\"; wait 3000; tap 257 811; wait 1500; see"}
+{"t":"2026-12-25T10:34:56.041Z","screen":"/blacksmith","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:34:58.258Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:59.887Z","screen":"/blacksmith","action":"tap","args":["PAY AND POCKET THEM"]}
+{"t":"2026-12-25T10:35:03.616Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:35:05.622Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T10:35:09.356Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:35:13.877Z","screen":"/village/rest","action":"note","text":"Rest before keep, 6 shillings"}
+{"t":"2026-12-25T10:35:13.955Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T10:35:17.677Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:35:17.734Z","screen":"/village/rest","action":"shot","args":["manor","rested"],"file":"shots/143-manor-rested.webp"}
+{"t":"2026-12-25T10:35:17.819Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T10:35:21.037Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:35:21.125Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T10:35:25.006Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:35:25.219Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:35:27.304Z","screen":"/exploration","action":"wait","args":["1200"]}

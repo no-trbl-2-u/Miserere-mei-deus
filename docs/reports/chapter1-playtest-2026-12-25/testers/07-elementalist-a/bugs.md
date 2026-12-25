@@ -11,3 +11,5 @@ Steps: Harbour Town, Blacksmith, UPGRADE A CARD (Draw the Fever), HONE HEART, sc
 Fight 9 turn 1: drag MIND die onto staged Steady Pulse: die dims, button stays APPLY FREE; card then ran the free version. Seen 3 times (Steady Pulse x2, Siphon). SEEN shots/107.
 ## Die version of Studded Guard cannot be applied when hand is empty
 Staged with a die; APPLY disappears, text "not enough other cards in hand to discard" only after waiting; earlier play order hides it. SEEN shots/108.
+## Note
+The smith keeps work when leaving by "TAKE THEM AND GO" then "PAY AND POCKET THEM"; a bill screen appears only then.

@@ -74,3 +74,6 @@ Took goods: healing potion, Humbling Rod (weapon), 12 shillings. Good value. Aga
 
 ## 25. The Wreck hazard (the quest boat; 60 s, 27)
 Dice on the two biggest powered values, then free positive cards. 27/27 with 28 s left. The boat is empty; quest banner unchanged.
+
+## 26. Walled Manor
+Shop: no Elementalist cards or gear (Blood Price / Hand armor). Smith: Siphon+ and one HEART hone; left with "TAKE THEM AND GO" (kept both). Inn: rest 6 shillings before the keep. Again: yes.
