@@ -6,3 +6,6 @@
 - Turns with all dice blank happened often; free plays only (shots/all-blank).
 - Weak value: inn rest 6 shillings for 16 VITAE; camp rest 1 VITAE.
 - "rounds" in fights.csv is counted from END presses and is approximate.
+
+## Boss road
+- Glass-Boy (240 VITAE, level 7 elite) fell with the hero at full health: Rose Wrap (stays in play) scales without limit. Too easy for an elite.

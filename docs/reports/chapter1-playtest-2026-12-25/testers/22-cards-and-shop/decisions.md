@@ -86,3 +86,6 @@
 
 ## Back Lanes (hazard, on the road north)
 - Goal FORCE 18 and ESCAPE 4. Staged four cards, got 12/18. One die fit a card (Read the Wind); CONVERT did not visibly turn the blank die. Fell short (66%). Cost VITAE, still got XP and potions. Again: would stage and apply faster.
+
+## Fight 14 (The Glass-Boy, elite 240)
+- Rose Wrap on gold turn 1 (stays). Thorns reached 30+ and did most damage. Held Shield Bash+ for guard 27: one play 88 to 16. Again: yes. No damage taken in the end (182/182).
