@@ -17,3 +17,9 @@
 - Siphon + Rose Wrap free early, then Shed the Shell paid with 3 cards left (THORNS 9 more, total 15). THORNS + VULNERABLE (Word) did most of the damage; 8 turns, 0 VITAE lost net. Would repeat.
 ## D9 Reward 3
 - Absolve at Dawn (MERCY), Uneven Trade (SACRIFICE), Polished Shell (GUARD 6 + REFLECT 50%). Took Polished Shell (Defender core). Finish, not Spare.
+## D10 Harbour Steps (Coralback again)
+- Siphon early for LEECH, Shed the Shell paid for THORNS 12, Fever/Siphon to pass WARD. Level 2 on the win. Would repeat.
+## D11 Reward 4
+- Dawn Bulwark (RADIANCE 10 + GUARD 5), Purifying Light, Nothing Wasted (SACRIFICE global, wrong family). Took Dawn Bulwark (guard + heal).
+## D12 Level 2 point
+- HEART (scales LEECH/THORNS/VULNERABLE) over BODY (+12 VITAE) and MIND (guard). Would repeat.
