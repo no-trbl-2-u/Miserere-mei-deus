@@ -3353,3 +3353,24 @@
 {"t":"2026-12-25T10:32:09.010Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:32:12.980Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:32:13.381Z","screen":"/exploration","action":"shot","args":["map","lvl5"],"file":"shots/257-map-lvl5.webp"}
+{"t":"2026-12-25T10:32:16.850Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:32:19.481Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T10:32:22.936Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:32:25.463Z","screen":"/exploration","action":"note","text":"travel to the Lighthouse (quest node)"}
+{"t":"2026-12-25T10:32:25.937Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:32:32.680Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T10:32:32.766Z","screen":"/cutscene","action":"shot","args":["event","lighthouse"],"file":"shots/258-event-lighthouse.webp"}
+{"t":"2026-12-25T10:32:32.967Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T10:32:39.216Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:32:41.945Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:32:42.078Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:32:44.815Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:32:44.962Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:32:47.690Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:32:47.847Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:32:52.591Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:32:52.668Z","screen":"/quest","action":"shot","args":["event","lighthouse_choice"],"file":"shots/259-event-lighthouse-choice.webp"}
+{"t":"2026-12-25T10:32:52.801Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:32:58.419Z","screen":"/quest","action":"shot","args":["event","lighthouse_key"],"file":"shots/260-event-lighthouse-key.webp"}
+{"t":"2026-12-25T10:32:58.497Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T10:33:04.446Z","screen":"/exploration","action":"wait","args":["5000"]}
