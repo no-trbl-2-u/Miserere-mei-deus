@@ -92,3 +92,6 @@
 ## F16 Bilge-Stalker, Hamlet Rise - WIN 3 turns, finished at full VITAE
 - T1: BfB X12 twice (body die, wild die), Draw the Fever+ and Fever free, Blow free. T2: Word+ (VULN), Open Vein, Dawn Bulwark (Radiance ~40). T3: Siphon+, Fever, Owed in Blood + Open Vein.
 - Reward: Returned Twofold / Gather Thistles / Swelling Grace - took nothing.
+
+## H4 Tower switchbacks (hazard, safe route) - 16/17 (94%), nothing lost, +20 XP, 2 potions
+- Sure Footing powered (mind die) first for draw 2, Scramble powered (wild die, +6), Breakneck Haul free, Read the Wind free. Left Pawned Breath unplayed: its card shows -2/-2 and I could not tell what the powered side did.

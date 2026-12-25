@@ -3787,3 +3787,75 @@
 {"t":"2026-12-25T13:08:49.456Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T13:08:49.456Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:08:52.804Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:08:59.018Z","screen":"/character","action":"tap","args":["114","819"]}
+{"t":"2026-12-25T13:09:01.308Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:09:01.447Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T13:09:03.766Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:09:04.795Z","screen":"/character","action":"drag","args":["195","500","195","150","300"]}
+{"t":"2026-12-25T13:09:06.434Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:09:08.849Z","screen":"/character","action":"note","text":"level 8 point into Heart (Owed in Blood/BfB scaling)"}
+{"t":"2026-12-25T13:09:08.900Z","screen":"/character","action":"tap","args":["354","139"]}
+{"t":"2026-12-25T13:09:10.286Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:09:10.543Z","screen":"/character","action":"tap","args":["119","500"]}
+{"t":"2026-12-25T13:09:13.382Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:09:13.696Z","screen":"/character","action":"tap","args":["93","819"]}
+{"t":"2026-12-25T13:09:15.543Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:09:15.699Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:09:17.281Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:09:18.322Z","screen":"/exploration","action":"pinch","args":["195","450","0.5"]}
+{"t":"2026-12-25T13:09:19.662Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:09:21.238Z","screen":"/exploration","action":"drag","args":["320","420","160","420","500"]}
+{"t":"2026-12-25T13:09:22.863Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:09:23.046Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:09:25.756Z","screen":"/exploration","action":"tap","args":["92","378"]}
+{"t":"2026-12-25T13:09:28.642Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:09:28.931Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:09:31.497Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:09:31.996Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T13:09:31.996Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T13:09:35.216Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:09:37.453Z","screen":"/hazard","action":"tap","args":["FACE IT ›"]}
+{"t":"2026-12-25T13:09:40.681Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:09:40.813Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:09:45.616Z","screen":"/hazard","action":"note","text":"Sure Footing powered first: draw 2"}
+{"t":"2026-12-25T13:09:46.204Z","screen":"/hazard","action":"drag","args":["310","780","195","530","250"]}
+{"t":"2026-12-25T13:09:47.349Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T13:09:48.004Z","screen":"/hazard","action":"drag","args":["248","464","195","570","300"]}
+{"t":"2026-12-25T13:09:49.348Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:09:52.504Z","screen":"/hazard","action":"drag","args":["320","790","195","300","300"]}
+{"t":"2026-12-25T13:09:53.747Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:09:55.212Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:09:58.470Z","screen":"/hazard","action":"drag","args":["330","745","195","530","500"]}
+{"t":"2026-12-25T13:09:59.800Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:10:02.470Z","screen":"/hazard","action":"drag","args":["248","464","195","568","300"]}
+{"t":"2026-12-25T13:10:03.614Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T13:10:03.683Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T13:10:05.928Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:10:11.315Z","screen":"/hazard","action":"note","text":"Scramble, try purple die"}
+{"t":"2026-12-25T13:10:12.156Z","screen":"/hazard","action":"drag","args":["330","745","195","530","500"]}
+{"t":"2026-12-25T13:10:13.293Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T13:10:13.461Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:10:16.770Z","screen":"/hazard","action":"drag","args":["194","436","250","560","300"]}
+{"t":"2026-12-25T13:10:17.919Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T13:10:22.585Z","screen":"/hazard","action":"drag","args":["124","436","234","568","400"]}
+{"t":"2026-12-25T13:10:23.719Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T13:10:23.878Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:10:27.649Z","screen":"/hazard","action":"tap","args":["234","639"]}
+{"t":"2026-12-25T13:10:28.794Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T13:10:28.839Z","screen":"/hazard","action":"note","text":"Haul free for +2 and draw 1"}
+{"t":"2026-12-25T13:10:29.435Z","screen":"/hazard","action":"drag","args":["80","745","195","530","400"]}
+{"t":"2026-12-25T13:10:30.679Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:10:32.701Z","screen":"/hazard","action":"tap","args":["272","639"]}
+{"t":"2026-12-25T13:10:33.850Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T13:10:34.502Z","screen":"/hazard","action":"drag","args":["261","745","195","530","400"]}
+{"t":"2026-12-25T13:10:35.645Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T13:10:39.282Z","screen":"/hazard","action":"tap","args":["311","639"]}
+{"t":"2026-12-25T13:10:40.516Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:10:40.714Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:10:42.791Z","screen":"/hazard","action":"note","text":"16/17, confirm; Pawned Breath shows negative numbers so not played"}
+{"t":"2026-12-25T13:10:42.824Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T13:10:46.573Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:10:50.785Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
+{"t":"2026-12-25T13:10:51.260Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T13:10:51.260Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T13:10:53.602Z","screen":"/exploration","action":"wait","args":["2000"]}
