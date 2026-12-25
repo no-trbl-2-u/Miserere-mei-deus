@@ -7,23 +7,32 @@ Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-20
 
 ## State of Chapter 1 today
 
-No evidence yet. The evidence branch did not exist at the first check (2026-12-25 05:45 UTC).
+Series 1 is running. One tester (01-defender-a) is two fights in. The opening works: cutscenes and the Spare/Finish moment are praised, and both Quay-Crab fights were won with no danger. Friction so far is all on reading the fight: missed dice are not explained (F01), the hand hides its own card text and mis-grabs (F02), and reward cards show keywords with no help (F04). Too early for any tuning view.
+
+## Findings so far
+
+| # | Finding | Sev | Conf | Testers |
+|---|---|---|---|---|
+| F01 | Missed dice are not explained | 3 | 70 | S1: 01 |
+| F02 | Hand overlap hides text, mis-grabs | 3 | 60 | S1: 01 |
+| F03 | First two fights carry no danger | 1 | 40 | S1: 01 |
+| F04 | Reward keywords have no help | 2 | 55 | S1: 01 |
 
 ## Pitches, ranked
 
-None yet.
+None yet. F01 has one clear picture; a pitch follows once a second tester or a later fight shows the same.
 
 ## Testers read so far
 
-None.
+S1: 01-defender-a (2 fights, 38 shots, 4 opened).
 
 ## Evidence commit last read
 
-None (branch absent).
+`084836e` (2026-12-25 06:51 UTC).
 
 ## Still unknown
 
-Everything.
+Everything past the second fight: elites, hazards, shop, rest, the Saint, every deck type but one, and whether VITAE refills between fights.
 
 ## How this is kept
 
