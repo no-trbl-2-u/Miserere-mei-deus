@@ -10,3 +10,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Brine-Widow",4,13,170,175,6,win,0,1,hand
 "Brine-Widow",4,13,176,161,7,win,0,1,hand
 "Coralback",5,11,171,171,5,win,0,1,hand
+"Bilge-Stalker",5,11,177,177,6,win,0,1,hand
