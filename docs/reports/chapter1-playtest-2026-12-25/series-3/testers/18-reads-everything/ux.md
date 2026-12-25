@@ -14,3 +14,8 @@
 - Long-press a reward card shows FREE and PAID lines and keyword glosses; excellent for a reader. Not discoverable: nothing says long-press. (Sev 2.)
 6. **Cards overlap in hand** | Dragging from a card's listed middle often picked up its neighbour (Blow instead of Word, Rose Wrap instead of Draw the Fever). Sev 2 (web/driver; touch may differ). log.jsonl fights 1-2. Fix: fan less, or raise the pressed card before drag. SEEN.
 7. **Momentum** (more) | Grey `any` cards seem not to advance the wheel; nothing on screen says so. Sev 2. GUESS on cause, SEEN effect (Word on blue die, no surge).
+8. **VULNERABLE stacks** | Words stack (35% then 49%, 70%) with no on-screen note that they add up. Sev 1. Fix: show "stacks" in the gloss. SEEN.
+
+## Delight
+- TANGLE message ("tangled, the next cards cannot use their FREE line, pay with a die") told me exactly what to do.
+- Spare summary shows damage by card: great for a reader.

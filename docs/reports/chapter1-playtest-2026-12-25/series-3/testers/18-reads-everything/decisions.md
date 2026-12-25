@@ -25,3 +25,8 @@
 
 ## 6. Card reward: Twin Mending / Steady Pulse / Hastened Reckoning
 - Picked Steady Pulse (heal each turn, leaves the draw cycle). All three were heal/mercy; a damage card was not offered.
+
+## 7. Net-Mender
+- Word (VULNERABLE) stacked to 70%, LEECH kept running, Rose Wrap paid (permanent THORNS) while VITAE full. TANGLE: paid the next card with a die, the screen explained it.
+- The Open Hand used at 4 Conviction (net +7 damage later).
+- Spare this time: +14 shillings, +9 mercy purse, journal, no XP or card. Again: only when the card pool is not needed.
