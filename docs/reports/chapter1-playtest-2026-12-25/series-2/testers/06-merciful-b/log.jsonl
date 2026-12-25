@@ -1473,3 +1473,42 @@
 {"t":"2026-12-25T12:11:48.866Z","screen":"/memoir","action":"hold","args":["195","705","2500"]}
 {"t":"2026-12-25T12:11:52.741Z","screen":"/memoir","action":"wait","args":["3000"]}
 {"t":"2026-12-25T12:11:53.280Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T12:12:02.890Z","screen":"/character","action":"tap","args":["134","810"]}
+{"t":"2026-12-25T12:12:05.285Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:05.558Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T12:12:08.035Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:10.892Z","screen":"/character","action":"note","text":"+1 Heart again for MERCY and LEECH"}
+{"t":"2026-12-25T12:12:10.944Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T12:12:12.610Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:12:13.081Z","screen":"/character","action":"tap","args":["119","537"]}
+{"t":"2026-12-25T12:12:16.469Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:12:16.741Z","screen":"/character","action":"tap","args":["90","810"]}
+{"t":"2026-12-25T12:12:19.621Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:12:20.176Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:22.793Z","screen":"/exploration","action":"tap","args":["230","410"]}
+{"t":"2026-12-25T12:12:25.181Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:25.735Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:27.762Z","screen":"/exploration","action":"note","text":"Fishermen camp: quest turn-in"}
+{"t":"2026-12-25T12:12:27.819Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:12:33.541Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:12:33.721Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T12:12:35.755Z","screen":"/cutscene","action":"shot","args":["cutscene","camp"],"file":"shots/062-cutscene-camp.webp"}
+{"t":"2026-12-25T12:12:35.834Z","screen":"/cutscene","action":"tap","args":["345","32"]}
+{"t":"2026-12-25T12:12:39.558Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:12:39.724Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:12:41.744Z","screen":"/quest","action":"shot","args":["quest","camp-turnin"],"file":"shots/063-quest-camp-turnin.webp"}
+{"t":"2026-12-25T12:12:41.790Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T12:12:46.014Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:12:46.078Z","screen":"/item-reward","action":"shot","args":["quest","after-turnin"],"file":"shots/064-quest-after-turnin.webp"}
+{"t":"2026-12-25T12:12:46.191Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T12:12:49.712Z","screen":"/item-reward","action":"shot","args":["reward","ruby-signet"],"file":"shots/065-reward-ruby-signet.webp"}
+{"t":"2026-12-25T12:12:49.712Z","screen":"/item-reward","action":"note","text":"Wear Ruby Signet: +5 Heart scales MERCY and LEECH"}
+{"t":"2026-12-25T12:12:49.740Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T12:12:54.465Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:12:54.623Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:12:56.546Z","screen":"/quest","action":"shot","args":["quest","light-he-saw"],"file":"shots/066-quest-light-he-saw.webp"}
+{"t":"2026-12-25T12:12:56.580Z","screen":"/quest","action":"tap","args":["288","779"]}
+{"t":"2026-12-25T12:13:01.313Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:13:01.438Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:13:05.011Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T12:13:09.897Z","screen":"/exploration","action":"wait","args":["4000"]}

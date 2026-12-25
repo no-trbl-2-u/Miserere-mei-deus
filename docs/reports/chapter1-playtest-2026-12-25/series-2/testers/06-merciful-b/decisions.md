@@ -47,3 +47,5 @@
 ## Elite drop and reward
 - Mending Vestments: worn (GUARD 2 per HEAL; RADIANCE and LEECH heal).
 - Cards: none Merciful, so "Upgrade instead" (random: Siphon LEECH 4>5) over adding a Blood Price card. Would repeat: yes.
+## Quest 1 pay: Ruby Signet
+- Wear (+5 Heart scales MERCY and LEECH; slot empty). Would repeat: yes.
