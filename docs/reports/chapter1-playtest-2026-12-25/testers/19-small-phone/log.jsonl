@@ -1527,3 +1527,126 @@
 {"t":"2026-12-25T09:35:47.009Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
 {"t":"2026-12-25T09:35:52.012Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T09:35:52.433Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:36:02.807Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T09:36:05.837Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:36:06.250Z","screen":"/exploration","action":"shot","args":["map","after-widow"],"file":"shots/087-map-after-widow.webp"}
+{"t":"2026-12-25T09:36:06.331Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:36:09.050Z","screen":"/exploration","action":"tap","args":["215","282"]}
+{"t":"2026-12-25T09:36:11.641Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:36:12.084Z","screen":"/exploration","action":"shot","args":["map","preview-orange2"],"file":"shots/088-map-preview-orange2.webp"}
+{"t":"2026-12-25T09:36:12.162Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:36:12.611Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:36:14.459Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:36:14.887Z","screen":"/exploration","action":"tap","args":["95","270"]}
+{"t":"2026-12-25T09:36:17.443Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:36:17.894Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:36:19.983Z","screen":"/exploration","action":"note","text":"Harbour Town village: rest/shop before more fights (97/164)"}
+{"t":"2026-12-25T09:36:20.467Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:36:26.199Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T09:36:26.278Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:36:28.138Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T09:36:30.873Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:36:30.905Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T09:36:33.634Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:36:33.672Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T09:36:36.400Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:36:36.443Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T09:36:39.179Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:36:39.233Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T09:36:42.980Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:36:43.079Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T09:36:44.967Z","screen":"/village","action":"shot","args":["town","harbour"],"file":"shots/089-town-harbour.webp"}
+{"t":"2026-12-25T09:36:45.054Z","screen":"/village/shop","action":"tap","args":["SHOP"]}
+{"t":"2026-12-25T09:36:48.793Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:36:48.877Z","screen":"/village/shop","action":"shot","args":["town","shop-top"],"file":"shots/090-town-shop-top.webp"}
+{"t":"2026-12-25T09:36:48.926Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:36:51.844Z","screen":"/village/shop","action":"drag","args":["300","230","60","230","300"]}
+{"t":"2026-12-25T09:36:53.785Z","screen":"/village/shop","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:36:53.870Z","screen":"/village/shop","action":"shot","args":["town","shop-2"],"file":"shots/091-town-shop-2.webp"}
+{"t":"2026-12-25T09:36:53.912Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:36:54.494Z","screen":"/village/shop","action":"drag","args":["300","230","60","230","300"]}
+{"t":"2026-12-25T09:36:56.441Z","screen":"/village/shop","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:36:56.526Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:36:59.710Z","screen":"/village/shop","action":"drag","args":["300","230","60","230","300"]}
+{"t":"2026-12-25T09:37:01.678Z","screen":"/village/shop","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:37:02.327Z","screen":"/village/shop","action":"drag","args":["300","230","60","230","300"]}
+{"t":"2026-12-25T09:37:04.268Z","screen":"/village/shop","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:37:04.894Z","screen":"/village/shop","action":"drag","args":["300","230","60","230","300"]}
+{"t":"2026-12-25T09:37:06.848Z","screen":"/village/shop","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:37:07.113Z","screen":"/village/shop","action":"tap","args":["320","85"]}
+{"t":"2026-12-25T09:37:09.363Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:37:09.467Z","screen":"/village/shop","action":"shot","args":["town","shop-gear"],"file":"shots/092-town-shop-gear.webp"}
+{"t":"2026-12-25T09:37:15.043Z","screen":"/village/shop","action":"drag","args":["300","230","60","230","300"]}
+{"t":"2026-12-25T09:37:16.791Z","screen":"/village/shop","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:37:17.477Z","screen":"/village/shop","action":"drag","args":["300","230","60","230","300"]}
+{"t":"2026-12-25T09:37:19.227Z","screen":"/village/shop","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:37:19.479Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:37:22.760Z","screen":"/village/shop","action":"drag","args":["250","230","40","230","500"]}
+{"t":"2026-12-25T09:37:25.000Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:37:25.079Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:37:27.094Z","screen":"/village/shop","action":"tap","args":["330","232"]}
+{"t":"2026-12-25T09:37:29.323Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:37:29.425Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:37:32.173Z","screen":"/village/shop","action":"shot","args":["town","shop-gear-blade"],"file":"shots/093-town-shop-gear-blade.webp"}
+{"t":"2026-12-25T09:37:32.188Z","screen":"/village/shop","action":"tap","args":["330","232"]}
+{"t":"2026-12-25T09:37:34.421Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:37:34.550Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:37:36.491Z","screen":"/village/shop","action":"tap","args":["30","232"]}
+{"t":"2026-12-25T09:37:38.722Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:37:38.804Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:37:41.427Z","screen":"/village/shop","action":"note","text":"Buy Siphoning Blade: sustain"}
+{"t":"2026-12-25T09:37:41.526Z","screen":"/village/shop","action":"tap","args":["BUY"]}
+{"t":"2026-12-25T09:37:44.761Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:37:44.819Z","screen":"/village/shop","action":"shot","args":["town","bought-blade"],"file":"shots/094-town-bought-blade.webp"}
+{"t":"2026-12-25T09:37:44.856Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:37:47.343Z","screen":"/village/shop","action":"note","text":"After buying, message pushes REMOVE A CARD price under LEAVE button"}
+{"t":"2026-12-25T09:37:47.387Z","screen":"/village/shop","action":"tap","args":["REMOVE A CARD"]}
+{"t":"2026-12-25T09:37:50.621Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:37:50.696Z","screen":"/village/shop","action":"shot","args":["town","remove-card"],"file":"shots/095-town-remove-card.webp"}
+{"t":"2026-12-25T09:37:50.742Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:37:53.114Z","screen":"/village/shop","action":"note","text":"Remove a Blow (thinnest attack)"}
+{"t":"2026-12-25T09:37:53.191Z","screen":"/village/shop","action":"tap","args":["Blow"]}
+{"t":"2026-12-25T09:37:56.428Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:37:56.525Z","screen":"/village/shop","action":"shot","args":["town","removed-blow"],"file":"shots/096-town-removed-blow.webp"}
+{"t":"2026-12-25T09:37:56.574Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:37:58.655Z","screen":"/village/shop","action":"tap","args":["LEAVE THE SHOP"]}
+{"t":"2026-12-25T09:38:02.403Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:38:02.492Z","screen":"/village","action":"tap","args":["REST"]}
+{"t":"2026-12-25T09:38:06.229Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:38:06.324Z","screen":"/village/rest","action":"shot","args":["town","rest"],"file":"shots/097-town-rest.webp"}
+{"t":"2026-12-25T09:38:06.394Z","screen":"/village/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:38:08.096Z","screen":"/village/rest","action":"note","text":"Rest for 41 VITAE"}
+{"t":"2026-12-25T09:38:08.138Z","screen":"/village/rest","action":"driver-error","error":"no visible text \"REST\"","line":"note \"Rest for 41 VITAE\"; tap \"REST\" 1; wait 3000; shot town rested; see; look"}
+{"t":"2026-12-25T09:38:09.835Z","screen":"/village/rest","action":"tap","args":["180","222"]}
+{"t":"2026-12-25T09:38:14.068Z","screen":"/village/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T09:38:14.139Z","screen":"/village/rest","action":"shot","args":["town","rested"],"file":"shots/098-town-rested.webp"}
+{"t":"2026-12-25T09:38:14.194Z","screen":"/village/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:38:16.577Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T09:38:19.819Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:38:19.918Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T09:38:25.039Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:38:25.440Z","screen":"/inventory","action":"tap","args":["198","707"]}
+{"t":"2026-12-25T09:38:28.017Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:38:28.367Z","screen":"/inventory","action":"shot","args":["sheet","inventory-after-shop"],"file":"shots/099-sheet-inventory-after-shop.webp"}
+{"t":"2026-12-25T09:38:28.428Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:38:30.978Z","screen":"/inventory","action":"tap","args":["251","168"]}
+{"t":"2026-12-25T09:38:33.528Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:38:33.949Z","screen":"/inventory","action":"shot","args":["sheet","weapon-choose"],"file":"shots/100-sheet-weapon-choose.webp"}
+{"t":"2026-12-25T09:38:34.048Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:38:38.162Z","screen":"/inventory","action":"drag","args":["180","650","180","300","500"]}
+{"t":"2026-12-25T09:38:40.545Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:38:41.115Z","screen":"/inventory","action":"shot","args":["sheet","weapon-list"],"file":"shots/101-sheet-weapon-list.webp"}
+{"t":"2026-12-25T09:38:46.595Z","screen":"/inventory","action":"drag","args":["180","690","180","500","600"]}
+{"t":"2026-12-25T09:38:49.029Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:38:49.481Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:38:53.461Z","screen":"/inventory","action":"drag","args":["180","648","180","560","400"]}
+{"t":"2026-12-25T09:38:55.705Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:38:56.248Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:38:59.584Z","screen":"/inventory","action":"note","text":"Weapon list is hidden under the Fitting Slot panel; try tapping where it should be"}
+{"t":"2026-12-25T09:38:59.630Z","screen":"/inventory","action":"tap","args":["177","530"]}
+{"t":"2026-12-25T09:39:02.745Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:39:03.324Z","screen":"/inventory","action":"shot","args":["sheet","weapon-after-tap"],"file":"shots/102-sheet-weapon-after-tap.webp"}
+{"t":"2026-12-25T09:39:03.398Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:39:07.241Z","screen":"/inventory","action":"tap","args":["Siphoning Blade"]}
+{"t":"2026-12-25T09:39:10.316Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:39:10.800Z","screen":"/inventory","action":"look","args":[]}

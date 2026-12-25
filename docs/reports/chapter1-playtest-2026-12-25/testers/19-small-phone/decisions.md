@@ -26,3 +26,5 @@
 ## Fight 6 Brine-Widow (win, spared)
 - Siphon leech + Vulnerable; Forfeit/Blows. Spare vs Finish: Spared (Suppliant ring, merciful set). Spare gave Flame Guard armor, no card. Would repeat.
 - Flame Guard vs Bracing Coat: kept Coat (INFERNO not in my deck). Would repeat.
+## Harbour Town
+- Bought Siphoning Blade (40), removed a Blow (5), rested (6, +41). Would repeat rest and removal; the Blade only if it can be equipped on this screen.

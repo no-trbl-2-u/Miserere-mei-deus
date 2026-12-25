@@ -22,3 +22,6 @@
 21. Level-up: no text on what HEART/BODY/MIND do (only MAX VITAE updates). Sev 2. shots/061.
 22. Fight: cards picked by drag often are not the card under the finger (overlap; see #10): happened 5+ times across fights 3-5. Sev 3. log.jsonl notes.
 23. Fight: a "play limit" effect greys cards with "CAN'T PLAY"; the small counter text ("0 if 2 plays kept") overlaps the status icons at this width. Sev 2. shots/069.
+24. Inventory gear list unusable at 360x740 (bug 2). Sev 4. shots/101. Fix: make the whole page scroll, or open the list as a full sheet.
+25. Shop: card removal list shows about 3 rows; long deck needs scroll inside a small box. Sev 2. shots/096 run (095).
+26. Shop (delight): money and VITAE in the header; card carousel reads well at this size.
