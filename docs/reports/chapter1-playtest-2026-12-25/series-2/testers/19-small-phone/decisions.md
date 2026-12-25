@@ -33,3 +33,6 @@ Options: Heart / Body / Mind. Body +1 (+12 VITAE, DEAL scales). Again: yes.
 
 ## 11. Harbour Steps reward
 Options: Sanctuary, Mended Wrath, Scar Tissue, nothing. Nothing.
+
+## 12. Bilge-Stalker plan
+Played Rose Wrap FREE (lasts 3 turns, no die), heart dice on Siphon. LEECH potency 10 finished it. Again: yes. Reward: nothing.
