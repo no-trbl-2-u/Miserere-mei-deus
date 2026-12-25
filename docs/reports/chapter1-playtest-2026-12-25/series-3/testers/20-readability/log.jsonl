@@ -2176,3 +2176,14 @@
 {"t":"2026-12-25T17:50:05.709Z","screen":"/exploration","action":"look","args":[]}
 {"t":"2026-12-25T17:50:10.347Z","screen":"/exploration","action":"tap","args":["85","368"]}
 {"t":"2026-12-25T17:50:11.472Z","screen":"/exploration","action":"wait","args":["400"]}
+{"t":"2026-12-25T17:50:25.304Z","screen":"/exploration","action":"note","text":"Walk back to South Fork to try the Foothills"}
+{"t":"2026-12-25T17:50:25.363Z","screen":"/exploration","action":"tap","args":["257","419"]}
+{"t":"2026-12-25T17:50:28.586Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:50:28.710Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:50:30.636Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:50:30.740Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:50:35.795Z","screen":"/exploration","action":"tap","args":["250","498"]}
+{"t":"2026-12-25T17:50:38.718Z","screen":"/exploration","action":"wait","args":["2200"]}
+{"t":"2026-12-25T17:50:38.791Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:50:40.716Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:50:40.924Z","screen":"/exploration","action":"look","args":[]}
