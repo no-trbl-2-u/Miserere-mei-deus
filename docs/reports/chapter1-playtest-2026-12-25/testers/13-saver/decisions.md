@@ -23,3 +23,5 @@
 ## Harbour Town
 - Options: rest (6, greyed at full VITAE), shop cards (6 each), gear (Flame Guard 40), remove a card (5), dice hone (3), temper (5), upgrade card (5), Boat-Breaker's Hook (40 + weapon).
 - Picked nothing. Why: saver; no fight had brought VITAE below 140. Again: yes, though removing Rose Wrap (5) was tempting: it kept entering play by accident.
+## Back Lanes hazard
+- One 60 s round, Force 18 and Escape 4. Picked all four cards free, tried two dice on them. Fell short (66%): lost 4 VITAE, got a Greater Healing Potion (kept, never to be drunk) and 8 XP. Again: yes, the loot was still a gain.

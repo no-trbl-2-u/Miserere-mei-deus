@@ -13,3 +13,5 @@
 11. Screen: combat vs Net-Mender. LEECH status disappeared between turns with no visible message (leech 10t/10 gone, shots/083; again turn after leech 6t/6). Expected: a line saying the foe cleansed it. Severity 2. GUESS: the foe's mend move.
 12. Delight: the town shop, anvil dice faces (boon/mana/miss) and greyed Rest "your VITAE is already full" are clear (shots town-*).
 13. Screen: blacksmith. Expected: what HONE/TEMPER change on which die. Happened: "MISS face -> MANA" needs HEART/BODY/MIND/WILD tab to be noticed. Severity 1.
+14. Screen: hazard (Back Lanes), 60 s timer. Expected: drag a die onto a staged card to power it, as the text says. Happened: die drags (and tap die + APPLY) did nothing, FORCE stayed 12/18, the timer ran out my attempts. Severity 3, GUESS: may be colour mismatch (red cards, only blue and purple dice) with no message saying so. Shots: shots/137, 138; log. Fix: say why a die will not attach; no timer for a first hazard.
+15. Screen: hazard intro. "Your stats unlock nothing here" reads as an error. Severity 1.
