@@ -88,3 +88,6 @@
 
 ## D27 Level 7
 - BODY +1 (the button I tapped is BODY; HEART 8, BODY 7, MIND 6). Again: yes.
+
+## D28 Quest 1 turn-in
+- Turned in at the camp; wore the Ruby Signet (+5 Heart, Owed in Blood). Again: yes. Next: the Lighthouse.
