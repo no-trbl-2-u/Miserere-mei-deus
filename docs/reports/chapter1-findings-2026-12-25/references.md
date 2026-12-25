@@ -68,6 +68,14 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [01 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/03d0657/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md) Brine-Widow line | F03 |
 | [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/03d0657/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) item 21 | F09 |
 
+## Evidence (S1), commit b2722fc
+
+| Source | Used by |
+|---|---|
+| [01 decisions.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b2722fc/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md) 22, 23 | F05, F12 |
+| [01 progress.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b2722fc/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/progress.csv) rows "Harbour Town", "Back Lanes" | F05 |
+| [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b2722fc/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) item 22 | F12 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
