@@ -918,6 +918,8 @@ export function CombatEncounterPanel({
                         name={revealVM.name}
                         place={revealVM.bossCard.place}
                         eyebrow={revealVM.bossCard.subtitle}
+                        level={revealVM.level}
+                        vitae={revealVM.vitae}
                         hint={BOSS_CARD_HINT}
                         art={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
                         instant={inkInstant}
