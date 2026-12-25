@@ -43,3 +43,11 @@
 - Mirror Brooch worn (+5 Mind, Borrowed Light).
 - Pre-boss: drank one Healing Potion (+20).
 - Saint Beneath: LEECH stacking; empty hand before the card-count DANGER; Owed in Blood before PAID SACRIFICE.
+
+## How to play Chapter 1 my way
+1. Take LEECH cards early (Draw the Fever, Open Vein, Siphon). Re-apply before the turns run out; potency climbs.
+2. Open with PAID LEECH; use Ward/Word only on attack turns.
+3. Raise Heart first.
+4. Anvil: HONE every die to 1 miss (3 shillings each).
+5. Remove Blows. Skip rewards once the engine works.
+6. Saint Beneath: empty the hand on the warning turn; spend body dice to drop Barnacles.
