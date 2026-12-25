@@ -11,3 +11,8 @@
 ## Stop 3: Quay End (Net-Mender L3, 81 VITAE)
 - Dice were mostly miss (turn 5: all four). Free LEECH lines kept the fight moving. Win.
 - Reward: Vigil / Call Back a Kindness / Reclaim. Took nothing. Again: yes.
+
+## Level 2 stat point
+- Options: HEART 7 (LEECH), BODY 3 (DEAL, +12 VITAE), MIND 5 (GUARD). Picked BODY. Again: yes, Blows did 1-4 damage.
+## Stop 4: Crane Quay (Quay-Crab L3)
+- Barnacle accepted the gold die in the staging slot ("APPLY - WILD DIE"); backed out. Spent body die on a card later to clear it.
