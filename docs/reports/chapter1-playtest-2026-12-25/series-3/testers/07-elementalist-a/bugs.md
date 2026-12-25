@@ -14,3 +14,7 @@
 - Steps: quest "The Paid Key" active, standing at the windmill, tap any node on the black road drawn leading from the windmill toward the keep. Then walk to the Gallows Crossroads and tap the same road's node.
 - Expected: the road drawn from the windmill is the road you walk.
 - Actual: windmill taps give "No road reaches this from where you stand"; from the Gallows the node is adjacent. The road line passes under the windmill, so it reads as starting there. Found after ~15 minutes of walking. Frequency: 6 of 6 taps. SEEN (log 18:36-18:45); GUESS that the lines overlap.
+
+## Card drags are ignored for a few seconds after a momentum surge
+- Steps: in the Half-Taken fight, after a surge / ghost die, drag a card up right away.
+- Expected: card stages. Actual: nothing happens until ~3-4 s later; taps on the die in between work. Happened 3 times. SEEN (log 18:45). GUESS: animation swallows input.
