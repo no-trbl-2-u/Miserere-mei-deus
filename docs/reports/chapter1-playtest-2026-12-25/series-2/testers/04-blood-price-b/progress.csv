@@ -12,3 +12,4 @@ stop,level,health,money,deck,relics_and_gear
 "Back Lanes (hazard, short)",3,?,69,"unchanged","unchanged"
 "Upper Town (fight)",4,?,84,"+ second Binding Vow","Opening Blade,Bracing Coat,Suppliant Ring"
 "Cliff Crossroads (fight)",4,176,102,"+ second Siphon (about 21 cards)","Opening Blade,Bracing Coat,Suppliant Ring"
+"Cliff Road (rest: upgrade Slow Drip)",4,171,102,"about 21 cards, Slow Drip+","Opening Blade,Bracing Coat,Suppliant Ring"

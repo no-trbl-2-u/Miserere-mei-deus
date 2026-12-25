@@ -32,3 +32,6 @@
 
 ## Back Lanes (hazard)
 - Force 18, Escape 4, 60 s. Staged 4 cards free at once (12 F, 4 E), then tried dice. Fell short at 66%, lost 4 VITAE, gained XP and two potions. Again: stage everything first, then dice.
+
+## Cliff Road rest
+- Upgrade over sleep (only 5 VITAE missing). Picked Slow Drip+ (LEECH 1 to 2 per turn) over Siphon+ (4 to 5) and Open Vein+. Again: yes.
