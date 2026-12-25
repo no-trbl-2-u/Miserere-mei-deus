@@ -14,3 +14,6 @@
 - Delight: fell-short screen gives partial reward and states percentage.
 - [UX] The two signature buttons (dove: Open Hand, gem: Owed in Blood) are small, unlabeled and adjacent; one tap between them cast the wrong one. Severity 2. shots/*fight7*. Fix: bigger spacing, show name.
 - [UX] Map gives no name or direction for the quest target (the Lighthouse); unreachable nodes only say "No road reaches this from where you stand", so finding the road is trial and error. Severity 3.
+
+## Route note
+- Finding the Lighthouse took much walking with no direction on the map (all roads look alike; a tap on a far node says only "No road reaches this").
