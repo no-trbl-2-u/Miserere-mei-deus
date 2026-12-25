@@ -9,3 +9,5 @@
 - Delight: the mercy summary with damage by card and "Best card"; the closing line about the net.
 - [3] Combat with a second dice row (banked ghost dice): the drag-to-play zone moves to the very top; drags that worked before (to mid screen) do nothing and no hint says so (shots/044). The staged card then covers the foe's HP (shots/045). Fix: keep the drop zone in place.
 - [2] Momentum: the wheel counts the card corner colour, not the die colour; I learned it by trial over two fights.
+- [3] Map: a single tap on a cleared neighbouring node travels at once, while a new node asks "Travel here". I moved by accident. SEEN log ~09:3xZ. Fix: the same confirm step.
+- [1] Map: "This path is sealed. I will not say for how long." gives no hint what would open it.

@@ -25,3 +25,9 @@
 ## 9. Fight 5 (Bilge-Stalker, level 5, 105 VITAE) and reward 4
 - Lines: leech under the ward (Siphon, Draw the Fever); banked wild dice let every card take a die; Searing Mend healed 8 and hit 8.
 - Reward: Salve (heal 5, draw 2) over Name Your Price and Twin Mending: card draw for a 15-card deck.
+## 10. Backtracking and the Town Gate
+- Tapping a cleared node moves there at once (no confirm). The quest node "River Bridge" gave a task (Saint Beneath) and a locked chain; one node showed "This path is sealed. I will not say for how long."
+- Town Gate: hoped for a shop, got a fight (Brine-Widow, level 5).
+## 11. Fight 6 and reward 5
+- Wheel surge (heart, body, mind) gave a GHOST die for the first time. Searing Mend as body card healed 8 and hit 8.
+- Took nothing: keep the deck at 15 for upgrades; Absolve at Dawn needs the foe to have Mercy. Again: yes.
