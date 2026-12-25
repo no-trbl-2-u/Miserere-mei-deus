@@ -39,3 +39,5 @@
 - Paid with a heart die: THORNS all fight; its 3 VITAE/turn keeps RADIANCE useful. Would repeat: yes in long fights.
 ## The Wreck hazard
 - Pick: stage Oath (FREE) first to see the drawn card. Wrong: APPLY locked it. Would repeat: no. Power the card with its die when staging it.
+## Moored Ship rest
+- Options: sleep (+17 VITAE) or upgrade a card. Pick: upgrade Overflowing Cup (DEAL 9>13, MERCY 5>6) over Gentle Debt (+1). HP 142/159 was enough. Would repeat: yes.

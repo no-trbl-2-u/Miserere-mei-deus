@@ -1099,3 +1099,49 @@
 {"t":"2026-12-25T11:59:51.410Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T11:59:51.410Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T11:59:55.824Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:59:59.791Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:00:03.326Z","screen":"/exploration","action":"tap","args":["183","298"]}
+{"t":"2026-12-25T12:00:05.066Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:00:05.593Z","screen":"/memoir","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:00:07.109Z","screen":"/memoir","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:00:07.425Z","screen":"/memoir","action":"tap","args":["161","329"]}
+{"t":"2026-12-25T12:00:09.136Z","screen":"/memoir","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:00:09.710Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T12:00:11.687Z","screen":"/memoir","action":"tap","args":["93","810"]}
+{"t":"2026-12-25T12:00:14.185Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:00:14.592Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T12:00:18.000Z","screen":"/memoir","action":"tap","args":["90","810"]}
+{"t":"2026-12-25T12:00:20.399Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:00:22.929Z","screen":"/exploration","action":"tap","args":["161","329"]}
+{"t":"2026-12-25T12:00:24.722Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:00:25.315Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:00:28.065Z","screen":"/exploration","action":"note","text":"Moored Ship: rest/shop, clear the scar"}
+{"t":"2026-12-25T12:00:28.148Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:00:33.875Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:00:34.057Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T12:00:35.844Z","screen":"/rest","action":"tap","args":["345","32"]}
+{"t":"2026-12-25T12:00:39.571Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:00:39.736Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:00:42.929Z","screen":"/rest","action":"shot","args":["rest","moored-ship"],"file":"shots/046-rest-moored-ship.webp"}
+{"t":"2026-12-25T12:00:42.929Z","screen":"/rest","action":"note","text":"HP 142 of 159 is plenty: upgrade instead of sleep"}
+{"t":"2026-12-25T12:00:43.011Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T12:00:45.742Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:00:45.807Z","screen":"/rest","action":"shot","args":["upgrade","list"],"file":"shots/047-upgrade-list.webp"}
+{"t":"2026-12-25T12:00:45.955Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:00:48.361Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:00:49.903Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:00:50.073Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:00:51.941Z","screen":"/rest","action":"shot","args":["upgrade","gentle-debt"],"file":"shots/048-upgrade-gentle-debt.webp"}
+{"t":"2026-12-25T12:00:51.964Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:00:53.509Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:00:56.274Z","screen":"/rest","action":"note","text":"Cup+: DEAL 9 to 13 and MERCY 5 to 6, bigger than Gentle Debt +1"}
+{"t":"2026-12-25T12:00:56.306Z","screen":"/rest","action":"shot","args":["upgrade","cup-plus"],"file":"shots/049-upgrade-cup-plus.webp"}
+{"t":"2026-12-25T12:00:56.321Z","screen":"/rest","action":"tap","args":["195","666"]}
+{"t":"2026-12-25T12:01:01.063Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:01:01.241Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:01:05.750Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T12:01:09.484Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:01:09.615Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:01:13.495Z","screen":"/rest","action":"tap","args":["195","261"]}
+{"t":"2026-12-25T12:01:18.393Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:01:18.670Z","screen":"/exploration","action":"shot","args":["map","after-ship"],"file":"shots/050-map-after-ship.webp"}
