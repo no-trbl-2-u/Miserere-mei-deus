@@ -23,6 +23,12 @@
 15. "Back" from the character sheet drops to the title screen (Embark), needs Embark then Continue. Sev 2. SEEN (log).
 16. Mercy payout again swaps an unchosen card: Spare on Coralback turned Open Vein+ (upgraded) into Absolve at Dawn with no confirm. Sev 3 (lost a paid upgrade). SEEN (log).
 17. SEVERE: gear bought in shops (Bloodward Mail, Stormcaller Staff, paid 80 shillings) was never worn: satchel still showed Opening Blade and Bracing Coat many fights later. No "wear it now" prompt at the shop, unlike quest rewards. Sev 3. SEEN (log, inventory read). Suggest: same WEAR IT NOW / SATCHEL choice after buying.
-18. Quest reward screen says wearing Siphoning Blade "takes off Opening Blade" (correct here, since bought Stormcaller was never equipped). No bug.
+18. (withdrawn: not a bug)
 19. Leaving a quest page with the bottom nav (or LEAVE) silently leaves the next step unaccepted; the map banner reverts to "walk the roads from where you stand" with no hint a quest is pending at this node. Sev 2. SEEN (log).
 20. Chapel hazard: Force 12/19 (63%) but Escape 0/1 read as "0% OF THE GOAL", -12 VITAE and -5 max VITAE. The split goal is stated only as "BOTH REQUIRED"; the card drawn with escape (Dead On) looked staged but never counted until APPLY, and APPLY taps did nothing. Sev 3. SEEN (log).
+21. Boss: Barnacle cards filled the hand (3 of 5 slots for many turns). They cannot be played or scrapped; how to shed them (spend a BODY die) is not shown on the card, which reads only "utility". Sev 3. SEEN (shots/151, log 18:52-19:01). Fix: print the shed rule on the card.
+22. Quest route after "The Paid Key": nothing shows which way the Keep Gate is, and the map pans to fog. About 15 minutes lost. Sev 3. SEEN (log 18:33-18:45). Fix: a quest marker or edge arrow.
+
+## More delights
+- Boss: the last card (Repaid in Kind) paid back the boss's own big hit. SEEN (shots/151).
+- The ending cutscene (The Far Bank) closes the lamp story well. SEEN (shots/154).

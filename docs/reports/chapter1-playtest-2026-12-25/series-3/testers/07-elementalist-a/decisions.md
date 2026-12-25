@@ -36,4 +36,14 @@
 25. Skip rewards that are not Elementalist; a lean deck draws Forfeit Strike+ more often (GUESS).
 
 ## How to play Chapter 1 my way
-(filled at end)
+1. Put level points in BODY.
+2. Take Forfeit Strike and Open Vein; play Open Vein first. Otherwise skip most rewards.
+3. Word before the biggest hit.
+4. After buying gear, equip it in the satchel.
+5. Do not Spare a foe if you care about your deck.
+6. Rest or upgrade at huts; upgrade Forfeit Strike.
+7. Drink potions on the map before the boss.
+8. Hold Repaid in Kind until after a big hit.
+26. Mirror Brooch worn. Bloodward Mail kept over Scavenger's Coat.
+27. Drank one Greater Healing and one Healing Potion before the boss (160 to 230 of 254).
+28. Boss: Blood for Blood X=12 early, Word before big hits, BODY die to shed Barnacles, Repaid in Kind after a 50 hit for the kill.

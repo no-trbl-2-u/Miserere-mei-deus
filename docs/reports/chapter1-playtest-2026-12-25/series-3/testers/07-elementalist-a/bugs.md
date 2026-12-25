@@ -1,6 +1,6 @@
 # Bugs
 
-(Earlier entries about unresponsive map nodes are withdrawn or under recheck: a "No road reaches this from where you stand" toast appears at the bottom and is short; my driver waits were too long to read it.)
+(Earlier entries about unresponsive map nodes are withdrawn: they were non-adjacent taps or my coordinate errors. A short "No road reaches this from where you stand" toast was there.)
 
 1. Audio play() rejection reported as a crash on reload.
    - Steps: play several screens with cutscenes, then reload the page.
