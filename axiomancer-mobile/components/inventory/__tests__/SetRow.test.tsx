@@ -45,7 +45,8 @@ describe('SetRow', () => {
     it('writes All and No set as words and draws each set as its sign', () => {
         const { view } = draw();
         expect(view.getByText('All')).toBeTruthy();
-        expect(view.getByText('No set')).toBeTruthy();
+        expect(view.getByText('No set').props.children).toBe('No\nset');
+        expect(view.getByTestId('set-none').props.accessibilityLabel).toBe('No set');
         expect(view.queryByText('Lane 0')).toBeNull();
         expect(view.getByTestId('set-lane-0').props.accessibilityLabel).toBe('Lane 0');
     });
