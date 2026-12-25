@@ -23,3 +23,9 @@ Fight 3 (Net-Mender, level 3, 81). Won in 7 rounds. Rose Wrap early for permanen
 
 ## 8. Reward 3: Searing Mend / Steady Pulse / Hedge Strike
 None Elementalist ("Merciful/Defender trial card" footers). Took Steady Pulse (rare, heal each turn) to offset Rose Wrap self-damage. Again: yes.
+
+## 9. Harbour Steps vs Crane Quay
+Picked Harbour Steps (toward the sea, quest is a boat). Fight 4 (Coralback level 4, 93). Won in 7 rounds: Siphon stacked leech through guard/ward; Rose Wrap + Steady Pulse kept HP 157. Again: yes.
+
+## 10. Reward 4: Hastened Reckoning / Blood for Blood / Turn the Blow / nothing
+No Elementalist. Took nothing (keep deck small, more Siphon draws). Again: yes.

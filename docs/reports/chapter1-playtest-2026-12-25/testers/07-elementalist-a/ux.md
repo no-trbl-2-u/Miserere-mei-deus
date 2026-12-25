@@ -15,3 +15,7 @@ Cards slide to new positions after each play; SCRAP target invisible. SEEN shots
 Screen: reward card detail. "Defender trial card, Engine sub-lane." SEEN shots/038. Fix: hide designer notes.
 ## Reward: single tap selects, second tap opens detail (sev 1)
 SEEN log 09:0x. Fix: add an info button.
+## A released card can play itself free with no APPLY (sev 3)
+Dragging Studded Guard up (release at y 250) twice played it free at once, leaving a usable blue die. Expected: staged like other cards. SEEN log ~09:35. GUESS on cause. Fix: always stage, require APPLY.
+## Leech/poison victory is slow and silent (sev 1)
+Fight 4 ends on a tick at turn start; no notice of what killed. SEEN shots/050.
