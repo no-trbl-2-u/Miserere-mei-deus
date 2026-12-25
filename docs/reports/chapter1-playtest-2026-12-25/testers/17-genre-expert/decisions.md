@@ -88,3 +88,4 @@
 31. Hand drags with a 600 ms drag sometimes did nothing late in the fight; 900-1200 ms worked.
 32. Strongest combo seen: Word + Crack the Armour = Vulnerable 360%, MERCY 16, Hastened Reckoning: foe 156 to 11 with one card. Finisher: Blow (3 x 4.6).
 33. Card reward: second Grace Called Due over Salve and Mended Wrath.
+34. Walled Manor before the boss: rest (6s), temper Heart, hone Body and Mind, upgrade Hunker Down. Money is plentiful here; spend it all on dice before the keep.
