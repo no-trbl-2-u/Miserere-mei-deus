@@ -4311,3 +4311,4 @@
 {"t":"2026-12-25T11:02:56.719Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T11:02:56.828Z","screen":"/exploration","action":"shot","args":["map","tap-own-windmill"],"file":"shots/299-map-tap-own-windmill.webp"}
 {"t":"2026-12-25T11:02:56.875Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:03:11.720Z","screen":"/exploration","action":"stop"}
