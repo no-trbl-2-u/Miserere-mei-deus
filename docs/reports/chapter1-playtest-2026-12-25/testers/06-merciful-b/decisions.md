@@ -16,3 +16,9 @@
 
 ## Card reward 2 (after Net-Mender)
 - Options: Scarred Resolve (GUARD from missing VITAE), Overflowing Cup (DEAL 5 at max, else MERCY 6, uncommon), Overgrowth (double THORNS). Picked: Overflowing Cup. Why: MERCY. Again: yes.
+
+## Fight 4: Coralback (level 4)
+- Options: Open Hand then Grace Called Due, or plain damage. Picked: MERCY stack (free Grace 6 by an overlap slip, then Open Hand +7, later Open Hand +7 and Grace with heart die). Outcome: one burst took the foe 90 to 30 and went through its WARD 18. Again: yes. Level 4 foe fell to a level 1 character, lost 3 VITAE in total.
+
+## Card reward 3
+- Options: Hastened Reckoning (common, MERCY bursts), Callus (uncommon global, SACRIFICE), Transfusion (uncommon, SACRIFICE). Picked: Hastened Reckoning. Why: MERCY. Again: yes.
