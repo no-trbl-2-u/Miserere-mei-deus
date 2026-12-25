@@ -16,3 +16,7 @@
 - Momentum chain did not advance on any-colour cards; did not chase it further.
 - Reward: Dawn Bulwark (RADIANCE 10, GUARD 5).
 - Level 2: Heart 7->8 (Heart/Body/Mind). Heart scales LEECH and MERCY. Would repeat.
+
+## Hazard: The Wreck (27 FORCE+ESCAPE, 60s)
+- Options: which cards with which die. Picked Oath (gold), Grip (red), free Dive and Sure Footing = 27/27. Would repeat.
+- Fights 4-6 (Quay-Crab x2, Net-Mender): same pattern; rewards Draw the Fever x2, Dawn Bulwark, Double-Edged, Forfeit Strike.
