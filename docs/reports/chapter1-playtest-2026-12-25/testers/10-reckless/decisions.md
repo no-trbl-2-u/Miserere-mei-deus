@@ -24,3 +24,4 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 18 | Harbour Town | rest / shop / blacksmith | remove 2 Wards, upgrade Full Tally; no rest | never rest, attack | done | yes |
 | 19 | Reward 8 | Spread the Mantle / Dawn Bulwark / Polished Shell / nothing | nothing | all defence | done | yes |
 | 20 | West Cliff Road | rest / upgrade | upgrade Double-Edged (9 to 13) | never rest | done | yes |
+| 21 | Elite relic Crimson Circlet (replaces Ruby Signet) | wear / satchel | wear | body +5, max +20 | worn | yes |
