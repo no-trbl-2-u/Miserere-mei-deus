@@ -1479,3 +1479,8 @@
 {"t":"2026-12-25T17:25:48.318Z","screen":"/cache","action":"wait","args":["3000"]}
 {"t":"2026-12-25T17:25:52.160Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
 {"t":"2026-12-25T17:25:56.045Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:25:59.039Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:26:01.058Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:26:02.115Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T17:26:04.461Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:26:04.671Z","screen":"/exploration","action":"shot","args":["map","pier-end"],"file":"shots/054-map-pier-end.webp"}
