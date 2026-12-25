@@ -1,0 +1,22 @@
+# UX problems (severity 1-4)
+(SEEN = shot file or tap size from `see`)
+- S2 Title: "Load Game" greyed with only dim colour. shots/002. Fix: add "no save" text.
+- S2 Settings: radios 24px tall, +/- 34x34, toggles 36x34. Under 44. shots/004. Fix: 44px hit areas.
+- S2 Character select: relic "Suppliant's Ring" effect not shown before confirm. shots/007.
+- S3 Map: node markers 28x28, unlabelled. Bottom bar six icons 41x41 with no text. shots/009. Fix: 44px hit areas, captions.
+- S2 Deck: card type/element shown by thin coloured side bar only (red, purple, tan). shots/015-017. Fix: add element word or shape.
+- S2 Deck: inline keyword link "LEECH" tap area 52x21. shots/016. Fix: make the whole row open glossary.
+- S1 Deck: list text truncates "THORNS ..." in the list. shots/015.
+- S3 Map: node type icons are about 16px inside 28x28 taps; type told apart by ring colour (gold/green/grey) plus tiny glyph. No legend. shots/018. Fix: larger icons, legend, 44px hit area.
+- S1 Map: "drag · pinch" hint and VITAE "158/158" are tiny. shots/018.
+- S4 Combat: enemy intent is a red circle with a sword only, no damage number or text; tap and hold do nothing. shots/020-021. Fix: print the number beside it.
+- S3 Combat hand: cards overlap so names/text of all but the top one are cut ("Draw th", "DEA", "VUL"). Must tap each to read. shots/020.
+- S3 Combat: card text and die-colour prefix squares very small; die needed by a card shown by colour (grey/red/purple square). shots/020.
+- Delight: tap on a card opens a big zoom with both lines. shots/022.
+- S4 Combat: foe's buff/debuff chips are 34x34 icons with ~9px turn/stack numbers, meaning told by colour and shape. shots/031. Fix: 44px chips with a word.
+- S4 Combat: intent circle (skull, purple / sword, red / shield, blue) has no text, no number, no tap or hold info. shots/020,031.
+- S3 Combat: dice told apart by colour only (red and purple and blue carry the same diamond glyph); name ("BODY DIE") appears only after dropping the die. shots/029-031. Fix: letter or distinct glyph per die.
+- S2 Status popup line "intensity 10 · 0 turns left" reads as a developer value. shots/032.
+- S4 Combat: the dove button (44x44, icon only, "4" badge) fired on one tap: spent 4 Conviction and healed the foe 7 (MERCY). No label, no confirm, no undo. I tapped it only to find out what it was. shots/040-042. Fix: caption "MERCY", show effect before spending.
+- S4 Combat: hand cards overlap (125px wide, 58-78px apart); a drag from a card's centre takes the card on top of it. It made me play Rose Wrap by accident (costs VITAE each turn). shots/033. Fix: lift the touched card / less overlap / confirm Globals.
+- S3 Reward: card faces are 110px wide with rules text a few px tall; unreadable until long-press. shots/044. A tap only ticks; long-press opens the reader and nothing says so.
