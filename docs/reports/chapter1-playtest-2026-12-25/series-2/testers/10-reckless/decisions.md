@@ -27,3 +27,4 @@
 - Manor Road hazard (SEEN): 75s clock; fell short 84%. Die would not attach to a chosen card more than once; unstaging Turn the Stones needed to recover total. +XP, Greater Healing Potion, -VITAE.
 - Walled Manor (SEEN): shop had 5 defensive-leaning cards and 2 armor (Scavengers Coat, Flame Guard 40 each), no weapon; removed Rose Wrap (15s). Smith: Blow to Blow+ (5s), BODY die hone (3s) + temper (5s). Would again: yes.
 - The Moored Ship (SEEN): a rest stop. Options REST 61 VITAE (free) or one card upgrade (free). Took upgrade (Uneven Trade+ to ++, DEAL 24 to 34): never rests by choice. Notice: "The Wreckmaster is back at The Keep Causeway." Would again: yes.
+- Fishermen camp (SEEN): quest step 1 turned in; Ruby Signet (worn). Path to cave: Wreck, then The Moored Ship, then Sea Cave Mouth, Cave Face, Sea Cave elite, camp. Not found from any other road; cost me about 40 minutes of map searching.
