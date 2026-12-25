@@ -11,3 +11,4 @@
 - [sev 2] hazard: 60 s clock with 6 cards, +, -, two-value lines, and no practice. First-time reading alone eats much of it. SEEN.
 - [sev 2] rest upgrade: button says HOLD with no hint that it is a press-and-hold; a tap does nothing. SEEN.
 - [sev 2] combat: a Barnacle curse can be dragged up and given a die, APPLY appears, then nothing happens (card stays). Expected refusal with reason. shots/barnacle-die-staged.
+- [sev 4 for flow] map: the road to the quest target starts behind the windmill node and passes under it, so it reads as a road from the windmill. Tapping the next node from the windmill does nothing (no panel, no message). I lost about 15 minutes. Expected: a message ("not reachable from here") and a line that does not run under an unrelated node; or a quest marker/route hint. shots/081, 082, 085.
