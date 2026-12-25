@@ -60,3 +60,6 @@
 
 ## 16. Coralback (Harbour Steps)
 - Globals: Slow Drip+ (permanent), Nothing Wasted (gold, permanent), Rose Wrap and Callus (free). LEECH reached 30+ per tick. Win in 6 rounds, 168/176. Reward skipped. Again: yes.
+
+## 17. Bridge Approach (Bilge-Stalker) and Town Gate (Brine-Widow)
+- Same plan: Slow Drip+ with any heart/gold die first turn, then Nothing Wasted/Callus, Siphon, then pass dice. Both wins, never below 159. Rewards skipped. Level 5: HEART.
