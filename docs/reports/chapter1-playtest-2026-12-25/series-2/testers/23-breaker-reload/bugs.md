@@ -20,3 +20,10 @@
 - Expected: the reward screen returns.
 - Actual: map; XP (14) and shillings (6) are kept, the card pick is gone for good. SEEN shots/024 (offer: Absolve at Dawn, Blood for Blood, Brimming), shots/025 (map), shots/026 (satchel 6 shillings).
 - How often: 1/1. Severity 3.
+
+## B4. Browser Back flees any live fight (severity 4)
+- Steps: enter a fight, play turns, press Back.
+- Expected: blocked, or a confirm, or a counted flee.
+- Actual: the map, VITAE back to full (158/158), no penalty. The fight stays pending (a reload reopens its prompt, SEEN log about 11:45), but without reloading I travelled to another node (The Harbour Steps) and played its scene; after the next reload the prompt was the new node's Coralback (level 4), and the Net-Mender (81 VITAE, level 3, down to 49) was gone. SEEN shots/029, 030, 031, 032.
+- Also: after such a Back, the next node's fight does not open by itself (map stays; needs a reload). Same as B2.
+- How often: fight flee 1/1; missing next fight 2/2.
