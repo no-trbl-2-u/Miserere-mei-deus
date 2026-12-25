@@ -234,7 +234,10 @@ export function SatchelWindow({ vm, selectedRow, onSelectRow, ...rest }: Satchel
                     {vm.sets.map((set) => (
                         <View key={set.laneId} style={styles.set} accessible accessibilityLabel={set.a11yLabel} testID={`satchel-set-${set.laneId}`}>
                             {set.sign !== null && <AxmIcon name={set.sign} size={14} color={AXM.parchment} />}
-                            <Text style={styles.setText}>{`${set.name} ${set.count}`}</Text>
+                            <Text style={styles.setText}>
+                                {`${set.name} `}
+                                <Text style={styles.setCount}>{set.count}</Text>
+                            </Text>
                         </View>
                     ))}
                 </View>
@@ -276,6 +279,8 @@ const useStyles = makeStyles((AXM) => ({
     sets: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 16, rowGap: 2, marginTop: 6 },
     set: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     setText: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: TYPE_ROLES.eyebrow.fontSize, color: AXM.parchment },
+    // The eyebrow face draws a zero as the letter O, so the count has its own.
+    setCount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: TYPE_ROLES.count.fontSize },
     refusal: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
         fontSize: 13,
