@@ -709,3 +709,71 @@
 {"t":"2026-12-25T09:10:56.249Z","screen":"/combat-encounter","action":"tap","args":["END"]}
 {"t":"2026-12-25T09:11:03.035Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
 {"t":"2026-12-25T09:11:03.244Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:11:11.149Z","screen":"/combat-encounter","action":"note","text":"Ward + blue die vs attack"}
+{"t":"2026-12-25T09:11:12.294Z","screen":"/combat-encounter","action":"drag","args":["145","660","195","300","600"]}
+{"t":"2026-12-25T09:11:14.547Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:11:16.027Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","313","700"]}
+{"t":"2026-12-25T09:11:18.284Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:11:18.481Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:11:20.631Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T09:11:23.901Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:11:24.097Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:11:26.055Z","screen":"/combat-encounter","action":"note","text":"Ward and Blow free, END"}
+{"t":"2026-12-25T09:11:27.178Z","screen":"/combat-encounter","action":"drag","args":["145","660","195","300","600"]}
+{"t":"2026-12-25T09:11:30.455Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:11:31.910Z","screen":"/combat-encounter","action":"drag","args":["300","660","195","300","600"]}
+{"t":"2026-12-25T09:11:35.165Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:11:35.336Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T09:11:42.084Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T09:11:42.256Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:11:45.318Z","screen":"/combat-encounter","action":"note","text":"Thorn Lash + red die: thorns won this turn for us"}
+{"t":"2026-12-25T09:11:46.443Z","screen":"/combat-encounter","action":"drag","args":["340","660","195","300","600"]}
+{"t":"2026-12-25T09:11:48.695Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:11:50.159Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","313","700"]}
+{"t":"2026-12-25T09:11:52.434Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:11:52.661Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:11:54.742Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T09:11:57.987Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:11:58.020Z","screen":"/combat-encounter","action":"note","text":"Blow + blue die"}
+{"t":"2026-12-25T09:11:59.131Z","screen":"/combat-encounter","action":"drag","args":["340","660","195","300","600"]}
+{"t":"2026-12-25T09:12:01.362Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:12:01.560Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:12:04.825Z","screen":"/combat-encounter","action":"drag","args":["250","660","195","300","600"]}
+{"t":"2026-12-25T09:12:07.068Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:12:08.241Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","313","700"]}
+{"t":"2026-12-25T09:12:10.490Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:12:10.615Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T09:12:13.871Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:12:14.043Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:12:16.403Z","screen":"/combat-encounter","action":"shot","args":["combat","net-mender-thorns"],"file":"shots/050-combat-net-mender-thorns.webp"}
+{"t":"2026-12-25T09:12:16.404Z","screen":"/combat-encounter","action":"note","text":"END, thorns ready"}
+{"t":"2026-12-25T09:12:16.507Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T09:12:23.249Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T09:12:23.461Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:12:26.019Z","screen":"/combat-encounter","action":"note","text":"Tangle blocks free lines: Blow + red die to finish (foe at 1)"}
+{"t":"2026-12-25T09:12:27.158Z","screen":"/combat-encounter","action":"drag","args":["200","660","195","300","600"]}
+{"t":"2026-12-25T09:12:29.408Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:12:30.858Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","313","700"]}
+{"t":"2026-12-25T09:12:33.107Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:12:33.218Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"APPLY\"","line":"note \"Tangle blocks free lines: Blow + red die to finish (foe at 1)\"; drag 200 660 195 300 600; wait 1500; drag 81 511 195 313 700; wait 1500; tap \"APPLY\"; wait 5000; see; look"}
+{"t":"2026-12-25T09:12:36.757Z","screen":"/combat-encounter","action":"drag","args":["190","690","195","300","600"]}
+{"t":"2026-12-25T09:12:39.008Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:12:39.174Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:12:41.364Z","screen":"/combat-encounter","action":"shot","args":["combat","tangled-staged"],"file":"shots/051-combat-tangled-staged.webp"}
+{"t":"2026-12-25T09:12:42.465Z","screen":"/combat-encounter","action":"drag","args":["34","494","260","260","700"]}
+{"t":"2026-12-25T09:12:45.218Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:12:45.431Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:12:47.236Z","screen":"/combat-encounter","action":"tap","args":["262","378"]}
+{"t":"2026-12-25T09:12:54.007Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T09:12:54.385Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:12:56.818Z","screen":"/combat-encounter","action":"shot","args":["reward","net-mender-cards"],"file":"shots/052-reward-net-mender-cards.webp"}
+{"t":"2026-12-25T09:13:02.712Z","screen":"/combat-encounter","action":"drag","args":["195","500","195","300","400"]}
+{"t":"2026-12-25T09:13:04.483Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:13:04.545Z","screen":"/combat-encounter","action":"note","text":"cautious: Thornwall, guard scales with thorns"}
+{"t":"2026-12-25T09:13:04.654Z","screen":"/combat-encounter","action":"tap","args":["Thornwall"]}
+{"t":"2026-12-25T09:13:06.430Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:13:06.735Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
+{"t":"2026-12-25T09:13:07.221Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T09:13:07.221Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T09:13:11.629Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:13:12.214Z","screen":"/exploration","action":"look","args":[]}

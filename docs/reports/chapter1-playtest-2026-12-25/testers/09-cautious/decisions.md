@@ -11,3 +11,5 @@
 | 7 | road from crossroads: Field Road (to town) or South Fork (both battles); elite Keep Causeway | Field Road, not the elite | town for rest; avoid elites | Coralback beaten, no health lost | yes |
 | 8 | Coralback: Siphon with wild die early, Thorn Lash, free plays | leech and thorns, then wait | damage that needs no risk | win in 6 turns | yes |
 | 9 | reward: Vigil, Brimming, What Grace Owes | Brimming | heal plus guard | pending | pending |
+| 10 | reward: Stay the Hand, Thornwall, Steady Pulse, nothing | Thornwall | guard that scales with my thorns | pending | pending |
+| 11 | Net-Mender: TANGLE blocked free lines | powered Blow with a die for the last 1 Vitae | free line unavailable | win | yes |
