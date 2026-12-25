@@ -12,3 +12,4 @@
 10. Level 2: +1 Heart (MERCY, LEECH scale). Would repeat.
 11. Reward 6: Absolve at Dawn (rare Merciful global) over Shield Bash / Spiked Shell.
 12. Fight 6: TANGLE + all-miss dice = a turn with nothing to play; ended turn.
+13. Wreck hazard (60 s timer): Unbroken Oath+gold, Iron Grip+red, Dive free, Sure Footing free. Totalled 23/27 (last card did not count). Cost 1 VITAE. Would apply each card and check the total before the next.
