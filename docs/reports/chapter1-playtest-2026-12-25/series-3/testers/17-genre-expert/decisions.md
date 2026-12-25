@@ -27,3 +27,7 @@
 ## 7. Quay-Crab 2 and level 2
 - Fight: Slow Drip + Rose Wrap (paid) + Nothing Wasted: each SACRIFICE stacks LEECH. Won 153 max. No reward taken (keep deck lean).
 - Level 2: HEART/BODY/MIND. Picked HEART: LEECH scales with heart; +6 VITAE. Again: yes.
+
+## 8. Net-Mender 2 (Pier)
+- Options: hold Globals for a permanent (paid) cast, or play FREE for 3 turns when no matching die. Picked FREE once all dice missed. Result: win 149/164 after 10 rounds. Reward skipped.
+- Again: yes; next time hold the Global if the fight is short.
