@@ -2404,3 +2404,44 @@
 {"t":"2026-12-25T12:34:36.713Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:34:36.713Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:34:41.247Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:34:46.179Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:34:48.843Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T12:34:51.106Z","screen":"/character","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:34:51.928Z","screen":"/character","action":"tap","args":["✠ ASCEND"]}
+{"t":"2026-12-25T12:34:54.518Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:34:54.933Z","screen":"/character","action":"tap","args":["353","247"]}
+{"t":"2026-12-25T12:34:56.524Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:34:57.034Z","screen":"/character","action":"tap","args":["353","247"]}
+{"t":"2026-12-25T12:34:58.615Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:34:59.630Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T12:35:02.339Z","screen":"/character","action":"shot","args":["levelup","level6"],"file":"shots/051-levelup-level6.webp"}
+{"t":"2026-12-25T12:35:02.339Z","screen":"/character","action":"note","text":"+2 heart"}
+{"t":"2026-12-25T12:35:02.687Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T12:35:05.199Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:35:05.809Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:35:07.680Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:35:07.941Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:35:09.623Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:35:10.755Z","screen":"/exploration","action":"pinch","args":["195","450","0.6"]}
+{"t":"2026-12-25T12:35:12.365Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:35:12.771Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:35:15.396Z","screen":"/exploration","action":"tap","args":["130","376"]}
+{"t":"2026-12-25T12:35:17.329Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:35:19.955Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:35:24.180Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:35:26.263Z","screen":"/cutscene","action":"shot","args":["cutscene","lighthouse"],"file":"shots/052-cutscene-lighthouse.webp"}
+{"t":"2026-12-25T12:35:26.358Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:35:30.597Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:35:30.680Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:35:33.483Z","screen":"/quest","action":"shot","args":["quest","paid-key"],"file":"shots/053-quest-paid-key.webp"}
+{"t":"2026-12-25T12:35:33.565Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:35:37.597Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:35:38.177Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:35:40.690Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T12:35:42.837Z","screen":"/memoir","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:35:43.121Z","screen":"/memoir","action":"shot","args":["satchel","after-lighthouse"],"file":"shots/054-satchel-after-lighthouse.webp"}
+{"t":"2026-12-25T12:35:43.463Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T12:35:46.011Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T12:35:48.250Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:35:48.591Z","screen":"/inventory","action":"shot","args":["satchel","after-lighthouse"],"file":"shots/055-satchel-after-lighthouse.webp"}
+{"t":"2026-12-25T12:35:48.997Z","screen":"/inventory","action":"look","args":[]}
