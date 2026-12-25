@@ -2940,3 +2940,67 @@
 {"t":"2026-12-25T12:54:30.036Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T12:54:30.232Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T12:54:34.464Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:54:41.456Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T12:54:45.990Z","screen":"/exploration","action":"wait","args":["4500"]}
+{"t":"2026-12-25T12:54:46.706Z","screen":"/exploration","action":"pinch","args":["195","420","0.7"]}
+{"t":"2026-12-25T12:54:48.930Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:54:49.056Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:54:52.445Z","screen":"/exploration","action":"tap","args":["230","340"]}
+{"t":"2026-12-25T12:54:54.974Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:54:55.164Z","screen":"/exploration","action":"tap","args":["110","325"]}
+{"t":"2026-12-25T12:54:57.696Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:55:00.475Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:55:05.685Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T12:55:05.759Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:55:09.477Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:55:09.603Z","screen":"/village/shop","action":"tap","args":["SHOP"]}
+{"t":"2026-12-25T12:55:12.825Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:55:12.882Z","screen":"/village/shop","action":"tap","args":["GEAR"]}
+{"t":"2026-12-25T12:55:15.105Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:55:15.737Z","screen":"/village/shop","action":"drag","args":["300","250","60","250","300"]}
+{"t":"2026-12-25T12:55:17.251Z","screen":"/village/shop","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:55:19.487Z","screen":"/village/shop","action":"drag","args":["300","250","60","250","300"]}
+{"t":"2026-12-25T12:55:20.999Z","screen":"/village/shop","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:55:21.051Z","screen":"/village/shop","action":"shot","args":["shop","harness"],"file":"shots/126-shop-harness.webp"}
+{"t":"2026-12-25T12:55:25.006Z","screen":"/village/shop","action":"tap","args":["CARDS"]}
+{"t":"2026-12-25T12:55:26.926Z","screen":"/village/shop","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:27.587Z","screen":"/village/shop","action":"drag","args":["300","250","60","250","300"]}
+{"t":"2026-12-25T12:55:29.107Z","screen":"/village/shop","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:55:29.770Z","screen":"/village/shop","action":"drag","args":["300","250","60","250","300"]}
+{"t":"2026-12-25T12:55:31.287Z","screen":"/village/shop","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:55:33.349Z","screen":"/village/shop","action":"note","text":"no Defender card; remove a Blow (thin deck)"}
+{"t":"2026-12-25T12:55:33.395Z","screen":"/village/shop","action":"tap","args":["REMOVE A CARD"]}
+{"t":"2026-12-25T12:55:36.134Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:55:36.224Z","screen":"/village/shop","action":"shot","args":["shop","remove"],"file":"shots/127-shop-remove.webp"}
+{"t":"2026-12-25T12:55:38.519Z","screen":"/village/shop","action":"tap","args":["195","549"]}
+{"t":"2026-12-25T12:55:41.247Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:55:41.380Z","screen":"/village/shop","action":"tap","args":["LEAVE THE SHOP"]}
+{"t":"2026-12-25T12:55:44.597Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:55:44.635Z","screen":"/village","action":"tap","args":["195","445"]}
+{"t":"2026-12-25T12:55:47.347Z","screen":"/village/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:55:47.396Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T12:55:50.110Z","screen":"/village/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:55:52.565Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T12:55:55.784Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:55:55.833Z","screen":"/blacksmith","action":"tap","args":["195","681"]}
+{"t":"2026-12-25T12:55:59.054Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:55:59.126Z","screen":"/blacksmith","action":"shot","args":["village2","smith"],"file":"shots/128-village2-smith.webp"}
+{"t":"2026-12-25T12:56:02.623Z","screen":"/blacksmith","action":"tap","args":["57","78"]}
+{"t":"2026-12-25T12:56:04.045Z","screen":"/blacksmith","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:56:04.147Z","screen":"/blacksmith","action":"tap","args":["149","78"]}
+{"t":"2026-12-25T12:56:05.565Z","screen":"/blacksmith","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:56:05.678Z","screen":"/blacksmith","action":"tap","args":["241","78"]}
+{"t":"2026-12-25T12:56:07.099Z","screen":"/blacksmith","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:56:07.196Z","screen":"/blacksmith","action":"tap","args":["333","78"]}
+{"t":"2026-12-25T12:56:08.628Z","screen":"/blacksmith","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:56:16.641Z","screen":"/blacksmith","action":"shot","args":["village2","dice-check"],"file":"shots/129-village2-dice-check.webp"}
+{"t":"2026-12-25T12:56:17.450Z","screen":"/village","action":"back","args":[]}
+{"t":"2026-12-25T12:56:20.460Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:56:20.556Z","screen":"/village","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T12:56:23.283Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:26.980Z","screen":"/exploration","action":"shot","args":["deck","after-village2"],"file":"shots/130-deck-after-village2.webp"}
+{"t":"2026-12-25T12:56:30.282Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T12:56:33.029Z","screen":"/deck","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:33.202Z","screen":"/deck","action":"shot","args":["deck","after-village2"],"file":"shots/131-deck-after-village2.webp"}
+{"t":"2026-12-25T12:56:38.142Z","screen":"/deck","action":"drag","args":["195","750","195","200","400"]}
+{"t":"2026-12-25T12:56:39.687Z","screen":"/deck","action":"wait","args":["800"]}
