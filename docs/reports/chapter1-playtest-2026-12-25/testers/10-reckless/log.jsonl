@@ -3890,3 +3890,21 @@
 {"t":"2026-12-25T10:50:03.303Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:50:03.394Z","screen":"/exploration","action":"shot","args":["map","lvl6"],"file":"shots/153-map-lvl6.webp"}
 {"t":"2026-12-25T10:50:03.486Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:50:07.993Z","screen":"/exploration","action":"tap","args":["109","362"]}
+{"t":"2026-12-25T10:50:11.733Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:50:11.870Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:50:16.584Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:50:16.698Z","screen":"/item-reward","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T10:50:21.412Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:50:21.451Z","screen":"/item-reward","action":"shot","args":["quest","tower"],"file":"shots/154-quest-tower.webp"}
+{"t":"2026-12-25T10:50:21.507Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T10:50:23.983Z","screen":"/item-reward","action":"shot","args":["reward","siphoning-blade"],"file":"shots/155-reward-siphoning-blade.webp"}
+{"t":"2026-12-25T10:50:23.984Z","screen":"/item-reward","action":"note","text":"Siphoning Blade: heal on every DEAL; attack weapon"}
+{"t":"2026-12-25T10:50:24.022Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T10:50:29.737Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:50:29.800Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:50:31.639Z","screen":"/quest","action":"note","text":"accept: Paid Key to the keep"}
+{"t":"2026-12-25T10:50:31.678Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T10:50:36.393Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:50:36.435Z","screen":"/quest","action":"shot","args":["quest","paid-key"],"file":"shots/156-quest-paid-key.webp"}
+{"t":"2026-12-25T10:50:36.483Z","screen":"/quest","action":"look","args":[]}

@@ -31,3 +31,4 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 25 | Cliff Road camp | rest / upgrade | upgrade Strike the Burning | never rest | done | yes |
 
 Correction: decision 7 ("committed") was wrong. No level point applied until level 6, when I spent all 4 on BODY (+48 max VITAE).
+| 26 | Tower reward Siphoning Blade | wear / satchel | wear | heal on attack | worn | yes |
