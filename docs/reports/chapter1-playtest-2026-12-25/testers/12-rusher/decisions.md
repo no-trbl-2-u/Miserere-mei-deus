@@ -86,3 +86,6 @@
 ## Route to the keep
 - After the Wreck the errand did not change. The path west: from the Gallows Crossroads tap the West Cliff Road (not from the windmill: the long road runs under the windmill without stopping there).
 - Campfire: rested (VITAE 218/218).
+
+## The Wreckmaster (elite, 264)
+- Forfeit+ and Blood for Blood+ (pay X=15) on turns 1-2 (264 to 146). Barnacles clogged later turns; poison and Words finished it, turn 9. Took no card.

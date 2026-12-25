@@ -7,3 +7,4 @@
 - The Wrecker (240, elite) died in 7 rounds losing 19 net: with two upgraded Forfeit Strikes the elite is comfortable, not scary. SEEN fights.csv, shots/162-164.
 - Net-Mender at level 6 (156 VITAE) fell in 4 rounds. Post-forge, BODY-stacked attacks outrun enemy VITAE growth. SEEN fights.csv.
 - Hazards: failing cost 4 and 1 VITAE and still paid XP and a potion; no reason to fear them. SEEN shots/131, 197.
+- Wreckmaster (264) took 9 rounds, VITAE 218 to 162: longest fight, never at risk. Barnacle clog was the only friction. SEEN shots/262-270.

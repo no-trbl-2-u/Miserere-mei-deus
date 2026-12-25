@@ -26,3 +26,5 @@ Delight: the forge showed the exact before and after number of an upgrade (DEAL 
 15. Shop "Remove a card" list: rows past Open the Wound sit under the LEAVE THE SHOP button and would not scroll into view. Severity 3. SEEN shots/218, log. Fix: scroll the list inside its own area with bottom padding.
 16. Map: the long road from the Gallows Crossroads to the West Cliff Road passes under the start windmill, so it looks like the windmill connects. Tapping the node from the windmill does nothing, with no message. Cost me several minutes. Severity 3. SEEN shots/256-258. Fix: route the line around the windmill; say "not reachable from here" on tap.
 17. Errand text never updated after visiting the wreck ("Find the men..."), no hint toward the keep. Severity 3. SEEN shots/240-242.
+18. Barnacle cards fill the hand; nothing says why or how to remove them. Severity 2. SEEN shots/265-269.
+19. "Tangled" turns every card into a pay-only card; the small hex icon on the staged card is the only way back. Severity 3. SEEN shots/266.
