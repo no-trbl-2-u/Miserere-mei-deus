@@ -29,3 +29,6 @@
 
 ## Harbour Town (village)
 - Bought Uneven Trade (6) and Binding Vow (6), both Blood Price. Meant to buy Siphon and remove Blows; lost the visit to bug 2. Again: buy Siphon and remove Blows first.
+
+## Back Lanes (hazard)
+- Force 18, Escape 4, 60 s. Staged 4 cards free at once (12 F, 4 E), then tried dice. Fell short at 66%, lost 4 VITAE, gained XP and two potions. Again: stage everything first, then dice.

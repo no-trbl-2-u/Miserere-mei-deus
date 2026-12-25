@@ -9,3 +9,4 @@ stop,level,health,money,deck,relics_and_gear
 "Bridge Approach (fight)",3,165,66,"10 start + Open the Wound, Slow Drip, Rose Wrap, Open Vein, Scar Tissue","Opening Blade,Bracing Coat,Suppliant Ring"
 "Town Gate (fight)",3,170,81,"10 start + Open the Wound, Slow Drip, Rose Wrap, Open Vein, Scar Tissue","Opening Blade,Bracing Coat,Suppliant Ring"
 "Harbour Town (village)",3,160,69,"10 start + Open the Wound, Slow Drip, Rose Wrap, Open Vein, Scar Tissue, Uneven Trade, Binding Vow","Opening Blade,Bracing Coat,Suppliant Ring"
+"Back Lanes (hazard, short)",3,?,69,"unchanged","unchanged"
