@@ -59,3 +59,11 @@
 - Forge die faces grid and "MISS face to MANA" price buttons are the clearest screen in the game. SEEN shots/121.
 - Upgrade picker shows the change ("GUARD 8 to 11") and hold-to-confirm. SEEN shots/123.
 32. [sev 3] A bought weapon is not equipped and nothing says so; the shop toast only says "Bought". I would have fought without it. SEEN Satchel after shop (shots/equip-mace). Fix: offer equip on buy.
+
+## Hazard (The Wreck)
+33. [sev 4] 60 s timer on a screen never seen before: new cards, new numbers (FORCE/ESCAPE), no card names readable in the fan, no tutorial. Very likely fail on first try. SEEN shots/150-152. Fix: untimed first hazard, or timer starts after first play.
+34. [sev 3] Card names truncated and overlapping in the fan ("HEADLONG ONG", "UNBR KEN"). SEEN shots/152.
+35. [sev 3] No obvious way to unstage a card: tap does nothing; only a slow drag to the hand worked. SEEN log.
+36. [sev 2] The number pairs on cards have no labels (which is FORCE, which ESCAPE). SEEN shots/152.
+## Delighted
+- Live "n / 27" bar makes the sum easy. Hazard rewards (2 potions, shillings, XP) are clear.

@@ -49,3 +49,6 @@
 - Options: Vigil, Gentle Debt, Swelling Grace (all Merciful). Took nothing: thin deck for Shield Bash. Again: yes.
 ## Fight 7
 - Bulwark Mace + Draw In keeping Guard + Shield Bash+: one Bash took 60 to 16. Again: yes.
+
+## The Wreck (hazard, quest target)
+- New card set, new rules, 60 s timer. Staged: Unbroken Oath (gold die), Headlong Dive, Sure Footing, Iron Grip (red die). First staged Turn the Stones by mistake; unstaged by a slow drag to the hand. Cleared 27/27 with about 2 s. Again: yes, but read the cards before FACE IT is not possible.
