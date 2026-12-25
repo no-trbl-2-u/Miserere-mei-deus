@@ -38,3 +38,9 @@ Took second Siphon (leech engine). No Elementalist. Again: yes.
 
 ## 13. Level 2 point: HEART / BODY / MIND
 Screen shows only MAX VITAE preview (+6 / +12 / +6). Took BODY (+12). Again: GUESS yes; stat effects unexplained.
+
+## 14. River Bridge QUEST (Tolliver Pease)
+Accepted "The Saint Beneath" (go under the keep). Reward shown: +20 XP, Scavenger's Coat. Again: yes.
+
+## 15. Fight 6 (Brine-Widow, level 5, 105) and reward 6
+Siphon on every HEART/gold die; finish by leech. Reward Overflowing Cup / Binding Vow / Gentle Debt: no Elementalist, took nothing.
