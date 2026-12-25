@@ -27,3 +27,4 @@ Steps: play fights with sound on, then reload the page on the satchel. Expected:
 ## B7 quest "The Paid Key" says "Ready to turn in" but nothing takes it
 Steps: accept The Paid Key from Enoch Marrable at the Lighthouse; visit the camp (Abel Corse), the Lighthouse again (twice, once after a reload), the River Bridge (Tolliver, met before). Expected: a turn-in. Actual: no turn-in screen or button anywhere; satchel key has no use action. SEEN log.jsonl 13:21-14:06. Whether it blocks the chapter: GUESS, not yet proven.
 - B4 again (Clifftop chapel hazard): three die drags from the dice row onto staged cards did nothing, dice stayed "3 ready". SEEN log.jsonl 14:09, 2 of 2 attempts with staged row at y611. GUESS: drop target offset.
+- B8 (GUESS): in the Hamlet Rise fight, after turn 8 hand cards stopped staging by drag (6 drags from y630-690, nothing staged; END still worked). SEEN log.jsonl 14:20-14:21.
