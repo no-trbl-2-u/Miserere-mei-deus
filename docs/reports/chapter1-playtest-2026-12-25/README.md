@@ -104,3 +104,4 @@ Verdict per change (confidence): A1 Barnacle cap better (80), A2 Barnacle rule t
 - Sheet: `HOWTOPLAY-series-3.md`, the same for both halves and not edited once testers start. The owner kept all the basic and map rules and took out only the road to the Fishermen's Camp and the "two hops on" hint, so K3 can be measured.
 - **K5 is unmeasured**: the sheet explains "This path is sealed".
 - K6 is blurred too: the sheet still says the key goes to the Keep Gate and the last step to the river bridge.
+- 16:40 UTC: 24 series 3 testers launched (`sessions-series-3.tsv`). Odd numbers build `c7e3b65b` (K1 to K6, D1, D2 and a text commit so the game's own words match D1 and D2); even numbers build `2c68260c` (K1 to K6). Branch check: one mechanics test fails from K1 on, left as found ("Saint Beneath is winnable and not free": bot win rate 0.90, bound under 0.9).
