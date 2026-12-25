@@ -64,3 +64,17 @@
 
 ## The Saint Beneath
 - 640 VITAE (x2 live). Rose Wrap (THORNS) + Forfeit Strike+ + Blow turn 1, Word + Blood for Blood++ X=18 did 189 in one card. Barnacles shed with body dice. LEECH/THORNS finished while hand clogged. First try. Repeat.
+
+## Cache (Pier End)
+- Options: a card or the goods. Took goods (86 shillings total, gear, potions). Would repeat.
+
+## How to play Chapter 1 my way
+1. Take every fight. Put level points in BODY.
+2. Early reward: Blood for Blood (take two). Upgrade it at rests instead of healing.
+3. Open a fight with Word (VULNERABLE) on any die, then Blood for Blood at max X with a red or gold die.
+4. Play Rose Wrap / Slow Drip early in long fights; they act while the hand is clogged.
+5. Owed in Blood before a big Blood for Blood.
+6. Hone dice at the Anvil first; blank rolls were the only real stall.
+7. Wear the Siphoning Blade: it replaces resting.
+8. Drink potions before the elite or boss door, not earlier.
+9. Against the Wrecker, end no turn with GUARD up.

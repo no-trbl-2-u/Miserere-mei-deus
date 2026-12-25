@@ -21,3 +21,6 @@
 - [2] Satchel phial grid reorders after drinking, so the same tap spot drinks a different potion (Minor instead of Greater). SEEN. Fix: stable order.
 - [3] Boss: whole hands of Barnacle (3 to 5 dead cards, several turns with nothing to do but END). SEEN shots boss-all-barnacle-hand, boss-t6-barnacles. Fix: cap Barnacles or let one be scrapped per turn.
 - [2] Coloured cards need their colour die (BODY/HEART) but the card face shows only a small gem; a wrong die just leaves APPLY saying FREE. SEEN boss Blood for Blood++. Fix: highlight legal dice while dragging.
+- [3] No chapter-complete screen: after the last turn-in the map just returns. SEEN shot map-after-chapter. Expected an ending. Fix: a chapter end card.
+- [3] Finding the next goal: no marker or direction for The Keep Gate or River Bridge; "No road reaches this" is all the map says. I spent about 20 map taps searching. SEEN log 18:0x to 18:2x. Fix: a quest marker on the map and tap-to-walk over cleared roads.
+- [1] Delight: narration and the narrator figure per place; the Saint's death text.
