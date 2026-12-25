@@ -5224,3 +5224,54 @@
 {"t":"2026-12-25T11:26:19.288Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
 {"t":"2026-12-25T11:26:27.049Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
 {"t":"2026-12-25T11:26:27.251Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:26:32.469Z","screen":"/combat-encounter","action":"note","text":"Turn 3: Dawn Bulwark+ (Mind), Word, Ward"}
+{"t":"2026-12-25T11:26:33.600Z","screen":"/combat-encounter","action":"drag","args":["320","656","195","250","600"]}
+{"t":"2026-12-25T11:26:35.273Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:26:35.485Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:26:38.900Z","screen":"/combat-encounter","action":"drag","args":["195","495","195","250","600"]}
+{"t":"2026-12-25T11:26:40.607Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:26:40.700Z","screen":"/combat-encounter","action":"tap","args":["195","250"]}
+{"t":"2026-12-25T11:26:43.951Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:26:44.229Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:26:50.017Z","screen":"/combat-encounter","action":"drag","args":["250","656","195","250","600"]}
+{"t":"2026-12-25T11:26:51.683Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:26:53.149Z","screen":"/combat-encounter","action":"drag","args":["271","497","195","250","600"]}
+{"t":"2026-12-25T11:26:54.834Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:26:54.921Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:26:58.163Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:26:59.616Z","screen":"/combat-encounter","action":"drag","args":["270","656","195","250","600"]}
+{"t":"2026-12-25T11:27:01.260Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:27:02.732Z","screen":"/combat-encounter","action":"drag","args":["119","497","195","250","600"]}
+{"t":"2026-12-25T11:27:04.413Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:27:04.525Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:27:07.804Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:27:08.020Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:27:09.760Z","screen":"/combat-encounter","action":"note","text":"Ward + Word applied. End turn"}
+{"t":"2026-12-25T11:27:09.810Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:27:17.579Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T11:27:17.783Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:27:20.199Z","screen":"/combat-encounter","action":"note","text":"Turn 4: Ward + Blow"}
+{"t":"2026-12-25T11:27:21.615Z","screen":"/combat-encounter","action":"drag","args":["340","656","195","250","600"]}
+{"t":"2026-12-25T11:27:23.292Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:27:23.551Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:27:26.749Z","screen":"/combat-encounter","action":"drag","args":["229","497","195","250","600"]}
+{"t":"2026-12-25T11:27:28.400Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:27:28.498Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:27:31.746Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:27:33.232Z","screen":"/combat-encounter","action":"drag","args":["250","656","195","250","600"]}
+{"t":"2026-12-25T11:27:34.880Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:27:36.081Z","screen":"/combat-encounter","action":"drag","args":["77","497","195","250","600"]}
+{"t":"2026-12-25T11:27:37.768Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:27:37.895Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:27:41.144Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:27:41.313Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:27:43.922Z","screen":"/combat-encounter","action":"note","text":"569, guard 10. Word with purple, end turn"}
+{"t":"2026-12-25T11:27:45.047Z","screen":"/combat-encounter","action":"drag","args":["280","656","195","250","600"]}
+{"t":"2026-12-25T11:27:46.736Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:27:47.914Z","screen":"/combat-encounter","action":"drag","args":["270","497","195","250","600"]}
+{"t":"2026-12-25T11:27:49.578Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:27:49.668Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:27:52.913Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:27:53.057Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:28:00.811Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T11:28:00.981Z","screen":"/combat-encounter","action":"look","args":[]}
