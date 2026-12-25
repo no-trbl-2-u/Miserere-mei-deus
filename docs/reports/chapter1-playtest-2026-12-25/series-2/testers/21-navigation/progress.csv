@@ -13,3 +13,5 @@ stop,level,health,money,deck,relics_and_gear
 "Foothills (hazard cleared)",3,"175/182",84,"12","+minor potion, greater potion"
 "High Pass (cache)",3,"175/182",96,"12","Bulwark Mace (worn), Bracing Coat, Suppliant's Ring, potions"
 "River Meadow (hazard 55%)",3,"170/182",96,"12","mace; potions"
+"Riverbank (cache)",3,"170/182",96,"12","mace; potions"
+"Manor Road (hazard cleared)",3,"170/182",108,"12","mace; potions"
