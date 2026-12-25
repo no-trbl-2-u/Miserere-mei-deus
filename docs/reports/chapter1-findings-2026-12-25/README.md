@@ -35,3 +35,5 @@ Everything.
 
 - Commits and the PR body carry no trailers or emoji (repo rule 2 and its guard hook outrank the session default).
 - The PR body fills only the template's summary and change type; it is a report-only draft.
+- Waiting: a background poll fetches the evidence branch every 10 minutes. An hourly scheduled task ("Chapter 1 findings watch fallback") also wakes the watching session in case the poll dies.
+- The 3-hour stop clock starts at the evidence branch's latest commit; while the branch does not exist the watch keeps waiting.
