@@ -51,3 +51,6 @@
 
 32. [sev3] Anvil after upgrades: TAKE THEM AND GO is pushed below the 844px screen by the extra cap and "one card a visit" lines; only reachable by scrolling, nothing says it scrolls. shots: smith exit-offscreen. Fix: pin the exit button.
 33. [sev2] Shop REMOVE A CARD list opens under the fixed LEAVE button and removes on one tap with no confirm. Fix: confirm step, list above the button.
+34. [sev2] Cache "Take a card / Take the goods": neither side says what you get; card is a single forced Salve added with no decline. Fix: preview the card, allow decline. shot: pass card.
+35. [sev3] Hazard with two required meters (Clifftop chapel): Force stood at 14/19 and Escape at -2/1, result screen says "0% OF THE GOAL". Expected a number that matches the bars, or which meter failed. Time 0:44 to 0:31. shot: chapel result. APPLY buttons under staged cards with no matching die did nothing when tapped, no message.
+36. [sev4] Chapter route: Tolliver Pease says "Not while he sits in that house" and offers no accept; the Saint Beneath quest sends you "down under the keep", the keep sits on dark water paths that cannot be tapped, and Deeds lists only "The Boat on the Rocks" with no location. After 2h+ and nearly every node I could not find the next step. Fix: marker or hint for the next objective; list every quest heard.

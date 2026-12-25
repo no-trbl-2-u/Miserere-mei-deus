@@ -128,3 +128,7 @@
 - Shop: bought Cornered (6; deals more at half VITAE, the only low-VITAE payoff on the table). Removed Ward (10) and Blow (15).
 - Anvil: honed and tempered BODY die (3+5) for red cards; upgraded Cornered to 8/20 (5).
 - Rest: 6 shillings, full VITAE, scar gone. Again: yes, all of it. Cheap.
+
+## 42. High Pass cache
+- Offered: take a card, or take the goods (neither shown before choosing).
+- Picked: card. Got Salve (blue heal/draw), one card, no choice, no decline. Off-family. Again: no, take goods.
