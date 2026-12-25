@@ -65,3 +65,7 @@ Correction: the card actually added at Harbour Steps is Rummage, not Shared Mend
 ## Drop: Bloodward Mail -> satchel (SACRIFICE armor; keep Mending Vestments). Reward: Absolve at Dawn (Merciful, persona) over Upgrade instead.
 ## Bilge-Stalker reward
 - Skipped (deck at 19; all three offered were Blood Price or an Offer of Peace). Would repeat: yes.
+## Harbour Town village
+- Shop: bought Grace Called Due (6): MERCY bursts on demand. Removed Blow x3 (5+10+15). Would repeat: yes.
+- Anvil: upgraded Grace Called Due; HONE wild x3 (1 boon,4 mana,1 miss), heart/body/mind x2 each. Money has few other uses. Would repeat: yes.
+- Rest: not used (full VITAE).

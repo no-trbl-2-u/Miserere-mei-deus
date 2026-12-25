@@ -13,3 +13,5 @@
 - [sev 2] combat: a Barnacle curse can be dragged up and given a die, APPLY appears, then nothing happens (card stays). Expected refusal with reason. shots/barnacle-die-staged.
 - [sev 4 for flow] map: the road to the quest target starts behind the windmill node and passes under it, so it reads as a road from the windmill. Tapping the next node from the windmill does nothing (no panel, no message). I lost about 15 minutes. Expected: a message ("not reachable from here") and a line that does not run under an unrelated node; or a quest marker/route hint. shots/081, 082, 085.
 - [sev 2] combat: banked dice add a second die row and move the tray (y 505 to 400); the same drag spot then holds no die. Fix: keep the tray row fixed. SEEN town gate fight.
+- [sev 1] village anvil: every HONE needs a GOOD popup tap; five hones = ten taps. Fix: toast, no popup.
+- [sev 2] shop card carousel: swipes past card 2 of 5 did not advance. SEEN shots/107. GUESS: the swipe zone is narrow.
