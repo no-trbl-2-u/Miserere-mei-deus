@@ -83,3 +83,12 @@
 ## Rest: The Cliff Road
 - Options: REST (free, 19 VITAE, clears the -5 max scar) or UPGRADE A CARD (free, no sleep).
 - Pick: upgrade Overflowing Cup to DEAL 13 / MERCY 6. Why: VITAE 146/165 was enough and the card is a Mercy card. Again? Yes.
+
+## Fight 11: The Wrecker (elite, level 7, 240 VITAE)
+- Options: withdraw on the intro screen, or enter.
+- Pick: enter. Held Grace Called Due until Word had made the foe VULNERABLE, then stacked MERCY (Cup, Gentle Debt) and let it burst under VULNERABLE (about 186 -> 108 in one turn). Guard up on the anchor turns.
+- Outcome: won, about 12 rounds, VITAE 146 -> 156. Level 5, rare card. Again? Yes. This is the family's best fight so far.
+
+## Card reward 11 (elite, rare)
+- Options: Absolve at Dawn, Open Vein, Blood for Blood, take nothing, or upgrade instead.
+- Pick: Absolve at Dawn (RADIANCE each turn while the foe has MERCY). Again? Yes.

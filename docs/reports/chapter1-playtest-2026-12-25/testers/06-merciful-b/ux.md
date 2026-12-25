@@ -26,3 +26,6 @@
 - Screen: hazard. Expected: powering Wayfarer's Tithe (DRAW 2) draws cards. Happened: no cards arrived, with 1 card shown in DECK; the die was spent. Severity 2.
 
 - Screen: rest, upgrade picker. Expected: HOLD is a button I tap. Happened: a tap does nothing; it needs a long press (the word alone says it). Severity 1. Fix: show a fill ring on press.
+
+- Delight: the MERCY burst on The Wrecker (186 to 108) is the best moment so far: I set it up over three turns and the bar showed it.
+- Screen: combat vs The Wrecker. Expected: to know what 'End your turn with GUARD up' does. Happened: a one-line banner; tapping the anchor gave no more text. I never learned the effect. Severity 2.

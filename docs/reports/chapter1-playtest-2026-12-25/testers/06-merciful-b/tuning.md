@@ -5,3 +5,4 @@
 - Fights run 5 to 7 turns and repeat: build MERCY, hold the burst, burst. After fight 5 there was little to decide beyond die colours.
 - Bilge-Stalker, level 6 (fights.csv: Cliff Crossroads): too long (about 15 rounds) and never dangerous, VITAE 166 -> 158. My deck had guard to spare and little damage.
 - Hazard Clifftop Chapel: unfair feeling. Force 19 in one round with a 60 s clock; my hand could reach 15 at most (GUESS: I read the card numbers under time pressure).
+- The Wrecker (elite, 240 VITAE): no danger (VITAE never under 132/170). One MERCY burst under VULNERABLE did a third of the foe's bar; fun, and very large.
