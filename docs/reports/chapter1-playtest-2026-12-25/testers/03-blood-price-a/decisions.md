@@ -71,3 +71,12 @@
 
 ## 23. Card reward 9
 - Hastened Reckoning, Deep Well, Searing Mend: took nothing.
+
+## 24. Boat Sheds treasure
+- Take a card (lots) or take the goods. Picked a card; got Scarred Resolve (VITAE-missing guard). I could not see what the goods were.
+
+## 25. Fight 10, Bilge-Stalker (L6, 156)
+- Opening hand: both Rose Wraps and Thornwall. Scarred Resolve guard 46 off missing VITAE. Thorns ended it. 6 turns, 131 to 139 (leech healed me above the start). Again: yes.
+
+## 26. Card reward 10
+- Picked a second Blood for Blood.
