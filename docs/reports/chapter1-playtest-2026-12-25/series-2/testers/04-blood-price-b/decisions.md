@@ -55,3 +55,6 @@
 ## Saltwick Swarm (elite)
 - Permanent Rose Wrap early vs multi-hit, then Slow Drip+. Again: yes.
 - Reward: second Open Vein over Absolve at Dawn, Steady Pulse.
+
+## Camp (quest 1)
+- Turned in, wore Ruby Signet (Blood Price, +5 Heart, Owed in Blood). Again: yes.

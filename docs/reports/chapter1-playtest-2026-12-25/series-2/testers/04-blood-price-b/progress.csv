@@ -21,3 +21,4 @@ stop,level,health,money,deck,relics_and_gear
 "High Pass (cache: goods)",6,188,141,"unchanged","unchanged"
 "Moored Ship (rest: upgrade Siphon)",6,171,141,"Siphon+","Siphoning Blade,Bracing Coat,Suppliant Ring"
 "Sea Cave (elite)",7,188,162,"+ second Open Vein","Siphoning Blade,Bracing Coat,Suppliant Ring"
+"Fishermen Camp (quest 1 turned in)",7,194,162,"unchanged","Siphoning Blade,Bracing Coat,Suppliant Ring,Ruby Signet"
