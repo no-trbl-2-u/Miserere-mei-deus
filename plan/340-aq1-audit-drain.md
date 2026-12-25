@@ -66,6 +66,7 @@ Nothing in the game changes: no rule, number, card, screen or save field.
   - Still true: fixed.
 - **The fixes are built by delegated builders**, as `/next` builds a chunk (`skills/next/build.md`): Sonnet by default, one per workspace touched.
 - **A new test must be shown to fail.** The builder breaks the code the test pins, sees the test fail, and restores it. The PR body says so for each new test. This is what a backfill test has in place of failing on the base.
+- **A new test file that pins what already holds carries `// guard-test: <reason>`.** The `verify-gate` fails an added test file that passes on the base without it (#2368's first run was red for this). The reason names the rows that asked for the test.
 - **One PR**, `loop:pr`, on `loop/iterate-sweep-<date>`. It ticks each fixed row with `- closed <date>: fixed: <what>`. A row's title and `detail` are never reworded.
 - The gates are the usual ones for the workspaces touched, plus the root tests.
 - A row the sweep could not finish in the tick stays open and unnoted, so the next sweep picks it.
@@ -142,7 +143,7 @@ export const NOTE_DAYS = 30
 - **A3** The four rows filed from #2366 are ticked in `plan/AUDIT.md` with the reason.
 - **A4** On a fixture AUDIT file, `audit-sweep.mjs pick` returns rows of one area only, at most 12, oldest first with one PR's rows together, and none that is `content`, noted in the last 30 days, ticked by an open PR, or on a pipeline or content path.
 - **A5** The same fixture picked twice gives the same rows in the same order.
-- **A6** `skills/iterate.lanes.md` holds the sweep mode: check each row on `main` first, close a stale one with its reason, note one that waits on a person, prove each new test can fail, never reword a row, one PR.
+- **A6** `skills/iterate.lanes.md` holds the sweep mode: check each row on `main` first, close a stale one with its reason, note one that waits on a person, prove each new test can fail, give an added backfill test file its `guard-test:` reason, never reword a row, one PR.
 - **A7** A sweep run on `main` by the build's own tick closes or notes every row it picked, and its PR body names each row and, for each new test, how it was shown to fail.
 - **A8** `audit-sweep-due.mjs` exits 0 with 6 rows to pick and no sweep PR today; it exits 1 with 5 rows, and with a sweep PR from today in any state.
 - **A9** `skills/march.lanes.md` holds the `audit-sweep` lane, `scripts/plan/lanes.mjs march pre` lists it, and `Lanes off: audit-sweep` drops it.
