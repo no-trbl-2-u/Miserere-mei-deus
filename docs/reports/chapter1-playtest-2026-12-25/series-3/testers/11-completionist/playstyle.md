@@ -13,4 +13,4 @@
 - Reload: once (19:27 UTC), to test the refused road. Save kept.
 - Screenshot cap of 150 reached; later evidence is from log.jsonl.
 - First stop (19:25 UTC): declared stuck at the Keep Gate road. Wrong. Sent back once by the lead.
-- End: 2026-12-25 about 19:55 UTC (about 3.2 hours). Ended: Chapter 1 FINISHED, boss beaten. Defeats: 0.
+- End: 2026-12-25 about 19:52 UTC (about 3.2 hours). Ended: Chapter 1 FINISHED, boss beaten. Defeats: 0.
