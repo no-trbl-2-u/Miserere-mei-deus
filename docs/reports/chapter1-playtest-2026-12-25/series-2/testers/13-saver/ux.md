@@ -9,3 +9,4 @@
 - [3] Hazard puzzle (the Wreck): 60 s clock, unfamiliar card faces, no explanation of what the reroll/draw effects will do before committing. 25/27 and fell short (SEEN shots/022, log). Expected: read the board before the clock starts. Fix: start the clock on the first drag; show a die-reroll preview.
 - Delight: falling short cost nothing and still paid XP and a potion.
 - [2] Level up (character screen): COMMIT sits below the fold with no scroll cue; the screen looks finished with 0/1 points and the change is lost if left (SEEN). Fix: pin COMMIT.
+- [3] Hazard puzzle: with 60 s I could not work out what APPLY does (no-die apply did nothing visible), how convert/draw resolve, or why the die on Read the Wind did not turn the blank die (SEEN shots, log). 66%. Fix: pause the clock on first visit; a one-line tutorial.
