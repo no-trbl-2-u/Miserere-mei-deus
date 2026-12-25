@@ -1717,3 +1717,10 @@
 {"t":"2026-12-25T17:38:34.222Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T17:38:36.970Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T17:38:37.150Z","screen":"/character","action":"shot","args":["character","level4"],"file":"shots/117-character-level4.webp"}
+{"t":"2026-12-25T17:38:51.391Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:38:53.394Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:38:53.519Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:38:55.300Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:38:56.481Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T17:38:58.254Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:38:58.550Z","screen":"/exploration","action":"look","args":[]}
