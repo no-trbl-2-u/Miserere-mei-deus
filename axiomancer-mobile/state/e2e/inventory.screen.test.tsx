@@ -92,7 +92,11 @@ describe('inventory screen: rendering', () => {
 
         const tree = render(withProviders(store));
 
+        // The screen opens on the gear; the phials are behind their word.
         expect(tree.getByTestId('item-long-blade')).toBeTruthy();
+        expect(tree.queryByTestId('item-phial')).toBeNull();
+
+        fireEvent.press(tree.getByTestId('tab-consumable'));
         expect(tree.getByTestId('item-phial')).toBeTruthy();
     });
 });
@@ -112,7 +116,7 @@ describe('inventory screen: the Stuff tab', () => {
         });
     }
 
-    it('comes and goes with what is held, and leaves ALL selected once it has gone', () => {
+    it('comes and goes with what is held, and leaves Gear selected once it has gone', () => {
         const store = makeStore([sword]);
         const tree = render(withProviders(store));
         expect(tree.queryByTestId('tab-material')).toBeNull();
@@ -123,11 +127,11 @@ describe('inventory screen: the Stuff tab', () => {
 
         hold(store, [sword]);
         expect(tree.queryByTestId('tab-material')).toBeNull();
-        expect(tree.getByTestId('tab-all').props.accessibilityState).toEqual({ selected: true });
+        expect(tree.getByTestId('tab-equipment').props.accessibilityState).toEqual({ selected: true });
         expect(tree.getByTestId('item-long-blade')).toBeTruthy();
 
         hold(store, [sword, ash]);
-        expect(tree.getByTestId('tab-all').props.accessibilityState).toEqual({ selected: true });
+        expect(tree.getByTestId('tab-equipment').props.accessibilityState).toEqual({ selected: true });
         expect(tree.getByTestId('tab-material').props.accessibilityState).toEqual({ selected: false });
     });
 });
@@ -138,6 +142,7 @@ describe('inventory screen: use modal', () => {
 
         const tree = render(withProviders(store));
 
+        fireEvent.press(tree.getByTestId('tab-consumable'));
         fireEvent.press(tree.getByTestId('item-phial'));
         fireEvent.press(tree.getByTestId('use-phial'));
         fireEvent.press(tree.getByTestId('modal-confirm'));

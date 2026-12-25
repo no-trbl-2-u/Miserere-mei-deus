@@ -16,12 +16,18 @@ import {
     isEquipment,
     isMaterial,
     isQuestItem,
+    armorLibrary,
+    getCardLane,
+    relicLibrary,
+    weaponLibrary,
     type Character,
     type Equipment,
     type GameStore,
     type Item,
 } from '@mechanics';
-import { dockSet, type DockSet } from './lane-set.engine';
+import { dockSet, ownedSets, pieceSet, type DockSet } from './lane-set.engine';
+import { setSign } from '@/components/icons/set-signs';
+import type { AxmIconName } from '@/components/icons/icon-registry';
 
 import { freezeViewModel } from './freeze';
 import { computeEquipDelta, type EquipDelta } from '@mechanics';
@@ -46,7 +52,26 @@ export type { EquipDelta } from '@mechanics';
 // ---------------------------------------------------------------------------
 
 export type InventoryCategory = 'equipment' | 'consumable' | 'material' | 'quest';
-export type InventoryTab = 'all' | InventoryCategory;
+export type InventoryTab = InventoryCategory;
+/** What the set row has picked: every piece, the pieces in no set, or a set's lane id. */
+export type SetFilter = 'all' | 'none' | (string & {});
+
+export interface SetRowOption {
+    key: SetFilter;
+    /** The word on a button with no sign. */
+    label: string;
+    a11yLabel: string;
+    sign: AxmIconName | null;
+}
+
+export interface SetRowViewModel {
+    /** All, No set, then each set the player holds a piece of, in registry order. */
+    options: readonly SetRowOption[];
+    /** Always one of `options` (defaults to `'all'`). */
+    selected: SetFilter;
+    /** True while the list is not gear: the row filters gear only. */
+    dimmed: boolean;
+}
 
 export interface InventoryLocalUi {
     activeTab?: InventoryTab;
@@ -54,12 +79,12 @@ export interface InventoryLocalUi {
     /**
      * When set, the dock row (weapon, armor or one relic position) the user has
      * tapped to filter the sack to pieces that fit it. Only that row is picked,
-     * and wearing from the sack goes into it. The filter overrides `activeTab`:
-     * the screen sets `activeTab='all'` whenever it picks a row, and the
-     * presenter additionally guards against a stale tab (the row filter wins).
-     * `null` / omitted → no row picked.
+     * and wearing from the sack goes into it. A picked row always lists gear
+     * (it wins over a stale `activeTab`). `null` / omitted → no row picked.
      */
     selectedRow?: DockRowId | null;
+    /** The set row's pick; it holds together with a picked row. */
+    setFilter?: SetFilter;
 }
 
 export interface InventoryItemRow {
@@ -71,6 +96,8 @@ export interface InventoryItemRow {
     sub: string | null;
     /** Stack size — always 1 for non-stackable items. */
     quantity: number;
+    /** The set a piece belongs to, or `null`. Optional (sparse): fixtures may omit it. */
+    set?: { laneId: string; name: string } | null;
     /**
      * Always `null`: equipment (the signet relics) carries no rarity, so the
      * rarity-shine affordance renders "no shine".
@@ -218,9 +245,11 @@ export interface EquipmentDockViewModel {
 export interface InventoryViewModel {
     /** Tabs shown, in display order. Stuff is absent while none is held. */
     tabs: readonly InventoryTabRow[];
-    /** Currently active tab, always one of `tabs` (defaults to `'all'`). */
+    /** Currently active tab, always one of `tabs` (defaults to `'equipment'`, the gear). */
     activeTab: InventoryTab;
-    /** Items filtered by the active tab, in display order. */
+    /** The row of sets above the tabs. */
+    setRow: SetRowViewModel;
+    /** Items filtered by the active tab (gear: by the picked row and set too), in display order. */
     items: readonly InventoryItemRow[];
     /** Currency the player carries (engine "shilling"). */
     shilling: number;
@@ -241,12 +270,6 @@ export interface InventoryViewModel {
      */
     sectionHeader: string;
     /**
-     * Per-category section labels, in the order categories appear on
-     * the screen. Lives on the presenter so the view layer carries no
-     * literal copy.
-     */
-    categoryHeaders: Record<InventoryCategory, string>;
-    /**
      * Paper-doll Equipment Dock above the tabs.
      * Computed from the full inventory (independent of active-tab
      * filter) so the dock keeps showing worn slots regardless of
@@ -260,7 +283,6 @@ export interface InventoryViewModel {
 // ---------------------------------------------------------------------------
 
 const TAB_ORDER: readonly InventoryTab[] = [
-    'all',
     'equipment',
     'consumable',
     'material',
@@ -271,47 +293,18 @@ const TAB_ORDER: readonly InventoryTab[] = [
 // PURSE is the canonical money-container word (blacksmith/rest/village).
 const SECTION_HEADER = 'SATCHEL · PURSE';
 const PURSE_LABEL = 'PURSE';
-const CATEGORY_HEADERS: Record<InventoryCategory, string> = {
-    // Every header echoes its own tab — GEAR → '✠ GEAR & GIRDING', PHIALS →
-    // '✠ PHIALS & SOPS', and so on. The equipment header names the goods, not
-    // their state: the list includes everything carried unworn, and the per-row
-    // WORN badge is the only claim about what is on the body.
-    equipment: '✠ GEAR & GIRDING',
-    consumable: '✠ PHIALS & SOPS',
-    material: '✠ STUFF',
-    quest: '✠ SEALED',
-};
-
-/**
- * The filter-tab label's font size by its length. `adjustsFontSizeToFit` is
- * ignored by react-native-web (see `paid-line.engine.ts`), so the plate's fit at
- * 375 wide is fixed here, not measured: a label of five letters or fewer keeps
- * 11 px, a longer one (PHIALS, SEALED) takes 9 px, above the 70% floor (7.7 px).
- * A count of 10 or more widens the badge beside it, so the label drops one more
- * pixel (10 and 8), and a three-digit count takes one more (9 and 7, floored at
- * 8 so a long label still reads), since the badge is wider again.
- */
-export const TAB_LABEL_SIZE = 11;
-export const TAB_LABEL_SIZE_LONG = 9;
-/** The smallest a tab label steps down to: about the 70% floor of 11 px (7.7). */
-export const TAB_LABEL_SIZE_FLOOR = 8;
-export function tabLabelSize(label: string, count = 0): number {
-    const base = label.length > 5 ? TAB_LABEL_SIZE_LONG : TAB_LABEL_SIZE;
-    if (count >= 100) return Math.max(base - 2, TAB_LABEL_SIZE_FLOOR);
-    return count >= 10 ? base - 1 : base;
-}
 
 const TAB_LABELS: Record<InventoryTab, string> = {
-    all: 'ALL',
-    // Every tab's badge counts the rows that tab shows, and this tab shows all
-    // equipment carried. GEAR names the filter (equipment), not a state
-    // (equipped) the filter does not apply; the per-row WORN badge marks what
-    // is actually on the body.
-    equipment: 'GEAR',
-    consumable: 'PHIALS',
-    material: 'STUFF',
-    quest: 'SEALED',
+    // GEAR names the filter (equipment), not a state (equipped) the filter
+    // does not apply.
+    equipment: 'Gear',
+    consumable: 'Phials',
+    material: 'Stuff',
+    quest: 'Sealed',
 };
+
+const ALL_SETS_LABEL = 'All';
+const NO_SET_LABEL = 'No set';
 
 const SLOT_LABELS: Record<Equipment['slot'], string> = {
     weapon: 'Weapon',
@@ -384,6 +377,36 @@ function grantsSignatureName(item: Item): string | null {
 /** The terse effect line of a weapon or armor, or `null` for anything else. */
 function effectLineFor(item: Item): string | null {
     return isEquipment(item) ? equipmentEffectLine(item.effect) : null;
+}
+
+function setFor(item: Item): InventoryItemRow['set'] {
+    const laneId = isEquipment(item) ? pieceSet(item) : null;
+    const lane = laneId === null ? undefined : getCardLane(laneId);
+    return lane === undefined ? null : { laneId: lane.id, name: lane.name };
+}
+
+/** Each piece's place in its library, weapons first, then armor, then relics. */
+const LIBRARY_PLACE: ReadonlyMap<string, number> = new Map(
+    [...weaponLibrary, ...armorLibrary, ...relicLibrary].map((piece, i) => [piece.id, i]),
+);
+/** The grid's order of kinds; anything that is not gear comes after. */
+const GRID_KINDS: readonly string[] = [SLOT_LABELS.weapon, SLOT_LABELS.armor, SLOT_LABELS.relic];
+
+/**
+ * The rows the satchel lists: what is carried, not worn (a worn piece is in
+ * the slots above). Weapons, then armor, then relics, each in library order;
+ * everything else keeps the order it is held in.
+ */
+function carriedRows(rows: readonly InventoryItemRow[]): InventoryItemRow[] {
+    const kind = (row: InventoryItemRow): number => {
+        const i = row.sub === null ? -1 : GRID_KINDS.indexOf(row.sub);
+        return i === -1 ? GRID_KINDS.length : i;
+    };
+    const place = (row: InventoryItemRow): number =>
+        row.category === 'equipment' ? LIBRARY_PLACE.get(row.id) ?? LIBRARY_PLACE.size : 0;
+    return rows
+        .filter((row) => !row.equipped)
+        .sort((a, b) => kind(a) - kind(b) || place(a) - place(b));
 }
 
 function quantityFor(item: Item): number {
@@ -482,6 +505,7 @@ function buildRows(state: GameStore, pickedRow: DockRowId | null = null): Invent
             category: cat,
             sub: subFor(item),
             quantity: quantityFor(item),
+            set: setFor(item),
             rarity: rarityFor(item),
             equipped,
             wornLabel: wornLabelFor(item, equipped),
@@ -541,14 +565,13 @@ function countByCategory(rows: readonly InventoryItemRow[]): Record<InventoryCat
 
 function buildTabs(rows: readonly InventoryItemRow[]): InventoryTabRow[] {
     const counts = countByCategory(rows);
-    const totalAll = counts.equipment + counts.consumable + counts.material + counts.quest;
     return TAB_ORDER
         // The Stuff tab is left out while nothing of its kind is held.
         .filter((key) => key !== 'material' || counts.material > 0)
         .map((key) => ({
             key,
             label: TAB_LABELS[key],
-            count: key === 'all' ? totalAll : counts[key],
+            count: counts[key],
         }));
 }
 
@@ -556,7 +579,6 @@ function filterRowsByTab(
     rows: readonly InventoryItemRow[],
     tab: InventoryTab,
 ): readonly InventoryItemRow[] {
-    if (tab === 'all') return rows;
     return rows.filter((r) => r.category === tab);
 }
 
@@ -607,6 +629,29 @@ function filterRowsBySlot(
     return rows.filter((r) => r.category === 'equipment' && r.sub === targetSub);
 }
 
+function buildSetRow(player: Character, picked: SetFilter, dimmed: boolean): SetRowViewModel {
+    const options: SetRowOption[] = [
+        { key: 'all', label: ALL_SETS_LABEL, a11yLabel: ALL_SETS_LABEL, sign: null },
+        { key: 'none', label: NO_SET_LABEL, a11yLabel: NO_SET_LABEL, sign: null },
+        ...ownedSets(player).map(({ laneId, name }) => ({ key: laneId, label: name, a11yLabel: name, sign: setSign(laneId) })),
+    ];
+    // A set whose last piece has gone falls back to All.
+    const selected = options.some((o) => o.key === picked) ? picked : 'all';
+    return { options, selected, dimmed };
+}
+
+/** The gear rows of the picked set; `'none'` keeps the pieces that belong to no set. */
+function filterRowsBySet(
+    rows: readonly InventoryItemRow[],
+    inventory: readonly Item[],
+    filter: SetFilter,
+): readonly InventoryItemRow[] {
+    if (filter === 'all') return rows;
+    const setById = new Map(inventory.filter(isEquipment).map((item) => [item.id, pieceSet(item)]));
+    const wanted = filter === 'none' ? null : filter;
+    return rows.filter((r) => setById.get(r.id) === wanted);
+}
+
 // ---------------------------------------------------------------------------
 // Public selector
 // ---------------------------------------------------------------------------
@@ -617,20 +662,24 @@ export function selectInventoryViewModel(
 ): InventoryViewModel {
     const inventory = state.player?.inventory ?? [];
     const selectedRow = localUi.selectedRow ?? null;
-    const rows = buildRows(state, selectedRow);
+    const rows = carriedRows(buildRows(state, selectedRow));
     const tabs = buildTabs(rows);
-    // A picked tab that is no longer shown falls back to the first tab.
-    const activeTab = tabs.find((t) => t.key === localUi.activeTab)?.key ?? tabs[0].key;
-    // Row filter overrides tab filter — the screen sets activeTab='all'
-    // when picking a row, but we guard here too so a stale tab pick
-    // can't leak through when the consumer is e.g. a hermetic test.
-    const items = selectedRow === null
+    // A picked row lists gear, whatever tab was up; a picked tab that is no
+    // longer shown falls back to the gear.
+    const activeTab = selectedRow !== null
+        ? 'equipment'
+        : tabs.find((t) => t.key === localUi.activeTab)?.key ?? tabs[0].key;
+    const onGear = activeTab === 'equipment';
+    const setRow = buildSetRow(state.player, localUi.setFilter ?? 'all', !onGear);
+    const slotRows = selectedRow === null
         ? filterRowsByTab(rows, activeTab)
         : filterRowsBySlot(rows, rowSlotKind(selectedRow));
+    const items = onGear ? filterRowsBySet(slotRows, inventory, setRow.selected) : slotRows;
 
     return freezeViewModel({
         tabs,
         activeTab,
+        setRow,
         items,
         shilling: readShilling(state),
         purseLine: `${readShilling(state)} SHILLINGS`,
@@ -639,7 +688,6 @@ export function selectInventoryViewModel(
         isEmpty: rows.length === 0,
         emptyMessage: EMPTY_MESSAGE,
         sectionHeader: SECTION_HEADER,
-        categoryHeaders: CATEGORY_HEADERS,
         equipmentDock: buildEquipmentDock(state.player, selectedRow),
     });
 }
