@@ -95,7 +95,7 @@ const KEYWORD_GLOSS: Record<string, string> = {
         + 'On you, GUARD still blocks the larger hit.',
     Tether: 'For that many turns, each SACRIFICE makes the foe take damage equal to the VITAE it paid.',
     Leech:
-        'Each LEECH adds 3 turns and its number to the potency. '
+        'Each LEECH adds 2 turns and its number to the potency. '
         + 'At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you.',
     // ── The weather (the Elementalist trial set) ──
     Inferno:
@@ -106,7 +106,7 @@ const KEYWORD_GLOSS: Record<string, string> = {
     Storm: 'At the start of its turn the foe loses that much VITAE, then the STORM grows by 1. It lasts the whole combat.',
     Draw: 'Draw that many cards now. An empty draw pile shuffles your discard back in.',
     // ── The spikes (the Defender trial set) ──
-    Thorns: 'Each foe strike deals that much back to the foe. It drops by 1 at the end of each round.',
+    Thorns: 'Each foe strike deals that much back to the foe. At the end of each round it drops by a quarter, rounded up, at least 1.',
     Reflect:
         'Each foe strike sends that % of its damage before GUARD back to the foe, and you still take the hit. '
         + 'It lasts 2 turns, and more REFLECT adds to it and refreshes it.',

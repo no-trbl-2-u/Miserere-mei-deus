@@ -90,7 +90,7 @@ describe('the spikes on the board', () => {
         expect(thorns.unit).toBeUndefined();
         expect(reflect).toMatchObject({ intensity: 50, unit: '%', duration: 2 });
         for (const c of chips) expect(c.gloss).toBeTruthy();
-        expect(effectChipA11y(thorns)).toBe('Thorns, intensity 3, drops by 1 each round');
+        expect(effectChipA11y(thorns)).toBe('Thorns, intensity 3, drops by a quarter each round');
         expect(effectChipA11y(reflect)).toBe('Reflect, intensity 50%, 2 turns left');
     });
 

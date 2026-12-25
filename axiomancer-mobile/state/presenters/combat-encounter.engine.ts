@@ -2467,7 +2467,7 @@ function lampSpan(e: CombatEffectChipVM): string {
  *  (drifting down on its own), so it never reads "0 turns left". */
 export function effectChipA11y(e: CombatEffectChipVM): string {
     const span = e.effectId.startsWith('weather-') ? 'lasts the combat'
-        : e.effectId === 'spike-thorns' ? 'drops by 1 each round'
+        : e.effectId === 'spike-thorns' ? 'drops by a quarter each round'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"
         : e.effectId === 'enemy-counter-verse' ? 'until the Amen spends it'

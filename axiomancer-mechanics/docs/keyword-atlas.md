@@ -45,7 +45,7 @@ Global's trigger is a condition. `COMPLEXITY_BUDGET` in
 | keyword | reminder text | carried by |
 |---|---|---|
 | **VULNERABLE +N% dM** | The bearer takes that much more damage from every hit, and more stacks it and refreshes the turns. On you, GUARD still blocks the larger hit. Heart scales N on a card; a foe's VULNERABLE on you does not scale. | grey-word; Blood Price P-05b, P-09b, M-07a; a foe move's `vulnerable` (Enemy keywords, below) |
-| **LEECH N** | Each LEECH adds 3 turns and its number to the potency. At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you. On the foe, a debuff with two numbers: each application, the first included, adds 3 turns (`LEECH_TURNS_PER_APPLICATION`) and adds N, heart-scaled when applied, to the potency. Each foe turn the foe loses the potency (unscaled, not a DEAL), you heal what it lost, and a turn ticks off. The potency never decays; at 0 turns LEECH ends and the potency resets. | Blood Price P-06d, E-03d, E-05n, M-01d, M-03d, M-08d; the Owed in Blood and Settle Up signatures (Ruby Signet, Bleeding Signet); a foe move's `leech`, on you (Enemy keywords, below) |
+| **LEECH N** | Each LEECH adds 2 turns and its number to the potency. At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you. On the foe, a debuff with two numbers: each application, the first included, adds 2 turns (`LEECH_TURNS_PER_APPLICATION`) and adds N, heart-scaled when applied, to the potency. Each foe turn the foe loses the potency (unscaled, not a DEAL), you heal what it lost, and a turn ticks off. The potency never decays; at 0 turns LEECH ends and the potency resets. | Blood Price P-06d, E-03d, E-05n, M-01d, M-03d, M-08d; the Owed in Blood and Settle Up signatures (Ruby Signet, Bleeding Signet); a foe move's `leech`, on you (Enemy keywords, below) |
 | **TETHER N** | For that many turns, each SACRIFICE makes the foe take damage equal to the VITAE it paid (a DEAL: unscaled, VULNERABLE applies; a WAIVED SACRIFICE deals 0). | Blood Price P-08d, E-02d, E-05n, E-10d |
 
 ### Walls
@@ -99,7 +99,7 @@ double on that foe turn.
 
 | keyword | reminder text | carried by |
 |---|---|---|
-| **THORNS N** | Each foe strike deals N back to the foe. THORNS drops by 1 at the end of each round after the one it was gained in. | the Defender trial set |
+| **THORNS N** | Each foe strike deals N back to the foe. At the end of each round it drops by a quarter, rounded up, at least 1, after the one it was gained in. | the Defender trial set |
 | **REFLECT N%** | Each foe strike sends N% of its damage before GUARD back to the foe. You still take the hit. Lasts 2 turns; a new REFLECT adds its % and refreshes to 2 turns. No cap. | the Defender trial set |
 
 ### The Merciful
@@ -161,7 +161,7 @@ way its damage does (`scaleMoveNumber`), SHOCK excepted, which is a count too; S
 the player from a foe's move (the `vulnerable` and `leech` fields); their
 rows are above, and their glosses read for either side. VULNERABLE on you is
 `debuff_vulnerable` for the foe's next `turns` attacks; LEECH on you mirrors
-the foe LEECH (3 turns per application, the potency stacks), ticks at the start of your
+the foe LEECH (2 turns per application, the potency stacks), ticks at the start of your
 turn past GUARD, and the foe heals what you lost.
 
 | keyword | reminder text | carried by |
