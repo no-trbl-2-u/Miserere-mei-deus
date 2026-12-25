@@ -52,3 +52,6 @@
 
 ## Cliff Road rest (accident)
 - Meant: upgrade. Got: rest (+55) by a stray tap. Persona rule (skip rest) broken by accident, not by choice.
+
+## Fight 13 The Wrecker (elite, Lighthouse Path)
+- Never ended a turn with GUARD up (Bait takes WARD). Owed in Blood (3 Conviction) before Blood for Blood+ X=15: 60 dmg + LEECH 15. Best turn of the run. Repeat.

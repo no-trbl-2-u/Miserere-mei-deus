@@ -3,3 +3,4 @@
 - Elite at level 2 with 101 VITAE was not dangerous: ended 84 (row Saltwick Swarm). THORNS carried it.
 - Normals (rows 1-5) never threatened: lowest health after 105.
 - VULNERABLE 60% + Blood for Blood+ X=15 = 90 damage on a level-5 normal; fight 3 rounds (Bilge-Stalker). Too strong for a 15 VITAE price with 194 max.
+- Elite Wrecker (240 VITAE, level 7) ended in 4 rounds, I lost 24 VITAE. Two Blood for Blood+ plus Owed in Blood trivialise elites.

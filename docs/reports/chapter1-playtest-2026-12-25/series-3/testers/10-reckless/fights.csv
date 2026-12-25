@@ -11,3 +11,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Brine-Widow",4,16,108,89,6,"win",0,"low","hand"
 "Coralback",5,15,85,77,3,"win",0,"low","hand"
 "Bilge-Stalker",5,15,74,54,3,"win",0,"medium","hand"
+"The Wrecker",6,15,192,168,4,"win",0,"low","hand"
