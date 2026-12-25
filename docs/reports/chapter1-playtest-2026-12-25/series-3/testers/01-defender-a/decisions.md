@@ -1,0 +1,11 @@
+# Decisions
+## D1 Character (16:42Z)
+- Options: only The Chosen selectable (others show ?). Picked it. SEEN shots/004.
+## D2 First road
+- Options: unmapped icons only; Gallows Crossroads (BATTLE) was the neighbour that opened a panel. Took it. SEEN 012.
+## D3 Quay-Crab line
+- Siphon paid (LEECH) twice with heart dice to pass its WARD 10; accepted a Barnacle rather than spend everything on the WARD. Won, 5 VITAE lost. Would repeat.
+## D4 Mercy check: Spare or Finish
+- Finish: XP and card offer matter for building. Cost: Spare's higher shillings/loot. SEEN 018.
+## D5 Card reward
+- Spread the Mantle (needs MERCY), Sanctuary (GUARD 7/11), Collect the Debt (LEECH). Took Sanctuary: only unconditional defence. Keep deck small otherwise. SEEN 019.
