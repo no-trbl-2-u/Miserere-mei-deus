@@ -20,4 +20,5 @@
 - Update (e3080e8): about 230 fights, 1 defeat (retried and won). "After town no foe could threaten" (14). Level 5 foes cost a level 1 to 2 pilgrim nothing (23, breaker).
 - Update (39c81b0): about 270 fights, 1 defeat. "Fights are no longer dangerous" (20). 19 (verdict difficulty 3) and 22 (3) the same.
 - Update (f153c51): about 300 fights, 1 defeat. Long fights are the cost, not danger: Quay-Crab 19 rounds at level 6 (09).
+- Update (2b15864): about 330 fights, 1 defeat. Final tallies in verdicts: 14 of 14 (07, 12), 12 of 12 (18), "lowest end-of-fight VITAE about 90%" (07).
 - Against it: one tester, one foe, played by hand; an opening fight is a tutorial. Too few plays to judge. Whether VITAE refills after a fight or THORNS upkeep was simply healed is not yet known.

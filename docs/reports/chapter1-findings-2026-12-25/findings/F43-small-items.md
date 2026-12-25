@@ -15,4 +15,5 @@
 - Update (e3080e8): more: REST acts on a tap that fell through a cutscene (09); the X picker buttons are 18 px (19); writing slips: "Holds the road to Lighthouse" (18), The Glass-Boy drawn as an old woman in a red hood (18); forge spend apparently undone by browser Back (16, suspected).
 - Update (39c81b0): Blood for Blood under its text, third sighting (17: X=15, foe 104 to 75 where 45 is implied; confidence 35). Dove dead at 8 Conviction (24, a still; confidence 30).
 - Update (f153c51): the lighthouse step pays a Siphoning Blade to a player already wearing one (04; the reward is fixed, confidence 95). Wrong victory text: a Quay-Crab at the South Fork shows the Gallows Crossroads lines (18, 2 of 2). A beaten elite node offers ELITE BATTLE again on the way back (20, confidence 40). Weight of Grace+ shows no changed number (17).
+- Update (2b15864): a map drag went browser-back to New Game (11, once, web); a rest may not clear a scar (18; 03 and 19 say it does); Word to Word+ is VULNERABLE 25% to 26% (08).
 - Against it: single sightings.

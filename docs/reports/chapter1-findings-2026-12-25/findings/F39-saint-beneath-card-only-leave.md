@@ -3,7 +3,7 @@
 - Series: S1
 - Where: River Bridge quest card.
 - What happens: the card shows a goal and a reward (+20 XP, Scavenger's Coat) and one button, LEAVE. It is not added to Errands. The map tooltip says "take it". Nine testers have seen the card; two could not tell whether it was accepted, four read it as given or as a preview.
-- Testers: 15 of 24 (S1).
+- Testers: 20 of 24 (S1).
 - Severity: 3 (rated 3 and 4)
 - Confidence: 90
 - Proof: [21 shot 112](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/shots/112-quest-saint-beneath.webp) (quest card, reward, only LEAVE); bugs.md of [21](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/bugs.md).
@@ -11,4 +11,5 @@
 - Update (e3080e8): the keep gate does the same to 04 ([04 shot 110](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/110-quest-keep-gate.webp): "None to pass without the key ... and you have no key", only LEAVE); the lighthouse to 08, 12, 18 ([12 shot 170](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/shots/170-lighthouse-screen.webp): "Bring: The Paid Key", no hint where). 07 and 18: given quests are missing from Errands, which lists only The Boat on the Rocks (confidence 45; 23 lists The Saint Beneath as open).
 - Update (39c81b0): 15 at the lighthouse too ([15 shot 096](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/shots/096-quest-paid-key.webp)). Cause in F16, leak 3: the card shown is a later step of the chain.
 - Update (f153c51): eight more this round (02, 03, 06, 13, 17, 18, 21, 24): lighthouse, bridge and gate all give LEAVE only ([21 shot 283](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/f153c51/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/shots/283-quest-lighthouse-screen.webp), [17 shot 153](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/f153c51/docs/reports/chapter1-playtest-2026-12-25/testers/17-genre-expert/shots/153-event-bridge.webp)).
+- Update (2b15864): seven more (08, 11, 12, 13, 14, 15, 16): [08 shot 165](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/shots/165-quest-keep-gate.webp), [12 shot 276](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/shots/276-gate-screen.webp). Against: once on the chain, the cards do give the next step (04, 20).
 - Against it: if the step is locked until the lighthouse pays the keep key, the card is right to refuse; it only needs to say "Not yet: bring the keep key."

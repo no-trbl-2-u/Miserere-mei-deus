@@ -359,6 +359,25 @@ Read through a Sonnet digest of all new notes (16 pictures opened by it).
 | [24 shots/151-quest-keep-gate.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/f153c51/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/shots/151-quest-keep-gate.webp) | F16, F39 |
 | [24 shots/153-memoir-keep.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/f153c51/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/shots/153-memoir-keep.webp) | F16, F19, F23 |
 
+## Evidence (S1), commit 2b15864
+
+Read through a Sonnet digest of all new notes (16 pictures opened by it).
+
+| Source | Used by |
+|---|---|
+| [04 shots/152-encounter-wreckmaster-respawn.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/152-encounter-wreckmaster-respawn.webp) | F13, F14 |
+| [04 shots/156-quest-keep-gate-key.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/156-quest-keep-gate-key.webp) | F16 |
+| [04 shots/159-map-at-keep-gate.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/159-map-at-keep-gate.webp) | F10, F16 |
+| [05 shots/093-fight10-mercy-summary.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/05-merciful-a/shots/093-fight10-mercy-summary.webp) | F14, F30 |
+| [08 shots/165-quest-keep-gate.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/shots/165-quest-keep-gate.webp) | F39 |
+| [08 shots/167-quest-errands.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/shots/167-quest-errands.webp) | F16, F39 |
+| [10 shots/151-bug-ascend-commit-invisible.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/10-reckless/shots/151-bug-ascend-commit-invisible.webp) | F09, P02 |
+| [12 shots/276-gate-screen.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/shots/276-gate-screen.webp) | F39 |
+| [14 shots/184-town-harness.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/shots/184-town-harness.webp) | F28 |
+| [14 shots/192-town-after-reload.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/shots/192-town-after-reload.webp) | F08, F17, F28 |
+| [19 shots/208-town-manor-hall.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/208-town-manor-hall.webp) | F19, F42 |
+| [20 shots/270-deeds-paid-key.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/270-deeds-paid-key.webp) | F16, F43 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |

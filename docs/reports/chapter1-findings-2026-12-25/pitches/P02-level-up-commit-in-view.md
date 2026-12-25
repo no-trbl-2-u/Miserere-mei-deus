@@ -17,6 +17,8 @@ Series: S1. Finding: F09.
 
 - Update (d5502c6): 22 of 24 testers. The same fault sits on four more screens (F41): reward after a level-up victory, smith exit, shop remove, satchel. Treat as one rule: the button that finishes a screen is always in view.
 
+- Update (2b15864): 23 of 24; one tester carried four unspent points through five levels.
+
 ## The change
 
 ```

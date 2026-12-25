@@ -2,7 +2,7 @@ Title: Make the map say where the quest is and which roads are open
 Summary: The first tester ended the run lost: the quest line is cut off, nothing marks where it leads, and open and shut nodes look alike. Mark the quest's next node on the map, mark the nodes one step away, and give every shut node a reason like the Far Bank already has.
 Kind: UX
 Effort: medium
-Confidence: 90
+Confidence: 95
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/239-map-stuck-keep-road.webp
 
 Series: S1. Findings: F16, F10.
@@ -28,6 +28,8 @@ Series: S1. Findings: F16, F10.
 - Update (39c81b0): now the most important pitch for finishing the chapter: nobody has the key after 4.5 hours. Three concrete fixes from the leaks in F16: (1) when the Wreck is cleared, change the errand line to point at the sea cave ("Her men went in by the sea door"); (2) call the place by one name: the quest says "dark tower", the node says "The Lighthouse"; (3) a card for a later step says where the earlier one is ("The fishermen at the camp know who was paid it").
 
 - Update (f153c51): one tester now has the key (04, level 8, 15 fights); 19 of 24 are still on step 1.
+
+- Update (2b15864): five runs ended stuck on step 1 and four verdicts put "show where to go" first (07, 12, 16, 18). The chain itself works: 04 reached the boss door.
 
 ## The change
 
