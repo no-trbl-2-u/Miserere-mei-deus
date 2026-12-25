@@ -2333,3 +2333,47 @@
 {"t":"2026-12-25T12:31:10.154Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:31:10.157Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:31:13.518Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:31:17.657Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:31:19.304Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:31:19.550Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:31:22.054Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T12:31:24.097Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:31:24.711Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T12:31:26.060Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:31:26.266Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T12:31:28.328Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:31:31.685Z","screen":"/exploration","action":"note","text":"Cliff Road: toward the tower, hoping camp nearby"}
+{"t":"2026-12-25T12:31:31.972Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:31:35.687Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:31:37.203Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:31:38.627Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:31:38.655Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:31:41.872Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:31:44.352Z","screen":"/rest","action":"shot","args":["rest","hut"],"file":"shots/061-rest-hut.webp"}
+{"t":"2026-12-25T12:31:44.352Z","screen":"/rest","action":"note","text":"full health: take free upgrade"}
+{"t":"2026-12-25T12:31:44.426Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T12:31:46.647Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:31:46.694Z","screen":"/rest","action":"tap","args":["347","586"]}
+{"t":"2026-12-25T12:31:47.923Z","screen":"/rest","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:31:48.057Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:31:51.062Z","screen":"/rest","action":"drag","args":["320","540","80","540","500"]}
+{"t":"2026-12-25T12:31:52.784Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:31:52.913Z","screen":"/rest","action":"tap","args":["347","586"]}
+{"t":"2026-12-25T12:31:54.435Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:31:54.607Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:31:57.060Z","screen":"/rest","action":"tap","args":["43","550"]}
+{"t":"2026-12-25T12:31:58.788Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:31:58.909Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:32:00.797Z","screen":"/rest","action":"note","text":"upgrade Draw the Fever"}
+{"t":"2026-12-25T12:32:02.049Z","screen":"/rest","action":"hold","args":["195","666","1200"]}
+{"t":"2026-12-25T12:32:04.772Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:32:07.214Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:32:10.614Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:32:10.814Z","screen":"/deck","action":"tap","args":["257","831"]}
+{"t":"2026-12-25T12:32:13.208Z","screen":"/deck","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:32:13.626Z","screen":"/deck","action":"shot","args":["deck","after-rest"],"file":"shots/062-deck-after-rest.webp"}
+{"t":"2026-12-25T12:32:14.433Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T12:32:15.378Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:32:15.596Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:32:17.280Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:32:17.567Z","screen":"/exploration","action":"look","args":[]}
