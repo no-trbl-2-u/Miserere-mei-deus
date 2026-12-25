@@ -56,3 +56,6 @@
 
 ## Back Lanes hazard (timed)
 - Staged 4 cards, lost time on dice and APPLY. Fell short (66%): -4 VITAE, +8 XP, healing potion. Again: stage and Confirm quickly; learn APPLY first.
+
+## Level 4 and reward 10
+- BODY again. Took a second Forfeit Strike: it is the deck's finisher. Again: yes.
