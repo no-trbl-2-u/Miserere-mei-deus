@@ -14,6 +14,8 @@ Series: S1. Findings: F01, F25.
 - A coloured die misses on 3 faces of 6, the gold on 4 of 6 (docs/game-model.md, Dice): about half the tray is dead each turn, so this is met every turn of every fight.
 - The momentum wheel (F25, 7 testers) asks for HEART, BODY, MIND and the dice do not say which they are.
 
+- Update (3100a6d): 15 testers on the dice; 11 on momentum. The wheel follows the card's colour, not the die's (worked out by 13): say that in the momentum help.
+
 ## The change
 
 ```

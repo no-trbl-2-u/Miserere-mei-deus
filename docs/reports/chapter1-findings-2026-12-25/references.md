@@ -193,6 +193,61 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [24 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/bugs.md) | F18 |
 | [24 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/ux.md) | F18, F19 |
 
+## Evidence (S1), commit 3100a6d
+
+Read through a Sonnet digest of all new notes (15 pictures opened by it, listed with what each shows); the rows below are what this report relies on.
+
+| Source | Used by |
+|---|---|
+| [02 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/02-defender-b/bugs.md) | F23, P06 |
+| [02 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/02-defender-b/ux.md) | F32, P12 |
+| [03 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/03-blood-price-a/tuning.md) | F03, F34 |
+| [03 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/03-blood-price-a/ux.md) | F35 |
+| [04 shots/046-fight-two-row-dice-no-apply.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/046-fight-two-row-dice-no-apply.webp) | F26, F32, P12 |
+| [04 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/tuning.md) | F03, F34 |
+| [04 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/ux.md) | F31 |
+| [06 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/06-merciful-b/tuning.md) | F03, F34 |
+| [06 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/06-merciful-b/ux.md) | F32, P12 |
+| [07 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/bugs.md) | F36 |
+| [07 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/tuning.md) | F03, F34 |
+| [07 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/ux.md) | F30, F31 |
+| [08 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/bugs.md) | F23, P06 |
+| [08 shots/038-bug-banked-dice-overlap.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/shots/038-bug-banked-dice-overlap.webp) | F26 |
+| [08 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/tuning.md) | F03, F34 |
+| [08 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/ux.md) | F31 |
+| [09 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/bugs.md) | F23, P06 |
+| [09 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/tuning.md) | F03, F34 |
+| [09 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/ux.md) | F32, P12 |
+| [10 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/10-reckless/ux.md) | F32, P12 |
+| [11 shots/060-village-manor.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/11-completionist/shots/060-village-manor.webp) | F07 |
+| [12 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/bugs.md) | F09, P02 |
+| [12 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/tuning.md) | F03, F34 |
+| [12 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/ux.md) | F30, F32, P12 |
+| [13 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/tuning.md) | F03, F34 |
+| [13 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/ux.md) | F30 |
+| [14 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/bugs.md) | F36 |
+| [14 shots/045-fight4-staged-card-under-header.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/shots/045-fight4-staged-card-under-header.webp) | F33, F34 |
+| [14 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/tuning.md) | F03, F34 |
+| [14 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/ux.md) | F30, F32, P12 |
+| [15 shots/045-hazard-foothills-result.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/shots/045-hazard-foothills-result.webp) | F05 |
+| [15 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/ux.md) | F30 |
+| [16 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/16-skips-text/bugs.md) | F23, P06 |
+| [16 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/16-skips-text/tuning.md) | F03, F34 |
+| [16 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/16-skips-text/ux.md) | F32, P12 |
+| [17 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/17-genre-expert/bugs.md) | F09, P02 |
+| [17 shots/037-hazard-result.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/17-genre-expert/shots/037-hazard-result.webp) | F05 |
+| [17 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/17-genre-expert/tuning.md) | F03, F34 |
+| [17 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/17-genre-expert/ux.md) | F30 |
+| [18 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/ux.md) | F32, P12 |
+| [20 shots/085-fight4-bash-autoplayed.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/085-fight4-bash-autoplayed.webp) | F02, P09 |
+| [21 shots/071-map-after-netmender.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/shots/071-map-after-netmender.webp) | F16, F35 |
+| [21 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/ux.md) | F32, F35, P12 |
+| [23 shots/069-village-after-reload.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/069-village-after-reload.webp) | F17, P04 |
+| [23 shots/088-reward-back.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/088-reward-back.webp) | F28, P04 |
+| [23 shots/089-reward-forward.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/089-reward-forward.webp) | F28, P04 |
+| [24 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/bugs.md) | F09, F23, F36, P02, P06 |
+| [24 shots/073-fight2-four-staged-cover-hp.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/shots/073-fight2-four-staged-cover-hp.webp) | F33 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
@@ -202,3 +257,4 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | docs/game-model.md, "The Glass-Boy and the Wrecker" at main 571a047 | F14 |
 | axiomancer-mechanics/src/World/breakwater-chapter.questline.ts (step order) at main 571a047 | F16 |
 | axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-chapter.ts (roads, holds, gates) at main 571a047 | F16 |
+| docs/game-model.md, "Rewards" (`rewardPoolFor`, `rewardLaneSlots`) at main 571a047 | F31, P14 |

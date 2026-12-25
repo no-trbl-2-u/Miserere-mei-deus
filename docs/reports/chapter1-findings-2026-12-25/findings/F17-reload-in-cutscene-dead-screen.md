@@ -7,4 +7,5 @@
 - Severity: 3 (a new player who reloads in the first minute sees a dead game)
 - Confidence: 75 on web; unknown on phone (an app killed in a cutscene and reopened may take the same path)
 - Proof: [shot 009](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/009-bug-reload-intro-stuck.webp) (black screen, the one line, no control); [bugs.md B1](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/bugs.md); log.jsonl 08:50:25 UTC reload.
+- Update (3100a6d): same fault in a village: reload gives "No settlement here. Only the road." with no buttons; Back recovers ([23 shot 069](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/069-village-after-reload.webp)).
 - Against it: reload is a web act. On a phone the same state needs the app to die mid-cutscene.

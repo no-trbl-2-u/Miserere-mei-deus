@@ -15,6 +15,8 @@ Series: S1. Findings: F17, F18.
 
 - Update (097f0a8): tester 23 added four more: reload on the victory screen loses the card pick; on a hazard intro leaves a black screen and spends the hazard; on a treasure choice destroys it; mid-fight restarts the fight with the same deal, a free retry (F28). Tester 24: a sideways swipe acts as Back and drops a cutscene.
 
+- Update (3100a6d): Back on the victory screen also loses the card pick; a village reload gives a dead screen; a reload after END can re-roll the opening hand. Softer than first reported: a fight dodged with Back comes back on a later visit (23).
+
 ## The change
 
 1. Encounter screen: intercept Back. Either ignore it or treat it as WITHDRAW with its normal cost. A battle node left this way stays unspent.

@@ -13,6 +13,8 @@ Series: S1. Finding: F23.
 - "trial card, ... sub-lane": 5 testers (07, 11, 14, 20, 22), 3 of 3 cards for tester 22.
 - "(experimental)" in the glossary (24); "intensity 10 · 0 turns left" in a status popup (20).
 
+- Update (3100a6d): Barnacle 12 testers, design note 8.
+
 ## The change
 
 1. Barnacle: one true line in the game's voice. If it does nothing but clog the hand, say so, and say how it leaves.

@@ -13,6 +13,8 @@ Series: S1. Finding: F21.
 - [20 shot 041](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/041-fight1-bird-button.webp): a dim dove under CONVICTION, no caption.
 - Tester 01, once it was learned: "strongest single play of the run".
 
+- Update (3100a6d): 11 testers fired or avoided it blind; 5 use it on purpose once learned and rate it strong.
+
 ## The change
 
 ```

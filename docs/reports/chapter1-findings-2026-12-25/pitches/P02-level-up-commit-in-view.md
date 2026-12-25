@@ -2,10 +2,12 @@ Title: Keep COMMIT on screen when spending a level point
 Summary: After the point is spent the level-up screen shows empty space and no way to finish; COMMIT sits below a scroll nothing hints at, and no stat says what it does beyond max VITAE. Pin COMMIT above the nav bar and add one line per stat.
 Kind: UX
 Effort: small
-Confidence: 60
+Confidence: 90
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/103-character-points-spent-no-commit.webp
 
-Series: S1. Finding: F09. Still one tester (others have not levelled yet).
+Series: S1. Finding: F09.
+
+- Update (3100a6d): 12 of 24 testers could not find COMMIT (01, 03, 04, 07, 08, 09, 10, 12, 17, 19, 20, 24); 10 say the stats are unexplained. Two believed the point was applied and tried to leave.
 
 ## Evidence
 

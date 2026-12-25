@@ -13,6 +13,8 @@ Series: S1. Finding: F20.
 - [20 shot 041](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/041-fight1-bird-button.webp): the warning icon covers "BARNACLE 1 if WARD holds".
 - "BARNACLE 1 if WARD holds" not understood by 8 testers (WARD the foe state vs Ward the card).
 
+- Update (3100a6d): 15 testers. Against: 02 and 18 timed their guard from the icons alone.
+
 ## The change
 
 ```

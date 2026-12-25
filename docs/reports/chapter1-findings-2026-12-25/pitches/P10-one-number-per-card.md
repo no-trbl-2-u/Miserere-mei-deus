@@ -13,6 +13,8 @@ Series: S1. Finding: F24.
 - Tester 22: the deck list shows only one value where the card has a free and a die line.
 - No picture opened yet; the reports agree on the same numbers.
 
+- Update (3100a6d): 11 testers; also reward vs deck (MERCY 9 vs 8) and upgrade text ("DEAL 4 to 6" vs 2 in the fight).
+
 ## The change
 
 Deck row: `Blow   free 1 · with die 3` using the same scaling the fight uses. If a worn weapon adds to the first DEAL, show that as its own tag ("+2 first DEAL: Opening Blade") rather than folding it into every card.
