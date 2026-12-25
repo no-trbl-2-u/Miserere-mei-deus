@@ -35,3 +35,6 @@
 
 ## Fight 5 reward
 - Dawn Bulwark / Collect the Debt / Draw In. Took nothing (thin deck).
+
+## Reward 6
+- Sanctuary / Thornwall / Forfeit Strike. Took Forfeit Strike (deal 12 for 4 VITAE). Again: yes.
