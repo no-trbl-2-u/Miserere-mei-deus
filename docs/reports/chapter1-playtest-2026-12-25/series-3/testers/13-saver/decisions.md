@@ -18,3 +18,8 @@
 ## 6. Mercy check (Brine-Widow)
 - Options: Spare (1.5x shillings, loot roll, no XP/card) or Finish.
 - Picked: Spare. Got +23 shillings and Siphon+. Again: yes, always for a saver.
+## 7. Harbour Town (71 shillings)
+- Card shop: saw Pinpricks (6). Skipped. Gear: Humbling Rod 40. Skipped.
+- Removed Rose Wrap (5): cost VITAE, misgrabbed 3 times. Again: yes.
+- Anvil: Draw the Fever -> Draw the Fever+ (5; DEAL 4>6, LEECH 2>3). Again: yes, cheapest big upgrade. Skipped HONE/TEMPER/Hook.
+- Kept 61. No paid rest (VITAE full).

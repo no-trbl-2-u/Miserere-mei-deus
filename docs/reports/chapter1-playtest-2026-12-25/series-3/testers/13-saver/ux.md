@@ -8,3 +8,5 @@
 - [sev 3] Fanned hand: a drag from the left edge of the hand grabbed Rose Wrap instead of Word and played it (release plays at once), costing VITAE each turn. No undo. Fix: require APPLY for any card with a VITAE cost.
 - [sev 3] Rose Wrap (VITAE cost) played by misgrab three times over five fights; release-to-play with no confirm. Screenshot shots/024 area. Fix: confirm for VITAE-cost cards.
 - [delight] Spare screen shows damage-by-card and best card; nice.
+- [sev 1] HOLD button on the smith upgrade: a tap does nothing and there is no hint it must be long-pressed (label says HOLD only). Fix: add "press and hold" hint or a progress ring on touch.
+- [delight] Village shop: buying/removing is clearly priced; refusals greyed.
