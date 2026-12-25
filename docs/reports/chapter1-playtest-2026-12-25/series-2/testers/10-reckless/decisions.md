@@ -30,3 +30,4 @@
 - Fishermen camp (SEEN): quest step 1 turned in; Ruby Signet (worn). Path to cave: Wreck, then The Moored Ship, then Sea Cave Mouth, Cave Face, Sea Cave elite, camp. Not found from any other road; cost me about 40 minutes of map searching.
 - Pier End cache (SEEN): take-a-card or goods; took card, got Bloodletting (Sacrifice 6 for 5 Conviction). Dead slot for attack persona; would take goods next time.
 - Harbour Town (SEEN, second visit): smith upgraded Forfeit Strike (16 to 22). Shop sold no attack cards I wanted; bought nothing.
+- Lighthouse (SEEN): quest step 2 handed Paid Key + a second Siphoning Blade (I already own it; duplicate reward, ux note). Took to satchel.

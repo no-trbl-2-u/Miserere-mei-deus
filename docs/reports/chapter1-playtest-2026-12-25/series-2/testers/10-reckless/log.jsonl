@@ -3921,3 +3921,27 @@
 {"t":"2026-12-25T13:24:27.434Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T13:24:27.436Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:24:30.815Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:24:36.085Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T13:24:38.434Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:24:40.482Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T13:24:42.903Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:24:43.151Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T13:24:44.741Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T13:24:44.995Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T13:24:46.585Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T13:24:47.065Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T13:24:49.422Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:24:52.717Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:24:55.066Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:24:55.275Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:24:57.315Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:24:57.518Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T13:24:59.569Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:25:01.336Z","screen":"/exploration","action":"note","text":"Lighthouse: quest 2"}
+{"t":"2026-12-25T13:25:01.429Z","screen":"/item-reward","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:25:05.154Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:25:06.961Z","screen":"/item-reward","action":"shot","args":["quest","duplicate-blade"],"file":"shots/138-quest-duplicate-blade.webp"}
+{"t":"2026-12-25T13:25:07.002Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T13:25:10.738Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:25:14.410Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:25:18.133Z","screen":"/quest","action":"wait","args":["3000"]}
