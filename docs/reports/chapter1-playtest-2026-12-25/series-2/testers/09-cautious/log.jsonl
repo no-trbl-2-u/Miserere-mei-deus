@@ -1663,3 +1663,67 @@
 {"t":"2026-12-25T12:11:38.199Z","screen":"/village","action":"wait","args":["2500"]}
 {"t":"2026-12-25T12:11:38.303Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
 {"t":"2026-12-25T12:11:41.580Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:11:56.106Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:11:58.668Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:11:58.855Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:01.241Z","screen":"/exploration","action":"tap","args":["142","259"]}
+{"t":"2026-12-25T12:12:03.511Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:06.491Z","screen":"/exploration","action":"tap","args":["247","366"]}
+{"t":"2026-12-25T12:12:08.791Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:12.545Z","screen":"/exploration","action":"tap","args":["168","302"]}
+{"t":"2026-12-25T12:12:14.837Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:15.096Z","screen":"/exploration","action":"tap","args":["49","276"]}
+{"t":"2026-12-25T12:12:17.371Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:17.647Z","screen":"/exploration","action":"tap","args":["126","448"]}
+{"t":"2026-12-25T12:12:19.915Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:20.184Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:24.076Z","screen":"/exploration","action":"note","text":"map dead after village again; reload"}
+{"t":"2026-12-25T12:12:26.808Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T12:12:30.835Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:12:30.998Z","screen":"/exploration","action":"tap","args":["168","318"]}
+{"t":"2026-12-25T12:12:33.232Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:33.454Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:35.424Z","screen":"/exploration","action":"tap","args":["142","259"]}
+{"t":"2026-12-25T12:12:38.158Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:12:41.687Z","screen":"/exploration","action":"note","text":"Harbour Town only links to Town Gate; step back"}
+{"t":"2026-12-25T12:12:41.741Z","screen":"/exploration","action":"tap","args":["287","477"]}
+{"t":"2026-12-25T12:12:44.960Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:12:45.018Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:12:47.543Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:12:47.623Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:49.903Z","screen":"/exploration","action":"tap","args":["234","328"]}
+{"t":"2026-12-25T12:12:52.134Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:54.052Z","screen":"/exploration","action":"note","text":"Back Lanes hazard: VITAE near full, explore north"}
+{"t":"2026-12-25T12:12:54.140Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:12:58.851Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:13:01.210Z","screen":"/hazard","action":"shot","args":["hazard","intro"],"file":"shots/078-hazard-intro.webp"}
+{"t":"2026-12-25T12:13:01.293Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T12:13:03.218Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:13:03.288Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:13:12.547Z","screen":"/hazard","action":"drag","args":["294","760","195","600","250"]}
+{"t":"2026-12-25T12:13:13.879Z","screen":"/hazard","action":"drag","args":["260","760","195","600","250"]}
+{"t":"2026-12-25T12:13:14.910Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T12:13:17.579Z","screen":"/hazard","action":"drag","args":["228","760","195","600","250"]}
+{"t":"2026-12-25T12:13:18.913Z","screen":"/hazard","action":"drag","args":["162","760","195","600","250"]}
+{"t":"2026-12-25T12:13:19.942Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T12:13:20.072Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:13:24.912Z","screen":"/hazard","action":"drag","args":["126","480","80","640","250"]}
+{"t":"2026-12-25T12:13:26.246Z","screen":"/hazard","action":"drag","args":["194","480","157","640","250"]}
+{"t":"2026-12-25T12:13:27.278Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T12:13:27.405Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:13:30.231Z","screen":"/hazard","action":"tap","args":["157","682"]}
+{"t":"2026-12-25T12:13:31.360Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T12:13:31.997Z","screen":"/hazard","action":"drag","args":["126","480","80","640","250"]}
+{"t":"2026-12-25T12:13:33.116Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T12:13:33.238Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:13:39.148Z","screen":"/hazard","action":"tap","args":["234","682"]}
+{"t":"2026-12-25T12:13:40.178Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T12:13:40.213Z","screen":"/hazard","action":"tap","args":["79","682"]}
+{"t":"2026-12-25T12:13:41.246Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T12:13:41.358Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:13:43.649Z","screen":"/hazard","action":"note","text":"hazard: F12/18, no die fits red cards; confirm"}
+{"t":"2026-12-25T12:13:43.714Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T12:13:46.954Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:13:47.023Z","screen":"/hazard","action":"shot","args":["hazard","result"],"file":"shots/079-hazard-result.webp"}
+{"t":"2026-12-25T12:13:51.691Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T12:13:54.932Z","screen":"/exploration","action":"wait","args":["2500"]}

@@ -9,3 +9,4 @@
 - (3) level up: COMMIT is below the fold with no hint; the draft stays on screen and looks spent (0/1) but nothing is saved until COMMIT. HOWTOPLAY warned; without it I would have left. SEEN shots/039. Fix: pin COMMIT.
 - (2) combat: many turns have only one usable die; a full round is often "one card, END". Feels like waiting.
 - (2) combat: after a banked die, the drag sometimes refuses with "the staged card cannot take this die" or does nothing when the card sits low; needed 2 to 3 attempts.
+- (3) hazard puzzle: 60 s clock starts at once on first sight of a new minigame; no tutorial, dice colour vs card colour is not labelled; a powered card's extra APPLY rows did nothing visible. SEEN shots/078. Fix: untimed first hazard.

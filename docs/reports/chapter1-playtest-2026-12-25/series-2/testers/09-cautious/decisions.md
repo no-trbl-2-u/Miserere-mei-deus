@@ -31,3 +31,6 @@
 - Shop: Bulwark Mace 40 (GUARD 6 on special faces). Harness (lose VITAE per held card) refused. Again: yes.
 - Remove Rose Wrap for 5 (self damage). Again: yes.
 - Forge: 8 faces honed, 1 tempered, Siphon+ (LEECH 4->5), 34 shillings. Again: yes. Rest refused at 162/164.
+
+## Hazard, Back Lanes (puzzle, 60 s)
+- Goal Force 18 / Escape 4. Staged all four cards (12/4). My dice (blue, purple, blank) could not power the red Force cards. Confirmed: fell short, -4 VITAE, two potions. Again: I would read the converter text first; the 60 s clock is too short to read four cards.

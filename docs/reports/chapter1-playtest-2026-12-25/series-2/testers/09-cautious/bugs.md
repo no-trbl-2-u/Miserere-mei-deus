@@ -6,4 +6,4 @@
 - Village hub header showed 41 SHILLINGS while the anvil showed 2. SEEN. Once.
 - "previous session crashed" banner after reload: unhandled rejection "play() request was interrupted by a call to pause()" (page-error at 11:54:17 and 12:02:18). SEEN shots/070, 071. Twice. Likely audio; headless (GUESS).
 - After that the report screen has no close button; browser back led to /character-select whose X did nothing. SEEN shots/072.
-- After the Harbour Town visit, map taps on nodes did nothing until reload. SEEN log 12:07-12:09. Once.
+- After leaving Harbour Town the map ignores taps on every node until a reload (sev 3). SEEN log 12:07 and 12:12. Twice.
