@@ -22,3 +22,4 @@
 - Wore Crimson Circlet (+5 Body, +20 max VITAE); its skill needs SACRIFICE cards I do not have.
 - Harbour Town smith: upgraded Dawn Bulwark (5 shillings): finisher under Vulnerable. Would repeat.
 - Harbour Town shop: removed a Blow (10 shillings) to thin basics. Would repeat.
+- The Wreck hazard (27): Unbroken Oath + gold first (draws 2), Iron Grip + red, then free values: 27/27. Would repeat.
