@@ -19,3 +19,6 @@
 - Turn 1: Slow Drip on the purple die, then draw. LEECH plus two THORNS engines carried it. Again: yes, globals first.
 - Reward: second Rose Wrap (copies stack) over Shared Mending, Feeding Mark. No Blood Price card offered.
 - Level 2: +1 Heart (LEECH, THORNS, Open Hand scale with it). Again: yes.
+
+## The Wreck (hazard)
+- Goal FORCE+ESCAPE 27 in 60 s. Played Iron Grip (red die) and Unbroken Oath; ran out at 9. Lost VITAE and took a max-VITAE scar, gained 5 XP and a Greater Healing potion. Again: would read card faces on the intro first (the game shows none).
