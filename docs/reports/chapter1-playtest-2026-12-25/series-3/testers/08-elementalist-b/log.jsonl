@@ -329,3 +329,13 @@
 {"t":"2026-12-25T16:53:32.428Z","screen":"/combat-encounter","action":"look","args":[]}
 {"t":"2026-12-25T16:53:38.120Z","screen":"/combat-encounter","action":"note","text":"TAKE NOTHING: keep deck thin for Elementalist cards later"}
 {"t":"2026-12-25T16:53:38.189Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"TAKE NOTHING\"","line":"note \"TAKE NOTHING: keep deck thin for Elementalist cards later\"; tap \"TAKE NOTHING\"; wait 3000"}
+{"t":"2026-12-25T16:53:42.530Z","screen":"/combat-encounter","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T16:53:44.304Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T16:53:44.452Z","screen":"/combat-encounter","action":"shot","args":["map","field-road"],"file":"shots/026-map-field-road.webp"}
+{"t":"2026-12-25T16:53:47.558Z","screen":"/combat-encounter","action":"drag","args":["195","750","195","300","500"]}
+{"t":"2026-12-25T16:53:49.331Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T16:53:51.371Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
+{"t":"2026-12-25T16:53:51.856Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T16:53:51.858Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T16:53:55.245Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T16:53:55.576Z","screen":"/exploration","action":"shot","args":["map","after-f2"],"file":"shots/027-map-after-f2.webp"}
