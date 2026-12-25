@@ -1,0 +1,13 @@
+# UX problems (severity 1-4)
+1. [3] Combat: the APPLY button is drawn over the foe art, dim gold on gold, label truncated "APPLY - WILD ...". Expected a solid, readable button. shots/035. Fix: opaque button, move it clear of the art.
+2. [3] Combat: the relic power (dove, cost 4 Conviction) fires on one tap with no name, cost prompt or confirm; it raised the crab's VITAE 44 to 51 (MERCY). Expected a preview. shots/022. Fix: tap opens detail with a Use button.
+3. [3] Combat: fanned hand overlaps so much that a drag meant for one card takes the neighbour; I played Rose Wrap (lose 3 VITAE a turn) by accident. shots/037. Fix: wider spread or raise the touched card.
+4. [2] Map: tapping a node that is not adjacent does nothing at all. Fix: a short "no road from here".
+5. [2] Card detail: keyword boxes clip mid-sentence (LEECH, "so race a LEECH on ..."). shots/017.
+6. [2] Character select: the relic (Suppliant's Ring) cannot be inspected by tap or hold. shots/003.
+7. [2] "SCRAP" is mentioned ("drag a card onto SCRAP for Conviction") but I saw no SCRAP target; dragging to the bottom-left icon did nothing. shots/036.
+
+# Delights
+- Engraving art and the narrator voice on the cutscenes and map cards. shots/012.
+- Card detail shows the no-die and with-die lines side by side. shots/017.
+- Spiked Shell and Riposte make a clear blocking plan at once.
