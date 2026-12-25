@@ -72,6 +72,14 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      # The owner token must never be the token baked into an APK. Refuse
+      # before the verify gate and the build spend their minutes.
+      - name: Refuse the owner token as the baked token
+        env:
+          BAKED_TOKEN: ${{ secrets.EXPO_PUBLIC_PUZZLE_API_TOKEN }}
+          OWNER_TOKEN: ${{ secrets.PUZZLE_API_TOKEN }}
+        run: node scripts/check-baked-token.mjs
+
       - name: Setup Node 22
         uses: actions/setup-node@v4
         with:
