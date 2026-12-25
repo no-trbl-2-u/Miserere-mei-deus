@@ -66,3 +66,15 @@
 - 1 point: Body 3 to 4 (+12 max VITAE, shown as preview). Cautious.
 ## Card rewards
 - Saltwick: third Steady Pulse; refused SACRIFICE and Mercy globals.
+
+## Saint Beneath (boss)
+- Options each turn: guard, heal, LEECH, DEAL. Pick: Steady Pulses first, then LEECH and DEAL.
+- Happened: never hurt; boss out-healed my damage. Would do again: no. Bring more LEECH and DEAL, less healing.
+
+## How to play Chapter 1 my way
+1. Pay a die to Steady Pulse first, every fight.
+2. Keep LEECH cards; it wins the long fights without risk.
+3. Refuse SACRIFICE cards; take nothing over a weak card.
+4. Buy heal-on-DEAL gear, then press "wear it" (buying does not wear it).
+5. Turn in the fishermen's quest before going to the lighthouse.
+6. Before the boss, keep damage cards: healing alone does not finish it.

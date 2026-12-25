@@ -6242,3 +6242,108 @@
 {"t":"2026-12-25T14:47:28.313Z","screen":"/combat-encounter","action":"tap","args":["END"]}
 {"t":"2026-12-25T14:47:34.058Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
 {"t":"2026-12-25T14:47:34.259Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:47:43.635Z","screen":"/combat-encounter","action":"note","text":"BOSS T12 dump Ward, Word, END"}
+{"t":"2026-12-25T14:47:44.985Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","270","900"]}
+{"t":"2026-12-25T14:47:46.935Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:47:48.641Z","screen":"/combat-encounter","action":"drag","args":["267","394","195","230","900"]}
+{"t":"2026-12-25T14:47:50.897Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:47:53.111Z","screen":"/combat-encounter","action":"tap","args":["APPLY · FREE"]}
+{"t":"2026-12-25T14:47:56.861Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:47:58.275Z","screen":"/combat-encounter","action":"drag","args":["130","660","195","270","900"]}
+{"t":"2026-12-25T14:48:00.824Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T14:48:00.973Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T14:48:06.750Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:48:06.974Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:48:10.419Z","screen":"/combat-encounter","action":"note","text":"BOSS T13 Draw the Fever+ red, Searing gold, END"}
+{"t":"2026-12-25T14:48:11.765Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","270","900"]}
+{"t":"2026-12-25T14:48:13.714Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:48:15.140Z","screen":"/combat-encounter","action":"drag","args":["77","499","195","230","900"]}
+{"t":"2026-12-25T14:48:17.384Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:48:17.524Z","screen":"/combat-encounter","action":"tap","args":["APPLY · BODY DIE"]}
+{"t":"2026-12-25T14:48:21.288Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:48:22.723Z","screen":"/combat-encounter","action":"drag","args":["250","660","195","270","900"]}
+{"t":"2026-12-25T14:48:24.693Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:48:26.106Z","screen":"/combat-encounter","action":"drag","args":["153","499","195","230","900"]}
+{"t":"2026-12-25T14:48:28.349Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:48:28.475Z","screen":"/combat-encounter","action":"tap","args":["APPLY · WILD DIE"]}
+{"t":"2026-12-25T14:48:32.237Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:48:32.351Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T14:48:38.098Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:48:38.323Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:48:43.379Z","screen":"/combat-encounter","action":"note","text":"BOSS T14 Searing red, END"}
+{"t":"2026-12-25T14:48:44.756Z","screen":"/combat-encounter","action":"drag","args":["140","660","195","270","900"]}
+{"t":"2026-12-25T14:48:46.712Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:48:48.439Z","screen":"/combat-encounter","action":"drag","args":["39","394","195","230","900"]}
+{"t":"2026-12-25T14:48:50.682Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:48:50.829Z","screen":"/combat-encounter","action":"tap","args":["APPLY · BODY DIE"]}
+{"t":"2026-12-25T14:48:54.573Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:48:54.797Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T14:49:00.538Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:49:06.897Z","screen":"/combat-encounter","action":"hold","args":["44","160","900"]}
+{"t":"2026-12-25T14:49:08.436Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T14:49:08.592Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:49:11.596Z","screen":"/combat-encounter","action":"note","text":"scrap Barnacle for Conviction"}
+{"t":"2026-12-25T14:49:12.949Z","screen":"/combat-encounter","action":"drag","args":["330","660","44","140","900"]}
+{"t":"2026-12-25T14:49:15.728Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:49:15.943Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:49:20.188Z","screen":"/combat-encounter","action":"drag","args":["195","200","195","700","900"]}
+{"t":"2026-12-25T14:49:22.433Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:49:22.499Z","screen":"/combat-encounter","action":"tap","args":["82","140"]}
+{"t":"2026-12-25T14:49:25.241Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:49:25.449Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:49:30.537Z","screen":"/combat-encounter","action":"drag","args":["330","660","285","798","900"]}
+{"t":"2026-12-25T14:49:33.327Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:49:33.562Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:49:40.012Z","screen":"/combat-encounter","action":"note","text":"probe SCRAP zone with Brimming"}
+{"t":"2026-12-25T14:49:41.363Z","screen":"/combat-encounter","action":"drag","args":["80","660","40","420","900"]}
+{"t":"2026-12-25T14:49:44.110Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:49:44.320Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:49:49.473Z","screen":"/combat-encounter","action":"note","text":"BOSS T15 Searing red die"}
+{"t":"2026-12-25T14:49:50.827Z","screen":"/combat-encounter","action":"drag","args":["160","660","195","270","900"]}
+{"t":"2026-12-25T14:49:53.069Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:49:54.486Z","screen":"/combat-encounter","action":"drag","args":["39","394","195","230","900"]}
+{"t":"2026-12-25T14:49:56.730Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:49:59.173Z","screen":"/combat-encounter","action":"tap","args":["APPLY · BODY DIE"]}
+{"t":"2026-12-25T14:50:02.911Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:50:04.336Z","screen":"/combat-encounter","action":"drag","args":["156","660","195","270","900"]}
+{"t":"2026-12-25T14:50:06.580Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:50:08.002Z","screen":"/combat-encounter","action":"drag","args":["267","394","195","230","900"]}
+{"t":"2026-12-25T14:50:10.245Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:50:12.504Z","screen":"/combat-encounter","action":"tap","args":["APPLY · WILD DIE"]}
+{"t":"2026-12-25T14:50:16.258Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:50:17.668Z","screen":"/combat-encounter","action":"drag","args":["156","660","195","270","900"]}
+{"t":"2026-12-25T14:50:19.919Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:50:24.235Z","screen":"/combat-encounter","action":"drag","args":["195","202","195","700","900"]}
+{"t":"2026-12-25T14:50:26.508Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:50:28.252Z","screen":"/combat-encounter","action":"drag","args":["115","660","195","270","900"]}
+{"t":"2026-12-25T14:50:30.497Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:50:35.068Z","screen":"/combat-encounter","action":"drag","args":["191","394","195","260","900"]}
+{"t":"2026-12-25T14:50:37.345Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:50:37.601Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:50:42.091Z","screen":"/combat-encounter","action":"drag","args":["39","390","195","200","900"]}
+{"t":"2026-12-25T14:50:44.354Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:50:46.547Z","screen":"/combat-encounter","action":"tap","args":["APPLY · BODY DIE"]}
+{"t":"2026-12-25T14:50:50.787Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:50:50.986Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T14:50:56.758Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:50:57.015Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:51:13.599Z","screen":"/combat-encounter","action":"note","text":"BOSS T16: nothing in hand damages at full VITAE (Searing=heal only); END to cycle"}
+{"t":"2026-12-25T14:51:13.733Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T14:51:19.509Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:51:19.855Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:51:22.390Z","screen":"/combat-encounter","action":"note","text":"BOSS T17 VITAE 221: Searing Mend now damages"}
+{"t":"2026-12-25T14:51:23.740Z","screen":"/combat-encounter","action":"drag","args":["250","660","195","270","900"]}
+{"t":"2026-12-25T14:51:25.990Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:51:29.782Z","screen":"/combat-encounter","action":"drag","args":["39","394","195","200","900"]}
+{"t":"2026-12-25T14:51:32.031Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:51:32.296Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:51:34.301Z","screen":"/combat-encounter","action":"tap","args":["APPLY · BODY DIE"]}
+{"t":"2026-12-25T14:51:38.567Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:51:38.616Z","screen":"/combat-encounter","action":"note","text":"Word gold vulnerable"}
+{"t":"2026-12-25T14:51:39.999Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","270","900"]}
+{"t":"2026-12-25T14:51:42.269Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:51:44.435Z","screen":"/combat-encounter","action":"tap","args":["APPLY · FREE"]}
+{"t":"2026-12-25T14:51:48.205Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:51:48.402Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T14:51:54.147Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:52:18.017Z","screen":"/combat-encounter","action":"stop"}

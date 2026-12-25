@@ -10,3 +10,9 @@
 - SEEN shots/078, 107, 126, 128. 60-75 s clock; starter-style hands had mostly negative unpowered values.
 
 - (3) Saint Beneath (boss, 640 VITAE): heals between turns; with a healing-heavy deck there was no danger and very slow damage (about 89 in 11 turns). SEEN log fight18.
+
+## Difficulty by fight (fights.csv rows)
+- Too easy: rows 1-17. No defeats, VITAE never fell far; danger "low" every time.
+- Too long: rows 10-17, 8 to 14 rounds each, many turns with only END to press.
+- Unfair or stalled: row 18, Saint Beneath. 640 VITAE and it heals between turns. My healing deck was never in danger and could not out-damage it. SEEN log, boss turns 11-17: 551 to 549.
+- Level gap: elites shown at level 7-8 were met at level 5 and still lost to sustain.

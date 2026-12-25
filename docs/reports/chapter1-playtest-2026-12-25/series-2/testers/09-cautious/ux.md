@@ -23,3 +23,11 @@
 - (3) Map stops taking taps after leaving a village until page reload (third time, Walled Manor). SEEN log.
 
 - (3) The Siphoning Blade I bought at Walled Manor (40 shillings) was never worn: the shop gave no equip prompt, and I found out only when the lighthouse reward offered a second copy saying it would take off Bulwark Mace. Fights 13-16 were fought without it. SEEN shots (lighthouse reward). Fix: offer "wear now" on purchase.
+- (3) Map: tapping a node that is not a neighbour gives no feedback, so long walks are trial and error; some taps did nothing until a reload. Cause is a GUESS. SEEN log 13:55-14:35. Fix: tap any seen node to route there, or say why not.
+- (3) Boss fight: nothing says why Searing Mend did no damage at full VITAE. SEEN log, boss turns. Fix: on the card, show the damage it would deal now.
+
+## Delights
+- Writing and engraved art; every place has its own line. SEEN shots/122, map shots.
+- Quest chain reads well: boatman, lighthouse, keep gate, the thing below.
+- Spare summary shows damage by card. SEEN shots/104.
+- Upgrade screen shows before and after numbers. SEEN shots/122.
