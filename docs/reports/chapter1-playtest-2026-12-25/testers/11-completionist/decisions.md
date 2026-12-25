@@ -39,3 +39,5 @@ Bought Mending Vestments (40, heals give guard) over Stormcaller Staff and Wreck
 Read the Wind + die first (converts the blank face), then Iron Grip + die, Dead-Man Haul + die, Sure Footing. Cleared 100%: +8 XP, potion, shillings.
 ## Level 3 ascend
 Picked Heart (+6 max VITAE). MERCY and RADIANCE cards scale with it. Level 3 came from the hazard XP.
+## Coralback (Upper Town)
+Cracking Swing+ (168% VULNERABLE) after dice on Draw and Twin, momentum surge twice. Won, 176/176. Took no card (deck large enough).
