@@ -35,3 +35,4 @@
 23. Five banked dice wrap into two rows that cover the foe art and momentum wheel. Sev 2. SEEN shots/*dice-cover-foe*.
 24. Open Hand button did nothing on tap, double tap and hold for one turn with 8 Conviction (needs 4), with no message; it worked the next turn. Sev 2. SEEN shots/*open-hand-dead*. GUESS why.
 25. Journal: the chronicle of felled foes grows above ERRANDS and pushes the current errand below the fold; no hint where the Paid Key is. Sev 2. SEEN shots/*memoir-keep*.
+26. The staging slot sits at a different height depending on how many dice rows are banked (y 190 to 313 for the die target); APPLY moves with it. Sev 2. SEEN fight 12.
