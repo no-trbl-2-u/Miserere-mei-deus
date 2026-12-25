@@ -2019,3 +2019,11 @@
 {"t":"2026-12-25T12:23:50.533Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:23:50.534Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:23:53.951Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:24:03.701Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:24:05.786Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:24:06.106Z","screen":"/exploration","action":"shot","args":["map","crane-quay"],"file":"shots/072-map-crane-quay.webp"}
+{"t":"2026-12-25T12:24:06.520Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:24:27.336Z","screen":"/exploration","action":"drag","args":["100","400","300","400","400"]}
+{"t":"2026-12-25T12:24:29.249Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:24:29.730Z","screen":"/exploration","action":"shot","args":["map","west-of-crane"],"file":"shots/073-map-west-of-crane.webp"}
+{"t":"2026-12-25T12:24:30.158Z","screen":"/exploration","action":"look","args":[]}
