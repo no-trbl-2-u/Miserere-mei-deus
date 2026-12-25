@@ -3124,3 +3124,19 @@
 {"t":"2026-12-25T18:25:15.659Z","screen":"/combat-encounter","action":"note","text":"Glass-Boy down, level 7, take nothing"}
 {"t":"2026-12-25T18:25:15.799Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T18:25:20.518Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:25:35.755Z","screen":"/exploration","action":"note","text":"star beyond the Wrecker: the Lighthouse"}
+{"t":"2026-12-25T18:25:35.806Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T18:25:39.045Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:25:40.675Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:25:45.891Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:25:46.066Z","screen":"/item-reward","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:25:51.278Z","screen":"/item-reward","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:25:52.719Z","screen":"/item-reward","action":"shot","args":["siphoning-blade","item"],"file":"shots/069-siphoning-blade-item.webp"}
+{"t":"2026-12-25T18:25:52.719Z","screen":"/item-reward","action":"note","text":"Siphoning Blade: wear it"}
+{"t":"2026-12-25T18:25:52.763Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T18:25:57.982Z","screen":"/quest","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:25:59.577Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:26:04.292Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:26:04.363Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:26:09.092Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:26:09.294Z","screen":"/exploration","action":"look","args":[]}
