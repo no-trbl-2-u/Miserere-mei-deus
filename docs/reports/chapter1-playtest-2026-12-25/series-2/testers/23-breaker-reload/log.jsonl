@@ -2512,3 +2512,25 @@
 {"t":"2026-12-25T12:31:43.720Z","screen":"/exploration","action":"wait","args":["1000"]}
 {"t":"2026-12-25T12:31:43.831Z","screen":"/inventory","action":"tap","args":["216","811"]}
 {"t":"2026-12-25T12:31:46.138Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:31:56.322Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T12:31:57.640Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:31:57.765Z","screen":"/exploration","action":"tap","args":["195","206"]}
+{"t":"2026-12-25T12:31:59.155Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:31:59.377Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:32:01.431Z","screen":"/exploration","action":"tap","args":["208","341"]}
+{"t":"2026-12-25T12:32:03.430Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:32:05.449Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:32:09.664Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:32:09.773Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T12:32:12.055Z","screen":"/cutscene","action":"shot","args":["scene","watchtower"],"file":"shots/068-scene-watchtower.webp"}
+{"t":"2026-12-25T12:32:12.102Z","screen":"/cache","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:32:15.819Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:32:15.910Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:32:17.831Z","screen":"/cache","action":"shot","args":["cache","watchtower"],"file":"shots/069-cache-watchtower.webp"}
+{"t":"2026-12-25T12:32:17.832Z","screen":"/cache","action":"note","text":"break: reload mid cache choice"}
+{"t":"2026-12-25T12:32:20.484Z","screen":"/cache","action":"reload","args":[]}
+{"t":"2026-12-25T12:32:24.490Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:32:24.575Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:32:28.110Z","screen":"/cache","action":"shot","args":["bug","cache-emptied"],"file":"shots/070-bug-cache-emptied.webp"}
+{"t":"2026-12-25T12:32:28.916Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T12:32:31.935Z","screen":"/exploration","action":"wait","args":["3000"]}

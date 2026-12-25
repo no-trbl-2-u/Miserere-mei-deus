@@ -63,3 +63,8 @@
 - Steps: finish a hazard (Fell Short screen), reload before CLAIM AND LEAVE.
 - Expected: claim screen or map, no crash.
 - Actual: a banner "previous session crashed"; tapping it opens "the previous chronicle's tear" (unhandled-rejection: The play() request was interrupted by a call to pause()). No close button; browser Back changes the address but the report stays; only a reload leaves it (SEEN shots/066, 067). Rewards had already been granted (XP +10, two potions). The report's RECENT LOG also appears to a player.
+
+## B12. Reload on a treasure choice destroys the treasure (severity 3)
+- Steps: travel to The Old Watchtower (TREASURE), on "Take one, leave the other" reload.
+- Expected: the choice returns.
+- Actual: "The hollow is empty. Whatever lay here is gone." with no button; card and pay both lost (SEEN shots/069, 070). Back returns to the map. 1/1.
