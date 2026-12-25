@@ -69,3 +69,6 @@
 
 ## Fights 9-10 (Bilge-Stalker, Brine-Widow 140)
 - With two Blood for Bloods in hand and red plus gold dice: 105 damage in one turn. Would repeat. Took no more cards (deck 17).
+
+## Harbour Town (village)
+- Paid rest 6 (+47), smith: Blood for Blood+ to ++ (cap 18), honed BODY twice and WILD once (miss to mana, 3 each). Shop: bought Wreck-Salvor's Harness 40, removed a Ward 5. Why: more dice and more cards for Blood for Blood. Would repeat.
