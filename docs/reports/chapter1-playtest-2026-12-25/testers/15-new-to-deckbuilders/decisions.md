@@ -28,3 +28,4 @@ Put Siphon on a die early. Play Word before attacks. Red then blue then purple d
 - The Wreck hazard (quest boat): fell short 77%, -5 VITAE. 60 s is too short to read and undo.
 - West Cliff Road rest: took REST by accident of a stray tap (+1 VITAE, at full health).
 - Keep Causeway elite (264 vitae): spared; Draw the Fever+ did 109. Never in danger.
+- River Meadow hazard: fell short 55%, two separate meters (both required); dice colours matched no card I wanted. 0 of 4 hazards passed.

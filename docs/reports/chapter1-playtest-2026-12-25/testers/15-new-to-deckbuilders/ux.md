@@ -26,3 +26,4 @@
 23. The meaning of die faces (BOON/MANA/MISS) first appears at the blacksmith (084), after many fights. Sev 4. Fix: show it on first combat die long-press.
 24. Delight: blacksmith shows each die face changing, and tells why a die cannot be honed further (086).
 25. Hazard 2 (088): mana dice colour did not match any staged card, and nothing said which colour a card needed; fell short at 66%. Sev 3.
+26. Hazard APPLY did nothing when the die colour did not match, with no message (River Meadow). Sev 3. GUESS on cause.
