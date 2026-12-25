@@ -87,3 +87,11 @@ Keep search: tried windmill, chapel, crossroads and both castles. What worked: w
 - T2: no usable die. Free lines only (Rose Wrap, Blood for Blood+, Word, Trade). 154 to 108.
 - T3: Word on mind die (Vulnerable), Ward on body die (clears Barnacle). Tried Salve and Scar Tissue on the wrong die colour first.
 - T4: free Draw the Fever, Blood for Blood++ X=18 on gold die, kill. Reward: took nothing (deck lean).
+
+## The Saint Beneath (chapter boss, 640, win in 6 turns)
+- T1: free passives (Steady Pulse+, Rose Wrap), Word (Vulnerable), Blood for Blood++ X=18, Siphon. 640 to 448.
+- T2: Uneven Trade, Draw the Fever, free Ward. 442 to 380.
+- T3: Scar Tissue+ guard 44, Blow, Word, clear Barnacle. 371 to 348.
+- T4: Blood for Blood++ X=18 while Vulnerable: 348 to 170. Then Blow.
+- T5-6: Salve draw, Siphon, momentum surge Word, then Blood for Blood++ X=18 kills. VITAE 230 of 230 at the end.
+- Signatures: never used in the last two fights (Conviction stayed 0; I never scrapped a card).
