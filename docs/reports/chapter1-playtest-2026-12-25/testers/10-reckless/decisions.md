@@ -26,3 +26,4 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 20 | West Cliff Road | rest / upgrade | upgrade Double-Edged (9 to 13) | never rest | done | yes |
 | 21 | Elite relic Crimson Circlet (replaces Ruby Signet) | wear / satchel | wear | body +5, max +20 | worn | yes |
 | 22 | Back Lanes hazard | risk route | 4 cards, 2 dice | force 18 | 12/18, -3 VITAE, +2 potions | no, read die colours first |
+| 23 | Reward 9 | Bloodletting / Strike the Burning / Hedge Strike | Strike the Burning | attack | taken | yes |
