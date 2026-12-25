@@ -1821,3 +1821,134 @@
 {"t":"2026-12-25T17:36:18.102Z","screen":"/combat-encounter","action":"shot","args":["prefight","steps"],"file":"shots/120-prefight-steps.webp"}
 {"t":"2026-12-25T17:36:18.186Z","screen":"/combat-encounter","action":"tap","args":["195","730"]}
 {"t":"2026-12-25T17:36:22.443Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:36:27.736Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:36:30.244Z","screen":"/combat-encounter","action":"note","text":"Rose Wrap+ PAID purple (all fight thorns); Blow+gold; Draw In+blue; Quiet FREE"}
+{"t":"2026-12-25T17:36:31.382Z","screen":"/combat-encounter","action":"drag","args":["254","659","195","300","700"]}
+{"t":"2026-12-25T17:36:33.058Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:36:34.565Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","336","600"]}
+{"t":"2026-12-25T17:36:36.259Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:36:36.477Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:36:38.735Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:41.652Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:36:43.527Z","screen":"/combat-encounter","action":"shot","args":["bug","fan-label-vs-hit"],"file":"shots/121-bug-fan-label-vs-hit.webp"}
+{"t":"2026-12-25T17:36:44.665Z","screen":"/combat-encounter","action":"drag","args":["225","690","195","300","700"]}
+{"t":"2026-12-25T17:36:46.362Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:36:49.615Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","336","600"]}
+{"t":"2026-12-25T17:36:51.269Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:36:51.541Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:36:53.804Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:53.859Z","screen":"/combat-encounter","action":"note","text":"Blow+gold"}
+{"t":"2026-12-25T17:36:55.281Z","screen":"/combat-encounter","action":"drag","args":["234","658","195","300","700"]}
+{"t":"2026-12-25T17:36:56.991Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:36:58.497Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","336","600"]}
+{"t":"2026-12-25T17:37:00.171Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:00.429Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:37:02.696Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:37:04.753Z","screen":"/combat-encounter","action":"note","text":"Draw In+blue (kept guard)"}
+{"t":"2026-12-25T17:37:06.214Z","screen":"/combat-encounter","action":"drag","args":["195","656","195","300","700"]}
+{"t":"2026-12-25T17:37:07.868Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:09.130Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","336","600"]}
+{"t":"2026-12-25T17:37:10.842Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:11.033Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:37:13.312Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:37:14.563Z","screen":"/combat-encounter","action":"drag","args":["312","659","195","300","700"]}
+{"t":"2026-12-25T17:37:16.225Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:17.419Z","screen":"/combat-encounter","action":"drag","args":["78","659","195","300","700"]}
+{"t":"2026-12-25T17:37:19.075Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:19.240Z","screen":"/combat-encounter","action":"tap","args":["368","828"]}
+{"t":"2026-12-25T17:37:25.026Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:37:27.500Z","screen":"/combat-encounter","action":"shot","args":["fight8","turn3"],"file":"shots/122-fight8-turn3.webp"}
+{"t":"2026-12-25T17:37:27.581Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:37:30.171Z","screen":"/combat-encounter","action":"note","text":"Open Vein+purple first (TETHER), then sacrifices"}
+{"t":"2026-12-25T17:37:31.330Z","screen":"/combat-encounter","action":"drag","args":["325","660","195","300","700"]}
+{"t":"2026-12-25T17:37:32.994Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:34.246Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","336","600"]}
+{"t":"2026-12-25T17:37:35.920Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:36.106Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:37:38.382Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:37:40.824Z","screen":"/combat-encounter","action":"note","text":"Blood for Blood FREE, Scar FREE guard, Shield Bash FREE guard"}
+{"t":"2026-12-25T17:37:41.979Z","screen":"/combat-encounter","action":"drag","args":["234","658","195","300","700"]}
+{"t":"2026-12-25T17:37:43.638Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:44.878Z","screen":"/combat-encounter","action":"drag","args":["78","661","195","300","700"]}
+{"t":"2026-12-25T17:37:46.535Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:48.062Z","screen":"/combat-encounter","action":"drag","args":["312","661","195","300","700"]}
+{"t":"2026-12-25T17:37:49.717Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:37:51.471Z","screen":"/combat-encounter","action":"note","text":"END"}
+{"t":"2026-12-25T17:37:51.534Z","screen":"/combat-encounter","action":"tap","args":["368","828"]}
+{"t":"2026-12-25T17:37:57.344Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:37:59.116Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:38:01.420Z","screen":"/combat-encounter","action":"note","text":"Siphon+purple LEECH; Blow+red sheds Barnacle"}
+{"t":"2026-12-25T17:38:02.578Z","screen":"/combat-encounter","action":"drag","args":["80","640","195","300","700"]}
+{"t":"2026-12-25T17:38:04.240Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:38:07.394Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","271","600"]}
+{"t":"2026-12-25T17:38:09.085Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:38:09.382Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:38:11.645Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:13.144Z","screen":"/combat-encounter","action":"drag","args":["312","659","195","300","700"]}
+{"t":"2026-12-25T17:38:14.845Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:38:16.077Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","336","600"]}
+{"t":"2026-12-25T17:38:17.750Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:38:18.012Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:38:20.275Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:21.777Z","screen":"/combat-encounter","action":"drag","args":["78","662","195","300","700"]}
+{"t":"2026-12-25T17:38:23.539Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:38:25.511Z","screen":"/combat-encounter","action":"note","text":"Ward FREE, END"}
+{"t":"2026-12-25T17:38:26.677Z","screen":"/combat-encounter","action":"drag","args":["195","656","195","300","700"]}
+{"t":"2026-12-25T17:38:28.357Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:38:28.500Z","screen":"/combat-encounter","action":"tap","args":["368","828"]}
+{"t":"2026-12-25T17:38:34.300Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:38:35.933Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:38:39.127Z","screen":"/combat-encounter","action":"note","text":"hold signature to read it"}
+{"t":"2026-12-25T17:38:40.811Z","screen":"/combat-encounter","action":"hold","args":["44","221","1500"]}
+{"t":"2026-12-25T17:38:41.764Z","screen":"/combat-encounter","action":"shot","args":["fight8","signature-hold"],"file":"shots/123-fight8-signature-hold.webp"}
+{"t":"2026-12-25T17:38:45.447Z","screen":"/combat-encounter","action":"note","text":"tap Owed in Blood signature icon"}
+{"t":"2026-12-25T17:38:45.520Z","screen":"/combat-encounter","action":"tap","args":["44","271"]}
+{"t":"2026-12-25T17:38:47.789Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:48.041Z","screen":"/combat-encounter","action":"shot","args":["fight8","signature-tap"],"file":"shots/124-fight8-signature-tap.webp"}
+{"t":"2026-12-25T17:38:50.381Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:38:53.396Z","screen":"/combat-encounter","action":"note","text":"Ward+purple, Draw In FREE, END"}
+{"t":"2026-12-25T17:38:54.509Z","screen":"/combat-encounter","action":"drag","args":["254","659","195","300","700"]}
+{"t":"2026-12-25T17:38:56.198Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:38:57.692Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","336","600"]}
+{"t":"2026-12-25T17:38:59.374Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:38:59.493Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"APPLY\"","line":"note \"Ward+purple, Draw In FREE, END\"; drag 254 659 195 300 700; wait 900; drag 233 511 195 336 600; wait 900; tap \"APPLY\"; wait 1500; drag 312 662 195 300 700; wait 900; tap 368 828; wait 5000; see"}
+{"t":"2026-12-25T17:39:04.909Z","screen":"/combat-encounter","action":"drag","args":["312","661","195","300","700"]}
+{"t":"2026-12-25T17:39:06.619Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:39:07.842Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","336","600"]}
+{"t":"2026-12-25T17:39:09.521Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:39:11.589Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:39:13.884Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:39:14.055Z","screen":"/combat-encounter","action":"tap","args":["368","828"]}
+{"t":"2026-12-25T17:39:19.851Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:39:22.012Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:39:25.094Z","screen":"/combat-encounter","action":"note","text":"Word+blue VULN, Blows FREE, END"}
+{"t":"2026-12-25T17:39:26.258Z","screen":"/combat-encounter","action":"drag","args":["254","659","195","300","700"]}
+{"t":"2026-12-25T17:39:27.971Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:39:29.241Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","336","600"]}
+{"t":"2026-12-25T17:39:30.948Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:39:31.206Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:39:33.503Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:39:34.741Z","screen":"/combat-encounter","action":"drag","args":["312","662","195","300","700"]}
+{"t":"2026-12-25T17:39:36.436Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:39:37.657Z","screen":"/combat-encounter","action":"drag","args":["195","656","195","300","700"]}
+{"t":"2026-12-25T17:39:39.339Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:39:40.841Z","screen":"/combat-encounter","action":"drag","args":["136","659","195","300","700"]}
+{"t":"2026-12-25T17:39:42.525Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:39:42.666Z","screen":"/combat-encounter","action":"tap","args":["368","828"]}
+{"t":"2026-12-25T17:39:48.434Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:39:50.929Z","screen":"/combat-encounter","action":"note","text":"Siphon/Open Vein FREE, Scar guard; END; LEECH+thorns finish"}
+{"t":"2026-12-25T17:39:52.090Z","screen":"/combat-encounter","action":"drag","args":["254","659","195","300","700"]}
+{"t":"2026-12-25T17:39:53.798Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:39:55.340Z","screen":"/combat-encounter","action":"drag","args":["195","656","195","300","700"]}
+{"t":"2026-12-25T17:39:57.015Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:39:57.230Z","screen":"/combat-encounter","action":"tap","args":["368","828"]}
+{"t":"2026-12-25T17:40:03.072Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:40:06.740Z","screen":"/combat-encounter","action":"shot","args":["reward","steps"],"file":"shots/125-reward-steps.webp"}
+{"t":"2026-12-25T17:40:06.791Z","screen":"/combat-encounter","action":"tap","args":["77","724"]}
+{"t":"2026-12-25T17:40:08.241Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:40:09.495Z","screen":"/combat-encounter","action":"drag","args":["195","600","195","300","500"]}
+{"t":"2026-12-25T17:40:10.976Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:40:11.345Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
+{"t":"2026-12-25T17:40:11.809Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:40:11.810Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:40:16.407Z","screen":"/exploration","action":"wait","args":["4000"]}
