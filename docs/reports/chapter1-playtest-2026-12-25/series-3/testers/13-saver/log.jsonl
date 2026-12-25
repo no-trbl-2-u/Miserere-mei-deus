@@ -2554,3 +2554,6 @@
 {"t":"2026-12-25T17:49:09.007Z","screen":"/character","action":"wait","args":["1500"]}
 {"t":"2026-12-25T17:49:09.183Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T17:49:11.438Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:49:17.457Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:49:19.736Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:49:19.885Z","screen":"/exploration","action":"shot","args":["map","upper-town"],"file":"shots/092-map-upper-town.webp"}
