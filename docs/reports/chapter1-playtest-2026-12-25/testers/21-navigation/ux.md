@@ -40,3 +40,4 @@
 | 31 | hazard | dice state tells what they fit | die dragged onto a card bounces back with no message; APPLY buttons seemed to do nothing while the clock ran | 3 | 233 | say why; no clock on first tries |
 | 32 | hazard | know a goal is possible | needed Force 18; red cards, no red die, no way to reach it; fell to 38% and scarred | 3 | 256 | guarantee a route or show "best possible" |
 | 33 | quest | "Bring: X" says where to look, or lists it in Errands | lighthouse card asks for "The Paid Key"; only LEAVE; not listed in Errands; no hint | 4 | 283 | add errand with a lead |
+| 34 | cache | option wording matches result | "Read the last page of the watch log" gave a card, showed no log | 2 | 307 | show the page, or say "take a card" |
