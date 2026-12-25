@@ -7,11 +7,11 @@ Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-20
 
 ## State of Chapter 1 today
 
-Series 1 is running. Only one tester has pushed (01-defender-a): level 5, twenty stops, ten fights won, four hazards failed, no defeat.
+Series 1 is running. Only one tester has pushed (01-defender-a): level 6, twenty-three stops, twelve fights won, four hazards failed and the fifth cleared, no defeat.
 
 What works: the opening, cutscenes, Spare/Finish, the potion dialog, and the elite (The Wrecker) as a fight with a real choice.
 
-What does not: the difficulty has a cliff. Nine normal fights never cost more than 6 VITAE (F03); the elite then cost 82% (F14). Normal fights against WARD foes are long and safe (F11), drawn from the same four foes (F13). Every hazard is failed, though an AI driver against a clock proves little (F05).
+What does not: the difficulty has a cliff. Nine normal fights never cost more than 6 VITAE (F03); the elite then cost 82% (F14). Normal fights against WARD foes are long and safe (F11), drawn from the same four foes (F13). The first four hazards were failed and the fifth cleared once the tester had worked out the rules alone (F05).
 
 Reading the game is the main friction: missed dice (F01), a hand that hides its own text (F02), keywords with no help on rewards (F04), blind cache and village choices (F06, F07), level up with COMMIT off screen (F09), an unequipped purchase (F12). One real bug: a harmless audio error shown as a crash (F08).
 
@@ -25,7 +25,7 @@ All of this is one deck, one playstyle, one road. No tuning conclusion yet.
 | F02 | Hand overlap hides text, mis-grabs | 3 | 60 | S1: 01 |
 | F03 | Nine fights, none over 6% VITAE lost | 3 | 55 | S1: 01 |
 | F04 | Reward keywords have no help | 2 | 55 | S1: 01 |
-| F05 | Hazards failed under the clock (4 of 4) | 2 | 40 | S1: 01 |
+| F05 | Hazards failed four times, then cleared: untaught, learnable | 2 | 45 | S1: 01 |
 | F06 | Cache choice is blind | 2 | 65 | S1: 01 |
 | F07 | Village buttons show no prices | 2 | 65 | S1: 01 |
 | F08 | Audio error shown as "previous session crashed" | 3 | 85 | S1: 01 |
@@ -52,7 +52,7 @@ S1: 01-defender-a (10 fights, 4 hazards, 2 villages, level 5; 212 shots, 13 open
 
 ## Evidence commit last read
 
-`e6b7cae` (2026-12-25 08:15 UTC).
+`9487ea3` (2026-12-25 08:33 UTC).
 
 ## Still unknown
 

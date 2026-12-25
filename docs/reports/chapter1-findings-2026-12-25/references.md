@@ -95,6 +95,13 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) item 25 | F15 |
 | [01 playstyle.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/playstyle.md) tooling note | README (testers read) |
 
+## Evidence (S1), commit 9487ea3
+
+| Source | Used by |
+|---|---|
+| [01 decisions.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/9487ea3/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md) 33 | F05 |
+| [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/9487ea3/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) rows 11-12 | F05, F03 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
