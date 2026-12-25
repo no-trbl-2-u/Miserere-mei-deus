@@ -1069,3 +1069,4 @@
 - 2026-12-25 · 163.3 (alias: TK1c) · Preview builds refuse the owner token; release:apk attaches the APK · bfc384b9..bfc384b9 (#2334)
 - 2026-12-25 · 163 · spec complete: The published APK carries a tester token that can only post · pinned by scripts/check-baked-token.test.mjs and scripts/release-apk.test.mjs · deleted in (this commit)
 - 2026-12-25 · 336.1 (alias: SW1a) · The satchel counts and names every worn set · 9a393a72..484f4578 (#2343)
+- 2026-12-25 · 336.2 (alias: SW1b) · The satchel opens on a window of five worn panes · 348564ff..aacf4f77 (#2344)
