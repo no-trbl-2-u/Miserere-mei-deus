@@ -14,3 +14,6 @@ Siphon face shows a purple cube, detail says Heart/Wild; Draw the Fever face sho
 
 ## B5 (sev 2) Deck list numbers differ from combat numbers
 Deck: Word +25%, Blow "Deal 5 VITAE", Draw the Fever DEAL 4. Combat card: Word 35%, Blow DEAL 3, Fever DEAL 2. shots/013 vs 024/025/028.
+
+## B6 (sev 2) Single tap on a visited map node travels at once
+Steps: after fight 1 tap an adjacent already-visited node. Expected: preview with "Travel here" like unvisited nodes. Actual: hero moves immediately. 1/1 (again on return). shots/046.

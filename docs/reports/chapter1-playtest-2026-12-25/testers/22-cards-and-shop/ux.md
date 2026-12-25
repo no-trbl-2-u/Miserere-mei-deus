@@ -21,3 +21,8 @@
 ## Delighted
 - "drag a die onto your card · APPLY to commit" + APPLY label naming the die; drag-down cancels. SEEN shots/030.
 - Status icons explain themselves well on tap (WARD, UNBROKEN). SEEN log.
+
+## More (fight 2, reward 2)
+14. [sev 3] Blank dice (hollow ring) are only dimmed; nothing says "blank". In fight 2 turn 1 three of four dice were unusable with no explanation. SEEN shots/050.
+15. [sev 2] Status "intensity 10 · 0 turns left" on the foe's WARD reads as contradictory. SEEN log.
+16. [sev 2] Two staged cards are possible; a die drops on one of them without choice, and dragging the die between them does nothing. SEEN shots/052 area, log.
