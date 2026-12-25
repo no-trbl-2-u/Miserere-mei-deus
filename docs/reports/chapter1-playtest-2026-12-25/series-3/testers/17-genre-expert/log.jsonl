@@ -2692,3 +2692,46 @@
 {"t":"2026-12-25T18:01:57.599Z","screen":"/combat-encounter","action":"note","text":"skip: 13 cards is enough"}
 {"t":"2026-12-25T18:01:57.779Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T18:02:02.510Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:02:12.247Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:02:14.520Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:02:14.627Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T18:02:16.907Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:02:17.033Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T18:02:18.327Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:02:18.582Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T18:02:21.343Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:02:21.569Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:02:23.808Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:02:23.880Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:02:25.845Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:02:26.867Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T18:02:29.142Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:02:29.298Z","screen":"/exploration","action":"shot","args":["map","lighthouse-path"],"file":"shots/090-map-lighthouse-path.webp"}
+{"t":"2026-12-25T18:02:32.979Z","screen":"/exploration","action":"tap","args":["132","346"]}
+{"t":"2026-12-25T18:02:34.563Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:02:34.769Z","screen":"/exploration","action":"note","text":"Lighthouse: quest 2"}
+{"t":"2026-12-25T18:02:34.901Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:02:39.620Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:02:41.419Z","screen":"/cutscene","action":"shot","args":["cutscene","lighthouse"],"file":"shots/091-cutscene-lighthouse.webp"}
+{"t":"2026-12-25T18:02:41.436Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:02:42.854Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:02:42.885Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:02:44.299Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:02:44.334Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:02:45.756Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:02:45.785Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:02:49.505Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:02:52.236Z","screen":"/item-reward","action":"shot","args":["reward","siphoning-blade"],"file":"shots/092-reward-siphoning-blade.webp"}
+{"t":"2026-12-25T18:02:52.236Z","screen":"/item-reward","action":"note","text":"keep Opening Blade: healing surplus"}
+{"t":"2026-12-25T18:02:52.277Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T18:02:57.002Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:02:58.648Z","screen":"/quest","action":"shot","args":["quest","paid-key"],"file":"shots/093-quest-paid-key.webp"}
+{"t":"2026-12-25T18:02:58.709Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:03:03.429Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:03:06.788Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:03:10.561Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:03:10.670Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:03:12.632Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:03:13.634Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T18:03:15.896Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:03:16.049Z","screen":"/exploration","action":"shot","args":["map","quest3"],"file":"shots/094-map-quest3.webp"}
