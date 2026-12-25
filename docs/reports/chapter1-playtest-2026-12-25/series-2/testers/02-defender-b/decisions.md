@@ -43,3 +43,4 @@
 - Picked: Oath (gold), Turn the Stones (red), then free Iron Grip/Sure Footing. Ended 23/27 (shot 038: FELL SHORT).
 - Would not do again: red die belonged on Iron Grip (would have reached 27 by my count, GUESS).
 ## D8 Reward (Coralback): Purifying Light / Draw In (GUARD kept) / Steady Pulse. Picked Draw In. Again: yes.
+## D9 Reward (Bilge-Stalker): Steady Pulse / Returned Twofold / Overgrowth (2x THORNS). Picked Overgrowth. Again: yes.
