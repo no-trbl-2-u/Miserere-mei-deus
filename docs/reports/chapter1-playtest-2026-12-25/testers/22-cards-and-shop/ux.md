@@ -76,3 +76,4 @@
 38. [sev 3] "The Light He Saw" says "climb to the dark tower" but the map has no marker, label or route for it. Tapping the quest banner opens the journal, not the map. SEEN shots/169, 170. Fix: mark the target node.
 39. [sev 2] Tapping a far node does nothing and says nothing; only adjacent nodes preview. SEEN log, end of run.
 40. [sev 2] Map zoomed out is mostly fog and node icons are unreadable. SEEN shots/170, 171.
+41. [sev 2] Cache choice "Take the goods" does not say what the goods are before taking. SEEN shots/180.

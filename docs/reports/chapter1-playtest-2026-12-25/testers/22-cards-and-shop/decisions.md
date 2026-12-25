@@ -77,3 +77,6 @@
 
 ## Fight 11 (Brine-Widow L4)
 - Finish instead of Spare: a Blood Price card offer and shillings (+12), no potion. Spare (fight 5) gave a potion, no card. Again: depends on what is wanted; screen does not say.
+
+## Pier End cache
+- Take a card or take the goods (2 potions + 8 shillings). Took goods. Screen did not list the goods before choosing. Again: yes.
