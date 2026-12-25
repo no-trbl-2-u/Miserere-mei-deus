@@ -23,3 +23,4 @@
 
 ## Delight
 - Hazard: rules card before the clock; 27/27 with 16 s to spare felt great. Meter and FORCE/ESCAPE split are clear.
+10. **VULNERABLE uncapped** | Reached 280% in one fight; the badge shows a bare "280" with no unit. Sev 2. Fix: show +280% and say what it applies to. SEEN.

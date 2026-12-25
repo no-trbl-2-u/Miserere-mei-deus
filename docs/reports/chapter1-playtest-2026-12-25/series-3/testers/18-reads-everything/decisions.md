@@ -43,3 +43,6 @@
 ## 11. The Wreck hazard (safe route, goal F+E 27, 60 s)
 - Picked: Unbroken Oath (yellow die, 6+6, draw 2), Sure Footing free, Iron Grip (red die), Headlong Dive free = 27/27. Cleared with 16 s left.
 - Again: yes. The rules card before FACE IT is essential.
+
+## 12. Harbour Steps Coralback
+- Stacked VULNERABLE (Crack the Armour + Words) to 280%; Blows then hit hard. Ward 16 barely mattered. Took no card.
