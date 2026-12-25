@@ -52,3 +52,6 @@
 ## Stop 19: Bridge Approach (Bilge-Stalker L5, 140 VITAE)
 - Turn 1: Word (VULNERABLE 70%) then Blood for Blood at X=12: 51 damage for 12 VITAE, healed back by LEECH. Win in 5 rounds, ended 182/182. Again: yes.
 - Mercy check: Spare. Paid 23 shillings, Bloodward Mail (SACRIFICE gives GUARD), journal entry. Kept Bracing Coat (only one SACRIFICE card).
+
+## Stop 21: Back Lanes (hazard, FORCE 18 ESCAPE 4)
+- Read the Wind + purple die, Iron Grip and Dead-Man Haul free: 12/18. Fell short 66%: +10 XP, Healing Potion, -4 VITAE. Still cannot tell how to work APPLY under time pressure.
