@@ -12,3 +12,4 @@
 
 ## Delights
 - Art and mood; node preview with BACK / TRAVEL HERE (014); card inspect with plain keyword tooltips (020); reward hold shows both free and die values.
+11. After fights the map text prints over the bottom bar ("you have not yet fallen", "the jar holds 3 souls") in the see output only; not visible. Sev 1. GUESS.
