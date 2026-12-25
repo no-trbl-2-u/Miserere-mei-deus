@@ -58,3 +58,7 @@
 
 ## D15 Level 6 point
 - Pick: Heart (12, VITAE 188). Why: heart cards are the engine. Again: yes.
+
+## D16 Glass-Boy: spare (mercy upgraded Dawn Bulwark). Again: yes.
+## D17 Siphoning Blade: wear now (heal 3 per deal). Again: yes.
+## D18 The Paid Key: accept. Again: yes.

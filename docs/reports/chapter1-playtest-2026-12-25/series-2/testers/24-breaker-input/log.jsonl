@@ -3751,3 +3751,29 @@
 {"t":"2026-12-25T13:21:03.620Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:21:07.679Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T13:21:08.650Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:21:14.237Z","screen":"/exploration","action":"note","text":"the Lighthouse"}
+{"t":"2026-12-25T13:21:14.298Z","screen":"/exploration","action":"tap","args":["56","336"]}
+{"t":"2026-12-25T13:21:17.211Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:21:17.767Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:21:22.499Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:21:22.725Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T13:21:26.253Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:21:28.182Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:21:28.349Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:21:30.276Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:21:30.414Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:21:32.343Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:21:32.483Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:21:36.217Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:21:36.428Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:21:38.813Z","screen":"/item-reward","action":"note","text":"wear Siphoning Blade: heal on each deal"}
+{"t":"2026-12-25T13:21:38.876Z","screen":"/item-reward","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T13:21:43.107Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:21:43.309Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:21:45.245Z","screen":"/quest","action":"note","text":"accept the Paid Key"}
+{"t":"2026-12-25T13:21:45.297Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:21:49.534Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:21:49.721Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:21:53.219Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T13:21:57.840Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:21:59.237Z","screen":"/exploration","action":"look","args":[]}
