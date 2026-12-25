@@ -5,3 +5,4 @@
 - Elite Cave Choir (6 rounds, 29 VITAE lost): fair; VULNERABLE stacking to 74% plus Forfeit Strike+ decided it.
 - The Wreck hazard: goal 27 cleared exactly on the first look.
 - Hazards (River Meadow Force 18+Escape 10 in 60s, Foothills 19): both fell short (55%, 68%). Cost small (-5, -2 VITAE) and still pay a potion and 10 XP, so failing has no sting. Caveat: the 60s timer was spent through a scripted-command driver, so time pressure here is not comparable to a person. SEEN (log).
+- Late hazards (Chapel Force 19, Switchbacks 17 combined) scored 0% and 17% and scar max VITAE; five dealt cards could not reach the goal in my hands. Feels unfair vs fights, which were easy (SEEN). Caveat: tool-driven timing and my weak grasp of the hazard UI.
