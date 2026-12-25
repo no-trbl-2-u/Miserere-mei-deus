@@ -2385,3 +2385,8 @@
 {"t":"2026-12-25T12:37:01.932Z","screen":"/character","action":"tap","args":["120","553"]}
 {"t":"2026-12-25T12:37:05.429Z","screen":"/character","action":"wait","args":["2500"]}
 {"t":"2026-12-25T12:37:05.806Z","screen":"/character","action":"shot","args":["levelup","six"],"file":"shots/072-levelup-six.webp"}
+{"t":"2026-12-25T12:37:14.431Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:37:17.019Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:37:17.434Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:37:19.925Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:37:20.777Z","screen":"/exploration","action":"look","args":[]}
