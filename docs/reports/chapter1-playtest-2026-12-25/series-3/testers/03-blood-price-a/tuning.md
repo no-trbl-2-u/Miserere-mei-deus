@@ -5,3 +5,4 @@
 - Elite Saltwick Swarm (row 6): 12 rounds, 162->156. THORNS 3 + LEECH 14 did the work; after LEECH 14 the fight is a wait (5 turns of END). Danger low for an elite.
 - Brine-Widow (row 7): 9 rounds, VITAE 154 -> 165 (LEECH heal). With Heart 14+ one turn of Open Vein + Draw the Fever+ decides the fight; the rest is END.
 - Coralback (row 8): LEECH 26 x 9 turns after one turn. LEECH stacks have no cap and pass WARD; once built the fight is decided and the rest is END presses.
+- Row 11 Coralback, 6 rounds, VITAE 173/182 after. Since the village (grey cards out) fights got faster, not harder.

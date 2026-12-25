@@ -9,3 +9,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Coralback",4,16,176,171,13,win,0,low,hand
 "Bilge-Stalker",4,16,176,170,16,win,0,low,hand
 "Brine-Widow",4,17,170,176,12,win,0,low,hand
+"Coralback",5,14,181,173,6,win,0,low,hand
