@@ -17,3 +17,6 @@
 
 ## Riverbank cache
 - Card vs goods: took goods (2 greater potions, 6 shillings). Deck already 12; potions are insurance. Again: yes.
+
+## Hazard: Manor Road (cleared, 13/13)
+- Used Read the Wind's convert to get a third die, then Dive/Haul/Stones with dice. Exactly 13. Again: yes. Count combined totals before playing.
