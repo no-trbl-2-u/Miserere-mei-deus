@@ -16,3 +16,5 @@
 | Sea Cave elite | fight (required) | fight | - | win 7 rounds, 154 to 164 VITAE | yes |
 | Elite reward | Steady Pulse / Absolve / Blood for Blood / upgrade Siphon / nothing | upgrade Siphon | no dilution | - | yes |
 | Level 3 point | Heart / Body / Mind | Heart 9 | LEECH scaling | 170 VITAE | yes |
+| Village | rest / shop / smith | remove Ward (5); upgrade Draw the Fever (5); hone every die to one miss (27) | full VITAE; dice are the limit on LEECH | 9 faces honed, 85 shillings left | yes |
+| Smith exit | TAKE THEM AND GO / LET THE COALS DIE | first LET THE COALS DIE (mistake: lost the work), then redid with TAKE THEM AND GO | misread label | - | no |
