@@ -54,3 +54,4 @@
 ## H2 Back Lanes hazard (FORCE 18, ESCAPE 4)
 - Picked: blue die on Sure Footing, purple on Read the Wind; APPLY taps did not register; confirmed with free cards. Fell short 66%, -4 VITAE.
 ## D12 Reward (Coralback 3): Spread the Mantle / Steady Pulse / Draw the Fever. Picked nothing (no Defender). Level 4: HEART.
+## D13 Reward (Bilge-Stalker 2): Draw the Fever / Mended Wrath / Polished Shell. Picked Polished Shell (Defender).
