@@ -380,6 +380,11 @@ describe('ItemGrid: a drag gesture beside the tap', () => {
         }
     });
 
+    it("a tile's art takes no pointer, so a browser cannot drag the picture instead", () => {
+        const { tree } = withAllProviders(<DragHarness />);
+        expect(render(tree).getByTestId('item-art-sword-basic').props.pointerEvents).toBe('none');
+    });
+
     it('only equipment tiles carry the drag; every tile still taps', () => {
         const { tree } = withAllProviders(<DragHarness />);
         const rendered = render(tree);
