@@ -1254,3 +1254,36 @@
 {"t":"2026-12-25T17:20:49.010Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T17:20:51.300Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T17:20:51.503Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:20:57.917Z","screen":"/exploration","action":"shot","args":["map","after-elite"],"file":"shots/104-map-after-elite.webp"}
+{"t":"2026-12-25T17:20:57.992Z","screen":"/exploration","action":"tap","args":["260","413"]}
+{"t":"2026-12-25T17:21:00.335Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:21:02.685Z","screen":"/exploration","action":"shot","args":["map","camp-panel"],"file":"shots/105-map-camp-panel.webp"}
+{"t":"2026-12-25T17:21:02.876Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:21:07.102Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:21:09.205Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:21:10.826Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:21:10.858Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:21:12.480Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:21:12.519Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:21:14.140Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:21:14.170Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:21:15.792Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:21:15.820Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:21:17.439Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:21:17.473Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:21:21.199Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:21:23.299Z","screen":"/quest","action":"shot","args":["quest","camp-turnin"],"file":"shots/106-quest-camp-turnin.webp"}
+{"t":"2026-12-25T17:21:23.374Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T17:21:26.599Z","screen":"/item-reward","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:21:26.696Z","screen":"/item-reward","action":"shot","args":["quest","after-turnin"],"file":"shots/107-quest-after-turnin.webp"}
+{"t":"2026-12-25T17:21:29.426Z","screen":"/item-reward","action":"shot","args":["reward","ruby-signet"],"file":"shots/108-reward-ruby-signet.webp"}
+{"t":"2026-12-25T17:21:29.426Z","screen":"/item-reward","action":"note","text":"wear Ruby Signet: +5 Heart, LEECH scales with heart"}
+{"t":"2026-12-25T17:21:29.451Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T17:21:33.182Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:21:35.116Z","screen":"/quest","action":"shot","args":["quest","step2-accept"],"file":"shots/109-quest-step2-accept.webp"}
+{"t":"2026-12-25T17:21:35.162Z","screen":"/quest","action":"tap","args":["288","779"]}
+{"t":"2026-12-25T17:21:38.391Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:21:38.474Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T17:21:40.059Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:21:43.343Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:21:43.743Z","screen":"/exploration","action":"look","args":[]}
