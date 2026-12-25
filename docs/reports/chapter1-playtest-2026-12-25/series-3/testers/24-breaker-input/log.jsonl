@@ -2672,3 +2672,50 @@
 {"t":"2026-12-25T18:02:41.828Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:02:44.345Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:02:44.776Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:02:53.036Z","screen":"/exploration","action":"drag","args":["80","300","270","330","500"]}
+{"t":"2026-12-25T18:02:55.367Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:02:55.880Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:02:58.679Z","screen":"/exploration","action":"tap","args":["274","432"]}
+{"t":"2026-12-25T18:03:01.615Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:03:02.458Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:03:04.687Z","screen":"/exploration","action":"shot","args":["map","toward-lighthouse"],"file":"shots/138-map-toward-lighthouse.webp"}
+{"t":"2026-12-25T18:03:07.227Z","screen":"/exploration","action":"tap","args":["266","440"]}
+{"t":"2026-12-25T18:03:10.130Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:03:10.893Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:03:13.423Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:03:15.966Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:03:16.778Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:03:20.250Z","screen":"/exploration","action":"drag","args":["120","300","220","300","500"]}
+{"t":"2026-12-25T18:03:22.465Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:03:23.272Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:03:25.938Z","screen":"/exploration","action":"tap","args":["136","364"]}
+{"t":"2026-12-25T18:03:28.740Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:03:29.260Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:03:31.029Z","screen":"/exploration","action":"tap","args":["182","414"]}
+{"t":"2026-12-25T18:03:34.153Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:03:34.590Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:03:39.163Z","screen":"/exploration","action":"tap","args":["301","440"]}
+{"t":"2026-12-25T18:03:42.754Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:03:43.636Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:03:46.345Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:03:47.272Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:03:49.240Z","screen":"/exploration","action":"tap","args":["74","370"]}
+{"t":"2026-12-25T18:03:52.191Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:03:53.156Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:03:55.897Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:04:00.639Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:04:00.760Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:04:02.519Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:04:07.251Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:04:07.324Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:04:09.814Z","screen":"/rest","action":"note","text":"rest: VITAE 122/201 scarred, chose Rest over upgrade"}
+{"t":"2026-12-25T18:04:09.836Z","screen":"/rest","action":"tap","args":["98","342"]}
+{"t":"2026-12-25T18:04:13.585Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:04:13.676Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:04:15.485Z","screen":"/rest","action":"tap","args":["195","680"]}
+{"t":"2026-12-25T18:04:20.211Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:04:20.304Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:04:23.853Z","screen":"/rest","action":"note","text":"rest said Cave Choir is back at the Sea Cave; scar max VITAE stayed 201"}
+{"t":"2026-12-25T18:04:24.026Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:04:28.231Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:04:29.353Z","screen":"/exploration","action":"look","args":[]}
