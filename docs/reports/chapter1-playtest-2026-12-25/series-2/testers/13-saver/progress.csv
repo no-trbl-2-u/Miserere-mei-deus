@@ -22,3 +22,4 @@ stop,level,health,money,deck,relics_and_gear
 "hamlet rise",6,"218/218",213,"Blow+, Blow x2, Ward x2, Word x2, Rose Wrap, Siphon+, Draw the Fever, Reclaim, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; potions: Healing x3, Greater x3, Minor x6"
 "tower switchbacks (hazard)",6,"218/218",213,"Blow+, Blow x2, Ward x2, Word x2, Rose Wrap, Siphon+, Draw the Fever, Reclaim, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; potions: Healing x4, Greater x3, Minor x6"
 "clifftop chapel (hazard)",6,"206/213 (scarred)",225,"Blow+, Blow x2, Ward x2, Word x2, Rose Wrap, Siphon+, Draw the Fever, Reclaim, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; potions: Healing x5+, Greater x4, Minor x6"
+"west cliff road rest",6,"206/213",225,"Blow+, Blow x2, Ward x2, Word x2, Rose Wrap, Siphon+, Draw the Fever+, Reclaim, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; potions: Healing x5, Greater x4, Minor x6"
