@@ -13,3 +13,7 @@
 - Rose Wrap with a die (thorns all fight): yes. Dove button (MERCY) spent 4 Conviction by curiosity; it healed foe then burst. Would repeat only knowing the effect.
 ## Reward: Mended Wrath / Dawn Bulwark / Briar Surge
 - Picked Briar Surge (thorns synergy). Would repeat.
+## Fight 4 Coralback lv4 (win)
+- Rose Wrap with die first; Briar Surge after playing other cards. Would repeat.
+## Reward: Dawn Bulwark / Slow Drip / Transfusion
+- Picked Dawn Bulwark (guard). Would repeat.
