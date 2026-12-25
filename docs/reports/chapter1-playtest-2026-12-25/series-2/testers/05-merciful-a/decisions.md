@@ -14,3 +14,4 @@
 12. Fight 6: TANGLE + all-miss dice = a turn with nothing to play; ended turn.
 13. Wreck hazard (60 s timer): Unbroken Oath+gold, Iron Grip+red, Dive free, Sure Footing free. Totalled 23/27 (last card did not count). Cost 1 VITAE. Would apply each card and check the total before the next.
 14. Moored Ship rest: upgrade over 23 VITAE heal (HP 141/164). Mended Wrath+ (HEAL 4->6). Would repeat.
+15. Reward 7: Shared Mending over Bloodletting / Cracking Swing. Merciful.
