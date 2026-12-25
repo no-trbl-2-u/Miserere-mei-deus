@@ -41,3 +41,4 @@
 | 32 | hazard | know a goal is possible | needed Force 18; red cards, no red die, no way to reach it; fell to 38% and scarred | 3 | 256 | guarantee a route or show "best possible" |
 | 33 | quest | "Bring: X" says where to look, or lists it in Errands | lighthouse card asks for "The Paid Key"; only LEAVE; not listed in Errands; no hint | 4 | 283 | add errand with a lead |
 | 34 | cache | option wording matches result | "Read the last page of the watch log" gave a card, showed no log | 2 | 307 | show the page, or say "take a card" |
+| 35 | hazard | withdraw when the goal is impossible | no leave option after opening; forced to take scar | 3 | 315 | allow retreat |

@@ -41,3 +41,5 @@
 | 28 Hamlet Rise | north nodes; Paid Key still unknown | map only |
 | 29 Tower Switchbacks | tower top (gold marker) next | path preview |
 | 30 Old Watchtower | back to the Moored Ship; take the Sea Cave (sea door of the keep?) | Moored Ship story: drowned rowed to the sea door; my GUESS |
+| 31 Boat Sheds | Sea Cave | - |
+| 32 Clifftop Chapel | town kneels to the Saint Beneath under the keep; go to sea door | chapel story |
