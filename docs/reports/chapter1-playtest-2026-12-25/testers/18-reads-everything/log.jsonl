@@ -3219,3 +3219,43 @@
 {"t":"2026-12-25T10:29:14.744Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T10:29:14.745Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:29:18.484Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:29:21.467Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:29:24.249Z","screen":"/exploration","action":"tap","args":["148","263"]}
+{"t":"2026-12-25T10:29:26.777Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:29:28.541Z","screen":"/exploration","action":"note","text":"Manor Road hazard: red/purple card dice"}
+{"t":"2026-12-25T10:29:28.604Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:29:32.820Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:29:34.929Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T10:29:38.154Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:29:38.219Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:29:45.044Z","screen":"/hazard","action":"drag","args":["195","768","195","580","250"]}
+{"t":"2026-12-25T10:29:46.070Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:29:46.137Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T10:29:47.377Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:29:48.194Z","screen":"/hazard","action":"drag","args":["243","777","195","580","250"]}
+{"t":"2026-12-25T10:29:49.219Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:29:49.845Z","screen":"/hazard","action":"drag","args":["190","477","234","611","250"]}
+{"t":"2026-12-25T10:29:51.079Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:29:51.136Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:29:54.177Z","screen":"/hazard","action":"drag","args":["196","432","234","611","250"]}
+{"t":"2026-12-25T10:29:55.212Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:29:55.844Z","screen":"/hazard","action":"drag","args":["228","773","195","580","250"]}
+{"t":"2026-12-25T10:29:56.869Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:29:59.544Z","screen":"/hazard","action":"drag","args":["272","568","195","810","250"]}
+{"t":"2026-12-25T10:30:00.665Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T10:30:03.444Z","screen":"/hazard","action":"drag","args":["195","768","195","580","250"]}
+{"t":"2026-12-25T10:30:04.479Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:30:05.110Z","screen":"/hazard","action":"drag","args":["126","432","272","568","250"]}
+{"t":"2026-12-25T10:30:06.132Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:30:06.760Z","screen":"/hazard","action":"drag","args":["129","777","195","580","250"]}
+{"t":"2026-12-25T10:30:07.885Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T10:30:10.777Z","screen":"/hazard","action":"drag","args":["264","432","311","568","250"]}
+{"t":"2026-12-25T10:30:12.002Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:30:14.544Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T10:30:17.275Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:30:17.337Z","screen":"/hazard","action":"shot","args":["hazard","manor-result"],"file":"shots/145-hazard-manor-result.webp"}
+{"t":"2026-12-25T10:30:17.442Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T10:30:17.935Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:30:17.936Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:30:21.664Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:30:21.830Z","screen":"/exploration","action":"look","args":[]}
