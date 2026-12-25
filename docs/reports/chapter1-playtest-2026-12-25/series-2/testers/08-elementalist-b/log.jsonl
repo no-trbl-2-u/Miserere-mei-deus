@@ -3084,3 +3084,21 @@
 {"t":"2026-12-25T12:50:20.372Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T12:50:22.639Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:50:22.838Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:50:29.214Z","screen":"/exploration","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T12:50:31.193Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:50:31.266Z","screen":"/exploration","action":"note","text":"Keep gate: turn in the Paid Key"}
+{"t":"2026-12-25T12:50:31.446Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:50:36.163Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:50:38.854Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:50:43.078Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:50:43.148Z","screen":"/quest","action":"shot","args":["quest","keep-gate"],"file":"shots/059-quest-keep-gate.webp"}
+{"t":"2026-12-25T12:50:45.356Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T12:50:50.081Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:50:50.155Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T12:50:53.193Z","screen":"/item-reward","action":"note","text":"Wear Mirror Brooch: empty slot, +5 Mind, REFLECT signature"}
+{"t":"2026-12-25T12:50:53.251Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T12:50:57.978Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:51:01.526Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:51:05.243Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:51:05.317Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:51:09.133Z","screen":"/exploration","action":"wait","args":["3000"]}

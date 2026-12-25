@@ -47,3 +47,5 @@ Wear or satchel. Kept Opening Blade (2 Conviction per special feeds Open Hand). 
 Upgraded Weight of Grace (the MERCY finisher).
 ## D24 The Half-Taken (Tide-Gate elite)
 Reward: rares, none Elementalist, no relic. Upgrade instead (Siphon++ LEECH 6).
+## D25 Mirror Brooch
+Wore it (empty relic slot): +5 Mind, Borrowed Light (REFLECT 50%). Opens Defender lane. No Elementalist relic.
