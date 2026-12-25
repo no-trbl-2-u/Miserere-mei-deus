@@ -39,3 +39,9 @@
 - Options: take a card / take the goods.
 - Pick: goods (potion +6 shillings). Deck already does its job.
 - Again: yes.
+
+## D12 Brine-Widow at 1 VITAE
+- Options: Spare / Finish.
+- Pick: Spare. Why: finished the last one; breaker tries the other button.
+- Result: +15 mercy shillings, no card reward screen.
+- Again: yes, when the deck needs no more cards.

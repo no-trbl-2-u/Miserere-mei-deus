@@ -29,3 +29,4 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 22. Delight: pinch zoom-out shows the whole travelled map at once.
 23. Combat, staging | staging a second card replaces or clearly queues the first | two cards sit staged side by side with two APPLY buttons; the die went to neither on the first try | 2 | shots none | allow one staged card, or label which die goes where
 24. Delight: a wrong die says why ("only a MIND or WILD die can power Dawn Bulwark").
+25. Mercy summary "Damage by card" | lists thorns from Rose Wrap, my main damage | lists Fever, Blow, Bulwark, Word only; "Direct damage 139" with no thorns line | 2 | - | add a thorns/global row

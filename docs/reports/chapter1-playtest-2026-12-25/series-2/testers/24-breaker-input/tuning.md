@@ -10,3 +10,6 @@
 
 ## Fight 13: Bilge-Stalker L5 (140 VITAE)
 - 4 rounds, 174 -> 179 (ended higher than started). Rose Wrap+ thorns plus Siphon leech stacked to 22+ and 16; foe dropped 105 -> 9 in one foe turn. Danger 1/5. (SEEN, log)
+
+## Fight 14: Brine-Widow at L5 (140 VITAE)
+- 6 rounds, 182 -> 164 (self-cost of Rose Wrap+). Thorns reached 37 and leech 28 per turn; foe never threatened. Danger 1/5. (SEEN, log)
