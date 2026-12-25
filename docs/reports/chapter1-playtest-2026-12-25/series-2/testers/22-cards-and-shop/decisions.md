@@ -10,3 +10,5 @@
 | 7 | reward 4: Scarred Resolve / Spread the Mantle / Spite Growth / nothing | nothing | situational payoffs, keep deck at 13 | - | yes |
 | 8 | level 2 point: HEART / BODY / MIND | BODY | knew from rules: body scales my DEAL; screen says nothing | +12 max VITAE shown only after tapping + | yes |
 | 9 | reward 5: Absolve at Dawn / Shared Mending / Open Vein (rare) | Open Vein | rare; LEECH synergy | ? | ? |
+| 10 | level 3 point | BODY | damage | - | yes |
+| 11 | reward 6: Absolve at Dawn / Briar Surge / Draw the Fever / nothing | nothing | keep deck at 14 | - | yes |
