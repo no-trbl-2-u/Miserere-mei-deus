@@ -4,3 +4,6 @@
 2. Intro/cutscenes: skipped after the first line (story not under test for this persona).
 3. Quay-Crab fight: VULNERABLE first, then LEECH (Siphon, Draw the Fever); FREE Blows as chip. LEECH ignored the WARD and finished it. Would repeat.
 4. Reward 1: Scarred Resolve / Call Back a Kindness / Nettle Poke. No Blood Price card, took nothing to keep the deck at 10. Would repeat: yes.
+5. Road: Gallows Crossroads -> Field Road (north, guess toward the coast). Battle. Would repeat.
+6. Coralback: dice missed for 2 turns; played FREE lines, spent red die on Blow to drop Barnacle, banked gold, spent banked+pips on LEECH. Worked, but 9 rounds. Would repeat.
+7. Reward 2: Dawn Bulwark / Draw the Fever / Shield Bash. Took Draw the Fever (LEECH). Would repeat.
