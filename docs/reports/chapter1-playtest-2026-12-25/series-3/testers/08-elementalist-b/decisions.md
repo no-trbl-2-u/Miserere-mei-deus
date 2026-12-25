@@ -37,3 +37,7 @@
 - Word then Blood for Blood at X=12: 50 damage in one card. 3 turns. Would repeat.
 ## Fights 7-8 (Coralback, Bilge-Stalker) and level 4
 - Stack Word (VULNERABLE) then Forfeit Strike+ / Blood for Blood; LEECH from Siphon+ finishes. Spared Coralback for shillings (+30 with the wage). Level point: HEART again. Would repeat.
+## Harbour Town (151 shillings)
+- Anvil: 9 hones + 3 tempers + 1 upgrade (Draw the Fever+) for 47. Every die now 2 BOON, 3 MANA, 1 MISS. Best purchase of the run; would repeat first.
+- Shop: removed 2 Blows (5 + 10); the third removal was refused (deck floor 10). Skipped gear (Bulwark Mace opens no lane, Siphoning Blade comes from the quest).
+- Inn: rest 6 shillings.

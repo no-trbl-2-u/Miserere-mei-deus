@@ -1,1 +1,2 @@
 - Blood for Blood + VULNERABLE: one card took 50 of 93 VITAE for 12 VITAE paid (fight 6). Very strong at this VITAE level.
+- Anvil dice honing is very cheap: from 3-4 MISS faces per die to 1 for 27 shillings (fights 1-9 paid about 150). After it dead turns nearly vanish. GUESS: it removes most dice risk for the rest of the chapter.

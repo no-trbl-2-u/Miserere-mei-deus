@@ -12,3 +12,5 @@
 - Hazard (sev 3): a die dragged to the play area attached to the wrong staged card (Turn the Stones took the red die meant for Iron Grip), costing about 10 of 60 seconds. Suggest drop-on-card targeting with a clear highlight. SEEN shot 052.
 - Hazard (sev 2): powered numbers on the cards are tiny and overlap at 390 wide; reading five cards inside 60 seconds is tight. SEEN shot 050.
 - Delight: hazard result screen lists GAINED and LOST plainly (shot 056).
+- Shop (sev 1): the deck-floor refusal text ends with two periods and uses the id 'grey-ward' (shot 138). Show the card name.
+- Smith (sev 2): leaving the smith takes two screens and the confirm button sits below the fold (shots 132-133).
