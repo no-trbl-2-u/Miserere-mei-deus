@@ -23,3 +23,11 @@ Fight 4 ends on a tick at turn start; no notice of what killed. SEEN shots/050.
 Screen: Ascend. Expected: what HEART/BODY/MIND do. Happened: only a MAX VITAE number. SEEN shots/059. Fix: one line per stat.
 ## COMMIT on level-up is off-screen (sev 3)
 Screen: Ascend 390x844. Expected: confirm button visible. Happened: hidden below a clipped scroll area with empty space beneath; no scroll hint. SEEN shots/059 vs 061. Fix: size the list to the screen or pin COMMIT.
+## Die faces explained only at the blacksmith (sev 3)
+MANA/BOON/MISS and the colour of a card are first explained after six fights. SEEN shots/078. Fix: show on first fight.
+## Blacksmith exit button below the fold (sev 2)
+The only leave buttons need a scroll; "TAKE THEM AND GO" and "LET THE COALS DIE" do not say which keeps work. SEEN shots/078.
+## Shop remove list hidden under LEAVE button (sev 2)
+Draw the Fever and Studded Guard sit under LEAVE THE SHOP until scrolled. SEEN shots/076.
+## Delight
+Shop, smith and innkeeper voices are distinct and funny. SEEN shots/069, 070.

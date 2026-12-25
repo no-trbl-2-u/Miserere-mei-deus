@@ -44,3 +44,9 @@ Accepted "The Saint Beneath" (go under the keep). Reward shown: +20 XP, Scavenge
 
 ## 15. Fight 6 (Brine-Widow, level 5, 105) and reward 6
 Siphon on every HEART/gold die; finish by leech. Reward Overflowing Cup / Binding Vow / Gentle Debt: no Elementalist, took nothing.
+
+## 16. Harbour Town shop
+Cards: Nothing Wasted, Slow Drip, Studded Guard, Barbed Wall, Thornwall (no Elementalist). Gear: Humbling Rod, Flame Guard (INFERNO, Elementalist-looking), Wreck-Salvor's Harness. Bought Flame Guard 40; removed a Ward 5. Again: yes for the persona, though I own no INFERNO card.
+
+## 17. Blacksmith
+Die faces finally explained here (MANA / BOON / MISS). Upgraded Draw the Fever and honed the HEART die, then tapped "LET THE COALS DIE" to leave: both were undone and refunded (see bugs.md). Did not redo.
