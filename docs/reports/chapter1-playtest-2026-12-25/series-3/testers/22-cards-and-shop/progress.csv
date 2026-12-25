@@ -1,3 +1,4 @@
 stop,level,health,money,deck,relics_and_gear
 "start",1,158,0,"Blow x3, Draw the Fever, Ward x2, Siphon, Word x2, Rose Wrap (10)","Opening Blade, Bracing Coat, Suppliant's Ring"
 "after fight 1 Gallows Crossroads",1,158,6,"Blow x3, Draw the Fever, Ward x2, Siphon, Word x2, Rose Wrap, Steady Pulse (11)","Opening Blade, Bracing Coat, Suppliant's Ring"
+"after fight 2 Field Road",1,157,12,"unchanged (11)","unchanged"

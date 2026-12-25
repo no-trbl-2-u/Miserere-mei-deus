@@ -27,3 +27,11 @@
 - Card detail in fight: keyword glosses on top, NO DIE / +DIE rows below. Very clear. shots/021, 023.
 - "APPLY · MIND DIE" says which die is being spent.
 - The reward says which set it feeds ("Merciful set, 1 of 5").
+
+17. **"MOMENTUM BROKEN" and the heart/bolt/star meter are unexplained** on the board. Sev 2. shots/038.
+18. **Rewards can be dead at full VITAE** (RADIANCE "deals nothing"); the card face does not say so, only the long-press gloss. Sev 2. shots/042.
+19. **Reward detail needs a select-tap then long-press**; nothing on screen says long-press exists. Sev 2.
+
+## Delights (more)
+- Brimming detail explains the hexagon icon; keyword glosses stack above the card. shots/043.
+- TAKE NOTHING is offered plainly.
