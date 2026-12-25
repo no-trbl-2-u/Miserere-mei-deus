@@ -18,3 +18,8 @@
 ## Level 2
 - BODY +1 (7/4/5): damage and max VITAE 158 to 170. Would repeat.
 - Fight 4 reward: Forfeit Strike over Dawn Bulwark, Grim Resolve.
+
+## Moored Ship rest
+- Options: rest (+43 VITAE) or upgrade. Upgraded (reckless). Blood for Blood+ (X max 15) over Forfeit Strike+ (16 to 22).
+## The Wreck hazard
+- Took it (only road west). Oath+gold die, Sure Footing free, Iron Grip+red die, Headlong free = 27/27.

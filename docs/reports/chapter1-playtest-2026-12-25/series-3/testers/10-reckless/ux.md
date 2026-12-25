@@ -8,3 +8,4 @@
 - [1] Delight: Blood for Blood X=12 took 39 VITAE in one hit; the stepper shows the price before APPLY.
 - [2] Hazard: cards fan over each other, so a drag aimed at Iron Grip picked up Sure Footing. With a 60 s clock this matters. SEEN hazard1. Fix: more spacing or raise the card under the finger before drag.
 - [1] Delight: The Wreck clear screen lists exactly what was gained and lost.
+- [2] Upgrade screen: card picker is unlabeled round icons; you must tap each to learn which card it is. SEEN shot upgrade-bfb. Fix: card names under icons.
