@@ -14,3 +14,6 @@
 - Rose Wrap with die turn 1, then LEECH + Word stacking; LEECH tick finished it. Again: yes.
 ## Reward 2
 - Options: What Grace Owes, Dawn Bulwark, Searing Mend (Mercy/Radiance). Took nothing: no VITAE-spend card. Again: yes.
+## Fight 4 and Reward 3
+- Quay-Crab again (81 VITAE): LEECH + mercy dove + Rose Wrap. Again: yes.
+- Options: Grace Called Due, Collect the Debt (LEECH 1 per 10 VITAE missing), Call Back a Kindness. Took Collect the Debt: pays for VITAE spent. Again: yes.
