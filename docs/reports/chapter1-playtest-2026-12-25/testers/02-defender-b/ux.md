@@ -27,3 +27,5 @@
 - Hazard cards: two unlabelled numbers per row (force, escape) and an APPLY button under each staged card that did nothing I could see when tapped. Severity 3 under a timer. Fix: label numbers with the Force/Escape icons at card size; remove or explain APPLY.
 - Lighthouse quest screen says "Bring: The Paid Key" and no place or hint where. The bottom errand bar opens the book, not the map. Severity 3. Fix: mark the errand on the map.
 - Chronicle lists every kill as "a foe falls." Severity 1. shots/119.
+
+- Hazard dice: nothing says which cards a die matches until a drop silently fails (River Meadow: purple die matched none of the powered cards I tried; 20 s spent retrying). Severity 3 under a timer. shots/131. Fix: light the matching cards while a die is held.
