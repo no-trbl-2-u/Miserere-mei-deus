@@ -13,3 +13,14 @@
 6. Map panel and quest card cut long text with "..." even at DEFAULT text ("Ann Greave's brot..."). Sev 2. SEEN shots/*map-default-size*.
 7. Map: nodes labelled BATTLE (Gallows Crossroads, Field Road, Quay End, Harbour Steps, Bridge Approach, Town Gate) started no fight on arrival, and nothing said why. Sev 2. SEEN log /exploration 08:52-08:58. GUESS: fights are chance-based.
 8. Rules glossary ends an entry with "(experimental)": developer wording. Sev 1. SEEN shots/*glossary-first*.
+9. Card reward shows internal text "Defender trial card, Payoff sub-lane." and a long "TWO HEXAGONS" note. Sev 3. SEEN shots/*reward-devtext*. Fix: remove the trial line.
+10. Barnacle junk card: "utility" / "This effect — minor for now". Sev 3 (see bugs 3).
+11. Word: card says Vulnerable 14% free / 35% with die, deck and keyword say 25%; Blow says Deal 3 here, "Deal 5 VITAE" in the deck screen. Sev 2. SEEN shots/*deck-first*, *blow-inspect*.
+12. Momentum wheel (heart, body, mind) does not say which colour a card or die is; my die order never lit the third node. Sev 2. SEEN.
+13. APPLY button moves (y 342 without die, 365 with) so a learned tap misses. Sev 2. SEEN.
+14. END tap during card animation is swallowed. Sev 1. SEEN log ~09:05.
+
+## More delights
+- Drag a staged card back down to cancel.
+- The Open Hand button explains itself and states the Conviction need.
+- Victory screen: foe epitaph, XP bar, card choice with a greyed TAKE CARD until one is picked.

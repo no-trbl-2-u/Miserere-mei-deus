@@ -5,3 +5,10 @@
 - Picked: staged all four (free Force 12, Escape 4), purple die on Read the Wind, blue die unused (no blue card), confirm at 0:19.
 - Result: FELL SHORT 66%, -4 VITAE, +3 XP, Healing Potion (SEEN shots/*hazard-result*).
 - Again: would read which dice colors the hand can use first; timer leaves no time to learn APPLY.
+
+## Coralback (L5, 105) vs level 1
+- Options: withdraw, or enter. Entered (withdrew once to test).
+- Turn 1: Rose Wrap with the gold die (thorns, lose 3/turn) over Blow. Picked for a long fight.
+- Result: won in about 8 turns, ended 154/158. Thorns did most of the damage (16 stacks at end). Again: yes, strongest play.
+- Open Hand used once at 4 Conviction: healed foe 7, then MERCY burst 14. Net +7 damage. Would use again.
+- Card reward: Kind Cut / Bristling Blow / Grim Resolve. Took Bristling Blow (scales with thorns).
