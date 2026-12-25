@@ -20,3 +20,9 @@
 - Steps: fight Bilge-Stalker L6, tap the dove signature with 6 conviction.
 - Expected: a stated effect before or after. Actual: foe VITAE 116 -> 128, foe got a "peace 3t 12" chip. No confirm, no text. May be intended mercy design (GUESS).
 - How often: 1 of 1. Screenshot: shots/147-combat-dove-signature-foe-116-to-128.webp. Page error: none.
+
+## B6 reload after a normal session shows "previous session crashed"
+Steps: play fights with sound on, then reload the page on the satchel. Expected: no banner. Actual: "previous session crashed - view / copy report"; the report says unhandled-rejection "The play() request was interrupted by a call to pause()" (B3). SEEN log.jsonl 14:07, 1 of 1 reload after that error. A player is told the game crashed when it did not.
+
+## B7 quest "The Paid Key" says "Ready to turn in" but nothing takes it
+Steps: accept The Paid Key from Enoch Marrable at the Lighthouse; visit the camp (Abel Corse), the Lighthouse again (twice, once after a reload), the River Bridge (Tolliver, met before). Expected: a turn-in. Actual: no turn-in screen or button anywhere; satchel key has no use action. SEEN log.jsonl 13:21-14:06. Whether it blocks the chapter: GUESS, not yet proven.

@@ -40,3 +40,4 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 33. Hazard: a card with negative value (Turn the Stones) | cannot be staged by accident or can be removed | dragged in with the hand overlap and lowered my total | 2 | - | confirm or easy unstage
 34. Story page (memoir > STORY) | a back or close control, or the bottom nav | neither; the tappable list was empty and I left with the browser back | 3 | log.jsonl 13:33 | add a back button and keep the nav
 35. Camp revisit with quest "Ready to turn in" | the NPC who takes it says so, or nothing wrong to walk to | walked from the keep road to the camp (about 8 minutes and an elite fight) and nothing opened; the card names no person or place | 4 | log.jsonl 13:45-13:50 | name who and where on the card
+36. Crash report view | a close/back button | none; the tappable list is COPY only; reload needed to leave | 3 | log.jsonl 14:08 | add close
