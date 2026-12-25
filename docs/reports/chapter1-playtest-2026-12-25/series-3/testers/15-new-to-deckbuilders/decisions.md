@@ -65,3 +65,4 @@
 - Learned The Open Hand: tap the dove/gem buttons on the left to read a Signature. Never used one.
 
 - Lighthouse payment: Siphoning Blade to satchel, kept Humbling Rod. I am almost always above half VITAE, so +2 damage beats healing.
+- West Cliff Road (rest, VITAE 186/194): upgraded Rose Wrap (preview THORNS 3->4) over sleeping for 8. The preview names one number and does not say if it is the paid or free line.

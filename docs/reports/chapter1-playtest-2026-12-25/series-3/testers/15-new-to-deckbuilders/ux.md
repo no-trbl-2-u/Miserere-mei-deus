@@ -34,3 +34,6 @@
 31. Screenshot budget: I reached 154 of 150; no more shots after this. (Tester note, not a game problem.)
 
 32. Combat. Releasing a die slightly off the staged card leaves the button reading "APPLY · FREE", and the staged card sits at a different height each time. I spent several plays on the weak free side by mistake. Severity 3. Fix: larger die drop zone; confirm when a matching die is unused.
+
+33. Rest, upgrade picker. Preview shows one change (e.g. "THORNS 3 → 4") while the card face shows THORNS 6. I cannot tell which line is upgraded. Severity 2. Fix: show the whole card before and after.
+34. Walking back. After the quest step, returning to the Keep Gate took about 14 single-road taps through cleared nodes, each needing a recentre to see where I was. Severity 2. Fix: tap any cleared node to walk there.
