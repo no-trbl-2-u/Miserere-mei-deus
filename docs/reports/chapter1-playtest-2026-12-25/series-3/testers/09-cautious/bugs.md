@@ -1,1 +1,12 @@
 # Bugs
+
+## B1 With TANGLE up, cards silently refuse to stage (looks like a freeze)
+- Steps: Net-Mender puts TANGLE 1 on you; drag a card from the hand to the usual staging height (release y about 380-420). Also: drag a die onto a card in hand.
+- Expected: card stages (dice are the stated counter to TANGLE), or a message.
+- Actual: nothing, no message. A release much higher (y 200) stages it and only then shows the "tangled" note.
+- How often: 2 of 2 TANGLE turns (log about 16:58 and 17:05). SEEN shots 023, 028. The rule is a GUESS from the two cases.
+- Page error: none at that moment.
+
+## B2 Reload mid-fight restarts the fight and shows "previous session crashed"
+- Steps: reload during combat (I did it because of B1).
+- Actual: fight restarts from the prelude at full foe VITAE, banner "previous session crashed" with an unhandled rejection "The play() request was interrupted by a call to pause()". SEEN shots 025-027. The audio error itself may be a headless-browser artefact (GUESS).

@@ -24,3 +24,13 @@
 ## D7 Reward after Coralback
 - Options: Call Back a Kindness, Offer of Peace, Sanctuary, nothing.
 - Picked: Sanctuary (GUARD). Again: yes.
+
+## D8 Net-Mender: reload when drags died
+- Picked: reload. Outcome: fight restarted from the start; TANGLE was the real cause. Again: no, I would drag higher first.
+
+## D9 Open Hand
+- Picked: cast twice late (MERCY heals the foe, then bursts for double). Outcome: the burst finished it. Again: yes, when the fight will last 3 more turns.
+
+## D10 Reward after Net-Mender
+- Options: Absolve at Dawn, Studded Guard, Double-Edged.
+- Picked: Studded Guard (GUARD 10, THORNS 3). Double-Edged costs VITAE. Again: yes.

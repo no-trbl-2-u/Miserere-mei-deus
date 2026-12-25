@@ -14,6 +14,9 @@
 
 ## Changes to the plan
 
+- Level 1: three road fights won at 144+ VITAE, so rest is not yet needed.
+- The Open Hand is used late in long fights.
+
 ## Defaults taken
 - Only character offered (The Chosen); confirmed without choosing.
 - Signet/relic: the run already wears the Suppliant's Ring.

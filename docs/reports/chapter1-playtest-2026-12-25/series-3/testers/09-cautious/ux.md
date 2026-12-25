@@ -20,3 +20,6 @@
 
 ## U5 Card ids by position shift after every play (severity 2)
 - Cards re-centre after each play, so the next drag often takes another card. SEEN 3 times in Coralback.
+
+## U6 TANGLE gives no feedback on a normal drag (severity 4)
+- See bugs.md B1. I believed the game had frozen and reloaded. Fix: always stage under TANGLE and print the refusal on the card.
