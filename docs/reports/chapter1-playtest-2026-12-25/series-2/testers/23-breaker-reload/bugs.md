@@ -58,3 +58,8 @@
 - Steps: stage Blood for Blood, drag a body or gold die onto it, APPLY.
 - Expected: a way to choose X (max 12), or X = max affordable.
 - Actual: VITAE drops 1 and the foe loses about 1 (SEEN 148 to 147, foe 139 to 138; earlier 155 to 154, 93 to 90, and 158 to 157, 28 to 24). FREE (SACRIFICE 3, DEAL 9) is far better than PAID. No stepper seen. 3/3.
+
+## B11. "Previous session crashed" after a reload, report screen has no way out (severity 2)
+- Steps: finish a hazard (Fell Short screen), reload before CLAIM AND LEAVE.
+- Expected: claim screen or map, no crash.
+- Actual: a banner "previous session crashed"; tapping it opens "the previous chronicle's tear" (unhandled-rejection: The play() request was interrupted by a call to pause()). No close button; browser Back changes the address but the report stays; only a reload leaves it (SEEN shots/066, 067). Rewards had already been granted (XP +10, two potions). The report's RECENT LOG also appears to a player.
