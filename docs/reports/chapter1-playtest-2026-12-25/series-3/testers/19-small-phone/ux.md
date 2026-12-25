@@ -21,3 +21,5 @@
 14. Card faces show base numbers, not weapon bonuses (Blow "DEAL 3" hit 5 first time: Opening Blade "First DEAL +2"). Sev 2.
 15. Momentum: a die on an "any" card does not advance the wheel, gold dice neither; nothing on screen says so (I expected them to). Sev 2. shot 082.
 16. A staged card sits on top of the foe VITAE number. Sev 2. shot 084.
+17. The dove (signature) button moves down when the foe gains a second status row; a tap on the old spot does nothing. Sev 2. shot 106.
+18. Free-play drags sometimes fire and sometimes stage (two "APPLY - FREE" cards at once); overlapped cards make it unclear which was grabbed. Sev 2.

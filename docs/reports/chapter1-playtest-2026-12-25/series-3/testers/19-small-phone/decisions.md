@@ -20,3 +20,6 @@ Took Absolve at Dawn: RADIANCE each turn while the foe has MERCY, which The Open
 
 ## 7. Open Hand timing
 Cast it whenever Conviction reaches 4: MERCY total stacks (7, 14) and bursts for twice the total. It was the biggest damage source in fight 3.
+
+## 8. Rewards 4-5
+Net-Mender: took Kind Cut (MERCY + draw). Crane Quay: took Mended Wrath (heal plus damage, pairs with RADIANCE). Passed on Hastened Reckoning (no control over timing) and Prickly Resolve.
