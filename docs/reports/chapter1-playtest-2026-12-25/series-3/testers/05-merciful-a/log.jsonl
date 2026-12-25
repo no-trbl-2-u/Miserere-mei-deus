@@ -2967,3 +2967,19 @@
 {"t":"2026-12-25T18:16:16.151Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
 {"t":"2026-12-25T18:16:18.637Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:16:19.225Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:16:34.647Z","screen":"/exploration","action":"tap","args":["142","383"]}
+{"t":"2026-12-25T18:16:36.555Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:16:40.224Z","screen":"/exploration","action":"note","text":"Lighthouse: quest step 2"}
+{"t":"2026-12-25T18:16:40.571Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:16:44.302Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:16:44.502Z","screen":"/item-reward","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:16:48.224Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:16:50.644Z","screen":"/item-reward","action":"shot","args":["relic","siphoning-blade"],"file":"shots/058-relic-siphoning-blade.webp"}
+{"t":"2026-12-25T18:16:50.644Z","screen":"/item-reward","action":"note","text":"keep Opening Blade: its special gives Conviction for Open Hand"}
+{"t":"2026-12-25T18:16:50.685Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T18:16:54.408Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:16:58.078Z","screen":"/quest","action":"shot","args":["quest","step2-turnin"],"file":"shots/059-quest-step2-turnin.webp"}
+{"t":"2026-12-25T18:16:58.114Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T18:17:01.839Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:17:01.997Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T18:17:05.466Z","screen":"/exploration","action":"wait","args":["2500"]}

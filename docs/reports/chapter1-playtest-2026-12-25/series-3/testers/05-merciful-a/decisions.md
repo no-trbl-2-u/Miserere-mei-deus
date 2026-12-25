@@ -82,3 +82,5 @@
 ## D31 Cliff Road rest: upgrade Overflowing Cup to ++ (DEAL 18, MERCY 7); HP was full.
 
 ## D32 The Wrecker (elite, 240 VITAE): Steady + Rose permanent, Twin/Cup/Offer MERCY stacks, Grace burst. 4 turns. D33 Reward Absolve at Dawn (2nd copy). D34 L6 HEART.
+
+## D35 Siphoning Blade (quest pay): wear (HEAL 3 per DEAL) or satchel. Satchel: Opening Blade special gives Conviction for Open Hand; HP already plentiful. Again: yes.
