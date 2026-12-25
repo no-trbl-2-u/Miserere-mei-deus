@@ -6,3 +6,6 @@
 - [2] /exploration after a fight: a Rose Wrap card text line stays drawn under the map (shot *map-quay-end-rosewrap-text). Expected: nothing. Suggest: clear long-press/card preview when leaving combat.
 - [2] /combat-encounter: TANGLE only says "tangled" when you stage a card; the foe icon alone did not tell me. Suggest: status chip text on the player side.
 - [1] /combat-encounter reward: "Merciful set, 1 of 5: one card from Merciful." is shown on every reward though no Merciful relic is visible as a choice; unclear why my offers must include Merciful.
+- [3] /hazard: 60 s timer, each card needs drag-to-board, drag die, then a second APPLY tap; a locked card cannot be taken back. A new player cannot plan under that. Suggest: pause or longer first timer, auto-apply on die drop. SEEN shots 037, 038.
+- [2] /hazard: "DRAW 2" reads as two cards but reserve held one card; it drew 1. SEEN.
+- [2] /hazard: the meter text "PASS 27" and "either type counts" is clear. Delight: the fell-short screen still pays XP and potions.

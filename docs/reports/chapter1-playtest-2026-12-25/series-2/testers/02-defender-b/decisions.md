@@ -37,3 +37,8 @@
 ## D7 Reward (Net-Mender 2)
 - Options: Spread the Mantle, Barbed Wall (GUARD 5, THORNS 3), Brimming
 - Picked: Barbed Wall. Defender. Again: yes.
+
+## H1 The Wreck (hazard, 60s puzzle)
+- Options seen: Unbroken Oath, Wayfarer's Tithe, Iron Grip, Headlong Dive, Turn the Stones (+Sure Footing drawn); dice gold, red.
+- Picked: Oath (gold), Turn the Stones (red), then free Iron Grip/Sure Footing. Ended 23/27 (shot 038: FELL SHORT).
+- Would not do again: red die belonged on Iron Grip (would have reached 27 by my count, GUESS).
