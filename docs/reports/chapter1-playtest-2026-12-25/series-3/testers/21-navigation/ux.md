@@ -18,3 +18,6 @@
 16. Delight: quest landmarks (wreck, moored ship) are real nodes on the map; the lighthouse is visible as art. SEEN shots/107-110.
 17. Sev 2. Map: no legend for node ring colours/icons (gold, green, blue, skull, sword). A rest node shows a green icon only until tapped, and only adjacent nodes can be tapped. SEEN shots/107.
 18. Sev 2. Rest upgrade: the HOLD button does nothing on tap; needs a long press (name hints only). SEEN shots/113.
+19. Sev 2. Combat: the two signature buttons (dove, gem) sit 50px apart with 44px targets; I hit the dove aiming near the gem. SEEN log.
+20. Sev 2. Combat: the SCRAP target is named ("drag a card onto SCRAP") but I could not find where it is; dragging to the discard pile does nothing. SEEN log.
+21. Sev 2. Map: walking back across town took 7 single-hop taps with no path travel; many node positions are off-screen and need a pan. SEEN log.
