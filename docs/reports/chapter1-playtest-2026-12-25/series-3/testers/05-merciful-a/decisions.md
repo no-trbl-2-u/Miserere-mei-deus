@@ -98,3 +98,9 @@
 ## D38 Card: Vigil (of Absolve at Dawn / Vigil / Mended Wrath)
 - Why: MERCY every turn with no die.
 ## D39 Level 7 point -> HEART (13).
+
+## D40 Hamlet Rise, Bilge-Stalker
+- Plan: Vigil + 2x Absolve globals, Offer of Peace -> Grace burst, then wait; spare at mercy check.
+- Result: spared (~10 rounds, no damage). +27 shillings; Absolve at Dawn -> Shed the Shell (spare pay, not chosen).
+- Again? Globals yes. The last 5 turns were END presses only.
+
