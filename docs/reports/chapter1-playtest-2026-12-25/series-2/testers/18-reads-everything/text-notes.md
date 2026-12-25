@@ -70,3 +70,8 @@
 - Rest: "You sleep in a corner of the hulk's hold, among salvage chalked with the names of the houses it is owed to. The sea boots by your head are chalked with a child's name, in a child's hand." (best writing in the game)
 - Long Pier node: "The pier keeps one rule, cargo first. The town comes out to watch." Scene: "At the end of the long pier a figure in black holds a coil of rope and watches the water for a swimmer. Any swimmer will do."
 - Brine-Widow (2nd) death: "Her fist stays shut. No one comes back for her."
+
+## Cave Choir victory (12:56, SEEN, shot choir-end2 / choir-relic)
+"A small blow, and the hymn stops. The priest was paid to turn the altar and paid to teach the new words, and they paid for both with the whole boat. Nobody else paid anything."
+- "they paid for both" after "the priest was paid ... and paid to teach": "paid" runs three ways (priest was paid, they paid); I had to read twice to see "they" = the boat's people.
+Relic: "+5 Body and +20 max VITAE while worn. Grants Debt Forgiven: your next SACRIFICE costs no VITAE. It heals you by the VITAE it would have cost, and it still counts as a SACRIFICE."
