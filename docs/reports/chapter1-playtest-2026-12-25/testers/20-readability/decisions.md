@@ -8,3 +8,4 @@
 7. Reward 3: Grace Called Due / Raised Stakes / Scarred Resolve. Took nothing (mercy, sacrifice, needs missing VITAE).
 8. Harbour Steps Coralback (93): stacked Vulnerable to 105 percent, then Shield Bash and Leech. Won in 6. Reward: took Barbed Wall (guard plus thorns). Again: yes.
 9. Level 2: +1 Heart/Body/Mind. No text says what stats do; Body preview showed +12 max VITAE, picked it. Again: yes.
+10. Bridge Approach, Bilge-Stalker (105): Word, two walls, Shield Bash last = 27 damage in one card. Won in 6. Took nothing from Salve / Blood for Blood / Open Vein (all cost VITAE or cycle).
