@@ -11,3 +11,14 @@ Format: severity 1-4 (4 worst). All SEEN unless marked GUESS.
 7. **Map nodes are 28x28 px targets** and small dark dots on dark art; "drag · pinch" hint and "158/158" are very small. Severity 3. shots/011. Fix: 44 px hit area, larger markers.
 
 Delights: cutscene narration is large, high-contrast on parchment (shots/008-010). Text-size setting and card-text words/glyphs choice exist.
+8. **Hand cards overlap** (combat): 5-6 cards hide names/effects ("Draw th...", "VULN", "DEA", "LEE"). Overlap also made me grab Barnacle twice instead of Ward. Severity 4. shots/015, 026, 029. Fix: fan less, or enlarge on touch.
+9. **FREE line not on card face; PAID number only** — the corner "⚔1" is the free value, unexplained on screen. Severity 2. shots/015.
+10. **"+DIE · HEART/WILD" breaks as HEART/W / ILD** (card detail). Severity 3. shots/016.
+11. **Status chips (▼ 2t 35, ∿ 8t 10) are 34x34 with microscopic duration text.** Severity 3. shots/019, 030.
+12. **Momentum pips and "no momentum" drawn over the foe art**, barely visible; "MOMENTUM BROKEN" gives no reason. Severity 3. shots/021, 024, 028.
+13. **A die vanished (3 dice) with no message** (Quay-Crab Grip = SEIZED, GUESS). Severity 3. shots/026.
+14. **Intent is an icon only**; DANGER unnamed; shield vs sword only by colour/shape. Severity 2.
+15. **Reward screen buttons cut at the bottom** (43 px of scroll, TAKE NOTHING/TAKE CARD half visible). Severity 3. shots/032.
+16. **Reward card face text is ~9 px** and unreadable without long-press. Severity 3. shots/032.
+17. **Reward preview shows dev note "Blood Price trial card, Payoff sub-lane."** Severity 2. shots/035.
+18. **Low contrast (sampled estimate):** title psalm 2.6:1, WITHDRAW 3.6:1, map hint 3.6:1. Severity 2. shots/001, 014, 011.

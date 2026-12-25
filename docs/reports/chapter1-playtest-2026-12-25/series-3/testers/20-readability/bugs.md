@@ -1,1 +1,7 @@
 # Bugs
+
+1. **Raised Stakes card face clips "CONVICTION"** (reward screen). Steps: win fight 1, reward offer. Expected full word. Got "CONVICTIO 3. EXILE". Seen once. shots/032.
+2. **Keyword panel cut off behind card preview** (reward long-press on Collect the Debt). LEECH text ends mid-sentence; rest hidden. Once (every long-press likely, GUESS). shots/035.
+3. **"BARNACLE 1 if WARD holds" overlapped by foe intent badge** (combat). Happened 2 turns of fight 1. shots/025.
+4. **Barnacle card face reads "utility"** instead of its effect. Every time seen. shots/026.
+5. **Barnacle (unplayable card) can be staged and a die dropped on it** with APPLY shown greyed; hint offers nothing. shots/029.
