@@ -4820,3 +4820,90 @@
 {"t":"2026-12-25T11:14:25.759Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
 {"t":"2026-12-25T11:14:33.012Z","screen":"/combat-encounter","action":"wait","args":["6500"]}
 {"t":"2026-12-25T11:14:33.207Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:14:41.823Z","screen":"/combat-encounter","action":"shot","args":["boss","healed-to-640"],"file":"shots/240-boss-healed-to-640.webp"}
+{"t":"2026-12-25T11:14:41.823Z","screen":"/combat-encounter","action":"note","text":"Boss back to 640. Siphon (leech 8) with gold die"}
+{"t":"2026-12-25T11:14:43.229Z","screen":"/combat-encounter","action":"drag","args":["245","656","195","190","600"]}
+{"t":"2026-12-25T11:14:44.924Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:14:45.217Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:14:48.095Z","screen":"/combat-encounter","action":"drag","args":["347","400","195","190","600"]}
+{"t":"2026-12-25T11:14:49.759Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:14:49.911Z","screen":"/combat-encounter","action":"tap","args":["195","250"]}
+{"t":"2026-12-25T11:14:53.181Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:14:53.400Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:14:56.837Z","screen":"/combat-encounter","action":"note","text":"Siphon applied: leech 8 marker on boss. Add Word (vulnerable) with blue die"}
+{"t":"2026-12-25T11:14:57.962Z","screen":"/combat-encounter","action":"drag","args":["254","656","195","190","600"]}
+{"t":"2026-12-25T11:14:59.675Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:15:01.145Z","screen":"/combat-encounter","action":"drag","args":["119","400","195","190","600"]}
+{"t":"2026-12-25T11:15:02.825Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:15:02.929Z","screen":"/combat-encounter","action":"tap","args":["195","250"]}
+{"t":"2026-12-25T11:15:05.938Z","screen":"/combat-encounter","action":"wait","args":["2200"]}
+{"t":"2026-12-25T11:15:06.144Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:15:08.150Z","screen":"/combat-encounter","action":"note","text":"Vulnerable + leech + Rose Wrap on boss. End turn"}
+{"t":"2026-12-25T11:15:08.209Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:15:15.476Z","screen":"/combat-encounter","action":"wait","args":["6500"]}
+{"t":"2026-12-25T11:15:15.677Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:15:20.669Z","screen":"/combat-encounter","action":"shot","args":["boss","hedge-strike-turn"],"file":"shots/241-boss-hedge-strike-turn.webp"}
+{"t":"2026-12-25T11:15:20.669Z","screen":"/combat-encounter","action":"note","text":"Hedge Strike+ (deal 3, guard 12, thorns 6) with red die"}
+{"t":"2026-12-25T11:15:22.078Z","screen":"/combat-encounter","action":"drag","args":["345","656","195","250","600"]}
+{"t":"2026-12-25T11:15:23.742Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:15:24.120Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:15:27.060Z","screen":"/combat-encounter","action":"drag","args":["223","499","195","250","600"]}
+{"t":"2026-12-25T11:15:28.724Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:15:28.832Z","screen":"/combat-encounter","action":"tap","args":["195","352"]}
+{"t":"2026-12-25T11:15:31.806Z","screen":"/combat-encounter","action":"wait","args":["2200"]}
+{"t":"2026-12-25T11:15:33.260Z","screen":"/combat-encounter","action":"drag","args":["300","656","195","250","600"]}
+{"t":"2026-12-25T11:15:34.912Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:15:35.155Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:15:38.161Z","screen":"/combat-encounter","action":"note","text":"Hedge Strike+ hit 6 (vulnerable), guard 20. Ward with gold die"}
+{"t":"2026-12-25T11:15:39.293Z","screen":"/combat-encounter","action":"drag","args":["190","493","195","250","600"]}
+{"t":"2026-12-25T11:15:40.954Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:15:41.046Z","screen":"/combat-encounter","action":"tap","args":["195","352"]}
+{"t":"2026-12-25T11:15:44.028Z","screen":"/combat-encounter","action":"wait","args":["2200"]}
+{"t":"2026-12-25T11:15:44.175Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:15:46.083Z","screen":"/combat-encounter","action":"note","text":"Guard 30. End turn"}
+{"t":"2026-12-25T11:15:46.129Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:15:53.421Z","screen":"/combat-encounter","action":"wait","args":["6500"]}
+{"t":"2026-12-25T11:15:53.611Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:15:59.194Z","screen":"/combat-encounter","action":"shot","args":["boss","shield-bash-turn"],"file":"shots/242-boss-shield-bash-turn.webp"}
+{"t":"2026-12-25T11:15:59.194Z","screen":"/combat-encounter","action":"note","text":"Ward first with gold die, to raise guard before Shield Bash"}
+{"t":"2026-12-25T11:16:00.625Z","screen":"/combat-encounter","action":"drag","args":["254","656","195","250","600"]}
+{"t":"2026-12-25T11:16:02.285Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:16:02.544Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:16:05.317Z","screen":"/combat-encounter","action":"note","text":"Shield Bash staged instead; unstage slowly, then stage Ward from its right edge"}
+{"t":"2026-12-25T11:16:06.691Z","screen":"/combat-encounter","action":"drag","args":["195","250","195","640","900"]}
+{"t":"2026-12-25T11:16:08.383Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:16:09.844Z","screen":"/combat-encounter","action":"drag","args":["290","640","195","250","600"]}
+{"t":"2026-12-25T11:16:11.507Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:16:11.709Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:16:15.567Z","screen":"/combat-encounter","action":"drag","args":["195","200","195","650","1200"]}
+{"t":"2026-12-25T11:16:17.530Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:16:17.745Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:16:20.458Z","screen":"/combat-encounter","action":"drag","args":["250","640","195","250","600"]}
+{"t":"2026-12-25T11:16:22.113Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:16:22.308Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:16:25.214Z","screen":"/combat-encounter","action":"drag","args":["342","499","195","250","600"]}
+{"t":"2026-12-25T11:16:26.900Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:16:27.030Z","screen":"/combat-encounter","action":"tap","args":["195","352"]}
+{"t":"2026-12-25T11:16:30.020Z","screen":"/combat-encounter","action":"wait","args":["2200"]}
+{"t":"2026-12-25T11:16:31.208Z","screen":"/combat-encounter","action":"drag","args":["345","656","195","250","600"]}
+{"t":"2026-12-25T11:16:32.875Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:16:33.108Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:16:35.763Z","screen":"/combat-encounter","action":"note","text":"Guard 22 after Ward. Shield Bash+ with blue die"}
+{"t":"2026-12-25T11:16:36.891Z","screen":"/combat-encounter","action":"drag","args":["155","495","195","250","600"]}
+{"t":"2026-12-25T11:16:38.577Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:16:38.681Z","screen":"/combat-encounter","action":"tap","args":["195","352"]}
+{"t":"2026-12-25T11:16:41.437Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:16:41.626Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:16:44.749Z","screen":"/combat-encounter","action":"shot","args":["boss","guard-44-after-bash"],"file":"shots/243-boss-guard-44-after-bash.webp"}
+{"t":"2026-12-25T11:16:44.749Z","screen":"/combat-encounter","action":"note","text":"537, guard 44. Word (vulnerable) with ghost gold die"}
+{"t":"2026-12-25T11:16:45.874Z","screen":"/combat-encounter","action":"drag","args":["255","656","195","250","600"]}
+{"t":"2026-12-25T11:16:47.523Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:16:48.691Z","screen":"/combat-encounter","action":"drag","args":["342","499","195","250","600"]}
+{"t":"2026-12-25T11:16:50.375Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:16:50.507Z","screen":"/combat-encounter","action":"tap","args":["195","352"]}
+{"t":"2026-12-25T11:16:53.270Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:16:53.456Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:16:56.002Z","screen":"/combat-encounter","action":"note","text":"Vulnerable applied. End turn"}
+{"t":"2026-12-25T11:16:56.061Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:17:03.322Z","screen":"/combat-encounter","action":"wait","args":["6500"]}
+{"t":"2026-12-25T11:17:03.532Z","screen":"/combat-encounter","action":"look","args":[]}
