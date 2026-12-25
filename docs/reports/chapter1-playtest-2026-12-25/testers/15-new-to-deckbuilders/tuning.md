@@ -9,3 +9,4 @@
 - Hazard 4 (River Meadow, 120): 55%, fail.
 - Hazard 5 (Manor Road, 123): 76%, fail.
 - Hazard 6 (Clifftop Chapel, 130): 26%, fail, scar. A new player cannot learn this from the screen.
+- Fights never threatened health after level 1, including both elites (264 and 240 vitae); lowest end health seen about 164.

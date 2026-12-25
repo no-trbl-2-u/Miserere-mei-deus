@@ -6,15 +6,20 @@
 - Defaults taken: none needed yet.
 
 ## How it changed
-- Fights: Siphon on a die first, Word (Vulnerable) early, red/blue/purple order for momentum, later stacked Guard then Shield Bash.
-- Rewards: took only cards I understood, then stopped taking any (keep the deck small).
+- Fights: Siphon/Draw the Fever on a die first, Word (Vulnerable) early, red/blue/purple order for momentum, later stacked Guard then Shield Bash.
+- Rewards: took only cards I understood, then none.
+- Second session (after the lead sent me back): explored for the key.
 
 ## Defaults and honesty notes
-- Some `do` lines held all of one turn's moves decided from one look. Cards shift after each play, so a few drags played a different card than intended, or played it free.
+- Some `do` lines held a whole turn's moves decided from one look; cards shift after each play, so a few drags played another card than meant, or played it free.
 - Not every card play has its own note in log.jsonl.
+- Map travel was sometimes tapped from node positions, several hops in one command (chosen by me, no script deciding).
 - One app close and reopen mid-fight (Coralback dead hand). No defeat.
-- Round counts are counted from END taps in the log.
+- Rounds in fights.csv are counted from END taps (approximate).
 
 ## End
-- End time: 2026-12-25T10:15Z (about 1h 27m).
-- How it ended: stopped by my own choice (very long session), NOT by one of the brief's stop conditions. Chapter not finished: last boss not reached. 0 defeats. Level 5, 182/182, after the elite The Wrecker and the Lighthouse quest node.
+- Start 08:49Z, end 10:58Z on 2026-12-25 (about 2h15m).
+- How it ended: **stuck** (my judgment). Chapter 1 not finished; last boss never reached. 0 defeats.
+- Stuck on: the Keep Gate wants a key; the Lighthouse wants "The Paid Key"; I found no source. Journal lists only the boat errand.
+- Tried: the Keep Gate; the Lighthouse keeper; tapping sealed paths (3 places, "This path is sealed"); panning the map north, south, east, west; both "Spare" outcomes; all villages found; walking back toward the West Cliff cave node (stopped by "walked already" / no movement).
+- Not tried: rematch with the Glass-Boy returned at the Lighthouse Path; entering the cave node from its neighbour; fighting across the chained bridge (it did not open).

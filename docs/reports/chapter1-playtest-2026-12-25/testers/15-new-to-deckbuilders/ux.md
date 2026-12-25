@@ -29,3 +29,5 @@
 26. Hazard APPLY did nothing when the die colour did not match, with no message (River Meadow). Sev 3. GUESS on cause.
 27. Hazard cards overlap in hand; dragging one often picks the neighbour, and undoing costs timer seconds. Sev 3.
 28. Keep Gate asks for "the key" and Lighthouse for "The Paid Key"; nothing says where to look, and the journal lists only the boat errand. Sev 3.
+29. Map: tapping a neighbour sometimes travels at once, sometimes opens a preview, sometimes says "walked already", sometimes does nothing. Backtracking became guesswork. Sev 4. Fix: one behaviour; let the player walk cleared nodes; show the route.
+30. Map: visited, unvisited and locked nodes look nearly alike at phone size; no legend, no "unexplored" marker. Sev 3.
