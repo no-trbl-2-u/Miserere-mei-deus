@@ -30,3 +30,6 @@
 ## Level 2: +1 HEART (7 to 8). LEECH potency and THORNS scale with heart. SEEN shot 066.
 ## F5 Quay-Crab, Crane Quay (SEEN shots 059-062)
 - Same plan: LEECH via Siphon/Fever, Word VULN, free lines when the dice are blank. Won with 147 VITAE. Skipped reward (heals do not help the engine).
+
+## F6 Net-Mender, Harbour Light Pier (SEEN shots 068-072)
+- SCOUR removed LEECH again; surge via heart, body, mind made a ghost die. Took the second Draw the Fever: more copies of the engine matter more than thinness.
