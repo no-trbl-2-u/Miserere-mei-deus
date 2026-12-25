@@ -30,3 +30,7 @@
 ## D9 Walled Manor village (12 shillings)
 - Options: paid rest (6, +5 VITAE), card shop (6 a card, 5 removal), gear (40), anvil (hone 3, temper 5, upgrade 5).
 - Picked: hone WILD die twice (its 4 miss faces hurt most) and upgrade Draw the Fever. Skipped rest: 5 VITAE is not worth 6. Again: yes.
+
+## D10 Walk back and Foothills
+- Walled Manor is a dead end (only the Manor Road). Walked back one hop at a time to South Fork, took Foothills.
+- Hazard 19 on 60s: powered Iron Grip (red) and Sure Footing (gold), 17/19, FELL SHORT 89%: -1 VITAE, +3 XP, potion. Again: yes, near-miss cost nothing.
