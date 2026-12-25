@@ -43,3 +43,9 @@
 
 ## The Wreck (hazard, 60 s timer)
 - Options: which cards get the two mana dice. Picked: Unbroken Oath (yellow die), Iron Grip (red die), Headlong Dive and Sure Footing free. Outcome: FELL SHORT at 23/27 (85%), still got 5 XP and two Greater Healing Potions, lost 1 VITAE. Again: I would not play Wayfarer's Tithe (it cost -2 to draw).
+
+## Fight 8: Brine-Widow (level 5, 105 VITAE)
+- Options: Grace now or Rose Wrap first. Picked: Rose Wrap early, then Open Hand plus Grace Called Due while VULNERABLE. Outcome: 105 to 54 in one burst, 7 turns, 129 health left. Again: yes.
+
+## Card reward 7 (level 3)
+- Options: Spread the Mantle (GUARD = foe's MERCY), Scar Tissue (SACRIFICE for GUARD), Riposte (reflect). Picked: Spread the Mantle. Why: MERCY. Again: yes.
