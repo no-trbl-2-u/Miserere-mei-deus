@@ -21,3 +21,5 @@
 - Options HEART/BODY/MIND with no description. Picked BODY so DEAL cards hit harder (from the rules doc, not the screen). Again: yes.
 ## Fight 5 and reward 5: Open the Wound / Slow Drip / Turn the Flow
 - THORNS (Briar + Rose Wrap) plus LEECH finished it. Took nothing (SACRIFICE cards cost VITAE; deck already has its engine). Again: yes.
+## Hazard: The Wreck (goal 27)
+- Oath+gold, Iron Grip+red, Sure Footing free, Headlong Dive free = 27. Cleared with no VITAE lost on the claim. Again: yes.

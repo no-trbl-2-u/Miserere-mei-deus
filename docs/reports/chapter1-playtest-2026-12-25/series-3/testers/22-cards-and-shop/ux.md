@@ -47,3 +47,9 @@
 25. **Level up does not say what HEART, BODY, MIND do.** Three numbers and +/-. Sev 3. shots/074. Fix: one line per stat ("BODY: your DEAL amounts").
 26. **Deck screen numbers disagree with the hand:** Briar Surge THORNS 8 in deck, THORNS 9 in hand; Blow "Deal 5" at body 4. Sev 3. shots/076 vs 062.
 27. **Deck screen keeps scroll position and the open card from last visit.** Sev 1. shots/076.
+
+## Hazard and satchel
+28. **Potions give no number:** "Restores moderate VITAE" (rules say 20/30). Sev 3. shots/090. Fix: print the amount.
+29. **Potion name truncated** "Greater Healing ..." on the grid card. Sev 2. shots/089.
+30. **Satchel keeps a stale slot filter** (RELIC I) from the last visit. Sev 1. shots/088.
+31. **Hazard 60 s clock:** reading six cards with two-sided numbers is tight; the route says "either type counts" clearly. Sev 2 (GUESS on human speed). shots/086.
