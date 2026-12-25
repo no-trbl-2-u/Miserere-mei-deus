@@ -1,3 +1,4 @@
 stop,level,health,money,deck,relics_and_gear
 "start",1,158,0,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
 "Gallows Crossroads (fight 1)",1,148,6,"start + Repaid in Kind (11)","Opening Blade, Bracing Coat, Suppliant's Ring"
+"The Field Road (fight 2)",1,158,12,"start + Repaid in Kind, Forfeit Strike (12)","Opening Blade, Bracing Coat, Suppliant's Ring"

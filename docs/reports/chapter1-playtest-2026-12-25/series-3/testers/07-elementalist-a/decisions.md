@@ -4,5 +4,9 @@
 2. First road: left node did nothing on tap; right node Gallows Crossroads (BATTLE). Took the battle (on the way, gives XP).
 3. Fight 1 reward: Weight of Grace (DEAL 2x foe's MERCY), Repaid in Kind (foe loses 2x damage taken last turn, EXILE), Grim Resolve (Conviction), or nothing. Picked Repaid in Kind: the only one that deals damage without MERCY setup. No Elementalist card offered. Would I again: yes, though nothing was also fine.
 
+4. Left road from the windmill would not respond to tap or hold (see bugs.md). Took Gallows Crossroads, then Field Road (north toward the harbour, where ships are drawn) over South Fork ("river and manor").
+5. Fight 2 reward: Offer of Peace (MERCY 8), Dawn Bulwark (RADIANCE, GUARD), Forfeit Strike (SACRIFICE 4, DEAL 9). Picked Forfeit Strike: the deck's damage is very low. Would I again: yes.
+6. Fight habit: VULNERABLE (Word) first, then damage; spend LEECH when the foe shows WARD.
+
 ## How to play Chapter 1 my way
 (filled at end)

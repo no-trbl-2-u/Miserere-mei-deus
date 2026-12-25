@@ -7,3 +7,4 @@
 
 ## Delights
 - Victory line is specific to the foe (SEEN shots/027).
+5. (sev 2, SEEN log, fight 2) Releasing a card when no die fits plays its FREE line at once, so an overlapped drag can play the wrong card by accident (Draw the Fever played FREE). Fix: confirm step for FREE on release.
