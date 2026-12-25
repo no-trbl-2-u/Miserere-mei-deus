@@ -36,3 +36,4 @@
 | 23 Cliff Crossroads | three roads: dark tower (lighthouse) and keep in sight | fight story "Three roads part"; labels only on tap |
 | 24 Cliff Road | dark tower (lighthouse), gold marker | story and preview name the tower |
 | 25 Lighthouse Path | the lighthouse (gold marker) next | path preview and elite story |
+| 26 Lighthouse | find "The Paid Key"; unexplored fishing hamlet and chapel | quest card "Bring: The Paid Key", no hint where |
