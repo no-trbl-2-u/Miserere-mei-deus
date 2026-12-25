@@ -55,3 +55,10 @@
 
 ## Moored Ship camp
 - Rest (restores 1 VITAE at near full) or upgrade a card. Upgraded Draw In (GUARD 4 to 6). Again: yes.
+
+## Fight 10 (Saltwick Swarm, elite 147)
+- Held Shield Bash+ for one all-dice turn (Word+Dawn first): about 50 damage in one play; Rose Wrap thorns finished. Again: yes.
+
+## Loot and reward (elite)
+- Humbling Rod offered (DEAL +2 above half foe VITAE, special VULNERABLE). Kept Bulwark Mace: Guard build. Again: yes.
+- Rare cards: Steady Pulse (heal each turn), Blood for Blood, Absolve at Dawn. Took Steady Pulse for sustain. Again: yes.

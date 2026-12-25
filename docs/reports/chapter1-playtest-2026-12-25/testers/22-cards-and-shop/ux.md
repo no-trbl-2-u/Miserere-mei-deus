@@ -67,3 +67,6 @@
 36. [sev 2] The number pairs on cards have no labels (which is FORCE, which ESCAPE). SEEN shots/152.
 ## Delighted
 - Live "n / 27" bar makes the sum easy. Hazard rewards (2 potions, shillings, XP) are clear.
+## Loot
+## Delighted
+- Loot screen says what wearing replaces and where the old item goes, with two clear buttons (shots/161). This is the clearest item screen; the shop should use it (see 32).
