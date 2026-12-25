@@ -11,3 +11,5 @@
 3. [2] Enemy intent is a lone icon (swords, shield, skull, warning) with no number or text; tapping it showed nothing. Fix: number plus tap-to-explain. (shot 024)
 4. [2] Momentum: it showed "MOMENTUM BROKEN" after I played red, blue die on a grey card, then a purple card. Whether the die colour or the card colour moves the wheel is not said. (shot 039)
 5. [1] Overlapping hand cards: a drag near a card edge often picks the neighbour (several times, log T2-T3).
+6. [2] "tangled, the next cards cannot use their FREE line" appears only when a card is already picked up; nothing on the board showed it before (log 09:1x, Net-Mender). Show it as a status chip.
+7. [1] Card reward screen: "Merciful set, 1 of 5: one card from Merciful" does not mark which of the three is the Merciful one (shots 056, 074).

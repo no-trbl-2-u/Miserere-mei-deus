@@ -10,3 +10,9 @@
 ## Card reward 1 (after Coralback)
 - Options: Grace Called Due (common, MERCY 9 + burst, EXILE), Nothing Wasted (uncommon global, LEECH on SACRIFICE), Not Yet (common, survive at 1, HEAL 5). Screen: "Merciful set, 1 of 5: one card from Merciful."
 - Picked: Grace Called Due. Why: it names MERCY, the same word as the ring's Open Hand. Which of the three was the Merciful one is not marked. Again: ?
+
+## Fight 3: Net-Mender
+- Options: hold Conviction or use the Open Hand. Picked: Open Hand at 4 Conviction, next turn Grace Called Due with the gold die. Why: MERCY then burst. Outcome: 78 to 35 VITAE in one card. Again: yes, the best turn of the run so far.
+
+## Card reward 2 (after Net-Mender)
+- Options: Scarred Resolve (GUARD from missing VITAE), Overflowing Cup (DEAL 5 at max, else MERCY 6, uncommon), Overgrowth (double THORNS). Picked: Overflowing Cup. Why: MERCY. Again: yes.
