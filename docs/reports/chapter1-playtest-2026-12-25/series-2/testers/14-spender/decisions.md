@@ -51,3 +51,6 @@
 
 ## Rest at the Moored Ship
 - Rest (+14 VITAE at 150/164) vs free upgrade: upgraded Weight of Grace (finisher). Again: yes.
+
+## Fight 9: Long Pier Brine-Widow (win, 3 rounds)
+- Reward: took nothing (deck at 16). Level 3: point in BODY (DEAL was weak).
