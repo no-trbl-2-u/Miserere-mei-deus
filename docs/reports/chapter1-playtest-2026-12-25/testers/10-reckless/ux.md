@@ -7,3 +7,4 @@
 5. [sev 2] Net-Mender "tangled" (no FREE plays) is only explained after a card is staged. SEEN: shots/029. Fix: show it on the foe intent.
 
 Delight: MERCY that heals then bursts for double is a real gamble; the victory lines are good.
+6. [sev 3] Hazard "The Wreck": 60 s timer on the first one met, with a new ruleset (free line vs die line, APPLY, two numbers per line) and no practice. Icons-only numbers; which die fits which card is unclear until tried. SEEN: shots/043-045. Fell short 21/27 (77%), 5 VITAE, still got 2 potions. Fix: untimed first hazard, or pause the clock while reading.
