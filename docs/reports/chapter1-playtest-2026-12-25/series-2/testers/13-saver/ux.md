@@ -22,3 +22,4 @@
 - [delight] Elite rule text (tide, Bait) changes each fight; the Half-Taken victory line is strong (SEEN). UX: leftover memoir/satchel panel after tab return (SEEN twice).
 - [4] Saint Beneath: hand can fill with Barnacles until no card can be played (SEEN shots/145). Fix: always keep one playable slot, or let a body die shed Barnacles without a card.
 - [3] After defeat you wake at 1 VITAE with no nearby rest; only potions or a long walk (SEEN).
+- [3] Level 16 arrived in one jump after the boss (+1280 XP) with 6 points to place, after the fighting was over (SEEN). Too late to matter. Fix: spread the XP or award it earlier.

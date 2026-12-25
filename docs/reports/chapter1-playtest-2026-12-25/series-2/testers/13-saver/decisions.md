@@ -27,3 +27,14 @@
 | 23 | Boss defeat 1 | retry; spend body dice early, scrap for Conviction | Barnacle lock | | No |
 | 24 | Heal after defeat | 2 Greater + 5 Healing potions | no rest node unused nearby | 266 max | Yes |
 | 25 | Boss retry | body die every turn; Rose Wrap thorns | sheds Barnacles | | Yes |
+| 26 | Scavenger's Coat | satchel | no discard cards | kept Bracing Coat | Yes |
+| 27 | The Far Bank | MOVE | ends chapter | chapter complete | Yes |
+
+## How to play Chapter 1 my way
+1. Spare when offered. Take almost no cards (12-card deck).
+2. Level points into Body.
+3. Open with Steady Pulse, then LEECH (Siphon, Draw the Fever). Word before the big hit.
+4. GUARD when the foe shows an attack or Bait.
+5. Cache: take the goods. Rest: upgrade if VITAE is high.
+6. Quest: camp is behind the Sea Cave Mouth in the harbour. Then lighthouse, keep gate, sea keep, river bridge, Far Bank.
+7. Boss: spend a red (body) die every turn or Barnacles fill the hand. Play Rose Wrap early; its THORNS does the damage.
