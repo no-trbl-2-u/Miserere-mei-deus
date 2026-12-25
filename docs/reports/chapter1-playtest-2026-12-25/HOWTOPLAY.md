@@ -57,7 +57,7 @@ Some moves also limit how many cards you may play; read the message on the board
 
 ## Map
 
-- Drag to pan, pinch to zoom out. Tap a node to read it, then TRAVEL HERE. **Tapping a cleared neighbour moves you at once.** Far nodes: walk one hop at a time.
+- Drag to pan, pinch to zoom out. Tap a node to read it, then TRAVEL HERE. **Tapping a cleared neighbour moves you at once.** Far nodes: walk one hop at a time. **"This path is sealed" also appears on any node that is simply not next to you**; it does not mean shut for good. From the Wreck the cave mouth is two hops on.
 
 ## Defeat
 
