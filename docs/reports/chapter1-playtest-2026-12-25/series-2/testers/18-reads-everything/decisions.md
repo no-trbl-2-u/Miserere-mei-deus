@@ -15,3 +15,4 @@
 14. First mercy check: Spared. Traded XP and a card for shillings and the journal line.
 15. Brine-Widow: Steady Pulse paid turn 1 (+2/+5 heal each turn) kept me above the Blood for Blood cost. Would again.
 16. Level 3: BODY again (5).
+17. Harbour Town: rest (6), remove a Blow (5), HONE wild/body/heart/mind (3 each; a miss face becomes mana), upgrade Blood for Blood (5). Skipped all gear (40 each). Best-value spend of the run so far; would again.
