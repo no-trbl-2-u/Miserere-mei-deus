@@ -2060,3 +2060,4 @@
 {"t":"2026-12-25T09:49:28.936Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
 {"t":"2026-12-25T09:49:32.192Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T09:49:32.386Z","screen":"/exploration","action":"shot","args":["map","final"],"file":"shots/042-map-final.webp"}
+{"t":"2026-12-25T09:49:43.622Z","screen":"/exploration","action":"stop"}
