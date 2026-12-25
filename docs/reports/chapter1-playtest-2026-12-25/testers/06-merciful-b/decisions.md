@@ -95,7 +95,7 @@
 
 ## Fight 12: Net-Mender (Fishing Hamlet, level 6, 156 VITAE)
 - Pick: Rose Wrap early, Word before Grace Called Due (burst 153 -> 107), then leech and thorns.
-- Outcome: won, about 13 rounds, VITAE 168 -> about 128, level 6. The last five rounds I held a hand that did nothing and pressed END.
+- Outcome: won, about 13 rounds, VITAE 168 -> 121, level 6. The last five rounds I held a hand that did nothing and pressed END.
 
 ## Card reward 12
 - Options: Draw the Fever, Vigil, Weight of Grace, or nothing.

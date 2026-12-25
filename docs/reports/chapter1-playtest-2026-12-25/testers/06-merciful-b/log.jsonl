@@ -3594,3 +3594,31 @@
 {"t":"2026-12-25T10:41:21.492Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T10:41:21.494Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:41:27.035Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:41:32.656Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:41:37.332Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T10:41:40.941Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:41:41.352Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T10:41:44.974Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:41:45.377Z","screen":"/character","action":"tap","args":["354","264"]}
+{"t":"2026-12-25T10:41:47.984Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:41:49.674Z","screen":"/character","action":"drag","args":["195","600","195","200","400"]}
+{"t":"2026-12-25T10:41:52.220Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:41:53.042Z","screen":"/character","action":"note","text":"level 6 point to HEART; COMMIT by long press where the cut-off button is"}
+{"t":"2026-12-25T10:41:56.441Z","screen":"/character","action":"hold","args":["120","588","2500"]}
+{"t":"2026-12-25T10:42:00.512Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:42:01.170Z","screen":"/character","action":"shot","args":["character","lvl6"],"file":"shots/281-character-lvl6.webp"}
+{"t":"2026-12-25T10:42:01.776Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:42:07.245Z","screen":"/character","action":"hold","args":["120","629","2500"]}
+{"t":"2026-12-25T10:42:11.355Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:42:11.857Z","screen":"/character","action":"shot","args":["character","lvl6_done"],"file":"shots/282-character-lvl6-done.webp"}
+{"t":"2026-12-25T10:42:12.477Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:42:16.264Z","screen":"/character","action":"drag","args":["195","560","195","200","400"]}
+{"t":"2026-12-25T10:42:18.772Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:42:20.324Z","screen":"/character","action":"drag","args":["195","560","195","200","400"]}
+{"t":"2026-12-25T10:42:22.860Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:42:26.140Z","screen":"/character","action":"hold","args":["120","588","2500"]}
+{"t":"2026-12-25T10:42:30.215Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:42:31.125Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:42:37.960Z","screen":"/character","action":"hold","args":["120","499","2500"]}
+{"t":"2026-12-25T10:42:41.891Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:42:42.231Z","screen":"/character","action":"shot","args":["character","lvl6_committed"],"file":"shots/283-character-lvl6-committed.webp"}
