@@ -17,3 +17,4 @@
 16. Swarm (multi-hit elite): Rose Wrap+ with a banked die, then Word (VULNERABLE) and Shed the Shell for THORNS 20 on a stings turn. Foe 128 to 1 in one of its own attacks. Best play of the run; would repeat.
 17. Swarm mercy check: Finish (XP + reward) over Spare (shillings + loot roll).
 18. Elite reward: three rares (Blood for Blood / Steady Pulse / Open Vein) or upgrade; took UPGRADE INSTEAD on Steady Pulse (HEAL 2 to 4). Would repeat.
+19. Quest step 1 paid Ruby Signet: wore it (+5 Heart, raises THORNS; signature Owed in Blood unused).
