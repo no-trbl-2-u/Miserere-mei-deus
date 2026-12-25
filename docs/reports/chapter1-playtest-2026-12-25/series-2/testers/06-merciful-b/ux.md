@@ -4,3 +4,5 @@
 - [sev 2] combat: with no matching die, dragging a card up plays its FREE line at once; with a usable die it only stages and asks APPLY-FREE. Expected one behaviour. log.jsonl ~11:3x. SEEN.
 - [sev 2] combat: momentum showed "MOMENTUM BROKEN" after a heart play with no hint beforehand which colour was next. SEEN (log). Fix: highlight next colour.
 - [sev 3] combat: hint "drag a card onto SCRAP for Conviction" but no SCRAP target visible at rest; drops on Conviction chip, discard count, screen edge and pile did nothing. Expected a labelled zone always on screen. shots/022. Fix: show SCRAP pad next to the dice. (Could not capture mid-drag: GUESS that a zone appears only during the drag.)
+- [sev 2] combat: APPLY button moves between y=350 and y=430 depending on staged card. Muscle memory fails. Fix: fixed position above the dice.
+- [sev 2] combat: MERCY chip shows only a number and turns ("2t 26"); that the burst is 2x the total is not on the chip. Fix: show "bursts for 52".

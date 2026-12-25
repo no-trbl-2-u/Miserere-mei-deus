@@ -16,3 +16,11 @@
 
 ## Reward: Searing Mend (over Spiked Shell, Raised Stakes)
 - Merciful slot; RADIANCE heals and deals the healed amount; no use at full VITAE.
+
+## Net-Mender (won, MERCY stack)
+- Cup + Open Hand x2 = burst 52; LEECH from Siphon finished the rest.
+- Rule learned: MERCY total adds up; each add heals the foe, burst is 2x total. Stack late, then add LEECH.
+
+## Reward after Net-Mender
+- Options: Absolve at Dawn (rare global, RADIANCE when foe has MERCY), Blood for Blood, Gentle Debt (MERCY 4, draw 1).
+- Pick: Gentle Debt. Absolve deals nothing at full VITAE. Would repeat: yes.
