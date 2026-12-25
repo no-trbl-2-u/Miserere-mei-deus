@@ -40,3 +40,4 @@
 39. Delight: a shut road explains itself ("The road is shut... Held by: The Saint Beneath"), shots/264. But "The Saint Beneath" is not in the journal and nothing says how to start it. Sev 2.
 40. Quest talk screen: four progress dots with one lit, but the screen does not swipe; meaning unclear. Sev 1. shots/262.
 38b. Confirmed in Harbour Town too: BLACKSMITH hidden until a 77px scroll (shots/274).
+41. Map: tapping a non-adjacent or closed node is silent; at default zoom neighbours are hard to tell. I read several as dead taps before zooming in (shots/279, 283). Sev 3.
