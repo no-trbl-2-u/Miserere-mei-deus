@@ -13,3 +13,7 @@
 - Rose Wrap early, LEECH stacking, Word before Full Tally: Full Tally hit 30 (lost VITAE 8 to 11, VULNERABLE). Again: yes, this is the line.
 - Spare or Finish: Finish (XP + card for the deck over a bigger wage). Unsure; not tried Spare.
 - Reward: Scarred Resolve / Cornered / Slow Drip. Took Slow Drip (Blood Price global).
+## Crane Quay (Quay-Crab, 81)
+- Rose Wrap + Slow Drip down early (permanent), then stack LEECH; it passes WARD. LEECH grew to 14 turns, potency 9. Again: yes, this is the engine.
+- Reward: Searing Mend / Name Your Price / Shield Bash. Took Name Your Price (TETHER + SACRIFICE X).
+- Level 2: +1 Heart over Body (LEECH scales on Heart). Again: yes.
