@@ -23,3 +23,5 @@
 | 2 | Blood for Blood stepper | X defaults to a useful value | X starts at 1; raising to 12 is 11 taps | bfb-x12 | MAX button or hold |
 | 3 | second Net-Mender | unique narrated man appears once | same foe, same epitaph twice | netmender2-end | variant text for repeats |
 | 3 | momentum | docs and popup agree | wheel counts CARD colour; "any" cards paid with a body die do not advance it; game-model says dice | momentum-broken | say "card colour" everywhere, show card colour on face |
+| 2 | hazard | time to read 5 cards and a rule intro | 60 s clock runs while reading; card text on face is tiny numbers without meter labels | hazard-wreck-board | pause until first drag |
+| 1 | hazard | fail result reads clearly | 70% still pays two potions and 5 XP; unclear what 100% adds | hazard-wreck-result | show the full-clear reward |
