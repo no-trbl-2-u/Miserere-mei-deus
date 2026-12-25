@@ -44,3 +44,6 @@
 
 ## D13 Level 2 point
 - HEART 7 / BODY 3 / MIND 5. Took BODY (weakest): max VITAE 148 to 170, VITAE 148 to 160. Again: yes.
+
+## D14 Crane Quay
+- Forfeit Strike + thorns + LEECH ended a 81-VITAE crab in about 6 turns, no VITAE lost net. Reward skipped to keep the deck at 17.
