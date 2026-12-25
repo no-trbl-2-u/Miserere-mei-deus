@@ -3153,3 +3153,204 @@
 {"t":"2026-12-25T18:17:12.405Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:17:14.327Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T18:17:14.449Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:19.837Z","screen":"/exploration","action":"tap","args":["223","345"]}
+{"t":"2026-12-25T18:17:22.561Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:17:22.660Z","screen":"/exploration","action":"shot","args":["map","keep-causeway-panel"],"file":"shots/139-map-keep-causeway-panel.webp"}
+{"t":"2026-12-25T18:17:22.765Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:24.475Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:17:29.189Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:17:29.256Z","screen":"/cutscene","action":"shot","args":["fight","keep-causeway-start"],"file":"shots/140-fight-keep-causeway-start.webp"}
+{"t":"2026-12-25T18:17:29.319Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:17:30.829Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:17:35.039Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:17:35.090Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:17:37.185Z","screen":"/combat-encounter","action":"tap","args":["ENTER COMBAT"]}
+{"t":"2026-12-25T18:17:43.938Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:17:44.149Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:17:53.548Z","screen":"/combat-encounter","action":"note","text":"T1 Wreckmaster: Steady Pulse++ first, per-turn heal for a long fight, blue die"}
+{"t":"2026-12-25T18:17:54.430Z","screen":"/combat-encounter","action":"drag","args":["30","670","195","300","400"]}
+{"t":"2026-12-25T18:17:55.985Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:17:57.196Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","400"]}
+{"t":"2026-12-25T18:17:58.749Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:17:58.899Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:00.747Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:18:03.295Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:18:03.450Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:06.185Z","screen":"/combat-encounter","action":"note","text":"Rose Wrap: thorns every strike, Pulse covers the 3 cost"}
+{"t":"2026-12-25T18:18:07.062Z","screen":"/combat-encounter","action":"drag","args":["225","660","195","300","400"]}
+{"t":"2026-12-25T18:18:08.610Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:18:09.546Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","300","400"]}
+{"t":"2026-12-25T18:18:11.100Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:18:11.230Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:18:13.770Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:18:13.880Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:18.643Z","screen":"/combat-encounter","action":"note","text":"Offer of Peace with gold die: MERCY for the later Weight of Grace"}
+{"t":"2026-12-25T18:18:19.385Z","screen":"/combat-encounter","action":"drag","args":["100","660","195","300","400"]}
+{"t":"2026-12-25T18:18:20.933Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:18:21.861Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","400"]}
+{"t":"2026-12-25T18:18:23.406Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:18:23.546Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:25.990Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:18:28.732Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:18:28.848Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:31.776Z","screen":"/combat-encounter","action":"note","text":"nothing left that the red die pays for; keep Repaid for after a big hit"}
+{"t":"2026-12-25T18:18:31.819Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T18:18:37.578Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:18:37.729Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:40.234Z","screen":"/combat-encounter","action":"tap","args":["195","460"]}
+{"t":"2026-12-25T18:18:41.689Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:18:41.845Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:47.441Z","screen":"/combat-encounter","action":"note","text":"T2: Draw the Fever+ on red die, Leech is the long-fight engine"}
+{"t":"2026-12-25T18:18:48.312Z","screen":"/combat-encounter","action":"drag","args":["265","620","195","300","400"]}
+{"t":"2026-12-25T18:18:49.872Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:18:51.094Z","screen":"/combat-encounter","action":"drag","args":["343","499","195","300","400"]}
+{"t":"2026-12-25T18:18:52.652Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:18:52.812Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:18:55.362Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:18:55.478Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:19:01.848Z","screen":"/combat-encounter","action":"note","text":"Ward went on red (hit the wrong card). Gold die: Draw the Fever+ for Leech"}
+{"t":"2026-12-25T18:19:02.727Z","screen":"/combat-encounter","action":"drag","args":["355","660","195","300","400"]}
+{"t":"2026-12-25T18:19:04.283Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:05.510Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","400"]}
+{"t":"2026-12-25T18:19:07.069Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:07.194Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:19:08.907Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:19:11.664Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:19:11.773Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T18:19:17.538Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:19:17.760Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:19:24.678Z","screen":"/combat-encounter","action":"note","text":"T3: Weight of Grace on 15 MERCY = 30 damage"}
+{"t":"2026-12-25T18:19:25.842Z","screen":"/combat-encounter","action":"drag","args":["268","610","195","300","400"]}
+{"t":"2026-12-25T18:19:27.406Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:28.609Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","400"]}
+{"t":"2026-12-25T18:19:30.171Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:30.327Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:19:32.508Z","screen":"/combat-encounter","action":"tap","args":["240","198"]}
+{"t":"2026-12-25T18:19:34.472Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:19:34.627Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:19:37.942Z","screen":"/combat-encounter","action":"drag","args":["250","615","195","300","400"]}
+{"t":"2026-12-25T18:19:39.509Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:40.459Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","400"]}
+{"t":"2026-12-25T18:19:42.020Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:42.176Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:19:44.094Z","screen":"/combat-encounter","action":"shot","args":["fight","wreckmaster-weight-no-number"],"file":"shots/141-fight-wreckmaster-weight-no-number.webp"}
+{"t":"2026-12-25T18:19:44.200Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:19:46.954Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:19:47.160Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:19:50.067Z","screen":"/combat-encounter","action":"note","text":"free line of Blow, no die left"}
+{"t":"2026-12-25T18:19:50.941Z","screen":"/combat-encounter","action":"drag","args":["352","630","195","300","400"]}
+{"t":"2026-12-25T18:19:53.690Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:19:53.860Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:19:57.310Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T18:20:04.070Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:20:04.276Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:20:09.637Z","screen":"/combat-encounter","action":"note","text":"T4: Siphon on gold die, stack LEECH to 14 per turn"}
+{"t":"2026-12-25T18:20:10.791Z","screen":"/combat-encounter","action":"drag","args":["265","615","195","300","400"]}
+{"t":"2026-12-25T18:20:12.350Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:20:13.290Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","400"]}
+{"t":"2026-12-25T18:20:14.847Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:20:14.976Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:20:18.258Z","screen":"/combat-encounter","action":"tap","args":["240","198"]}
+{"t":"2026-12-25T18:20:20.216Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:20:21.157Z","screen":"/combat-encounter","action":"drag","args":["243","640","195","300","400"]}
+{"t":"2026-12-25T18:20:22.718Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:20:22.841Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:20:25.663Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","400"]}
+{"t":"2026-12-25T18:20:27.320Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:20:27.473Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:20:30.228Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:20:30.375Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:20:33.678Z","screen":"/combat-encounter","action":"note","text":"blue die: second Steady Pulse, permanent +2 heal"}
+{"t":"2026-12-25T18:20:34.840Z","screen":"/combat-encounter","action":"drag","args":["178","640","195","300","400"]}
+{"t":"2026-12-25T18:20:36.394Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:20:37.623Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","400"]}
+{"t":"2026-12-25T18:20:39.182Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:20:39.309Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:20:41.400Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:20:43.946Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:20:44.904Z","screen":"/combat-encounter","action":"hold","args":["44","254","800"]}
+{"t":"2026-12-25T18:20:46.451Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:20:46.591Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:20:49.489Z","screen":"/combat-encounter","action":"note","text":"Stand the Tide before the strike"}
+{"t":"2026-12-25T18:20:49.536Z","screen":"/combat-encounter","action":"tap","args":["44","254"]}
+{"t":"2026-12-25T18:20:51.783Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:20:51.974Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:20:53.836Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T18:21:00.594Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:21:00.807Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:21:07.145Z","screen":"/combat-encounter","action":"note","text":"T5: Word on red die, VULNERABLE so leech and thorns hit harder"}
+{"t":"2026-12-25T18:21:08.338Z","screen":"/combat-encounter","action":"drag","args":["345","650","195","300","400"]}
+{"t":"2026-12-25T18:21:09.898Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:10.838Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","300","400"]}
+{"t":"2026-12-25T18:21:12.397Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:12.579Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:21:15.332Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:21:15.456Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:21:18.725Z","screen":"/combat-encounter","action":"note","text":"second Word on blue die"}
+{"t":"2026-12-25T18:21:19.578Z","screen":"/combat-encounter","action":"drag","args":["345","650","195","300","400"]}
+{"t":"2026-12-25T18:21:21.135Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:22.371Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","400"]}
+{"t":"2026-12-25T18:21:23.926Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:24.090Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:21:26.840Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:21:26.886Z","screen":"/combat-encounter","action":"note","text":"Salve on purple die for the 2 draws"}
+{"t":"2026-12-25T18:21:27.758Z","screen":"/combat-encounter","action":"drag","args":["45","650","195","300","400"]}
+{"t":"2026-12-25T18:21:29.310Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:30.541Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","300","400"]}
+{"t":"2026-12-25T18:21:32.092Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:32.239Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:21:35.287Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","400"]}
+{"t":"2026-12-25T18:21:36.837Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:36.998Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:21:39.752Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:21:39.905Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:21:44.011Z","screen":"/combat-encounter","action":"hold","args":["44","304","1200"]}
+{"t":"2026-12-25T18:21:44.872Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:21:50.091Z","screen":"/combat-encounter","action":"note","text":"Open Hand MERCY 6 then Absolve on purple: radiance after every hit taken"}
+{"t":"2026-12-25T18:21:50.135Z","screen":"/combat-encounter","action":"tap","args":["44","204"]}
+{"t":"2026-12-25T18:21:52.692Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:21:53.886Z","screen":"/combat-encounter","action":"drag","args":["195","640","195","300","400"]}
+{"t":"2026-12-25T18:21:55.445Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:56.403Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","300","400"]}
+{"t":"2026-12-25T18:21:57.954Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:58.105Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:02.469Z","screen":"/combat-encounter","action":"drag","args":["230","640","195","300","400"]}
+{"t":"2026-12-25T18:22:04.125Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:22:05.352Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","300","400"]}
+{"t":"2026-12-25T18:22:07.009Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:22:07.154Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:08.974Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:22:11.722Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:22:11.830Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T18:22:18.598Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:22:18.838Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:23.114Z","screen":"/combat-encounter","action":"note","text":"T6: both Weight of Grace on 13 MERCY while VULNERABLE"}
+{"t":"2026-12-25T18:22:24.269Z","screen":"/combat-encounter","action":"drag","args":["355","650","195","300","400"]}
+{"t":"2026-12-25T18:22:25.839Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:27.052Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","300","400"]}
+{"t":"2026-12-25T18:22:28.619Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:28.808Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:22:31.763Z","screen":"/combat-encounter","action":"wait","args":["2200"]}
+{"t":"2026-12-25T18:22:31.887Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:34.303Z","screen":"/combat-encounter","action":"note","text":"second Weight of Grace on a gold die"}
+{"t":"2026-12-25T18:22:35.169Z","screen":"/combat-encounter","action":"drag","args":["345","650","195","300","400"]}
+{"t":"2026-12-25T18:22:36.728Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:37.951Z","screen":"/combat-encounter","action":"drag","args":["267","511","195","300","400"]}
+{"t":"2026-12-25T18:22:39.511Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:39.674Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:22:42.932Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:22:43.086Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:45.854Z","screen":"/combat-encounter","action":"note","text":"end turn: LEECH plus MERCY burst should kill"}
+{"t":"2026-12-25T18:22:45.919Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T18:22:53.684Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T18:22:53.824Z","screen":"/combat-encounter","action":"shot","args":["fight","wreckmaster-end"],"file":"shots/142-fight-wreckmaster-end.webp"}
+{"t":"2026-12-25T18:22:53.987Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:56.676Z","screen":"/combat-encounter","action":"note","text":"10 left, LEECH 14 kills at foe turn start"}
+{"t":"2026-12-25T18:22:56.781Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T18:23:05.590Z","screen":"/combat-encounter","action":"wait","args":["8000"]}
+{"t":"2026-12-25T18:23:05.769Z","screen":"/combat-encounter","action":"shot","args":["fight","wreckmaster-result"],"file":"shots/143-fight-wreckmaster-result.webp"}
+{"t":"2026-12-25T18:23:05.964Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:23:10.572Z","screen":"/combat-encounter","action":"note","text":"reward: take nothing, deck stays tight"}
+{"t":"2026-12-25T18:23:10.640Z","screen":"/combat-encounter","action":"tap","args":["101","835"]}
+{"t":"2026-12-25T18:23:15.367Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:23:15.502Z","screen":"/exploration","action":"look","args":[]}
