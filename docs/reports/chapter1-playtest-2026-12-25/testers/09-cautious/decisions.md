@@ -29,3 +29,4 @@
 | 25 | Cliff Crossroads: west camp, hazard by the church, east fight | west camp | free work, no fight | my extra cutscene tap chose REST (+2 Vitae) instead of an upgrade | stop tapping when the scene ends |
 | 26 | strongbox: TAKE A CARD or TAKE THE GOODS (someone comes looking) | meant the card; got the goods (driver nth counted from 0, my slip) | caution | 2 healing potions, +12 shillings | would pick the card |
 | 27 | Tower switchbacks hazard (Force + Escape 17, 75 s): stage all or pick | drop the two "Pawn" cards (negative), APPLY draws, blue die on Scramble | negatives lower the total | cleared 100%, +15 XP, potion, shillings | yes |
+| 28 | watchtower box: card or goods | card (Absolve at Dawn, forced) | reading the log | needs foe MERCY, which my deck never applies: dead card | no, take the goods |
