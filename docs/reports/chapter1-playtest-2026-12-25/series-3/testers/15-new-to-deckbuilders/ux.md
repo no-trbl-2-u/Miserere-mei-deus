@@ -17,3 +17,6 @@
 15. [sev 1] Delight: rules card before FACE IT; 27/27 bar with tick is very readable.
 16. [sev 2] Upgrade screen: cards appear as small unlabeled thumbnails; you must tap each to learn its name. shots/067.
 17. [sev 1] Delight: before/after numbers on the upgrade ("DEAL 5 -> 7") are perfect.
+18. [sev 3] Route to the camp was confusing: the Sea Cave Mouth "travels" to a Cave Face that looks like the next step, its MOVE/STAY prompt re-opens on taps near the current node, and the real road (The Sea Cave) is half hidden under my portrait. I lost about 10 minutes. shots/069-072. Fix: offset overlapping nodes; mark the quest node.
+19. [sev 3] A tap on a cleared neighbour moves you with no confirm (moved twice by accident while reading nodes).
+20. [sev 2] A tap on "BACK" opened the Character screen twice (my taps may have hit an element under the panel). Not confirmed.
