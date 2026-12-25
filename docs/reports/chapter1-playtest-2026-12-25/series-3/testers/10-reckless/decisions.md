@@ -59,3 +59,4 @@
 
 ## Walled Manor
 - Upgraded Forfeit Strike, tempered/honed dice, no paid rest, bought nothing.
+- West Cliff Road: upgraded Blood for Blood+ to ++ (X max 18) instead of +55 VITAE. Repeat.
