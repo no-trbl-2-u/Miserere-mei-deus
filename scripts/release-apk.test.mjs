@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 
-import { apkUrlOf, assetName, parseArgs, pickBuildForCommit } from './release-apk.mjs'
+import { apkUrlOf, assetName, buildListArgs, BUILD_LIST_LIMIT, parseArgs, pickBuildForCommit } from './release-apk.mjs'
 
 const C1 = 'a'.repeat(40)
 const C2 = 'b'.repeat(40)
@@ -34,4 +34,11 @@ test('pickBuildForCommit skips unfinished, non-android and APK-less builds', () 
 test('asset name and url', () => {
     assert.equal(assetName('v0.7.0'), 'miserere-mei-deus-v0.7.0.apk')
     assert.equal(apkUrlOf(build()), 'https://x.test/app.apk')
+})
+
+test('the build list asks for the most builds eas allows, so an older release is found', () => {
+    const args = buildListArgs()
+    assert.equal(BUILD_LIST_LIMIT, 100)
+    assert.equal(args[args.indexOf('--limit') + 1], '100')
+    assert.ok(args.includes('--json') && args.includes('--non-interactive'))
 })

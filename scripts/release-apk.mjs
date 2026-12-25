@@ -49,6 +49,13 @@ export const assetName = (tag) => `miserere-mei-deus-${tag}.apk`
  */
 export const apkUrlOf = (build) => build.artifacts.buildUrl
 
+/** `eas build:list` pages at 10 by default; 100 is its maximum, so an older release's build is still listed. */
+export const BUILD_LIST_LIMIT = 100
+
+/** @returns {string[]} the arguments `npx` runs for the production Android build list */
+export const buildListArgs = () => ['eas-cli', 'build:list', '--platform', 'android', '--build-profile', 'production',
+    '--status', 'finished', '--limit', String(BUILD_LIST_LIMIT), '--json', '--non-interactive']
+
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 
 const main = async () => {
@@ -61,8 +68,7 @@ const main = async () => {
     const commit = execFileSync('git', ['rev-list', '-n1', tag], { cwd: ROOT, encoding: 'utf8' }).trim()
     const builds = JSON.parse(execFileSync(
         'npx',
-        ['eas-cli', 'build:list', '--platform', 'android', '--build-profile', 'production',
-            '--status', 'finished', '--json', '--non-interactive'],
+        buildListArgs(),
         { cwd: join(ROOT, 'axiomancer-mobile'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] },
     ))
     const build = pickBuildForCommit(builds, commit)
