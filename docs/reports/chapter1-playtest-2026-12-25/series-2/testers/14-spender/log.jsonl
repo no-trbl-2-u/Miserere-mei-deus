@@ -3804,3 +3804,116 @@
 {"t":"2026-12-25T13:15:51.373Z","screen":"/rest","action":"look","args":[]}
 {"t":"2026-12-25T13:15:54.003Z","screen":"/rest","action":"tap","args":["195","287"]}
 {"t":"2026-12-25T13:15:57.506Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:16:01.655Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:16:03.304Z","screen":"/exploration","action":"tap","args":["170","346"]}
+{"t":"2026-12-25T13:16:05.778Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:16:08.740Z","screen":"/exploration","action":"note","text":"elite at 211 VITAE, full deck ready"}
+{"t":"2026-12-25T13:16:09.042Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:16:12.763Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:16:12.908Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T13:16:15.961Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:16:17.893Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:16:17.934Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:16:19.856Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:16:19.896Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:16:23.118Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:16:23.263Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:16:25.793Z","screen":"/combat-encounter","action":"shot","args":["fight","wreckmaster-intro"],"file":"shots/118-fight-wreckmaster-intro.webp"}
+{"t":"2026-12-25T13:16:25.891Z","screen":"/combat-encounter","action":"tap","args":["195","730"]}
+{"t":"2026-12-25T13:16:31.162Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T13:16:31.422Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:16:35.490Z","screen":"/combat-encounter","action":"note","text":"Crack the Armour+ first: biggest VULNERABLE"}
+{"t":"2026-12-25T13:16:36.385Z","screen":"/combat-encounter","action":"drag","args":["150","660","200","290","250"]}
+{"t":"2026-12-25T13:16:37.643Z","screen":"/combat-encounter","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:16:38.883Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","250"]}
+{"t":"2026-12-25T13:16:40.238Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:16:40.538Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:16:43.899Z","screen":"/combat-encounter","action":"note","text":"Crack went FREE on release (196%); stack Word on top"}
+{"t":"2026-12-25T13:16:44.766Z","screen":"/combat-encounter","action":"drag","args":["225","650","200","290","250"]}
+{"t":"2026-12-25T13:16:46.032Z","screen":"/combat-encounter","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:16:47.016Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","250"]}
+{"t":"2026-12-25T13:16:48.405Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:16:48.636Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:16:50.655Z","screen":"/combat-encounter","action":"tap","args":["195","300"]}
+{"t":"2026-12-25T13:16:52.036Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:16:53.233Z","screen":"/combat-encounter","action":"drag","args":["188","640","200","290","250"]}
+{"t":"2026-12-25T13:16:54.488Z","screen":"/combat-encounter","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:16:55.716Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","250"]}
+{"t":"2026-12-25T13:16:57.066Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:16:59.366Z","screen":"/combat-encounter","action":"tap","args":["195","380"]}
+{"t":"2026-12-25T13:17:01.913Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:17:01.957Z","screen":"/combat-encounter","action":"note","text":"Grace burst under vulnerable with HEART die"}
+{"t":"2026-12-25T13:17:03.099Z","screen":"/combat-encounter","action":"drag","args":["225","650","200","290","250"]}
+{"t":"2026-12-25T13:17:04.360Z","screen":"/combat-encounter","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:17:05.615Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","300","250"]}
+{"t":"2026-12-25T13:17:06.991Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:17:07.205Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:17:09.137Z","screen":"/combat-encounter","action":"tap","args":["195","380"]}
+{"t":"2026-12-25T13:17:12.882Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:17:13.137Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:17:16.565Z","screen":"/combat-encounter","action":"note","text":"free plays: Siphon leech"}
+{"t":"2026-12-25T13:17:17.190Z","screen":"/combat-encounter","action":"drag","args":["100","660","200","290","250"]}
+{"t":"2026-12-25T13:17:19.141Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:17:19.184Z","screen":"/combat-encounter","action":"note","text":"Bristling free chip"}
+{"t":"2026-12-25T13:17:20.065Z","screen":"/combat-encounter","action":"drag","args":["190","660","200","290","250"]}
+{"t":"2026-12-25T13:17:22.014Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:17:22.053Z","screen":"/combat-encounter","action":"note","text":"Brimming free for guard/heal before its attack"}
+{"t":"2026-12-25T13:17:23.187Z","screen":"/combat-encounter","action":"drag","args":["290","660","200","290","250"]}
+{"t":"2026-12-25T13:17:25.432Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:17:25.609Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:17:28.237Z","screen":"/combat-encounter","action":"drag","args":["195","620","200","290","250"]}
+{"t":"2026-12-25T13:17:30.477Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:17:30.706Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:17:32.396Z","screen":"/combat-encounter","action":"note","text":"end turn 1"}
+{"t":"2026-12-25T13:17:32.459Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T13:17:40.221Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T13:17:40.499Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:17:43.691Z","screen":"/combat-encounter","action":"note","text":"VULNERABLE 266: Grace+ burst then small Blood finisher"}
+{"t":"2026-12-25T13:17:44.566Z","screen":"/combat-encounter","action":"drag","args":["245","660","200","290","250"]}
+{"t":"2026-12-25T13:17:45.841Z","screen":"/combat-encounter","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:17:47.064Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","300","250"]}
+{"t":"2026-12-25T13:17:48.428Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:17:50.287Z","screen":"/combat-encounter","action":"tap","args":["195","428"]}
+{"t":"2026-12-25T13:17:53.572Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:17:53.872Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:17:56.369Z","screen":"/combat-encounter","action":"note","text":"Blood X=5 kills 43"}
+{"t":"2026-12-25T13:17:56.987Z","screen":"/combat-encounter","action":"drag","args":["45","660","200","290","250"]}
+{"t":"2026-12-25T13:17:58.274Z","screen":"/combat-encounter","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:17:59.246Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","300","250"]}
+{"t":"2026-12-25T13:18:00.738Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T13:18:00.974Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:18:02.960Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T13:18:03.791Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T13:18:04.619Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T13:18:05.421Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T13:18:06.510Z","screen":"/combat-encounter","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:18:06.809Z","screen":"/combat-encounter","action":"tap","args":["195","409"]}
+{"t":"2026-12-25T13:18:11.563Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:18:11.802Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:18:15.332Z","screen":"/combat-encounter","action":"shot","args":["fight","wreckmaster-spare-finish"],"file":"shots/119-fight-wreckmaster-spare-finish.webp"}
+{"t":"2026-12-25T13:18:15.332Z","screen":"/combat-encounter","action":"note","text":"Finish: XP toward level 9 before the boss"}
+{"t":"2026-12-25T13:18:15.419Z","screen":"/combat-encounter","action":"tap","args":["252","467"]}
+{"t":"2026-12-25T13:18:20.192Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:18:20.564Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:18:23.189Z","screen":"/combat-encounter","action":"note","text":"take Absolve at Dawn: repeat damage for boss"}
+{"t":"2026-12-25T13:18:23.211Z","screen":"/combat-encounter","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T13:18:25.053Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:18:26.035Z","screen":"/combat-encounter","action":"drag","args":["195","650","195","300","300"]}
+{"t":"2026-12-25T13:18:27.611Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:18:27.746Z","screen":"/combat-encounter","action":"tap","args":["289","835"]}
+{"t":"2026-12-25T13:18:31.534Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:18:31.810Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:18:33.573Z","screen":"/combat-encounter","action":"tap","args":["289","724"]}
+{"t":"2026-12-25T13:18:38.458Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:18:39.042Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:18:42.667Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T13:18:45.147Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:18:45.618Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T13:18:48.082Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:18:48.371Z","screen":"/character","action":"note","text":"heart again: mercy deck"}
+{"t":"2026-12-25T13:18:48.434Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T13:18:49.656Z","screen":"/character","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:18:50.193Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T13:18:52.567Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:18:52.946Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:18:55.368Z","screen":"/exploration","action":"wait","args":["1500"]}
