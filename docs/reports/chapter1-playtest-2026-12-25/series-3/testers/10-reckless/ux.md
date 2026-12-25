@@ -2,3 +2,5 @@
 
 - [3] Combat hand: a drag up on Rose Wrap played its FREE line at once, no staging or APPLY. Other drags staged the card. Expected: same behaviour every time. SEEN log 16:44, shot 013 then see. Fix: always stage, require APPLY.
 - [2] Barnacle can be staged and shows APPLY · FREE although it cannot be played. SEEN shots/015. Fix: refuse the stage with the reason.
+- [3] Signature button (dove): one tap casts, no name, description or confirm. It healed the foe 48 to 55 (MERCY) although I thought it was an attack. SEEN shots/021 then log 'tap 44 204'. Fix: first tap shows the text, second casts.
+- [2] A banked die adds a 5th die and re-spaces the dice row; a drag from the old die spot silently does nothing, and APPLY then reads APPLY FREE. SEEN fight 2 turn 3. Fix: keep die slots fixed.

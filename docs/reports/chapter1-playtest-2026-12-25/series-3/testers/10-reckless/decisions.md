@@ -5,3 +5,8 @@
 - T1: Rose Wrap drag played it FREE at once (meant to stage). Paid Word (VULNERABLE) with blue die.
 - LEECH cards first against WARD: Siphon paid. Would repeat: LEECH ignores WARD and healed me to full.
 - Reward: Mended Wrath over Steady Pulse, Grim Resolve (attack scales with leech heal). 
+
+## Fight 2 Coralback (Field Road)
+- Route: Field Road over South Fork (harbour side). 
+- Signature (MERCY) used: healed foe 48 to 55, burst later. Would not repeat without reading it first.
+- Reward: Blood for Blood over Shared Mending, Draw In.
