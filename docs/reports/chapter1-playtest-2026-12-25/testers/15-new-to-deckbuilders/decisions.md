@@ -18,3 +18,6 @@
 - Blacksmith: upgraded Draw the Fever+ (5); honed Heart x2, Body, Mind x2, Wild x2 (3 each). Dice faces were finally explained here. Again: yes, and early.
 - Back Lanes hazard: fell short (66%), cost -4 VITAE, gained 3 potion items. Again: I would still not understand hazards.
 - Upper Town Coralback L5: won; Shield Bash discards a Barnacle. Took no card.
+
+## How to play Chapter 1 my way
+Put Siphon on a die early. Play Word before attacks. Red then blue then purple dice. Never waste a free play. Stack Guard, then Shield Bash. Take few cards. Visit the blacksmith in Harbour Town.
