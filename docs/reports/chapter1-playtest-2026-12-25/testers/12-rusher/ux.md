@@ -28,3 +28,5 @@ Delight: the forge showed the exact before and after number of an upgrade (DEAL 
 17. Errand text never updated after visiting the wreck ("Find the men..."), no hint toward the keep. Severity 3. SEEN shots/240-242.
 18. Barnacle cards fill the hand; nothing says why or how to remove them. Severity 2. SEEN shots/265-269.
 19. "Tangled" turns every card into a pay-only card; the small hex icon on the staged card is the only way back. Severity 3. SEEN shots/266.
+20. The chapter goal (boss, key) is never stated on the map or in the book. Keep Gate: "you have no key"; Bridge: "Not while he sits in that house"; Lighthouse wants "The Paid Key". None says where to go. Severity 4 for a rusher: it ended my run. SEEN shots/170, 276, 287. Fix: errand entry with a map marker for the next step.
+21. Long walks back cost many taps with no fast travel. Severity 2. SEEN log 10:13-10:40.

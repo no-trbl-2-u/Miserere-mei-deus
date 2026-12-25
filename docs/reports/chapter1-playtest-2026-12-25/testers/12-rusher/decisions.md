@@ -89,3 +89,11 @@
 
 ## The Wreckmaster (elite, 264)
 - Forfeit+ and Blood for Blood+ (pay X=15) on turns 1-2 (264 to 146). Barnacles clogged later turns; poison and Words finished it, turn 9. Took no card.
+
+## How to play Chapter 1 my way
+1. Take BODY at every level. Take few cards: only big DEAL ones.
+2. At the Harbour Town forge: upgrade Forfeit Strike, hone the body die.
+3. Fights: biggest hit on the body die, Word first when you have a spare die, free plays for the rest.
+4. Spend Blood for Blood at max X on elites.
+5. Blacksmith and rest are cheap. Hazards barely punish.
+6. Before the keep: find whoever gives the key. I did not.
