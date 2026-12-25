@@ -49,3 +49,6 @@
 ## Village: Walled Manor
 - Rest (6 sh): yes, restores VITAE and clears the scar. Would repeat: yes.
 - Shop: Stormcaller Staff 40 / Siphoning Blade 40 / a card 6 / remove 10. Pick: Siphoning Blade (heal 3 each deal) and remove one card. Would repeat: yes for the blade. The removal went wrong: the list shifted and Word went instead of Rose Wrap.
+
+## Anvil: Walled Manor, second smith visit
+- Options: hone a die face 3, temper 5, upgrade a card 5. Pick: 1 heart hone, 2 body hones, Blow to Blow+. Why: fewer dead dice, stronger simple attack. Outcome: kept after PAY AND POCKET THEM. Would repeat: yes.

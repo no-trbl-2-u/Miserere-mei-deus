@@ -3293,3 +3293,31 @@
 {"t":"2026-12-25T13:01:34.844Z","screen":"/blacksmith","action":"tap","args":["224","659"]}
 {"t":"2026-12-25T13:01:38.063Z","screen":"/blacksmith","action":"wait","args":["2500"]}
 {"t":"2026-12-25T13:01:38.192Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:01:50.802Z","screen":"/blacksmith","action":"tap","args":["149","78"]}
+{"t":"2026-12-25T13:01:55.446Z","screen":"/blacksmith","action":"note","text":"Hone body die: attacks need body; then upgrade a card"}
+{"t":"2026-12-25T13:01:55.502Z","screen":"/blacksmith","action":"tap","args":["103","635"]}
+{"t":"2026-12-25T13:01:57.714Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:01:57.758Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T13:01:59.988Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:02:00.099Z","screen":"/blacksmith","action":"tap","args":["103","635"]}
+{"t":"2026-12-25T13:02:02.312Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:02:02.380Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T13:02:04.599Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:02:06.710Z","screen":"/blacksmith","action":"tap","args":["195","733"]}
+{"t":"2026-12-25T13:02:08.936Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:02:09.058Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:02:10.951Z","screen":"/blacksmith","action":"tap","args":["195","782"]}
+{"t":"2026-12-25T13:02:13.806Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:02:16.056Z","screen":"/blacksmith","action":"note","text":"Upgrade Blow (5->7): simplest attack"}
+{"t":"2026-12-25T13:02:18.125Z","screen":"/blacksmith","action":"hold","args":["195","687","2000"]}
+{"t":"2026-12-25T13:02:20.976Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:02:22.884Z","screen":"/blacksmith","action":"tap","args":["195","166"]}
+{"t":"2026-12-25T13:02:25.614Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:02:28.055Z","screen":"/blacksmith","action":"drag","args":["195","700","195","400","400"]}
+{"t":"2026-12-25T13:02:29.576Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:02:32.463Z","screen":"/blacksmith","action":"tap","args":["195","734"]}
+{"t":"2026-12-25T13:02:35.674Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:02:35.715Z","screen":"/blacksmith","action":"tap","args":["195","139"]}
+{"t":"2026-12-25T13:02:38.937Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:02:39.023Z","screen":"/village","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T13:02:43.802Z","screen":"/exploration","action":"wait","args":["4000"]}
