@@ -34,3 +34,9 @@
 
 ## 9. Hazard "Foothills" (goal 19, 60 s)
 - Staged Iron Grip + red die, Sure Footing + yellow die (drew 2), both Breakneck Hauls: 17/19. Added "Turn The..." hoping for +2; it lowered the total to 15 and would not come back. Fell short (78%): +3 XP, +2 Healing Potion, -1 VITAE (SEEN, shot 037). Would not add a card without reading it again.
+
+## 10. Coralback: dove timing
+- With MERCY at 1 turn left and 4 Conviction, pressed the dove: total 9, burst 18, plus Vulnerable 70% and LEECH: 57 to 22 VITAE in one foe turn (SEEN). Would do again: dove right before the burst.
+
+## 11. Reward 3: Gentle Debt / Transfusion / Offer of Peace
+- Picked Offer of Peace (MERCY 8): the burst is twice the total, so the biggest MERCY is the biggest hit.
