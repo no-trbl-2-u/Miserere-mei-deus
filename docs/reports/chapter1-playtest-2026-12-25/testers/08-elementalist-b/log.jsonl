@@ -1383,3 +1383,7 @@
 {"t":"2026-12-25T09:32:03.808Z","screen":"/inventory","action":"tap","args":["EQUIP","1"]}
 {"t":"2026-12-25T09:32:06.697Z","screen":"/inventory","action":"wait","args":["2000"]}
 {"t":"2026-12-25T09:32:07.146Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:32:12.277Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:32:15.684Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:32:16.074Z","screen":"/exploration","action":"shot","args":["map","after-town"],"file":"shots/068-map-after-town.webp"}
+{"t":"2026-12-25T09:32:16.152Z","screen":"/exploration","action":"look","args":[]}
