@@ -11,3 +11,9 @@
 
 ## Reward 1
 - Grace Called Due / Double-Edged / Shield Bash. Picked Double-Edged: most damage per turn, cost 4 VITAE is small against 158.
+
+## Reward 2
+- Hastened Reckoning / Mirror Barb / Loose the Barbs. Took nothing: thin deck, Double-Edged comes round sooner. Again: yes.
+
+## Fight 2
+- Heart card (Siphon, purple die) first for the momentum wheel, then Double-Edged. Big turn (61 to 45). Free plays for 1 damage and 2 guard when dice run out.
