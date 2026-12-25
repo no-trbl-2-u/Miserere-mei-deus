@@ -36,3 +36,6 @@
 20. **Hazard dice** | Die dropped on Read the Wind dimmed, tapping APPLY changed no meter; die dropped on Iron Grip did nothing and gave no message (colour mismatch: GUESS). The 60s clock ran while I worked it out. Sev 3. shots/104, log 18:10. Fix: say why a die is refused; pause the clock on first use.
 - Delight: dropping a wrong die on Rose Wrap printed "only a HEART ... can pay for Rose Wrap". Do the same in the hazard screen (item 20).
 21. **Upgrade preview numbers** | Preview says Crack the Armour VULNERABLE 75% -> 105%, the card in combat read 240%. Base vs scaled is not labelled. Sev 2. SEEN shots/109.
+22. **Hand card hides the FREE line** | Hastened Reckoning face reads "The foe's MERCY bursts"; playing it free instead healed the foe (+6, MERCY +6). I filed it as a bug before reading the MERCY tooltip. Sev 3. shots/090, shots/111. Fix: print both lines, or "FREE: MERCY 3" on the card.
+23. **Spare summary has no XP line** | 1 XP short of level 6, spared the Glass-Boy, level still 5 and no XP shown. Whether mercy pays no XP is GUESS. Sev 2. SEEN screen after shots/112.
+- Delight: the spare text ("late to a dark tower whose glass still wants sweeping"). Best line so far.
