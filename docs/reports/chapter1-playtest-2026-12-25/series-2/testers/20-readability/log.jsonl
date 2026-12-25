@@ -2425,3 +2425,12 @@
 {"t":"2026-12-25T12:37:03.295Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:37:03.295Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:37:06.804Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:37:14.657Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T12:37:16.440Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:16.765Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:37:19.829Z","screen":"/exploration","action":"tap","args":["88","288"]}
+{"t":"2026-12-25T12:37:21.629Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:22.205Z","screen":"/exploration","action":"tap","args":["187","296"]}
+{"t":"2026-12-25T12:37:24.005Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:24.620Z","screen":"/exploration","action":"tap","args":["127","265"]}
+{"t":"2026-12-25T12:37:26.414Z","screen":"/exploration","action":"wait","args":["900"]}
