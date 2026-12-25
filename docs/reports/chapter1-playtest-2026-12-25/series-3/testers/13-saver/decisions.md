@@ -28,3 +28,6 @@
 - Picked: Oath powered (12), Iron Grip (red die drag missed; it locked free, 5), Turn the Stones powered, Dive, Footing free. Fell short 25/27 (92%).
 - Would I again: no. Better: power Iron Grip properly (+9 = 29, pass). The mistake was mine (drag).
 - Result: +8 XP, Minor + Greater Healing Potion, nothing lost.
+## 9. Moored Ship rest (VITAE full)
+- Options: free sleep (useless at full) or free card upgrade.
+- Picked: upgrade Siphon+ -> Siphon++ (LEECH 6). Again: yes; LEECH ignores WARD.

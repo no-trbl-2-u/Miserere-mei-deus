@@ -1756,3 +1756,54 @@
 {"t":"2026-12-25T17:27:12.817Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:27:12.817Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:27:16.092Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:27:24.224Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:27:26.171Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:27:26.312Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/057-map-after-wreck.webp"}
+{"t":"2026-12-25T17:27:26.395Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:27:29.543Z","screen":"/exploration","action":"note","text":"back to Harbour Light Pier"}
+{"t":"2026-12-25T17:27:29.612Z","screen":"/exploration","action":"tap","args":["352","474"]}
+{"t":"2026-12-25T17:27:32.360Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:27:32.448Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:27:34.389Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:27:34.541Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:27:37.360Z","screen":"/exploration","action":"tap","args":["296","348"]}
+{"t":"2026-12-25T17:27:39.001Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:27:39.201Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400; tap 115 508; wait 900; see"}
+{"t":"2026-12-25T17:27:44.544Z","screen":"/exploration","action":"tap","args":["38","320"]}
+{"t":"2026-12-25T17:27:47.287Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:27:47.396Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:27:49.333Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:27:50.785Z","screen":"/exploration","action":"drag","args":["300","420","150","420","500"]}
+{"t":"2026-12-25T17:27:52.429Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:27:52.605Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:27:54.772Z","screen":"/exploration","action":"shot","args":["map","wreck-east"],"file":"shots/058-map-wreck-east.webp"}
+{"t":"2026-12-25T17:27:54.817Z","screen":"/exploration","action":"tap","args":["323","425"]}
+{"t":"2026-12-25T17:27:56.465Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:27:58.114Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:28:01.332Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:28:03.825Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:28:05.048Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:28:05.081Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:28:06.299Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:28:06.338Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:28:07.558Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:28:07.590Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:28:09.813Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:28:12.068Z","screen":"/rest","action":"shot","args":["rest","hulk"],"file":"shots/059-rest-hulk.webp"}
+{"t":"2026-12-25T17:28:12.117Z","screen":"/rest","action":"tap","args":["195","753"]}
+{"t":"2026-12-25T17:28:14.845Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:28:16.641Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:28:18.370Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:28:18.488Z","screen":"/rest","action":"tap","args":["119","565"]}
+{"t":"2026-12-25T17:28:20.219Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:28:22.355Z","screen":"/rest","action":"tap","args":["271","565"]}
+{"t":"2026-12-25T17:28:24.086Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:28:24.234Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T17:28:25.968Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:28:30.649Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:28:32.380Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:28:32.408Z","screen":"/rest","action":"note","text":"free rest upgrade: Siphon+ to Siphon++"}
+{"t":"2026-12-25T17:28:34.953Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T17:28:37.670Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:28:40.543Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:28:43.788Z","screen":"/exploration","action":"wait","args":["2500"]}
