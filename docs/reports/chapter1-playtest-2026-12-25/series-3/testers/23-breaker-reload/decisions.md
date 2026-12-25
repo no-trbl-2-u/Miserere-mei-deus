@@ -41,3 +41,6 @@
 - Options: rest 6, smith, shop. Picked rest (117>169), upgrade Forfeit Strike 16>22, hone BODY x2 + HEART x1, remove one Blow (10). Skipped Stormcaller Staff 40. Why: deck thinning, keep Siphoning Blade. Again: yes. Smith's "TAKE THEM AND GO / PAY AND POCKET" receipt screen is clear.
 ## The Half-Taken: Spare or Finish
 - Picked Spare: he crossed on the turn, the text reads as a victim. Again: yes.
+
+## Boss prep
+- Options: armor Bracing Coat / Mending Vestments / Bloodward Mail; weapon Siphoning Blade / Bulwark Mace. Picked Siphoning Blade + Mending Vestments (every DEAL heals, every heal guards). Kept potions for emergency.

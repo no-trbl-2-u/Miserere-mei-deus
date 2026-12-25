@@ -20,3 +20,5 @@
 - Delight: smithy exit shows an itemised receipt (3 honed, Forfeit Strike+, -14).
 - [3] No way to see where the next quest node is: "Ready to turn in at The Keep Gate" with no marker or direction. 15+ minutes of hop-by-hop searching; only adjacent nodes can be tapped, so long walks cost many taps.
 - Delight: mercy screen breaks damage down by card and names best card.
+- [1] Boss victory screen read "LEVEL 12"; character sheet right after shows level 14 (shots 152, 154). GUESS: count-up animation still running or wrong number.
+- [2] Reload on the boss victory screen: card reward gone (same as B2), XP and shillings kept.
