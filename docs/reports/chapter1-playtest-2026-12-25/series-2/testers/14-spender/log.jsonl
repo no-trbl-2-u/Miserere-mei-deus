@@ -1731,3 +1731,20 @@
 {"t":"2026-12-25T12:17:01.415Z","screen":"/character","action":"shot","args":["levelup","three"],"file":"shots/059-levelup-three.webp"}
 {"t":"2026-12-25T12:17:01.805Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T12:17:05.158Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:17:12.211Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:17:14.578Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:17:14.822Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:17:17.175Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:17:17.745Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:17:19.860Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T12:17:21.926Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:17:23.776Z","screen":"/exploration","action":"note","text":"Pier End treasure"}
+{"t":"2026-12-25T12:17:24.034Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:17:29.770Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:17:31.994Z","screen":"/cache","action":"shot","args":["cache","pierend"],"file":"shots/060-cache-pierend.webp"}
+{"t":"2026-12-25T12:17:31.994Z","screen":"/cache","action":"note","text":"take goods: money"}
+{"t":"2026-12-25T12:17:32.024Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T12:17:35.750Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:17:35.897Z","screen":"/cache","action":"shot","args":["cache","pierend-goods"],"file":"shots/061-cache-pierend-goods.webp"}
+{"t":"2026-12-25T12:17:35.978Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:17:39.841Z","screen":"/exploration","action":"wait","args":["3000"]}
