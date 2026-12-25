@@ -61,3 +61,7 @@
 ## F11 Brine-Widow, Town Gate
 - Owed in Blood + Open Vein (purple die): LEECH 8 to 16. Then End Turn. Skipped Blood Price reward (Double-Edged, Rummage, Crimson Pact) to keep the deck small.
 - Level 5: +1 heart.
+
+## Harbour Town village (SEEN shop shots)
+- 132 shillings. Removed Blow (5), Blow (10), Ward (15): 11-card deck, more LEECH draws. Shop cards (Bloodletting etc.) and gear (Mending Vestments 40) skipped.
+- Anvil: Draw the Fever+ (5 sh), then HONE every die down to 1 miss (3 sh a face) and TEMPER 2 mana faces on heart/body/mind to BOON (boon fires the Opening Blade special, +2 Conviction, which feeds Owed in Blood). About 50 shillings; a huge consistency jump. Would repeat first chance in any run.
