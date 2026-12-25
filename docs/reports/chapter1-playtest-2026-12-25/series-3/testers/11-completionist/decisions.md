@@ -107,3 +107,4 @@ D33. Black road to the keep refused every tap. Reloaded once (driver command, sa
 6. To find the fishermen: The Wreck, then east to the Moored Ship, then up to the Sea Cave Mouth.
 7. Elites come back; they are worth the XP.
 8. Keep Gate: I did not get in. No route to advise.
+D34. Sent back by the lead. From the node east of the windmill, after panning right, the black road node was lit: The West Cliff Road. My B4 was wrong. Took upgrade (Blow+) over sleep.

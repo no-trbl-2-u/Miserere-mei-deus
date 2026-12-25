@@ -5013,3 +5013,34 @@
 {"t":"2026-12-25T19:24:36.435Z","screen":"/exploration","action":"tap","args":["173","378"]}
 {"t":"2026-12-25T19:24:40.175Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T19:24:40.315Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:25:28.089Z","screen":"/exploration","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T19:25:30.812Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T19:25:30.902Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:25:33.131Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:25:33.295Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:25:35.596Z","screen":"/exploration","action":"tap","args":["277","418"]}
+{"t":"2026-12-25T19:25:38.830Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:25:38.903Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:25:41.135Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:25:41.251Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:25:47.713Z","screen":"/exploration","action":"drag","args":["60","450","330","450","700"]}
+{"t":"2026-12-25T19:25:49.940Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:25:50.050Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:25:53.524Z","screen":"/exploration","action":"note","text":"black road passes under windmill node; A lit green from node east of it"}
+{"t":"2026-12-25T19:25:53.610Z","screen":"/exploration","action":"tap","args":["187","383"]}
+{"t":"2026-12-25T19:25:57.349Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:25:59.552Z","screen":"/rest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T19:26:03.764Z","screen":"/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T19:26:03.841Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T19:26:06.221Z","screen":"/rest","action":"note","text":"VITAE 226/236, upgrade instead of sleep"}
+{"t":"2026-12-25T19:26:06.277Z","screen":"/rest","action":"tap","args":["195","764"]}
+{"t":"2026-12-25T19:26:09.500Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:26:11.706Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T19:26:13.779Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T19:26:16.992Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:26:17.046Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T19:26:19.905Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T19:26:23.629Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:26:23.743Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:26:25.968Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:26:26.111Z","screen":"/exploration","action":"look","args":[]}
