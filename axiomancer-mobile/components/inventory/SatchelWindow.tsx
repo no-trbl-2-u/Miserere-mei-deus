@@ -136,12 +136,11 @@ function PaneFace({ pane, emptyLabel, width, height, leaving = false }: FaceProp
     const dim = pane.light === 'dark';
     const spring = width * 0.72;
     const middle = (spring + height - FOOT_HEIGHT) / 2;
-    const testID = (part: string) => (leaving ? undefined : `pane-${part}-${pane.id}`);
     return (
         <>
             <PaneGlass pane={pane} width={width} height={height} />
             {pane.sign !== null && (
-                <View style={[styles.sign, { left: width / 2 - 11, top: spring * 0.66 - 11 }]} testID={testID('sign')}>
+                <View style={[styles.sign, { left: width / 2 - 11, top: spring * 0.66 - 11 }]} testID={leaving ? undefined : `pane-sign-${pane.id}`}>
                     <AxmIcon name={pane.sign} size={SIGN_SIZE} color={AXM.parchment} />
                 </View>
             )}
@@ -163,10 +162,10 @@ function PaneFace({ pane, emptyLabel, width, height, leaving = false }: FaceProp
                             nominal={NAME_SIZE}
                             floor={NAME_FLOOR}
                             numberOfLines={3}
-                            testID={testID('name')}
+                            testID={leaving ? undefined : `pane-name-${pane.id}`}
                         />
                     ) : (
-                        <Text style={[styles.name, styles.emptyName]} testID={testID('name')}>{emptyLabel}</Text>
+                        <Text style={[styles.name, styles.emptyName]} testID={leaving ? undefined : `pane-name-${pane.id}`}>{emptyLabel}</Text>
                     )}
                 </View>
                 <Text style={styles.kind} numberOfLines={1}>{pane.kindLabel}</Text>
