@@ -2206,3 +2206,35 @@
 {"t":"2026-12-25T17:42:44.038Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:42:44.039Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:42:47.439Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:42:51.453Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:42:53.833Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:42:54.152Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:42:58.471Z","screen":"/exploration","action":"tap","args":["76","370"]}
+{"t":"2026-12-25T17:43:00.872Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:01.590Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T17:43:03.113Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:43:03.360Z","screen":"/exploration","action":"tap","args":["170","354"]}
+{"t":"2026-12-25T17:43:05.847Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:09.382Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T17:43:10.865Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:43:11.211Z","screen":"/exploration","action":"tap","args":["76","370"]}
+{"t":"2026-12-25T17:43:13.665Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:13.860Z","screen":"/exploration","action":"note","text":"Cliff Road: shows purse, likely a stop"}
+{"t":"2026-12-25T17:43:14.155Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:43:18.381Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:43:20.331Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:43:24.050Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:43:24.121Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:43:26.506Z","screen":"/rest","action":"shot","args":["rest","choice"],"file":"shots/164-rest-choice.webp"}
+{"t":"2026-12-25T17:43:26.572Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:43:29.304Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:43:29.371Z","screen":"/rest","action":"shot","args":["rest","upgrade"],"file":"shots/165-rest-upgrade.webp"}
+{"t":"2026-12-25T17:43:29.441Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:43:31.563Z","screen":"/rest","action":"tap","args":["124","565"]}
+{"t":"2026-12-25T17:43:33.785Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:33.875Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:43:35.694Z","screen":"/rest","action":"note","text":"free upgrade: second Siphon to Siphon+"}
+{"t":"2026-12-25T17:43:37.734Z","screen":"/rest","action":"hold","args":["195","690","2000"]}
+{"t":"2026-12-25T17:43:40.954Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:43:41.026Z","screen":"/rest","action":"shot","args":["rest","upgraded"],"file":"shots/166-rest-upgraded.webp"}
+{"t":"2026-12-25T17:43:41.069Z","screen":"/rest","action":"look","args":[]}

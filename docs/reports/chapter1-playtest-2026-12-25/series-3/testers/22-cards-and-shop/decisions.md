@@ -40,3 +40,6 @@
 
 ## LEECH engine
 - Two Siphons (one upgraded) reach LEECH 15-18 per foe turn: fights end by themselves. Too strong for this chapter (see tuning).
+
+## Cliff Road rest
+- Free upgrade (LEECH 4->5) over 12 VITAE of rest. Yes.
