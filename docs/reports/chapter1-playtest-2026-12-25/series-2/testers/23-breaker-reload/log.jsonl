@@ -4468,3 +4468,4 @@
 {"t":"2026-12-25T13:29:26.447Z","screen":"/exploration","action":"wait","args":["300"]}
 {"t":"2026-12-25T13:29:26.705Z","screen":"/exploration","action":"look","args":[]}
 {"t":"2026-12-25T13:29:40.679Z","screen":"/exploration","action":"shot","args":["map","walked-already"],"file":"shots/136-map-walked-already.webp"}
+{"t":"2026-12-25T13:29:44.750Z","screen":"/exploration","action":"stop"}
