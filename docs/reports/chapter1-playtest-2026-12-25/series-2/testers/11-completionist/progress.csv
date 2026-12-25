@@ -2,3 +2,4 @@ stop,level,health,money,deck,relics_and_gear
 "Gallows Crossroads",1,"155/158",6,"Blow x3, Ward x2, Word x2, Draw the Fever x2, Siphon, Rose Wrap","Opening Blade, Bracing Coat, Suppliants Ring"
 "Harbour Light Pier",2,"163/170",59,"starting deck + Draw the Fever","Opening Blade, Bracing Coat, Suppliants Ring"
 "The Wreck",2,"162/170",59,"starting deck + Draw the Fever","Opening Blade, Bracing Coat, Suppliants Ring; Minor Healing Potion"
+"Moored Ship (rest: upgrade)",2,"163/170",39,"starting deck + Draw the Fever (one upgraded)","Opening Blade, Bracing Coat, Suppliants Ring; Minor Healing Potion"

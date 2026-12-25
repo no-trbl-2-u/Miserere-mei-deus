@@ -1090,3 +1090,40 @@
 {"t":"2026-12-25T11:54:38.897Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T11:54:38.898Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T11:54:42.981Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T11:54:51.674Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:54:54.371Z","screen":"/exploration","action":"tap","args":["159","374"]}
+{"t":"2026-12-25T11:54:56.328Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:54:57.408Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T11:54:58.939Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:54:59.279Z","screen":"/exploration","action":"tap","args":["181","344"]}
+{"t":"2026-12-25T11:55:01.202Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:55:05.027Z","screen":"/exploration","action":"note","text":"Stop 7: Moored Ship rest, plan: upgrade (VITAE nearly full)"}
+{"t":"2026-12-25T11:55:05.100Z","screen":"/exploration","action":"tap","args":["159","374"]}
+{"t":"2026-12-25T11:55:06.941Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:55:07.719Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:55:12.442Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:55:14.453Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T11:55:16.077Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:55:16.216Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T11:55:17.841Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:55:17.931Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T11:55:19.567Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:55:19.665Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T11:55:23.888Z","screen":"/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T11:55:23.946Z","screen":"/rest","action":"shot","args":["rest","moored-ship"],"file":"shots/033-rest-moored-ship.webp"}
+{"t":"2026-12-25T11:55:25.942Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T11:55:28.170Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:55:28.286Z","screen":"/rest","action":"shot","args":["rest","upgrade-list"],"file":"shots/034-rest-upgrade-list.webp"}
+{"t":"2026-12-25T11:55:28.379Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:55:30.517Z","screen":"/rest","action":"tap","args":["43","552"]}
+{"t":"2026-12-25T11:55:32.153Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:55:32.238Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:55:33.976Z","screen":"/rest","action":"tap","args":["273","552"]}
+{"t":"2026-12-25T11:55:35.619Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:55:35.705Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:55:38.099Z","screen":"/rest","action":"note","text":"upgrade Draw the Fever: DEAL 4->6, LEECH 2->3"}
+{"t":"2026-12-25T11:55:40.146Z","screen":"/rest","action":"hold","args":["195","660","2000"]}
+{"t":"2026-12-25T11:55:43.379Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:55:43.463Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:55:47.531Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T11:55:51.547Z","screen":"/exploration","action":"wait","args":["3000"]}

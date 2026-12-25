@@ -19,3 +19,6 @@
 
 ## Stop 6: The Wreck (hazard puzzle, goal 27, 60 s)
 - Options: Unbroken Oath+gold (12), Iron Grip+red (9), Headlong Dive free (+2), Tithe free (-4), Turn the Stones free (-2). Picked 12+9+2 = 23/27. Tithe was removable by tapping it. Result: fell short 85%, +5 XP, Minor Healing Potion, -1 VITAE. Again: yes, I saw no route to 27 with these two dice (GUESS).
+
+## Stop 7: Moored Ship (rest)
+- Options: Rest (+7 VITAE only, at 163/170) vs upgrade (Siphon LEECH 4->5, Blow DEAL 5->7, Draw the Fever DEAL 4->6 and LEECH 2->3). Picked Draw the Fever. Again: yes.
