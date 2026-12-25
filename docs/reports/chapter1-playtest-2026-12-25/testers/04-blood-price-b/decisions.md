@@ -37,3 +37,7 @@
 - Options: Steady Pulse, Open Vein, Blood for Blood (SACRIFICE X, DEAL 3x X max 12). Took Blood for Blood. Again: yes.
 ## Fishermen's Camp (quest)
 - Turned in "The Boat on the Rocks": Ruby Signet (+5 Heart, Owed in Blood: next SACRIFICE also LEECHes the foe for VITAE paid). Wore it (slot empty). Accepted "The Light He Saw" (climb to the tower).
+## Brine-Widow (SEEN shots/083-087)
+- Blood for Blood: dragged with a die opens a -/+ X picker; raised to 12: killed from 42. Again: yes, this is the finisher.
+## Reward: "Blood Price set, 2 of 5"
+- Options: Repaid in Kind, Draw In, Scar Tissue. Took Scar Tissue. Again: yes. First Blood Price set offer came only after the Ruby Signet (GUESS on the cause).

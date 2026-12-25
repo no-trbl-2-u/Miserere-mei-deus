@@ -13,3 +13,4 @@
 9. [3] Level-up ledger: COMMIT is below the fold with no scroll cue; the screen looks finished with 0/1 points. SEEN shots/051-052. Fix: pin COMMIT.
 10. [2] Level-up: no text says what Heart, Body, Mind do (only Max VITAE delta shows).
 11. [3] Hazard: new ruleset (negative values, APPLY vs die, LOCKED, reserve) under a 60 s clock on first sight; rules card is 5 lines. Expected an untimed first hazard. SEEN shots/055-057. (The clock is harsher for me than for a touch player; tooling latency.)
+12. [3] Combat: the close (X) button of the card zoom sits over END; a second tap or a mis-timed close ends the turn. Happened once. SEEN shots/085, log 09:44. Fix: move X or ignore taps briefly.
