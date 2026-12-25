@@ -35,3 +35,5 @@
 - Oath + gold (12), Iron Grip + red (9), Sure Footing free (4), Headlong free (2) = 27 exactly, 17s left. Skipped Wayfarer's Tithe / Turn the Stones (negative free lines). +8 XP, potion, 12 shillings.
 ## D18 Moored Ship rest
 - Options: REST (nothing to heal) or UPGRADE. Upgraded Studded Guard (GUARD 10->14, THORNS 3->4) over Siphon+ (LEECH 4->5): defender line. Would repeat.
+## D19 Sea Cave elite (level 5) on quest path
+- At level 2 with VITAE 164, the only route to the fishermen's camp is through an ELITE. Chose to go back and clear other nodes first (cautious Defender; a second loss before resting ends the run).
