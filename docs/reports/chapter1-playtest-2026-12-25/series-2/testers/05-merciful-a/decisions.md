@@ -46,3 +46,4 @@
 - Against BARNACLE, power a card with a red die to shed one.
 - TANGLE blocks FREE lines; pay with a die.
 - At the anvil, TEMPER a little. HONE-ing everything left me 1 miss per die and was cheap.
+38. Resumed after the parent sent me back. Stacked VULNERABLE (Word) under a MERCY burst: 537 -> 429 in one turn. Then 5/5 Barnacle hand: defeat 1. Next: every red die goes on a card.
