@@ -59,3 +59,6 @@ All three cards spend own VITAE. Took nothing.
 
 ## Elite, The Glass-Boy
 Took it at full VITAE. Held ghost and banked dice for big turns; leech stacked to 18. 9 turns. Card: Steady Pulse (passive heal). Would fight it again.
+
+## Crane Quay (west, toward the reef)
+Uncleared fight on the way. Spare chosen ("It lets go of the mud and backs under the quay."). 6 turns.
