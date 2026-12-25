@@ -67,3 +67,12 @@
 
 ## 19. Long Pier Brine-Widow and level 4
 - LEECH 12 + VULNERABLE 280% + THORNS from Rose Wrap. Took no card (Blood Price set does not fit). HEART +1.
+
+## 20. Harbour Town village
+- Options: rest, shop (remove a card), blacksmith. Pick: removed 1 Blow and 1 Ward, upgraded Siphon, honed HEART/BODY/MIND/WILD faces MISS to MANA. No rest (178/182).
+- Why: thin deck, more LEECH, fewer dead dice.
+- Happened: 11 shillings left over from 110 less costs (99 shown). Again: yes.
+
+## 21. Back Lanes hazard
+- Pick: staged all four cards, meant to power two with dice.
+- Happened: ran out of the 60s clock at Force 12/18, Escape 4/4. 66% result, -4 VITAE. Again: power dice before staging the free cards.

@@ -33,3 +33,4 @@
 17. **Conviction gloss** | Says it is banked "from unspent dice and overflow"; the how-to and hints say scrap and special faces. Sev 2. SEEN.
 18. **After upgrade it drops me on the Memoir** | Elite upgrade flow ends on the Book of Deeds instead of the map. Sev 1. SEEN.
 19. **Treasure buttons** | Two buttons both labelled TAKE; the section headings (TAKE A CARD / TAKE THE GOODS) are what differ. I tapped the second-listed one and got the card, not the goods. Sev 2. SEEN. Fix: "TAKE CARD" / "TAKE SHILLINGS".
+20. **Hazard dice** | Die dropped on Read the Wind dimmed, tapping APPLY changed no meter; die dropped on Iron Grip did nothing and gave no message (colour mismatch: GUESS). The 60s clock ran while I worked it out. Sev 3. shots/104, log 18:10. Fix: say why a die is refused; pause the clock on first use.

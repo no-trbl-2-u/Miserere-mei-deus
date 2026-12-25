@@ -14,3 +14,5 @@ stop,level,health,money,deck,relics_and_gear
 "The Pier End (treasure: took card)",4,"176/176",110,"14: +Hastened Reckoning","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 potions"
 "Bridge Approach (Bilge-Stalker)",4,"176/176",125,"14","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 potions"
 "Town Gate (Brine-Widow), level 5 HEART+1",5,"?",140,"14","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 potions"
+"Harbour Town (village): removed Blow and Ward, upgraded Siphon, honed dice",5,"178/182",99,"13: Siphon+","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 potions"
+"Back Lanes (hazard, 66%, +13 XP, Greater Healing Potion, -4 VITAE)",5,"174/182",99,"13","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 potions"
