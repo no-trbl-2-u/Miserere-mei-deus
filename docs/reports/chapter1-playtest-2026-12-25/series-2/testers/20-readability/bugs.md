@@ -11,3 +11,6 @@ Steps: fight 3 turn 5, Ward with heart die, Draw the Fever with body die, Word w
 
 ## B4. TANGLE gloss says "0 turns left" while it is active (SEEN, shot 087)
 Steps: fight 3, Net-Mender lands TANGLE 1; tap the "#" chip. Actual: "intensity 1 - 0 turns left". Expected: no turns line, or the true count.
+
+## B5. Browser back from the village shop leaves the village (SEEN, log 12:40)
+Steps: village, SHOP, browser back. Actual: exploration screen, not the village hub. Web build only. Once.

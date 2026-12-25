@@ -64,3 +64,6 @@ Screen: combat with a staged card. APPLY sits where "no momentum (i)" sits after
 
 ## Delighted
 - Spare summary is excellent: damage by card with plays, best card, journal line (shot 145).
+
+## 18. Hazard: die drag silently refused when colour does not match (sev 3) SEEN
+Back Lanes (60 s): dragging a die onto a card of another colour snaps back with no message; card colour is frame colour only. Dice on this board carry symbols (eye, moon, X) but cards do not show the matching symbol clearly. Fell short at 66% with the clock at 9 s. Fix: same symbol on card and die; "needs RED die" toast.
