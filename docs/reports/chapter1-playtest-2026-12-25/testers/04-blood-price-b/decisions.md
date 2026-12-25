@@ -89,3 +89,10 @@
 - Again: would learn SCRAP first, and stop paying VITAE under 100.
 ## After defeat 1
 - Returned at VITAE 1/254. Drank potions from the satchel (PHIALS): greater heals 75 when badly wounded. Again: yes.
+
+## How to play Chapter 1 my way
+1. Keep the deck small. Take LEECH, THORNS and Blood for Blood; skip Mercy/Radiance offers.
+2. Fights: Word first, then Blood for Blood with a die at maximum X. Rose Wrap with a die in long fights.
+3. Upgrade Blood for Blood and Rose Wrap at aid stops.
+4. Healing offsets the VITAE cost until the boss. At the boss, stop paying VITAE when low.
+5. Before the boss: find out how to scrap cards (not solved here). Carry potions.

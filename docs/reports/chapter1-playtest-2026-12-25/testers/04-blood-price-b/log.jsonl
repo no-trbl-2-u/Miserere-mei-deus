@@ -4587,3 +4587,17 @@
 {"t":"2026-12-25T10:55:49.713Z","screen":"/inventory","action":"wait","args":["2000"]}
 {"t":"2026-12-25T10:55:50.071Z","screen":"/inventory","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T10:55:52.582Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:56:01.532Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T10:56:04.242Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:56:04.871Z","screen":"/inventory","action":"tap","args":["PHIALS"]}
+{"t":"2026-12-25T10:56:07.473Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:56:10.067Z","screen":"/inventory","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T10:56:12.249Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:56:13.760Z","screen":"/inventory","action":"drag","args":["195","700","195","450","500"]}
+{"t":"2026-12-25T10:56:15.857Z","screen":"/inventory","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:56:16.628Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T10:56:18.463Z","screen":"/inventory","action":"tap","args":["111","627"]}
+{"t":"2026-12-25T10:56:21.476Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:56:32.644Z","screen":"/inventory","action":"note","text":"Parent said stop: ending run at the potion dialog"}
+{"t":"2026-12-25T10:56:32.707Z","screen":"/inventory","action":"shot","args":["end","stop-potion-dialog"],"file":"shots/173-end-stop-potion-dialog.webp"}
+{"t":"2026-12-25T10:56:32.707Z","screen":"/inventory","action":"stop"}
