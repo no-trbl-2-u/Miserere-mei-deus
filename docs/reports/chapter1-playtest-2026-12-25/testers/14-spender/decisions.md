@@ -51,3 +51,5 @@
 18. Clifftop Chapel hazard (risk route, Force 19 / Escape 1, one round, 60s). Options: face it (no other button seen). Result: fell short (Force 7, Escape 0); -12 VITAE, -5 max until rest, still +13 XP, Healing and Greater Healing potions (shot 123). Would do again: yes for the loot, though the goal looked out of reach with my hand.
 
 19. West Cliff Road rest (free). Options: rest (+23 VITAE, would clear the -5 max scar) or upgrade a card. Pick: upgrade Steady Pulse (HEAL 2 -> 4 each turn) - the spender takes the permanent gain. Result: applied (shot 142). Would do again: yes.
+
+20. Half-Taken (elite). Line: VULNERABLE (Word) first, leech cards, both Globals (Steady Pulse+, Rose Wrap), Ward when spare. Result: win in about 6 rounds, never below 130. Reward: took a second Steady Pulse (stacks the start-of-turn heal). Would do again: yes.
