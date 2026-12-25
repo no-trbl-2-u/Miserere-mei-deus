@@ -35,3 +35,7 @@
 
 ## Fight: Quay-Crab at South Fork, win in 7 rounds
 - Level 6 reward: Call Back a Kindness / Don the Brambles / Gentle Debt / nothing. Pick: nothing. Why: MERCY means nothing in my deck. Would repeat: yes.
+- Level 6 point: +1 BODY. Why: attack cards use body dice. Would repeat: yes.
+
+## Hazard: River Meadow (Force 18, Escape 10, 60 s), 55%
+- Options: stage free cards vs power two cards with two dice. Pick: stage all, dice on Dead-man Haul and Sure Footing. Outcome: 10/18, 7/10; -5 VITAE, +15 XP, 2 Minor Healing Potions. Would repeat: no, I would learn which die fits Unbroken Oath (no feedback when it refused).

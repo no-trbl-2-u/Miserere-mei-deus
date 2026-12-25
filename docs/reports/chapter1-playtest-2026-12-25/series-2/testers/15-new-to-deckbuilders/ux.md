@@ -47,3 +47,4 @@
 | Hazard result | Progress shown matches meters | Force 14/19 on screen, result says "0% of the goal" (escape was -2). Reads as if nothing counted | 3 | 069 | show each meter separately |
 | Hazard chapel | Understand staged card costs | Free line can lower a meter (escape -3, -1); new player stages cards then finds the other meter negative. No undo seen | 3 | - | warn before negative |
 | Card reward | Understand the offered cards | "Merciful set, 1 of 5" and MERCY cards offered with no explanation of MERCY | 2 | - | gloss on tap |
+| Hazard die drop | Told why a die will not go on a card | Die dragged on Unbroken Oath did nothing, no message; about 15 s of the 60 lost | 3 | 071 | say which colour it takes |
