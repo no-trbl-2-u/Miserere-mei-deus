@@ -9,3 +9,4 @@
 ## F3 Net-Mender
 - Card reward: took nothing (all mercy cards heal the foe). Again: yes.
 - Crack the Armour before Blows: Vuln stacked to 105%. Again: yes.
+- F4: a die on a card can be cancelled by dragging the staged card down (useful); took rare Open Vein.

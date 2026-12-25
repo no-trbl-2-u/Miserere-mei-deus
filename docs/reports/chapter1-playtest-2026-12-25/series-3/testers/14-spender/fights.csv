@@ -2,3 +2,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 Quay-Crab,1,10,158,146,7,win-spare,0,"telegraphed danger twice; HP floor 146",hand
 Coralback,1,10,145,158,8,win,0,"two danger turns; HP floor 145; healed by LEECH",hand
 Net-Mender,1,11,158,153,9,win,0,"Crack Vuln 105% stacked; HP floor 152",hand
+Quay-Crab,1,11,156,157,14,win,0,"slow: WARD and BARNACLEs; only one die many turns; HP floor 152",hand
