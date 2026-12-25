@@ -32,3 +32,4 @@
 30. Lighthouse: accepted The Paid Key; duplicate Siphoning Blade to satchel.
 31. Harbour Town before the boss. Options: walk on / rest, smith, shop. Picked: smith (Steady Pulse+ to ++, temper heart/body/mind, hone gold die x3) and rest (6 shillings, 171 to 188). Why: money has no use after the boss; the fight will be long, per-turn heal matters. Happened: first smith pass was lost by leaving with "LET THE COALS DIE"; redone, 65 shillings left. Again: yes, and leave via TAKE THEM AND GO. Skipped Boat-Breaker's Door and Humbling Rod: would replace the Opening Blade.
 32. Wreckmaster plan: Steady Pulse++ and Rose Wrap first, then LEECH (Draw the Fever+, Siphon), Word for VULNERABLE, both Weight of Grace on 13 MERCY. Happened: 264 to 0 in 8 rounds, ended at 188/188. Reward (Absolve, Open Vein, Blood for Blood): took nothing. Again: yes.
+33. Mirror Brooch (REFLECT signature, Defender) against Ruby Signet: satchel. Keeps +5 HEART. Again: yes.

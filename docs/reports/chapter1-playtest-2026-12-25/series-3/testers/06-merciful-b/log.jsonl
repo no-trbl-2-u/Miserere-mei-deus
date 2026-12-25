@@ -3361,3 +3361,29 @@
 {"t":"2026-12-25T18:23:32.913Z","screen":"/cutscene","action":"wait","args":["4000"]}
 {"t":"2026-12-25T18:23:32.975Z","screen":"/cutscene","action":"shot","args":["quest","keep-gate"],"file":"shots/144-quest-keep-gate.webp"}
 {"t":"2026-12-25T18:23:33.037Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:23:38.604Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:23:40.814Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:23:40.855Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:23:43.066Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:23:43.101Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:23:45.312Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:23:46.951Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:23:50.663Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:23:50.723Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:23:52.446Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T18:23:56.160Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:23:56.211Z","screen":"/item-reward","action":"shot","args":["quest","keep-gate-turned-in"],"file":"shots/145-quest-keep-gate-turned-in.webp"}
+{"t":"2026-12-25T18:23:56.257Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:23:58.661Z","screen":"/item-reward","action":"note","text":"Mirror Brooch to satchel, Ruby Signet HEART feeds MERCY/LEECH"}
+{"t":"2026-12-25T18:23:58.691Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T18:24:03.404Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:24:03.473Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:24:05.236Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:24:09.945Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:24:09.996Z","screen":"/quest","action":"shot","args":["quest","saint-beneath-accepted"],"file":"shots/146-quest-saint-beneath-accepted.webp"}
+{"t":"2026-12-25T18:24:10.039Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:24:11.796Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:24:15.515Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:24:16.464Z","screen":"/exploration","action":"pinch","args":["195","420","0.65"]}
+{"t":"2026-12-25T18:24:18.088Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:24:18.183Z","screen":"/exploration","action":"look","args":[]}
