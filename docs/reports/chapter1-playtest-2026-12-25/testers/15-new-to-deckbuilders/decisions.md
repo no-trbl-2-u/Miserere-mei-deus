@@ -26,3 +26,4 @@ Put Siphon on a die early. Play Word before attacks. Red then blue then purple d
 - Harbour Town again: upgraded Shield Bash (meant Siphon; picker is small), rested 10 VITAE for 6.
 - Spare pays: a card upgrade (Steady Pulse+). Learned only after sparing.
 - The Wreck hazard (quest boat): fell short 77%, -5 VITAE. 60 s is too short to read and undo.
+- West Cliff Road rest: took REST by accident of a stray tap (+1 VITAE, at full health).
