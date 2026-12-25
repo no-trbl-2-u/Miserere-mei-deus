@@ -20,3 +20,9 @@
 - Expected: the road is clear.
 - Actual: node reads "ELITE · BATTLE", The Wrecker, level 7, 240 VITAE, fresh (SEEN log 18:5x, screen /encounter).
 - How often: 1 of 1. Page error: none seen. Severity 3 if unintended.
+
+## Non-neighbour map taps give no feedback (mostly my adjacency errors, not lost input)
+- Steps: on a fully walked part of the map, tap the node boxes the page exposes next to the current node.
+- Expected: move, or a message that the node cannot be reached.
+- Actual: nothing at all happens (SEEN log about 18:52 and 19:1x). After reload and LOAD GAME some of the same area moved again.
+- How often: several. Page error: none seen. Severity 3. Non-neighbour taps give no feedback, so a player cannot tell a dead tap from a broken one.
