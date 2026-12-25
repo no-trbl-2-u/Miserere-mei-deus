@@ -44,3 +44,5 @@
 - Would not do again: red die belonged on Iron Grip (would have reached 27 by my count, GUESS).
 ## D8 Reward (Coralback): Purifying Light / Draw In (GUARD kept) / Steady Pulse. Picked Draw In. Again: yes.
 ## D9 Reward (Bilge-Stalker): Steady Pulse / Returned Twofold / Overgrowth (2x THORNS). Picked Overgrowth. Again: yes.
+## D10 Reward (Brine-Widow): Purifying Light / Pinpricks / Draw In. Picked Draw In (second). Again: unsure, deck is at 17.
+## Fight 8: Overgrowth on the attack turn doubled THORNS and ended it (SEEN shot 043). Again: yes.
