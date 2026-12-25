@@ -27,3 +27,7 @@
 - Walked back one hop (Harbour Steps -> Quay End) and went west to Crane Quay: the east road looked like the quest-4 bridge; quest 1 points past wrecks and ships.
 ## D14 Reward 5
 - Scarred Resolve (GUARD = missing VITAE), Open Vein (SACRIFICE), Studded Guard (discard 1, GUARD 10, THORNS 3). Took Studded Guard. Would repeat.
+## D15 Net-Mender (Light Pier)
+- Rose Wrap FREE (paid costs 3 VITAE/turn for the whole fight); Shed FREE turned out to be GUARD only; Siphon/Fever/Blow; final Shed paid with a GHOST die. Won, about 13 turns. Would do again but never play Shed free.
+## D16 Reward 6
+- Spread the Mantle (needs MERCY), Open the Wound (SACRIFICE), Full Tally. Took nothing: none fits, deck already 15.

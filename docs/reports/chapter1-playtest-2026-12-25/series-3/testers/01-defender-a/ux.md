@@ -11,3 +11,4 @@
 - Delight: THORNS total as a single badge with a number (✷ 15) reads clearly; Shed the Shell turning a dead hand into 15 THORNS was the best moment so far.
 - [2] Combat: Dawn Bulwark's RADIANCE did no damage at full VITAE (it hits only for what it heals); the card face does not say so. I learned it from the foe's VITAE.
 - [2] END often needs a second tap right after a card (first tap swallowed, no feedback).
+- [3] Combat: card faces print only the PAID line; the FREE line is a small unlabeled badge. Shed the Shell FREE gave GUARD 4 (no discard, no THORNS) though the face only says "DISCARD your hand, THORNS 3 for each". I wasted its once-per-fight value. Suggested: print "FREE: GUARD 4" on the face. shot bug-shed-free-is-guard.
