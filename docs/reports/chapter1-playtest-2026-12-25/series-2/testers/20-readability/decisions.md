@@ -29,3 +29,9 @@ Options: any order of five cards, two dice (gold, red). Unbroken Oath with gold 
 
 ## D10. Moored Ship rest
 Options: heal 4 or upgrade. Upgrade Siphon to ++ (LEECH 5 to 6). Again: yes.
+
+## D11. Tithe-Collector (elite, 180 VITAE at level 2)
+Options: burst DEAL vs LEECH engine. Siphon++ and Slow Drip early, THORNS from Rose Wrap. Won with 135/164. Ledger counts scraps: did not scrap. Again: yes.
+
+## D12. Elite drop: Siphoning Blade vs Opening Blade
+Took Siphoning (HEAL 3 per DEAL; Conviction unused). Card: Open Vein. Again: yes.
