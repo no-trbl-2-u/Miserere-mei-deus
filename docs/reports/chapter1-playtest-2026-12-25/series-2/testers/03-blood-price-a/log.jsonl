@@ -2356,3 +2356,135 @@
 {"t":"2026-12-25T12:35:54.962Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:35:54.964Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:35:59.467Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:36:03.440Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:36:06.943Z","screen":"/exploration","action":"tap","args":["248","360"]}
+{"t":"2026-12-25T12:36:09.474Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:36:10.255Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:36:12.282Z","screen":"/exploration","action":"note","text":"Upper Town battle, continuing north"}
+{"t":"2026-12-25T12:36:12.710Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:36:18.440Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:36:18.514Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:36:20.751Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:36:22.974Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:36:24.605Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:36:24.641Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:36:25.499Z","screen":"/combat-encounter","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:36:25.502Z","screen":"/combat-encounter","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:36:28.866Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:36:29.024Z","screen":"/combat-encounter","action":"shot","args":["fight","uppertown-start"],"file":"shots/085-fight-uppertown-start.webp"}
+{"t":"2026-12-25T12:36:29.123Z","screen":"/combat-encounter","action":"tap","args":["ENTER COMBAT"]}
+{"t":"2026-12-25T12:36:33.877Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:36:34.019Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:36:38.304Z","screen":"/combat-encounter","action":"note","text":"Open Vein+gold: TETHER+LEECH first"}
+{"t":"2026-12-25T12:36:39.718Z","screen":"/combat-encounter","action":"drag","args":["310","660","195","330","600"]}
+{"t":"2026-12-25T12:36:41.378Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:36:42.884Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","260","600"]}
+{"t":"2026-12-25T12:36:44.550Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:36:44.715Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T12:36:47.985Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:36:48.308Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:36:50.553Z","screen":"/combat-encounter","action":"note","text":"Open the Wound+blue to draw; free Blow; END"}
+{"t":"2026-12-25T12:36:51.684Z","screen":"/combat-encounter","action":"drag","args":["140","660","195","330","600"]}
+{"t":"2026-12-25T12:36:53.347Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:36:54.567Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","260","600"]}
+{"t":"2026-12-25T12:36:56.227Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:36:56.336Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"APPLY\"","line":"note \"Open the Wound+blue to draw; free Blow; END\"; drag 140 660 195 330 600; wait 900; drag 157 511 195 260 600; wait 900; tap \"APPLY\"; wait 2500; see; look"}
+{"t":"2026-12-25T12:36:59.700Z","screen":"/combat-encounter","action":"drag","args":["120","660","195","330","600"]}
+{"t":"2026-12-25T12:37:01.350Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:01.537Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:37:04.542Z","screen":"/combat-encounter","action":"note","text":"drag played a FREE line again; Word+blue VULN then free Blow and Fever, END"}
+{"t":"2026-12-25T12:37:05.966Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","330","600"]}
+{"t":"2026-12-25T12:37:07.626Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:08.817Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","260","600"]}
+{"t":"2026-12-25T12:37:10.484Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:10.706Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T12:37:13.959Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:37:14.171Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:37:16.428Z","screen":"/combat-encounter","action":"note","text":"no dice: free Fever (LEECH) and Blow, hold Blood for Blood; END"}
+{"t":"2026-12-25T12:37:17.566Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","330","600"]}
+{"t":"2026-12-25T12:37:19.818Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:37:20.999Z","screen":"/combat-encounter","action":"drag","args":["80","660","195","330","600"]}
+{"t":"2026-12-25T12:37:23.249Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:37:23.407Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:37:30.211Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T12:37:30.436Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:37:33.813Z","screen":"/combat-encounter","action":"note","text":"Open Vein+gold first (TETHER), then Blood for Blood+red X=12"}
+{"t":"2026-12-25T12:37:34.965Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","330","600"]}
+{"t":"2026-12-25T12:37:36.627Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:38.099Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","260","600"]}
+{"t":"2026-12-25T12:37:39.759Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:39.956Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T12:37:43.208Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:37:43.406Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:37:46.438Z","screen":"/combat-encounter","action":"note","text":"Blood for Blood+red X=12 under VULNERABLE with TETHER"}
+{"t":"2026-12-25T12:37:47.581Z","screen":"/combat-encounter","action":"drag","args":["78","660","195","330","600"]}
+{"t":"2026-12-25T12:37:49.239Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:50.414Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","260","600"]}
+{"t":"2026-12-25T12:37:52.074Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:37:55.443Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:37:56.261Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:37:57.094Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:37:57.898Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:37:58.713Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:37:59.581Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:38:00.377Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:38:01.181Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:38:01.980Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:38:02.774Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:38:03.581Z","screen":"/combat-encounter","action":"tap","args":["234","386"]}
+{"t":"2026-12-25T12:38:04.714Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T12:38:08.470Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:38:08.668Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:38:11.462Z","screen":"/combat-encounter","action":"note","text":"END"}
+{"t":"2026-12-25T12:38:11.624Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:38:18.402Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T12:38:18.616Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:38:21.707Z","screen":"/combat-encounter","action":"note","text":"LEECH bypasses WARD 20: Fever+red, Open Vein+purple"}
+{"t":"2026-12-25T12:38:22.847Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","330","600"]}
+{"t":"2026-12-25T12:38:24.559Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:38:26.031Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","260","600"]}
+{"t":"2026-12-25T12:38:27.714Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:38:27.905Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T12:38:31.166Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:38:31.371Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:38:34.696Z","screen":"/combat-encounter","action":"drag","args":["75","660","195","330","600"]}
+{"t":"2026-12-25T12:38:36.388Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:38:37.880Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","260","600"]}
+{"t":"2026-12-25T12:38:39.538Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:38:39.820Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T12:38:43.084Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:38:43.312Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:38:45.671Z","screen":"/combat-encounter","action":"note","text":"Ward free vs DANGER, END"}
+{"t":"2026-12-25T12:38:46.779Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","330","600"]}
+{"t":"2026-12-25T12:38:49.029Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:38:49.186Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:38:55.945Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T12:38:56.162Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:39:00.796Z","screen":"/combat-encounter","action":"note","text":"Name Your Price+red X=21: foe 28 -> 7, LEECH 14 finishes"}
+{"t":"2026-12-25T12:39:02.228Z","screen":"/combat-encounter","action":"drag","args":["260","660","195","330","600"]}
+{"t":"2026-12-25T12:39:03.887Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:39:05.362Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","260","600"]}
+{"t":"2026-12-25T12:39:07.012Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:39:11.995Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","314","600"]}
+{"t":"2026-12-25T12:39:13.656Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:39:13.819Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T12:39:17.072Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:39:17.312Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:39:19.945Z","screen":"/combat-encounter","action":"note","text":"LEECH 22: END"}
+{"t":"2026-12-25T12:39:20.084Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:39:26.843Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T12:39:27.138Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:39:29.417Z","screen":"/combat-encounter","action":"note","text":"foe 6, LEECH 22: END"}
+{"t":"2026-12-25T12:39:29.563Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:39:37.342Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T12:39:37.775Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:39:43.359Z","screen":"/combat-encounter","action":"shot","args":["reward","uppertown"],"file":"shots/086-reward-uppertown.webp"}
+{"t":"2026-12-25T12:39:43.359Z","screen":"/combat-encounter","action":"note","text":"Shared Wound: Blood Price SACRIFICE+VULNERABLE"}
+{"t":"2026-12-25T12:39:43.417Z","screen":"/combat-encounter","action":"tap","args":["313","703"]}
+{"t":"2026-12-25T12:39:44.993Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:39:46.183Z","screen":"/combat-encounter","action":"drag","args":["195","650","195","300","500"]}
+{"t":"2026-12-25T12:39:47.748Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:39:48.058Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
+{"t":"2026-12-25T12:39:48.531Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:39:48.532Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:39:54.006Z","screen":"/exploration","action":"wait","args":["5000"]}

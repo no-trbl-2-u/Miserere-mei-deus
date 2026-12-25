@@ -46,3 +46,6 @@
 - Bought Open Vein (6); removed Blow x2 and Ward x1 (5+10+15); HONE x9 (27: every die down to 1 miss); upgraded Slow Drip+ to ++ (5); paid rest (6). HONE is the best buy: all-miss turns were my main problem. Again: yes.
 ## Back Lanes (hazard)
 - Goal Force 18 and Escape 4. Sure Footing, Read the Wind, Iron Grip and Dead-Man free: 12/18, fell short (66%). APPLY and die drops did nothing I could see; cost 4 VITAE, gained 13 XP and a potion.
+## Upper Town (Coralback, 140)
+- Open Vein (TETHER) then Blood for Blood X=12 under VULNERABLE did 63 in one turn; LEECH closed at 22 per turn past WARD 20. Again: yes.
+- Reward: Grace Called Due / Collect the Debt / Shared Wound. Took Shared Wound.
