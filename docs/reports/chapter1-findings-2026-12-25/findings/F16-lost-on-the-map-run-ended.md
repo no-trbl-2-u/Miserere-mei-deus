@@ -1,11 +1,11 @@
-# F16: One run ended lost on the map; the road was open and unmarked
+# F16: The questline loses players: one run ended lost, six turned away at lighthouse or gate without a lead
 
 - Series: S1
 - Where: exploration map, after The Wreck hazard (stop 23, level 6, 2.3 hours in).
 - What happens: the tester still held quest step 1, "The Boat on the Rocks" (find the fishermen), had already walked to the lighthouse and the river bridge, and could not find any road that led on. About 60 map taps in the last 6 minutes of the log opened no new road. The only reason the map ever gave was at The Far Bank ("The road is shut ... Held by: The Saint Beneath"). The tester stopped: "stuck, no road to the keep opens". Would have quit here.
 - Testers: 1 of 1 finished (S1: 01-defender-a). Zero defeats, boss never reached.
-- Severity: 3 (was 4)
-- Confidence: 75 that the map can lose a player; 5 that the road was shut
+- Severity: 3
+- Confidence: 80 that the map and quest cards do not say what to do next
 - What the pictures show:
   - [shot 235](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/235-map-after-wreck.webp): at the Wreck, the tracker reads "The Boat on the Rocks / Find the men of the boat that did not come in. Ann Greave's brot..." (cut off). Nothing on the map points at where that is. Half the view is fog.
   - [shot 239](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/239-map-stuck-keep-road.webp): several drawn nodes and roads, two with a gold mark; no sign which can be walked to now.
@@ -17,5 +17,6 @@
 - Update (3100a6d): the navigation specialist (21) still has no direction after four fights: "travel is guesswork"; the quest card text never changes ([21 shot 071](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/shots/071-map-after-netmender.webp)). Against: 12-rusher picked the west road from the quest text (a boat) without trouble. Nobody but 01 has reached the lighthouse; nobody names the camp or the sea cave yet.
 - Update (d5502c6): corrected. The road is open: 04 and 10 went through the sea cave, beat its elite, reached the Fishermen's Camp and turned the quest in ([04 shot 078](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/078-quest-turnin.webp)); 24 reached the Lighthouse. Tester 01 missed a road that exists. What stands: one of 24 ended a run lost, and 21 (navigation specialist) still has "no direction" at step 1 after six fights. Chance the road was truly shut for 01: 5.
 - Update (7d625a3): 21 again: after the Wreck the errand text has not changed ([21 shot 183](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/shots/183-map-after-wreck.webp)); the lead to the camp is only in a skippable cutscene. 07 reached the Lighthouse without trouble. 16 ended with the Saint step taken and the boss not reached.
+- Update (e3080e8): six testers have now reached the lighthouse or the keep gate and been turned away for a key (04, 07, 08, 12, 18, 24); none has found what the lighthouse wants. 21: black dots cannot be tapped, about 15 single taps to walk back, the gold marker means both quest and treasure.
 - Against it: tester 01 had no pinch zoom (added to the driver for testers 02 to 24) and tapped by coordinates; a person reads road lines. The tester also wandered off the quest order early. If testers 02 to 24 reach the camp, this falls to severity 2 (guidance) and the "truly shut" reading is dead.
 - Also seen: travel is one hop per tap, so recrossing the chapter is slow ([ux.md 28](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md)).

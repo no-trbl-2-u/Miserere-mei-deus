@@ -2,7 +2,7 @@ Title: Barnacles must not be able to fill the whole hand
 Summary: A tester ended with seven Barnacles, no other card and no way to finish or leave the fight, because Barnacles hold hand slots and only fall off when a body die pays for a card. Keep at least one draw each turn (or cap Barnacles in hand at three), and say the counter on the card.
 Kind: bug
 Effort: small
-Confidence: 90
+Confidence: 95
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/shots/068-combat-softlock-seven-barnacles.webp
 
 Series: S1. Findings: F37, F23.
@@ -14,6 +14,8 @@ Series: S1. Findings: F37, F23.
 - The rule (docs/game-model.md): hand 5, refilled to 5; a Barnacle falls off only when a body die is spent on a card. Five Barnacles means no draw and no card to spend on.
 
 - Update (7d625a3): proven fatal: 13 died to it with about fifteen Barnacles in hand; the code appends Barnacles with no cap. Second lock in 24 testers, both on the Coralback. This is the first candidate for the series-2 adjustment file.
+
+- Update (e3080e8): third lock (05, fourteen Barnacles, reload). All three on the Coralback, whose Coral Grows Over also deals 3 per Curse. 13 won the rematch with body dice once the counter was known, so the card text matters as much as the cap.
 
 ## The change (pick one)
 

@@ -309,6 +309,22 @@ Read through a Sonnet digest of all new notes (17 pictures opened by it); the wa
 | [22 shots/135-bridge-pease-quest.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/135-bridge-pease-quest.webp) | F39, P03 |
 | [23 shots/156-fight-after-reload-on-spare.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/156-fight-after-reload-on-spare.webp) | F28, P04 |
 
+## Evidence (S1), commit e3080e8
+
+Read through a Sonnet digest of all new notes (16 pictures opened by it).
+
+| Source | Used by |
+|---|---|
+| [03 shots/130-fight10-cards-stuck.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/03-blood-price-a/shots/130-fight10-cards-stuck.webp) | F26 |
+| [04 shots/110-quest-keep-gate.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/110-quest-keep-gate.webp) | F39, P03 |
+| [05 shots/077-fight8-barnacle-wall.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/05-merciful-a/shots/077-fight8-barnacle-wall.webp) | F37, P15 |
+| [09 shots/102-hazard-back-lanes-hand.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/shots/102-hazard-back-lanes-hand.webp) | F05 |
+| [11 shots/115-hazard-back-lanes.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/11-completionist/shots/115-hazard-back-lanes.webp) | F05, P17 |
+| [11 shots/116-hazard-back-lanes-result.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/11-completionist/shots/116-hazard-back-lanes-result.webp) | F05, P17 |
+| [12 shots/170-lighthouse-screen.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/shots/170-lighthouse-screen.webp) | F39 |
+| [14 shots/098-fight10-barnacle-flood.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/shots/098-fight10-barnacle-flood.webp) | F37 |
+| [14 shots/100-shop-second-visit-vitae.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/shots/100-shop-second-visit-vitae.webp) | F35 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
@@ -321,3 +337,4 @@ Read through a Sonnet digest of all new notes (17 pictures opened by it); the wa
 | docs/game-model.md, "Rewards" (`rewardPoolFor`, `rewardLaneSlots`) at main 571a047 | F31, P14 |
 | docs/game-model.md, BARNACLE and `COMBAT_HAND_SIZE` at main 571a047 | F37, P15 |
 | axiomancer-mechanics/src/Combat/combat.enemy-riders.ts `addBarnacles` at main 571a047 | F37, P15 |
+| axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-puzzles.ts (`BREAKWATER_HAZARD_PUZZLES`: Back Lanes plays a fixed hard-band puzzle) at main 571a047 | F05, P17 |
