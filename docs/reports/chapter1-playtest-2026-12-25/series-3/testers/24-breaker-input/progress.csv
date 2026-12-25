@@ -6,3 +6,4 @@ stop,level,health,money,deck,relics_and_gear
 5-Harbour-Light-Pier,2,166/170,39,"14 cards (took nothing)","unchanged"
 6-The-Wreck-hazard,2,152/170,51,"14 cards","+healing potion"
 7-Moored-Ship-rest,2,152/170,51,"14 cards: Rose Wrap+","+healing potion"
+8-The-Sea-Cave,3,170/170,66,"15 cards: +Open Vein","unchanged"
