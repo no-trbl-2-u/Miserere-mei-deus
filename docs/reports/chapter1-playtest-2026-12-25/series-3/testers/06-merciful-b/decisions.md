@@ -21,3 +21,5 @@
 19. Fight 9 draft was all Blood Price (Ruby Signet): took nothing to keep the deck Merciful.
 20. Fight 10: VULNERABLE stacked to 140% (two Words), then Dawn Bulwark RADIANCE did about 40. Would do again: yes.
 21. Fight 10 reward: second Dawn Bulwark over Call Back a Kindness / Blood for Blood.
+22. Harbour Town: bought Wreck-Salvor's Harness (hand 6, turn-end VITAE cost feeds RADIANCE) over Bulwark Mace / Siphoning Blade; removed one Blow (5); no rest at 168/170.
+23. Anvil: Dawn Bulwark+ (RADIANCE 9>10, GUARD 5>7); 6 hones (MISS to MANA). Would do again: yes, cheap.

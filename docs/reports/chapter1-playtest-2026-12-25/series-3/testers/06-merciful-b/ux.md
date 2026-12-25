@@ -14,3 +14,4 @@ Delight: MERCY/LEECH/THORNS stacking felt readable; the victory text.
 10. (sev 3) Character screen shows HEART 8 / BODY 3 after wearing Ruby Signet (+5 HEART) and Carapace Belt (+5 BODY); relic bonuses are not shown, VITAE max unchanged. SEEN shots/127. Fix: show base + relic on each stat.
 11. (sev 2) Spare/Finish prompt does not say what each pays; after Spare a Blow was swapped for "Brace in Rime" with no warning. SEEN shots/132, 133. Fix: print the trade on the two buttons.
 12. (sev 3) Barnacles: 3 of 5 hand slots were Barnacles for two turns; only body-die plays shed them, and gold dice do not count. SEEN log 17:4x.
+13. (sev 3) Satchel: bought armor lands unworn with no prompt at the shop; the gear grid sits under the footer bar, so a tap low on the grid hits the footer (settings) or unequips a relic (Suppliant's Ring came off without a confirm I saw). SEEN log 17:5x, shots/145-147. Fix: pad the list above the footer; ask to wear on buy.
