@@ -63,3 +63,5 @@
 - Card vs goods: took goods (deck lean). Would repeat.
 ## Hazard: Foothills
 - Dice onto cards first (14/19), then unstaged the Pawned Coat (it lowered the total): 18/19, short by one; lost nothing, got potions. Would repeat the unstage trick.
+## High Pass cache
+- Took goods over card. Would repeat.
