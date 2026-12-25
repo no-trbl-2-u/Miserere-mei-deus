@@ -30,3 +30,5 @@
 - Would not do again: ward against the Barnacle-adding move (I skipped wards after reading "BARNACLE 1 if WARD holds"), and spend body dice to knock Barnacles off early.
 ## After defeat 1 (VITAE 1/158)
 - Options: walk on at 1 VITAE / rest (6 sh, +40, once per visit; leave and re-enter for another). Rested 3 times (18 sh) to 121, not 4: saver. The repeat-by-stepping-out trick works (SEEN).
+## Fight 11: Coralback rematch
+- Ward only against the ⚔ strike (Coral Spur), skipped against the ☠ move; knocked Barnacles off with body (red) dice; used The Open Hand once. Win, VITAE 139. Again: yes.
