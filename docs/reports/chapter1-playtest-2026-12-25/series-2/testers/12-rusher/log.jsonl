@@ -3594,3 +3594,23 @@
 {"t":"2026-12-25T13:15:04.082Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T13:15:04.369Z","screen":"/exploration","action":"look","args":[]}
 {"t":"2026-12-25T13:15:06.901Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:15:19.621Z","screen":"/exploration","action":"tap","args":["70","354"]}
+{"t":"2026-12-25T13:15:21.917Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:15:22.467Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:15:26.376Z","screen":"/exploration","action":"note","text":"Keep Gate: turn in the key"}
+{"t":"2026-12-25T13:15:26.676Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:15:31.400Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:15:31.497Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T13:15:35.221Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:15:37.346Z","screen":"/quest","action":"shot","args":["keepgate","turnin"],"file":"shots/111-keepgate-turnin.webp"}
+{"t":"2026-12-25T13:15:37.434Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T13:15:42.163Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:15:42.280Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:15:44.316Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T13:15:49.040Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:15:49.156Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:15:51.951Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T13:15:55.679Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:15:55.765Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T13:15:59.651Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:16:00.155Z","screen":"/exploration","action":"look","args":[]}
