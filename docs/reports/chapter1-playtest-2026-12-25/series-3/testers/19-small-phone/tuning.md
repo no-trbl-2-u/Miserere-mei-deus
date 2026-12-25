@@ -3,3 +3,4 @@
 - Net-Mender (81 VITAE, level 1): Rose Wrap THORNS x VULNERABLE (Crack the Armour) did most of the damage, 60->9 in one foe turn; far the strongest interaction seen (fight row 4).
 - Fights 3-6 (normals, levels 1-2): never dropped below 140 VITAE; danger 1 of 5 in every row. Normals run 5-8 turns with no pressure: long, safe, repetitive (fight rows 3-6).
 - Tithe-Collector (elite, 147 VITAE): lowest VITAE ~147/169, danger 2 of 5. VULNERABLE stacking past 100% on THORNS/DEALs dominates (fight row 7).
+- Brine-Widow: Mended Wrath FREE under VULNERABLE 195% removed ~35 of 93 (screen VITAE 93->58). One free card plus one VULNERABLE card outweighs a whole turn of paid cards (fight row 8).

@@ -38,3 +38,6 @@ Fought at 154/169. Rose Wrap+ THORNS with Crack/Word VULNERABLE (up to 200%) won
 
 ## 13. Ruby Signet (quest 1 reward)
 Wore it (+5 Heart): boosts LEECH/THORNS/MERCY. Would repeat.
+
+## 14. Brine-Widow and rewards
+Mended Wrath FREE under VULNERABLE 195% dealt ~35 in one card (93->58). Took no card (14 is enough; extra cards dilute Crack/Rose Wrap).
