@@ -11,3 +11,6 @@
 - [2] Momentum: the wheel counts the card corner colour, not the die colour; I learned it by trial over two fights.
 - [3] Map: a single tap on a cleared neighbouring node travels at once, while a new node asks "Travel here". I moved by accident. SEEN log ~09:3xZ. Fix: the same confirm step.
 - [1] Map: "This path is sealed. I will not say for how long." gives no hint what would open it.
+- Delight: the town. Inn, shop, forge in one screen, the forge shows the die faces and the before/after of each card.
+- [2] Forge: "UPGRADE A CARD" is a hold button ("HOLD") while everything else taps; the weapon trade also starts on a hold. SEEN shots/070. Fix: say "hold to work".
+- [1] Forge: confirmation steps repeat (hone, then "Good", then "Take them and go", then "Pay and pocket them"), payment only happens at the last one.

@@ -31,3 +31,7 @@
 ## 11. Fight 6 and reward 5
 - Wheel surge (heart, body, mind) gave a GHOST die for the first time. Searing Mend as body card healed 8 and hit 8.
 - Took nothing: keep the deck at 15 for upgrades; Absolve at Dawn needs the foe to have Mercy. Again: yes.
+## 12. Harbour Town, the spending stop (68 shillings)
+- Forge: upgrade one card (5): picked Draw the Fever (4/2 to 6/3) over Blow, Searing Mend, Siphon, Word, Ward. Honed all four dice (3 each): blank dice were the only thing that ever stopped me.
+- Shop: Siphoning Blade (40, heal on every DEAL), Gorge card (6), removed a Blow (5; next removal 10). Declined Boat-Breaker's Hook (40, forge weapon) and Stormcaller Staff.
+- Left with 0 shillings. Again: yes. Would skip the inn at 156/158.
