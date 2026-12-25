@@ -51,7 +51,10 @@ export function ItemCell({ item, size, open, onTap }: ItemCellProps) {
                 style={[styles.cell, open && styles.open, focused && styles.focused]}
                 testID={open ? `item-cell-open-${item.id}` : `item-${item.id}`}
             >
-                <ItemGlyph category={item.category} sub={item.sub} itemId={item.id} size={CELL_ART_SIZE} />
+                {/* The art takes no pointer: a browser would drag the picture itself and cancel the cell's pan. */}
+                <View pointerEvents="none" testID={`item-art-${item.id}`}>
+                    <ItemGlyph category={item.category} sub={item.sub} itemId={item.id} size={CELL_ART_SIZE} />
+                </View>
                 {item.quantity > 1 ? (
                     <View style={styles.corner} pointerEvents="none">
                         <Text style={styles.count}>{item.quantity}</Text>
