@@ -20,3 +20,7 @@
 - Learned: momentum counts only coloured cards; grey "any" cards (Word, Ward, Blow) do not light it.
 - Gold die went to Ward by a mis-grab (overlap). Would drag from strips and re-check before APPLY.
 - R3: Searing Mend over Turn the Blow / Overflowing Cup. Would repeat.
+
+## Fight 4, Quay-Crab (level 3)
+- Stacked LEECH (ignores WARD), Rose Wrap and Steady Pulse Globals. VITAE ended full.
+- R4: Hunker Down (draw 2, GUARD 8) over Kindled Prayer / Twin Mending. Would repeat.
