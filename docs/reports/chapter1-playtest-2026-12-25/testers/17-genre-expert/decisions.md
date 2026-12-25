@@ -92,3 +92,13 @@
 35. Elite Half-Taken (L8, 264): turn 1 Stay the Hand + Crack the Armour + Word (Vulnerable 325%); turn 2 Offer of Peace, Call Back, Hunker Down draw, Grace Called Due: 237 VITAE removed by one card. No damage taken. Reward: took nothing (deck lean).
 36. Quest chain found by walking: Keep Gate needs the Paid Key; the Sea Cave crew (Boat quest) gives "The Light He Saw", which leads to the tower warden and the key. The journal did not show this.
 37. Cave Choir (196) dead turn 2 (Word + Crack, then Grace Called Due). Wore Elementalist Belt and Ruby Signet. Level 8 point into Heart.
+
+## How to play Chapter 1 my way
+1. Word first. Vulnerable multiplies everything after it, including a MERCY burst.
+2. Take every MERCY card. Store it, then fire it with Grace Called Due or Hastened Reckoning.
+3. Stack Crack the Armour on Word before firing.
+4. Call Back a Kindness replays two MERCY cards; it needs a Mind or wild die, so keep one.
+5. Dove (4 Conviction) is a free MERCY.
+6. Keep the deck small: remove Blows and Rose Wrap, skip weak rewards.
+7. Temper and hone dice at the manor smith.
+8. Boat quest first (sea cave), then the tower warden, then the Keep Gate (GUESS for the last two: not reached).
