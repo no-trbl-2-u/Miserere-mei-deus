@@ -2288,3 +2288,17 @@
 {"t":"2026-12-25T17:55:21.384Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:55:23.656Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T17:55:23.844Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:55:29.394Z","screen":"/exploration","action":"note","text":"arrive at the Lighthouse"}
+{"t":"2026-12-25T17:55:29.442Z","screen":"/exploration","action":"tap","args":["110","359"]}
+{"t":"2026-12-25T17:55:31.739Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:55:32.153Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:55:36.869Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:55:38.697Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:55:43.418Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:55:45.647Z","screen":"/item-reward","action":"note","text":"wear Siphoning Blade (heal offsets Rose Wrap cost)"}
+{"t":"2026-12-25T17:55:45.689Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:55:50.407Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:55:53.232Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:55:57.947Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:55:58.015Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:56:02.796Z","screen":"/exploration","action":"wait","args":["4000"]}
