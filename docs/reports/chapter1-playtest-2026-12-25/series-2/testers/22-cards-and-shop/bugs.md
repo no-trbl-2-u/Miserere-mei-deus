@@ -38,3 +38,8 @@ docs/game-model.md says three cards per village; screen shows "1 of 5" (SEEN 172
 
 ## B7 CORRECTION
 - Mostly input position: with a second dice row (6+ dice) a card released on the dice row does not stage, and the staged card sits higher than usual. Releasing higher works. Stays as UX: nothing on screen says where to drop; red text "the staged card can't take that die" flashes over the momentum strip. Severity 2.
+
+## B8 Quest step 2 pays a weapon already carried
+- Steps: buy Siphoning Blade at the Walled Manor (40 sh), then reach the Lighthouse.
+- Expected: a weapon I do not have (or shillings).
+- Actual: reward is "Siphoning Blade"; "Wearing this takes off Siphoning Blade, which returns to the satchel". (SEEN shot bug-duplicate-blade) 1/1. Severity 3: quest reward worthless, shop money wasted.

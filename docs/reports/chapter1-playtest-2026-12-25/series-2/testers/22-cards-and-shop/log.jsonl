@@ -4521,3 +4521,24 @@
 {"t":"2026-12-25T13:27:41.728Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T13:27:41.893Z","screen":"/exploration","action":"shot","args":["map","after-glass"],"file":"shots/239-map-after-glass.webp"}
 {"t":"2026-12-25T13:27:42.256Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:27:49.186Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T13:27:52.008Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:27:52.438Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:27:56.651Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:27:56.742Z","screen":"/item-reward","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T13:28:00.461Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:28:00.520Z","screen":"/item-reward","action":"shot","args":["tower","arrive"],"file":"shots/240-tower-arrive.webp"}
+{"t":"2026-12-25T13:28:00.651Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:28:04.459Z","screen":"/item-reward","action":"shot","args":["bug","duplicate-blade"],"file":"shots/241-bug-duplicate-blade.webp"}
+{"t":"2026-12-25T13:28:04.490Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T13:28:08.204Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:28:08.267Z","screen":"/quest","action":"shot","args":["tower","next"],"file":"shots/242-tower-next.webp"}
+{"t":"2026-12-25T13:28:10.698Z","screen":"/quest","action":"shot","args":["tower","accept"],"file":"shots/243-tower-accept.webp"}
+{"t":"2026-12-25T13:28:10.753Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:28:14.968Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:28:15.041Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T13:28:18.840Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:28:19.043Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:28:21.020Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:28:21.193Z","screen":"/exploration","action":"shot","args":["map","after-tower"],"file":"shots/244-map-after-tower.webp"}
+{"t":"2026-12-25T13:28:21.553Z","screen":"/exploration","action":"look","args":[]}
