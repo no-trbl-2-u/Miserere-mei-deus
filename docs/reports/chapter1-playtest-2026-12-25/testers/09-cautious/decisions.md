@@ -16,3 +16,5 @@
 | 12 | second Coralback: Rose Wrap global plus Thornwall | keep the thorns up and wait | thorns grew every turn and killed it | win, 2 Vitae lost | yes, against slow foes |
 | 13 | reward: Vigil, Searing Mend, Bloodletting, nothing | nothing | thin deck; Radiance does nothing at full Vitae | - | yes |
 | 14 | level up: +1 Heart, Body or Mind | Body (+12 max Vitae) | only Body showed a survival gain | 160/170 | yes |
+| 15 | Bilge-Stalker (level 5, 105): ENTER or WITHDRAW | enter | full health, thorns deck | won, 162/170 | yes |
+| 16 | reward: three sacrifice cards or nothing | nothing | cautious: no paying Vitae | - | yes |
