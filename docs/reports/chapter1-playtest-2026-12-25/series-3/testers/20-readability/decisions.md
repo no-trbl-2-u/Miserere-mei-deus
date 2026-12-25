@@ -4,3 +4,9 @@
 - Options T1 (all dice miss): scrap or FREE plays. Picked FREE plays (Word first, then Blows, Draw the Fever, Rose Wrap). Result: fine. Again: yes.
 - T2: defend intent. Siphon paid with heart die (LEECH passes WARD), Blow with red, Word with gold. Result: LEECH carried the fight. Again: yes.
 - Reward: Weight of Grace / Raised Stakes / Collect the Debt. Picked Collect the Debt (LEECH synergy, readable text). Weight of Grace needs MERCY; Raised Stakes text was broken on the card ("CONVICTIO").
+
+## Map: from the start
+- Options at the crossroads after fight 1: The Field Road or The South Fork (both BATTLE). Names/blurbs do not say which leads to the Fishermen's Camp. Picked South Fork (guess, shore looks south-west).
+## Fight 2: Quay-Crab
+- Rose Wrap paid (THORNS vs claws), Word first for VULNERABLE, gold on Siphon. Result: won round 7, 13 VITAE lost. Again: yes.
+- Reward: Scarred Resolve / Shield Bash / Slow Drip. Picked Shield Bash (any die, guard+damage).

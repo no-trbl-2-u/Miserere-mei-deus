@@ -5,3 +5,5 @@
 3. **"BARNACLE 1 if WARD holds" overlapped by foe intent badge** (combat). Happened 2 turns of fight 1. shots/025.
 4. **Barnacle card face reads "utility"** instead of its effect. Every time seen. shots/026.
 5. **Barnacle (unplayable card) can be staged and a die dropped on it** with APPLY shown greyed; hint offers nothing. shots/029.
+6. **Card preview hides keyword text** again (Shield Bash: DISCARD text cut). Every preview with 2 keywords (2 of 2 seen). shots/054.
+7. **SCRAP hint and momentum pips drawn over the foe art** / board (combat). shots/050.
