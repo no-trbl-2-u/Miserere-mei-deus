@@ -22,3 +22,4 @@
 20. [sev 2] A tap on "BACK" opened the Character screen twice (my taps may have hit an element under the panel). Not confirmed.
 21. [sev 1] Delight: elite drop screen explains the swap ("takes off Opening Blade") clearly.
 22. [sev 2] The elite's LEDGER count was never visible to me as a number on the board (or I missed it); Foreclose then took all 12 Conviction with no warning. 
+23. [sev 3] Lost after quest 1: the quest says "past the lighthouse path" but no map node is named until tapped, only adjacent nodes can be tapped, and tapping a cleared neighbour moves you. A first-time player cannot scout. Fix: name visited nodes on long-press; show a quest marker.
