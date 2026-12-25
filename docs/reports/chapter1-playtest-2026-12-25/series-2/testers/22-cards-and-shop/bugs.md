@@ -16,3 +16,15 @@ docs/game-model.md says three cards per village; screen shows "1 of 5" (SEEN 172
 
 ## B4 Unhandled rejection "play() request was interrupted by a call to pause()"
 - Console error on many screen changes (map to combat, combat). No visible effect. (SEEN log.jsonl 11:36, 11:40, 11:41, 11:45, 11:46)
+
+## B5 "previous session crashed" banner after a plain reload
+- Steps: play normally, reload the page.
+- Actual: banner "previous session crashed"; report: "unhandled-rejection: The play() request was interrupted by a call to pause()". Nothing crashed. (SEEN shots bug-crash-banner/report) How often: 1/1. Severity 2.
+
+## B6 (blocker) West road from the start node does not respond; quest step 1 unreachable
+- Steps: stand on the start node (windmill). Tap the node west of it (screen 17,404 at default centre; also after panning, pinching, reload, hold, double tap).
+- Expected: confirm panel, or a move, or a reason why the road is shut.
+- Actual: nothing at all. The east neighbour moves at once. SEEN shots 339, 416-422; log 12:37-13:25. Also SEEN at game start (shot 027: west tap, no panel).
+- Why it matters: the only drawn line to the cave node (The Boat on the Rocks) runs through it (SEEN from the High Pass view, shot 394+). GUESS: the second west node (48,351) is equally dead.
+- How often: every try (about 15). Page error: none besides B4. Severity 4.
+- Caveat: a driver or tap-target cause is possible (GUESS). Please check by hand.
