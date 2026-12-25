@@ -31,3 +31,5 @@ Vuln, leech, Steady Pulse and Absolve globals, Open Hand twice for MERCY burst (
 Absolve early so Cracking cannot discard it, vuln before Blows, hit SURGE twice. Won, 166/170. Reward: second Quiet Breath over Reclaim / Mirror Barb. 61 shillings now.
 ## The River Bridge (quest node)
 Tolliver Pease; reward card The Saint Beneath shown, no accept. Left.
+## Brine-Widow (level 5)
+Vuln and globals (Steady Pulse, Absolve), Open Hand. Order dice on Blows before Cracking Swing so discard cannot take them. Won, 170/170. Reward: Kind Cut (Merciful).
