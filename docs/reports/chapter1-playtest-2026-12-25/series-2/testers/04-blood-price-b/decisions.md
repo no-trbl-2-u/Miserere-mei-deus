@@ -76,3 +76,8 @@
 
 ## West Cliff Road (rest)
 - Upgrade over sleep (VITAE full). Siphon LEECH 4 to 5. Again: yes.
+
+## Fight: The Half-Taken (elite, 286 VITAE, Keep Causeway)
+- Slow Drip+ T1, Siphon+, Rose Wrap, Uneven Trade (VULNERABLE), Full Tally+, Blood for Blood X=12 twice. LEECH passed 40. 6 rounds, never below 180. Misdrag once played Binding Vow. Again: yes.
+- Gear: Flame Guard to satchel (not my family).
+- Reward: second Open Vein over Steady Pulse, second Blood for Blood. Again: yes.

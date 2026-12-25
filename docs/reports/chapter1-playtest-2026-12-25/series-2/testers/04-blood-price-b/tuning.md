@@ -17,3 +17,4 @@
 - Elite Saltwick Swarm (L7, 240 VITAE, player 6): 171 to 178, 11 rounds, never below 154. Two permanent globals (Slow Drip+, Rose Wrap) end any long fight; two of the turns had no usable die and still did not matter.
 - Elite The Glass-Boy (L9, 286 VITAE, player 7): 184 to 194 (full), about 14 rounds. LEECH reached 33-37 per turn. The run is decided; elites are a formality from here.
 - Smith too cheap: 42 shillings took all four dice to a single MISS face plus 4 more BOON/MANA steps and a card upgrade, with 160+ shillings left over before the shop. SEEN shots 108-120.
+- Elite The Half-Taken (286): 6 rounds, never under 180 of 206. Two permanent globals + Siphon make it a waiting game. See fights.csv.
