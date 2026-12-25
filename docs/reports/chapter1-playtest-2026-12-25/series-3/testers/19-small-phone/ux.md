@@ -32,3 +32,5 @@
 25. Shop: removed card message and next price are clear (delight). Card list to remove runs below the fold (506px scroll). Sev 1. shot 143.
 26. HAZARD, sev 4: second timed hazard lost purely to input (60 s): 6 drags to stage a card opened card popups or did nothing; 0% of goal; -12 VITAE, -5 max VITAE. Popups do not pause the clock. shots 062, 146. Fix: tap-to-stage and tap-a-die-then-card as alternatives to drag; pause on popup.
 27. Elite reward: after the upgrade hold I landed on the Book of Deeds screen rather than the map; no confirmation of the upgrade shown. Sev 2.
+28. /hazard | APPLY buttons under staged cards | unclear whether free values count without tapping APPLY; ran out of the 60 s clock working it out | 3 | (look only) | say "staged = counted" or drop the buttons.
+29. /exploration | quest "Ready to turn in at The Keep Gate" should point to the node | tapping the quest card opens the memoir; no marker on the map, about 40 taps of searching the road on a 360 px screen | 3 | (look only) | tap the quest to centre the map on the target.

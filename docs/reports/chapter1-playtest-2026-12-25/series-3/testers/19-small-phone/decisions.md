@@ -60,3 +60,4 @@ Left it in the satchel: Opening Blade's +2 Conviction special fuels The Open Han
 21. Reward after Net-Mender: second Crack the Armour over Repaid in Kind / Blood for Blood. Why: more VULNERABLE. Again: yes.
 22. Reward at Hamlet Rise: Hunker Down (draw 2, guard 16) over Scar Tissue / Thorn Lash. Again: yes.
 23. Boat Sheds cache: card over goods. Got Scar Tissue (sacrifice 4, guard 16). The pick did not say which card before choosing. Again: yes.
+24. River Meadow hazard (on the only road to the keep). Force 18 / Escape 10, 60 s. Played by hand: 6 cards, 2 dice. Fell short (55%), -5 VITAE, got 18 XP and a Greater Healing Potion. Again: no choice about taking it; would stage Unbroken Oath first.
