@@ -16,3 +16,9 @@
 ## Bilge-Stalker (L6, 117)
 - Same line: Rose Wrap first with a die, Words for Vulnerable, Bristling Blow once thorns are high.
 - Result: won in about 6 rounds, 155/158. Again: yes. Reward Gorge (leech) over Call Back a Kindness / Grace Called Due.
+
+## Cliff Road rest
+- Full VITAE, so upgraded instead of resting. Rose Wrap (thorns 3 to 4) over Siphon, Gorge, Blow, Bristling. Again: yes.
+
+## Level 2 point
+- Heart +1 (the card colour my engine uses). Max VITAE 158 to 164.
