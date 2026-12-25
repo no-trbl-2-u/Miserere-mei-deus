@@ -4030,3 +4030,4 @@
 {"t":"2026-12-25T13:12:25.623Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T13:12:25.955Z","screen":"/exploration","action":"shot","args":["end","after-leave"],"file":"shots/101-end-after-leave.webp"}
 {"t":"2026-12-25T13:12:26.026Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:13:10.786Z","screen":"/exploration","action":"stop"}
