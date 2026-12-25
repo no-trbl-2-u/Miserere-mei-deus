@@ -22,3 +22,7 @@
 - Surge order (heart, body, mind) gave a ghost/star die. Siphon first with the heart die, Dawn with gold.
 - LEECH 10 ran the foe down while I only blocked: 158 VITAE at the end. LEECH is the strongest thing I have seen; once it is at 10 the fight is over.
 - Reward (Deep Well, Rummage, Remission) skipped for deck thinness.
+
+## F4 Net-Mender, Quay End (SEEN shots 052-058)
+- The foe SCOURed LEECH away once; re-applied with Draw the Fever and Siphon. SCOUR is the only counter seen to the engine.
+- Reward (Steady Pulse, Twin Mending, Absolve at Dawn) skipped.

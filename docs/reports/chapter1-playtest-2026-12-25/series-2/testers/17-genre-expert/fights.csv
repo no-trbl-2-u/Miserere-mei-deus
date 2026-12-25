@@ -2,3 +2,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 Quay-Crab,1,10,158,158,6,win,0,1,hand
 Quay-Crab,1,11,158,158,8,win,0,1,hand
 Coralback,1,11,147,155,6,win,0,1,hand
+Net-Mender,1,11,155,157,7,win,0,1,hand
