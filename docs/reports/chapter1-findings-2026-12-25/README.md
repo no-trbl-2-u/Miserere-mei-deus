@@ -7,7 +7,7 @@ Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-20
 
 ## State of Chapter 1 today
 
-Series 1 is running. One tester (01-defender-a) is two fights in. The opening works: cutscenes and the Spare/Finish moment are praised, and both Quay-Crab fights were won with no danger. Friction so far is all on reading the fight: missed dice are not explained (F01), the hand hides its own card text and mis-grabs (F02), and reward cards show keywords with no help (F04). Too early for any tuning view.
+Series 1 is running. One tester (01-defender-a) is seven stops in. The opening works: cutscenes and the Spare/Finish moment are praised, and both Quay-Crab fights were won with no danger. Friction so far is all on reading the fight: missed dice are not explained (F01), the hand hides its own card text and mis-grabs (F02), and reward cards show keywords with no help (F04). Both first hazards were failed, but an AI driver against a 60 s clock proves little (F05). The cache and the village hide what a choice costs or gives (F06, F07). Too early for any tuning view.
 
 ## Findings so far
 
@@ -17,6 +17,10 @@ Series 1 is running. One tester (01-defender-a) is two fights in. The opening wo
 | F02 | Hand overlap hides text, mis-grabs | 3 | 60 | S1: 01 |
 | F03 | First two fights carry no danger | 1 | 40 | S1: 01 |
 | F04 | Reward keywords have no help | 2 | 55 | S1: 01 |
+| F05 | First hazards failed under the clock | 2 | 30 | S1: 01 |
+| F06 | Cache choice is blind | 2 | 65 | S1: 01 |
+| F07 | Village buttons show no prices | 2 | 65 | S1: 01 |
+| F08 | Audio AbortError page error | 1 | 80 | S1: 01 |
 
 ## Pitches, ranked
 
@@ -24,11 +28,11 @@ None yet. F01 has one clear picture; a pitch follows once a second tester or a l
 
 ## Testers read so far
 
-S1: 01-defender-a (2 fights, 38 shots, 4 opened).
+S1: 01-defender-a (2 fights, 2 hazards, cache, village; 66 shots, 8 opened).
 
 ## Evidence commit last read
 
-`084836e` (2026-12-25 06:51 UTC).
+`084836e` (2026-12-25 07:00 UTC).
 
 ## Still unknown
 
