@@ -1327,3 +1327,47 @@
 {"t":"2026-12-25T17:22:00.581Z","screen":"/character","action":"note","text":"Level 3: Heart again for LEECH"}
 {"t":"2026-12-25T17:22:01.075Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T17:22:03.980Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:22:08.272Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:22:10.695Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:22:11.024Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:22:21.908Z","screen":"/exploration","action":"tap","args":["194","350"]}
+{"t":"2026-12-25T17:22:24.073Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:22:24.459Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:22:27.466Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T17:22:29.007Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:22:29.320Z","screen":"/exploration","action":"tap","args":["230","410"]}
+{"t":"2026-12-25T17:22:31.540Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:22:31.992Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:22:34.004Z","screen":"/exploration","action":"note","text":"Fishermen Camp: quest step 1 turn-in"}
+{"t":"2026-12-25T17:22:34.403Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:22:38.633Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:22:38.741Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T17:22:41.243Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:22:43.468Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:22:43.506Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:22:45.742Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:22:45.775Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:22:47.996Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:22:48.040Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:22:50.265Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:22:50.305Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:22:52.527Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:22:52.558Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:22:56.280Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:22:56.374Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T17:22:58.333Z","screen":"/quest","action":"shot","args":["quest","step1-turnin"],"file":"shots/048-quest-step1-turnin.webp"}
+{"t":"2026-12-25T17:22:58.421Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T17:23:03.146Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:23:03.232Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T17:23:05.513Z","screen":"/item-reward","action":"shot","args":["relic","ruby-signet"],"file":"shots/049-relic-ruby-signet.webp"}
+{"t":"2026-12-25T17:23:05.513Z","screen":"/item-reward","action":"note","text":"wear Ruby Signet: Blood Price, Owed in Blood"}
+{"t":"2026-12-25T17:23:05.576Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:23:10.299Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:23:10.374Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T17:23:12.112Z","screen":"/quest","action":"shot","args":["quest","step2-offer"],"file":"shots/050-quest-step2-offer.webp"}
+{"t":"2026-12-25T17:23:12.162Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:23:16.893Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:23:16.976Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T17:23:19.709Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:23:24.714Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:23:25.377Z","screen":"/exploration","action":"look","args":[]}

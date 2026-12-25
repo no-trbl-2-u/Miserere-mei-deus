@@ -15,3 +15,4 @@
 13. **Moored Ship rest.** Rest vs upgrade at full VITAE: upgraded Blood for Blood (max 12->15). Draw the Fever+ (DEAL +2, LEECH +1) was the stronger line; picked persona.
 14. **Elite reward.** Open Vein over Blood for Blood#2, Steady Pulse, or upgrading BfB+ again. TETHER turns sacrifices into damage.
 15. **Level 3.** Heart again.
+16. **Ruby Signet (quest).** Wear now vs satchel: wore it. Opens Blood Price rewards, +5 Heart.
