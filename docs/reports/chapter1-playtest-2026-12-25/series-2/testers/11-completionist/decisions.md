@@ -22,3 +22,6 @@
 
 ## Stop 7: Moored Ship (rest)
 - Options: Rest (+7 VITAE only, at 163/170) vs upgrade (Siphon LEECH 4->5, Blow DEAL 5->7, Draw the Fever DEAL 4->6 and LEECH 2->3). Picked Draw the Fever. Again: yes.
+
+## Stop 9: River Meadow (hazard, FORCE 18 and ESCAPE 10, 60 s)
+- Options: Dead-Man Haul+red (6F), Scramble free (3E), Sure Footing / Unbroken Oath (draw), Read the Wind. Picked Haul+red first. Result: 8F/5E at last reading, fell short 55%: +5 XP, two potions, -5 VITAE. Again: no; learn what APPLY under each staged card does before the clock starts.
