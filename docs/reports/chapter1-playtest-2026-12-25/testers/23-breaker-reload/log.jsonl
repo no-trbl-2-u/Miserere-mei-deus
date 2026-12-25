@@ -4136,3 +4136,14 @@
 {"t":"2026-12-25T10:52:14.669Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:52:18.005Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:52:18.252Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:52:25.403Z","screen":"/exploration","action":"tap","args":["328","399"]}
+{"t":"2026-12-25T10:52:30.275Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:52:30.505Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:52:40.782Z","screen":"/exploration","action":"shot","args":["map","far-bank-road-shut"],"file":"shots/207-map-far-bank-road-shut.webp"}
+{"t":"2026-12-25T10:52:41.045Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T10:52:43.349Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:52:43.557Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T10:52:45.845Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:52:46.058Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:52:48.939Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:52:49.137Z","screen":"/exploration","action":"look","args":[]}
