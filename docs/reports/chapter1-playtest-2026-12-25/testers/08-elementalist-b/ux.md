@@ -14,3 +14,4 @@
 | 3 | hazard (The wreck) | powered cards and die drag learnable inside 60s | die needs a drag onto the card (tap die + APPLY did nothing for me); play area holds 4 cards, a bad card staged cannot be tapped out; fell short at 37 percent | shots/099, 100 | state the gesture; allow unstaging; longer first timer |
 | 2 | combat | a staged card can be taken back | dragging it down did not work; only the small circle at the card's top right did (learned late) | shots/019, bug shot | label it, support drag back |
 | 2 | map | hold a node shows its type (good) | only found by accident; nothing says it | - | show icons/labels on unvisited nodes |
+| 3 | hazard (River meadow) | a die on a matching card applies | four drag/tap attempts left READY 2 unchanged; APPLY under a card stayed pressed-looking with no effect (web driver drag; may differ on touch, GUESS) | shots/110 | clear feedback when a die is refused |
