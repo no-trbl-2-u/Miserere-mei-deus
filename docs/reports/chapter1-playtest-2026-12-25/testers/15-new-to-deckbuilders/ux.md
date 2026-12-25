@@ -13,3 +13,7 @@
 ## Delights
 - Art and mood; node preview with BACK / TRAVEL HERE (014); card inspect with plain keyword tooltips (020); reward hold shows both free and die values.
 11. After fights the map text prints over the bottom bar ("you have not yet fallen", "the jar holds 3 souls") in the see output only; not visible. Sev 1. GUESS.
+12. Hazard (044-045): first hazard is a 60-second timer with a new mini-game (FORCE+ESCAPE, FREE vs die values, negative numbers, APPLY, reserve card, Surge). No practice run, the intro screen is four lines. Timer ran while I read. Fell short 16/19. Sev 4 for a first-timer. Fix: pause the timer on the first hazard, or start on a confirm after reading the hand.
+13. Hazard: cards print pairs like "3 -1" with no label of which is FORCE and which ESCAPE. I staged Turn the Stones thinking it added; it lowered the total (FORCE 20 to 18). Sev 3. Fix: icons/labels per number.
+14. Hazard: the flavor text sits above the title and pushes the timer under it (044). Sev 2.
+15. Hazard popup on a long press or card tap covers the board while the timer keeps running. Sev 3.

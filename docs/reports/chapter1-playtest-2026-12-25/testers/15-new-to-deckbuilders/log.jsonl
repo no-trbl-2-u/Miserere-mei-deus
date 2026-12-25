@@ -567,3 +567,56 @@
 {"t":"2026-12-25T09:03:40.589Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:03:45.195Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T09:03:45.640Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:03:54.292Z","screen":"/exploration","action":"tap","args":["233","537"]}
+{"t":"2026-12-25T09:03:56.905Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:03:57.373Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:03:59.509Z","screen":"/exploration","action":"note","text":"Hazard: find out what it is"}
+{"t":"2026-12-25T09:03:59.947Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:04:00.446Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T09:04:00.447Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T09:04:05.671Z","screen":"/hazard","action":"wait","args":["5000"]}
+{"t":"2026-12-25T09:04:07.297Z","screen":"/hazard","action":"shot","args":["hazard","intro-foothills"],"file":"shots/044-hazard-intro-foothills.webp"}
+{"t":"2026-12-25T09:04:07.368Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T09:04:11.102Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:04:11.217Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:04:19.464Z","screen":"/hazard","action":"note","text":"Iron Grip for die value 9"}
+{"t":"2026-12-25T09:04:20.075Z","screen":"/hazard","action":"drag","args":["195","750","120","560","300"]}
+{"t":"2026-12-25T09:04:21.315Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:04:21.955Z","screen":"/hazard","action":"drag","args":["256","462","120","560","300"]}
+{"t":"2026-12-25T09:04:23.193Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:04:23.822Z","screen":"/hazard","action":"drag","args":["75","790","270","560","300"]}
+{"t":"2026-12-25T09:04:25.061Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:04:25.179Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:04:27.672Z","screen":"/hazard","action":"note","text":"red die on Breakneck Haul"}
+{"t":"2026-12-25T09:04:28.305Z","screen":"/hazard","action":"drag","args":["186","462","234","560","300"]}
+{"t":"2026-12-25T09:04:29.536Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:04:29.594Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:04:32.743Z","screen":"/hazard","action":"note","text":"Sure Footing free +2 +2 and draws"}
+{"t":"2026-12-25T09:04:33.338Z","screen":"/hazard","action":"drag","args":["291","790","195","560","300"]}
+{"t":"2026-12-25T09:04:34.791Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T09:04:34.844Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:04:37.442Z","screen":"/hazard","action":"note","text":"apply Sure Footing to draw"}
+{"t":"2026-12-25T09:04:37.478Z","screen":"/hazard","action":"tap","args":["272","639"]}
+{"t":"2026-12-25T09:04:39.016Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:04:45.792Z","screen":"/hazard","action":"note","text":"second Breakneck free"}
+{"t":"2026-12-25T09:04:46.404Z","screen":"/hazard","action":"drag","args":["195","768","195","560","300"]}
+{"t":"2026-12-25T09:04:47.841Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T09:04:50.392Z","screen":"/hazard","action":"note","text":"test Turn the Stones"}
+{"t":"2026-12-25T09:04:51.004Z","screen":"/hazard","action":"drag","args":["228","773","195","560","250"]}
+{"t":"2026-12-25T09:04:52.243Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:04:53.952Z","screen":"/hazard","action":"note","text":"take Turn the Stones back, it lowers force"}
+{"t":"2026-12-25T09:04:54.571Z","screen":"/hazard","action":"drag","args":["195","714","300","820","250"]}
+{"t":"2026-12-25T09:04:55.854Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:04:58.083Z","screen":"/hazard","action":"tap","args":["195","790"]}
+{"t":"2026-12-25T09:04:59.121Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T09:04:59.178Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:05:01.708Z","screen":"/hazard","action":"drag","args":["195","676","300","810","150"]}
+{"t":"2026-12-25T09:05:02.487Z","screen":"/hazard","action":"tap","args":["342","795"]}
+{"t":"2026-12-25T09:05:06.252Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:05:06.328Z","screen":"/hazard","action":"shot","args":["hazard","foothills-result"],"file":"shots/045-hazard-foothills-result.webp"}
+{"t":"2026-12-25T09:05:06.413Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:05:12.124Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T09:05:12.595Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T09:05:12.596Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T09:05:17.231Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:05:18.107Z","screen":"/exploration","action":"look","args":[]}
