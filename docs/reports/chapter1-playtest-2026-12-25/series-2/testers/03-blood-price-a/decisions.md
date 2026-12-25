@@ -1,0 +1,8 @@
+# Decisions
+
+## Gallows Crossroads (Quay-Crab, level 2, 69 VITAE)
+- Options T1: which die on which card. Picked Word+gold (VULNERABLE), Siphon+purple (LEECH), Blows+red/blue. Result: LEECH ticked all fight and passed WARD. Again: yes.
+- T2/T5: no usable dice. Played free lines to cycle and stack LEECH; kept Word and Rose Wrap for dice. Again: yes.
+- Rose Wrap PAID with gold (permanent THORNS). Again: yes.
+- Conviction to The Open Hand twice (heals foe, bursts double later). Only outlet. Again: unsure.
+- Reward: What Grace Owes / Not Yet / Full Tally. Took Full Tally (damage = VITAE lost; fits paying VITAE). Set bar said "Merciful set, 1 of 5".
