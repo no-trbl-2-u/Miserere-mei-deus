@@ -65,3 +65,6 @@ Uncleared fight on the way. Spare chosen ("It lets go of the mud and backs under
 
 ## The Wreck (quest hazard, timed)
 Goal Force+Escape 27, one round, 60s. Yellow die on Unbroken Oath, red on Iron Grip, then Sure Footing and Headlong Dive free. 27/27 with 26s left. Nothing lost. Easy once the first hazard taught the controls.
+
+## River Meadow hazard
+Goal Force 18 and Escape 10. Unbroken Oath rejected the purple die; APPLY taps did nothing I could see. 10/18 when time ran. -5 VITAE. Would not face it again without a tutorial.

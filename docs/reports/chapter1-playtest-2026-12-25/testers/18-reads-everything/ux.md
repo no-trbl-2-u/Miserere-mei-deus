@@ -57,3 +57,4 @@
 46. SEEN. Net-Mender victory text repeats word for word ("It takes very little...") on the second Net-Mender, although the pier cutscene describes a different drowned man. Sev 2.
 47. SEEN shots/130-132. After clearing The Wreck the errand "The Boat on the Rocks / Find the men of the boat" is unchanged and unticked. The reward screen has no story line about the men; the next step is not stated. Sev 3.
 48. SEEN story "The boat on the rocks": "No one from the town had gone out to look for her men... showed no lantern." Good; consistent with the opening.
+49. SEEN. Hazard: a die dropped on a non-matching card silently returns; no colour mark on the dice vs card explains which fits. Failed 2 of 3 hazards on this. Sev 3.
