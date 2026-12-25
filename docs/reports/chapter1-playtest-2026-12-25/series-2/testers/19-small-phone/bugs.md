@@ -38,3 +38,11 @@ Upper Town: cutscene says a grandmother "has come back up the hill changed"; the
 
 ## B9. "NOT THIS ONE" clipped on the upgrade screen at 360x740 (SEEN)
 Steps: rest site > Upgrade a card. Expected: button fully visible. Actual: cut by the bottom edge. Shot: 128.
+
+## B10. Developer text in the quest popup (SEEN)
+Steps: pilgrim tab > book of deeds > scroll to ERRANDS > tap "The Boat on the Rocks".
+Expected: quest text. Actual: "ACTIVE QUEST ... progress lives in player.quests". Shot: 136.
+
+## B11. Quest cannot be finished: no open road found to the fishermen (SEEN that none was found; cause GUESS)
+Steps: play Chapter 1 for 95 minutes, visit about 30 nodes.
+Expected: a road to the fishermen's camp. Actual: every dark road I tapped says "This path is sealed. I will not say for how long." with no reason. How often: whole run.
