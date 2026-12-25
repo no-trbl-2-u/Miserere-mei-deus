@@ -27,3 +27,9 @@ Grace Called Due on a full foe (heal wasted, burst 18): best opener. Open Hand o
 
 ## D9 Reward 3: Scarred Resolve / Spread the Mantle / Blood for Blood
 Picked: Spread the Mantle (guard from foe MERCY). Why: Merciful. Again: yes.
+
+## D10 Fight 4 (Net-Mender, heals and tangles)
+Grace with MERCY 7 already on foe: burst 32, 69 to 44, and lit the momentum surge. Kept Grace in hand one turn for a purple die. Again: yes.
+
+## D11 Reward 4: Shared Mending / Gentle Debt / Mend the Shell
+Picked: Gentle Debt (MERCY 4, draw). Why: Merciful.

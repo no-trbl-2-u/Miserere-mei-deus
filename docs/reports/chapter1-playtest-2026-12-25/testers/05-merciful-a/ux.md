@@ -29,6 +29,6 @@ Rules card also says "quest" node led to a hazard. Result: 17/19, "Fell short". 
 Screenshot: shots/031-treasure-choice.webp
 
 ## U9 Card "Barnacle" is added to the hand by the foe; long-press says only "utility" (sev 3)
-Screen: combat. Expected: what it does. Screenshot: shots/033-fight3-barnacle-card.webp.
+Screen: combat. Expected: what it does. Screenshot: shots/035-fight3-barnacle-card.webp.
 ## U10 Overlapping fanned hand: a drag stages the wrong card repeatedly (sev 3)
 SEEN: log fights 1 and 3 (Siphon staged instead of Grace, Ward instead of Fever).
