@@ -13,3 +13,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Bilge-Stalker (Cliff Crossroads)",5,13,182,170,4,win (spared),0,low,hand
 "The Glass-Boy (elite, Lighthouse Path)",5,13,170,179,6,win,0,low,hand
 "Quay-Crab (South Fork)",6,13,170,165,5,win,0,low,hand
+"The Half-Taken (elite, Keep Causeway)",7,12,177,162,6,win,0,medium,hand

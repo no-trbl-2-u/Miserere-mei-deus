@@ -78,3 +78,5 @@
 - Rest (6): full 177/177; the -5 max scar did NOT lift (inn). Shop: Bulwark Mace and Mending Vestments skipped (Harness better). Removed one Ward (20). Anvil: Polished Shell+ (GUARD 8, REFLECT 70%), body die honed. 96 shillings left.
 ## D36 Finding the Keep Gate, West Cliff Road rest
 - The keep road starts at the crossroads by the windmill; took many taps to find (see ux.md). Rest node at full VITAE: upgraded Rose Wrap again (++: THORNS 5).
+## D37 The Half-Taken (elite, 264)
+- Rose Wrap++ then Shed+ turn 1 (THORNS 24), Word stacking to VULNERABLE 160%, Polished+ REFLECT 70%. Foe fell to THORNS. Would repeat: yes. Reward: none taken.
