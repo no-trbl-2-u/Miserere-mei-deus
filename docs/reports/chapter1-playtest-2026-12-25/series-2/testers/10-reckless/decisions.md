@@ -8,3 +8,4 @@
 - Fight6 mercy: Finish. Reward: Steady Pulse / Weight of Grace / Sanctuary (no attack). Took nothing. Level 3 point: BODY.
 - Harbour Town (village): rest offered, not taken (persona). Shop: bought Siphoning Blade 40 (each DEAL heal 3) replacing Opening Blade: attacking now heals. Removed 2 Wards (15). Anvil: upgraded Double-Edged (DEAL 9x2 -> 13x2, 5). Would do all again.
 - Anvil HONE on BODY die (3): miss -> mana. Would repeat.
+- Back lanes hazard: played all four hand cards free plus one powered (purple, Sure Footing). Force 12/18, Escape 4/4: fell short, +8 XP, potion, -4 VITAE. Next time: stage IRON GRIP first and keep red die for it.
