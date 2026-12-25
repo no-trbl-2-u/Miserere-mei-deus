@@ -125,3 +125,11 @@ Rest result screen: "The Glass-Boy is back at The Lighthouse Path." (resting res
 "One shape in the shallows has turned from the keep to face you. The tide goes round it and not through. Holds the road to Keep gate" (no period, stray UI-like sentence; third elite with it)
 Half-Taken victory: "You finish what the sea began, and he does not lift a hand against it. In the town his father's door is shut, and the set of spoons on the shelf is one short." (ties to the christening spoon on the causeway - excellent)
 Relic reward: Elementalist's Belt (Blood Price pilgrim offered an Elementalist relic; put in satchel).
+## Keep Gate (13:38) - best scene in the game
+Node: "A serjeant keeps the gate by his orders. His son is on the other side of it."
+1 "The gate of the keep is oak banded in iron and a serjeant stands before it in a coat too heavy for the season. Serjeant Dunmore says, None to pass without the key. None to pass without the key. Those are the orders and I have them by heart."
+2 "There is a grate low in the gate. Each evening he kneels and puts bread through it and something on the other side takes the bread. His son went in at sixteen to serve the lord of the place."
+3 "The boy's shadow came out again the same evening, alone, and it has stood at the foot of the serjeant's bed every night for four winters."
+4 "Dunmore says, He was a talker. You could not get your word in. None to pass without. He stops there. Behind the gate something breathes, slow and wet, and the serjeant brushes the crumbs from his knee."
+Turn-in: "Serjeant Dunmore says, None to pass without the key. That is the key. Then those are the orders. If he knows you in there, tell him. No. Tell him nothing. Pass."
+Quest 4 "The Saint Beneath": "Serjeant Dunmore says, The stair goes down. Keep to the wall. Do not look into the light. Do not. He draws the bar and does not watch you go."

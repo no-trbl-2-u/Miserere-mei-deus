@@ -4277,3 +4277,20 @@
 {"t":"2026-12-25T13:35:58.153Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T13:35:58.154Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:36:03.510Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T13:36:07.840Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:36:09.879Z","screen":"/exploration","action":"tap","args":["106","411"]}
+{"t":"2026-12-25T13:36:13.246Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:36:15.429Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:36:22.151Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T13:36:24.113Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:36:27.846Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:36:27.943Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:36:31.665Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:36:31.777Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:36:35.511Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:36:35.609Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:36:42.331Z","screen":"/quest","action":"wait","args":["6000"]}
+{"t":"2026-12-25T13:36:45.983Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T13:36:51.711Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T13:36:53.197Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T13:36:58.929Z","screen":"/quest","action":"wait","args":["5000"]}
