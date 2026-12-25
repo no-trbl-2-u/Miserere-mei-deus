@@ -17,3 +17,6 @@
 - [2] Combat: die positions shift as dice appear or vanish (3, 4 or 5 slots), so muscle memory fails. SEEN shots 050/051.
 - [2] Level up: the COMMIT button sits below the fold with no scroll cue; the point looks spent but is not saved. SEEN shots (commit-below-fold). Fix: pin COMMIT on screen.
 - [1] Level up: stats do not say what they do. Only "MAX VITAE +12" shows for Body. SEEN shot body-plus-one. Fix: one line per stat.
+- [2] Smith: die faces are explained only here. In fights a blank die is never explained. SEEN shots 082. Fix: same legend on the dice in combat.
+- Delight: the smith shows each die's faces and disables HONE with a reason ("a die must keep at least 1 miss face"). SEEN shot 086.
+- [4] Smith: "LET THE COALS DIE" discards every hone and upgrade already confirmed with "-3 shillings" and "GOOD" popups, with no warning. Expected: keep them, or ask. SEEN shots 084-088 then bug shots (purse 58, die back to 1/2/3). Fix: confirm before discarding; name the button "Cancel all work".

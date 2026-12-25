@@ -21,3 +21,7 @@
 | 17 | Brine-Widow: spare dice | Word and Blows powered, Brimming for guard | stacked Vulnerable makes small Blows count | win, 152 Vitae | yes |
 | 18 | reward: Quiet Breath, Rummage, Overgrowth | Quiet Breath | heal and draw | pending | pending |
 | 19 | Tolliver Pease at the River Bridge | listened, left | no fight, shows a later quest | quest "The Saint Beneath" previewed | yes |
+| 20 | Harbour Town (village) or Back Lanes (hazard) | village | safety, shop | found the smith | yes |
+| 21 | Osric Kell: hone dice (3), temper (5), upgrade (5), hook (40) | hone all four dice to one MISS face, upgrade Thornwall; no hook | fewer dead turns matter most to me | far fewer "no die" turns expected | yes, best buy seen |
+| 22 | leave the smith: TAKE THEM AND GO or LET THE COALS DIE | first time COALS, second time TAKE | read COALS as "close"; it silently threw away all paid work | redone and paid 29 | use TAKE THEM AND GO |
+| 23 | Verity Scole: buy Reclaim (6), gear (40), remove a card (5) | remove one Blow | thinner deck | purse 58 | yes |
