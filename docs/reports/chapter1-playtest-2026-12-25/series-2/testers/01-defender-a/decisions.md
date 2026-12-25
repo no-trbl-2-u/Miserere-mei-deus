@@ -95,3 +95,6 @@ Shop: bought Overgrowth and Briar Surge (6 each); skipped Flame Guard / Bloodwar
 
 ## 32. Coralback (Harbour Steps, L4 foe 124)
 Rose Wrap+ PAID turn 1, Barbed Wall, Spiked Shell+ on the attack turn. THORNS reached 42. Again: yes.
+
+## 33. Bilge-Stalker (Bridge Approach, L5 foe 140)
+Spiked Shell+ with 33 THORNS: 117 damage on one enemy attack. 5 rounds. Reward: Loose the Barbs (THORNS). Level 5: Heart.
