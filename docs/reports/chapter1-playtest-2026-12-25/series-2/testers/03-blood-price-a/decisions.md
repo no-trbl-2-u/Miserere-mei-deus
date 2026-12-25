@@ -78,3 +78,15 @@
 - Again: yes. Slow Drip first, hold Full Tally for a stacked VULNERABLE.
 ## Reward
 - Sanctuary / Not Yet / Absolve at Dawn (all Merciful). Pick: take nothing. Persona: Blood Price only.
+
+## River Bridge (quest 4)
+- TURN IN: +20 XP, Scavenger's Coat. Pick: to the satchel (it would remove Mending Vestments, and is not Blood Price). Again: yes.
+- TRAVEL HERE to the Far Bank (Path Onward), read the closing scene, STAY on the travel prompt. Chapter done.
+
+## How to play Chapter 1 my way
+1. Blood Price cards every time offered. Slow Drip is the card: play it turn 1, upgrade it first.
+2. SACRIFICE is cheap. Pay X at max.
+3. Stack VULNERABLE (Word, then Shared Wound) before Blood for Blood or Full Tally.
+4. Hold Full Tally until the foe is inside its range.
+5. Wear the heal-on-DEAL weapon. Hone dice misses at the village.
+6. Against the Saint: expect Barnacles to clog the hand; play anything payable to free slots.
