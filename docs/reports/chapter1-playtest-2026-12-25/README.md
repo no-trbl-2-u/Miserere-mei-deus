@@ -75,3 +75,5 @@ Hours are wall time from the driver log, rounded. Scores are each tester's own, 
 # Series 2 (started)
 - Owner: testers are told how to play (`HOWTOPLAY.md`, `docs/game-model.md`). Brief: `BRIEF-series-2.md`. Folders: `series-2/testers/`.
 - Split, as relayed by the findings session from the owner: odd-numbered testers play today's game (`aeb0cd53`), even-numbered play it with the five adjustments of its `adjustments/series-2.md` (branch `playtest/chapter-1-s2-2026-12-25`, `6a96eb5a`, never merged). Testers are not told which half they are in.
+- 11:25 UTC: the owner asked that testers have the implied rules. `HOWTOPLAY.md` was completed and its Barnacle line corrected; series 2 testers were told to re-read it. It includes the road to the camp, which blurs the measurement of adjustment A3 (clearer quest text).
+- Owner: each series' testers file their residue in this PR only and are then archived.
