@@ -29,6 +29,8 @@
 
 | Upper Town | Cliff Crossroads: "see the dark tower and the keep at once" | node flavour text is the only pointer |
 
+| Cliff Crossroads | Cliff Road: "The dark tower ahead" (village) | tower = lighthouse, quest step 2 area; camp still unreached |
+
 ## Problems
 
 ## Delights

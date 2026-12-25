@@ -2629,3 +2629,60 @@
 {"t":"2026-12-25T12:51:35.175Z","screen":"/combat-encounter","action":"wait","args":["10000"]}
 {"t":"2026-12-25T12:51:38.703Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T12:51:42.451Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:51:54.718Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:51:54.813Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:51:57.060Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:51:57.185Z","screen":"/exploration","action":"shot","args":["map","cliff"],"file":"shots/136-map-cliff.webp"}
+{"t":"2026-12-25T12:51:57.263Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:52:00.230Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T12:52:02.980Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:52:03.220Z","screen":"/character","action":"tap","args":["✠ ASCEND"]}
+{"t":"2026-12-25T12:52:05.986Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:52:06.109Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T12:52:07.680Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:52:08.914Z","screen":"/character","action":"drag","args":["195","500","195","200","600"]}
+{"t":"2026-12-25T12:52:10.883Z","screen":"/character","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:52:11.080Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T12:52:14.821Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:52:14.926Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:52:18.169Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:52:18.259Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:52:20.506Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:52:20.729Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:52:23.297Z","screen":"/exploration","action":"tap","args":["164","354"]}
+{"t":"2026-12-25T12:52:25.548Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:52:25.771Z","screen":"/exploration","action":"shot","args":["node","sheet-cliff-a"],"file":"shots/137-node-sheet-cliff-a.webp"}
+{"t":"2026-12-25T12:52:25.868Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T12:52:27.308Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:52:27.432Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:52:29.688Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:52:29.782Z","screen":"/exploration","action":"tap","args":["76","372"]}
+{"t":"2026-12-25T12:52:32.034Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:52:34.937Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:52:35.654Z","screen":"/cutscene","action":"note","text":"Cliff Road toward the dark tower"}
+{"t":"2026-12-25T12:52:39.155Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:52:40.965Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:52:42.384Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:52:42.461Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:52:47.180Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:52:47.245Z","screen":"/rest","action":"shot","args":["cliffroad","screen"],"file":"shots/138-cliffroad-screen.webp"}
+{"t":"2026-12-25T12:52:49.006Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T12:52:52.227Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:52:52.294Z","screen":"/rest","action":"shot","args":["rest","upgrade"],"file":"shots/139-rest-upgrade.webp"}
+{"t":"2026-12-25T12:52:54.295Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:52:55.918Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:52:56.024Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T12:52:57.641Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:52:57.739Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:52:59.362Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:52:59.456Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T12:53:01.077Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:03.239Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:53:04.858Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:04.878Z","screen":"/rest","action":"note","text":"upgrade Draw the Fever"}
+{"t":"2026-12-25T12:53:06.729Z","screen":"/rest","action":"hold","args":["195","666","1800"]}
+{"t":"2026-12-25T12:53:08.946Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:53:12.442Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:53:16.189Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:53:16.269Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:53:18.511Z","screen":"/exploration","action":"wait","args":["1500"]}

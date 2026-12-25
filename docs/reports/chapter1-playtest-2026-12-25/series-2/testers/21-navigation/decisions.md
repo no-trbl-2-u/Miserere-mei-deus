@@ -14,3 +14,5 @@
 11. Manor Road: 13/13. Wind powered converts the blank die; Turn the Stones powered gives the last +4. Staged cards can be dragged back out before a die is applied.
 12. Manor village: removed a Ward (5), upgraded Forfeit Strike (5). Skipped bed (potions in bag), Coat (discard payoff unused), Polished Shell (needs gold/colour). Yes.
 13. Level 4: BODY (5->6). Yes.
+14. Level 5: BODY. Yes.
+15. Cliff Road rest (full HP): upgrade, Draw the Fever (4/2 -> 6/3). Yes.
