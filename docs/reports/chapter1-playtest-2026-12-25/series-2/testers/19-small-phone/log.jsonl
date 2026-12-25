@@ -3563,3 +3563,20 @@
 {"t":"2026-12-25T13:07:02.344Z","screen":"/exploration","action":"tap","args":["324","543"]}
 {"t":"2026-12-25T13:07:04.601Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T13:07:04.900Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:07:11.267Z","screen":"/exploration","action":"tap","args":["238","364"]}
+{"t":"2026-12-25T13:07:13.538Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:07:16.189Z","screen":"/exploration","action":"note","text":"Fishermen camp: turn in step 1"}
+{"t":"2026-12-25T13:07:16.334Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:07:21.052Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:07:21.124Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T13:07:21.924Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T13:07:22.709Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T13:07:23.494Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T13:07:26.708Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:07:28.522Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T13:07:29.323Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T13:07:33.043Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:07:33.095Z","screen":"/quest","action":"shot","args":["quest","camp-turnin"],"file":"shots/144-quest-camp-turnin.webp"}
+{"t":"2026-12-25T13:07:36.016Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T13:07:39.736Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:07:39.826Z","screen":"/item-reward","action":"look","args":[]}
