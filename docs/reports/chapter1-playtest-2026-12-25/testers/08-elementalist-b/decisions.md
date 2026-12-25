@@ -6,6 +6,7 @@
 | R1 (Quay-Crab) | Spread the Mantle (Merciful), Open Vein, Searing Mend, nothing | nothing | no card shown as Elementalist; keep deck lean | deck stays 10 | unsure: deck gained no power |
 | R2 (Coralback) | Weight of Grace, Crimson Pact, Reclaim, nothing | nothing | header says "one card from Merciful"; none Elementalist | deck stays 10 | yes |
 | R3 (Net-Mender) | Dawn Bulwark, Scar Tissue, Transfusion, nothing | nothing | Merciful again, no Elementalist | deck 10 + Barnacles | unsure |
+| R4 (Coralback 4) | What Grace Owes, Nothing Wasted, Mended Wrath, nothing | nothing | still no Elementalist | level 2 | no: Barnacles now dilute a 10-card deck, I should have taken damage cards |
 
 ## Fights
 - LEECH carries fights: Siphon / Draw the Fever early, Word (Vulnerable) before hits, then END.
