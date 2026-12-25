@@ -23,3 +23,13 @@
 
 ## Fight 3 (Net-Mender)
 - THORNS from Rose Wrap + Gather/Hedge did most of the damage (SEEN log). TANGLE blocked FREE lines on the last turn; paying Ward kept guard.
+
+## D5 Reward (second Quay-Crab)
+- Options: What Grace Owes, Hastened Reckoning, Overflowing Cup (all Merciful)
+- Picked: TAKE NOTHING. Why: none fits Defender; keeps the deck thin. Again: yes.
+
+## Fight 4
+- Rose Wrap PAID (rest of combat) + Siphon/Draw the Fever LEECH. Ward/Word paid to stay safe. Won with no risk (SEEN).
+
+## D6 Level 2 stat
+- Options: HEART/BODY/MIND. Picked HEART (7->8): LEECH/VULN/THORNS scale on it; VITAE +6. Again: yes.
