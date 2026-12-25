@@ -61,3 +61,6 @@
 
 ## 17. Level 3 stat point
 - HEART again (HEART 9, VITAE max 170).
+
+## 18. Ruby Signet: wear or satchel
+- Wore it: +5 HEART, scales LEECH and VULNERABLE. Its signature needs SACRIFICE cards (I have none). Again: yes.
