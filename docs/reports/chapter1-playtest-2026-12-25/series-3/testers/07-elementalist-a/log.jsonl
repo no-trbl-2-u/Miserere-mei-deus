@@ -4348,3 +4348,4 @@
 {"t":"2026-12-25T19:06:59.689Z","screen":"/cutscene","action":"tap","args":["195","422"]}
 {"t":"2026-12-25T19:07:04.405Z","screen":"/travel","action":"wait","args":["4000"]}
 {"t":"2026-12-25T19:07:07.781Z","screen":"/travel","action":"shot","args":["map","chapter-end-travel"],"file":"shots/155-map-chapter-end-travel.webp"}
+{"t":"2026-12-25T19:07:36.775Z","screen":"/travel","action":"stop"}
