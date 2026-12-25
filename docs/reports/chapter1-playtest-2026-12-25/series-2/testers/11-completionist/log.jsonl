@@ -3536,3 +3536,17 @@
 {"t":"2026-12-25T13:04:36.222Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:04:40.202Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T13:04:48.014Z","screen":"/exploration","action":"shot","args":["map","switch"],"file":"shots/121-map-switch.webp"}
+{"t":"2026-12-25T13:04:58.678Z","screen":"/exploration","action":"note","text":"Stop 31: cache above the switchbacks"}
+{"t":"2026-12-25T13:04:58.743Z","screen":"/exploration","action":"tap","args":["206","172"]}
+{"t":"2026-12-25T13:05:00.588Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:05:01.226Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:05:05.965Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:05:06.005Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T13:05:09.733Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:05:11.364Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T13:05:15.596Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:05:18.436Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T13:05:21.661Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:05:21.724Z","screen":"/cache","action":"shot","args":["treasure","watch"],"file":"shots/122-treasure-watch.webp"}
+{"t":"2026-12-25T13:05:21.884Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T13:05:26.923Z","screen":"/exploration","action":"wait","args":["4000"]}
