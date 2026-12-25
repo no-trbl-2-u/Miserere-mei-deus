@@ -17,3 +17,4 @@ stop,level,health,money,deck,relics_and_gear
 16-Back-Lanes,5,?,109,18 cards,"minor healing potion"
 17-Upper-Town,5,160/206,124,18 cards,unchanged
 18-Cliff-Crossroads,5,134/206,151,18 cards,"Word -> Name Your Price (mercy)"
+19-Clifftop-Chapel,5,?,151,18 cards,"+2 minor potions; Scarred"
