@@ -13,3 +13,8 @@
 ## F3 (Net-Mender)
 - Rose Wrap paid (all combat): THORNS each foe strike at cost of 3 VITAE per turn. Hp stayed high; again yes.
 - Reward: Dawn Bulwark (guard + RADIANCE) over Twin Mending/Mended Wrath. Unsure.
+## Level 2
+- +1 BODY (lowest stat) over HEART/MIND. Unsure; VITAE +12.
+## F4 (Quay-Crab, Crane Quay)
+- Siphon then vulnerable stacking; free cards when dice miss. Again: yes.
+- Reward: second Draw the Fever over Grim Resolve/Cracking Swing: the simplest damage.

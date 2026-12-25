@@ -25,3 +25,9 @@
 | 13 | combat icons | know what "#1" means | an unlabelled purple # box was TANGLE; only a tap told me; panel also says "0 turns left" while active | 3 | - | label it; fix duration text |
 | 14 | combat free play | same gesture as paid | dragging with no matching die plays the card at once, no APPLY; my next tap hit the momentum icon | 2 | - | always require APPLY |
 | 15 | combat | momentum rules | MOMENTUM BROKEN with no visible reason (GUESS: wrong colour order) | 2 | - | say which colour was expected |
+
+## Map / level up
+| 16 | level up | COMMIT visible | COMMIT below the fold; first taps did nothing visible | 3 | 036 | pin the button |
+| 17 | level up entry | prompt after level | no prompt; found the character tab by trying unlabelled icons | 3 | 033 | badge or prompt |
+| 18 | quest | know where the camp is | objective names "the men" but no map marker or direction | 3 | 025 | mark the direction |
+| 19 | sealed node | understand why | "This path is sealed. I will not say for how long." | 2 | 029 | say what opens it |
