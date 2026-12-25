@@ -18,3 +18,4 @@
 - [3] Hazard timer: expected to read the cards and place dice in 60s; each card needs drag, die drag, then a 70x24 APPLY tap; unclear when APPLY is required. Fell short at 0:08. shot 082. Fix: auto-apply on die drop, or pause the clock while a card is staged.
 - [1] Delight: Spare/Finish prompt and the spare text read well. shots 085, 086.
 - [2] Spare/Finish: expected to see what each gives; neither button says. shot 085.
+- [3] Hazard result: 16/19 FORCE and 0/1 ESCAPE shows "0% OF THE GOAL" (Back Lanes showed 66%). Expected partial credit or an explanation. Card values are too small to read at 390px; negative ESCAPE on body cards ("DEBT") is not explained before staging. shot 098.

@@ -67,3 +67,5 @@
 - Reward: Scavenger's Coat to satchel (keep Harness: hand 6 feeds Shed). Card offer (Steady Pulse, Blood for Blood, Open Vein): take nothing (deck size finds Shed).
 ## D31 Lighthouse (quest 2 turn-in, quest 3)
 - Options: wear Siphoning Blade (HEAL 3 per card DEAL) or keep Opening Blade (special +2 Conviction). Pick: wear. Why: rarely spent Conviction. Accepted "The Paid Key" (Mirror Brooch, +20 XP). Would repeat: yes.
+## D32 Clifftop Chapel hazard
+- Only unexplored road from the crossroads. F16/19, E0/1 at confirm: FELL SHORT "0% of the goal", +15 XP, 2 potions, -12 VITAE, SCARRED -5 max VITAE until rest. Would repeat: no, unless needed for the road.
