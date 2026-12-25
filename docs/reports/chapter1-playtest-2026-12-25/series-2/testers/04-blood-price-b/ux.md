@@ -15,3 +15,4 @@
 - Delight: shop carousel advances on tapping the peeking card (no swipe needed). Smith shows the die net, so HONE/TEMPER are clear.
 - Village REST offers to sell 5 VITAE when fights already refill VITAE. Severity 1.
 - Quest tracker says "Ready to turn in" but names no place or person and the map marks nothing as the turn-in; I walked to the keep (yellow icon), which was sealed. Severity 3. Fix: "Turn in: Enoch, Lighthouse" and pin it on the map. SEEN shots 123, 125.
+- The causeway road runs under the windmill node without joining it, so it reads as leaving the windmill. I tapped its nodes from the windmill, got "This path is sealed", and lost about 20 minutes. Severity 3. SEEN shots 146 (at windmill) and 147. Fix: route the edge around the node; say "not next to you" instead of "sealed".
