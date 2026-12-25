@@ -44,3 +44,11 @@
 
 ## Boss prep
 - Options: armor Bracing Coat / Mending Vestments / Bloodward Mail; weapon Siphoning Blade / Bulwark Mace. Picked Siphoning Blade + Mending Vestments (every DEAL heals, every heal guards). Kept potions for emergency.
+
+## how to play Chapter 1 my way
+1. The Chosen. Put level points into BODY.
+2. Keep the deck thin: skip most card rewards, remove a Blow or Ward when cheap.
+3. Each turn: Word first (Vulnerable), then the biggest SACRIFICE attack on a red or gold die, free lines for the rest.
+4. Rose Wrap early in long fights. Siphoning Blade plus Mending Vestments for the boss.
+5. Read statuses before ending a turn (The Wrecker: never end with GUARD).
+6. Do not reload on reward, rest, cache or smithy screens.

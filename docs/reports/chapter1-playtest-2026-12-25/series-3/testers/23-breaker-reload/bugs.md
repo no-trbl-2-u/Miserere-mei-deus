@@ -74,3 +74,9 @@ Any event route (/cutscene, /hazard, /rest, /item-reward, /quest, /cache) reload
 - GUESS: thorns/turn-end kills skip the mercy branch. Elite may award no XP in any case (first run not reached).
 - Frequency: 1 of 1.
 - PROVEN at the next smithy (Walled Manor): the smith offered "Forfeit Strike 16 → 22" again and the HEART die was back to 1 BOON 2 MANA 3 MISS. All smithy work from Harbour Town was lost to the reload. Money was refunded for it (SEEN).
+
+## B11. Reload on the "Move to The Charcoal Wood?" screen: dead screen (sev 3)
+- Steps: after the chapter-end cutscene, reload.
+- Expected: the MOVE / STAY choice again.
+- Actual: "The road is quiet." and no button. Browser Back returns to the map (SEEN, log 19:22).
+- Frequency: 1 of 1.
