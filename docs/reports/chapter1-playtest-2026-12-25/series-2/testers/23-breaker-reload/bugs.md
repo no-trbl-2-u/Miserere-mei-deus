@@ -42,3 +42,9 @@
 - Steps: Harbour Town, BLACKSMITH, UPGRADE A CARD (Blood for Blood), GOOD, HONE heart, press Back on "The edge takes".
 - Expected: both changes kept (or an explicit cancel).
 - Actual: village shows 37 shillings (was 29 after both); deck shows plain Blood for Blood (SEEN shots/052, 053, deck screen about 12:00). Both purchases refunded and lost with no message. Shop purchases, by contrast, survive a reload. 1/1.
+
+## B8. Anvil purchases do not survive leaving the village (severity 4)
+- Steps: close and reopen the browser, CONTINUE, walk to Harbour Town, BLACKSMITH, UPGRADE A CARD (Blood for Blood+, toast "UPGRADED"), TAKE THEM AND GO, TAKE THE ROAD.
+- Expected: Blood for Blood+ in the deck, 32 shillings.
+- Actual: deck shows plain Blood for Blood, purse 37 shillings (SEEN deck and satchel screens, log about 12:04). Same result in all 2 full tries (also hone + upgrade). Shop buy and card removal do persist. GUESS: the village writes back its arrival state; may depend on an earlier Back press in the session history, though a reopen did not clear it.
+- After a Back press on the Anvil result dialog, the BLACKSMITH button also goes dead until a page reload (seen twice).

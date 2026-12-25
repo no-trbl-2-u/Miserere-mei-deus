@@ -1258,3 +1258,111 @@
 {"t":"2026-12-25T11:58:07.282Z","screen":"/deck","action":"tap","args":["257","811"]}
 {"t":"2026-12-25T11:58:10.125Z","screen":"/deck","action":"wait","args":["2000"]}
 {"t":"2026-12-25T11:58:10.444Z","screen":"/deck","action":"look","args":[]}
+{"t":"2026-12-25T11:58:21.800Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T11:58:23.466Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:58:23.841Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:58:25.616Z","screen":"/exploration","action":"tap","args":["287","477"]}
+{"t":"2026-12-25T11:58:28.410Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:58:28.637Z","screen":"/exploration","action":"tap","args":["196","396"]}
+{"t":"2026-12-25T11:58:30.956Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:58:31.392Z","screen":"/village","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:58:34.612Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:58:36.425Z","screen":"/village","action":"tap","args":["BLACKSMITH"]}
+{"t":"2026-12-25T11:58:39.147Z","screen":"/village","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:58:39.169Z","screen":"/village","action":"driver-error","error":"no visible text \"HONE\"","line":"tap \"BLACKSMITH\"; wait 2000; tap \"HONE\"; wait 1500; tap \"GOOD\"; wait 1500; tap \"UPGRADE A CARD\"; wait 2000; tap 118 572; wait 800; tap 118 572; wait 800; see"}
+{"t":"2026-12-25T11:58:40.639Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T11:58:42.320Z","screen":"/village","action":"tap","args":["BLACKSMITH"]}
+{"t":"2026-12-25T11:58:46.038Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:58:46.197Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T11:58:48.421Z","screen":"/village","action":"tap","args":["224","681"]}
+{"t":"2026-12-25T11:58:52.142Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:58:52.259Z","screen":"/village","action":"tap","args":["224","563"]}
+{"t":"2026-12-25T11:58:55.482Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:58:58.583Z","screen":"/village/shop","action":"tap","args":["LEAVE THE SHOP"]}
+{"t":"2026-12-25T11:59:00.801Z","screen":"/village","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:59:03.616Z","screen":"/village","action":"reload","args":[]}
+{"t":"2026-12-25T11:59:07.626Z","screen":"/village","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:59:08.440Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T11:59:11.476Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:59:11.642Z","screen":"/exploration","action":"tap","args":["287","477"]}
+{"t":"2026-12-25T11:59:14.375Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:59:14.471Z","screen":"/exploration","action":"tap","args":["196","396"]}
+{"t":"2026-12-25T11:59:16.710Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:59:16.896Z","screen":"/village","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:59:20.111Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:59:20.228Z","screen":"/blacksmith","action":"tap","args":["BLACKSMITH"]}
+{"t":"2026-12-25T11:59:23.958Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:59:26.434Z","screen":"/blacksmith","action":"tap","args":["HONE"]}
+{"t":"2026-12-25T11:59:28.649Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:59:28.696Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T11:59:31.424Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:59:31.611Z","screen":"/blacksmith","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T11:59:34.332Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:59:34.383Z","screen":"/blacksmith","action":"tap","args":["118","572"]}
+{"t":"2026-12-25T11:59:35.907Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:59:39.351Z","screen":"/blacksmith","action":"hold","args":["195","687","2000"]}
+{"t":"2026-12-25T11:59:42.566Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:59:42.623Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T11:59:45.849Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:59:47.502Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"LEAVE\"","line":"tap \"LEAVE\" ; wait 1000; see"}
+{"t":"2026-12-25T11:59:47.585Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T11:59:50.114Z","screen":"/blacksmith","action":"drag","args":["195","700","195","200","500"]}
+{"t":"2026-12-25T11:59:51.637Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:59:53.837Z","screen":"/blacksmith","action":"shot","args":["anvil","take-them"],"file":"shots/054-anvil-take-them.webp"}
+{"t":"2026-12-25T11:59:53.884Z","screen":"/blacksmith","action":"tap","args":["TAKE THEM AND GO"]}
+{"t":"2026-12-25T11:59:57.097Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:59:57.121Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"TAKE THE ROAD\"","line":"shot anvil take-them; tap \"TAKE THEM AND GO\"; wait 2500; tap \"TAKE THE ROAD\"; wait 2000; tap 257 811; wait 2000; see"}
+{"t":"2026-12-25T11:59:57.977Z","screen":"/village","action":"back","args":[]}
+{"t":"2026-12-25T11:59:59.492Z","screen":"/village","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:00:01.486Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T12:00:03.580Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T12:00:06.312Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:00:06.421Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T12:00:09.178Z","screen":"/deck","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:00:10.149Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T12:00:11.697Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:00:11.856Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T12:00:14.223Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:00:19.166Z","screen":"/inventory","action":"note","text":"clean retest of anvil persistence after reopen"}
+{"t":"2026-12-25T12:00:22.301Z","screen":"/","action":"reopen","args":[]}
+{"t":"2026-12-25T12:00:27.312Z","screen":"/","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:00:27.416Z","screen":"/","action":"look","args":[]}
+{"t":"2026-12-25T12:00:28.835Z","screen":"/","action":"tap","args":["195","679"]}
+{"t":"2026-12-25T12:00:31.547Z","screen":"/","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:00:31.627Z","screen":"/","action":"shot","args":["reopen","title-menu"],"file":"shots/055-reopen-title-menu.webp"}
+{"t":"2026-12-25T12:00:33.103Z","screen":"/","action":"look","args":[]}
+{"t":"2026-12-25T12:00:34.882Z","screen":"/","action":"tap","args":["100","548"]}
+{"t":"2026-12-25T12:00:39.614Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:00:39.820Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:00:42.164Z","screen":"/exploration","action":"tap","args":["287","477"]}
+{"t":"2026-12-25T12:00:44.901Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:00:44.993Z","screen":"/exploration","action":"tap","args":["196","396"]}
+{"t":"2026-12-25T12:00:47.220Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:00:47.377Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:00:50.594Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:00:50.657Z","screen":"/blacksmith","action":"tap","args":["BLACKSMITH"]}
+{"t":"2026-12-25T12:00:53.889Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:00:56.326Z","screen":"/blacksmith","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T12:00:59.051Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:00:59.100Z","screen":"/blacksmith","action":"tap","args":["118","572"]}
+{"t":"2026-12-25T12:01:00.623Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:01:02.715Z","screen":"/blacksmith","action":"hold","args":["195","687","2000"]}
+{"t":"2026-12-25T12:01:05.930Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:01:05.988Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T12:01:08.719Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:01:09.644Z","screen":"/blacksmith","action":"drag","args":["195","700","195","200","500"]}
+{"t":"2026-12-25T12:01:11.178Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:01:11.247Z","screen":"/blacksmith","action":"tap","args":["TAKE THEM AND GO"]}
+{"t":"2026-12-25T12:01:14.464Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:01:14.539Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"TAKE THE ROAD\"","line":"tap \"TAKE THE ROAD\"; wait 2500; tap 257 811; wait 2000; see"}
+{"t":"2026-12-25T12:01:15.385Z","screen":"/village","action":"back","args":[]}
+{"t":"2026-12-25T12:01:16.902Z","screen":"/village","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:01:16.952Z","screen":"/village","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T12:01:19.186Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:01:20.883Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:01:23.251Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T12:01:26.007Z","screen":"/deck","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:01:26.941Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T12:01:28.521Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:01:28.674Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T12:01:30.956Z","screen":"/inventory","action":"wait","args":["1500"]}
