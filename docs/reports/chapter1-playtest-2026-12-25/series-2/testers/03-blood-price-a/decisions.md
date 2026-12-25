@@ -6,3 +6,6 @@
 - Rose Wrap PAID with gold (permanent THORNS). Again: yes.
 - Conviction to The Open Hand twice (heals foe, bursts double later). Only outlet. Again: unsure.
 - Reward: What Grace Owes / Not Yet / Full Tally. Took Full Tally (damage = VITAE lost; fits paying VITAE). Set bar said "Merciful set, 1 of 5".
+## Field Road (Coralback, 69)
+- Held Full Tally for bigger VITAE loss; never needed it. Stacked LEECH (passes WARD 15); LEECH 11 finished it. Again: yes.
+- Reward: Salve / Open the Wound (SACRIFICE 4, DRAW 3) / Draw the Fever. Took Open the Wound (Blood Price persona). 
