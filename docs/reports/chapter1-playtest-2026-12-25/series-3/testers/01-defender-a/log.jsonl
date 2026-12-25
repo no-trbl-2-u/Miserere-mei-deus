@@ -464,3 +464,4 @@
 {"t":"2026-12-25T16:56:00.930Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T16:56:05.171Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T16:56:05.665Z","screen":"/exploration","action":"shot","args":["map","after-coralback"],"file":"shots/026-map-after-coralback.webp"}
+{"t":"2026-12-25T16:56:15.297Z","screen":"/exploration","action":"look","args":[]}
