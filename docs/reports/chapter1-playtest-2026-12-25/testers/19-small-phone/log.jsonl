@@ -387,3 +387,4 @@
 {"t":"2026-12-25T08:59:52.484Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
 {"t":"2026-12-25T08:59:57.584Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T08:59:58.037Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:00:05.359Z","screen":"/exploration","action":"shot","args":["map","after-crab"],"file":"shots/036-map-after-crab.webp"}
