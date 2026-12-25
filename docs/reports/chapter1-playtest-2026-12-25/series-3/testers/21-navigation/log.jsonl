@@ -1445,3 +1445,65 @@
 {"t":"2026-12-25T17:22:19.495Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:22:19.496Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:22:23.268Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:22:29.057Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:22:31.816Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:22:31.930Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T17:22:34.717Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:22:34.858Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T17:22:36.449Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:22:36.672Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T17:22:39.431Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:22:40.303Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T17:22:42.390Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:22:44.865Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:22:47.154Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:22:47.405Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:22:50.061Z","screen":"/exploration","action":"tap","args":["224","355"]}
+{"t":"2026-12-25T17:22:52.324Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:22:52.640Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:22:56.861Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:22:56.927Z","screen":"/cutscene","action":"shot","args":["camp","arrive"],"file":"shots/131-camp-arrive.webp"}
+{"t":"2026-12-25T17:22:58.925Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:23:00.840Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:23:00.873Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:23:05.091Z","screen":"/travel","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:23:05.153Z","screen":"/travel","action":"shot","args":["camp","quest"],"file":"shots/132-camp-quest.webp"}
+{"t":"2026-12-25T17:23:07.086Z","screen":"/travel","action":"note","text":"STAY at the cave face; need the camp first"}
+{"t":"2026-12-25T17:23:07.129Z","screen":"/travel","action":"tap","args":["STAY"]}
+{"t":"2026-12-25T17:23:11.385Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:23:11.549Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:23:13.810Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:23:13.929Z","screen":"/exploration","action":"shot","args":["map","at-cove"],"file":"shots/133-map-at-cove.webp"}
+{"t":"2026-12-25T17:23:14.119Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:23:16.992Z","screen":"/exploration","action":"tap","args":["229","459"]}
+{"t":"2026-12-25T17:23:19.250Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:23:19.374Z","screen":"/exploration","action":"shot","args":["map","camp-probe"],"file":"shots/134-map-camp-probe.webp"}
+{"t":"2026-12-25T17:23:22.236Z","screen":"/exploration","action":"note","text":"walk to Sea Cave (cleared), then read the gold node"}
+{"t":"2026-12-25T17:23:22.292Z","screen":"/exploration","action":"tap","args":["166","439"]}
+{"t":"2026-12-25T17:23:25.551Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:23:25.715Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:23:27.972Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:23:28.238Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:23:30.560Z","screen":"/exploration","action":"tap","args":["258","417"]}
+{"t":"2026-12-25T17:23:32.828Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:23:33.078Z","screen":"/exploration","action":"shot","args":["map","camp-panel"],"file":"shots/135-map-camp-panel.webp"}
+{"t":"2026-12-25T17:23:33.248Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:23:37.465Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:23:37.529Z","screen":"/cutscene","action":"shot","args":["camp","arrive2"],"file":"shots/136-camp-arrive2.webp"}
+{"t":"2026-12-25T17:23:39.341Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:23:41.263Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:23:41.290Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:23:43.205Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:23:43.238Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:23:45.157Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:23:45.188Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:23:47.104Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:23:47.138Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:23:49.060Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:23:49.096Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:23:53.323Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:23:53.376Z","screen":"/quest","action":"shot","args":["camp","questdone"],"file":"shots/137-camp-questdone.webp"}
+{"t":"2026-12-25T17:23:56.106Z","screen":"/quest","action":"note","text":"turn in step 1"}
+{"t":"2026-12-25T17:23:56.178Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T17:24:00.399Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:24:00.469Z","screen":"/item-reward","action":"shot","args":["camp","after-turnin"],"file":"shots/138-camp-after-turnin.webp"}
