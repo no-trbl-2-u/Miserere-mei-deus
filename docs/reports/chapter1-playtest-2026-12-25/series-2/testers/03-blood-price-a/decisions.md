@@ -68,3 +68,7 @@
 - Slow Drip++ turn 1 on gold, Word + Draw the Fever; turn 2 Word (VULNERABLE 205%), Siphon+, two Blood for Blood X=12; finish Shared Wound + Full Tally. Win in 4 rounds, never in danger. Again: yes.
 ## Reward
 - Open Vein / Steady Pulse / Blood for Blood. Pick: Blood for Blood (third copy). Persona: Blood Price; it did the most damage this fight.
+
+## Keep Gate (quest 3)
+- TURN IN: +20 XP, Mirror Brooch (relic, +5 Mind, Borrowed Light: REFLECT 50%). Wear now (free slot). ACCEPT step 4 "The Saint Beneath" (reward Scavenger's Coat).
+- Delight: the serjeant's bread-through-the-grate story lands well (shot 136).
