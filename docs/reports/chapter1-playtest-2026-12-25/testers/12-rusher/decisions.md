@@ -23,3 +23,9 @@
 
 ## The Open Hand in fight 3
 - Used once at 4 conviction: foe healed 7, the mercy burst later dealt 24 (damage summary). Worth it on long fights. Again: yes.
+
+## Reward 4
+- Open the Wound / Not Yet / Searing Mend. Took Open the Wound (draw 3 for 4 VITAE): health is plentiful, speed is not. Again: yes.
+
+## Map: after fight 4
+- West goes to the wreck side (quest is a boat); east is the road already behind. Going west.
