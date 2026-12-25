@@ -67,3 +67,6 @@
 
 ## Stop 30: Tower Switchbacks (hazard F+E 17, 75 s)
 - First hazard passed. What worked: stage card, drag die onto it, APPLY only afterwards; drawn Scramble took the blue die. 17/17.
+
+## Stop 32: Clifftop Chapel (hazard, FORCE 19 and ESCAPE 1)
+- Iron Grip + Breakneck Haul + Turn the Stones: 17 force, -3 escape. Breakneck's escape cost sank the second meter. Again: no; keep one escape source.
