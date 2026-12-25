@@ -61,3 +61,6 @@
 
 ## River Meadow (hazard)
 - Force 18, Escape 10, 60 s. On the only road to the keep. Staged Unbroken (gold), Dead Man (red), a purple card; die drags did not attach, clock ran to 0:12. 20%, lost VITAE, max-VITAE scar, +27 XP, 2 potions. Again: stage every card first, ignore dice if they do not take on the first try.
+
+## Manor Road (hazard)
+- Force+Escape 13, 75 s. Staged one card at a time, yellow die on Breakneck Haul, blue on Headlong Dive, Read the ... CONVERT gave a new yellow die, spent on Turn The ... (free -2, powered +2). 13/13 with 0:31 left: +34 XP, potion, 12 shillings, no cost. Again: yes. Best hazard so far.

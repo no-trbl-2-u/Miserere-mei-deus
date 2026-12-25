@@ -10,3 +10,5 @@
 - **Lighthouse quest panel is unclear** (sev 2): reached before the first quest step was done; it showed "The Paid Key / Bring: The Paid Key" with a LEAVE button and no line on what I still owe. SEEN shots/053.
 - **"This path is sealed" reads as a hard gate** (map, sev 3): tapping any node that is not one step away shows "This path is sealed. I will not say for how long." I thought the quest road was locked and spent a long time searching. Expected: "Too far; walk there step by step". SEEN shots/059, 063.
 - **Second road out of The Wreck is off-screen** (map, sev 2): the road to the Moored Ship only shows after panning east; no hint that the node has two exits.
+- Delight: Manor Road hazard: converting a blank die to yellow and turning a -2 card into +2 to land exactly 13/13 (shot hazard-manor-road-13).
+- Hazard: a die dropped on a card it cannot power just returns, no reason shown. Severity 2. Fix: flash "needs a red die".
