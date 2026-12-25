@@ -38,3 +38,6 @@
 ## Fight 7, Coralback (Upper Town, level 5, 105 VITAE)
 - Upgraded dice (mostly all 4 live) + Siphon+ (LEECH 6). Once LEECH 13 was up I only pressed END for the last 5 turns. 10 rounds, 164/164 at the end.
 - Reward: Searing Mend / Forfeit Strike / Weight of Grace. Took Searing Mend. Level 3: +1 Heart.
+
+## Fight 8, Bilge-Stalker (Cliff Crossroads, level 6, 117 VITAE)
+- LEECH engine, then END. VITAE 160 to 170. Reward: Draw the Fever / Deep Well / Reclaim; took Deep Well.
