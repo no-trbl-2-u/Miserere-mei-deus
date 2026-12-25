@@ -29,3 +29,5 @@ Options Heart 7 / Body 3 / Mind 5, one point. Picked Body (+12 max VITAE shown; 
 Vuln, leech, Steady Pulse and Absolve globals, Open Hand twice for MERCY burst (63 dmg by the summary). Spare/Finish asked: picked Spare (completionist, merciful build). Got 18 + 12 shillings, no card reward.
 ## Bilge-Stalker (level 5, 105 VITAE)
 Absolve early so Cracking cannot discard it, vuln before Blows, hit SURGE twice. Won, 166/170. Reward: second Quiet Breath over Reclaim / Mirror Barb. 61 shillings now.
+## The River Bridge (quest node)
+Tolliver Pease; reward card The Saint Beneath shown, no accept. Left.
