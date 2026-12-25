@@ -91,3 +91,6 @@ MERCY bursts did most of the damage (summary: mercy 225 of 347). Skipped guard w
 
 ## D30 Spare or Finish the Wrecker
 Picked: Spare. Why: Merciful persona. Result: +52 shillings, "Vigil+ becomes Pin with Lightning" (my upgraded Merciful engine card replaced, unasked). Again: no, unless the trade is shown first.
+
+## D31 Second Harbour Town visit (before boss)
+Rested twice (6 sh, +44), rebought Vigil (6 sh; the Wrecker reward had replaced mine), removed one Ward (10 sh), upgraded Vigil (5 sh), honed MIND die (3 sh). Skipped 40 sh gear (no Merciful gear) and the smith's hook. Again: yes.
