@@ -3519,3 +3519,54 @@
 {"t":"2026-12-25T13:13:36.236Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:13:40.374Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T13:13:41.293Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:13:50.018Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T13:13:53.133Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:13:54.105Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T13:13:56.014Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T13:13:59.237Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:14:00.402Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T13:14:02.238Z","screen":"/character","action":"note","text":"level 6 point into Heart again"}
+{"t":"2026-12-25T13:14:02.272Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T13:14:04.270Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:14:04.788Z","screen":"/character","action":"tap","args":["119","537"]}
+{"t":"2026-12-25T13:14:08.890Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:14:09.847Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:14:12.926Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:14:16.494Z","screen":"/exploration","action":"note","text":"red node north of crossroads"}
+{"t":"2026-12-25T13:14:16.548Z","screen":"/exploration","action":"tap","args":["90","243"]}
+{"t":"2026-12-25T13:14:19.500Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:14:20.495Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:23.544Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T13:14:25.516Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:14:25.932Z","screen":"/exploration","action":"note","text":"node east of crossroads"}
+{"t":"2026-12-25T13:14:26.006Z","screen":"/exploration","action":"tap","args":["212","301"]}
+{"t":"2026-12-25T13:14:28.897Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:14:29.962Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:32.723Z","screen":"/exploration","action":"note","text":"pan west/north to see the other roads"}
+{"t":"2026-12-25T13:14:33.859Z","screen":"/exploration","action":"drag","args":["80","280","330","450","600"]}
+{"t":"2026-12-25T13:14:36.173Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:14:37.145Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:39.848Z","screen":"/exploration","action":"note","text":"first node on the lighthouse road"}
+{"t":"2026-12-25T13:14:39.896Z","screen":"/exploration","action":"tap","args":["230","419"]}
+{"t":"2026-12-25T13:14:42.811Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:14:43.786Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:45.749Z","screen":"/exploration","action":"note","text":"Cliff Road rest stop"}
+{"t":"2026-12-25T13:14:45.829Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:14:50.056Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:14:50.253Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T13:14:52.077Z","screen":"/rest","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T13:14:55.805Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:14:55.965Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:14:58.575Z","screen":"/rest","action":"note","text":"full health: upgrade instead of sleep"}
+{"t":"2026-12-25T13:14:58.624Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T13:15:01.857Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:15:02.069Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:15:03.960Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T13:15:05.892Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:15:07.493Z","screen":"/rest","action":"tap","args":["43","539"]}
+{"t":"2026-12-25T13:15:09.431Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:15:11.608Z","screen":"/rest","action":"note","text":"upgrade Polished Shell: reflect 50 to 70"}
+{"t":"2026-12-25T13:15:13.183Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T13:15:16.409Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:15:20.520Z","screen":"/rest","action":"tap","args":["195","287"]}
+{"t":"2026-12-25T13:15:24.604Z","screen":"/exploration","action":"wait","args":["3000"]}

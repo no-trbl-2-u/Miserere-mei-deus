@@ -50,3 +50,11 @@
 - Options: Weight of Grace / Hunker Down / Deep Well / nothing.
 - Pick: Hunker Down (draw 2, guard 8). Why: draw finds the thorns global sooner.
 - Again: yes.
+
+## D14 Cliff Road rest (full VITAE)
+- Options: sleep free / upgrade a card free.
+- Pick: upgrade Polished Shell (guard 6->8, reflect 50->70%).
+- Again: yes; never sleep at full.
+
+## D15 Level 6 point
+- Pick: Heart (12, VITAE 188). Why: heart cards are the engine. Again: yes.
