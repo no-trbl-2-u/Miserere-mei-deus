@@ -42,3 +42,6 @@
 
 ## Treasure: Riverbank jar
 - Options: take a card (unseen) / take the goods. Pick: goods. Why: an unseen card is a risk for a novice. Would repeat: yes.
+
+## Hazard: Manor Road (Force + Escape 13, 75 s), 53%
+- Options: which cards to stage, which to power. Pick: Read the Wind, Headlong Dive, Turn the Stones, Breakneck Haul. Outcome: 7/13; -3 VITAE, +15 XP, 1 Healing Potion. Would repeat: no. I planned 13 and could not get the dice onto the second and third cards.

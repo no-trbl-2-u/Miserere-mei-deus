@@ -48,3 +48,5 @@
 | Hazard chapel | Understand staged card costs | Free line can lower a meter (escape -3, -1); new player stages cards then finds the other meter negative. No undo seen | 3 | - | warn before negative |
 | Card reward | Understand the offered cards | "Merciful set, 1 of 5" and MERCY cards offered with no explanation of MERCY | 2 | - | gloss on tap |
 | Hazard die drop | Told why a die will not go on a card | Die dragged on Unbroken Oath did nothing, no message; about 15 s of the 60 lost | 3 | 071 | say which colour it takes |
+| Hazard dice | Drag die to card, or tap die then APPLY | After one card "Locked", two more dice showed READY but drag and APPLY did nothing on other staged cards; no reason shown. 2 dice unused | 4 | 072 | say why, or highlight valid cards |
+| Hazard unstage | Tap a staged card to take it back | Pawned Breath (-2/-2) picked by mistake from the fan; first tap did not unstage, second did | 3 | - | clear remove control |
