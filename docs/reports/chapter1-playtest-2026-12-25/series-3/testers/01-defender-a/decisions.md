@@ -83,3 +83,16 @@
 ## D38 The Saint Beneath (boss, 640 on screen)
 - Shed+ once (32 THORNS), Rose Wrap++ and Steady Pulse permanent. Then learned: with no Barnacle held, his attack only adds Barnacles and my THORNS never fires. Stopped shedding them (red die kept off cards); he then hit and took 50-200 per hit with VULNERABLE + REFLECT 70%. About 30 rounds, lowest VITAE 80, no potion used. Would repeat: yes, keep Barnacles from turn 1.
 - Reward: took nothing.
+## D39 Return and River Bridge
+- Walked back node by node; turned in "The Saint Beneath" (second Scavenger's Coat, to satchel). Chapter ended.
+
+## How to play Chapter 1 my way
+1. Clear the harbour encounters first; they are slow but safe.
+2. Turn in quest 1 and wear the Ruby Signet (+5 HEART): Shed the Shell and Word scale hard.
+3. Keep the deck small: buy out the Blows, take few rewards.
+4. Buy Wreck-Salvor's Harness (hand 6); upgrade Shed the Shell, then Rose Wrap and Polished Shell.
+5. Fight pattern: Word on guard turns; hold Shed for an attack turn; play it PAID with a full hand.
+6. Always check you are not releasing a card into its FREE line.
+7. Elites: Rose Wrap early, REFLECT on attack turns.
+8. Saint Beneath: keep at least one Barnacle (do not spend the red die) so he hits and feeds THORNS and REFLECT.
+9. Hazards: poor odds for me; take them for XP and potions, do not expect the goal.

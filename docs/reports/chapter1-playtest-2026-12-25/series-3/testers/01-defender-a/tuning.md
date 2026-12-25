@@ -3,3 +3,5 @@
 - [too easy] Upgraded Shed the Shell + HEART 16: 24-32 THORNS in one card ends fights at level 5-6 foes in 4-5 rounds (fights.csv rows "Coralback (Upper Town)", "Bilge-Stalker (Cliff Crossroads)"). 0-12 VITAE lost.
 - [boring] Saint Beneath: about 30 rounds, ~45 minutes of play-clock pacing mostly waiting for him to hit (fights.csv boss row; health went 640 to 583 in 14 rounds). Not dangerous (lowest 80/182, no potion).
 - [unfair/unclear] Shedding Barnacles (the obvious counterplay) stopped him attacking, which stopped all THORNS damage.
+- [too easy] No defeat, no potion used in the whole chapter; lowest VITAE seen 80/182 (boss). Elites Glass-Boy and Half-Taken lost 9 and 15 VITAE (fights.csv).
+- [too hard] Hazards: 4 of the last 4 fell short (Back Lanes 66%, Chapel "0%", River Meadow 55%, Manor Road 61%). Cause for me was mostly the 60-75s handling, not choices.
