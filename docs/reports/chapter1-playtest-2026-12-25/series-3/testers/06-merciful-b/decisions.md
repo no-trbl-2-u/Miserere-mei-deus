@@ -11,3 +11,4 @@
 9. Fight 5: MERCY stack (Offer of Peace, Open Hand) before Weight of Grace; one Weight hit for about 32. Would do again: yes.
 10. Fight 5 reward: Absolve at Dawn (rare Global) vs Spread the Mantle vs Bristling Blow. Absolve. Deck 15.
 11. Wreck hazard: Unbroken Oath+gold (12), then Iron Grip and Turn the Stones; die placement failed, fell short (-3 VITAE, +5 XP, potion). Next hazard: drop die onto the card itself.
+12. Moored Ship rest at 159/164: upgraded Steady Pulse (HEAL 2>4 / 5>7) over Weight of Grace+ (screen showed no number change), Dawn Bulwark+, Absolve+ (5>6).
