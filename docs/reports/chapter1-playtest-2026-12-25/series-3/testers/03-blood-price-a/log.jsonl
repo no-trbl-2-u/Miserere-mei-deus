@@ -3290,3 +3290,67 @@
 {"t":"2026-12-25T18:34:52.899Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:34:52.900Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:34:57.282Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:35:04.830Z","screen":"/exploration","action":"tap","args":["130","196"]}
+{"t":"2026-12-25T18:35:09.212Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:35:09.747Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:35:11.533Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:35:17.266Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:35:19.548Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:35:21.772Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:35:21.809Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:35:25.544Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:35:27.328Z","screen":"/village/rest","action":"tap","args":["224","423"]}
+{"t":"2026-12-25T18:35:31.056Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:35:32.938Z","screen":"/village/rest","action":"note","text":"Rest 6 shillings: clears the max VITAE scar before the keep"}
+{"t":"2026-12-25T18:35:32.992Z","screen":"/village/rest","action":"tap","args":["195","223"]}
+{"t":"2026-12-25T18:35:36.724Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:35:36.855Z","screen":"/village/rest","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T18:35:40.090Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:35:40.150Z","screen":"/blacksmith","action":"tap","args":["224","659"]}
+{"t":"2026-12-25T18:35:43.885Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:35:46.367Z","screen":"/blacksmith","action":"tap","args":["195","782"]}
+{"t":"2026-12-25T18:35:50.097Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:35:50.242Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T18:35:52.358Z","screen":"/blacksmith","action":"tap","args":["119","570"]}
+{"t":"2026-12-25T18:35:54.288Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:35:54.375Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T18:35:56.510Z","screen":"/blacksmith","action":"tap","args":["119","570"]}
+{"t":"2026-12-25T18:35:58.438Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:35:58.529Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T18:36:00.022Z","screen":"/blacksmith","action":"tap","args":["43","570"]}
+{"t":"2026-12-25T18:36:01.960Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:36:02.041Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T18:36:03.538Z","screen":"/blacksmith","action":"tap","args":["119","570"]}
+{"t":"2026-12-25T18:36:05.465Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:36:05.577Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T18:36:07.493Z","screen":"/blacksmith","action":"tap","args":["43","570"]}
+{"t":"2026-12-25T18:36:09.428Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:36:09.524Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T18:36:11.389Z","screen":"/blacksmith","action":"tap","args":["43","570"]}
+{"t":"2026-12-25T18:36:13.315Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:36:13.390Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T18:36:15.007Z","screen":"/blacksmith","action":"note","text":"Smith upgrade: Siphon LEECH 4>5"}
+{"t":"2026-12-25T18:36:17.557Z","screen":"/blacksmith","action":"hold","args":["195","687","2500"]}
+{"t":"2026-12-25T18:36:22.285Z","screen":"/blacksmith","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:36:23.603Z","screen":"/blacksmith","action":"tap","args":["195","166"]}
+{"t":"2026-12-25T18:36:27.348Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:36:30.687Z","screen":"/blacksmith","action":"drag","args":["195","700","195","300"]}
+{"t":"2026-12-25T18:36:32.918Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:36:34.265Z","screen":"/blacksmith","action":"tap","args":["195","734"]}
+{"t":"2026-12-25T18:36:38.992Z","screen":"/blacksmith","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:36:40.769Z","screen":"/blacksmith","action":"tap","args":["195","139"]}
+{"t":"2026-12-25T18:36:44.991Z","screen":"/village","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:36:45.104Z","screen":"/village/shop","action":"tap","args":["224","541"]}
+{"t":"2026-12-25T18:36:48.841Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:36:50.915Z","screen":"/village/shop","action":"tap","args":["345","78"]}
+{"t":"2026-12-25T18:36:54.155Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:36:55.880Z","screen":"/village/shop","action":"tap","args":["260","702"]}
+{"t":"2026-12-25T18:36:59.612Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:36:59.767Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T18:37:02.673Z","screen":"/village/shop","action":"note","text":"Remove Ward: thins the deck toward LEECH cards before the Saint"}
+{"t":"2026-12-25T18:37:02.722Z","screen":"/village/shop","action":"tap","args":["195","549"]}
+{"t":"2026-12-25T18:37:06.462Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:37:09.716Z","screen":"/village/shop","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T18:37:13.440Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:37:13.501Z","screen":"/village","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T18:37:17.988Z","screen":"/exploration","action":"wait","args":["3500"]}

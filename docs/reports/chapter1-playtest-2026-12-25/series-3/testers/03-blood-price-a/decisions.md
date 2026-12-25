@@ -39,3 +39,5 @@
 36. Cliff Road rest: sleep / upgrade -> upgrade (VITAE full). Upgraded Draw the Fever (DEAL 4>6, LEECH 2>3). Would repeat: yes.
 
 37. Glass-Boy reward: Steady Pulse / Open Vein / Absolve -> Open Vein (second LEECH source for the boss). Level 7 point -> Heart. Would repeat: yes.
+
+38. Walled Manor: rest 6 (clear scar), smith upgrade Siphon (5), shop remove Ward (25). Kept 65 shillings. Would repeat: yes.
