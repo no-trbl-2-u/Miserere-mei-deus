@@ -3682,3 +3682,6 @@
 {"t":"2026-12-25T13:27:45.223Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T13:27:45.326Z","screen":"/combat-encounter","action":"tap","args":["101","792"]}
 {"t":"2026-12-25T13:27:52.056Z","screen":"/exploration","action":"wait","args":["6000"]}
+{"t":"2026-12-25T13:28:05.562Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:28:07.784Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:28:07.930Z","screen":"/exploration","action":"look","args":[]}
