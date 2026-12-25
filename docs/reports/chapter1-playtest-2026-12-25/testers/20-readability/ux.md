@@ -44,3 +44,5 @@
 - S3 Map: The elite beaten on the Lighthouse Path (shots/198) is back on the way up again (shots/257), with no map sign that it returned; the quest sends you through it twice.
 - Delight: Spare / Finish dialog is large, worded, high contrast (not colour alone). shots/266.
 - S2 Deeds: the "At hand" quest objective is drawn struck through with a tick while still active. shots/270.
+- Hazard (River Meadow): cards, dice, APPLY and CONFIRM all sit in one 390px column under a 60 s clock; stacked staged cards cover their own APPLY buttons, die colour requirement is colour-only. Failed at 70% with time left unusable (SEEN shots/278, 279; log 10:52). Expected: clock paused or untimed by default, die requirement named. Severity 3.
+- Delight: Manor Road hazard is a real puzzle (convert die, power order) and "Cleared / Nothing lost" screen is large and clear (SEEN log 10:54).

@@ -18,3 +18,5 @@ stop,level,health,money,deck,relics_and_gear
 "17 The Sea Cave (elite)",6,?,107,"unchanged","Opening Blade, Bracing Coat, Suppliant Ring"
 "18 Fishermens Camp (quest turn-in)",6,218/218,107,"unchanged","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet"
 "19 The Lighthouse Path (elite again)",6,218/218,139?,"+ minor healing potion","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet"
+"20 River Meadow (hazard, fell short 70%)",7,"?",145,"13","Siphoning Blade, Ruby Signet, + healing potion, + minor potion"
+"21 Manor Road (hazard cleared)",7,"?","?","13","+ healing potion, + minor healing potion"
