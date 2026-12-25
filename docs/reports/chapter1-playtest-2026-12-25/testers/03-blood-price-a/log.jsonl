@@ -3605,3 +3605,4 @@
 {"t":"2026-12-25T10:37:54.666Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:37:54.743Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:37:56.692Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:37:59.820Z","screen":"/exploration","action":"shot","args":["map","manor"],"file":"shots/187-map-manor.webp"}
