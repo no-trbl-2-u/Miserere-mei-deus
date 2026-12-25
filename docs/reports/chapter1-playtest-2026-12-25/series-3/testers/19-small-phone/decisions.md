@@ -68,3 +68,13 @@ Left it in the satchel: Opening Blade's +2 Conviction special fuels The Open Han
 29. Mirror Brooch (+5 MIND, REFLECT signature) vs keeping Ruby Signet (+5 HEART, Owed in Blood). Pick: satchel. Why: HEART build, Owed in Blood is the finisher. Again: yes.
 30. Level 8 point: HEART (14). VITAE 200.
 31. Boss The Saint Beneath (640 HP). Plan: VULNERABLE to the cap, Rose Wrap++ THORNS, heal to stay full, spend BODY dice to shed BARNACLE, Owed in Blood at 4 Conviction. TANGLE blocked free plays twice; paying with dice worked. THORNS under VULNERABLE took 198 in one foe turn. Won first try, never below 165 VITAE. Again: yes.
+
+## How to play Chapter 1 my way
+1. All level points into HEART.
+2. Upgrade Rose Wrap first, then Crack the Armour.
+3. In a long fight: Rose Wrap (THORNS) and VULNERABLE first, then guard and heal, and let the foe hit you.
+4. Spend BODY dice as soon as BARNACLE shows.
+5. When TANGLE blocks free plays, pay with dice.
+6. Cast Owed in Blood at 4 Conviction while VULNERABLE is up.
+7. Zoom the map out before looking for a quest target.
+8. Skip hazards that are not on your road.

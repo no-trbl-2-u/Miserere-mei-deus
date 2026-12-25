@@ -37,3 +37,6 @@
 30. /hazard | the two black (blank) dice and APPLY buttons | a CONVERT free effect showed no result and APPLY did nothing visible; stopped at 12/13 | 3 | (look only) | show what APPLY did; say why a die cannot drop.
 31. /rest | upgrade picker shows one card at a time with 5 tiny circles | finding one card in a 16-card deck takes many taps; no list view | 3 | (look only) | list all upgradable cards with before/after.
 32. /exploration | nothing marks which node is the Keep Gate; about 40 minutes of map search; far nodes give no panel, thick lines and fog read as dead ends | the keep road (West Cliff Road) is only visible after zooming out | 4 | (look only) | marker or arrow for the quest target.
+33. /combat-encounter | under TANGLE a dragged card should say why it will not play | short drags are silently ignored | 3 | (log 19:05) | show the tangle line on any attempted drag.
+34. /combat-encounter | staging should pick the card I touched | with 5 cards the fan overlaps and a neighbour is staged; a tangled card cannot be dragged back | 3 | (look only) | wider strips or tap-to-lift; let staged cards be returned.
+- Delight: the boss lines and art land well on a small screen; the payoff of THORNS under VULNERABLE is very satisfying.

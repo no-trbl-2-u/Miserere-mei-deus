@@ -8,3 +8,5 @@
 7. After a long session (~75 min, village visit), map taps on any node gave no panel and no "No road" message; a reload/reopen + CONTINUE restored (see below). SEEN log 17:56-17:58.
 8. Browser back from the crash report went to /character-select, where the close (X) does nothing; a New Game CONFIRM there would start a new run. SEEN log ~17:58. Exit needed reopen.
 9. Mid-fight (Bilge-Stalker, Cliff Crossroads, ~18:09): card drags stopped staging anything (5 attempts, different cards/targets), screen looked unchanged; END still worked and the next turn resolved. SEEN log. GUESS: the layout had shifted up ~27px (IN PLAY row), causing drop-target mismatch.
+10. Saint Beneath: under TANGLE, card drags did nothing for two turns with no message (3-4 tries); a slower, longer drag then showed "tangled, the next cards cannot use their FREE line, pay with a die". SEEN log ~19:05-19:06. Likely the same cause as bug 9 (GUESS).
+11. Walled Manor village: tapping BLACKSMITH fired TAKE THE ROAD (buttons overlap at 360x740). SEEN log ~18:43, ux item 24.

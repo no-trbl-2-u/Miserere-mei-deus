@@ -6,3 +6,8 @@
 - Brine-Widow: Mended Wrath FREE under VULNERABLE 195% removed ~35 of 93 (screen VITAE 93->58). One free card plus one VULNERABLE card outweighs a whole turn of paid cards (fight row 8).
 - Harbour Steps Coralback (93 VITAE, player L3, full health): never below 169. Three relics plus Rose Wrap+ make normals trivial (fight row 9).
 - Glass-Boy (elite, 240): THORNS 20 x VULNERABLE 240% took 93->11 in one foe turn. Player VITAE never below 176. Elites are not dangerous to this build (fight row 13).
+- The Half-Taken (elite, 264): 5 rounds, ended at 191/194. Mended Wrath under VULNERABLE did about 45 in one card. Danger 1.
+- Saint Beneath (boss, 640): first try, 16 rounds, never below 165 VITAE. THORNS under VULNERABLE at 300% did 183-198 in one foe turn (329->146, 344->146). Danger 2. Long rather than hard: many turns where the foe healed back what I did.
+- Level jumped 8 -> 15 from the boss (+1280 XP) with nothing left to use the points on.
+- Unfair: nothing. Boring: the 16-round boss middle, and normals.
+- Hazards were the only thing that failed me (3 of 4 fell short): a 60-75 s clock on a small screen.
