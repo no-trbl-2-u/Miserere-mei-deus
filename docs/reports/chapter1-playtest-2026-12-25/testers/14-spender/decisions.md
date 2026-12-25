@@ -59,3 +59,14 @@
 22. River Meadow hazard (Force 18 / Escape 10). Dice purple and red; Unbroken Oath (gold) could not be powered. Result: fell short (22%), -9 VITAE, -5 max, +18 XP, Greater Healing potion (shot 207). Would do again: yes, a failed hazard still pays.
 
 23. Manor Road hazard (Passage 13). A wrong card staged (Pawned Breath) locks at once and cannot be taken back. Fell short (15%), -5 VITAE, -5 max, +18 XP, Minor potion. Would do again: yes.
+
+24. Walled Manor. Rest 6 sh, bought Draw the Fever 6 sh, upgraded it at the smith 5 sh (49 sh left). Would do again: yes, except the rest did not clear the scar (bugs.md).
+
+## How to play Chapter 1 my way
+1. Take the windmill errand, then clear the nodes toward Harbour Town.
+2. In fights: stack Leech (Gorge, Draw the Fever, Siphon), add Rose Wrap, play Word (VULNERABLE) first, then press END and let it tick.
+3. Buy the Siphoning Blade early. Hone and temper the dice until the smith refuses.
+4. Keep the deck near 17; remove a Blow; upgrade Steady Pulse and Draw the Fever at rests and smiths (one per visit).
+5. Do hazards even if you expect to fail: they still give XP and potions.
+6. Do not use browser back in a shop or forge (bugs.md).
+7. The keep gate needs a key. I did not find it (GUESS: it lies on a branch I did not open).
