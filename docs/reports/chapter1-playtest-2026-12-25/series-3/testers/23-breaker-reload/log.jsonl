@@ -2105,3 +2105,5 @@
 {"t":"2026-12-25T17:51:33.918Z","screen":"/exploration","action":"back","args":[]}
 {"t":"2026-12-25T17:51:37.955Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T17:51:38.123Z","screen":"/exploration","action":"shot","args":["village","after-back"],"file":"shots/127-village-after-back.webp"}
+{"t":"2026-12-25T17:51:50.287Z","screen":"/exploration","action":"note","text":"leaving village, toward Lighthouse"}
+{"t":"2026-12-25T17:51:50.415Z","screen":"/exploration","action":"look","args":[]}
