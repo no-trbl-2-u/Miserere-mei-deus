@@ -29,3 +29,6 @@
 - Options per turn: attack or Word/leech vs Ward. Pick: leech + VULNERABLE, no guard on his "End your turn with GUARD up" turns. Why: screen said guard then gives him WARD. Outcome: LEECH stacked to 17 and did most of the last 100 damage. Would repeat: yes.
 - Level 5 reward: Absolve at Dawn / Steady Pulse / Blood for Blood / nothing. Pick: Steady Pulse. Why: heals each turn, no new word to learn. Would repeat: not known yet.
 - Level 5 point: +1 HEART (options HEART/BODY/MIND). Why: heart die powers Siphon, leech won the elite. Would repeat: yes.
+
+## Hazard: Clifftop Chapel (Force 19, Escape 1, 60 s), fell short
+- Options: which cards to stage, which dice. Pick: Iron Grip, Breakneck Haul, Headlong Dive, Turn the Stones. Why: most Force; ran short of time to plan Escape. Outcome: -12 VITAE, -5 max until rest, +13 XP, +1 Healing Potion. Would repeat: no, I would read Escape costs first.
