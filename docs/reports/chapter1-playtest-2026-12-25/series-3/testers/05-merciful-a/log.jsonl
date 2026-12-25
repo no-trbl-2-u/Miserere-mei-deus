@@ -2759,3 +2759,9 @@
 {"t":"2026-12-25T18:09:14.707Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:09:14.709Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:09:19.152Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:09:26.792Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:09:29.229Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:09:30.350Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T18:09:32.784Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:09:33.397Z","screen":"/exploration","action":"shot","args":["map","cliff"],"file":"shots/054-map-cliff.webp"}
+{"t":"2026-12-25T18:09:33.505Z","screen":"/exploration","action":"look","args":[]}
