@@ -2711,3 +2711,59 @@
 {"t":"2026-12-25T10:05:59.632Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T10:05:59.632Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:06:04.008Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:06:07.910Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:06:11.253Z","screen":"/exploration","action":"tap","args":["96","320"]}
+{"t":"2026-12-25T10:06:14.124Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:06:14.593Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:06:17.101Z","screen":"/exploration","action":"note","text":"Tower Switchbacks hazard"}
+{"t":"2026-12-25T10:06:17.339Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:06:21.561Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:06:21.611Z","screen":"/hazard","action":"shot","args":["hazard2","brief"],"file":"shots/196-hazard2-brief.webp"}
+{"t":"2026-12-25T10:06:25.173Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T10:06:27.103Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:06:27.162Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:06:32.851Z","screen":"/hazard","action":"note","text":"Sure Footing with a die first: draws 2"}
+{"t":"2026-12-25T10:06:33.454Z","screen":"/hazard","action":"drag","args":["320","790","195","570","250"]}
+{"t":"2026-12-25T10:06:34.585Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T10:06:35.237Z","screen":"/hazard","action":"drag","args":["126","480","195","640","250"]}
+{"t":"2026-12-25T10:06:36.369Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T10:06:36.446Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:06:39.304Z","screen":"/hazard","action":"drag","args":["300","750","195","560","300"]}
+{"t":"2026-12-25T10:06:40.536Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:06:40.595Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:06:43.954Z","screen":"/hazard","action":"drag","args":["194","485","194","575","300"]}
+{"t":"2026-12-25T10:06:45.184Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:06:45.360Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T10:06:47.295Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:06:47.378Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:06:52.319Z","screen":"/hazard","action":"note","text":"Stage Scramble and Read, put dice on them"}
+{"t":"2026-12-25T10:06:52.936Z","screen":"/hazard","action":"drag","args":["330","780","195","560","300"]}
+{"t":"2026-12-25T10:06:53.994Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:06:54.653Z","screen":"/hazard","action":"drag","args":["243","770","195","560","300"]}
+{"t":"2026-12-25T10:06:55.895Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:06:55.961Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:06:59.619Z","screen":"/hazard","action":"drag","args":["262","485","230","570","300"]}
+{"t":"2026-12-25T10:07:00.649Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:07:00.728Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T10:07:02.060Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:07:02.720Z","screen":"/hazard","action":"drag","args":["250","770","195","560","300"]}
+{"t":"2026-12-25T10:07:03.762Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:07:04.436Z","screen":"/hazard","action":"drag","args":["90","770","195","560","300"]}
+{"t":"2026-12-25T10:07:05.682Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:07:05.761Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:07:08.999Z","screen":"/hazard","action":"tap","args":["234","640"]}
+{"t":"2026-12-25T10:07:10.046Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:07:10.702Z","screen":"/hazard","action":"drag","args":["126","485","310","575","300"]}
+{"t":"2026-12-25T10:07:11.760Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:07:11.807Z","screen":"/hazard","action":"tap","args":["310","640"]}
+{"t":"2026-12-25T10:07:13.042Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:07:13.126Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:07:15.878Z","screen":"/hazard","action":"note","text":"15/17: cards lock when applied without a die and no undo; confirm"}
+{"t":"2026-12-25T10:07:15.919Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T10:07:19.151Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:07:19.230Z","screen":"/hazard","action":"shot","args":["hazard2","result"],"file":"shots/197-hazard2-result.webp"}
+{"t":"2026-12-25T10:07:23.520Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T10:07:24.000Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:07:24.001Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:07:28.522Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:07:28.798Z","screen":"/exploration","action":"shot","args":["map","after-switchbacks"],"file":"shots/198-map-after-switchbacks.webp"}

@@ -6,3 +6,4 @@
 - After the forge (Forfeit Strike+ 22 deal, body die 4 mana), fights 8-9 were fast; Coralback 105 in 5 rounds with VITAE net +5. Danger gone. SEEN fights.csv, shots/135.
 - The Wrecker (240, elite) died in 7 rounds losing 19 net: with two upgraded Forfeit Strikes the elite is comfortable, not scary. SEEN fights.csv, shots/162-164.
 - Net-Mender at level 6 (156 VITAE) fell in 4 rounds. Post-forge, BODY-stacked attacks outrun enemy VITAE growth. SEEN fights.csv.
+- Hazards: failing cost 4 and 1 VITAE and still paid XP and a potion; no reason to fear them. SEEN shots/131, 197.

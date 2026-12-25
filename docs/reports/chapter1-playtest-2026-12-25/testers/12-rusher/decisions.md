@@ -70,3 +70,6 @@
 ## Levels 5-6
 - BODY each time (7, then 8). Forfeit Strike+ rose to 30, Double-Edged to 12x2.
 - Blood for Blood has an X selector (starts at 4, tap + to 12): raise it before APPLY.
+
+## Tower Switchbacks hazard
+- Fell short (76%): -1 VITAE, +15 XP, minor healing potion. Lesson: die first, APPLY second. Penalties are tiny.
