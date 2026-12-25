@@ -1308,3 +1308,43 @@
 {"t":"2026-12-25T17:21:26.528Z","screen":"/quest","action":"shot","args":["quest","after-reward1"],"file":"shots/125-quest-after-reward1.webp"}
 {"t":"2026-12-25T17:21:29.586Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
 {"t":"2026-12-25T17:21:34.301Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:21:38.989Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:21:43.234Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:21:43.361Z","screen":"/exploration","action":"shot","args":["map","after-step1"],"file":"shots/126-map-after-step1.webp"}
+{"t":"2026-12-25T17:21:46.332Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:21:49.568Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:21:49.663Z","screen":"/character","action":"shot","args":["character","after-relics"],"file":"shots/127-character-after-relics.webp"}
+{"t":"2026-12-25T17:21:49.751Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:21:52.494Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:21:58.152Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:21:59.689Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:22:00.417Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T17:22:02.069Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:22:02.185Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:22:05.139Z","screen":"/exploration","action":"note","text":"walk back to the cave mouth"}
+{"t":"2026-12-25T17:22:05.191Z","screen":"/exploration","action":"tap","args":["154","392"]}
+{"t":"2026-12-25T17:22:08.438Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:22:08.685Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:22:10.310Z","screen":"/exploration","action":"tap","args":["174","366"]}
+{"t":"2026-12-25T17:22:13.562Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:22:16.318Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:22:16.469Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:22:22.275Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T17:22:25.305Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:22:25.465Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:22:27.930Z","screen":"/exploration","action":"shot","args":["bug","crash-banner"],"file":"shots/128-bug-crash-banner.webp"}
+{"t":"2026-12-25T17:22:30.087Z","screen":"/exploration","action":"tap","args":["view / copy report"]}
+{"t":"2026-12-25T17:22:32.311Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:22:36.137Z","screen":"/character-select","action":"back","args":[]}
+{"t":"2026-12-25T17:22:38.153Z","screen":"/character-select","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:22:42.598Z","screen":"/character-select","action":"reload","args":[]}
+{"t":"2026-12-25T17:22:46.110Z","screen":"/character-select","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:22:47.942Z","screen":"/character-select","action":"note","text":"back on report screen went to character-select; close it"}
+{"t":"2026-12-25T17:22:47.949Z","screen":"/character-select","action":"tap","args":["358","32"]}
+{"t":"2026-12-25T17:22:51.659Z","screen":"/character-select","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:22:56.181Z","screen":"/","action":"reopen","args":[]}
+{"t":"2026-12-25T17:23:01.189Z","screen":"/","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:23:02.662Z","screen":"/","action":"tap","args":["195","679"]}
+{"t":"2026-12-25T17:23:05.871Z","screen":"/","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:23:07.560Z","screen":"/","action":"tap","args":["CONTINUE"]}
+{"t":"2026-12-25T17:23:11.785Z","screen":"/exploration","action":"wait","args":["3500"]}

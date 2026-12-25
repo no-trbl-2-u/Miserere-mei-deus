@@ -11,3 +11,4 @@ Delight: MERCY/LEECH/THORNS stacking felt readable; the victory text.
 7. (sev 2) Hazard clock of 60s leaves no time to read five cards with two-line numbers; the rules card does not show the hand before FACE IT.
 8. (sev 2) Upgrade screen: Weight of Grace+ shows no "X to Y" line, so I cannot tell what the upgrade does. SEEN shots/106. Fix: print the changed number.
 9. (sev 2) Absolve at Dawn does nothing at full VITAE (RADIANCE hits only for what it restores). The card face says "RADIANCE 6" without saying that. SEEN shots/113. Fix: put "hits for VITAE restored" on the face.
+10. (sev 3) Character screen shows HEART 8 / BODY 3 after wearing Ruby Signet (+5 HEART) and Carapace Belt (+5 BODY); relic bonuses are not shown, VITAE max unchanged. SEEN shots/127. Fix: show base + relic on each stat.
