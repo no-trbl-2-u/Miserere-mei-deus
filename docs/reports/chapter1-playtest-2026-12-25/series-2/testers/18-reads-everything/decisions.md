@@ -13,3 +13,5 @@
 12. Second Blood for Blood taken for burst.
 13. Bilge-Stalker: two Words stacked (VULNERABLE 70%) then both Blood for Bloods. X chosen to fit remaining VITAE (12, then 10). Would again.
 14. First mercy check: Spared. Traded XP and a card for shillings and the journal line.
+15. Brine-Widow: Steady Pulse paid turn 1 (+2/+5 heal each turn) kept me above the Blood for Blood cost. Would again.
+16. Level 3: BODY again (5).

@@ -38,3 +38,6 @@
 - Bridge scene: "The river comes down to the sea east of the town and one bridge crosses it, with a chain drawn across at the height of your chest." / "On the far bank the country lies low and wooded and a smoke stands over it from end to end like a second and lower sky." / "No bird crosses in either direction. The water runs clear to midstream and beyond midstream it runs grey, and the two do not mingle." / "From under the bridge arch something the town dragged ashore in a hull looks up at you. Then it is coming up the bank."
 - Mercy prompt: "It lies still and does not ask." / "It is yours to end, or to leave, and no lamp is lit to see which." [Spare] [Finish]
 - Spare screen: "Mercy — the enemy is spared" + "It crouches in the ditch and watches the shuttered houses. The town would feed it a stranger before it let it starve." Stats show "Direct damage: 104" for a 105 VITAE foe left at 1.
+- Town Gate node: "The gate stands open. A year of poor wrecks left nothing to keep out."
+- Town Gate scene: "A widow in a veil stiff with salt stands in the open gate. She has stood there so long the town goes round her, and no one remembers whose she was."
+- Brine-Widow death: "She counts the blow in under her breath, as she once counted the casks in aloud. One. The tally comes out right this time."

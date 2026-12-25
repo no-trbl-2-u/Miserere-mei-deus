@@ -7,3 +7,4 @@ stop,level,health,money,deck,relics_and_gear
 "The Wreck (hazard, timed out 70%)",2,121/170,39,"same + 0 cards","Opening Blade, Bracing Coat, Suppliant's Ring; Minor Healing Potion, Healing Potion"
 "The Harbour Steps",2,87/170,51,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood x2, Gather Thistles, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; 2 potions"
 "The Bridge Approach",2,92/170,74,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood x2, Gather Thistles, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; 1 minor potion"
+"The Town Gate",3,85/182,104,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood x2, Gather Thistles, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; 1 minor potion"
