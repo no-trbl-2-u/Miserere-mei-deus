@@ -17,3 +17,4 @@
 | 2 | combat | long press opens card help only on purpose | slow drags opened the full card popup mid-turn | 076 | require a still press |
 | 3 | village remove | a list tap asks to confirm | one tap removes the card for money, no undo | 116 | confirm step |
 | 1 | shop | carousel shows it scrolls | swipe did nothing; only tapping the peeking card moved it | 113 | support swipe |
+| 2 | hazard | 60s timer with 5 small cards, apply buttons and dice; hard to read before time runs out | - | shots/135 | pause timer while staging |
