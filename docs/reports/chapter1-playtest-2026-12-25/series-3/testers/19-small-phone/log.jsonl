@@ -3358,3 +3358,52 @@
 {"t":"2026-12-25T18:33:11.069Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:33:11.071Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:33:13.469Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:33:25.247Z","screen":"/exploration","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:33:25.577Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T18:33:27.952Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:28.262Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:31.616Z","screen":"/exploration","action":"tap","args":["146","292"]}
+{"t":"2026-12-25T18:33:33.937Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:34.312Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:37.014Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T18:33:38.815Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:33:39.842Z","screen":"/exploration","action":"pinch","args":["180","420","0.5"]}
+{"t":"2026-12-25T18:33:42.147Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:42.624Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:45.624Z","screen":"/exploration","action":"tap","args":["232","497"]}
+{"t":"2026-12-25T18:33:48.020Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:48.349Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:51.486Z","screen":"/exploration","action":"note","text":"Heading back toward bridge/keep gate"}
+{"t":"2026-12-25T18:33:51.530Z","screen":"/exploration","action":"tap","args":["126","393"]}
+{"t":"2026-12-25T18:33:54.451Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:33:54.950Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:57.149Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T18:33:59.525Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:59.945Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:04.741Z","screen":"/exploration","action":"drag","args":["280","420","100","340","600"]}
+{"t":"2026-12-25T18:34:07.120Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:34:07.437Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:11.807Z","screen":"/exploration","action":"drag","args":["100","500","220","330","600"]}
+{"t":"2026-12-25T18:34:14.164Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:34:14.560Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:17.902Z","screen":"/exploration","action":"tap","args":["113","223"]}
+{"t":"2026-12-25T18:34:20.768Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:34:21.159Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:24.181Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T18:34:26.181Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:34:27.590Z","screen":"/exploration","action":"drag","args":["180","340","230","340","400"]}
+{"t":"2026-12-25T18:34:29.596Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:34:30.160Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:32.766Z","screen":"/exploration","action":"tap","args":["141","355"]}
+{"t":"2026-12-25T18:34:35.665Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:34:36.009Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:37.923Z","screen":"/cache","action":"tap","args":["240","598"]}
+{"t":"2026-12-25T18:34:42.649Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:34:42.763Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:34:44.434Z","screen":"/cache","action":"note","text":"Cache: take the card (deck engine > goods)"}
+{"t":"2026-12-25T18:34:44.459Z","screen":"/cache","action":"tap","args":["286","434"]}
+{"t":"2026-12-25T18:34:48.184Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:34:48.317Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:34:53.054Z","screen":"/cache","action":"shot","args":["cache","boat-sheds-card"],"file":"shots/150-cache-boat-sheds-card.webp"}
+{"t":"2026-12-25T18:34:53.129Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:34:56.972Z","screen":"/exploration","action":"wait","args":["3000"]}

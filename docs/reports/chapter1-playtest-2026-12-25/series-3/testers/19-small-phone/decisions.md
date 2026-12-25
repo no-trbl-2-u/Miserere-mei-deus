@@ -56,3 +56,7 @@ Chose UPGRADE INSTEAD (chance picked Absolve at Dawn, RADIANCE 5->6) over a 14th
 
 ## 19. Siphoning Blade
 Left it in the satchel: Opening Blade's +2 Conviction special fuels The Open Hand; the heal-on-DEAL is wasted at full VITAE. Would repeat.
+20. Level 7 point. Options: HEART/BODY/MIND. Pick: HEART (13). Why: same build. Result: VITAE 188 -> 194. Again: yes.
+21. Reward after Net-Mender: second Crack the Armour over Repaid in Kind / Blood for Blood. Why: more VULNERABLE. Again: yes.
+22. Reward at Hamlet Rise: Hunker Down (draw 2, guard 16) over Scar Tissue / Thorn Lash. Again: yes.
+23. Boat Sheds cache: card over goods. Got Scar Tissue (sacrifice 4, guard 16). The pick did not say which card before choosing. Again: yes.
