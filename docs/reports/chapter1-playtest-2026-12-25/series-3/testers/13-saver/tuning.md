@@ -7,3 +7,4 @@
 - Fight 5 (Bilge-Stalker L5, 105 HP): still safe; 161/164 at the end. LEECH 20 finishes through WARD. Elite-level challenge not seen on story road.
 - Elite Saltwick Swarm (147 HP, 8 rounds): LEECH stacking (30) trivialised it. Elite felt easier than some normals. VITAE never below 161/170.
 - L6 Bilge-Stalker (156 HP): LEECH capped at 30/turn by round 6; fight decided by one card. Too easy.
+- Lighthouse Path elite The Wrecker (240 HP): LEECH stacks without cap (12->48); LEECH + Siphon++ ends every fight by itself. Elite never threatened (163/176).

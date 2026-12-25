@@ -41,3 +41,5 @@
 - Picked: Sure Footing + Read the Wind free (got ESCAPE 4), then Iron Grip + Dead-Man free. APPLY with a die never registered for me. Fell short 66%.
 - Result: -4 VITAE, +8 XP, 2 Minor Healing Potions. Again: no, but net positive for a saver.
 ## 13. Cliff Road rest: upgraded Steady Pulse (HEAL 2>4, 5>7). Full VITAE so sleep was useless. Again: yes.
+## 14. Mercy on The Wrecker (elite) -> Spare
+- Got +32 shillings and the Bleeding Signet (+5 Mind, Settle Up). Wore it. Again: yes.
