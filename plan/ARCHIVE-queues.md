@@ -6219,3 +6219,72 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-21 line=1544 -->
+### [x] [user-issue #2108] [HIGH] pr-resolve: 27 pending files will not settle on main (settle holds back 177.7, 196.4, 316.9, 317.2)
+- category: external-issue
+- impact: 8
+- ease: 6
+- detail: every pr-resolve run on main has failed since 2026-12-21 07:02Z. `node scripts/pr-merge.mjs settle` holds back plan/pending/177.7, 196.4, 316.9 and 317.2 because each would leave its spec (177, 196, 316, 317) with no chunk and carries no `absorb:` key; the rest of the batch then retires spec 177 while plan/README.md:70 still lists 177.3 in the Held lane, so plan-check goes red and nothing settles. plan-check is green on main today, so the fault is in the settle's partial application, not the tree.
+- issue: #2108 (shipped on `loop/iterate-absorb-held-closes`)
+- next: `/iterate`: give those four closes an `absorb:` key (or absorb the specs by hand), and make settle either hold the whole spec's closes together or drop Held lines of a spec it retires; then confirm a pr-resolve run settles the 27 files and close #2108.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-21 line=1552 -->
+### [x] [debt] `playtest-session.mjs:418`: `chromium.executablePath()` is the full chromium build, but headless launch uses… (PR #2070 review, 2026-12-21)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2070 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2070#issuecomment-7880717859). `axiomancer-mobile/scripts/playtest-session.mjs:418`: [a1:seams] `chromium.executablePath()` is the full chromium build, but headless launch uses `chromium_headless_shell`; the fallback check tests a different binary than the one launched
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-21 line=1559 -->
+### [x] [tests] `playtest-session.test.mjs:121`: Tests cover pure `resolveChromePath` only, not the `serve()` wiring that caused the footgun (PR #2070 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2070 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2070#issuecomment-7880717859). `axiomancer-mobile/scripts/playtest-session.test.mjs:121`: [tests] Tests cover pure `resolveChromePath` only, not the `serve()` wiring that caused the footgun
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-21 line=1627 -->
+### [x] [process] `story-overview.md:49`: Ruling 9 still says "Every other enemy name is open to change, and none is changed yet", but this… (PR #2088 review, 2026-12-21)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2088 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2088#issuecomment-7899497267). `axiomancer-mechanics/content/story/story-overview.md:49`: [control] Ruling 9 still says "Every other enemy name is open to change, and none is changed yet", but this PR renames the Lamplighter to The Glass-Boy and the new ruling near line 451 relies on it; the overview contradicts itself and the code.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed: 2026-12-21, ruling 9 records the Glass-Boy rename (branch loop/next-317.2, PR #2089)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-21 line=1754 -->
+### [x] [user-issue #2060] [MED] pr-resolve: pending file `plan/pending/212.1.md` will not settle on main — not reproduced on main 2026-12-21 (212.1 settled in 2785f4a5a; the Held-line stall that still strands other pending files is #2081, PR #2086)
+- category: external-issue
+- impact: 6
+- ease: 8
+- detail: settle holds `plan/pending/212.1.md` back: closing it would leave `plan/212-ps1-stuck-label-clears.md` with no chunk. Fix: give the close an `absorb:` key (where the spec's lasting rules went: `D?<slug>` decisions in the file, a file named, or `none`) so settle retires spec 212, or absorb the spec by hand. See `plan/pending/README.md`. Same shape as #2006 (209.4), which closed once settle retired the spec; verify on `main` first.
+- next: /iterate will pick up; reference #2060 in commit body.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+- Defaults taken (no T in the loop): the EPERM half of the trap is guarded by config plus test; the one-off e2e flake has no mechanical guard, its rule stays in the footgun text. Shown failing with the cacheDirectory line removed.
+
+- Defaults taken (no T in the loop): the test lists the keys of `CreateEnemyOptions` and `Enemy` as `Record<keyof …, true>` objects (a new field is a type error, no disk read, so it stays off the hermeticity IO allowlist), fails when an Enemy field has no option (health, maxHealth, authoredDifficulty exempt: derived or set by a node), and builds a foe with every option set to a sentinel, failing when one does not come back. Shown failing with `portraitAsset` taken out of the returned object.
+
+- Defaults taken (no T in the loop): the lint flags any `*Gate.tsx` under axiomancer-mobile/components that calls `router.push` or `router.replace` with no `useRef` in the file. Four gates (Rest, Cache, Blacksmith, ItemReward) had no latch and now push once per open, re-armed when their slice empties, as QuestGate does.
+
+- Defaults taken (no T in the loop): the guard is a settle fixture in `scripts/pr-resolve.test.mjs`: two parallel closes of one two-chunk spec, neither with `absorb:`, strand the second (held); each carrying `absorb: none` settles and retires the spec. Adding plan-check to the merge-tree lints was not done: it needs a git checkout the scratch tree lacks, and `pr-merge.mjs` is a review-pipeline path that waits for T.
+
+- Defaults taken: the attempt count stays (label returns on a later red, no new autofix run); the builder-versus-autofix race stays out of scope; check-run fixtures are hand-built from the PRs' recorded heads.
+
+The version bump and agreement test landed in 2a38721fb; tag `v1.9.8`, the
+GitHub release and the six closed issues (#337, #338, #339, #340, #147,
+#468) were done by hand before this tick. This close only records it.
+
+- Stand-in for T (2026-12-21) proposes this close; it is not T's word until T merges the PR. The command exists and runs (sheet and report dry-run in the PR); what is missing is only T's first played session, which needs no further build.
+- Stand-in for T (2026-12-21): the survivors are, per Act 1 foe, the ledger fight where the measured new-run deck (grey, even, grey pair worn) gets closest to death, plus every door: 14 fights today. Why: one fight per foe at its sharpest, and the doors are the fights that should bite.
+- Stand-in for T (2026-12-21): the matrix measures what R12a measures, lowest VITAE included; the command reads it and changes nothing in it. Why: R12a already records lowest VITAE per fight, and the brief keeps the matrix CLI.
+- Stand-in for T (2026-12-21): verdicts land only in `axiomancer-mechanics/docs/reports/combat-playtest/`, no AUDIT row. Why: report-only, and T routes any fix through `/plot`.
+
+<!-- plan-prune end -->
