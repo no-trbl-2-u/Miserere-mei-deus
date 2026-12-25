@@ -10,3 +10,10 @@
 - Picked Spiked Shell (Guard 9, thorns 2x while guard holds); screen calls it "Defender trial card". SEEN shots/040. Again: yes.
 ## Combat habits so far
 - Free plays for cards no die can power. Word (VULNERABLE) before attacks. Guard only when the foe shows the sword icon.
+## D5 Map: Quay End battle (only road north)
+## D6 Fight Net-Mender: Rose Wrap with a Heart die (thorns for the fight) + Spiked Shell (thorns x2)
+- Cost 3 VITAE a turn; gave thorns 6 and reflect on each strike. Ended 153/158. Again: yes against attackers.
+## D7 Open Hand (dove, 4 Conviction)
+- Used twice with idle Conviction; MERCY healed the foe then burst for more. 58 to 33 in one round. Again: yes when the foe will live 3 more turns.
+## D8 Reward after Net-Mender: Draw the Fever / Turn the Blow / Hunker Down
+- Hunker Down (Draw 2, Guard 8). Turn the Blow gives reflect with no Guard. SEEN shots/051, 052.

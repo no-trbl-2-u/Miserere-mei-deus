@@ -11,3 +11,6 @@
 - Engraving art and the narrator voice on the cutscenes and map cards. shots/012.
 - Card detail shows the no-die and with-die lines side by side. shots/017.
 - Spiked Shell and Riposte make a clear blocking plan at once.
+8. [3] Combat: the foe intent icons (skull, warning triangle) cannot be tapped or held for an explanation; I could not tell what the foe would do. shots/048. Fix: tap opens the intent text.
+9. [2] Combat: "tangled" (cannot use FREE line) appears only as a red banner under a staged card; the status icon "#" gives no hint. shots/045.
+10. [1] Dice row moves up and the die positions shift when a die is BANKED, easy to drag the wrong one. shots/048.

@@ -2,3 +2,4 @@ stop,level,health,money,deck,relics_and_gear
 start,1,158/158,0,"10 cards: Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
 after Gallows fight,1,154/158,6,"11 cards: Draw the Fever, Blow x3, Riposte, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
 after Field Road fight,1,155/158,12,"12 cards: Draw the Fever, Blow x3, Riposte, Spiked Shell, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
+after Quay End fight,1,153/158,21,"13 cards: Draw the Fever, Blow x3, Riposte, Spiked Shell, Hunker Down, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
