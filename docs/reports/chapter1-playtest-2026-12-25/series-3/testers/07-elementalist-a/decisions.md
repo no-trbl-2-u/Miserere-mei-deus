@@ -28,5 +28,8 @@
 19. Fishermen's Camp turn-in: Ruby Signet, worn at once (+5 Heart, Owed in Blood).
 20. Brine-Widow at 0: Spare or Finish. Spared for the loot roll (only way to get Elementalist items). Payout: Ward became Strike the Burning, an Elementalist card. Would I again: yes.
 
+21. Harbour Steps: Owed in Blood before Forfeit Strike+ (LEECH). Took a second Open Vein. Level 4: BODY (5 to 6).
+22. Stuck on finding the Lighthouse: the road west of the windmill ignores taps; tried South Fork and Harbour Steps.
+
 ## How to play Chapter 1 my way
 (filled at end)

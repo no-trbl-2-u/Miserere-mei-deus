@@ -19,3 +19,5 @@
 (4 withdrawn: walking back to the Wreck works; my tap coordinates were off.)
 
 5. Map: the node west of the windmill and everything beyond it never answers a tap (no panel, no "No road" line), at every zoom and after reload and after dragging it to mid screen. Blocks the west road. Shots 030, 126. GUESS: hit area or gate problem.
+
+6. Same opening hand and dice across fights (Brine-Widow, Quay-Crab, Coralback: shots 114, 129, 135). Expected a fresh shuffle. Seen 3 of 3 after the last reload run. GUESS: rng state restored after page reload (log shows rng-state-restored).
