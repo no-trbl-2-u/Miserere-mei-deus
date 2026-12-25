@@ -67,3 +67,6 @@
 ## 18. Harbour Town
 - Options: card (Uneven Trade etc), gear (Scavenger's Coat, Stormcaller Staff, Salvor Harness 40 each), removal 5/10, anvil hone/temper/upgrade/trade.
 - Picked: remove 2 Blows (15), HONE heart and wild x2 each (12, heart now 1 miss), upgrade Nothing Wasted (5). No gear. Why: thinner deck cycles Globals; fewer miss faces powers them. Again: yes, the anvil hone is the best buy.
+
+## 19. Back Lanes hazard (Force 18 / Escape 4, 60s)
+- Options: convert the X die with Read the Wind, or stage free cards. I lost ~40s finding die drop points; result FELL SHORT 58%: -7 VITAE, scar -7 max VITAE until rest; gained 2 potions and XP. Again: no; dice targets on the hazard board are fiddly under a clock.

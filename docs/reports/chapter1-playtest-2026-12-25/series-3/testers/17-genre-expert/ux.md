@@ -34,3 +34,7 @@
 
 ## Delights
 - Anvil: die faces shown as tiles, clear HONE/TEMPER wording and a receipt page before paying.
+
+## 8. Hazard: die drop on a staged card gives no clear feedback (severity 3)
+- Screen: hazard, shots 028, 029. Dragging the wrong-colour die does nothing and says nothing; the card symbols are small; 60s clock runs during trial and error.
+- Fix: highlight legal cards while dragging a die, flash on refusal, pause the clock on first view.
