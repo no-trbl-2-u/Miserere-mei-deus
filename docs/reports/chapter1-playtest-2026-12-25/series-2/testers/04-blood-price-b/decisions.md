@@ -26,3 +26,6 @@
 ## Fight 6: Coralback (level 4)
 - Slow Drip turn 1, Siphon every time seen. LEECH 18 by turn 4; 93 VITAE foe died in about 7 turns. Again: yes. LEECH is the win condition.
 - Reward: Open Vein (rare, Blood Price) over Gorge, Spread the Mantle. Again: yes.
+
+## Harbour Town (village)
+- Bought Uneven Trade (6) and Binding Vow (6), both Blood Price. Meant to buy Siphon and remove Blows; lost the visit to bug 2. Again: buy Siphon and remove Blows first.
