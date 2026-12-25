@@ -55,3 +55,4 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 - delight | Lamp status tap opens a full plain-language rule for the elite (Lit/Dark/Shutter).
 - 3 | Clifftop Chapel hazard: a staged card with negative FORCE stayed staged; a tap and a drag back down did not remove it, and no control says how. Result FELL SHORT "0% OF THE GOAL", -12 VITAE, -5 max VITAE. SEEN log 18:25Z (unstage failure may be my input method: GUESS). Fix: an X or "tap to take back" label on staged cards.
 - 2 | Result says "0% OF THE GOAL" though ESCAPE goal showed met (2/1). Reader cannot tell why it is 0. SEEN /hazard.
+- 1 | Book of Deeds chronicle: every entry reads "a foe falls." (12 times), no place or detail; small 9px gold headers. SEEN /memoir log 18:27Z.
