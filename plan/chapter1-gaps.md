@@ -33,7 +33,7 @@ The Bleeding Signet, the Elementalist's Brooch and the Elementalist's Belt are p
 ### 6. Foe and cast portraits · candidate
 
 - Seven of Chapter 1's thirteen foes wear stand-in portraits "until T's portrait swap": Net-Mender, Brine-Widow, The Cave Choir, The Tithe-Collector, The Lamplighter, The Wrecker, The Half-Taken (`assets/images/enemies/provenance.json`). Their 24 animation frames were drawn from the stand-ins, so a swap means new frames.
-- All eight cast portraits are stand-ins, and `givers/lighthouse-keeper.webp` is a copy of `keepers/host.webp`: Enoch Marrable and Ann Greave share one face.
+- Seven of the eight cast portraits are stand-ins. Enoch Marrable has his own since 2026-12-25 (`givers/lighthouse-keeper.webp`), so he and Ann Greave no longer share one face.
 - Portraits are canon for how a creature looks (story ruling 13), so a swap can force a description to be redrawn.
 
 ### 7. Smaller stand-ins · candidate
