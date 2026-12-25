@@ -8,3 +8,5 @@
 
 Delight: MERCY that heals then bursts for double is a real gamble; the victory lines are good.
 6. [sev 3] Hazard "The Wreck": 60 s timer on the first one met, with a new ruleset (free line vs die line, APPLY, two numbers per line) and no practice. Icons-only numbers; which die fits which card is unclear until tried. SEEN: shots/043-045. Fell short 21/27 (77%), 5 VITAE, still got 2 potions. Fix: untimed first hazard, or pause the clock while reading.
+7. [sev 2] Combat, after "banked" dice appear, the dice tray moves and wraps to two rows; APPLY popover appears at different heights (y253 vs y333). Muscle memory fails. SEEN: shots five-dice-tray.
+8. [sev 1] Dragging a card opens a full "APPLY - FREE" popover that hides the foe; a die drag onto it is needed for the powered line. One card = 2 gestures + 1 tap, ~20-30 per turn. Fix: drop card on die, or auto-apply.
