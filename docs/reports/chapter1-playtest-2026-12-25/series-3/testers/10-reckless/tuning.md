@@ -4,3 +4,4 @@
 - Normals (rows 1-5) never threatened: lowest health after 105.
 - VULNERABLE 60% + Blood for Blood+ X=15 = 90 damage on a level-5 normal; fight 3 rounds (Bilge-Stalker). Too strong for a 15 VITAE price with 194 max.
 - Elite Wrecker (240 VITAE, level 7) ended in 4 rounds, I lost 24 VITAE. Two Blood for Blood+ plus Owed in Blood trivialise elites.
+- A level 2 Quay-Crab (92) died in one turn to Word + Blood for Blood+ (South Fork): early nodes are free at level 7.
