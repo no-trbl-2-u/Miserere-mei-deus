@@ -32,3 +32,4 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 
 Correction: decision 7 ("committed") was wrong. No level point applied until level 6, when I spent all 4 on BODY (+48 max VITAE).
 | 26 | Tower reward Siphoning Blade | wear / satchel | wear | heal on attack | worn | yes |
+| 27 | Mirror Brooch (quest) | wear / satchel | satchel | Circlet suits attack | kept Circlet | yes |
