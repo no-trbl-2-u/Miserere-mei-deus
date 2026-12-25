@@ -1,0 +1,1 @@
+- Early normals (fights 1-3, 69 to 81 VITAE) took 5 to 6 rounds with almost no damage taken (lowest VITAE 149/158): no danger, slow. Boredom risk. LEECH did most of the work.

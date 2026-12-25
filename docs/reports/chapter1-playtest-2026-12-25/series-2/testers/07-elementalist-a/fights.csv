@@ -1,3 +1,4 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 "Quay-Crab",1,10,158,151,5,win,0,1,hand
 "Coralback",1,11,152,149,6,win,0,1,hand
+"Net-Mender",1,11,157,157,6,win,0,1,hand
