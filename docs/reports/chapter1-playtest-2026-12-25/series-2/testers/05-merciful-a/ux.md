@@ -14,6 +14,7 @@
 | 3 | combat | a locked turn is readable before I try | with TANGLE and all dice MISS the hand looks playable; the reason only appears after staging a card (SEEN fight 6 T6, shot 042/043) | 043 | grey cards and show TANGLE count on the board |
 | 2 | hazard | time to read 6 cards | 60 s clock runs while cards are small and overlapped; values need reading under pressure (SEEN, shots 047-049) | 047 | pause or longer first-time timer |
 | 2 | hazard | result explains what counted | FELL SHORT shows 85% but not which card failed to apply | 049 | list applied cards |
+| 2 | rest upgrade | upgrade picker lists all cards at once | 6 icons visible, a carousel of 12; steps skip cards if you tap the far icons | 054 | list view |
 ## Delights
 - Card preview with NO DIE vs +DIE lines and keyword gloss (shot mended-wrath).
 - Momentum SURGE granting a GHOST die (fight 4) turned a hand into 3 paid plays; strong payoff.
