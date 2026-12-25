@@ -23,3 +23,5 @@
 - Hazard result (shot 123, sev 2): "FELL SHORT 0% OF THE GOAL" although Force read 7/19; then lists GAINED XP and two potions. Expected the percent to match the meters. Fix: show per-meter progress.
 - Hazard card faces (shot 122, sev 3): two number rows with no words on the card say which is Force and which Escape; 60s clock runs while working it out. Fix: label the rows, pause the clock until the first drag.
 - Map (shots 119-120, sev 2): after zooming/panning I walked away from my target; no compass or list of quest sites. Fix: quest list with "show on map".
+
+- Hazard staging (sev 3): a card dragged by mistake shows "LOCKED" and cannot be returned; with a 60-75s clock and a fanned hand this loses the check. Fix: allow unstage until CONFIRM.

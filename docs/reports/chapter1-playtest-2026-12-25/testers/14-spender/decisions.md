@@ -57,3 +57,5 @@
 21. Keep Gate (quest "The Saint Beneath", Serjeant Dunmore): only LEAVE; "None to pass without the key ... you have no key". Nothing on screen says where the key is. Next: try the cave quest site.
 
 22. River Meadow hazard (Force 18 / Escape 10). Dice purple and red; Unbroken Oath (gold) could not be powered. Result: fell short (22%), -9 VITAE, -5 max, +18 XP, Greater Healing potion (shot 207). Would do again: yes, a failed hazard still pays.
+
+23. Manor Road hazard (Passage 13). A wrong card staged (Pawned Breath) locks at once and cannot be taken back. Fell short (15%), -5 VITAE, -5 max, +18 XP, Minor potion. Would do again: yes.

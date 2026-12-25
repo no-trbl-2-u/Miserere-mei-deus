@@ -4118,3 +4118,43 @@
 {"t":"2026-12-25T10:53:40.797Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:53:43.019Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T10:53:43.097Z","screen":"/exploration","action":"shot","args":["map","riverbank-after"],"file":"shots/211-map-riverbank-after.webp"}
+{"t":"2026-12-25T10:53:47.463Z","screen":"/exploration","action":"shot","args":["map","riverbank-after"],"file":"shots/212-map-riverbank-after.webp"}
+{"t":"2026-12-25T10:53:51.680Z","screen":"/exploration","action":"tap","args":["189","335"]}
+{"t":"2026-12-25T10:53:53.903Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:53:53.983Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:53:56.205Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:53:56.271Z","screen":"/exploration","action":"tap","args":["123","310"]}
+{"t":"2026-12-25T10:53:58.996Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:54:00.933Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:54:04.650Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:54:04.677Z","screen":"/hazard","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T10:54:06.891Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:54:06.926Z","screen":"/hazard","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T10:54:09.139Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:54:09.161Z","screen":"/hazard","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T10:54:12.372Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:14.656Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T10:54:16.880Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:54:16.931Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:54:23.872Z","screen":"/hazard","action":"drag","args":["243","770","195","560","300"]}
+{"t":"2026-12-25T10:54:25.097Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:54:25.973Z","screen":"/hazard","action":"drag","args":["263","470","195","600","700"]}
+{"t":"2026-12-25T10:54:27.196Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:54:27.258Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T10:54:28.693Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T10:54:32.689Z","screen":"/hazard","action":"drag","args":["294","770","195","560","300"]}
+{"t":"2026-12-25T10:54:33.817Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T10:54:34.706Z","screen":"/hazard","action":"drag","args":["263","470","195","600","600"]}
+{"t":"2026-12-25T10:54:35.839Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T10:54:35.898Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T10:54:37.125Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:54:37.939Z","screen":"/hazard","action":"drag","args":["228","770","195","560","300"]}
+{"t":"2026-12-25T10:54:39.061Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T10:54:39.112Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T10:54:42.339Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:42.399Z","screen":"/hazard","action":"shot","args":["hazard","manor-result"],"file":"shots/213-hazard-manor-result.webp"}
+{"t":"2026-12-25T10:54:45.947Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T10:54:49.668Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:54:49.714Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:54:51.948Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:54:52.097Z","screen":"/exploration","action":"shot","args":["map","manor-road"],"file":"shots/214-map-manor-road.webp"}
