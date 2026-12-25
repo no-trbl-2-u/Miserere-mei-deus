@@ -115,7 +115,7 @@ describe('getActiveDotTotal / getActiveDotAmplifications (amplification surface)
         EFFECT_INTERACTIONS.push({
             id: 'test-combo', name: 'Test Combo', description: 'x', priority: 1,
             trigger: { primaryEffectId: 'debuff_poison', secondaryEffectIds: ['debuff_vulnerable'] },
-            result: { type: 'amplify_damage', targetEffectId: 'debuff_poison', amplificationValue: 1.5 },
+            result: { type: 'amplify_damage', targetEffectId: 'debuff_poison', amplificationValue: 1.5, message: 'x' },
         });
         try {
             const live = [ae('debuff_poison', 2), ae('debuff_vulnerable')];
