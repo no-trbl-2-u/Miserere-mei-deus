@@ -984,3 +984,18 @@
 {"t":"2026-12-25T17:14:55.425Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:14:55.425Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:14:59.738Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:15:07.469Z","screen":"/character","action":"tap","args":["126","707"]}
+{"t":"2026-12-25T17:15:09.811Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:15:10.318Z","screen":"/character","action":"shot","args":["levelup","open"],"file":"shots/111-levelup-open.webp"}
+{"t":"2026-12-25T17:15:14.291Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T17:15:16.669Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:15:17.399Z","screen":"/character","action":"shot","args":["levelup","ascend"],"file":"shots/112-levelup-ascend.webp"}
+{"t":"2026-12-25T17:15:22.210Z","screen":"/character","action":"note","text":"HEART: scales LEECH, MERCY, THORNS"}
+{"t":"2026-12-25T17:15:22.262Z","screen":"/character","action":"tap","args":["324","247"]}
+{"t":"2026-12-25T17:15:23.948Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:15:24.217Z","screen":"/character","action":"shot","args":["levelup","heart"],"file":"shots/113-levelup-heart.webp"}
+{"t":"2026-12-25T17:15:24.478Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T17:15:27.344Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:15:31.007Z","screen":"/character","action":"tap","args":["90","707"]}
+{"t":"2026-12-25T17:15:33.357Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:15:33.618Z","screen":"/exploration","action":"look","args":[]}

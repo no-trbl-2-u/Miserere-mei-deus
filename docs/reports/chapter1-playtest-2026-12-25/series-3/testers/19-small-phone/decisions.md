@@ -23,3 +23,6 @@ Cast it whenever Conviction reaches 4: MERCY total stacks (7, 14) and bursts for
 
 ## 8. Rewards 4-5
 Net-Mender: took Kind Cut (MERCY + draw). Crane Quay: took Mended Wrath (heal plus damage, pairs with RADIANCE). Passed on Hastened Reckoning (no control over timing) and Prickly Resolve.
+
+## 9. Level 2 stat point
+HEART (7->8). Scales LEECH, MERCY, THORNS, my damage engine; max VITAE 158->164. Would repeat.

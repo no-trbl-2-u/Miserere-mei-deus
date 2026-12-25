@@ -23,3 +23,4 @@
 16. A staged card sits on top of the foe VITAE number. Sev 2. shot 084.
 17. The dove (signature) button moves down when the foe gains a second status row; a tap on the old spot does nothing. Sev 2. shot 106.
 18. Free-play drags sometimes fire and sometimes stage (two "APPLY - FREE" cards at once); overlapped cards make it unclear which was grabbed. Sev 2.
+19. Level-up screen: MIND row clipped behind the COMMIT bar; no text says what a stat scales. Sev 2. shot 112.
