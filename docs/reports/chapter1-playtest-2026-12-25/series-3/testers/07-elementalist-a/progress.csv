@@ -16,3 +16,4 @@ stop,level,health,money,deck,relics_and_gear
 "The Foothills (hazard, fell short 68%)",4,114,110,"14 cards","plus 1 Greater Healing Potion"
 "The High Pass (cache, took card)",4,114,110,"15 cards (+Scarred Resolve)","plus 1 Greater Healing Potion"
 "The River Meadow (hazard, fell short 55%)",4,109,110,"15 cards","+1 Minor Healing Potion"
+"The Riverbank (cache, took card)",4,109,110,"16 cards (+Transfusion)","plus 1 Greater Healing + Minor potions"

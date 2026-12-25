@@ -1982,3 +1982,15 @@
 {"t":"2026-12-25T17:46:13.003Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T17:46:15.779Z","screen":"/exploration","action":"reload","args":[]}
 {"t":"2026-12-25T17:46:19.808Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:46:23.466Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:46:26.384Z","screen":"/exploration","action":"tap","args":["199","456"]}
+{"t":"2026-12-25T17:46:28.308Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:46:29.969Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:46:33.685Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:46:34.964Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T17:46:38.182Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:46:40.914Z","screen":"/cache","action":"note","text":"cache Riverbank: took card (Transfusion)"}
+{"t":"2026-12-25T17:46:40.940Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T17:46:44.667Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:46:47.371Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T17:46:51.406Z","screen":"/exploration","action":"wait","args":["4000"]}
