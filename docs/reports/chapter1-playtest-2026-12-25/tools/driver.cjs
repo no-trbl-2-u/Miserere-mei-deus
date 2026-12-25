@@ -113,11 +113,23 @@ async function serve() {
             }
             return o > 0.12;
         };
+        // Hit-test by paint order, pointer-events forced on, so a covered screen or tab is not reported.
+        const force = document.createElement('style');
+        force.textContent = '*{pointer-events:auto!important}';
+        document.head.appendChild(force);
+        const opaque = (e) => {
+            if (['IMG', 'CANVAS', 'VIDEO'].includes(e.tagName)) return false;
+            const m = getComputedStyle(e).backgroundColor.match(/[\d.]+/g);
+            return !!m && (m.length < 4 || Number(m[3]) > 0.85) && shown(e);
+        };
         const onTop = (el, x, y) => {
             if (x < 0 || y < 0 || x >= W || y >= H) return false;
-            if (getComputedStyle(el).pointerEvents === 'none') return true;
-            const hit = document.elementFromPoint(x, y);
-            return !!hit && (el.contains(hit) || hit.contains(el));
+            for (const hit of document.elementsFromPoint(x, y)) {
+                if (el.contains(hit) || hit.contains(el)) return true;
+                const b = hit.getBoundingClientRect();
+                if (b.width >= W * 0.9 && b.height >= H * 0.7 && opaque(hit)) return false;
+            }
+            return false;
         };
         const texts = [], taps = [], scrolls = [];
         const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
@@ -152,6 +164,7 @@ async function serve() {
             if ((!v && !h) || !shown(el) || !onTop(el, x, y)) continue;
             scrolls.push({ x: Math.round(x), y: Math.round(y), v: v ? [Math.round(el.scrollTop), el.scrollHeight - el.clientHeight] : null, h: h ? [Math.round(el.scrollLeft), el.scrollWidth - el.clientWidth] : null });
         }
+        force.remove();
         const order = (a, b) => a.y - b.y || a.x - b.x;
         return { texts: texts.sort(order), taps: taps.sort(order), scrolls };
     });
