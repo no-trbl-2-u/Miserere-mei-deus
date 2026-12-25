@@ -4259,3 +4259,21 @@
 {"t":"2026-12-25T10:43:53.190Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:43:55.430Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T10:43:55.571Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:44:01.899Z","screen":"/exploration","action":"tap","args":["197","456"]}
+{"t":"2026-12-25T10:44:04.145Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:44:04.358Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:44:06.636Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:44:11.352Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:44:11.418Z","screen":"/cache","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:44:13.630Z","screen":"/cache","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:44:13.652Z","screen":"/cache","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:44:15.864Z","screen":"/cache","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:44:15.886Z","screen":"/cache","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:44:18.600Z","screen":"/cache","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:44:20.311Z","screen":"/cache","action":"shot","args":["treasure","riverbank"],"file":"shots/121-treasure-riverbank.webp"}
+{"t":"2026-12-25T10:44:20.311Z","screen":"/cache","action":"note","text":"take goods"}
+{"t":"2026-12-25T10:44:20.323Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T10:44:24.033Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:44:26.912Z","screen":"/cache","action":"shot","args":["treasure","riverbank-goods"],"file":"shots/122-treasure-riverbank-goods.webp"}
+{"t":"2026-12-25T10:44:26.960Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:44:31.695Z","screen":"/exploration","action":"wait","args":["4000"]}
