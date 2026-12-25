@@ -26,3 +26,7 @@
 ## F4 Net-Mender, Quay End (SEEN shots 052-058)
 - The foe SCOURed LEECH away once; re-applied with Draw the Fever and Siphon. SCOUR is the only counter seen to the engine.
 - Reward (Steady Pulse, Twin Mending, Absolve at Dawn) skipped.
+
+## Level 2: +1 HEART (7 to 8). LEECH potency and THORNS scale with heart. SEEN shot 066.
+## F5 Quay-Crab, Crane Quay (SEEN shots 059-062)
+- Same plan: LEECH via Siphon/Fever, Word VULN, free lines when the dice are blank. Won with 147 VITAE. Skipped reward (heals do not help the engine).
