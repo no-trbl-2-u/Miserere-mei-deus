@@ -20,3 +20,5 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 | 13 | fight | RADIANCE says it may do nothing | Dawn Bulwark PAID at full VITAE: foe barely moved (heal 0 so hit 0), no warning | 3 | 090 | show "0: you are at full VITAE" on the card |
 | 14 | hazard | time to learn the puzzle | 60 s clock, first ever hazard: card roles (colour, costs, dice) not explained; wrong card staged via overlapping hit areas | 3 | 131-134 | no clock on first hazard; wider fan |
 | 15 | hazard | fell short has a real price | -1 VITAE, +5 XP, a potion: failing costs nothing | 1 | 134 | - |
+| 16 | map | non-adjacent node says why | tapping a node that is not a neighbour does nothing, no panel; hard to tell which nodes are reachable | 3 | 105,136 | highlight reachable nodes |
+| 17 | map | REST panel | unreachable Moored Ship panel stayed up with TRAVEL HERE and tapping other nodes did not change it | 2 | - | close on other tap |

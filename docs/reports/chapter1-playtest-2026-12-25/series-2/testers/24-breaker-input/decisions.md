@@ -24,3 +24,6 @@
 
 ## D8 Level 2 stat point
 - Heart (scales LEECH, THORNS, MERCY). Max VITAE 158 to 164.
+
+## D9 Rest at the Moored Ship
+- Rest restores only the missing 3 VITAE, upgrade free. Upgraded Rose Wrap (THORNS 3 to 4). Again: yes. HOLD to confirm was not obvious (double tap does nothing).
