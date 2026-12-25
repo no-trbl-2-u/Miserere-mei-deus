@@ -36,3 +36,4 @@ Knowing the rules changed: Finish over Spare, BODY over other stats, never trust
 - Net-Mender rematch L8: opened heart->body->mind, then Cracking Swing+ first for vulnerable, finisher with gold die. Took Reclaim (deal 12 + heal).
 - Bilge-Stalker L8: Cracking Swing+ first again (129->52), mend, finish with Reclaim. Took Double-Edged.
 - Long Pier (Brine-Widow): Word for vulnerable, Searing Mend/Cracking Swing finish. Took no card (lean deck; offers were situational).
+- West Cliff Road rest: VITAE full, upgraded Reclaim (6->8 base). Rest says Cave Choir and Glass-Boy are back (elite respawn).
