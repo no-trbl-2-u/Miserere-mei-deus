@@ -28,3 +28,4 @@
 25. Hazard 2 (088): mana dice colour did not match any staged card, and nothing said which colour a card needed; fell short at 66%. Sev 3.
 26. Hazard APPLY did nothing when the die colour did not match, with no message (River Meadow). Sev 3. GUESS on cause.
 27. Hazard cards overlap in hand; dragging one often picks the neighbour, and undoing costs timer seconds. Sev 3.
+28. Keep Gate asks for "the key" and Lighthouse for "The Paid Key"; nothing says where to look, and the journal lists only the boat errand. Sev 3.

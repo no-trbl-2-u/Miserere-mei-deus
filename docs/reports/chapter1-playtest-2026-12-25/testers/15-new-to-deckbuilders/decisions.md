@@ -32,3 +32,4 @@ Put Siphon on a die early. Play Word before attacks. Red then blue then purple d
 - Riverbank treasure: goods (2 minor potions, Flame Guard, 6 shillings).
 - Manor Road hazard: 76%, fail (-VITAE, potions). 0 of 5 hazards passed.
 - Walled Manor: removed a Ward (5), upgraded Siphon, tempered dice, rested.
+- Clifftop Chapel hazard: 26%, fail, -VITAE and a max-VITAE scar until rest. 0 of 6 hazards passed. Dragged dice did not attach to the card I aimed at.

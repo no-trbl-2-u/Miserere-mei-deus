@@ -8,3 +8,4 @@
 - Hazard 3 (The Wreck, 108): 77%, fail. 0 of 3 hazards passed.
 - Hazard 4 (River Meadow, 120): 55%, fail.
 - Hazard 5 (Manor Road, 123): 76%, fail.
+- Hazard 6 (Clifftop Chapel, 130): 26%, fail, scar. A new player cannot learn this from the screen.
