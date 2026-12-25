@@ -1005,3 +1005,34 @@
 {"t":"2026-12-25T17:15:54.642Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
 {"t":"2026-12-25T17:16:00.523Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T17:16:00.938Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:16:08.518Z","screen":"/exploration","action":"tap","args":["310","310"]}
+{"t":"2026-12-25T17:16:11.407Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:16:11.691Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:16:13.684Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:16:18.408Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:16:19.931Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:16:25.648Z","screen":"/rest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:16:25.714Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:16:27.514Z","screen":"/rest","action":"shot","args":["rest","moored-ship"],"file":"shots/027-rest-moored-ship.webp"}
+{"t":"2026-12-25T17:16:27.514Z","screen":"/rest","action":"note","text":"full VITAE: upgrade not rest"}
+{"t":"2026-12-25T17:16:27.563Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:16:31.287Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:16:31.380Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:16:34.230Z","screen":"/rest","action":"shot","args":["rest","upgrade-pick"],"file":"shots/028-rest-upgrade-pick.webp"}
+{"t":"2026-12-25T17:16:34.253Z","screen":"/rest","action":"tap","args":["44","544"]}
+{"t":"2026-12-25T17:16:35.781Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:16:35.869Z","screen":"/rest","action":"tap","args":["116","544"]}
+{"t":"2026-12-25T17:16:37.395Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:16:40.458Z","screen":"/rest","action":"tap","args":["194","544"]}
+{"t":"2026-12-25T17:16:41.985Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:16:42.067Z","screen":"/rest","action":"note","text":"upgrade Blow 5 to 7"}
+{"t":"2026-12-25T17:16:42.094Z","screen":"/rest","action":"tap","args":["195","666"]}
+{"t":"2026-12-25T17:16:45.827Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:16:45.913Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:16:48.646Z","screen":"/rest","action":"note","text":"upgrade Crack the Armour (engine of the deck): HOLD button needs long press"}
+{"t":"2026-12-25T17:16:50.690Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T17:16:54.407Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:16:54.474Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:16:56.101Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:17:00.966Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:17:01.437Z","screen":"/exploration","action":"look","args":[]}
