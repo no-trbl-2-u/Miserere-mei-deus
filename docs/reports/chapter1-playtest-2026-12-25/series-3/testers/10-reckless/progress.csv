@@ -17,3 +17,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Back Lanes hazard (fell short)",5,85,128,"16","Healing Potion x2, Greater x2, Minor x1"
 "after Harbour Town village",5,85,94,"15: Ward removed; Blood for Blood+ x2; dice honed x8","Healing x2, Greater x2, Minor x1"
 "after Upper Town",5,77,109,"15","Healing x2, Greater x2, Minor x1"
+"after Cliff Crossroads, level 6, potion",6,137,127,"15","Greater x1, Healing x2, Minor x1"
