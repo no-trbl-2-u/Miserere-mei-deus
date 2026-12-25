@@ -26,3 +26,7 @@
 
 ## Cliff Road rest
 - Options: sleep (+44) or upgrade a card. Picked upgrade Double-Edged 9>13 (twice): 162/206 is enough. Again: yes.
+
+## The Wrecker (elite)
+- Never ended a turn with GUARD (it gains WARD). Word > Double-Edged+ > Blood for Blood, leech statuses. Open Hand vs Owed in Blood: tried Open Hand on retry, MERCY heals the foe first; would not use again on a burn race.
+- Brooch: wear now (empty relic slot, +5 MIND). Again: yes.

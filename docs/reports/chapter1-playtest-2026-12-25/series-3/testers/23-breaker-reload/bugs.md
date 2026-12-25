@@ -67,3 +67,9 @@ Any event route (/cutscene, /hazard, /rest, /item-reward, /quest, /cache) reload
 - GUESS: smithy changes save only on leaving by the button; most were dropped and refunded, 91 > 85 so some hones may have stayed. Dice not re-checked.
 - Expected: each paid hone/upgrade saved at once, or a warning.
 - CONFIRMED later: a rest-site upgrade shows as "Double-Edged+" in the deck and survives reload (shot 142, log 18:0x). No "+" card existed after the smithy reload, so the paid smithy upgrade was lost (SEEN). Combat's higher numbers were stat scaling, not the upgrade.
+
+## B10. Elite killed by THORNS: no Spare/Finish choice, no XP (sev 3)
+- First run: killing The Wrecker with Double-Edged+ opened "It lies still and does not ask. Spare / Finish" (shot 144).
+- Retry after reload: the Rose Wrap thorns killed it at END. Went straight to the relic screen. No Spare/Finish, victory screen shows "Shillings +21" only, XP bar unchanged (18 XP to level 6 before and after) (SEEN).
+- GUESS: thorns/turn-end kills skip the mercy branch. Elite may award no XP in any case (first run not reached).
+- Frequency: 1 of 1.

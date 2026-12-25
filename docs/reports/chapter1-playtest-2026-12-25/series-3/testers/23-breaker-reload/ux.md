@@ -13,3 +13,4 @@
 - [2] Hazard: dragging a die onto a staged card often did nothing (2 of 3 drags), no feedback. GUESS: drop target smaller than the card.
 - Delight: reload with a level-up point staged but not committed keeps the level and the unspent point (shot 136).
 - [2] Combat: "only a BODY or WILD die can power Blood for Blood" shown on a wrong die (shot wrong-card-body-die-msg). Delight: says exactly why.
+- [2] Reload on the "Spare / Finish" prompt restarts the whole elite fight (240 HP) instead of reopening the prompt (shots 144-145). The win is discarded.
