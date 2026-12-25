@@ -10,3 +10,6 @@
 - Card reward: took nothing (all mercy cards heal the foe). Again: yes.
 - Crack the Armour before Blows: Vuln stacked to 105%. Again: yes.
 - F4: a die on a card can be cancelled by dragging the staged card down (useful); took rare Open Vein.
+## F5 Net-Mender (repeat foe)
+- LEECH stacking (Siphon, Fever, Open Vein) plus 105% Vuln: strong. Again: yes.
+- Level 2: point into BODY at once (vs Heart/Mind). VITAE max 158 -> 170. Screen does not say what a stat does. Again: unsure.
