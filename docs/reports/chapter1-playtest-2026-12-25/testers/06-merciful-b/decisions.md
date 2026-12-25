@@ -100,3 +100,11 @@
 ## Card reward 12
 - Options: Draw the Fever, Vigil, Weight of Grace, or nothing.
 - Pick: Vigil (MERCY and heal every turn). Why: my burst cards and Absolve at Dawn are dead without MERCY. Again? Yes.
+
+## Fight 13: Bilge-Stalker (Hamlet Rise, level 6, 156 VITAE)
+- Pick: turn 1 Word + Grace Called Due + Vigil (156 -> 114); then Rose Wrap and Absolve at Dawn, then a second burst.
+- Outcome: won, about 7 rounds, VITAE 127 -> 161. The fastest and healthiest fight since the start. Again? Yes, this is the way to play it.
+
+## Card reward 13
+- Options: Weight of Grace, Grace Called Due (second), Dawn Bulwark, or nothing.
+- Pick: Weight of Grace (DEAL 2x the foe's MERCY). Why: the deck lacked damage. Again? Yes.
