@@ -16,3 +16,4 @@
 - [2] Reload on the "Spare / Finish" prompt restarts the whole elite fight (240 HP) instead of reopening the prompt (shots 144-145). The win is discarded.
 - [1] Memoir chronicle repeats "a foe falls." under every kill: filler. Quest tracker tap opens Memoir, not the map target.
 - [3] Hazard (Clifftop Chapel): free card lines apply on staging and can be negative (Escape -3); cards cannot be unstaged; result reads "0% OF THE GOAL" with Force 12/19; failing still pays +15 XP and two potions (shot 149). Expected: undo before CONFIRM, and a clear fail reason.
+- [3] Hazard: APPLY on a staged card locks it with no die, and a locked card refuses dice. APPLY reads as "confirm my die", so dice end unspent (Manor Road, 3 dice unused). Fix: label it "PLAY FREE", allow a die on a locked card.
