@@ -47,3 +47,5 @@
 - Took UPGRADE INSTEAD (Steady Pulse HEAL 2/5 -> 4/7). Deck stays 12; all three rares need other engines. Yes.
 ## Hazard: Clifftop Chapel
 - Failed: APPLY was covered, clock ran out. Again: I would play free lines first and CONFIRM early.
+## Cache: Boat Sheds (take a card / take the goods)
+- Meant the goods; my tap hit the card button. The card (Gentle Debt, MERCY 4, DRAW 1) was added with no preview or decline. Would pick goods.

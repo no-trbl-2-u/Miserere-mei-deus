@@ -88,3 +88,4 @@
 ## Delights (elite)
 - UPGRADE INSTEAD with the card named; BAIT warning "End your turn with GUARD up" is plain. shots/177, 170.
 47. **Hazard APPLY under the hand fan** (see bugs 4). Sev 4. shots/184.
+48. **Cache "take a card" adds a random card with no preview or decline**, and "ledger" text does not say what each branch gives. Sev 3. shots/199-200.

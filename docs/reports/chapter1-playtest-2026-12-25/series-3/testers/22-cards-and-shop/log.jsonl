@@ -2624,3 +2624,21 @@
 {"t":"2026-12-25T17:54:52.793Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:54:52.795Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:54:56.196Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:55:00.073Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:55:02.460Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:55:02.875Z","screen":"/exploration","action":"shot","args":["map","hamlet"],"file":"shots/198-map-hamlet.webp"}
+{"t":"2026-12-25T17:55:11.794Z","screen":"/exploration","action":"tap","args":["116","408"]}
+{"t":"2026-12-25T17:55:14.189Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:55:14.790Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:55:16.995Z","screen":"/exploration","action":"note","text":"treasure: Boat Sheds"}
+{"t":"2026-12-25T17:55:17.320Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:55:21.538Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:55:21.579Z","screen":"/cache","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"treasure: Boat Sheds\"; tap \"TRAVEL HERE\"; wait 3500; tap \"SKIP\"; wait 3000; shot cache boat-sheds; see; look"}
+{"t":"2026-12-25T17:55:25.250Z","screen":"/cache","action":"shot","args":["cache","choice"],"file":"shots/199-cache-choice.webp"}
+{"t":"2026-12-25T17:55:25.250Z","screen":"/cache","action":"note","text":"cache: take the goods (card offers so far unused)"}
+{"t":"2026-12-25T17:55:25.296Z","screen":"/cache","action":"tap","args":["TAKE","2"]}
+{"t":"2026-12-25T17:55:29.016Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:55:29.090Z","screen":"/cache","action":"shot","args":["cache","goods"],"file":"shots/200-cache-goods.webp"}
+{"t":"2026-12-25T17:55:29.146Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T17:55:34.860Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:55:38.740Z","screen":"/exploration","action":"wait","args":["3000"]}

@@ -16,4 +16,5 @@ stop,level,health,money,deck,relics_and_gear
 "after rest Cliff Road",3,190,90,"Blow x2, Draw the Fever, Siphon+ x2, Ward x2, Word x2, Rose Wrap, Steady Pulse, Briar Surge (12)","unchanged"
 "after fight 11 Lighthouse Path",5,193,111,"Blow x2, Draw the Fever, Siphon+ x2, Ward x2, Word x2, Rose Wrap, Steady Pulse+, Briar Surge (12)","unchanged"
 "after hazard Clifftop Chapel (failed)",5,199,111,"unchanged","unchanged; potions +1"
-"after fight 12 Fishing Hamlet",5,215,129,"unchanged (12)","unchanged"
+"after fight 12 Fishing Hamlet",5,206,129,"unchanged (12)","unchanged"
+"after cache Boat Sheds",5,206,129,"+Gentle Debt (13)","unchanged"
