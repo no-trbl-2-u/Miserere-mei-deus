@@ -4,3 +4,5 @@
 2. Trial-card developer notes on reward detail. Steps: win, long-press a reward. Expected: no "sub-lane" text. 3/3 cards opened. shots/031, 033. No page error.
 3. A Barnacle can be staged with a die: the board shows "APPLY · MIND DIE"; tapping it silently returns it. Expected: refusal text, or cannot stage. 1/1. shots/065. No page error.
 4. Hazard APPLY button is half covered by the hand fan on two-meter (risk) routes at 390x844: taps on its centre do nothing. Steps: Clifftop Chapel (or Back Lanes), stage a card, drop a die, tap APPLY at centre (y682): nothing; tap its top edge (y673): locks. 2 hazards of 2 risk routes. shots/184. No page error. Cost: Chapel failed (-12 VITAE, scar).
+5. After an elite reward UPGRADE INSTEAD + HOLD the screen is /memoir instead of the map. 2/2 (Wrecker, Half-Taken). shots/179. No page error.
+6. Map: taps on some drawn road ends show no panel (west of the windmill, sea cave chain); no "sealed" message. Seen several times, log 18:03-18:09. GUESS whether fog or a shut road.
