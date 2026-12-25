@@ -12,3 +12,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Quay-Crab (south fork)",3,11,169,182,5,won,0,low,hand
 "foothills (hazard)",3,11,182,182,1,lost,0,low,hand
 "river meadow (hazard)",3,11,182,177,1,lost,0,low,hand
+"manor road (hazard)",3,11,177,171,1,lost,0,low,hand

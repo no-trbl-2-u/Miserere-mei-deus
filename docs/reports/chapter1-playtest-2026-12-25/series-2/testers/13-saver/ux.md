@@ -13,3 +13,4 @@
 - [3] Map: the quest names no place or direction (find the men of the boat); with ~40 nodes I wander (SEEN, 13 fights in). Fix: mark the quest node or region.
 - Fight UI: after the reserve die appears, staging allows two cards at once and the dice row moves (y 400 vs 499); drags that worked before do nothing (SEEN, fight at south fork).
 - [2] Hazard: 94% of goal = fail; score line says 'FORCE 20, ESCAPE -2 => 18' only after staging; hard to plan in 60 s.
+- [4] Hazard puzzle: a card dragged into the play area cannot be taken back (tried drag down and tap), so one stray drag (the cost card Pawned Breath, -2/-2) cost the whole puzzle: 7% of goal, -6 VITAE and -5 max (SEEN, Manor Road). Fix: drag back to hand unstages until CONFIRM.
