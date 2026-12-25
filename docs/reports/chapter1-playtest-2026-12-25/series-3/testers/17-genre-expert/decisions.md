@@ -42,7 +42,7 @@
 
 ## 11. Saltwick Swarm (elite, 147 VITAE)
 - Options: Flee/Withdraw or fight at 159/164; hold Globals for a matching die.
-- Picked: fight; Slow Drip+ and Nothing Wasted as permanent PAID; Open Hand once or twice; emptied the hand before the Drown in Light danger.
+- Picked: fight; Slow Drip+ and Nothing Wasted as permanent PAID; Open Hand once; emptied the hand before the Drown in Light danger.
 - Result: 147->0 in 10 turns, VITAE 162. LEECH reached ~20 per tick. Again: yes.
 
 ## 12. Elite rewards
@@ -76,7 +76,7 @@
 
 ## 21. Cliff Road rest and Lighthouse Path elite
 - Rest at full VITAE: upgraded Slow Drip to ++ (LEECH 3). Again: yes.
-- The Wrecker (240): Rose Wrap, Slow Drip++, Callus, Nothing Wasted+ all permanent, GUARD up each turn against the Bait. 240 to 0 in about 7 turns. Level 6, HEART.
+- The Wrecker (240): Rose Wrap, Slow Drip++, Callus, Nothing Wasted+ all permanent, GUARD up where I had a Ward, against the Bait. 240 to 0 in about 7 turns. Level 6, HEART.
 
 ## 22. Keep Causeway: The Half-Taken (elite, 264)
 - Fight or walk around: fought at full VITAE. Five Globals permanent by turn 4; 264 to 0 in about 5 turns. Again: yes.
