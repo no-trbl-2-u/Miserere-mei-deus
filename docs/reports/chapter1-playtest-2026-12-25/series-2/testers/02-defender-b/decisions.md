@@ -8,3 +8,11 @@
 ## Fight 1 (Quay-Crab)
 - Rose Wrap FREE early and again late: THORNS reflect carried the fight (SEEN log). Again: yes.
 - Draw the Fever LEECH + Word VULN before DEALs. Again: yes.
+
+## D2 Road out of Gallows Crossroads
+- Options: Field Road (north, battle) / South Fork (river and manor, battle)
+- Picked: Field Road. Why: quest points to wreck/sea; South Fork names river/manor. Again: yes.
+
+## D3 Reward (Coralback)
+- Options: Call Back a Kindness (Merciful), Gather Thistles (DRAW 2, THORNS 2), Open Vein (Blood Price)
+- Picked: Gather Thistles. Why: only Defender-style (THORNS). Again: yes.
