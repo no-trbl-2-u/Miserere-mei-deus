@@ -156,6 +156,13 @@ describe('a worn piece', () => {
         expect(vm.set?.places.find((p) => p.open)?.state).toBe('worn');
     });
 
+    it('that does not count says why, and one that counts does not', () => {
+        const line = 'Set: Blood Price. Wear a Blood Price relic to count it.';
+        expect(panel([BLADE, MAIL], [], BLADE.id).noKeyLines).toEqual([line]);
+        expect(panel([BLADE, MAIL], [], MAIL.id).noKeyLines).toEqual([line]);
+        expect(panel([BLADE, MAIL, RUBY], [], MAIL.id).noKeyLines).toEqual([]);
+    });
+
     it('leaves the window as it is, its own pane marked', () => {
         const { player } = storeWith([RING, RUBY]).getState();
         const preview = selectSatchelPreview(player, RUBY.id);

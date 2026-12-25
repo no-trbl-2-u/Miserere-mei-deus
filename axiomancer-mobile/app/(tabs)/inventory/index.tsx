@@ -47,7 +47,8 @@ export default function InventoryScreen() {
     // Tap a window pane (weapon, armor or one relic position) to filter the sack
     // to pieces that fit it. selectedRow === null when no row is picked;
     // picking a row goes back to the gear. Re-tapping the same row
-    // clears the pick. Wearing from the sack goes into the picked row.
+    // clears the pick. A relic goes into the picked row when that is empty, or
+    // takes its place when all three are worn; while another is free, it fills that.
     const [selectedRow, setSelectedRow] = useState<DockRowId | null>(null);
     // Anything but gear clears both filters; picking a set goes back to the gear.
     const onTabPress = useCallback((tab: InventoryTab) => {
@@ -96,7 +97,7 @@ export default function InventoryScreen() {
         [openItemId, picks, player],
     );
     const windowVm = useMemo(() => selectSatchelWindow(player, preview), [player, preview]);
-    const previewing = preview !== null && preview.player !== player;
+    const previewedRow = preview !== null && preview.player !== player ? preview.row : null;
 
     // The open piece's own pane closes the panel and keeps the pick; any other
     // pane is a filter, and closes it too. A picked pane reports null.
@@ -138,9 +139,9 @@ export default function InventoryScreen() {
     const { drag, ghost } = useDockDrag({ onDrop });
     const { register, gestureFor } = drag;
     const getRowPayload = useCallback(
-        // A previewed pane may show a piece that is not worn: nothing to drag.
-        (id: DockRowId) => (previewing ? null : dockDragPayloadForRow(store.getState().player, id)),
-        [store, previewing],
+        // The previewed pane shows a piece that is not worn: nothing to drag.
+        (id: DockRowId) => (id === previewedRow ? null : dockDragPayloadForRow(store.getState().player, id)),
+        [store, previewedRow],
     );
     const itemGesture = useCallback(
         (item: InventoryItemRow) => item.category === 'equipment'

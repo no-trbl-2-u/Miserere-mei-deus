@@ -179,7 +179,7 @@ function lossesOf(player: Character, after: Character, item: Equipment, against:
     ];
 }
 
-/** Weapons and armor that stop counting, and the open piece when it would not count. */
+/** Weapons and armor that stop counting, and the open piece when it does not count, worn or about to be. */
 function noKeyLinesOf(player: Character, after: Character, item: Equipment): string[] {
     const counts = (body: Character, laneId: string | null) => wornSets(body).some((set) => set.laneId === laneId);
     const uncounted = [after.equipment.weapon, after.equipment.armor].filter((piece): piece is Equipment => {
@@ -188,7 +188,11 @@ function noKeyLinesOf(player: Character, after: Character, item: Equipment): str
         if (laneId === null || counts(after, laneId)) return false;
         return piece.id === item.id || counts(player, laneId);
     });
-    return [...new Set(uncounted.flatMap((piece) => itemSetLines(after, piece)?.line ?? []))];
+    // A worn open piece is off in `after`, so what it does now is asked of the player.
+    const idle = isWornId(player.equipment, item.id) && item.slot !== 'relic' && !counts(player, pieceSet(item))
+        ? itemSetLines(player, item)?.line ?? []
+        : [];
+    return [...new Set([idle, uncounted.flatMap((piece) => itemSetLines(after, piece)?.line ?? [])].flat())];
 }
 
 function equipmentPanel(state: GameStore, item: Equipment, picks: SatchelPanelPicks): SatchelPanelViewModel {
