@@ -1970,3 +1970,19 @@
 {"t":"2026-12-25T17:34:07.861Z","screen":"/combat-encounter","action":"look","args":[]}
 {"t":"2026-12-25T17:34:13.009Z","screen":"/combat-encounter","action":"shot","args":["fight10","victory-level5"],"file":"shots/065-fight10-victory-level5.webp"}
 {"t":"2026-12-25T17:34:13.108Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"TAKE NOTHING\"","line":"shot fight10 victory-level5; tap \"TAKE NOTHING\"; wait 3000; tap 134 811; wait 1500; tap \"ASCEND\"; wait 1500; tap 354 346; wait 500; tap \"COMMIT\"; wait 1500; see; look"}
+{"t":"2026-12-25T17:34:18.755Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:34:24.914Z","screen":"/combat-encounter","action":"drag","args":["195","650","195","300","500"]}
+{"t":"2026-12-25T17:34:26.690Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:34:27.009Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
+{"t":"2026-12-25T17:34:27.487Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:34:27.488Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:34:30.880Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:34:31.206Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:34:33.601Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:34:34.050Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T17:34:36.513Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:34:36.775Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T17:34:38.235Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:34:39.030Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T17:34:41.472Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:34:41.883Z","screen":"/character","action":"look","args":[]}
