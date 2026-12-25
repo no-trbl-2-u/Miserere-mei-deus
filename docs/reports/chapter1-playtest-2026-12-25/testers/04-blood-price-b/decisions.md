@@ -27,3 +27,6 @@
 - Goal Force+Escape 27, 60 s. Staged all cards, 2 dice on two cards; reached 23 (85%). Lost 5 VITAE, gained 5 XP and a potion. Again: put dice on the biggest card first; do not stage cards with negative free values before checking totals.
 ## Moored Ship (aid)
 - Rest (+5) or upgrade. Upgraded Rose Wrap (THORNS 3 to 4). Again: yes; rest was worth only 5.
+## Fight 7 (Coralback 2) and Reward 5
+- Missing VITAE stayed under 10, so Collect the Debt was only guard 3. Again: skip the card in a deck that heals this well.
+- Offer: Purifying Light, Shared Mending, Lacquer the Plate. Took nothing. Again: yes.

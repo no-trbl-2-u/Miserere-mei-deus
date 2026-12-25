@@ -5,3 +5,4 @@
 - Quay-Crab 2 (L3, 81): easy; 149 to 151, 5 rounds (ended above start).
 - Net-Mender 2 (81): easy; 151 to 154, 6 rounds.
 - The Wreck: first hazard failed at 85%; unfair on first sight because of the clock.
+- Coralback 2 (L4, 93): easy; 165 to 170, 6 rounds. Healing outpaces the VITAE cost, so 'missing VITAE' payoffs never switch on.
