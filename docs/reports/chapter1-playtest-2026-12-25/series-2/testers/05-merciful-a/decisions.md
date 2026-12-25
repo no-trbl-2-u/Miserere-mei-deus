@@ -16,3 +16,6 @@
 14. Moored Ship rest: upgrade over 23 VITAE heal (HP 141/164). Mended Wrath+ (HEAL 4->6). Would repeat.
 15. Reward 7: Shared Mending over Bloodletting / Cracking Swing. Merciful.
 16. Pier End cache: goods over card (deck at 17). Got 2 potions + 8 shillings.
+17. Mercy check on Cave Choir: Finish (elite XP + card; spare pays no XP).
+18. Elite reward: second Absolve at Dawn over Steady Pulse / Open Vein / random upgrade. Would repeat.
+19. Route: sea cave -> Cave Face; the fishermen camp is behind the elite.
