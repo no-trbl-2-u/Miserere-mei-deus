@@ -9,6 +9,9 @@ import type { Card } from '../types';
 /** The BARNACLE word's card: a foe's move puts it in your hand. */
 export const BARNACLE_ID = 'barnacle';
 
+/** The most Barnacles a hand holds; a move adds only up to this. */
+export const BARNACLE_HAND_CAP = 3;
+
 /**
  * BARNACLE: a Curse that holds a hand slot. It cannot be played or scrapped;
  * it falls off when you spend a body die on a card (`combat.engine.ts`).

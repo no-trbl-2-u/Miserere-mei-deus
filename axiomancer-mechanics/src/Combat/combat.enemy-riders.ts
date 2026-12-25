@@ -31,7 +31,7 @@
 
 import type { Enemy, EnemyMoveRider, EnemyMoveRiderKind } from '../Enemy/types';
 import { lookupEffect, applyEffect } from '../Effects';
-import { BARNACLE_ID, PLEDGE_ID } from '../Cards/library/enemy-curses.cards';
+import { BARNACLE_HAND_CAP, BARNACLE_ID, PLEDGE_ID } from '../Cards/library/enemy-curses.cards';
 import { isCurseCard } from './combat.card-program';
 import { wordsOf } from './combat.enemy-words';
 import { elementsOnFoe, foeInferno, initElementState, weatherEvents, yourInferno } from './combat.elements';
@@ -517,10 +517,13 @@ function gainWard(state: CombatEncounterState, n: number, events: CombatEvent[])
 
 /** `n` Barnacle Curses join your hand. */
 function addBarnacles(state: CombatEncounterState, n: number, events: CombatEvent[]): CombatEncounterState {
+    const held = state.hand.filter(h => h.cardId === BARNACLE_ID).length;
+    const count = Math.max(0, Math.min(n, BARNACLE_HAND_CAP - held));
+    if (count === 0) return state;
     const words = wordsOf(state);
     let uid = words.barnacleUid ?? 0;
-    const added = Array.from({ length: n }, () => ({ uid: `bn${++uid}`, cardId: BARNACLE_ID }));
-    events.push({ kind: 'enemy-word', word: 'barnacle', op: 'gained', amount: n });
+    const added = Array.from({ length: count }, () => ({ uid: `bn${++uid}`, cardId: BARNACLE_ID }));
+    events.push({ kind: 'enemy-word', word: 'barnacle', op: 'gained', amount: count });
     return { ...state, enemyWords: { ...words, barnacleUid: uid }, hand: [...state.hand, ...added] };
 }
 
