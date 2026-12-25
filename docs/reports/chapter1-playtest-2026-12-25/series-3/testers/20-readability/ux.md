@@ -59,3 +59,4 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 - delight | After rest: "The Glass-Boy is back at The Lighthouse Path." Says exactly what rest cost.
 - 2 | Quest banner on the map still says "The Boat on the Rocks" after I accepted "The Saint Beneath" and "The Paid Key"; no quest switcher seen. SEEN. Fix: show the tracked quest and a way to switch.
 - 3 | Quest "The Boat on the Rocks" gives no direction and no map marker for the Fishermen's Camp. I searched about 25 minutes of hops; the road showed only as a tiny dark icon after I stood at the Clifftop crossroads at half zoom. SEEN log 17:55-18:45Z. Fix: a quest pin, or name the direction in the text.
+- delight | Hazard cleared screen: large "CLEARED", "100% of the goal", gains and losses listed. Staged cards turn green "LOCKED". SEEN Tower Switchbacks.
