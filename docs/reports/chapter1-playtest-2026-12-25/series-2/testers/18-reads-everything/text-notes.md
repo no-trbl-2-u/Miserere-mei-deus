@@ -23,3 +23,7 @@
 - Harbour Steps: "Steps worn hollow by the town going down to see what the sea has brought."
 - Quay-Crab (2nd) death: "The shell parts along a seam the winters opened years ago, and the claw keeps its hold on nothing. The tide comes in over it as the tide came in over all it fed on."
 - Level up: "“the page turned itself.”" (lowercase sentence), "keep deliberating"
+- Pier node: "Each house that voted took its share. They drink to the sale each year."
+- Pier scene: "On the pier stands an iron post with a fire pan at its head, where a flame was kindled each dusk from the lamp in the tower." / "Thirty years gone the council sat one evening and sold that lamp to the lord of the keep by a show of hands. Each house that raised a hand was paid in coin, and no word of it was sent to the ships." / "That night the sea came up the harbour steps as far as the third stair and stood there until morning, black and without wave, and went down again." / "By the iron post a drowned man is mending. He raised his hand the night the lamp was sold. His share bought new nets. This is the last of them."
+- Contradiction: a second Net-Mender (same art, same death line "The tide comes up the harbour steps to the first stair tonight, and no farther.") after I killed him at the Quay End.
+- "Thirty years gone" (pier) and "Thirty years ago" (map banner) agree.

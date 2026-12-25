@@ -21,3 +21,5 @@
 | 2 | combat drag | touched card is the one staged | overlapped hand: the wrong card was picked up 6+ times | tangle-0-turns | widen visible strip / tap to lift |
 | 3 | Blood for Blood | face numbers match what happens | face says "DEAL 3x X" (36 at X=12) but body scaling made it 23; Blow's face IS scaled | bfb-x12 | print scaled formula |
 | 2 | Blood for Blood stepper | X defaults to a useful value | X starts at 1; raising to 12 is 11 taps | bfb-x12 | MAX button or hold |
+| 3 | second Net-Mender | unique narrated man appears once | same foe, same epitaph twice | netmender2-end | variant text for repeats |
+| 3 | momentum | docs and popup agree | wheel counts CARD colour; "any" cards paid with a body die do not advance it; game-model says dice | momentum-broken | say "card colour" everywhere, show card colour on face |
