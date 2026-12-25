@@ -3761,3 +3761,22 @@
 {"t":"2026-12-25T18:21:52.999Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:21:57.337Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T18:21:57.763Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:22:07.302Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:22:09.678Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:22:10.016Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T18:22:12.383Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:22:12.595Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T18:22:13.805Z","screen":"/character","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:22:14.058Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T18:22:15.280Z","screen":"/character","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:22:15.555Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T18:22:16.767Z","screen":"/character","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:22:16.989Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T18:22:18.142Z","screen":"/character","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:22:18.341Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T18:22:19.513Z","screen":"/character","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:22:19.730Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T18:22:20.883Z","screen":"/character","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:22:21.317Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T18:22:24.176Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:22:24.569Z","screen":"/character","action":"look","args":[]}
