@@ -20,3 +20,4 @@
 18. **Pier End.** Card vs goods: took goods (healing potion, Bulwark Mace, 8s; driver tap index, I meant card). Kept the Opening Blade.
 19. **Coralback 2.** Held BfB+ until a body/wild die; Owed in Blood armed first; mercy under VULN 150 did 73. Spare vs Finish: Finish (card + XP). Took second Draw the Fever.
 20. **Bilge-Stalker reward.** Blood for Blood#2, Transfusion, Kind Cut: took the second Blood for Blood.
+21. **Level 5.** Heart. No reward card taken (deck 15, keep thin).
