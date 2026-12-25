@@ -17,3 +17,10 @@
 
 ## U13 - map: "walked already" toast (severity 3)
 Screen: /exploration. Expected: tapping a visited node either moves me or says how to get there. Happened: the node looked joined to my position by a long road (the line passes close to the windmill node but runs from the Gallows), and the toast said only "walked already". I read it as the only road to the keep being closed and nearly stopped the run. Screenshot: shots/140. Fix: toast "Not next to you", or walk the path, or route lines clear of nodes they do not join.
+
+## U14 - combat: staged Barnacle (severity 3)
+Screen: /combat-encounter, boss. Expected: with 7+ cards I can pick the one I want. Happened: the fanned hand hid Blow and Deep Well behind Barnacles; drags staged a Barnacle (two at once) which offers "APPLY - FREE" though it cannot be played; I lost one turn's cards. The small X unstages it. Screenshot: shots/150. Fix: Barnacles never stage; spread or scroll a large hand.
+
+## Delights
+- The Keep Gate serjeant and the Far Bank ending: short, clear, earned. SEEN shots/144, shots/157.
+- THORNS answering one boss attack with 462 damage felt great once. SEEN shots/149.

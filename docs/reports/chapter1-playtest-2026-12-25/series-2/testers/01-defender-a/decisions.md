@@ -128,3 +128,20 @@ Plan: Rose Wrap+ first, momentum heart-body-mind for the ghost die, Briar Surge,
 
 ## 43. Keep Gate reward
 Options: wear Mirror Brooch now or satchel. Picked: wear (Defender relic, slot III empty, +5 Mind). Accepted The Saint Beneath.
+
+## 44. The Saint Beneath (boss L8, 640 VITAE)
+Plan: Rose Wrap+ with the first heart or gold die, Briar Surge and Barbed Wall+ for THORNS, Borrowed Light (REFLECT), Overgrowth to double, Spiked Shell+ on an attack turn, Word for VULNERABLE, Deep Well++ to heal. Result: won in 10 rounds, VITAE 200 to 159. One enemy attack at THORNS 116 took the boss from 623 to 161. Again: yes.
+
+## 45. Last rewards
+Options: Gather Thistles, Weight of Grace, Transfusion; Scavenger's Coat now or satchel. Picked: Gather Thistles (Defender); coat to satchel (keep Bracing Coat). Crossed to the Far Bank.
+
+## How to play Chapter 1 my way
+1. Gallows Crossroads first. Take only Defender cards; refuse the rest.
+2. Upgrade Rose Wrap at the West Cliff Road rest. It wins fights alone.
+3. Play Rose Wrap+ PAID as early as possible, then survive.
+4. Add THORNS (Barbed Wall+, Briar Surge), double with Overgrowth, cash in with Spiked Shell+ when the foe shows an attack.
+5. Spend a BODY die on any card to shed Barnacles.
+6. Momentum order heart, body, mind earns a wild ghost die.
+7. Road: Wreck, Sea Cave, Fishermen's Camp (quest 1). Town, Cliff Road, Lighthouse (quest 2, key).
+8. Keep: walk to Gallows Crossroads, West Cliff Road, Keep Causeway (Wreckmaster), Keep Gate (quest 3, wear Mirror Brooch), Sea Keep (boss).
+9. Turn in at the River Bridge, then cross to the Far Bank.

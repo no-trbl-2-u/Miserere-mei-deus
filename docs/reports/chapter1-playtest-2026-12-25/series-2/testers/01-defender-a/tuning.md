@@ -9,3 +9,7 @@
 - Overgrowth doubles an uncapped THORNS total: 27 -> 54 at L5; foe died without any card after it except one Fever. SEEN fights.csv row 11.
 - Hazards: 2 of 5 fell short mainly on my input speed under the 60 s clock (scripted pointer, not a human hand): not evidence on difficulty.
 - **Worst balance finding**: the level 7 elite Glass-Boy (240 VITAE) went 232 -> 0 on one enemy attack at THORNS 80 (Overgrowth x Spiked Shell x VULNERABLE 85%). Elite lasted 6 turns and dealt no meaningful damage. SEEN fights.csv row 14, shots of fight15.
+- Wreckmaster (elite L8, 264 VITAE) at player L7: 5 rounds, 2 VITAE lost. Too easy for a last gate. SEEN fights.csv row 15.
+- Saint Beneath (boss, 640 VITAE): 623 -> 161 on a single enemy attack (THORNS 116, Spiked Shell+ 2x, Word VULNERABLE). 10 rounds, VITAE never below 95 of 200. Too easy for this build; the THORNS total needs a cap. SEEN fights.csv row 16, shots/148, shots/149.
+- Barnacles were the boss's only real pressure: up to 7-8 dead cards in hand. Unfair only without a BODY die; GUESS whether a non-THORNS deck survives it. SEEN shots/150.
+- XP: the boss paid 1280 XP and took the player from level 8 to 15 at the end of the chapter, with no fight left to use it. SEEN shots/151, shots/152.
