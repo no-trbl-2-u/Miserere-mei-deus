@@ -98,3 +98,7 @@
 
 ## Cache: The Old Watchtower
 - "Take a card" over shillings (had 145). The card was not a choice: Gentle Debt (MERCY 7, DRAW 1) was added outright. Expected: a pick of three, or the card shown before committing (also filed in ux.md).
+
+## Cache: The Boat Sheds
+- Took the goods (2 potions, +12 sh) over a forced card. Finding: unvisited adjacent nodes show a gold ring; visited ones do not.
+- Road note: the causeway (Fishing Hamlet, Hamlet Rise, Switchbacks, Watchtower) ends at the watchtower; the way on was not through it. (SEEN /exploration ~13:30)
