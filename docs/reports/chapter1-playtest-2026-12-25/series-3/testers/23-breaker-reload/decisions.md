@@ -30,3 +30,6 @@
 ## The Wrecker (elite)
 - Never ended a turn with GUARD (it gains WARD). Word > Double-Edged+ > Blood for Blood, leech statuses. Open Hand vs Owed in Blood: tried Open Hand on retry, MERCY heals the foe first; would not use again on a burn race.
 - Brooch: wear now (empty relic slot, +5 MIND). Again: yes.
+
+## Siphoning Blade
+- Options: wear now (HEAL 3 per DEAL) or satchel. Picked wear: VITAE 100, deck is all DEAL. Again: yes.

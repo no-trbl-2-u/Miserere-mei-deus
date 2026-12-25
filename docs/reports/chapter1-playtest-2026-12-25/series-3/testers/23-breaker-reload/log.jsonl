@@ -2768,3 +2768,25 @@
 {"t":"2026-12-25T18:14:43.893Z","screen":"/combat-encounter","action":"tap","args":["CONTINUE"]}
 {"t":"2026-12-25T18:14:49.619Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T18:14:49.847Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:14:56.826Z","screen":"/exploration","action":"tap","args":["110","360"]}
+{"t":"2026-12-25T18:15:00.056Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:01.499Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:15:08.212Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:15:11.625Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:15:14.836Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:14.924Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:15:18.135Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:18.207Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:15:21.417Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:22.774Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:15:27.484Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:15:29.368Z","screen":"/item-reward","action":"shot","args":["quest","siphoning-blade"],"file":"shots/147-quest-siphoning-blade.webp"}
+{"t":"2026-12-25T18:15:29.403Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T18:15:34.115Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:15:36.209Z","screen":"/quest","action":"note","text":"breaker: doubletap ACCEPT"}
+{"t":"2026-12-25T18:15:36.340Z","screen":"/quest","action":"doubletap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:15:41.050Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:15:41.118Z","screen":"/quest","action":"shot","args":["quest","after-double-accept"],"file":"shots/148-quest-after-double-accept.webp"}
+{"t":"2026-12-25T18:15:43.038Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:15:47.759Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:15:47.943Z","screen":"/exploration","action":"look","args":[]}
