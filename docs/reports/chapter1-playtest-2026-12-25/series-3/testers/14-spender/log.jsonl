@@ -3977,3 +3977,10 @@
 {"t":"2026-12-25T18:57:48.494Z","screen":"/item-reward","action":"note","text":"wear Mirror Brooch: empty relic slot, +5 MIND, Borrowed Light"}
 {"t":"2026-12-25T18:57:48.565Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
 {"t":"2026-12-25T18:57:51.305Z","screen":"/quest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:57:54.720Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:57:56.796Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:58:00.034Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:58:00.119Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:58:02.507Z","screen":"/quest","action":"note","text":"boss quest accepted"}
+{"t":"2026-12-25T18:58:02.571Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:58:05.674Z","screen":"/exploration","action":"wait","args":["2000"]}
