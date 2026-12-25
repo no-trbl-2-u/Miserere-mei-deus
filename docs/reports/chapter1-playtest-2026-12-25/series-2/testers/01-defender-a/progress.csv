@@ -15,3 +15,4 @@ stop,level,health,money,deck,relics_and_gear
 "The Long Pier (fight)",4,161/176,72,14 cards,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat"
 "The Pier End (treasure)",4,161/176,80,14 cards,"Bulwark Mace (worn), Bracing Coat, Suppliant's Ring, Ruby Signet; potions"
 "River Meadow (hazard, fell short)",4,"154/171 ?",80,14 cards,"same; scar -5 max"
+"Manor Road (hazard, fell short)",4,153/171,86,14 cards,"same; 2 greater + more potions"

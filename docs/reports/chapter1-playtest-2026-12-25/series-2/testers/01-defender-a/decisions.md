@@ -86,3 +86,6 @@ Nothing on screen marks the tower; walked the whole visited graph back to the wi
 
 ## 29. River Meadow hazard (Force 18 AND Escape 10, 60 s)
 44%. -7 VITAE and SCARRED (-5 max until rest). Would do: place dice before APPLY.
+
+## 30. Riverbank cache / Manor Road hazard (goal 13)
+Took goods (2 greater potions). Hazard 11/13; -1 VITAE.
