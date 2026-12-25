@@ -1704,3 +1704,9 @@
 {"t":"2026-12-25T17:38:42.209Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T17:38:42.615Z","screen":"/character","action":"tap","args":["90","707"]}
 {"t":"2026-12-25T17:38:45.055Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:52.084Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T17:38:54.519Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:55.138Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:39:06.323Z","screen":"/exploration","action":"pinch","args":["180","420","0.4"]}
+{"t":"2026-12-25T17:39:08.480Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:39:08.813Z","screen":"/exploration","action":"shot","args":["map","overview-l3"],"file":"shots/138-map-overview-l3.webp"}
