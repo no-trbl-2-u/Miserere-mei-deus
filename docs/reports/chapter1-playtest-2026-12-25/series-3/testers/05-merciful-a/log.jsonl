@@ -1922,3 +1922,7 @@
 {"t":"2026-12-25T17:42:57.593Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:42:57.593Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:43:02.066Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:43:10.040Z","screen":"/exploration","action":"shot","args":["map","bridge"],"file":"shots/045-map-bridge.webp"}
+{"t":"2026-12-25T17:43:10.087Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:43:12.546Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:12.932Z","screen":"/exploration","action":"look","args":[]}
