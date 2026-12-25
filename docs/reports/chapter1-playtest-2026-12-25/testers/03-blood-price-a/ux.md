@@ -10,3 +10,7 @@
 - Cards can be staged, then die, then APPLY: clear and undoable. SEEN shots/026.
 - "only a HEART or WILD die can power Rose Wrap" states the rule at the moment it matters.
 - Map node preview with BACK / TRAVEL HERE stops mis-moves. SEEN shots/018-node-first-fight.webp.
+
+6. [sev 3] Card rewards after both fights were "Merciful set" only; a player wanting another family cannot tell how to get it. SEEN shots/032, 040. (Feel note, not a bug.)
+7. [sev 2] A staged card can be undone by tapping it, but no on-screen text says so. SEEN turn 2 of fight 2 (log).
+8. [sev 2] Hand cards overlap; dragging the middle of a visible card picked its neighbour several times (driver drag; GUESS for a finger). SEEN log, shots/030.

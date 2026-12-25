@@ -11,3 +11,10 @@
 ## 3. Card reward 1
 - Options: What Grace Owes, Shared Mending, Absolve at Dawn (all "Merciful"), or take nothing.
 - Picked: take nothing. Why: no card costs VITAE; a thin deck draws Rose Wrap more often. Again: yes.
+
+## 5. Fight 2, Coralback
+- Same plan as fight 1 (Vulnerable, leech, Rose Wrap). Win in 5 turns on the leech tick. Again: yes.
+
+## 6. Card reward 2
+- Options: Stay the Hand, Mended Wrath, Thornwall (all "Merciful"), or nothing.
+- Picked: Thornwall. Why: no VITAE-cost card offered; it scales the Thorns that Rose Wrap gives. Again: maybe.
