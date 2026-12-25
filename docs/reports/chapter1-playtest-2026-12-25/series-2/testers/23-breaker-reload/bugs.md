@@ -31,3 +31,14 @@
 
 ## B5. Fights open with the same dice and hand (severity 2, GUESS on cause)
 - Three fights in a row (Coralback L2, Net-Mender L3, Coralback L4) started with the identical hand (Blow, Blow, Blow, Word, Draw the Fever) and the identical dice (red, miss, purple, gold). Each was entered after a page reload, so a reload may reseed the fight roll. Makes openings solvable.
+
+## B6. Reload inside a village strands the player (severity 3)
+- Steps: Harbour Town, SHOP, BUY, reload.
+- Expected: the shop or village returns.
+- Actual: dim blank screen with no buttons (SEEN shots/047), then "No settlement here. Only the road." with no button (shots/048). Browser Back reaches the map. The purchase was kept (48 to 42 shillings, shots satchel). 1/1.
+- Same shape as B1: every non-combat event screen dies on reload.
+
+## B7. Browser Back on the Anvil result dialog rolls back the Anvil visit (severity 3)
+- Steps: Harbour Town, BLACKSMITH, UPGRADE A CARD (Blood for Blood), GOOD, HONE heart, press Back on "The edge takes".
+- Expected: both changes kept (or an explicit cancel).
+- Actual: village shows 37 shillings (was 29 after both); deck shows plain Blood for Blood (SEEN shots/052, 053, deck screen about 12:00). Both purchases refunded and lost with no message. Shop purchases, by contrast, survive a reload. 1/1.
