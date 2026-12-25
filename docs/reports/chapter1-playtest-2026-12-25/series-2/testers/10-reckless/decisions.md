@@ -5,3 +5,4 @@
 - Fight3 reward: Spread the Mantle / Call Back a Kindness / Thorn Lash (all MERCY or defence). Took nothing. Would repeat.
 - Level 2 point: HEART / BODY / MIND. Picked BODY (attack scaling; also +12 VITAE). Would repeat.
 - Fight5 reward: Spread the Mantle / Swelling Grace / Remission (no attack). Took nothing.
+- Fight6 mercy: Finish. Reward: Steady Pulse / Weight of Grace / Sanctuary (no attack). Took nothing. Level 3 point: BODY.
