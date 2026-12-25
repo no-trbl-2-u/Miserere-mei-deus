@@ -2157,3 +2157,7 @@
 {"t":"2026-12-25T17:51:39.108Z","screen":"/character","action":"note","text":"Level 5: +1 Heart (10), VITAE 164/188. Took no card (Blood Price set only; Elementalist never offered)."}
 {"t":"2026-12-25T17:51:39.218Z","screen":"/character","action":"tap","args":["93","831"]}
 {"t":"2026-12-25T17:51:42.147Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:51:45.900Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:51:49.549Z","screen":"/exploration","action":"tap","args":["172","190"]}
+{"t":"2026-12-25T17:51:52.484Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:51:52.849Z","screen":"/exploration","action":"look","args":[]}
