@@ -1984,3 +1984,10 @@
 {"t":"2026-12-25T09:42:17.656Z","screen":"/blacksmith","action":"wait","args":["1500"]}
 {"t":"2026-12-25T09:42:17.726Z","screen":"/blacksmith","action":"shot","args":["village","smith-done"],"file":"shots/098-village-smith-done.webp"}
 {"t":"2026-12-25T09:42:17.853Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T09:42:23.613Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 1000; tap 195 788; wait 1000; tap \"TAKE THE ROAD\"; wait 3000"}
+{"t":"2026-12-25T09:42:23.736Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T09:42:35.286Z","screen":"/blacksmith","action":"drag","args":["195","700","195","300","500"]}
+{"t":"2026-12-25T09:42:36.809Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:42:37.669Z","screen":"/blacksmith","action":"drag","args":["195","700","195","300","500"]}
+{"t":"2026-12-25T09:42:39.193Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:42:39.336Z","screen":"/blacksmith","action":"look","args":[]}
