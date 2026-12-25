@@ -52,3 +52,6 @@
 
 ## The Wreck (hazard, quest target)
 - New card set, new rules, 60 s timer. Staged: Unbroken Oath (gold die), Headlong Dive, Sure Footing, Iron Grip (red die). First staged Turn the Stones by mistake; unstaged by a slow drag to the hand. Cleared 27/27 with about 2 s. Again: yes, but read the cards before FACE IT is not possible.
+
+## Moored Ship camp
+- Rest (restores 1 VITAE at near full) or upgrade a card. Upgraded Draw In (GUARD 4 to 6). Again: yes.

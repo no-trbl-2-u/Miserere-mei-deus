@@ -2556,3 +2556,42 @@
 {"t":"2026-12-25T10:01:18.362Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:01:21.983Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:01:23.210Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:01:29.210Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T10:01:31.977Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:01:33.277Z","screen":"/memoir","action":"drag","args":["195","700","195","300","400"]}
+{"t":"2026-12-25T10:01:35.149Z","screen":"/memoir","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:01:38.761Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:01:41.126Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:01:42.094Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:01:43.948Z","screen":"/exploration","action":"tap","args":["125","461"]}
+{"t":"2026-12-25T10:01:46.516Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:01:50.689Z","screen":"/exploration","action":"tap","args":["305","301"]}
+{"t":"2026-12-25T10:01:53.296Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:01:54.206Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:01:57.200Z","screen":"/exploration","action":"note","text":"Moored Ship: a shop/rest node"}
+{"t":"2026-12-25T10:01:57.757Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:02:01.487Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:02:03.848Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:02:06.074Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:02:06.259Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:02:08.486Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:02:08.592Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:02:10.831Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:02:10.941Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:02:14.665Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:02:14.793Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:02:17.131Z","screen":"/rest","action":"shot","args":["camp","first"],"file":"shots/154-camp-first.webp"}
+{"t":"2026-12-25T10:02:17.131Z","screen":"/rest","action":"note","text":"Upgrade, rest would give 1 VITAE"}
+{"t":"2026-12-25T10:02:17.187Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T10:02:19.928Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:02:20.021Z","screen":"/rest","action":"shot","args":["camp","upgrade"],"file":"shots/155-camp-upgrade.webp"}
+{"t":"2026-12-25T10:02:21.711Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T10:02:23.354Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:02:25.619Z","screen":"/rest","action":"note","text":"Upgrade Draw In: kept Guard feeds Bash and Mace"}
+{"t":"2026-12-25T10:02:28.186Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T10:02:30.916Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:02:30.990Z","screen":"/rest","action":"driver-error","error":"no visible text \"GOOD\"","line":"note \"Upgrade Draw In: kept Guard feeds Bash and Mace\"; hold 195 666 2500; wait 2000; see; tap \"GOOD\"; wait 2500; see; look"}
+{"t":"2026-12-25T10:02:33.024Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:02:37.512Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:02:41.699Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:02:42.619Z","screen":"/exploration","action":"look","args":[]}
