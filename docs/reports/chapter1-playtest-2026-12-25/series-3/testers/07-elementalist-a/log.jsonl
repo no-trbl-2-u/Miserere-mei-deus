@@ -1251,3 +1251,6 @@
 {"t":"2026-12-25T17:20:33.196Z","screen":"/character","action":"tap","args":["119","537"]}
 {"t":"2026-12-25T17:20:36.016Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T17:20:36.388Z","screen":"/character","action":"shot","args":["character","level3"],"file":"shots/103-character-level3.webp"}
+{"t":"2026-12-25T17:20:49.010Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:20:51.300Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:20:51.503Z","screen":"/exploration","action":"look","args":[]}
