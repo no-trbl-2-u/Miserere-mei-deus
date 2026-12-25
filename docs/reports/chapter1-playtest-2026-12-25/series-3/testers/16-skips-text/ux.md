@@ -11,3 +11,6 @@ Delights: SKIP on every cutscene, one tap (shots/005). Combat opens with "drag a
 7. SEEN (shots/019-fight4-tangled.webp): TANGLE message ("tangled, the next cards cannot use their FREE line, pay with a die") is clear and in place. Delight. Same for "only a HEART or WILD die can power Siphon".
 8. SEEN (fights 3-4): HUD chips (star n, # n, triangle n) appear with no label; a skipper does not know what they mean. Severity 2. Fix: label on first appearance.
 9. SEEN (fight 1-4): two or three staged cards can sit side by side; good.
+10. SEEN (log ~17:2x): tapping a map node that is not next to you does nothing: no panel, no message (HOWTOPLAY says "This path is sealed"). Skipper assumes a broken tap. Severity 2. Fix: toast "walk one hop at a time".
+11. SEEN (map): character sheet opens from unlabeled bottom icons; level-up point is not announced on the map. A skipper may never spend it. Severity 2. Fix: badge on the icon.
+12. SEEN: quest banner truncates its text ("Ann Greave's brother ...") and gives no direction or marker to the Fishermen's Camp. A skipper wanders. Severity 3. Fix: map pin on the current quest node.
