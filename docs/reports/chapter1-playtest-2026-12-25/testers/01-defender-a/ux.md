@@ -33,3 +33,5 @@
 26. [sev 2] TANGLE tag "2 plays left"/"CAN'T PLAY" is small and easy to miss. SEEN shots/176.
 ## Delight
 - Potion dialog shows "VITAE 41 -> 116 (+75)" before drinking.
+27. [sev 4] Map, finding the way. After the Wreck I could not find a road to the keep: nodes on the keep path are drawn but tapping them gives no panel and no reason. The only reason given anywhere is at The Far Bank ("THE ROAD IS SHUT ... Held by: The Saint Beneath"). The Saint Beneath quest is not listed under ERRANDS. The finished-looking errand "The Boat on the Rocks" keeps the same hint after the Wreck was cleared. No zoom in the web build ("drag . pinch"), so the map cannot be read as a whole. SEEN shots/235, 237, 238.
+28. [sev 2] Map. Travel works only one hop at a time; recrossing the chapter costs many taps. SEEN log 08:3x.
