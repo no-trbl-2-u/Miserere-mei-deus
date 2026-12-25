@@ -10,3 +10,4 @@
 - Bilge-Stalker (L5 vs player 2): 105 VITAE, 159 to 152, 8 rounds. Three levels above and still no threat.
 - Brine-Widow (L5 vs player 3): 165 to 150, 11 rounds; one roll had all four dice blank. Fight long, never dangerous.
 - Reward pool: with the Suppliant Ring worn, every offer guarantees a Merciful card and often three; 3 of 9 screens offered any Blood Price card.
+- Coralback (L5 vs player 3): 156 to 151, 10 rounds. TETHER plus free SACRIFICE lines did 30 damage in one turn. Deck of 19 makes LEECH slower to find.
