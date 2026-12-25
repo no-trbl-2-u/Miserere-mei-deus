@@ -15,3 +15,5 @@
 - [2] Combat: Thorn Lash "DISCARD 1" discarded a card with no choice offered. SEEN after shot 042. Fix: let the player pick, or say "at random".
 - [3] Combat: under TANGLE a drag can leave two cards staged side by side with truncated red text ("# tangled, the next cards..."); unclear which one applies. SEEN shots/051. Fix: one staged card at a time, full sentence.
 - [2] Combat: die positions shift as dice appear or vanish (3, 4 or 5 slots), so muscle memory fails. SEEN shots 050/051.
+- [2] Level up: the COMMIT button sits below the fold with no scroll cue; the point looks spent but is not saved. SEEN shots (commit-below-fold). Fix: pin COMMIT on screen.
+- [1] Level up: stats do not say what they do. Only "MAX VITAE +12" shows for Body. SEEN shot body-plus-one. Fix: one line per stat.

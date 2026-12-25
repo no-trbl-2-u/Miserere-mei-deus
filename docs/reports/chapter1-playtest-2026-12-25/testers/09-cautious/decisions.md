@@ -13,3 +13,6 @@
 | 9 | reward: Vigil, Brimming, What Grace Owes | Brimming | heal plus guard | pending | pending |
 | 10 | reward: Stay the Hand, Thornwall, Steady Pulse, nothing | Thornwall | guard that scales with my thorns | pending | pending |
 | 11 | Net-Mender: TANGLE blocked free lines | powered Blow with a die for the last 1 Vitae | free line unavailable | win | yes |
+| 12 | second Coralback: Rose Wrap global plus Thornwall | keep the thorns up and wait | thorns grew every turn and killed it | win, 2 Vitae lost | yes, against slow foes |
+| 13 | reward: Vigil, Searing Mend, Bloodletting, nothing | nothing | thin deck; Radiance does nothing at full Vitae | - | yes |
+| 14 | level up: +1 Heart, Body or Mind | Body (+12 max Vitae) | only Body showed a survival gain | 160/170 | yes |
