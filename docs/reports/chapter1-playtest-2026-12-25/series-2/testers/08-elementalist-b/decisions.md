@@ -35,3 +35,5 @@ Wear or satchel. Wore it: +5 Heart for LEECH and MERCY. It opens Blood Price, no
 Card or goods. Goods: Greater Healing Potion and 8 shillings.
 ## D18 Harbour Town village
 Shop gear: Siphoning Blade, Scavenger's Coat, Wreck-Salvor's Harness (no Elementalist). Bought none. Removed a Ward (5). Anvil: honed 5 miss faces (15), upgraded a second Blow (5). Would repeat: honing is the best shillings in the game.
+## D19 Level 5 point
++1 heart: MERCY, LEECH and VULNERABLE scale with it.

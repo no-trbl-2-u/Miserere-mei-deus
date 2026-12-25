@@ -7,3 +7,4 @@
 - U5 sev 2: Rose Wrap played PAID by accident when a die drop landed on it; no confirm, and it lasts the whole combat (IN PLAY chip shows infinity).
 - Delight: anvil die faces drawn as a grid; "MISS to MANA" is obvious.
 - U6 sev 2: after several hones the shop reckoning groups them as "5 HONED"; prices are clear only before buying.
+- U7 sev 3: hazard APPLY buttons: tapping APPLY under Read the Wind did nothing visible (no convert, no message). SEEN shots/lanes-result and log 12:29. The goal was missed by 6 Force. Fix: say why apply did nothing.
