@@ -22,3 +22,4 @@
 21. Light Pier Net-Mender: won in 5 at full VITAE. No card taken. Fights are no longer dangerous.
 22. The Wreck (the quest node): hazard Force+Escape 27 in 60s; reached about 70%. Gained 13 XP and two potions, lost 2 VITAE.
 23. Moored Ship camp: upgraded Blow. Quest step still unticked; heading to the ruined keep.
+24. Sea Cave elite (Tithe-Collector 196): won in 8. Level 6: +1 Body. No card taken.

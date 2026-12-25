@@ -15,3 +15,4 @@ stop,level,health,money,deck,relics_and_gear
 "14 The Harbour Light Pier (fight)",5,206/206,92,"unchanged","Opening Blade, Bracing Coat, Suppliant Ring"
 "15 The Wreck (hazard)",5,?,92,"+ healing potion, minor healing potion","Opening Blade, Bracing Coat, Suppliant Ring"
 "16 The Moored Ship (camp)",5,206/206?,92,"Blow upgraded","Opening Blade, Bracing Coat, Suppliant Ring"
+"17 The Sea Cave (elite)",6,?,107,"unchanged","Opening Blade, Bracing Coat, Suppliant Ring"
