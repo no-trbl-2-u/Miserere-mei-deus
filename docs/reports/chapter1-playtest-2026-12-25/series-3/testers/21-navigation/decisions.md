@@ -81,3 +81,9 @@
 - Read the BAIT line ("End your turn with GUARD up") and played no GUARD cards. Uneven Trade (VULNERABLE 144) then Blood for Blood X=12 did 122. Would repeat. Wore Siphoning Blade. Took no card.
 Map: pinch-zoom out then drag showed the whole road net. The road to the eastern castle and its red nodes appeared only after standing on South Fork.
 Keep search: tried windmill, chapel, crossroads and both castles. What worked: walk the start of the chapter again (Gallows Crossroads). Would repeat earlier: check every junction after a quest step for new nodes.
+
+## The Wreckmaster (elite, Keep Causeway, win)
+- T1: Steady Pulse+ (free), Blood for Blood++ X=18 on body die (264 to 167), Siphon on heart die, free Blow/Fever/Scar. Would repeat.
+- T2: no usable die. Free lines only (Rose Wrap, Blood for Blood+, Word, Trade). 154 to 108.
+- T3: Word on mind die (Vulnerable), Ward on body die (clears Barnacle). Tried Salve and Scar Tissue on the wrong die colour first.
+- T4: free Draw the Fever, Blood for Blood++ X=18 on gold die, kill. Reward: took nothing (deck lean).
