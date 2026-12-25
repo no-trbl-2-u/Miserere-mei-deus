@@ -15,3 +15,4 @@
 - End: 2026-12-25T11:11Z. About 2.5 h of play in total.
 - How it ended: STUCK (my judgement). The Keep Gate (Serjeant Dunmore) wants a key; I did not find one. Last boss not reached. 0 defeats.
 - Search limit: not every node was visited. The map does not mark visited nodes, and the sea cave node had no road I could take. So "no key exists" is NOT claimed. Confidence that I was truly blocked rather than missing something: 30/100.
+- stopped: series 1 closed by owner
