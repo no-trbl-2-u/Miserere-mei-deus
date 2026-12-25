@@ -8,3 +8,5 @@
 - Net-Mender (L3, player 2): 164 to 152, 9 rounds. Free global lines (3 turns) make early turns automatic.
 - Coralback (L4, player 2): 146 to 140. Level-4 foe two above the player, no threat: LEECH ignores WARD and scales without limit.
 - Bilge-Stalker (L5 vs player 2): 105 VITAE, 159 to 152, 8 rounds. Three levels above and still no threat.
+- Brine-Widow (L5 vs player 3): 165 to 150, 11 rounds; one roll had all four dice blank. Fight long, never dangerous.
+- Reward pool: with the Suppliant Ring worn, every offer guarantees a Merciful card and often three; 3 of 9 screens offered any Blood Price card.

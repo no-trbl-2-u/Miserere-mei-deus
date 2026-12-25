@@ -7,3 +7,4 @@ stop,level,health,money,deck,relics_and_gear
 "The Wreck (hazard, failed)",2,?,39,"unchanged","unchanged"
 "Harbour Steps (fight)",2,159,51,"10 start + Open the Wound, Slow Drip, Rose Wrap, Open Vein","Opening Blade,Bracing Coat,Suppliant Ring"
 "Bridge Approach (fight)",3,165,66,"10 start + Open the Wound, Slow Drip, Rose Wrap, Open Vein, Scar Tissue","Opening Blade,Bracing Coat,Suppliant Ring"
+"Town Gate (fight)",3,170,81,"10 start + Open the Wound, Slow Drip, Rose Wrap, Open Vein, Scar Tissue","Opening Blade,Bracing Coat,Suppliant Ring"
