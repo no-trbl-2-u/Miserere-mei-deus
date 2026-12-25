@@ -2865,3 +2865,76 @@
 {"t":"2026-12-25T18:15:51.852Z","screen":"/rest","action":"wait","args":["2500"]}
 {"t":"2026-12-25T18:15:52.003Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
 {"t":"2026-12-25T18:15:55.796Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:16:08.716Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:16:12.042Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:16:12.195Z","screen":"/exploration","action":"shot","args":["after-cliff-road","map"],"file":"shots/064-after-cliff-road-map.webp"}
+{"t":"2026-12-25T18:16:12.396Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:16:13.976Z","screen":"/exploration","action":"tap","args":["105","351"]}
+{"t":"2026-12-25T18:16:17.317Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:16:19.076Z","screen":"/exploration","action":"note","text":"Lighthouse Path elite; full health, go"}
+{"t":"2026-12-25T18:16:19.404Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:16:24.629Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:16:24.727Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:16:29.950Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:16:30.069Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:16:32.148Z","screen":"/combat-encounter","action":"tap","args":["ENTER COMBAT"]}
+{"t":"2026-12-25T18:16:37.424Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:16:37.639Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:16:39.762Z","screen":"/combat-encounter","action":"tap","args":["29","113"]}
+{"t":"2026-12-25T18:16:42.008Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:16:47.153Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T18:16:48.245Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:16:48.328Z","screen":"/exploration","action":"note","text":"Wrecker: GUARD at turn end makes it ward. Word (MIND) first"}
+{"t":"2026-12-25T18:16:49.738Z","screen":"/exploration","action":"drag","args":["312","640","195","360","600"]}
+{"t":"2026-12-25T18:16:51.720Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:16:53.288Z","screen":"/exploration","action":"drag","args":["157","508","195","290","700"]}
+{"t":"2026-12-25T18:16:55.578Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:16:55.932Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:16:57.913Z","screen":"/exploration","action":"note","text":"browser back left the fight"}
+{"t":"2026-12-25T18:16:57.997Z","screen":"/exploration","action":"shot","args":["after-back-left-combat","map"],"file":"shots/065-after-back-left-combat-map.webp"}
+{"t":"2026-12-25T18:17:00.796Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:17:04.060Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:17:04.278Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:06.631Z","screen":"/exploration","action":"tap","args":["110","360"]}
+{"t":"2026-12-25T18:17:09.901Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:17:10.203Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:12.180Z","screen":"/exploration","action":"note","text":"star tap gives nothing: the elite is not beaten. tapping own node"}
+{"t":"2026-12-25T18:17:12.217Z","screen":"/exploration","action":"tap","args":["195","397"]}
+{"t":"2026-12-25T18:17:15.986Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:17:18.695Z","screen":"/exploration","action":"tap","args":["285","443"]}
+{"t":"2026-12-25T18:17:22.468Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:17:22.752Z","screen":"/exploration","action":"tap","args":["195","397"]}
+{"t":"2026-12-25T18:17:26.076Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:17:26.341Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:27.816Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:17:33.092Z","screen":"/exploration","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:17:37.201Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:17:37.345Z","screen":"/exploration","action":"shot","args":["wrecker-node-after-travel","map"],"file":"shots/066-wrecker-node-after-travel-map.webp"}
+{"t":"2026-12-25T18:17:37.577Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:40.477Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T18:17:43.770Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:17:44.013Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:17:47.299Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:17:47.565Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T18:17:51.289Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:17:55.089Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:17:55.376Z","screen":"/exploration","action":"tap","args":["285","443"]}
+{"t":"2026-12-25T18:17:59.139Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:17:59.269Z","screen":"/exploration","action":"tap","args":["195","397"]}
+{"t":"2026-12-25T18:18:03.061Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:18:03.341Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:18:05.369Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:18:12.142Z","screen":"/exploration","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:18:14.763Z","screen":"/exploration","action":"note","text":"soft lock: on Wrecker node, no fight, star gives nothing; try reload"}
+{"t":"2026-12-25T18:18:17.532Z","screen":"/combat-encounter","action":"reload","args":[]}
+{"t":"2026-12-25T18:18:23.546Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:18:26.050Z","screen":"/combat-encounter","action":"shot","args":["reload-crash-banner-glass-boy","bug"],"file":"shots/067-reload-crash-banner-glass-boy-bug.webp"}
+{"t":"2026-12-25T18:18:26.115Z","screen":"/combat-encounter","action":"tap","args":["previous session crashed"]}
+{"t":"2026-12-25T18:18:29.328Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:18:29.384Z","screen":"/combat-encounter","action":"shot","args":["crash-report","bug"],"file":"shots/068-crash-report-bug.webp"}
+{"t":"2026-12-25T18:18:29.458Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:36.106Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:36.950Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T18:18:40.988Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:18:44.906Z","screen":"/combat-encounter","action":"reload","args":[]}
+{"t":"2026-12-25T18:18:51.918Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
