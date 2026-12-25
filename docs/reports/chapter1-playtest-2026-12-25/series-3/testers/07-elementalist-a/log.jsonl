@@ -3812,3 +3812,31 @@
 {"t":"2026-12-25T18:47:08.734Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T18:47:08.853Z","screen":"/character","action":"tap","args":["195","385"]}
 {"t":"2026-12-25T18:47:11.630Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:47:19.760Z","screen":"/character","action":"tap","args":["354","364"]}
+{"t":"2026-12-25T18:47:21.044Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:47:21.185Z","screen":"/character","action":"tap","args":["354","364"]}
+{"t":"2026-12-25T18:47:22.453Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:47:22.780Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T18:47:26.046Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:47:26.186Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:47:29.435Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:47:32.251Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T18:47:36.282Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:47:36.402Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:47:39.355Z","screen":"/exploration","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T18:47:41.291Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:47:41.605Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:47:45.822Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:47:45.906Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:47:50.120Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:47:51.638Z","screen":"/quest","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T18:47:55.356Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:47:56.894Z","screen":"/item-reward","action":"note","text":"wear Mirror Brooch"}
+{"t":"2026-12-25T18:47:56.922Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T18:48:00.639Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:48:03.904Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T18:48:07.621Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:48:07.745Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:48:10.980Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:48:13.756Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T18:48:17.793Z","screen":"/exploration","action":"wait","args":["4000"]}
