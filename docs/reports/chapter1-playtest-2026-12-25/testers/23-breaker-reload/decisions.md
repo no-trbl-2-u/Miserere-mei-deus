@@ -8,3 +8,4 @@
 - Coralback: Word first, then Cracking Swing+; vulnerable stacked to 182% and one Blow finished. Would repeat.
 - Reward: Steady Pulse over Returned Twofold (needs SACRIFICE cards I lack) and Prickly Resolve.
 - Level 2: +1 Heart (8), +6 max VITAE.
+- Harbour Town shop: removed Rose Wrap (5 shillings). Would repeat: self-damage.

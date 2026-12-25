@@ -1875,3 +1875,47 @@
 {"t":"2026-12-25T09:42:12.239Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
 {"t":"2026-12-25T09:42:17.976Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T09:42:18.098Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:42:28.580Z","screen":"/exploration","action":"tap","args":["182","254"]}
+{"t":"2026-12-25T09:42:31.314Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:42:31.431Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:42:33.669Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:42:35.201Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:42:35.295Z","screen":"/exploration","action":"tap","args":["52","244"]}
+{"t":"2026-12-25T09:42:38.031Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:42:38.119Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:42:40.055Z","screen":"/exploration","action":"note","text":"Harbour Town village"}
+{"t":"2026-12-25T09:42:40.153Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:42:44.865Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:42:44.916Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:42:46.793Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T09:42:52.507Z","screen":"/village","action":"wait","args":["5000"]}
+{"t":"2026-12-25T09:42:52.560Z","screen":"/village","action":"shot","args":["village","harbour-town"],"file":"shots/142-village-harbour-town.webp"}
+{"t":"2026-12-25T09:42:52.599Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T09:42:54.994Z","screen":"/village","action":"tap","args":["REST"]}
+{"t":"2026-12-25T09:42:58.706Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:42:58.758Z","screen":"/village/rest","action":"shot","args":["rest","harbour"],"file":"shots/143-rest-harbour.webp"}
+{"t":"2026-12-25T09:42:58.800Z","screen":"/village/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:43:00.856Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T09:43:04.069Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:43:04.112Z","screen":"/village/shop","action":"tap","args":["SHOP"]}
+{"t":"2026-12-25T09:43:07.830Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:43:07.869Z","screen":"/village/shop","action":"tap","args":["REMOVE A CARD"]}
+{"t":"2026-12-25T09:43:11.085Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:43:11.140Z","screen":"/village/shop","action":"shot","args":["shop","remove-list"],"file":"shots/144-shop-remove-list.webp"}
+{"t":"2026-12-25T09:43:11.179Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:43:13.458Z","screen":"/village/shop","action":"note","text":"Remove Rose Wrap (5): self-damage"}
+{"t":"2026-12-25T09:43:13.482Z","screen":"/village/shop","action":"tap","args":["195","666"]}
+{"t":"2026-12-25T09:43:16.696Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:43:16.745Z","screen":"/village/shop","action":"shot","args":["shop","removed"],"file":"shots/145-shop-removed.webp"}
+{"t":"2026-12-25T09:43:16.779Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T09:43:18.719Z","screen":"/village/shop","action":"note","text":"breaker: reopen right after removal"}
+{"t":"2026-12-25T09:43:21.654Z","screen":"/","action":"reopen","args":[]}
+{"t":"2026-12-25T09:43:23.661Z","screen":"/","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:43:23.698Z","screen":"/","action":"tap","args":["195","679"]}
+{"t":"2026-12-25T09:43:27.405Z","screen":"/","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:43:27.491Z","screen":"/","action":"tap","args":["CONTINUE"]}
+{"t":"2026-12-25T09:43:33.209Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T09:43:33.298Z","screen":"/exploration","action":"shot","args":["reopen","after-shop"],"file":"shots/146-reopen-after-shop.webp"}
+{"t":"2026-12-25T09:43:33.376Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T09:43:36.105Z","screen":"/deck","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:43:36.186Z","screen":"/deck","action":"shot","args":["deck","after-removal"],"file":"shots/147-deck-after-removal.webp"}
