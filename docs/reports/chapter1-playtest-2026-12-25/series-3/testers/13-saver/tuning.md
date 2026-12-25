@@ -2,3 +2,4 @@
 
 - Fight 1 (Quay-Crab, 6 rounds): easy; no real threat (158 to lowest 151). SEEN fights.csv row 1.
 - Fight 2 (Coralback, 6 rounds): easy. WARD 15 ignored by LEECH; Rose Wrap dead draw for a VITAE-miser.
+- Fight 3 (Net-Mender, L3, 81 HP): LEECH and VULNERABLE stacking still enough; 4 VITAE lost. Too easy for a saver.

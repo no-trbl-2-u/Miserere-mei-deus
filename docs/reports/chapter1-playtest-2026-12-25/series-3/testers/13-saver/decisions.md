@@ -8,3 +8,6 @@
 ## 2. First card reward
 - Options: Hastened Reckoning (MERCY), Slow Drip (SACRIFICE Global), Draw the Fever copy, take nothing.
 - Picked: nothing (saver: keep the deck at 10; no HP-cost or MERCY cards). Again: yes so far.
+## 3. Third reward
+- Options: Steady Pulse (Global heal each turn), Spread the Mantle, Open Vein (SACRIFICE), nothing.
+- Picked: Steady Pulse. Only pick that adds health instead of spending it. Again: yes.

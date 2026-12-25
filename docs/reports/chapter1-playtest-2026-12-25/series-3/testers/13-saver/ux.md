@@ -4,3 +4,5 @@
 - [sev 2] Combat: momentum row (heart > body > mind) did not advance after paid "any" cards (Word, Blow) although red then blue dice were used. The rule is not taught on screen. (log turn 2)
 - [delight] Painted encounter and victory prose; LEECH ticking down the foe is satisfying.
 - [sev 2] Combat hand: cards overlap so a touch on the middle of a fanned card often grabs the neighbour (and it may play at once). Seen twice. Fix: hit-test the topmost visible strip, or raise the touched card before dragging.
+- [sev 2] Momentum chain reads the CARD colour, not the die: paying a Word ("any") with a mind die did nothing (row stayed heart+body). Screen only shows three coloured pips; I expected the die colour. (log: Net-Mender turn 5, shots/018). Fix: say "card colour" in the momentum tooltip.
+- [sev 3] Fanned hand: a drag from the left edge of the hand grabbed Rose Wrap instead of Word and played it (release plays at once), costing VITAE each turn. No undo. Fix: require APPLY for any card with a VITAE cost.
