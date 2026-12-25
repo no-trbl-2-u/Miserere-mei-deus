@@ -6,3 +6,5 @@
 | 2 | combat | momentum dots show which colour is next | after mind play on lit heart+body the chain did not surge; "MOMENTUM BROKEN" with no reason | 035 | show the expected next colour on the dot |
 | 3 | combat | foe SCOUR announced before it strips LEECH | intent icon was only a skull; LEECH 13/8 vanished | 035 | name the move / list what it strips |
 | 2 | combat | FREE refusal (TANGLE) says why where the card is | message overlaps the monster art, only "#" icon explains | 046 | tint the APPLY button and name TANGLE |
+| 3 | hazard | 60 s puzzle readable in time | card fan overlaps; a drag from the visible part picked the neighbour (Turn the Stones, -2) and it locked with no undo | 053 | allow unstaging; wider card spacing |
+| 2 | hazard | "Fell short" says what it cost | "92% of goal", gained XP and potion, "Nothing lost": fail has no visible cost | 056 | say "no penalty" or what a full win adds |

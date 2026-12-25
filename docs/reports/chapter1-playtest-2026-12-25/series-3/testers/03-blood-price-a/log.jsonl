@@ -1041,3 +1041,70 @@
 {"t":"2026-12-25T17:16:32.470Z","screen":"/combat-encounter","action":"tap","args":["Callus"]}
 {"t":"2026-12-25T17:16:34.095Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T17:16:34.403Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"TAKE CARD\"","line":"note \"take Callus: first Blood Price SACRIFICE payoff (no enabler yet)\"; tap \"Callus\"; wait 800; tap \"TAKE CARD\"; wait 3000; see; shot map after-fight5; look"}
+{"t":"2026-12-25T17:16:41.585Z","screen":"/combat-encounter","action":"shot","args":["reward","callus-detail"],"file":"shots/049-reward-callus-detail.webp"}
+{"t":"2026-12-25T17:16:41.755Z","screen":"/combat-encounter","action":"tap","args":["CHOOSE THIS"]}
+{"t":"2026-12-25T17:16:46.549Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:16:46.793Z","screen":"/combat-encounter","action":"shot","args":["map","after-fight5"],"file":"shots/050-map-after-fight5.webp"}
+{"t":"2026-12-25T17:16:46.878Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:16:48.442Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
+{"t":"2026-12-25T17:16:48.923Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:16:48.924Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:16:53.281Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:16:56.338Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:16:56.558Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:16:58.481Z","screen":"/exploration","action":"tap","args":["138","240"]}
+{"t":"2026-12-25T17:17:00.483Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:17:02.837Z","screen":"/exploration","action":"tap","args":["138","238"]}
+{"t":"2026-12-25T17:17:05.118Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:17:05.315Z","screen":"/exploration","action":"shot","args":["map","tap-green"],"file":"shots/051-map-tap-green.webp"}
+{"t":"2026-12-25T17:17:05.408Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:17:10.823Z","screen":"/exploration","action":"tap","args":["24","341"]}
+{"t":"2026-12-25T17:17:13.114Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:17:15.742Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:17:18.020Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:17:18.253Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:17:20.159Z","screen":"/exploration","action":"tap","args":["295","346"]}
+{"t":"2026-12-25T17:17:22.488Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:17:24.452Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:17:26.219Z","screen":"/exploration","action":"tap","args":["296","348"]}
+{"t":"2026-12-25T17:17:29.009Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:17:31.496Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:17:34.368Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:17:36.691Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:17:36.832Z","screen":"/exploration","action":"tap","args":["38","320"]}
+{"t":"2026-12-25T17:17:39.113Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:17:41.452Z","screen":"/exploration","action":"note","text":"The Wreck hazard: quest route"}
+{"t":"2026-12-25T17:17:41.675Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:17:46.402Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:17:47.915Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:17:51.640Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:17:51.718Z","screen":"/hazard","action":"shot","args":["hazard","wreck-rules"],"file":"shots/052-hazard-wreck-rules.webp"}
+{"t":"2026-12-25T17:17:53.519Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T17:17:55.752Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:17:55.843Z","screen":"/hazard","action":"shot","args":["hazard","wreck-board"],"file":"shots/053-hazard-wreck-board.webp"}
+{"t":"2026-12-25T17:17:55.936Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:18:02.366Z","screen":"/hazard","action":"note","text":"Oath + gold die: 12 and draw 2"}
+{"t":"2026-12-25T17:18:02.831Z","screen":"/hazard","action":"drag","args":["195","750","195","560","200"]}
+{"t":"2026-12-25T17:18:04.043Z","screen":"/hazard","action":"drag","args":["155","435","195","560","200"]}
+{"t":"2026-12-25T17:18:06.312Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T17:18:07.547Z","screen":"/hazard","action":"drag","args":["228","750","195","560","200"]}
+{"t":"2026-12-25T17:18:08.776Z","screen":"/hazard","action":"drag","args":["221","435","195","560","200"]}
+{"t":"2026-12-25T17:18:09.543Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T17:18:17.258Z","screen":"/hazard","action":"drag","args":["250","750","195","560","200"]}
+{"t":"2026-12-25T17:18:18.479Z","screen":"/hazard","action":"drag","args":["221","435","195","560","200"]}
+{"t":"2026-12-25T17:18:20.957Z","screen":"/hazard","action":"tap","args":["272","639"]}
+{"t":"2026-12-25T17:18:22.180Z","screen":"/hazard","action":"drag","args":["261","750","195","560","200"]}
+{"t":"2026-12-25T17:18:23.392Z","screen":"/hazard","action":"drag","args":["221","435","320","560","200"]}
+{"t":"2026-12-25T17:18:26.521Z","screen":"/hazard","action":"tap","args":["311","639"]}
+{"t":"2026-12-25T17:18:27.625Z","screen":"/hazard","action":"drag","args":["99","750","195","560","200"]}
+{"t":"2026-12-25T17:18:28.485Z","screen":"/hazard","action":"shot","args":["hazard","wreck-before-confirm"],"file":"shots/054-hazard-wreck-before-confirm.webp"}
+{"t":"2026-12-25T17:18:32.167Z","screen":"/hazard","action":"note","text":"25/27: add Dive free (+2); cannot reach 27"}
+{"t":"2026-12-25T17:18:32.680Z","screen":"/hazard","action":"drag","args":["162","750","195","560","200"]}
+{"t":"2026-12-25T17:18:33.531Z","screen":"/hazard","action":"shot","args":["hazard","wreck-25of27"],"file":"shots/055-hazard-wreck-25of27.webp"}
+{"t":"2026-12-25T17:18:36.507Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T17:18:40.265Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:18:40.370Z","screen":"/hazard","action":"shot","args":["hazard","wreck-result"],"file":"shots/056-hazard-wreck-result.webp"}
+{"t":"2026-12-25T17:18:44.624Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T17:18:45.111Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:18:45.111Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:18:48.400Z","screen":"/exploration","action":"wait","args":["3000"]}
