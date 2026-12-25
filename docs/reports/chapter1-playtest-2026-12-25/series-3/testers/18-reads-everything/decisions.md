@@ -30,3 +30,6 @@
 - Word (VULNERABLE) stacked to 70%, LEECH kept running, Rose Wrap paid (permanent THORNS) while VITAE full. TANGLE: paid the next card with a die, the screen explained it.
 - The Open Hand used at 4 Conviction (net +7 damage later).
 - Spare this time: +14 shillings, +9 mercy purse, journal, no XP or card. Again: only when the card pool is not needed.
+
+## 8. Quay-Crab (Crane Quay)
+- Siphon first, Rose Wrap paid, Open Hand twice (MERCY 14 burst), LEECH finished. Took no card: lean deck.
