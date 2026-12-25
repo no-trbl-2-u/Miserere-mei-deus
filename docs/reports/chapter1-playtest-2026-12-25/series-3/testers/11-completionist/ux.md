@@ -54,3 +54,7 @@
 
 ## U16 (sev 3) The next quest road is hard to find
 - The Cliff Crossroads says "three roads part" but on a 390px map the third road is off screen to the right, with no edge indicator and the tracker gives only "past the wreck, through the sea cave". I spent about 20 map taps re-walking dead ends. Fix: arrow to unexplored neighbours / quest marker.
+| Memoir (Book of Deeds) | tap on the pinned quest card | opens the journal; story entries (lamp, harbour light, boat, what the master did) are the best writing so far. The journal chronicle is only repeated "a foe falls." lines | 1 | log line "read memoir story" | collapse or vary kill lines |
+| Story reader | close it after scrolling down | BACK sits only at the top of the scroll and scrolls away; no tab bar, so at the bottom there is no visible way out | 2 | see output at 19:00 | pin BACK |
+| Map travel | walking back from the far sea cave to the Lighthouse | dozens of single hops; only some nodes (villages, uncleared) show a name or TRAVEL HERE; no way to name a cleared node or see which are neighbours; took ~10 minutes | 3 | shots/146-149 | name label on tap for any node; fast travel to any cleared node |
+| Card reward | pick a rare card | card text is unreadably small at 390 wide and a long press selects the card without enlarging it | 3 | log line "take Steady Pulse" | tap/hold to zoom |
