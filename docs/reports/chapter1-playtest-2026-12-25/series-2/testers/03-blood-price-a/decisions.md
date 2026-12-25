@@ -32,3 +32,7 @@
 - Mending Vestments over Bracing Coat (HEAL gives GUARD). Card: Open Vein over Absolve at Dawn and Steady Pulse (Blood Price). Level 3: +1 Heart.
 ## Fishermen's Camp
 - Turned in step 1, wore Ruby Signet (Blood Price relic: +5 Heart, Owed in Blood). Again: yes.
+## Harbour Steps (Coralback, 93)
+- Open Vein + Slow Drip+ + Owed in Blood; ended by LEECH 23 per turn. 6 rounds.
+- Reward: Quiet Breath / Shared Wound / Blood for Blood. Took Blood for Blood (rare). Level 4: +1 Heart.
+- Correction: Mending Vestments counts toward the MERCIFUL set, not Blood Price (set bar 2 of 5). I wore it thinking it was Blood Price gear. Kept: HEAL gives GUARD.
