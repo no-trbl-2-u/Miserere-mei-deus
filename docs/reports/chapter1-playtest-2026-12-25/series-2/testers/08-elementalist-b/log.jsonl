@@ -2812,3 +2812,22 @@
 {"t":"2026-12-25T12:42:38.518Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T12:42:38.629Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T12:42:41.895Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:42:46.587Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:42:48.870Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:42:49.052Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:42:51.635Z","screen":"/exploration","action":"tap","args":["112","358"]}
+{"t":"2026-12-25T12:42:53.608Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:42:53.707Z","screen":"/exploration","action":"note","text":"The Lighthouse: quest step 2"}
+{"t":"2026-12-25T12:42:53.883Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:42:58.602Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:43:00.773Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:43:05.489Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:43:05.537Z","screen":"/item-reward","action":"shot","args":["quest","lighthouse"],"file":"shots/056-quest-lighthouse.webp"}
+{"t":"2026-12-25T12:43:05.599Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T12:43:08.558Z","screen":"/item-reward","action":"note","text":"Keep Opening Blade: its Conviction powers Open Hand"}
+{"t":"2026-12-25T12:43:08.597Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T12:43:13.315Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:43:15.471Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:43:19.186Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:43:19.276Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:43:23.047Z","screen":"/exploration","action":"wait","args":["3000"]}

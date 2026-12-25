@@ -41,3 +41,5 @@ Shop gear: Siphoning Blade, Scavenger's Coat, Wreck-Salvor's Harness (no Element
 Heal 3 or upgrade. Upgraded a third Blow.
 ## D21 Glass-Boy (elite)
 Mercy: Finish (XP, elite relic roll). No relic. Reward: Steady Pulse, Blood for Blood, Absolve: none Elementalist. Upgrade instead (Gather Thistles).
+## D22 Siphoning Blade
+Wear or satchel. Kept Opening Blade (2 Conviction per special feeds Open Hand). Satchel.
