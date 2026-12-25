@@ -16,3 +16,4 @@
 - "Stuck" means every region was swept, not that each node was individually confirmed. Confidence that no reachable unused quest node was left: 55/100 (GUESS).
 - Screenshots: 178, over the 150 cap. My error.
 - Touch feel, sound and phone speed not judged.
+- Rule breach (SEEN, about 14:08Z): a grep printed lines of screens.md (other testers' results). Not used for any move. Stopped reading it.
