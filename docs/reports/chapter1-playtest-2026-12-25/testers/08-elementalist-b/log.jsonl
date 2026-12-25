@@ -2977,3 +2977,92 @@
 {"t":"2026-12-25T10:24:37.118Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:24:42.359Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T10:24:42.463Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:24:50.038Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:24:52.772Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:24:52.876Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:24:55.229Z","screen":"/exploration","action":"tap","args":["161","329"]}
+{"t":"2026-12-25T10:24:57.470Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:24:59.479Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:25:04.688Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T10:25:06.675Z","screen":"/village","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T10:25:11.390Z","screen":"/village","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:25:11.467Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T10:25:13.539Z","screen":"/village","action":"shot","args":["manor","hub"],"file":"shots/113-manor-hub.webp"}
+{"t":"2026-12-25T10:25:13.575Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T10:25:18.292Z","screen":"/village/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:25:18.380Z","screen":"/village/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:25:20.618Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T10:25:24.333Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:25:24.420Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T10:25:27.131Z","screen":"/village","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:25:27.194Z","screen":"/village/shop","action":"tap","args":["SHOP"]}
+{"t":"2026-12-25T10:25:30.914Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:25:33.870Z","screen":"/village/shop","action":"tap","args":["GEAR"]}
+{"t":"2026-12-25T10:25:36.084Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:25:36.136Z","screen":"/village/shop","action":"shot","args":["manor","shop-gear"],"file":"shots/114-manor-shop-gear.webp"}
+{"t":"2026-12-25T10:25:36.200Z","screen":"/village/shop","action":"tap","args":["370","244"]}
+{"t":"2026-12-25T10:25:37.926Z","screen":"/village/shop","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:25:38.000Z","screen":"/village/shop","action":"tap","args":["25","244"]}
+{"t":"2026-12-25T10:25:39.716Z","screen":"/village/shop","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:25:42.684Z","screen":"/village/shop","action":"tap","args":["370","244"]}
+{"t":"2026-12-25T10:25:44.599Z","screen":"/village/shop","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:25:44.707Z","screen":"/village/shop","action":"shot","args":["shop","flame-guard"],"file":"shots/115-shop-flame-guard.webp"}
+{"t":"2026-12-25T10:25:44.707Z","screen":"/village/shop","action":"note","text":"Flame Guard: Elementalist armor (INFERNO)"}
+{"t":"2026-12-25T10:25:44.774Z","screen":"/village/shop","action":"tap","args":["BUY"]}
+{"t":"2026-12-25T10:25:47.988Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:25:50.524Z","screen":"/village/shop","action":"tap","args":["LEAVE THE SHOP"]}
+{"t":"2026-12-25T10:25:53.740Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:25:53.806Z","screen":"/blacksmith","action":"tap","args":["BLACKSMITH"]}
+{"t":"2026-12-25T10:25:57.531Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:26:01.030Z","screen":"/blacksmith","action":"tap","args":["MIND"]}
+{"t":"2026-12-25T10:26:02.357Z","screen":"/blacksmith","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:26:02.424Z","screen":"/blacksmith","action":"tap","args":["HONE"]}
+{"t":"2026-12-25T10:26:05.137Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:26:05.196Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T10:26:06.927Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:26:06.994Z","screen":"/blacksmith","action":"tap","args":["BODY"]}
+{"t":"2026-12-25T10:26:08.316Z","screen":"/blacksmith","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:26:08.379Z","screen":"/blacksmith","action":"tap","args":["HONE"]}
+{"t":"2026-12-25T10:26:11.095Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:26:11.162Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T10:26:12.882Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:26:12.949Z","screen":"/blacksmith","action":"tap","args":["WILD"]}
+{"t":"2026-12-25T10:26:14.279Z","screen":"/blacksmith","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:26:14.353Z","screen":"/blacksmith","action":"tap","args":["HONE"]}
+{"t":"2026-12-25T10:26:17.068Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:26:17.140Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T10:26:18.868Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:26:18.930Z","screen":"/blacksmith","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T10:26:22.156Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:26:22.224Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T10:26:24.185Z","screen":"/blacksmith","action":"note","text":"upgrade Blow (x3 in deck): DEAL 5 to 7"}
+{"t":"2026-12-25T10:26:26.712Z","screen":"/blacksmith","action":"hold","args":["195","687","2500"]}
+{"t":"2026-12-25T10:26:30.429Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:26:32.624Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T10:26:34.848Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:26:35.740Z","screen":"/blacksmith","action":"drag","args":["195","700","195","200","600"]}
+{"t":"2026-12-25T10:26:37.265Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:26:37.314Z","screen":"/blacksmith","action":"tap","args":["TAKE THEM AND GO"]}
+{"t":"2026-12-25T10:26:40.527Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:26:42.752Z","screen":"/blacksmith","action":"tap","args":["PAY AND POCKET THEM"]}
+{"t":"2026-12-25T10:26:46.468Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:26:46.523Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T10:26:51.270Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:26:51.392Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T10:26:54.173Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:26:57.456Z","screen":"/inventory","action":"drag","args":["195","700","195","400","600"]}
+{"t":"2026-12-25T10:26:59.235Z","screen":"/inventory","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:27:02.755Z","screen":"/inventory","action":"drag","args":["195","700","195","100","700"]}
+{"t":"2026-12-25T10:27:04.373Z","screen":"/inventory","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:27:05.888Z","screen":"/inventory","action":"drag","args":["195","700","195","100","700"]}
+{"t":"2026-12-25T10:27:07.510Z","screen":"/inventory","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:27:09.547Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T10:27:50.007Z","screen":"/inventory","action":"tap","args":["273","206"]}
+{"t":"2026-12-25T10:27:52.036Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:27:52.346Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T10:27:54.327Z","screen":"/inventory","action":"shot","args":["inventory","armor-fits-flame-guard"],"file":"shots/116-inventory-armor-fits-flame-guard.webp"}
+{"t":"2026-12-25T10:27:54.367Z","screen":"/inventory","action":"tap","args":["307","640"]}
+{"t":"2026-12-25T10:27:56.360Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:27:56.680Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T10:28:01.224Z","screen":"/inventory","action":"note","text":"equip Flame Guard: Elementalist armor, INFERNO pays Conviction, blue die +1 hit"}
+{"t":"2026-12-25T10:28:01.313Z","screen":"/inventory","action":"driver-error","error":"no visible text \"EQUIP - REPLACE\"","line":"note \"equip Flame Guard: Elementalist armor, INFERNO pays Conviction, blue die +1 hit\"; tap \"EQUIP - REPLACE\"; wait 1200; shot inventory flame-guard-worn; tap 93 811; wait 2000; see; look"}

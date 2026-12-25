@@ -26,3 +26,7 @@
 | Cliff Road rest | rest, upgrade a card | upgrade Siphon (LEECH 4->5) | full VITAE | done | yes |
 | R9 (Glass-Boy elite) | Absolve at Dawn, Open Vein, Steady Pulse, nothing | nothing | no Elementalist; deck wins as is | level 5 | yes |
 | Riverbank jar | take a card, take the goods | take the goods (my "TAKE" tap picked the second button; I had meant the card) | - | Scavenger's Coat, potion, 6 shillings | label the TAKE buttons differently |
+
+## Walled Manor (village, eastern road)
+- Options: rest 6, shop (Flame Guard armor 40, Humbling Rod), blacksmith. Pick: rest, Flame Guard, hone MIND/BODY/WILD, Blow -> Blow+ (reckoning -14). Why: Flame Guard = only Elementalist armor seen (INFERNO -> Conviction, blue die +1 hit). Result: full health, 33 shillings, armor equipped. Would again: yes.
+- Note: bought armor went to the satchel, not worn; equip is a separate step (slot filter helps find it).
