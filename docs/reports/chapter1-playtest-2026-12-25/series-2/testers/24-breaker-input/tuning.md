@@ -3,3 +3,4 @@
 - Fight 2 Coralback: 7 rounds, 155/158. Rose Wrap PAID plus LEECH carried it; the foe barely hurt.
 - Fight 3 Net-Mender (L3): 6 rounds, ended 158/158. Thorns+leech outpaced him; no risk.
 - Fight 4 Coralback (L4): 8 rounds, 158/158. No danger; long. Thorns/leech/reflect make incoming damage moot.
+- Fight 5 Quay-Crab (L3, Crane Quay): 9 rounds, 160/164. Slowest yet: many turns with no usable die; long but never a risk.
