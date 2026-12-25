@@ -14,3 +14,5 @@
 - Thorns became the damage plan (Rose Wrap, Briar Surge, Spiked Shell); Guard mattered less than doubling Thorns.
 - Against the Wrecker: no Guard on turns that show the Bait line.
 - Bought late: Bulwark Mace, Hedge Strike (upgraded at the smith), removed one Blow. Never fought with these.
+
+stopped: series 1 closed by owner
