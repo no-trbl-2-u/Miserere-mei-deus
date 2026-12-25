@@ -1432,3 +1432,9 @@
 {"t":"2026-12-25T17:23:53.147Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:23:55.352Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T17:23:55.901Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:24:04.437Z","screen":"/exploration","action":"note","text":"walk back toward cave"}
+{"t":"2026-12-25T17:24:04.483Z","screen":"/exploration","action":"tap","args":["132","377"]}
+{"t":"2026-12-25T17:24:08.047Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:24:11.820Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:24:14.058Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:24:14.498Z","screen":"/exploration","action":"look","args":[]}
