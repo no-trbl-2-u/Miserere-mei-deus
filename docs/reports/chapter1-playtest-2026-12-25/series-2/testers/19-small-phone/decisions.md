@@ -21,3 +21,15 @@ Options: cast with 6 Conviction / hold. Tapped to read it; it cast. MERCY 7 burs
 
 ## 7. Net-Mender reward
 Options: Offer of Peace, Feeding Mark, Brimming, nothing. Took nothing (keep 11 cards; VITAE already near full). Again: unsure, Feeding Mark is strong.
+
+## 8. Road after Quay End
+Options: Crane Quay / Harbour Steps. Picked Harbour Steps (toward the shore). Again: unsure.
+
+## 9. Mercy on the Coralback
+Options: Spare (1.5x wage, relic chance, no XP) / Finish. Finish: needed 20 XP for level 2. Again: yes.
+
+## 10. Level 2 stat
+Options: Heart / Body / Mind. Body +1 (+12 VITAE, DEAL scales). Again: yes.
+
+## 11. Harbour Steps reward
+Options: Sanctuary, Mended Wrath, Scar Tissue, nothing. Nothing.
