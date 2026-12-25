@@ -70,3 +70,4 @@
 ## Loot
 ## Delighted
 - Loot screen says what wearing replaces and where the old item goes, with two clear buttons (shots/161). This is the clearest item screen; the shop should use it (see 32).
+37. [sev 2] Ruby Signet: "Lane: Blood Price while worn" is unexplained jargon. SEEN shots/167.

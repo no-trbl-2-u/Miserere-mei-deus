@@ -62,3 +62,6 @@
 ## Loot and reward (elite)
 - Humbling Rod offered (DEAL +2 above half foe VITAE, special VULNERABLE). Kept Bulwark Mace: Guard build. Again: yes.
 - Rare cards: Steady Pulse (heal each turn), Blood for Blood, Absolve at Dawn. Took Steady Pulse for sustain. Again: yes.
+
+## Fishermen's Camp (quest turn-in)
+- Turned in "The Boat on the Rocks". Ruby Signet (+5 Heart, signature Owed in Blood). Empty relic slot: wore it. Again: yes.
