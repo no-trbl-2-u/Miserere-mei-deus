@@ -10,5 +10,6 @@
 - Cutscenes: tapped through; the driver prints only the last `see` of a `do` line, so intro pages 2-8 were not read.
 
 ## Changes to the plan
+- Rule slip: to set Blood for Blood+ X=15 I built 14 identical "+" taps with a shell loop inside one `do` (brief: never tap in a loop). Value was my own choice; no script chose a move. Stopped after noticing, Wreckmaster fight turn 1.
 
 ## End

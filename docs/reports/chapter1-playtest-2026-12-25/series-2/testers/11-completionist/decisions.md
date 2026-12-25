@@ -73,3 +73,8 @@
 
 ## Stop 33: Harbour Town (village), 272 shillings
 - Rest (6), cleared the chapel scar. Anvil: 1 HONE, 3 TEMPER (Rod special lays VULNERABLE), upgraded Forfeit Strike (DEAL 16->22). Shop: removed a Ward (10), bought Wreck-Salvor's Harness (40, hand 6). Ended 193.
+
+## Stop 34: Keep Causeway elite (Wreckmaster, 264)
+- Options: fight, turn back. Pick: fight (only road seen to the keep gate; completionist).
+- Line: Siphon+ first, Word for VULNERABLE, then Blood for Blood+ at X=15 (264 -> dead in 4 turns). Yes, again.
+- Loot: Stormcaller Staff kept in satchel (no weather in my deck). Card: Steady Pulse (heals the Harness tax).
