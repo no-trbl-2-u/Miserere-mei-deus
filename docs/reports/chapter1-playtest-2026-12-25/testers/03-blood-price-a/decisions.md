@@ -46,3 +46,10 @@
 
 ## 15. Card reward 6
 - Salve, Thorn Lash, Scarred Resolve (GUARD = missing VITAE). Picked Scarred Resolve: scales with VITAE paid.
+
+## 16. Harbour Town shop (63 shillings)
+- Cards: Crimson Pact, Spite Growth, Blood for Blood, Draw In, Lacquer the Plate (6 each). Gear: Mending Vestments, Stormcaller Staff, Wreck-Salvor's Harness (40 for staff and harness). No Blood Price gear.
+- Bought Blood for Blood and Crimson Pact (both SACRIFICE), removed one Blow (5). Again: yes.
+
+## 17. Smith and inn
+- Upgraded one Rose Wrap (Thorns 3 to 4) over Blood for Blood (max 12 to 15) because Rose Wrap is in play every fight. Honed the Heart die (one MISS face to MANA). Skipped Boat-Breaker's Hook (40, scrap/Conviction, not VITAE). Rest 6 shillings, 157 to 170. Again: yes.

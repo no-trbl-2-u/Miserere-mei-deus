@@ -22,3 +22,7 @@
 12. [sev 1] Staging a card and then a die works, but a card keeps no die if it was not staged first: "no staged card can take this die". Clear message. SEEN log, fight 4.
 
 13. [sev 2] After a level-up victory, the card-reward TAKE CARD button falls below the fold with no scroll hint. SEEN shots/085-style screen at fight 6; log (tap "TAKE CARD" failed: no visible text).
+
+14. [sev 2] Shop card carousel: swipes and taps move unpredictably (a swipe can land back on card 1); only one card is readable at a time, so comparing five cards is slow. SEEN log, shots/091-093.
+15. [sev 3] Smith upgrade picker shows small round icons with no names; I had to tap through to find a card. SEEN shots/097.
+16. [sev 1] Delight: the shop says price, what the next removal costs (5, then 10) and the VITAE in the header. SEEN shots/095.
