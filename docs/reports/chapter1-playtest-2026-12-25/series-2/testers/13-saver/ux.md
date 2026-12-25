@@ -14,3 +14,4 @@
 - Fight UI: after the reserve die appears, staging allows two cards at once and the dice row moves (y 400 vs 499); drags that worked before do nothing (SEEN, fight at south fork).
 - [2] Hazard: 94% of goal = fail; score line says 'FORCE 20, ESCAPE -2 => 18' only after staging; hard to plan in 60 s.
 - [4] Hazard puzzle: a card dragged into the play area cannot be taken back (tried drag down and tap), so one stray drag (the cost card Pawned Breath, -2/-2) cost the whole puzzle: 7% of goal, -6 VITAE and -5 max (SEEN, Manor Road). Fix: drag back to hand unstages until CONFIRM.
+- [3] Map: only bright roads are walkable; dim roads and 'This path is sealed' look alike until tapped, and the walkable road to the quest was two nodes behind a village (SEEN shots/040).

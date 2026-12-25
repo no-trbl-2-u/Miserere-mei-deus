@@ -10,3 +10,4 @@
 | 6 | Level 2 stat: Heart / Body / Mind | Body | Blow and Reclaim scale with it, +12 max VITAE | 158/170 | Yes |
 | 7 | Level 3 stat | Body | Blow/Reclaim damage | body 5, 182 max | Yes |
 | 8 | Cache: take a card / take the goods | goods | saver hoards | 2 potions + 6 shillings | Yes |
+| 9 | Level 4 stat | Body | damage | VITAE max up | Yes |
