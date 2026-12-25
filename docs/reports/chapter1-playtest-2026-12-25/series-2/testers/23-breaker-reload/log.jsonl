@@ -682,3 +682,217 @@
 {"t":"2026-12-25T11:43:13.849Z","screen":"/exploration","action":"forward","args":[]}
 {"t":"2026-12-25T11:43:16.886Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T11:43:17.056Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:43:30.929Z","screen":"/exploration","action":"tap","args":["195","206"]}
+{"t":"2026-12-25T11:43:32.053Z","screen":"/exploration","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:43:32.121Z","screen":"/exploration","action":"tap","args":["248","370"]}
+{"t":"2026-12-25T11:43:33.644Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:43:33.785Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T11:43:35.006Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:43:35.066Z","screen":"/exploration","action":"tap","args":["132","422"]}
+{"t":"2026-12-25T11:43:36.587Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:43:39.688Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T11:43:40.910Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:43:41.637Z","screen":"/exploration","action":"pinch","args":["195","420","0.4"]}
+{"t":"2026-12-25T11:43:43.167Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:43:43.265Z","screen":"/exploration","action":"shot","args":["map","zoom2"],"file":"shots/035-map-zoom2.webp"}
+{"t":"2026-12-25T11:43:43.369Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:43:46.403Z","screen":"/exploration","action":"drag","args":["60","400","340","400","600"]}
+{"t":"2026-12-25T11:43:47.636Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:43:47.733Z","screen":"/exploration","action":"shot","args":["map","west"],"file":"shots/036-map-west.webp"}
+{"t":"2026-12-25T11:43:47.813Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:43:50.313Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T11:43:51.835Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:43:51.954Z","screen":"/memoir","action":"tap","args":["120","707"]}
+{"t":"2026-12-25T11:43:54.196Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:43:54.394Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T11:43:57.294Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T11:43:58.525Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:43:58.595Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T11:44:00.150Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:44:00.272Z","screen":"/exploration","action":"tap","args":["248","370"]}
+{"t":"2026-12-25T11:44:01.838Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:44:02.092Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:44:06.304Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T11:44:07.894Z","screen":"/cutscene","action":"shot","args":["scene","bridge"],"file":"shots/037-scene-bridge.webp"}
+{"t":"2026-12-25T11:44:07.954Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T11:44:12.173Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T11:44:12.261Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:44:15.454Z","screen":"/combat-encounter","action":"tap","args":["ENTER COMBAT"]}
+{"t":"2026-12-25T11:44:20.208Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:44:20.358Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:44:23.553Z","screen":"/combat-encounter","action":"note","text":"Siphon+purple heart: LEECH first"}
+{"t":"2026-12-25T11:44:24.968Z","screen":"/combat-encounter","action":"drag","args":["254","640","195","350","500"]}
+{"t":"2026-12-25T11:44:26.319Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:44:27.517Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","330","500"]}
+{"t":"2026-12-25T11:44:28.853Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:44:28.965Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:44:31.199Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:44:33.548Z","screen":"/combat-encounter","action":"note","text":"Rose Wrap + blue mind: THORNS every turn"}
+{"t":"2026-12-25T11:44:34.955Z","screen":"/combat-encounter","action":"drag","args":["156","658","195","350","500"]}
+{"t":"2026-12-25T11:44:36.286Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:44:37.468Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","330","500"]}
+{"t":"2026-12-25T11:44:38.897Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:44:40.727Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:44:42.691Z","screen":"/combat-encounter","action":"note","text":"Blow+blue paid"}
+{"t":"2026-12-25T11:44:43.559Z","screen":"/combat-encounter","action":"drag","args":["195","650","195","350","500"]}
+{"t":"2026-12-25T11:44:44.903Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:44:46.351Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","320","600"]}
+{"t":"2026-12-25T11:44:47.793Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:44:49.806Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:44:52.053Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:44:52.085Z","screen":"/combat-encounter","action":"note","text":"Siphon free"}
+{"t":"2026-12-25T11:44:53.217Z","screen":"/combat-encounter","action":"drag","args":["310","650","195","350","500"]}
+{"t":"2026-12-25T11:44:55.469Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:44:55.500Z","screen":"/combat-encounter","action":"note","text":"Word free"}
+{"t":"2026-12-25T11:44:56.606Z","screen":"/combat-encounter","action":"drag","args":["80","650","195","350","500"]}
+{"t":"2026-12-25T11:44:58.831Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:45:01.820Z","screen":"/combat-encounter","action":"drag","args":["195","656","195","350","500"]}
+{"t":"2026-12-25T11:45:04.047Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:45:04.132Z","screen":"/combat-encounter","action":"tap","args":["352","815"]}
+{"t":"2026-12-25T11:45:09.374Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T11:45:09.565Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:45:11.889Z","screen":"/combat-encounter","action":"note","text":"Blow+purple paid on vulnerable"}
+{"t":"2026-12-25T11:45:12.754Z","screen":"/combat-encounter","action":"drag","args":["330","650","195","350","500"]}
+{"t":"2026-12-25T11:45:14.090Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:45:15.266Z","screen":"/combat-encounter","action":"drag","args":["233","506","195","300","600"]}
+{"t":"2026-12-25T11:45:16.733Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:45:18.768Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:45:21.001Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:45:22.166Z","screen":"/combat-encounter","action":"drag","args":["130","650","195","350","500"]}
+{"t":"2026-12-25T11:45:24.096Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:45:25.518Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","350","500"]}
+{"t":"2026-12-25T11:45:27.446Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:45:27.610Z","screen":"/combat-encounter","action":"tap","args":["352","815"]}
+{"t":"2026-12-25T11:45:32.852Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T11:45:33.003Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:45:36.858Z","screen":"/combat-encounter","action":"note","text":"Draw the Fever+body: LEECH"}
+{"t":"2026-12-25T11:45:38.266Z","screen":"/combat-encounter","action":"drag","args":["260","650","195","350","500"]}
+{"t":"2026-12-25T11:45:39.609Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:45:41.048Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","300","600"]}
+{"t":"2026-12-25T11:45:42.491Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:45:42.599Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:45:44.832Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:45:44.868Z","screen":"/combat-encounter","action":"note","text":"Blow+gold"}
+{"t":"2026-12-25T11:45:46.265Z","screen":"/combat-encounter","action":"drag","args":["190","650","195","350","500"]}
+{"t":"2026-12-25T11:45:47.605Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:45:49.031Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","600"]}
+{"t":"2026-12-25T11:45:50.469Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:45:50.596Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:45:52.833Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:45:54.984Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:45:57.416Z","screen":"/combat-encounter","action":"note","text":"FREE Fever and Wards, END"}
+{"t":"2026-12-25T11:45:58.287Z","screen":"/combat-encounter","action":"drag","args":["312","659","195","350","500"]}
+{"t":"2026-12-25T11:46:00.526Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:46:01.682Z","screen":"/combat-encounter","action":"drag","args":["180","650","195","350","500"]}
+{"t":"2026-12-25T11:46:03.912Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:46:05.064Z","screen":"/combat-encounter","action":"drag","args":["250","650","195","350","500"]}
+{"t":"2026-12-25T11:46:07.297Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:46:07.381Z","screen":"/combat-encounter","action":"tap","args":["352","815"]}
+{"t":"2026-12-25T11:46:12.622Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T11:46:12.789Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:46:14.657Z","screen":"/combat-encounter","action":"note","text":"Siphon+gold: LEECH is the engine"}
+{"t":"2026-12-25T11:46:15.518Z","screen":"/combat-encounter","action":"drag","args":["254","640","195","350","500"]}
+{"t":"2026-12-25T11:46:16.859Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:46:18.013Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","600"]}
+{"t":"2026-12-25T11:46:19.451Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:46:23.530Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","600"]}
+{"t":"2026-12-25T11:46:24.973Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:46:26.458Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:46:28.267Z","screen":"/combat-encounter","action":"tap","args":["240","225"]}
+{"t":"2026-12-25T11:46:29.823Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:46:30.018Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:46:32.218Z","screen":"/combat-encounter","action":"drag","args":["225","640","195","350","600"]}
+{"t":"2026-12-25T11:46:33.662Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:46:36.046Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","600"]}
+{"t":"2026-12-25T11:46:37.494Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:46:39.261Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:46:41.497Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:46:41.546Z","screen":"/combat-encounter","action":"note","text":"Blow+blue"}
+{"t":"2026-12-25T11:46:42.679Z","screen":"/combat-encounter","action":"drag","args":["100","640","195","350","500"]}
+{"t":"2026-12-25T11:46:44.011Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:46:45.479Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","600"]}
+{"t":"2026-12-25T11:46:46.915Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:46:47.019Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:46:49.251Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:46:52.479Z","screen":"/combat-encounter","action":"drag","args":["320","659","195","350","500"]}
+{"t":"2026-12-25T11:46:53.819Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:46:54.995Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","600"]}
+{"t":"2026-12-25T11:46:56.422Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:46:58.015Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:47:00.048Z","screen":"/combat-encounter","action":"note","text":"free Blows, END"}
+{"t":"2026-12-25T11:47:00.917Z","screen":"/combat-encounter","action":"drag","args":["130","650","195","350","500"]}
+{"t":"2026-12-25T11:47:03.150Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:47:04.295Z","screen":"/combat-encounter","action":"drag","args":["195","650","195","350","500"]}
+{"t":"2026-12-25T11:47:06.527Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:47:06.607Z","screen":"/combat-encounter","action":"tap","args":["352","815"]}
+{"t":"2026-12-25T11:47:11.844Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T11:47:12.007Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:47:14.754Z","screen":"/combat-encounter","action":"note","text":"Draw the Fever+body: next in chain"}
+{"t":"2026-12-25T11:47:15.619Z","screen":"/combat-encounter","action":"drag","args":["60","650","195","350","500"]}
+{"t":"2026-12-25T11:47:16.968Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:47:18.128Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","300","600"]}
+{"t":"2026-12-25T11:47:19.616Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:47:19.748Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:47:21.984Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:47:22.020Z","screen":"/combat-encounter","action":"note","text":"Blow+mind: third chain colour"}
+{"t":"2026-12-25T11:47:23.163Z","screen":"/combat-encounter","action":"drag","args":["320","650","195","350","500"]}
+{"t":"2026-12-25T11:47:24.503Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:47:25.677Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","600"]}
+{"t":"2026-12-25T11:47:27.116Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:47:27.283Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:47:28.978Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:47:32.215Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:47:32.412Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:47:35.887Z","screen":"/combat-encounter","action":"note","text":"Word+purple: VULNERABLE; bank gold"}
+{"t":"2026-12-25T11:47:36.748Z","screen":"/combat-encounter","action":"drag","args":["60","650","195","350","500"]}
+{"t":"2026-12-25T11:47:38.087Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:47:39.260Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","300","600"]}
+{"t":"2026-12-25T11:47:40.718Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:47:40.841Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:47:43.073Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:47:44.195Z","screen":"/combat-encounter","action":"drag","args":["195","650","195","350","500"]}
+{"t":"2026-12-25T11:47:46.430Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:47:46.523Z","screen":"/combat-encounter","action":"tap","args":["352","815"]}
+{"t":"2026-12-25T11:47:51.799Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T11:47:52.126Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:47:55.588Z","screen":"/combat-encounter","action":"note","text":"Blow+gold on 105% vuln"}
+{"t":"2026-12-25T11:47:56.709Z","screen":"/combat-encounter","action":"drag","args":["320","650","195","350","500"]}
+{"t":"2026-12-25T11:47:58.055Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:47:59.492Z","screen":"/combat-encounter","action":"drag","args":["343","499","195","300","600"]}
+{"t":"2026-12-25T11:48:00.940Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:48:01.165Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:48:03.409Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:48:03.466Z","screen":"/combat-encounter","action":"note","text":"Siphon+banked purple: LEECH 12"}
+{"t":"2026-12-25T11:48:04.859Z","screen":"/combat-encounter","action":"drag","args":["195","650","195","350","600"]}
+{"t":"2026-12-25T11:48:06.300Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:48:06.488Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:48:09.215Z","screen":"/combat-encounter","action":"drag","args":["230","499","195","300","600"]}
+{"t":"2026-12-25T11:48:10.669Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:48:10.908Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:48:13.153Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:48:13.300Z","screen":"/combat-encounter","action":"tap","args":["352","815"]}
+{"t":"2026-12-25T11:48:19.059Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T11:48:19.252Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:48:21.883Z","screen":"/combat-encounter","action":"note","text":"Blow+gold: finish it"}
+{"t":"2026-12-25T11:48:22.749Z","screen":"/combat-encounter","action":"drag","args":["254","659","195","350","500"]}
+{"t":"2026-12-25T11:48:24.092Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:48:25.525Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","600"]}
+{"t":"2026-12-25T11:48:27.025Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:48:27.156Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:48:30.398Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:48:30.562Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:48:32.415Z","screen":"/combat-encounter","action":"note","text":"Blow+purple: finish"}
+{"t":"2026-12-25T11:48:33.281Z","screen":"/combat-encounter","action":"drag","args":["320","650","195","350","500"]}
+{"t":"2026-12-25T11:48:34.630Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:48:36.108Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","300","600"]}
+{"t":"2026-12-25T11:48:37.543Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:48:37.791Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T11:48:41.546Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:48:41.756Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:48:44.245Z","screen":"/combat-encounter","action":"shot","args":["reward","bilge"],"file":"shots/038-reward-bilge.webp"}
+{"t":"2026-12-25T11:48:44.245Z","screen":"/combat-encounter","action":"note","text":"take Purifying Light: cleanse + heal + damage"}
+{"t":"2026-12-25T11:48:44.274Z","screen":"/combat-encounter","action":"tap","args":["77","703"]}
+{"t":"2026-12-25T11:48:45.842Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:48:46.024Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
+{"t":"2026-12-25T11:48:49.766Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:48:49.988Z","screen":"/exploration","action":"look","args":[]}
