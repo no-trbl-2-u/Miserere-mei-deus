@@ -82,3 +82,7 @@
 
 ## The Wreck (timed hazard, 27)
 - Staged Unbroken Oath, Iron Grip, Headlong Dive; red die on Grip, yellow on Oath; topped with drawn Sure Footing. 27/27: +23 XP, 2 potions, 12 shillings.
+
+## Route to the keep
+- After the Wreck the errand did not change. The path west: from the Gallows Crossroads tap the West Cliff Road (not from the windmill: the long road runs under the windmill without stopping there).
+- Campfire: rested (VITAE 218/218).
