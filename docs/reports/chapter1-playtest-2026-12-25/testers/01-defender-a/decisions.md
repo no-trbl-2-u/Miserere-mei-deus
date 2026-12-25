@@ -69,3 +69,6 @@ Options: Hastened Reckoning, Prickly Resolve, Overgrowth. Picked Prickly Resolve
 
 ## 21. Level 3 point
 BODY again (+12 max VITAE, now 182). Would repeat for a tank.
+
+## 22. Harbour Town (shots/136-152)
+- Shop: bought Bulwark Mace (40, DEAL +2 while GUARD holds, special GUARD 6) over Stormcaller Staff and Wreck-Salvor's Harness: the one plainly Defender item. Bought Thorn Lash (THORNS). Smith: upgraded Riposte (GUARD 8, REFLECT 70%) and honed MIND. No rest (full VITAE). Equipped the mace from the satchel (it does not equip itself). Would repeat all.

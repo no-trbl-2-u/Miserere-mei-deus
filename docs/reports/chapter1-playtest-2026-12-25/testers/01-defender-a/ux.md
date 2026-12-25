@@ -26,3 +26,5 @@
 19. [sev 2] Map. Which nodes are reachable is unmarked; I tapped node after node to find roads (20+ dead taps), and tapping a visited neighbour moves at once with no panel. SEEN log throughout.
 20. [sev 3] Level up. COMMIT and "keep deliberating" sit below the fold; nothing hints the ledger scrolls. I first reported it as a dead button (my error). Fix: pin COMMIT or fit one screen. SEEN shots/103, 107.
 21. [sev 2] Reward screen at level up pushes TAKE CARD below the fold with no scroll hint. SEEN shots/133.
+22. [sev 2] Shop. A bought weapon is not equipped and nothing says so; I found it only in Inventory > WEAPON slot. SEEN shots/141, 151.
+23. [sev 2] Village (web). A browser "back" gesture drops you to the map and tapping the town node does not reopen it; only browser "forward" did. SEEN log 07:41-07:42.
