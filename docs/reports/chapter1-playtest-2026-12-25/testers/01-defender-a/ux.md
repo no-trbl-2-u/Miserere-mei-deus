@@ -31,3 +31,5 @@
 24. [sev 2] Elite reward "UPGRADE INSTEAD" picks the card by chance; I did not expect that from the button. SEEN shots/202, 203.
 25. [sev 3] Combat help popups (card, combo, status) close only on a small X near the END button; a second tap there ends the turn. It did (turn 14). Fix: tap anywhere closes, or move X away from END. SEEN log 08:2x.
 26. [sev 2] TANGLE tag "2 plays left"/"CAN'T PLAY" is small and easy to miss. SEEN shots/176.
+## Delight
+- Potion dialog shows "VITAE 41 -> 116 (+75)" before drinking.

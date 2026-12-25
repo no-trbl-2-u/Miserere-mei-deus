@@ -95,3 +95,6 @@ REST (+1 VITAE) or UPGRADE A CARD, both free. VITAE 193/194: upgraded Riposte+ t
 - Would repeat, but raise GUARD one turn earlier.
 ## 29. Elite reward
 Three rares (Blood for Blood, Open Vein, Steady Pulse): none Defender. Used UPGRADE INSTEAD (chance picked Siphon). Would repeat.
+
+## 30. Healing after the elite
+VITAE 41/206. Drank one Greater Healing Potion (+75 when badly wounded; the dialog shows before/after, good). Kept the other three.
