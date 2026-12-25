@@ -16,3 +16,4 @@
 15. Upper Town Coralback: honed dice meant all four live; Shield Bash+ did 23 in one card. Won in 5. No card taken.
 16. Cliff Crossroads Bilge-Stalker (117): surge gave a ghost die; won in 5. Level 4: +1 Body.
 17. Cliff Road camp: rest (+6 VITAE) vs free card upgrade. Upgraded Barbed Wall. Again: yes.
+18. Lighthouse Path elite, The Wrecker (240): kept GUARD up (bait turns it to WARD), Shield Bash+ did 53 in one card. Won in 9. Took Steady Pulse (heal each turn). Level 5: +1 Body.
