@@ -40,3 +40,12 @@
 
 ## 11. Reward 3: Gentle Debt / Transfusion / Offer of Peace
 - Picked Offer of Peace (MERCY 8): the burst is twice the total, so the biggest MERCY is the biggest hit.
+
+## 12. Net-Mender (level 3, 81 VITAE)
+- MERCY 12, then the dove with 1 turn left: total 19, burst about 38 plus LEECH: 68 to 11 in one foe turn (SEEN, shots 049-050). Finished with Blow and THORNS. Would do again.
+
+## 13. Spare or Finish, second time
+- Finished to compare. Finish: +9 shillings, +22 XP, card pick (SEEN, shot 051). Spare (fight 2): +9 shillings total, no card pick. Finish is stronger for a build.
+
+## 14. Reward 4
+- Call Back a Kindness (returns last 2 MERCY cards), over Overgrowth (double THORNS, exile) and Searing Mend (RADIANCE 8, nothing at full VITAE).
