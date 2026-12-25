@@ -22,3 +22,8 @@
 16. [3] Hazard: 60-second timer starts on the first sight of a new screen with new rules (two meters, dice colour matching, "convert", cards dragged up). No way to read the cards at leisure; card text about 8 px. shots/093. Fix: start the timer on the first card drag, or no timer the first time.
 17. [2] Hazard: no visible cue which die colour fits which card; a die dropped on a wrong card just returns. shots/093.
 18. [2] Upgrade picker: a row of 54px round icons with no names; you must tap each to learn which card it is, and it wraps around with no count. shots/108.
+
+- Hazard result (Clifftop Chapel, 60 s). Expected: share of goal reached. Happened: FORCE bar 15/19 at confirm, result says "0% OF THE GOAL" (GUESS: both goals required, so any miss shows 0). Severity 2. shots/125. Fix: show per-goal progress.
+- Hazard cards: two unlabelled numbers per row (force, escape) and an APPLY button under each staged card that did nothing I could see when tapped. Severity 3 under a timer. Fix: label numbers with the Force/Escape icons at card size; remove or explain APPLY.
+- Lighthouse quest screen says "Bring: The Paid Key" and no place or hint where. The bottom errand bar opens the book, not the map. Severity 3. Fix: mark the errand on the map.
+- Chronicle lists every kill as "a foe falls." Severity 1. shots/119.
