@@ -98,3 +98,6 @@
 
 ## 32. Card reward 11
 - Blood for Blood, Absolve at Dawn, Open Vein (SACRIFICE 4, LEECH 3). Picked Open Vein.
+
+## 33. Lighthouse (Enoch Marrable)
+- Errand "Bring: The Paid Key" for +20 XP and the Mirror Brooch relic. I have no Paid Key. Only choice: Leave.
