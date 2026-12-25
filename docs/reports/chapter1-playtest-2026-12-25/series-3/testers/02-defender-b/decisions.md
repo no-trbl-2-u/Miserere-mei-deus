@@ -5,3 +5,5 @@
 4. Coralback: held Riposte for the attack turn; REFLECT + GUARD took the foe from 59 to 40 in one round. Would repeat.
 5. Coralback: stacked LEECH (Siphon, Draw the Fever) then Open Hand; LEECH passes WARD and killed it. Would repeat.
 6. Reward: Dawn Bulwark / Shed the Shell / Steady Pulse (rare heal). Took Shed the Shell (THORNS from discards) for the persona; Steady Pulse was the safer pick.
+7. Net-Mender: Riposte/Ward + Shed the Shell (THORNS 14) on the attack turn; foe went 41 to 21 by its own strikes. THORNS stacked via discard is the Defender engine. Would repeat.
+8. Reward: Hastened Reckoning / Studded Guard / Mended Wrath. Took Studded Guard (GUARD 10 + THORNS 3).
