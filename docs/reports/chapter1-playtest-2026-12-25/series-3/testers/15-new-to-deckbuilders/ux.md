@@ -24,3 +24,5 @@
 22. [sev 2] The elite's LEDGER count was never visible to me as a number on the board (or I missed it); Foreclose then took all 12 Conviction with no warning. 
 23. [sev 3] Lost after quest 1: the quest says "past the lighthouse path" but no map node is named until tapped, only adjacent nodes can be tapped, and tapping a cleared neighbour moves you. A first-time player cannot scout. Fix: name visited nodes on long-press; show a quest marker.
 24. [sev 3] RADIANCE hits only for what it heals. At full VITAE my "RADIANCE 13" did about 0 damage; the card face never says so. shots near bilge turn10. Fix: print "(heals 0: 0 damage)" on the face when full.
+25. [sev 1] Delight: Anvil is very clear: face grid, price, "a die must keep at least 1 miss face".
+26. [sev 2] Shop gear list shows one item at a time (tap the card to cycle); "1 of 3" is easy to miss.

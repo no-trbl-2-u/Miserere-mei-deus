@@ -51,3 +51,6 @@
 
 ## Finding the Lighthouse
 - Walked back to Quay End and took Harbour Steps (unexplored), then Bridge Approach. Map gives no hint which road leads to the tower.
+
+## Harbour Town
+- Options: rest (not needed at 182/182), shop cards/gear, Anvil. Honed 9 MISS faces to MANA (27 sh): all dice now 1 BOON, 4 MANA, 1 MISS. Upgraded Siphon (LEECH 4->5). Removed a Blow and a Ward (15 sh). Kept 89. Would repeat: honing first.
