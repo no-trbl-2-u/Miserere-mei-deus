@@ -66,6 +66,14 @@ describe('ITEM_SPRITES', () => {
         expect(getItemSpriteLabel('toString')).toBeNull();
     });
 
+    it.each([
+        ['relic-brimming-locket', 'Brimming locket'],
+        ['relic-penitents-brooch', "Penitent's brooch"],
+    ])('%s draws its own picture, not the ring placeholder', (id, label) => {
+        expect(getItemSpriteLabel(id)).toBe(label);
+        expect(JSON.stringify(getItemSprite(id))).toContain(`${id}.png`);
+    });
+
     it('every relic, consumable (and weapon and armor, once they exist) has a sprite', () => {
         const ids = LIBRARIES.flat().map((i) => i.id);
         expect(ids.length).toBeGreaterThan(0);

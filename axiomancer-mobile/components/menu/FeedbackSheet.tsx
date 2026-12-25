@@ -10,7 +10,7 @@
  * the draft and says it was not sent. Copy and rules: `settings.engine.ts`.
  */
 
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { OptionRow } from '@/components/menu/OptionRow';
@@ -40,10 +40,12 @@ export function FeedbackSheet({ visible, onSubmit, onClose, testID = 'feedback-s
     const [form, setForm] = useState<FeedbackFormState>(EMPTY_FEEDBACK_FORM);
     const [status, setStatus] = useState<'idle' | 'sending' | 'failed'>('idle');
     const vm = selectFeedbackViewModel(form);
+    const closes = useRef(0);
 
     // A closed sheet forgets what was typed.
     useEffect(() => {
         if (!visible) {
+            closes.current += 1;
             setForm(EMPTY_FEEDBACK_FORM);
             setStatus('idle');
         }
@@ -54,7 +56,9 @@ export function FeedbackSheet({ visible, onSubmit, onClose, testID = 'feedback-s
         const result = onSubmit(vm.draft);
         if (result === undefined) return;
         setStatus('sending');
-        void result.then((sent) => setStatus(sent ? 'idle' : 'failed'), () => setStatus('failed'));
+        const sentFrom = closes.current;
+        const settle = (next: 'idle' | 'failed') => { if (closes.current === sentFrom) setStatus(next); };
+        void result.then((sent) => settle(sent ? 'idle' : 'failed'), () => settle('failed'));
     };
 
     return (

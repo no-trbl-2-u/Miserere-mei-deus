@@ -28,6 +28,7 @@ import {
     createNewGameState,
     getCardById,
     lookupEffect,
+    nextUpgradeId,
     toCombatCard,
     type Character,
 } from '@mechanics';
@@ -65,6 +66,15 @@ function findCard(vm: ReturnType<typeof selectDeckViewModel>, cardId: string): D
     if (!found) throw new Error(`card ${cardId} missing from the deck VM`);
     return found;
 }
+
+describe('selectDeckViewModel: an upgraded card', () => {
+    it('says how many times in the row label', () => {
+        const up = nextUpgradeId(BLOW)!;
+        const vm = selectDeckViewModel(runWith([up]));
+
+        expect(findCard(vm, up).a11yLabel).toContain(', upgraded once, ');
+    });
+});
 
 // ---------------------------------------------------------------------------
 // The list itself

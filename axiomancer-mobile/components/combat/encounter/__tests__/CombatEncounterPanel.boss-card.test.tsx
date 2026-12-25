@@ -58,17 +58,13 @@ describe('the boss title card', () => {
     });
 
     it('prints the level and starting VITAE, and speaks both', () => {
-        mount(REAL_BOSS_FIGHT_FIXTURE, 'bw-k2');
+        const { enemy } = mount(REAL_BOSS_FIGHT_FIXTURE, 'bw-k2');
         const stats = screen.getByTestId('combat-reveal-boss-stats');
         const text = stats.props.children.map((c: any) => c.props.children).join('');
-        const card = screen.getByTestId('combat-reveal-boss-card');
-        const label: string = card.props.accessibilityLabel;
-        const m = /Level (\d+)\. (\d+) VITAE/.exec(label);
-        expect(m).not.toBeNull();
-        expect(Number(m![2])).toBeGreaterThan(0);
-        expect(text).toContain(m![1]);
-        expect(text).toContain(m![2]);
-        expect(text).toContain('VITAE');
+        const label: string = screen.getByTestId('combat-reveal-boss-card').props.accessibilityLabel;
+        expect(enemy.level).toBeGreaterThan(1);
+        expect(label).toContain(`Level ${enemy.level}. ${enemy.health} VITAE.`);
+        expect(text).toBe(`LEVEL ${enemy.level}   ${enemy.health} VITAE`);
     });
 
     it('sets the tap hint below the figure box, in the flow, so it never overlaps the figure', () => {

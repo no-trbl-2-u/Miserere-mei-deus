@@ -21,7 +21,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react-native
 import { describe, expect, it, jest } from '@jest/globals';
 import { getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
-import { cardLibrary, getCardById, upgradeLimit } from '@mechanics';
+import { cardLibrary, getCardById, nextUpgradeId, upgradeLimit } from '@mechanics';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
@@ -54,6 +54,12 @@ describe('CombatRewardsOverlay', () => {
             const name = getCardById(id)?.name ?? '';
             expect(screen.getAllByText(name).length).toBeGreaterThan(0);
         }
+    });
+
+    it('an upgraded offer tells a screen reader how many times on its tile', () => {
+        const up = nextUpgradeId('grey-strike')!;
+        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([up])} onPick={() => undefined} />).tree);
+        expect(screen.getByTestId(`combat-reward-${up}`).props.accessibilityLabel).toContain(', upgraded once, ');
     });
 
     it('the reward tiles size their paid line by the measured fit', () => {

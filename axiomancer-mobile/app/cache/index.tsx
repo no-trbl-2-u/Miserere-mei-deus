@@ -148,7 +148,7 @@ export default function CacheScreen() {
                     {!wholePicture && regionPlate != null && (
                         <Image source={regionPlate} style={styles.bandFill} contentFit="cover" transition={0} accessible={false} />
                     )}
-                    {picture !== null && !wholePicture && (
+                    {picture !== null && vm.moment === 'choice' && (
                         <View style={styles.chestShadow} testID="cache-shadow" pointerEvents="none" />
                     )}
                     {picture !== null && (
