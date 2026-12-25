@@ -55,3 +55,5 @@
 ## Fight 12 Quay-Crab at South Fork (win), no reward taken
 ## Hazard: River Meadow
 - Staged all six; dice never attached to the small cards; fell short (38%), lost VITAE and max VITAE, got 2 potions.
+## Hazard: Manor Road
+- Once dice were dragged from their exact centre they attached; still fell short (38%) with the free APPLY/dice mix.

@@ -35,4 +35,4 @@
 33b. Hazard "The Wreck": six cards, two rows of staged cards collide with CONFIRM and the fifth card's APPLY is off the grid; card values unreadable at this size; ran short (33%). Sev 3. shots/164, 165.
 35. Map fully zoomed out at 360px: node icons grow relative to the map and pile on each other (shots/186); it is the only view that shows where roads go. Sev 3. Fix: shrink icons with zoom.
 36. Map: a road is drawn from the windmill toward the keep quest marker, but tapping its next node does nothing and nothing says it is closed or why. Sev 3. shots/193. Fix: show a lock and a line of text.
-37. Hazard: dice drag onto staged cards did not attach at this size in two hazards (short drops, offsets); the fifth staged card sits below the grid half off the play area; 60s timer makes it worse. Sev 4. shots/198, 199; log.jsonl 10:40.
+37. Hazard: dice sit where easy to miss and only attach on an exact drag (my earlier misses were partly my aim; SEEN attaching on Manor Road); a fifth/sixth staged card drops below the grid; 60-75s timer. Sev 3. shots/198, 203.
