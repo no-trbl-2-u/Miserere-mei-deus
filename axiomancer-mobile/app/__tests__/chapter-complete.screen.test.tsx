@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 
 import type { RunLogEntry } from '@mechanics';
@@ -69,6 +69,15 @@ describe('/chapter-complete', () => {
     it('shows no fights won row for a save with no run log', () => {
         atTheFarBank(undefined);
         expect(screen.queryByTestId('chapter-complete-row-fights')).toBeNull();
+    });
+
+    it('names the chapter of the map being left, not a fixed one', () => {
+        const { store } = atTheFarBank();
+        act(() => {
+            const { world } = store.getState();
+            store.setState({ world: { ...world, currentMap: { ...world.currentMap, name: 'charcoal-wood' } } });
+        });
+        expect(screen.getByTestId('chapter-complete-chapter').props.children).toBe('THE CHARCOAL WOOD');
     });
 
     it('is up with no toast', () => {

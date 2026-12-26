@@ -711,6 +711,52 @@ export interface IronState {
     uid?: number;
 }
 
+/** One VITAE loss in a turn: what took it, how much, and what the wall stopped. */
+export interface CombatTurnLoss {
+    /** `foe`: the foe's hit. `own`: your card's own cost or a worn piece's levy. `status`: a status that ticked. */
+    source: 'foe' | 'own' | 'status';
+    /** The move, the card or the status, by name. */
+    name: string;
+    amount: number;
+    /** What GUARD and BARRIER took off a foe's hit before it landed (0 for every other loss). */
+    blocked: number;
+}
+
+/** One turn of a fight, as the player lived it (`combat.turn-records.ts`). */
+export interface CombatTurnRecord {
+    turn: number;
+    /** The foe's move, or null when it did not act. */
+    move: { name: string; kind: string } | null;
+    vitaeStart: number;
+    vitaeEnd: number;
+    /** VITAE restored in the turn, after the cap. */
+    healed: number;
+    /** Every loss in order. A hit the wall stopped whole is a loss of 0 with what it blocked. */
+    losses: readonly CombatTurnLoss[];
+    /** The Curses a counting move read, by card id. */
+    cursesCounted: readonly string[];
+    barnaclesGained: number;
+}
+
+/**
+ * The turn being lived, until its record is written (`combat.turn-records.ts`).
+ * `logStart` is where the turn's events begin in `log`; the rest is what the
+ * log cannot say on its own.
+ */
+export interface CombatTurnOpen {
+    turn: number;
+    vitaeStart: number;
+    logStart: number;
+    move: { name: string; kind: string } | null;
+    cursesCounted: string[];
+    /** The cards behind each `self-loss` tick, in order. */
+    ownLossCards: string[];
+    /** Foe hits the wall stopped whole: the log position they sit before, and what they blocked. */
+    fullBlocks: { at: number; blocked: number }[];
+    /** Where a held UNBROKEN clause's payout ends in `log`: the foe hits before it are the clause's. */
+    heldEnd?: number;
+}
+
 export interface CombatEncounterState {
     phase: CombatEncounterPhase;
     enemy: Enemy;                          // unchanged — HP, effects, stats (deep-cloned)
@@ -822,6 +868,11 @@ export interface CombatEncounterState {
     attribution: Record<string, CombatAttributionRow>;
     directDamageDealt: number;             // raw HP damage (for the summary)
     log: CombatEvent[];                    // event stream for UI rendering
+    /** One record per turn, written as the turn ends (when the next one opens)
+     *  and once more if the fight ends mid-turn. Never saved. */
+    turnRecords: CombatTurnRecord[];
+    /** The turn not yet written to `turnRecords`. Absent before the first turn and once the fight ends. */
+    turnOpen?: CombatTurnOpen;
     finalOutcome: CombatOutcome | null;    // null until combat ends
     /**
      * The mercy check at the lethal blow (`combat.mercy-check.ts`). A blow that

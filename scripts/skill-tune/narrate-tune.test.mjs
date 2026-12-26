@@ -1,13 +1,14 @@
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { makeModel } from './model.mjs'
 import { fakeRun, roundContext } from './narrate-round.mjs'
-import { PROPOSAL, SKILL, checkChangeSet, judgeFigures, rejectedAfter, rejectedOf, renderProposal, renderReport } from './narrate-tune.mjs'
+import { PROPOSAL, REPORT, SKILL, TUNING_DIR, checkChangeSet, judgeFigures, rejectedAfter, rejectedOf, renderProposal, renderReport, writeRound } from './narrate-tune.mjs'
 import { LEARNED_HEADING, composeSkill, learnedLines, runRound } from './round.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
@@ -92,4 +93,38 @@ test('rejected edits are carried into the next report and told to the optimizer'
   const prompts = []
   round({ rejected, model: makeModel({ cap: 100, run: (p) => (prompts.push(p), fakeRun(p)) }) })
   assert.ok(prompts.some((p) => p.includes('do not propose them again') && p.includes('ADD: an old one')))
+})
+
+test('A7: every committed proposal is whole, and the round report names one that exists', () => {
+  const proposals = readdirSync(join(ROOT, TUNING_DIR)).map((f) => `${TUNING_DIR}/${f}`).filter((p) => PROPOSAL.test(p))
+  assert.ok(proposals.length > 0)
+  for (const p of proposals) {
+    const text = readFileSync(join(ROOT, p), 'utf8')
+    for (const heading of ['Diff to the learned section', 'Scores', "The judge's agreement with T", 'Three before-and-after drafts']) assert.match(text, new RegExp(`^## ${heading}$`, 'm'), `${p}: ${heading}`)
+    assert.match(text, /^- Result: \S/m, `${p}: Result`)
+    const drafts = text.match(/^\d\. .+\n   - Before: .+\n   - After: .+$/gm) ?? []
+    if (!text.includes('None: no candidate was scored')) assert.equal(drafts.length, 3, `${p}: three drafts`)
+  }
+  const named = /^- Proposal: `(.+)`$/m.exec(readFileSync(join(ROOT, REPORT), 'utf8'))?.[1]
+  assert.ok(proposals.includes(named), `${REPORT} names ${named}`)
+})
+
+test('writeRound writes the proposal and the report only, and nothing when the skill moved', () => {
+  const root = mkdtempSync(join(tmpdir(), 'narrate-tune-'))
+  try {
+    mkdirSync(join(root, dirname(SKILL)), { recursive: true })
+    writeFileSync(join(root, SKILL), SEEDED)
+    const files = () => readdirSync(root, { recursive: true, withFileTypes: true }).filter((e) => e.isFile()).map((e) => join(e.parentPath, e.name).slice(root.length + 1).replace(/\\/g, '/')).sort()
+    const input = { date: '2026-01-01', sha: 'abc', res: round(), prior: ['ADD: an old one'], text: 'the proposal\n', skillText: SEEDED }
+    assert.throws(() => writeRound(root, { ...input, skillText: ADOPTED }), /changed during the round/)
+    assert.deepEqual(files(), [SKILL])
+    const proposal = writeRound(root, input)
+    assert.equal(proposal, `${TUNING_DIR}/narrate-2026-01-01.md`)
+    assert.deepEqual(files(), [SKILL, REPORT, proposal].sort())
+    assert.equal(readFileSync(join(root, proposal), 'utf8'), 'the proposal\n')
+    assert.ok(rejectedOf(readFileSync(join(root, REPORT), 'utf8')).includes('ADD: an old one'))
+    assert.equal(readFileSync(join(root, SKILL), 'utf8'), SEEDED)
+  } finally {
+    rmSync(root, { recursive: true, force: true })
+  }
 })

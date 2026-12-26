@@ -355,6 +355,7 @@ named, means the Retro runs once more and the `Retro:` line is rewritten.
 git add plan/AUDIT.md plan/CRITIQUE.md
 git commit -m "audit: finding [<id>] addressed" -m "Closes #<N>"
 git push -u origin loop/iterate-<slug>
+node scripts/loop-land.mjs check --title "<category>: <subject> (AUDIT <id>)" --body-file "$body" || exit 1   # no attribution, no emoji
 node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-gate would fail: fix the body first
 gh pr create --repo "$GH_REPO" --base main --head loop/iterate-<slug> \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
@@ -524,6 +525,7 @@ git switch -c loop/iterate-<slug> origin/main
 git add <explicit files>
 git commit -m "<category>: <subject>"
 git push -u origin loop/iterate-<slug>
+node scripts/loop-land.mjs check --body-file "$body" || exit 1
 node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-gate would fail: fix the body first
 gh pr create --label loop:pr --label "size:<S|M|L>" --label "area:<area>" --base main --body-file "$body" ...
 until gh pr checks loop/iterate-<slug> 2>/dev/null | grep -q verify-gate; do sleep 10; done

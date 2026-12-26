@@ -105,6 +105,30 @@ test('countPrRetros buckets merged PRs in the window by their Retro: body line',
   assert.deepEqual(r, { merged: 4, clean: 1, lesson: 1, footgun: 1, needsT: 1, none: 1 })
 })
 
+test('describeReport prints the merged pull request counts, or says they were skipped', () => {
+  const base = { ref: 'main', since: '2026-12-01', fixRounds: null, needsTLines: null }
+  const prs = { merged: 7, clean: 2, lesson: 1, footgun: 3, needsT: 4, none: 5 }
+  const text = describeReport({ ...base, prs })
+  assert.ok(text.includes(['merged pull requests with a Retro: line (since 2026-12-01): 7 merged', '  clean: 2', '  lesson: 1', '  footgun: 3', '  needs-t: 4', '  none: 5'].join('\n')), text)
+  assert.doesNotMatch(text, /merged pull requests: skipped/)
+  const skipped = describeReport({ ...base, prs: null })
+  assert.match(skipped, /^merged pull requests: skipped \(--no-prs, or gh missing or failed\)$/m)
+  assert.doesNotMatch(skipped, /with a Retro: line/)
+})
+
+test('retroReport counts the merged pull requests it is handed, and null without them', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-prs-'))
+  try {
+    execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: root })
+    execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=t', 'commit', '-q', '--allow-empty', '-m', 'x'], { cwd: root })
+    const prs = [{ number: 1, merged_at: '2026-12-10T00:00:00Z', body: 'Retro: clean' }, { number: 2, merged_at: '2026-12-10T00:00:00Z', body: 'x' }]
+    assert.deepEqual(retroReport({ root, since: '2026-12-01', ref: 'main', prs, lookup: null }).prs, { merged: 2, clean: 1, lesson: 0, footgun: 0, needsT: 0, none: 1 })
+    assert.equal(retroReport({ root, since: '2026-12-01', ref: 'main' }).prs, null)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
 const scratch = () => {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-report-side-'))
   const g = (args, env = {}, cwd = root) => execFileSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, ...env } })

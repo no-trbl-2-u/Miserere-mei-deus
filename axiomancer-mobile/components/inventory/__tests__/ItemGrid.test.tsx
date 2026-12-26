@@ -8,7 +8,7 @@
  */
 
 import { describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, within } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet, type ViewStyle } from 'react-native';
 import { State } from 'react-native-gesture-handler';
@@ -196,6 +196,13 @@ describe('ItemGrid: six across on a light grid', () => {
         expect(styleOf(rendered.getByTestId('item-card-piece-0'))).toMatchObject({ width: 57, height: 57 });
     });
 
+    it('wraps the seventh cell onto a second row', () => {
+        const rendered = grid(7);
+        layout(rendered, 342, 300);
+        expect(styleOf(rendered.getByTestId('inventory-grid'))).toMatchObject({ flexDirection: 'row', flexWrap: 'wrap', width: 6 * 57 });
+        expect(styleOf(rendered.getByTestId('item-card-piece-6')).width).toBe(57);
+    });
+
     it('draws five lines down and the lines across to the foot of the panel, none round the outside', () => {
         const rendered = grid(2);
         layout(rendered, 372, 300);
@@ -214,7 +221,9 @@ describe('ItemGrid: six across on a light grid', () => {
         layout(rendered, 342, 3 * 57);
         expect(styleOf(rendered.getByTestId('inventory-grid')).height).toBe(6 * 57);
         expect(rendered.getAllByTestId('grid-line-across')).toHaveLength(5);
-        expect(rendered.getByTestId('item-piece-35')).toBeTruthy();
+        const scroll = rendered.getByTestId('inventory-scroll');
+        expect(scroll.props.scrollEnabled).not.toBe(false);
+        expect(within(scroll).getByTestId('item-piece-35')).toBeTruthy();
     });
 
     it("puts the set's sign in a set piece's corner, a stack's count in a stack's, and nothing on a piece in no set", () => {
@@ -376,5 +385,17 @@ describe('ItemGrid: a drag gesture beside the tap', () => {
         fireEvent.press(rendered.getByTestId('item-health-potion'));
         fireEvent.press(rendered.getByTestId('item-sword-basic'));
         expect(onItemTap.mock.calls.map((c) => c[0])).toEqual(['health-potion', 'sword-basic']);
+    });
+});
+describe('ItemGrid: a hidden tab', () => {
+    it('draws no lines for a width of 0', () => {
+        const { tree } = withAllProviders(
+            <ItemGrid items={[mockEquipmentWeapon]} emptyMessage="" isEmpty={false} onItemTap={jest.fn()} />,
+        );
+        const rendered = render(tree);
+        fireEvent(rendered.getByTestId('inventory-grid-box'), 'layout', {
+            nativeEvent: { layout: { width: 0, height: 0 } },
+        });
+        expect(rendered.queryByTestId('inventory-grid-lines')).toBeNull();
     });
 });

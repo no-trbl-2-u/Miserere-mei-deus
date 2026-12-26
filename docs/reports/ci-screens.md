@@ -15,6 +15,7 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | #2371 | head 02b0eca1 | mobile | mutation over budget | over budget (899s): 44 of 411 tested, 2 survived | - |
 | 2026-12-25 | #2353 | head 5c570c20 | mobile | mutation dry run failed | failed (exit 1): 15:00:11 (4919) ERROR DryRunExecutor One or more tests failed in the initial test run: 15:00:11 (4919) ERROR Stryker There were failed tests in the initial test run. | - |
 | 2026-12-25 | #2345 | head 1b1a48b8 | mobile | mutation over budget | over budget (898s): 149 of 157 tested, 59 survived | - |
 | 2026-12-25 | #2344 | head 7a0c2e94 | mobile | mutation over budget | over budget (899s): 168 of 267 tested, 90 survived | - |

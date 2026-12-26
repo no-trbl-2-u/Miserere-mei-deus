@@ -17,6 +17,10 @@
 //   node scripts/combat-playtest.mjs sheet [--base-url=http://localhost:8081]
 //   node scripts/combat-playtest.mjs record --verdicts=<file> [--date=YYYY-MM-DD] [--dry-run]
 //
+// `sheet` saves the rows and numbers it printed (SHEET_PATH), and `record`
+// reads that file, so a verdict's number means the row T saw even when the
+// measured history has moved since.
+//
 // A verdict file holds one line per fight T played:
 //   <# or node id> <winnable y|n|?> <dangerous y|n|?> [note]
 // Lines starting with `#` and blank lines are skipped. A fight with no line
@@ -31,6 +35,7 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 export const MEASURED_HISTORY = join(ROOT, 'docs/reports/measured/history.jsonl')
 export const SIM_HISTORY = join(ROOT, 'docs/reports/sim/history.jsonl')
 export const REPORT_DIR = join(ROOT, 'axiomancer-mechanics/docs/reports/combat-playtest')
+export const SHEET_PATH = join(ROOT, 'node_modules/.cache/combat-playtest-sheet.json')
 export const DEFAULT_BASE_URL = 'http://localhost:8081'
 /** The column a new run plays: the grey deck, stats spent evenly, grey pair worn. */
 export const NEW_RUN = { deck: 'grey', spread: 'even' }
@@ -198,8 +203,8 @@ export function reportPath(date, dir = REPORT_DIR, exists = existsSync) {
 }
 
 /** Every Act 1 ledger fight with its fixture, from the engine. */
-function loadFights() {
-  const r = spawnSync('npm', ['run', '-s', 'act1-playtest', '--workspace', 'axiomancer-mechanics', '--', '--json'], {
+export function loadFights(spawn = spawnSync) {
+  const r = spawn('npm', ['run', '-s', 'act1-playtest', '--workspace', 'axiomancer-mechanics', '--', '--json'], {
     cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'],
     shell: process.platform === 'win32', maxBuffer: 16 * 1024 * 1024,
   })
@@ -207,34 +212,51 @@ function loadFights() {
   return JSON.parse(r.stdout.trim().split('\n').pop() ?? '[]')
 }
 
-function main(argv) {
+function readSheet(path) {
+  if (!existsSync(path)) throw new Error('combat-playtest: no saved sheet; run `sheet` first and record against what it printed')
+  return JSON.parse(readFileSync(path, 'utf8'))
+}
+
+export function main(argv, {
+  fights = loadFights,
+  measuredPath = MEASURED_HISTORY,
+  simPath = SIM_HISTORY,
+  sheetPath = SHEET_PATH,
+  reportDir = REPORT_DIR,
+  stdout = process.stdout,
+  stderr = process.stderr,
+} = {}) {
   const [mode] = argv
   const flag = (k) => argv.find((a) => a.startsWith(`--${k}=`))?.slice(k.length + 3)
   const date = flag('date') ?? new Date().toISOString().slice(0, 10)
-  const measured = readLast(MEASURED_HISTORY)
-  const sim = readLast(SIM_HISTORY)
   if (mode !== 'sheet' && mode !== 'record') {
-    process.stderr.write('usage: combat-playtest.mjs sheet [--base-url=URL] | record --verdicts=<file> [--date=YYYY-MM-DD] [--dry-run]\n')
+    stderr.write('usage: combat-playtest.mjs sheet [--base-url=URL] | record --verdicts=<file> [--date=YYYY-MM-DD] [--dry-run]\n')
     return 2
   }
-  const rows = buildRows(loadFights(), measured, flag('base-url') ?? DEFAULT_BASE_URL)
   if (mode === 'sheet') {
-    process.stdout.write(renderSheet(rows, { measured, sim, date }))
+    const measured = readLast(measuredPath)
+    const sim = readLast(simPath)
+    const rows = buildRows(fights(), measured, flag('base-url') ?? DEFAULT_BASE_URL)
+    const stamp = measured && { commit: measured.commit, date: measured.date, runs: measured.runs }
+    mkdirSync(dirname(sheetPath), { recursive: true })
+    writeFileSync(sheetPath, JSON.stringify({ rows, measured: stamp, sim }))
+    stdout.write(renderSheet(rows, { measured, sim, date }))
     return 0
   }
   const file = flag('verdicts')
   if (!file) throw new Error('combat-playtest: record needs --verdicts=<file>')
+  const { rows, measured, sim } = readSheet(sheetPath)
   const verdicts = parseVerdicts(readFileSync(resolve(file), 'utf8'), rows)
   const commit = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim() || 'unknown'
   const report = renderReport(rows, verdicts, { measured, sim, date, commit })
   if (argv.includes('--dry-run')) {
-    process.stdout.write(report)
+    stdout.write(report)
     return 0
   }
-  const path = reportPath(date)
+  const path = reportPath(date, reportDir)
   mkdirSync(dirname(path), { recursive: true })
   writeFileSync(path, report)
-  process.stderr.write(`combat-playtest: wrote ${relative(ROOT, path)}\n`)
+  stderr.write(`combat-playtest: wrote ${relative(ROOT, path)}\n`)
   return 0
 }
 

@@ -1,9 +1,10 @@
 /**
- * Post-combat attribution summary.
+ * Post-combat attribution summary: a spared foe's mercy ending.
  *
- * Every fight (win OR loss) shows which cards dealt the enemy damage, naming
- * the best card. Only damage is attributed, so a GUARD card never has a row.
- * Engine-built (`buildCombatSummary`); this is pure presentation.
+ * It shows which cards dealt the enemy damage, naming the best card. Only
+ * damage is attributed, so a GUARD card never has a row. Engine-built
+ * (`buildCombatSummary`); this is pure presentation. A lost fight ends on
+ * `DefeatScreen`, a foe that falls on `VictoryScreen`.
  */
 
 import React from 'react';
@@ -11,7 +12,7 @@ import { Pressable, ScrollView, Text, View } from 'react-native';
 import type { CombatSummary } from '@mechanics';
 import { AftermathLine, useAftermathReveal } from '@/components/combat/encounter/AftermathLine';
 import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
-import { DEFEAT_CONTINUE_LABEL, defeatCauseLine, summaryShillingsLabel, summaryShillingsValue } from '@/components/combat/encounter/combat-summary.copy';
+import { DEFEAT_CONTINUE_LABEL, summaryShillingsLabel, summaryShillingsValue } from '@/components/combat/encounter/combat-summary.copy';
 import type { SpareSummaryLine } from '@/state/presenters/spare-reward.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { BrassButton } from '@/components/experience/BrassButton';
@@ -42,31 +43,26 @@ export interface CombatSummaryModalProps {
     spareLines?: readonly SpareSummaryLine[];
     /** A spared foe's one aftermath line. */
     mercyLine?: string;
-    /** A lost fight's one aftermath line, in the cause slot: the foe's own. Absent keeps the generic cause. */
-    causeLine?: string;
     /** Draw the aftermath line fully shown at once (the dev preview's shot). */
     settled?: boolean;
     onClose: () => void;
 }
 
-export function CombatSummaryModal({ summary, shillings = 0, spareLines, mercyLine, causeLine, settled, onClose }: CombatSummaryModalProps) {
+export function CombatSummaryModal({ summary, shillings = 0, spareLines, mercyLine, settled, onClose }: CombatSummaryModalProps) {
     const styles = useStyles();
     const reveal = useAftermathReveal(settled);
     const AXM = usePalette();
-    // A lost fight and a spared foe wear the house look: the dark ground in
-    // place of the vellum panel, and CONTINUE on the brass plate. A foe that
-    // falls ends on the victory screen (FE1b) and never reaches this panel.
-    const house = summary.outcome === 'defeat' || summary.outcome === 'mercy';
+    // A spared foe wears the house look: the dark ground in place of the
+    // vellum panel, and CONTINUE on the brass plate. A foe that falls ends on
+    // the victory screen and a lost fight on the defeat screen; neither
+    // reaches this panel.
+    const house = summary.outcome === 'mercy';
     const v = VELLUM_PANEL && !house;
     const color = v ? (OUTCOME_INK[summary.outcome] ?? SPOILS_INK.body) : (OUTCOME_COLOR[summary.outcome] ?? AXM.parchment);
     const btnColor = VELLUM_CONTINUE ? (OUTCOME_INK[summary.outcome] ?? SPOILS_INK.body) : color;
-    const cause = house ? (causeLine ?? defeatCauseLine(summary.defeatCause)) : '';
     const content = (
         <>
             <Text style={[styles.headline, v && styles.vHeadline, { color }]}>{summary.headline}</Text>
-            {cause !== '' && (
-                <AftermathLine text={cause} reveal={reveal} tone="loss" testID="combat-summary-cause" style={styles.cause} />
-            )}
 
             {summary.rows.length > 0 && <Text style={[styles.rowsHead, v && styles.vRowsHead]}>DAMAGE BY CARD</Text>}
             <View style={styles.rows}>
@@ -109,7 +105,7 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, mercyLi
             )}
         </>
     );
-    // A lost fight and a spared foe: the content scrolls and CONTINUE stays pinned to the bottom, where the victory screen's is.
+    // A spared foe: the content scrolls and CONTINUE stays pinned to the bottom, where the victory screen's is.
     if (house) {
         return (
             <View style={[styles.backdrop, styles.houseBackdrop]} testID="combat-summary" {...reveal.tapProps}>
@@ -164,7 +160,6 @@ const useStyles = makeStyles((AXM) => ({
     houseScroll: PINNED_CONTINUE_SCROLL,
     houseScrollContent: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
     housePanel: { width: '100%', maxWidth: 420, padding: 16 },
-    cause: { marginTop: -4, marginBottom: 10 },
     pinnedRow: PINNED_CONTINUE_ROW,
     houseBtn: { alignSelf: 'stretch', width: '100%', maxWidth: 420 },
 

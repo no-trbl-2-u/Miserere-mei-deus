@@ -28,3 +28,9 @@ export function writeReport(root, input) {
   fs.writeFileSync(file, reportText(input))
   return file
 }
+
+// Writes the report only for a run of every sentence (`only` holds the chosen
+// ids): the file's path, or null when nothing was written.
+export function finishRun(root, only, input) {
+  return only.length ? null : writeReport(root, input)
+}

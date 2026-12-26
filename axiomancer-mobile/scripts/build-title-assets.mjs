@@ -87,17 +87,20 @@ export function iconBox(crop, sq = ICON_SQUARE) {
   return { left, top, width: side, height: side }
 }
 
-async function renderWordmark(sharp, widthPx) {
+/** What sharp is asked to draw for the wordmark, before the trim and resize. Pure. */
+export function wordmarkTextOptions() {
+  return {
+    text: `<span foreground="#${PARCHMENT.map((c) => c.toString(16).padStart(2, '0')).join('')}">${WORDMARK_TEXT}</span>`,
+    font: `${WORDMARK_FONT} 300`,
+    fontfile: require.resolve(WORDMARK_FONT_FILE),
+    rgba: true,
+    dpi: 72,
+  }
+}
+
+export async function renderWordmark(sharp, widthPx) {
   // Render large, trim to ink, then fit to the target width.
-  const big = await sharp({
-    text: {
-      text: `<span foreground="#${PARCHMENT.map((c) => c.toString(16).padStart(2, '0')).join('')}">${WORDMARK_TEXT}</span>`,
-      font: `${WORDMARK_FONT} 300`,
-      fontfile: require.resolve(WORDMARK_FONT_FILE),
-      rgba: true,
-      dpi: 72,
-    },
-  }).png().toBuffer()
+  const big = await sharp({ text: wordmarkTextOptions() }).png().toBuffer()
   return sharp(big).trim({ threshold: 1 }).resize({ width: widthPx }).png().toBuffer()
 }
 

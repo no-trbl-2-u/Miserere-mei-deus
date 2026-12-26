@@ -111,9 +111,6 @@ T, 2026-12-25, once 336.1 to 336.6 had merged: "Second tap" for Discard, and "Ye
 ## Acceptance
 
 - **A15** (attended) T says the satchel feels right on a phone, at the start of a run and with a full bag.
-- **A16** One tap on Discard for carried gear destroys nothing and asks; the second destroys the piece; any other tap in between puts the question away.
-- **A17** A set filter or a picked pane that leaves no pieces shows a line saying so, never a blank grid.
-- **A18** At 360 by 740, with a carried relic open and three relics worn, the relic choices, every loss line, Wear and Discard are all in view without scrolling, measured in a browser on the `satchel-full` fixture.
 
 ## Open questions
 
@@ -122,15 +119,11 @@ Each has a default. T's merge accepts the default.
 1. [T to confirm #1] The words the picture adds: "Satchel" as the title (today "INVENTORY"), "No set", "Empty", "In place of", "worn", "carried" and "now". Default: ship them as drafts T can edit on the build's own PR.
 2. [T to confirm #2] The set signs. Default: the four stand-in icons above until T makes signs.
 3. [T to confirm #3] The brass slot rows and vellum tabs T picked for this screen in the kit mixer go, because the picture has neither. Default: yes, on this screen only.
-4. [T to confirm #4] The new words: "Discard for good?", "every piece of this set is worn." and "nothing here fits." Default: ship them as drafts T can edit on the build's own PR.
-5. [T to confirm #5] Does a phial's Discard ask too? Default: no, only weapons, armor and relics ask.
+4. Accepted at merge (default): the new words: "Discard for good?", "every piece of this set is worn." and "nothing here fits." Default: ship them as drafts T can edit on the build's own PR.
+5. Accepted at merge (default): a phial's Discard does not ask; only weapons, armor and relics ask.
 
 ## Chunks
 
-Measure: 4 open · 14 closed · next A19
+Measure: 1 open · 17 closed · next A19
 
 - [ ] **336.7** T tries it on a phone (attended) · S · closes A15 · needs — · alias: SW1g
-- [ ] **336.8** Discard asks once, an empty filter says why, and a swap's cost stays in view · S · closes A16, A17, A18 · needs — · alias: SW1h
-  - The words go in `axiomancer-mobile/state/presenters/satchel-panel.copy.ts`, a content path, so T merges the PR by hand.
-  - Every filter case that can leave the grid empty has a test: a set worn whole, a picked pane, both together, and No set.
-  - Closes the AUDIT row from PR #2352 on `inventory.engine.ts:665`: tick it in the same PR.

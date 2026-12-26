@@ -14,11 +14,11 @@ export const ALL = 'all'
 // The reveal and the board behind it: the same fight, two shots.
 const COMBAT = ['combat-encounter', 'combat-board', 'combat-elite', 'combat-boss', 'defeat-panel', 'victory-levelled', 'victory-plain']
 const SATCHEL = ['inventory', 'satchel-run-start', 'satchel-full']
-const CACHE = ['cache', 'cache-goods', 'cache-card']
+const CACHE = ['cache', 'cache-goods', 'cache-card', 'cache-sheds', 'cache-sheds-goods', 'cache-sheds-card']
 const HAZARD = ['hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'devpuzzle-list', 'devpuzzle-board', 'devpuzzle-outcome']
 // The fixture shots boot on /exploration and wait for the screen its
 // event gate pushes, so the exploration tab is under each of them.
-const VIA_EXPLORATION = ['exploration', 'dialogue', 'village', 'cutscene', 'quest', 'quest-locked', 'quest-paid', 'quest-two-lines', 'travel', 'travel-cave', 'chapter-complete', 'hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'cache', 'cache-goods', 'cache-card']
+const VIA_EXPLORATION = ['exploration', 'dialogue', 'village', 'cutscene', 'quest', 'quest-locked', 'quest-paid', 'quest-two-lines', 'travel', 'travel-cave', 'chapter-complete', 'hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'cache', 'cache-goods', 'cache-card', 'cache-sheds', 'cache-sheds-goods', 'cache-sheds-card']
 
 /**
  * Paths that cannot change a pixel: tests, prose, plans, tooling outside the

@@ -10,7 +10,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { cutStale, rejectCandidate } from './plan/promote.mjs'
-import { compactText } from './plan/state.mjs'
+import { compactText, main as stateMain } from './plan/state.mjs'
 import { AGES, ARCHIVE_FILE, BUDGETS, MIN_AGE, NOTES_CAP, blockDate, parseArchive, prune, restore } from './plan-prune.mjs'
 
 const TODAY = '2026-12-17'
@@ -364,6 +364,24 @@ test('a ticked AUDIT row survives state.mjs compact at 40 days, and the prune ar
   const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
   assert.ok(archive.includes('closed 40 days ago'))
   assert.ok(!fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8').includes('closed 40 days ago'))
+})
+
+test('state.mjs compact names each queue file, so the ticked AUDIT row the prune owns is not written away', () => {
+  const audit = '# Audit\n\n### [x] [finding] closed long ago (2026-11-07)\n- detail: x\n'
+  const root = tree({ 'plan/AUDIT.md': audit })
+  const said = []
+  const code = stateMain(['compact', '--write', '--today', TODAY], { root, blame: () => () => '2026-11-07', log: (l) => said.push(l) })
+  assert.equal(code, 0)
+  assert.deepEqual(said, ['clean'])
+  assert.equal(fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8'), audit)
+})
+
+test('compact drops an old ticked AUDIT row that carries no date, which the prune could never move', () => {
+  const undated = '### [x] [finding] ticked with no date (review of #9)\n- detail: x\n\n'
+  const future = '### [x] [finding] names a later day\n- detail: due 2027-03-01\n'
+  const r = compactText(`# Audit\n\n${undated}${future}`, { date: TODAY, file: 'plan/AUDIT.md', blame: () => '2026-11-01' })
+  assert.deepEqual(r.removed.map((x) => x.heading), ['### [x] [finding] ticked with no date (review of #9)'])
+  assert.equal(r.text, `# Audit\n\n${future}`)
 })
 
 test('the one pass moves every Rejected and Considered item, dates the undated ones with the day, and touches nothing else', () => {

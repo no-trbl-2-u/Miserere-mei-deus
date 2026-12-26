@@ -46,11 +46,11 @@
     "sheet_manifest": "art-department/masters/enemies/lightless-brother.sheet.json",
     "backing_qa": {
       "key": "lightless-brother",
-      "minCoverage": 0.9986417144581949,
+      "minCoverage": 0.9980527261833433,
       "maxOvershoot": 0.001028957812729678,
-      "meanOvershoot": 0.00025979240765915015,
+      "meanOvershoot": 0.0002992678256359695,
       "beyond": 0,
-      "backingBytes": 18964
+      "backingBytes": 19128
     }
   }
 ]

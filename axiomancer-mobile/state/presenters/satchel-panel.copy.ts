@@ -2,9 +2,19 @@
 
 export const IN_PLACE_OF = 'In place of';
 export const DISCARD_LABEL = 'Discard';
+/** What Discard reads after one tap on a weapon, armor or relic. */
+export const DISCARD_ASK_LABEL = 'Discard for good?';
+
+/** The grid's words when a filter leaves it empty. */
+export const SET_ALL_WORN_MESSAGE = 'every piece of this set is worn.';
+export const NOTHING_FITS_MESSAGE = 'nothing here fits.';
 
 /** How each piece of a set stands, under its art. A piece not owned has no word. */
 export const PLACE_WORDS = { now: 'now', worn: 'worn', carried: 'carried', missing: '' } as const;
+
+export function discardA11y(name: string, asking: boolean): string {
+    return asking ? `${DISCARD_LABEL} ${name} for good?` : `${DISCARD_LABEL} ${name}`;
+}
 
 export function setHeading(setName: string): string {
     return `The ${setName} set`;

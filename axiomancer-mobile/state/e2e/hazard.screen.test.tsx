@@ -18,7 +18,7 @@ import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import HazardScreen from '@/app/hazard/index';
 import { createAppActions, type AppActions } from '@/state/actions';
 import type { AppStore } from '@/state/store';
-import { HAZARD_CRACK_CARD } from '@mechanics';
+import { HAZARD_CRACK_CARD, createMapState, getMapDefinition } from '@mechanics';
 import type { HazardHandEntry } from '@mechanics';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -312,5 +312,20 @@ describe('hazard screen — the node line on the three-round board', () => {
         });
         expect(screen.getByTestId('hazard-board')).toBeTruthy();
         expect(screen.queryByTestId('hazard-node-line')).toBeNull();
+    });
+});
+
+describe('hazard screen — the place in the three-round board header', () => {
+    it('titles the board with the node place, the hazard title under it', () => {
+        const { store, actions } = mountHazard();
+        const map = createMapState(getMapDefinition('coastal-continent', 'breakwater'));
+        act(() => {
+            store.setState({ world: { ...store.getState().world, currentMap: { ...map, currentNode: 'bw-h4' } } });
+            actions.beginHazard({ seed: 7, hazardId: 'cracked-cliff' });
+            actions.selectHazardRoute('risk');
+            actions.finishHazardRolling();
+        });
+        expect(screen.getByText('The wreck')).toBeTruthy();
+        expect(screen.getByTestId('hazard-header-subtitle').props.children).toBe('THE FAILING LEDGE');
     });
 });

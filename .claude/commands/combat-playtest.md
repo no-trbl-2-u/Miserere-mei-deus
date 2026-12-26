@@ -46,7 +46,9 @@ as T gives them; do not ask follow-ups. A fight with no line is "not played".
 ## 3. The report
 
 1. Write T's lines verbatim to a scratch file and run
-   `node scripts/combat-playtest.mjs record --verdicts=<file>`.
+   `node scripts/combat-playtest.mjs record --verdicts=<file>`. It reads the
+   rows the last `sheet` run saved, so do not print a new sheet between T's
+   play and this step.
    A bad line (no such fight, a verdict that is not y, n or ?) is refused
    with its line number: show T the error and the line, take the corrected
    line, run it again.

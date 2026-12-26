@@ -72,6 +72,7 @@ import { spendDice } from './combat.dice';
 import { brineCut, cutGuardGain, soakDealWithWard, veilHeal, wardSoak, wordsOf } from './combat.enemy-words';
 import { recordAttribution } from './combat.attribution';
 import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
+import { noteOwnLoss, SELF_LOSS_TICK } from './combat.turn-records';
 import type {
     CombatEncounterState, CombatEvent, CombatHandEntry, CombatManaDie,
 } from './combat.encounter.types';
@@ -1242,10 +1243,11 @@ class LineCtx implements ProgramCtx {
         const p = this.w.s.player;
         const lost = Math.min(n, Math.max(0, p.health));
         if (lost <= 0) return;
-        this.w.s = { ...this.w.s, player: { ...p, health: p.health - lost } };
+        // The turn's record names the card; the log line stays as it is.
+        this.w.s = noteOwnLoss({ ...this.w.s, player: { ...p, health: p.health - lost } }, this.f.cardId);
         this.w.l.lostThisCombat += lost;
         this.w.l.lostThisRound += lost;
-        this.w.events.push({ kind: 'dot-tick', effectId: 'self-loss', label: 'VITAE lost', amount: lost, target: 'self' });
+        this.w.events.push({ kind: 'dot-tick', effectId: SELF_LOSS_TICK, label: 'VITAE lost', amount: lost, target: 'self' });
     }
 
     drain(perHit: number, turns: number): void {
