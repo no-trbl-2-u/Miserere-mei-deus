@@ -68,7 +68,7 @@ describe('hazard overlays', () => {
         render(
             <>
                 <HazardPuzzleOutcomePanel
-                    vm={{ cleared: true, mark: 'O', headline: 'Through', reachedLabel: 'Reached', rewards: [], penalties: [] }}
+                    vm={{ cleared: true, mark: 'O', headline: 'Through', reachedLabel: 'Reached', short: [], rewards: [], penalties: [] }}
                     onDone={jest.fn()}
                 />
                 <HazardPuzzleStrip clockLabel={null} clockUrgent={false} reserveLabel="0" unlockLine="" onBack={jest.fn()} />

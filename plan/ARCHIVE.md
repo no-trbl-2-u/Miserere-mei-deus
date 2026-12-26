@@ -1105,3 +1105,8 @@
 - 2026-12-26 · 339.11 (alias: PB1k) · Full-size cost buttons; a held upgrade waits for the lift · abffd1d2..abffd1d2 (#2387)
 - 2026-12-26 · 339.8 (alias: PB1h) · No builder's notes or card ids on screen · 5ae2af88..5ae2af88 (#2383)
 - 2026-12-26 · 341.5 (alias: HS1e) · The seven hazards play on two columns and a post · 72d621f4..9c1428ee (#2395)
+- 2026-12-26 · 339.1 (alias: PB1a) · A Barnacle can be paid off for 15 VITAE · 21e7dba9..21e7dba9 (#2386)
+- 2026-12-26 · 339.6 (alias: PB1f) · The Barnacle shows its cost and its rule · c0e2b912..c0e2b912 (#2393)
+- 2026-12-26 · 341.6 (alias: HS1f) · A locked hazard card folds to one line and a used die leaves the post · 50cf5b6b..16acb847 (#2398)
+- 2026-12-26 · 341.7 (alias: HS1g) · He walks the hazard's road as far as it was built, then the result · f8f0a962..6ce48f97 (#2403)
+- 2026-12-26 · 341.8 (alias: HS1h) · The stakes card shows the step and the lamp and says how the new screen plays · 58fcae99..b059ea1b (#2404)

@@ -62,6 +62,12 @@ describe('HazardHeader', () => {
         expect(getByText('— Cast your dice')).toBeTruthy();
     });
 
+    it('drops the story strip when the board gives its room up', () => {
+        const { queryByText } = render(<HazardHeader vm={vm} sceneHeight={0} />);
+        expect(queryByText('The Ambush Springs')).toBeNull();
+        expect(queryByText('Forest Ambush')).toBeTruthy();
+    });
+
     it('draws the subtitle under the title when the vm has one', () => {
         const { getByTestId, queryByTestId, rerender } = render(<HazardHeader vm={{ ...vm, title: 'The wreck', subtitle: 'THE FAILING LEDGE' } as HazardViewModel} />);
         expect(getByTestId('hazard-header-subtitle')).toBeTruthy();

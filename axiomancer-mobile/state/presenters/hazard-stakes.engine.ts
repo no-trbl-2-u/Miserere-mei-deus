@@ -17,7 +17,7 @@ import {
 } from '@mechanics';
 import type { AppStoreState } from '@/state/store';
 import { selectCurrentNodePlace } from './hazard.engine';
-import { hazardPuzzleClockFor } from './hazard-puzzle.engine';
+import { hazardPuzzleClockFor, selectHazardPuzzleUnlockLine } from './hazard-puzzle.engine';
 import {
     HAZARD_PUZZLE_STAKES_CLEAR_LABEL,
     HAZARD_PUZZLE_STAKES_FAIL_LABEL,
@@ -26,8 +26,9 @@ import {
     hazardPuzzleStakesClock,
     hazardPuzzleStakesFail,
     hazardPuzzleStakesGoal,
-    hazardPuzzleStakesGoalLine,
+    hazardPuzzleStakesGoalParts,
     hazardPuzzleStakesTimeLine,
+    type HazardPuzzleGoalPart,
 } from './hazard-puzzle.copy';
 import { HAZARD_RULES_CARD, type HazardRulesSlot } from './hazard-rules.copy';
 
@@ -44,12 +45,19 @@ export interface HazardStakesVM {
     /** "Hazard", or "Hazard · holds the road" for a held hazard. */
     kindLine: string;
     /**
-     * What the card draws (T, 154.5): the place, this goal and this time, and
-     * nothing else. Null on a hazard with no puzzle clock. `kindLine` and
-     * `lines` stay computed for the rules and the tests, and are not drawn.
+     * What the card draws (T, 154.5): the place, this goal and this time, with
+     * the node's own line and what the player's stats unlock, and nothing
+     * else. Null on a hazard with no puzzle clock. `kindLine` and `lines` stay
+     * computed for the rules and the tests, and are not drawn.
      */
     goalLine: string | null;
+    /** The goal line in stretches, each FORCE with a step and each ESCAPE with a lamp. */
+    goalParts: readonly HazardPuzzleGoalPart[];
     timeLine: string | null;
+    /** The node's own story line; null for a hazard opened off the map. */
+    storyLine: string | null;
+    /** What the player's stats unlock here; null when they unlock nothing. */
+    unlockLine: string | null;
     lines: HazardStakesLine[];
     /** The "how it plays" block (at most three lines); empty off the puzzle card. */
     rulesLines: readonly HazardRulesSlot[];
@@ -99,6 +107,7 @@ export function selectHazardPuzzleStakes(
     const { nodeId, opens } = nodeAndOpens(state);
     const place = selectCurrentNodePlace(state) ?? hazardTextAtNode(nodeId, layout.hazardId).title;
     const goal = route === 'risk' ? layout.goals.risk : layout.goals.safe;
+    const goalParts = hazardPuzzleStakesGoalParts(goal);
     const lines: HazardStakesLine[] = [
         {
             key: 'goal',
@@ -120,8 +129,11 @@ export function selectHazardPuzzleStakes(
     return {
         place,
         kindLine: opens.length > 0 ? 'Hazard · holds the road' : 'Hazard',
-        goalLine: hazardPuzzleStakesGoalLine(goal),
+        goalLine: goalParts.map((p) => p.text).join(' '),
+        goalParts,
         timeLine: hazardPuzzleStakesTimeLine(hazardPuzzleClockFor(layout, route)),
+        storyLine: state.hazard?.line ?? null,
+        unlockLine: play.unlocks.length > 0 ? selectHazardPuzzleUnlockLine(play.unlocks) : null,
         lines,
         rulesLines: HAZARD_RULES_CARD,
         cta: HAZARD_STAKES_CTA,
@@ -159,7 +171,10 @@ export function selectHazardStakes(
         place,
         kindLine: opens.length > 0 ? 'Hazard · holds the road' : 'Hazard',
         goalLine: null,
+        goalParts: [],
         timeLine: null,
+        storyLine: null,
+        unlockLine: null,
         lines,
         rulesLines: [],
         cta: HAZARD_STAKES_CTA,

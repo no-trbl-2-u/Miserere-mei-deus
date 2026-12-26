@@ -9,9 +9,9 @@
  * It holds no rules and plays nothing: the caller passes the totals.
  */
 
-import React, { useEffect, useId, useMemo } from 'react';
+import React, { useEffect, useId, useMemo, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
-import Animated, { cancelAnimation, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
+import Animated, { Easing, cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import type { HazardPuzzleGoal } from '@mechanics';
@@ -19,7 +19,7 @@ import type { HazardPuzzleGoal } from '@mechanics';
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { Image } from '@/lib/platform/image';
-import { selectHazardRoadCounts, type HazardRoadCountVM } from '@/state/presenters/hazard-road.engine';
+import { selectHazardRoadCounts, type HazardRoadCountVM, type HazardRoadShortVM } from '@/state/presenters/hazard-road.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 
 import {
@@ -38,6 +38,7 @@ import {
     type RoadPiece,
     type RoadTotals,
 } from './road.geometry';
+import { RoadShort } from './RoadShort';
 import { RoadDebtMark, RoadLampIcon, RoadPieceMark, RoadStepIcon } from './RoadPieces';
 
 /** The painting behind the road, and how to lay it so its own road meets ours. */
@@ -71,14 +72,22 @@ export interface HazardRoadProps {
     height: number;
     /** How far up the road he has walked, 0 to 1. */
     walked?: number;
+    /** How long he takes to get there from where he stood, in ms; 0 stands him there. */
+    walkMs?: number;
+    /** What the road was short of, on a sign over him. */
+    short?: readonly HazardRoadShortVM[] | null;
 }
 
 const NOTHING: RoadTotals = Object.freeze({ force: 0, escape: 0 });
 /** The figure's radius at full height. */
 const FIGURE_R = 20;
 const PULSE_MS = 500;
+/** Points sampled along his way, and where each falls in the walk. */
+const WAY = 32;
+const WAY_AT = Array.from({ length: WAY + 1 }, (_, i) => i / WAY);
+const SIGN_WIDTH = 240;
 
-export function HazardRoad({ goal, force, escape, gain, place = null, width, height, walked = 0 }: HazardRoadProps) {
+export function HazardRoad({ goal, force, escape, gain, place = null, width, height, walked = 0, walkMs = 0, short = null }: HazardRoadProps) {
     const change = gain ?? NOTHING;
     const scale = width / ROAD_WIDTH;
     const tall = Math.min(ROAD_HEIGHT, Math.max(ROAD_MIN_HEIGHT, height / scale));
@@ -107,7 +116,8 @@ export function HazardRoad({ goal, force, escape, gain, place = null, width, hei
                 </Pulse>
             </View>
             {counts.map((c) => <RoadCount key={c.key} count={c} scale={scale} />)}
-            <RoadFigure line={line} scale={scale} walked={walked} />
+            <RoadFigure line={line} scale={scale} walked={walked} ms={walkMs} />
+            {short && short.length > 0 ? <RoadSign short={short} line={line} scale={scale} walked={walked} /> : null}
         </View>
     );
 }
@@ -251,17 +261,55 @@ function RoadCount({ count, scale }: { count: HazardRoadCountVM; scale: number }
     );
 }
 
-/** Him, in a gold ring, where he stands on the road. */
-function RoadFigure({ line, scale, walked }: { line: RoadLine; scale: number; walked: number }) {
+const figureRadius = (line: RoadLine, scale: number): number => FIGURE_R * Math.max(0.8, line.squeeze) * scale;
+
+/** Him, in a gold ring, where he stands on the road, walking up it when `walked` grows over `ms`. */
+function RoadFigure({ line, scale, walked, ms }: { line: RoadLine; scale: number; walked: number; ms: number }) {
     const at = roadStand(line, walked);
-    const r = FIGURE_R * Math.max(0.8, line.squeeze) * scale;
+    const r = figureRadius(line, scale);
+    const from = useRef(walked);
+    const along = useSharedValue(1);
+    // His way there as offsets from where he will stand, so standing still is no offset.
+    const way = useMemo(() => {
+        const start = from.current;
+        const end = roadStand(line, walked);
+        const points = Array.from({ length: WAY + 1 }, (_, i) => roadStand(line, start + ((walked - start) * i) / WAY));
+        return { x: points.map((p) => (p.x - end.x) * scale), y: points.map((p) => (p.y - end.y) * scale) };
+    }, [line, scale, walked]);
+    useEffect(() => {
+        const start = from.current;
+        from.current = walked;
+        if (start === walked || ms === 0) {
+            along.value = 1;
+            return undefined;
+        }
+        along.value = 0;
+        along.value = withTiming(1, { duration: ms, easing: Easing.inOut(Easing.quad) });
+        return () => cancelAnimation(along);
+    }, [walked, ms, along]);
+    const step = useAnimatedStyle(() => ({
+        transform: [{ translateX: interpolate(along.value, WAY_AT, way.x) }, { translateY: interpolate(along.value, WAY_AT, way.y) }],
+    }));
     return (
-        <View
-            style={[styles.figure, { left: at.x * scale - r, top: at.y * scale - r, width: 2 * r, height: 2 * r, borderRadius: r }]}
+        <Animated.View
+            style={[styles.figure, { left: at.x * scale - r, top: at.y * scale - r, width: 2 * r, height: 2 * r, borderRadius: r }, step]}
             pointerEvents="none"
             testID="hazard-road-figure"
         >
             <PlayerPortraitImage width={1.7 * r} height={1.7 * r} contentPosition="center" />
+        </Animated.View>
+    );
+}
+
+/** The sign over him where the road ran out. */
+function RoadSign({ short, line, scale, walked }: { short: readonly HazardRoadShortVM[]; line: RoadLine; scale: number; walked: number }) {
+    const at = roadStand(line, walked);
+    const foot = at.y * scale - figureRadius(line, scale) - 6 * scale;
+    return (
+        <View style={[styles.sign, { left: at.x * scale - SIGN_WIDTH / 2 * scale, width: SIGN_WIDTH * scale, top: foot - 40 * scale, height: 40 * scale }]} pointerEvents="none" testID="hazard-road-sign">
+            <View style={[styles.board, { paddingHorizontal: 9 * scale, paddingVertical: 3 * scale }]}>
+                <RoadShort short={short} size={17 * scale} />
+            </View>
         </View>
     );
 }
@@ -272,5 +320,7 @@ const styles = StyleSheet.create({
     count: { position: 'absolute', bottom: 0, flexDirection: 'row', alignItems: 'center', borderRadius: 3, backgroundColor: `${HUE.roadNight}e0` },
     pictures: { flexDirection: 'row' },
     need: { color: HUE.stoneGrey },
+    sign: { position: 'absolute', alignItems: 'center', justifyContent: 'flex-end' },
+    board: { borderWidth: 1, borderColor: HUE.payoffGold, borderRadius: 3, backgroundColor: `${HUE.roadNight}f2` },
     figure: { position: 'absolute', alignItems: 'center', justifyContent: 'center', overflow: 'hidden', borderWidth: 2, borderColor: HUE.payoffGold, backgroundColor: HUE.roadNight },
 });

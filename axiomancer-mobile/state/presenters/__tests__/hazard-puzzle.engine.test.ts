@@ -250,7 +250,8 @@ describe('the outcome panel', () => {
         expect(vm.headline).toBe('TIME RAN OUT');
         expect(vm.cleared).toBe(false);
         expect(vm.mark).toBe('X');
-        expect(vm.reachedLabel).toBe('0% OF THE GOAL');
+        expect(vm.reachedLabel).toBeNull();
+        expect(vm.short.map((s) => s.label)).toEqual(['13 short', '14 short']);
         expect(vm.rewards[0]).toBe('+20 XP');
         expect(vm.penalties).toEqual(['-12 VITAE', 'SCARRED: -5 MAX VITAE UNTIL YOU REST']);
     });
@@ -263,10 +264,11 @@ describe('the outcome panel', () => {
         expect(vm.penalties).toEqual(['-3 VITAE', 'SCARRED: -2 MAX VITAE UNTIL YOU REST']);
     });
 
-    it('never reads 100% on a short resolve', () => {
+    it('a short resolve says by how much, never a percent, even one point from the goal', () => {
         const result = { force: 199, escape: 0, goal: 200, p: 199 / 200, cleared: false };
         const outcome = hazardPuzzleOutcome({ route: 'safe', result, playerLevel: 1, region: 'lantern-deep', seed: 3 });
-        expect(selectHazardPuzzleOutcomeVM(result, outcome, false).reachedLabel).toBe('99% OF THE GOAL');
+        const vm = selectHazardPuzzleOutcomeVM(result, outcome, false);
+        expect([vm.reachedLabel, vm.short.map((s) => s.label)]).toEqual([null, ['1 short']]);
     });
 
     it('a clear pays the purse and loses nothing', () => {
@@ -275,6 +277,7 @@ describe('the outcome panel', () => {
         const vm = selectHazardPuzzleOutcomeVM(result, outcome, false);
         expect(vm.headline).toBe('CLEARED');
         expect(vm.mark).toBe('O');
+        expect([vm.reachedLabel, vm.short]).toEqual(['100% OF THE GOAL', []]);
         expect(vm.rewards).toContain('+32 SHILLINGS');
         expect(vm.penalties).toEqual(['Nothing lost.']);
     });

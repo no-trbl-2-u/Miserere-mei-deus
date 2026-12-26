@@ -3,7 +3,7 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { fitProblems, HAND_IDS, HAND_VIEWPORTS } from './lib/hazard-fit.mjs'
+import { fitProblems, HAND_IDS, HAND_VIEWPORTS, scrollRule } from './lib/hazard-fit.mjs'
 
 const viewport = { width: 390, height: 844 }
 const box = (x, y, width, height) => ({ x, y, width, height })
@@ -33,8 +33,28 @@ test('a name that wraps, is clipped or leaves its card is named', () => {
     }
 })
 
-test('checks the seven hazards and every card, on both phones', () => {
+test('cards that scroll out of their list are out of the picture, but only where they may', () => {
+    const list = box(0, 480, 390, 290)
+    const blocks = [
+        { id: 'a', box: box(5, 700, 168, 65), inList: true },
+        { id: 'b', box: box(5, 768, 168, 65), inList: true },
+        { id: 'c', box: box(20, 772, 350, 50) },
+    ]
+    const hidden = { id: 'd', box: box(217, 780, 168, 65), inList: true }
+    assert.deepEqual(fitProblems({ blocks: [...blocks, hidden], names: [], list }, viewport, 'may'), [])
+    assert.deepEqual(fitProblems({ blocks, names: [], list }, viewport), ['the cards scroll'])
+    assert.deepEqual(fitProblems({ blocks, names: [] }, viewport, 'must'), ['the cards do not scroll', 'b overlaps c'])
+})
+
+test('no written hazard may scroll, and thirteen cards must', () => {
+    const [short, tall] = HAND_VIEWPORTS
+    assert.deepEqual([short, tall].map((v) => scrollRule('bw-h4', v)), ['never', 'never'])
+    assert.deepEqual(['every-card', 'crowd', 'crowd-13'].map((id) => scrollRule(id, tall)), ['never', 'never', 'must'])
+    assert.equal(scrollRule('crowd', short), 'may')
+})
+
+test('checks the seven hazards, every card and a crowd, on both phones', () => {
     assert.equal(HAND_IDS.filter((id) => id.startsWith('bw-')).length, 7)
-    assert.ok(HAND_IDS.includes('every-card'))
+    for (const id of ['every-card', 'crowd', 'crowd-13']) assert.ok(HAND_IDS.includes(id))
     assert.deepEqual(HAND_VIEWPORTS.map((v) => `${v.width}x${v.height}`), ['360x740', '390x844'])
 })

@@ -40,6 +40,8 @@ import {
     lampOf, intentsInTheDark, baitSet,
     // The smiths' rule pieces: the any-order chain and the two item libraries.
     ironSurgeReading, weaponLibrary, armorLibrary,
+    // The Barnacle prints its own price and rule.
+    BARNACLE_ID,
 } from '@mechanics';
 // The keep causeway (phase EN1l): the toll button and the TOLL and TIDE chips.
 import {
@@ -68,7 +70,7 @@ import { effectGlyph, GLYPH_COLORS, type StatusGlyph, type StatusGlyphKind } fro
 import { keywordForEffect, keywordForVerb, keywordForMechanic, keywordGloss, keywordsInText } from '@/state/combat/keywords';
 import { AXM, HUE } from '@/theme/axm';
 import {
-    programFreeCell, programHeadline, programLinesFor, programLifecycle, programPlayVM, programTypeTag,
+    BARNACLE_LINE, programFreeCell, programHeadline, programLinesFor, programLifecycle, programPlayVM, programTypeTag,
     type ProgramPlayVM,
 } from '@/state/presenters/card-program.engine';
 import { freeFace, type FreeFace } from '@/state/presenters/free-face.engine';
@@ -489,6 +491,9 @@ export interface CombatCardFaceVM {
     /** The PAID line the small face prints whole, in the card voice (a
      *  Global's is its trigger and its one effect, no duration). */
     paidLine: string;
+    /** The line above needs no die, and the card has no die line (a Barnacle):
+     *  the face prints it with no die in front. Absent = a die line. */
+    dieless?: boolean;
     /** A Global: the face wears a GLOBAL plate where the FREE pill sits. */
     isGlobal: boolean;
     verbLine: string;              // plain who/what
@@ -527,6 +532,9 @@ export interface CombatCardDetailVM {
     /** The ◆ row's tag, carrying the fact the row's own decision needs — the
      *  colour law ('+DIE · HEART/WILD'). */
     paidTag: string;
+    /** The card's written rule, for a card whose lines cannot say it all (a
+     *  Barnacle). It takes no die either, so the ◆ row does not show. */
+    rule?: string;
 }
 
 /** detailStats' switch builds everything BUT the pill fields; the wrapper appends them. */
@@ -580,6 +588,10 @@ export const PROGRAM_COPY = Object.freeze({
     xLabel: 'SACRIFICE',
     xLess: 'Sacrifice less',
     xMore: 'Sacrifice more',
+    /** A Barnacle's APPLY: the VITAE it takes now. No APPLY in front: the narrowest
+     *  ribbon would cut the number off. The spoken label says Apply. */
+    payOff: (vitae: number) => `SACRIFICE ${vitae}`,
+    payOffA11y: (name: string, vitae: number) => `Apply: SACRIFICE ${vitae} to be rid of the ${name}`,
     /** A refused stage or die drop on a card whose line cannot be played now. */
     blocked: (name: string, why: string) => `${name} can't be played now: ${why}`,
     /** The tag on the VITAE ring when a refused line's SACRIFICE cannot be paid. */
@@ -1721,8 +1733,45 @@ function facePaidLine(card: CombatCard, sourceCard?: Card): string {
     return vitaeCopy(card.bottomActionText.replace(/^PAID — /, '').replace(/\.? ?Costs 1 die\.$/, ''));
 }
 
+/** A Barnacle's FACE: its one line, SACRIFICE, which needs no die. */
+function barnacleFace(card: CombatCard, sourceCard: Card): CombatCardFaceVM {
+    const cell = programFreeCell(BARNACLE_LINE)!;
+    return {
+        kind: 'program', keyword: cell.keyword, glyph: FREE_KW_GLYPH[cell.keyword],
+        freeGlyph: FREE_KW_GLYPH[cell.keyword], freeGlyphKey: cell.keyword,
+        categoryColor: PAYOFF_COLOR,
+        stanceColor: STANCE_COLORS[card.stance] ?? HUE.fallbackGrey,
+        heroText: '', heroSub: null,
+        freeHeroText: BARNACLE_LINE, freeHeroSub: null,
+        freeKeyword: cell.keyword, freeValue: cell.value,
+        typeStrip: typeStripText(card), typeTag: programTypeTag(sourceCard),
+        paidLine: BARNACLE_LINE, dieless: true, isGlobal: false,
+        verbLine: BARNACLE_LINE, powerRail: cell.keyword,
+        armable: false, inert: false, guardBase: null, statusBase: null,
+    };
+}
+
+/** What a Barnacle's SACRIFICE does when VITAE is short. */
+const BARNACLE_COST_RULE = 'Lose that much VITAE as a cost. When you have less, it takes what is there and leaves 1.';
+
+/** A Barnacle's DETAIL: its price on the row that needs no die, and its written rule. */
+function barnacleDetail(sourceCard: Card): CombatCardDetailVM {
+    return {
+        subtitle: programLifecycle(sourceCard),
+        outcomeLine: `${BARNACLE_LINE}.`, outcomeStats: [], stacksText: null,
+        freeLine: `◇ FREE (no die): ${BARNACLE_LINE}.`, powerLine: '',
+        readNote: '', mathLine: '',
+        // The SACRIFICE gloss says a line you cannot pay is refused; this one never is.
+        keywords: keywordsInText(BARNACLE_LINE).map((kw) => ({ name: kw.toUpperCase(), def: BARNACLE_COST_RULE, minor: false })),
+        freePill: BARNACLE_LINE, diePaidLine: null, colorLawHint: '',
+        freeTag: 'NO DIE', paidTag: '',
+        rule: sourceCard.description,
+    };
+}
+
 /** Honest card FACE view-model (the 5-zone hand card). */
 export function faceStats(card: CombatCard, sourceCard?: Card): CombatCardFaceVM {
+    if (sourceCard?.id === BARNACLE_ID) return barnacleFace(card, sourceCard);
     return {
         ...faceCore(card, sourceCard),
         paidLine: facePaidLine(card, sourceCard),
@@ -1778,6 +1827,9 @@ function faceCore(card: CombatCard, sourceCard?: Card): FaceCore {
         // number rather than the em-dash placeholder, so the card still reads.
         case 'mechanic': { const h = mechanicHeadline(c.mech); return { ...base, kind: 'mechanic', keyword: kw, heroText: h?.heroText ?? '', heroSub: h?.heroSub ?? null, freeHeroText: free, freeHeroSub: null, verbLine: h?.verbLine ?? '', powerRail: c.keyword ?? h?.heroText ?? '—', armable: false, inert: false, guardBase: null }; }
         case 'inert':
+            // A card the engine resolves by its id (the Pledge) prints its own sentence.
+            if (sourceCard?.paidSummary) return { ...base, kind: 'inert', keyword: null, heroText: '', heroSub: null, freeHeroText: free, freeHeroSub: null, verbLine: sourceCard.paidSummary, powerRail: '—', armable: false, inert: false, guardBase: null };
+        // falls through
         default: return { ...base, kind: 'inert', keyword: kw ?? 'DEBUFF', heroText: '', heroSub: card.verbClass === 'buff-self' ? 'buff yourself' : 'weakens the foe', freeHeroText: free, freeHeroSub: null, verbLine: card.verbClass === 'buff-self' ? 'buff yourself' : 'weakens the foe', powerRail: c.keyword ?? '—', armable: false, inert: true, guardBase: null };
     }
 }
@@ -1825,6 +1877,8 @@ function detailCore(card: CombatCard, sourceCard?: Card): DetailCore {
         // opening with a dangling dash or an empty stat label.
         case 'mechanic': { const h = mechanicHeadline(c.mech); const verb = h?.verbLine ?? 'a special mechanic'; const val = [h?.heroText, h?.heroSub].filter(Boolean).join(' '); const lead = Title || h?.heroText || 'This card'; const statLabel = (Title || 'PAID').toUpperCase(); return { subtitle: Title ? `${Title} — ${verb}.` : `${verb.charAt(0).toUpperCase()}${verb.slice(1)}.`, outcomeLine: Title ? (val ? `${Title} ${val}.` : `${Title}.`) : `${val || verb}.`, outcomeStats: h?.heroText ? [{ label: statLabel, value: h.heroText }] : [], stacksText: null, freeLine, powerLine: `◆ WITH A DIE: ${vitaeCopy(card.bottomActionText)}`, readNote: `${lead} lands as printed — the printed line is the applied effect.`, mathLine: `${lead}: ${vitaeCopy(h?.verbLine ?? card.bottomActionText)}.`, keywords }; }
         case 'inert':
+            if (sourceCard?.paidSummary) { const line = `${sourceCard.paidSummary}.`; return { subtitle: line, outcomeLine: line, outcomeStats: [], stacksText: null, freeLine, powerLine: `◆ WITH A DIE: ${line}`, readNote: 'Lands as printed.', mathLine: 'The printed line is the applied effect.', keywords }; }
+        // falls through
         default: return { subtitle: `${Title || 'Effect'} — minor right now.`, outcomeLine: `${Title || 'This effect'} — minor for now.`, outcomeStats: [], stacksText: null, freeLine, powerLine: `◆ WITH A DIE: ${vitaeCopy(card.bottomActionText)}`, readNote: 'The engine text above is the whole truth for this card.', mathLine: `${Title || 'This effect'} carries no headline number — the printed line is the applied effect.`, keywords };
     }
 }
@@ -1904,6 +1958,7 @@ export const LINE_BREAK_HERE = '\u200B';
 /** Honest card DETAIL view-model (inspect modal) — the CORE plus the +DIE row
  *  fields, which carry what the face can't: the FULL paid line. */
 export function detailStats(card: CombatCard, sourceCard?: Card): CombatCardDetailVM {
+    if (sourceCard?.id === BARNACLE_ID) return barnacleDetail(sourceCard);
     const core = detailCore(card, sourceCard);
     const STANCE = STANCE_LABELS[card.stance] ?? card.stance.toUpperCase();
     // The free (die-optional) value — the ENGINE's own free line, not the
@@ -1993,8 +2048,10 @@ function handVM(state: CombatEncounterState): CombatCardVM[] {
             const vm = scaledCardVM(uid, card, state.player.baseStats);
             // A plain card has no line the engine refuses, until TANGLE refuses its FREE line.
             const tangled = (state.enemyWords?.tangle ?? 0) > 0 || playLimitBlock(state) !== null;
-            if (!getCardById(card.id)?.program && !tangled) return vm;
+            if (!getCardById(card.id)?.program && !tangled && card.id !== BARNACLE_ID) return vm;
             const play = programPlayVM(state, uid, card.id);
+            // Neither TANGLE nor the curfew marks a Barnacle: paying it off is not a card play.
+            if (play.payOff !== undefined) return { ...vm, topActionText: `FREE — ${BARNACLE_LINE}.`, bottomActionText: '', play };
             const blocks = [
                 play.freeBlock ? `FREE can't be played now: ${play.freeBlock}.` : null,
                 play.paidBlock ? `PAID can't be played now: ${play.paidBlock}.` : null,
