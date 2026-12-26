@@ -68,6 +68,15 @@ test('the devpuzzle list shot opens the bare route in the forced dev-tools conte
     assert.equal(list.fixture, 'fresh-start')
 })
 
+test('the hazard road shots open the dev gallery in the forced dev-tools context', () => {
+    const [all, one] = ['hazard-roads', 'hazard-road'].map((name) => ROUTES.find((r) => r.name === name))
+    for (const r of [all, one]) {
+        assert.equal(r.path.split('?')[0], '/devart/roads')
+        assert.equal(r.fixture, 'fresh-start')
+    }
+    assert.match(one.path, /\?case=bw-m2$/)
+})
+
 test('pickHazardRoute clicks the route, then waits for the board and for the roll to settle', async () => {
     const page = fakePage()
     await pickHazardRoute(page, 'risk')
