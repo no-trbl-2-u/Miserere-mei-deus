@@ -7,6 +7,7 @@
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
+import { ScrollView } from 'react-native';
 import { relicLibrary, type GameState, type OwedCardReward } from '@mechanics';
 
 import CardRewardScreen from '@/app/card-reward/index';
@@ -22,13 +23,15 @@ const mockBack = jest.fn();
 const mockDismissTo = jest.fn();
 let mockCanGoBack = true;
 let mockPath = '/(tabs)/exploration/index';
+let mockOpen = false;
 
 jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({ push: mockPush, back: mockBack, dismissTo: mockDismissTo, canGoBack: () => mockCanGoBack }),
     usePathname: () => mockPath,
+    isRouteOpen: () => mockOpen,
 }));
 
-beforeEach(() => { mockPath = '/(tabs)/exploration/index'; mockCanGoBack = true; });
+beforeEach(() => { mockPath = '/(tabs)/exploration/index'; mockCanGoBack = true; mockOpen = false; });
 afterEach(() => { mockPush.mockClear(); mockBack.mockClear(); });
 
 const PICK: OwedCardReward = { offers: ['grey-ward', 'grey-strike'], upgrade: null, laneLine: 'A lane line.' };
@@ -76,6 +79,12 @@ describe('OwedRewardGate', () => {
         expect(mockPush).toHaveBeenCalledTimes(2);
     });
 
+    it('does not stack a second screen when the pick is already up', () => {
+        mockOpen = true;
+        render(gate(storeOwing(PICK)));
+        expect(mockPush).not.toHaveBeenCalled();
+    });
+
     it('opens the pick of the owed-cards state fixture', () => {
         render(gate(createFixtureStore('apprentice-owed-cards').store));
         expect(mockPush.mock.calls).toEqual([['/card-reward']]);
@@ -113,6 +122,12 @@ describe('the /card-reward screen', () => {
         expect(gs(store).player.combatRewardCards).toContain('grey-ward');
         expect(gs(store).owedCardReward).toBeUndefined();
         expect(mockBack).toHaveBeenCalledTimes(1);
+    });
+
+    it('fills the screen: the overlay is absolute, so a scrolling ground would shrink it to a strip', () => {
+        open();
+        expect(screen.getByTestId('combat-rewards')).toBeTruthy();
+        expect(screen.UNSAFE_queryAllByType(ScrollView).filter((s) => s.findAllByProps({ testID: 'combat-rewards' }).length > 0)).toEqual([]);
     });
 
     it('skips with nothing added', () => {

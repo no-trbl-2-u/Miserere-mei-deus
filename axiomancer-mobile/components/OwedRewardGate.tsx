@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { usePathname, useRouter } from '@/lib/platform/router';
+import { isRouteOpen, usePathname, useRouter } from '@/lib/platform/router';
 
 import { reopenOwedRewardAction } from '@/state/combat/store-actions';
 import { useGameState, useGameStore } from '@/state/GameStoreProvider';
@@ -34,7 +34,8 @@ export function OwedRewardGate() {
         }
         if (opened.current) return;
         opened.current = true;
-        if (reopenOwedRewardAction(store) === 'cards') router.push('/card-reward' as never);
+        // The Back guard may have brought the screen back first (`<SessionBackGuard>`).
+        if (reopenOwedRewardAction(store) === 'cards' && !isRouteOpen('/card-reward')) router.push('/card-reward' as never);
     }, [owed, onMap, store, router]);
 
     return null;

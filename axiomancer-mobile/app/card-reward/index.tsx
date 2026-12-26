@@ -57,7 +57,7 @@ export default function CardRewardScreen() {
     );
 
     return (
-        <ScreenBg>
+        <ScreenBg scrollable={false}>
             {open && (
                 <CombatRewardsOverlay
                     offers={rewardCardVMs([...reward.offers], player?.baseStats)}

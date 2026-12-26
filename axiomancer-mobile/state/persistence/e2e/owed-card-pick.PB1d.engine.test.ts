@@ -4,7 +4,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { relicLibrary, STARTING_CARD_IDS, type Equipment, type GameState } from '@mechanics';
+import { createCharacter, getEquipmentPieceById, getRelicById, relicLibrary, STARTING_CARD_IDS, type Equipment, type GameState } from '@mechanics';
 
 import {
     claimCombatRewardAction,
@@ -50,7 +50,6 @@ describe.each([
         const reopened = again.store.getState().combatReward;
         expect(reopened.offers).toEqual(shown.offers);
         expect(reopened.upgrade).toEqual(shown.upgrade);
-        expect(reopened.laneLine ?? null).toEqual(shown.laneLine ?? null);
         expect(reopened.claimed).toBe(false);
     });
 
@@ -66,6 +65,24 @@ describe.each([
         expect(reopenOwedRewardAction(after.store)).toBeNull();
         expect((gs(after.store).player.combatRewardCards ?? []).includes(card!)).toBe(answer === 'pick');
     });
+});
+
+it('a lane pick keeps its lane line after a reload', () => {
+    const run = boot(null);
+    const worn = [
+        getRelicById('relic-crimson-circlet')!,
+        getEquipmentPieceById('weapon-siphoning-blade')!,
+        getEquipmentPieceById('armor-bloodward-mail')!,
+    ];
+    const { id, name, level, baseStats } = gs(run.store).player;
+    const dressed = createCharacter({ id, name, level, baseStats, inventory: worn, equipment: worn });
+    run.store.setState({ player: { ...gs(run.store).player, ...dressed } } as never);
+    rollCombatRewardAction(run.store);
+    const line = run.store.getState().combatReward.laneLine;
+    expect(line).toBe('Blood Price set, 3 of 5: two cards from Blood Price.');
+    const again = reopen(run);
+    reopenOwedRewardAction(again.store);
+    expect(again.store.getState().combatReward.laneLine).toBe(line);
 });
 
 it('the elite upgrade, taken after a reload, is taken once', () => {
