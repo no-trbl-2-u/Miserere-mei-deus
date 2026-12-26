@@ -6,12 +6,12 @@
  * to draw.
  */
 
-import { useEffect, useState } from 'react';
+import { useState } from 'react';
 
 export function useSettled<T>(value: T, held: boolean): T {
     const [shown, setShown] = useState(value);
-    useEffect(() => {
-        if (!held) setShown(value);
-    }, [value, held]);
-    return shown;
+    if (held || shown === value) return shown;
+    // Set while rendering, so the old value is never drawn once it is let go.
+    setShown(value);
+    return value;
 }
