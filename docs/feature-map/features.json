@@ -785,6 +785,35 @@
       }
     },
     {
+      "id": "route:devart/roads",
+      "name": "Devart Roads",
+      "kind": "dev-route",
+      "group": "dev",
+      "source": "axiomancer-mobile/app/devart/roads.tsx",
+      "named": false,
+      "reachable": {
+        "value": true,
+        "source": "flow path from route:index: route:index -> route:settings -> route:dev -> route:devart/roads"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:settings -> route:dev -> route:devart/roads"
+      },
+      "driven": {
+        "value": true,
+        "source": "axiomancer-mobile/scripts/smoke-screens.mjs"
+      },
+      "tested": {
+        "value": true,
+        "source": "axiomancer-mobile/.lane/road.preview.test.tsx, axiomancer-mobile/app/__tests__/devart-roads.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx, ..."
+      },
+      "needsPitch": {
+        "value": true,
+        "missing": "no braindump/ pitch file and no plan/*.decisions.md D-number names it (\"Devart Roads\")",
+        "source": null
+      }
+    },
+    {
       "id": "route:devart/rooms",
       "name": "Devart Rooms",
       "kind": "dev-route",
@@ -6028,6 +6057,66 @@
     },
     {
       "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/GameStoreProvider.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/road/HazardRoad.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/road/road.cases.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/road/road.geometry.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/hazard-road.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/hazard.engine.ts"
+    },
+    {
+      "kind": "coupling",
       "from": "route:devart/rooms",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/store.ts"
@@ -9485,6 +9574,12 @@
     {
       "kind": "flow",
       "from": "route:dev",
+      "to": "route:devart/roads",
+      "file": "axiomancer-mobile/components/DebugRunControls.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:dev",
       "to": "route:devart/rooms",
       "file": "axiomancer-mobile/components/DebugRunControls.tsx"
     },
@@ -9629,6 +9724,84 @@
     {
       "kind": "flow",
       "from": "route:devart",
+      "to": "route:village",
+      "file": "axiomancer-mobile/components/EventGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:blacksmith",
+      "file": "axiomancer-mobile/components/BlacksmithGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:cache",
+      "file": "axiomancer-mobile/components/CacheGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:chapter-complete",
+      "file": "axiomancer-mobile/components/TravelGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:combat-encounter",
+      "file": "axiomancer-mobile/components/CombatGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:cutscene",
+      "file": "axiomancer-mobile/components/EventGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:dialogue",
+      "file": "axiomancer-mobile/components/EventGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:hazard",
+      "file": "axiomancer-mobile/components/HazardGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:item-reward",
+      "file": "axiomancer-mobile/components/item-reward/ItemRewardGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:labyrinth",
+      "file": "axiomancer-mobile/components/LabyrinthGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:quest",
+      "file": "axiomancer-mobile/components/QuestGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:rest",
+      "file": "axiomancer-mobile/components/RestGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
+      "to": "route:travel",
+      "file": "axiomancer-mobile/components/TravelGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
       "to": "route:village",
       "file": "axiomancer-mobile/components/EventGate.tsx"
     },
