@@ -26,7 +26,7 @@ import { DEFAULT_THEME_ID, THEME_SPECS } from '@/theme/palette';
 const GOLD = THEME_SPECS[DEFAULT_THEME_ID].spec.sulfur;
 
 const DECK = ['grey-strike', 'grey-strike', 'grey-strike', 'grey-ward', 'grey-word', 'bp-m-01d', 'mc-e-07b'];
-const ROWS = cardUpgradeRowsVM(upgradableCardIds(DECK), DECK);
+const ROWS = cardUpgradeRowsVM(null, upgradableCardIds(DECK), DECK);
 /** One bead along the rim, in points. */
 const STEP = 76;
 
@@ -101,7 +101,7 @@ describe('CardUpgradePicker: the string of beads', () => {
 
     it('both halves of the pair say how many times the card has been upgraded', () => {
         const once = nextUpgradeId('bp-m-01d')!;
-        render(<CardUpgradePicker rows={cardUpgradeRowsVM([once], [once])} onConfirm={jest.fn()} />);
+        render(<CardUpgradePicker rows={cardUpgradeRowsVM(null, [once], [once])} onConfirm={jest.fn()} />);
         expect(screen.getByTestId('card-upgrade-now').props.accessibilityLabel).toMatch(/, upgraded once$/);
         expect(screen.getByTestId('card-upgrade-after').props.accessibilityLabel).toMatch(/, upgraded twice$/);
     });
@@ -110,7 +110,7 @@ describe('CardUpgradePicker: the string of beads', () => {
         render(<CardUpgradePicker rows={ROWS} onConfirm={jest.fn()} />);
         const siphon = 'bp-m-01d';
         fireEvent.press(screen.getByTestId(`card-upgrade-bead-${siphon}`));
-        const vm = cardUpgradePreviewVM(siphon)!;
+        const vm = cardUpgradePreviewVM(null, siphon)!;
         expect(within(screen.getByTestId('card-upgrade-now')).getByTestId('combat-card-face-name')).toHaveTextContent(vm.before.name);
         expect(within(screen.getByTestId('card-upgrade-after')).getByTestId('combat-card-face-name')).toHaveTextContent(vm.after.name);
         expect(screen.getByTestId('card-upgrade-change')).toHaveTextContent(vm.changeLine!);
@@ -128,7 +128,7 @@ describe('CardUpgradePicker: the string of beads', () => {
         // Siphon moves its PAID LEECH and its FREE HEAL.
         const siphon = 'bp-m-01d';
         fireEvent.press(screen.getByTestId(`card-upgrade-bead-${siphon}`));
-        const vm = cardUpgradePreviewVM(siphon)!;
+        const vm = cardUpgradePreviewVM(null, siphon)!;
         expect(vm.changed).toEqual({ paid: [0], free: true, freeAmounts: [] });
         const after = within(screen.getByTestId('card-upgrade-after'));
         const now = within(screen.getByTestId('card-upgrade-now'));
@@ -138,6 +138,22 @@ describe('CardUpgradePicker: the string of beads', () => {
         expect(StyleSheet.flatten(after.getByTestId('combat-card-face-free-value').props.style).color).toBe(GOLD);
         // The old card is not marked: no gold number, a plain FREE pill.
         expect(StyleSheet.flatten(now.getByTestId('combat-card-face-free-value').props.style).color).not.toBe(GOLD);
+    });
+
+    it('an upgrade the player\'s stats round away prints the same number twice and says why', () => {
+        const at = (body: number) => ({ baseStats: { body, mind: 5, heart: 5 }, equipment: { weapon: null, armor: null, relics: [] } });
+        const rowsAt = (body: number) => cardUpgradeRowsVM(at(body), ['grey-strike'], ['grey-strike']);
+        const line = (side: string) => within(screen.getByTestId(side)).getByTestId('combat-card-face-paid-line').props.accessibilityLabel;
+        const { rerender } = render(<CardUpgradePicker rows={rowsAt(2)} onConfirm={jest.fn()} />);
+        expect(line('card-upgrade-now')).toBe(line('card-upgrade-after'));
+        expect(screen.getByTestId('card-upgrade-same')).toHaveTextContent('The same for now, at BODY 2');
+        expect(screen.queryByTestId('card-upgrade-change')).toBeNull();
+        expect(screen.queryByTestId('combat-card-face-changed-number')).toBeNull();
+
+        rerender(<CardUpgradePicker rows={rowsAt(5)} onConfirm={jest.fn()} />);
+        expect(line('card-upgrade-now')).not.toBe(line('card-upgrade-after'));
+        expect(screen.queryByTestId('card-upgrade-same')).toBeNull();
+        expect(screen.getByTestId('card-upgrade-change')).toBeTruthy();
     });
 
     it('a card face with no `changed` prints every number in its own ink, as before', () => {
@@ -171,7 +187,7 @@ describe('CardUpgradePicker: the string of beads', () => {
 
     it('a bead too far round the wheel to be drawn cannot be touched or read aloud', () => {
         const deck = ['grey-strike', 'grey-ward', 'grey-word', 'bp-m-01d', 'mc-e-07b', 'bp-p-01a', 'bp-p-02a'];
-        const seven = cardUpgradeRowsVM(upgradableCardIds(deck), deck);
+        const seven = cardUpgradeRowsVM(null, upgradableCardIds(deck), deck);
         expect(seven).toHaveLength(7);
         render(<CardUpgradePicker rows={seven} onConfirm={jest.fn()} />);
         // Three beads round either way from the centre is past what the rim shows.

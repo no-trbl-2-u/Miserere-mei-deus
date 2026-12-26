@@ -3,12 +3,11 @@
  * draws) beside its play lines, whose keywords open their gloss.
  */
 
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Text, View } from 'react-native';
 
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { DeckPlayLine } from '@/components/deck/DeckPlayLine';
-import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import type { DeckCardVM } from '@/state/presenters/deck.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
@@ -18,15 +17,11 @@ const FACE_H = Math.round(FACE_W * 1.43);
 
 export function DeckCardDetail({ card }: { card: DeckCardVM }) {
     const styles = useStyles();
-    // No stats passed: the face prints authored numbers, as the lines do.
-    const face = useMemo(() => rewardCardVMs([card.cardId])[0], [card.cardId]);
     return (
         <View style={styles.root} testID={`deck-detail-${card.cardId}`}>
-            {face !== undefined && (
-                <View testID="deck-detail-face">
-                    <CombatCardFace card={face} width={FACE_W} height={FACE_H} />
-                </View>
-            )}
+            <View testID="deck-detail-face">
+                <CombatCardFace card={card.face} width={FACE_W} height={FACE_H} />
+            </View>
             <View style={styles.lines}>
                 <Text style={styles.name}>{card.name}</Text>
                 {card.lines.map((line, i) => (

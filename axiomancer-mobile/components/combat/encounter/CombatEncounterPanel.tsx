@@ -61,7 +61,7 @@ import { buildRevealVM } from '@/state/presenters/encounter-reveal.engine';
 import { fightRecorder } from '@/lib/fightRecorder';
 import { getEncounterEnemyArt } from '@/assets/images/enemies';
 import {
-    buildCombatViewModel, effectTipMeta, rewardCardVMs, STANCE_COLORS,
+    buildCombatViewModel, cardVMsFor, effectTipMeta, STANCE_COLORS,
     selectCombatLogHistory, NO_DANGERS_SEEN, signatureInfoLines, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
     COMBAT_BADGE_SIGNATURE, COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, boardGlossA11yParts,
@@ -819,7 +819,7 @@ export function CombatEncounterPanel({
     // The elite reward's upgrade as the shared picker's one row (null hides it).
     const rewardUpgradeRows = useMemo(
         () => (rewardUpgrade && player
-            ? cardUpgradeRowsVM([rewardUpgrade.fromCardId], [...player.knownCards, ...(player.combatRewardCards ?? [])])
+            ? cardUpgradeRowsVM(player, [rewardUpgrade.fromCardId], [...player.knownCards, ...(player.combatRewardCards ?? [])])
             : null),
         [rewardUpgrade, player],
     );
@@ -1411,7 +1411,7 @@ export function CombatEncounterPanel({
                     foeArt={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
                     foeName={vm.enemy.name}
                     line={aftermathLine}
-                    offers={rewardsClaimed ? [] : rewardCardVMs(rewardOffers, live.player.baseStats)}
+                    offers={rewardsClaimed ? [] : cardVMsFor(player, rewardOffers)}
                     onPick={onRewardPick}
                     upgradeRows={rewardUpgradeRows}
                     laneLine={rewardLane}
