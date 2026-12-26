@@ -64,6 +64,13 @@ export const HUE = {
     foilRayGold: '#fff3c4',
     foilRayTeal: '#bff0ea',
 
+    // The gold wax of a lane's seal, dark edge to lit face, and the sign pressed in it
+    waxEdge: '#4a360c',
+    waxRim: '#a9812f',
+    waxRing: '#825913',
+    waxFace: '#c79b3e',
+    waxSign: '#2b1c06',
+
     // Combat feedback (floaters, intents, status glyphs, outcomes)
     damageRed: '#e2543b',
     tickPurple: '#a86bdc',

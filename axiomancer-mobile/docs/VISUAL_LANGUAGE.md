@@ -147,6 +147,12 @@ per artist) through `scripts/extract-game-icons.mjs` into the generated
 runtime**, and no component inlines a one-off `<Svg>` icon; every mark
 goes through the registry so upgrading the art is a one-place change.
 
+The card lanes' signs are the exception to where geometry comes from: five
+drafts drawn for this game (`lane-sign-drafts.ts`), worn through one table,
+`LANE_SIGNS` (`lane-signs.ts`). The satchel's sets and the gold wax seal on a
+card (`components/card/LaneSeal.tsx`) both read it. The seal stands on a card
+in the deck, the shop and a reward, never in a fight.
+
 `ActionIcon` / `EffectGlyph` / the tab bar's `TabIcon` are thin adapters
 over `AxmIcon` that keep their historical short keys (`'sword'`,
 `'poison'`, …) mapped onto registry names (`action-sword`,
