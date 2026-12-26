@@ -266,7 +266,7 @@ Measure: 23 open · 1 closed · next A25
   - Owns: the tabs, the bench, the strip, the folded bill and the smith's greeting in `app/blacksmith/` and a new `components/blacksmith/`. Removes the net, the two offer plates and the words only they used.
 - [ ] **344.8** An unpaid bill waits when the game is closed · S · closes A17 · needs 344.6 · alias: PT1h
   - Owns: one optional field beside the saved village visit, written after each work, and the smith's reopening. No save version change (footgun `version-bump-deletes-saves`).
-- [ ] **344.10** An offer says how many of that lane you hold · S · closes A19 · needs 342.6 · alias: PT1j
+- [ ] **344.10** An offer says how many of that lane you hold · S · closes A19 · needs — · alias: PT1j
   - Owns: the count and its hold in `CombatRewardsOverlay.tsx`, for every screen that uses it.
 - [ ] **344.11** Every card prints the number the fight will use · M · closes A20 · needs — · alias: PT1k
   - Owns: `cardVMsFor` and its callers in the deck, village, cache, quest, card-reward and card-upgrade presenters, and the pickers' line.
