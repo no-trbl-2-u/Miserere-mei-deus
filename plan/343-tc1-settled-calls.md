@@ -116,7 +116,7 @@ Each has a default. T's merge accepts the default.
 
 Measure: 9 open · 0 closed · next A10
 
-- [ ] **343.1** The map warns at a boss's door · S · closes A1, A2, A3 · needs 338.2, 339.10 · alias: TC1a
+- [ ] **343.1** The map warns at a boss's door · S · closes A1, A2, A3 · needs — · alias: TC1a
   - Owns: the warning in `exploration.engine.ts` and `NodeConfirmPanel.tsx`, one line of `axiomancer-mobile/docs/playtest-guides/map.md`. New words, so T merges the PR by hand.
 - [ ] **343.2** Four errands, four lines in the Chronicle · S · closes A4, A5 · needs — · alias: TC1b
   - Owns: `settleQuestLog` and `turnInQuestStep` in `questline.ts`, `run-log.engine.test.ts` (its "logs no errand" case turns round), the run log's lines in `docs/game-model.md`.
