@@ -2,21 +2,30 @@
  * Dev-only hazard road gallery: the road on each of the seven Breakwater
  * goals, partway up and each over its own painting, then the odd cases on a
  * plain dark ground (points owed, a half that takes, past the goal, the
- * shortest road). `?case=<id>` draws one at the screen's full width. Gated to
- * dev builds; production renders nothing.
+ * shortest road). `?case=<id>` draws one at the screen's full width, and
+ * `?hand=<id>` plays a hazard's opening on the whole two-column screen, with no
+ * clock and nothing at stake. Gated to dev builds; production renders nothing.
  *
  * Route: /devart/roads
  */
 
-import React from 'react';
+import React, { useMemo, useState } from 'react';
 import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 
+import { confirmHazardPuzzle, createHazardPuzzleSession } from '@mechanics';
+
+import { HazardHand } from '@/components/hazard/hand/HazardHand';
+import { HAND_CASES, type HandCase } from '@/components/hazard/hand/hand.cases';
+import { useHandTouches } from '@/components/hazard/hand/useHandTouches';
 import { HazardRoad } from '@/components/hazard/road/HazardRoad';
 import { ROAD_CASES, type RoadCase } from '@/components/hazard/road/road.cases';
 import { ROAD_WIDTH } from '@/components/hazard/road/road.geometry';
 import { hazardRoadPlace } from '@/components/hazard/road/road.places';
+import { useHazardDrag } from '@/components/hazard/useHazardDrag';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { useLocalSearchParams } from '@/lib/platform/router';
+import { HAZARD_PUZZLE_CONFIRM_LABEL } from '@/state/presenters/hazard-puzzle.copy';
+import { handColumns, selectHazardHandVM } from '@/state/presenters/hazard-hand.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
@@ -38,11 +47,49 @@ function Road({ road, width }: { road: RoadCase; width: number }) {
     );
 }
 
+const STILL_CLOCK = { label: '0:00', urgent: false };
+
+function Hand({ hand }: { hand: HandCase }) {
+    const { layout } = hand;
+    const [session, setSession] = useState(() => createHazardPuzzleSession(layout, layout.route));
+    const { gold, refused, touch, dropDie } = useHandTouches(session, setSession);
+    const { drag, ghost } = useHazardDrag();
+    const columns = useMemo(() => handColumns(layout, []), [layout]);
+    return (
+        <>
+            <HazardHand
+                vm={selectHazardHandVM(session, columns, gold)}
+                goal={session.goal}
+                title={hand.title}
+                place={hazardRoadPlace(hand.nodeId)}
+                clock={STILL_CLOCK}
+                confirmLabel={HAZARD_PUZZLE_CONFIRM_LABEL}
+                open={session.phase === 'playing'}
+                drag={drag}
+                refused={refused}
+                onTouch={touch}
+                onHold={() => undefined}
+                onDropDie={dropDie}
+                onConfirm={() => setSession(confirmHazardPuzzle(session))}
+            />
+            {ghost}
+        </>
+    );
+}
+
 export default function DevRoadGallery() {
     const styles = useStyles();
-    const params = useLocalSearchParams<{ case?: string }>();
+    const params = useLocalSearchParams<{ case?: string; hand?: string }>();
     const { width } = useWindowDimensions();
     if (!isDevToolsEnabled()) return <View style={styles.root} testID="devart-roads-disabled" />;
+    const hand = HAND_CASES.find((c) => c.id === params.hand);
+    if (hand) {
+        return (
+            <View style={styles.root} testID="devart-roads-hand">
+                <Hand key={hand.id} hand={hand} />
+            </View>
+        );
+    }
     const one = ROAD_CASES.find((c) => c.id === params.case);
     if (one) {
         return (

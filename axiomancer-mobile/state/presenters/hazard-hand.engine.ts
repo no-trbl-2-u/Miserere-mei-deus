@@ -16,13 +16,21 @@ import {
     type HazardColor,
     type HazardDieKind,
     type HazardHandEntry,
+    type HazardPuzzleGoal,
     type HazardPuzzleLayout,
     type HazardPuzzleMove,
     type HazardPuzzleSession,
     type HazardPuzzleUnlock,
 } from '@mechanics';
 
-import { hazardCardEffects, hazardDieVM, type HazardCardEffect, type HazardDieVM } from './hazard.engine';
+import {
+    hazardCardEffects,
+    hazardDieVM,
+    hazardEffectSpoken,
+    hazardStatPairLabel,
+    type HazardCardEffect,
+    type HazardDieVM,
+} from './hazard.engine';
 
 /** The two halves of a card: `free` on the left, `die` on the right. */
 export type HazardHalf = 'free' | 'die';
@@ -230,6 +238,8 @@ export interface HazardHalfVM {
     state: HazardHalfState;
     /** The die in the half's place: the one it took, or the one a gold half would take. */
     dieKind: HazardDieKind | null;
+    /** The half as a screen reader says it. */
+    spoken: string;
 }
 
 /** A card's place on the table. An undrawn one says nothing of what it holds. */
@@ -252,9 +262,25 @@ export interface HazardHandVM {
     /** Every die on the board in tray order, spent ones too. */
     dice: HazardDieVM[];
     toDraw: number;
+    /** What the draw pile's place says; null once nothing is left to draw. */
+    drawLabel: string | null;
+    /** The goal is reached with what is played (the gold half does not count). */
+    met: boolean;
     totals: { force: number; escape: number };
     /** What the gold half would change; null when nothing is gold. */
     gain: { force: number; escape: number } | null;
+}
+
+/** Words a card's name keeps small unless they open it. */
+const SMALL_WORDS = new Set(['the', 'of', 'a', 'and']);
+
+/** A card's name in upper and lower case, e.g. "Read the Wind", as a flat card prints it. */
+export function hazardFlatName(name: string): string {
+    return name
+        .toLowerCase()
+        .split(' ')
+        .map((word, i) => (i > 0 && SMALL_WORDS.has(word) ? word : word.replace(/(^|-)[a-z]/g, (c) => c.toUpperCase())))
+        .join(' ');
 }
 
 /**
@@ -265,6 +291,39 @@ export interface HazardHandVM {
 function entriesByPlace(s: HazardPuzzleSession): HazardHandEntry[] {
     const number = (e: HazardHandEntry) => Number(e.uid.slice(1));
     return [...s.board.hand, ...s.board.play].sort((a, b) => number(a) - number(b));
+}
+
+const DIE_WORD: Readonly<Record<HazardDieKind, string>> = { red: 'red', blue: 'blue', purple: 'purple', gold: 'yellow', hex: 'blank' };
+
+/**
+ * A half as a screen reader says it: the card, the half, its numbers, what it
+ * does, the die it takes, and what a touch would do now.
+ */
+function spokenHalf(
+    name: string,
+    half: Omit<HazardHalfVM, 'spoken'>,
+    kind: HazardColor,
+    takes: HazardDieKind | null,
+    played: 'open' | 'played' | 'locked',
+): string {
+    const does = hazardEffectSpoken(half.effects);
+    const said = [
+        `${name}, ${half.half === 'free' ? 'free half' : `half for a ${DIE_WORD[kind]} die`}.`,
+        `${hazardStatPairLabel(half.force, half.escape)}.`,
+    ];
+    if (does) said.push(does);
+    if (half.state === 'used') {
+        if (half.dieKind) said.push(`Played with a ${DIE_WORD[half.dieKind]} die.`);
+        else said.push('Played.');
+    } else if (played === 'open' && takes) {
+        said.push(`Takes your ${DIE_WORD[takes]} die.`);
+    }
+    if (played === 'locked') said.push(half.state === 'used' ? 'It cannot be taken back.' : 'The other half is played and cannot be taken back.');
+    else if (played === 'played') said.push(half.state === 'used' ? 'Touch to take it back.' : 'The other half is played. Touch to take it back.');
+    else if (half.state === 'gold') said.push('Shown on the road. Touch again to play it.');
+    else if (half.state === 'ready') said.push('Touch to see it, again to play it.');
+    else said.push('No die you have fits it.');
+    return said.join(' ');
 }
 
 function halfVM(
@@ -280,14 +339,24 @@ function halfVM(
     const used = played && powered === (entry.dieId !== null);
     const dieId = !powered ? null : used ? entry.dieId : isGold ? gold.dieId : null;
     const ready = !played && halfMoves(s, { uid: entry.uid, half }) !== null;
-    return {
+    const vm: Omit<HazardHalfVM, 'spoken'> = {
         half,
         force: powered ? (def.fp ?? def.f) : def.f,
         escape: powered ? (def.ep ?? def.e) : def.e,
         effects: hazardCardEffects(def, powered),
         state: used ? 'used' : isGold ? 'gold' : ready ? 'ready' : 'dim',
-        dieKind: s.board.dice.find((d) => d.id === dieId)?.kind ?? null,
+        dieKind: kindOf(s, dieId),
     };
+    const takes = isGold ? vm.dieKind : powered ? kindOf(s, dieForHalf(s, entry.uid)) : null;
+    const card = entry.applied ? 'locked' : played ? 'played' : 'open';
+    return { ...vm, spoken: spokenHalf(hazardFlatName(def.name), vm, def.kind, takes, card) };
+}
+
+const kindOf = (s: HazardPuzzleSession, dieId: string | null): HazardDieKind | null =>
+    s.board.dice.find((d) => d.id === dieId)?.kind ?? null;
+
+function goalMet(goal: HazardPuzzleGoal, now: { force: number; escape: number }): boolean {
+    return typeof goal === 'number' ? now.force + now.escape >= goal : now.force >= goal[0] && now.escape >= goal[1];
 }
 
 /**
@@ -305,6 +374,8 @@ export function selectHazardHandVM(
 ): HazardHandVM {
     const entries = entriesByPlace(s);
     const preview = gold && previewHalf(s, gold);
+    const toDraw = s.board.drawPile.length;
+    const totals = hazardProjectedProgress(s.board);
     const card = (place: HazardHandPlace): HazardHandCardVM => {
         const entry = entries[place.index];
         if (!entry) return { state: 'undrawn', index: place.index };
@@ -313,7 +384,7 @@ export function selectHazardHandVM(
             index: place.index,
             uid: entry.uid,
             cardId: entry.cardId,
-            name: getHazardCardDef(entry.cardId).name,
+            name: hazardFlatName(getHazardCardDef(entry.cardId).name),
             kind: place.kind,
             free: halfVM(s, entry, 'free', preview),
             die: halfVM(s, entry, 'die', preview),
@@ -323,8 +394,10 @@ export function selectHazardHandVM(
         left: columns.left.map(card),
         right: columns.right.map(card),
         dice: s.board.dice.map(hazardDieVM),
-        toDraw: s.board.drawPile.length,
-        totals: hazardProjectedProgress(s.board),
+        toDraw,
+        drawLabel: toDraw > 0 ? `${toDraw} to draw` : null,
+        met: goalMet(s.goal, totals),
+        totals,
         gain: preview?.change ?? null,
     };
 }

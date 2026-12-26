@@ -28,6 +28,7 @@ import path from 'node:path';
 import { TYPE_ROLES, type TypeRoleId } from '@/theme/axm';
 import { CAPS_EM, SERIF_EM, SPACE_EM } from '@/state/presenters/paid-line.engine';
 import { GOTHIC_CAP_EM, effectGlyphEm } from '@/components/hazard/HazardCard';
+import { DIGIT_EM, PLUS_EM } from '@/components/hazard/hand/HandMarks';
 import { STRIP_MONO_EM } from '@/components/hazard/RouteSelect';
 
 const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -60,6 +61,8 @@ const SITES: readonly Site[] = [
     { id: 'HazardCard: effectGlyphEm caps', role: 'chip', glyphs: CAPS_DIGITS, estimate: effectGlyphEm },
     { id: 'HazardCard: effectGlyphEm space', role: 'chip', glyphs: ' ', estimate: effectGlyphEm },
     { id: 'RouteSelect: STRIP_MONO_EM', role: 'count', glyphs: `${UPPER}—`, estimate: () => STRIP_MONO_EM },
+    { id: 'HandMarks: DIGIT_EM', role: 'count', glyphs: '0123456789−', estimate: () => DIGIT_EM },
+    { id: 'HandMarks: PLUS_EM', role: 'count', glyphs: '0123456789+', estimate: () => PLUS_EM },
 ];
 
 /**
