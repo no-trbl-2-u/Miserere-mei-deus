@@ -70,6 +70,16 @@ export const BOARD_PLACES = [
     'combat-rail-vitae-bar',
 ]
 
+/**
+ * The level-up sheet's controls: COMMIT, keep deliberating, and the plus and
+ * minus of each of the three arches.
+ */
+export const LEVELUP_PLACES = [
+    'levelup-modal-commit',
+    'levelup-modal-deliberate',
+    ...['heart', 'body', 'mind'].flatMap((s) => [`levelup-modal-inc-${s}`, `levelup-modal-dec-${s}`]),
+]
+
 export const ROUTES = [
     { name: 'root', path: '/' },
     { name: 'character', path: '/character' },
@@ -167,6 +177,10 @@ export const ROUTES = [
     // panel and CONTINUE stand under the words, which scroll. A dev route mounts
     // it from a fixed fight, the card not taken already burnt to its outline.
     { name: 'spared-end', path: '/devspare?gift=transform&line=long', fixture: 'fresh-start', expectTestIds: ['combat-summary-spare-reward', 'spared-card-gone', 'combat-summary-close'] },
+    // The level-up triptych over the Character page: a dev route leaves one point
+    // to spend and opens the tab, ASCEND tapped (`tapTestId`); COMMIT and all six
+    // plus and minus buttons in the first shot.
+    { name: 'levelup', path: '/devlevelup', fixture: 'fresh-start', waitForPath: '/character', tapTestId: 'ascend-strip', waitForTestId: 'levelup-modal', expectTestIds: LEVELUP_PLACES },
     // The full-screen moment after a run end (CH1j); `preview=1` shows it on a dev build.
     { name: 'game-over', path: '/game-over?slot=1&preview=1', fixture: 'fresh-start' },
     // Dev-menu HAZARD PUZZLES on the puzzle board the map's nodes play (a dev

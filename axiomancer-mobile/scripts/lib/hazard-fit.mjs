@@ -15,8 +15,11 @@ export function scrollRule(id, viewport) {
     return id === 'crowd-13' ? 'must' : 'never'
 }
 
-/** The two phones the design names. */
-export const HAND_VIEWPORTS = [{ width: 360, height: 740 }, { width: 390, height: 844 }]
+/** The two phones the design names, a short phone, and a short desktop window. */
+export const HAND_VIEWPORTS = [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 375, height: 667 }, { width: 1280, height: 720 }]
+
+/** The dealt board's phones: the same two, and the small one less its status bar and home bar. */
+export const BOARD_VIEWPORTS = [...HAND_VIEWPORTS, { width: 360, height: 692 }]
 
 /** Rounding slack, in CSS pixels. */
 const SLACK = 1
@@ -60,6 +63,33 @@ export function fitProblems({ blocks, names, list = null }, viewport, scroll = '
         if (n.clipped || n.lines !== 1 || !inside(n.box, n.card)) problems.push(`the name "${n.text}" does not sit whole on one line`)
     }
     return problems
+}
+
+/**
+ * Reads the dealt board (`HazardBoard`) for `fitProblems`: each staged card's
+ * APPLY, the PLAY disc and the bin. `covered` names an APPLY that a finger on
+ * its middle would miss.
+ */
+export function readBoard(page) {
+    return page.evaluate(() => {
+        const rect = (el) => {
+            const { x, y, width, height } = el.getBoundingClientRect()
+            return { x, y, width, height }
+        }
+        const all = (selector) => [...document.querySelectorAll(selector)]
+        const id = (el) => el.getAttribute('data-testid')
+        const applies = all('[data-testid^="hazard-apply-"]')
+        const hit = (el) => {
+            const { x, y, width, height } = rect(el)
+            return el.contains(document.elementFromPoint(x + width / 2, y + height / 2))
+        }
+        return {
+            blocks: [...applies, ...all('[data-testid="hazard-play-button"], [data-testid="hazard-trash"]')].map((el) => ({ id: id(el), box: rect(el) })),
+            names: [],
+            applies: applies.length,
+            covered: applies.filter((el) => !hit(el)).map(id),
+        }
+    })
 }
 
 /** Reads the boxes `fitProblems` checks, in the page. */

@@ -83,6 +83,7 @@ import DevHazardPuzzles from './devpuzzle/index';
 import DevDefeatPreview from './devdefeat/index';
 import DevVictoryPreview from './devvictory/index';
 import DevSparePreview from './devspare/index';
+import DevLevelUpPreview from './devlevelup/index';
 import DevFrameHarness from './devframes/index';
 
 // Faces come from the @expo-google-fonts packages, registered in theme/fontFaces.ts under the exact
@@ -489,6 +490,11 @@ function RootLayout() {
             <Stack.Screen
               name="devspare/index"
               component={DevSparePreview}
+              options={{ headerShown: false, presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen
+              name="devlevelup/index"
+              component={DevLevelUpPreview}
               options={{ headerShown: false, presentation: 'fullScreenModal' }}
             />
             <Stack.Screen

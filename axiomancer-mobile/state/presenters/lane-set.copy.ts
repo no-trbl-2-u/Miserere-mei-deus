@@ -1,7 +1,7 @@
 /**
  * The words that name a lane's set of five: its three relics, its weapon and
  * its armor. Read by the item detail, the equipment dock and the post-combat
- * draft.
+ * draft. Also what a lane's seal says on a card offer.
  */
 
 export function setWornLine(lane: string, worn: number, total: number): string {
@@ -19,6 +19,11 @@ export function setNextAtThree(lane: string): string {
 
 export function setNextAtFive(lane: string): string {
     return `At 5: all three card rewards are ${lane}.`;
+}
+
+/** An offer's seal: the cards of its lane in the deck, before this one. */
+export function laneHeldLine(count: number, lane: string): string {
+    return `${count} ${lane} in your deck`;
 }
 
 export const SET_COMPLETE_LINE = 'Set complete.';

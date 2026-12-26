@@ -302,7 +302,8 @@ const DIE_WORD: Readonly<Record<HazardDieKind, string>> = { red: 'red', blue: 'b
 
 /**
  * A half as a screen reader says it: the card, the half, its numbers, what it
- * does, the die it takes, and what a touch would do now.
+ * does, the die it takes, and what a touch would do now. `wantsDie` is false on
+ * a half no die could play: a card that takes none, or a round already over.
  */
 function spokenHalf(
     name: string,
@@ -310,6 +311,7 @@ function spokenHalf(
     kind: HazardColor,
     takes: HazardDieKind | null,
     played: 'open' | 'played' | 'locked',
+    wantsDie: boolean,
 ): string {
     const does = hazardEffectSpoken(half.effects);
     const said = [
@@ -327,7 +329,7 @@ function spokenHalf(
     else if (played === 'played') said.push(half.state === 'used' ? 'Touch to take it back.' : 'The other half is played. Touch to take it back.');
     else if (half.state === 'gold') said.push('Shown on the road. Touch again to play it.');
     else if (half.state === 'ready') said.push('Touch to see it, again to play it.');
-    else said.push('No die you have fits it.');
+    else if (wantsDie) said.push('No die you have fits it.');
     return said.join(' ');
 }
 
@@ -353,7 +355,8 @@ function halfVM(
         dieKind: kindOf(s, dieId),
     };
     const takes = isGold ? vm.dieKind : powered ? kindOf(s, dieForHalf(s, entry.uid)) : null;
-    return { ...vm, spoken: spokenHalf(hazardFlatName(def.name), vm, def.kind, takes, placeState(s, entry)) };
+    const wantsDie = powered && !def.dead && s.phase === 'playing';
+    return { ...vm, spoken: spokenHalf(hazardFlatName(def.name), vm, def.kind, takes, placeState(s, entry), wantsDie) };
 }
 
 /**
@@ -441,5 +444,21 @@ export function selectHazardPost(dice: readonly HazardDieVM[]): HazardPostPlace[
     return kinds.map((kind) => {
         const same = live.filter((d) => d.kind === kind);
         return { key: kind, die: same[0]!, count: same.length };
+    });
+}
+
+/** A place that holds a colour's stack, not one die. */
+export const isHazardStack = (place: HazardPostPlace): boolean => place.key !== place.die.id;
+
+/**
+ * The places of a post drawn before, with what is left on each now, so the
+ * post can hold still under a finger while a die is spent or comes back. A
+ * place with nothing left is null.
+ */
+export function holdHazardPost(drawn: readonly HazardPostPlace[], dice: readonly HazardDieVM[]): (HazardPostPlace | null)[] {
+    const live = dice.filter((d) => d.state === 'available');
+    return drawn.map((place) => {
+        const here = live.filter((d) => (isHazardStack(place) ? d.kind === place.key : d.id === place.key));
+        return here.length > 0 ? { key: place.key, die: here[0]!, count: here.length } : null;
     });
 }

@@ -1,4 +1,5 @@
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { render } from '@testing-library/react-native';
 
 import { HazardBoard } from '../HazardBoard';
@@ -169,6 +170,19 @@ describe('HazardBoard', () => {
         const { getByTestId, getByText } = render(<HazardBoard {...mockProps} />);
         expect(getByTestId('hazard-trash')).toBeTruthy();
         expect(getByText('SCRAP')).toBeTruthy();
+    });
+
+    it('only the story strip gives up room to the staged cards (339 A21)', () => {
+        const { getByTestId } = render(<HazardBoard {...mockProps} vm={{ ...mockHazardViewModel, play: mockHazardViewModel.hand, hand: [] }} />);
+        const flat = (id: string) => StyleSheet.flatten(getByTestId(id).props.style);
+        expect(getByTestId('hazard-apply-hand-1')).toBeTruthy();
+        // The play area is as tall as what stands in it, and never shorter:
+        // a short one let its last APPLY run down under the PLAY disc.
+        expect(flat('hazard-play-area')).toMatchObject({ flexGrow: 1, flexShrink: 0 });
+        expect(flat('hazard-play-area').flexBasis).toBeUndefined();
+        expect(flat('hazard-play-area').flex).toBeUndefined();
+        expect(flat('hazard-dock').flexShrink).toBe(0);
+        expect(flat('hazard-story-strip')).toMatchObject({ flexShrink: 1, minHeight: 0, overflow: 'hidden' });
     });
 
     it('renders progress meters', () => {

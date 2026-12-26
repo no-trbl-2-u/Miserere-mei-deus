@@ -13,6 +13,7 @@ import {
     deckLaneIds,
     equipmentLaneId,
     getCardLane,
+    laneCardCount,
     laneRewardPool,
     laneSlotCount,
     relicLaneId,
@@ -28,6 +29,7 @@ import { HUE } from '@/theme/axm';
 
 import {
     SET_COMPLETE_LINE,
+    laneHeldLine,
     rewardSetLine,
     setNextAtFive,
     setNextAtThree,
@@ -67,6 +69,29 @@ const GLASS_HOMES: readonly string[] = [
 export function cardLane(cardId: string, lanes: readonly CardLane[] = CARD_LANES): CardLane | null {
     const [laneId] = deckLaneIds([cardId], lanes);
     return laneId === undefined ? null : getCardLane(laneId, lanes) ?? null;
+}
+
+/** What the seal on an offered card says: its lane, and how much of it the deck holds. */
+export interface HeldLane {
+    laneId: string;
+    /** The deck's cards in that lane, upgraded copies too. */
+    count: number;
+    /** The count in words, for a hold and a screen reader. */
+    line: string;
+}
+
+/**
+ * The lane of an offered card and how many of `deck`'s cards are in it, or null
+ * for a card in no lane.
+ *
+ * @param cardId - The offered card.
+ * @param deck   - The deck's card ids before this card (`buildCombatDeck`).
+ */
+export function heldLane(cardId: string, deck: readonly string[], lanes: readonly CardLane[] = CARD_LANES): HeldLane | null {
+    const lane = cardLane(cardId, lanes);
+    if (lane === null) return null;
+    const count = laneCardCount(lane.id, deck, lanes);
+    return { laneId: lane.id, count, line: laneHeldLine(count, lane.name) };
 }
 
 /** Weapon and armor ids to their set's lane id. */

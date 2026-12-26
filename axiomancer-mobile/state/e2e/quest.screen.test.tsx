@@ -9,15 +9,16 @@
  */
 
 import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import React from 'react';
 
-import type { GameState } from '@mechanics';
+import { CARD_LANES, type GameState } from '@mechanics';
 
 import QuestScreen from '@/app/quest/index';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import type { AppStore } from '@/state/store';
 import { createFixtureStore } from '@/test-utils/fixtureStore';
+import { LANE_STEP_DECK, laneStep } from '@/test-utils/laneDeck';
 import {
     FIXTURE_LINE,
     FIXTURE_NODES,
@@ -143,6 +144,7 @@ describe('/quest - turn-in', () => {
 
     it('a card-pick opens the spoils tiles over the screen: TAKE CARD adds the card', () => {
         const { store, resolve, view } = open(3);
+        store.setState({ player: { ...gs(store).player, knownCards: [...LANE_STEP_DECK] } } as never);
         acceptFixtureStep(store, 2);
         fillFixtureStep(store, 2);
         resolve();
@@ -151,6 +153,11 @@ describe('/quest - turn-in', () => {
         expect(screen.getByTestId('combat-rewards')).toBeTruthy();
         const offers = store.getState().quest.cardOffers;
         expect(offers).toHaveLength(3);
+        // Each seal's number is that lane's cards in the deck.
+        for (const cardId of offers) {
+            const lane = CARD_LANES[laneStep(cardId)]!;
+            expect(within(screen.getByTestId(`combat-reward-${cardId}`)).getByTestId(`lane-count-${lane.id}`)).toHaveTextContent(String(laneStep(cardId)));
+        }
         fireEvent.press(screen.getByTestId(`combat-reward-${offers[0]}`));
         fireEvent.press(screen.getByTestId('combat-reward-confirm'));
         expect(gs(store).player.combatRewardCards).toEqual([offers[0]]);
