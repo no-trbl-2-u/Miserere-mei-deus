@@ -1090,3 +1090,4 @@
 - 2026-12-26 · 340.4 (alias: AQ1d) · A truth run files one row, none for moved levels · 346fb37d..346fb37d (#2391)
 - 2026-12-25 · 337.5 (alias: TS1e) · A lost fight shows its last turns and the last blow · 4bbbc4f7..ca1adf63 (#2371)
 - 2026-12-25 · 337 · spec complete: Three screens: the last turns, the Saint's numbers, the chest where it lies · axiomancer-mechanics/src/Combat/e2e/turn-records.engine.test.ts, axiomancer-mobile/state/presenters/__tests__/defeat-screen.engine.test.ts, axiomancer-mobile/assets/images/treasure/__tests__/cache-scenes.test.ts · deleted in (this commit)
+- 2026-12-26 · 339.4 (alias: PB1d) · The card pick survives a reload · f2500985..9a9013a5 (#2380)

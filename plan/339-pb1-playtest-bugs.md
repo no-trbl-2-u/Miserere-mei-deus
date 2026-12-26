@@ -180,7 +180,6 @@ interface MapLayout {
 
 - **A1** Playing a Barnacle removes that one, costs 15 VITAE and spends no die, with a deck that holds trial cards and with one that does not. At 15, 7 and 1 VITAE it still works, leaves 1 and does not end the fight.
 - **A2** From a hand of only Barnacles, under TANGLE, under a spent curfew, with no dice left and at 1 VITAE, every one can be paid off, and none of these moves the momentum, TANGLE or the curfew's count. Against each foe that adds Barnacles, a player who ends each turn holding none starts the next with at least two other cards.
-- **A8** Close the store on a card pick after a plain fight and after an elite, load, and the same offers, upgrade and relic are there. Pick or skip, load, and none is.
 - **A12** A Barnacle's face and detail show SACRIFICE 15 and its written rule, and neither "utility" nor "minor for now". No card in the game reaches that placeholder.
 - **A13** In the app, a Barnacle dragged up and applied with no die leaves the hand and takes the VITAE shown beside it, also under TANGLE. The spoken label says the cost. A body die spent on another card still knocks one off for nothing.
 - **A16** No text on a screen holds "sub-lane", "trial card", "player.", "experimental" or a card id. A lint over the card library, the tooltips and the refusals keeps it so.
@@ -201,12 +200,10 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 12 open · 10 closed · next A23
+Measure: 11 open · 11 closed · next A23
 
 - [ ] **339.1** A Barnacle can be paid off · M · closes A1, A2 · needs — · alias: PB1a
   - Owns: `BARNACLE_SACRIFICE` and the card's text in `Cards/library/enemy-curses.cards.ts`, the refusal in `playCombatCard` and the new action beside `payTheToll` in `combat.engine.ts` (`programPaySacrifice` already stops at 1 VITAE), the simulator's player, the CLI, their pinned tests, and the BARNACLE line in `docs/game-model.md`.
-- [ ] **339.4** The card pick after a fight is saved · M · closes A8 · needs — · alias: PB1d
-  - Owns: `owedCardReward` in the engine's `GameState`, its save list and its load check in `game.migrate.ts`, and the `combatReward` slice.
 - [ ] **339.6** The Barnacle shows its cost and its rule · S · closes A12, A13 · needs 339.1 · alias: PB1f
   - Owns: `handVM`, the card's lines and the detail in `combat-encounter.engine.ts`, the APPLY of a Barnacle in `CombatEncounterPanel.tsx`, its spoken label. Until it lands the app still shows the old placeholder, so build it next after 339.1.
 - [ ] **339.8** No builder's notes on screen · M · closes A16, A17 · needs — · alias: PB1h
