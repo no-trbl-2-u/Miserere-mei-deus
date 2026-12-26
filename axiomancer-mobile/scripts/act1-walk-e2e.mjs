@@ -25,7 +25,8 @@
 // `globalThis.__AXM_SKIP_EVENT__`, and only after the walk has seen the
 // encounter reveal or the hazard route select mount. Playing a round is
 // `combat-round-e2e.mjs`'s job and playing a board is `hazard-e2e.mjs`'s; this
-// pins routing, resolution and the crossings.
+// pins routing, resolution and the crossings. A boss's title card is measured
+// at both phone sizes first (`boss-card-fit.mjs`): only a walked boss draws it.
 //
 // The run fails, naming the kind, if any kind the Act 1 pools carry is never
 // met, and ends with a per-kind count of nodes resolved by screen and by skip.
@@ -39,6 +40,7 @@
 // Exit codes: 0 = walk clean · 1 = assertion failed ·
 // 3 = boot failure (plan / export / server / browser).
 
+import { bossCardFits } from './boss-card-fit.mjs'
 import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
 import { readFile, stat, writeFile } from 'node:fs/promises'
@@ -357,6 +359,9 @@ async function skipEvent(page, what) {
 // One node per kind: how a player resolves it
 // ---------------------------------------------------------------------------
 
+/** The bosses whose title cards the walk has measured. */
+const bossCards = []
+
 /** Each returns 'screen' or 'skip', how the node was resolved. */
 const RESOLVERS = {
     async 'loot-cache'(page, nodeId) {
@@ -405,6 +410,7 @@ const RESOLVERS = {
     },
     async encounter(page, nodeId) {
         await waitFor(page, 'combat-reveal', `${nodeId} encounter reveal`)
+        if (await bossCardFits(page, nodeId, { sleep, fail, log })) bossCards.push(nodeId)
         const r = await skipEvent(page, nodeId)
         if (r.kind !== 'encounter' || r.outcome !== 'victory') fail(`${nodeId}: the skip did not win the fight (${r.kind} ${r.outcome})`)
         return 'skip'
@@ -606,6 +612,7 @@ async function main() {
         await walk(page, baseUrl, plan, tally)
         if (pageErrors.length) fail(`${pageErrors.length} page error(s) during the walk`)
         const unmet = plan.carried.filter((kind) => !tally[kind])
+        if (!bossCards.length) fail('the walk never met a boss\'s title card')
         if (unmet.length) fail(`the walk never met these kinds the Act 1 pools carry: ${unmet.join(', ')}`)
         await context.close()
     } finally {
