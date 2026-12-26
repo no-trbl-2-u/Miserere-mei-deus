@@ -13,7 +13,7 @@ import { render, screen } from '@testing-library/react-native';
 import React from 'react';
 import {
     BREAKWATER_CHAPTER_QUESTLINE, ENEMY_REGISTRY, completeQuest, createGameStore, createStartingWorld,
-    listQuestlines, placeOnNode, startQuest, stepQuest,
+    listQuestlines, placeOnNode, settleQuestLog, startQuest, stepQuest,
     type GameState, type QuestLog, type RunLogEntry,
 } from '@mechanics';
 
@@ -359,6 +359,20 @@ describe('selectMemoirViewModel: chronicle', () => {
             ['fight', 'FELLED OLD MARROW', 'a foe falls.'],
         ]);
         expect(new Set(rows.map((r) => r.id)).size).toBe(rows.length);
+    });
+
+    it('shows a FINISHED line for each of the chapter\'s four errands, newest first', () => {
+        const store = createAppStore({ adapter: createMemoryAdapter() });
+        for (const step of LINE.steps) {
+            const state = store.getState() as unknown as GameState;
+            const started = startQuest(state.quests, stepQuest(LINE, step));
+            const settled = settleQuestLog({ ...state, quests: started }, completeQuest(started, step.quest.name));
+            store.setState({ ...settled.state } as never);
+        }
+        const rows = selectMemoirViewModel(store.getState()).chronicle;
+        expect(rows.map((r) => r.label)).toEqual(
+            LINE.steps.map((step) => `FINISHED ${step.quest.name.toUpperCase()}`).reverse(),
+        );
     });
 
     it('lists every entry of the run, past twelve', () => {
