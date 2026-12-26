@@ -418,16 +418,18 @@ async function openHand(browser, baseUrl, id, viewport) {
 
 /** Every opening, and every card there is, whole on both phones the design names. */
 async function checkHandFit(browser, baseUrl) {
+    const wrong = []
     for (const viewport of HAND_VIEWPORTS) {
         for (const id of HAND_IDS) {
             const { context, page } = await openHand(browser, baseUrl, id, viewport)
             const problems = fitProblems(await readHand(page), viewport, scrollRule(id, viewport))
             await shot(page, `hand-${id}-${viewport.width}`)
-            if (problems.length > 0) fail(`${id} at ${viewport.width} by ${viewport.height}: ${problems.join('; ')}`)
+            if (problems.length > 0) wrong.push(`${id} at ${viewport.width} by ${viewport.height}: ${problems.join('; ')}`)
             await context.close()
         }
-        log(`the two-column hand fits at ${viewport.width} by ${viewport.height} (${HAND_IDS.length} tables)`)
+        if (wrong.length === 0) log(`the two-column hand fits at ${viewport.width} by ${viewport.height} (${HAND_IDS.length} tables)`)
     }
+    if (wrong.length > 0) fail(wrong.join('\n'))
 }
 
 /** A first touch shows a half on the road, a second plays it, a third takes it back. */
