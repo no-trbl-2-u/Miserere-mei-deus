@@ -47,6 +47,10 @@ export interface DiceRollTiming {
     readonly landSpring: DiceSpring;
     /** Settle spring — the final rest onto the engine-rolled face. */
     readonly settleSpring: DiceSpring;
+    /** How long a die that missed lies on the shelf before it falls through. */
+    readonly dropPauseMs: number;
+    /** How long it takes to fall through. */
+    readonly dropMs: number;
 }
 
 /**
@@ -63,4 +67,6 @@ export const DICE_ROLL_TIMING: DiceRollTiming = {
     bounceRotateDeg: 14,
     landSpring: { damping: 6, stiffness: 220, mass: 1, energyThreshold: 0.01 },
     settleSpring: { damping: 9, stiffness: 180, mass: 1, energyThreshold: 0.01 },
+    dropPauseMs: 260,
+    dropMs: 200,
 };
