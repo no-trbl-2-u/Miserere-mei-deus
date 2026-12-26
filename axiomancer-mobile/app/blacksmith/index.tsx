@@ -46,6 +46,7 @@ import { mapBackdropFor } from '@/state/exploration-maps';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
 import {
     selectBlacksmithVM,
+    withBenchTap,
     type BenchTaps,
     type BlacksmithFaceKind,
     type BlacksmithOfferVM,
@@ -214,6 +215,12 @@ export default function BlacksmithScreen() {
         if (!vm.active) leaveScreen(router);
     }, [vm.active, router]);
 
+    // A bill with nothing left on it folds, so the next work doesn't open it over the bench.
+    const billEmpty = vm.bill.lines.length === 0;
+    useEffect(() => {
+        if (billEmpty) setBillOpen(false);
+    }, [billEmpty]);
+
     // Inactive shell — visible for a frame while the router unwinds; never a
     // blank screen.
     if (!vm.active) {
@@ -227,7 +234,7 @@ export default function BlacksmithScreen() {
     }
 
     const layout = benchLayout(bench?.width ?? screen.width, bench?.height ?? screen.height - FOOT_H);
-    const open = billOpen && vm.bill.lines.length > 0;
+    const open = billOpen && !billEmpty;
     const tabs: readonly Tab[] = vm.iron === null ? ['dice', 'card'] : ['dice', 'card', 'iron'];
 
     /** Any touch puts away what stands over his picture. */
@@ -239,8 +246,8 @@ export default function BlacksmithScreen() {
     const workFace = (color: DieGearColor, place: number, verb: 'hone' | 'temper') => {
         touched();
         hapticImpact(Haptics.ImpactFeedbackStyle.Medium);
-        const done = slice?.session?.work.filter((w) => 'color' in w && w.color === color).length ?? 0;
-        setTaps((prev) => ({ ...prev, [color]: [...(prev[color] ?? []).slice(0, done), place] }));
+        const session = slice?.session;
+        if (session) setTaps((prev) => withBenchTap(prev, session, color, place));
         if (verb === 'hone') actions.honeBlacksmith(color);
         else actions.temperBlacksmith(color);
     };
@@ -268,6 +275,7 @@ export default function BlacksmithScreen() {
                     const { width, height } = e.nativeEvent.layout;
                     if (vm.phase === 'forging' && height > 0) setBench({ width, height });
                 }}
+                testID="blacksmith-room"
             >
             {/* A new step of the trade starts at its top, not where the
                 anvil was scrolled to. */}

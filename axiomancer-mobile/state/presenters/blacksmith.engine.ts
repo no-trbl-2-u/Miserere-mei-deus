@@ -133,8 +133,22 @@ export interface BlacksmithTradeVM {
     a11yLabel: string;
 }
 
-/** The faces a player tapped on each die, in order: one place for each work on it. */
+/** The faces a player tapped on each die, in order: one place for each work on it, `NO_TAP` where none is on record. */
 export type BenchTaps = Partial<Record<DieGearColor, readonly number[]>>;
+
+/** A work whose face nobody tapped here: a new fitting, or one done before the screen opened. */
+const NO_TAP = -1;
+
+/** The taps with `place` recorded for the next work on `color`, each kept beside the work it belongs to. */
+export function withBenchTap(
+    taps: BenchTaps,
+    session: BlacksmithSession,
+    color: DieGearColor,
+    place: number,
+): BenchTaps {
+    const works = session.work.filter(w => 'color' in w && w.color === color);
+    return { ...taps, [color]: [...works.map((_, i) => taps[color]?.[i] ?? NO_TAP), place] };
+}
 
 /** A swap offer (a variant gear piece for its die). */
 export interface BlacksmithSwapVM {

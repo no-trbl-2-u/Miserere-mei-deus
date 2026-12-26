@@ -86,15 +86,17 @@ export interface SmithBenchProps {
 
 export function SmithBench({ dice, trades, layout, onWork, onExplain }: SmithBenchProps) {
     const styles = useStyles();
-    const honed = useRef<{ key: string; at: number } | null>(null);
+    /** When each face was last honed. */
+    const honedAt = useRef<Record<string, number>>({});
 
     const work = (die: BlacksmithDieVM, place: number) => {
         const verb = die.faces[place]?.work;
         if (!verb) return;
         const key = `${die.color}:${place}`;
         const now = Date.now();
-        if (honed.current?.key === key && now - honed.current.at < HONE_REST_MS) return;
-        honed.current = verb === 'hone' ? { key, at: now } : null;
+        const last = honedAt.current[key];
+        if (last !== undefined && now - last < HONE_REST_MS) return;
+        if (verb === 'hone') honedAt.current[key] = now;
         onWork(die.color, place, verb);
     };
 
