@@ -81,6 +81,48 @@
 
 ## Pending
 
+### [ ] [finding] `LevelUpModal.tsx:142`: The sheet pads its bottom by `insets.bottom` and the layout subtracts `insetBottom`, but it covers… (PR #2427 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2427 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2427#issuecomment-8103897195). `axiomancer-mobile/components/levelup/LevelUpModal.tsx:142`: [a1:logic][control] The sheet pads its bottom by `insets.bottom` and the layout subtracts `insetBottom`, but it covers only the Character page, which ends above the tab dock (already `DOCK_HEIGHT + bottomInset` tall). On a notched phone the inset is counted twice, so the foot floats about 34pt above the dock and the quote and summary drop earlier than needed. Not verified with a non-zero inset; the tests and baseline screenshot use zero.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `hand.geometry.ts:123`: ROAD_LEAST=230 lets roadShown fall well under the road's drawn height; the road is clipped from the… (PR #2422 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2422 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2422#issuecomment-8103367058). `axiomancer-mobile/components/hazard/hand/hand.geometry.ts:123`: [a1:logic] ROAD_LEAST=230 lets roadShown fall well under the road's drawn height; the road is clipped from the top, so the "N short" sign can be mostly or fully clipped on short screens once he has walked past about 65%
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `ci-e2e-scope.test.mjs:8`: could-not-fail: asserts only `hazard === true`, which main already gives via the full fallback… (PR #2422 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2422 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2422#issuecomment-8103367058). `scripts/ci-e2e-scope.test.mjs:8`: [tests] could-not-fail: asserts only `hazard === true`, which main already gives via the full fallback; never asserts `full`, `encounters` or `combat` false
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `hazard-fit.mjs:21`: The 360 by 692 viewport is unproven. (PR #2421 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2421 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2421#issuecomment-8103014717). `axiomancer-mobile/scripts/lib/hazard-fit.mjs:21`: [control] The 360 by 692 viewport is unproven. The layout sums from the constants leave the story strip 87 px down to 2, and the 36 px node line (when `hazard.line` is set) could push the total about 30 px past 692, cutting off the dock and PLAY disc. This is arithmetic, not a browser run; the PR's own `hazard-e2e` run is the first real check.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hazard-fit.mjs:73`: `readBoard` (the DOM reader behind the "no APPLY under PLAY" check) has no test… (PR #2421 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2421 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2421#issuecomment-8103014717). `axiomancer-mobile/scripts/lib/hazard-fit.mjs:73`: [tests] `readBoard` (the DOM reader behind the "no APPLY under PLAY" check) has no test; `scripts/hazard-fit.test.mjs` is unchanged. Only the browser e2e exercises it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `HazardBoard.test.tsx:175`: The test checks only style flags (dock `flexShrink` 0, strip `flexShrink` 1). (PR #2421 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2421 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2421#issuecomment-8103014717). `axiomancer-mobile/components/hazard/__tests__/HazardBoard.test.tsx:175`: [tests] The test checks only style flags (dock `flexShrink` 0, strip `flexShrink` 1). Nothing asserts the hint keeps its two lines, and the no-overlap claim at 360x740 and 390x844 rests on the CI-only browser check.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `PR body:14`: The ticked A1 acceptance line names no test or command ("no test: the broken-then-restored runs are… (PR #2411 review, 2026-12-26)
 - category: tests
 - impact: 5
@@ -102,61 +144,69 @@
 - detail: MED from the `pass` verdict on #2411 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2411#issuecomment-8095644370). `scripts/pr-resolve.test.mjs:965`: [tests] `RESOLVE_PR_FIELDS` is compared with a literal copy of itself; no test drives `listResolvable` to check its `gh pr list --json` call passes the constant.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `hazard-puzzle-node.screen.test.tsx:118`: A18 names the three new lines, but only line 1's text is asserted; lines 2 and 3 are checked only… (PR #2404 review, 2026-12-26)
+### [x] [tests] `hazard-puzzle-node.screen.test.tsx:118`: A18 names the three new lines, but only line 1's text is asserted; lines 2 and 3 are checked only… (PR #2404 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2404 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2404#issuecomment-8098800207). `axiomancer-mobile/state/e2e/hazard-puzzle-node.screen.test.tsx:118`: [tests] A18 names the three new lines, but only line 1's text is asserted; lines 2 and 3 are checked only by pre-existing testIDs, so rewording them would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the three lines' own words are asserted.
 
-### [ ] [tests] `hazard-puzzle-node.screen.test.tsx:120`: The unlock line now lives on the card, but no test with real store state sees it there (the card… (PR #2404 review, 2026-12-26)
+### [x] [tests] `hazard-puzzle-node.screen.test.tsx:120`: The unlock line now lives on the card, but no test with real store state sees it there (the card… (PR #2404 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2404 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2404#issuecomment-8098800207). `axiomancer-mobile/state/e2e/hazard-puzzle-node.screen.test.tsx:120`: [tests] The unlock line now lives on the card, but no test with real store state sees it there (the card test hand-builds it, the engine test has no `storyLine`/`unlockLine` case); a presenter that dropped `play.unlocks` would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the card is mounted from the store with and without an unlock.
 
-### [ ] [finding] `hazardBoardFit.ts:57`: ABOVE_PLAY (311) is an estimate below what the siblings render (tray about 97 not 86, meters and… (PR #2414 review, 2026-12-26)
+### [x] [finding] `hazardBoardFit.ts:57`: ABOVE_PLAY (311) is an estimate below what the siblings render (tray about 97 not 86, meters and… (PR #2414 review, 2026-12-26)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2414 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2414#issuecomment-8098469001). `axiomancer-mobile/components/hazard/hazardBoardFit.ts:57`: [a1:logic][a1:seams][control] ABOVE_PLAY (311) is an estimate below what the siblings render (tray about 97 not 86, meters and ladder 95 to 135) and omits host chrome (node line in app/hazard/index.tsx, puzzle strip in HazardPuzzleDemo.tsx), so at 360x740 with 4 staged the strip is fitted too tall and the play area minHeight still pushes the dock and CONFIRM disc down.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the estimate is gone with its file. The play area is as tall as what stands in it and never shrinks, and the story strip takes what is left, so the host's own chrome counts too.
 
-### [ ] [tests] `hazardBoardFit.test.ts:28`: The A21 proof checks a model built from the same constants it asserts on; the disc sits far below… (PR #2414 review, 2026-12-26)
+### [x] [tests] `hazardBoardFit.test.ts:28`: The A21 proof checks a model built from the same constants it asserts on; the disc sits far below… (PR #2414 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2414 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2414#issuecomment-8098469001). `axiomancer-mobile/components/hazard/__tests__/hazardBoardFit.test.ts:28`: [tests][control] The A21 proof checks a model built from the same constants it asserts on; the disc sits far below the APPLY rects so no-intersect cannot fail, and nothing ties the model to the real styles or to HazardBoard's wiring.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the model and its test are gone. `scripts/hazard-e2e.mjs` stages four cards and reads the real boxes at 360 by 740, 390 by 844 and 360 by 692, and presses the middle of each APPLY.
 
-### [ ] [tests] `PR body:Acceptance`: The [x] A21 line names only hazardBoardFit.test.ts; reverting the HazardBoard.tsx wiring… (PR #2414 review, 2026-12-26)
+### [x] [tests] `PR body:Acceptance`: The [x] A21 line names only hazardBoardFit.test.ts; reverting the HazardBoard.tsx wiring… (PR #2414 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2414 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2414#issuecomment-8098469001). `PR body:Acceptance`: [tests] The [x] A21 line names only hazardBoardFit.test.ts; reverting the HazardBoard.tsx wiring (sceneHeight, minHeight, numberOfLines) leaves every test green, and the body admits no device or screenshot check.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: `HazardBoard.test.tsx` goes red when the board's own layout is reverted, and the browser journey measures it.
 
-### [ ] [tests] `hazard-puzzle-node.screen.test.tsx:218`: The reduced-motion case claims he stands at the end with the sign, but only checks the panel is… (PR #2403 review, 2026-12-26)
+### [x] [tests] `hazard-puzzle-node.screen.test.tsx:218`: The reduced-motion case claims he stands at the end with the sign, but only checks the panel is… (PR #2403 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2403 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2403#issuecomment-8097394587). `axiomancer-mobile/state/e2e/hazard-puzzle-node.screen.test.tsx:218`: [tests] The reduced-motion case claims he stands at the end with the sign, but only checks the panel is absent after 1 ms and present after ROAD_STAND_MS; it never reads the `hazard-road-short-*` sign or the figure position.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the reduced-motion case reads the sign and where he stands.
 
-### [ ] [finding] `hand.geometry.ts:115`: `roadShown` is floored at `ROAD_SHOWN * s`, which scales with width only. (PR #2398 review, 2026-12-26)
+### [x] [finding] `hand.geometry.ts:115`: `roadShown` is floored at `ROAD_SHOWN * s`, which scales with width only. (PR #2398 review, 2026-12-26)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2398 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2398#issuecomment-8095405813). `axiomancer-mobile/components/hazard/hand/hand.geometry.ts:115`: [a1:logic][control] `roadShown` is floored at `ROAD_SHOWN * s`, which scales with width only. In a short, wide window (1280x720, 1280x800) the post and card area collapses: 4-row written hazards scroll, and stacked dice get a `dieSize` near 2pt. Below that the post height goes negative. The old `handFit` cut the road to fit the cards. The geometry test and `HAND_VIEWPORTS` only render phone sizes plus 1280x800, and the test exempts `width < 520`. At 375x667 written hazards also scroll about 12px; the test skips that size as `small`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: a wide window is drawn no wider than its height allows, the road gives way to four cards to a side, and two always show; tested at 375x667, 320x568, 1280x720 and down to 1280x360.
 
-### [ ] [tests] `hazard-hand.engine.test.ts:270`: 'past eight cards a side is full at half of them' passes on the merge base. (PR #2398 review, 2026-12-26)
+### [x] [tests] `hazard-hand.engine.test.ts:270`: 'past eight cards a side is full at half of them' passes on the merge base. (PR #2398 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2398 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2398#issuecomment-8095405813). `axiomancer-mobile/state/presenters/__tests__/hazard-hand.engine.test.ts:270`: [tests] 'past eight cards a side is full at half of them' passes on the merge base. It uses all-red `haul` cards, which the old fixed `COLUMN_FULL=4` rule also alternates to the same counts. Reverting `most = max(4, ceil(n/2))` would not fail it. Use mixed kinds so one side reaches 4 while the other is shorter.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: a mixed ten-card hand, which the old fixed four would split otherwise.
 
 ### [ ] [content] measured drift: 32 cells moved, e9bf5e302 to 9e9fe8ad9
 - issue: #2412
@@ -256,12 +306,13 @@
 - detail: MED from the `pass` verdict on #2387 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2387#issuecomment-8088460614). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.program-cards.test.tsx:147`: [tests] The fit check asserts `2 * X_STEP_MIN_W + 4 <= 92` against a hard-coded 92, never the rendered card width, so it cannot fail if the card or buttons change.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `hazard-hand.engine.test.ts:189`: A6 branches on `preview.locks`, which the source defines as `effects.length > 0`, so the… (PR #2388 review, 2026-12-26)
+### [x] [tests] `hazard-hand.engine.test.ts:189`: A6 branches on `preview.locks`, which the source defines as `effects.length > 0`, so the… (PR #2388 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2388 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2388#issuecomment-8092798045). `axiomancer-mobile/state/presenters/__tests__/hazard-hand.engine.test.ts:189`: [tests] A6 branches on `preview.locks`, which the source defines as `effects.length > 0`, so the expectation comes from the code under test; nothing asserts that a half which draws a card or changes a die is locked, or that both branches run.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: which River meadow halves lock is written out, and a draw or a roll must lock.
 
 ### [ ] [process] `HazardOverlays.tsx:313`: The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it… (PR #2372 review, 2026-12-26)
 - category: process

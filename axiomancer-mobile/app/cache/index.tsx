@@ -43,6 +43,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { cachePicture } from '@/assets/images/treasure/cache-pictures';
 import { cacheScene } from '@/assets/images/treasure/cache-scenes';
 import { TREASURE_FALLING_COINS } from '@/assets/images/treasure';
+import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
@@ -64,6 +65,7 @@ import {
     cacheOutcomeItemChip,
     cachePurseLine,
 } from '@/state/presenters/cache.copy';
+import { cardLane } from '@/state/presenters/lane-set.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
@@ -80,6 +82,8 @@ const TOP_FADE_HEIGHT = 64;
 /** The card taken, in the one card face (the Shop's 100:147 ratio). */
 const CARD_W = 170;
 const CARD_H = Math.round(CARD_W * 1.47);
+/** The lane seal on the won card. */
+const CARD_SEAL = 36;
 /** A good's icon, in points. */
 const GOOD_ICON = 40;
 
@@ -281,7 +285,10 @@ export default function CacheScreen() {
                             )}
                             {outcome.card !== null && (
                                 <View style={styles.cardWrap} testID="cache-outcome-card">
-                                    <CombatCardFace card={outcome.card} width={CARD_W} height={CARD_H} />
+                                    <View>
+                                        <CombatCardFace card={outcome.card} width={CARD_W} height={CARD_H} />
+                                        <LaneSeal laneId={cardLane(outcome.card.cardId)?.id} size={CARD_SEAL} style={styles.cardSeal} />
+                                    </View>
                                 </View>
                             )}
                         </View>
@@ -402,6 +409,8 @@ const useStyles = makeStyles((AXM) => ({
         marginTop: 2,
     },
     cardWrap: { alignItems: 'center', marginTop: 4 },
+    // Half off the card's right edge, never under its foot, where the scroll ends.
+    cardSeal: { position: 'absolute', right: -CARD_SEAL / 2, bottom: 2 },
     footer: { paddingHorizontal: 14, paddingTop: 6, paddingBottom: 18 },
     inactiveWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
     inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },

@@ -4,13 +4,14 @@ import { Pressable, Text, View } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { AxmIcon } from '@/components/icons/AxmIcon';
-import { setSign } from '@/components/icons/set-signs';
+import { laneSign } from '@/components/icons/lane-signs';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import type { InventoryItemRow } from '@/state/presenters/inventory.engine';
 
 /** The art's size in a cell. */
 export const CELL_ART_SIZE = 48;
-const SIGN_SIZE = 12;
+/** The set sign's size in a cell: the smallest a lane sign is drawn. */
+export const SIGN_SIZE = 12;
 
 interface ItemCellProps {
     item: InventoryItemRow;
@@ -34,7 +35,7 @@ export function ItemCell({ item, size, onTap }: ItemCellProps) {
     const styles = useStyles();
     const AXM = usePalette();
     const [focused, setFocused] = useState(false);
-    const sign = item.set ? setSign(item.set.laneId) : null;
+    const sign = item.set ? laneSign(item.set.laneId) : null;
 
     return (
         <View testID={`item-card-${item.id}`} collapsable={false} style={{ width: size, height: size }}>
