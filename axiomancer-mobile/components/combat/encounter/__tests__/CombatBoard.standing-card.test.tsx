@@ -279,12 +279,15 @@ describe('standingFanLayout', () => {
             const { left, standLeft, standRight } = spans(screenW, n, s);
             expect(standLeft - PILL_LEFT).toBeGreaterThanOrEqual(0);
             expect(standRight).toBeLessThanOrEqual(screenW);
+            // The first and the last card stay on the screen, whichever one stands.
+            expect(left[0]).toBeGreaterThanOrEqual(0);
+            expect(left[n - 1] + HAND_CARD_W).toBeLessThanOrEqual(screenW);
             for (let i = 0; i < n; i++) {
                 if (i === s) continue;
                 // What is over card i: the next card to its right and, on top of all, the standing one.
                 const from = i > s ? Math.max(left[i], standRight) : left[i];
                 const next = i + 1 < n && i + 1 !== s ? left[i + 1] : Infinity;
-                const to = Math.min(left[i] + HAND_CARD_W, screenW, next, i < s ? standLeft : Infinity);
+                const to = Math.min(left[i] + HAND_CARD_W, next, i < s ? standLeft : Infinity);
                 expect(to - from).toBeGreaterThanOrEqual(STAND_MIN_SLIVER - 1e-6);
             }
         }
