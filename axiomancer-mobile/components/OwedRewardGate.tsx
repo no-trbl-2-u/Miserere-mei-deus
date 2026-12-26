@@ -18,8 +18,9 @@ export function OwedRewardGate() {
     const owed = useGameState((s) => s.owedCardReward != null
         && s.currentEncounter === undefined
         && (s.itemReward?.queue.length ?? 0) === 0);
-    // A run loads onto the map, or into the Labyrinth it was saved in.
-    const home = useGameState((s) => (s.labyrinthUi?.session != null ? '/labyrinth' : '/exploration'));
+    // A run loads onto the map, or into the Labyrinth it was saved in. The path is the
+    // router's own, tab group and all, not the short href a push takes.
+    const home = useGameState((s) => (s.labyrinthUi?.session != null ? '/labyrinth' : '/(tabs)/exploration'));
     const onMap = usePathname().startsWith(home);
     const store = useGameStore();
     const router = useRouter();

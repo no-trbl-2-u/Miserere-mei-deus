@@ -21,14 +21,14 @@ const mockPush = jest.fn();
 const mockBack = jest.fn();
 const mockDismissTo = jest.fn();
 let mockCanGoBack = true;
-let mockPath = '/exploration';
+let mockPath = '/(tabs)/exploration/index';
 
 jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({ push: mockPush, back: mockBack, dismissTo: mockDismissTo, canGoBack: () => mockCanGoBack }),
     usePathname: () => mockPath,
 }));
 
-beforeEach(() => { mockPath = '/exploration'; mockCanGoBack = true; });
+beforeEach(() => { mockPath = '/(tabs)/exploration/index'; mockCanGoBack = true; });
 afterEach(() => { mockPush.mockClear(); mockBack.mockClear(); });
 
 const PICK: OwedCardReward = { offers: ['grey-ward', 'grey-strike'], upgrade: null, laneLine: 'A lane line.' };
@@ -46,12 +46,12 @@ describe('OwedRewardGate', () => {
         expect(mockPush.mock.calls).toEqual([['/card-reward']]);
     });
 
-    it.each(['/', '/saves', '/combat-encounter'])('waits on %s, then opens on the map', (path) => {
+    it.each(['/', '/index', '/(tabs)/deck/index', '/combat-encounter/index'])('waits on %s, then opens on the map', (path) => {
         mockPath = path;
         const store = storeOwing(PICK);
         const view = render(gate(store));
         expect(mockPush).not.toHaveBeenCalled();
-        mockPath = '/exploration';
+        mockPath = '/(tabs)/exploration/index';
         view.rerender(gate(store));
         expect(mockPush).toHaveBeenCalledTimes(1);
     });
@@ -61,7 +61,7 @@ describe('OwedRewardGate', () => {
         store.setState({ labyrinthUi: { session: {} } } as never);
         const view = render(gate(store));
         expect(mockPush).not.toHaveBeenCalled();
-        mockPath = '/labyrinth';
+        mockPath = '/labyrinth/index';
         view.rerender(gate(store));
         expect(mockPush.mock.calls).toEqual([['/card-reward']]);
     });
@@ -69,9 +69,9 @@ describe('OwedRewardGate', () => {
     it('opens it again when a back press lands on the map unanswered', () => {
         const store = storeOwing(PICK);
         const view = render(gate(store));
-        mockPath = '/card-reward';
+        mockPath = '/card-reward/index';
         view.rerender(gate(store));
-        mockPath = '/exploration';
+        mockPath = '/(tabs)/exploration/index';
         view.rerender(gate(store));
         expect(mockPush).toHaveBeenCalledTimes(2);
     });
