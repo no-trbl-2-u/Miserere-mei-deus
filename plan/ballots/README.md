@@ -34,7 +34,7 @@ the load from the save need the Pages site.
 
 1. **The data file.** Copy the ballot shell, `ballot-shell.html` (phase
    BV3), to `rehearsal-<family>.ballot.html` and replace its `TABS`, `SLOTS`
-   and `CARDS` data and its header copy. Keep
+   and `CARDS` data, the rest of the lane's (below), and its header copy. Keep
    the DOM the kit reads: `.pick` checkboxes whose value is the candidate id
    (`P-01a`), `[data-note]` inputs whose attribute is the slot id (`P-01`),
    `#general`, `#gen`, `#copy` and `#out`.
@@ -51,7 +51,22 @@ the load from the save need the Pages site.
    optional one-line reason beside the keep. A page whose data sets it `false`
    shows neither; narrator and other ballots never carry it. Ticking a card's keep
    box clears its liked box and the other way round. The `BALLOTS` entry follows.
-5. **The `BALLOTS` entry.** Add `{ id, family, file, ledger, status: 'open',
+5. **The rest of the lane (a new lane's ballot; T, 2026-12-26).** Beside the three card tabs, the ballot
+   carries a Relics tab, a Weapon + armor tab and an Icon tab. Replace the shell's `LANE_TABS`, `LANE_SLOTS`,
+   `LANE_PITCHES`, `PICTURES` and `LIVE_SIGNS`; what goes in them is `docs/lane-creator.md` "The whole lane on one
+   ballot". The slots are fixed, because the Worker and the card reader know them by letter:
+
+   | Slot | What | Pitches | Its pictures |
+   |---|---|---|---|
+   | `R-01`, `R-02`, `R-03` | the three relics | 5 each | `G-01`, `G-02`, `G-03` |
+   | `W-01` | the weapon | 5 | `G-04` |
+   | `A-01` | the armor | 5 | `G-05` |
+   | `I-01` | the lane's icon | 5 | none: the pitch is the drawing |
+   | `G-00` | the image prompt box | one tick, `G-00a` | none |
+
+   Pictures sit in `plan/ballots/rehearsal-<family>/`, named by id. A health pass, an A/B ballot and a pair
+   bridge make no new lane and leave these tabs out.
+6. **The `BALLOTS` entry.** Add `{ id, family, file, ledger, status: 'open',
    date, kind }` to `index.html`, with `id` equal to the page's `BALLOT_ID`
    and `kind` one of the index's `KINDS`; add `thumb` (a picture next to the
    index) when the ballot has one. When
@@ -61,7 +76,8 @@ the load from the save need the Pages site.
 ballot file has no `BALLOTS` entry, an open ballot does not load the kit
 under its index id, or an open ballot has a candidate carrying a colour. The
 Blood Price and Elementalist ballots, voted before CL1, are exempt and stand as
-voted.
+voted. It also fails when the shell, or an open `rehearsal-<family>` ballot, lacks a tab, a slot, a pitch, a
+picture file or the prompt box of the rest of the lane.
 
 The whole flow a ballot sits in is `docs/lane-creator.md` (lane-creator v1, D102).
 
@@ -82,6 +98,14 @@ and before `note:`, in that order, and a line with neither is the line it always
 was (every ledger already written still reads). A `|` typed in a reason is turned
 into `/`. A reason is not an edit: a keep with a reason and no note is still clean.
 `scripts/skill-tune/card-data.mjs` reads them as `liked` (ids) and `reason`.
+
+**The rest of the lane.** After the card lines, a new lane's text carries, under `-- Relics --`,
+`-- Weapon + armor --` and `-- Icon --`, one line per slot in the same shape
+(`R-01: KEEP R-01c | cut: R-01a, R-01b, R-01d, R-01e | note: <text>`), a pictures line under each worn piece
+(`G-01: USE G-01b, for R-01`, or `G-01: no picture picked, for R-01`), and last the prompt line,
+`G-00: IMAGE PROMPT yes, 30 images, 6 each of R-01, R-02, R-03, W-01, A-01` or `G-00: IMAGE PROMPT no`, with
+`| note:` when T wrote one. Every tick is also an id in the row's `kept`, so a save loads back with all of them.
+The `kept N of M` line counts cards only, and `card-data.mjs` skips these lines.
 
 **The reserve.** Every liked card, and every new draft T keeps on an A/B ballot, is listed in
 `plan/ballots/card-reserve.md`, generated from the ledgers by `node scripts/skill-tune/card-reserve.mjs`

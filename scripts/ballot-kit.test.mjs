@@ -614,3 +614,156 @@ test('a newer online row replaces the device draft, liked box and reasons includ
   assert.deepEqual(page.cards.filter((c) => c.like.checked).map((c) => c.id), ['P-01a', 'P-02c'], "the old liked tick is gone and the row's are on");
   assert.equal(page.reasons[0].value, 'now');
 });
+
+// ---- the rest of the lane: relics, weapon, armor, icon and the image prompt box (T, 2026-12-26) ----
+
+/** One `const NAME = [...]` (or string or number) a ballot page declares, or undefined. */
+function pageConst(html, name) {
+  const match = html.match(new RegExp(`const ${name} = (\\[[\\s\\S]*?\\n\\]|'[^']*'|\\d+);`));
+  return match ? plain(vm.runInNewContext(match[1])) : undefined;
+}
+
+/** The pieces of a lane, the pitches each needs, and the slot its pictures are voted under. */
+const LANE_PIECES = [
+  ['R-01', 5, 'G-01'], ['R-02', 5, 'G-02'], ['R-03', 5, 'G-03'], ['W-01', 5, 'G-04'], ['A-01', 5, 'G-05'], ['I-01', 5, undefined],
+];
+
+/** What a lane's ballot page lacks of T's list, in words; empty when it has all of it. */
+function laneProblems(html) {
+  const problems = [];
+  const arrays = {};
+  for (const name of ['TABS', 'LANE_TABS', 'LANE_SLOTS', 'LANE_PITCHES', 'PICTURES', 'LIVE_SIGNS']) {
+    arrays[name] = pageConst(html, name);
+    if (!arrays[name]) problems.push(`no ${name}`);
+  }
+  if (problems.length) return problems;
+  const { TABS, LANE_TABS, LANE_SLOTS, LANE_PITCHES, PICTURES, LIVE_SIGNS } = arrays;
+  if (TABS.map((t) => t.key).join() !== 'P,E,M') problems.push('the card tabs are not Payoff, Engine and Misc');
+  const shown = LANE_TABS.map((t) => t.slots.join('+')).join();
+  if (shown !== 'R-01+R-02+R-03,W-01+A-01,I-01') problems.push(`the lane tabs show ${shown}`);
+  for (const [slot, count, pics] of LANE_PIECES) {
+    const row = LANE_SLOTS.find((s) => s.slot === slot);
+    if (!row) { problems.push(`no slot ${slot}`); continue; }
+    if (row.pics !== pics) problems.push(`${slot} votes its pictures under ${row.pics}`);
+    const pitches = LANE_PITCHES.filter((p) => p.id.slice(0, -1) === slot);
+    if (pitches.length !== count) problems.push(`${slot} has ${pitches.length} pitches, not ${count}`);
+    for (const p of pitches) {
+      if (!p.why) problems.push(`${p.id} has no why`);
+      if (slot[0] === 'I') {
+        if (!p.name || !p.viewBox || !p.ds?.length) problems.push(`${p.id} is not a drawn sign`);
+        continue;
+      }
+      if (!p.lines?.length) problems.push(`${p.id} has no effect`);
+      else if (slot[0] === 'R' && !/^◆\d+$/.test(p.lines[0][0])) problems.push(`${p.id} names no cost`);
+      if (!p.look && !row.look) problems.push(`${p.id} does not say what it looks like`);
+    }
+  }
+  const ids = [...LANE_PITCHES, ...PICTURES].map((p) => p.id);
+  if (new Set(ids).size !== ids.length) problems.push('an id is used twice');
+  for (const p of PICTURES) {
+    if (!LANE_PIECES.some(([, , pics]) => pics === p.id.slice(0, -1))) problems.push(`${p.id} belongs to no piece`);
+    if (!existsSync(join(LEDGER, p.src))) problems.push(`${p.id}: no file ${p.src}`);
+  }
+  if (!LIVE_SIGNS.length) problems.push('no live sign to tell the icon apart from');
+  if (pageConst(html, 'PROMPT_ID') !== 'G-00a' || !html.includes('Write me an image prompt')) problems.push('no image prompt box');
+  if (pageConst(html, 'PROMPT_PER_ASSET') !== 6) problems.push('the prompt does not make six of each');
+  return problems;
+}
+
+/** A new lane's own ballot: `rehearsal-<family>`, not a pair bridge. */
+const isLaneBallot = (b) => /^rehearsal-(?!bridge-)[a-z0-9-]+\.ballot\.html$/.test(b.file);
+
+const shellHtml = () => readFileSync(join(LEDGER, 'ballot-shell.html'), 'utf8');
+
+test('the shell and every open lane ballot carry the whole lane', () => {
+  assert.deepEqual(laneProblems(shellHtml()), []);
+  for (const b of indexBallots()) {
+    if (b.status !== 'open' || !isLaneBallot(b)) continue;
+    assert.deepEqual(laneProblems(readFileSync(join(LEDGER, b.file), 'utf8')), [], b.file);
+  }
+  assert.ok(isLaneBallot({ file: 'rehearsal-tide.ballot.html' }));
+  for (const file of ['rehearsal-bridge-defender-blood-price.ballot.html', 'health-defender.ballot.html', 'elementalist-ab.ballot.html']) {
+    assert.ok(!isLaneBallot({ file }), `${file} makes no new lane`);
+  }
+});
+
+test('a lane ballot that drops a part is named for it', () => {
+  const html = shellHtml();
+  const after = (from, to) => { const next = html.replace(from, to); assert.notEqual(next, html, String(from)); return laneProblems(next); };
+  assert.deepEqual(after(/ {2}\{ id: 'R-02c'.*\n/, ''), ['R-02 has 4 pitches, not 5']);
+  assert.deepEqual(after(/ {2}\{ id: 'I-01e'.*\n/, ''), ['I-01 has 4 pitches, not 5']);
+  assert.deepEqual(after(/ {2}\{ slot: 'A-01'.*\n/, ''), ['no slot A-01']);
+  assert.deepEqual(after(/const LANE_PITCHES = \[[\s\S]*?\n\];/, ''), ['no LANE_PITCHES']);
+  assert.deepEqual(after(/const PROMPT_ID = .*\n/, ''), ['no image prompt box']);
+  assert.deepEqual(after('ballot-shell/G-04a.webp', 'ballot-shell/gone.webp'), ['G-04a: no file ballot-shell/gone.webp']);
+  assert.deepEqual(after("lines: [['◆5', 'GUARD 8.']]", "lines: [['GUARD', '8.']]"), ['R-01a names no cost']);
+  assert.ok(laneProblems(readFileSync(join(LEDGER, 'rehearsal-merciful.ballot.html'), 'utf8')).includes('no LANE_PITCHES'), 'a ballot from before the ruling has none of it');
+});
+
+/** The shell's script on a stub page where `on` is ticked and `notes` are typed; returns its functions. */
+function tickedShell(on, notes = {}) {
+  const el = () => ({ innerHTML: '', textContent: '', value: '', hidden: false, addEventListener() {}, setAttribute() {}, querySelector: () => null });
+  const els = {};
+  const document = {
+    documentElement: { dataset: {} },
+    getElementById: (id) => (els[id] ||= el()),
+    querySelectorAll: (sel) => (sel === '.pick:checked' ? on.map((value) => ({ value })) : []),
+    querySelector: (sel) => {
+      const slot = /^\[data-note="([^"]+)"\]$/.exec(sel)?.[1];
+      return slot ? { value: notes[slot] || '' } : (els[sel] ||= el());
+    },
+    addEventListener() {},
+  };
+  const script = shellHtml().match(/<script>\n([\s\S]*?)<\/script>/)[1];
+  const context = vm.createContext({ document, BallotKit: { ...kit, mount() {} }, matchMedia: () => ({ matches: false }) });
+  return { els, ...vm.runInContext(`${script}\n({ sheet })`, context) };
+}
+
+test('the verdict text carries the relics, gear, icon, pictures and the prompt, and counts cards only', () => {
+  const page = tickedShell(['P-01a', 'R-01c', 'W-01a', 'W-01b', 'I-01c', 'G-01b', 'G-00a'], { 'R-01': 'cost 4', 'G-00': 'colder metal' });
+  const lines = page.sheet().split('\n');
+  assert.equal(lines[1], 'kept 1 of 15');
+  for (const line of [
+    'P-01: KEEP P-01a | cut: P-01b, P-01c',
+    'R-01: KEEP R-01c | cut: R-01a, R-01b, R-01d, R-01e | note: cost 4',
+    'G-01: USE G-01b, for R-01',
+    'R-02: CUT slot',
+    'G-02: no picture picked, for R-02',
+    'W-01: MERGE W-01a + W-01b | cut: W-01c, W-01d, W-01e',
+    'A-01: CUT slot',
+    'I-01: KEEP I-01c | cut: I-01a, I-01b, I-01d, I-01e',
+    'G-00: IMAGE PROMPT yes, 30 images, 6 each of R-01, R-02, R-03, W-01, A-01 | note: colder metal',
+  ]) assert.ok(lines.includes(line), line);
+  assert.equal(page.els.count.textContent, '1 kept of 15 cards · relics 1 of 3 · weapon + armor 1 of 2 · icon 1 of 1 · image prompt: yes');
+  assert.ok(tickedShell([]).sheet().split('\n').includes('G-00: IMAGE PROMPT no'));
+});
+
+test('every id of the rest of the lane passes the Worker, and a stored row brings every tick back', () => {
+  const worker = readFileSync(join(ROOT, 'backend/src/ballot.ts'), 'utf8');
+  const pattern = (name) => new RegExp(worker.match(new RegExp(`${name} = /(.+)/;`))[1]);
+  const html = shellHtml();
+  const picks = [...pageConst(html, 'LANE_PITCHES'), ...pageConst(html, 'PICTURES')].map((p) => p.id).concat(pageConst(html, 'PROMPT_ID'));
+  for (const id of picks) assert.match(id, pattern('BALLOT_CANDIDATE_PATTERN'));
+  for (const slot of [...pageConst(html, 'LANE_SLOTS').map((s) => s.slot), 'G-00']) assert.match(slot, pattern('BALLOT_SLOT_PATTERN'));
+  const on = ['P-01a', 'R-01c', 'G-01b', 'G-00a'];
+  const payload = plain(kit.buildPayload({ ballotId: 'x-1', verdictText: tickedShell(on).sheet(), kept: on, notes: { 'G-00': 'cold' }, general: '' }));
+  const back = plain(kit.rowToDraft({ ...payload, receivedAt: '2026-12-26T18:00:00.000Z' }));
+  assert.deepEqual(back.kept, on);
+  assert.deepEqual(back.notes, { 'G-00': 'cold' });
+  assert.deepEqual(back.liked, []);
+});
+
+test('the lane creator asks for the whole lane, and the prompt template makes 6 of each of 5', () => {
+  const doc = readFileSync(join(ROOT, 'docs/lane-creator.md'), 'utf8');
+  assert.match(doc, /## The whole lane on one ballot/);
+  assert.match(doc.replace(/\s+/g, ' '), /All of this should be included every time I ask for a card lane ballot/);
+  const cmd = readFileSync(join(ROOT, '.claude/commands/lane-creator.md'), 'utf8');
+  const step = (n) => cmd.split(`\n${n}. **`)[1].split(`\n${n + 1}. **`)[0];
+  assert.match(step(3), /The whole lane on one ballot/);
+  assert.match(step(5), /docs\/lane-image-prompt\.md/);
+  assert.match(step(8), /EQUIPMENT_LANE/);
+  assert.match(step(8), /set-signs\.ts/);
+  const template = readFileSync(join(ROOT, 'docs/lane-image-prompt.md'), 'utf8');
+  assert.match(template, /Make 5 images, one after another, 30 pictures in all/);
+  assert.match(template, /6 variations of ONE item/);
+});
