@@ -5,7 +5,11 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { cutsceneScene, CUTSCENE_FALLBACK } from '../index';
+import { BREAKWATER_HAZARD_NODES } from '@mechanics';
+
+import { hazardRoadPlace } from '@/components/hazard/road/road.places';
+
+import { cutsceneScene, CUTSCENE_FALLBACK, CUTSCENE_SCENES } from '../index';
 
 const DIR = path.resolve(__dirname, '..');
 const SCENES = ['windmill-headland', 'clifftop-chapel', 'old-watchtower', 'high-pass', 'charcoal-wood-arrival', 'gallows-crossroads', 'harbour-quay', 'wreck-reef', 'sea-cave', 'harbour-town', 'lighthouse', 'keep-gate', 'sea-keep', 'river-bridge', 'walled-manor', 'beacon-crags-arrival', 'lantern-deep-arrival', 'vault-door', 'deep-stair'];
@@ -40,6 +44,15 @@ describe('cutscenes asset module', () => {
         const images = ["beacon-crags-arrival","lantern-deep-arrival","vault-door","deep-stair"].map(cutsceneScene);
         expect(new Set(images.map(i => i.source)).size).toBe(4);
         for (const img of images) expect(img.source).not.toBe(CUTSCENE_FALLBACK.source);
+    });
+
+    it.each([...BREAKWATER_HAZARD_NODES])('the hazard road at %s draws its scene in the picture\'s own shape', (nodeId) => {
+        const place = hazardRoadPlace(nodeId)!;
+        const { id } = Object.values(CUTSCENE_SCENES).find((s) => s.source === place.source)!;
+        const bytes = fs.readFileSync(path.join(DIR, `scene-${id}.webp`));
+        expect(bytes.toString('latin1', 12, 16)).toBe('VP8 ');
+        const size = { width: bytes.readUInt16LE(26) & 0x3fff, height: bytes.readUInt16LE(28) & 0x3fff };
+        expect(place.ratio).toBeCloseTo(size.height / size.width, 5);
     });
 
     it('never points into Potential Assets', () => {
