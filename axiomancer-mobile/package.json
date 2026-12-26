@@ -61,7 +61,7 @@
     "e2e:playtest-sessions": "node scripts/playtest-sessions-e2e.mjs",
     "playtest:session": "node scripts/playtest-session.mjs",
     "playtest-session:test": "node --test scripts/playtest-session.test.mjs",
-    "env-run:test": "node --test scripts/env-run.test.mjs"
+    "env-run:test": "node --test scripts/env-run.test.mjs scripts/combat-round-looks.test.mjs"
   },
   "dependencies": {
     "@expo-google-fonts/eagle-lake": "^0.4.1",
