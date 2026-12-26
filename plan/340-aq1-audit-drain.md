@@ -141,8 +141,6 @@ export const NOTE_DAYS = 30
 - **A1** Given the four findings #2366's review raised, word for word, and the rows #2366 ticked, the filer files none of them and its summary counts four echoes.
 - **A2** A `[tests]` MED on one of those files with other words is filed. So is a could-not-fail MED on a test file no ticked row names.
 - **A3** The four rows filed from #2366 are ticked in `plan/AUDIT.md` with the reason.
-- **A8** `audit-sweep-due.mjs` exits 0 with 6 rows to pick and no sweep PR today; it exits 1 with 5 rows, and with a sweep PR from today in any state.
-- **A9** `skills/march.lanes.md` holds the `audit-sweep` lane, `scripts/plan/lanes.mjs march pre` lists it, and `Lanes off: audit-sweep` drops it.
 - **A10** Two history lines that differ only in a cell's `playerLevel`, or only in its `enemyLevel`, give a ledger move and no drift, whatever its win rate did.
 - **A11** A run with three drifted cells writes one AUDIT row and opens one issue, with three table lines and the engine commits of the range. A run with none writes no row.
 - **A12** Replayed over the three runs of 2026-12-24 that end at `e1cca02`, `a45f47c9f` and `bd100a8` in `docs/reports/measured/history.jsonl`, the new compare files at most one row a run, where the old one filed 28, 14 and 24.
@@ -160,12 +158,10 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 10 open · 4 closed · next A15
+Measure: 8 open · 6 closed · next A15
 
 - [ ] **340.1** The filer leaves a backfill test alone · S · closes A1, A2, A3 · needs — · alias: AQ1a
   - Owns: `tickedRows` and `isBackfillEcho` in `scripts/pr-file-meds.mjs`, its test, and the four #2366 rows in `plan/AUDIT.md`. `pr-file-meds.mjs` is a pipeline path, so T merges this one.
-- [ ] **340.3** One tick a day goes to the sweep · S · closes A8, A9 · needs — · alias: AQ1c
-  - Owns: the new `scripts/lanes/audit-sweep-due.mjs` and its test, the lane block in `skills/march.lanes.md`, the knob line in `plan/bearings.md`. The lane must not fire `/plot`, `/messy`, `/pilot` or `/heads-down` (`scripts/loop-pr.test.mjs`).
 - [ ] **340.4** A moved ledger is not a drift, and a run files one row · M · closes A10, A11, A12 · needs — · alias: AQ1d
   - Owns: `compare`, `fileDrifts`, `auditRowTitle`, `renderAuditRow`, `openDriftIssue` and `renderDigestSection` in `scripts/measured-compare.mjs`, their callers in `scripts/measured-truth.mjs`, both test files, the recipe in `skills/digest.md`, and the measured-truth section of `docs/truth-sources.md`. `splitExpected` and `expected-drift.json` keep their shape.
 - [ ] **340.5** The digest says whether the queue drains · S · closes A13, A14 · needs — · alias: AQ1e

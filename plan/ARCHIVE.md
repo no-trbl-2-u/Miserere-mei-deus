@@ -1085,3 +1085,5 @@
 - 2026-12-26 · 340.2 (alias: AQ1b) · A sweep picks up to twelve AUDIT rows of one area · 10b51cdf..b9227140 (#2376)
 - 2026-12-26 · 339.3 (alias: PB1c) · Unfinished chests, hazards and rests survive a reload · d1df3066..d1df3066 (#2377)
 - 2026-12-26 · 339.5 (alias: PB1e) · Back never strands the player; no screen is a dead end · 10b6ef3d..10b6ef3d (#2378)
+- 2026-12-26 · 339.7 (alias: PB1g) · A stopped sound is no crash; the report's close stays in view · 89e9d755..89e9d755 (#2382)
+- 2026-12-26 · 340.3 (alias: AQ1c) · One march tick a day sweeps the AUDIT queue · 6fa2f917..6fa2f917 (#2390)
