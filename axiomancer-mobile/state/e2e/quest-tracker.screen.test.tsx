@@ -231,6 +231,15 @@ describe('the eye lights the way to the first errand', () => {
         expect(tree.queryByTestId('way-lamps')).toBeNull();
     });
 
+    it('a touch closes the map\'s description, which hangs over the lamps', () => {
+        const tree = mount(withErrand());
+        if (tree.queryByTestId('map-description') === null) fireEvent.press(tree.getByTestId('status-card-map-name-button'));
+        expect(tree.getByTestId('map-description')).toBeTruthy();
+        fireEvent.press(tree.getByTestId('errand-eye'));
+        expect(tree.queryByTestId('map-description')).toBeNull();
+        expect(tree.getByTestId('way-lamps')).toBeTruthy();
+    });
+
     it('the rest of the card still opens the memoir and lights nothing', () => {
         const tree = mount(withErrand());
         fireEvent.press(tree.getByTestId('quest-tracker'));

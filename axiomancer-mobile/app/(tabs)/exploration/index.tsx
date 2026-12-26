@@ -160,7 +160,11 @@ export default function ExplorationScreen() {
     if (litWay !== null && litWay.key !== errandKey) setLitWay(null);
     const trackerEye = errand === null || errandKey === null ? null : {
         lit: litWay !== null,
-        onPress: () => setLitWay((on) => (on === null ? { key: errandKey, way: errand } : null)),
+        onPress: () => {
+            // The map's description hangs over the map: it closes so the lamps show.
+            setDescribedAt(null);
+            setLitWay((on) => (on === null ? { key: errandKey, way: errand } : null));
+        },
     };
 
     // The node the player has tapped but not yet confirmed; resolved against
