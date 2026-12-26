@@ -169,3 +169,9 @@ Built inline by the lead, on 339.1's branch. Defaults taken: the staged button r
 - The look-alike test compares ink at 12 points, the satchel cell's sign and the smallest drawn; two signs closer than 0.3 of the lighter one's ink fail. The closest pair of the drafts, the drop and the flame, measures 0.40.
 
 Defaults taken: the sheet covers the page down to the dock; the arch shows "from N" in place of the old "+N"; the browser fit check (`npm run e2e:levelup`) is not wired into CI. The smoke route taps `ascend-strip`, which 342.5 replaces, so it must change that route's `tapTestId`.
+
+- The reopened card pick (`/card-reward`) moves from the vellum panel to the victory screen's dark ground, as the chunk's Owns line asks. The quest's card pick (`app/quest/index.tsx`) keeps the vellum.
+- While the removal list is open, KEEP THEM ALL stands in LEAVE THE SHOP's place, and REMOVE A CARD and the CARDS / GEAR button are away. No new words: REMOVE A CARD heads the list.
+- The list and the wares each open at their top.
+- The foot clears the phone's own bottom bar by 12 points on the card pick and on the village counters. CONTINUE on the victory and defeat screens still sits 20 points up whatever the bar is; not in this chunk.
+- `/devvictory?elite=1&line=long&levelled=1` draws the longest victory page. `npm run e2e:fixture` measures all three screens at 360 by 740 and 390 by 844.
