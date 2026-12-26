@@ -61,6 +61,10 @@ export interface HazardCardVM {
     /** FREE row: stat pair or utility label. */
     free: { force: number; escape: number };
     powered: { force: number; escape: number };
+    /** What each half does when applied, in the engine's order (`hazardCardEffects`). */
+    freeEffects: HazardCardEffect[];
+    poweredEffects: HazardCardEffect[];
+    /** Each half's short words (`hazardEffectWords`); null when it does nothing beyond its numbers. */
     freeEffectLabel: string | null;
     poweredEffectLabel: string | null;
     flavor: string;
@@ -71,7 +75,7 @@ export interface HazardCardVM {
     poweredByDieId: string | null;
     /** Applied = locked in (staged cards only): no undo, no die, no bin. */
     applied: boolean;
-    /** Discard benefit copy for the trash bin, e.g. "+1 FORCE this round". */
+    /** Discard benefit copy for the trash bin, e.g. "+1 FORCE this round"; null where there is no bin (a puzzle). */
     salvageLabel: string | null;
 }
 
@@ -194,15 +198,6 @@ const DIE_WORD: Record<HazardDieKind, string> = {
     hex: 'Blocked hex',
 };
 
-function effectLabel(def: HazardCardDef, powered: boolean): string | null {
-    // Gold cards are major-tier even on the free row (the die buys numbers).
-    const major = powered || def.majorEffect === true;
-    if (def.effect === 'draw') return `DRAW ${major ? def.drawPowered ?? def.drawBase ?? 1 : def.drawBase ?? 1}`;
-    if (def.effect === 'convert') return major ? 'CONVERT ✕→◆ ALL' : 'CONVERT 1 ✕→◆';
-    if (def.effect === 'recast') return major ? 'RE-CAST +DIE' : 'RE-CAST';
-    return null;
-}
-
 const DIE_LABEL: Record<HazardColor, string> = {
     red: 'RED',
     blue: 'BLUE',
@@ -210,14 +205,158 @@ const DIE_LABEL: Record<HazardColor, string> = {
     gold: 'YELLOW',
 };
 
+// ---------------------------------------------------------------------------
+// What a card does: one list per half, and the words drawn from it
+// ---------------------------------------------------------------------------
+
+export type HazardCardEffectKind = 'draw' | 'convert' | 'gainDie' | 'reroll' | 'recast';
+
+/**
+ * One thing a card half does when it is applied.
+ *
+ *  - `draw`: draws `count` cards.
+ *  - `convert`: turns `count` ✕ dice to `die`. With `all` it turns every ✕,
+ *    and when it turned one or none also adds `count` `die` dice.
+ *  - `gainDie`: adds `count` dice of colour `die`, or of a random colour
+ *    when `die` is absent.
+ *  - `reroll`: turns the first `count` unspent dice, in die order, to new faces.
+ *  - `recast`: re-rolls every unspent die (`all`; `count` is 0).
+ */
+export interface HazardCardEffect {
+    kind: HazardCardEffectKind;
+    count: number;
+    all?: boolean;
+    die?: HazardColor;
+}
+
+function utilityEffects(def: HazardCardDef, effect: NonNullable<HazardCardDef['effect']>, major: boolean): HazardCardEffect[] {
+    switch (effect) {
+        case 'draw': {
+            const base = def.drawBase ?? 1;
+            const n = major ? (def.drawPowered ?? base) : base;
+            return n > 0 ? [{ kind: 'draw', count: n }] : [];
+        }
+        case 'convert':
+            return major
+                ? [{ kind: 'convert', count: 1, all: true, die: 'gold' }]
+                : [{ kind: 'convert', count: 1, die: 'gold' }];
+        case 'recast':
+            return major
+                ? [{ kind: 'recast', count: 0, all: true }, { kind: 'gainDie', count: 1 }]
+                : [{ kind: 'recast', count: 0, all: true }];
+        case 'gainDie': {
+            const n = (major ? def.gainDiePowered : def.gainDieBase) ?? 0;
+            return n > 0 && def.gainDieKind ? [{ kind: 'gainDie', count: n, die: def.gainDieKind }] : [];
+        }
+        case 'reroll': {
+            const n = (major ? def.rerollPowered : def.rerollBase) ?? 0;
+            return n > 0 ? [{ kind: 'reroll', count: n }] : [];
+        }
+        default: {
+            const unknown: never = effect;
+            throw new Error(`Hazard effect "${String(unknown)}" has no words`);
+        }
+    }
+}
+
+/**
+ * What one half of a card does when applied, in the order the engine does
+ * it: its `effect` (at the major tier when powered, or always on a
+ * `majorEffect` card), then on a powered half its `poweredEffect`. A part
+ * that does nothing at its tier (a draw of 0) is left out.
+ *
+ * Inputs: `def`, the card; `powered`, true for the half that takes a die.
+ * Outputs: the ordered effects, empty for a plain number card or a dead one.
+ */
+export function hazardCardEffects(def: HazardCardDef, powered: boolean): HazardCardEffect[] {
+    if (def.dead || !def.effect) return [];
+    const out = utilityEffects(def, def.effect, powered || def.majorEffect === true);
+    if (powered && def.poweredEffect) out.push(...utilityEffects(def, def.poweredEffect, true));
+    return out;
+}
+
+const COLOUR_WORD: Record<HazardColor, string> = { red: 'red', blue: 'blue', purple: 'purple', gold: 'yellow' };
+const NUMBER_WORD = ['none', 'one', 'two', 'three', 'four', 'five', 'six'];
+const numberWord = (n: number): string => NUMBER_WORD[n] ?? String(n);
+const dieWord = (n: number): string => (n === 1 ? 'DIE' : 'DICE');
+
+/** The short words for one effect; `alone` is false when the half does more than this. */
+function effectWords(fx: HazardCardEffect, alone: boolean): string {
+    switch (fx.kind) {
+        case 'draw':
+            return `DRAW ${fx.count}`;
+        case 'convert':
+            return fx.all ? 'ALL ✕→◆ +◆' : `${fx.count} ✕→◆`;
+        case 'recast':
+            return 'RE-CAST';
+        case 'gainDie':
+            if (!fx.die) return fx.count === 1 ? '+DIE' : `+${fx.count} DICE`;
+            if (fx.die === 'gold' && !alone) return `+${fx.count} ◆`;
+            return `+${fx.count} ${DIE_LABEL[fx.die]} ${dieWord(fx.count)}`;
+        case 'reroll':
+            return `TURN ${fx.count} ${dieWord(fx.count)}`;
+    }
+}
+
+/** The close-up sentence for one effect. */
+function effectSentence(fx: HazardCardEffect): string {
+    switch (fx.kind) {
+        case 'draw':
+            return fx.count === 1 ? 'Draws a card.' : `Draws ${numberWord(fx.count)} cards.`;
+        case 'convert':
+            return fx.all
+                ? `Turns every ✕ ${COLOUR_WORD[fx.die ?? 'gold']}. With one or none to turn, adds ${
+                      fx.count === 1 ? `a ${COLOUR_WORD[fx.die ?? 'gold']} die` : `${numberWord(fx.count)} ${COLOUR_WORD[fx.die ?? 'gold']} dice`
+                  }.`
+                : `Turns ${numberWord(fx.count)} ✕ ${COLOUR_WORD[fx.die ?? 'gold']}.`;
+        case 'recast':
+            return 'Re-rolls every unspent die.';
+        case 'gainDie': {
+            const colour = fx.die ? COLOUR_WORD[fx.die] : null;
+            if (fx.count === 1) return colour ? `Adds a ${colour} die.` : 'Adds a die of a random colour.';
+            return colour ? `Adds ${numberWord(fx.count)} ${colour} dice.` : `Adds ${numberWord(fx.count)} dice of random colours.`;
+        }
+        case 'reroll':
+            return fx.count === 1
+                ? 'Turns your first unspent die to a new face.'
+                : `Turns your first ${numberWord(fx.count)} unspent dice to new faces.`;
+    }
+}
+
+/**
+ * The short words a card half prints, e.g. "+1 ◆ DRAW 2".
+ *
+ * Inputs: `effects`, one half's list from `hazardCardEffects`.
+ * Outputs: the words, or null when the half does nothing beyond its numbers.
+ */
+export function hazardEffectWords(effects: readonly HazardCardEffect[]): string | null {
+    if (effects.length === 0) return null;
+    return effects.map((fx) => effectWords(fx, effects.length === 1)).join(' ');
+}
+
+/**
+ * The close-up sentences for a card half, e.g. "Adds a yellow die. Draws two cards."
+ *
+ * Inputs: `effects`, one half's list. Outputs: the sentences, or null for none.
+ */
+export function hazardEffectSentences(effects: readonly HazardCardEffect[]): string | null {
+    if (effects.length === 0) return null;
+    return effects.map(effectSentence).join(' ');
+}
+
+/** The sentences as a screen reader says them: a ✕ is said as a blocked die. */
+export function hazardEffectSpoken(effects: readonly HazardCardEffect[]): string {
+    return (hazardEffectSentences(effects) ?? '').replace(/✕/g, 'blocked die');
+}
+
 function salvageLabelOf(def: HazardCardDef): string | null {
     if (!def.salvage) return null;
     if (def.salvage.type === 'mana') return `conjure a ${DIE_LABEL[def.kind]} die`;
     return `+${def.salvage.amount} ${def.salvage.key.toUpperCase()} this round`;
 }
 
-function keywordsOf(def: HazardCardDef): { id: string; name: string; desc: string }[] {
-    const ids = def.salvage ? [...def.keywords, 'salvage' as const] : def.keywords;
+function keywordsOf(def: HazardCardDef, bin = true): { id: string; name: string; desc: string }[] {
+    const ids = def.salvage && bin ? [...def.keywords, 'salvage' as const] : def.keywords;
     return ids.map((k) => ({ id: k, ...HAZARD_KEYWORDS[k] }));
 }
 
@@ -236,12 +375,32 @@ export function hazardDieVM(d: HazardSessionState['dice'][number]): HazardDieVM 
     };
 }
 
-/** A hand or staged card on a live board (shared with the puzzle board). */
-export function hazardEntryCardVM(entry: HazardHandEntry, session: HazardSessionState): HazardCardVM {
-    return cardVM(entry, session);
+/**
+ * A hand or staged card on a live board (shared with the puzzle board).
+ * `bin: false` (a puzzle, which has no bin) leaves out the card's scrap
+ * line and its SALVAGE keyword.
+ */
+export function hazardEntryCardVM(
+    entry: HazardHandEntry,
+    session: HazardSessionState,
+    opts: { bin?: boolean } = {},
+): HazardCardVM {
+    return cardVM(entry, session, opts.bin ?? true);
 }
 
-function cardVM(entry: HazardHandEntry, session: HazardSessionState): HazardCardVM {
+/** The effect lists and the words drawn from them, for both halves of a card. */
+function effectFields(def: HazardCardDef): Pick<HazardCardVM, 'freeEffects' | 'poweredEffects' | 'freeEffectLabel' | 'poweredEffectLabel'> {
+    const freeEffects = hazardCardEffects(def, false);
+    const poweredEffects = hazardCardEffects(def, true);
+    return {
+        freeEffects,
+        poweredEffects,
+        freeEffectLabel: hazardEffectWords(freeEffects),
+        poweredEffectLabel: hazardEffectWords(poweredEffects),
+    };
+}
+
+function cardVM(entry: HazardHandEntry, session: HazardSessionState, bin = true): HazardCardVM {
     const def = getHazardCardDef(entry.cardId);
     const dieAvailable =
         !def.dead &&
@@ -256,14 +415,13 @@ function cardVM(entry: HazardHandEntry, session: HazardSessionState): HazardCard
         utility: def.effect !== undefined,
         free: { force: def.f, escape: def.e },
         powered: { force: def.fp ?? def.f, escape: def.ep ?? def.e },
-        freeEffectLabel: effectLabel(def, false),
-        poweredEffectLabel: effectLabel(def, true),
+        ...effectFields(def),
         flavor: def.flavor,
-        keywords: keywordsOf(def),
+        keywords: keywordsOf(def, bin),
         dieAvailable,
         poweredByDieId: entry.dieId,
         applied: entry.applied === true,
-        salvageLabel: salvageLabelOf(def),
+        salvageLabel: bin ? salvageLabelOf(def) : null,
     };
 }
 
@@ -289,8 +447,7 @@ function offerCardVM(def: HazardCardDef): HazardCardVM {
         utility: def.effect !== undefined,
         free: { force: def.f, escape: def.e },
         powered: { force: def.fp ?? def.f, escape: def.ep ?? def.e },
-        freeEffectLabel: effectLabel(def, false),
-        poweredEffectLabel: effectLabel(def, true),
+        ...effectFields(def),
         flavor: def.flavor,
         keywords: keywordsOf(def),
         dieAvailable: false,
@@ -456,6 +613,44 @@ export function hazardStagedValueLabel(card: HazardCardVM): string {
     const line = card.poweredByDieId !== null ? card.powered : card.free;
     if (line.force === 0 && line.escape === 0) return '';
     return `Counts ${hazardSignedNumber(line.force)} force, ${hazardSignedNumber(line.escape)} escape.`;
+}
+
+/** One half as heard in a hand card's label: its numbers, then what it does. */
+function spokenHalf(label: string, line: { force: number; escape: number }, effects: readonly HazardCardEffect[]): string {
+    const numbers = line.force || line.escape ? `${line.force} force, ${line.escape} escape. ` : '';
+    const does = effects.length > 0 ? `${hazardEffectSpoken(effects)} ` : '';
+    return numbers || does ? `${label}: ${numbers}${does}` : '';
+}
+
+/**
+ * Spoken label of a card in the hand: its name and colour, then each half,
+ * the powered one first, with its numbers and each of its effects.
+ *
+ * Inputs: `card`, a hand card's VM.
+ * Outputs: e.g. "PAWNED BREATH, purple card in hand. Powered: -2 force, -2 escape. Adds a yellow die. Draws two cards. Free: ...".
+ */
+export function hazardHandCardSpokenLabel(card: HazardCardVM): string {
+    return `${card.name}, ${card.kind} card in hand. ${spokenHalf('Powered', card.powered, card.poweredEffects)}${spokenHalf('Free', card.free, card.freeEffects)}`;
+}
+
+/**
+ * Spoken label of a staged card: its state, the line it counts now, and
+ * each effect of the half that line belongs to (the powered half once a
+ * die sits on it, else the free one).
+ *
+ * Inputs: `card`, a staged card's VM.
+ * Outputs: one string for the staged card's button.
+ */
+export function hazardStagedCardSpokenLabel(card: HazardCardVM): string {
+    const status = card.applied
+        ? 'Applied and locked. '
+        : card.poweredByDieId
+          ? 'Powered by mana die. '
+          : 'Drop a die anywhere on it to power it. ';
+    const effects = card.poweredByDieId !== null ? card.poweredEffects : card.freeEffects;
+    const value = hazardStagedValueLabel(card);
+    const does = effects.length > 0 ? `${value ? ' ' : ''}${hazardEffectSpoken(effects)}` : '';
+    return `${card.name}, ${card.kind} card staged for play. ${status}${value}${does}`;
 }
 
 /**

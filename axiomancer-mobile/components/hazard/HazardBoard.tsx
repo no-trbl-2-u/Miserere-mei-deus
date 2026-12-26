@@ -31,7 +31,7 @@ import type {
     HazardDieRoll,
     HazardViewModel,
 } from '@/state/presenters/hazard.engine';
-import { hazardStagedValueLabel } from '@/state/presenters/hazard.engine';
+import { hazardHandCardSpokenLabel, hazardStagedCardSpokenLabel } from '@/state/presenters/hazard.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
@@ -277,7 +277,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                                         testID={`hazard-staged-${card.uid}`}
                                         accessible
                                         accessibilityRole="button"
-                                        accessibilityLabel={`${card.name}, ${card.kind} card staged for play. ${card.applied ? 'Applied and locked. ' : card.poweredByDieId ? 'Powered by mana die. ' : 'Drop a die anywhere on it to power it. '}${hazardStagedValueLabel(card)}`}
+                                        accessibilityLabel={hazardStagedCardSpokenLabel(card)}
                                         accessibilityHint={card.applied ? 'Locked in' : 'Tap to return to hand, or drag a die onto the card to power it, then Apply'}
                                     >
                                         <HazardCard card={card} mode="play" />
@@ -314,7 +314,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                                 testID={`hazard-hand-${card.uid}`}
                                 accessible
                                 accessibilityRole="button"
-                                accessibilityLabel={`${card.name}, ${card.kind} card in hand. ${card.powered.force || card.powered.escape ? `Powered: ${card.powered.force} force, ${card.powered.escape} escape. ` : ''}${card.free.force || card.free.escape ? `Free: ${card.free.force} force, ${card.free.escape} escape. ` : ''}`}
+                                accessibilityLabel={hazardHandCardSpokenLabel(card)}
                                 accessibilityHint="Drag up to stage this card, or tap to read details"
                             >
                                 <HazardCard card={card} mode="hand" />

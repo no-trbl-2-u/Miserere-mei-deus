@@ -29,7 +29,7 @@ export const HAZARD_KEYWORDS: Record<HazardKeywordId, { name: string; desc: stri
     surge: { name: 'SURGE', desc: 'Drop a matching-colour die on this card for its stronger, lower effect.' },
     force: { name: 'FORCE', desc: 'Brawn against the rock — fills the FORCE meter.' },
     escape: { name: 'ESCAPE', desc: 'Speed across the gap — fills the ESCAPE meter.' },
-    convert: { name: 'CONVERT', desc: 'Turn hostile ✕-dice into wild GOLD dice. Minor turns one; major turns them all.' },
+    convert: { name: 'CONVERT', desc: 'Turn hostile ✕-dice into wild GOLD dice. Minor turns one; major turns them all, and adds a wild GOLD die when it turns one or none.' },
     draw: { name: 'DRAW', desc: 'Pull more cards into your hand — more ways to cross.' },
     recast: { name: 'RE-CAST', desc: 'Re-roll all your unspent dice into fresh faces.' },
     gilded: { name: 'GILDED', desc: 'Yellow cards are rare. They give a major effect for free; apply a yellow die to add their numbers.' },

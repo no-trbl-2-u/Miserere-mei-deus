@@ -57,7 +57,7 @@ const mockCard: HazardCardVM = {
     utility: false,
     free: { force: 3, escape: 1 },
     powered: { force: 5, escape: 2 },
-    freeEffectLabel: '',
+    freeEffects: [], poweredEffects: [], freeEffectLabel: '',
     poweredEffectLabel: '',
     flavor: 'Free action description',
     keywords: [],
