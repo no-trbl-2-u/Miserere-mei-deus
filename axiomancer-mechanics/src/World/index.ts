@@ -48,6 +48,9 @@ export { auditRoadReachability, mapPassages } from './road-reachability';
 export { heldRoadTargets, heldRoadPlaces, nodePlace } from './held-roads';
 export { isRoadHeld } from './roads';
 export type { MapPassage, RoadReachabilityAudit } from './road-reachability';
+// The place an errand wants next, and the way there.
+export { questGoalNode, wayTo } from './quest-way';
+export type { Way, WayStep } from './quest-way';
 
 // MapEvents engine.
 // Importing `./MapEvents/content` for its side effect registers every

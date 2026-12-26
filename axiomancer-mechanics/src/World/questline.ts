@@ -29,8 +29,8 @@ import type { GameState } from '../Game/types';
 import type { Item } from '../Items/types';
 import type { QuestPayload, ResolvedEvent } from './MapEvents/types';
 import {
-    advanceKillObjectives, isQuestComplete, findActiveQuest, startQuest, completeQuest, payCompletedQuests,
-    syncCarryObjectives, type PaidQuestReward,
+    advanceKillObjectives, isQuestComplete, findActiveQuest, startQuest, completeQuest, newlyCompletedQuests,
+    payCompletedQuests, syncCarryObjectives, type PaidQuestReward,
 } from './quest.engine';
 import { markNodeConsumed, revealAdjacent, syncMoveLists, unblockMapRoute } from './world.reducer';
 import { getRng } from '../Utils/rng';
@@ -257,8 +257,9 @@ export function openReadyQuestRoutes(state: GameState): GameState {
  * (`payCompletedQuests`), opens the roads of any step that became ready and
  * the gates of any step that completed (`openReadyQuestRoutes`). Every completion path calls it: `END_COMBAT`'s
  * kills, the hazard, `reach` and `collect` branches of `resolveMapEvent`, the
- * dialogue effects, and `turnInQuestStep`. The same state comes back when
- * the log did not change.
+ * dialogue effects, and `turnInQuestStep`. Each questline quest it pays is one
+ * finished errand on the run log (`GameState.runLog`), however the step was
+ * finished. The same state comes back when the log did not change.
  */
 export function settleQuestLog(
     state: GameState,
@@ -272,15 +273,22 @@ export function settleQuestLog(
     let before = state.quests;
     let log = quests;
     const paid: PaidQuestReward[] = [];
+    const errands: string[] = [];
     for (let pass = 0; pass < 5; pass++) {
         log = syncCarryObjectives(player, log);
         if (log === before) break;
+        for (const quest of newlyCompletedQuests(before, log)) {
+            if (quest.questline !== undefined) errands.push(quest.name);
+        }
         const pay = payCompletedQuests(player, before, log, rng);
         player = pay.player;
         paid.push(...pay.paid);
         before = log;
     }
-    const moved: GameState = { ...state, player, quests: log };
+    const moved = errands.reduce<GameState>(
+        (next, quest) => appendRunLog(next, { kind: 'errand', quest }),
+        { ...state, player, quests: log },
+    );
     return { state: openReadyQuestRoutes(moved), paid };
 }
 
@@ -399,8 +407,7 @@ export function turnInNodeOf(questline: Questline, step: QuestlineStep): NodeId 
  * completes its held quest and pays it through the settle seam
  * (`settleQuestLog`), so its XP, shillings and items land once and its gates
  * open. A node that offers a next step stays unspent and now offers it; a
- * side quest's turn-in node, offering nothing more, is spent. Turning in a
- * questline's last step logs the finished errand (`GameState.runLog`). Needs the
+ * side quest's turn-in node, offering nothing more, is spent. Needs the
  * player on the turn-in node and the step ready; any other call returns the
  * same state and pays nothing. `paid` carries what the door paid (items,
  * card offers).
@@ -423,6 +430,5 @@ export function turnInQuestStep(
     if (questlineStep(questline, step + 1)) return settled;
     const map = settled.state.world.currentMap;
     const spent = syncMoveLists(markNodeConsumed(revealAdjacent(map, at), at));
-    const done: GameState = { ...settled.state, world: { ...settled.state.world, currentMap: spent } };
-    return { state: appendRunLog(done, { kind: 'errand', quest: target.quest.name }), paid: settled.paid };
+    return { state: { ...settled.state, world: { ...settled.state.world, currentMap: spent } }, paid: settled.paid };
 }

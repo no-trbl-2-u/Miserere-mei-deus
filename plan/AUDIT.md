@@ -81,6 +81,20 @@
 
 ## Pending
 
+### [ ] [debt] `store-actions.ts:82`: `acceptQuestStepAction` writes back only `quests` and `world`, but `acceptQuestStep` now reaches… (PR #2433 review, 2026-12-26)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2433 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2433#issuecomment-8105550960). `axiomancer-mobile/state/quest/store-actions.ts:82`: [a2:seams][a3:seams][control] `acceptQuestStepAction` writes back only `quests` and `world`, but `acceptQuestStep` now reaches `settleQuestLog`, which logs an errand `runLog` entry. A step that completes at accept (a carry objective already met) loses its Chronicle line; `turnInQuestStepAction` copies `runLog`, this path does not.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hosted-place.ts:26`: The new `runLog` carried by `settledPlace` and the hazard claim write… (PR #2433 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2433 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2433#issuecomment-8105550960). `axiomancer-mobile/state/hosted-place.ts:26`: [tests] The new `runLog` carried by `settledPlace` and the hazard claim write (`hazard/store-actions.ts:394`) is driven by no test in the diff; the memoir test calls `settleQuestLog` directly, so dropping `runLog` from those patches would pass every changed test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `LevelUpModal.tsx:142`: The sheet pads its bottom by `insets.bottom` and the layout subtracts `insetBottom`, but it covers… (PR #2427 review, 2026-12-26)
 - category: finding
 - impact: 5
