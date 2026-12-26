@@ -15,7 +15,8 @@
 //
 // How: in a throwaway detached worktree of origin/main, the MED rows go to the top of
 // `## Pending`, one commit, pushed to main and never forced; a rejected push fetches and starts
-// again, two tries at most. A MED whose `file:line` and text already sit in AUDIT.md is skipped.
+// again, two tries at most. A MED that only echoes a backfill (a test file whose own AUDIT row the
+// PR ticked, said to pass without the change) is counted in the summary and not filed. A MED whose `file:line` and text already sit in AUDIT.md is skipped.
 // The AUDIT lint (`check-plan-queues.mjs`) runs before and after; a filing that adds a finding
 // pushes nothing.
 //
@@ -104,6 +105,51 @@ function titleOf(f) {
   if (title.length > TITLE_MAX) title = `${title.slice(0, TITLE_MAX).replace(/\s+\S*$/, '').replace(/[\s,;:]+$/, '')}…`
   const where = f.where ? `\`${path.basename(f.where)}\`: ` : ''
   return `${where}${title}`
+}
+
+const ROW_HEAD = /^### \[( |x)\] (.*)$/
+
+/** The `### [ ]` and `### [x]` rows of an AUDIT text as `{ key, done, text }`: the key is the title, the text its title and `detail` line. */
+function auditRowsOf(audit) {
+  const out = []
+  let cur = null
+  for (const line of String(audit ?? '').replace(/\r\n/g, '\n').split('\n')) {
+    const h = ROW_HEAD.exec(line)
+    if (h) out.push((cur = { key: h[2].trim(), done: h[1] === 'x', text: h[2] }))
+    else if (/^##/.test(line)) cur = null
+    else if (cur && line.startsWith('- detail:')) cur.text += `\n${line}`
+  }
+  return out
+}
+
+/**
+ * The rows a merge ticked: open (`### [ ]`) in the AUDIT text before it, done (`### [x]`) after it.
+ *
+ * @param {string} beforeAuditText  @param {string} afterAuditText
+ * @returns {string[]} each ticked row's title and detail text.
+ */
+export function tickedRows(beforeAuditText, afterAuditText) {
+  const open = new Set(auditRowsOf(beforeAuditText).filter((r) => !r.done).map((r) => r.key))
+  return auditRowsOf(afterAuditText).filter((r) => r.done && open.has(r.key)).map((r) => r.text)
+}
+
+const PASSES_WITHOUT_CHANGE = /could[- ]not[- ]fail|passes? on the (merge )?base|pins existing behaviou?r/i
+
+/**
+ * Whether a MED only echoes a backfill: it is about a test file that a row the PR ticked names (the
+ * test, or the file it tests, by path or base name) and says the test passes without the change.
+ *
+ * @param {{ where: string, text: string }} med  @param {string[] | string} tickedRowsText
+ */
+export function isBackfillEcho(med, tickedRowsText) {
+  const file = String(med.where ?? '').replace(/:\d+(-\d+)?$/, '').trim()
+  const base = path.basename(file)
+  if (!base.includes('.test.')) return false
+  if (!PASSES_WITHOUT_CHANGE.test(med.text ?? '')) return false
+  const tested = base.replace(/\.(engine\.|screen\.)?test(?=\.)/, '')
+  const names = [file, base, path.join(path.dirname(file), tested), tested]
+  const haystack = Array.isArray(tickedRowsText) ? tickedRowsText.join('\n') : String(tickedRowsText ?? '')
+  return names.some((n) => haystack.includes(n))
 }
 
 /**
@@ -223,10 +269,10 @@ export function fileMeds({ root = ROOT, branch = 'main', pr, meds, date, url, lo
  * The filing for every PR a push merged. Never throws and always resolves 0: a failure is a
  * warning and a summary line, since the PR has merged already.
  *
- * @param {{ prs: () => number[], view: (pr: number) => { state: string, mergedAt?: string, comments: object[] }, write: (a: object) => { state: string, filed?: object[], reason?: string }, log?: (s: string) => void, summary?: (s: string) => void, trusted?: readonly string[] }} deps
+ * @param {{ prs: () => number[], ticked?: (pr: number) => string[], view: (pr: number) => { state: string, mergedAt?: string, comments: object[] }, write: (a: object) => { state: string, filed?: object[], reason?: string }, log?: (s: string) => void, summary?: (s: string) => void, trusted?: readonly string[] }} deps
  * @returns {Promise<0>}
  */
-export async function run({ prs, view, write, log = console.log, summary = () => {}, trusted = TRUSTED_AUTHORS }) {
+export async function run({ prs, view, write, ticked = () => [], log = console.log, summary = () => {}, trusted = TRUSTED_AUTHORS }) {
   const warn = (s) => {
     log(`::warning::pr-file-meds: ${s}`)
     summary(`- MED filing to plan/AUDIT.md failed: ${s}`)
@@ -251,12 +297,24 @@ export async function run({ prs, view, write, log = console.log, summary = () =>
           log(`pr-file-meds: #${pr}'s pass verdict lists no MED`)
           continue
         }
+        const rowsTicked = ticked(pr)
+        const echoes = meds.filter((m) => isBackfillEcho(m, rowsTicked))
+        const echoNote = echoes.length ? `${echoes.length} backfill echo${echoes.length === 1 ? '' : 'es'} not filed` : ''
+        if (echoes.length) meds.splice(0, meds.length, ...meds.filter((m) => !echoes.includes(m)))
+        if (!meds.length) {
+          log(`pr-file-meds: #${pr}: ${echoNote}`)
+          summary(`- #${pr}: ${echoNote}`)
+          continue
+        }
         const date = (v.mergedAt ?? new Date().toISOString()).slice(0, 10)
         const r = write({ pr, meds, date, url: verdict.url ?? `PR #${pr}` })
         if (r.state === 'filed') {
           log(`pr-file-meds: #${pr}: filed ${r.filed.length} MED row(s) to ${AUDIT_FILE}`)
-          summary(`- #${pr}: filed ${r.filed.length} MED finding(s) to plan/AUDIT.md`)
-        } else if (r.state === 'nothing') log(`pr-file-meds: #${pr}: every MED is already in ${AUDIT_FILE}`)
+          summary(`- #${pr}: filed ${r.filed.length} MED finding(s) to plan/AUDIT.md${echoNote ? `; ${echoNote}` : ''}`)
+        } else if (r.state === 'nothing') {
+          log(`pr-file-meds: #${pr}: every MED is already in ${AUDIT_FILE}`)
+          if (echoNote) summary(`- #${pr}: ${echoNote}`)
+        }
         else warn(`#${pr}: ${r.reason}`)
       } catch (err) {
         warn(`#${pr}: ${String(err?.message ?? err).split('\n')[0]}`)
@@ -287,6 +345,19 @@ export function pushedPrs(before, after, root = ROOT) {
   const known = Boolean(before) && !/^0+$/.test(before) && isCommit(before, root)
   const range = known ? `${before}..${after}` : `${after}^..${after}`
   return mergedPrs(git(['log', '--first-parent', '--format=%s', range], root).split('\n').filter(Boolean))
+}
+
+/** The AUDIT rows PR `pr`'s merge ticked, read at its merge commit and its first parent; none when the merge is not found. */
+export function ticked(pr, after, root = ROOT) {
+  try {
+    const log = git(['log', '--first-parent', '--format=%H%x09%s', '-n', '300', after], root).split('\n')
+    const hit = log.find((l) => new RegExp(`\\t(Merge pull request #${pr}\\b|.*\\(#${pr}\\)\\s*$)`).test(l))
+    if (!hit) return []
+    const merge = hit.split('\t')[0]
+    return tickedRows(git(['show', `${merge}^1:${AUDIT_FILE}`], root), git(['show', `${merge}:${AUDIT_FILE}`], root))
+  } catch {
+    return []
+  }
 }
 
 const LOOKBACK = 30
@@ -325,6 +396,7 @@ async function cli() {
       const v = JSON.parse(execFileSync('gh', ['pr', 'view', String(pr), '--repo', repo, '--json', 'state,mergedAt,comments'], { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 }))
       return { ...v, comments: (v.comments ?? []).map((c) => ({ body: c.body ?? '', createdAt: c.createdAt, author: c.author?.login ?? '', url: c.url })) }
     },
+    ticked: (pr) => ticked(pr, after),
     write: (a) => fileMeds({ ...a, root: ROOT }),
     summary: (s) => {
       if (process.env.GITHUB_STEP_SUMMARY) fs.appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${s}\n`)
