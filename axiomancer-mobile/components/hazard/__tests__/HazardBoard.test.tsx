@@ -67,7 +67,7 @@ const mockHazardViewModel: HazardViewModel = {
             utility: false,
             free: { force: 2, escape: 0 },
             powered: { force: 4, escape: 0 },
-            freeEffectLabel: '',
+            freeEffects: [], poweredEffects: [], freeEffectLabel: '',
             poweredEffectLabel: '',
             flavor: 'Basic attack',
             keywords: [],

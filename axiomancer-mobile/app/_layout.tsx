@@ -29,8 +29,10 @@ import { SettingsProvider, settingsStore } from '@/state/settings';
 import { devSettingsStore } from '@/state/dev/dev-settings';
 import { PrevSessionCrashPrompt } from '@/components/PrevSessionCrashPrompt';
 import { HardwareBackHandler } from '@/components/HardwareBackHandler';
+import { SessionBackGuard } from '@/components/SessionBackGuard';
 import { BlacksmithGate } from '@/components/BlacksmithGate';
 import { CacheGate } from '@/components/CacheGate';
+import { OwedRewardGate } from '@/components/OwedRewardGate';
 import { QuestGate } from '@/components/QuestGate';
 import { TravelGate } from '@/components/TravelGate';
 import { EventGate } from '@/components/EventGate';
@@ -60,6 +62,7 @@ import ChapterCompleteScreen from './chapter-complete/index';
 import DeathReturnScreen from './death-return/index';
 import GameOverScreen from './game-over/index';
 import CacheScreen from './cache/index';
+import CardRewardScreen from './card-reward/index';
 import QuestScreen from './quest/index';
 import FoesScreen from './foes/index';
 import StoryScreen from './story/index';
@@ -75,6 +78,7 @@ import DevToolsScreen from './dev/index';
 import LabyrinthScreen from './labyrinth/index';
 import DevArtGallery from './devart/index';
 import DevRoomGallery from './devart/rooms';
+import DevRoadGallery from './devart/roads';
 import DevHazardPuzzles from './devpuzzle/index';
 import DevDefeatPreview from './devdefeat/index';
 import DevVictoryPreview from './devvictory/index';
@@ -281,10 +285,12 @@ function RootLayout() {
           <RestGate />
           <CacheGate />
           <QuestGate />
+          <OwedRewardGate />
           <TravelGate />
           <ItemRewardGate />
           <BlacksmithGate />
           <LabyrinthGate />
+          <SessionBackGuard />
           {/* Dev-only: `globalThis.__AXM_SKIP_EVENT__` for browser drivers
               (docs/dev-tools.md → "Skip the current event"). Lazy AND
               gated, so production bundles never load the skip module. */}
@@ -380,6 +386,11 @@ function RootLayout() {
               options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
             />
             <Stack.Screen
+              name="card-reward/index"
+              component={CardRewardScreen}
+              options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
+            />
+            <Stack.Screen
               name="quest/index"
               component={QuestScreen}
               options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
@@ -452,6 +463,11 @@ function RootLayout() {
             <Stack.Screen
               name="devart/rooms"
               component={DevRoomGallery}
+              options={{ headerShown: false, presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen
+              name="devart/roads"
+              component={DevRoadGallery}
               options={{ headerShown: false, presentation: 'fullScreenModal' }}
             />
             <Stack.Screen

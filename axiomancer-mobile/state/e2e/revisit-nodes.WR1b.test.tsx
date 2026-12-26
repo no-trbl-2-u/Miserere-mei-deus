@@ -168,9 +168,9 @@ describe('moveTo: a walk back owes nothing; a first arrival still owes its event
         expect(m.arrivedFrom).toBe('bw-m3');
     });
 
-    it('a first arrival owes its event even though mobile completes the node on the move', () => {
+    it('a first arrival owes its event and leaves the node open until it is finished', () => {
         // From the first fight (won) onto the camp beside it, never walked: a
-        // rest, which the move completes (a fight's node is settled by its win).
+        // rest, which the player's choice there settles (as a win settles a fight).
         const w = createStartingWorld('breakwater');
         const store = storeOn({
             ...w,
@@ -185,7 +185,7 @@ describe('moveTo: a walk back owes nothing; a first arrival still owes its event
         createAppActions(store).moveTo('bw-w4');
         const m = store.getState().world.currentMap;
         expect(m.pendingArrival).toBe('bw-w4');
-        expect(m.completedNodes).toContain('bw-w4');
+        expect(m.completedNodes).not.toContain('bw-w4');
     });
 
     it('a node off the roads is still refused', () => {
@@ -219,7 +219,9 @@ describe('A10: from a dead end back across walked nodes, then on to a new branch
         expect(tree.getByTestId('node-confirm-go')).toBeTruthy();
         tap(tree, 'node-confirm-go');
         expect(here()).toBe('bw-p1');
-        expect(store.getState().world.currentMap.consumedNodes).toContain('bw-p1');
+        // The new node is a hazard: it opens, and stays unspent until it is finished.
+        expect(store.getState().hazard.puzzle).toBeTruthy();
+        expect(store.getState().world.currentMap.consumedNodes).not.toContain('bw-p1');
     });
 
     it('a walked door is offered, not crossed, on the tap; the confirm walks onto it and asks "Move to X?"', () => {

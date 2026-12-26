@@ -394,6 +394,13 @@ describe('global error handlers — web (Phase 77)', () => {
             await Promise.resolve();
             errors = getLogger().entries({ domains: ['error'], kind: 'unhandled-rejection' });
             expect(errors).toHaveLength(1);
+
+            // Only a stopped sound is let pass, and it is answered in the audio
+            // seam: an aborted request that reaches here is still a crash.
+            listeners.unhandledrejection({ reason: Object.assign(new Error('The operation was aborted.'), { name: 'AbortError' }) });
+            await Promise.resolve();
+            errors = getLogger().entries({ domains: ['error'], kind: 'unhandled-rejection' });
+            expect(errors).toHaveLength(2);
         } finally {
             if (hadWindow) {
                 g.window = originalWindow;

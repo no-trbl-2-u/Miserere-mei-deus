@@ -10,6 +10,7 @@
 
 import React, { useEffect, useMemo, useState } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 
 import { HazardBoard } from '@/components/hazard/HazardBoard';
@@ -75,7 +76,7 @@ export default function HazardScreen() {
             armGameOver();
             router.replace(runEndRoute(slot) as never);
         }
-        else if (router.canGoBack()) router.back();
+        else leaveScreen(router);
     }, [open, router, store, slot]);
 
     const line = hazard?.line ?? null;

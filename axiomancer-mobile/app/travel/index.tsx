@@ -13,6 +13,7 @@
  */
 
 import React, { useEffect, useMemo } from 'react';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { Text, View } from 'react-native';
 
@@ -34,7 +35,7 @@ export default function TravelScreen() {
     const router = useRouter();
 
     useEffect(() => {
-        if (!active && router.canGoBack()) router.back();
+        if (!active) leaveScreen(router);
     }, [active, router]);
 
     if (!vm.active) {

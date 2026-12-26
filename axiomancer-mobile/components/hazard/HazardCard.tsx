@@ -14,7 +14,7 @@
 import React from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 
-import { hazardSignedNumber, hazardStatPairLabel } from '@/state/presenters/hazard.engine';
+import { hazardEffectSentences, hazardSignedNumber, hazardStatPairLabel } from '@/state/presenters/hazard.engine';
 import type { HazardCardVM } from '@/state/presenters/hazard.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 
@@ -259,7 +259,8 @@ export const HazardCard = React.memo(function HazardCard({
         styles.frame,
         {
             width: W,
-            height: H,
+            // The close-up grows to fit what its halves say; the other modes keep their size.
+            ...(mode === 'detail' ? { minHeight: H } : { height: H }),
             borderColor: c.c,
             shadowColor: dragging || powered ? c.c : HUE.black,
             shadowOpacity: dragging ? 0.9 : powered ? 0.6 : 0.5,
@@ -303,48 +304,63 @@ export const HazardCard = React.memo(function HazardCard({
     }
 
     if (mode === 'detail') {
-        const section = (bottom: boolean) => (
-            <View
-                key={bottom ? 'b' : 't'}
-                style={{
-                    borderWidth: 1.5,
-                    borderColor: bottom ? c.c : CARD_EDGE,
-                    backgroundColor: bottom ? `${c.c}1a` : 'rgba(255,255,255,0.1)',
-                    paddingVertical: 7,
-                    paddingHorizontal: 9,
-                    marginBottom: bottom ? 0 : 6,
-                }}
-            >
-                <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
-                    <StatPair
-                        force={bottom ? card.powered.force : card.free.force}
-                        escape={bottom ? card.powered.escape : card.free.escape}
-                        size={14}
-                    />
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                        <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, letterSpacing: 1.2, color: bottom ? c.dark : CARD_INK2 }}>
-                            {bottom ? 'MANA' : 'FREE'}
-                        </Text>
-                        {bottom && <ManaSocket kind={card.kind} filled={powered} size={18} />}
+        const section = (bottom: boolean) => {
+            const effectWords = bottom ? card.poweredEffectLabel : card.freeEffectLabel;
+            const effectText = hazardEffectSentences(bottom ? card.poweredEffects : card.freeEffects);
+            return (
+                <View
+                    key={bottom ? 'b' : 't'}
+                    style={{
+                        borderWidth: 1.5,
+                        borderColor: bottom ? c.c : CARD_EDGE,
+                        backgroundColor: bottom ? `${c.c}1a` : 'rgba(255,255,255,0.1)',
+                        paddingVertical: 7,
+                        paddingHorizontal: 9,
+                        marginBottom: bottom ? 0 : 6,
+                    }}
+                >
+                    <View style={{ flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' }}>
+                        <StatPair
+                            force={bottom ? card.powered.force : card.free.force}
+                            escape={bottom ? card.powered.escape : card.free.escape}
+                            size={14}
+                        />
+                        <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+                            <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, letterSpacing: 1.2, color: bottom ? c.dark : CARD_INK2 }}>
+                                {bottom ? 'MANA' : 'FREE'}
+                            </Text>
+                            {bottom && <ManaSocket kind={card.kind} filled={powered} size={18} />}
+                        </View>
                     </View>
-                </View>
-                {/* Its own line: beside the stats it ran under MANA and the socket ("RE-CAST +DIE"). */}
-                {card.utility && (
-                    <Text style={{ fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 15, color: bottom ? c.dark : CARD_INK, marginTop: 2 }}>
-                        ⬡ {bottom ? card.poweredEffectLabel : card.freeEffectLabel}
+                    {/* Its own line: beside the stats it ran under MANA and the socket ("RE-CAST +DIE"). */}
+                    {effectWords !== null && (
+                        <Text
+                            testID={`hazard-card-effect-${bottom ? 'die' : 'free'}`}
+                            style={{ fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 15, color: bottom ? c.dark : CARD_INK, marginTop: 2 }}
+                        >
+                            ⬡ {effectWords}
+                        </Text>
+                    )}
+                    {effectText !== null && (
+                        <Text
+                            testID={`hazard-card-effect-text-${bottom ? 'die' : 'free'}`}
+                            style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 14, color: CARD_INK, lineHeight: 17, marginTop: 3 }}
+                        >
+                            {effectText}
+                        </Text>
+                    )}
+                    <Text style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 14, color: CARD_INK, lineHeight: 17, marginTop: 3 }}>
+                        {card.dead
+                            ? 'Dead weight. It does nothing, and nothing can power it.'
+                            : bottom
+                              ? `SURGE — spend a ${powerLabel} die ${card.utility ? 'for the stronger effect.' : 'for these values.'}`
+                              : card.utility
+                                ? 'Play free — no die needed.'
+                                : 'Gain these — always available.'}
                     </Text>
-                )}
-                <Text style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 14, color: CARD_INK, lineHeight: 17, marginTop: 3 }}>
-                    {card.dead
-                        ? 'Dead weight. It does nothing, and nothing can power it.'
-                        : bottom
-                          ? `SURGE — spend a ${powerLabel} die ${card.utility ? 'for the stronger effect.' : 'for these values.'}`
-                          : card.utility
-                            ? 'Play free — no die needed.'
-                            : 'Gain these — always available.'}
-                </Text>
-            </View>
-        );
+                </View>
+            );
+        };
         return (
             <View style={frame}>
                 {overlays}
