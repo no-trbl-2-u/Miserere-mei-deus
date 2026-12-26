@@ -408,7 +408,7 @@ export {
     HAZARD_PUZZLE_FAILURE, HAZARD_PUZZLE_REWARDS, hazardPuzzleOutcome,
 } from './World/Hazard';
 export type { HazardPuzzleOutcome, HazardPuzzleOutcomeContext } from './World/Hazard';
-export { claimHazardPuzzleOutcome, HAZARD_SCAR_FLAG_PREFIX } from './Game';
+export { claimHazardPuzzleOutcome } from './Game';
 export type { HazardPuzzleClaim } from './Game';
 export type { Bestiary, BestiaryRegion, BestiaryEntry, BestiaryRank, BestiaryState, RegionId } from './Game';
 
@@ -591,7 +591,9 @@ export {
     heldRoadPlaceAt, breakwaterPlaceAt, arrivalCardPanel, isPlaceholderLine, _setApprovedArrivalLineForTest,
 } from './World';
 export type { BreakwaterEncounterTier } from './World';
-// Rest shelter classification. Mobile gates the hazard-scar max-VITAE mend on this.
+// The hazard scar: its flag, and the one mend a rest place and an inn share.
+export { HAZARD_SCAR_FLAG_PREFIX, bankedScarMagnitude, mendHazardScar } from './World/Hazard';
+// Rest shelter classification.
 export type { RestShelter } from './World';
 export {
     DEFAULT_REST_SHELTER, isInnShelter,
