@@ -42,7 +42,7 @@ jest.mock('@/state/run-log', () => {
 });
 
 import {
-    actsOnRevisit, createStartingWorld, getMapDefinition, roadRouteTo, syncMoveLists, type MapState, type WorldState,
+    actsOnRevisit, createStartingWorld, getMapDefinition, roadRouteTo, syncMoveLists, type MapName, type MapState, type WorldState,
 } from '@mechanics';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
@@ -66,9 +66,15 @@ afterEach(() => {
 const CONTINENT = 'coastal-continent';
 const ALL_IDS = getMapDefinition(CONTINENT, 'breakwater').nodes.map((n) => n.id);
 
-/** The Breakwater with `walked` visited (every place when omitted), standing on `at`. */
-function walkedWorld(at: string, walked: readonly string[] = ALL_IDS): WorldState {
-    const w = createStartingWorld('breakwater');
+/** Every place of `name`. */
+function idsOf(name: MapName): string[] {
+    const { continent } = createStartingWorld(name).currentMap;
+    return getMapDefinition(continent, name).nodes.map((n) => n.id);
+}
+
+/** `name` (the Breakwater when omitted) with `walked` visited (every place when omitted), standing on `at`. */
+function walkedWorld(at: string, walked: readonly string[] = ALL_IDS, name: MapName = 'breakwater'): WorldState {
+    const w = createStartingWorld(name);
     return {
         ...w,
         currentMap: syncMoveLists({
@@ -232,6 +238,43 @@ describe('A6: nothing on the way acts', () => {
         expect(store.getState().rest?.session ?? null).toBeNull();
         expect(mapOf(store).pendingArrival ?? null).toBeNull();
     });
+
+    // The Breakwater's acting places are all dead ends, so no walk there crosses one. The Crags and the Deep
+    // each have a village in the middle of the road.
+    const VILLAGES: [MapName, string][] = [['beacon-crags', 'bc-12'], ['lantern-deep', 'ld-14']];
+    it.each(VILLAGES)(
+        'on %s a walk across %s passes it and opens nothing', (name, passed) => {
+            const ids = idsOf(name);
+            expect(actsOnRevisit(storeOn(walkedWorld(passed, ids, name)).getState(), passed)).toBe(true);
+            let crossed = 0;
+            for (const from of ids) {
+                for (const to of ids) {
+                    const world = walkedWorld(from, ids, name);
+                    const route = roadRouteTo(world.currentMap, to) ?? [];
+                    if (!route.slice(0, -1).includes(passed)) continue;
+                    const store = storeOn(world);
+                    // An acting place at the end opens its panel first (A5).
+                    if (actsOnRevisit(store.getState(), to)) continue;
+                    crossed += 1;
+                    entered.length = 0;
+                    const before = store.getState();
+                    expect(createAppActions(store).walkTo(to).moved).toBe(true);
+                    expect(entered).toEqual(route);
+                    const after = store.getState();
+                    expect(mapOf(store).currentNode).toBe(to);
+                    expect(mapOf(store).pendingArrival ?? null).toBeNull();
+                    expect(after.event?.pending ?? null).toBeNull();
+                    expect(after.travel.open ?? null).toBeNull();
+                    expect(after.rest?.session ?? null).toBeNull();
+                    // The place passed is as it was, to be tapped when wanted.
+                    expect(actsOnRevisit(after, passed)).toBe(true);
+                    expect(after.player).toEqual(before.player);
+                    expect(after.quests).toEqual(before.quests);
+                }
+            }
+            expect(crossed).toBeGreaterThan(0);
+        },
+    );
 });
 
 describe('A7: what the map showed before is unchanged', () => {

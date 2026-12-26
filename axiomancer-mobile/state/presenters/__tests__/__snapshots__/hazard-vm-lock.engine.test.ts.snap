@@ -32,6 +32,13 @@ exports[`hazard view-model lock-in round-play VM contract is frozen (a staged, p
         "force": "number",
       },
       "freeEffectLabel": "string",
+      "freeEffects": [
+        {
+          "all": "boolean",
+          "count": "number",
+          "kind": "string",
+        },
+      ],
       "keywords": [
         {
           "desc": "string",
@@ -47,6 +54,13 @@ exports[`hazard view-model lock-in round-play VM contract is frozen (a staged, p
       },
       "poweredByDieId": "null",
       "poweredEffectLabel": "string",
+      "poweredEffects": [
+        {
+          "all": "boolean",
+          "count": "number",
+          "kind": "string",
+        },
+      ],
       "rarity": "string",
       "salvageLabel": "string",
       "uid": "string",
@@ -84,6 +98,12 @@ exports[`hazard view-model lock-in round-play VM contract is frozen (a staged, p
         "force": "number",
       },
       "freeEffectLabel": "string",
+      "freeEffects": [
+        {
+          "count": "number",
+          "kind": "string",
+        },
+      ],
       "keywords": [
         {
           "desc": "string",
@@ -99,6 +119,12 @@ exports[`hazard view-model lock-in round-play VM contract is frozen (a staged, p
       },
       "poweredByDieId": "string",
       "poweredEffectLabel": "string",
+      "poweredEffects": [
+        {
+          "count": "number",
+          "kind": "string",
+        },
+      ],
       "rarity": "string",
       "salvageLabel": "string",
       "uid": "string",
@@ -153,6 +179,13 @@ exports[`hazard view-model lock-in route-select VM contract is frozen: route-sel
         "force": "number",
       },
       "freeEffectLabel": "string",
+      "freeEffects": [
+        {
+          "all": "boolean",
+          "count": "number",
+          "kind": "string",
+        },
+      ],
       "keywords": [
         {
           "desc": "string",
@@ -168,6 +201,13 @@ exports[`hazard view-model lock-in route-select VM contract is frozen: route-sel
       },
       "poweredByDieId": "null",
       "poweredEffectLabel": "string",
+      "poweredEffects": [
+        {
+          "all": "boolean",
+          "count": "number",
+          "kind": "string",
+        },
+      ],
       "rarity": "string",
       "salvageLabel": "string",
       "uid": "string",

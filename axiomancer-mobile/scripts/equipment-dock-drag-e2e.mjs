@@ -17,6 +17,8 @@
 //      tap clears it.
 //   8. At 360 and at 390 wide, with the longest names worn, no name in a pane
 //      is clipped or broken inside a word.
+//   9. At 360x740 with 36 pieces carried, the first three rows of six stand
+//      whole inside the list, and the list scrolls to the last piece.
 //
 // The store is read from the React context value `{ store, actions }` by
 // walking the fiber tree; staging writes `player` straight into it.
@@ -237,6 +239,31 @@ async function checkNames(page) {
     }
 }
 
+/** Three full rows of the satchel's grid on a small phone, and a list that scrolls past them. */
+async function checkRows(page) {
+    await page.setViewportSize({ width: 360, height: 740 })
+    // The Ring and the Brooch are of two sets, so the row of sets takes its place above the list.
+    const pieces = Array.from({ length: 34 }, (_, i) => piece(`rows-${String(i).padStart(2, '0')}`, `Piece ${i + 1}`, 'armor'))
+    await stage(page, [null, null, null], [RING, BROOCH, ...pieces])
+    await page.waitForTimeout(500)
+    await shoot(page, 'rows-360x740')
+    const seen = await page.evaluate(() => {
+        const box = document.querySelector('[data-testid="inventory-grid-box"]')?.getBoundingClientRect()
+        const cells = [...document.querySelectorAll('[data-testid="inventory-grid"] [data-testid^="item-card-"]')].map((el) => el.getBoundingClientRect())
+        const scroll = document.querySelector('[data-testid="inventory-scroll"]')
+        if (!box || !scroll) return null
+        const whole = cells.filter((c) => c.width > 0 && c.top >= box.top - 1 && c.bottom <= box.bottom + 1)
+        const rows = [...new Set(whole.map((c) => Math.round(c.top)))].map((top) => whole.filter((c) => Math.round(c.top) === top).length)
+        scroll.scrollTop = scroll.scrollHeight
+        const last = [...document.querySelectorAll('[data-testid="inventory-grid"] [data-testid^="item-card-"]')].at(-1)?.getBoundingClientRect()
+        return { cells: cells.length, rows, list: [Math.round(box.width), Math.round(box.height)], lastWhole: Boolean(last) && last.bottom <= box.bottom + 1 }
+    })
+    if (!seen) throw new WalkFailure('360x740: the satchel grid is not on screen')
+    check(seen.cells >= 36, `360x740: every carried piece has a cell (${seen.cells})`)
+    check(seen.rows.length >= 3 && seen.rows.slice(0, 3).every((n) => n === 6), `360x740: three full rows of six stand whole in the list (rows ${seen.rows.join(', ')}; list ${seen.list.join('x')})`)
+    check(seen.lastWhole, '360x740: the list scrolls to its last piece')
+}
+
 async function dismissCrashBanner(page) {
     const dismiss = page.getByText(/dismiss/i).first()
     if (await dismiss.isVisible().catch(() => false)) await dismiss.click().catch(() => undefined)
@@ -285,6 +312,7 @@ async function walk(page) {
     check(await outlines.count() === 0, 'a second tap clears the pick')
 
     await checkNames(page)
+    await checkRows(page)
 }
 
 async function main() {

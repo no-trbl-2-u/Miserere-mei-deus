@@ -1,0 +1,68 @@
+/**
+ * The two-column hand's touches: which half is gold, when it was touched, and
+ * what each touch does to the session, with the board's own buzz and sounds.
+ *
+ * Inputs: `session`, the round; `commit`, called with the session after a
+ * touch that changed it. Outputs: the gold half, the last refused card, and
+ * the handlers for a touch and a dropped die.
+ */
+
+import { useCallback, useRef, useState } from 'react';
+
+import type { HazardPuzzleSession } from '@mechanics';
+
+import { playEffect } from '@/lib/platform/audio';
+import { Haptics, type ImpactFeedbackStyle } from '@/lib/platform/haptics';
+import { dropDieOnCard, touchHalf, type HazardHalf, type HazardHalfPick, type HazardTouch } from '@/state/presenters/hazard-hand.engine';
+
+export interface HandTouches {
+    gold: HazardHalfPick | null;
+    refused: { uid: string; count: number } | null;
+    touch: (uid: string, half: HazardHalf) => void;
+    dropDie: (uid: string, dieId: string) => void;
+}
+
+const buzz = (style: ImpactFeedbackStyle) => {
+    Haptics.impactAsync(style).catch(() => undefined);
+};
+
+export function useHandTouches(session: HazardPuzzleSession, commit: (next: HazardPuzzleSession) => void): HandTouches {
+    const [gold, setGold] = useState<HazardHalfPick | null>(null);
+    const [refused, setRefused] = useState<HandTouches['refused']>(null);
+    const goldAt = useRef(0);
+
+    const answer = useCallback(
+        (uid: string, after: HazardTouch, withDie: boolean) => {
+            setGold(after.gold);
+            switch (after.result) {
+                case 'shown':
+                    goldAt.current = Date.now();
+                    buzz(Haptics.ImpactFeedbackStyle.Light);
+                    break;
+                case 'played':
+                case 'locked-in':
+                    buzz(after.result === 'played' ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Rigid);
+                    if (withDie) playEffect('die');
+                    break;
+                case 'taken-back':
+                    buzz(Haptics.ImpactFeedbackStyle.Light);
+                    break;
+                case 'refused':
+                    Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => undefined);
+                    setRefused((last) => ({ uid, count: (last?.count ?? 0) + 1 }));
+                    break;
+                case 'held':
+                    break;
+            }
+            if (after.session !== session) commit(after.session);
+        },
+        [session, commit],
+    );
+
+    return {
+        gold,
+        refused,
+        touch: (uid, half) => answer(uid, touchHalf(session, gold, { uid, half }, Date.now() - goldAt.current), half === 'die'),
+        dropDie: (uid, dieId) => answer(uid, dropDieOnCard(session, gold, uid, dieId), true),
+    };
+}

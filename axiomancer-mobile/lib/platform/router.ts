@@ -92,6 +92,7 @@ export const ROUTE_TABLE: Readonly<Record<string, RouteEntry>> = {
   'foes/[slug]': { screen: 'foes/[slug]', tab: false },
   travel: { screen: 'travel/index', tab: false },
   cache: { screen: 'cache/index', tab: false },
+  'card-reward': { screen: 'card-reward/index', tab: false },
   blacksmith: { screen: 'blacksmith/index', tab: false },
   village: { screen: 'village/index', tab: false },
   // The village's counter screens: the hub stays below them.
@@ -103,6 +104,7 @@ export const ROUTE_TABLE: Readonly<Record<string, RouteEntry>> = {
   labyrinth: { screen: 'labyrinth/index', tab: false },
   devart: { screen: 'devart/index', tab: false },
   'devart/rooms': { screen: 'devart/rooms', tab: false },
+  'devart/roads': { screen: 'devart/roads', tab: false },
   devpuzzle: { screen: 'devpuzzle/index', tab: false },
   devdefeat: { screen: 'devdefeat/index', tab: false },
   devvictory: { screen: 'devvictory/index', tab: false },
@@ -150,6 +152,7 @@ export const linking = {
       'foes/[slug]': 'foes/:slug',
       'travel/index': 'travel',
       'cache/index': 'cache',
+      'card-reward/index': 'card-reward',
       'blacksmith/index': 'blacksmith',
       'village/index': 'village',
       'village/rest': 'village/rest',
@@ -160,6 +163,7 @@ export const linking = {
       'labyrinth/index': 'labyrinth',
       'devart/index': 'devart',
       'devart/rooms': 'devart/rooms',
+      'devart/roads': 'devart/roads',
       'devpuzzle/index': 'devpuzzle',
       'devdefeat/index': 'devdefeat',
       'devvictory/index': 'devvictory',
@@ -195,6 +199,8 @@ export function parseHref(href: string): { entry: RouteEntry | undefined; params
   return { entry: ROUTE_TABLE[segment], params };
 }
 
+type NavigationMode = 'push' | 'replace' | 'dismissTo';
+
 /**
  * The navigation request that arrived before the container was ready.
  *
@@ -213,7 +219,7 @@ export function parseHref(href: string): { entry: RouteEntry | undefined; params
  * `useRouter().push/replace` and `<Redirect>`, which can fire from anywhere
  * (including effects that run before any provider mounts).
  */
-let pendingNavigation: { href: string; mode: 'push' | 'replace' } | null = null;
+let pendingNavigation: { href: string; mode: NavigationMode } | null = null;
 
 /**
  * Replay the navigation request that was dropped before the container was
@@ -238,7 +244,7 @@ export function __resetPendingNavigationForTests(): void {
   pendingNavigation = null;
 }
 
-function dispatchTo(href: string, mode: 'push' | 'replace'): void {
+function dispatchTo(href: string, mode: NavigationMode): void {
   if (!navigationRef.isReady()) {
     // Queue rather than drop — see `pendingNavigation`. `onReady` replays it.
     pendingNavigation = { href, mode };
@@ -251,6 +257,14 @@ function dispatchTo(href: string, mode: 'push' | 'replace'): void {
     // nothing in the log. Route it through the app logger so the next
     // occurrence lands in the crash tail (`PREV SESSION` under DIAGNOSTICS).
     reportRouterFault('unknown-route', { href });
+    return;
+  }
+  if (mode === 'dismissTo') {
+    navigationRef.dispatch(
+      entry.tab
+        ? StackActions.popTo('(tabs)', { screen: entry.screen, params })
+        : StackActions.popTo(entry.screen, params),
+    );
     return;
   }
   if (entry.tab) {
@@ -288,6 +302,12 @@ function reportRouterFault(event: string, payload: Record<string, unknown>): voi
 const ROUTER = Object.freeze({
   push: (href: string) => dispatchTo(href, 'push'),
   replace: (href: string) => dispatchTo(href, 'replace'),
+  /**
+   * Back to `href` if it is below, else in place of the current screen. Unlike
+   * `replace`, which stacks the tabs over the screen it leaves, a tab reached
+   * this way has no trace of that screen under it.
+   */
+  dismissTo: (href: string) => dispatchTo(href, 'dismissTo'),
   back: () => {
     if (navigationRef.isReady()) navigationRef.goBack();
   },
@@ -296,6 +316,19 @@ const ROUTER = Object.freeze({
 
 export function useRouter(): typeof ROUTER {
   return ROUTER;
+}
+
+/** True while `href`'s screen is anywhere on the root stack, on top or covered. */
+export function isRouteOpen(href: string): boolean {
+  const { entry } = parseHref(href);
+  if (!entry || !navigationRef.isReady()) return false;
+  const name = entry.tab ? '(tabs)' : entry.screen;
+  return navigationRef.getRootState()?.routes.some((r) => r.name === name) ?? false;
+}
+
+/** Calls `listener` after every navigation, the browser's own Back and Forward included. Returns the unsubscribe. */
+export function onNavigation(listener: () => void): () => void {
+  return navigationRef.addListener('state', listener);
 }
 
 export function useLocalSearchParams<T extends Record<string, unknown> = Record<string, string>>(): T {

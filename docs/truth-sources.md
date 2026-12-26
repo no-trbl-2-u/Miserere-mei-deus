@@ -171,7 +171,20 @@ differently:
   `docs/reports/measured/history.jsonl`; `.github/workflows/measured-truth.yml`
   runs it on every merge to `main` that touches `axiomancer-mechanics/src/`,
   on Sundays, and by hand. Engine: `npm run measured-truth -w
-  axiomancer-mechanics` (`measuredTruthCells`).
+  axiomancer-mechanics` (`measuredTruthCells`). What a run files in
+  `plan/AUDIT.md` (spec 340):
+  - **A moved ledger is not a drift.** A cell whose player or foe
+    changed level since the last line measured another fight then, so it
+    is not compared. `latest.md` and the digest count such cells in one
+    line ("ledger moved: N cells changed level between `a` and `b`"),
+    and no row or issue is filed for them.
+  - **One row a run.** Every drift left goes into one `[content]` row and
+    one issue: a table of the drifts, then the commits between the two
+    lines that touched the engine's source.
+  - **A change meant to move a fight says so first.** Its PR adds an
+    entry to `docs/reports/measured/expected-drift.json` (`{ fight?,
+    deck?, metric?, spread?, brief, reason }`, at least one of the first
+    four), and the drifts it names file nothing.
 - **The play log's sim rows** (phases SM1a to SM1h) are measurements too,
   and sit beside `measured/latest.md`, not in place of it. The headless
   bots (`npm run sim:run`, source `sim`) post the same per-card counts and

@@ -23,6 +23,7 @@ import { NODE_SIZE, nodeCounterScale } from './ExplorationNode';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
 import { edgeKey, HELD_ROAD_DRAW_MS, useOpeningRoads } from './heldRoads';
+import { pointAlong, roadPathOf, type RoadPoint } from './roadPath';
 import { recallCamera, rememberCamera } from './mapCameraMemory';
 
 interface MapCanvasProps {
@@ -423,9 +424,9 @@ const STRIP_MARGIN = 1;
 
 /** Where one road's strip sits on the canvas. Exported with `edgeStripOf` for unit coverage. */
 export interface EdgeStrip {
-    /** Road length, in sheet units. */
+    /** Length of the drawn road, in sheet units. */
     length: number;
-    /** Sheet units from the strip's edge to the road's centre line and to each end. */
+    /** Sheet units kept clear round the road's line, to the strip's edge. */
     pad: number;
     /** Clockwise rotation about the road's start, in degrees. */
     angle: number;
@@ -434,11 +435,21 @@ export interface EdgeStrip {
     top: number;
     width: number;
     height: number;
+    /** The strip's own viewBox, in sheet units. */
+    viewBox: string;
+    /** The road's start inside the strip, in sheet units: what the strip turns about. */
+    start: RoadPoint;
+    /** The road's line inside the strip, as an SVG path. */
+    d: string;
+    /** Half way along the drawn road, inside the strip: where the travelled bead sits. */
+    middle: RoadPoint;
 }
 
 /**
  * The strip one road is drawn in: a box as long as the road and only as tall
- * as its ink, laid flat and then rotated about the road's start.
+ * as its ink, laid flat and then rotated about the road's start. A road bent
+ * round a place it does not join (`bends`) leans off that line, and its strip
+ * grows by just that much.
  *
  * ── WHY A STRIP PER ROAD ──
  *
@@ -455,18 +466,39 @@ export function edgeStripOf(
     ink: EdgeStroke,
     bead: boolean,
     scale: number,
+    bends: readonly RoadPoint[] = [],
 ): EdgeStrip {
-    const length = Math.hypot(B.x - A.x, B.y - A.y);
+    const across = Math.hypot(B.x - A.x, B.y - A.y);
     const halfInk = (ink.casing ? ink.width + CASING_EXTRA : ink.width) / 2;
     const pad = Math.max(halfInk, bead ? BEAD_RADIUS : 0) + STRIP_MARGIN;
+    // The road laid flat: its start at the origin, its end `across` along x.
+    const turn = Math.atan2(B.y - A.y, B.x - A.x);
+    const flat = (p: RoadPoint): RoadPoint => ({
+        x: (p.x - A.x) * Math.cos(turn) + (p.y - A.y) * Math.sin(turn),
+        y: (p.y - A.y) * Math.cos(turn) - (p.x - A.x) * Math.sin(turn),
+    });
+    const road = roadPathOf({ x: 0, y: 0 }, { x: across, y: 0 }, bends.map(flat));
+    const xs = road.points.map((p) => p.x);
+    const ys = road.points.map((p) => p.y);
+    const start = { x: pad - Math.min(...xs), y: pad - Math.min(...ys) };
+    const boxWidth = start.x + Math.max(...xs) + pad;
+    const boxHeight = start.y + Math.max(...ys) + pad;
+    const on = (p: RoadPoint) => `${start.x + p.x} ${start.y + p.y}`;
+    const middle = pointAlong(road, 0.5);
     return {
-        length,
+        length: road.length,
         pad,
-        angle: (Math.atan2(B.y - A.y, B.x - A.x) * 180) / Math.PI,
-        left: (A.x - pad) * scale,
-        top: (A.y - pad) * scale,
-        width: (length + pad * 2) * scale,
-        height: pad * 2 * scale,
+        angle: (turn * 180) / Math.PI,
+        left: (A.x - start.x) * scale,
+        top: (A.y - start.y) * scale,
+        width: boxWidth * scale,
+        height: boxHeight * scale,
+        viewBox: `0 0 ${boxWidth} ${boxHeight}`,
+        start,
+        d: road.segments.length === 0
+            ? `M ${on({ x: 0, y: 0 })} L ${on({ x: across, y: 0 })}`
+            : `M ${on({ x: 0, y: 0 })} ${road.segments.map((s) => `C ${on(s.c1)} ${on(s.c2)} ${on(s.to)}`).join(' ')}`,
+        middle: { x: start.x + middle.x, y: start.y + middle.y },
     };
 }
 
@@ -988,8 +1020,9 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
                                 <Plate sheet={sheet} ground={AXM.deepBg} />
                             </View>
                         )}
-                        {/* Roads: straight node-to-node paths so the graph reads as a
-                            connected route, each in its own strip (see `edgeStripOf`).
+                        {/* Roads: node-to-node paths so the graph reads as a connected
+                            route, straight but where one bends round a place it does not
+                            join, each in its own strip (see `edgeStripOf`).
                             A dark casing under the stroke gives each path a defined
                             "road" edge. */}
                         {edges.map((e) => {
@@ -1004,9 +1037,8 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
                             // The travelled-road bead marks progression, so a rib
                             // never wears one even once both its lanes are spent.
                             const bead = e.traveled && !e.lateral;
-                            const strip = edgeStripOf(A, B, ink, bead, size.scale);
-                            const pivot = strip.pad * size.scale;
-                            const d = `M ${strip.pad} ${strip.pad} L ${strip.pad + strip.length} ${strip.pad}`;
+                            const strip = edgeStripOf(A, B, ink, bead, size.scale, e.bends);
+                            const { d } = strip;
                             return (
                                 <View
                                     key={`${e.fromId}|${e.toId}`}
@@ -1019,13 +1051,13 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
                                             top: strip.top,
                                             width: strip.width,
                                             height: strip.height,
-                                            transformOrigin: `${pivot}px ${pivot}px`,
+                                            transformOrigin: `${strip.start.x * size.scale}px ${strip.start.y * size.scale}px`,
                                             transform: [{ rotate: `${strip.angle}deg` }],
                                         },
                                     ]}
                                 >
                                     <Svg
-                                        viewBox={`0 0 ${strip.length + strip.pad * 2} ${strip.pad * 2}`}
+                                        viewBox={strip.viewBox}
                                         width={strip.width}
                                         height={strip.height}
                                     >
@@ -1045,7 +1077,7 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
                                             <OpeningStroke d={d} length={strip.length} color={openInk.color} width={openInk.width} opacity={openInk.opacity} />
                                         )}
                                         {bead && (
-                                            <Circle cx={strip.pad + strip.length / 2} cy={strip.pad} r={BEAD_RADIUS} fill={AXM.sulfur} />
+                                            <Circle cx={strip.middle.x} cy={strip.middle.y} r={BEAD_RADIUS} fill={AXM.sulfur} />
                                         )}
                                     </Svg>
                                 </View>

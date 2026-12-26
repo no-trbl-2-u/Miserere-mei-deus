@@ -223,7 +223,7 @@ export const SYSTEM_GLOSSARY: readonly { term: string; def: string }[] = [
     { term: 'CONVICTION ◆', def: 'A spend-anytime resource banked from unspent dice and overflow. It never decays.' },
     { term: 'RESERVE & PIPS', def: 'Up to 2 dice held between phases instead of played. Each gains +1 pip per phase it survives, spent for extra intensity or Guard.' },
     { term: 'WILD / X', def: "A WILD die counts as any color. A dead X die powers nothing, unlike an X on a card's line, which means the amount varies." },
-    { term: 'GLOBAL', def: 'Stays in play and fires on its trigger (⟳ your turn starts, 🩸 you SACRIFICE): 3 turns played FREE, the whole combat played PAID. Copies stack (experimental).' },
+    { term: 'GLOBAL', def: 'Stays in play and fires on its trigger (⟳ your turn starts, 🩸 you SACRIFICE): 3 turns played FREE, the whole combat played PAID. Copies stack.' },
     { term: 'READING A LINE', def: 'Steps resolve left to right, and a full stop parts a cost from what it pays for. Debuffs land on the foe.' },
     { term: 'HALF YOUR VITAE', def: 'At half your VITAE means at half your max VITAE or less.' },
     { term: 'ELEMENTS', def: 'INFERNO, BLIZZARD and STORM are the elements.' },

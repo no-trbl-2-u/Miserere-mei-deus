@@ -26,7 +26,7 @@ import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { getCard, getCardById, cardLibrary } from '@mechanics';
-import { detailStats } from '@/state/presenters/combat-encounter.engine';
+import { LINE_BREAK_HERE, detailStats } from '@/state/presenters/combat-encounter.engine';
 import { RARITY_LABEL, rarityFor } from '@/state/presenters/card-rarity.engine';
 
 const SOURCE = readFileSync(join(__dirname, '..', 'CombatEncounterPanel.tsx'), 'utf8');
@@ -149,6 +149,6 @@ describe('combat card detail — the VM behind the shape', () => {
         // Blow is colourless: its tag names the 'any' aspect.
         const d = detailFor('grey-strike');
         expect(d.freeTag).toBe('NO DIE');
-        expect(d.paidTag).toBe('+DIE · ANY/WILD');
+        expect(d.paidTag).toBe(`+DIE · ANY/${LINE_BREAK_HERE}WILD`);
     });
 });

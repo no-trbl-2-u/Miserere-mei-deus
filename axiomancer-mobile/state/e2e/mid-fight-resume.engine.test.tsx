@@ -16,7 +16,7 @@ import React from 'react';
 
 const mockPush = jest.fn();
 jest.mock('@/lib/platform/router', () => ({
-    useRouter: () => ({ replace: jest.fn(), push: mockPush, back: jest.fn(), canGoBack: () => false }),
+    useRouter: () => ({ replace: jest.fn(), dismissTo: jest.fn(), push: mockPush, back: jest.fn(), canGoBack: () => false }),
 }));
 
 import { CombatModeProvider } from '@/state/combat-mode';

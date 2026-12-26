@@ -18,7 +18,7 @@ import React from 'react';
 
 const mockPush = jest.fn();
 jest.mock('@/lib/platform/router', () => ({
-    useRouter: () => ({ push: mockPush, replace: jest.fn(), back: jest.fn(), canGoBack: () => false }),
+    useRouter: () => ({ push: mockPush, replace: jest.fn(), dismissTo: jest.fn(), back: jest.fn(), canGoBack: () => false }),
 }));
 jest.mock('@/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
 

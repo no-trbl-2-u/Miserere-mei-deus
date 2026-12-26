@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 import { lintTree, treeVerdict } from './pr-merge.mjs'
 import { mergeAudit } from './audit-merge.mjs'
 import { lintQueue } from './check-plan-queues.mjs'
-import { conclusionsFromRuns, decideRefresh, driverCommand, MERGE_DRIVERS, mainChecksFrom, mergeMain, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
+import { conclusionsFromRuns, decideRefresh, driverCommand, MERGE_DRIVERS, mainChecksFrom, mergeMain, neverChecked, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
 import { reportSettle, settleMain, settleStuck } from './pr-settle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -858,6 +858,24 @@ test('decideRefresh: a hand-built set of PR states picks the behind, red, loop P
   assert.deepEqual(set.filter((x) => decideRefresh(x.pr).refresh).map((x) => x.n), [1806, 1807])
 })
 
+test('neverChecked: a head on main with no judge and no gate, ten minutes old', () => {
+  const pr = { baseRefName: 'main', headAge: 10, headChecks: { 'Cloudflare Pages: card-ledger': 'success' } }
+  assert.equal(neverChecked(pr), true)
+  assert.equal(neverChecked({ ...pr, headAge: 9.9 }), false, 'just opened: its checks may not be listed yet')
+  assert.equal(neverChecked({ ...pr, baseRefName: 'loop/next-a' }), false, 'still stacked: a push there starts no check either')
+  assert.equal(neverChecked({ ...pr, headChecks: { judge: null } }), false, 'a check under way counts')
+  assert.equal(neverChecked({ ...pr, headChecks: { 'verify-gate': 'success' } }), false)
+  assert.equal(neverChecked({ headChecks: {} }), false, 'an unknown base decides nothing')
+})
+
+test('decideRefresh: a retargeted PR no check ran on is refreshed, whatever main reads, unless plot, conflicting or current', () => {
+  const pr = refreshPr({ baseRefName: 'main', headAge: 60, headChecks: {}, mainChecks: {} })
+  assert.deepEqual(decideRefresh(pr), { refresh: true, reason: 'never-checked', checks: [] })
+  assert.equal(decideRefresh({ ...pr, labels: ['plot'] }).reason, 'plot')
+  assert.equal(decideRefresh({ ...pr, mergeable: 'CONFLICTING' }).reason, 'conflict')
+  assert.equal(decideRefresh({ ...pr, behind: false }).reason, 'current')
+})
+
 // --- the scan's refresh path on recorded API shapes, through injected stubs -----
 
 // check-run rows as `GET /repos/:r/commits/:sha/check-runs` returns them (only the fields read).
@@ -887,6 +905,7 @@ function stubs(over = {}) {
   const deps = {
     fetch: (b) => seen.fetched.push(b),
     behind: (b) => behindSet.has(b),
+    headAge: () => 60,
     checks: (sha) => { seen.checked.push(sha); return conclusionsFromRuns(CHECK_RUNS[sha] ?? []) },
     mainChecks: () => mainChecksFrom('success'),
     update: (b) => { seen.updated.push(b); return { state: 'updated', head: 'new' } },
@@ -924,6 +943,15 @@ test('refresh scan on recorded shapes: a red loop PR is refreshed, the rest are 
   assert.deepEqual(seen.updated, ['loop/next-a'], 'only the red, behind loop PR is merged and pushed')
   assert.match(seen.logs.join('\n'), /#1806 loop\/next-a: refreshed from main \(root, verify-gate/)
   assert.deepEqual(seen.checked, ['sha-red', 'sha-green', 'sha-red'], 'head checks are read only for behind loop PRs (not plot, not a current head)')
+})
+
+test('refresh scan: a stacked PR is left alone until GitHub points it at main, then merged once so its checks start', () => {
+  const pr = { number: 2261, headRefName: 'loop/next-a', headRefOid: 'sha-none', baseRefName: 'loop/next-z', mergeable: 'MERGEABLE', labels: [{ name: 'loop:pr' }] }
+  const { deps, seen } = stubs()
+  assert.equal(refreshOne(pr, deps).reason, 'not-red')
+  assert.deepEqual(refreshOne({ ...pr, baseRefName: 'main' }, deps), { refresh: true, reason: 'refresh', state: 'updated' })
+  assert.deepEqual(seen.updated, ['loop/next-a'])
+  assert.match(seen.logs[0], /#2261 loop\/next-a: refreshed from main \(no review check ever ran on this head\)/)
 })
 
 test('refresh scan --dry-run decides but never merges or pushes', () => {

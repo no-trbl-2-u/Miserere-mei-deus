@@ -13,6 +13,7 @@
 
 import { useEffect, useMemo } from 'react';
 
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { useGameState } from '@/state/GameStoreProvider';
 import { selectVillageVM, type VillageVM } from '@/state/presenters/village.engine';
@@ -33,12 +34,11 @@ export function useVillageCounter(): { vm: VillageVM; back: () => void } {
     const router = useRouter();
 
     useEffect(() => {
-        if (!vm.active && router.canGoBack()) router.back();
+        if (!vm.active) leaveScreen(router);
     }, [vm.active, router]);
 
     const back = () => {
-        if (router.canGoBack()) router.back();
-        else router.replace(VILLAGE_HUB_ROUTE);
+        leaveScreen(router, VILLAGE_HUB_ROUTE);
     };
     return { vm, back };
 }

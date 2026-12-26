@@ -21,7 +21,7 @@ import type { HazardHandEntry, HazardSessionState, RestChoiceSession } from '@me
 
 import { createAppActions, type AppActions } from '@/state/actions';
 import { createAppStore, type AppStore } from '@/state/store';
-import { bankedScarMagnitude, HAZARD_SCAR_FLAG_PREFIX } from '@/state/hazard/store-actions';
+import { bankedScarMagnitude, HAZARD_SCAR_FLAG_PREFIX } from '@mechanics';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
 afterEach(() => {

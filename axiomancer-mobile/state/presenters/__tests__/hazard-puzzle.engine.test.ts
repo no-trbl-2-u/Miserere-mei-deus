@@ -108,8 +108,8 @@ describe('the route pick on the live RouteSelect (A19)', () => {
         expect(vm.totalRounds).toBe(1);
         expect(vm.title).toBe('THE RISING WATER');
         expect(vm.routeChoices.map((r) => [r.key, r.name, r.badge, r.dual])).toEqual([
-            ['safe', 'THE LONG GALLERY', 'MEDIUM · 75 S', false],
-            ['risk', 'THE DROWNED DOOR', 'HARD · 60 S', true],
+            ['safe', 'THE LONG REEF', 'MEDIUM · 75 S', false],
+            ['risk', 'THE DROWNED GAP', 'HARD · 60 S', true],
         ]);
         expect(vm.routeChoices[0].ladder).toEqual([{ key: 'passage', label: 'PASS', values: [24] }]);
         expect(vm.routeChoices[1].ladder).toEqual([
@@ -120,7 +120,7 @@ describe('the route pick on the live RouteSelect (A19)', () => {
             ['XP and a find; clear it for +12 shillings', 'up to −6♥'],
             ['XP and a find; clear it for +32 shillings', 'up to −12♥'],
         ]);
-        expect(vm.routeChoices[1].ctaLabel).toBe('TAKE THE DROWNED DOOR ›');
+        expect(vm.routeChoices[1].ctaLabel).toBe('TAKE THE DROWNED GAP ›');
     });
 
     it('at a node with its own set, titles and describes both routes in that set', () => {

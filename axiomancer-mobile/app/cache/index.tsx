@@ -34,6 +34,7 @@
  */
 
 import React, { useContext, useEffect, useMemo } from 'react';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
@@ -158,7 +159,7 @@ export default function CacheScreen() {
     const inset = useContext(SafeAreaInsetsContext)?.top ?? 0;
 
     useEffect(() => {
-        if (!vm.active && router.canGoBack()) router.back();
+        if (!vm.active) leaveScreen(router);
     }, [vm.active, router]);
 
     // Inactive shell — visible for a frame while the router unwinds; never a

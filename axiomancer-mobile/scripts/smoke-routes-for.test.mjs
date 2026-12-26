@@ -40,12 +40,13 @@ test('a screen change selects its own route', () => {
     assert.deepEqual(routesForPaths(['axiomancer-mobile/app/devvictory/index.tsx'], names).routes, ['victory-levelled', 'victory-plain'])
     assert.deepEqual(
         routesForPaths(['axiomancer-mobile/components/hazard/HazardBoard.tsx'], names).routes,
-        ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes', 'victory-levelled', 'victory-plain'],
+        ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes', 'hazard-road', 'hazard-roads', 'victory-levelled', 'victory-plain'],
     )
     assert.deepEqual(
         routesForPaths(['axiomancer-mobile/app/devpuzzle/index.tsx'], names).routes,
-        ['devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes'],
+        ['devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes', 'hazard-road', 'hazard-roads'],
     )
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/devart/roads.tsx'], names).routes, ['hazard-road', 'hazard-roads'])
 })
 
 test('the Deck and Settings tabs select only their own route', () => {

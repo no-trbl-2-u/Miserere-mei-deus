@@ -14,7 +14,7 @@
  * up through the `drag` controller.
  */
 
-import React, { useCallback, useEffect, useRef } from 'react';
+import React, { useCallback, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import { playEffect } from '@/lib/platform/audio';
 import { Haptics } from '@/lib/platform/haptics';
@@ -31,7 +31,7 @@ import type {
     HazardDieRoll,
     HazardViewModel,
 } from '@/state/presenters/hazard.engine';
-import { hazardStagedValueLabel } from '@/state/presenters/hazard.engine';
+import { hazardHandCardSpokenLabel, hazardStagedCardSpokenLabel } from '@/state/presenters/hazard.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
@@ -43,6 +43,7 @@ import { HazardTray, HazardTrashBin } from './HazardTray';
 import { HZ } from './palette';
 import { dieFits, handFan, measureRect, rectContains } from './hazardDrop';
 import type { DragController, DragPayload } from './hazardDrop';
+import { useVerdictSound } from './useVerdictSound';
 
 export type { DragController, DragPayload } from './hazardDrop';
 
@@ -101,15 +102,8 @@ export const HazardBoard = React.memo(function HazardBoard({
     const trashRef = useRef<View | null>(null);
     const stagedRefs = useRef(new Map<string, View | null>());
 
-    // Win or fall as the hazard ends. A board mounted on a hazard already
-    // ended (a restored one) says nothing.
-    const verdict = solved ?? (vm.outcome ? vm.outcome.tier !== 'failure' : null);
-    const verdictSeen = useRef(verdict);
-    useEffect(() => {
-        if (verdictSeen.current === verdict) return;
-        verdictSeen.current = verdict;
-        if (verdict !== null) playEffect(verdict ? 'win' : 'fall');
-    }, [verdict]);
+    // Win or fall as the hazard ends.
+    useVerdictSound(solved ?? (vm.outcome ? vm.outcome.tier !== 'failure' : null));
 
     // Drop resolution: called by the screen-level drag controller when a
     // gesture ends. Coordinates are window-absolute.
@@ -277,7 +271,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                                         testID={`hazard-staged-${card.uid}`}
                                         accessible
                                         accessibilityRole="button"
-                                        accessibilityLabel={`${card.name}, ${card.kind} card staged for play. ${card.applied ? 'Applied and locked. ' : card.poweredByDieId ? 'Powered by mana die. ' : 'Drop a die anywhere on it to power it. '}${hazardStagedValueLabel(card)}`}
+                                        accessibilityLabel={hazardStagedCardSpokenLabel(card)}
                                         accessibilityHint={card.applied ? 'Locked in' : 'Tap to return to hand, or drag a die onto the card to power it, then Apply'}
                                     >
                                         <HazardCard card={card} mode="play" />
@@ -314,7 +308,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                                 testID={`hazard-hand-${card.uid}`}
                                 accessible
                                 accessibilityRole="button"
-                                accessibilityLabel={`${card.name}, ${card.kind} card in hand. ${card.powered.force || card.powered.escape ? `Powered: ${card.powered.force} force, ${card.powered.escape} escape. ` : ''}${card.free.force || card.free.escape ? `Free: ${card.free.force} force, ${card.free.escape} escape. ` : ''}`}
+                                accessibilityLabel={hazardHandCardSpokenLabel(card)}
                                 accessibilityHint="Drag up to stage this card, or tap to read details"
                             >
                                 <HazardCard card={card} mode="hand" />

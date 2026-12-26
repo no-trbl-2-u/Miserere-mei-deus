@@ -22,12 +22,12 @@ import {
 import HazardScreen from '@/app/hazard/index';
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
-import { HazardBoard } from '@/components/hazard/HazardBoard';
 import { fightRecorder } from '@/lib/fightRecorder';
 import { playEffect } from '@/lib/platform/audio';
 import { createAppActions } from '@/state/actions';
 import { combatStepSounds, useCombatSounds } from '@/state/combat/useCombatSounds';
 import { devSettingsStore } from '@/state/dev/dev-settings';
+import { HAZARD_SECOND_TOUCH_MS } from '@/state/presenters/hazard-hand.engine';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
@@ -36,12 +36,6 @@ import { withAllProviders } from '@/test-utils/withAllProviders';
 
 jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({ back: jest.fn(), push: jest.fn(), replace: jest.fn(), canGoBack: () => true }),
-}));
-
-// Nothing is laid out under jest: every drop rect contains the drop point.
-jest.mock('@/components/hazard/hazardDrop', () => ({
-    ...(jest.requireActual('@/components/hazard/hazardDrop') as object),
-    measureRect: async () => ({ x: 0, y: 0, width: 100, height: 100 }),
 }));
 
 const CARDS = ['grey-strike', 'grey-strike', 'grey-strike', 'grey-strike', 'grey-strike'];
@@ -192,13 +186,7 @@ describe('a step of the engine', () => {
     });
 });
 
-/** The hazard board's props; the board is memoised, the rendered node is the wrapped function. */
-function hazardBoard() {
-    const inner = (HazardBoard as unknown as { type: React.ComponentType<unknown> }).type;
-    return screen.UNSAFE_getByType(inner).props as React.ComponentProps<typeof HazardBoard>;
-}
-
-/** The wreck (`bw-h4`), faced: its puzzle board is up. */
+/** The wreck (`bw-h4`), faced: its two-column hand is up. */
 function openWreck() {
     const store = createAppStore({ adapter: createMemoryAdapter(), overrides: { world: settledBreakwater('bw-h4') } });
     const { tree } = withAllProviders(<HazardScreen />, { store });
@@ -211,24 +199,21 @@ function openWreck() {
 }
 
 describe('a hazard', () => {
-    it('asks for die when a die is dropped on a staged card that takes it', async () => {
+    it('asks for die when a half that takes one is played, and not when it is only shown', () => {
         openWreck();
-        const { vm } = hazardBoard();
-        const pairs = vm.hand.flatMap((card) => vm.dice
-            .filter((d) => d.state === 'available' && (d.kind === card.kind || d.kind === 'gold'))
-            .map((die) => ({ card, die })));
-        const { card, die } = pairs[0]!;
-        act(() => { hazardBoard().onStage(card.uid); });
+        const half = screen.getAllByTestId(/^hazard-half-.*-die$/).find((h) => h.props.accessibilityState.disabled !== true)!;
         clear();
-        const drag = hazardBoard().drag as unknown as { resolveDrop: (p: unknown, x: number, y: number) => Promise<void> };
-        await act(async () => { await drag.resolveDrop({ type: 'die', dieId: die.id, die }, 10, 10); });
+        act(() => { fireEvent.press(half); });
+        expect(asked()).toEqual([]);
+        act(() => { jest.advanceTimersByTime(HAZARD_SECOND_TOUCH_MS); });
+        act(() => { fireEvent.press(screen.getByTestId(half.props.testID)); });
         expect(asked()).toEqual(['die']);
     });
 
     it('asks for fall when it is failed, once', () => {
         const { store } = openWreck();
         clear();
-        act(() => { hazardBoard().onResolve(); });
+        act(() => { fireEvent.press(screen.getByTestId('hazard-play-button')); });
         expect(store.getState().hazard.puzzle?.session.result?.cleared).toBe(false);
         act(() => { jest.advanceTimersByTime(2000); });
         expect(asked()).toEqual(['fall']);
@@ -241,7 +226,7 @@ describe('a hazard', () => {
         expect(line.length).toBeGreaterThan(0);
         act(() => { actions.moveHazardPuzzleNode((s) => line.reduce((board, m) => playHazardPuzzleMove(board, m), s)); });
         clear();
-        act(() => { hazardBoard().onResolve(); });
+        act(() => { fireEvent.press(screen.getByTestId('hazard-play-button')); });
         expect(store.getState().hazard.puzzle?.session.result?.cleared).toBe(true);
         expect(asked()).toEqual(['win']);
     });

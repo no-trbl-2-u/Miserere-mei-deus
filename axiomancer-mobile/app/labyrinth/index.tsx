@@ -15,6 +15,7 @@
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 
 import { ScreenBg } from '@/components/ScreenBg';
@@ -94,7 +95,7 @@ export default function LabyrinthScreen() {
     const leave = useCallback(() => {
         leavingRef.current = true;
         actions.exitLabyrinth();
-        if (router.canGoBack()) router.back();
+        leaveScreen(router);
     }, [actions, router]);
 
     // If the visit's session is cleared out from under us — a run reset on
@@ -112,7 +113,7 @@ export default function LabyrinthScreen() {
             hadSessionRef.current = false;
             // A run end routes on to character select itself (combat-encounter); popping would undo it.
             if (store.getState().runOver === true) return;
-            if (router.canGoBack()) router.back();
+            leaveScreen(router);
         }
     }, [hasSession, router, store]);
 

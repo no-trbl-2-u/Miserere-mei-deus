@@ -3,7 +3,7 @@ kind: "route"
 group: "world"
 reachable: "yes"
 played: "yes"
-driven: "no"
+driven: "yes"
 tested: "yes"
 needsPitch: "yes"
 source: "axiomancer-mobile/app/village/shop.tsx"
@@ -21,7 +21,7 @@ route in World routes, from `axiomancer-mobile/app/village/shop.tsx`.
 
 ## Leads to
 
-- [[Features/Village|Village]]
+No player-flow edge leads out of it.
 
 ## Uses
 

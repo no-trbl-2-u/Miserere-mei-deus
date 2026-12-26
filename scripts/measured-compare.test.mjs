@@ -5,9 +5,14 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 import {
-  auditRowPrefix, auditRowTitle, compare, expectedEntryProblem, familyCellText, fileDrifts, historyLine, openDriftIssue, renderAuditRow, renderDigestSection, splitExpected,
+  MAX_COMMIT_LINES, MAX_DRIFT_LINES, auditRowTitle, compare, expectedEntryProblem, familyCellText, fileDrifts, historyLine, ledgerText, openDriftIssue, renderAuditRow, renderDigestSection,
+  splitExpected,
   renderLatest, rewardLaneRows, selfBurnRows,
 } from './measured-compare.mjs'
+import { spawnSync } from 'node:child_process'
+import { fileURLToPath } from 'node:url'
+
+import { parseRows } from './audit-sweep.mjs'
 import { lintFile } from './check-plan-queues.mjs'
 
 function cell(over = {}) {
@@ -17,6 +22,8 @@ function cell(over = {}) {
     ...over,
   }
 }
+
+const NONE = { drifts: [], ledgerMoves: [] }
 
 function line(cells, over = {}) {
   return {
@@ -28,17 +35,17 @@ function line(cells, over = {}) {
 const previous = line([cell()], { date: '2026-10-06', commit: 'aaaaaaa' })
 
 test('compare: the first line never drifts', () => {
-  assert.deepEqual(compare({ current: line([cell({ winRate: 0 })]), previous: null }), [])
+  assert.deepEqual(compare({ current: line([cell({ winRate: 0 })]), previous: null }), NONE)
 })
 
 test('compare: moves under every threshold are not drifts', () => {
   const current = line([cell({ winRate: 0.59, lowestVitaeFractionP10: 0.24, meanRounds: 7.9 })])
-  assert.deepEqual(compare({ current, previous }), [])
+  assert.deepEqual(compare({ current, previous }), NONE)
 })
 
 test('compare: a move of exactly a threshold, either way, is a drift', () => {
   const current = line([cell({ winRate: 0.4, lowestVitaeFractionP10: 0.25, meanRounds: 8 })])
-  const drifts = compare({ current, previous })
+  const { drifts } = compare({ current, previous })
   assert.deepEqual(drifts.map((d) => d.metric), ['winRate', 'lowestVitaeFractionP10', 'meanRounds'])
   const win = drifts[0]
   assert.equal(win.previous, 0.5)
@@ -50,82 +57,109 @@ test('compare: a move of exactly a threshold, either way, is a drift', () => {
 
 test('compare: thresholds are read from the argument', () => {
   const current = line([cell({ winRate: 0.55 })])
-  assert.equal(compare({ current, previous, thresholds: { winRatePoints: 5 } }).length, 1)
+  assert.equal(compare({ current, previous, thresholds: { winRatePoints: 5 } }).drifts.length, 1)
 })
 
 test('compare: a cell with no counterpart is skipped', () => {
   const current = line([cell({ spread: 'body', winRate: 0 })])
-  assert.deepEqual(compare({ current, previous }), [])
+  assert.deepEqual(compare({ current, previous }), NONE)
 })
 
-const drift = compare({ current: line([cell({ winRate: 0.2 })]), previous })[0]
+const [drift] = compare({ current: line([cell({ winRate: 0.2 })]), previous }).drifts
 
-test('renderAuditRow: a [content] row naming fight, deck, metric, both values and both commits', () => {
-  const row = renderAuditRow(drift, '2026-10-13')
-  assert.match(row, /^### \[ \] \[content\] measured drift: bw-17\/death-beholder grey winRate 50% -> 20% \(even, 2026-10-13\)\n/)
-  assert.match(row, /- category: content\n/)
-  assert.match(row, /from 50% at aaaaaaa to 20% at bbbbbbb/)
-  assert.match(row, /D88, D99/)
-  assert.ok(row.endsWith('\n'))
-})
-
-test('fileDrifts: a new row goes under ## Pending', () => {
-  const { text, added } = fileDrifts('# Audit\n\n## Pending\n\n### [ ] [bug] old\n- category: bug\n', [drift], '2026-10-13')
-  assert.equal(added.length, 1)
-  const lines = text.split('\n')
-  assert.equal(lines[lines.indexOf('## Pending') + 2], added[0].title)
-  assert.ok(text.indexOf(added[0].title) < text.indexOf('### [ ] [bug] old'))
-})
-
-test('fileDrifts: an open row for the same (fight, deck, metric) gets evidence, not a twin', () => {
-  const first = fileDrifts('## Pending\n', [drift], '2026-10-13').text
-  const again = { ...drift, spread: 'body', current: 0.1, commit: 'ccccccc' }
-  const { text, added, evidenced } = fileDrifts(first, [again], '2026-10-20')
-  assert.equal(added.length, 0)
-  assert.equal(evidenced.length, 1)
-  assert.equal(text.split(auditRowPrefix(drift)).length - 1, 1)
-  assert.match(text, /- evidence 2026-10-20: body 50% -> 10% at ccccccc/)
-})
-
-test('fileDrifts: two spreads of one key in one run file one row', () => {
-  const body = { ...drift, spread: 'body' }
-  const { text, added } = fileDrifts('## Pending\n', [drift, body], '2026-10-13')
-  assert.equal(added.length, 1)
-  assert.match(text, /- evidence 2026-10-13: body/)
-})
-
-test('fileDrifts: new rows keep single blank lines', () => {
-  // guard-test: 16c57dd9b fixed the blank-line drop before this PR branched; this pins A2's own
-  // fixture (one and two drifts) so it passes on the parent by design.
-  const base = '# Audit\n\n## Pending\n\n### [ ] [bug] old\n- category: bug\n'
-  const other = { ...drift, deck: 'blood-price' }
-  for (const drifts of [[drift], [drift, other]]) {
-    const { text, added } = fileDrifts(base, drifts, '2026-10-13')
-    assert.equal(added.length, drifts.length)
-    assert.ok(!text.includes('\n\n\n'), `${drifts.length} drift(s): no triple newline`)
-    assert.ok(text.includes('\n\n### [ ] [bug] old'), 'one blank line before the old first row')
-    assert.ok(text.startsWith('# Audit\n\n## Pending\n\n### '), 'one blank line under the heading')
+test('A10: a cell whose player or foe changed level is a ledger move and no drift, whatever its win rate did', () => {
+  for (const [field, moved] of [['playerLevel', { playerLevel: [2, 3], enemyLevel: [1, 1] }], ['enemyLevel', { playerLevel: [2, 2], enemyLevel: [1, 3] }]]) {
+    for (const winRate of [0.5, 0]) {
+      const { drifts, ledgerMoves } = compare({ current: line([cell({ [field]: 3, winRate })]), previous })
+      assert.deepEqual(drifts, [], `${field}, win rate ${winRate}`)
+      assert.deepEqual(ledgerMoves, [{ key: 'bw-17/death-beholder|grey|even', ...moved }])
+    }
   }
 })
 
-test('fileDrifts: never leaves two blank lines in a row, and keeps CRLF', () => {
-  const other = { ...drift, deck: 'blood-price' }
-  const doubled = (t) => /\n[ \t]*\r?\n[ \t]*\r?\n/.test(t)
-  const base = '# Audit\n\n## Pending\n\n### [ ] [bug] old\n- category: bug\n'
-  const one = fileDrifts(base, [drift], '2026-10-13').text
-  assert.ok(!doubled(one), 'filing into a file that already has a blank under Pending')
-  const two = fileDrifts(one, [other], '2026-10-14').text
-  assert.ok(!doubled(two), 'one entry after another')
-  assert.ok(!doubled(fileDrifts('## Pending\n\n\n### [ ] [bug] old\n', [drift], '2026-10-13').text))
-  const crlf = fileDrifts(base.replace(/\n/g, '\r\n'), [drift], '2026-10-13').text
-  assert.ok(!/[^\r]\n/.test(crlf), 'every line break stays CRLF')
-  assert.ok(!doubled(crlf))
-  assert.deepEqual(lintFile(two, 'audit').findings, [])
+test('compare: a moved cell leaves the other cells to drift, and a line without levels compares as before', () => {
+  const before = line([cell(), cell({ deck: 'defender' })], { commit: 'aaaaaaa' })
+  const { drifts, ledgerMoves } = compare({ current: line([cell({ enemyLevel: 2, winRate: 0 }), cell({ deck: 'defender', winRate: 0 })]), previous: before })
+  assert.deepEqual([drifts.map((d) => d.deck), ledgerMoves.length], [['defender'], 1])
+  const { playerLevel, enemyLevel, ...old } = cell()
+  const unlevelled = compare({ current: line([cell({ winRate: 0 })]), previous: line([old]) })
+  assert.deepEqual([unlevelled.drifts.length, unlevelled.ledgerMoves.length], [1, 0])
 })
 
-test('fileDrifts: no Pending heading is an error only when there is a row to add', () => {
-  assert.throws(() => fileDrifts('# Audit\n', [drift], '2026-10-13'), /Pending/)
-  assert.equal(fileDrifts('# Audit\n', [], '2026-10-13').text, '# Audit\n')
+test('ledgerText: one line with the count and both commits, and none when nothing moved', () => {
+  const lines = { previous, current: line([]) }
+  const move = { key: 'k', playerLevel: [1, 2], enemyLevel: [1, 1] }
+  assert.equal(ledgerText([move, move], lines), 'ledger moved: 2 cells changed level between `aaaaaaa` and `bbbbbbb`')
+  assert.equal(ledgerText([move], lines), 'ledger moved: 1 cell changed level between `aaaaaaa` and `bbbbbbb`')
+  assert.equal(ledgerText([], lines), null)
+  assert.equal(renderLatest(line([cell()])).includes('ledger moved'), false)
+})
+
+/** `n` drifts of one run, each a cell of its own. */
+const many = (n) => Array.from({ length: n }, (_, i) => ({ ...drift, fight: `bw-${i}/foe` }))
+const RUN = { date: '2026-10-13', commits: ['c1c1c1c tune: the Beholder hits harder', 'd2d2d2d fix: a die is not kept'] }
+
+test('renderAuditRow: one [content] row with a table line per drift, both commits and the engine commits', () => {
+  const drifts = [drift, { ...drift, metric: 'meanRounds', previous: 6, current: 9 }, { ...drift, spread: 'body', current: 0.1 }]
+  const row = renderAuditRow(drifts, RUN)
+  assert.match(row, /^### \[ \] \[content\] measured drift: 2 cells moved, aaaaaaa to bbbbbbb\n- category: content\n/, 'two metrics of one cell are one cell')
+  assert.match(row, /the measured-truth run of 2026-10-13 /)
+  assert.deepEqual(row.match(/^  \| bw-.*$/gm), [
+    '  | bw-17/death-beholder | grey | even | winRate | 50% | 20% |',
+    '  | bw-17/death-beholder | grey | even | meanRounds | 6.0 | 9.0 |',
+    '  | bw-17/death-beholder | grey | body | winRate | 50% | 10% |',
+  ])
+  assert.match(row, /- commits: in `aaaaaaa\.\.bbbbbbb`, these touched .*:\n  - c1c1c1c tune: the Beholder hits harder\n  - d2d2d2d fix: a die is not kept\n- next: T's call/)
+  assert.match(row, /D88, D99/)
+  assert.ok(row.endsWith('\n'))
+  assert.match(renderAuditRow([drift], { ...RUN, commits: [] }), /- commits: none in `aaaaaaa\.\.bbbbbbb` touched /)
+})
+
+test('renderAuditRow: a broad change is cut at a cap that says how much is left out', () => {
+  const row = renderAuditRow(many(MAX_DRIFT_LINES + 7), { ...RUN, commits: Array.from({ length: MAX_COMMIT_LINES + 3 }, (_, i) => `c${i} change ${i}`) })
+  assert.match(row, /measured drift: 107 cells moved/, 'the title still counts them all')
+  assert.equal(row.match(/^  \| bw-/gm).length, MAX_DRIFT_LINES)
+  assert.match(row, /^  \| and 7 more, /m)
+  assert.equal(row.match(/^  - c\d+ change/gm).length, MAX_COMMIT_LINES)
+  assert.match(row, /^  - and 3 more$/m)
+  assert.equal(renderAuditRow(many(MAX_DRIFT_LINES), RUN).includes('more, in the last two'), false)
+})
+
+test('fileDrifts: a run is one row under ## Pending, whatever it moved, and the queue still lints', () => {
+  const base = '# Audit\n\n## Pending\n\n### [ ] [bug] old\n- category: bug\n'
+  for (const drifts of [[drift], many(3), many(40)]) {
+    const { text, title } = fileDrifts(base, drifts, RUN)
+    const lines = text.split('\n')
+    assert.equal(title, auditRowTitle(drifts))
+    assert.equal(lines[lines.indexOf('## Pending') + 2], title)
+    assert.equal(text.match(/^### /gm).length, 2)
+    assert.ok(text.includes('\n\n### [ ] [bug] old'), 'one blank line before the old first row')
+    assert.deepEqual(lintFile(text, 'audit').findings, [])
+    const [row] = parseRows(text)
+    assert.deepEqual([row.open, row.category, row.tags], [true, 'content', ['content']], '/iterate and the sweep still see a content row')
+  }
+})
+
+test('fileDrifts: no drift changes nothing, and a run already filed is not filed again', () => {
+  assert.deepEqual(fileDrifts('# Audit\n', [], RUN), { text: '# Audit\n', title: null })
+  const once = fileDrifts('## Pending\n', [drift], RUN).text
+  assert.deepEqual(fileDrifts(once, [drift], RUN), { text: once, title: null })
+})
+
+test('fileDrifts: never leaves two blank lines in a row, and keeps CRLF', () => {
+  const doubled = (t) => /\n[ \t]*\r?\n[ \t]*\r?\n/.test(t)
+  const base = '# Audit\n\n## Pending\n\n### [ ] [bug] old\n- category: bug\n'
+  const one = fileDrifts(base, [drift], RUN).text
+  assert.ok(!doubled(one), 'filing into a file that already has a blank under Pending')
+  assert.ok(!doubled(fileDrifts(one, [{ ...drift, commit: 'ccccccc' }], RUN).text), 'one run after another')
+  assert.ok(!doubled(fileDrifts('## Pending\n\n\n### [ ] [bug] old\n', [drift], RUN).text))
+  const crlf = fileDrifts(base.replace(/\n/g, '\r\n'), [drift], RUN).text
+  assert.ok(!/[^\r]\n/.test(crlf), 'every line break stays CRLF')
+  assert.ok(!doubled(crlf))
+})
+
+test('fileDrifts: no Pending heading is an error when there is a row to add', () => {
+  assert.throws(() => fileDrifts('# Audit\n', [drift], RUN), /Pending/)
 })
 
 test('historyLine and latest.md: the Act Boss is kept and marked on its row', () => {
@@ -163,9 +197,14 @@ test('renderDigestSection: no run, a stale run, a first run, no drift and drifts
   assert.match(renderDigestSection(current, null, []), /First run/)
   assert.match(renderDigestSection(line([cell()]), previous, []), /No drift past the thresholds/)
   const withDrift = renderDigestSection(current, previous, [drift], { sinceDate: '2026-10-10' })
-  assert.match(withDrift, /1 drift\(s\)/)
+  assert.match(withDrift, /1 drift\(s\) past the thresholds, filed as one `\[content\]` AUDIT row/)
   assert.match(withDrift, /bw-17\/death-beholder, grey even: winRate 50% -> 20%/)
   assert.match(withDrift, /compared with aaaaaaa/)
+  assert.doesNotMatch(withDrift, /ledger moved/)
+  const { drifts, ledgerMoves } = compare({ current: line([cell({ enemyLevel: 2, winRate: 0.2 })]), previous })
+  const moved = renderDigestSection(line([cell({ enemyLevel: 2, winRate: 0.2 })]), previous, drifts, { ledgerMoves })
+  assert.match(moved, /^ledger moved: 1 cell changed level between `aaaaaaa` and `bbbbbbb`\.$/m)
+  assert.match(moved, /No drift past the thresholds/)
 })
 
 const family = {
@@ -230,11 +269,11 @@ test('selfBurnRows: an old line with no selfBurnMean renders no section; a missi
 
 test('compare: no drift for a deck the previous line lacks, a family cell drifts like a deck', () => {
   const current = famLine()
-  assert.deepEqual(compare({ current, previous }), [])
+  assert.deepEqual(compare({ current, previous }), NONE)
   const before = famLine()
   const moved = famLine()
   moved.cells[2] = { ...moved.cells[2], winRate: 0.5 }
-  const drifts = compare({ current: moved, previous: before })
+  const { drifts } = compare({ current: moved, previous: before })
   assert.deepEqual(drifts.map((d) => [d.deck, d.metric]), [['elementalist~20of30', 'winRate']])
 })
 
@@ -291,7 +330,7 @@ test('renderLatest: the section sits before Decks; compare ignores it', () => {
   const current = line([cell({ winRate: 0.5 })], { rewardLanes })
   const text = renderLatest(current)
   assert.ok(text.indexOf('## Reward lanes by character') < text.indexOf('## Decks'))
-  assert.deepEqual(compare({ current, previous: line([cell()], { rewardLanes: { ...rewardLanes, rolls: 1 } }) }), [])
+  assert.deepEqual(compare({ current, previous: line([cell()], { rewardLanes: { ...rewardLanes, rolls: 1 } }) }), NONE)
 })
 
 test('renderLatest: names the grey pair worn column and the bare control, and marks each deck', () => {
@@ -327,26 +366,27 @@ test('the committed measured report carries the Creditor as the Act 1 boss, plai
   }
 })
 
-test('openDriftIssue: finds the drift\'s open issue whatever its numbers and date, and no other metric\'s', () => {
-  const [drift] = compare({ current: line([cell({ winRate: 0.9 })]), previous, thresholds: { winRatePoints: 5 } })
-  const title = auditRowTitle({ ...drift, current: 0.8 }, '2026-10-01').replace(/^### \[ \] /, '')
-  assert.equal(openDriftIssue([{ number: 7, title }], drift), 7)
-  assert.equal(openDriftIssue([{ number: 8, title: title.replace(' winRate ', ' meanRounds ') }], drift), null)
-  assert.equal(openDriftIssue([], drift), null)
+test('openDriftIssue: finds the run\'s open issue by the commit it measured, and no other run\'s', () => {
+  const issue = (title) => [{ number: 7, title }]
+  assert.equal(openDriftIssue(issue(auditRowTitle([drift]).replace(/^### \[ \] /, '')), [drift]), 7)
+  assert.equal(openDriftIssue(issue('[content] measured drift: 9 cells moved, 0000000 to bbbbbbb'), [drift]), 7, 'made again against a newer line')
+  assert.equal(openDriftIssue(issue('[content] measured drift: 1 cell moved, aaaaaaa to ccccccc'), [drift]), null)
+  assert.equal(openDriftIssue(issue('a note that ends to bbbbbbb'), [drift]), null)
+  assert.equal(openDriftIssue([], [drift]), null)
 })
 
 test('splitExpected: a drift a brief named is kept out of the AUDIT rows, the rest are filed', () => {
   const before = line([cell(), cell({ fight: 'bw-k2/saint-beneath' })], { date: '2026-10-06', commit: 'aaaaaaa' })
-  const drifts = compare({ current: line([cell({ winRate: 0.9 }), cell({ fight: 'bw-k2/saint-beneath', winRate: 0.9 })]), previous: before })
+  const { drifts } = compare({ current: line([cell({ winRate: 0.9 }), cell({ fight: 'bw-k2/saint-beneath', winRate: 0.9 })]), previous: before })
   assert.equal(drifts.length, 2)
   const { filed, expected } = splitExpected(drifts, [{ fight: 'bw-17/death-beholder', metric: 'winRate', brief: 'LV1', reason: 'easing' }])
   assert.deepEqual(expected.map((d) => d.fight), ['bw-17/death-beholder'])
   assert.deepEqual(filed.map((d) => d.fight), ['bw-k2/saint-beneath'])
-  assert.equal(fileDrifts('## Pending\n', filed, '2026-12-24').added.length, 1)
+  assert.doesNotMatch(fileDrifts('## Pending\n', filed, RUN).text, /death-beholder/)
 })
 
 test('splitExpected: no entries files everything', () => {
-  const drifts = compare({ current: line([cell({ winRate: 0.9 })]), previous })
+  const { drifts } = compare({ current: line([cell({ winRate: 0.9 })]), previous })
   assert.deepEqual(splitExpected(drifts, []).filed, drifts)
 })
 
@@ -356,4 +396,36 @@ test('expected-drift.json: every committed entry names a brief, a reason and som
   for (const e of entries) assert.equal(expectedEntryProblem(e), null, JSON.stringify(e))
   assert.equal(expectedEntryProblem({ brief: 'LV1', reason: 'x' }), 'names no fight, deck, metric or spread')
   assert.equal(expectedEntryProblem({ fight: 'a', reason: 'x' }), 'no brief')
+})
+
+test('A12: the three runs of 2026-12-24 file at most one row each, where the old compare filed 28, 14 and 24', () => {
+  const history = readFileSync(new URL('../docs/reports/measured/history.jsonl', import.meta.url), 'utf8').split('\n')
+  const thresholds = JSON.parse(readFileSync(new URL('../docs/reports/measured/thresholds.json', import.meta.url), 'utf8'))
+  const unlevelled = (l) => ({ ...l, cells: l.cells.map(({ playerLevel, enemyLevel, ...c }) => c) })
+  const filedBefore = new Set()
+  const oldRows = []
+  const now = []
+  for (const commit of ['e1cca02', 'a45f47c9f', 'bd100a8']) {
+    const at = history.findIndex((l) => l.includes(`"commit":"${commit}"`))
+    const [before, current] = [JSON.parse(history[at - 1]), JSON.parse(history[at])]
+    // The old compare read no level, and filed one row per (fight, deck, metric) with no open row.
+    const keys = compare({ current: unlevelled(current), previous: unlevelled(before), thresholds }).drifts.map((d) => `${d.fight} ${d.deck} ${d.metric}`)
+    const size = filedBefore.size
+    for (const k of keys) filedBefore.add(k)
+    oldRows.push(filedBefore.size - size)
+    const { drifts, ledgerMoves } = compare({ current, previous: before, thresholds })
+    const { text } = fileDrifts('## Pending\n', drifts, { date: current.date, commits: [] })
+    now.push({ rows: (text.match(/^### /gm) ?? []).length, moved: ledgerMoves.length })
+  }
+  assert.deepEqual(oldRows, [28, 14, 24])
+  assert.deepEqual(now, [{ rows: 0, moved: 252 }, { rows: 0, moved: 1023 }, { rows: 1, moved: 0 }])
+})
+
+test('the recipe in skills/digest.md runs as written on the committed history', () => {
+  const skill = readFileSync(new URL('../skills/digest.md', import.meta.url), 'utf8')
+  const recipe = /node --input-type=module -e "\n([^]*?)\n   " <date/.exec(skill)?.[1]
+  assert.ok(recipe, 'the recipe is there')
+  const r = spawnSync(process.execPath, ['--input-type=module', '-e', recipe, '2026-01-01'], { cwd: fileURLToPath(new URL('..', import.meta.url)), encoding: 'utf8' })
+  assert.equal(r.status, 0, r.stderr)
+  assert.match(r.stdout, /^### Measured truth\n\n> measured at /)
 })

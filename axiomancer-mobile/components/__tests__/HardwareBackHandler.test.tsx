@@ -2,8 +2,8 @@
  * Hermetic component tests — HardwareBackHandler.
  *
  * Side-effect-only component. Registers an Android hardwareBackPress
- * listener that returns `true` (prevent default) while in combat or an
- * open rest-choice node; `false` (allow default) otherwise. Renders null.
+ * listener that returns `true` (prevent default) while in combat or while any
+ * session is open; `false` (allow default) otherwise. Renders null.
  * iOS / other platforms: no listener registered.
  */
 
@@ -16,7 +16,7 @@ import type { ResolveMapEventResult, RestChoiceSession } from '@mechanics';
 import { HardwareBackHandler } from '@/components/HardwareBackHandler';
 import { CombatModeProvider, useCombatMode } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
-import { createAppStore, EMPTY_EVENT_SLICE, EMPTY_REST_SLICE, type AppStore } from '@/state/store';
+import { createAppStore, EMPTY_EVENT_SLICE, EMPTY_REST_SLICE, type AppStore, type AppStoreState } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
 type BackAction = () => boolean;
@@ -199,7 +199,7 @@ function pacedCutscene(): ResolveMapEventResult {
     };
 }
 
-/** A combat-prelude — combat-adjacent, rendered in place, never a paced route. */
+/** A combat-prelude: combat-adjacent, engaged by `CombatGate`, never a paced route. */
 function combatPrelude(): ResolveMapEventResult {
     const enemy = { id: 'cairn-rot', name: 'Cairn-rot', level: 3, health: 24 } as never;
     return {
@@ -248,17 +248,32 @@ describe('HardwareBackHandler: pending paced event (audit 2026-09-12)', () => {
         }
     });
 
-    it('does not lock for a combat-prelude, which renders in place over the map', () => {
-        const originalOS = Platform.OS;
-        (Platform as { OS: string }).OS = 'android';
-        try {
-            const store = makeStore();
-            store.setState({ event: { ...EMPTY_EVENT_SLICE, pending: combatPrelude() } });
-            render(withProvider(store, <HardwareBackHandler />));
-            expect(lastBackAction()()).toBe(false);
-        } finally {
-            (Platform as { OS: string }).OS = originalOS;
-        }
+    it('holds for a combat-prelude, the instant before the fight screen opens', () => {
+        const store = makeStore();
+        store.setState({ event: { ...EMPTY_EVENT_SLICE, pending: combatPrelude() } });
+        render(withProvider(store, <HardwareBackHandler />));
+        expect(lastBackAction()()).toBe(true);
+    });
+});
+
+/** Every session kind, by the least that makes its own selector read open. */
+const SESSIONS: readonly [string, Partial<AppStoreState>][] = [
+    ['a chest', { cache: { session: {} } } as never],
+    ['a hazard', { hazard: { session: {} } } as never],
+    ['a hazard puzzle', { hazard: { session: null, puzzle: {} } } as never],
+    ['a smith', { blacksmith: { session: {} } } as never],
+    ['a rest', { rest: { session: fakeRestSession() } } as never],
+    ['a quest', { quest: { open: {} } } as never],
+    ['a trip', { travel: { open: {} } } as never],
+];
+
+describe('HardwareBackHandler: every session holds back (339 A9)', () => {
+    it.each(SESSIONS)('%s', (_name, open) => {
+        const store = makeStore();
+        render(withProvider(store, <HardwareBackHandler />));
+        expect(lastBackAction()()).toBe(false);
+        act(() => { store.setState(open); });
+        expect(lastBackAction()()).toBe(true);
     });
 });
 

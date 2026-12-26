@@ -111,6 +111,8 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
     // with business).
     const roadBack = n.kind === 'completed' && n.walkable === true;
     const actsAgain = roadBack && n.actsAgain === true;
+    // What the label says of a node whose tap only answers why it does nothing.
+    const outOfReach = n.outOfReach === 'far' ? 'too far' : 'no road';
     // The node underfoot wears the player's own face, drawn bigger than any
     // other mark; every other node keeps its `<NodeMark>` glyph.
     const here = n.kind === 'current';
@@ -121,19 +123,19 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
             ref={ref}
             accessibilityRole="button"
             accessibilityLabel={`${n.label}, ${
-                n.kind === 'locked' ? (n.blockedReason ? `sealed: ${n.blockedReason}` : 'sealed')
+                n.kind === 'locked' ? (n.blockedReason ? `sealed: ${n.blockedReason}` : outOfReach)
                     : n.kind === 'completed'
-                        ? (roadBack
-                            ? (actsAgain ? `walked, a road back, ${NODE_KIND_LABEL[n.type].toLowerCase()} again` : 'walked, a road back')
-                            : 'walked')
+                        ? (roadBack || n.farWalk !== undefined
+                            ? (actsAgain || n.farWalk === 'acts' ? `walked, a road back, ${NODE_KIND_LABEL[n.type].toLowerCase()} again` : 'walked, a road back')
+                            : `walked, ${outOfReach}`)
                         : n.kind === 'current' ? 'here'
                             : `open, ${NODE_KIND_LABEL[n.type].toLowerCase()}`
             }`}
             accessibilityHint="hold to read node type description"
             // A node behind a blocked road (a questline's lock) also reads its
             // reason, as the tap toast does.
-            // Every kind answers a tap — a sealed node says it is sealed, a
-            // walked one says it is walked, the node you stand on says so.
+            // Every kind answers a tap: a node out of reach says whether it is
+            // far or has no road, the node you stand on says so.
             // The label carries the state, so the control is not marked
             // `disabled` (which would have a screen reader skip the mark).
             accessibilityState={{ selected: isSelected }}

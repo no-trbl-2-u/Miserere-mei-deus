@@ -81,6 +81,12 @@
 // skills do not work" report (the chip used to add the Signet unworn). The
 // summary prints the signatures drawn and fired.
 //
+// THE FOE'S CELLS. The foe is painted in 24 cells, eight at rest, eight struck and
+// eight acting, all mounted at once with one opaque. Each fight watches which show
+// (`foe-cells.mjs`) and FAILS when a resting foe leaves its first row or holds
+// still, when a card that took its VITAE shows no struck cell, or when turns end
+// and it never acts. A foe drawn as one still has no cells and is noted.
+//
 // Exit codes: 0 = every seed played clean · 1 = crash/assertion · 3 = boot failure.
 
 import { createServer } from 'node:http'
@@ -89,6 +95,9 @@ import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { openDevSection } from './dev-section.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
+import {
+    ACT_ROW, STRUCK_ROW, foeCellProblem, newFoeCells, takeFoeCells, waitForFoeRow, watchFoeCells,
+} from './foe-cells.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
@@ -338,6 +347,19 @@ const terminal = async (page) =>
     // A won fight with no offer (an elite's relic) ends on the victory screen's CONTINUE (FE1b).
     || (await has(page.getByTestId('combat-victory')))
 
+/** The foe's VITAE off its bar, or null. */
+async function foeVitae(page) {
+    const text = await page.getByTestId('combat-hud-block').innerText({ timeout: 1000 }).catch(() => '')
+    const m = text.match(/(\d+)\s*\/\s*\d+/)
+    return m ? Number(m[1]) : null
+}
+
+/** Empties the watch, keeping what showed before the first END. */
+async function bankEarly(page, foe) {
+    const cells = await takeFoeCells(page)
+    if (foe.ends === 0) foe.early.push(...cells)
+}
+
 /** Skip the dice-roll ritual so the round does not burn wall clock on it. */
 async function skipRoll(page) {
     const skip = page.getByTestId('combat-dice-skip')
@@ -352,7 +374,7 @@ async function skipRoll(page) {
  * ride the enemy turn. Returns a short account of what actually happened so a
  * clean-but-inert run cannot masquerade as coverage.
  */
-async function playRound(page, sink, seed, round) {
+async function playRound(page, sink, seed, round, foe) {
     const at = (step) => `seed ${seed}, round ${round}, ${step}`
     const acted = { staged: 0, powered: 0, powerMissed: 0, applied: 0, signature: 0, fired: [], ledger: null }
 
@@ -451,10 +473,18 @@ async function playRound(page, sink, seed, round) {
         // APPLY — powered or free.
         const apply = page.getByTestId(`combat-apply-${card.uid}`)
         if (!(await has(apply))) break
+        const vitaeBefore = await foeVitae(page)
+        await bankEarly(page, foe)
         await apply.click({ force: true, timeout: 3000 }).catch(() => {})
         await page.waitForTimeout(350)
         await assertAlive(page, sink, at(`applying "${card.name}"`))
         acted.applied++
+        // The first card to cost the foe VITAE: its flinch waits for the board's card motion.
+        const vitaeAfter = foe.still || foe.struck ? null : await foeVitae(page)
+        if (vitaeBefore !== null && vitaeAfter !== null && vitaeAfter < vitaeBefore && vitaeAfter > 0 && !(await terminal(page))) {
+            foe.hits++
+            foe.struck = await waitForFoeRow(page, STRUCK_ROW, 3000)
+        }
     }
 
     // Fire the first affordable signature. NOTE the two traps here:
@@ -485,6 +515,7 @@ async function playRound(page, sink, seed, round) {
     if (await terminal(page)) return acted
     const end = page.getByTestId('combat-end-phase')
     if (!(await has(end))) return { ...acted, note: 'END PHASE control gone' }
+    await bankEarly(page, foe)
     await end.click({ timeout: 3000, force: true }).catch(() => {})
     await page.waitForTimeout(500)
     await assertAlive(page, sink, at('ending the phase (enemy turn)'))
@@ -493,6 +524,10 @@ async function playRound(page, sink, seed, round) {
     const ack = page.getByTestId('combat-enemy-action-dismiss')
     if (await has(ack)) await ack.click({ force: true, timeout: 1500 }).catch(() => {})
     await assertAlive(page, sink, at('after the enemy action card'))
+    if (!foe.still && !foe.acted && !(await terminal(page))) {
+        foe.acted = await waitForFoeRow(page, ACT_ROW, 3000)
+        foe.ends++
+    }
 
     return acted
 }
@@ -630,6 +665,7 @@ async function playSeed(browser, baseUrl, seed, mode) {
     attachCrashWatch(page, sink)
 
     const rounds = []
+    const foe = newFoeCells()
     const tag = `${mode} seed ${seed}`
     try {
         // Self-test for the watchdog itself: throw an uncaught error once the
@@ -676,6 +712,12 @@ async function playSeed(browser, baseUrl, seed, mode) {
 
         await page.getByTestId('combat-board').waitFor({ state: 'visible', timeout: 25000 })
         await assertAlive(page, sink, `${tag}, the board mounting`)
+        // A second and a half of the foe at rest, before anything is played: its idle loop is under a second.
+        foe.still = !(await page.getByTestId('combat-enemy-frames').count())
+        if (foe.still) note(`${tag}: this foe is drawn as one still, so it has no cells to watch`)
+        await watchFoeCells(page)
+        await page.waitForTimeout(1500)
+        foe.rest = await takeFoeCells(page)
 
         const drawn = await readSignatures(page)
         log(`${tag} — round 1 board draws ${drawn.length ? drawn.join(', ') : 'no signature'}`)
@@ -689,7 +731,7 @@ async function playSeed(browser, baseUrl, seed, mode) {
 
         for (let round = 1; round <= MAX_ROUNDS; round++) {
             if (await terminal(page)) break
-            const acted = await playRound(page, sink, seed, round)
+            const acted = await playRound(page, sink, seed, round, foe)
             rounds.push(acted)
             log(`${tag} · round ${round} — staged ${acted.staged}, powered ${acted.powered}, `
                 + `applied ${acted.applied}, signature ${acted.signature}`
@@ -780,6 +822,11 @@ async function playSeed(browser, baseUrl, seed, mode) {
             log(`${tag} — walked ${walked} aftermath panel${walked === 1 ? '' : 's'} `
                 + `(the persistOutcome write-back)${walkedIds.length ? `: ${walkedIds.join(' → ')}` : ''}`)
         }
+
+        const cells = foe.still ? null : foeCellProblem(foe)
+        if (cells) throw new CombatCrash(`${tag}: ${cells}`, { kind: 'foe-cells', message: cells })
+        if (!foe.still) log(`${tag}: the foe rested on cells ${foe.rest.join(', ')}; ${foe.struck ? 'flinched when hit' : 'was never hit'}; `
+            + `${foe.acted ? 'acted when the turn ended' : `was not seen to act in ${foe.ends} turn(s)`}`)
 
         const applied = rounds.reduce((n, r) => n + r.applied, 0)
         const powered = rounds.reduce((n, r) => n + r.powered, 0)
