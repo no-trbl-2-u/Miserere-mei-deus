@@ -37,6 +37,7 @@ import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
+import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { FreeMarkLegend } from '@/components/combat/encounter/FreeFaceMark';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
@@ -66,6 +67,7 @@ import {
 // pips both read `RARITY_COLOR`, so they cannot drift apart.
 import { upgradePhrase } from '@/state/presenters/card-upgrade.copy';
 import { rarityFor, RARITY_LABEL, RARITY_COLOR } from '@/state/presenters/card-rarity.engine';
+import { cardLane } from '@/state/presenters/lane-set.engine';
 
 /** Offer-tile face size. Smaller than the hand card (three must fit a phone
  *  width side by side) but the SAME face component at the same aspect. */
@@ -73,6 +75,9 @@ import { rarityFor, RARITY_LABEL, RARITY_COLOR } from '@/state/presenters/card-r
 const GROUND_BTN_LABEL_SIZE = 15;
 const OFFER_W = 100;
 const OFFER_H = 147;
+/** The lane seal on a tile's lower right corner: clear of the rarity word and of the buttons under the row. */
+const OFFER_SEAL = 30;
+const VELLUM_OFFER_SEAL = 26;
 /** Inspect-preview face size. */
 const PREVIEW_W = 208;
 const PREVIEW_H = 305;
@@ -171,15 +176,17 @@ export function CombatRewardsOverlay({
                         // the gold) and the NAMED LABEL (the caption below).
                         const band = rarityFor(card);
                         const rarityColor = RARITY_COLOR[band];
+                        const lane = cardLane(card.cardId);
+                        // First tap selects; a tap on the selected tile reads it.
+                        const tap = () => (on ? setPreview(card.cardId) : setPicked(card.cardId));
                         return (
                             <Pressable
                                 key={card.cardId}
-                                // First tap selects; a tap on the selected tile reads it.
-                                onPress={() => (on ? setPreview(card.cardId) : setPicked(card.cardId))}
+                                onPress={tap}
                                 testID={`combat-reward-${card.cardId}`}
                                 accessibilityRole="button"
                                 accessibilityState={{ selected: on }}
-                                accessibilityLabel={`${[card.name, RARITY_LABEL[band], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.detail.outcomeLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''} ${SPOILS_TILE_HINT}${on ? ', selected' : ''}`}
+                                accessibilityLabel={`${[card.name, RARITY_LABEL[band], upgradePhrase(card.cardId), lane?.name, `${card.stance} card`].filter(Boolean).join(', ')}. ${card.detail.outcomeLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''} ${SPOILS_TILE_HINT}${on ? ', selected' : ''}`}
                                 style={[
                                     styles.offerFrame,
                                     {
@@ -203,6 +210,7 @@ export function CombatRewardsOverlay({
                                 >
                                     {RARITY_LABEL[band].toUpperCase()}
                                 </Text>
+                                <LaneSeal laneId={lane?.id} size={v ? VELLUM_OFFER_SEAL : OFFER_SEAL} onPress={tap} style={v ? styles.vSeal : styles.seal} />
                                 {on && (
                                     <View style={[styles.pickedBadge, { backgroundColor: v ? SPOILS_INK.accent : AXM.sulfur }]}>
                                         <Text style={[styles.pickedBadgeText, v && { color: AXM.parchment }]}>✓</Text>
@@ -403,6 +411,9 @@ const useStyles = makeStyles((AXM) => ({
     // The rarity word under each offer face. Hue matches the frame it sits in,
     // but the WORD is the signal — the colour is never asked to carry it alone.
     offerRarity: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9, marginTop: 3 },
+    seal: { position: 'absolute', right: -6, bottom: -14 },
+    // The vellum tiles stand edge to edge, so this seal keeps inside its own tile's side.
+    vSeal: { position: 'absolute', right: 0, bottom: -18 },
     pickedBadge: { position: 'absolute', top: -9, right: -9, width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
     pickedBadgeText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, color: HUE.badgeInk },
     btnRow: { flexDirection: 'row', gap: 10, marginTop: 18 },

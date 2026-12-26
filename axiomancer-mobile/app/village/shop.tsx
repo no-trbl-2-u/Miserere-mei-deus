@@ -17,6 +17,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
@@ -44,6 +45,7 @@ import {
     villageRemovePriceLine,
     villageShopPosition,
 } from '@/state/presenters/village.copy';
+import { cardLane } from '@/state/presenters/lane-set.engine';
 import type { VillageCounterResult } from '@/state/village/store-actions';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
@@ -54,6 +56,9 @@ const DESC_FONT_SIZE = 12;
 /** The gear side's glyph, large on the chosen piece and small on a neighbour. */
 const GEAR_GLYPH_MAIN = 64;
 const GEAR_GLYPH_PEEK = 36;
+
+/** The lane seal on the chosen card. */
+const CARD_SEAL = 36;
 
 type ShopSide = 'cards' | 'gear';
 
@@ -187,6 +192,7 @@ export default function VillageShopScreen() {
                         renderMain={(w, h) => (
                             <View testID={`village-card-${card.cardId}`}>
                                 <CombatCardFace card={card.face} width={w} height={h} />
+                                <LaneSeal laneId={cardLane(card.cardId)?.id} size={CARD_SEAL} style={styles.cardSeal} />
                             </View>
                         )}
                         renderPeek={(i, w, h) => <CombatCardFace card={cards[i]!.face} width={w} height={h} />}
@@ -314,6 +320,8 @@ const useStyles = makeStyles((AXM) => ({
     toggleHalf: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.bone },
     toggleOn: { color: AXM.sulfur },
     toggleSlash: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, color: AXM.ash },
+    // Half off the card's right edge and never under its foot, which the carousel clips.
+    cardSeal: { position: 'absolute', right: -CARD_SEAL / 2, bottom: 2 },
     buy: { marginTop: 4 },
     // A refused counter names its reason under it, in the inn's reason voice
     // (`/rest` `offerReason`): shown, never hidden.

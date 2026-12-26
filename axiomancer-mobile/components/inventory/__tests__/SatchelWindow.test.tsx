@@ -68,9 +68,9 @@ describe('the five panes (A3)', () => {
         const byId = Object.fromEntries(vm.panes.map((p) => [p.id, p]));
         expect(byId['relic-1']).toMatchObject({ light: 'empty', glass: HUE.glassEmpty, sign: null, item: null });
         expect(byId.weapon).toMatchObject({ light: 'clear', glass: HUE.glassClear, sign: null, setName: null });
-        expect(byId['relic-0']).toMatchObject({ light: 'set', sign: 'effect-regen', setName: 'Merciful' });
+        expect(byId['relic-0']).toMatchObject({ light: 'set', sign: 'lane-dove', setName: 'Merciful' });
         expect([HUE.glassClear, HUE.glassDark, HUE.glassEmpty]).not.toContain(byId['relic-0'].glass);
-        expect(byId.armor).toMatchObject({ light: 'dark', glass: HUE.glassDark, sign: 'effect-bleed' });
+        expect(byId.armor).toMatchObject({ light: 'dark', glass: HUE.glassDark, sign: 'lane-drop' });
         expect(vm.sets.map((s) => `${s.name} ${s.count}`)).toEqual(['Merciful 1 of 5']);
     });
 

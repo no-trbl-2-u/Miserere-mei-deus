@@ -762,7 +762,7 @@ test('the lane creator asks for the whole lane, and the prompt template makes 6 
   assert.match(step(3), /The whole lane on one ballot/);
   assert.match(step(5), /docs\/lane-image-prompt\.md/);
   assert.match(step(8), /EQUIPMENT_LANE/);
-  assert.match(step(8), /set-signs\.ts/);
+  assert.match(step(8), /lane-signs\.ts/);
   const template = readFileSync(join(ROOT, 'docs/lane-image-prompt.md'), 'utf8');
   assert.match(template, /Make 5 images, one after another, 30 pictures in all/);
   assert.match(template, /6 variations of ONE item/);
