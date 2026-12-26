@@ -41,7 +41,9 @@ export type {
 // ─── Enemy ────────────────────────────────────────────────────────────────────
 export {
     createEnemy, hasEnemyPhases,
+    ENEMY_KEYWORDS, moveKeywords,
 } from './Enemy';
+export type { UnbrokenPayout } from './Enemy/types';
 export { hasDefeatedEnemy, defeatedEnemies, enemySlugOf } from './Game/defeat-ledger';
 export { dangerKey, seenDangers, hasSeenDanger, seenDangerNames, firedDangerKeys } from './Game/seen-dangers';
 export type {

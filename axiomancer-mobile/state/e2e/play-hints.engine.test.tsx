@@ -9,7 +9,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 
 import CombatEncounterScreen from '@/app/combat-encounter';
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
-import { PLAY_HINT_COPY } from '@/components/combat/encounter/play-hint.copy';
+import { END_TURN_BADGE_HINT, PLAY_HINT_COPY } from '@/components/combat/encounter/play-hint.copy';
 import { RESTART_NOTICE_COPY } from '@/components/combat/encounter/restart-notice.copy';
 import { PLAY_HINT_FLAGS, playHintDue, type PlayHintFacts } from '@/state/combat/play-hint';
 import { createAppActions } from '@/state/actions';
@@ -32,7 +32,7 @@ afterEach(() => {
 });
 
 const ALL = Object.values(PLAY_HINT_FLAGS);
-const EVERYTHING: PlayHintFacts = { canStage: true, priceUnpaid: true, intentShown: true, cannotAfford: true };
+const EVERYTHING: PlayHintFacts = { canStage: true, priceUnpaid: true, intentShown: true, signReads: true, cannotAfford: true };
 
 describe('the hint table', () => {
     it('A3: shows one hint, in the order stage, pay, end turn, scrap', () => {
@@ -50,6 +50,12 @@ describe('the hint table', () => {
     it('skips a hint whose condition does not hold, without retiring it', () => {
         expect(playHintDue([], { ...EVERYTHING, canStage: false, priceUnpaid: false })?.id).toBe('endTurn');
         expect(playHintDue([], EVERYTHING)?.id).toBe('stage');
+    });
+
+    it('says the sign can be tapped only where it can', () => {
+        const due = { ...EVERYTHING, canStage: false, priceUnpaid: false };
+        expect(playHintDue([], due)?.line).toBe(PLAY_HINT_COPY.endTurn);
+        expect(playHintDue([], { ...due, signReads: false })?.line).toBe(END_TURN_BADGE_HINT);
     });
 
     it('A5: shows nothing once all four are done', () => {

@@ -1142,7 +1142,7 @@ export function CombatEncounterPanel({
                         testID="combat-effect-tip"
                         onPress={() => setTipEffect(null)}
                         accessibilityRole="button"
-                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, effectTipMeta(tipEffect))}
+                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, tipEffect.note, effectTipMeta(tipEffect))}
                     >
                         <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }]}>
                             {/* corner brackets */}
@@ -1155,6 +1155,7 @@ export function CombatEncounterPanel({
                                 {tipEffect.glyph.label.toUpperCase()}
                             </Text>
                             {tipEffect.gloss && <Text style={styles.tipGloss}>{tipEffect.gloss}</Text>}
+                            {tipEffect.note ? <Text style={styles.tipMeta} testID="combat-effect-tip-note">{tipEffect.note}</Text> : null}
                             {/* A chip with no badge (UNBROKEN, the lamp, the bait) has no stack or clock to print. */}
                             {tipEffect.noBadge ? null : (
                                 <Text style={styles.tipMeta} testID="combat-effect-tip-meta">{effectTipMeta(tipEffect)}</Text>
