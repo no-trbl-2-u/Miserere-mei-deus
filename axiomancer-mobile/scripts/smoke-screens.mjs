@@ -431,7 +431,7 @@ export async function loadRoute(target, baseUrl, route, { enter = enterLiveFight
     if (route.hazardRoute) await pickHazardRoute(target, route.hazardRoute)
     if (route.hazardPuzzle) await faceHazardPuzzle(target)
     if (route.settleRoll) {
-        await target.getByTestId('hazard-board').waitFor({ state: 'visible', timeout: 10_000 })
+        await target.getByTestId('hazard-puzzle-board').waitFor({ state: 'visible', timeout: 10_000 })
         await settleDiceRoll(target)
     }
     // SKIP's plate centre is a 367px image drawn at 0.36 of its size at a fractional offset; left on the page layer

@@ -93,6 +93,12 @@ test('the devpuzzle board shot waits out the opening roll; the outcome shot does
     assert.equal(ROUTES.find((r) => r.name === 'devpuzzle-outcome').settleRoll, undefined)
 })
 
+test('the devpuzzle board shot waits for the puzzle board, the one the dev menu mounts, then for the roll', async () => {
+    const log = []
+    await loadRoute(recordingPage(log), 'http://x', ROUTES.find((r) => r.name === 'devpuzzle-board'))
+    assert.deepEqual(log.filter((l) => l.startsWith('waitFor ')), ['waitFor hazard-puzzle-board visible', 'waitFor hazard-dice-roll hidden'])
+})
+
 test('settleDiceRoll waits for the roll overlay to hide', async () => {
     const page = fakePage()
     await settleDiceRoll(page)
