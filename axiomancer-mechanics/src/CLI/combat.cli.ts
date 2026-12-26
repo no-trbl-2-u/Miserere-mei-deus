@@ -572,7 +572,7 @@ export async function runHazardCombatCliEncounter(
         log(`  Best card:       ${summary.bestCard || '(none)'}`);
         log('  Per-card attribution:');
         for (const row of summary.rows) {
-            log(`    ${row.name}: ${row.damageDealt} dmg (${row.dotDamage} DoT) over ${row.phases} phases`);
+            log(`    ${row.name}: ${row.damageDealt} dmg (${row.dotDamage} DoT) over ${row.plays ?? 0} plays`);
         }
     }
 
