@@ -226,3 +226,9 @@ Defaults taken: open question 3 accepted (the two lines ship as drafted; T edits
 Defaults taken: `bends` holds a list of points for each road, not the one point the contract drew, because the Root Graveyard to Rock Chapel road has to pass two places on opposite sides. Six roads bend: two on the Breakwater, two on the Charcoal Wood, two on the Beacon Crags. Each clears every place by 35 units or more. A road's line is now sampled in one place (`components/exploration/roadPath.ts`, `pointAlong`), so anything set on a road later follows the bend.
 
 Defaults taken: the heal is measured after the mend, so a scarred player at full VITAE gets the limit back filled (95 of 95 becomes 100 of 100). A rest place still measures its heal before the mend; its numbers are unchanged. `villageRestQuote` now takes the run's flags, so no caller can quote a rest without reading the scar. No new words: the counter prints the heal it already printed.
+
+Built inline by the lead. Defaults taken: the card families' lines are empty with nothing in their place (default 3 of the spec). A state chip with no number prints no span line in its popup. ANY/WILD breaks at the slash by a zero-width space. A lingering effect's summary row counts no plays.
+
+- The place's own line and the stat-unlock line show over the stakes card until 341.8 moves them into it.
+- A used die already leaves the post; its slot stays until 341.6 closes the gap.
+- Card names print in upper and lower case on the flat card, as in the picture.

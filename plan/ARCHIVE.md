@@ -1102,3 +1102,6 @@
 - 2026-12-26 · 339.10 (alias: PB1j) · Roads bend around places they do not join · dea45cc2..dea45cc2 (#2389)
 - 2026-12-26 · 339.9 (alias: PB1i) · A night at an inn mends a hazard's scar · cef8e6f9..cef8e6f9 (#2384)
 - 2026-12-26 · 338 · spec complete: Walk back in one tap: any visited place you can reach, however far · axiomancer-mobile/state/e2e/walk-back.FW1a.test.tsx, axiomancer-mobile/state/e2e/far-place.FW1b.test.tsx · deleted in (this commit)
+- 2026-12-26 · 339.11 (alias: PB1k) · Full-size cost buttons; a held upgrade waits for the lift · abffd1d2..abffd1d2 (#2387)
+- 2026-12-26 · 339.8 (alias: PB1h) · No builder's notes or card ids on screen · 5ae2af88..5ae2af88 (#2383)
+- 2026-12-26 · 341.5 (alias: HS1e) · The seven hazards play on two columns and a post · 72d621f4..9c1428ee (#2395)
