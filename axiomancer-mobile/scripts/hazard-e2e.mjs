@@ -476,6 +476,7 @@ async function winRiverMeadow(browser, baseUrl) {
         page.getByTestId(id).first().waitFor({ state: 'visible', timeout }).catch(() => fail(`River meadow: ${what} never showed`))
     await see('hazard-stakes', 'the stakes card')
     await page.getByTestId('hazard-stakes-face').click()
+    await see('hazard-puzzle-node', 'the board')
     await page.getByTestId('hazard-dice-roll').waitFor({ state: 'hidden', timeout: 10000 })
     for (const [name, half] of MEADOW_LINE) {
         // The first copy that can still be played, before and after its first touch.
