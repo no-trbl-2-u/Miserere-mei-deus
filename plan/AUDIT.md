@@ -102,6 +102,13 @@
 
 ## Pending
 
+### [ ] [tests] `hazard-hand.engine.test.ts:189`: A6 branches on `preview.locks`, which the source defines as `effects.length > 0`, so the… (PR #2388 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2388 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2388#issuecomment-8092798045). `axiomancer-mobile/state/presenters/__tests__/hazard-hand.engine.test.ts:189`: [tests] A6 branches on `preview.locks`, which the source defines as `effects.length > 0`, so the expectation comes from the code under test; nothing asserts that a half which draws a card or changes a die is locked, or that both branches run.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `HazardOverlays.tsx:313`: The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it… (PR #2372 review, 2026-12-26)
 - category: process
 - impact: 5

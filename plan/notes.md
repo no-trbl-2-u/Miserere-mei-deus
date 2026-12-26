@@ -218,3 +218,5 @@ Defaults taken: the words and sentences of the spec's table shipped as drafts fo
 
 - The undrawn cards of each side sit at its foot, so no gap opens between two named cards.
 - A side that already holds four sends its next card across. None of the seven hazards needs it.
+
+- River meadow stands on the toll bridge's painting until T paints a meadow, as the spec says.
