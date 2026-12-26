@@ -175,15 +175,6 @@ T plays two hazards on a preview build, one with two goals and one with a single
 
 ## Acceptance
 
-- **A4** For all 30 candidates on their graded route, playing only through `playHalf` with the picked die reaches every winning set of cards that free choice of die reaches.
-- **A5** A first touch leaves the session unchanged and returns the change in both totals. A second plays the half. A touch on another half moves the gold and plays nothing.
-- **A6** Taking back a card with no effect restores the totals and puts its die back in its place. A card whose half had an effect refuses.
-- **A7** Over every order of play of the seven hazards, no card changes column or order, and neither column ever holds more than four.
-- **A9** Each of the seven nodes has a painting, and a new Breakwater hazard with none fails the test. A sheet of the seven at 390 wide goes on the build's PR.
-- **A10** In a browser at 360 by 740 and at 390 by 844, each of the seven openings shows every card, die, count and CONFIRM whole, with nothing overlapping and nothing cut.
-- **A11** Every card name in `HAZARD_PUZZLE_CARD_POOL` fits on one line at both sizes, with no dots and no broken word.
-- **A12** A screen reader gets each half as a button that says the card, the half, its numbers, its effects, the die it would take, and whether it can be played or taken back. The two counts read as progress.
-- **A13** The three-round hazard looks and plays as before: its screen tests and its smoke shot do not change, apart from the words of A1.
 - **A14** A locked card is one line and the cards under it have moved up. A used die is gone from the post with no gap, and comes back when its card is taken back. No card or die moves while a finger is down.
 - **A15** A test hand of 12 cards and 10 dice at 390 by 844 shortens the road, scrolls nothing at 12, scrolls the cards at 13, and stacks the dice with counts.
 - **A16** After CONFIRM he stops where the design says, on a full clear, short of steps, short of lamps, and short on a single goal. At the Clifftop chapel, 15 steps and no lamp stop him at the lamp, not at the start, and nothing reads 0%. The result panel and the sound come after, a touch skips to them, and reduced motion shows the end at once. The clock running out does the same.
@@ -209,19 +200,13 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 17 open · 4 closed · next A22
+Measure: 8 open · 13 closed · next A22
 
-- [ ] **341.2** Two touches play a card: the moves behind it · M · closes A4, A5, A6, A7 · needs — · alias: HS1b
-  - Owns: the new `hazard-hand.engine.ts` and its tests. No screen changes. The first unspent die matters to a turn, so the leftmost die of a colour is the one picked.
-- [ ] **341.4** A painting for each of the seven places · S · closes A9 · needs — · alias: HS1d
-  - Owns: the node table beside the road and its crops. Reads `CUTSCENE_SCENES`; adds no image file.
-- [ ] **341.5** The hazard screen: two columns and a post · M · closes A10, A11, A12, A13 · needs 341.2, 341.4 · alias: HS1e
-  - Owns: a new `HazardHand.tsx` with its card, post and CONFIRM bar, mounted by `HazardPuzzleNodeBoard.tsx` in place of `HazardBoard` (the `hazard-puzzle-node` test id stays; the walks wait on it). `useHazardDrag` stays for the dice. Locked cards stay open until 341.6; seven cards fit either way.
-- [ ] **341.6** Locked cards fold and used dice leave · M · closes A14, A15 · needs 341.5 · alias: HS1f
+- [ ] **341.6** Locked cards fold and used dice leave · M · closes A14, A15 · needs — · alias: HS1f
   - Owns: the folded line, the slide, the road's height steps, the stacked dice, and the test hand as a fixture.
-- [ ] **341.7** He walks as far as you built · M · closes A16, A17 · needs 341.5 · alias: HS1g
+- [ ] **341.7** He walks as far as you built · M · closes A16, A17 · needs — · alias: HS1g
   - Owns: the walk between the claim and `HazardPuzzleOutcomePanel.tsx`, `roadStop`, the short sign and the panel's line, the timing of the win and fall sounds.
-- [ ] **341.8** The stakes card teaches the pictures · S · closes A18 · needs 341.5 · alias: HS1h
+- [ ] **341.8** The stakes card teaches the pictures · S · closes A18 · needs — · alias: HS1h
   - Owns: `hazard-rules.copy.ts`, the goal line in `hazard-stakes.engine.ts`, `StakesCard.tsx`, and the node line's move in `app/hazard/index.tsx`. New words, so T merges the PR by hand.
 - [ ] **341.9** One puzzle board everywhere · M · closes A19, A20 · needs 341.6, 341.7, 341.8 · alias: HS1i
   - Owns: `HazardPuzzleDemo.tsx`, the puzzle-only props of `HazardBoard.tsx`, `scripts/hazard-e2e.mjs`, the puzzle routes in `scripts/smoke-screens.mjs`, `docs/playtest-guides/hazard.md`, `docs/game-model.md`.

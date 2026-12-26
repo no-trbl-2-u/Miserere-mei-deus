@@ -12,7 +12,8 @@
 //       `claude=<json [{pr, branch}]>` (stdout when not on Actions).
 //       It also refreshes a mergeable `loop:pr` head that is behind `main` and red on `verify-root`,
 //       `verify-gate` or `judge` where `main` is green (`decideRefresh`, spec 195 A3): a merge commit,
-//       pushed, once per `main` head. `scan --dry-run` prints the picks and merges nothing.
+//       pushed, once per `main` head. The same goes for a head no review check ever ran on: a PR stacked on
+//       another branch gets none, and GitHub's retarget to `main` starts none (`edited` only). `scan --dry-run` prints the picks and merges nothing.
 //   node scripts/pr-resolve.mjs prepare --branch <b>
 //       Pre-run for that Haiku run: check out <b>, merge origin/main, settle
 //       the union files, leave conflict markers in the rest and write their
@@ -213,6 +214,19 @@ export const RESOLVE_LABELS = ['loop:pr', 'plot']
  */
 export const REFRESH_CHECKS = ['verify-root', 'root', 'verify-gate', 'judge']
 
+/** Minutes a head waits before "no check on it" is believed: a PR opened a moment ago has none yet either. */
+export const UNCHECKED_AFTER_MIN = 10
+
+/**
+ * Whether no review check ever started on a head (a PR retargeted to `main` after its base merged). Pure.
+ * An unfinished check counts as started: its name is in the map with a null conclusion.
+ * @param {{ baseRefName?: string, headAge?: number, headChecks: Record<string, string|null> }} pr
+ * @returns {boolean} false while the PR still points at another branch, or its head is younger than UNCHECKED_AFTER_MIN.
+ */
+export function neverChecked({ baseRefName, headAge = 0, headChecks }) {
+  return baseRefName === 'main' && headAge >= UNCHECKED_AFTER_MIN && !('judge' in headChecks) && !('verify-gate' in headChecks)
+}
+
 /** Check conclusions that count as red. */
 const RED_CONCLUSIONS = ['failure', 'timed_out', 'cancelled', 'startup_failure']
 
@@ -220,22 +234,25 @@ const RED_CONCLUSIONS = ['failure', 'timed_out', 'cancelled', 'startup_failure']
  * Whether the scan merges `main` into one open PR's head (phase CG1b, A3). Pure.
  *
  * A refresh happens only for a `loop:pr` PR that merges cleanly, whose head does not yet contain the
- * current `main` head, and that is red on a REFRESH_CHECKS check which is green on `main`. A head that
+ * current `main` head, and that is red on a REFRESH_CHECKS check which is green on `main`, or was never
+ * checked at all (`neverChecked`: the merge commit's push starts its checks). A head that
  * already contains `main` was refreshed for it (the merge commit is the record), so a PR red on its own
  * change is merged at most once per `main` head. A `plot` PR and a CONFLICTING one are left alone (T merges
  * plot PRs, D101; the conflict path settles the other).
  *
- * @param {{ labels: string[], mergeable: string, behind: boolean, headChecks: Record<string, string|null>, mainChecks: Record<string, string|null> }} pr
- *   check maps are check name to latest conclusion (null while unfinished); `behind` is true when `origin/main` is not an ancestor of the head.
+ * @param {{ labels: string[], mergeable: string, behind: boolean, headChecks: Record<string, string|null>, mainChecks: Record<string, string|null>, baseRefName?: string, headAge?: number }} pr
+ *   check maps are check name to latest conclusion (null while unfinished); `behind` is true when `origin/main` is not an ancestor of the head;
+ *   `headAge` is the minutes since the head was committed.
  * @returns {{ refresh: boolean, reason: string, checks: string[] }} the verdict, why, and the red checks `main` has green.
  * @example decideRefresh({ labels: ['plot'], mergeable: 'MERGEABLE', behind: true, headChecks: {}, mainChecks: {} }).reason // 'plot'
  */
-export function decideRefresh({ labels, mergeable, behind, headChecks, mainChecks }) {
+export function decideRefresh({ labels, mergeable, behind, headChecks, mainChecks, baseRefName, headAge }) {
   const no = (reason) => ({ refresh: false, reason, checks: [] })
   if (labels.includes('plot')) return no('plot')
   if (!labels.includes('loop:pr')) return no('not-loop')
   if (mergeable === 'CONFLICTING') return no('conflict')
   if (!behind) return no('current')
+  if (neverChecked({ baseRefName, headAge, headChecks })) return { refresh: true, reason: 'never-checked', checks: [] }
   const red = REFRESH_CHECKS.filter((c) => RED_CONCLUSIONS.includes(headChecks[c]))
   if (red.length === 0) return no('not-red')
   const checks = red.filter((c) => mainChecks[c] === 'success')
@@ -289,8 +306,8 @@ function mainRootConclusion() {
  * One open PR's turn in the scan's refresh path (phase CG1b, A3): decide, then (unless a dry run) merge main
  * into its head in an isolated worktree and push. Injected `deps` keep git and GitHub out of the logic.
  *
- * @param {{ number: number, headRefName: string, headRefOid: string, mergeable: string, labels?: { name: string }[] }} pr
- * @param {{ fetch: (branch: string) => void, behind: (branch: string) => boolean, checks: (sha: string) => Record<string, string|null>, mainChecks: () => Record<string, string|null>, update: (branch: string) => { state: string, head?: string, rest?: string[] }, dryRun: boolean, log: (line: string) => void }} deps
+ * @param {{ number: number, headRefName: string, headRefOid: string, mergeable: string, baseRefName?: string, labels?: { name: string }[] }} pr
+ * @param {{ fetch: (branch: string) => void, behind: (branch: string) => boolean, headAge: (branch: string) => number, checks: (sha: string) => Record<string, string|null>, mainChecks: () => Record<string, string|null>, update: (branch: string) => { state: string, head?: string, rest?: string[] }, dryRun: boolean, log: (line: string) => void }} deps
  * @returns {{ refresh: boolean, reason: string, state?: string }} what happened.
  */
 export function refreshPr(pr, deps) {
@@ -299,12 +316,13 @@ export function refreshPr(pr, deps) {
   deps.fetch(branch)
   const behind = deps.behind(branch)
   const d = decideRefresh({
-    labels, mergeable: pr.mergeable, behind,
+    labels, mergeable: pr.mergeable, behind, baseRefName: pr.baseRefName,
+    headAge: behind ? deps.headAge(branch) : 0,
     headChecks: behind && labels.includes('loop:pr') ? deps.checks(pr.headRefOid) : {},
     mainChecks: deps.mainChecks(),
   })
   if (!d.refresh) return { refresh: false, reason: d.reason }
-  const why = `${d.checks.join(', ')} red here, main's latest verify-root green`
+  const why = d.reason === 'never-checked' ? 'no review check ever ran on this head' : `${d.checks.join(', ')} red here, main's latest verify-root green`
   if (deps.dryRun) {
     deps.log(`#${pr.number} ${branch}: would refresh (${why})`)
     return { refresh: true, reason: 'dry-run' }
@@ -322,7 +340,7 @@ function listResolvable() {
   for (const label of RESOLVE_LABELS) {
     const prs = JSON.parse(
       gh(['pr', 'list', '--state', 'open', '--label', label,
-        '--json', 'number,headRefName,headRefOid,mergeable,isCrossRepository,labels']),
+        '--json', 'number,headRefName,headRefOid,baseRefName,mergeable,isCrossRepository,labels']),
     )
     for (const p of prs) if (!p.isCrossRepository) seen.set(p.number, p)
   }
@@ -513,6 +531,7 @@ async function main() {
     const refreshDeps = {
       fetch: (branch) => git(['fetch', 'origin', 'main', branch]),
       behind: (branch) => spawnSync('git', ['merge-base', '--is-ancestor', 'origin/main', `origin/${branch}`], { cwd: ROOT }).status !== 0,
+      headAge: (branch) => (Date.now() / 1000 - Number(git(['log', '-1', '--format=%ct', `origin/${branch}`]))) / 60,
       checks: checkConclusions,
       mainChecks: () => (mainChecks ??= mainChecksFrom(mainRootConclusion())),
       update: (branch) => updateBranchIsolated(branch),
@@ -522,7 +541,7 @@ async function main() {
     for (const pr of openLoopPrs()) {
       const branch = pr.headRefName
       if (pr.mergeable !== 'CONFLICTING') {
-        // A3: a head red on an old main's inherited failure is refreshed (a merge commit, never a force).
+        // A3: a head red on an old main's inherited failure, or never checked, is refreshed (a merge commit, never a force).
         try {
           refreshPr(pr, refreshDeps)
         } catch (err) {

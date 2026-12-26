@@ -79,7 +79,7 @@ export const lanternDeepLayout: MapLayout = {
         // ── c2 ──
         { id: 'ld-6',  ...at('ld-6'),  label: 'The West Tunnel', description: 'Debtors dig the tunnel by the foot. A dead man\'s feet pass to his children.' },
         { id: 'ld-7',  ...at('ld-7'),  label: 'The Crystal Grotto', description: 'Crystals that hold no light of their own. In them you see yourself, and no one sees you.' },
-        { id: 'ld-8',  ...at('ld-8'),  label: 'The Central Aqueduct', description: 'A Breakwater man, lost before the town boat, hangs in the jelly. His coat\'s elbow is darned.' },
+        { id: 'ld-8',  ...at('ld-8'),  label: 'The Central Aqueduct', description: 'A Breakwater man, lost before the town boat, hangs in the water. His coat\'s elbow is darned.' },
         { id: 'ld-9',  ...at('ld-9'),  label: 'The Sleeping Giant', description: 'The giant sleeps under the largest piece and casts no shadow. When the light dims, it stirs.' },
         // ── c3 ──
         { id: 'ld-10', ...at('ld-10'), label: 'The Market Grotto', description: 'Light is sold here by the hour and candles weighed like flour. Everyone who buys it is thin.' },

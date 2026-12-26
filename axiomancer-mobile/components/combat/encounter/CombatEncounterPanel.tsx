@@ -61,7 +61,7 @@ import { buildRevealVM } from '@/state/presenters/encounter-reveal.engine';
 import { fightRecorder } from '@/lib/fightRecorder';
 import { getEncounterEnemyArt } from '@/assets/images/enemies';
 import {
-    buildCombatViewModel, rewardCardVMs, STANCE_COLORS,
+    buildCombatViewModel, effectTipMeta, rewardCardVMs, STANCE_COLORS,
     selectCombatLogHistory, NO_DANGERS_SEEN, signatureInfoLines, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
     COMBAT_BADGE_SIGNATURE, COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, boardGlossA11yParts,
@@ -1142,7 +1142,7 @@ export function CombatEncounterPanel({
                         testID="combat-effect-tip"
                         onPress={() => setTipEffect(null)}
                         accessibilityRole="button"
-                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, tipEffect.noBadge ? null : `intensity ${tipEffect.intensity} · ${tipEffect.duration} turns left`)}
+                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, effectTipMeta(tipEffect))}
                     >
                         <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }]}>
                             {/* corner brackets */}
@@ -1157,9 +1157,7 @@ export function CombatEncounterPanel({
                             {tipEffect.gloss && <Text style={styles.tipGloss}>{tipEffect.gloss}</Text>}
                             {/* A chip with no badge (UNBROKEN, the lamp, the bait) has no stack or clock to print. */}
                             {tipEffect.noBadge ? null : (
-                                <Text style={styles.tipMeta}>
-                                    {`intensity ${tipEffect.intensity} · ${tipEffect.duration} turns left`}
-                                </Text>
+                                <Text style={styles.tipMeta} testID="combat-effect-tip-meta">{effectTipMeta(tipEffect)}</Text>
                             )}
                             <View style={styles.tipBadgeWrap} pointerEvents="none">
                                 <Svg width={128} height={30} viewBox="0 0 128 30">

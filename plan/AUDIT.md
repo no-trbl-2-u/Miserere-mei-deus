@@ -102,6 +102,20 @@
 
 ## Pending
 
+### [ ] [tests] `CombatBoard.program-cards.test.tsx:147`: The fit check asserts `2 * X_STEP_MIN_W + 4 <= 92` against a hard-coded 92, never the rendered card… (PR #2387 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2387 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2387#issuecomment-8088460614). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.program-cards.test.tsx:147`: [tests] The fit check asserts `2 * X_STEP_MIN_W + 4 <= 92` against a hard-coded 92, never the rendered card width, so it cannot fail if the card or buttons change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hazard-hand.engine.test.ts:189`: A6 branches on `preview.locks`, which the source defines as `effects.length > 0`, so the… (PR #2388 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2388 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2388#issuecomment-8092798045). `axiomancer-mobile/state/presenters/__tests__/hazard-hand.engine.test.ts:189`: [tests] A6 branches on `preview.locks`, which the source defines as `effects.length > 0`, so the expectation comes from the code under test; nothing asserts that a half which draws a card or changes a die is locked, or that both branches run.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `HazardOverlays.tsx:313`: The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it… (PR #2372 review, 2026-12-26)
 - category: process
 - impact: 5
@@ -1680,12 +1694,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: the ledger test pins the four door foes, the Beaconward at bc-15 included.
 
-### [ ] [process] `lantern-deep.layout.ts:82`: The ld-8 blurb still says a Breakwater man "hangs in the jelly", but the node now draws the Green… (PR #2130 review, 2026-12-22)
+### [x] [process] `lantern-deep.layout.ts:82`: The ld-8 blurb still says a Breakwater man "hangs in the jelly", but the node now draws the Green… (PR #2130 review, 2026-12-22)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2130 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2130#issuecomment-7942225911). `axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:82`: [control] The ld-8 blurb still says a Breakwater man "hangs in the jelly", but the node now draws the Green Jelly or the Lampwright (`LD_ELITE_DRAWS`), so half of runs show a jelly blurb over a Lampwright fight. This file is not in the diff, so no inline comment.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the blurb says he "hangs in the water", which fits the Green Jelly and the Lampwright both.
 
 ### [x] [tests] `lantern-deep.engine.test.ts:120`: The loosened portrait check is true for any registered foe and passes on the merge base… (PR #2130 review, 2026-12-22)
 - category: tests
@@ -1839,19 +1854,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: already fixed on main: 27d56e064 restored the rows.
 
-### [ ] [finding] `content.ts:942`: The Beacon Crags stair prompt says "I have counted them" without placing the count before the fall, as its siblings at 829 and 1137 now do (PR #2088 review, 2026-12-21)
+### [x] [finding] `content.ts:942`: The Beacon Crags stair prompt says "I have counted them" without placing the count before the fall, as its siblings at 829 and 1137 now do (PR #2088 review, 2026-12-21)
 - category: content
 - impact: 4
 - ease: 9
 - detail: LOW from the `pass` verdict on #2088 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2088#issuecomment-7899497267). `axiomancer-mechanics/src/World/MapEvents/content.ts:942`: the narrator never left the Deep (spec 317 ruling R1), so a count made on this stair has to be one he made before the Lamp fell. Swaps CH1-07 and CH1-12 reworded the other two stairs to say so; this one was missed.
 - next: `/iterate`: reword in the voice of the CH1-07 and CH1-12 swaps, then update `narrative.md` and `narrative-extract.json`.
+- closed 2026-12-26: fixed: "I counted them before the Lamp came down", so the count stands before the narrator stayed in the Deep.
 
-### [ ] [finding] `hazard.content.ts:174`: The Rising Water now comes "in over the rock", but its safe note, route names and id still describe an interior gallery (PR #2088 review, 2026-12-21)
+### [x] [finding] `hazard.content.ts:174`: The Rising Water now comes "in over the rock", but its safe note, route names and id still describe an interior gallery (PR #2088 review, 2026-12-21)
 - category: content
 - impact: 4
 - ease: 7
 - detail: LOW from the `pass` verdict on #2088. `axiomancer-mechanics/src/World/Hazard/hazard.content.ts:174`: swap CH1-35 moved the scenario onto the open reef (SC-36), but `safeBoardNote` "wade the long gallery before it fills", `safeRouteName` "THE LONG GALLERY", `riskRouteName` "THE DROWNED DOOR" and the id `flooded-undercroft` still put it indoors. Keep the id, since saves and tests key on it; reword the three display strings only.
 - next: `/iterate`: reword the three strings, re-run check-prose and hazard.engine.test.
+- closed 2026-12-26: fixed: THE LONG REEF and THE DROWNED GAP, with their note and the one line that still named a door; the id stays.
 
 ### [x] [tests] `CombatCombatantPane.lamplighter.test.tsx:31`: The test cannot fail; the #2088 diff only renamed its fixture and titles (PR #2088 review, 2026-12-21)
 - category: tests
@@ -2672,11 +2689,12 @@
 - next: either add the file with its header, or take the two mentions out of `plan/README.md` (through a pending file).
 - closed 2026-12-24: fixed: `plan/pending/audit-stale-paths.md` takes both mentions out at settle.
 
-### [ ] [contract] Two review-pipeline gaps: a merge-job race, and no checks on a stacked PR (session ccfe163b, 2026-12-24)
+### [x] [contract] Two review-pipeline gaps: a merge-job race, and no checks on a stacked PR (session ccfe163b, 2026-12-24)
 - category: contract
 - impact: 5
 - ease: 5
 - next: T call, the pipeline is T's. (1) On #2262 `gh pr merge --auto` failed "Pull request is in unstable status" because the PR's checks had already finished; one re-run merged it; a retry or a plain merge on that refusal would close it. (2) A PR stacked on a branch in review (`skills/next/land.md` §4) gets no verify check and no review when GitHub retargets it to `main` (that fires `edited` only); #2260, #2261, #2263 to #2266 and #2268 each needed a merge of `main` and a push. ([loop-call] for T: a pipeline change.)
+- closed 2026-12-26: fixed, held for T's merge: (1) a refused `--auto` whose checks have ended asks for the same merge at once, pinned to the reviewed head; (2) `pr-resolve`'s scan merges `main` once into a PR no review check ever ran on, so its checks start.
 
 ### [ ] [content] Thirteen calls for T from the Chapter 1 pilot (session ccfe163b, 2026-12-24)
 - category: content
@@ -2684,12 +2702,13 @@
 - ease: 4
 - next: T call on each. (1) Since #2260, a fights-only clear meets the Creditor at level 30, not 31, and half-upgraded Blood Price wins 30% (was 55%), under the boss band (335.4, #2264): accept until Chapter 4, or plot a fix. (2) The Saint's door has no player-level check (`BW_DOOR_LEVEL` is his level only): leave, warn or gate. (3) A Breakwater hazard's scenario and intro lines are written (#2256) but never shown, since the puzzle board skips the route pick: show them or cut them. (4) Many provenance records give "Open source" as the licence and the theme's gives none; the credits sheet prints them as written: T supplies the real terms, then `node scripts/build-credits.mjs`. (5) "About 70%" for the Saint was built as the whole run, a retry after a first loss counted (68%); the first fight alone is 52% (#2266): say which was meant. (6) Against the Saint a hand can fill with Barnacles that cannot be shed (164 of 296 fights reached five or more Curses, 28 of those won): keep or soften. (7) The seven fight sounds (#2259) were picked by name, length and pitch, never heard; "win" plays at 0.75 speed, "win" and "reward" overlap on the victory screen, and "hit" plays on a self-sacrifice (#2265): listen and rule. (8) The Breakwater's four quests are one questline, so the Chronicle shows one finished errand per chapter while the Completed list shows four (#2258): one line or four. (9) The chapter-complete picture's Relics total went from 0/6 to 0/10 in #2261's re-stamp, with no cause in that diff: look once. (10) The Chronicle no longer lists a level gained, a new continent or a dialogue, and a fight row no longer shows XP (#2263; the spec named fights, falls and errands only): say if any should return. (11) The credits line for the app icon reads "Public domain (icons); SIL Open Font License 1.1 (wordmark face)" under Gustave Doré's name (`assets/images/icon.provenance.json`): split the record so the font's licence sits with the font. (12) The music switch does not mute the sound effects; only the effects volume does (#2250): keep, or tie them. (13) The Settings music hint still says "the theme under the road" (`state/presenters/settings.engine.ts`), though fights and hazards now have their own track (#2254): reword or keep. ([loop-call] for T.)
 
-### [ ] [debt] Three loose ends the Chapter 1 pilot's builders reported (session ccfe163b, 2026-12-24)
+### [x] [debt] Three loose ends the Chapter 1 pilot's builders reported (session ccfe163b, 2026-12-24)
 - category: debt
 - impact: 3
 - ease: 6
 - next: fix or rule out each. (1) The run log writes a finished errand inside `turnInQuestStep`, so a questline whose last step pays on victory or on arrival would log none (none shipped does; reported by #2258's builder, not checked again). (2) The `/combat-playtest` sheet's link for bw-k2 deals the ten opening cards, which win about 1% against the Saint since #2266, so a verdict from that row misleads: give the row a drafted deck at level 9, as the "Fight the Saint Beneath at level 9" link in #2266's body does. (3) In a cloud session `verify:visual` cannot start (the image lacks `chromium_headless_shell-1228`: the `playtest-chrome-mismatch` trap at a second entry point), and the mobile verify runs past the 600 second foreground limit, so the builders ran its legs one at a time, jest in three shards, and left the pictures to CI.
 - note 2026-12-25: partly fixed: (1) ruled out, with a test that every authored questline ends on a turn-in; (3) `smoke-screens` retries once on the image's chromium, with a warning, when the pinned build is missing (the 600 second limit is the session's, untouched). Still open: (2) is T's call: the #2266 link fights the Saint at level 9 but the ledger now meets bw-k2 at level 8, and it would write a deck snapshot into the playtest sheet.
+- closed 2026-12-26: fixed, held for T's merge: (2) the sheet's bw-k2 link now deals the 26 cards, stats and gear a simulated run brought to him at level 8, the level the ledger meets him at. The link carries that deck, and the sheet says so.
 
 ### [x] [docs] Three texts that the Chapter 1 pilot's merges made stale (session ccfe163b, 2026-12-24)
 - category: docs

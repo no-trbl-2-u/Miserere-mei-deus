@@ -15,10 +15,11 @@ import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-han
 import { StyleSheet, type StyleProp, type TextStyle } from 'react-native';
 
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
-import { CardUpgradePicker, HOLD_MS, UPGRADE_A11Y_ACTION } from '@/components/upgrade/CardUpgradePicker';
+import { CardUpgradePicker, HOLD_MS, RELEASE_MS, UPGRADE_A11Y_ACTION } from '@/components/upgrade/CardUpgradePicker';
 import { getCardById, nextUpgradeId, upgradableCardIds } from '@mechanics';
 import { cardUpgradePreviewVM, cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
+import { holdToUpgrade } from '@/test-utils/cardUpgrade';
 import { DEFAULT_THEME_ID, THEME_SPECS } from '@/theme/palette';
 
 /** The upgrade screen's gold: the default theme's sulfur. */
@@ -228,6 +229,43 @@ describe('CardUpgradePicker: the string of beads', () => {
         expect(onConfirm).toHaveBeenCalledWith(ROWS[1].cardId);
     });
 
+    it('a closed ring waits for the lift: nothing is upgraded, and the screen stays, while the finger is down (339 A22)', () => {
+        const onConfirm = jest.fn();
+        render(<CardUpgradePicker rows={ROWS} onConfirm={onConfirm} />);
+        const hold = screen.getByTestId('card-upgrade-hold');
+        fireEvent(hold, 'pressIn');
+        act(() => { jest.advanceTimersByTime(HOLD_MS * 5); });
+        expect(onConfirm).not.toHaveBeenCalled();
+        // The closed ring stays full, so the player sees that it is ready.
+        expect(screen.getByTestId('card-upgrade-hold-ring')).toBeTruthy();
+        // The lift's own click comes before the commit, and lands on HOLD.
+        fireEvent(hold, 'pressOut');
+        expect(onConfirm).not.toHaveBeenCalled();
+        fireEvent.press(hold);
+        expect(onConfirm).not.toHaveBeenCalled();
+        act(() => { jest.advanceTimersByTime(RELEASE_MS); });
+        expect(onConfirm).toHaveBeenCalledTimes(1);
+        expect(onConfirm).toHaveBeenCalledWith(ROWS[0].cardId);
+        expect(screen.queryByTestId('card-upgrade-hold-ring')).toBeNull();
+        // A second hold starts afresh.
+        fireEvent(hold, 'pressIn');
+        fireEvent(hold, 'pressOut');
+        act(() => { jest.advanceTimersByTime(HOLD_MS * 2); });
+        expect(onConfirm).toHaveBeenCalledTimes(1);
+    });
+
+    it('leaving the screen between the lift and the commit upgrades nothing', () => {
+        const onConfirm = jest.fn();
+        const { unmount } = render(<CardUpgradePicker rows={ROWS} onConfirm={onConfirm} />);
+        const hold = screen.getByTestId('card-upgrade-hold');
+        fireEvent(hold, 'pressIn');
+        act(() => { jest.advanceTimersByTime(HOLD_MS); });
+        fireEvent(hold, 'pressOut');
+        unmount();
+        act(() => { jest.advanceTimersByTime(HOLD_MS); });
+        expect(onConfirm).not.toHaveBeenCalled();
+    });
+
     it('turning the wheel mid-hold empties the ring (A14)', () => {
         const onConfirm = jest.fn();
         render(<CardUpgradePicker rows={ROWS} onConfirm={onConfirm} />);
@@ -271,8 +309,7 @@ describe('CardUpgradePicker: the string of beads', () => {
         expectCentre(one[0].cardId);
         const actions = screen.getByTestId('card-upgrade-centre').props.accessibilityActions as { name: string }[];
         expect(actions.map((a) => a.name)).toEqual([UPGRADE_A11Y_ACTION]);
-        fireEvent(screen.getByTestId('card-upgrade-hold'), 'pressIn');
-        act(() => { jest.advanceTimersByTime(HOLD_MS); });
+        holdToUpgrade();
         expect(onConfirm).toHaveBeenCalledWith(one[0].cardId);
     });
 

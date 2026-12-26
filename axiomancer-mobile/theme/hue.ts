@@ -179,6 +179,22 @@ export const HUE = {
     roadLoss: '#f0a93c',
     roadMet: '#ffe9a8',
 
+    // The hazard's two-column hand: a paper per card colour, and the post the
+    // dice stand in.
+    hzPaperRed: '#ecc9b6',
+    hzPaperBlue: '#d3d9da',
+    hzPaperPurple: '#dcd3cf',
+    hzPaperGold: '#e6d9ae',
+    hzNameInk: '#fff6e4',
+    hzPlate: '#1b150b',
+    hzRingDark: '#2b1a05',
+    hzPost: '#4a3420',
+    hzPostSlot: '#0d0906',
+    hzPostSlotEdge: '#5e4a2c',
+    hzBack: '#2b2016',
+    hzBackEdge: '#a08a66',
+    hzBackLine: '#6b5a42',
+
     // Danger-card scene art
     artStone: '#1d1813',
     artSmoke: '#2a231b',

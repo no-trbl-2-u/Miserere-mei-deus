@@ -30,6 +30,9 @@ export type { HazardCardValidation } from './hazard.card-validate';
 // ── Seeded RNG ─────────────────────────────────────────────────────────────
 export { seedRng } from './hazard.rng';
 
+// ── The scar and its mend ───────────────────────────────────────────────────
+export { HAZARD_SCAR_FLAG_PREFIX, bankedScarMagnitude, mendHazardScar } from './hazard-scar';
+
 // ── Tuning ─────────────────────────────────────────────────────────────────
 export { HAZARD_TUNING } from './hazard.tuning';
 

@@ -122,7 +122,6 @@ const QUEST_OBJECTIVE_CONTENT: Record<string, TooltipContent> = {
     active: {
         title: 'ACTIVE QUEST',
         body: 'a thread you are currently pulling on. complete each objective to advance; consequences may carry forward into the world.',
-        footnote: 'progress lives in player.quests',
     },
     completed: {
         title: 'COMPLETED QUEST',

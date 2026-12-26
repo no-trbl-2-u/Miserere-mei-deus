@@ -711,7 +711,8 @@ levels under each lord; their numbers were set against a player at the lord's le
   beside a locked "???" slot). Card removal is the village's.
 - **The village** (one per region, near its exit; `World/Village/`,
   `VILLAGE_TUNING`) is a hub of three counters. A paid rest heals 25% of
-  maximum VITAE for 6 shillings, once per visit. The card shop offers three
+  maximum VITAE for 6 shillings, once per visit; it mends a hazard's scar
+  first, so a scarred player at full VITAE may pay for it. The card shop offers three
   cards from the player's reward pool at 6 shillings each, seeded by the run
   and the node so a village offers the same three all run (each sells once a
   visit), and removes a card for 5, 10, 15 … shillings
@@ -737,7 +738,8 @@ levels under each lord; their numbers were set against a player at the lord's le
 - **The hazard minigame** (`World/Hazard/`): a ten-card deck
   (`hazardLiveDeck()`, `HAZARD_DECK` less its puzzle-only cards) and four dice rolled once; the player fills the route's meters with FORCE
   and ESCAPE cards for shillings or VITAE. A failure scars: maximum VITAE
-  drops (`HAZARD_MAXHP_SCAR`) until the next rest.
+  drops (`HAZARD_MAXHP_SCAR`) until the next rest, at a rest place or an
+  inn (`mendHazardScar`).
 - **The hazard puzzle demos** (`World/Hazard/puzzle/`, dev menu only): a
   hazard played as one fixed round with no roll, on the same cards and dice.
   A layout sets the hand, a reserve the DRAW cards pull from, the dice, a goal

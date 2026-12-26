@@ -238,7 +238,7 @@ export interface CardUpgrade {
  *
  * @property id              - Unique identifier for this card.
  * @property name            - Display name.
- * @property description     - Flavor text or lore.
+ * @property description     - Flavor text or lore, shown to the player ('' = none).
  * @property color           - The card's colour (heart/body/mind),
  *                              or 'any' for the grey office's colourless cards.
  * @property tier            - 1 / 2 / 3, mirrors the effect tier system.

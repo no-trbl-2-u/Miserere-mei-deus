@@ -100,6 +100,7 @@ export function buildRows(fights, measured, baseUrl = DEFAULT_BASE_URL) {
     level: `L${f.playerLevel} v L${f.enemyLevel}`,
     numbers: measuredFor(measured?.cells, f.fight),
     link: fixtureLink(baseUrl, f.fixture),
+    ...(f.built ? { built: true } : {}),
   }))
 }
 
@@ -121,6 +122,10 @@ const fightLabel = (r) => `${r.nodeId} ${r.foe}${r.isBoss ? ' (door)' : ''}`
 const newRunText = (r) => (r.numbers?.newRun ? cellText(r.numbers.newRun) : 'not measured')
 const worstText = (r) => (r.numbers?.worst ? `${cellText(r.numbers.worst)} (${r.numbers.worst.deck} ${r.numbers.worst.spread})` : 'not measured')
 
+/** What the sheet says of a link that deals a deck a run built: its new-run number is another deck's. */
+const builtLines = (rows) => rows.filter((r) => r.built).map((r) =>
+  `Row ${r.n} (${r.nodeId}) deals the deck, stats and gear a whole run built, not the opening deck its new-run number was measured with.`)
+
 /** The one-screen sheet T plays from. */
 export function renderSheet(rows, { measured, sim, date }) {
   const out = [
@@ -130,6 +135,7 @@ export function renderSheet(rows, { measured, sim, date }) {
     chapterLine(sim),
     '',
     'Open each link in the web build (dev tools on). It stands you on the node at the level a full clear brings, stats spent evenly, and opens the fight.',
+    ...builtLines(rows),
     '',
     '| # | fight | you v it | new run (grey, even) | closest to death | play |',
     '|---|---|---|---|---|---|',

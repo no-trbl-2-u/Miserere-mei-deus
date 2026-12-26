@@ -34,7 +34,7 @@ export function globalDurationLine(): string {
 export function programLifecycle(card: Pick<Card, 'cardType'>): string {
     switch (card.cardType) {
         case 'global':
-            return `Global: stays in play and fires on its trigger. ${globalDurationLine()}. Copies stack (experimental).`;
+            return `Global: stays in play and fires on its trigger. ${globalDurationLine()}. Copies stack.`;
         case 'curse':
             return 'Curse: holds a hand slot until played. It cannot be scrapped.';
         default:

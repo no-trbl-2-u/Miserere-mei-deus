@@ -20,11 +20,10 @@ describe('COMBAT_CARDS: library coverage', () => {
         expect(COMBAT_CARDS).toHaveLength(cardLibrary.length);
     });
 
-    it('every entry has a non-empty id, name, description', () => {
+    it('every entry has a non-empty id and name', () => {
         for (const card of COMBAT_CARDS) {
             expect(card.id.length).toBeGreaterThan(0);
             expect(card.name.length).toBeGreaterThan(0);
-            expect(card.description.length).toBeGreaterThan(0);
         }
     });
 

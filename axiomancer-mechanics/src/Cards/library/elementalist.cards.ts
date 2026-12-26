@@ -77,8 +77,6 @@ function turnGlobal(text: string, body: (c: ProgramCtx) => void, stormGrowth?: n
     return { global: { trigger: 'turn', text, run: c => body(c), ...(stormGrowth ? { stormGrowth } : {}) } };
 }
 
-const SUB_LANE: Record<string, string> = { P: 'Payoff', E: 'Engine', M: 'Misc' };
-
 const ENTRIES: Entry[] = [
     // ── PAYOFF: benefits for having the elements up ──────────────────────────
     { slot: 'P-01', option: 'b', name: 'Strike the Burning', type: 'attack', color: RED, rank: 3, program: u => ({
@@ -233,7 +231,7 @@ function toCard(e: Entry): Card {
         id: idOf(e),
         name: e.name,
         color: e.color,
-        description: `Elementalist trial card, ${SUB_LANE[e.slot[0]]} sub-lane.`,
+        description: '',
         tier: 1, rank: e.rank ?? 1, cardType: e.type,
         targetType: e.color === BLUE ? 'self' : 'enemy',
         program: e.program(upgradeScale(0)),

@@ -1952,6 +1952,9 @@ function paidLine(sourceCard?: Card): string | null {
     return parts.length ? parts.join('  +  ') : null;
 }
 
+/** A zero-width space: a narrow column may break the line here and nowhere inside the word beside it. */
+export const LINE_BREAK_HERE = '\u200B';
+
 /** Honest card DETAIL view-model (inspect modal) — the CORE plus the +DIE row
  *  fields, which carry what the face can't: the FULL paid line. */
 export function detailStats(card: CombatCard, sourceCard?: Card): CombatCardDetailVM {
@@ -1970,7 +1973,7 @@ export function detailStats(card: CombatCard, sourceCard?: Card): CombatCardDeta
         : `Only a ${STANCE} or WILD die can power this card.`;
     // The colour law rides the ◆ row's tag, the row whose decision it changes.
     const freeTag = 'NO DIE';
-    const paidTag = `+DIE · ${STANCE}/WILD`;
+    const paidTag = `+DIE · ${STANCE}/${LINE_BREAK_HERE}WILD`;
     return {
         ...core, freePill, diePaidLine, colorLawHint,
         freeTag, paidTag,
@@ -2523,7 +2526,20 @@ function lampSpan(e: CombatEffectChipVM): string {
 /** A status chip's a11y line. Weather has no turn count: it lasts the combat
  *  (drifting down on its own), so it never reads "0 turns left". */
 export function effectChipA11y(e: CombatEffectChipVM): string {
-    const span = e.effectId.startsWith('weather-') ? 'lasts the combat'
+    // A state chip (no badge) has no intensity to speak.
+    const amount = e.noBadge ? '' : `, intensity ${e.intensity}${e.unit ?? ''}`;
+    return `${e.glyph.label}${amount}, ${effectSpan(e)}${e.caption ? `. ${e.caption}` : ''}`;
+}
+
+/** The effect popup's meta line: the chip's own number and span. Null for a
+ *  state chip (UNBROKEN, the lamp, the bait), which has no count to print. */
+export function effectTipMeta(e: CombatEffectChipVM): string | null {
+    return e.noBadge ? null : `intensity ${e.intensity}${e.unit ?? ''} · ${effectSpan(e)}`;
+}
+
+/** How long a status lasts, in words: the one wording the chip speaks and the popup prints. */
+function effectSpan(e: CombatEffectChipVM): string {
+    return e.effectId.startsWith('weather-') ? 'lasts the combat'
         : e.effectId === 'spike-thorns' ? 'drops by 1 each round'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"
@@ -2536,9 +2552,6 @@ export function effectChipA11y(e: CombatEffectChipVM): string {
         : e.effectId === 'enemy-counter-tide' ? "rises each foe turn until a DANGER moves it"
         : e.effectId.startsWith('enemy-counter-') ? (ENEMY_WORD_SPAN[e.effectId] ?? 'a count that lasts the fight')
         : ENEMY_WORD_SPAN[e.effectId] ?? (e.effectId.startsWith('enemy-word-') && e.duration <= 0 ? "until the foe's next turn" : `${e.duration} turns left`);
-    // A state chip (no badge) has no intensity to speak.
-    const amount = e.noBadge ? '' : `, intensity ${e.intensity}${e.unit ?? ''}`;
-    return `${e.glyph.label}${amount}, ${span}${e.caption ? `. ${e.caption}` : ''}`;
 }
 
 /** The colour a plain hit floats in, on either side: white, so colour alone
@@ -2600,7 +2613,7 @@ function scaledCardVM(uid: string, card: CombatCard, stats: PlayerStats): Combat
             bottomDamagePreview: card.bottomDamagePreview,
             face,
             detail: detailStats(card, sourceCard),
-            flavor: sourceCard?.description ?? null,
+            flavor: sourceCard?.description || null,
         };
 }
 

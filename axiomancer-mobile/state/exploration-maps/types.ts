@@ -84,4 +84,12 @@ export interface MapLayout {
     /** The sheet this map is drawn on — canvas size and plate. */
     sheet: MapSheet;
     nodes: readonly NodeLayout[];
+    /**
+     * Roads drawn bent, so they stay clear of a place they do not join. Keyed
+     * by the road's two node ids as `<from>|<to>`; the points, in sheet units
+     * and in order from `<from>`, are what the drawn road passes through. A
+     * road not named here is drawn straight. Presentation only: which roads
+     * exist is the engine's.
+     */
+    bends?: Readonly<Record<string, readonly { x: number; y: number }[]>>;
 }
