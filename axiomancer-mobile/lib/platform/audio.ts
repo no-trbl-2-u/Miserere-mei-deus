@@ -54,8 +54,33 @@ export function configureGameAudio(): void {
 /** A bundled asset id, as `require('...mp3')` returns. */
 export type AudioAsset = number;
 
+/**
+ * A player whose sound may be stopped before it starts.
+ *
+ * In a browser `play()` answers with a promise, and a `pause()` that comes
+ * first rejects it with an `AbortError`. `expo-audio` drops that promise, so
+ * the rejection reached the crash handler as if the game had failed. It is
+ * answered here, on the player's own audio element, for that one error alone:
+ * any other rejection goes on to be reported.
+ */
+function createPlayer(source: AudioAsset): AudioPlayer {
+    const player = createAudioPlayer(source);
+    const media = (player as unknown as { media?: Pick<HTMLMediaElement, 'play'> }).media;
+    if (Platform.OS !== 'web' || typeof media?.play !== 'function') return player;
+    const play = media.play.bind(media);
+    media.play = () => {
+        const started = play();
+        // Older browsers answer nothing.
+        void started?.catch((err: unknown) => {
+            if ((err as { name?: unknown } | null)?.name !== 'AbortError') throw err;
+        });
+        return started;
+    };
+    return player;
+}
+
 export function createLoopingPlayer(source: AudioAsset): LoopingPlayer {
-    const player: AudioPlayer = createAudioPlayer(source);
+    const player: AudioPlayer = createPlayer(source);
     player.loop = true;
     player.volume = 0;
     return {
@@ -109,7 +134,7 @@ export function playEffect(id: EffectId): void {
         if (player) {
             void Promise.resolve(player.seekTo(0)).catch(() => undefined);
         } else {
-            player = createAudioPlayer(source);
+            player = createPlayer(source);
             effectPlayers.set(id, player);
         }
         player.volume = volume;

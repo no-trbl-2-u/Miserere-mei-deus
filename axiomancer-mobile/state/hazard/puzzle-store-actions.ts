@@ -3,7 +3,8 @@
  * local state (a puzzle is never saved, like a mid-hazard dev entry); only
  * the outcome touches the game state, through the engine's claim:
  * XP through the reducer (so level-ups fire), items through `grantItem`, the
- * scar as a `hazard-scar:` flag a rest mends, VITAE never below 1.
+ * scar as a `hazard-scar:` flag a rest mends, VITAE never below 1. A puzzle
+ * reached on the map spends its node in the same write.
  */
 
 import {
@@ -15,6 +16,8 @@ import {
     type HazardRouteKey,
 } from '@mechanics';
 
+import { settledPlace } from '../hosted-place';
+import { offerCompletedQuestExtrasAction } from '../quest/store-actions';
 import { resolveMinigameSeed } from '../minigame-seeds';
 import { recordHazardEnded, recordItemGained, recordNodeResolved, recordProgress } from '../run-log';
 import type { AppStore } from '../store';
@@ -47,7 +50,12 @@ export function claimHazardPuzzleAction(
         seed: resolveMinigameSeed('hazard', seed, globalThis.__AXM_HAZARD_SEED__),
     });
     const claim = claimHazardPuzzleOutcome(state, outcome);
-    store.setState({ player: claim.state.player, flags: claim.state.flags } as never);
+    const hazard = store.getState().hazard;
+    store.setState({
+        ...settledPlace(claim.state, 'hazard', hazard?.arrival),
+        flags: claim.state.flags,
+        hazard: { ...hazard, session: hazard?.session ?? null, arrival: null },
+    } as never);
     try {
         store.getState().save();
     } catch {
@@ -63,5 +71,6 @@ export function claimHazardPuzzleAction(
     recordNodeResolved(store, outcome.completed ? 'hazard-cleared' : 'hazard-failed');
     recordProgress(store, state.player, 'hazard');
     for (const item of outcome.items) recordItemGained(store, item, 'hazard');
+    offerCompletedQuestExtrasAction(store, state.quests);
     return { outcome, vitaeLost: claim.vitaeLost, scarApplied: claim.scarApplied };
 }

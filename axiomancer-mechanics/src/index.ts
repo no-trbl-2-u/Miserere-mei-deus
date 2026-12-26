@@ -340,7 +340,7 @@ export {
 } from './Game';
 export type {
     StateFixture,
-    GameState, GameStore, PersistenceAdapter, StoreApi,
+    GameState, OwedCardReward, GameStore, PersistenceAdapter, StoreApi,
     DeathCause, DeathResult,
     GameEvent, GameEventEmitter, GameEventHandler,
     CodexEntry, RunLogEntry,
@@ -555,7 +555,7 @@ export {
 export {
     resolveMapEvent,
     settleArrival,
-    answerUnsettledArrival,
+    answerUnsettledArrival, openHostedPlace, settleHostedPlace,
     retreatFromArrival,
     getNodeEventPool,
     getNodePrimaryEventKind,
@@ -569,7 +569,7 @@ export {
     isTravelOpen,
 } from './World';
 export type {
-    MapEventKind, QuestPayload, QuestGiver, TravelPayload, TravelDestination,
+    HostedPlaceKind, MapEventKind, QuestPayload, QuestGiver, TravelPayload, TravelDestination,
     MapEventPayload, ResolvedEvent, ResolveMapEventResult, NodeScene, CutscenePayload,
     Questline, QuestlineStep, QuestlineId, QuestlineSettle, QuestNodeStage, QuestStepView, RouteRef,
     QuestStepState,
