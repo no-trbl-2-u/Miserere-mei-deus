@@ -147,8 +147,10 @@ export default function ExplorationScreen() {
     // The node the player has tapped but not yet confirmed; resolved against
     // the current options so a stale selection (after a move) falls away.
     const selectedOption = useMemo(
-        () => vm.options.find((o) => o.nodeId === selectedNodeId) ?? null,
-        [vm.options, selectedNodeId],
+        () => vm.options.find((o) => o.nodeId === selectedNodeId)
+            ?? vm.farOptions.find((o) => o.nodeId === selectedNodeId)
+            ?? null,
+        [vm.options, vm.farOptions, selectedNodeId],
     );
 
     // A tapped node behind a blocked road: the panel names the road's reason.
@@ -190,6 +192,17 @@ export default function ExplorationScreen() {
                 actions.moveTo(node.id);
                 return;
             }
+            // A visited place further off: a quiet one walks there at once (the
+            // toast names it); one that acts again opens the confirm panel.
+            if (node.farWalk === 'acts') {
+                setSelectedNodeId((prev) => (prev === node.id ? null : node.id));
+                return;
+            }
+            if (node.farWalk === 'quiet') {
+                setSelectedNodeId(null);
+                if (actions.walkTo(node.id).moved) setNodeTip(node.label);
+                return;
+            }
             setNodeTip('walked already');
             return;
         }
@@ -215,12 +228,14 @@ export default function ExplorationScreen() {
         if (selectedNodeId === null) return;
         const node = vm.nodes.find((n) => n.id === selectedNodeId);
         const offered = node !== undefined
-            && (node.kind === 'available' || (node.kind === 'completed' && node.walkable === true && node.actsAgain === true));
+            && (node.kind === 'available'
+                || (node.kind === 'completed' && node.walkable === true && node.actsAgain === true)
+                || (node.kind === 'completed' && node.farWalk === 'acts'));
         if (!node || !offered) {
             setSelectedNodeId(null);
             return;
         }
-        const result = actions.moveTo(node.id);
+        const result = node.farWalk === 'acts' ? actions.walkTo(node.id) : actions.moveTo(node.id);
         setSelectedNodeId(null);
         if (result.moved) {
             // Run-stats: track the deepest node reached (records on move, not
