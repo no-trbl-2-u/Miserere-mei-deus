@@ -340,7 +340,7 @@ export {
 } from './Game';
 export type {
     StateFixture,
-    GameState, GameStore, PersistenceAdapter, StoreApi,
+    GameState, OwedCardReward, GameStore, PersistenceAdapter, StoreApi,
     DeathCause, DeathResult,
     GameEvent, GameEventEmitter, GameEventHandler,
     CodexEntry, RunLogEntry,

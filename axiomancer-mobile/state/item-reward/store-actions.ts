@@ -208,6 +208,8 @@ export function commitItemRewardAction(
         player,
         itemReward: { queue: rest },
     };
+    // The answer to an elite's relic settles what its fight still owed.
+    if (state.owedCardReward?.relicDrop?.item.id === head.item.id) patch.owedCardReward = undefined;
 
     if (head.settleFlags.length > 0) {
         const flags = state.flags ?? [];

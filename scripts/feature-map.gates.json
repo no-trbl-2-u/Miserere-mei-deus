@@ -1,6 +1,7 @@
 {
   "route:blacksmith": { "kind": "village", "counter": "anvil" },
   "route:cache": { "kind": "loot-cache" },
+  "route:card-reward": { "kind": "encounter" },
   "route:chapter-complete": { "kind": "travel" },
   "route:combat-encounter": { "kind": "encounter" },
   "route:cutscene": { "kind": "cutscene" },

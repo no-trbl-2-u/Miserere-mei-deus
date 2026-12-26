@@ -15,6 +15,7 @@
 
 import { getPresetById } from '../../Character/presets';
 import { getCharacterDefinition } from '../../Character/roster';
+import { getCardById } from '../../Cards/cards.library';
 import { getEquipmentPieceById } from '../../Items/equipment.library';
 import { getRelicById } from '../../Items/relic.library';
 import { getMapDefinition, MapNotFoundError } from '../../World/map.registry';
@@ -134,6 +135,12 @@ export function problemsFor(raw: unknown): string[] {
         ...optional(raw.flags, isStringArray, 'flags', 'an array of strings'),
         ...optional(raw.questsCompleted, isStringArray, 'questsCompleted', 'an array of strings'),
         ...optional(raw.dying, v => v === true, 'dying', 'true'),
+        ...optional(
+            raw.owedCards,
+            v => isStringArray(v) && v.length > 0 && v.every(id => getCardById(id) !== undefined),
+            'owedCards',
+            'a non-empty array of live card ids',
+        ),
         ...optional(raw.arrive, v => typeof v === 'boolean', 'arrive', 'a boolean'),
         ...optional(raw.stagedEvent, v => isRecord(v) && typeof v.kind === 'string', 'stagedEvent', 'a map event payload'),
         ...optional(raw.stagedDialogue, v => isRecord(v) && typeof v.rootId === 'string' && isRecord(v.nodes), 'stagedDialogue', 'a dialogue tree'),
