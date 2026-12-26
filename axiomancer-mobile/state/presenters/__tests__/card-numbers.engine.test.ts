@@ -29,7 +29,7 @@ import { selectCacheVM } from '@/state/presenters/cache.engine';
 import { cardUpgradeSameLine } from '@/state/presenters/card-upgrade.copy';
 import { cardUpgradePreviewVM, type CardUpgradeRowVM } from '@/state/presenters/card-upgrade.engine';
 import { buildCombatViewModel, cardVMsFor, type CombatCardVM } from '@/state/presenters/combat-encounter.engine';
-import { selectDeckViewModel } from '@/state/presenters/deck.engine';
+import { printedLine, selectDeckViewModel } from '@/state/presenters/deck.engine';
 import { selectRestVM } from '@/state/presenters/rest.engine';
 import { selectVillageVM } from '@/state/presenters/village.engine';
 import { startRealFight } from '@/test-utils/realFight';
@@ -108,8 +108,10 @@ describe('a card outside a fight prints the number the fight will use', () => {
         expect(deck).toHaveLength(CARDS.length);
         for (const row of deck) {
             expectHand(row.face);
-            const { outcomeLine, freePill, diePaidLine } = hand.get(row.cardId)!.detail;
-            expect([row.outcomeLine, row.freeText, row.paidText]).toEqual([outcomeLine, freePill, diePaidLine]);
+            const { freePill, diePaidLine } = hand.get(row.cardId)!.detail;
+            const free = printedLine(freePill);
+            const paid = diePaidLine === null ? free : printedLine(diePaidLine);
+            expect([row.freeText, row.paidText ?? row.freeText]).toEqual([free, paid]);
         }
 
         const shop = selectVillageVM({

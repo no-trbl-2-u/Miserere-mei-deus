@@ -100,7 +100,7 @@ export interface DeckCardVM {
     art: number;
     /** The one card face, at the numbers the next fight will print. */
     face: CombatCardVM;
-    /** The play lines of the open card (no outcome summary among them): free, then paid when there is one. */
+    /** The play lines of the open card: free, then paid when there is one. */
     lines: DeckLineVM[];
     /** Copies of this card in the deck the next fight deals. */
     count: number;
@@ -113,11 +113,9 @@ export interface DeckCardVM {
     /** Rank ladder position, 1 (Ash) .. 6 (Saint); null on a card with none. */
     rank: number | null;
     rarity: DeckRarityVM;
-    /** One plain sentence: what playing this card does. */
-    outcomeLine: string;
-    /** The ◇ NO DIE value. */
+    /** The row's "No die" column: what the card does with no die on it. */
     freeText: string;
-    /** The ◆ +DIE value, or null when the free line already says all of it. */
+    /** The row's "With a die" column; null when the free line already says all of it. */
     paidText: string | null;
     /** 'Stacks by intensity.' and friends; null when the card does not stack. */
     stacksText: string | null;
@@ -128,7 +126,7 @@ export interface DeckCardVM {
      * later screen can pick it up without a data change.
      */
     flavor: string | null;
-    /** Screen-reader sentence for the row (rarity named, never colour-only). */
+    /** What a screen reader says for the row: the card (rarity named, never colour-only), then its two columns. */
     a11yLabel: string;
 }
 
@@ -228,12 +226,16 @@ const STANCE_LABEL: Readonly<Record<string, string>> = Object.freeze({
  */
 export const DECK_SOURCE_NOTE = 'The whole deck you carry — the cards the next fight deals from.';
 
+/** The two column heads over a group's rows. */
+export const NO_DIE_HEAD = 'No die';
+export const WITH_DIE_HEAD = 'With a die';
+
 /**
  * The shorthand for the two play lines. Constants rather than string literals
  * in the component so the deck detail and the combat detail can be pinned to
  * one spelling.
  */
-export const FREE_LINE_LABEL = '◇ No die';
+export const FREE_LINE_LABEL = `◇ ${NO_DIE_HEAD}`;
 export const PAID_LINE_LABEL = '◆ +Die';
 const LABEL_JOIN = ' · ';
 
@@ -320,11 +322,20 @@ export function capitaliseKeywords(text: string): string {
     });
 }
 
+/**
+ * A play line as the deck prints it. The grey starters' free lines come from the
+ * engine in sentence case ('Deal 2', 'Guard 2') and their paid lines in capitals,
+ * so the free one is raised to match the line it now stands beside.
+ */
+export function printedLine(text: string): string {
+    return capitaliseKeywords(text).replace(/\bDeal(?= \d)/g, 'DEAL');
+}
+
 /** A play line: its label as the first run, then the effect's runs. */
 function playLine(label: string, text: string, own: readonly { name: string; def: string; minor: boolean }[]): DeckLineVM {
     return {
         label,
-        runs: [{ kind: 'label', text: label }, { kind: 'text', text: LABEL_JOIN }, ...runsFor(capitaliseKeywords(text), own)],
+        runs: [{ kind: 'label', text: label }, { kind: 'text', text: LABEL_JOIN }, ...runsFor(text, own)],
     };
 }
 
@@ -339,10 +350,13 @@ function deckCardVM(face: CombatCardVM, count: number): DeckCardVM {
     const copies = count > 1 ? `, ${count} copies` : '';
 
     const own = detail.keywords;
-    // The outcome line restates the +DIE effect, so the open card leaves it out
-    // (T, 2026-11-08); it is the closed row's one line.
-    const lines: DeckLineVM[] = [playLine(FREE_LINE_LABEL, detail.freePill, own)];
-    if (detail.diePaidLine !== null) lines.push(playLine(PAID_LINE_LABEL, detail.diePaidLine, own));
+    const free = printedLine(detail.freePill);
+    const paid = detail.diePaidLine === null ? null : printedLine(detail.diePaidLine);
+    const lines: DeckLineVM[] = [playLine(FREE_LINE_LABEL, free, own)];
+    if (paid !== null) lines.push(playLine(PAID_LINE_LABEL, paid, own));
+    // Low stats round some cards' two lines to the same one: a die adds nothing, so
+    // the row says it once, under "No die".
+    const paidText = paid === free ? null : paid;
 
     return {
         cardId,
@@ -357,13 +371,12 @@ function deckCardVM(face: CombatCardVM, count: number): DeckCardVM {
         cardType,
         rank: face.rank ?? null,
         rarity,
-        outcomeLine: detail.outcomeLine,
-        freeText: detail.freePill,
-        paidText: detail.diePaidLine,
+        freeText: free,
+        paidText,
         stacksText: detail.stacksText,
         keywords: detail.keywords.map((k) => ({ ...k })),
         flavor: face.flavor,
-        a11yLabel: `${[name, rarity.label, upgradePhrase(cardId), cardLane(cardId)?.name, stanceLabel].filter(Boolean).join(', ')} ${cardType}${copies}`,
+        a11yLabel: `${[name, rarity.label, upgradePhrase(cardId), cardLane(cardId)?.name, stanceLabel].filter(Boolean).join(', ')} ${cardType}${copies}. ${NO_DIE_HEAD}: ${free}.${paidText === null ? '' : ` ${WITH_DIE_HEAD}: ${paidText}.`}`,
     };
 }
 
