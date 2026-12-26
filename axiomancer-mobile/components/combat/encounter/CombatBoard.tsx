@@ -17,8 +17,9 @@
  *   battlefield + top HUD      → CombatCombatantPane (absolute-fill overlay)
  *   play region                → invisible drop target; dashed affordance only
  *                                while a card drag is live; staged cards float
- *   signature rune column      → left edge, under the foe's intent
- *                                (conviction chip + circular runes)
+ *   Signature skill column     → left edge, under the foe's intent: Conviction
+ *                                and the skills (tap reads, hold spends;
+ *                                `SignatureColumn`)
  *   dice row                   → free-floating gem dice above the hand
  *   hand fan                   → full board width, no corner chrome
  *   footer dock                → avatar (tap = pilgrim modal) · VITAE column
@@ -43,8 +44,6 @@ import Animated, {
 import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect as SvgRect, Stop } from 'react-native-svg';
 
 import { HUE, TYPE_ROLES } from '@/theme/axm';
-import { KitBackdrop } from '@/components/experience/KitBackdrop';
-import { lookOf } from '@/components/experience/looks';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import type {
     CombatViewModel, CombatCardVM, CombatDieVM,
@@ -70,6 +69,8 @@ import { TrashGlyph } from '@/components/hazard/glyphs';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
 import { CombatCombatantPane, EffectChips, PlayerMedallion, COMBAT_HUD_HEIGHT, type CombatFx } from './CombatCombatantPane';
 import { CombatFooterDock, dockMinHeight } from './CombatFooterDock';
+import { SignatureColumn, SignatureDetails, signatureColumnTop, signatureNamesFit } from './SignatureColumn';
+import { useSkillHold } from './useSkillHold';
 import { SeamFog } from './SeamFog';
 import { IntentSlip } from './IntentSlip';
 import { useSignSlip } from './useSignSlip';
@@ -358,137 +359,10 @@ export function OutcomeText({ text, names, base, bold, numberOfLines }: { text: 
     );
 }
 
-// ── Signature rune column (left edge) ────────────────────────────────────────
-
-const SignatureColumn = React.memo(function SignatureColumn({ conviction, signatures, onCast, onInfo, onConviction, top, onMeasureHeight }: {
-    conviction: number;
-    /** Tap the Conviction chip: opens its gloss. */
-    onConviction?: () => void;
-    signatures: CombatSignatureVM[];
-    onCast: (id: string) => void;
-    /** `tapped` is true when a tap on a rune that cannot fire opened it (not a long-press). */
-    onInfo?: (s: CombatSignatureVM, tapped?: boolean) => void;
-    /** Measured anchor that keeps the column clear of the dice tray (see
-     *  `sigTop` in `CombatBoard`). Undefined until the first layout pass, when
-     *  the stylesheet's proportional `top` stands in. */
-    top?: number;
-    onMeasureHeight?: (h: number) => void;
-}) {
-    const AXM = usePalette();
-    const styles = useStyles();
-    // The chip's look is the place's; the runes below it are not a kit place
-    // and keep today's rings.
-    const convictionBrass = lookOf('S-04') === 'brass';
-    return (
-        <View
-            style={[styles.sigColumn, top !== undefined ? { top } : null]}
-            testID="combat-signature-bar"
-            pointerEvents="box-none"
-            onLayout={(e) => onMeasureHeight?.(e.nativeEvent.layout.height)}
-        >
-            <Pressable
-                style={[styles.convictionChip, convictionBrass ? styles.convictionChipBare : null]}
-                testID="combat-conviction"
-                onPress={onConviction}
-                accessibilityRole="button"
-                accessibilityLabel={`${conviction} conviction`}
-                accessibilityHint="Tap to read what Conviction is"
-            >
-                {/* 0.17 holds the plate's end ornaments inside the chip's 7pt
-                  * side padding, so the chip keeps the width it has today. */}
-                {convictionBrass ? <KitBackdrop piece="combat-badge" scale={0.17} /> : null}
-                <Text style={[styles.convictionText, { color: AXM.sulfur }]} allowFontScaling={false}>◆ {conviction}</Text>
-                {/* Name the economy: every rune below is priced in ◆ and the
-                  * enemy telegraph offers '+1◆', so the chip prints the word
-                  * CONVICTION rather than leaving it to the a11y label. */}
-                <Text style={styles.convictionCaption}>CONVICTION</Text>
-            </Pressable>
-            {signatures.map((s) => {
-                // Three faces: castable (sulfur), short of Conviction (dim, ◆n),
-                // refused for another reason (dashed blood ring and a ✕ mark), so
-                // a rune more Conviction will not unlock never reads as a wait.
-                const refused = !s.affordable && !!s.refused;
-                const ring = s.affordable ? AXM.sulfur : refused ? AXM.blood : AXM.ash;
-                return (
-                <Pressable
-                    key={s.id}
-                    // NOT disabled while unaffordable — a tap then opens the info popup
-                    // instead of casting, and a long-press explains any rune.
-                    onPress={() => {
-                        if (s.affordable) { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); onCast(s.id); }
-                        else onInfo?.(s, true);
-                    }}
-                    onLongPress={() => onInfo?.(s)}
-                    delayLongPress={350}
-                    testID={`combat-signature-${s.id}`}
-                    accessibilityRole="button"
-                    accessibilityState={{ disabled: !s.affordable }}
-                    accessibilityLabel={`${s.name}, costs ${s.cost} conviction. ${s.description}${s.affordable ? '' : ` — ${refused ? 'refused: ' : ''}${s.reason ?? 'not enough conviction'}`}`}
-                    accessibilityHint="Long press for details"
-                    style={[styles.sigRune, {
-                        borderColor: ring, borderStyle: refused ? 'dashed' : 'solid',
-                        opacity: s.affordable ? 1 : refused ? 0.8 : 0.55,
-                    }]}
-                >
-                    <Text style={[styles.sigRuneIcon, { color: s.affordable ? AXM.sulfur : AXM.bone }]}>{s.icon}</Text>
-                    {refused && (
-                        <View style={[styles.sigRefusedMark, { borderColor: AXM.blood }]} testID={`combat-signature-refused-${s.id}`} pointerEvents="none">
-                            <Text style={[styles.sigRefusedText, { color: AXM.blood }]} allowFontScaling={false}>✕</Text>
-                        </View>
-                    )}
-                    <View style={styles.sigCostBadge}>
-                        <Text style={[styles.sigCostText, { color: s.affordable ? AXM.sulfur : AXM.ash }]} allowFontScaling={false}>◆{s.cost}</Text>
-                    </View>
-                </Pressable>
-                );
-            })}
-        </View>
-    );
-});
-
 /** How long a die or a card in the hand is held still before it is read. */
 const HOLD_TO_READ_MS = 450;
 
 // ── Dice row (the shelf above the hand) ─────────────────────────────────
-
-// The rune column's anchor: it starts just under the foe's intent block (the
-// HUD's measured bottom plus a small gap), and keeps a clearance above the
-// dice tray when a long signature list would otherwise push it onto the dice.
-// The stylesheet's `top` stands in only until the first layout pass.
-const SIG_COLUMN_TOP_FALLBACK = '34%' as const;
-export const SIG_HUD_GAP = 8;
-export const SIG_TRAY_CLEARANCE = 10;
-// The column's own geometry (`sigColumn`, `convictionChip`, `sigRune` below),
-// named so its height for N runes can be computed without a layout pass. The
-// chip is its 1pt border twice, 3pt padding twice, the 18pt value line and
-// the caption's 1pt margin plus 11pt line. A rune is 44pt (the touch-target
-// floor) at a 6pt gap, so five fit between the intent block and the tray on a
-// 375x812 screen (`CombatBoard.sig-column.test.tsx`).
-export const SIG_RUNE_SIZE = 44;
-export const SIG_COLUMN_GAP = 6;
-export const SIG_CONVICTION_CHIP_H = 38;
-
-/** The rune column's height for `runes` signatures: the conviction chip, then
- *  one rune per signature, `SIG_COLUMN_GAP` apart. */
-export function signatureColumnHeight(runes: number): number {
-    return SIG_CONVICTION_CHIP_H + runes * (SIG_RUNE_SIZE + SIG_COLUMN_GAP);
-}
-
-/**
- * Where the rune column starts, in the board's content coordinates.
- *
- * Inputs: the HUD's measured bottom (`hudBottom`, the foe's intent block
- * included), the dice tray's measured top (`trayTop`) and the column's
- * measured height (`sigH`). Undefined until all three have landed.
- *
- * The column sits `SIG_HUD_GAP` under the intent block; when that would run
- * its last rune into the tray, the tray clamp wins and the column rises (never
- * above the board's top).
- */
-export function signatureColumnTop(hudBottom: number, trayTop: number, sigH: number): number | undefined {
-    if (hudBottom <= 0 || trayTop <= 0 || sigH <= 0) return undefined;
-    return Math.max(0, Math.min(hudBottom + SIG_HUD_GAP, trayTop - sigH - SIG_TRAY_CLEARANCE));
-}
 
 // ── The hand fan's band ──────────────────────────────────────────────────────
 // No corner chrome sits beside the hand: the avatar and END live in the
@@ -1136,8 +1010,8 @@ export interface CombatBoardProps {
      *  `IN PLAY`) asks the glossary to open. The board drops
      *  the touch while a drag is live or a phase resolves. */
     onGloss?: BoardGlossOpen;
-    /** Long-press (or tap while unaffordable) on a signature rune → info popup. */
-    onSignatureInfo?: (s: CombatSignatureVM, tapped?: boolean) => void;
+    /** A hold on a Signature skill that cannot be spent. */
+    onSignatureRefused?: (s: CombatSignatureVM) => void;
     /** Tap the player avatar → the pilgrim modal (stats, effects, combat log). */
     onPlayerInspect?: () => void;
     /** Tap the momentum chip → how-momentum-works popup. */
@@ -1167,7 +1041,7 @@ export interface CombatBoardProps {
 }
 
 export const CombatBoard = React.memo(function CombatBoard({
-    vm, drag, stagedUids, hintFlags, restartNotice, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureInfo, onPlayerInspect, onMomentumInfo, fx,
+    vm, drag, stagedUids, hintFlags, restartNotice, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureRefused, onPlayerInspect, onMomentumInfo, fx,
     onHudLayout, region, nodeId, onPayToll, secondDie,
 }: CombatBoardProps) {
     const AXM = usePalette();
@@ -1627,8 +1501,8 @@ export const CombatBoard = React.memo(function CombatBoard({
                 .withTestId(`combat-die-tap-${die.id}`)
                 .onEnd(() => { runOnJS(tapDieJS)(die.id); });
             // A held press reads the die. The tap above already powers the
-            // staged card, so the gloss rides the long-press (the way a rune
-            // explains itself); a drag moves past the hold's slop first.
+            // staged card, so the gloss rides the long-press (the way a card
+            // is read); a drag moves past the hold's slop first.
             const hold = Gesture.LongPress().minDuration(HOLD_TO_READ_MS).maxDistance(9)
                 .withTestId(`combat-die-hold-${die.id}`)
                 .onStart(() => { runOnJS(glossDieJS)(die.id); });
@@ -1696,15 +1570,16 @@ export const CombatBoard = React.memo(function CombatBoard({
     // ── the rune column must never sit on the tray ──────────────────────────
     // `sigColumn` is absolutely positioned under the foe's intent block (the
     // HUD's measured bottom) and grows DOWNWARD with the signature count; with
-    // a long loadout it can reach into the dice row, where a rune button would
-    // swallow a die's drag and a tap aimed at the die would cast a signature
-    // instead. The MEASURED tray top clamps it, so its last rune always clears
+    // a long loadout it can reach into the dice row, where a skill would
+    // swallow a die's drag and take a tap aimed at the die. The MEASURED tray top clamps it, so its last rune always clears
     // the tray however many signatures the loadout grants and however many rows
     // the tray wraps to (`signatureColumnTop`). Falls back to the stylesheet's
     // proportional `top` until the first layout pass lands.
     const [trayTop, setTrayTop] = useState(0);
     const [sigH, setSigH] = useState(0);
     const sigTop = signatureColumnTop(hudMeasuredH, trayTop, sigH);
+    // The names under the skills go first when the screen has no room for them.
+    const skillNames = signatureNamesFit(hudMeasuredH, trayTop, vm.signatures.length);
 
     // NO-SOFTLOCK telegraph — the DEAD TRAY: at
     // least one die is still playable but NONE of them can power ANY card in
@@ -1817,15 +1692,20 @@ export const CombatBoard = React.memo(function CombatBoard({
 
     // The foe's sign: a tap opens its slip, and the next touch anywhere, a lift
     // or the turn's end closes it.
-    const sign = useSignSlip(`${vm.turnLabel}:${resolving}:${drag.active !== null}`);
+    const closeKey = `${vm.turnLabel}:${resolving}:${drag.active !== null}`;
+    const sign = useSignSlip(closeKey);
     const slip = sign.foot === null ? null : intentSlip(vm.enemy.intent, vm.enemy.holding ?? null);
+    // A Signature skill: a tap opens its details, a hold spends it.
+    const skill = useSkillHold({
+        signatures: vm.signatures, conviction: vm.conviction, closeKey, onSpend: onSignature, onRefused: onSignatureRefused,
+    });
 
     return (
         <View
             style={styles.root}
             testID="combat-board"
             // Watched, never taken: the touch still does its own work.
-            onStartShouldSetResponderCapture={() => { sign.watchTouch(); return onBoardTouch(); }}
+            onStartShouldSetResponderCapture={() => { sign.watchTouch(); skill.watchTouch(); return onBoardTouch(); }}
         >
             {/* layers 0–2: battlefield scene, scrims, top HUD, player medallion */}
             <CombatCombatantPane
@@ -1979,8 +1859,8 @@ export const CombatBoard = React.memo(function CombatBoard({
                     that follows it, the column is still at its previous anchor
                     and can sit over the tray. In that frame `elementFromPoint`
                     at a die's centre returns a rune button, so the die cannot
-                    be dragged and a tap aimed at it casts a signature and
-                    spends Conviction instead. Ranking the tray's zIndex (31)
+                    be dragged and a tap aimed at it opens a skill's
+                    details instead. Ranking the tray's zIndex (31)
                     above the column's (30) is only real if they are SIBLINGS —
                     react-native-web gives every plain View `position: relative;
                     z-index: 0` by default, so a tray nested in another
@@ -1998,14 +1878,18 @@ export const CombatBoard = React.memo(function CombatBoard({
                     <DiceRow vm={vm} dieGesture={dieGesture} draggingDieId={draggingDieId} assignedDieIds={assignedDieIds} onGloss={openGloss} onLanded={setDiceLanded} />
                 </View>
 
-                {/* signature rune column — left edge. A sibling of the tray
+                {/* Signature skills — left edge. A sibling of the tray
                     layer above (both direct children of `content`) so their
                     explicit zIndex values actually compete in one stacking
                     context — see the comment on the tray layer. */}
                 <SignatureColumn
-                    conviction={vm.conviction} signatures={vm.signatures} onCast={onSignature} onInfo={onSignatureInfo}
+                    conviction={vm.conviction} signatures={vm.signatures} touch={skill} names={skillNames}
                     onConviction={openConvictionGloss}
                     top={sigTop} onMeasureHeight={setSigH}
+                />
+                <SignatureDetails
+                    signatures={vm.signatures} conviction={vm.conviction} touch={skill}
+                    names={skillNames} columnTop={sigTop} floor={trayTop}
                 />
                 {/* The worn weapon and armor icons are hidden at T's request (2026-11-01).
                     To restore, set SHOW_COMBAT_GEAR to true (and flip the absence test in
@@ -2864,48 +2748,10 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     },
     applyText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing},
 
-    // ── signature rune column ──
-    sigColumn: { position: 'absolute', left: 6, top: SIG_COLUMN_TOP_FALLBACK, alignItems: 'center', gap: SIG_COLUMN_GAP, zIndex: 30 },
     // One rung above `sigColumn`'s 30, so a die is never swallowed by a rune
     // (see the comment at the tray's call site). Still below the SCRAP bin at
     // 40, the topmost board chrome while a card drag is live.
     trayLayer: { zIndex: 31 },
-    convictionChip: {
-        borderWidth: 1, borderColor: AXM.sulfur, borderRadius: 6, backgroundColor: 'rgba(0,0,0,0.6)',
-        paddingHorizontal: 7, paddingVertical: 3,
-    },
-    // The plate replaces the drawn chip. The 1pt border's WIDTH stays, because
-    // the chip is sized by its padding and content: dropping the border would
-    // shorten it by 2pt and `SIG_CONVICTION_CHIP_H` (38) would stop being the
-    // chip's real height, moving every rune below it.
-    convictionChipBare: {
-        borderColor: 'transparent', backgroundColor: 'transparent',
-        borderTopColor: 'transparent', borderRightColor: 'transparent',
-        borderBottomColor: 'transparent', borderLeftColor: 'transparent',
-    },
-    convictionText: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 15, lineHeight: 18, textAlign: 'center' },
-    // The CONVICTION caption — small enough to stay chrome, large enough to
-    // read: 9px, the floor the HUD clock line was raised past, and it scales
-    // with the system text size, so the chip widens rather than shrinks it.
-    convictionCaption: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, lineHeight: 11, letterSpacing: 0.4, color: AXM.bone, textAlign: 'center', marginTop: 1 },
-    sigRune: {
-        width: SIG_RUNE_SIZE, height: SIG_RUNE_SIZE, borderRadius: SIG_RUNE_SIZE / 2, borderWidth: 1.5, backgroundColor: 'rgba(0,0,0,0.6)',
-        alignItems: 'center', justifyContent: 'center',
-    },
-    sigRuneIcon: { fontSize: 18, lineHeight: 22 },
-    sigCostBadge: {
-        position: 'absolute', right: -4, bottom: -3, backgroundColor: 'rgba(0,0,0,0.92)', borderRadius: 7,
-        borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 3, paddingVertical: 0,
-    },
-    sigCostText: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 9, lineHeight: 12 },
-    // The refused mark sits opposite the cost badge, inside the rune's box, so
-    // the column's measured height does not move.
-    sigRefusedMark: {
-        position: 'absolute', left: -4, top: -3, backgroundColor: 'rgba(0,0,0,0.92)', borderRadius: 7,
-        borderWidth: 1, paddingHorizontal: 3, paddingVertical: 0,
-    },
-    sigRefusedText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 9, lineHeight: 12 },
-
     // ── dice row ──
     // One shelf: as wide as its dice, so the board behind them is placed from
     // the first die. `shelfRows` sets the gap and starts a new shelf in time.
