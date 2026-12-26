@@ -175,10 +175,6 @@ T plays two hazards on a preview build, one with two goals and one with a single
 
 ## Acceptance
 
-- **A4** For all 30 candidates on their graded route, playing only through `playHalf` with the picked die reaches every winning set of cards that free choice of die reaches.
-- **A5** A first touch leaves the session unchanged and returns the change in both totals. A second plays the half. A touch on another half moves the gold and plays nothing.
-- **A6** Taking back a card with no effect restores the totals and puts its die back in its place. A card whose half had an effect refuses.
-- **A7** Over every order of play of the seven hazards, no card changes column or order, and neither column ever holds more than four.
 - **A9** Each of the seven nodes has a painting, and a new Breakwater hazard with none fails the test. A sheet of the seven at 390 wide goes on the build's PR.
 - **A10** In a browser at 360 by 740 and at 390 by 844, each of the seven openings shows every card, die, count and CONFIRM whole, with nothing overlapping and nothing cut.
 - **A11** Every card name in `HAZARD_PUZZLE_CARD_POOL` fits on one line at both sizes, with no dots and no broken word.
@@ -209,13 +205,11 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 17 open · 4 closed · next A22
+Measure: 13 open · 8 closed · next A22
 
-- [ ] **341.2** Two touches play a card: the moves behind it · M · closes A4, A5, A6, A7 · needs — · alias: HS1b
-  - Owns: the new `hazard-hand.engine.ts` and its tests. No screen changes. The first unspent die matters to a turn, so the leftmost die of a colour is the one picked.
 - [ ] **341.4** A painting for each of the seven places · S · closes A9 · needs — · alias: HS1d
   - Owns: the node table beside the road and its crops. Reads `CUTSCENE_SCENES`; adds no image file.
-- [ ] **341.5** The hazard screen: two columns and a post · M · closes A10, A11, A12, A13 · needs 341.2, 341.4 · alias: HS1e
+- [ ] **341.5** The hazard screen: two columns and a post · M · closes A10, A11, A12, A13 · needs 341.4 · alias: HS1e
   - Owns: a new `HazardHand.tsx` with its card, post and CONFIRM bar, mounted by `HazardPuzzleNodeBoard.tsx` in place of `HazardBoard` (the `hazard-puzzle-node` test id stays; the walks wait on it). `useHazardDrag` stays for the dice. Locked cards stay open until 341.6; seven cards fit either way.
 - [ ] **341.6** Locked cards fold and used dice leave · M · closes A14, A15 · needs 341.5 · alias: HS1f
   - Owns: the folded line, the slide, the road's height steps, the stacked dice, and the test hand as a fixture.

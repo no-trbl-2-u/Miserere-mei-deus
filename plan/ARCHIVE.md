@@ -1096,3 +1096,4 @@
 - 2026-12-26 · 341.1 (alias: HS1a) · Hazard cards print every effect they have · 90b568a3..90b568a3 (#2372)
 - 2026-12-26 · 340 · spec complete: The AUDIT queue drains as fast as it fills: a daily sweep, no echo rows, one row per drift run · docs/truth-sources.md (Measured truth), skills/iterate.lanes.md (Sweep mode), and the tests of audit-sweep, audit-sweep-due, audit-flow, measured-compare and pr-file-meds · deleted in (this commit)
 - 2026-12-26 · 341.3 (alias: HS1c) · The hazard road draws steps, lamps and what is owed · 7054febb..7054febb (#2381)
+- 2026-12-26 · 341.2 (alias: HS1b) · Two touches play a hazard card, and a third takes it back · 170b4462..44e9ee66 (#2388)
