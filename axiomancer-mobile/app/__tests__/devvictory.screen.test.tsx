@@ -34,6 +34,7 @@ beforeEach(() => {
     mockDevTools = true;
     delete mockParams.levelled;
     delete mockParams.line;
+    delete mockParams.elite;
 });
 
 describe('/devvictory', () => {
@@ -71,6 +72,16 @@ describe('/devvictory', () => {
         mount();
         expect(String(screen.getByTestId('combat-victory-line').props.children).length).toBeGreaterThan(short * 2);
         expect(screen.queryByTestId('combat-reward-grey-strike')).toBeNull();
+    });
+
+    it('?elite=1: the cards, the upgrade and a lane line, beside a long line too', () => {
+        mockParams.elite = '1';
+        mockParams.line = 'long';
+        mount();
+        expect(screen.getByTestId('combat-victory-line')).toBeTruthy();
+        expect(screen.getByTestId('combat-reward-lane-line')).toBeTruthy();
+        expect(screen.getByTestId('combat-reward-grey-strike')).toBeTruthy();
+        expect(screen.getByTestId('combat-reward-upgrade-open')).toBeTruthy();
     });
 
     it('no line param: no aftermath line and the offer stays', () => {
