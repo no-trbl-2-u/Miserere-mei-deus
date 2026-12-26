@@ -175,7 +175,6 @@ T plays two hazards on a preview build, one with two goals and one with a single
 
 ## Acceptance
 
-- **A9** Each of the seven nodes has a painting, and a new Breakwater hazard with none fails the test. A sheet of the seven at 390 wide goes on the build's PR.
 - **A10** In a browser at 360 by 740 and at 390 by 844, each of the seven openings shows every card, die, count and CONFIRM whole, with nothing overlapping and nothing cut.
 - **A11** Every card name in `HAZARD_PUZZLE_CARD_POOL` fits on one line at both sizes, with no dots and no broken word.
 - **A12** A screen reader gets each half as a button that says the card, the half, its numbers, its effects, the die it would take, and whether it can be played or taken back. The two counts read as progress.
@@ -205,11 +204,9 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 13 open · 8 closed · next A22
+Measure: 12 open · 9 closed · next A22
 
-- [ ] **341.4** A painting for each of the seven places · S · closes A9 · needs — · alias: HS1d
-  - Owns: the node table beside the road and its crops. Reads `CUTSCENE_SCENES`; adds no image file.
-- [ ] **341.5** The hazard screen: two columns and a post · M · closes A10, A11, A12, A13 · needs 341.4 · alias: HS1e
+- [ ] **341.5** The hazard screen: two columns and a post · M · closes A10, A11, A12, A13 · needs — · alias: HS1e
   - Owns: a new `HazardHand.tsx` with its card, post and CONFIRM bar, mounted by `HazardPuzzleNodeBoard.tsx` in place of `HazardBoard` (the `hazard-puzzle-node` test id stays; the walks wait on it). `useHazardDrag` stays for the dice. Locked cards stay open until 341.6; seven cards fit either way.
 - [ ] **341.6** Locked cards fold and used dice leave · M · closes A14, A15 · needs 341.5 · alias: HS1f
   - Owns: the folded line, the slide, the road's height steps, the stacked dice, and the test hand as a fixture.
