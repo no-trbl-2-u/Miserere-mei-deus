@@ -25,6 +25,9 @@
 | `node-confirm-panel` | Selected-node sheet |
 | `node-confirm-go` | TRAVEL HERE |
 | `node-confirm-cancel` | Close the sheet |
+| `quest-tracker` / `quest-tracker-row-<quest>` | The quest card at the map's foot: each errand on up to two lines. A tap opens the memoir |
+| `errand-eye` | The eye on the quest card's corner. A tap lights lamps along the way to the first errand on the card, and pulls the camera back once to show all of it; a second tap puts them out. Not there when that errand has no place on this map |
+| `way-lamps` / `way-step-<from>-<to>` / `way-goal` | The lamps, one group for each step (a passage's are smaller, on a dashed arc), and the glow behind the errand's place |
 | `exploration-node-toast` | 2 s toast ("Too far from here. Walk to the place beside it first." / "No road you have walked leads there." / "you stand here" / the name of the far place just walked to) |
 | `combat-encounter-live` | A fight, on its own `/combat-encounter` route over the map (see combat.md) |
 | `settings-dev-tools-link` | Last row of Settings — the way to `/dev` |
@@ -37,7 +40,11 @@
 4. After the event, you are back here with new `available` nodes. If they are off-screen, `map-recenter`.
 5. To go back, tap the visited place you want: one tap walks the whole way. To reach a new place that is "too far", tap the visited place beside it, then the new one.
 
+6. Lost? Tap `errand-eye` and follow the lamps. They show the whole way, past places you have not visited, so you still walk it one new place at a time. They go out when you arrive at another place.
+
 ## 5. Looks stuck but isn't
+
+- The lamps stop short of the errand: a quest's shut road is in the way, and they lead to the last place before it. The errand's place still glows.
 
 - Tapping a node out of reach, or the one you stand on, "does nothing": it raises `exploration-node-toast` for 2000 ms, then clears. "Too far" is not a lock: walk to the visited place beside it and tap again. Only a place whose panel gives a reason is shut by a quest.
 - TRAVEL HERE is not lost: the move applies in-session; only persistence of it was BUG-03.

@@ -24,6 +24,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
 import { edgeKey, HELD_ROAD_DRAW_MS, useOpeningRoads } from './heldRoads';
 import { pointAlong, roadPathOf, type RoadPoint } from './roadPath';
+import { passageArc, WayLamps, type WayPath } from './WayLamps';
 import { recallCamera, rememberCamera } from './mapCameraMemory';
 
 interface MapCanvasProps {
@@ -60,8 +61,27 @@ interface MapCanvasProps {
      * this map. The exploration screen reads it to start the map ink there.
      */
     locatorRef?: React.MutableRefObject<MapTokenLocator | null>;
+    /**
+     * The way whose lamps are lit, or null. A new object lights them from the
+     * start and pulls the camera back to fit the way, so the caller keeps the
+     * same one while the lamps stay lit.
+     */
+    way?: LitWay | null;
     children: React.ReactNode;
 }
+
+/** A way to light: its steps from the player's node, and the node it leads to. */
+export interface LitWay {
+    goal: string;
+    steps: readonly { from: string; to: string; passage: boolean }[];
+}
+
+/** How long the lamps take to light from the player to the goal, in ms. */
+export const WAY_LIGHT_MS = 3000;
+/** How long the camera takes to pull back over the way, in ms. */
+export const WAY_CAMERA_MS = 700;
+/** Pane points kept clear round the way, so its end places and their marks show whole. */
+export const WAY_MARGIN = 34;
 
 /** A node's token centre in window coordinates, under the current camera. */
 export type MapTokenLocator = (nodeId: string) => { x: number; y: number } | null;
@@ -324,6 +344,65 @@ export function panIntoFrameIn(
     const { frame, top } = freeFrame(viewport, insets);
     const moved = panIntoFrame({ ...camera, ty: camera.ty - top }, px, py, frame);
     return { ...moved, ty: moved.ty + top };
+}
+
+/** The lines the way is drawn on: each road as `edges` draws it, bends followed, and an arc for a passage. */
+export function wayPathsOf(
+    way: LitWay,
+    nodeById: ReadonlyMap<string, RoadPoint>,
+    edges: readonly ExplorationEdge[],
+): WayPath[] {
+    const out: WayPath[] = [];
+    for (const { from, to, passage } of way.steps) {
+        const a = nodeById.get(from);
+        const b = nodeById.get(to);
+        if (!a || !b) continue;
+        const edge = edges.find((e) => (e.fromId === from && e.toId === to) || (e.fromId === to && e.toId === from));
+        const bends = edge?.bends ?? [];
+        const road = passage
+            ? passageArc(a, b)
+            : roadPathOf(a, b, edge?.fromId === from ? bends : [...bends].reverse());
+        out.push({ from, to, passage, road });
+    }
+    return out;
+}
+
+/** One axis of the pull-back: the least slide that brings `[lo, hi]` inside `[0, len]`, `WAY_MARGIN` in. */
+function slideInto(t: number, lo: number, hi: number, scale: number, len: number): number {
+    const margin = Math.min(WAY_MARGIN, len / 4);
+    if (t + lo * scale < margin) return margin - lo * scale;
+    if (t + hi * scale > len - margin) return len - margin - hi * scale;
+    return t;
+}
+
+/**
+ * The camera pulled back just enough to show every one of `points` (sheet
+ * units) inside the free part of the pane: zoomed out about the free part's
+ * centre only as far as they need, then slid only as far as they need. A
+ * camera that already shows them all comes back as it was.
+ */
+export function pullBackTo(
+    camera: FocusTransform,
+    points: readonly RoadPoint[],
+    viewport: { w: number; h: number },
+    size: SheetSize,
+    insets: MapInsets,
+): FocusTransform {
+    if (points.length === 0) return camera;
+    const { frame, top } = freeFrame(viewport, insets);
+    const xs = points.map((p) => p.x * size.scale);
+    const ys = points.map((p) => p.y * size.scale);
+    const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+    const room = (len: number) => len - 2 * Math.min(WAY_MARGIN, len / 4);
+    const scale = Math.min(camera.scale, room(frame.w) / Math.max(1, x1 - x0), room(frame.h) / Math.max(1, y1 - y0));
+    const k = scale / camera.scale;
+    const tx = anchorAxis(camera.tx, frame.w / 2, frame.w / 2, k);
+    const ty = anchorAxis(camera.ty - top, frame.h / 2, frame.h / 2, k);
+    return {
+        scale,
+        tx: slideInto(tx, x0, x1, scale, frame.w),
+        ty: slideInto(ty, y0, y1, scale, frame.h) + top,
+    };
 }
 
 /** How one edge is inked. Exported with `edgeStroke` for unit coverage. */
@@ -612,7 +691,7 @@ function FogDrift({ viewport, tile, ms, opacity, still }: {
     );
 }
 
-export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locatorRef, children }: MapCanvasProps) {
+export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locatorRef, way = null, children }: MapCanvasProps) {
     const styles = useStyles();
     const free = React.useMemo(() => paneInsets(insets ?? NO_INSETS), [insets?.top, insets?.bottom]); // eslint-disable-line react-hooks/exhaustive-deps
     const freeRef = React.useRef(free);
@@ -790,6 +869,43 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
         if (still) commitCamera(again(freeRef.current, viewport));
     }, [free.top, free.bottom, viewport, scale, tx, ty, commitCamera]);
 
+    // The lamps along the way (`way`): lit once per way, from the player to the
+    // goal, with the camera pulled back over all of it as they start. Both are
+    // keyed on the way alone, so a pan or a zoom is never fought afterwards.
+    const lit = useSharedValue(0);
+    const wayPaths = React.useMemo(() => (way ? wayPathsOf(way, nodeById, edges) : []), [way, nodeById, edges]);
+    const wayGoal = way ? nodeById.get(way.goal) : undefined;
+    const measured = viewport !== null;
+    React.useEffect(() => {
+        if (!way || !wayGoal || !viewport) return;
+        // Left dark, so the next way never shows a frame of lamps already lit.
+        const dark = () => {
+            cancelAnimation(lit);
+            lit.value = 0;
+        };
+        // An inset change no longer re-frames the camera on the player.
+        refit.current = null;
+        const over = pullBackTo(
+            { scale: scale.value, tx: tx.value, ty: ty.value },
+            [...nodes.filter((n) => n.kind === 'current'), ...wayPaths.flatMap((p) => p.road.points), wayGoal],
+            viewport, size, freeRef.current,
+        );
+        if (instant) {
+            commitCamera(over);
+            lit.value = 1;
+            return dark;
+        }
+        const pull = { duration: WAY_CAMERA_MS, easing: Easing.inOut(Easing.cubic) };
+        scale.value = withTiming(over.scale, pull);
+        tx.value = withTiming(over.tx, pull);
+        ty.value = withTiming(over.ty, pull);
+        lit.value = withTiming(1, { duration: WAY_LIGHT_MS, easing: Easing.linear });
+        return dark;
+        // The way alone lights them: the lines, the pane and the camera are read
+        // as they are at that moment.
+        // eslint-disable-next-line react-hooks/exhaustive-deps
+    }, [way, measured]);
+
     // Remember the camera as the map unmounts (a fight, a rest, a hazard): the
     // canvas point at the pane's centre, so it survives a pane of another size.
     const viewportRef = React.useRef(viewport);
@@ -848,6 +964,10 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
     const pinch = Gesture.Pinch()
         .withTestId('map-pinch')
         .onStart((e) => {
+            // The fingers take over from a pull-back still under way.
+            cancelAnimation(scale);
+            cancelAnimation(tx);
+            cancelAnimation(ty);
             const two = (e.numberOfPointers ?? 2) >= 2;
             pinching.value = two;
             pinchRebase.value = !two;
@@ -905,6 +1025,11 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
             lastPanY.value = 0;
             panRebase.value = false;
         })
+        .onStart(() => {
+            cancelAnimation(scale);
+            cancelAnimation(tx);
+            cancelAnimation(ty);
+        })
         .onUpdate((e) => {
             const dx = e.translationX - lastPanX.value;
             const dy = e.translationY - lastPanY.value;
@@ -937,6 +1062,9 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
             const rect = el.getBoundingClientRect();
             const px = e.clientX - rect.left;
             const py = e.clientY - rect.top;
+            cancelAnimation(scale);
+            cancelAnimation(tx);
+            cancelAnimation(ty);
             const s = scale.value;
             const next = clampScale(s * Math.exp(-e.deltaY * 0.0015), bounds.value.min);
             const k = next / s;
@@ -1094,6 +1222,12 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
                                     <NodeHalo key={n.id} cx={n.x} cy={n.y} r={haloRadius} scale={size.scale} color={AXM.deepBg} counterScale={markerCounterScale} />
                                 ))}
                             </View>
+                        )}
+
+                        {/* The lamps on the way to the errand, over the roads and
+                            under the marks. */}
+                        {wayGoal !== undefined && (
+                            <WayLamps paths={wayPaths} goal={wayGoal} scale={size.scale} camera={scale} lit={lit} reducedMotion={instant} />
                         )}
 
                         <MapSheetContext.Provider value={size}>

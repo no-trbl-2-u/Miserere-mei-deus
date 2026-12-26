@@ -157,6 +157,12 @@ export const HUE = {
     hzRouteSafeFailEdge: '#7a3a3a',
     hzRouteSafeFailText: '#a85a5a',
 
+    // The lamps along the way to an errand: a flame, the halo round it, and the
+    // wider glow behind the place they lead to.
+    lampFlame: '#fff0b8',
+    lampHalo: '#ffcf5a73',
+    lampGlow: '#ffcf5a3d',
+
     // The hazard road: its ground, then steps (red), lamps (blue), and the gold
     // and amber a held half shows them in.
     roadGround: '#0d0b09',
