@@ -184,8 +184,6 @@ interface MapLayout {
 - **A13** In the app, a Barnacle dragged up and applied with no die leaves the hand and takes the VITAE shown beside it, also under TANGLE. The spoken label says the cost. A body die spent on another card still knocks one off for nothing.
 - **A16** No text on a screen holds "sub-lane", "trial card", "player.", "experimental" or a card id. A lint over the card library, the tooltips and the refusals keeps it so.
 - **A17** The effect popup and the effect's spoken chip give the same span. "ANY/WILD" never breaks inside a word at 360 wide. The summary's plays equal the cards played.
-- **A18** At an inn, a scarred player at full VITAE can rest, the lost limit comes back and the scar's flag is gone. An unscarred player at full VITAE is refused as now.
-- **A19** On every Act 1 map, no drawn road passes within 30 units of a place it does not join. No place has moved.
 - **A20** The touch areas of −, + and APPLY do not meet, and − and + are each at least 44 points wide and 36 tall.
 - **A21** With four cards staged at 360 by 740 and at 390 by 844, no staged APPLY is under the CONFIRM disc.
 - **A22** A full hold upgrades the card once and the release presses nothing on the next screen. Letting go early upgrades nothing.
@@ -200,7 +198,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 11 open · 11 closed · next A23
+Measure: 9 open · 13 closed · next A23
 
 - [ ] **339.1** A Barnacle can be paid off · M · closes A1, A2 · needs — · alias: PB1a
   - Owns: `BARNACLE_SACRIFICE` and the card's text in `Cards/library/enemy-curses.cards.ts`, the refusal in `playCombatCard` and the new action beside `payTheToll` in `combat.engine.ts` (`programPaySacrifice` already stops at 1 VITAE), the simulator's player, the CLI, their pinned tests, and the BARNACLE line in `docs/game-model.md`.
@@ -208,9 +206,5 @@ Measure: 11 open · 11 closed · next A23
   - Owns: `handVM`, the card's lines and the detail in `combat-encounter.engine.ts`, the APPLY of a Barnacle in `CombatEncounterPanel.tsx`, its spoken label. Until it lands the app still shows the old placeholder, so build it next after 339.1.
 - [ ] **339.8** No builder's notes on screen · M · closes A16, A17 · needs — · alias: PB1h
   - Owns: the card families' descriptions and the reward's flavour line, `tooltip.engine.ts`, `keywords.ts`, `card.removal.ts`, the effect popup in `CombatEncounterPanel.tsx`, the play count in `combat.attribution.ts`, and the lint.
-- [ ] **339.9** The inn mends a scar · S · closes A18 · needs — · alias: PB1i
-  - Owns: `villageRestQuote` and `restAtVillage` in `village.engine.ts`, sharing the mend with the rest place rather than copying it.
-- [ ] **339.10** Roads bend around places they do not join · M · closes A19 · needs — · alias: PB1j
-  - Owns: `bends` in the map layout, the road drawing in `MapCanvas.tsx` with its strips and its opening animation, and a test over every map.
 - [ ] **339.11** Three touches that land wrong · M · closes A20, A21, A22 · needs — · alias: PB1k
   - Owns: the cost stepper in `CombatBoard.tsx`, the play area and dock in `HazardBoard.tsx`, the hold in `CardUpgradePicker.tsx`. Spacing and touch only; screenshots before and after go on the PR.

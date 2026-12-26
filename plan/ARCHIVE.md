@@ -1098,3 +1098,7 @@
 - 2026-12-26 · 341.3 (alias: HS1c) · The hazard road draws steps, lamps and what is owed · 7054febb..7054febb (#2381)
 - 2026-12-26 · 341.2 (alias: HS1b) · Two touches play a hazard card, and a third takes it back · 170b4462..44e9ee66 (#2388)
 - 2026-12-26 · 341.4 (alias: HS1d) · Each of the seven hazards has its own painting behind the road · 7252ce12..fea4f4a4 (#2385)
+- 2026-12-26 · 338.2 (alias: FW1b) · A far place says it is far, not sealed · e51799c9..e51799c9 (#2379)
+- 2026-12-26 · 339.10 (alias: PB1j) · Roads bend around places they do not join · dea45cc2..dea45cc2 (#2389)
+- 2026-12-26 · 339.9 (alias: PB1i) · A night at an inn mends a hazard's scar · cef8e6f9..cef8e6f9 (#2384)
+- 2026-12-26 · 338 · spec complete: Walk back in one tap: any visited place you can reach, however far · axiomancer-mobile/state/e2e/walk-back.FW1a.test.tsx, axiomancer-mobile/state/e2e/far-place.FW1b.test.tsx · deleted in (this commit)
