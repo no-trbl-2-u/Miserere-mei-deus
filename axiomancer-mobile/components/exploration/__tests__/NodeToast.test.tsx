@@ -13,13 +13,13 @@ import { NodeToast } from '../NodeToast';
 
 describe('NodeToast', () => {
     it('renders without crashing', () => {
-        const { root } = render(<NodeToast tip="That path is sealed." />);
+        const { root } = render(<NodeToast tip="No road you have walked leads there." />);
         expect(root).toBeTruthy();
     });
 
     it('renders the tip text from props', () => {
-        render(<NodeToast tip="That path is sealed." />);
-        expect(screen.getByText('That path is sealed.')).toBeTruthy();
+        render(<NodeToast tip="No road you have walked leads there." />);
+        expect(screen.getByText('No road you have walked leads there.')).toBeTruthy();
     });
 
     it('exposes the exploration-node-toast testID', () => {
@@ -31,8 +31,8 @@ describe('NodeToast', () => {
         const { rerender } = render(<NodeToast tip="Already visited." />);
         expect(screen.getByText('Already visited.')).toBeTruthy();
 
-        rerender(<NodeToast tip="That path is sealed." />);
-        expect(screen.getByText('That path is sealed.')).toBeTruthy();
+        rerender(<NodeToast tip="No road you have walked leads there." />);
+        expect(screen.getByText('No road you have walked leads there.')).toBeTruthy();
         expect(screen.queryByText('Already visited.')).toBeNull();
     });
 

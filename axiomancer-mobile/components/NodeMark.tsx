@@ -102,7 +102,7 @@ export function NodeMark({ kind = 'available', size = 28 }: NodeMarkProps) {
     // map where it is the majority state. Legend glyph: ◌.
     const r = NODE_MARK_RADIUS.locked;
     return (
-      <Svg viewBox="0 0 32 32" width={size} height={size} accessibilityRole="image" accessibilityLabel="Sealed map node">
+      <Svg viewBox="0 0 32 32" width={size} height={size} accessibilityRole="image" accessibilityLabel="Map node out of reach">
         <Circle cx={16} cy={16} r={r + 2} fill={AXM.deepBg} opacity={SEALED_MARK_OPACITY.disc} />
         <Circle
           cx={16}
