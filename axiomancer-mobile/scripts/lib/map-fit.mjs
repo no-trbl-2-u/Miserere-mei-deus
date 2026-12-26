@@ -70,6 +70,7 @@ export function litWayProblems(seen, viewport) {
     const lost = seen.lamps.filter(out).length
     const problems = []
     if (lost > 0) problems.push(`${lost} of ${seen.lamps.length} lamps stand outside the free part of the map`)
+    if (seen.description) problems.push('the map\'s description covers the lamps')
     if (out(seen.goal)) problems.push('the goal stands outside the free part of the map')
     return problems
 }
@@ -123,6 +124,7 @@ export function readMap(page) {
             count: box('quest-tracker-count'),
             top: box('wilds-top-card'),
             foot: box('wilds-foot'),
+            description: box('map-description'),
             objective: rect(objective),
             objectiveCut: objective ? objective.scrollHeight > objective.clientHeight + 1 || objective.scrollWidth > objective.clientWidth + 1 : false,
             objectiveLines: tops.size,

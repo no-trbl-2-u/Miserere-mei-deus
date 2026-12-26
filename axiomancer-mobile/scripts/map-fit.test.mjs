@@ -49,6 +49,7 @@ test('names lamps and a goal under a card, and a way with no lamps', () => {
     const under = { ...fitting(), lamps: [box(40, 60, 8, 8), box(40, 200, 8, 8)], goal: box(100, 560, 40, 40) }
     assert.deepEqual(litWayProblems(under, VIEW), ['1 of 2 lamps stand outside the free part of the map', 'the goal stands outside the free part of the map'])
     assert.deepEqual(litWayProblems({ ...fitting(), lamps: [] }, VIEW), ['no lamp burns'])
+    assert.deepEqual(litWayProblems({ ...fitting(), description: box(0, 120, 360, 160) }, VIEW), ['the map\'s description covers the lamps'])
 })
 
 /** The travel panel at a boss's door, whole at the foot of the screen. */
