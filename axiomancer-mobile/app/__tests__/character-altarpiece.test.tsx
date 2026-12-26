@@ -62,6 +62,15 @@ describe('what the altarpiece shows and says (A10, A12)', () => {
         }
     });
 
+    it('keeps its layout when the tab is hidden and measures nothing', () => {
+        mount();
+        const pageBox = (width: number, height: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height } } });
+        act(() => { fireEvent(screen.getByTestId('self-page'), 'layout', pageBox(390, 768)); });
+        const shown = StyleSheet.flatten(screen.getByTestId('self-arch', HIDDEN).props.style);
+        act(() => { fireEvent(screen.getByTestId('self-page'), 'layout', pageBox(0, 0)); });
+        expect(StyleSheet.flatten(screen.getByTestId('self-arch', HIDDEN).props.style)).toEqual(shown);
+    });
+
     it('shows a chip for each effect, with its turns and its stacks', () => {
         const effects = [...effectsLibrary.registry.values()].slice(0, 3);
         mount({ effects: effects.reduce((all, e) => applyEffect(all, e, 0).activeEffects, [] as Player['effects']) });

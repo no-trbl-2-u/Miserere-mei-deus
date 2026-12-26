@@ -58,6 +58,8 @@ export default function CharacterScreen() {
   const [measured, setMeasured] = useState<{ width: number; height: number } | null>(null);
   const onPageLayout = useCallback((e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
+    // A hidden tab measures 0 by 0, a size no arch can be drawn at: keep the last real one.
+    if (!(width > 0 && height > 0)) return;
     setMeasured((prev) => (prev && prev.width === width && prev.height === height ? prev : { width, height }));
   }, []);
   const page = measured ?? { width: window.width, height: window.height - DOCK_ROOM - insets.bottom };
