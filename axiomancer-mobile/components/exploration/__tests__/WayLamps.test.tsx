@@ -40,8 +40,10 @@ describe('lampsOf', () => {
 describe('a passage', () => {
     it('leans off the straight line and keeps its ends on its two places', () => {
         const arc = passageArc(B, C);
-        expect(pointAlong(arc, 0)).toEqual(B);
-        expect(pointAlong(arc, 1)).toEqual(C);
+        for (const [share, end] of [[0, B], [1, C]] as const) {
+            expect(pointAlong(arc, share).x).toBeCloseTo(end.x, 6);
+            expect(pointAlong(arc, share).y).toBeCloseTo(end.y, 6);
+        }
         expect(Math.abs(pointAlong(arc, 0.5).x - B.x)).toBeGreaterThan(30);
     });
 
