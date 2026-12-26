@@ -12,7 +12,7 @@
  * at info level, so a harness can read which seed a minigame used.
  */
 
-import { getLogger } from '@mechanics';
+import { getLogger, getRng } from '@mechanics';
 
 export type MinigameSeedKey = 'hazard' | 'rest' | 'cache' | 'blacksmith';
 
@@ -37,8 +37,12 @@ function nonEmptyString(value: string | undefined): value is string {
     return typeof value === 'string' && value.length > 0;
 }
 
+/**
+ * The seed a player's own chest, rest, hazard or anvil opens on, drawn from the
+ * run's random state: a reload that restores that state deals the same one again.
+ */
 export function fallbackMinigameSeed(): number {
-    return (Date.now() ^ Math.floor(Math.random() * 0xffffffff)) >>> 0;
+    return Math.floor(getRng().random() * 0xffffffff) >>> 0;
 }
 
 /** Which tier of the precedence chain supplied a resolved seed. */

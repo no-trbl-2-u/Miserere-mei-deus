@@ -8,6 +8,8 @@
 
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 
+import { getRng } from '@mechanics';
+
 import { createAppActions, type AppActions } from '@/state/actions';
 import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -98,13 +100,20 @@ describe('minigame seed resolver precedence', () => {
         expect(store.getState().cache.session?.seed).toBe(304);
     });
 
-    it('falls back to the nondeterministic host seed only after explicit, unified, and legacy are absent', () => {
+    it('falls back to the run\'s own random state only after explicit, unified, and legacy are absent', () => {
+        const { store, actions } = makeStoreAndActions();
+        const at = getRng().getState();
+        actions.beginRest();
+        const seed = store.getState().rest.session?.seed;
+
+        // The same state deals the same rest again; neither the clock nor Math.random has a say.
         jest.spyOn(Date, 'now').mockReturnValue(0x12345678);
         jest.spyOn(Math, 'random').mockReturnValue(0);
-        const { store, actions } = makeStoreAndActions();
-
-        actions.beginRest();
-
-        expect(store.getState().rest.session?.seed).toBe(0x12345678);
+        const again = makeStoreAndActions();
+        getRng().setState(at);
+        again.actions.beginRest();
+        expect(again.store.getState().rest.session?.seed).toBe(seed);
+        again.actions.beginHazard();
+        expect(again.store.getState().hazard.session?.seed).not.toBe(seed);
     });
 });

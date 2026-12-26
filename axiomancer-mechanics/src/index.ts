@@ -310,6 +310,7 @@ export {
 // ─── Game (state, store, persistence, constants) ──────────────────────────────
 export {
     createGameStore, createNewGameState, GAME_STATE_VERSION,
+    holdArrivalRng, savedRngState,
     migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, seedFoesLedger, createEventEmitter,
     foeTallies, foeTally, seedFoes, selectBestiary, BESTIARY_REGIONS,
     selectPlayer, selectIsInCombat,

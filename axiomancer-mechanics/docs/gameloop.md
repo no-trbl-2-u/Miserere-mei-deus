@@ -19,14 +19,19 @@ interface GameState {
   quests: QuestLog;
   flags: string[];
   rngState: number;                  // Spec 11 — LCG seed snapshot
+  arrivalRng?: { nodeId; rngState }; // transient — held for an owed place
   codex: CodexState;                 // Phase 73 — unlocked journal entries
 }
 ```
 
-`currentEncounter` is the only field the persisted save omits — encounters
-re-roll on load (see Spec 07 Q1). Every other field round-trips identically,
-including `rngState`: the store calls `getRng().setState(saved.rngState)` on
-load so the dice sequence resumes exactly where the save was taken (Spec 11).
+The persisted save omits two transient fields: `currentEncounter` (encounters
+re-roll on load, see Spec 07 Q1) and `arrivalRng`. Every other field
+round-trips identically. `rngState` is written fresh: a save stores the live
+random state, and the store calls `getRng().setState(saved.rngState)` on load,
+so the dice go on exactly where the save was taken (Spec 11). While the player
+still owes the place underfoot (`pendingArrival`), the save stores the state
+from just before that place opened instead (`Game/arrival-rng.ts`), so a reload
+deals the same place again.
 
 ## The dispatch spine
 

@@ -22,9 +22,10 @@ import type { EnemySlug } from '../Enemy/enemy.library';
  * @property flags            - Generic world flags set by dialogue / events.
  *                              Used by dialogue `requires.flag` gates and by
  *                              quest objectives of type `'flag'`.
- * @property rngState         - Current RNG seed state for deterministic replays.
- *                              Persisted and restored to maintain reproducible
- *                              random sequences across save/load cycles.
+ * @property rngState         - The random state the run was built or loaded with.
+ *                              A save writes the live state in its place
+ *                              (`savedRngState` in `arrival-rng.ts`), and a load
+ *                              restores it.
  */
 /**
  * Per-foe codex / journal entry unlocked when the player
@@ -133,6 +134,12 @@ export interface GameState {
     quests: QuestLog;
     flags: string[];
     rngState: number;
+    /**
+     * The random state from just before the place the player still owes opened
+     * (`arrival-rng.ts`): what a save writes as `rngState` until that place is
+     * settled. Transient like `currentEncounter`: never written under this name.
+     */
+    arrivalRng?: { nodeId: NodeId; rngState: number };
     /**
      * Codex slice. Required state slice; defaults to
      * `{ unlockedEntries: [] }` on new games.

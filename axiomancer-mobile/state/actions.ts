@@ -31,6 +31,7 @@ import {
     getPresetById,
     getCardById,
     healCharacter,
+    holdArrivalRng,
     isConsumable,
     arriveAtNode,
     isBeforeScene,
@@ -1237,7 +1238,7 @@ function moveToAction(store: AppStore, nodeId: string): MoveToResult {
     if (nodeId === currentNodeId) {
         const retried = moveToNode(world, nodeId);
         if (retried !== world) {
-            store.setState({ world: retried });
+            store.setState({ world: retried, arrivalRng: holdArrivalRng(retried) });
             try { store.getState().save(); } catch { /* persistence must not block the road */ }
             recordNodeEntered(store);
             return { moved: true, currentNodeId, locked: false };
@@ -1286,7 +1287,9 @@ function moveToAction(store: AppStore, nodeId: string): MoveToResult {
         currentMap: revealAdjacent(nextWorld.currentMap, nodeId),
     };
 
-    store.setState({ world: nextWorld });
+    // The place just walked onto is owed with the random state of this moment,
+    // so nothing held for an earlier arrival can ride this node's saves.
+    store.setState({ world: nextWorld, arrivalRng: holdArrivalRng(nextWorld) });
 
     // Moving between nodes is a checkpoint. Saves are explicit on mobile,
     // and node movement mutates `currentNode`, `completedNodes`,
@@ -1594,7 +1597,13 @@ function saveIfQuestsMoved(store: AppStore, before: GameState['quests']): void {
 function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, staged?: MapEventPayload): boolean {
     try {
         const state = store.getState();
-        const gameState = state as unknown as GameState;
+        // The random state as it is before the place opens: while the arrival
+        // stays owed every save writes this one, so a reload rolls the same
+        // foe, hand, dice and offers. The resolve carries it through.
+        const gameState: GameState = {
+            ...(state as unknown as GameState),
+            arrivalRng: holdArrivalRng(state.world),
+        };
         const result: ResolveMapEventResult = resolveMapEvent(gameState, undefined, staged);
 
         // When a non-'none' event resolves, mark the current node consumed
