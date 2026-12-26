@@ -21,10 +21,10 @@ import { DISMISS_A11Y, a11yLines, dismissA11y } from '@/state/presenters/a11y-la
 import { MOMENTUM_GLOSS } from '@/state/combat/keywords';
 import { boardGlossView } from '@/state/combat/keywords';
 import {
-    COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, COMBAT_BADGE_SIGNATURE,
+    COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
     boardGlossA11yParts,
-    signatureInfoLines, type CombatEffectChipVM, type CombatSignatureVM,
+    type CombatEffectChipVM,
 } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -92,17 +92,6 @@ describe('CombatEncounterPanel dismiss scrims', () => {
         };
         act(() => { board().onChip?.(chip); });
         expectScrim('combat-effect-tip', dismissA11y('AFFLICTION', 'Burn', 'Takes damage each turn.', 'intensity 3 · 2 turns left'));
-    });
-
-    it('the signature info reads the rune, then dismiss', () => {
-        mount();
-        const sig: CombatSignatureVM = {
-            id: 'rune', name: 'Mercy', description: 'Spare the foe.', cost: 2, affordable: false, icon: '*', reason: 'You have too little',
-        };
-        act(() => { board().onSignatureInfo?.(sig); });
-        const lines = signatureInfoLines(sig);
-        expectScrim('combat-signature-info', dismissA11y(COMBAT_BADGE_SIGNATURE, sig.name, lines.lead, sig.description, lines.meta));
-        expect(screen.getByTestId('combat-signature-info').props.accessibilityLabel).toContain(sig.description);
     });
 
     it('the momentum note reads its words, then dismiss', () => {

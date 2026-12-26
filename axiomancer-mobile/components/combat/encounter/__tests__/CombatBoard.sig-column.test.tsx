@@ -18,11 +18,13 @@ import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 
 import { rollEncounterDice } from '@mechanics';
 import {
-    CombatBoard, signatureColumnHeight, signatureColumnTop, useCombatBoardStyles,
-    HAND_CARD_H, HAND_FAN_PAD_BOTTOM, HAND_PILL_OVERHANG,
-    SIG_CONVICTION_CHIP_H, SIG_COLUMN_GAP, SIG_HUD_GAP, SIG_RUNE_SIZE, SIG_TRAY_CLEARANCE,
+    CombatBoard, useCombatBoardStyles, HAND_CARD_H, HAND_FAN_PAD_BOTTOM, HAND_PILL_OVERHANG,
     type DragController,
 } from '@/components/combat/encounter/CombatBoard';
+import {
+    signatureColumnHeight, signatureColumnTop, signatureNamesFit, useSignatureColumnStyles,
+    SIG_CONVICTION_CHIP_H, SIG_COLUMN_GAP, SIG_HUD_GAP, SIG_NAME_H, SIG_RUNE_SIZE, SIG_TRAY_CLEARANCE,
+} from '@/components/combat/encounter/SignatureColumn';
 import { dockMinHeight } from '@/components/combat/encounter/CombatFooterDock';
 import {
     buildCombatViewModel, type CombatEffectChipVM, type CombatViewModel,
@@ -104,7 +106,7 @@ const trayTopAt = (screenH: number) =>
 
 describe('A7 — the signature column starts under the intent block', () => {
     it('the column height constants match the shipped stylesheet', () => {
-        const { result } = renderHook(() => useCombatBoardStyles());
+        const { result } = renderHook(() => ({ ...useCombatBoardStyles(), ...useSignatureColumnStyles() }));
         const s = result.current;
         expect(s.sigRune.width).toBe(SIG_RUNE_SIZE);
         expect(s.sigRune.height).toBe(SIG_RUNE_SIZE);
@@ -115,10 +117,14 @@ describe('A7 — the signature column starts under the intent block', () => {
             + (s.convictionText.lineHeight as number) + (s.convictionCaption.marginTop as number) + (s.convictionCaption.lineHeight as number);
         expect(SIG_CONVICTION_CHIP_H).toBe(chipH);
         expect(signatureColumnHeight(5)).toBe(SIG_CONVICTION_CHIP_H + 5 * (SIG_RUNE_SIZE + SIG_COLUMN_GAP));
+        // A name takes two lines and its 1pt of air, whatever the name.
+        expect(s.sigName.height).toBe(SIG_NAME_H);
+        expect(SIG_NAME_H).toBe((s.sigName.paddingTop as number) + 2 * (s.sigName.lineHeight as number));
+        expect(signatureColumnHeight(3, true)).toBe(signatureColumnHeight(3) + 3 * SIG_NAME_H);
     });
 
     it('the CONVICTION caption is at least 9px and follows the system text size', () => {
-        const { result } = renderHook(() => useCombatBoardStyles());
+        const { result } = renderHook(() => useSignatureColumnStyles());
         expect(result.current.convictionCaption.fontSize as number).toBeGreaterThanOrEqual(9);
         renderBoard();
         const caption = screen.getByText('CONVICTION');
@@ -145,6 +151,23 @@ describe('A7 — the signature column starts under the intent block', () => {
         expect(top + h).toBeLessThanOrEqual(trayTop - SIG_TRAY_CLEARANCE);
         // Four runes still anchor under the intent block, unclamped.
         expect(signatureColumnTop(HUD_BOTTOM_812, trayTop, signatureColumnHeight(4))).toBe(HUD_BOTTOM_812 + SIG_HUD_GAP);
+    });
+
+    it('three skills fit with their names at 390x844, under the intent block and clear of the dice', () => {
+        const trayTop = trayTopAt(844);
+        expect(signatureNamesFit(HUD_BOTTOM_812, trayTop, 3)).toBe(true);
+        const h = signatureColumnHeight(3, true);
+        const top = signatureColumnTop(HUD_BOTTOM_812, trayTop, h)!;
+        expect(top).toBe(HUD_BOTTOM_812 + SIG_HUD_GAP);
+        expect(top + h).toBeLessThanOrEqual(trayTop - SIG_TRAY_CLEARANCE);
+    });
+
+    it('at 375x667 the names go and each skill keeps its 44 points', () => {
+        expect(signatureNamesFit(HUD_BOTTOM_812, trayTopAt(667), 3)).toBe(false);
+        expect(SIG_RUNE_SIZE).toBe(44);
+        // Nothing is said of a board not yet measured.
+        expect(signatureNamesFit(0, 453, 1)).toBe(false);
+        expect(signatureNamesFit(143, 0, 1)).toBe(false);
     });
 
     it('on a shorter screen the tray clamp wins and the column rises', () => {
