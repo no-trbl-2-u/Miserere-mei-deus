@@ -1,8 +1,10 @@
 // scripts/measured-compare.mjs
 //
 // Pure functions for the measured-truth run (phase R12a): run-to-run drift
-// between two history lines, the `[content]` AUDIT rows a drift files, the
-// `latest.md` table and the DevLog section `/digest` includes. No I/O here;
+// between two history lines, the one `[content]` AUDIT row a run's drifts file,
+// the `latest.md` table and the DevLog section `/digest` includes. A cell whose
+// player or foe changed level between the two lines is a ledger move, not a
+// drift (spec 340): its old numbers measured another fight. No I/O here;
 // `scripts/measured-truth.mjs` is the only module that reads or writes.
 //
 // A history line is `{ date, commit, runs, seed, cells, decks }`; a cell is
@@ -44,23 +46,36 @@ export function cellKey(cell) {
   return `${cell.fight}|${cell.deck}|${cell.spread}`
 }
 
+/** Whether a level both lines record differs; a line written before the field existed never differs. */
+const levelMoved = (old, cell, field) => typeof old[field] === 'number' && typeof cell[field] === 'number' && old[field] !== cell[field]
+
 /**
- * Drifts between two consecutive history lines: a metric that moved by at
- * least its threshold for the same (fight, deck, spread). The first line
- * never drifts.
+ * What moved between two consecutive history lines, for the same (fight, deck,
+ * spread). A drift is a metric that moved by at least its threshold; a cell
+ * whose player or foe changed level is one ledger move and never a drift,
+ * whatever its numbers did. The first line has neither.
  *
  * @param {{ current: object, previous: object|null, thresholds?: object }} args history lines and thresholds.
- * @returns {object[]} one `{ fight, deck, spread, metric, previous, current, delta, commit, previousCommit }` per drift.
- * @example compare({ current, previous: null }) // []
+ * @returns {{ drifts: object[], ledgerMoves: object[] }} one `{ fight, deck, spread, metric, previous, current,
+ *   delta, commit, previousCommit }` per drift; one `{ key, playerLevel: [before, after], enemyLevel: [before,
+ *   after] }` per ledger move.
+ * @example compare({ current, previous: null }) // { drifts: [], ledgerMoves: [] }
  */
 export function compare({ current, previous, thresholds = DEFAULT_THRESHOLDS }) {
-  if (!previous) return []
+  const drifts = []
+  const ledgerMoves = []
+  if (!previous) return { drifts, ledgerMoves }
   const t = { ...DEFAULT_THRESHOLDS, ...thresholds }
   const before = new Map(previous.cells.map((c) => [cellKey(c), c]))
-  const drifts = []
   for (const cell of current.cells) {
     const old = before.get(cellKey(cell))
     if (!old) continue
+    if (levelMoved(old, cell, 'playerLevel') || levelMoved(old, cell, 'enemyLevel')) {
+      ledgerMoves.push({
+        key: cellKey(cell), playerLevel: [old.playerLevel, cell.playerLevel], enemyLevel: [old.enemyLevel, cell.enemyLevel],
+      })
+      continue
+    }
     for (const [metric, { limit }] of Object.entries(DRIFT_METRICS)) {
       if (typeof cell[metric] !== 'number' || typeof old[metric] !== 'number') continue
       const delta = cell[metric] - old[metric]
@@ -72,7 +87,22 @@ export function compare({ current, previous, thresholds = DEFAULT_THRESHOLDS }) 
       })
     }
   }
-  return drifts
+  return { drifts, ledgerMoves }
+}
+
+/** `1 cell` or `N cells`. */
+const cellCount = (n) => `${n} cell${n === 1 ? '' : 's'}`
+
+/**
+ * The one line `latest.md` and the digest say about a moved ledger, or null when nothing moved.
+ *
+ * @param {object[]} ledgerMoves from `compare`.
+ * @param {{ previous: object|null, current: object }} lines the two history lines.
+ * @example ledgerText(moves, { previous, current }) // 'ledger moved: 252 cells changed level between `00b81fc` and `e1cca02`'
+ */
+export function ledgerText(ledgerMoves, { previous, current }) {
+  if (!ledgerMoves.length || !previous) return null
+  return `ledger moved: ${cellCount(ledgerMoves.length)} changed level between \`${previous.commit}\` and \`${current.commit}\``
 }
 
 /**
@@ -104,117 +134,102 @@ export function expectedEntryProblem(entry) {
   return null
 }
 
-/**
- * The dedupe prefix of a drift's AUDIT row: one open row per (fight, deck, metric).
- *
- * @param {{ fight: string, deck: string, metric: string }} drift from `compare`.
- * @returns {string} the heading prefix every row for this key starts with.
- * @example auditRowPrefix({ fight: 'bw-17/death-beholder', deck: 'grey', metric: 'winRate' })
- *   // '### [ ] [content] measured drift: bw-17/death-beholder grey winRate '
- */
-export function auditRowPrefix(drift) {
-  return `### [ ] [content] measured drift: ${drift.fight} ${drift.deck} ${drift.metric} `
+/** What every drift row's and issue's title says before its numbers. */
+const DRIFT_TITLE = '[content] measured drift: '
+/** The longest table and commit list a row carries: a broad change must not put plan/AUDIT.md over its size budget. */
+export const MAX_DRIFT_LINES = 100
+export const MAX_COMMIT_LINES = 30
+
+/** `items` as lines, cut at `max` with a last line that says how many are left out and where they are. */
+function capped(items, max, rest) {
+  return items.length > max ? [...items.slice(0, max), rest(items.length - max)] : items
 }
 
 /**
- * The open issue already filed for a drift, whatever numbers and date its title carries, or null.
+ * The heading of the row a run files, for all its drifts.
  *
- * @param {{ number: number, title: string }[]} open - the open issues.
- */
-export function openDriftIssue(open, drift) {
-  const prefix = auditRowPrefix(drift).replace(/^### \[ \] /, '')
-  return open.find((i) => i.title.startsWith(prefix))?.number ?? null
-}
-
-/**
- * The heading line of a drift's AUDIT row.
- *
- * @param {object} drift from `compare`.
- * @param {string} date ISO date of the run.
+ * @param {object[]} drifts from `compare`, at least one, all of one run.
  * @returns {string} the heading.
+ * @example auditRowTitle(drifts) // '### [ ] [content] measured drift: 3 cells moved, aaaaaaa to bbbbbbb'
  */
-export function auditRowTitle(drift, date) {
-  const { format } = DRIFT_METRICS[drift.metric]
-  return `${auditRowPrefix(drift)}${format(drift.previous)} -> ${format(drift.current)} (${drift.spread}, ${date})`
+export function auditRowTitle(drifts) {
+  const cells = new Set(drifts.map(cellKey)).size
+  const [{ previousCommit, commit }] = drifts
+  return `### [ ] ${DRIFT_TITLE}${cellCount(cells)} moved, ${previousCommit ?? '-'} to ${commit ?? '-'}`
 }
 
 /**
- * Renders one `[content]` row in the plan/AUDIT.md Pending shape.
+ * The open issue already filed for a run, or null. A report made again on a main that moved on compares with a
+ * newer line, so its count and first commit may differ: the commit it measured is what names the run.
  *
- * @param {object} drift from `compare`.
- * @param {string} date ISO date of the run.
+ * @param {{ number: number, title: string }[]} open the open issues.
+ * @param {object[]} drifts the run's drifts.
+ */
+export function openDriftIssue(open, drifts) {
+  const end = ` to ${drifts[0].commit}`
+  return open.find((i) => i.title.startsWith(DRIFT_TITLE) && i.title.endsWith(end))?.number ?? null
+}
+
+/**
+ * Renders the one `[content]` row a run files, in the plan/AUDIT.md Pending shape: a table line per drift, then
+ * the commits that could have moved them.
+ *
+ * @param {object[]} drifts from `compare`, at least one.
+ * @param {{ date: string, commits?: string[]|null }} run the run's ISO date, and `<sha> <subject>` for each commit
+ *   between the two lines that touched the engine's source; null when they could not be read.
  * @returns {string} the markdown block, ending in a newline.
  */
-export function renderAuditRow(drift, date) {
-  const { format } = DRIFT_METRICS[drift.metric]
+export function renderAuditRow(drifts, { date, commits = null }) {
+  const [{ previousCommit, commit }] = drifts
+  const range = `\`${previousCommit ?? '-'}..${commit ?? '-'}\``
+  const table = drifts.map((d) => {
+    const { format } = DRIFT_METRICS[d.metric]
+    return `  | ${d.fight} | ${d.deck} | ${d.spread} | ${d.metric} | ${format(d.previous)} | ${format(d.current)} |`
+  })
+  const touched = 'touched `axiomancer-mechanics/src/`'
   return [
-    auditRowTitle(drift, date),
+    auditRowTitle(drifts),
     '- category: content',
     '- impact: 4',
     '- ease: 3',
-    `- detail: the measured-truth run moved ${drift.metric} for ${drift.fight} with the ${drift.deck} deck `
-      + `(${drift.spread} spread) from ${format(drift.previous)} at ${drift.previousCommit ?? '-'} `
-      + `to ${format(drift.current)} at ${drift.commit ?? '-'} `
-      + '(`docs/reports/measured/history.jsonl`, `latest.md`).',
+    `- detail: the measured-truth run of ${date} moved these past the thresholds (\`docs/reports/measured/history.jsonl\`, \`latest.md\`):`,
+    '  | fight | deck | spread | metric | before | after |',
+    '  |---|---|---|---|---|---|',
+    ...capped(table, MAX_DRIFT_LINES, (n) => `  | and ${n} more, in the last two lines compared in \`history.jsonl\` | | | | | |`),
+    ...(commits === null
+      ? [`- commits: the ones in ${range} that ${touched} could not be read on the machine that ran this.`]
+      : commits.length
+        ? [`- commits: in ${range}, these ${touched}:`, ...capped(commits.map((c) => `  - ${c}`), MAX_COMMIT_LINES, (n) => `  - and ${n} more`)]
+        : [`- commits: none in ${range} ${touched}.`]),
     '- next: T\'s call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` '
       + 'may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits '
-      + 'between the two history lines and add what it finds here, nothing more.',
+      + 'above and add what it finds here, nothing more.',
     '',
   ].join('\n')
 }
 
 /**
- * Files drifts into plan/AUDIT.md text. A (fight, deck, metric) with an open
- * row gets an evidence line on that row instead of a second row; so does a
- * second spread of a key filed earlier in the same run.
+ * Files a run's drifts into plan/AUDIT.md text as one row under `## Pending`.
  *
  * @param {string} auditText the current plan/AUDIT.md.
- * @param {object[]} drifts from `compare`.
- * @param {string} date ISO date of the run.
- * @returns {{ text: string, added: { drift: object, title: string }[], evidenced: string[] }}
+ * @param {object[]} drifts from `compare`; none files nothing.
+ * @param {{ date: string, commits?: string[]|null }} run as `renderAuditRow` takes it.
+ * @returns {{ text: string, title: string|null }} the new text and the row's heading, null when no row was added.
  * @throws When the text has no `## Pending` heading and there is a row to add.
  */
-export function fileDrifts(auditText, drifts, date) {
+export function fileDrifts(auditText, drifts, run) {
+  if (!drifts.length) return { text: auditText, title: null }
   const eol = auditText.includes('\r\n') ? '\r\n' : '\n'
-  let lines = auditText.split(/\r?\n/)
-  const added = []
-  const evidenced = []
-  const fresh = new Map()
-  const evidence = (d) => {
-    const { format } = DRIFT_METRICS[d.metric]
-    return `- evidence ${date}: ${d.spread} ${format(d.previous)} -> ${format(d.current)} at ${d.commit ?? '-'}`
-  }
-  for (const drift of drifts) {
-    const prefix = auditRowPrefix(drift)
-    const key = prefix
-    if (fresh.has(key)) {
-      fresh.get(key).extra.push(evidence(drift))
-      evidenced.push(key.trim())
-      continue
-    }
-    const at = lines.findIndex((l) => l.startsWith(prefix))
-    if (at === -1) {
-      fresh.set(key, { drift, extra: [] })
-      continue
-    }
-    let end = at + 1
-    while (end < lines.length && (lines[end].startsWith('- ') || /^\s+\S/.test(lines[end]))) end++
-    lines = [...lines.slice(0, end), evidence(drift), ...lines.slice(end)]
-    evidenced.push(key.trim())
-  }
-  if (fresh.size) {
-    const pending = lines.findIndex((l) => l.trim() === '## Pending')
-    if (pending === -1) throw new Error('plan/AUDIT.md has no "## Pending" section')
-    const blocks = [...fresh.values()].map(({ drift, extra }) => {
-      added.push({ drift, title: auditRowTitle(drift, date) })
-      return [renderAuditRow(drift, date).replace(/\n$/, ''), ...extra].join('\n')
-    })
-    // One blank either side of the new rows: drop the blanks already under the heading.
-    let rest = lines.slice(pending + 1)
-    while (rest.length && rest[0].trim() === '') rest = rest.slice(1)
-    lines = [...lines.slice(0, pending + 1), '', ...blocks.join('\n\n').split('\n'), '', ...rest]
-  }
-  return { text: lines.join(eol), added, evidenced }
+  const lines = auditText.split(/\r?\n/)
+  const title = auditRowTitle(drifts)
+  if (lines.includes(title)) return { text: auditText, title: null }
+  const pending = lines.findIndex((l) => l.trim() === '## Pending')
+  if (pending === -1) throw new Error('plan/AUDIT.md has no "## Pending" section')
+  // One blank either side of the new row: drop the blanks already under the heading.
+  let rest = lines.slice(pending + 1)
+  while (rest.length && rest[0].trim() === '') rest = rest.slice(1)
+  const row = renderAuditRow(drifts, run).replace(/\n$/, '').split('\n')
+  return { text: [...lines.slice(0, pending + 1), '', ...row, '', ...rest].join(eol), title }
 }
 
 /** The optional cell fields a history line keeps when the report has them. */
@@ -374,9 +389,10 @@ export function rewardLaneRows(line) {
  * Renders `docs/reports/measured/latest.md` from a history line.
  *
  * @param {object} line a history line.
+ * @param {{ ledger?: string|null }} [opts] `ledgerText`'s line for this run, when the ledger moved.
  * @returns {string} the whole file.
  */
-export function renderLatest(line) {
+export function renderLatest(line, { ledger = null } = {}) {
   const wornText = (d) => (d.worn === 'none' ? ' Nothing worn (the control).' : d.worn ? ' Grey pair worn.' : '')
   const deckLines = Object.entries(line.decks).map(([id, d]) => (d.family
     ? `- **${id}**: ${d.draws.length} draws of ${d.drawSize} distinct cards from a ${d.poolSize}-card pool `
@@ -403,6 +419,7 @@ export function renderLatest(line) {
     '',
     `> ${stamp(line)}`,
     '',
+    ...(ledger ? [`${ledger}. Those cells are not compared with the run before.`, ''] : []),
     'Each Act 1 ledger fight, with the player at the level a full clear brings to it, playing each measured '
       + 'deck with the greedy witness. A cell reads **win rate / lowest-VITAE p10** (one fight in ten gets at '
       + 'least this close to death, as a fraction of max VITAE). A measurement, not a gate (D57), and not a '
@@ -438,9 +455,10 @@ export function renderLatest(line) {
  *
  * @param {object|null} current the last history line, or null when none exists.
  * @param {object|null} previous the line before it, or null.
- * @param {object[]} drifts `compare({ current, previous })`.
- * @param {{ sinceDate?: string }} [opts] the date of the last DevLog entry; a
- *   run older than it renders one line, not a table.
+ * @param {object[]} drifts the drifts of `compare({ current, previous })`.
+ * @param {{ sinceDate?: string, ledgerMoves?: object[] }} [opts] the date of the
+ *   last DevLog entry, a run older than which renders one line, not a table;
+ *   and the ledger moves of the same `compare`, said in one line.
  * @returns {string} Markdown, starting with a `### Measured truth` heading.
  */
 export function renderDigestSection(current, previous, drifts, opts = {}) {
@@ -451,12 +469,14 @@ export function renderDigestSection(current, previous, drifts, opts = {}) {
   }
   const out = [head, '', `> ${stamp(current)}${previous ? `; compared with ${previous.commit} (${previous.date})` : ''}`, '']
   out.push('Doors, win rate / lowest-VITAE p10:', '', ...tableRows(current, (c) => c.isBoss), '')
+  const ledger = ledgerText(opts.ledgerMoves ?? [], { previous, current })
+  if (ledger) out.push(`${ledger}.`, '')
   if (!previous) {
     out.push('First run: nothing to compare against.')
   } else if (!drifts.length) {
     out.push('No drift past the thresholds.')
   } else {
-    out.push(`${drifts.length} drift(s) past the thresholds, each filed as a \`[content]\` AUDIT row:`, '')
+    out.push(`${drifts.length} drift(s) past the thresholds, filed as one \`[content]\` AUDIT row:`, '')
     for (const d of drifts) {
       const { format } = DRIFT_METRICS[d.metric]
       out.push(`- ${d.fight}, ${d.deck} ${d.spread}: ${d.metric} ${format(d.previous)} -> ${format(d.current)}`)
