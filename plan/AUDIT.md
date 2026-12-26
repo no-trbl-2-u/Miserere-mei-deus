@@ -102,6 +102,13 @@
 
 ## Pending
 
+### [ ] [tests] `combat-cards.test.ts:23`: `parent-tests` reports could-not-fail: the edit only drops the description-length assertion, so the… (PR #2383 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2383 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2383#issuecomment-8088429374). `axiomancer-mobile/state/selectors/__tests__/combat-cards.test.ts:23`: [tests] `parent-tests` reports could-not-fail: the edit only drops the description-length assertion, so the remaining test passes without the change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `pr-resolve.mjs:534`: `headAge` is the head commit's committer time, not push or PR-open time, so a fresh PR whose commit… (PR #2407 review, 2026-12-26)
 - category: finding
 - impact: 5
