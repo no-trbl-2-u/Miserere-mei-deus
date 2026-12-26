@@ -28,7 +28,8 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-board` | The board |
 | `combat-hud` | Enemy HUD block (vitae, intent) |
 | `combat-intent` | Enemy intent icon |
-| `combat-dice-tray` | Your rolled dice |
+| `combat-dice-tray` | Your rolled dice, on their shelf (`combat-shelf-tray-<n>`; banked dice on `combat-shelf-banked`) |
+| `combat-hole-<id>` | A die that rolled MISS: it fell through the shelf and powers nothing this turn |
 | `combat-die-<id>` | One die (`components/combat/encounter/CombatDie.tsx`); tap gesture is `combat-die-tap-<id>` |
 | `combat-dice-skip` | Skip the roll ritual |
 | `combat-hand` | Hand strip |

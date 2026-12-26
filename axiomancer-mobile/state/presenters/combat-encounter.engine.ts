@@ -405,13 +405,10 @@ export function selectDeadTray(vm: Pick<CombatViewModel, 'dice' | 'diceRolled' |
         && unspent.every((d) => vm.hand.every((c) => !dieCanPowerCardVM(d, c.stance)));
 }
 
-/** The dead tray's words: the tray line, the staged-card hint and END's
- *  consequence. Engine truth (`endTurn`): unusable dice are discarded (one
+/** The dead tray's words: END's consequence. Engine truth (`endTurn`): unusable dice are discarded (one
  *  unspent mana or special die banks to the Reserve when a slot is free) and
  *  the fresh tray rolls next phase; the line does not name the bank. */
 export const DEAD_TRAY_COPY = {
-    line: 'no die matches your hand — FREE plays still work · END rolls fresh dice',
-    stageHint: 'no die matches your hand — APPLY · FREE still works',
     endConsequence: 'unusable dice are discarded · fresh roll next phase',
 } as const;
 
