@@ -313,6 +313,12 @@ jobs:
       # main with a fully green build. `ci-e2e-scope.mjs` has no suite of
       # its own for any of them; each rides the existing scope output that
       # already covers the surface it exercises.
+      # The errand's eye, its lamps and the quest card measured on the map at
+      # both phone sizes, which no Jest test can lay out. In step with the twin.
+      - name: The map's overlays at two phone sizes
+        if: steps.scope.outputs.run_integration == 'true'
+        run: npm run e2e:map-fit --workspace axiomancer-mobile
+
       - name: Theme switch (live repaint, no reload)
         if: steps.scope.outputs.run_integration == 'true'
         run: npm run e2e:theme --workspace axiomancer-mobile

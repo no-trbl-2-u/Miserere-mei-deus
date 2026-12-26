@@ -145,6 +145,17 @@ describe('buildStateFromFixture', () => {
             .toContain('world.questNodesSettled: expected a boolean');
     });
 
+    it('questsActive starts a questline step with its counts at 0, and only after the step before it', () => {
+        const first = buildStateFromFixture({ id: 'x', seed: 1, questsActive: ['The Boat on the Rocks'] });
+        expect(first.quests.active.map(q => q.name)).toEqual(['The Boat on the Rocks']);
+        expect(first.quests.active[0]!.objectives.every(o => o.currentCount === 0)).toBe(true);
+        const early = buildStateFromFixture({ id: 'x', seed: 1, questsActive: ['The Saint Beneath'] });
+        expect(early.quests.active).toEqual([]);
+        const later = buildStateFromFixture({ id: 'x', seed: 1, questsCompleted: ['The Boat on the Rocks'], questsActive: ['The Light He Saw'] });
+        expect(later.quests.active.map(q => q.name)).toEqual(['The Light He Saw']);
+        expect(problemsFor({ id: 'x', questsActive: ['No Such Errand'] })).toEqual(['questsActive: expected an array of questline step quest names']);
+    });
+
     it('flags append without duplicates', () => {
         const base = buildStateFromFixture({ id: 'base', seed: 4 });
         const withFlags = buildStateFromFixture({ id: 'flags', seed: 4, flags: [base.flags[0]!, 'x-flag', 'x-flag'] });

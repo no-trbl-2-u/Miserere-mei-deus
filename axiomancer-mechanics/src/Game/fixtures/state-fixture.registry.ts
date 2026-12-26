@@ -71,6 +71,14 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w4' },
         player: { currency: 0, health: 1 },
     },
+    {
+        id: 'apprentice-bw-errand',
+        description: 'Apprentice on the Breakwater\'s first fight (bw-w2) with the first errand taken: the map with the errand\'s eye on the quest card and its lamps to light (the lit map\'s route shot).',
+        seed: 'fixture-apprentice-bw-errand',
+        preset: 'apprentice',
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w2' },
+        questsActive: ['The Boat on the Rocks'],
+    },
     // ── Arrival fixtures (2026-09-08) — one per state-gated screen ────────
     // Each stands the player on a node of the named kind with `arrive`, so
     // `/critique`'s drive, `verify:visual`, and the Playwright harnesses

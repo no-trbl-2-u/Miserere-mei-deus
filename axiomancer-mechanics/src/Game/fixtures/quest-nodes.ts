@@ -15,8 +15,17 @@
 
 import type { GameState } from '../types';
 import type { MapState } from '../../World/types';
-import { listQuestlines } from '../../World/questline';
+import { listQuestlines, type QuestlineId } from '../../World/questline';
 import { markNodeConsumed, syncMoveLists, unblockMapRoute } from '../../World/world.reducer';
+
+/** The questline and step number whose quest is named `name`; undefined when no registered step has it. */
+export function findQuestlineStep(name: string): { questline: QuestlineId; step: number } | undefined {
+    for (const line of listQuestlines()) {
+        const found = line.steps.find(step => step.quest.name === name);
+        if (found) return { questline: line.id, step: found.step };
+    }
+    return undefined;
+}
 
 /** The quest-node ids of every registered questline on `mapName`, step order. */
 export function questNodeIdsOn(mapName: string): string[] {

@@ -57,9 +57,9 @@ function QuestTrackerBody({ vm, eye }: { vm: ReturnType<typeof selectQuestTracke
                 <View key={row.id} style={[styles.row, eye !== null && i === 0 && styles.rowUnderEye]} testID={`quest-tracker-row-${row.id}`}>
                     <View style={styles.text}>
                         <Text style={[styles.name, eye !== null && i === 0 && styles.nameBesideEye]} numberOfLines={1}>{row.name}</Text>
-                        <Text style={styles.objective} numberOfLines={2}>{row.objective}</Text>
+                        <Text style={styles.objective} numberOfLines={2} testID="quest-tracker-objective">{row.objective}</Text>
                     </View>
-                    {row.progress.length > 0 && <Text style={styles.progress}>{row.progress}</Text>}
+                    {row.progress.length > 0 && <Text style={styles.progress} testID="quest-tracker-count">{row.progress}</Text>}
                 </View>
             ))}
             {vm.more > 0 && <Text style={styles.more} testID="quest-tracker-more">{trackerMoreLine(vm.more)}</Text>}

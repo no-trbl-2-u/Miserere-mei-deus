@@ -12,6 +12,7 @@
  *   applyWorld       → `changeContinent` / `unlockMap` / `changeMap` / `completeMap` / `placeOnNode`
  *   applyFlags       → deduped append
  *   applyQuestsCompleted → deduped append to the quest log's completed list
+ *   applyQuestsActive → each named questline step started in the quest log
  *   stampRng         → `rngState` re-read after every roll above
  *
  * The one side effect is the RNG seed (the engine RNG is a process-wide
@@ -31,12 +32,12 @@ import type { Character } from '../../Character/types';
 import type { Equipment } from '../../Items/types';
 import { getRng, setSeed } from '../../Utils/rng';
 import { getMapDefinition, createMapState } from '../../World/map.registry';
-import { registerQuestline } from '../../World/questline';
+import { giveQuestStep, registerQuestline } from '../../World/questline';
 import { FIXTURE_QUESTLINE } from './fixture-content';
 import {
     changeContinent, changeMap, completeMap, placeOnNode, unlockMap,
 } from '../../World/world.reducer';
-import { settleQuestNodes } from './quest-nodes';
+import { findQuestlineStep, settleQuestNodes } from './quest-nodes';
 import type { WorldState } from '../../World/types';
 import { createNewGameState } from '../game.reducer';
 import type { GameState } from '../types';
@@ -155,6 +156,13 @@ const applyFlags = (flags: readonly string[] | undefined) => (state: GameState):
 const applyQuestsCompleted = (names: readonly string[] | undefined) => (state: GameState): GameState =>
     names ? { ...state, quests: { ...state.quests, completed: dedupe([...state.quests.completed, ...names]) } } : state;
 
+/** Starts each named step as a cutscene gives one: counts at 0, the step before it completed. */
+const applyQuestsActive = (names: readonly string[] | undefined) => (state: GameState): GameState =>
+    (names ?? []).reduce((acc, name) => {
+        const found = findQuestlineStep(name);
+        return found ? giveQuestStep(acc, found.questline, found.step) : acc;
+    }, state);
+
 /** A fixture player always has a reward pool: no lane of its own gets the dev preset lanes. */
 const withRewardLanes = (state: GameState): GameState =>
     state.player.startingLaneIds && state.player.startingLaneIds.length > 0
@@ -190,6 +198,7 @@ export function buildStateFromFixture(fixture: StateFixture): GameState {
         applyOwedCards(fixture.owedCards),
         applyFlags(fixture.flags),
         applyQuestsCompleted(fixture.questsCompleted),
+        applyQuestsActive(fixture.questsActive),
         withRewardLanes,
         stampRng,
     )(createNewGameState(fixture.character === undefined ? {} : { characterId: fixture.character }));

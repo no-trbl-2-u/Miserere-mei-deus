@@ -100,6 +100,12 @@ export interface StateFixture {
      */
     questsCompleted?: string[];
     /**
+     * Quest names of questline steps started in the quest log, counts at 0,
+     * after `questsCompleted`. A step starts only when the step before it is
+     * completed, as in play.
+     */
+    questsActive?: string[];
+    /**
      * Ask the consumer to fire the current node's authored event on boot,
      * so state-gated screens (`/event`, `/village`, `/dialogue`, `/cutscene`)
      * are reachable without a walk. The engine only records the intent;
