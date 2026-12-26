@@ -14,7 +14,7 @@ import { makeStyles, usePalette } from '@/theme/runtime';
 import { Cracks, LedgerMark } from './glyphs';
 import { HZ, routeAccent } from './palette';
 
-export function HazardHeader({ vm }: { vm: HazardViewModel }) {
+export function HazardHeader({ vm, sceneHeight }: { vm: HazardViewModel; sceneHeight?: number }) {
     const AXM = usePalette();
     const styles = useStyles();
     const routeBadgeColor = vm.routeKey ? routeAccent(AXM)[vm.routeKey] : AXM.bone;
@@ -38,11 +38,13 @@ export function HazardHeader({ vm }: { vm: HazardViewModel }) {
             </View>
 
             {/* crisis scene strip */}
-            <View style={styles.scene}>
-                <Cracks seed={7} opacity={0.6} />
-                <Text style={styles.sceneTitle}>{vm.boardHeadline}</Text>
-                <Text style={styles.sceneNote}>— {vm.boardNote}</Text>
-            </View>
+            {sceneHeight === 0 ? null : (
+                <View style={[styles.scene, sceneHeight === undefined ? null : { height: sceneHeight }]}>
+                    <Cracks seed={7} opacity={0.6} />
+                    <Text style={styles.sceneTitle} numberOfLines={1}>{vm.boardHeadline}</Text>
+                    <Text style={styles.sceneNote} numberOfLines={1}>— {vm.boardNote}</Text>
+                </View>
+            )}
         </>
     );
 }
