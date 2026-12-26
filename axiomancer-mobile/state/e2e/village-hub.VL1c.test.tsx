@@ -36,11 +36,13 @@ import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 const mockPush = jest.fn();
 const mockBack = jest.fn();
 const mockReplace = jest.fn();
+const mockDismissTo = jest.fn();
 let mockCanGoBack = true;
 
 jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({
         replace: mockReplace,
+        dismissTo: mockDismissTo,
         push: mockPush,
         back: mockBack,
         canGoBack: () => mockCanGoBack,
@@ -51,6 +53,7 @@ beforeEach(() => {
     mockPush.mockClear();
     mockBack.mockClear();
     mockReplace.mockClear();
+    mockDismissTo.mockClear();
     mockCanGoBack = true;
 });
 
@@ -187,7 +190,7 @@ describe('hub navigation (168 A2)', () => {
         mockCanGoBack = false;
         mount(makeStore(ALL), VillageShopScreen);
         fireEvent.press(screen.getByTestId('village-shop-back'));
-        expect(mockReplace).toHaveBeenCalledWith('/village');
+        expect(mockDismissTo).toHaveBeenCalledWith('/village');
     });
 
     it('TAKE THE ROAD ends the village', () => {

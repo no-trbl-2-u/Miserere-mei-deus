@@ -1083,3 +1083,5 @@
 - 2026-12-26 · 338.1 (alias: FW1a) · One tap walks back to any visited place · 6cb1af3e..b146fb4c (#2373)
 - 2026-12-26 · 339.2 (alias: PB1b) · A reload goes on with the live dice · 93c145b3..2fb60f20 (#2374)
 - 2026-12-26 · 340.2 (alias: AQ1b) · A sweep picks up to twelve AUDIT rows of one area · 10b51cdf..b9227140 (#2376)
+- 2026-12-26 · 339.3 (alias: PB1c) · Unfinished chests, hazards and rests survive a reload · d1df3066..d1df3066 (#2377)
+- 2026-12-26 · 339.5 (alias: PB1e) · Back never strands the player; no screen is a dead end · 10b6ef3d..10b6ef3d (#2378)

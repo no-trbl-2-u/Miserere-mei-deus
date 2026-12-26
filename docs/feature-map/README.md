@@ -19,7 +19,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Loot cache | route | yes | yes | yes | yes | no |
 | Card Reward | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Card Reward") |
 | Chapter Complete | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Chapter Complete") |
-| Character Select | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Character Select") |
+| Character Select | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Character Select") |
 | Encounter | route | yes | yes | yes | yes | no |
 | Cutscene | route | yes | yes | yes | yes | no |
 | Death Return | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Death Return") |
@@ -28,7 +28,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Foes [Slug] | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Foes [Slug]") |
 | Game Over | route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Game Over") |
 | Index | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Index") |
-| Reward | route | yes | yes | no | yes | no |
+| Reward | route | yes | yes | yes | yes | no |
 | Quest | route | yes | yes | yes | yes | no |
 | Rest | route | yes | yes | yes | yes | no |
 | Saves | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Saves") |
@@ -37,7 +37,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Travel | route | yes | yes | yes | yes | no |
 | Village | route | yes | yes | yes | yes | no |
 | Village Rest | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Village Rest") |
-| Village Shop | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Village Shop") |
+| Village Shop | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Village Shop") |
 | The hazard minigame | route | yes | yes | yes | yes | no |
 | The Labyrinth | route | yes | no | yes | yes | no |
 | Atlas | engine area | no | no | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Atlas") |
@@ -84,6 +84,7 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 - Loot cache (`route:cache`)
 - Chapter Complete (`route:chapter-complete`)
 - Cutscene (`route:cutscene`)
+- Death Return (`route:death-return`)
 - Dialogue (`route:dialogue`)
 - Foes [Slug] (`route:foes/[slug]`)
 - Reward (`route:item-reward`)
@@ -91,6 +92,8 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 - Rest (`route:rest`)
 - Story (`route:story`)
 - Travel (`route:travel`)
+- Village Rest (`route:village/rest`)
+- Village Shop (`route:village/shop`)
 - The Labyrinth (`route:labyrinth`)
 - Devart (`route:devart`)
 - Devart Rooms (`route:devart/rooms`)

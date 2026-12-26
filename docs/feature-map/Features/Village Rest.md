@@ -21,7 +21,7 @@ route in World routes, from `axiomancer-mobile/app/village/rest.tsx`.
 
 ## Leads to
 
-- [[Features/Village|Village]]
+No player-flow edge leads out of it.
 
 ## Uses
 

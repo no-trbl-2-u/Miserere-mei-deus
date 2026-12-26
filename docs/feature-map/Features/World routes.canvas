@@ -354,12 +354,6 @@
 			"fromEnd": "arrow"
 		},
 		{
-			"id": "flow:route:combat-encounter->elsewhere:route:(tabs)/exploration",
-			"fromNode": "route:combat-encounter",
-			"toNode": "elsewhere:route:(tabs)/exploration",
-			"color": "5"
-		},
-		{
 			"id": "flow:route:combat-encounter->route:death-return",
 			"fromNode": "route:combat-encounter",
 			"toNode": "route:death-return",
@@ -369,12 +363,6 @@
 			"id": "flow:route:combat-encounter->route:saves",
 			"fromNode": "route:combat-encounter",
 			"toNode": "route:saves",
-			"color": "5"
-		},
-		{
-			"id": "flow:route:death-return->elsewhere:route:(tabs)/exploration",
-			"fromNode": "route:death-return",
-			"toNode": "elsewhere:route:(tabs)/exploration",
 			"color": "5"
 		},
 		{
@@ -442,15 +430,13 @@
 			"id": "flow:route:village->route:village/rest",
 			"fromNode": "route:village",
 			"toNode": "route:village/rest",
-			"color": "5",
-			"fromEnd": "arrow"
+			"color": "5"
 		},
 		{
 			"id": "flow:route:village->route:village/shop",
 			"fromNode": "route:village",
 			"toNode": "route:village/shop",
-			"color": "5",
-			"fromEnd": "arrow"
+			"color": "5"
 		}
 	]
 }
