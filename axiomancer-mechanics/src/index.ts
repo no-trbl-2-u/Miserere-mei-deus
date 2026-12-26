@@ -77,7 +77,7 @@ export {
     secondDieOffer,
     // Climber's Irons: the chain's colours and what would advance it
     ironSurgeReading,
-    resolveThreatPhase, processBetweenPhases,
+    resolveThreatPhase, processBetweenPhases, ROUND_LIMIT,
     getCard,
     handCards, buildCombatSummary, finalBlowTier,
     combatDieCanPower,
