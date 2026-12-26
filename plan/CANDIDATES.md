@@ -166,10 +166,10 @@
 - proposed scope: 1 phase per batch of T's art: wire each picture to its scene, update provenance, re-stamp baselines. Art is T's (D88).
 - conflicts: none. Open question 1 of the part plan.
 
-### [ ] [owner] [score 4.5] Foe and cast portraits: seven Chapter 1 foes and all eight people wear stand-ins
+### [ ] [owner] [score 4.5] Foe and cast portraits: seven Chapter 1 foes and seven of the eight people wear stand-ins
 - proposed: 2026-11-14, T's `/messy` of the Chapter 1 gap audit; part plan `plan/chapter1-gaps.md` theme 6
-- trigger: T's portrait swap; sooner for the lighthouse keeper, who shares the host's image file.
-- source signals: `enemies/provenance.json` ("until T's portrait swap"); `givers/lighthouse-keeper.webp` is a copy of `keepers/host.webp`.
+- trigger: T's portrait swap. The lighthouse keeper, Enoch Marrable, has his own portrait since 2026-12-25.
+- source signals: `enemies/provenance.json` ("until T's portrait swap"); `givers/provenance.json` and `keepers/provenance.json` name the stand-ins.
 - proposed scope: 1 phase per swap batch: the portrait, its 24 animation frames and backing, provenance, and a description redrawn where the new portrait disagrees (story ruling 13).
 - conflicts: 134.5 (B2) covers Chapters 2 to 4's enemies only.
 

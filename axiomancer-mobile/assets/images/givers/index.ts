@@ -1,5 +1,6 @@
 /**
- * Quest giver figures (stand-in art).
+ * Quest giver figures. The lighthouse keeper wears his own portrait; the other
+ * three are stand-in art.
  *
  * One table keyed by giver id supplies every quest giver's figure, so swapping
  * a figure is a one-line change here (plus its file and provenance entry). The
