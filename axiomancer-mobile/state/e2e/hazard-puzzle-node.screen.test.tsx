@@ -11,6 +11,7 @@
 
 import React from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
+import { getAnimatedStyle } from 'react-native-reanimated';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import {
     BREAKWATER_HAZARD_PUZZLES,
@@ -23,6 +24,7 @@ import {
     syncMoveLists,
     type GameState,
     type HazardPuzzleSession,
+    type HazardPuzzleUnlock,
     type WorldState,
 } from '@mechanics';
 
@@ -33,6 +35,7 @@ import { ROAD_STAND_MS, ROAD_WALK_MS } from '@/components/hazard/road/useRoadWal
 import { createAppActions } from '@/state/actions';
 import { playHalf } from '@/state/presenters/hazard-hand.engine';
 import { hazardPuzzleClockFor } from '@/state/presenters/hazard-puzzle.engine';
+import { HAZARD_RULES_CARD } from '@/state/presenters/hazard-rules.copy';
 import { createSettingsStore, type SettingsStore } from '@/state/settings';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -114,12 +117,29 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
         for (const id of ['RULES_CARD_1', 'RULES_CARD_2', 'RULES_CARD_3']) {
             expect(screen.getByTestId(`hazard-stakes-${id}`)).toBeTruthy();
         }
+        // The words themselves, so a reword has to change this too.
+        expect(HAZARD_RULES_CARD.map((l) => screen.getByTestId(`hazard-stakes-${l.id}`).props.children)).toEqual([
+            'Red cards add steps. Blue cards light lamps. Some do both.',
+            'The left half is free. The right half takes a die of its color. Yellow fits any, blank none.',
+            'Touch once to see it, again to play it. Then CONFIRM, and he walks as far as you got.',
+        ]);
         expect(screen.queryByTestId('hazard-stakes-RULES_CARD_4')).toBeNull();
-        expect(screen.getByText(/^Red cards add steps\. Blue cards light lamps\./)).toBeTruthy();
         fireEvent.press(screen.getByTestId('hazard-stakes-face'));
-        for (const gone of ['hazard-stakes-RULES_CARD_1', 'hazard-stakes-goal', 'hazard-node-line', 'hazard-board-RULES_BOARD_1', 'hazard-header-subtitle', 'hazard-puzzle-reserve', 'hazard-puzzle-unlocks', 'hazard-deck-counts']) {
+        for (const gone of ['hazard-stakes-RULES_CARD_1', 'hazard-stakes-goal', 'hazard-node-line', 'hazard-meters', 'hazard-header-subtitle', 'hazard-puzzle-reserve', 'hazard-puzzle-unlocks', 'hazard-deck-counts']) {
             expect(screen.queryByTestId(gone)).toBeNull();
         }
+    });
+
+    it('what the stats unlock stands on the stakes card, and nothing does when they unlock nothing', () => {
+        const { store } = openWreck();
+        expect(screen.queryByTestId('hazard-puzzle-unlocks')).toBeNull();
+        // No Breakwater hazard has an unlock yet, so one is lent.
+        const unlocks: HazardPuzzleUnlock[] = [{ stat: 'mind', min: 3, kind: 'extraCard', cardId: 'scram' }];
+        act(() => {
+            const { hazard } = store.getState();
+            store.setState({ hazard: { ...hazard, puzzle: { ...hazard.puzzle!, unlocks } } });
+        });
+        expect(screen.getByTestId('hazard-puzzle-unlocks').props.children).toMatch(/^Your stats unlock: .*SCRAMBLE/);
     });
 
     it('Face it opens the puzzle board with no route select; CONFIRM claims; the outcome closes back to the map', () => {
@@ -188,6 +208,7 @@ describe('hazard screen — he walks as far as the road was built (341 A16, A17)
     /** Plays the free half of the first card of a kind. */
     const free = (cardId: string) => (s: HazardPuzzleSession) =>
         playHalf(s, { uid: s.board.hand.find((h) => h.cardId === cardId)!.uid, half: 'free' });
+    const plays = (...cards: string[]) => (s: HazardPuzzleSession) => cards.reduce((at, id) => free(id)(at), s);
     const confirm = () => fireEvent.press(screen.getByTestId('hazard-play-button'));
     const panel = () => screen.queryByTestId('hazard-puzzle-outcome');
     const signs = () => screen.queryAllByTestId(/^hazard-road-short-/).map((t) => t.props.children);
@@ -219,11 +240,21 @@ describe('hazard screen — he walks as far as the road was built (341 A16, A17)
 
     it('reduced motion stands him at the end at once, with the sign, then the panel', () => {
         const settings = createSettingsStore({ storage: NO_STORAGE, initial: { reducedMotion: 'on' } });
-        readyAt('bw-m2', solve, settings);
+        readyAt('bw-m2', plays('haul', 'scram'), settings);
+        const top = () => {
+            const { transform } = getAnimatedStyle(screen.getByTestId('hazard-road-figure') as never) as unknown as { transform: Record<string, number>[] };
+            return transform.find((t) => 'translateY' in t)!.translateY!;
+        };
+        const foot = top();
         confirm();
-        wait(1);
+        wait(20);
         expect(panel()).toBeNull();
-        wait(ROAD_STAND_MS);
+        expect(signs().length).toBeGreaterThan(0);
+        const stood = top();
+        expect(stood).toBeLessThan(foot);
+        wait(ROAD_STAND_MS / 2);
+        expect(top()).toBe(stood);
+        wait(ROAD_STAND_MS / 2);
         expect(panel()).toBeTruthy();
     });
 
@@ -235,13 +266,28 @@ describe('hazard screen — he walks as far as the road was built (341 A16, A17)
         const saved = JSON.parse(JSON.stringify(adapter.load())) as GameState;
         expect(saved.player.experience).toBe(store.getState().player.experience);
         expect(saved.player.experience).toBeGreaterThan(before);
-        // Coming back to a hazard already claimed shows its result, not the walk again.
+        // Coming back to the screen shows the result, not the walk again.
         const { tree } = withAllProviders(<HazardScreen />, { store });
         screen.unmount();
         render(tree);
         fireEvent.press(screen.getByTestId('hazard-stakes-face'));
         expect(panel()).toBeTruthy();
         expect(screen.queryByTestId('hazard-road-walk')).toBeNull();
+        screen.unmount();
+        // The game opened again from that save has the pay and no open hazard.
+        const again = createAppStore({ adapter });
+        render(withAllProviders(<HazardScreen />, { store: again }).tree);
+        expect(again.getState().player.experience).toBe(saved.player.experience);
+        expect(screen.getByTestId('hazard-empty')).toBeTruthy();
+    });
+
+    it('the sign on the road is gone once the panel says it', () => {
+        readyAt('bw-m2', free('haul'));
+        confirm();
+        wait(ROAD_WALK_MS);
+        wait(ROAD_STAND_MS);
+        expect(panel()).toBeTruthy();
+        expect(screen.queryAllByTestId('hazard-road-short')).toHaveLength(1);
     });
 });
 

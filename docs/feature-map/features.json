@@ -834,7 +834,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/devart-roads.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx, axiomancer-mobile/components/hazard/hand/__tests__/HazardHand.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/devart-roads.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx, axiomancer-mobile/components/hazard/hand/__tests__/HandCard.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
