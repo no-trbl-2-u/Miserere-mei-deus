@@ -172,12 +172,13 @@ describe('A4: a reload deals the same place again', () => {
 
     const charcoal = (): WorldState => createStartingWorld('charcoal-wood' as MapName);
 
-    it.each([
+    const places: [string, () => WorldState, string, (s: AppStore) => unknown][] = [
         ['chest', charcoal, 'cw-2', (s: AppStore) => s.getState().cache.session],
         ['hazard', charcoal, 'cw-3', (s: AppStore) => s.getState().hazard.session],
         ['rest', () => settledBreakwater('bw-w2'), 'bw-w4', (s: AppStore) => s.getState().rest.session],
         ['hazard puzzle', () => settledBreakwater('bw-m1'), 'bw-p1', (s: AppStore) => s.getState().hazard.puzzle],
-    ] as const)('a %s: the save its arrival took opens the same one', (_name, world, node, session) => {
+    ];
+    it.each(places)('a %s: the save its arrival took opens the same one', (_name, world, node, session) => {
         const run = runOn(world());
         expect(run.actions.moveTo(node).moved).toBe(true);
         arrive(run);
