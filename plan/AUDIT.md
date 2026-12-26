@@ -182,33 +182,37 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-26: fixed: A7 now requires that more than 50 turns of the 200 fights healed (274 of 807 do), so the healing half of the sum is exercised.
 
-### [ ] [tests] `telemetry.test.mjs:480`: The new half-written-state test passes on the merge base and the PR does not change telemetry.mjs… (PR #2366 review, 2026-12-25)
+### [x] [tests] `telemetry.test.mjs:480`: The new half-written-state test passes on the merge base and the PR does not change telemetry.mjs… (PR #2366 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `.claude/hooks/telemetry.test.mjs:480`: [tests] The new half-written-state test passes on the merge base and the PR does not change telemetry.mjs, so it pins existing behaviour and cannot catch a regression in this change.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
 
-### [ ] [tests] `plan-check.test.mjs:1`: could-not-fail: the new footgun-cap cases pass on the base because no plan-check source is in the… (PR #2366 review, 2026-12-25)
+### [x] [tests] `plan-check.test.mjs:1`: could-not-fail: the new footgun-cap cases pass on the base because no plan-check source is in the… (PR #2366 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `scripts/__tests__/plan-check.test.mjs:1`: [tests] could-not-fail: the new footgun-cap cases pass on the base because no plan-check source is in the diff.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
 
-### [ ] [tests] `narrative-extract.test.mjs:1`: could-not-fail: the new --check exit 0/1 case passes on the base; narrative-extract.mjs is… (PR #2366 review, 2026-12-25)
+### [x] [tests] `narrative-extract.test.mjs:1`: could-not-fail: the new --check exit 0/1 case passes on the base; narrative-extract.mjs is… (PR #2366 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `scripts/narrative-extract.test.mjs:1`: [tests] could-not-fail: the new --check exit 0/1 case passes on the base; narrative-extract.mjs is unchanged.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
 
-### [ ] [tests] `retro-report.test.mjs:1`: could-not-fail: the merged-PR count cases pass on the base because retro-report.mjs is not in the… (PR #2366 review, 2026-12-25)
+### [x] [tests] `retro-report.test.mjs:1`: could-not-fail: the merged-PR count cases pass on the base because retro-report.mjs is not in the… (PR #2366 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `scripts/plan/retro-report.test.mjs:1`: [tests] could-not-fail: the merged-PR count cases pass on the base because retro-report.mjs is not in the diff; scripts/pr-retro.test.mjs (--dry-run) and scripts/skill-tune/card-reserve.test.mjs (shuffled A/B ballots) have the same result.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
 
 ### [ ] [process] `index.tsx:151`: The shadow guard `picture !== null && !wholePicture` also draws it under the goods moment's gold… (PR #2356 review, 2026-12-25)
 - category: process
