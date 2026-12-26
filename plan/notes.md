@@ -215,3 +215,6 @@ Defaults taken: the words and sentences of the spec's table shipped as drafts fo
 
 - One goal with a total below zero: the points owed come off the other kind's pieces, so the road is whole exactly when the goal is reached.
 - One goal overfilled: steps keep their ground and lamps give way.
+
+- The undrawn cards of each side sit at its foot, so no gap opens between two named cards.
+- A side that already holds four sends its next card across. None of the seven hazards needs it.
