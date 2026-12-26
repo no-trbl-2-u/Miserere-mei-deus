@@ -21,6 +21,7 @@ fd21d04ab:plan/steps/01_build_plan.md`.
 
 **Asap** (built before the table, in this order, once their
 needs are done):
+- **342.4** · PK1d: COMMIT is always in view when he levels up; 23 of 24 testers could not find it (T's merge approves, 2026-12-26)
 
 
 
@@ -90,6 +91,8 @@ deadline; past it, or past
 - **323.9** · held: T pitches a fresh fifth family once Chapter 1 is complete (T, 2026-12-21) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **336.7** · attended: T tries the new satchel on a phone (SW1g) · since: 2026-12-24 · until: T's word · max_age: 60d
 
+- **342.10** · attended: T tries the five picked designs on a phone (PK1j) · since: 2026-12-26 · until: T's word · max_age: 60d
+
 ## Specs
 
 | # | Initiative | Spec | Status | Progress |
@@ -107,6 +110,7 @@ deadline; past it, or past
 | 336 | The satchel window: five panes of worn gear over a lightly ruled grid | [336-sw1-satchel-window.md](336-sw1-satchel-window.md) | planned (T, 2026-12-24; T's merge approves) | 1 left |
 | 339 | Playtest bugs: the game does what its own rules say | [339-pb1-playtest-bugs.md](339-pb1-playtest-bugs.md) | planned (T, 2026-12-25; T's merge approves) | 1 left |
 | 341 | The hazard screen: steps, lamps, and every card in the hand | [341-hs1-hazard-screen.md](341-hs1-hazard-screen.md) | planned (T, 2026-12-25; T's merge approves) | 2 left |
+| 342 | Five picked designs: the lamps, the altarpiece, the triptych, the standing card, the dice shelf | [342-pk1-five-picks.md](342-pk1-five-picks.md) | planned (T, 2026-12-25 and 2026-12-26; T's merge approves) | 10 left |
 
 ## How the loop reads this folder
 
