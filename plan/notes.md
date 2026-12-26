@@ -151,3 +151,6 @@ Built inline by the lead, on 339.1's branch. Defaults taken: the staged button r
 - A whole road takes 2.4 seconds to walk and he stands 0.9 before the result; a shorter one takes its share. With reduced motion he only stands.
 - The words of the sign live in `hazard-puzzle.copy.ts`, so this PR waits for T.
 - The hand gallery (`/devart/roads?hand=`) walks after CONFIRM too, with no result panel.
+
+- The three rules lines are the plan's drafts, word for word. New words, so this PR waits for T.
+- The old foot line about time running out stays in `hazard-rules.copy.ts` until 341.9 takes the old puzzle board out.

@@ -175,7 +175,6 @@ T plays two hazards on a preview build, one with two goals and one with a single
 
 ## Acceptance
 
-- **A18** The stakes card shows the step and the lamp in its goal line, the three new lines, and the place's story line. The board shows none of them.
 - **A19** The puzzle curve report and `BREAKWATER_HAZARD_PUZZLES` do not change.
 - **A20** `/devpuzzle` and the seven nodes mount the same board. The hazard walk plays River meadow to a win by touch in a browser.
 - **A21** (attended) T says two hazards feel right on a phone, one of each kind of goal.
@@ -196,11 +195,9 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 4 open · 17 closed · next A22
+Measure: 3 open · 18 closed · next A22
 
-- [ ] **341.8** The stakes card teaches the pictures · S · closes A18 · needs — · alias: HS1h
-  - Owns: `hazard-rules.copy.ts`, the goal line in `hazard-stakes.engine.ts`, `StakesCard.tsx`, and the node line's move in `app/hazard/index.tsx`. New words, so T merges the PR by hand.
-- [ ] **341.9** One puzzle board everywhere · M · closes A19, A20 · needs 341.8 · alias: HS1i
+- [ ] **341.9** One puzzle board everywhere · M · closes A19, A20 · needs — · alias: HS1i
   - Owns: `HazardPuzzleDemo.tsx`, the puzzle-only props of `HazardBoard.tsx`, `scripts/hazard-e2e.mjs`, the puzzle routes in `scripts/smoke-screens.mjs`, `docs/playtest-guides/hazard.md`, `docs/game-model.md`.
 - [ ] **341.10** T tries it on a phone (attended) · S · closes A21 · needs 341.9 · alias: HS1j
   - T plays River meadow and Manor road on a preview build.
