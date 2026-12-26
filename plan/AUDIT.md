@@ -102,6 +102,13 @@
 
 ## Pending
 
+### [ ] [tests] `walk-back.FW1a.test.tsx:216`: A6 is ticked but cannot exercise its claim: on the Breakwater every acts-again place is a dead end… (PR #2373 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2373 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2373#issuecomment-8083370616). `axiomancer-mobile/state/e2e/walk-back.FW1a.test.tsx:216`: [tests] A6 is ticked but cannot exercise its claim: on the Breakwater every acts-again place is a dead end (the PR body says so), so no walk crosses a village, door or errand. The loop only re-checks the engine's `roadRouteTo`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `defeat-screen.engine.ts:112`: `moveHit` sums `amount + blocked`, but the turn record caps each loss at the VITAE left, so an… (PR #2371 review, 2026-12-26)
 - category: finding
 - impact: 5
