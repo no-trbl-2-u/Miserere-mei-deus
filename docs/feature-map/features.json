@@ -597,12 +597,12 @@
         "source": "the Act 1 pools carry the encounter event kind"
       },
       "driven": {
-        "value": false,
-        "source": null
+        "value": true,
+        "source": "axiomancer-mobile/scripts/encounter-routing-e2e.mjs"
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/state/e2e/card-reward.PB1d.screen.test.tsx"
+        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/state/e2e/card-reward.PB1d.screen.test.tsx"
       },
       "needsPitch": {
         "value": true,
