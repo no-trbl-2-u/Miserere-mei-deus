@@ -130,3 +130,15 @@ test('the bearings knob line names the switch without throwing it', () => {
   assert.match(line ?? '', /`Lanes off: audit-sweep`/)
   assert.equal(lanesOff(line).size, 0)
 })
+
+test('the sweep lane lands from the branch the march lane looks for, and under an area loop-land accepts', async () => {
+  const lane = readFileSync(path.join(ROOT, 'skills/iterate.lanes.md'), 'utf8')
+  assert.match(lane, /git switch -c loop\/iterate-sweep-<date> origin\/main/)
+  assert.match(lane, /the date being the UTC day\s+\(`date -u \+%F`\)/)
+  assert.equal(sweepBranch('2026-12-26'), 'loop/iterate-sweep-2026-12-26')
+  assert.match(lane, /--slug sweep-<date>[\s\S]*--area <landArea>/)
+  const { LAND_AREA } = await import('../audit-sweep.mjs')
+  const { AREAS } = await import('../loop-land.mjs')
+  for (const [from, to] of Object.entries(LAND_AREA)) assert.ok(AREAS.includes(to), `${from} lands under ${to}`)
+  assert.deepEqual(Object.keys(LAND_AREA).sort(), ['engine', 'loop', 'mobile', 'other'])
+})

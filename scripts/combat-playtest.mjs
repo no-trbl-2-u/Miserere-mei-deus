@@ -186,6 +186,7 @@ export function renderReport(rows, verdicts, { measured, sim, date, commit }) {
     'T played each fight from the sheet and said whether it is winnable and whether it is dangerous. The numbers beside each verdict are read from the measured-truth report, not computed here; they are a measurement, not a bar.',
     '',
     chapterLine(sim),
+    ...builtLines(rows),
     '',
     `Played ${played.length} of ${rows.length}. Winnable: ${count('winnable', 'y')} yes, ${count('winnable', 'n')} no. Dangerous: ${count('dangerous', 'y')} yes, ${count('dangerous', 'n')} no.`,
     '',

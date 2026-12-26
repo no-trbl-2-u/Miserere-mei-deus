@@ -493,3 +493,32 @@ describe('a backfill test is left alone', () => {
     assert.ok(said.some((s) => s.includes('1 backfill echo not filed')), said.join('\n'))
   })
 })
+
+describe('ticked reads the rows a merge ticked from a real repository', () => {
+  const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  const commit = (cwd, msg) => git(['-c', 'user.name=t', '-c', 'user.email=t@e', 'commit', '-q', '--allow-empty', '-m', msg], cwd)
+  const audit = (mark) => `# Audit\n\n## Pending\n\n### [${mark}] [tests] \`scripts/x.test.mjs:1\`: a row\n- detail: MED on \`scripts/x.test.mjs:1\`\n`
+
+  it('finds a squash merge and a merge commit by PR number, and returns none for an unknown PR or a failed git read', async () => {
+    const { ticked } = await import('./pr-file-meds.mjs')
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'ticked-'))
+    try {
+      git(['init', '-q', '-b', 'main'], dir)
+      fs.mkdirSync(path.join(dir, 'plan'))
+      fs.writeFileSync(path.join(dir, 'plan/AUDIT.md'), audit(' '))
+      git(['add', '-A'], dir)
+      commit(dir, 'base')
+      fs.writeFileSync(path.join(dir, 'plan/AUDIT.md'), audit('x'))
+      git(['add', '-A'], dir)
+      commit(dir, 'fix: a sweep (#42)')
+      const after = git(['rev-parse', 'HEAD'], dir)
+      const rows = ticked(42, after, dir)
+      assert.equal(rows.length, 1)
+      assert.match(rows[0], /scripts\/x\.test\.mjs:1/)
+      assert.deepEqual(ticked(43, after, dir), [], 'a PR the log does not hold ticks nothing')
+      assert.deepEqual(ticked(42, 'no-such-ref', dir), [], 'a git error reads as none, not a throw')
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
+  })
+})

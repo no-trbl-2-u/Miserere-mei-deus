@@ -465,13 +465,14 @@ finds no new work: it drains what is filed.
 
 ```bash
 git fetch origin main && git switch -c loop/iterate-sweep-<date> origin/main   # before step 3
-node scripts/loop-land.mjs open --verb iterate --slug sweep-<date> --size M --area <area> \
+node scripts/loop-land.mjs open --verb iterate --slug sweep-<date> --size M --area <landArea> \
   --title "fix: AUDIT sweep <date>, <n> rows (<area>)" --body-file "$body"
 ```
 
 The body names every picked row with its outcome (fixed, closed
 with its reason, noted, or left unfinished) and, per new test, how
-it was shown to fail; it ends with its `Retro:` line. Then watch
+it was shown to fail; it ends with its `Retro:` line. `<landArea>` is the pick's `landArea` (its `area` is `engine`,
+`mobile`, `loop` or `other`, which `--area` does not accept). Then watch
 the checks (Step 7) and end (Step 8).
 
 ## Notes from the v1 skills/iterate.md (reference, not lanes)
