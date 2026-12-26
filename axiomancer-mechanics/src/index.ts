@@ -297,7 +297,7 @@ export {
     baseCardId, isUpgradedCardId, getUpgradedCardById,
     nextUpgradeId, upgradableCardIds,
     // Card lanes (the dev menu's CARDS section)
-    CARD_LANES, GREY_LANE, getCardLane, laneRewardPool, deckLaneIds,
+    CARD_LANES, GREY_LANE, getCardLane, laneRewardPool, deckLaneIds, laneCardCount,
     // Runtime enumeration of the CardSpecialMechanic union, bound to
     // the type by compile-time assertions. Mobile KW-2 walks this list.
     CARD_SPECIAL_MECHANIC_KINDS,
