@@ -490,8 +490,12 @@ export interface CombatAttributionRow {
     /** Total DIRECT HP damage this card dealt the enemy now (strikes + payoff
      *  bursts), overkill-clamped to HP actually applicable. */
     damageDealt: number;
-    /** Phases across which the card's effects were active. */
+    /** The HP records folded into this row: one per DEAL a line sends, so a
+     *  card with two DEALs adds two a play. Not a count of plays (`plays`). */
     phases: number;
+    /** How many times this card was played, from the log. Set by
+     *  `buildCombatSummary`; absent on a live ledger row. */
+    plays?: number;
     /** The DoT effect ids this card applied, so the summary can attribute
      *  their ACTUAL emitted ticks back to this card. Optional (absent = none). */
     effectIds?: string[];

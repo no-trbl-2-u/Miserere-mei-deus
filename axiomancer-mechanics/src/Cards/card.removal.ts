@@ -48,6 +48,7 @@
 
 import type { Character } from '../Character/types';
 import { buildCombatDeck } from '../Combat/combat.deck';
+import { getCardById } from './cards.library';
 import { cardRemovalsOf } from './card.removal.pricing';
 import type {
     CardRemovalRefusalCode,
@@ -73,15 +74,16 @@ import type {
  */
 export const MIN_COMBAT_DECK_SIZE = 10;
 
-/** Loud copy per refusal code. Kept beside the codes so they never drift. */
+/** Loud copy per refusal code, naming the card as its face does. Kept beside the codes so they never drift. */
 function refusalReason(code: CardRemovalRefusalCode, cardId: string, deckSize: number): string {
+    const name = getCardById(cardId)?.name ?? 'that card';
     switch (code) {
         case 'not-in-deck':
-            return `Cannot remove '${cardId}': it is not in the combat deck. `
+            return `Cannot remove ${name}: it is not in the combat deck. `
                 + 'Only cards the deck actually deals can be removed — a card you '
                 + 'know but have not seated is already out of the fight.';
         case 'deck-at-floor':
-            return `Cannot remove '${cardId}': the deck is at its floor of `
+            return `Cannot remove ${name}: the deck is at its floor of `
                 + `${MIN_COMBAT_DECK_SIZE} cards (currently ${deckSize}). `
                 + 'A deck this thin deals the same hand every fight. Earn more '
                 + 'cards before cutting another.';
