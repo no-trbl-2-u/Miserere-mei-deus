@@ -233,7 +233,8 @@ const styles = StyleSheet.create({
     rail: { position: 'absolute', top: 0, bottom: 0, backgroundColor: HUE.payoffGold },
     slot: { borderRadius: 3, borderWidth: 1, borderColor: HUE.hzPostSlotEdge, backgroundColor: HUE.hzPostSlot },
     pile: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
-    stack: { position: 'absolute', top: '100%', left: -10, right: -10, textAlign: 'center', fontFamily: TYPE_ROLES.count.fontFamily },
+    // No wider than the post, so it never reaches a card.
+    stack: { position: 'absolute', top: '100%', left: -2, right: -2, textAlign: 'center', fontFamily: TYPE_ROLES.count.fontFamily },
     confirm: { borderWidth: 1.6, alignItems: 'center', justifyContent: 'center' },
     confirmLine: { position: 'absolute', left: 3, right: 3, top: 3, bottom: 3, borderWidth: 1, opacity: 0.35 },
 });
