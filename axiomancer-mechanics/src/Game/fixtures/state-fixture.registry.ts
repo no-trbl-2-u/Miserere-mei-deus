@@ -18,10 +18,19 @@
  *   listStateFixtureIds()       ids in declaration order
  */
 
+import { nextUpgradeId } from '../../Cards/card-upgrades';
+import { cardLibrary } from '../../Cards/cards.library';
+import { BARNACLE_ID } from '../../Cards/library/enemy-curses.cards';
 import { armorLibrary, weaponLibrary } from '../../Items/equipment.library';
 import { relicLibrary } from '../../Items/relic.library';
 import type { StateFixture } from './state-fixture.types';
 import { FIXTURE_CUTSCENE_EVENT, FIXTURE_NPC, FIXTURE_QUEST_EVENT, FIXTURE_VILLAGE_EVENT } from './fixture-content';
+
+/** A card id and every upgrade it can take, in order. */
+const withUpgrades = (id: string): string[] => {
+    const next = nextUpgradeId(id);
+    return next === undefined ? [id] : [id, ...withUpgrades(next)];
+};
 
 export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
     {
@@ -279,6 +288,13 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
                 'relic-ruby-signet',
             ],
         },
+    },
+    {
+        id: 'deck-full',
+        description: 'Wanderer (L8) with every card in the library, every upgrade of each, and a Barnacle in one deck. The Deck tab full: every line a row can print.',
+        seed: 'fixture-deck-full',
+        preset: 'wanderer',
+        player: { deck: [...cardLibrary.flatMap(card => withUpgrades(card.id)), BARNACLE_ID] },
     },
 ]);
 
