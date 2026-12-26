@@ -794,8 +794,14 @@ levels under each lord; their numbers were set against a player at the lord's le
   that fires after its `effect` when a die powers it. `validateHazardCardDef`
   checks these rules and a puzzle refuses a card that fails them. Neither
   utility has a keyword yet. The dev menu's
-  HAZARD PUZZLES board plays them on the live hazard board (the same cards,
-  dice, drag and route select as a live hazard, with no bin) under a per-band clock. The outcome pays XP,
+  HAZARD PUZZLES and the Breakwater's hazard nodes play them on one puzzle
+  board, under a per-band clock: the goal is a road, with a step for each
+  FORCE and a lamp for each ESCAPE, and each card has a free half and a half
+  that takes a die. A first touch on a half shows what it would do, a second
+  plays it with a die picked for the player (its own colour, else yellow), and
+  a touch on a played card takes it back unless it drew, turned or gained
+  something. On CONFIRM he walks the road as far as it was built: to the light,
+  or to where the steps end or the first dark lamp. The outcome pays XP,
   a modest consumable and a region material; full completion adds the purse,
   and falling short costs VITAE. The Breakwater's seven hazard nodes play one
   puzzle each (`BREAKWATER_HAZARD_PUZZLES`, picked from the middle third of

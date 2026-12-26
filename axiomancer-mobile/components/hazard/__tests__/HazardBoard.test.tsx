@@ -165,18 +165,10 @@ describe('HazardBoard', () => {
         expect(getByText('RESOLVE')).toBeTruthy();
     });
 
-    it('draws the bin on the live board, which passes a discard handler', () => {
+    it('draws the bin', () => {
         const { getByTestId, getByText } = render(<HazardBoard {...mockProps} />);
         expect(getByTestId('hazard-trash')).toBeTruthy();
         expect(getByText('SCRAP')).toBeTruthy();
-    });
-
-    it('draws no bin without a discard handler, as on the puzzle board', () => {
-        const { onDiscard: _omitted, ...noBin } = mockProps;
-        const { queryByTestId, queryByText, getByTestId } = render(<HazardBoard {...noBin} />);
-        expect(queryByTestId('hazard-trash')).toBeNull();
-        expect(queryByText('SCRAP')).toBeNull();
-        expect(getByTestId('hazard-hand')).toBeTruthy();
     });
 
     it('renders progress meters', () => {
@@ -221,7 +213,7 @@ describe('HazardBoard — the round hazard\'s verdict sound', () => {
     const drag = { begin: jest.fn(), move: jest.fn(), end: jest.fn(), active: null } as unknown as DragController;
     const noop = () => undefined;
     const board = (vm: HazardViewModel) => (
-        <HazardBoard vm={vm} drag={drag} onStage={noop} onUnstage={noop} onPower={noop} onApply={noop} onResolve={noop} onInspect={noop} />
+        <HazardBoard vm={vm} drag={drag} onStage={noop} onUnstage={noop} onPower={noop} onApply={noop} onDiscard={noop} onResolve={noop} onInspect={noop} />
     );
     const ended = (tier: 'perfect' | 'complete' | 'failure'): HazardViewModel => ({
         ...mockHazardViewModel,

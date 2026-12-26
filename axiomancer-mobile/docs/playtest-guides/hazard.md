@@ -2,11 +2,11 @@
 
 ## 1. What this screen is for
 
-A hazard node starts a hazard session (`state/actions.ts` → `beginHazardAction`); `<HazardGate>` (`components/HazardGate.tsx`) pushes `/hazard` (`app/hazard/index.tsx`). Play: pick a route (safe/risk), the dice roll, then drag cards from your hazard deck up into the play area, drag dice onto them, apply, PLAY the round. The board is drag-only (`components/hazard/HazardBoard.tsx`, "Touch model"): a drag stages and powers, a tap only reads; meters and sub-quests resolve to an outcome and a rewards pick. Engine: `axiomancer-mechanics/src/World/Hazard/*`.
+A hazard node starts a hazard session (`state/actions.ts` → `beginHazardAction`); `<HazardGate>` (`components/HazardGate.tsx`) pushes `/hazard` (`app/hazard/index.tsx`). Play: pick a route (safe/risk), the dice roll, then drag cards from your hazard deck up into the play area, drag dice onto them, apply, PLAY the round. The three-round board is drag-only (`components/hazard/HazardBoard.tsx`, "Touch model"): a drag stages and powers, a tap only reads; meters and sub-quests resolve to an outcome and a rewards pick. Engine: `axiomancer-mechanics/src/World/Hazard/*`.
 
 ## 2. Enter it directly
 
-- Fixture: `/exploration?fixture=l30-cw-hazard-arrive` — L30 kit on the Charcoal Wood's cw-3, `arrive: true` → lands on `/hazard` with the three-round board. The Breakwater's seven hazard nodes play one puzzle each instead (HP6c): `/exploration?fixture=l30-bw-hazard-arrive` (bw-m2) opens the stakes card with its one goal, then the puzzle board (`hazard-puzzle-node`) with no route select; CONFIRM claims and `hazard-puzzle-done` goes back to the map. `l30-bw-hazard` is the same spot without `arrive` (you are on the map; the node is already consumed as "here", so use a neighbour or the dev button).
+- Fixture: `/exploration?fixture=l30-cw-hazard-arrive` — L30 kit on the Charcoal Wood's cw-3, `arrive: true` → lands on `/hazard` with the three-round board. The Breakwater's seven hazard nodes play one puzzle each instead (HP6c): `/exploration?fixture=l30-bw-hazard-arrive` (bw-m2) opens the stakes card, then the puzzle board with no route select. That is a different screen, played by touch: see section 8. `l30-bw-hazard` is the same spot without `arrive` (you are on the map; the node is already consumed as "here", so use a neighbour or the dev button).
 - `/dev` (every section starts closed; `dev-section-<key>-toggle` opens one): under MINIGAMES & REWARDS (`dev-section-rewards-toggle`) `debug-hazard-button` (BRAVE IT) or `debug-hazard-id-<id>` for a specific authored hazard; under ENCOUNTERS (`dev-section-encounters-toggle`) `debug-trigger-encounter-hazard`. To shape the deck first, boot a fixture (`?fixture=l30-bw-hazard`) — the deck-shaping leaf was cut on 2026-10-16.
 - Globals: `__AXM_MINIGAME_SEEDS__.hazard = { seed, hazardId }` or legacy `__AXM_HAZARD_SEED__` / `__AXM_HAZARD_ID__` (harness default `424242`, `cracked-cliff`); `__AXM_JUICE_INSTANT__`.
 
@@ -70,3 +70,20 @@ Record: hazard id (route-select title), route, round number, meters (`hazard-met
 - `action/beginHazard`, `action/selectHazardRoute`, `action/finishHazardRolling`, `action/stageHazardCard`, `action/powerHazardCard`, `action/applyHazardCard`, `action/resolveHazardRound`, `action/continueHazardAfterResolve`, `action/acknowledgeHazardOutcome`, `action/claimHazardRewards`.
 - `nav/route-changed {pathname:'/hazard'}` then back to `/exploration`.
 - `game/world:processed` when the node is consumed.
+
+## 8. The Breakwater's puzzle hazards
+
+Seven nodes (`BREAKWATER_HAZARD_PUZZLES`) and the dev menu's HAZARD PUZZLES (`/devpuzzle`, `?id=<puzzle>&paused=1` holds the clock) play the same one-round board (`components/hazard/puzzle/HazardPuzzleBoard.tsx`). Nothing here is dragged except a die, and that is optional. A `hazardId` pin (`__AXM_HAZARD_ID__` or `__AXM_MINIGAME_SEEDS__.hazard.hazardId`) masks the puzzle with the three-round board, so leave it unset.
+
+What you see: the road on top (a red step per FORCE, a blue lamp per ESCAPE, a mark for each still missing), two columns of cards, the dice on the post between them, CONFIRM. Each card has a free half on the left and a half that takes a die on the right.
+
+1. `hazard-stakes`: the place, the goal, the time and how it plays. Press `hazard-stakes-face`; `hazard-dice-roll` finishes by itself and the clock starts.
+2. Touch a half, `hazard-half-<uid>-free` or `hazard-half-<uid>-die`: it turns gold (`hazard-half-gold`) and the road shows what it would do (`hazard-road-preview`). Nothing is played yet.
+3. Touch the same half again, at least a quarter second later, to play it. The die is picked for you; to choose it, drag `hazard-die-<id>` onto the card first.
+4. Touch a played card to take it back. A card that did something (drew, turned a die) cannot come back: it folds to one line, `hazard-fold-<uid>`, and a touch only opens it to read.
+5. `hazard-play-button` (CONFIRM) works at any time and fills yellow once the goal is met. The clock running out does the same.
+6. He walks the road as far as it was built (`hazard-road-walk`, about three seconds, a touch skips it). Short, a sign says by how much (`hazard-road-short`). Then `hazard-puzzle-outcome`; `hazard-puzzle-done` goes back to the map.
+
+A line that wins River meadow with no stats unlocked is in `scripts/lib/hazard-meadow-line.json`, and `scripts/hazard-e2e.mjs` plays it.
+
+Looks stuck but isn't: a half that buzzes and stays plain has no die that fits it. A second touch sooner than a quarter second is ignored on purpose. Holding a card opens `hazard-card-detail`; press it to close. The result is claimed before the walk, so reloading during it loses nothing.

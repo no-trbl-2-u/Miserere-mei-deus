@@ -12,7 +12,7 @@ import * as fs from 'fs';
 import * as path from 'path';
 
 import { CONTENT_PLACEHOLDER_SLOTS } from '../presenters/content-placeholders';
-import { HAZARD_RULES_BOARD, HAZARD_RULES_CARD } from '../presenters/hazard-rules.copy';
+import { HAZARD_RULES_CARD } from '../presenters/hazard-rules.copy';
 
 const MARKER = '[content]';
 const REPO = path.resolve(__dirname, '../../..');
@@ -26,7 +26,7 @@ function expectNone(items: string[], howToFix: string): void {
 }
 
 const HAZARD_FILE = 'axiomancer-mobile/state/presenters/hazard-rules.copy.ts';
-const exportedSlots = [...HAZARD_RULES_CARD, HAZARD_RULES_BOARD];
+const exportedSlots = [...HAZARD_RULES_CARD];
 
 describe('content placeholder allow-list', () => {
     it('every listed slot is still a placeholder in its file', () => {

@@ -137,7 +137,11 @@ export interface HazardTouch {
     session: HazardPuzzleSession;
     gold: HazardHalfPick | null;
     result: HazardTouchResult;
+    /** The session's own moves this touch made, in order; empty when it made none. */
+    moves: readonly HazardPuzzleMove[];
 }
+
+const NO_MOVES: readonly HazardPuzzleMove[] = Object.freeze([]);
 
 /**
  * One touch on a half: the first shows it, the second plays it, and any touch
@@ -155,23 +159,23 @@ export function touchHalf(
     const played = s.phase === 'playing' ? s.board.play.find((p) => p.uid === touched.uid) : undefined;
     if (played) {
         return played.applied
-            ? { session: s, gold, result: 'held' }
-            : { session: takeBack(s, touched.uid), gold: null, result: 'taken-back' };
+            ? { session: s, gold, result: 'held', moves: NO_MOVES }
+            : { session: takeBack(s, touched.uid), gold: null, result: 'taken-back', moves: [{ type: 'unstage', uid: touched.uid }] };
     }
     const again = gold?.uid === touched.uid && gold.half === touched.half;
     const preview = previewHalf(s, again ? gold : { uid: touched.uid, half: touched.half });
-    if (!preview) return { session: s, gold, result: handEntry(s, touched.uid) ? 'refused' : 'held' };
-    if (!again) return { session: s, gold: preview.pick, result: 'shown' };
-    if (sinceMs < HAZARD_SECOND_TOUCH_MS) return { session: s, gold, result: 'held' };
-    return { session: playHalf(s, gold), gold: null, result: preview.locks ? 'locked-in' : 'played' };
+    if (!preview) return { session: s, gold, result: handEntry(s, touched.uid) ? 'refused' : 'held', moves: NO_MOVES };
+    if (!again) return { session: s, gold: preview.pick, result: 'shown', moves: NO_MOVES };
+    if (sinceMs < HAZARD_SECOND_TOUCH_MS) return { session: s, gold, result: 'held', moves: NO_MOVES };
+    return { session: playHalf(s, gold), gold: null, result: preview.locks ? 'locked-in' : 'played', moves: halfMoves(s, gold) ?? NO_MOVES };
 }
 
 /** A die dragged onto a card: its right half turns gold with that die. */
 export function dropDieOnCard(s: HazardPuzzleSession, gold: HazardHalfPick | null, uid: string, dieId: string): HazardTouch {
     const preview = previewHalf(s, { uid, half: 'die', dieId });
     return preview
-        ? { session: s, gold: preview.pick, result: 'shown' }
-        : { session: s, gold, result: 'refused' };
+        ? { session: s, gold: preview.pick, result: 'shown', moves: NO_MOVES }
+        : { session: s, gold, result: 'refused', moves: NO_MOVES };
 }
 
 // ---------------------------------------------------------------------------
