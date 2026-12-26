@@ -175,8 +175,6 @@ T plays two hazards on a preview build, one with two goals and one with a single
 
 ## Acceptance
 
-- **A16** After CONFIRM he stops where the design says, on a full clear, short of steps, short of lamps, and short on a single goal. At the Clifftop chapel, 15 steps and no lamp stop him at the lamp, not at the start, and nothing reads 0%. The result panel and the sound come after, a touch skips to them, and reduced motion shows the end at once. The clock running out does the same.
-- **A17** Closing the app during the walk keeps the claim.
 - **A18** The stakes card shows the step and the lamp in its goal line, the three new lines, and the place's story line. The board shows none of them.
 - **A19** The puzzle curve report and `BREAKWATER_HAZARD_PUZZLES` do not change.
 - **A20** `/devpuzzle` and the seven nodes mount the same board. The hazard walk plays River meadow to a win by touch in a browser.
@@ -198,13 +196,11 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 6 open · 15 closed · next A22
+Measure: 4 open · 17 closed · next A22
 
-- [ ] **341.7** He walks as far as you built · M · closes A16, A17 · needs — · alias: HS1g
-  - Owns: the walk between the claim and `HazardPuzzleOutcomePanel.tsx`, `roadStop`, the short sign and the panel's line, the timing of the win and fall sounds.
 - [ ] **341.8** The stakes card teaches the pictures · S · closes A18 · needs — · alias: HS1h
   - Owns: `hazard-rules.copy.ts`, the goal line in `hazard-stakes.engine.ts`, `StakesCard.tsx`, and the node line's move in `app/hazard/index.tsx`. New words, so T merges the PR by hand.
-- [ ] **341.9** One puzzle board everywhere · M · closes A19, A20 · needs 341.7, 341.8 · alias: HS1i
+- [ ] **341.9** One puzzle board everywhere · M · closes A19, A20 · needs 341.8 · alias: HS1i
   - Owns: `HazardPuzzleDemo.tsx`, the puzzle-only props of `HazardBoard.tsx`, `scripts/hazard-e2e.mjs`, the puzzle routes in `scripts/smoke-screens.mjs`, `docs/playtest-guides/hazard.md`, `docs/game-model.md`.
 - [ ] **341.10** T tries it on a phone (attended) · S · closes A21 · needs 341.9 · alias: HS1j
   - T plays River meadow and Manor road on a preview build.

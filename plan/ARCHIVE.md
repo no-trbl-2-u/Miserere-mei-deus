@@ -1108,3 +1108,4 @@
 - 2026-12-26 · 339.1 (alias: PB1a) · A Barnacle can be paid off for 15 VITAE · 21e7dba9..21e7dba9 (#2386)
 - 2026-12-26 · 339.6 (alias: PB1f) · The Barnacle shows its cost and its rule · c0e2b912..c0e2b912 (#2393)
 - 2026-12-26 · 341.6 (alias: HS1f) · A locked hazard card folds to one line and a used die leaves the post · 50cf5b6b..16acb847 (#2398)
+- 2026-12-26 · 341.7 (alias: HS1g) · He walks the hazard's road as far as it was built, then the result · f8f0a962..6ce48f97 (#2403)

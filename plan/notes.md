@@ -147,3 +147,7 @@ Built inline by the lead, on 339.1's branch. Defaults taken: the staged button r
 - The road shows 294 of its 303 high at its shortest; twelve open cards need the rest.
 - A side takes up to half of the cards once there are more than eight, so twelve make two columns of six.
 - `crowd` and `crowd-13` in the hand gallery are the test hands of A15.
+
+- A whole road takes 2.4 seconds to walk and he stands 0.9 before the result; a shorter one takes its share. With reduced motion he only stands.
+- The words of the sign live in `hazard-puzzle.copy.ts`, so this PR waits for T.
+- The hand gallery (`/devart/roads?hand=`) walks after CONFIRM too, with no result panel.

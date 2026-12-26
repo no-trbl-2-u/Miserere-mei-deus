@@ -106,7 +106,7 @@ deadline; past it, or past
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 | 336 | The satchel window: five panes of worn gear over a lightly ruled grid | [336-sw1-satchel-window.md](336-sw1-satchel-window.md) | planned (T, 2026-12-24; T's merge approves) | 1 left |
 | 339 | Playtest bugs: the game does what its own rules say | [339-pb1-playtest-bugs.md](339-pb1-playtest-bugs.md) | planned (T, 2026-12-25; T's merge approves) | 1 left |
-| 341 | The hazard screen: steps, lamps, and every card in the hand | [341-hs1-hazard-screen.md](341-hs1-hazard-screen.md) | planned (T, 2026-12-25; T's merge approves) | 4 left |
+| 341 | The hazard screen: steps, lamps, and every card in the hand | [341-hs1-hazard-screen.md](341-hs1-hazard-screen.md) | planned (T, 2026-12-25; T's merge approves) | 3 left |
 
 ## How the loop reads this folder
 
