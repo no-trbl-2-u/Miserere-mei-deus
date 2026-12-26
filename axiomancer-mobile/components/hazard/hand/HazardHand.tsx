@@ -3,19 +3,23 @@
  * totals, two columns of flat cards with a post between them that holds the
  * dice, and CONFIRM across the foot. A first touch on a half shows it on the
  * road, a second plays it, a touch on a played card takes it back, holding a
- * card reads it, and a die can be dragged onto a card.
+ * card reads it, and a die can be dragged onto a card. A card that cannot come
+ * back folds to one line and a used die leaves the post, and what is under them
+ * closes up once the finger is off the screen.
  *
  * It holds no rules: the caller passes the view and answers the touches.
  */
 
-import React, { useCallback, useContext, useMemo, useRef } from 'react';
-import { Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import React, { useCallback, useContext, useMemo, useRef, useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions, type GestureResponderEvent } from 'react-native';
+import Animated, { LinearTransition } from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import type { HazardPuzzleGoal } from '@mechanics';
 
 import type { HazardDieRoll } from '@/state/presenters/hazard.engine';
-import type { HazardHalf, HazardHandCardVM, HazardHandVM } from '@/state/presenters/hazard-hand.engine';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
+import { selectHazardPost, type HazardHalf, type HazardHandCardVM, type HazardHandVM } from '@/state/presenters/hazard-hand.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { usePalette } from '@/theme/runtime';
 
@@ -23,9 +27,10 @@ import { TrayDie } from '../HazardControls';
 import { measureRect, rectContains, type DragController, type DragPayload } from '../hazardDrop';
 import { HazardRoad, type HazardRoadPlace } from '../road/HazardRoad';
 
-import { HandCard } from './HandCard';
+import { FoldedCard, HandCard, type HandCardVM } from './HandCard';
 import { CardBack } from './HandMarks';
-import { dieBox, handFit, type Box, type HandFit } from './hand.geometry';
+import { STACK_LABEL, columnBoxes, dieBox, handFit, postFit, type Box, type HandFit, type PostFit } from './hand.geometry';
+import { useSettled } from './useSettled';
 
 export interface HazardHandProps {
     vm: HazardHandVM;
@@ -40,6 +45,8 @@ export interface HazardHandProps {
     open: boolean;
     drag: DragController;
     dieRolls?: Readonly<Record<string, HazardDieRoll>>;
+    /** The locked card opened to be read. */
+    opened: string | null;
     /** The last half that found no die; `count` goes up each time. */
     refused: { uid: string; count: number } | null;
     onTouch: (uid: string, half: HazardHalf) => void;
@@ -50,41 +57,78 @@ export interface HazardHandProps {
 
 /** How far outside a card a dropped die still counts, in points. */
 const DROP_PAD = 6;
+/** How long a card or a die takes to slide to its new place. */
+const SLIDE_MS = 330;
 
 const at = (b: Box) => ({ position: 'absolute' as const, left: b.x, top: b.y, width: b.width, height: b.height });
 
+type Column = readonly { card: HazardHandCardVM; box: Box; folded: boolean }[];
+
+/** What moves when a card locks or a die is spent: the folded cards, and the post's places. */
+interface Shape {
+    folded: ReadonlySet<string>;
+    post: readonly string[];
+}
+
 export function HazardHand(props: HazardHandProps) {
-    const { vm, goal, title, place, clock, confirmLabel, open, drag, dieRolls, refused, onTouch, onHold, onDropDie, onConfirm } = props;
+    const { vm, goal, title, place, clock, confirmLabel, open, drag, dieRolls, opened, refused, onTouch, onHold, onDropDie, onConfirm } = props;
     const { width, height } = useWindowDimensions();
     // Null with no SafeAreaProvider, as in a test.
     const insets = useContext(SafeAreaInsetsContext);
     const top = insets?.top ?? 0;
     const bottom = insets?.bottom ?? 0;
     const AXM = usePalette();
+    const slide = useReducedMotion() ? undefined : LinearTransition.duration(SLIDE_MS);
     const rootRef = useRef<View | null>(null);
-    const fit = useMemo(
-        () => handFit(width, height, { left: vm.left.length, right: vm.right.length, dice: vm.dice.length }, { top, bottom }),
-        [width, height, vm.left.length, vm.right.length, vm.dice.length, top, bottom],
-    );
+    const scrolled = useRef(0);
+    const [fingers, setFingers] = useState(0);
+    const countFingers = (e: GestureResponderEvent) => setFingers(e.nativeEvent.touches.length);
+
+    const rows = Math.max(vm.left.length, vm.right.length);
+    const fit = useMemo(() => handFit(width, height, rows, { top, bottom }), [width, height, rows, top, bottom]);
     const { scale: s } = fit;
+
+    const post = selectHazardPost(vm.dice);
+    const locked = [...vm.left, ...vm.right].flatMap((c) => (c.state === 'locked' && c.uid !== opened ? [c.uid] : []));
+    const foldedKey = locked.join();
+    const postKey = post.map((p) => p.key).join();
+    const wanted = useMemo((): Shape => ({ folded: new Set(foldedKey.split(',')), post: postKey === '' ? [] : postKey.split(',') }), [foldedKey, postKey]);
+    const shape = useSettled(wanted, fingers > 0 || drag.active !== null);
+
+    const column = (side: 'left' | 'right'): Column => {
+        const folded = vm[side].map((c) => c.state === 'locked' && shape.folded.has(c.uid));
+        const boxes = columnBoxes(fit, side, folded);
+        return vm[side].map((card, i) => ({ card, box: boxes[i]!, folded: folded[i]! }));
+    };
+    const left = column('left');
+    const right = column('right');
+    const cards = [...left, ...right];
+    const foot = Math.max(...cards.filter((c) => c.card.state !== 'undrawn' || vm.drawLabel).map((c) => c.box.y + c.box.height));
+    const scrolls = foot > fit.cards.y + fit.cards.height + 0.5;
+
+    const stacked = post.some((p) => p.count > 1);
+    const slots = postFit(fit, shape.post.length, stacked);
+    const label = stacked ? STACK_LABEL * s : 0;
 
     const resolveDrop = useCallback(
         async (payload: DragPayload, x: number, y: number) => {
             if (payload.type !== 'die' || (x < 0 && y < 0)) return;
             const root = await measureRect(rootRef);
             if (!root) return;
-            const under = placedCards(vm, fit).find(({ box }) => rectContains(box, x - root.x, y - root.y, DROP_PAD));
-            if (under) onDropDie(under.card.uid, payload.dieId);
+            const under = cards.find(({ card, box }) => card.state !== 'undrawn' && rectContains(box, x - root.x, y - root.y + scrolled.current, DROP_PAD));
+            if (under && under.card.state !== 'undrawn') onDropDie(under.card.uid, payload.dieId);
         },
-        [vm, fit, onDropDie],
+        // eslint-disable-next-line react-hooks/exhaustive-deps -- `cards` is these, laid out.
+        [vm, fit, shape, onDropDie],
     );
     // The screen-level controller calls this when a drag ends.
     (drag as DragController & { resolveDrop?: typeof resolveDrop }).resolveDrop = resolveDrop;
 
-    const pile = vm.drawLabel ? pilePlace(vm, fit) : null;
+    const pile = vm.drawLabel ? pilePlace(left, right) : null;
+    const inCards = (b: Box) => at({ ...b, x: b.x - fit.cards.x, y: b.y - fit.cards.y });
 
     return (
-        <View ref={rootRef} style={styles.root} testID="hazard-hand-screen">
+        <View ref={rootRef} style={styles.root} onTouchStart={countFingers} onTouchEnd={countFingers} onTouchCancel={countFingers} testID="hazard-hand-screen">
             <View style={[at(fit.road), fit.road.height < fit.roadHeight ? styles.cut : null]}>
                 <HazardRoad goal={goal} force={vm.totals.force} escape={vm.totals.escape} gain={vm.gain} place={place} width={fit.road.width} height={fit.roadHeight} />
             </View>
@@ -99,31 +143,48 @@ export function HazardHand(props: HazardHandProps) {
                     {clock.label}
                 </Text>
             </View>
-            <Post fit={fit} />
-            {placedCards(vm, fit).map(({ card, box }) => (
-                <HandCard
-                    key={card.uid}
-                    card={card}
-                    box={box}
-                    nameHeight={fit.nameHeight}
-                    freeWidth={fit.freeWidth}
-                    scale={s}
-                    refused={refused?.uid === card.uid ? refused.count : 0}
-                    onTouch={onTouch}
-                    onHold={onHold}
-                />
-            ))}
-            {pile ? (
-                <View style={[at(pile), styles.pile, { gap: 8 * s }]} accessible accessibilityLabel={vm.drawLabel ?? undefined} testID="hazard-hand-pile">
-                    <CardBack height={50 * s} />
-                    <Text style={{ fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 17 * s, lineHeight: 24 * s, color: AXM.parchment }}>{vm.drawLabel}</Text>
-                </View>
-            ) : null}
-            {vm.dice.map((die, i) => (die.state === 'spent' ? null : (
-                <View key={die.id} style={at(dieBox(fit.slots[i]!, fit.dieSize))}>
-                    <TrayDie die={die} drag={drag} ghosted={drag.active?.type === 'die' && drag.active.dieId === die.id} roll={dieRolls?.[die.id]} size={fit.dieSize} plain />
-                </View>
-            )))}
+            <ScrollView
+                style={at(fit.cards)}
+                contentContainerStyle={{ height: Math.max(fit.cards.height, foot - fit.cards.y) }}
+                scrollEnabled={scrolls}
+                showsVerticalScrollIndicator={scrolls}
+                onScroll={(e) => { scrolled.current = e.nativeEvent.contentOffset.y; }}
+                scrollEventThrottle={16}
+                testID="hazard-hand-cards"
+            >
+                {cards.map(({ card, box, folded }) => (card.state === 'undrawn' ? null : (
+                    <Animated.View key={card.uid} layout={slide} style={inCards(box)} testID={`hazard-hand-${card.uid}`}>
+                        {folded
+                            ? <FoldedCard card={card} width={box.width} height={box.height} scale={s} onTouch={onTouch} onHold={onHold} />
+                            : <OpenCard card={card} box={box} fit={fit} refused={refused?.uid === card.uid ? refused.count : 0} onTouch={onTouch} onHold={onHold} />}
+                    </Animated.View>
+                )))}
+                {pile ? (
+                    <Animated.View layout={slide} style={[inCards(pile), styles.pile, { gap: 8 * s }]} accessible accessibilityLabel={vm.drawLabel ?? undefined} testID="hazard-hand-pile">
+                        <CardBack height={50 * s} />
+                        <Text style={{ fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 17 * s, lineHeight: 24 * s, color: AXM.parchment }}>{vm.drawLabel}</Text>
+                    </Animated.View>
+                ) : null}
+            </ScrollView>
+            <Post fit={fit} slots={slots} />
+            {post.map(({ key, die, count }) => {
+                const slot = slots.slots[shape.post.indexOf(key)];
+                if (!slot) return null;
+                return (
+                    <Animated.View key={key} layout={slide} style={at(dieBox(slot, slots.dieSize, label))}>
+                        <TrayDie die={die} drag={drag} ghosted={count === 1 && drag.active?.type === 'die' && drag.active.dieId === die.id} roll={dieRolls?.[die.id]} size={slots.dieSize} plain />
+                        {stacked ? (
+                            <Text
+                                style={[styles.stack, { fontSize: STACK_LABEL * s, lineHeight: STACK_LABEL * 1.1 * s, color: AXM.parchment }]}
+                                accessibilityLabel={`${count} of them`}
+                                testID={`hazard-post-count-${key}`}
+                            >
+                                {count}
+                            </Text>
+                        ) : null}
+                    </Animated.View>
+                );
+            })}
             <Pressable
                 disabled={!open}
                 onPress={onConfirm}
@@ -140,25 +201,17 @@ export function HazardHand(props: HazardHandProps) {
     );
 }
 
-type NamedCard = Exclude<HazardHandCardVM, { state: 'undrawn' }>;
-
-/** Every card with a name, in reading order down the left column and then the right. */
-function placedCards(vm: HazardHandVM, fit: HandFit): { card: NamedCard; box: Box }[] {
-    const column = (cards: readonly HazardHandCardVM[], boxes: readonly Box[]) =>
-        cards.flatMap((card, row) => (card.state === 'undrawn' ? [] : [{ card, box: boxes[row]! }]));
-    return [...column(vm.left, fit.left), ...column(vm.right, fit.right)];
+function OpenCard({ card, box, fit, ...touches }: { card: HandCardVM; box: Box; fit: HandFit } & Pick<React.ComponentProps<typeof HandCard>, 'refused' | 'onTouch' | 'onHold'>) {
+    return <HandCard card={card} width={box.width} height={box.height} nameHeight={fit.nameHeight} freeWidth={fit.freeWidth} scale={fit.scale} {...touches} />;
 }
 
 /** The undrawn place that says how many are left: the first on the right, else on the left. */
-function pilePlace(vm: HazardHandVM, fit: HandFit): Box | null {
-    const right = vm.right.findIndex((c) => c.state === 'undrawn');
-    if (right >= 0) return fit.right[right]!;
-    const left = vm.left.findIndex((c) => c.state === 'undrawn');
-    return left >= 0 ? fit.left[left]! : null;
+function pilePlace(left: Column, right: Column): Box | null {
+    return (right.find((c) => c.card.state === 'undrawn') ?? left.find((c) => c.card.state === 'undrawn'))?.box ?? null;
 }
 
 /** The barrier between the columns, with a slot for each die. */
-const Post = React.memo(function Post({ fit }: { fit: HandFit }) {
+function Post({ fit, slots }: { fit: HandFit; slots: PostFit }) {
     const rail = { width: 1.6 * fit.scale };
     return (
         <>
@@ -166,10 +219,10 @@ const Post = React.memo(function Post({ fit }: { fit: HandFit }) {
                 <View style={[styles.rail, rail, { left: 1 }]} />
                 <View style={[styles.rail, rail, { right: 1 }]} />
             </View>
-            {fit.slots.map((slot, i) => <View key={i} style={[at(slot), styles.slot]} />)}
+            {slots.slots.map((slot, i) => <View key={i} style={[at(slot), styles.slot]} testID="hazard-post-slot" />)}
         </>
     );
-});
+}
 
 const styles = StyleSheet.create({
     root: { ...StyleSheet.absoluteFillObject, backgroundColor: HUE.roadNight },
@@ -180,6 +233,7 @@ const styles = StyleSheet.create({
     rail: { position: 'absolute', top: 0, bottom: 0, backgroundColor: HUE.payoffGold },
     slot: { borderRadius: 3, borderWidth: 1, borderColor: HUE.hzPostSlotEdge, backgroundColor: HUE.hzPostSlot },
     pile: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center' },
+    stack: { position: 'absolute', top: '100%', left: -10, right: -10, textAlign: 'center', fontFamily: TYPE_ROLES.count.fontFamily },
     confirm: { borderWidth: 1.6, alignItems: 'center', justifyContent: 'center' },
     confirmLine: { position: 'absolute', left: 3, right: 3, top: 3, bottom: 3, borderWidth: 1, opacity: 0.35 },
 });

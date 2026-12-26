@@ -193,7 +193,7 @@ export interface HazardHandColumns {
     right: HazardHandPlace[];
 }
 
-/** A side this long sends its next card to the other side when that one is shorter. */
+/** A side holding this many, or half of the cards, sends its next one to the other side when that one is shorter. */
 const COLUMN_FULL = 4;
 
 /**
@@ -211,9 +211,10 @@ export function handColumns(layout: HazardPuzzleLayout, unlocks: readonly Hazard
     }));
     const left: HazardHandPlace[] = [];
     const right: HazardHandPlace[] = [];
+    const most = Math.max(COLUMN_FULL, Math.ceil(places.length / 2));
     const shorter = () => (left.length <= right.length ? left : right);
     const put = (p: HazardHandPlace, own: HazardHandPlace[]) => {
-        const full = own.length >= COLUMN_FULL && shorter() !== own;
+        const full = own.length >= most && shorter() !== own;
         (full ? shorter() : own).push(p);
     };
     for (const p of places) if (p.kind === 'red') put(p, left);
@@ -348,8 +349,16 @@ function halfVM(
         dieKind: kindOf(s, dieId),
     };
     const takes = isGold ? vm.dieKind : powered ? kindOf(s, dieForHalf(s, entry.uid)) : null;
-    const card = entry.applied ? 'locked' : played ? 'played' : 'open';
-    return { ...vm, spoken: spokenHalf(hazardFlatName(def.name), vm, def.kind, takes, card) };
+    return { ...vm, spoken: spokenHalf(hazardFlatName(def.name), vm, def.kind, takes, placeState(s, entry)) };
+}
+
+/**
+ * Locked is a played half that did something. CONFIRM applies every card, so
+ * the session's own `applied` would lock them all at the end.
+ */
+function placeState(s: HazardPuzzleSession, entry: HazardHandEntry): 'open' | 'played' | 'locked' {
+    if (!s.board.play.includes(entry)) return 'open';
+    return hazardCardEffects(getHazardCardDef(entry.cardId), entry.dieId !== null).length > 0 ? 'locked' : 'played';
 }
 
 const kindOf = (s: HazardPuzzleSession, dieId: string | null): HazardDieKind | null =>
@@ -380,7 +389,7 @@ export function selectHazardHandVM(
         const entry = entries[place.index];
         if (!entry) return { state: 'undrawn', index: place.index };
         return {
-            state: entry.applied ? 'locked' : s.board.play.includes(entry) ? 'played' : 'open',
+            state: placeState(s, entry),
             index: place.index,
             uid: entry.uid,
             cardId: entry.cardId,
@@ -400,4 +409,33 @@ export function selectHazardHandVM(
         totals,
         gain: preview?.change ?? null,
     };
+}
+
+// ---------------------------------------------------------------------------
+// The post
+// ---------------------------------------------------------------------------
+
+/** More unspent dice than this and they stack by colour. */
+export const HAZARD_POST_FULL = 6;
+
+/** One place on the post: a die, or every unspent die of a colour. */
+export interface HazardPostPlace {
+    key: string;
+    /** The die a drag from here picks up: the leftmost of its colour. */
+    die: HazardDieVM;
+    count: number;
+}
+
+/**
+ * The post's places, top to bottom. A spent die has none, so the rest close
+ * up. Past six the dice stack by colour, each stack where its first die came.
+ */
+export function selectHazardPost(dice: readonly HazardDieVM[]): HazardPostPlace[] {
+    const live = dice.filter((d) => d.state === 'available');
+    if (live.length <= HAZARD_POST_FULL) return live.map((die) => ({ key: die.id, die, count: 1 }));
+    const kinds = [...new Set(live.map((d) => d.kind))];
+    return kinds.map((kind) => {
+        const same = live.filter((d) => d.kind === kind);
+        return { key: kind, die: same[0]!, count: same.length };
+    });
 }

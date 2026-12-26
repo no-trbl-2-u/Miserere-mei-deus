@@ -33,7 +33,7 @@ import { readFile, mkdir, stat } from 'node:fs/promises'
 import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { openDevSection } from './dev-section.mjs'
-import { fitProblems, HAND_IDS, HAND_VIEWPORTS, readHand } from './lib/hazard-fit.mjs'
+import { fitProblems, HAND_IDS, HAND_VIEWPORTS, readHand, scrollRule } from './lib/hazard-fit.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -421,7 +421,7 @@ async function checkHandFit(browser, baseUrl) {
     for (const viewport of HAND_VIEWPORTS) {
         for (const id of HAND_IDS) {
             const { context, page } = await openHand(browser, baseUrl, id, viewport)
-            const problems = fitProblems(await readHand(page), viewport)
+            const problems = fitProblems(await readHand(page), viewport, scrollRule(id, viewport))
             await shot(page, `hand-${id}-${viewport.width}`)
             if (problems.length > 0) fail(`${id} at ${viewport.width} by ${viewport.height}: ${problems.join('; ')}`)
             await context.close()
@@ -443,8 +443,19 @@ async function playTwoTouches(browser, baseUrl) {
     await wait()
     await half.click()
     if (await page.getByTestId('hazard-half-used').count()) fail('a third touch did not take the card back')
+    const wind = page.locator('[data-testid$="-free"][aria-label^="Read the Wind"]').first()
+    await wait()
+    await wind.click()
+    await wait()
+    await wind.click()
+    const fold = page.locator('[data-testid^="hazard-fold-"]')
+    await fold.waitFor({ state: 'visible', timeout: 3000 }).catch(() => fail('a card that cannot come back did not fold'))
+    await shot(page, 'hand-folded')
+    await wait()
+    await fold.click()
+    if (await fold.count()) fail('a touch on a folded card did not open it')
     await context.close()
-    log('the two-column hand shows, plays and takes back a card')
+    log('the two-column hand shows, plays, takes back and folds a card')
 }
 
 async function main() {
