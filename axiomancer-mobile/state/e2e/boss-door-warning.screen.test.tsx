@@ -11,12 +11,13 @@ jest.mock('@/lib/platform/router', () => ({
     onNavigation: () => () => undefined,
 }));
 
-import { createStartingWorld, getMapDefinition, selectIsInCombat } from '@mechanics';
+import { createStartingWorld, getMapDefinition } from '@mechanics';
 import ExplorationScreen from '@/app/(tabs)/exploration';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
+import { selectOpenSessionRoute } from '@/state/presenters/navigation.engine';
 import { selectExplorationViewModel } from '@/state/presenters/exploration.engine';
 
 const LINE_AT_5 = 'You are level 5. What waits here is level 8, and there is no leaving once it begins.';
@@ -103,7 +104,8 @@ describe('A2: it never stands in the way', () => {
         act(() => { fireEvent.press(tree.getByTestId('node-confirm-go')); });
         act(() => { jest.runOnlyPendingTimers(); });
         expect(store.getState().world.currentMap.currentNode).toBe('bw-k2');
-        expect(store.getState().currentEncounter ?? selectIsInCombat(store.getState())).toBeTruthy();
+        // He is in: what the door opens (the arrival before the fight) is up.
+        expect(selectOpenSessionRoute(store.getState())).not.toBeNull();
     });
 
     it('a screen reader hears the warning with the place, and again on the button', () => {
