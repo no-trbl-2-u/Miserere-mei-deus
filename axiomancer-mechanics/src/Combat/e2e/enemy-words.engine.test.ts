@@ -18,8 +18,8 @@
  *     refused, each landed PAID play counts one off, the rest fades at the
  *     foe's next turn).
  *   · SEIZED: the named die does not roll on your next turn.
- *   · BARNACLE: a Curse joins your hand; it cannot be played or scrapped and
- *     falls off when you spend a body die on a card.
+ *   · BARNACLE: a Curse joins your hand; it cannot be scrapped, and it falls off
+ *     when you spend a body die on a card (paying it off: `barnacle-pay-off`).
  * Every word's numbers but VULNERABLE's, TANGLE's and BARNACLE's scale with the foe's level.
  *
  * Synthetic sandbox cards and a fixture foe; no live foe carries a word yet.
@@ -484,7 +484,7 @@ describe('BARNACLE', () => {
         expect(words(r.events)).toContainEqual({ kind: 'enemy-word', word: 'barnacle', op: 'gained', amount: 1 });
     });
 
-    it('cannot be played, FREE or PAID', () => {
+    it('is not a card play, FREE or PAID: playing one is `payOffBarnacle`', () => {
         const s = withBarnacle();
         const uid = s.hand.find(h => h.cardId === BARNACLE_ID)!.uid;
         for (const paid of [false, true]) {

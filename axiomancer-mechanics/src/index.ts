@@ -102,6 +102,7 @@ export {
     liveEncounterHpMultiplier,
     // The keep causeway (phase EN1l): the toll, TOLL and TIDE
     payTheToll, tollPayBlock, tollPayShortfall, tollPayCost, TOLL_SOURCE,
+    payOffBarnacle, barnaclePayCost, BARNACLE_PLAY_REFUSAL,
     tollOwed, tideOf, carriesToll, carriesTide, TIDE_MAX, LOW_TIDE, LOW_TIDE_VULNERABLE_PCT,
     // The Act Boss: DEBT and the Pledges in hand
     debtOf, carriesDebt, pledgesInHand,
