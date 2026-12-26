@@ -17,7 +17,7 @@
 
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ENEMY_REGISTRY } from '@mechanics';
+import { ENEMY_REGISTRY, STARTING_CARD_IDS } from '@mechanics';
 
 import { ARENA_PLATES_SHOWN, arenaBackdropFor } from '@/assets/images/combat';
 import { getEncounterEnemyArt } from '@/assets/images/enemies';
@@ -65,6 +65,7 @@ export default function DevVictoryPreview() {
                 foeName={FOE.name}
                 line={params.line === 'long' ? LONG_TEST_LINE : params.line === '1' ? TEST_LINE : undefined}
                 offers={lined && !elite ? [] : rewardCardVMs(OFFER_IDS)}
+                deck={STARTING_CARD_IDS}
                 upgradeRows={elite ? cardUpgradeRowsVM([UPGRADE_ID], [UPGRADE_ID]) : null}
                 onUpgrade={leave}
                 laneLine={elite ? TEST_LINE : null}

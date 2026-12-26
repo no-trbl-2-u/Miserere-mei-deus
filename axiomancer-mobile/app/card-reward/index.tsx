@@ -9,6 +9,8 @@
 
 import React, { useCallback, useEffect, useMemo } from 'react';
 
+import { buildCombatDeck } from '@mechanics';
+
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { ScreenBg } from '@/components/ScreenBg';
 import { leaveScreen } from '@/lib/leave-screen';
@@ -62,6 +64,7 @@ export default function CardRewardScreen() {
                 <CombatRewardsOverlay
                     ground
                     offers={rewardCardVMs([...reward.offers], player?.baseStats)}
+                    deck={player ? buildCombatDeck(player) : []}
                     onPick={onPick}
                     upgradeRows={upgradeRows}
                     onUpgrade={onUpgrade}

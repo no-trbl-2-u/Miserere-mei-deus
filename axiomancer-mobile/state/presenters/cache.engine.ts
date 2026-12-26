@@ -15,8 +15,8 @@
  * outcome ledger after the pick still names them.
  */
 
-import { CACHE_ACTION_PLACEHOLDER, getCardById } from '@mechanics';
-import type { Consumable, Equipment, Item, LootCacheChoiceOfferId, LootCacheChoiceSession } from '@mechanics';
+import { CACHE_ACTION_PLACEHOLDER, buildCombatDeck, getCardById } from '@mechanics';
+import type { Character, Consumable, Equipment, Item, LootCacheChoiceOfferId, LootCacheChoiceSession } from '@mechanics';
 import { getItemSprite } from '@/components/icons/item-sprites';
 import type { AppStoreState } from '@/state/store';
 import type { CacheMoment } from '@/assets/images/treasure/cache-pictures';
@@ -24,6 +24,7 @@ import { CACHE_CHOICE_OFFER_LABEL, cacheGoodHealLine } from './cache.copy';
 import { rewardCardVMs, type CombatCardVM } from './combat-encounter.engine';
 import type { InventoryCategory } from './inventory.engine';
 import { equipmentEffectLine } from './equipment-effect-line';
+import { heldLane, type HeldLane } from './lane-set.engine';
 
 // ---------------------------------------------------------------------------
 // VM shapes
@@ -58,6 +59,8 @@ export interface CacheChoiceOutcomeVM {
     moment: CacheMoment;
     /** The one card taken, in the one card face; set iff `chosen === 'card'` and the card exists. */
     card: CombatCardVM | null;
+    /** The card's lane and how many of it the deck held before the take; `null` with no card or no lane. */
+    held: HeldLane | null;
     /** One row per item taken; empty for a card. */
     goods: readonly CacheGoodVM[];
     /** The purse with the take paid. The TAKE pays as it is chosen, so this is the player's own purse. */
@@ -142,6 +145,13 @@ export function foldGoods(items: readonly Item[]): CacheGoodVM[] {
     return [...rows.values()];
 }
 
+/** The deck as it was before the TAKE, which adds the card in the same step as the choice. */
+function deckBefore(player: Character | null | undefined, takenCardId: string): string[] {
+    const deck = player ? buildCombatDeck(player) : [];
+    const at = deck.lastIndexOf(takenCardId);
+    return at < 0 ? deck : deck.filter((_, i) => i !== at);
+}
+
 export function selectHasActiveCache(state: Pick<AppStoreState, 'cache'>): boolean {
     return state.cache?.session != null;
 }
@@ -157,6 +167,7 @@ export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick
         label: CACHE_CHOICE_OFFER_LABEL[o.chosen],
         moment: o.chosen === 'item' ? 'goods' : 'card',
         card: o.rewardCardId === null ? null : (rewardCardVMs([o.rewardCardId], state.player?.baseStats)[0] ?? null),
+        held: o.rewardCardId === null ? null : heldLane(o.rewardCardId, deckBefore(state.player, o.rewardCardId)),
         goods: foldGoods(o.items),
         purseAfter: purse,
         cardName: o.rewardCardId === null ? null : (getCardById(o.rewardCardId)?.name ?? o.rewardCardId),

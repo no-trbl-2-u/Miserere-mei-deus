@@ -30,7 +30,7 @@ import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, secondDieOffer, resolveThreatPhase,
     startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll, payOffBarnacle, BARNACLE_ID,
     getFloatingDiceColors, unbrokenPayoutEvents,
-    buildCombatSummary,
+    buildCombatDeck, buildCombatSummary,
     getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled,
     type CombatEncounterState, type CombatOutcome, type Character, type Enemy, type CombatEvent,
     type Equipment, type GameState, type PlayLogUiEventKind,
@@ -1412,6 +1412,7 @@ export function CombatEncounterPanel({
                     foeName={vm.enemy.name}
                     line={aftermathLine}
                     offers={rewardsClaimed ? [] : rewardCardVMs(rewardOffers, live.player.baseStats)}
+                    deck={player ? buildCombatDeck(player) : []}
                     onPick={onRewardPick}
                     upgradeRows={rewardUpgradeRows}
                     laneLine={rewardLane}

@@ -44,6 +44,7 @@ function mount(over: Partial<VictoryScreenProps> = {}) {
         foeArt: 2,
         foeName: 'Quay-Crab',
         offers: rewardCardVMs(OFFER_IDS),
+        deck: [],
         onPick,
         onUpgrade,
         onContinue,

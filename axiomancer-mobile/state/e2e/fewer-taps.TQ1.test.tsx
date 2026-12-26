@@ -50,7 +50,7 @@ function SpoilsHarness({ store }: { store: AppStore }) {
     const offers = useGameState((s) => s.combatReward?.offers ?? EMPTY);
     const claimed = useGameState((s) => s.combatReward?.claimed ?? false);
     if (claimed || offers.length === 0) return null;
-    return <CombatRewardsOverlay offers={rewardCardVMs([...offers])} onPick={(id) => claimCombatRewardAction(store, id)} />;
+    return <CombatRewardsOverlay offers={rewardCardVMs([...offers])} deck={[]} onPick={(id) => claimCombatRewardAction(store, id)} />;
 }
 
 function spoilsStore(): AppStore {

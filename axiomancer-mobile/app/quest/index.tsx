@@ -18,6 +18,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
+import { buildCombatDeck } from '@mechanics';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -108,7 +109,7 @@ export default function QuestScreen() {
     const styles = useStyles();
     const slice = useGameState(s => s.quest);
     const quests = useGameState(s => s.quests);
-    const baseStats = useGameState(s => s.player?.baseStats);
+    const player = useGameState(s => s.player);
     const active = useGameState(selectHasActiveQuest);
     const vm = useMemo(() => selectQuestVM({ quest: slice, quests }), [slice, quests]);
     const actions = useGameActions();
@@ -265,7 +266,8 @@ export default function QuestScreen() {
 
             {vm.cardOffers.length > 0 && (
                 <CombatRewardsOverlay
-                    offers={rewardCardVMs([...vm.cardOffers], baseStats)}
+                    offers={rewardCardVMs([...vm.cardOffers], player?.baseStats)}
+                    deck={player ? buildCombatDeck(player) : []}
                     onPick={actions.claimQuestCard}
                 />
             )}
