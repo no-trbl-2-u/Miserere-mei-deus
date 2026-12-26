@@ -4,7 +4,7 @@ import { createHazardPuzzleSession, createHazardSession, hazardStarterBag, creat
 import { selectHazardPuzzleViewModel } from '../hazard-puzzle.engine';
 import { HAZARD_STAKES_CTA, selectHazardStakes } from '../hazard-stakes.engine';
 import { selectCurrentNodePlace, selectHazardViewModel } from '../hazard.engine';
-import { hazardPuzzleStakesGoalLine } from '../hazard-puzzle.copy';
+import { hazardPuzzleStakesGoalParts } from '../hazard-puzzle.copy';
 
 function stateAt(nodeId: string, hazardId = 'cracked-cliff') {
     const map = createMapState(getMapDefinition('coastal-continent', 'breakwater'));
@@ -88,12 +88,14 @@ describe('the hazard stakes card', () => {
     });
 });
 
-describe('hazardPuzzleStakesGoalLine', () => {
+const goalLine = (goal: Parameters<typeof hazardPuzzleStakesGoalParts>[0]) => hazardPuzzleStakesGoalParts(goal).map((p) => p.text).join(' ');
+
+describe('the goal line', () => {
     it('reads the single combined goal on the safe route', () => {
-        expect(hazardPuzzleStakesGoalLine(18)).toBe('Goal: Force + Escape 18');
+        expect(goalLine(18)).toBe('Goal: Force + Escape 18');
     });
 
     it('reads the two goals on the risk route', () => {
-        expect(hazardPuzzleStakesGoalLine([18, 10])).toBe('Goal: Force 18 | Escape 10');
+        expect(goalLine([18, 10])).toBe('Goal: Force 18 | Escape 10');
     });
 });

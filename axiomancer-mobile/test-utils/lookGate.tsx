@@ -80,6 +80,7 @@ export function mountStakes(): RenderAPI {
                 place: 'River meadow',
                 kindLine: 'Hazard',
                 goalLine: 'Goal: Force 18 | Escape 10',
+                goalParts: [{ text: 'Goal:' }, { picture: 'step', text: 'Force 18' }, { text: '|' }, { picture: 'lamp', text: 'Escape 10' }],
                 timeLine: 'Time: 60 secs',
                 lines: [],
                 cta: 'Face it',
