@@ -29,11 +29,14 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-hud` | Enemy HUD block (vitae, intent) |
 | `combat-intent` | The foe's sign (its next move, a kind); **a tap opens `combat-intent-slip`** |
 | `combat-intent-slip` / `-kind` / `-name` / `-line` / `-words` / `-holding` | What the sign means, the words the move carries, and what the foe's WARD holds now. A tap anywhere or a drag closes it |
-| `combat-dice-tray` | Your rolled dice |
+| `combat-dice-tray` | Your rolled dice, on their shelf (`combat-shelf-tray-<n>`; banked dice on `combat-shelf-banked`) |
+| `combat-hole-<id>` | A die that rolled MISS: it fell through the shelf and powers nothing this turn |
 | `combat-die-<id>` | One die (`components/combat/encounter/CombatDie.tsx`); tap gesture is `combat-die-tap-<id>` |
 | `combat-dice-skip` | Skip the roll ritual |
 | `combat-hand` | Hand strip |
 | `combat-hand-<uid>` | One card in hand; **a tap stands it** (`aria-selected`), **a second tap stages it**, **held still (450 ms) it is read** (`combat-card-detail`), **a drag to `combat-play-area` stages it too** |
+| `combat-card-grey` | The face of a card neither line of which can be played now (TANGLE, a foe's limit on cards, its own cost). It can still be read and scrapped |
+| `combat-card-tag` | The red tag on a standing card: why it is grey, or that nothing is left to discard |
 | `combat-play-area` | Stage area |
 | `combat-staged-<uid>` | The staged card |
 | `combat-staged-die` | The die socket on the staged card |
@@ -71,6 +74,7 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 - `combat-card-detail` / `combat-reward-preview` covering the board are deliberate modals — use their `-close` (or `-select`).
 - Dice do nothing right after ENTER / END PHASE: the roll ritual is animating (`state/combat/dice-roll-ritual.ts`); wait, or set `__AXM_DICE_INSTANT_SETTLE__` before boot. `combat-dice-skip` also ends it.
 - Impact/shake/number-pop pauses (`lib/juice`): set `__AXM_JUICE_INSTANT__` or wait ~1 s.
+- A grey card that will not play: neither of its lines can be played now. Tap it: the red tag (`combat-card-tag`) says what it needs. Dropped into play it goes back to the hand and stands.
 - A die that will not drop on a card: colour mismatch (`combat-drop-reject`) — try another die or card, not the same one again.
 - `setPointerCapture` console errors: artefacts of synthetic pointer events, not a bug.
 - The header VITAE bar under the seal is hidden on purpose during combat.

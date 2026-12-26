@@ -289,7 +289,7 @@ describe('the enemy-word chips carry their real kind, die and span', () => {
         const a11y = (side: 'enemy' | 'player', id: string) => effectChipA11y(vm[side].effects.find((e) => e.effectId === id)!);
         expect(a11y('enemy', 'enemy-word-ward')).toContain("until the foe's next turn");
         expect(a11y('player', 'enemy-word-brine')).toContain('until the end of your next turn');
-        expect(a11y('player', 'enemy-word-tangle')).toContain('until that many cards are played');
+        expect(a11y('player', 'enemy-word-tangle')).toContain('until that many cards are paid for, or your turn ends');
         expect(a11y('player', 'enemy-word-seized')).toContain('until your next roll');
         expect(a11y('player', 'enemy-word-leech')).toContain('2 turns left');
     });

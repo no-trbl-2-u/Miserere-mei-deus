@@ -414,13 +414,10 @@ export function selectDeadTray(vm: Pick<CombatViewModel, 'dice' | 'diceRolled' |
         && unspent.every((d) => vm.hand.every((c) => !dieCanPowerCardVM(d, c.stance)));
 }
 
-/** The dead tray's words: the tray line, the staged-card hint and END's
- *  consequence. Engine truth (`endTurn`): unusable dice are discarded (one
+/** The dead tray's words: END's consequence. Engine truth (`endTurn`): unusable dice are discarded (one
  *  unspent mana or special die banks to the Reserve when a slot is free) and
  *  the fresh tray rolls next phase; the line does not name the bank. */
 export const DEAD_TRAY_COPY = {
-    line: 'no die matches your hand — FREE plays still work · END rolls fresh dice',
-    stageHint: 'no die matches your hand — APPLY · FREE still works',
     endConsequence: 'unusable dice are discarded · fresh roll next phase',
 } as const;
 
@@ -589,10 +586,11 @@ export interface CombatGlobalVM {
     a11y: string;
 }
 
+/** The colour a player calls each die by. */
+const DIE_COLOUR_WORD: Readonly<Record<string, string>> = { heart: 'purple', body: 'red', mind: 'blue' };
 /** Board copy for program cards (no player-facing copy lives in a component). */
 export const PROGRAM_COPY = Object.freeze({
     inPlay: 'IN PLAY',
-    cantPlay: "CAN'T PLAY",
     noScrap: 'a Curse cannot be scrapped — play it to be rid of it',
     xLabel: 'SACRIFICE',
     xLess: 'Sacrifice less',
@@ -614,7 +612,22 @@ export const PROGRAM_COPY = Object.freeze({
     /** End turn held while such a play is staged. */
     endHeld: (name: string, discard: number, held: number) =>
         `End turn held: ${name} discards ${discard}, you hold ${held} other card${held === 1 ? '' : 's'}. Unstage it or take its die off`,
+    /** The tags on a grey card, one that can be played by neither line now. */
+    stuckLimit: 'No more cards this turn',
+    stuckNoDie: 'No die left. It lifts when you end your turn.',
+    stuckTangled: (stance: string) => `Tangled: needs a ${DIE_COLOUR_WORD[stance] ?? stance} die`,
+    /** The card's own cost, in the engine's words. */
+    stuckCost: (why: string) => why.charAt(0).toUpperCase() + why.slice(1),
+    /** The tag on a card whose die line discards more than is left to discard. */
+    discardTag: (held: number) => (held === 0 ? 'Nothing left to discard' : `Only ${held} left to discard`),
 });
+
+/** What the red tag on a standing or dragged card says of a shut die line, or
+ *  null for no tag. A card that is grey says why instead (`cardStuck`). */
+export function cardTagText(card: Pick<CombatCardVM, 'play'>): string | null {
+    const short = card.play?.paidDiscard;
+    return short ? PROGRAM_COPY.discardTag(short.held) : null;
+}
 export interface CombatSignatureVM {
     id: string; name: string; description: string; cost: number; affordable: boolean; icon: string;
     /** The refusal reason while the rune can't fire (null when castable):
@@ -2525,7 +2538,7 @@ const ENEMY_WORD_SPAN: Record<string, string> = {
     'enemy-counter-buried': 'until its DANGER gives them back',
     'enemy-counter-ledger': 'until its Audit clears it',
     'enemy-word-brine': 'until the end of your next turn',
-    'enemy-word-tangle': 'until that many cards are played',
+    'enemy-word-tangle': 'until that many cards are paid for, or your turn ends',
     'enemy-word-seized': 'until your next roll',
 };
 
