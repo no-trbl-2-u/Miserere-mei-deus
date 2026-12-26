@@ -65,8 +65,8 @@ PHASE to bank one unspent die and resolve the threat phase.**
 
 The drag-to-power interaction (`CombatBoard.tsx`):
 
-1. Drag a card UP into the play region to **stage** it (drag to the scrap
-   zone to discard instead).
+1. Drag a card UP into the play region to **stage** it (drag it onto the
+   Conviction box, which opens while a card is in the air, to scrap it instead).
 2. Drag a **die** onto the staged card to power it — this only *selects*
    the die; it isn't committed yet, and can be re-dragged to a different
    card.
