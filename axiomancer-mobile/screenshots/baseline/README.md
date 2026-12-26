@@ -19,6 +19,7 @@ One PNG per route, named after the route's stable `name` in
 | `settings.png` | `/settings` | `app/(tabs)/settings/index.tsx` |
 | `exploration.png` | `/exploration` | `app/(tabs)/exploration/index.tsx` |
 | `exploration-errand.png` | `/exploration` + fixture `apprentice-bw-errand`, the errand's eye tapped (`tapTestId`), waits on the lamps | `components/exploration/WayLamps.tsx`, `ErrandEye.tsx`, `QuestTracker.tsx` (the lit way to the first errand) |
+| `exploration-boss-door.png` | `/exploration` + fixture `l5-bw-saint-door`, the sea keep tapped (`tapTestId`), waits on the warning and both buttons | `components/exploration/NodeConfirmPanel.tsx` (the travel panel at a boss's door, the player under its level) |
 | `combat-encounter.png` | `/combat-encounter` | `app/combat-encounter/index.tsx` |
 | `combat-elite.png` | `/exploration` + fixture `wanderer-bw-elite-arrive` → `/combat-encounter`, the elite's reveal with its ELITE chip | `components/combat/encounter/CombatEncounterPanel.tsx`, `RevealGround.tsx` |
 | `combat-boss.png` | `/exploration` + fixture `wanderer-bw-boss-arrive` → `/combat-encounter`, the boss's held title card | `components/combat/encounter/BossTitleCard.tsx`, `RevealGround.tsx` |
