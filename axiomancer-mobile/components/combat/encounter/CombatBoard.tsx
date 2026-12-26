@@ -575,17 +575,21 @@ export const STAND_EDGE = 8;
  * Output: how far each card moves sideways from where {@link handFanLayout}
  * lays it. Cards before the standing one show their left edge, cards after it
  * start at its right edge, and each shows the same width, never under
- * `STAND_MIN_SLIVER`.
+ * `STAND_MIN_SLIVER`. The last card has none over it, so it lies whole and
+ * the parted fan stays on the screen.
  */
 export function standingFanLayout(screenW: number, n: number, standing: number): number[] {
     const { step } = handFanLayout(screenW, n);
     const restLeft = (screenW - HAND_CARD_W - (n - 1) * step) / 2;
     const standW = HAND_CARD_W * STAND_SCALE;
-    const room = screenW - STAND_EDGE * 2 - standW;
-    const shown = n > 1
-        ? Math.min(HAND_CARD_W + HAND_FAN_GAP, Math.max(STAND_MIN_SLIVER, room / (n - 1)))
+    // The cards drawn whole: the standing one, and the last one when that is another.
+    const whole = standing === n - 1 ? standW : standW + HAND_CARD_W;
+    const covered = standing === n - 1 ? n - 1 : n - 2;
+    const room = screenW - STAND_EDGE * 2 - whole;
+    const shown = covered > 0
+        ? Math.min(HAND_CARD_W + HAND_FAN_GAP, Math.max(STAND_MIN_SLIVER, room / covered))
         : 0;
-    const left = (screenW - standW - (n - 1) * shown) / 2;
+    const left = (screenW - whole - covered * shown) / 2;
     return Array.from({ length: n }, (_, i) => {
         const x = i < standing ? left + i * shown
             // It grows about its own centre, so its unscaled left edge sits inside the grown one.
