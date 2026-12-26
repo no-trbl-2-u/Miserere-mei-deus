@@ -15,7 +15,7 @@ import { StyleSheet } from 'react-native';
 import type { ResolveMapEventResult } from '@mechanics';
 
 jest.mock('@/lib/platform/router', () => ({
-    useRouter: () => ({ push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => false }),
+    useRouter: () => ({ push: jest.fn(), replace: jest.fn(), dismissTo: jest.fn(), back: jest.fn(), canGoBack: () => false }),
 }));
 jest.mock('@/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
 

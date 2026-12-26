@@ -11,6 +11,7 @@ import React, { useCallback, useEffect, useMemo } from 'react';
 
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { ScreenBg } from '@/components/ScreenBg';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import {
     claimCombatRewardAction,
@@ -29,10 +30,7 @@ export default function CardRewardScreen() {
     const upgrade = reward?.upgrade ?? null;
     const open = !!reward && !reward.claimed && (reward.offers.length > 0 || upgrade !== null);
 
-    const leave = useCallback(() => {
-        if (router.canGoBack()) router.back();
-        else router.replace('/exploration' as never);
-    }, [router]);
+    const leave = useCallback(() => leaveScreen(router), [router]);
 
     // Mount only: a browser reload on this route holds no pick, and the map reopens it.
     useEffect(() => {

@@ -22,6 +22,7 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
@@ -72,8 +73,7 @@ export default function CombatEncounterScreen() {
     const [seed] = useState(readDevSeed);
 
     const leave = useCallback(() => {
-        if (router.canGoBack()) router.back();
-        else router.replace('/exploration' as never);
+        leaveScreen(router);
     }, [router]);
 
     // Mount only: no fight leaves; a fight staged without the gate's engage

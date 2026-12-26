@@ -20,9 +20,10 @@ import { BackHandler, Platform } from 'react-native';
 
 const mockBack = jest.fn();
 const mockReplace = jest.fn();
+const mockDismissTo = jest.fn();
 let mockCanGoBack = true;
 jest.mock('@/lib/platform/router', () => ({
-    useRouter: () => ({ back: mockBack, replace: mockReplace, push: jest.fn(), canGoBack: () => mockCanGoBack }),
+    useRouter: () => ({ back: mockBack, replace: mockReplace, dismissTo: mockDismissTo, push: jest.fn(), canGoBack: () => mockCanGoBack }),
 }));
 
 type StubProps = {
@@ -214,11 +215,11 @@ describe('the live combat route', () => {
         expect(combat.inCombat).toBe(false);
     });
 
-    it('with no staged fight and nothing to go back to (a cold web load), replaces to the map', () => {
+    it('with no staged fight and nothing to go back to (a cold web load), ends on the map', () => {
         mockCanGoBack = false;
         mount(createAppStore({ adapter: createMemoryAdapter() }));
 
-        expect(mockReplace).toHaveBeenCalledWith('/exploration');
+        expect(mockDismissTo).toHaveBeenCalledWith('/exploration');
     });
 
     it('holds Android hardware back while the fight is up', () => {

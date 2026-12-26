@@ -21,6 +21,7 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { ScrollView, Text, View } from 'react-native';
 import { Haptics, ImpactFeedbackStyle } from '@/lib/platform/haptics';
@@ -190,7 +191,7 @@ export default function BlacksmithScreen() {
     const [chosen, setChosen] = useState<BlacksmithDieVM['color']>('heart');
 
     useEffect(() => {
-        if (!vm.active && router.canGoBack()) router.back();
+        if (!vm.active) leaveScreen(router);
     }, [vm.active, router]);
 
     // Inactive shell — visible for a frame while the router unwinds; never a

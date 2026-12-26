@@ -24,6 +24,7 @@ import { ConfirmSheet } from '@/components/menu/ConfirmSheet';
 import { SaveSlotRow } from '@/components/menu/SaveSlotRow';
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
+import { TITLE_ROUTE, leaveScreen } from '@/lib/leave-screen';
 import { useLocalSearchParams, useRouter } from '@/lib/platform/router';
 import { useGameStore } from '@/state/GameStoreProvider';
 import { useSaveSlots, useSaveSlotSummaries } from '@/state/SaveSlotsProvider';
@@ -108,7 +109,7 @@ export default function SaveSlotsScreen() {
                 </View>
                 <Pressable
                     style={styles.backBtn}
-                    onPress={() => router.back()}
+                    onPress={() => leaveScreen(router, TITLE_ROUTE)}
                     accessibilityRole="button"
                     accessibilityLabel={SAVE_SLOTS_COPY.back}
                     testID="saves-back"

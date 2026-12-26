@@ -19,14 +19,16 @@ import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
 const mockPush = jest.fn();
 const mockBack = jest.fn();
+const mockDismissTo = jest.fn();
+let mockCanGoBack = true;
 let mockPath = '/exploration';
 
 jest.mock('@/lib/platform/router', () => ({
-    useRouter: () => ({ push: mockPush, back: mockBack, replace: jest.fn(), canGoBack: () => true }),
+    useRouter: () => ({ push: mockPush, back: mockBack, dismissTo: mockDismissTo, canGoBack: () => mockCanGoBack }),
     usePathname: () => mockPath,
 }));
 
-beforeEach(() => { mockPath = '/exploration'; });
+beforeEach(() => { mockPath = '/exploration'; mockCanGoBack = true; });
 afterEach(() => { mockPush.mockClear(); mockBack.mockClear(); });
 
 const PICK: OwedCardReward = { offers: ['grey-ward', 'grey-strike'], upgrade: null, laneLine: 'A lane line.' };
@@ -120,6 +122,12 @@ describe('the /card-reward screen', () => {
         expect(gs(store).player.combatRewardCards ?? []).toEqual(before);
         expect(gs(store).owedCardReward).toBeUndefined();
         expect(mockBack).toHaveBeenCalledTimes(1);
+    });
+
+    it('goes to the map when a reload left nothing below it', () => {
+        mockCanGoBack = false;
+        render(<GameStoreProvider store={storeOwing(PICK)}><CardRewardScreen /></GameStoreProvider>);
+        expect(mockDismissTo).toHaveBeenCalledWith('/exploration');
     });
 
     it('leaves when it holds no pick', () => {

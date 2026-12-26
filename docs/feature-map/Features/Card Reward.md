@@ -23,7 +23,7 @@ route in World routes, from `axiomancer-mobile/app/card-reward/index.tsx`.
 
 Opens from any screen.
 
-- [[Features/The map|The map]]
+No player-flow edge leads out of it.
 
 ## Uses
 

@@ -32,7 +32,9 @@ import type {
 } from '@mechanics';
 import { bankedScarMagnitude, HAZARD_SCAR_FLAG_PREFIX } from '../hazard/store-actions';
 
+import { settledPlace } from '../hosted-place';
 import { resolveMinigameSeed } from '../minigame-seeds';
+import { offerCompletedQuestExtrasAction } from '../quest/store-actions';
 import { recordDeckUpgrade, recordNodeResolved } from '../run-log';
 import { EMPTY_REST_SLICE, type AppStore } from '../store';
 
@@ -53,7 +55,7 @@ declare global {
 }
 
 function setSession(store: AppStore, session: RestChoiceSession | null): void {
-    store.setState({ rest: { session } });
+    store.setState((prev) => ({ rest: { ...prev.rest, session } }));
 }
 
 export interface BeginRestOptions {
@@ -67,6 +69,8 @@ export interface BeginRestOptions {
     description?: string | null;
     /** The node's dream line for the night screen (ET1c). */
     dream?: string | null;
+    /** The map node this rest was reached on; the claim spends it. */
+    arrival?: string | null;
 }
 
 /** Start a rest node from the player's current stats. One node at a time. */
@@ -75,7 +79,7 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
     if (store.getState().rest?.session) return false;
     const seed = resolveMinigameSeed('rest', options.seed, globalThis.__AXM_REST_SEED__);
     const player = state.player;
-    setSession(store, createRestChoiceSession(seed, {
+    const session = createRestChoiceSession(seed, {
         shelter: options.shelter ?? DEFAULT_REST_SHELTER,
         maxHealth: player.maxHealth,
         health: player.health,
@@ -83,7 +87,8 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
         deckCardIds: buildCombatDeck(player),
         description: options.description,
         dream: options.dream,
-    }));
+    });
+    store.setState({ rest: { session, arrival: options.arrival ?? null } });
     return true;
 }
 
@@ -143,12 +148,12 @@ const NOOP_CLAIM: ClaimRestChoiceResult = Object.freeze({
  *
  * The night also brings back every elite already fought anywhere in the act
  * (`respawnElites`), in the same `setState` as the outcome, before the one
- * `save()`. The `rest` (heal) choice also clears `dying` there; upgrade
+ * `save()`, and spends the node it was reached on. The `rest` (heal) choice also clears `dying` there; upgrade
  * leaves it set. Arriving at the rest and leaving before the claim brings back
  * nothing: the claim is the trigger.
  */
 export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceResult {
-    const s = store.getState().rest?.session;
+    const { session: s, arrival } = store.getState().rest ?? EMPTY_REST_SLICE;
     if (!s || s.phase !== 'outcome' || !s.outcome) return NOOP_CLAIM;
     const done = engineClaim(s);
     if (done.phase !== 'done') return NOOP_CLAIM;
@@ -188,9 +193,8 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
     const respawn = respawnElites(state.world);
 
     store.setState({
-        player: nextPlayer,
+        ...settledPlace({ ...state, player: nextPlayer, flags, world: respawn.world }, 'rest', arrival),
         flags,
-        world: respawn.world,
         // Only the heal choice mends dying; an explicit undefined, because
         // the store's set() merges.
         ...(outcome.chosen === 'rest' ? { dying: undefined } : {}),
@@ -208,6 +212,7 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
     if (upgradedToCardId !== null && outcome.upgradedCardId) {
         recordDeckUpgrade(store, outcome.upgradedCardId, upgradedToCardId, 'rest');
     }
+    offerCompletedQuestExtrasAction(store, state.quests);
 
     return {
         applied: true,
@@ -217,4 +222,10 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
         scarMended,
         respawnedElites: respawn.respawned,
     };
+}
+
+/** Closes the rest with nothing chosen; its node is spent (dev escape). */
+export function abandonRestAction(store: AppStore): void {
+    const state = store.getState() as unknown as GameState;
+    store.setState({ ...settledPlace(state, 'rest', store.getState().rest?.arrival), rest: EMPTY_REST_SLICE } as never);
 }
