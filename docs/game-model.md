@@ -333,9 +333,12 @@ rules.
     next turn. Counter: a banked Reserve die is not on the tray, so it is not
     lost.
   - **BARNACLE** puts a Barnacle Curse in your hand (`barnacle`, outside the
-    player library). It cannot be played or scrapped and holds a slot; it
-    falls off when you spend a body die on a card, one Barnacle per such
-    play. A count, not scaled with level.
+    player library). It holds a slot and cannot be scrapped. Playing it is a
+    SACRIFICE 15 (`BARNACLE_SACRIFICE`, `payOffBarnacle`): it leaves the fight,
+    takes no die and is not a card play, so neither TANGLE nor a curfew stops
+    it. Short of VITAE it takes what is there and leaves 1. A body die spent
+    on another card also knocks one off, for nothing, one per such play. A
+    count, not scaled with level.
   - **SHOCK n** (`debuff_shock`): every DEAL against the bearer deals n more,
     per hit, before VULNERABLE and unscaled by the foe's clock. It lasts 3
     turns; a new SHOCK resets the turns to 3 and adds to n. It works on either
