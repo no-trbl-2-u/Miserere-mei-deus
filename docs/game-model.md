@@ -387,8 +387,8 @@ rules.
   same rule by its player's level; `npm run lane-pacing`, the Atlas and the
   Chapter 1 tuning table show the base ×2.
 - **Ending:** the player wins when the foe's VITAE reaches 0, and only then. The
-  player loses a fight at 0 VITAE or after `MAX_PHASES`
-  = 60. A first loss does not end the run; the next one does (see Death under
+  player loses a fight at 0 VITAE or after round
+  `ROUND_LIMIT` = 60. END shows the rounds left from round 45. A first loss does not end the run; the next one does (see Death under
   The world).
 
 ## VITAE and stats

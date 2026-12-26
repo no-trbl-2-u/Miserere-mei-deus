@@ -54,7 +54,7 @@ export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
     // The Cradle Hammer: may this PAID attack take a second die, and what would it add
     secondDieOffer,
-    resolveThreatPhase, processBetweenPhases,
+    resolveThreatPhase, processBetweenPhases, ROUND_LIMIT,
     getCard,
     handCards, buildCombatSummary, finalBlowTier,
     // Turn lifecycle + Conviction + Signature Skills
