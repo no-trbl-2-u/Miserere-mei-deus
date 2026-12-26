@@ -39,7 +39,7 @@ export function cardUpgradeA11yActionLabel(name: string): string {
 export function cardUpgradeHoldA11yLabel(name: string): string {
     return `Hold to upgrade ${name}`;
 }
-export const CARD_UPGRADE_HOLD_A11Y_HINT = 'Keep holding until the ring closes. Letting go early upgrades nothing.';
+export const CARD_UPGRADE_HOLD_A11Y_HINT = 'Keep holding until the ring closes, then let go. Letting go early upgrades nothing.';
 
 /** How often a card was upgraded, for a screen reader; empty for a card never upgraded. */
 export function upgradePhrase(cardId: string): string {

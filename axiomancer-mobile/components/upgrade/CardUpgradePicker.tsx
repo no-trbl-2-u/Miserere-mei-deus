@@ -12,8 +12,10 @@
  * Only the card on the centre bead is offered. Dragging along the rim turns
  * the wheel and snaps a bead to the centre; tapping a side bead turns the
  * wheel to it. The wheel wraps round, so the last card sits next to the first.
- * Holding HOLD for HOLD_MS fills a ring round the centre bead, and a closed
- * ring commits through the host's `onConfirm`; letting go early empties it.
+ * Holding HOLD for HOLD_MS fills a ring round the centre bead; letting go once
+ * it has closed commits through the host's `onConfirm`, and letting go early
+ * empties it. The commit waits for the lift because it closes this screen, and
+ * a finger still down would land its release on whatever is behind.
  * A screen reader turns the wheel with the centre bead's adjust actions and
  * upgrades through its `upgrade` action instead of the hold. Every number on
  * the pair and the change line is the presenter's (`cardUpgradePreviewVM`);
@@ -58,7 +60,7 @@ import { makeStyles, usePalette } from '@/theme/runtime';
 export interface CardUpgradePickerProps {
     rows: readonly CardUpgradeRowVM[];
     /** Commits the upgrade of `cardId`: one copy, its next upgrade. Called
-     *  only by a closed hold ring or the centre bead's `upgrade` action. */
+     *  only by letting go of a closed hold ring or the centre bead's `upgrade` action. */
     onConfirm: (cardId: string) => void;
     /** A price or a note the host shows above the figure, e.g. the anvil's cost. */
     priceLine?: string | null;
@@ -69,6 +71,12 @@ export interface CardUpgradePickerProps {
 
 /** How long HOLD must be held to commit [T to confirm #1]. */
 export const HOLD_MS = 1000;
+/** From the lift to the commit: on the web the lift's own click comes just after
+ *  it, and must find this screen still here. */
+export const RELEASE_MS = 50;
+/** How far a finger may slide off HOLD once the ring has closed and still count
+ *  as held, in points: anywhere on the screen. */
+const HELD_SLIDE = 2000;
 /** The centre bead's accessibility action that upgrades without the hold. */
 export const UPGRADE_A11Y_ACTION = 'upgrade';
 
@@ -235,7 +243,10 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
 
     // ── The hold ──
     const [holding, setHolding] = useState(false);
+    // The ring has closed and the finger is still down.
+    const [closed, setClosed] = useState(false);
     const progress = useSharedValue(0);
+    // The one timer of a hold: the ring filling, then the short wait after the lift.
     const holdTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
     const cardIdRef = useRef<string | null>(null);
     cardIdRef.current = row?.cardId ?? null;
@@ -246,6 +257,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
         cancelAnimation(progress);
         progress.value = 0;
         setHolding(false);
+        setClosed(false);
     }, [progress]);
 
     useEffect(() => () => {
@@ -253,7 +265,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
     }, []);
 
     const startHold = () => {
-        if (cardIdRef.current === null || holdTimer.current !== null) return;
+        if (cardIdRef.current === null || holding || holdTimer.current !== null) return;
         setHolding(true);
         progress.value = 0;
         // The ring shows the time the hold takes, so it fills under reduced
@@ -261,22 +273,28 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
         progress.value = withTiming(1, { duration: HOLD_MS, easing: Easing.linear });
         holdTimer.current = setTimeout(() => {
             holdTimer.current = null;
-            const cardId = cardIdRef.current;
-            setHolding(false);
-            progress.value = 0;
-            // A closed ring: exactly one upgrade of one copy.
-            if (cardId !== null) onConfirm(cardId);
+            setClosed(true);
         }, HOLD_MS);
     };
-    // #2: letting go before the ring closes empties it; nothing is upgraded.
     const endHold = () => {
-        if (holdTimer.current !== null) emptyRing();
+        if (!closed) {
+            // #2: letting go before the ring closes empties it; nothing is upgraded.
+            if (holding) emptyRing();
+            return;
+        }
+        if (holdTimer.current !== null) return;
+        holdTimer.current = setTimeout(() => {
+            const cardId = cardIdRef.current;
+            emptyRing();
+            // A closed ring, let go: exactly one upgrade of one copy.
+            if (cardId !== null) onConfirm(cardId);
+        }, RELEASE_MS);
     };
 
     // ── Turning ──
     const settleOn = useCallback((target: number) => {
         if (n === 0) return;
-        if (holdTimer.current !== null) emptyRing();
+        emptyRing();
         pos.value = reduced ? target : withTiming(target, { duration: TURN_MS, easing: Easing.out(Easing.cubic) });
         setCentre(wrapIndex(target, n));
     }, [n, pos, reduced, emptyRing]);
@@ -301,7 +319,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
         if (centredId !== null && rows[centre]?.cardId === centredId) return;
         const found = centredId === null ? -1 : rows.findIndex((r) => r.cardId === centredId);
         const target = found >= 0 ? found : 0;
-        if (holdTimer.current !== null) emptyRing();
+        emptyRing();
         cancelAnimation(pos);
         pos.value = target;
         setCentre(target);
@@ -317,7 +335,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
         .onStart(() => {
             cancelAnimation(pos);
             dragFrom.current = pos.value;
-            if (holdTimer.current !== null) emptyRing();
+            emptyRing();
         })
         .onUpdate((e) => {
             pos.value = dragFrom.current - e.translationX / BEAD_STEP;
@@ -435,6 +453,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
             <Pressable
                 onPressIn={startHold}
                 onPressOut={endHold}
+                pressRetentionOffset={closed ? HELD_SLIDE : undefined}
                 disabled={row === null}
                 accessibilityRole="button"
                 accessibilityLabel={row ? cardUpgradeHoldA11yLabel(row.name) : CARD_UPGRADE_HOLD_LABEL}
