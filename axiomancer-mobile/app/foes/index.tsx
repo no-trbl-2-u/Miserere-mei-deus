@@ -19,6 +19,7 @@ import { FoePortrait } from '@/components/foes/FoePortrait';
 import { KitBackdrop, KitDivider, KitHeader, VELLUM_INK, VELLUM_OXBLOOD } from '@/components/experience/KitBackdrop';
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { useGameState } from '@/state/GameStoreProvider';
 import {
@@ -145,7 +146,7 @@ export default function FoesScreen() {
                             <TouchableOpacity
                                 accessibilityRole="button"
                                 accessibilityLabel={vm.backLabel}
-                                onPress={() => router.back()}
+                                onPress={() => leaveScreen(router)}
                                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                                 testID="foes-back"
                             >

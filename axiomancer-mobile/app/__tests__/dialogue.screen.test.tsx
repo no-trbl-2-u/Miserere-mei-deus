@@ -25,6 +25,7 @@ jest.mock('@/lib/platform/router', () => ({
         push: jest.fn(),
         back: jest.fn(),
         canGoBack: () => false,
+        dismissTo: jest.fn(),
     }),
 }));
 

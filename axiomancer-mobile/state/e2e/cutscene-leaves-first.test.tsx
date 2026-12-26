@@ -18,7 +18,7 @@ const mockBack = jest.fn();
 let mockCanGoBack = true;
 
 jest.mock('@/lib/platform/router', () => ({
-    useRouter: () => ({ push: jest.fn(), replace: jest.fn(), back: mockBack, canGoBack: () => mockCanGoBack }),
+    useRouter: () => ({ push: jest.fn(), replace: jest.fn(), dismissTo: jest.fn(), back: mockBack, canGoBack: () => mockCanGoBack }),
 }));
 jest.mock('@/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
 
