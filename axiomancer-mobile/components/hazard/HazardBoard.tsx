@@ -268,7 +268,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                         ))}
                     </View>
                 )}
-                <Text style={styles.playHint}>{HAZARD_RESOLVE_HINT}</Text>
+                <Text style={styles.playHint} numberOfLines={fit.hintLines}>{HAZARD_RESOLVE_HINT}</Text>
             </View>
 
             {/* hand dock + trash bin + PLAY button */}
