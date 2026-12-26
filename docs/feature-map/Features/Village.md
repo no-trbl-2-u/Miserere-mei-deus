@@ -30,6 +30,7 @@ Opens from any screen.
 Code it uses, as plain text so Graph view draws player flow only.
 
 - Cards
+- VITAE and stats
 - A fight
 - Effects
 - The foes
