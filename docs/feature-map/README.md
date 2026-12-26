@@ -17,6 +17,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Settings | route | yes | yes | no | yes | no |
 | The Anvil | route | yes | yes | yes | yes | no |
 | Loot cache | route | yes | yes | yes | yes | no |
+| Card Reward | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Card Reward") |
 | Chapter Complete | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Chapter Complete") |
 | Character Select | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Character Select") |
 | Encounter | route | yes | yes | yes | yes | no |
@@ -111,6 +112,7 @@ Features with no name from `game-model.md` vocabulary; each keeps its path-deriv
 - Inventory (`route:(tabs)/inventory`)
 - Memoir (`route:(tabs)/memoir`)
 - Settings (`route:(tabs)/settings`)
+- Card Reward (`route:card-reward`)
 - Chapter Complete (`route:chapter-complete`)
 - Character Select (`route:character-select`)
 - Death Return (`route:death-return`)

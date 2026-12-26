@@ -14,15 +14,16 @@ const owing = (owedCardReward: unknown): GameState => ({ ...createNewGameState()
 describe('owedCardReward', () => {
     it('is written while owed and left out of a save that owes none', () => {
         const written: GameState[] = [];
+        const last = (): GameState | undefined => written[written.length - 1];
         const adapter = { load: () => null, save: (s: GameState) => { written.push(s); }, clear: () => {} };
         const store = createGameStore(adapter as never);
         const owed: OwedCardReward = { offers: [first], upgrade: null };
         store.setState({ owedCardReward: owed });
         store.getState().save();
-        expect(written.at(-1)?.owedCardReward).toEqual(owed);
+        expect(last()?.owedCardReward).toEqual(owed);
         store.setState({ owedCardReward: undefined });
         store.getState().save();
-        expect(written.at(-1)).not.toHaveProperty('owedCardReward');
+        expect(last()).not.toHaveProperty('owedCardReward');
     });
 
     it('an older save, with none, loads as it is', () => {

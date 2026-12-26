@@ -4,7 +4,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { relicLibrary, type Equipment, type GameState } from '@mechanics';
+import { relicLibrary, STARTING_CARD_IDS, type Equipment, type GameState } from '@mechanics';
 
 import {
     claimCombatRewardAction,
@@ -70,11 +70,13 @@ describe.each([
 
 it('the elite upgrade, taken after a reload, is taken once', () => {
     const run = boot(null);
+    run.store.setState({ player: { ...gs(run.store).player, knownCards: [...STARTING_CARD_IDS] } } as never);
     rollCombatRewardAction(run.store, ELITE);
-    const upgrade = run.store.getState().combatReward.upgrade;
-    if (!upgrade) throw new Error('the fixture run owns no card that can take an upgrade');
+    const upgrade = run.store.getState().combatReward.upgrade!;
+    expect(upgrade).toBeTruthy();
     const again = reopen(run);
     reopenOwedRewardAction(again.store);
+    expect(again.store.getState().combatReward.upgrade).toEqual(upgrade);
     claimCombatUpgradeAction(again.store, upgrade.fromCardId);
     const after = reopen(again);
     const { player } = gs(after.store);

@@ -9,15 +9,18 @@ import { useGameState, useGameStore } from '@/state/GameStoreProvider';
  * owes when the game was closed before the answer (`GameState.owedCardReward`).
  *
  * In play the fight's own victory screen answers it, so this acts only on the
- * map: a loaded run lands there with the pick still owed. A back press off the
- * pick lands there too, and opens it again. The relic goes through the
+ * map (or in the Labyrinth, for a run saved there): a loaded run lands there
+ * with the pick still owed. A back press off the pick lands there too, and opens
+ * it again. The relic goes through the
  * item-reward queue, whose own gate routes it.
  */
 export function OwedRewardGate() {
     const owed = useGameState((s) => s.owedCardReward != null
         && s.currentEncounter === undefined
         && (s.itemReward?.queue.length ?? 0) === 0);
-    const onMap = usePathname().startsWith('/exploration');
+    // A run loads onto the map, or into the Labyrinth it was saved in.
+    const home = useGameState((s) => (s.labyrinthUi?.session != null ? '/labyrinth' : '/exploration'));
+    const onMap = usePathname().startsWith(home);
     const store = useGameStore();
     const router = useRouter();
     // `useRouter()` returns a fresh object every render: the latch opens it once per visit to the map.
