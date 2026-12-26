@@ -49,6 +49,7 @@ No foe, price, reward, gate or save field changes.
 
   > You are level 5. What waits here is level 8, and there is no leaving once it begins.
 
+- **The picture:** [`door-warning.webp`](../docs/reports/settled-calls/door-warning.webp), a mock on the game's own panel.
 - It does not name him. The number is the boss's own, read from the place's event, so a later map's boss gets the same line with no new code.
 - It warns once per look and never locks, asks twice or adds a tap.
 
