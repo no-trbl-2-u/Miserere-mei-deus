@@ -15,6 +15,7 @@ import Svg from 'react-native-svg';
 import { createStartingWorld, type MapName } from '@mechanics';
 
 import { MapCanvas, canvasSizeOf, edgeStripOf, edgeStroke } from '../MapCanvas';
+import { pointAlong, roadPathOf } from '../roadPath';
 import { ALL_MAP_LAYOUTS } from '@/state/exploration-maps';
 import { FALLBACK_SHEET } from '@/state/exploration-maps/sheet';
 import type { ExplorationEdge, ExplorationNode } from '@/state/presenters/exploration.engine';
@@ -133,6 +134,40 @@ describe('edgeStripOf: a road in its own strip', () => {
         const strip = edgeStripOf({ x: 0, y: 0 }, { x: 10, y: 0 }, road, true, 1);
         expect(strip.pad).toBeGreaterThan((road.width + 3) / 2);
         expect(strip.pad).toBeGreaterThan(2.5);
+    });
+
+    it('a bent road keeps its ends on their nodes and all its ink inside the strip', () => {
+        const A = { x: 586, y: 680 };
+        const B = { x: 305, y: 665 };
+        const bends = [{ x: 495, y: 699 }];
+        const scale = 2.4;
+        const strip = edgeStripOf(A, B, road, true, scale, bends);
+        const line = roadPathOf(A, B, bends);
+        const rad = (strip.angle * Math.PI) / 180;
+        // The strip's own coordinates of a sheet point, through the same turn the view makes.
+        const inside = (p: { x: number; y: number }) => ({
+            x: strip.start.x + (p.x - A.x) * Math.cos(rad) + (p.y - A.y) * Math.sin(rad),
+            y: strip.start.y + (p.y - A.y) * Math.cos(rad) - (p.x - A.x) * Math.sin(rad),
+        });
+        expect(strip.left + strip.start.x * scale).toBeCloseTo(A.x * scale);
+        expect(strip.top + strip.start.y * scale).toBeCloseTo(A.y * scale);
+        for (const p of line.points) {
+            const q = inside(p);
+            expect(q.x).toBeGreaterThanOrEqual(strip.pad - 1e-6);
+            expect(q.y).toBeGreaterThanOrEqual(strip.pad - 1e-6);
+            expect(q.x).toBeLessThanOrEqual(strip.width / scale - strip.pad + 1e-6);
+            expect(q.y).toBeLessThanOrEqual(strip.height / scale - strip.pad + 1e-6);
+        }
+        // The path drawn starts and ends on the two nodes, and the bead sits on the line.
+        const drawn = strip.d.match(/-?[\d.]+(?:e-?\d+)?/g)!.map(Number);
+        expect(drawn[0]).toBeCloseTo(inside(A).x);
+        expect(drawn[1]).toBeCloseTo(inside(A).y);
+        expect(drawn[drawn.length - 2]).toBeCloseTo(inside(B).x);
+        expect(drawn[drawn.length - 1]).toBeCloseTo(inside(B).y);
+        const bead = inside(pointAlong(line, 0.5));
+        expect(strip.middle.x).toBeCloseTo(bead.x);
+        expect(strip.middle.y).toBeCloseTo(bead.y);
+        expect(strip.length).toBeCloseTo(line.length);
     });
 
     it('gives an uncased rib a thinner strip than a road', () => {
