@@ -16,6 +16,7 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
@@ -118,7 +119,7 @@ export default function QuestScreen() {
     const [scrollBox, setScrollBox] = useState({ view: 0, content: 0, y: 0, buttons: 0 });
 
     useEffect(() => {
-        if (!active && router.canGoBack()) router.back();
+        if (!active) leaveScreen(router);
     }, [active, router]);
 
     if (!active) {

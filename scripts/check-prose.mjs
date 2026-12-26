@@ -87,7 +87,7 @@ export const CONTENT_SURFACES = [
   'axiomancer-mechanics/src/Story/story-beats.ts',
   // Spec 316 (316.10): the continents' lines, and the Narrator's lines on
   // screens whose presenters are mostly logic (event fallbacks, hazard
-  // outcomes, the Story page's empty lines, the sealed node's tip).
+  // outcomes, the Story page's empty lines, the map's out-of-reach tips).
   'axiomancer-mechanics/src/World/starting-world.ts',
   'axiomancer-mobile/state/presenters/narration.copy.ts',
 ]
@@ -289,7 +289,7 @@ export const NARRATOR_FIELDS = [
   } },
   { file: 'axiomancer-mobile/state/presenters/narration.copy.ts', fields: {
     EVENT_DEFAULT_BODIES: 'line', HAZARD_OUTCOME_LINES: 'screen',
-    STORY_ROW_EMPTY_LINE: 'screen', STORY_PAGE_EMPTY_LINE: 'screen', SEALED_NODE_TIP: 'screen',
+    STORY_ROW_EMPTY_LINE: 'screen', STORY_PAGE_EMPTY_LINE: 'screen', FAR_NODE_TIP: 'screen', NO_ROAD_NODE_TIP: 'screen',
   } },
   { file: 'axiomancer-mobile/state/presenters/rest.copy.ts', fields: {
     REST_CHOICE_OFFER_DESC: 'screen', REST_INN_OFFER_DESC: 'screen',

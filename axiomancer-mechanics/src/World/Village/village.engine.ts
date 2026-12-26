@@ -3,8 +3,10 @@
  *
  *  - REST: heals what a rest node heals (`previewRestChoiceHeal`) for
  *    `VILLAGE_TUNING.restPrice` shillings, once per visit. Like a rest node's
- *    heal it clears `dying`. It is refused, loudly, when the purse is short,
- *    when VITAE is already full, or when the player has rested this visit.
+ *    heal it clears `dying`, and like any night it first mends a hazard's scar
+ *    (`mendHazardScar`), so the heal fills the limit that came back. It is
+ *    refused, loudly, when the purse is short, when VITAE is already full with
+ *    no scar to mend, or when the player has rested this visit.
  *  - BUY: one of the shop's cards (`villageCardShopFor`, seeded by the run and
  *    the node so the offer never re-rolls) for `VILLAGE_TUNING.cardPrice`; the
  *    card joins the deck the way a reward card does (`addRewardCard`). Each
@@ -31,6 +33,7 @@ import { EQUIPMENT_DROP_TUNING, carriedPieceIds, equipmentDropPool } from '../..
 import { equipmentLibrary } from '../../Items/equipment.library';
 import { grantItem } from '../../Items/item-grant';
 import { ironArmorFor } from '../../Items/iron-trade';
+import { mendHazardScar } from '../Hazard/hazard-scar';
 import { previewRestChoiceHeal } from '../RestChoice/restchoice.engine';
 import { seedInputToUint32 } from '../seed';
 import { VILLAGE_TUNING } from './village.content';
@@ -75,15 +78,18 @@ export function villageRestCounter(): VillageRestCounter {
  *
  * @param player - the player (VITAE and purse are read).
  * @param visit  - this visit's record.
+ * @param flags  - the run's flags; a hazard scar in them is mended before the heal.
  * @returns the price, the heal (a rest node's heal, capped at missing VITAE)
  *   and the refusal: rested this visit, VITAE full, or a short purse, in that order.
  */
 export function villageRestQuote(
     player: Pick<Character, 'health' | 'maxHealth' | 'currency'>,
     visit: VillageVisit,
+    flags: readonly string[],
 ): VillageRestQuote {
     const price = VILLAGE_TUNING.restPrice;
-    const heal = previewRestChoiceHeal(player);
+    const { maxHealth } = mendHazardScar(player.maxHealth, flags);
+    const heal = previewRestChoiceHeal({ health: player.health, maxHealth });
     let refusal: string | null = null;
     if (visit.rested) refusal = 'you have rested here this visit';
     else if (heal <= 0) refusal = 'your VITAE is already full';
@@ -92,20 +98,22 @@ export function villageRestQuote(
 }
 
 /**
- * Rests at the village: heals, takes the price, clears `dying`, marks the visit rested.
+ * Rests at the village: mends a hazard's scar, heals, takes the price, clears `dying`, marks the visit rested.
  *
  * @returns the new state and visit with the VITAE healed, or the refusal.
  */
 export function restAtVillage<S extends VillageHost>(state: S, visit: VillageVisit): VillageRestResult<S> {
-    const quote = villageRestQuote(state.player, visit);
+    const quote = villageRestQuote(state.player, visit, state.flags);
     if (quote.refusal !== null) return { ok: false, refusal: quote.refusal };
+    const scar = mendHazardScar(state.player.maxHealth, state.flags);
     const player: Character = {
         ...state.player,
+        maxHealth: scar.maxHealth,
         health: state.player.health + quote.heal,
         currency: state.player.currency - quote.price,
     };
     // A rest's heal clears `dying`, as the rest node's does (`clearDying`).
-    const next: S = { ...state, player };
+    const next: S = { ...state, player, flags: scar.flags };
     if (next.dying) next.dying = undefined;
     return {
         ok: true,
@@ -113,6 +121,7 @@ export function restAtVillage<S extends VillageHost>(state: S, visit: VillageVis
         visit: { ...visit, rested: true },
         spent: quote.price,
         healed: quote.heal,
+        scarMended: scar.mended,
     };
 }
 

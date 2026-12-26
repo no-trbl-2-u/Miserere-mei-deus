@@ -25,7 +25,7 @@ import type { HazardHandEntry, HazardSessionState } from '@mechanics';
 
 import { createAppActions, type AppActions } from '@/state/actions';
 import { createAppStore, type AppStore } from '@/state/store';
-import { HAZARD_SCAR_FLAG_PREFIX } from '@/state/hazard/store-actions';
+import { HAZARD_SCAR_FLAG_PREFIX } from '@mechanics';
 import { REST_KEEPSAKE_FLAG_PREFIX } from '@/state/rest/store-actions';
 import { CACHE_KEEPSAKE_FLAG_PREFIX } from '@/state/cache/store-actions';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';

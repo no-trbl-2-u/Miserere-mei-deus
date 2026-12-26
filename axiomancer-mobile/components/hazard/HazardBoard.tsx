@@ -15,7 +15,7 @@
  */
 
 import React, { useCallback, useRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import { playEffect } from '@/lib/platform/audio';
 import { Haptics } from '@/lib/platform/haptics';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -40,6 +40,7 @@ import { HazardHeader } from './HazardHeader';
 import { LiveMeter } from './HazardMeters';
 import { HazardTray, HazardTrashBin } from './HazardTray';
 import { HZ } from './palette';
+import { boardFit } from './hazardBoardFit';
 import { dieFits, handFan, measureRect, rectContains } from './hazardDrop';
 import type { DragController, DragPayload } from './hazardDrop';
 import { useVerdictSound } from './useVerdictSound';
@@ -81,6 +82,8 @@ export const HazardBoard = React.memo(function HazardBoard({
 }: HazardBoardProps) {
     const AXM = usePalette();
     const styles = useStyles();
+    const window = useWindowDimensions();
+    const fit = boardFit(window, vm.play.length);
     const playAreaRef = useRef<View | null>(null);
     const trashRef = useRef<View | null>(null);
     const stagedRefs = useRef(new Map<string, View | null>());
@@ -211,7 +214,7 @@ export const HazardBoard = React.memo(function HazardBoard({
 
     return (
         <View style={styles.root} testID="hazard-board">
-            <HazardHeader vm={vm} />
+            <HazardHeader vm={vm} sceneHeight={fit.storyHeight} />
 
             <LiveMeter vm={vm} />
 
@@ -221,7 +224,7 @@ export const HazardBoard = React.memo(function HazardBoard({
             {/* play area */}
             <View
                 ref={playAreaRef}
-                style={[styles.playArea, { borderColor: vm.play.length ? `${HZ.acid}88` : AXM.ash }]}
+                style={[styles.playArea, { minHeight: vm.play.length ? fit.playNeed : undefined, borderColor: vm.play.length ? `${HZ.acid}88` : AXM.ash }]}
                 testID="hazard-play-area"
             >
                 <View style={styles.playHead}>

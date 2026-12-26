@@ -21,7 +21,7 @@ route in World routes, from `axiomancer-mobile/app/death-return/index.tsx`.
 
 ## Leads to
 
-- [[Features/The map|The map]]
+No player-flow edge leads out of it.
 
 ## Uses
 

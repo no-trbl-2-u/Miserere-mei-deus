@@ -2,6 +2,8 @@ import { WorldState, QuestLog, Encounter, NodeId } from '../World/types';
 import { LabyrinthProgress } from '../World/Labyrinth/types';
 import { Character } from '../Character/types';
 import type { EnemySlug } from '../Enemy/enemy.library';
+import type { EliteRewardUpgrade } from '../Combat/combat.rewards';
+import type { Equipment } from '../Items/types';
 
 /**
  * Top-level game state. The root object that aggregates the player,
@@ -118,6 +120,18 @@ export type RunLogEntry =
     | { kind: 'fall'; cause: 'fight' | 'hazard'; node: NodeId }
     | { kind: 'errand'; quest: string };
 
+/** The card pick a won fight still owes: what the pick showed, so a load shows the same. */
+export interface OwedCardReward {
+    /** Card ids on offer; empty when the reward was the relic alone. */
+    offers: readonly string[];
+    /** After an elite, the upgrade offered beside the cards. */
+    upgrade: EliteRewardUpgrade | null;
+    /** The pick's lane set line, when a set fills a slot. */
+    laneLine?: string | null;
+    /** The relic an elite dropped, already in the inventory, whose screen is not answered yet. */
+    relicDrop?: { item: Equipment; eliteName: string } | null;
+}
+
 export interface GameState {
     version: number;
     /**
@@ -172,4 +186,9 @@ export interface GameState {
      * it has none, and the first logged event creates it.
      */
     runLog?: RunLogEntry[];
+    /**
+     * The card pick a won fight still owes. Written with the win and dropped by
+     * the answer. Absent when none is owed, as in every save written before it.
+     */
+    owedCardReward?: OwedCardReward;
 }

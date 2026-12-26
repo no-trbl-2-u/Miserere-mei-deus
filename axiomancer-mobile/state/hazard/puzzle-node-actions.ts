@@ -7,15 +7,14 @@
  *
  * The puzzle rides the store's `hazard` slice beside the old session, as
  * `hazard.puzzle`. Like every minigame slice it is never written to a save:
- * the node's arrival is answered only in memory until the claim saves, so a
- * reload mid-puzzle comes back at the checkpoint the move took (the arrival
- * still owed) and the same, deterministic puzzle opens again.
+ * the node's arrival stays owed until the claim, so a reload mid-puzzle opens
+ * the same, deterministic puzzle again from its start.
  *
  * Confirming resolves the round and applies the outcome through the claim
  * the dev board uses (`claimHazardPuzzleAction`: XP, the find, the purse,
- * VITAE never below 1, a scar on a short resolve). The node itself was spent
- * when its arrival resolved, as an old-board hazard's is, so a held node (the
- * wreck) has its road open by the time the player is back on the map.
+ * VITAE never below 1, a scar on a short resolve). The same write spends the
+ * node, as an old-board hazard's claim does, so a held node (the wreck) has its
+ * road open by the time the player is back on the map.
  */
 
 import {
@@ -74,7 +73,14 @@ function currentPlay(store: AppStore): HazardPuzzleNodePlay | null {
 
 function setPlay(store: AppStore, puzzle: HazardPuzzleNodePlay | null): void {
     const prev = store.getState().hazard;
-    store.setState({ hazard: { session: prev?.session ?? null, puzzle, line: puzzle ? prev?.line ?? null : null } });
+    store.setState({
+        hazard: {
+            session: prev?.session ?? null,
+            puzzle,
+            line: puzzle ? prev?.line ?? null : null,
+            arrival: puzzle ? prev?.arrival ?? null : null,
+        },
+    });
 }
 
 /**

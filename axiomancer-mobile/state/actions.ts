@@ -12,7 +12,6 @@
 
 import {
     applyDialogueChoice,
-    payCompletedQuests,
     buildCharacterFromPreset,
     changeMap as worldChangeMap,
     completeNode as worldCompleteNode,
@@ -39,6 +38,7 @@ import {
     markNodeConsumed,
     resolveMapEvent,
     moveToNode,
+    openHostedPlace,
     retreatFromArrival,
     revealAdjacent,
     STARTING_CARD_IDS,
@@ -317,10 +317,11 @@ export interface AppActions {
     /** Discard an item — wraps `removeItem` with a quest-item guard. */
     dropItem: (itemId: string) => void;
     /**
-     * Move the player to an available node and record the arrival. A
-     * non-encounter target is completed and its outbound edges in the
-     * engine map graph unlock; an encounter node stays open until the
-     * fight settles. Checkpoints the save.
+     * Move the player to an available node and record the arrival. A target
+     * is completed and its outbound edges in the engine map graph unlock,
+     * except where the player still has something to finish: a fight, a
+     * quest, a chest, a hazard or a rest stays open until it is settled.
+     * Checkpoints the save.
      */
     moveTo: (nodeId: string) => MoveToResult;
     /** Walks `roadRouteTo(nodeId)`, one `moveTo` for each road. Moves nobody when there is no route. */
@@ -1222,6 +1223,9 @@ function writeArrivalNodeId(map: MapState, nodeId: string): MapState {
     return arriveAtNode(map, nodeId);
 }
 
+/** The kinds a move leaves unspent: what the player does there spends the node. */
+const UNSPENT_BY_THE_MOVE: ReadonlySet<string> = new Set(['encounter', 'quest', 'hazard', 'rest', 'loot-cache']);
+
 function moveToAction(store: AppStore, nodeId: string): MoveToResult {
     const world: WorldState | undefined = store.getState().world;
     if (!world) {
@@ -1263,8 +1267,9 @@ function moveToAction(store: AppStore, nodeId: string): MoveToResult {
     // (`resolve-map-event.ts`).
     const nodeKind = getNodePrimaryEventKind(map.continent, map.name, nodeId);
     // A quest node is the same: only accepting its step spends it
-    // (`acceptQuestStep`), and its held roads open then, not on arrival.
-    const isEncounterNode = nodeKind === 'encounter' || nodeKind === 'quest';
+    // (`acceptQuestStep`), and its held roads open then, not on arrival. So are
+    // a chest, a hazard and a rest: finishing them spends them (`hosted-place.ts`).
+    const staysUnspent = nodeKind !== undefined && UNSPENT_BY_THE_MOVE.has(nodeKind);
 
     // The arrival FIRST: cursor, owed arrival, `arrivedFrom`, and the move
     // lists rewritten by the road rule from the new node (`arriveAtNode`).
@@ -1276,7 +1281,7 @@ function moveToAction(store: AppStore, nodeId: string): MoveToResult {
         ...world,
         currentMap: writeArrivalNodeId(world.currentMap, nodeId),
     };
-    if (!isEncounterNode) nextWorld = worldCompleteNode(nextWorld, nodeId);
+    if (!staysUnspent) nextWorld = worldCompleteNode(nextWorld, nodeId);
 
     // Populate the engine's parallel data model (`discoveredNodes`) via
     // `revealAdjacent`. The engine reads neighbours from
@@ -1559,12 +1564,14 @@ function applyCharacterPresetAction(
 // ---------------------------------------------------------------------------
 
 /**
- * The pre-event player a host restores (hazard, rest, cache: the host's own
- * screen settles VITAE and the haul), with the quest rewards the resolve paid
- * on arrival kept: a reach that completed a quest still pays it.
+ * Opens a chest, a hazard or a rest on the state from BEFORE the resolve: its own
+ * screen settles VITAE, the haul and the node when the player finishes it, so
+ * nothing the engine's resolve paid, spent, counted or hurt is kept. The arrival
+ * stays owed, so a reload opens it again.
  */
-function withQuestRewards(before: GameState, after: GameState): GameState['player'] {
-    return payCompletedQuests(before.player, before.quests, after.quests).player;
+function openPlace(store: AppStore, before: GameState): string {
+    store.setState({ ...openHostedPlace(before), event: EMPTY_EVENT_SLICE });
+    return before.world.currentMap.currentNode;
 }
 
 /**
@@ -1610,7 +1617,8 @@ function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, s
         // in the engine's parallel data model (`consumedNodes`) for one-time
         // events only. Encounter, travel, labyrinth and quest events are never
         // consumed here (a quest node is spent when its step is accepted,
-        // `acceptQuestStep`); every other kind is (one-time only). Kept alongside
+        // `acceptQuestStep`); every other kind is (one-time only), and a hazard,
+        // a rest or a chest opens on the state before this one. Kept alongside
         // `completedNodes` (populated by `moveToAction`'s
         // `worldCompleteNode` call).
         let resolvedState: GameState = result.state;
@@ -1633,33 +1641,22 @@ function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, s
             }
         }
 
-        // Hazard events launch the hazard minigame. The engine's
-        // resolveMapEvent already applied its flat damage to
-        // `result.state`; restore the pre-event player so the minigame's
-        // outcome is the only thing that touches VITAE, then start a
-        // session. `<HazardGate>` routes to /hazard when the slice fills.
+        // Hazard events launch the hazard minigame on the pre-event state
+        // (`openPlace`): its outcome is the only thing that touches VITAE.
+        // `<HazardGate>` routes to /hazard when the slice fills.
         if (result.event.kind === 'hazard') {
-            store.setState({
-                ...resolvedState,
-                player: withQuestRewards(gameState, resolvedState),
-                event: EMPTY_EVENT_SLICE,
-            });
-            beginHazardAction(store, { line: result.event.description });
+            const arrival = openPlace(store, gameState);
+            beginHazardAction(store, { arrival, line: result.event.description });
             return true;
         }
 
-        // Rest events launch the rest-choice node. The engine's resolveMapEvent already
-        // applied the passive heal to `result.state`; restore the
-        // pre-event player so the node's settled ledger is the only thing
-        // that touches VITAE/currency. `<RestGate>` routes to /rest when
-        // the slice fills.
+        // Rest events launch the rest-choice node on the pre-event state: its
+        // settled ledger is the only thing that touches VITAE/currency.
+        // `<RestGate>` routes to /rest when the slice fills.
         if (result.event.kind === 'rest') {
-            store.setState({
-                ...resolvedState,
-                player: withQuestRewards(gameState, resolvedState),
-                event: EMPTY_EVENT_SLICE,
-            });
+            const arrival = openPlace(store, gameState);
             beginRestAction(store, {
+                arrival,
                 // The authored inn/camp marker, not a heal number.
                 shelter: result.event.shelter,
                 // The authored one-liner, same passthrough
@@ -1670,9 +1667,8 @@ function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, s
             return true;
         }
 
-        // Loot-cache events launch the two-offer choice screen. The engine already appended the payload
-        // items + currency to `result.state`; restore the pre-event
-        // player so the cache's claim is the only thing that touches the
+        // Loot-cache events launch the two-offer choice screen on the
+        // pre-event state: its TAKE is the only thing that touches the
         // inventory. `<CacheGate>` routes to /cache when the slice fills.
         //
         // Reward depth: the `item` offer rolls a real engine-truth
@@ -1680,12 +1676,9 @@ function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, s
         // the `modest` tier (only the dev rewards menu rolls `rich`). Currency from the event payload is preserved for the `item`
         // offer.
         if (result.event.kind === 'loot-cache') {
-            store.setState({
-                ...resolvedState,
-                player: withQuestRewards(gameState, resolvedState),
-                event: EMPTY_EVENT_SLICE,
-            });
+            const arrival = openPlace(store, gameState);
             beginLootCacheChoiceAction(store, {
+                arrival,
                 tier: 'modest',
                 currency: result.event.currency,
                 description: result.event.description,
