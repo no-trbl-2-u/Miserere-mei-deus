@@ -41,6 +41,15 @@ export const HUE = {
     signGold4: '#77551f',
     signGoldLight: '#f3dfa6',
 
+    // The spared end: the gift's panel, the light behind the gift, the face-down card and its burning edge
+    sparedEdge: '#4b4168',
+    sparedGround: '#0e0b14',
+    sparedLight: '#2a241e',
+    sparedCard: '#1b150a',
+    sparedCardEdge: '#a9863a',
+    sparedCardLine: '#5e4c24',
+    sparedEmber: '#e08a3c',
+
     // The foil on a card upgraded three times: over the painting, along the frame, the rays
     foilRose: '#8a2a3a',
     foilAmber: '#a8762a',
