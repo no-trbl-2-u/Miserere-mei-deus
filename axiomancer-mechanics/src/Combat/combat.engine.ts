@@ -88,7 +88,7 @@ import {
     hammerCap, ironFreeTwice, ironFreeTwiceUsed, ironSecondLanding, ironTurnStartDice, secondDieBlock,
     secondLandingSize, type SecondDieOffer,
 } from './iron/play-rules';
-import { ironAdvanceSurge, ironBankDice, ironRipenReserve, ironScrap } from './iron/turn-rules';
+import { ironAdvanceSurge, ironBankDice, ironRipenReserve, ironScrap, ironScrapTrades } from './iron/turn-rules';
 import { initIronState, ironFired, ironTurnReset } from './iron/worn';
 import { spikeEvents } from './combat.spikes';
 import { closeTurnRecord, noteFoeMove, noteFullBlocks, noteHeldClausePaid, openTurnRecord } from './combat.turn-records';
