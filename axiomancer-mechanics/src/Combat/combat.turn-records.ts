@@ -49,9 +49,13 @@ export function noteFoeMove(
         name: phase.enemyMove?.name ?? phase.threatAction.description,
         kind: phase.enemyMove?.kind ?? phase.intentType ?? deriveIntentType(phase.threatAction.effects),
     };
+    const rider = phase.threatAction.rider;
+    const cursesCounted = cursesCountedBy(countedFrom, rider);
+    // Only `curse-count-hit` deals nothing but its count; the Lien riders add theirs to a hit of their own.
+    const addOn = cursesCounted.length > 0 && rider?.kind !== 'curse-count-hit';
     return {
         ...state,
-        turnOpen: { ...open, move, cursesCounted: cursesCountedBy(countedFrom, phase.threatAction.rider) },
+        turnOpen: { ...open, move, cursesCounted, ...(addOn ? { cursesAddOn: true as const } : {}) },
     };
 }
 
@@ -104,14 +108,15 @@ export function cursesCountedBy(
 function buildTurnRecord(state: CombatEncounterState, open: CombatTurnOpen): CombatTurnRecord {
     const losses: CombatTurnLoss[] = [];
     // The VITAE as the log walks the turn: a loss takes no more than is left, so an
-    // overkill hit records what it took, not what it swung for. Once you are at 0
-    // nothing more is lost: the blow that took the last VITAE stays the last loss.
+    // overkill hit records what it took, with the rest of its swing as `overkill`. Once you are at
+    // 0 nothing more is lost: the blow that took the last VITAE stays the last loss.
     let vitae = open.vitaeStart;
     const lose = (source: CombatTurnLoss['source'], name: string, amount: number, blocked: number): void => {
         if (vitae <= 0) return;
         const took = Math.max(0, Math.min(amount, vitae));
         vitae -= took;
-        losses.push({ source, name, amount: took, blocked });
+        const overkill = Math.max(0, amount - took);
+        losses.push({ source, name, amount: took, blocked, ...(overkill > 0 ? { overkill } : {}) });
     };
     const foeName = (): string => open.move?.name ?? state.enemy.name;
     const blocks = [...open.fullBlocks].sort((a, b) => a.at - b.at);
@@ -185,6 +190,7 @@ function buildTurnRecord(state: CombatEncounterState, open: CombatTurnOpen): Com
         healed,
         losses,
         cursesCounted: open.cursesCounted,
+        ...(open.cursesAddOn ? { cursesAddOn: true as const } : {}),
         barnaclesGained,
     };
 }
