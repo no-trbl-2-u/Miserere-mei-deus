@@ -185,9 +185,6 @@ These are open, and nothing here answers them. A build that reaches one leaves t
 - **A4** The lamp layer stays inside the raster budget test at full zoom on every map, and the camera fits the whole way inside the free part of the screen.
 - **A5** At 390 by 844 and 360 by 740 the errand shows on two lines, and the eye, RECENTRE and the travel panel do not overlap.
 - **A6** The aura shows after 12 seconds without a tap on a place, not before. A tap on a place restarts the wait and a drag does not. It is steady with reduced motion.
-- **A7** In a browser at 390 by 844 and 360 by 740, COMMIT and all six plus and minus buttons are whole on screen the moment the sheet opens, before and after a point is spent, and nothing scrolls.
-- **A8** COMMIT is disabled until every point is spent and then allocates exactly what is shown. The discard question works as before.
-- **A9** The sheet covers the whole page however short the page behind it is.
 - **A10** The altarpiece shows name, level, XP, VITAE and three stats whole at both sizes without scrolling, with no effect, and scrolls when there are more effects than fit.
 - **A11** A test draws all 15 portraits in the arch: none is cut by it, each names its pose, and a new portrait with no pose fails.
 - **A12** The beads lit match the XP share, and a screen reader hears name, level, XP, VITAE and stats.
@@ -219,7 +216,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 24 open · 0 closed · next A25
+Measure: 21 open · 3 closed · next A25
 
 - [ ] **342.1** Which place the errand wants, and the way there · S · closes A1, A2 · needs — · alias: PK1a
   - Owns: the new `quest-way.ts`, its tests and its exports. No screen changes.
@@ -227,9 +224,7 @@ Measure: 24 open · 0 closed · next A25
   - Owns: the eye and the two-line errand in `QuestTracker.tsx`, the new `WayLamps.tsx`, its mount and the pull-back in `MapCanvas.tsx`, the wiring in `app/(tabs)/exploration/index.tsx`, `docs/playtest-guides/map.md`, the tracker lines of `docs/game-model.md`.
 - [ ] **342.3** The eye glows when the player waits · S · closes A6 · needs 342.2 · alias: PK1c
   - Owns: the wait and the aura, beside the eye. Wait time as one named constant.
-- [ ] **342.4** Level up is a triptych with COMMIT always in view · M · closes A7, A8, A9 · needs — · alias: PK1d
-  - Owns: `LevelUpModal.tsx`, the new `StatArch.tsx` in place of `StanceRow.tsx`, and the sheet's mount in `app/(tabs)/character/index.tsx`. Adds a smoke route with a point to spend.
-- [ ] **342.5** The Character screen is an altarpiece · M · closes A10, A11, A12, A13 · needs 342.4 · alias: PK1e
+- [ ] **342.5** The Character screen is an altarpiece · M · closes A10, A11, A12, A13 · needs — · alias: PK1e
   - Owns: `app/(tabs)/character/index.tsx`, a new `components/character/` with the arch, beads and Ascend bar, the pose word in `assets/images/portraits/index.ts`, the baked backings, the growing move. Removes `AscendStrip.tsx`, `LevelReadyStrip.tsx` and what only this screen used.
 - [ ] **342.6** The finishing buttons stay in view on the card pick and the removal list · S · closes A14 · needs — · alias: PK1f
   - Owns: the foot of `CombatRewardsOverlay.tsx` on the dark ground, the removal list in `app/village/shop.tsx`. Not the vellum offer, the smith or the satchel.

@@ -34,10 +34,9 @@
  * holds now. Holding it says so in words, over the tiles beside it.
  */
 
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
 import { LaneSeal, SEAL_WORDS_W } from '@/components/card/LaneSeal';
@@ -47,7 +46,7 @@ import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
-import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, pinnedFootBottom } from '@/components/combat/encounter/pinned-continue';
+import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, usePinnedFoot } from '@/components/combat/encounter/pinned-continue';
 import { SpoilsButton } from '@/components/combat/encounter/SpoilsButton';
 import { OFFER_FRAME_BORDER, OFFER_FRAME_PAD, OFFER_TILE_CHROME, SPOILS_INK, VELLUM_OFFER_H, VELLUM_OFFER_W, VELLUM_PANEL_PAD } from '@/components/combat/encounter/spoils-ink';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
@@ -148,8 +147,7 @@ export function CombatRewardsOverlay({
     const previewCard = preview ? offers.find((o) => o.cardId === preview) ?? null : null;
     const v = VELLUM_PANEL && !ground;
     const vb = VELLUM_BUTTONS && !ground;
-    // Null with no SafeAreaProvider (tests).
-    const bottomInset = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
+    const lift = usePinnedFoot();
     const upgradeRow = upgradeRows && upgradeRows.length > 0 && onUpgrade ? upgradeRows[0] : null;
 
     if (upgrading && upgradeRow && onUpgrade) {
@@ -301,7 +299,7 @@ export function CombatRewardsOverlay({
     // The ground's foot: the column's last row, outside the scroll, so the
     // buttons are in view however long the page above them is.
     const groundFoot = (
-        <View style={[styles.groundFoot, { paddingBottom: pinnedFootBottom(bottomInset) }]} testID="combat-rewards-foot">
+        <View style={[styles.groundFoot, lift]} testID="combat-rewards-foot">
             <View style={styles.groundFootColumn}>
                 <View style={styles.groundBtnRow}>
                     <BrassButton

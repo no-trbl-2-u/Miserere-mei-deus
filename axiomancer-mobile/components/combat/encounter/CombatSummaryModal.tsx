@@ -12,7 +12,7 @@ import React, { useMemo } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import type { CombatSummary } from '@mechanics';
 import { AftermathLine, useAftermathReveal } from '@/components/combat/encounter/AftermathLine';
-import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
+import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, usePinnedFoot } from '@/components/combat/encounter/pinned-continue';
 import { DEFEAT_CONTINUE_LABEL, summaryShillingsLabel, summaryShillingsValue } from '@/components/combat/encounter/combat-summary.copy';
 import { SparedGiftPanel } from '@/components/combat/encounter/SparedGiftPanel';
 import { useSparedBurn } from '@/components/combat/encounter/useSparedBurn';
@@ -56,6 +56,7 @@ export interface CombatSummaryModalProps {
 export function CombatSummaryModal({ summary, shillings = 0, spareLines, spareGift, mercyLine, settled, onClose }: CombatSummaryModalProps) {
     const styles = useStyles();
     const reveal = useAftermathReveal(settled);
+    const lift = usePinnedFoot();
     const burn = useSparedBurn(spareGift !== undefined, settled);
     const skipBurn = burn.skip;
     // One touch anywhere ends both; it is watched, never claimed, so the button under it still gets its press.
@@ -128,7 +129,7 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, spareGi
                     <View style={styles.housePanel}>{content}</View>
                 </ScrollView>
                 {spareGift && <SparedGiftPanel gift={spareGift} burn={burn} />}
-                <View style={styles.pinnedRow} testID="combat-summary-continue-row">
+                <View style={[styles.pinnedRow, lift]} testID="combat-summary-continue-row">
                     <BrassButton label={DEFEAT_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.houseBtn} />
                 </View>
             </View>

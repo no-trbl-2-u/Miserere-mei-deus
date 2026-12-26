@@ -3,8 +3,9 @@
  *
  * After a won fight TAKE CARD, TAKE NOTHING and the elite upgrade are the
  * column's last row, on the victory screen and on the card pick reopened from
- * the save; in the Shop, KEEP THEM ALL is, while the removal list stands where
- * the wares do. The page scrolls above the row, so no length of it moves them.
+ * the save. CONTINUE stands as high on the ends with no card to take. In the
+ * Shop, KEEP THEM ALL is that row, while the removal list stands where the wares
+ * do. The page scrolls above the row, so no length of it moves them.
  * Jest lays nothing out: `scripts/fixture-e2e.mjs` measures the same three
  * screens at 360 by 740 in a browser.
  */
@@ -17,6 +18,8 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { cardLibrary, nextUpgradeId, type GameState, type OwedCardReward } from '@mechanics';
 
 import CardRewardScreen from '@/app/card-reward/index';
+import DevDefeatPreview from '@/app/devdefeat/index';
+import DevSparePreview from '@/app/devspare/index';
 import DevVictoryPreview from '@/app/devvictory/index';
 import VillageShopScreen from '@/app/village/shop';
 import { PINNED_CONTINUE_BOTTOM, pinnedFootBottom } from '@/components/combat/encounter/pinned-continue';
@@ -122,6 +125,19 @@ describe('a won fight', () => {
             expect(pinnedFootBottom(inset)).toBeGreaterThanOrEqual(PINNED_CONTINUE_BOTTOM);
             expect(pinnedFootBottom(inset)).toBeGreaterThan(inset);
         }
+    });
+});
+
+describe('CONTINUE, on the ends with no card to take', () => {
+    it.each([
+        ['a victory', DevVictoryPreview, 'combat-victory-continue-row', 'combat-victory-continue'],
+        ['a defeat', DevDefeatPreview, 'defeat-continue-row', 'combat-summary-close'],
+        ['a spare', DevSparePreview, 'combat-summary-continue-row', 'combat-summary-close'],
+    ] as const)('%s: it clears the phone\'s own bar, as high as TAKE CARD', (_name, Preview, rowId, buttonId) => {
+        mockParams.line = '1';
+        render(phone(withAllProviders(<Preview />).tree));
+        expect(styleOf(rowId).paddingBottom).toBe(pinnedFootBottom(BAR));
+        expect(within(screen.getByTestId(rowId)).getByTestId(buttonId)).toBeTruthy();
     });
 });
 
