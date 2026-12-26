@@ -223,7 +223,7 @@ Measure: 24 open · 0 closed · next A25
 
 - [ ] **342.1** Which place the errand wants, and the way there · S · closes A1, A2 · needs — · alias: PK1a
   - Owns: the new `quest-way.ts`, its tests and its exports. No screen changes.
-- [ ] **342.2** The eye lights lamps to the errand · M · closes A3, A4, A5 · needs 342.1, 338.2, 339.10 · alias: PK1b
+- [ ] **342.2** The eye lights lamps to the errand · M · closes A3, A4, A5 · needs 342.1 · alias: PK1b
   - Owns: the eye and the two-line errand in `QuestTracker.tsx`, the new `WayLamps.tsx`, its mount and the pull-back in `MapCanvas.tsx`, the wiring in `app/(tabs)/exploration/index.tsx`, `docs/playtest-guides/map.md`, the tracker lines of `docs/game-model.md`.
 - [ ] **342.3** The eye glows when the player waits · S · closes A6 · needs 342.2 · alias: PK1c
   - Owns: the wait and the aura, beside the eye. Wait time as one named constant.
@@ -231,9 +231,9 @@ Measure: 24 open · 0 closed · next A25
   - Owns: `LevelUpModal.tsx`, the new `StatArch.tsx` in place of `StanceRow.tsx`, and the sheet's mount in `app/(tabs)/character/index.tsx`. Adds a smoke route with a point to spend.
 - [ ] **342.5** The Character screen is an altarpiece · M · closes A10, A11, A12, A13 · needs 342.4 · alias: PK1e
   - Owns: `app/(tabs)/character/index.tsx`, a new `components/character/` with the arch, beads and Ascend bar, the pose word in `assets/images/portraits/index.ts`, the baked backings, the growing move. Removes `AscendStrip.tsx`, `LevelReadyStrip.tsx` and what only this screen used.
-- [ ] **342.6** The finishing buttons stay in view on the card pick and the removal list · S · closes A14 · needs 339.4 · alias: PK1f
+- [ ] **342.6** The finishing buttons stay in view on the card pick and the removal list · S · closes A14 · needs — · alias: PK1f
   - Owns: the foot of `CombatRewardsOverlay.tsx` on the dark ground, the removal list in `app/village/shop.tsx`. Not the vellum offer, the smith or the satchel.
-- [ ] **342.7** Tap stands a card, tap again plays it · M · closes A15, A16, A17, A18 · needs 339.6, 339.11 · alias: PK1g
+- [ ] **342.7** Tap stands a card, tap again plays it · M · closes A15, A16, A17, A18 · needs — · alias: PK1g
   - Owns: `cardGestureFor`, `FanCard`, the dock's clipping, `standingFanLayout` and `resolveCardTap` in `CombatBoard.tsx`, the first hint in `play-hint.copy.ts`, `scripts/combat-round-e2e.mjs`, `docs/playtest-guides/combat.md`. New words, so T merges the PR by hand.
 - [ ] **342.8** Nothing left to discard says so · S · closes A19 · needs 342.7 · alias: PK1h
   - Owns: the tag on the standing card and the drag ghost, the struck DISCARD, its words in `PROGRAM_COPY`, and the comment on `resolveCardDrop` that still calls the case open. New words, so T merges the PR by hand.
