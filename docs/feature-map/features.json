@@ -602,7 +602,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/state/e2e/card-reward.PB1d.screen.test.tsx"
+        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/state/e2e/card-reward.PB1d.screen.test.tsx, axiomancer-mobile/state/e2e/finishing-buttons.PK1f.test.tsx"
       },
       "needsPitch": {
         "value": true,
@@ -975,11 +975,11 @@
       },
       "driven": {
         "value": true,
-        "source": "axiomancer-mobile/scripts/critique-drive.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
+        "source": "axiomancer-mobile/scripts/critique-drive.mjs, axiomancer-mobile/scripts/fixture-e2e.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/devvictory.screen.test.tsx"
+        "source": "axiomancer-mobile/app/__tests__/devvictory.screen.test.tsx, axiomancer-mobile/state/e2e/finishing-buttons.PK1f.test.tsx"
       },
       "needsPitch": {
         "value": true,
@@ -1472,7 +1472,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/state/e2e/rest-village-column.critique-71.test.tsx, axiomancer-mobile/state/e2e/session-dead-end.PB1e.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/state/e2e/finishing-buttons.PK1f.test.tsx, axiomancer-mobile/state/e2e/rest-village-column.critique-71.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
