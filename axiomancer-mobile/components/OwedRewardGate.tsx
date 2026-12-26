@@ -1,0 +1,37 @@
+import { useEffect, useRef } from 'react';
+import { usePathname, useRouter } from '@/lib/platform/router';
+
+import { reopenOwedRewardAction } from '@/state/combat/store-actions';
+import { useGameState, useGameStore } from '@/state/GameStoreProvider';
+
+/**
+ * Brings back the card pick, or the elite relic's screen, that a won fight still
+ * owes when the game was closed before the answer (`GameState.owedCardReward`).
+ *
+ * In play the fight's own victory screen answers it, so this acts only on the
+ * map: a loaded run lands there with the pick still owed. A back press off the
+ * pick lands there too, and opens it again. The relic goes through the
+ * item-reward queue, whose own gate routes it.
+ */
+export function OwedRewardGate() {
+    const owed = useGameState((s) => s.owedCardReward != null
+        && s.currentEncounter === undefined
+        && (s.itemReward?.queue.length ?? 0) === 0);
+    const onMap = usePathname().startsWith('/exploration');
+    const store = useGameStore();
+    const router = useRouter();
+    // `useRouter()` returns a fresh object every render: the latch opens it once per visit to the map.
+    const opened = useRef(false);
+
+    useEffect(() => {
+        if (!owed || !onMap) {
+            opened.current = false;
+            return;
+        }
+        if (opened.current) return;
+        opened.current = true;
+        if (reopenOwedRewardAction(store) === 'cards') router.push('/card-reward' as never);
+    }, [owed, onMap, store, router]);
+
+    return null;
+}

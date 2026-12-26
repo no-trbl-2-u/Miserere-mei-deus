@@ -92,6 +92,7 @@ export const ROUTE_TABLE: Readonly<Record<string, RouteEntry>> = {
   'foes/[slug]': { screen: 'foes/[slug]', tab: false },
   travel: { screen: 'travel/index', tab: false },
   cache: { screen: 'cache/index', tab: false },
+  'card-reward': { screen: 'card-reward/index', tab: false },
   blacksmith: { screen: 'blacksmith/index', tab: false },
   village: { screen: 'village/index', tab: false },
   // The village's counter screens: the hub stays below them.
@@ -150,6 +151,7 @@ export const linking = {
       'foes/[slug]': 'foes/:slug',
       'travel/index': 'travel',
       'cache/index': 'cache',
+      'card-reward/index': 'card-reward',
       'blacksmith/index': 'blacksmith',
       'village/index': 'village',
       'village/rest': 'village/rest',
