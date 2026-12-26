@@ -10,6 +10,7 @@ import {
     EQUIPMENT_LANE,
     GREY_LANE,
     SET_SIZE,
+    deckLaneIds,
     equipmentLaneId,
     getCardLane,
     laneRewardPool,
@@ -58,6 +59,15 @@ const GLASS_HOMES: readonly string[] = [
     HUE.glassViolet,
     HUE.glassRose,
 ];
+
+/**
+ * The lane a card belongs to, an upgraded copy read as its base card, or null
+ * for a card in none (a Barnacle).
+ */
+export function cardLane(cardId: string, lanes: readonly CardLane[] = CARD_LANES): CardLane | null {
+    const [laneId] = deckLaneIds([cardId], lanes);
+    return laneId === undefined ? null : getCardLane(laneId, lanes) ?? null;
+}
 
 /** Weapon and armor ids to their set's lane id. */
 type EquipmentLanes = Readonly<Record<string, string>>;
