@@ -77,17 +77,19 @@ its own cadence.
    const [previous, current] = [lines.at(-2) ?? null, lines.at(-1) ?? null]
    const thresholds = JSON.parse(readFileSync('docs/reports/measured/thresholds.json', 'utf8'))
    const expected = JSON.parse(readFileSync('docs/reports/measured/expected-drift.json', 'utf8'))
-   const drifts = current ? splitExpected(compare({ current, previous, thresholds }), expected).filed : []
-   process.stdout.write(renderDigestSection(current, previous, drifts, { sinceDate: process.argv[1] }))
+   const { drifts, ledgerMoves } = current ? compare({ current, previous, thresholds }) : { drifts: [], ledgerMoves: [] }
+   process.stdout.write(renderDigestSection(current, previous, splitExpected(drifts, expected).filed, { sinceDate: process.argv[1], ledgerMoves }))
    " <date of the previous DIGEST entry>
    ```
 
    Paste its output into today's entry as is. With no run since the
    last entry it prints one line, not an empty table; with no run at
    all it says so. The numbers are a measurement, not a grade (D57):
-   say what moved, never that the game got better or worse. Drift
-   rows are already filed in `plan/AUDIT.md` by the run itself; do not
-   file them again.
+   say what moved, never that the game got better or worse. A "ledger
+   moved" line means the player or a foe changed level in those fights,
+   so they are not compared. A run's drifts are already filed in
+   `plan/AUDIT.md`, as one row, by the run itself; do not file them
+   again.
 
 4. **Write today's DevLog entry** — create
    `devlog/entries/DIGEST_<YYYY-MM-DD>.md`. Never overwrite a
