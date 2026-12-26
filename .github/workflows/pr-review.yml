@@ -376,7 +376,13 @@ jobs:
       - name: Auto-merge (GitHub's ruleset decides), then the audit comment
         if: steps.decide.outputs.go == 'true' && steps.tree.outputs.go == 'true'
         run: |
-          gh pr merge "$PR" --repo "$GH_REPO" --auto --merge --match-head-commit "$HEAD_SHA"
+          # `--auto` is refused once every check has ended ("Pull request is in unstable status", #2262):
+          # nothing is left to wait for, so the same merge is asked for at once. Any other refusal fails the step.
+          if ! out="$(gh pr merge "$PR" --repo "$GH_REPO" --auto --merge --match-head-commit "$HEAD_SHA" 2>&1)"; then
+            echo "$out"
+            grep -qiE 'is in (unstable|clean) status' <<<"$out" || exit 1
+            gh pr merge "$PR" --repo "$GH_REPO" --merge --match-head-commit "$HEAD_SHA"
+          fi
           gh pr comment "$PR" --repo "$GH_REPO" --body "$(node scripts/pr-merge.mjs audit --pr "$PR" --head "$HEAD_SHA" --run "$GITHUB_RUN_ID")" || echo "::warning::merge requested; the audit comment failed"
       - name: Hold
         if: steps.decide.outputs.go != 'true' || steps.tree.outputs.go != 'true'
