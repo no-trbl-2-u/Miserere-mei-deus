@@ -33,6 +33,11 @@ still owes the place underfoot (`pendingArrival`), the save stores the state
 from just before that place opened instead (`Game/arrival-rng.ts`), so a reload
 deals the same place again.
 
+`owedCardReward` is the card pick a won fight still owes: its offers, the
+elite's upgrade, the lane line and the elite's relic. The host writes it with
+the win and drops it on the answer. A save without it owes none, and a load
+drops an offer whose card the library no longer holds (`dropUnknownCardIds`).
+
 ## The dispatch spine
 
 ```ts

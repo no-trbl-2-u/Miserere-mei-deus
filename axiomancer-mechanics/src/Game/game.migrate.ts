@@ -14,7 +14,7 @@
  * `refreshRelicText` and `seedFoesLedger`.
  */
 
-import { GameState } from './types';
+import type { GameState, OwedCardReward } from './types';
 import type { MapState, NodeId } from '../World/types';
 import type { MapName } from '../World/map.library';
 import { getRelicById } from '../Items/relic.library';
@@ -54,7 +54,24 @@ export function migrate(
 }
 
 /**
- * Drop the player card ids the library no longer holds, on every load.
+ * The owed card pick without the cards the library no longer holds; `undefined`
+ * when nothing is left to pick or the saved value is no pick at all.
+ */
+function knownOwedReward(
+    owed: OwedCardReward | undefined,
+    known: (id: string) => boolean,
+): OwedCardReward | undefined {
+    if (!owed || !Array.isArray(owed.offers)) return undefined;
+    const offers = owed.offers.filter(known);
+    const upgrade = owed.upgrade && known(owed.upgrade.fromCardId) && known(owed.upgrade.toCardId) ? owed.upgrade : null;
+    if (offers.length === 0 && !upgrade && !owed.relicDrop) return undefined;
+    if (offers.length === owed.offers.length && upgrade === owed.upgrade) return owed;
+    return { ...owed, offers, upgrade };
+}
+
+/**
+ * Drop the player card ids the library no longer holds, on every load, from the
+ * deck and from an owed card pick (`owedCardReward`).
  *
  * A save can outlive the cards it names: the grey-card purge left old ids in
  * `knownCards` and `combatRewardCards`, and a trial set taken out of the
@@ -62,12 +79,14 @@ export function migrate(
  * `executeCard`. This is not a version hop: a save at the current version can
  * hold them too, so the load paths call it after `migrate`. A save whose
  * `knownCards` named cards and kept none falls back to the starting cards.
- * Returns `state` itself when nothing changes.
+ * Returns the state itself when nothing changes.
  */
-export function dropUnknownCardIds(state: GameState): GameState {
-    const player = state.player;
-    if (!player || typeof player !== 'object') return state;
+export function dropUnknownCardIds(loaded: GameState): GameState {
+    const player = loaded.player;
+    if (!player || typeof player !== 'object') return loaded;
     const known = (id: string): boolean => getCardById(id) !== undefined;
+    const owed = knownOwedReward(loaded.owedCardReward, known);
+    const state = owed === loaded.owedCardReward ? loaded : { ...loaded, owedCardReward: owed };
     const knownCards = player.knownCards ?? [];
     const rewards = player.combatRewardCards;
     const keptKnown = knownCards.filter(known);

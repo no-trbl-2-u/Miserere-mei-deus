@@ -29,8 +29,10 @@ import { SettingsProvider, settingsStore } from '@/state/settings';
 import { devSettingsStore } from '@/state/dev/dev-settings';
 import { PrevSessionCrashPrompt } from '@/components/PrevSessionCrashPrompt';
 import { HardwareBackHandler } from '@/components/HardwareBackHandler';
+import { SessionBackGuard } from '@/components/SessionBackGuard';
 import { BlacksmithGate } from '@/components/BlacksmithGate';
 import { CacheGate } from '@/components/CacheGate';
+import { OwedRewardGate } from '@/components/OwedRewardGate';
 import { QuestGate } from '@/components/QuestGate';
 import { TravelGate } from '@/components/TravelGate';
 import { EventGate } from '@/components/EventGate';
@@ -60,6 +62,7 @@ import ChapterCompleteScreen from './chapter-complete/index';
 import DeathReturnScreen from './death-return/index';
 import GameOverScreen from './game-over/index';
 import CacheScreen from './cache/index';
+import CardRewardScreen from './card-reward/index';
 import QuestScreen from './quest/index';
 import FoesScreen from './foes/index';
 import StoryScreen from './story/index';
@@ -282,10 +285,12 @@ function RootLayout() {
           <RestGate />
           <CacheGate />
           <QuestGate />
+          <OwedRewardGate />
           <TravelGate />
           <ItemRewardGate />
           <BlacksmithGate />
           <LabyrinthGate />
+          <SessionBackGuard />
           {/* Dev-only: `globalThis.__AXM_SKIP_EVENT__` for browser drivers
               (docs/dev-tools.md → "Skip the current event"). Lazy AND
               gated, so production bundles never load the skip module. */}
@@ -378,6 +383,11 @@ function RootLayout() {
             <Stack.Screen
               name="cache/index"
               component={CacheScreen}
+              options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
+            />
+            <Stack.Screen
+              name="card-reward/index"
+              component={CardRewardScreen}
               options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
             />
             <Stack.Screen

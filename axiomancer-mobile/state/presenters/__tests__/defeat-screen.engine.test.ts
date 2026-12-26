@@ -125,6 +125,19 @@ describe('selectDefeatVM: each row matches its record (A11)', () => {
         expect(odd.rows[0].detail).toBe('3 Barnacles');
     });
 
+    it('no "each" when the counted Curses only added to the move\'s own hit, even if it divides evenly', () => {
+        // Assess: 6 of its own and 2 for each Lien in hand. 12 over 3 is 4, and none of the three dealt 4.
+        const assess = { name: 'Assess', kind: 'attack' };
+        const blow = { move: assess, losses: [hit('Assess', 12)], cursesCounted: ['barnacle', 'barnacle', 'barnacle'], cursesAddOn: true as const };
+        const vm = selectDefeatVM(input([
+            rec({ turn: 1, vitaeStart: 24, vitaeEnd: 12, ...blow }),
+            rec({ turn: 2, vitaeStart: 12, vitaeEnd: 0, ...blow }),
+        ]));
+        expect(vm.rows[0].detail).toBe('3 Barnacles');
+        expect(vm.last?.detail).toBe(`3 Barnacles · ${DEFEAT_NOTHING_BLOCKED}`);
+        expect(vm.last?.curses).toMatchObject({ pictures: ['barnacle', 'barnacle', 'barnacle'], each: null });
+    });
+
     it('the VITAE bar: what is left and what the turn took, as parts of the whole', () => {
         expect(row(10).barLeft).toBeCloseTo(169 / 200);
         expect(row(10).barLost).toBeCloseTo(28 / 200);
@@ -143,6 +156,18 @@ describe('selectDefeatVM: the last blow (A12)', () => {
         expect(last).toMatchObject({ title: 'Communion', cause: 'foe', lost: 80, vitaeLeft: 0 });
         expect(last.detail).toBe(`5 Barnacles, 16 each · ${DEFEAT_NOTHING_BLOCKED}`);
         expect(last.curses).toEqual({ pictures: ['barnacle', 'barnacle', 'barnacle', 'barnacle', 'barnacle'], more: null, each: '× 16' });
+    });
+
+    it('a blow past the last VITAE: each Curse says what it dealt, and the row what was lost', () => {
+        const five = Array<string>(5).fill('barnacle');
+        const last = (amount: number, overkill: number, blocked = 0) => selectDefeatVM(input([
+            rec({ turn: 1, move: COMMUNION, vitaeStart: amount, vitaeEnd: 0, losses: [{ ...hit('Communion', amount, blocked), overkill }], cursesCounted: five }),
+        ])).last!;
+        // Five at 16 against 50 left: 16 each, not 10.
+        expect(last(50, 30)).toMatchObject({ lost: 50, detail: `5 Barnacles, 16 each · ${DEFEAT_NOTHING_BLOCKED}`, curses: { each: '× 16' } });
+        // Against 47 left the capped loss divides by nothing: still 16 each.
+        expect(last(47, 33)).toMatchObject({ lost: 47, curses: { each: '× 16' } });
+        expect(last(47, 26, 7)).toMatchObject({ lost: 47, detail: '5 Barnacles, 16 each · 7 blocked', curses: { each: '× 16' } });
     });
 
     it('seven Curses draw five pictures and "+2"', () => {

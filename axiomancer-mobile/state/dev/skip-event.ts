@@ -84,6 +84,7 @@ import {
     startBlacksmithForgingAction,
 } from '@/state/blacksmith/store-actions';
 import {
+    abandonCacheAction,
     chooseLootCacheChoiceOfferAction,
     claimLootCacheChoiceOutcomeAction,
 } from '@/state/cache/store-actions';
@@ -100,14 +101,13 @@ import { selectHasActiveQuest } from '@/state/presenters/quest.engine';
 import { closeQuestAction, offerCompletedQuestExtrasAction } from '@/state/quest/store-actions';
 import { closeTravelAction, continueChapterAction, takeTravelAction } from '@/state/travel/store-actions';
 import {
+    abandonRestAction,
     chooseRestChoiceOfferAction,
     claimRestChoiceOutcomeAction,
     pickRestChoiceUpgradeAction,
 } from '@/state/rest/store-actions';
 import {
-    EMPTY_CACHE_SLICE,
     EMPTY_EVENT_SLICE,
-    EMPTY_REST_SLICE,
     type AppStore,
 } from '@/state/store';
 
@@ -588,7 +588,7 @@ function skipRest(store: AppStore, nodeId: string | null): SkipEventResult {
     }
     const claim = claimRestChoiceOutcomeAction(store);
     if (!claim.applied) {
-        store.setState({ rest: EMPTY_REST_SLICE });
+        abandonRestAction(store);
         return { kind: 'rest', nodeId, outcome: 'abandoned', detail: { shelter: session?.shelter ?? null } };
     }
     return {
@@ -611,7 +611,7 @@ function skipCache(store: AppStore, nodeId: string | null): SkipEventResult {
     if (session?.phase === 'offer') chooseLootCacheChoiceOfferAction(store, 'item');
     const claim = claimLootCacheChoiceOutcomeAction(store);
     if (!claim.applied || !claim.outcome) {
-        store.setState({ cache: EMPTY_CACHE_SLICE });
+        abandonCacheAction(store);
         return { kind: 'loot-cache', nodeId, outcome: 'abandoned' };
     }
     const outcome = claim.outcome;
