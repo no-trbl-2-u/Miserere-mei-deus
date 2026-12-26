@@ -1,5 +1,5 @@
 /**
- * One tap walks back to any visited place (spec 338, chunk 338.1).
+ * One tap walks back to any visited place.
  *
  * A tap on a visited place two roads off or more walks there along the roads
  * the player knows: the same move a single tap makes, once for each road. A
