@@ -366,6 +366,32 @@ async function skipRoll(page) {
     if (await has(skip)) await skip.click({ timeout: 1500, force: true }).catch(() => {})
 }
 
+/**
+ * Play a hand card the way a player does it: tap, it stands and nothing is
+ * played; tap it again, it leaves the hand (staged, or played at once when no
+ * die could power it). Throws when either touch did not do its work, so the
+ * drag that follows can never hide a dead tap.
+ */
+async function stageByTwoTaps(page, sink, card, at) {
+    const inHand = page.getByTestId(`combat-hand-${card.uid}`)
+    const stands = () => inHand.first().getAttribute('aria-selected').then((v) => v === 'true').catch(() => false)
+    const tapIt = async () => {
+        const c = await centerOf(inHand)
+        if (c) await page.mouse.click(c.x, c.y)
+        // Past the 200 ms the card takes to stand, before which a tap counts for nothing.
+        await page.waitForTimeout(400)
+        await assertAlive(page, sink, at(`tapping "${card.name}"`))
+    }
+    await tapIt()
+    if (!(await stands())) {
+        throw new CombatCrash(`${at(`tapping "${card.name}"`)} — the card did not stand`, { kind: 'tap-no-stand', message: card.name })
+    }
+    await tapIt()
+    if (await has(inHand)) {
+        throw new CombatCrash(`${at(`tapping the standing "${card.name}"`)} — the card stayed in the hand`, { kind: 'tap-no-stage', message: card.name })
+    }
+}
+
 // ── one played round ─────────────────────────────────────────────────────────
 
 /**
@@ -390,14 +416,14 @@ async function playRound(page, sink, seed, round, foe) {
     if (!(await has(playArea))) return { ...acted, note: 'no play area (board gone)' }
 
     // CA1a A1: a run's first fight, before any card is staged, rests on the
-    // drag hint. Read it before the first drag; the staging below retires it.
+    // hint that says how to play one. Read it first; the staging below retires it.
     if (round === 1) {
         const hint = page.getByTestId('combat-stage-hint')
         const said = (await has(hint)) ? (await hint.first().innerText()).trim().toLowerCase() : ''
-        if (said !== 'drag a card up to play it') {
+        if (said !== 'tap a card, then tap it again to play it') {
             throw new CombatCrash(
-                `${at('before the first drag')} — expected the play region's resting hint "drag a card up to play it", got "${said}"`,
-                { kind: 'play-hint-missing', message: 'no first-fight drag hint' },
+                `${at('before the first card')} — expected the play region's resting hint "tap a card, then tap it again to play it", got "${said}"`,
+                { kind: 'play-hint-missing', message: 'no first-fight play hint' },
             )
         }
     }
@@ -428,7 +454,9 @@ async function playRound(page, sink, seed, round, foe) {
         const die = dice.find((d) => d.usable && d.color === card.stance)
             ?? dice.find((d) => d.usable && d.color === 'wild')
 
-        // Stage it.
+        // Stage it: by two taps in the first round, by a drag after that, so
+        // both ways out of the hand are walked in one fight.
+        if (round === 1) await stageByTwoTaps(page, sink, card, at)
         for (let a = 0; a < 3 && !(await has(page.getByTestId(`combat-staged-${card.uid}`))); a++) {
             await dragTo(page, page.getByTestId(`combat-hand-${card.uid}`), await centerOf(playArea))
             await assertAlive(page, sink, at(`staging "${card.name}"`))
