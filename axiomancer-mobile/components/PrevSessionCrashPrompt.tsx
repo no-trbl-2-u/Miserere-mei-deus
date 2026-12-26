@@ -86,27 +86,32 @@ export function PrevSessionCrashPrompt() {
                 onRequestClose={() => setExpanded(false)}
                 testID="prev-crash-modal"
             >
-                <ScrollView style={styles.modalRoot} contentContainerStyle={styles.modalContent}>
-                    <Text style={styles.modalTitle}>the previous chronicle&apos;s tear</Text>
-                    <Text style={styles.modalKind} testID="prev-crash-kind">{crash.kind}</Text>
-                    <CrashReportPanel
-                        technical={crash.message}
-                        logTail={logTail}
-                        testIDPrefix="prev-crash"
-                    />
-                    <Pressable
-                        style={styles.closeButton}
-                        accessibilityRole="button"
-                        accessibilityLabel="Close"
-                        testID="prev-crash-close"
-                        onPress={() => {
-                            setExpanded(false);
-                            setDismissed(true);
-                        }}
-                    >
-                        <Text style={styles.closeButtonLabel}>close</Text>
-                    </Pressable>
-                </ScrollView>
+                <View style={styles.modalRoot}>
+                    {/* Above the scroll, so a long report never hides the way out of it. */}
+                    <View style={styles.modalHeader}>
+                        <Text style={styles.modalTitle}>the previous chronicle&apos;s tear</Text>
+                        <Pressable
+                            style={styles.closeButton}
+                            accessibilityRole="button"
+                            accessibilityLabel="Close"
+                            testID="prev-crash-close"
+                            onPress={() => {
+                                setExpanded(false);
+                                setDismissed(true);
+                            }}
+                        >
+                            <Text style={styles.closeButtonLabel}>close</Text>
+                        </Pressable>
+                    </View>
+                    <ScrollView contentContainerStyle={styles.modalContent} testID="prev-crash-report">
+                        <Text style={styles.modalKind} testID="prev-crash-kind">{crash.kind}</Text>
+                        <CrashReportPanel
+                            technical={crash.message}
+                            logTail={logTail}
+                            testIDPrefix="prev-crash"
+                        />
+                    </ScrollView>
+                </View>
             </Modal>
         </>
     );
@@ -135,12 +140,23 @@ const useStyles = makeStyles((AXM) => ({
         color: AXM.bone,
     },
     modalRoot: { flex: 1, backgroundColor: AXM.panelBg },
-    modalContent: { padding: 20, paddingTop: 40, paddingBottom: 48 },
+    modalHeader: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'space-between',
+        gap: 12,
+        paddingTop: 40,
+        paddingHorizontal: 20,
+        paddingBottom: 8,
+        borderBottomWidth: 1,
+        borderBottomColor: AXM.ash,
+    },
+    modalContent: { padding: 20, paddingTop: 12, paddingBottom: 48 },
     modalTitle: {
+        flexShrink: 1,
         fontFamily: TYPE_ROLES.title.fontFamily,
         fontSize: 22,
         color: AXM.parchment,
-        marginBottom: 4,
     },
     modalKind: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
@@ -150,11 +166,13 @@ const useStyles = makeStyles((AXM) => ({
         marginBottom: 12,
     },
     closeButton: {
-        marginTop: 20,
-        paddingVertical: 10,
+        minWidth: 72,
+        minHeight: 44,
+        paddingHorizontal: 14,
         borderWidth: 1,
         borderColor: AXM.ash,
         alignItems: 'center',
+        justifyContent: 'center',
     },
     closeButtonLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
