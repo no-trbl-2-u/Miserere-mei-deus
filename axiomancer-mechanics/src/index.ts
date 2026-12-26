@@ -550,6 +550,8 @@ export {
     roadRouteTo, walkRoadTo, roadReachable,
     auditRoadReachability, mapPassages,
     heldRoadTargets, heldRoadPlaces, nodePlace, isRoadHeld,
+    // The place an errand wants next, and the way there.
+    questGoalNode, wayTo,
     // The forward skeleton the progression audits walk.
     forwardEdges,
 } from './World';
@@ -573,7 +575,7 @@ export type {
     HostedPlaceKind, MapEventKind, QuestPayload, QuestGiver, TravelPayload, TravelDestination,
     MapEventPayload, ResolvedEvent, ResolveMapEventResult, NodeScene, CutscenePayload,
     Questline, QuestlineStep, QuestlineId, QuestlineSettle, QuestNodeStage, QuestStepView, RouteRef,
-    QuestStepState,
+    QuestStepState, Way, WayStep,
 } from './World';
 // Quest gates: the authoring check that a gate holds its road.
 export type { QuestGate } from './World';
