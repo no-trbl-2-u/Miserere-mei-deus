@@ -14,6 +14,7 @@ import { OwedRewardGate } from '@/components/OwedRewardGate';
 import { reopenOwedRewardAction } from '@/state/combat/store-actions';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, type AppStore } from '@/state/store';
+import { createFixtureStore } from '@/test-utils/fixtureStore';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
 const mockPush = jest.fn();
@@ -71,6 +72,11 @@ describe('OwedRewardGate', () => {
         mockPath = '/exploration';
         view.rerender(gate(store));
         expect(mockPush).toHaveBeenCalledTimes(2);
+    });
+
+    it('opens the pick of the owed-cards state fixture', () => {
+        render(gate(createFixtureStore('apprentice-owed-cards').store));
+        expect(mockPush.mock.calls).toEqual([['/card-reward']]);
     });
 
     it('does nothing with no pick owed', () => {
