@@ -1,6 +1,6 @@
 /**
  * The puzzle board a puzzle hazard node opens on `/hazard`: the stakes card
- * (the one goal, with the node's own line and what the player's stats unlock),
+ * (the one goal, the node's own line and what the player's stats unlock),
  * then the two-column hand (`HazardHand`), with no route select. It is driven
  * from the store's `hazard.puzzle`: the clock, which starts when the opening
  * dice roll settles, the touches, the reroll tumble, and the outcome panel. A
@@ -13,7 +13,7 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, View } from 'react-native';
 
 import { getHazardPuzzleCandidate, type HazardPuzzleSession } from '@mechanics';
 
@@ -35,7 +35,6 @@ import {
     selectHazardPuzzleDiceChange,
     selectHazardPuzzleOutcomeVM,
     selectHazardPuzzleStripVM,
-    selectHazardPuzzleUnlockLine,
     selectHazardPuzzleViewModel,
 } from '@/state/presenters/hazard-puzzle.engine';
 import { HAZARD_ROAD_WALK_LABEL } from '@/state/presenters/hazard-puzzle.copy';
@@ -49,11 +48,9 @@ export interface HazardPuzzleNodeBoardProps {
     play: HazardPuzzleNodePlay;
     /** Hold the clock (stable smoke shots and screen tests). */
     clockPaused?: boolean;
-    /** The node's own line, read over the stakes card before the clock starts. */
-    line?: string | null;
 }
 
-export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleNodeBoardProps) {
+export function HazardPuzzleNodeBoard({ play, clockPaused }: HazardPuzzleNodeBoardProps) {
     const actions = useGameActions();
     const world = useGameState((s) => s.world);
     const hazard = useGameState((s) => s.hazard);
@@ -92,15 +89,7 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
     useVerdictSound(done ? session.result?.cleared ?? null : null);
 
     if (!faced && stakes !== null) {
-        return (
-            <View style={styles.root}>
-                {line ? <Text style={styles.line} testID="hazard-node-line">{line}</Text> : null}
-                {play.unlocks.length > 0 ? (
-                    <Text style={styles.line} testID="hazard-puzzle-unlocks">{selectHazardPuzzleUnlockLine(play.unlocks)}</Text>
-                ) : null}
-                <StakesCard stakes={stakes} onFace={() => setFaced(true)} />
-            </View>
-        );
+        return <StakesCard stakes={stakes} onFace={() => setFaced(true)} />;
     }
 
     const vm = selectHazardPuzzleViewModel(layout, session, 'playing', selectCurrentNodePlace({ world }), play.nodeId);
@@ -160,13 +149,4 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
 
 const styles = StyleSheet.create({
     root: { flex: 1, backgroundColor: HUE.inkBg },
-    line: {
-        color: HUE.white,
-        fontSize: 14,
-        lineHeight: 20,
-        fontStyle: 'italic',
-        paddingHorizontal: 16,
-        paddingTop: 12,
-        paddingBottom: 4,
-    },
 });

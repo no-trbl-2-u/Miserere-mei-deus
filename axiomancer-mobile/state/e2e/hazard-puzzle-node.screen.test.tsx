@@ -115,8 +115,9 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
             expect(screen.getByTestId(`hazard-stakes-${id}`)).toBeTruthy();
         }
         expect(screen.queryByTestId('hazard-stakes-RULES_CARD_4')).toBeNull();
+        expect(screen.getByText(/^Red cards add steps\. Blue cards light lamps\./)).toBeTruthy();
         fireEvent.press(screen.getByTestId('hazard-stakes-face'));
-        for (const gone of ['hazard-board-RULES_BOARD_1', 'hazard-header-subtitle', 'hazard-puzzle-reserve', 'hazard-puzzle-unlocks', 'hazard-deck-counts']) {
+        for (const gone of ['hazard-stakes-RULES_CARD_1', 'hazard-stakes-goal', 'hazard-node-line', 'hazard-board-RULES_BOARD_1', 'hazard-header-subtitle', 'hazard-puzzle-reserve', 'hazard-puzzle-unlocks', 'hazard-deck-counts']) {
             expect(screen.queryByTestId(gone)).toBeNull();
         }
     });
@@ -259,10 +260,10 @@ describe("hazard screen — the node's own line (NV1t, A21)", () => {
         return mounted;
     }
 
-    it('every Breakwater hazard node shows its own line over the stakes card, wrapping unclipped, and not on the board', () => {
+    it('every Breakwater hazard node shows its own line on the stakes card, wrapping unclipped, and not on the board', () => {
         for (const id of hazardNodes) {
             const { store } = arriveAt(id);
-            const text = screen.getByTestId('hazard-node-line');
+            const text = within(screen.getByTestId('hazard-stakes')).getByTestId('hazard-node-line');
             expect(text.props.children).toBe(lineOf(id));
             expect(text.props.numberOfLines).toBeUndefined();
             fireEvent.press(screen.getByTestId('hazard-stakes-face'));
