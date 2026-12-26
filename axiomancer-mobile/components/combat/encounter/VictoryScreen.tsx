@@ -8,9 +8,9 @@
  * headline in the title face and gold, the paid line, the foe's one aftermath
  * line (fading in; a tap anywhere shows it at once), the level panel
  * (`VictoryLevelPanel`) and the card offer (`CombatRewardsOverlay` on the
- * ground, its buttons on the brass plate). A win with no offer (an elite's
- * relic took its place) shows CONTINUE on the brass plate pinned to the
- * screen's bottom, where the defeat screen's sits.
+ * ground, its buttons on the brass plate pinned to the screen's bottom). A win
+ * with no offer (an elite's relic took its place) shows CONTINUE on the brass
+ * plate in the same place, where the defeat screen's sits.
  *
  * Pure presentation: what the fight paid is FE1a's `FightPaid`, read through
  * `selectFightEndVM`; the words live in `fight-end.copy.ts`. Taking or refusing
