@@ -1,10 +1,52 @@
 /**
- * The anvil's card-upgrade copy (Phase UP1e). The die verbs' copy predates
- * this file and lives beside them in `blacksmith.engine.ts`; the shared
- * upgrade screen's own copy is `card-upgrade.copy.ts`.
+ * The anvil's copy: the bench, the card upgrade, the smiths' lines, their iron
+ * and the bill. The shared upgrade screen's own copy is `card-upgrade.copy.ts`,
+ * and what a face does in a fight is `BOARD_GLOSSARY`'s.
  */
 
-export const BLACKSMITH_CARD_SECTION_LABEL = 'YOUR CARDS';
+/** The three tabs. */
+export const BLACKSMITH_TAB_LABELS = Object.freeze({ dice: 'DICE', card: 'CARD', iron: 'IRON' });
+
+/** A tab, read aloud. */
+export const BLACKSMITH_TAB_A11Y = Object.freeze({
+    dice: 'Work your dice',
+    card: 'Upgrade a card',
+    iron: "The smith's iron",
+});
+
+/** The strip's two trades, read aloud. */
+export function blacksmithTradeA11y(verb: 'hone' | 'temper', price: number, short: boolean): string {
+    const trade = verb === 'hone' ? 'Hone a MISS face to MANA' : 'Temper a MANA face to BOON';
+    return `${trade}: ${price} shillings${short ? ', more than you have left' : ''}`;
+}
+
+/** A face on the bench, read aloud: its die, what it is, and what a tap does and costs. */
+export function blacksmithFaceA11y(face: {
+    die: string;
+    place: number;
+    kind: string;
+    work: 'hone' | 'temper' | null;
+    price: number;
+    nailed: boolean;
+    reason: string;
+}): string {
+    const what = `${face.die} die, face ${face.place} of 6, ${face.kind}`;
+    if (face.work === 'hone') return `${what}. Tap to hone it to MANA for ${face.price} shillings.`;
+    if (face.work === 'temper') return `${what}. Tap to temper it to BOON for ${face.price} shillings.`;
+    if (face.nailed) return `${what}. This one must stay.`;
+    return face.reason === '' ? `${what}. Finished.` : `${what}. Lies flat: ${face.reason}.`;
+}
+
+/** The action that says what a face does without holding it. */
+export function blacksmithFaceExplainA11y(kind: string): string {
+    return `Say what ${kind} does`;
+}
+
+/** The holes beside a die, read aloud. */
+export function blacksmithHolesA11y(filled: number, holes: number): string {
+    return `${filled} of ${holes} BOON ${holes === 1 ? 'face' : 'faces'} made`;
+}
+
 export const BLACKSMITH_CARD_UPGRADE_LABEL = 'UPGRADE A CARD';
 export const BLACKSMITH_CARD_UPGRADE_EFFECT = 'one card a visit, its numbers up';
 export const BLACKSMITH_CARD_UPGRADE_BACK = 'NOT THIS ONE';
@@ -56,6 +98,16 @@ export function blacksmithCardBillLine(fromName: string, toName: string): string
 /** The iron's line on the bill: what comes back for what is handed over. */
 export function blacksmithIronBillLine(piece: string, given: string): string {
     return `${piece} for your ${given}`;
+}
+
+/** How many works stand on a die's line, on the folded bill. */
+export function blacksmithBillCount(n: number): string {
+    return `x${n}`;
+}
+
+/** The folded bill, read aloud: what a tap on it does. */
+export function blacksmithBillToggleA11y(open: boolean, total: number): string {
+    return open ? 'Fold the bill' : `The bill, ${total} shillings. Tap to open it.`;
 }
 
 /** A line of the bill, read aloud. */
