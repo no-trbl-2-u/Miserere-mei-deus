@@ -160,10 +160,10 @@ describe('the card you left', () => {
 });
 
 describe('a screen reader', () => {
-    it.each([
+    it.each<[(typeof KINDS)[number], string]>([
         ['gear', 'Mercy gave you Bloodward Mail.'],
         ['shillings', 'Mercy gave you 15 shillings.'],
-    ] as const)('%s: hears the gift, then that a card was passed on', (kind, heard) => {
+    ])('%s: hears the gift, then that a card was passed on', (kind, heard) => {
         show(kind);
         const stops = screen.getByTestId('combat-summary-spared-panel')
             .findAll((n: { type: unknown; props: { accessible?: boolean } }) => typeof n.type === 'string' && n.props.accessible === true)
