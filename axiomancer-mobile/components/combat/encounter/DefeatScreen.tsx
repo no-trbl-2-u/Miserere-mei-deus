@@ -22,7 +22,7 @@ import { ScrollView, Text, View } from 'react-native';
 
 import { cardArtFor } from '@/assets/images/cards';
 import { AftermathLine, useAftermathReveal } from '@/components/combat/encounter/AftermathLine';
-import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
+import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, usePinnedFoot } from '@/components/combat/encounter/pinned-continue';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { Image } from '@/lib/platform/image';
 import { DEFEAT_SCREEN_CONTINUE_LABEL } from '@/state/presenters/defeat-screen.copy';
@@ -106,6 +106,7 @@ function LastRow({ row }: { row: DefeatLastRowVM }) {
 export function DefeatScreen({ headline, defeat, foeArt, causeLine, settled, onClose }: DefeatScreenProps) {
     const styles = useStyles();
     const reveal = useAftermathReveal(settled);
+    const lift = usePinnedFoot();
     const vm = useMemo(() => selectDefeatVM(defeat), [defeat]);
     const showRows = vm.rows.length > 0 || vm.last !== null;
     return (
@@ -137,7 +138,7 @@ export function DefeatScreen({ headline, defeat, foeArt, causeLine, settled, onC
                     )}
                 </View>
             </ScrollView>
-            <View style={styles.pinnedRow} testID="defeat-continue-row">
+            <View style={[styles.pinnedRow, lift]} testID="defeat-continue-row">
                 <BrassButton label={DEFEAT_SCREEN_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.continue} />
             </View>
         </View>

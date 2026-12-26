@@ -892,7 +892,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/devdefeat.screen.test.tsx"
+        "source": "axiomancer-mobile/app/__tests__/devdefeat.screen.test.tsx, axiomancer-mobile/state/e2e/finishing-buttons.PK1f.test.tsx"
       },
       "needsPitch": {
         "value": true,
@@ -1008,7 +1008,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/devspare.screen.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/SparedGiftPanel.test.tsx"
+        "source": "axiomancer-mobile/app/__tests__/devspare.screen.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/CombatSummaryModal.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/SparedGiftPanel.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
