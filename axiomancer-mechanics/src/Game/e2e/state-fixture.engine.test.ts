@@ -160,6 +160,13 @@ describe('buildStateFromFixture', () => {
         expect(() => validateStateFixture({ id: 'x', player: { relics: ['nope'] } })).toThrow(/player\.relics/);
     });
 
+    it('player.deck is the whole deck, copies kept, in place of the preset\'s cards and any won', () => {
+        const deck = ['grey-strike+', 'grey-strike+', 'grey-ward', 'grey-word'];
+        const { player } = buildStateFromFixture({ id: 'built-deck', preset: 'wanderer', player: { level: 8, deck } });
+        expect(player.knownCards).toEqual(deck);
+        expect(player.combatRewardCards).toEqual([]);
+    });
+
     it('"wanderer-bw-fight-dying" boots at 1 VITAE with dying set, arriving on a fight node', () => {
         const f = getStateFixtureById('wanderer-bw-fight-dying')!;
         const state = buildStateFromFixture(f);
@@ -205,6 +212,13 @@ describe('validateStateFixture', () => {
             expect.stringContaining('arrive:'),
         ]));
         expect(() => validateStateFixture(bad)).toThrow(StateFixtureError);
+    });
+
+    it('refuses a deck that is empty or names a card that is not live', () => {
+        for (const deck of [[], ['grey-strike', 'no-such-card'], 'grey-strike']) {
+            expect(() => validateStateFixture({ id: 'bad-deck', player: { deck } }), JSON.stringify(deck)).toThrow(/player\.deck/);
+        }
+        expect(validateStateFixture({ id: 'good-deck', player: { deck: ['grey-strike', 'grey-strike+'] } }).player?.deck).toHaveLength(2);
     });
 
     it('checks stagedDialogue is a tree: an object with a string rootId and a nodes object', () => {

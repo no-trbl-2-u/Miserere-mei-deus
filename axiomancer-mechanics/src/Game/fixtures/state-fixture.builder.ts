@@ -99,7 +99,11 @@ const applyPlayer = (overrides: StateFixturePlayer | undefined) => (state: GameS
             ],
         })
         : { ...current, name: overrides.name ?? current.name };
-    const knownCards = dedupe([...rebuilt.knownCards, ...(overrides.knownCards ?? [])]);
+    const knownCards = overrides.deck
+        ? [...overrides.deck]
+        : dedupe([...rebuilt.knownCards, ...(overrides.knownCards ?? [])]);
+    // The deck named is the whole deck: the cards a run won are already in it.
+    const won = overrides.deck ? { combatRewardCards: [] } : {};
     const currency = overrides.currency ?? rebuilt.currency;
     const health = overrides.health === undefined
         ? rebuilt.health
@@ -113,7 +117,7 @@ const applyPlayer = (overrides: StateFixturePlayer | undefined) => (state: GameS
     const clampedHealth = overrides.health === undefined
         ? health
         : clamp(Math.floor(overrides.health), 1, wornRelics.maxHealth);
-    return { ...state, player: { ...wornRelics, knownCards, currency, health: clampedHealth } };
+    return { ...state, player: { ...wornRelics, ...won, knownCards, currency, health: clampedHealth } };
 };
 
 /** Continent → map (unlocked + fresh `MapState`) → completed maps → node. */

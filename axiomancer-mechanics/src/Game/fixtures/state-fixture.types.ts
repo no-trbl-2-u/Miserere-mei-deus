@@ -35,6 +35,11 @@ export interface StateFixturePlayer {
     /** Extra card ids learned on top of the preset's known set (deduped). */
     knownCards?: string[];
     /**
+     * The whole deck a run holds, copies kept: it replaces the preset's cards
+     * and any cards won, so a fixture can carry a deck built in play.
+     */
+    deck?: string[];
+    /**
      * Live relic ids (`relicLibrary`) worn after the rebuild, filling the relic
      * positions in order (at most three). A preset starts with none ("a run
      * starts with none"), so this is how a fixture shows a worn relic.
