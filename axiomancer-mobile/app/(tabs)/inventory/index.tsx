@@ -8,6 +8,7 @@ import { ItemGrid } from '@/components/inventory/ItemGrid';
 import { SatchelPanel } from '@/components/inventory/SatchelPanel';
 import { SatchelWindow } from '@/components/inventory/SatchelWindow';
 import { SetRow } from '@/components/inventory/SetRow';
+import { useDiscardAsk } from '@/components/inventory/useDiscardAsk';
 import { useDockDrag } from '@/components/inventory/useDockDrag';
 import { usePanelBack } from '@/components/inventory/usePanelBack';
 import {
@@ -36,12 +37,16 @@ export default function InventoryScreen() {
     // up for it. While one is open the window shows the body as it would be.
     const [openItemId, setOpenItemId] = useState<string | null>(null);
     const [givenUpRow, setGivenUpRow] = useState<DockRowId | null>(null);
+    // One tap on Discard asks; the next one on it destroys.
+    const discard = useDiscardAsk(openItemId);
+    const { disarm } = discard;
     const openItem = useCallback((itemId: string) => {
+        disarm();
         // Held again on its own previewed pane, the open piece keeps its choice.
         if (itemId === openItemId) return;
         setOpenItemId(itemId);
         setGivenUpRow(null);
-    }, [openItemId]);
+    }, [openItemId, disarm]);
     const closePanel = useCallback(() => setOpenItemId(null), []);
     usePanelBack(openItemId !== null, closePanel);
     // Tap a window pane (weapon, armor or one relic position) to filter the sack
@@ -123,9 +128,19 @@ export default function InventoryScreen() {
 
     const onDiscard = useCallback(() => {
         if (panel === null) return;
+        // Gear is asked about; a phial goes at once.
+        if (panel.category === 'equipment' && !discard.asking) {
+            discard.ask();
+            return;
+        }
         actions.dropItem(panel.itemId);
         setOpenItemId(null);
-    }, [actions, panel]);
+    }, [actions, panel, discard]);
+
+    const onGiveUp = useCallback((row: DockRowId) => {
+        disarm();
+        setGivenUpRow(row);
+    }, [disarm]);
 
     // Drag and drop: a drop that changes the loadout goes through the same
     // actions as the tap paths (a drop on a row wears into that row; a drag
@@ -139,9 +154,12 @@ export default function InventoryScreen() {
     const { drag, ghost } = useDockDrag({ onDrop });
     const { register, gestureFor } = drag;
     const getRowPayload = useCallback(
-        // The previewed pane shows a piece that is not worn: nothing to drag.
-        (id: DockRowId) => (id === previewedRow ? null : dockDragPayloadForRow(store.getState().player, id)),
-        [store, previewedRow],
+        (id: DockRowId) => {
+            disarm();
+            // The previewed pane shows a piece that is not worn: nothing to drag.
+            return id === previewedRow ? null : dockDragPayloadForRow(store.getState().player, id);
+        },
+        [store, previewedRow, disarm],
     );
     const itemGesture = useCallback(
         (item: InventoryItemRow) => item.category === 'equipment'
@@ -159,7 +177,15 @@ export default function InventoryScreen() {
         // Non-scrolling page — the header / window / tabs stay fixed and only
         // the item list scrolls, inside its own panel (below).
         <ScreenBg scrollable={false}>
-            <View style={styles.frame} ref={registerOrigin} collapsable={false}>
+            {/* While Discard is asking, a tap that no control takes lands here and puts it away. */}
+            <View
+                style={styles.frame}
+                ref={registerOrigin}
+                collapsable={false}
+                onStartShouldSetResponder={() => discard.asking}
+                onResponderRelease={disarm}
+                testID="satchel-frame"
+            >
             <View style={styles.header}>
                 <Text style={styles.title}>Satchel</Text>
                 <Text style={styles.purse} numberOfLines={1} adjustsFontSizeToFit testID="satchel-purse">
@@ -213,7 +239,8 @@ export default function InventoryScreen() {
                             vm={panel}
                             onAction={onPanelAction}
                             onDiscard={onDiscard}
-                            onGiveUp={setGivenUpRow}
+                            discardAsking={discard.asking}
+                            onGiveUp={onGiveUp}
                             onClose={closePanel}
                         />
                     </View>

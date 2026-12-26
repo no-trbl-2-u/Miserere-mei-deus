@@ -42,6 +42,8 @@ function EmptySack({ message }: EmptySackProps) {
  */
 function GridLines({ cell, height }: { cell: number; height: number }) {
     const styles = useStyles();
+    // A hidden tab can measure 0 wide, and rows of no height never reach the foot.
+    if (cell <= 0) return null;
     const across = Math.max(0, Math.ceil(height / cell) - 1);
     return (
         <View pointerEvents="none" style={styles.lines} testID="inventory-grid-lines">

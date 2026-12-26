@@ -145,12 +145,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-25: left open. The cache screen was redrawn on main after this row was filed (the chest and the hoard now stand in the place the cache was found), and the goods screenshot was re-stamped with the shadow under the hoard. Tests now pin the shadow present on the choice moment and absent on the card moment. Whether the hoard keeps the shadow is T's call on the look.
 
-### [ ] [finding] `inventory.engine.ts:665`: The set row still offers sets whose pieces are all worn (`ownedSets` counts worn), but… (PR #2352 review, 2026-12-25)
+### [x] [finding] `inventory.engine.ts:665`: The set row still offers sets whose pieces are all worn (`ownedSets` counts worn), but… (PR #2352 review, 2026-12-25)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2352 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2352#issuecomment-8068997660). `axiomancer-mobile/state/presenters/inventory.engine.ts:665`: [a2:logic][a2:seams] The set row still offers sets whose pieces are all worn (`ownedSets` counts worn), but `carriedRows` drops worn rows, so picking such a set shows a blank grid with no empty message.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed in 336.8: the grid says "every piece of this set is worn." for such a set; the set's button stays.
 
 ### [ ] [tests] The satchel's reviews: ten MEDs in one row (PR #2344, #2345, #2349, #2352 and #2353 reviews, 2026-12-25)
 - category: tests
