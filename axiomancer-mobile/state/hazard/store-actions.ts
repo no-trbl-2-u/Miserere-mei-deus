@@ -391,7 +391,7 @@ export function claimHazardRewardsAction(
         // hazard is logged on the run it happened in (a run over gives the store a new id).
         const hazardRun = state.runId;
         recordNodeResolved(store, 'hazard-died');
-        store.setState({ player: state.player, quests: state.quests, world: state.world } as never);
+        store.setState({ player: state.player, quests: state.quests, world: state.world, runLog: state.runLog } as never);
         const outcomeKind = die('hazard');
         // A revive leaves the player at the VITAE the death rule gave; a run over leaves none.
         const vitaeAfter = outcomeKind === 'revived' ? (store.getState() as unknown as GameState).player.health : 0;
@@ -439,6 +439,7 @@ export function claimHazardRewardsAction(
         flags,
         quests: state.quests,
         world: state.world,
+        runLog: state.runLog,
         hazard: EMPTY_HAZARD_SLICE,
     } as never);
 

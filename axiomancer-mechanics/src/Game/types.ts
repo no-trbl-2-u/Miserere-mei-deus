@@ -112,7 +112,8 @@ export interface FoeTally {
  * - `fall`: a death the player came back from (`resolveDeath`). `node` is
  *   where they died, not where they came back to. A death that ends the run
  *   writes nothing.
- * - `errand`: a questline whose last step was turned in (`turnInQuestStep`).
+ * - `errand`: a questline's quest, written as it is paid (`settleQuestLog`): one
+ *   per step, whether turned in, met on arrival or won in a fight.
  *   `quest` is that step's quest name, the key `QuestLog.completed` holds.
  */
 export type RunLogEntry =
