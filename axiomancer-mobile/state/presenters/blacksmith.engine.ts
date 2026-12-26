@@ -511,7 +511,7 @@ export function selectBlacksmithVM(
         dice,
         swaps,
         cardUpgrade: cardUpgradeOffer(s),
-        upgradeRows: s.phase === 'upgrade-pick' ? cardUpgradeRowsVM(s.upgradableCardIds, s.deckCardIds) : null,
+        upgradeRows: s.phase === 'upgrade-pick' ? cardUpgradeRowsVM(state.player, s.upgradableCardIds, s.deckCardIds) : null,
         upgradePriceLine: blacksmithCardUpgradePriceLine(ANVIL_VERB_PRICING.upgrade),
         iron,
         card,

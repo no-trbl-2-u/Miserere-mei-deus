@@ -89,10 +89,20 @@
 			"color": "4"
 		},
 		{
+			"id": "route:devspare",
+			"type": "file",
+			"file": "Features/Devspare.md",
+			"x": 340,
+			"y": 300,
+			"width": 260,
+			"height": 90,
+			"color": "1"
+		},
+		{
 			"id": "route:devvictory",
 			"type": "file",
 			"file": "Features/Devvictory.md",
-			"x": 340,
+			"x": 640,
 			"y": 300,
 			"width": 260,
 			"height": 90,

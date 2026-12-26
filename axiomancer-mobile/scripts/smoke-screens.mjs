@@ -163,6 +163,10 @@ export const ROUTES = [
     // mounts it from a fixed fight, drawn at the level panel's settled end.
     { name: 'victory-levelled', path: '/devvictory?levelled=1', fixture: 'fresh-start', expectTestIds: ['combat-victory', 'victory-level-panel', 'combat-rewards', 'combat-reward-skip', 'combat-reward-confirm'] },
     { name: 'victory-plain', path: '/devvictory', fixture: 'fresh-start', expectTestIds: ['combat-victory', 'victory-level-panel', 'combat-rewards', 'combat-reward-skip', 'combat-reward-confirm'] },
+    // A spared foe's end, on its longest page with a changed card for a gift: the
+    // panel and CONTINUE stand under the words, which scroll. A dev route mounts
+    // it from a fixed fight, the card not taken already burnt to its outline.
+    { name: 'spared-end', path: '/devspare?gift=transform&line=long', fixture: 'fresh-start', expectTestIds: ['combat-summary-spare-reward', 'spared-card-gone', 'combat-summary-close'] },
     // The full-screen moment after a run end (CH1j); `preview=1` shows it on a dev build.
     { name: 'game-over', path: '/game-over?slot=1&preview=1', fixture: 'fresh-start' },
     // Dev-menu HAZARD PUZZLES on the puzzle board the map's nodes play (a dev

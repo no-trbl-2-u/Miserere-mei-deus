@@ -132,7 +132,7 @@ describe('CombatSummaryModal', () => {
 
     describe('a spared foe (176 FE1b): its mercy ending, in the house look', () => {
         const MERCY: CombatSummary = { ...SUMMARY, outcome: 'mercy', headline: 'Mercy — the enemy is spared' };
-        const LINES = [{ key: 'reward', label: 'Found:', value: 'a phial' }];
+        const LINES = [{ key: 'journal', label: 'Journal:', value: 'Quay-Crab' }];
 
         it('keeps its headline, spare lines, mercy line and CONTINUE', () => {
             const onClose = jest.fn();
@@ -141,7 +141,7 @@ describe('CombatSummaryModal', () => {
             ).tree);
             expect(screen.getByText(MERCY.headline)).toBeTruthy();
             expect(screen.getByTestId('combat-summary-shillings')).toBeTruthy();
-            expect(screen.getByTestId('combat-summary-spare-reward')).toBeTruthy();
+            expect(screen.getByTestId('combat-summary-spare-journal')).toBeTruthy();
             expect(screen.getByTestId('combat-summary-mercy-line')).toHaveTextContent('It limps away.');
             fireEvent.press(screen.getByTestId('combat-summary-close'));
             expect(onClose).toHaveBeenCalledTimes(1);
@@ -167,7 +167,7 @@ describe('the aftermath line (177 NV1y)', () => {
     });
 
     it('CONTINUE is pinned to the bottom on a spare, the same place whatever the line', () => {
-        show(MERCY, { mercyLine: 'A long line. '.repeat(40), spareLines: [{ key: 'reward', label: 'Found:', value: 'a phial' }] });
+        show(MERCY, { mercyLine: 'A long line. '.repeat(40), spareLines: [{ key: 'journal', label: 'Journal:', value: 'Quay-Crab' }] });
         const mercy = flat(screen.getByTestId('combat-summary-continue-row').props.style);
         expect(mercy).toMatchObject({ width: '100%', paddingBottom: PINNED_CONTINUE_BOTTOM });
         expect(mercy).toEqual(expect.objectContaining({ ...PINNED_CONTINUE_ROW }));

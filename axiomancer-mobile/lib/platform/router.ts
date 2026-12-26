@@ -108,6 +108,7 @@ export const ROUTE_TABLE: Readonly<Record<string, RouteEntry>> = {
   devpuzzle: { screen: 'devpuzzle/index', tab: false },
   devdefeat: { screen: 'devdefeat/index', tab: false },
   devvictory: { screen: 'devvictory/index', tab: false },
+  devspare: { screen: 'devspare/index', tab: false },
   devframes: { screen: 'devframes/index', tab: false },
   exploration: { screen: 'exploration/index', tab: true },
   character: { screen: 'character/index', tab: true },
@@ -167,6 +168,7 @@ export const linking = {
       'devpuzzle/index': 'devpuzzle',
       'devdefeat/index': 'devdefeat',
       'devvictory/index': 'devvictory',
+      'devspare/index': 'devspare',
       'devframes/index': 'devframes',
       '(tabs)': {
         screens: {

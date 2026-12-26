@@ -22,7 +22,7 @@ import {
 } from '@/state/combat/store-actions';
 import { useGameState, useGameStore } from '@/state/GameStoreProvider';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
-import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
+import { cardVMsFor } from '@/state/presenters/combat-encounter.engine';
 
 export default function CardRewardScreen() {
     const router = useRouter();
@@ -53,7 +53,7 @@ export default function CardRewardScreen() {
 
     const upgradeRows = useMemo(
         () => (upgrade && player
-            ? cardUpgradeRowsVM([upgrade.fromCardId], [...player.knownCards, ...(player.combatRewardCards ?? [])])
+            ? cardUpgradeRowsVM(player, [upgrade.fromCardId], [...player.knownCards, ...(player.combatRewardCards ?? [])])
             : null),
         [upgrade, player],
     );
@@ -63,7 +63,7 @@ export default function CardRewardScreen() {
             {open && (
                 <CombatRewardsOverlay
                     ground
-                    offers={rewardCardVMs([...reward.offers], player?.baseStats)}
+                    offers={cardVMsFor(player, reward.offers)}
                     deck={player ? buildCombatDeck(player) : []}
                     onPick={onPick}
                     upgradeRows={upgradeRows}

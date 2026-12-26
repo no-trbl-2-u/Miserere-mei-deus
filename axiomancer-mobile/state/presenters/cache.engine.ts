@@ -21,7 +21,7 @@ import { getItemSprite } from '@/components/icons/item-sprites';
 import type { AppStoreState } from '@/state/store';
 import type { CacheMoment } from '@/assets/images/treasure/cache-pictures';
 import { CACHE_CHOICE_OFFER_LABEL, cacheGoodHealLine } from './cache.copy';
-import { rewardCardVMs, type CombatCardVM } from './combat-encounter.engine';
+import { cardVMsFor, type CombatCardVM } from './combat-encounter.engine';
 import type { InventoryCategory } from './inventory.engine';
 import { equipmentEffectLine } from './equipment-effect-line';
 import { heldLane, type HeldLane } from './lane-set.engine';
@@ -166,7 +166,7 @@ export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick
         chosen: o.chosen,
         label: CACHE_CHOICE_OFFER_LABEL[o.chosen],
         moment: o.chosen === 'item' ? 'goods' : 'card',
-        card: o.rewardCardId === null ? null : (rewardCardVMs([o.rewardCardId], state.player?.baseStats)[0] ?? null),
+        card: o.rewardCardId === null ? null : (cardVMsFor(state.player, [o.rewardCardId])[0] ?? null),
         held: o.rewardCardId === null ? null : heldLane(o.rewardCardId, deckBefore(state.player, o.rewardCardId)),
         goods: foldGoods(o.items),
         purseAfter: purse,

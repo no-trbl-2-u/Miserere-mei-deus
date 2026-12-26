@@ -338,7 +338,7 @@ describe('CombatRewardsOverlay — D4 rarity, never colour alone', () => {
 describe('CombatRewardsOverlay — the elite upgrade', () => {
     const RARE = cardLibrary.find((card) => upgradeLimit(card) === 3)!.id;
 
-    function renderElite(rows = cardUpgradeRowsVM([RARE], [RARE])) {
+    function renderElite(rows = cardUpgradeRowsVM(null, [RARE], [RARE])) {
         const onPick = jest.fn<(cardId: string | null) => void>();
         const onUpgrade = jest.fn<(cardId: string) => void>();
         render(withAllProviders(
