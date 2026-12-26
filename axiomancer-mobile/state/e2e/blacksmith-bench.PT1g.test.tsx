@@ -346,6 +346,15 @@ describe('the words over his picture', () => {
         expect(r.getByTestId('blacksmith-smith')).toBeTruthy();
     });
 
+    it('are never cut by the picture: longer ones run on past its foot', () => {
+        const { r } = anvil();
+        const flat = (testID: string) => StyleSheet.flatten(r.getByTestId(testID).props.style) as Record<string, unknown>;
+        expect(flat('blacksmith-picture').overflow).toBeUndefined();
+        expect(flat('blacksmith-picture').zIndex).toBe(1);
+        expect(flat('blacksmith-greeting')).toMatchObject({ top: 0, minHeight: '100%' });
+        expect(flat('blacksmith-greeting').bottom).toBeUndefined();
+    });
+
     it.each([faceId('heart', 3), 'blacksmith-tab-card'])('go with the press of %s too', (testID) => {
         const { r } = anvil();
         press(r, testID);

@@ -140,7 +140,7 @@ function OfferButton({ offer, onPress }: { offer: BlacksmithOfferVM; onPress: ()
 function PictureWords({ note, smithLine }: { note: BoardGlossView | null; smithLine: string }) {
     const styles = useStyles();
     return (
-        <View style={styles.words} pointerEvents="none" testID={note ? 'blacksmith-face-note' : undefined}>
+        <View style={styles.words} pointerEvents="none" testID={note ? 'blacksmith-face-note' : 'blacksmith-greeting'}>
             {note === null ? (
                 <Text style={styles.greeting} testID="blacksmith-smith-line">{smithLine}</Text>
             ) : (
@@ -318,7 +318,9 @@ export default function BlacksmithScreen() {
                             style={[styles.picture, tab === 'dice' ? { height: layout.picture } : styles.pictureTall]}
                             testID="blacksmith-picture"
                         >
-                            <SmithFigure height={tab === 'dice' ? layout.picture : PICTURE_TALL_H} />
+                            <View style={styles.frame}>
+                                <SmithFigure height={tab === 'dice' ? layout.picture : PICTURE_TALL_H} />
+                            </View>
                             {(note !== null || greeting) && <PictureWords note={note} smithLine={vm.smithLine} />}
                         </View>
 
@@ -475,8 +477,10 @@ export default function BlacksmithScreen() {
                 )}
             </ScrollView>
             {vm.phase === 'forging' && open && (
-                <View style={styles.billOpen}>
-                    <SmithBillLines bill={vm.bill} onUndo={actions.undoBlacksmith} />
+                <View style={styles.billOpen} pointerEvents="box-none">
+                    <View style={styles.billColumn} testID="blacksmith-bill-column">
+                        <SmithBillLines bill={vm.bill} onUndo={actions.undoBlacksmith} />
+                    </View>
                 </View>
             )}
             </View>
@@ -512,16 +516,8 @@ const useStyles = makeStyles((AXM) => ({
     },
     scrollForge: { paddingBottom: 2 },
     // The bill opened, over the bench and just above its row.
-    billOpen: {
-        position: 'absolute',
-        left: 0,
-        right: 0,
-        bottom: 0,
-        width: '100%',
-        maxWidth: BENCH_MAX_WIDTH,
-        alignSelf: 'center',
-        paddingHorizontal: BENCH_PAD,
-    },
+    billOpen: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center' },
+    billColumn: { width: '100%', maxWidth: BENCH_MAX_WIDTH, paddingHorizontal: BENCH_PAD },
     // The foot keeps the scroller's column and clears the vignette below it.
     foot: {
         width: '100%',
@@ -541,7 +537,9 @@ const useStyles = makeStyles((AXM) => ({
     purse: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     tabs: { flexDirection: 'row', gap: 6, height: BENCH_TABS_H },
     tab: { flex: 1, paddingHorizontal: 8 },
-    picture: { overflow: 'hidden', marginTop: 4 },
+    // Over the strip below it, so words longer than the picture run on past its foot.
+    picture: { marginTop: 4, zIndex: 1 },
+    frame: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, overflow: 'hidden' },
     pictureTall: { height: PICTURE_TALL_H },
     figure: { position: 'absolute', left: 0, right: 0, top: 4, alignItems: 'center' },
     // Dark behind the words, so they read over his face.
@@ -550,10 +548,11 @@ const useStyles = makeStyles((AXM) => ({
         left: 0,
         right: 0,
         top: 0,
-        bottom: 0,
+        minHeight: '100%',
         justifyContent: 'center',
         paddingHorizontal: 8,
-        backgroundColor: 'rgba(0,0,0,0.62)',
+        paddingVertical: 4,
+        backgroundColor: 'rgba(0,0,0,0.78)',
     },
     greeting: {
         fontFamily: TYPE_ROLES.spoken.fontFamily,

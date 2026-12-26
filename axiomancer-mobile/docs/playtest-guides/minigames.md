@@ -33,7 +33,7 @@ Each kind starts its own session slice in `state/actions.ts` (`resolveCurrentMap
 | `blacksmith-forging` / `blacksmith-budget` | Forging phase, and the purse less what stands on the bill |
 | `blacksmith-tab-dice` / `blacksmith-tab-card` / `blacksmith-tab-iron` | The three tabs; the iron one only where the smith sells some |
 | `blacksmith-picture` / `blacksmith-smith` | His picture's window, and him in it; it shortens on a short screen |
-| `blacksmith-smith-line` | His own line over the picture, gone at the first touch |
+| `blacksmith-smith-line` (in `blacksmith-greeting`) | His own line over the picture, gone at the first touch |
 | `blacksmith-face-note` | What the held face does, in the same place, gone at the next touch |
 | `blacksmith-strip` / `blacksmith-trade-<verb>` / `blacksmith-trade-<verb>-price` | The two trades (`hone`, `temper`) and their prices; a price is red when the purse is short of it |
 | `blacksmith-bench` / `blacksmith-die-<color>` | The bench and a die's row on it; all four are open at once |
