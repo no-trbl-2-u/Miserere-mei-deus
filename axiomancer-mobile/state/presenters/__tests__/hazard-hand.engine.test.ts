@@ -30,12 +30,14 @@ import {
     playHalf,
     previewHalf,
     selectHazardHandVM,
+    selectHazardPost,
     takeBack,
     touchHalf,
     type HazardHalf,
     type HazardHalfPick,
     type HazardHandCardVM,
 } from '../hazard-hand.engine';
+import { hazardDieVM, type HazardDieVM } from '../hazard.engine';
 
 const HALVES: readonly HazardHalf[] = ['free', 'die'];
 const meadow = () => getHazardPuzzleCandidate(BREAKWATER_HAZARD_PUZZLES['bw-m2']!);
@@ -265,6 +267,14 @@ describe('two columns that never shuffle (341 A7)', () => {
         expect([left.length, right.length]).toEqual([4, 2]);
     });
 
+    it('past eight cards a side is full at half of them', () => {
+        const sides = (n: number) => {
+            const { left, right } = handColumns({ ...meadow(), hand: Array.from({ length: n }, () => 'haul'), reserve: [] }, []);
+            return [left.length, right.length];
+        };
+        expect([8, 9, 12, 13].map(sides)).toEqual([[4, 4], [5, 4], [6, 6], [7, 6]]);
+    });
+
     it('an undrawn card gives nothing away', () => {
         const s = open();
         const vm = selectHazardHandVM(s, handColumns(meadow(), []));
@@ -316,5 +326,36 @@ describe('what the screen reads', () => {
         const wind = uidOf(s, 'windread');
         const vm = selectHazardHandVM(playHalf(s, { uid: wind, half: 'free' }), handColumns(meadow(), []));
         expect([...vm.left, ...vm.right].map((c) => c.state)).toContain('locked');
+    });
+
+    it('CONFIRM locks no card that did nothing', () => {
+        const s = open();
+        const [wind, haul] = [uidOf(s, 'windread'), uidOf(s, 'haul')];
+        const played = playHalf(playHalf(s, { uid: wind, half: 'free' }), { uid: haul, half: 'free' });
+        const states = (session: HazardPuzzleSession) => {
+            const vm = selectHazardHandVM(session, handColumns(meadow(), []));
+            return [...vm.left, ...vm.right].map((c) => c.state);
+        };
+        const closed = confirmHazardPuzzle(played);
+        expect(closed.board.play.every((e) => e.applied)).toBe(true);
+        expect(states(closed)).toEqual(states(played));
+    });
+});
+
+describe('the post (341 A14, A15)', () => {
+    const dice = (kinds: readonly HazardDieVM['kind'][], spent: readonly number[] = []): HazardDieVM[] =>
+        kinds.map((kind, i) => hazardDieVM({ id: `d${i}`, kind, temporary: false, state: spent.includes(i) ? 'spent' : 'available' }));
+    const places = (vms: HazardDieVM[]) => selectHazardPost(vms).map((p) => [p.key, p.die.id, p.count]);
+
+    it('gives a used die no place, and up to six dice one each', () => {
+        expect(places(dice(['red', 'blue', 'gold'], [1]))).toEqual([['d0', 'd0', 1], ['d2', 'd2', 1]]);
+        expect(selectHazardPost(dice(['red', 'red', 'red', 'red', 'red', 'red']))).toHaveLength(6);
+    });
+
+    it('stacks seven or more by colour, the leftmost on top, and spreads them again at six', () => {
+        const seven = ['red', 'blue', 'red', 'gold', 'blue', 'red', 'red'] as const;
+        expect(places(dice(seven))).toEqual([['red', 'd0', 4], ['blue', 'd1', 2], ['gold', 'd3', 1]]);
+        expect(places(dice([...seven, 'red'], [0]))).toEqual([['blue', 'd1', 2], ['red', 'd2', 4], ['gold', 'd3', 1]]);
+        expect(selectHazardPost(dice(seven, [0]))).toHaveLength(6);
     });
 });

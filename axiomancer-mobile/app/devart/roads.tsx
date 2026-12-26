@@ -52,7 +52,7 @@ const STILL_CLOCK = { label: '0:00', urgent: false };
 function Hand({ hand }: { hand: HandCase }) {
     const { layout } = hand;
     const [session, setSession] = useState(() => createHazardPuzzleSession(layout, layout.route));
-    const { gold, refused, touch, dropDie } = useHandTouches(session, setSession);
+    const { gold, opened, refused, touch, dropDie } = useHandTouches(session, setSession);
     const { drag, ghost } = useHazardDrag();
     const columns = useMemo(() => handColumns(layout, []), [layout]);
     return (
@@ -66,6 +66,7 @@ function Hand({ hand }: { hand: HandCase }) {
                 confirmLabel={HAZARD_PUZZLE_CONFIRM_LABEL}
                 open={session.phase === 'playing'}
                 drag={drag}
+                opened={opened}
                 refused={refused}
                 onTouch={touch}
                 onHold={() => undefined}

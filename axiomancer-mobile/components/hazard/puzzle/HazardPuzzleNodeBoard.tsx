@@ -83,7 +83,7 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
         },
         [actions, session],
     );
-    const { gold, refused, touch, dropDie } = useHandTouches(session, commit);
+    const { gold, opened, refused, touch, dropDie } = useHandTouches(session, commit);
     const columns = useMemo(() => handColumns(layout, play.unlocks), [layout, play.unlocks]);
     useVerdictSound(session.result?.cleared ?? null);
 
@@ -122,6 +122,7 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
                 open={playing}
                 drag={drag}
                 dieRolls={dieRolls}
+                opened={opened}
                 refused={refused}
                 onTouch={touch}
                 onHold={inspect}
