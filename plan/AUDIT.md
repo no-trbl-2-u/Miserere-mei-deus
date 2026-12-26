@@ -102,6 +102,20 @@
 
 ## Pending
 
+### [ ] [finding] `pr-file-meds.mjs:152`: The echo match is a bare substring of the test path, base name and tested file name against all… (PR #2375 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2375 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2375#issuecomment-8084776626). `scripts/pr-file-meds.mjs:152`: [a1:logic][a1:seams][control] The echo match is a bare substring of the test path, base name and tested file name against all ticked-row text, with no tie to a backfill and no word boundary. A genuine "could-not-fail" MED on a new test is dropped whenever the PR ticks any row naming the tested file, and a `pass` verdict is final. `a.ts` matches inside `data.ts`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `pr-file-meds.test.mjs:455`: The git-reading `ticked()` is imported by no test; `run` tests inject a fake. (PR #2375 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2375 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2375#issuecomment-8084776626). `scripts/pr-file-meds.test.mjs:455`: [tests] The git-reading `ticked()` is imported by no test; `run` tests inject a fake. A wrong merge-subject regex or a swallowed git error disables the feature with every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `CombatEncounterPanel.tsx:300`: The new `if (relicOnly) save()` in `applyHazardOutcome` has no test that fails without it; the… (PR #2380 review, 2026-12-26)
 - category: tests
 - impact: 5
