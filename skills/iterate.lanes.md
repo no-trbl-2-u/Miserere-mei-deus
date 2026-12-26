@@ -412,6 +412,67 @@ the merge.
 
 Return cleanly with the PR URL. Loop's next tick re-audits.
 
+## lane: sweep-mode
+- hook: dimensions
+- when: only on `/iterate sweep`; plain `/iterate` skips this lane and keeps its one fix
+- run: the section below, in place of Steps 1 to 6 (spec 340, chunk 340.2)
+- return: continue
+
+### Sweep mode (`/iterate sweep`)
+
+A sweep closes up to twelve AUDIT rows of one area in one PR. It
+finds no new work: it drains what is filed.
+
+1. **Pick.** After Step 0, run `node scripts/audit-sweep.mjs pick`.
+   It prints `{ area, rows }`: up to 12 open rows of one area,
+   oldest first, one PR's review rows together. It never picks a
+   `content` row, a row noted in the last 30 days, a row an open PR
+   ticks, or a row naming a pipeline or content path
+   (`scripts/pr-policy.mjs`). Take its rows as they are; pick none
+   by hand. No rows: stop, nothing to sweep.
+2. **Check each row on `main` first,** before fixing anything. Read
+   the whole row and the live code (lesson `verify-gap-claims`).
+   - Already fixed, or not reproducible: tick it (`### [x]`) and
+     add `- closed <date>: <what shows it>` (the commit, test or
+     line that shows it).
+   - Waits on a person's word, a browser, a rendered baseline or
+     game writing: leave it open and add `- note <date>: looked at
+     and left open: <why>`. The note keeps the sweep off it for 30
+     days.
+   - Still true: it is fixed in step 3.
+3. **Build the fixes through delegated builders,** as `/next`
+   builds a chunk (`skills/next/build.md`): Sonnet by default, one
+   builder per workspace the fixes touch, each handed its rows
+   word for word. The lead gates and lands; it does not build.
+4. **Every new test is shown to fail.** The builder breaks the
+   code the test pins, sees the test fail, and restores it. The PR
+   body says so for each new test: the test, what was broken, the
+   failure seen. A test never seen to fail is not a fix.
+5. **An added test file that pins what already holds** carries
+   `// guard-test: <reason>` near its top, the reason naming the
+   AUDIT rows that asked for it; the `verify-gate` fails an added
+   test file that passes on the base without it.
+6. **Never reword a row.** Its title and `detail` stay word for
+   word (`scripts/pr-file-meds.mjs` files a reworded MED again).
+   Tick a fixed row and add `- closed <date>: fixed: <what>`.
+7. **A row the sweep could not finish** in the tick stays open and
+   unnoted, so the next sweep picks it again.
+8. **Gate and land as one PR.** The gates are the usual ones for
+   each workspace touched (Step 4) plus the root `npm test`. Run
+   the Retro (Step 5.5), then land one `loop:pr` PR from
+   `loop/iterate-sweep-<date>`:
+
+```bash
+git fetch origin main && git switch -c loop/iterate-sweep-<date> origin/main   # before step 3
+node scripts/loop-land.mjs open --verb iterate --slug sweep-<date> --size M --area <area> \
+  --title "fix: AUDIT sweep <date>, <n> rows (<area>)" --body-file "$body"
+```
+
+The body names every picked row with its outcome (fixed, closed
+with its reason, noted, or left unfinished) and, per new test, how
+it was shown to fail; it ends with its `Retro:` line. Then watch
+the checks (Step 7) and end (Step 8).
+
 ## Notes from the v1 skills/iterate.md (reference, not lanes)
 
 The v1 skill's own words outside its procedure: what its loop did
@@ -435,6 +496,7 @@ else is due (`skills/march.md` §4 Step 5).
 ```
 /iterate                    # full audit, ship the top finding
 /iterate audit              # audit-only; emit plan/AUDIT.md
+/iterate sweep              # up to 12 AUDIT rows of one area, one PR (lane sweep-mode)
 /iterate <focus>            # bias toward one category (see below)
 /loop 1h /iterate           # autonomous improvement loop
 ```
