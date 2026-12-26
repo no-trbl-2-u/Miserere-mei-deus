@@ -45,6 +45,7 @@ import { type CombatFx } from '@/components/combat/encounter/CombatCombatantPane
 import { CombatDie, combatDieFootprint } from '@/components/combat/encounter/CombatDie';
 import { RASTER_LAYER } from '@/components/combat/encounter/rasterLayer';
 import { CombatSummaryModal } from '@/components/combat/encounter/CombatSummaryModal';
+import { DefeatScreen } from '@/components/combat/encounter/DefeatScreen';
 import { VictoryScreen } from '@/components/combat/encounter/VictoryScreen';
 import { ARENA_PLATES_SHOWN, arenaBackdropFor } from '@/assets/images/combat';
 import { nodeArenaFor } from '@/state/exploration-maps';
@@ -1413,9 +1414,28 @@ export function CombatEncounterPanel({
                 />
             )}
 
-            {/* The summary: a defeat, or a spared foe's mercy ending. */}
-            {summary && mercyCheckSettled(live) && !fell && (
-                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} mercyLine={live.mercyCheck === 'spared' ? aftermathLine : undefined} causeLine={causeLine} onClose={handleExit} />
+            {/* A lost fight: the defeat screen, the last turns that lost it. */}
+            {summary && summary.outcome === 'defeat' && mercyCheckSettled(live) && (
+                <DefeatScreen
+                    headline={summary.headline}
+                    defeat={{
+                        foeName: vm.enemy.name,
+                        turn: live.turn,
+                        foeVitae: live.enemy.health,
+                        foeMaxVitae: live.enemy.maxHealth,
+                        playerMaxVitae: live.player.maxHealth,
+                        records: live.turnRecords ?? [],
+                        cause: summary.defeatCause,
+                    }}
+                    foeArt={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
+                    causeLine={causeLine}
+                    onClose={handleExit}
+                />
+            )}
+
+            {/* The summary: a spared foe's mercy ending. */}
+            {summary && summary.outcome !== 'defeat' && mercyCheckSettled(live) && !fell && (
+                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} mercyLine={live.mercyCheck === 'spared' ? aftermathLine : undefined} onClose={handleExit} />
             )}
 
             {/* drag ghost — persistently mounted after the first drag; dragShown

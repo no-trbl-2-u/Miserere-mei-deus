@@ -4962,6 +4962,12 @@
       "kind": "coupling",
       "from": "route:combat-encounter",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/defeat-screen.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/free-face.engine.ts"
     },
     {
@@ -5137,6 +5143,12 @@
       "from": "route:combat-encounter",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/defeat-screen.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6077,14 +6089,20 @@
     {
       "kind": "coupling",
       "from": "route:devdefeat",
-      "to": "area:Combat",
-      "file": "axiomancer-mobile/app/devdefeat/index.tsx"
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/assets/images/cards/index.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devdefeat",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/defeat-screen.engine.ts"
     },
     {
       "kind": "coupling",
       "from": "route:devdefeat",
       "to": "area:Combat",
-      "file": "axiomancer-mobile/components/combat/encounter/CombatSummaryModal.tsx"
+      "file": "axiomancer-mobile/app/devdefeat/index.tsx"
     },
     {
       "kind": "coupling",
@@ -6096,7 +6114,19 @@
       "kind": "coupling",
       "from": "route:devdefeat",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/defeat-screen.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devdefeat",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/spare-reward.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devdefeat",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/app/devdefeat/index.tsx"
     },
     {
       "kind": "coupling",
