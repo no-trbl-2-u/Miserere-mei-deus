@@ -26,7 +26,7 @@ export type { StoryBeat, StoryTrigger } from '../Story/story-beats';
 export { selectBestiary, BESTIARY_REGIONS } from './bestiary';
 export type { Bestiary, BestiaryRegion, BestiaryEntry, BestiaryRank, BestiaryState, RegionId } from './bestiary';
 
-export { claimHazardPuzzleOutcome, HAZARD_SCAR_FLAG_PREFIX } from './hazard-puzzle.claim';
+export { claimHazardPuzzleOutcome } from './hazard-puzzle.claim';
 export type { HazardPuzzleClaim } from './hazard-puzzle.claim';
 
 export {

@@ -245,20 +245,56 @@ describe('the paid rest (A8)', () => {
 
     it('is refused, with its reason, when the purse is short', () => {
         const state = hurt(5);
-        const quote = villageRestQuote(state.player, FRESH_VILLAGE_VISIT);
+        const quote = villageRestQuote(state.player, FRESH_VILLAGE_VISIT, state.flags);
         expect(quote).toEqual({ price: 6, heal: 25, refusal: "you can't cover the 6 it costs" });
         expect(restAtVillage(state, FRESH_VILLAGE_VISIT).ok).toBe(false);
     });
 
     it('is refused at full VITAE, and caps the heal at what is missing', () => {
-        expect(villageRestQuote({ health: 100, maxHealth: 100, currency: 50 }, FRESH_VILLAGE_VISIT).refusal)
+        expect(villageRestQuote({ health: 100, maxHealth: 100, currency: 50 }, FRESH_VILLAGE_VISIT, []).refusal)
             .toBe('your VITAE is already full');
-        expect(villageRestQuote({ health: 95, maxHealth: 100, currency: 50 }, FRESH_VILLAGE_VISIT).heal).toBe(5);
+        expect(villageRestQuote({ health: 95, maxHealth: 100, currency: 50 }, FRESH_VILLAGE_VISIT, []).heal).toBe(5);
     });
 
     it('clears dying, as a rest node heal does', () => {
         const r = restAtVillage({ ...hurt(10), dying: true }, FRESH_VILLAGE_VISIT);
         if (!r.ok) throw new Error('refused');
         expect(r.state.dying).toBeUndefined();
+    });
+
+    it('mends a hazard scar: the limit comes back, its flag goes, then the heal fills it', () => {
+        const base = hurt(10, 20);
+        const scarred: GameState = {
+            ...base,
+            player: { ...base.player, maxHealth: 92 },
+            flags: ['night-keepsake:kept', 'hazard-scar:5', 'hazard-scar:3'],
+        };
+        const r = restAtVillage(scarred, FRESH_VILLAGE_VISIT);
+        if (!r.ok) throw new Error('refused');
+        expect(r.scarMended).toBe(8);
+        expect(r.state.player).toMatchObject({ maxHealth: 100, health: 45, currency: 4 });
+        expect(r.state.flags).toEqual(['night-keepsake:kept']);
+        // The host's state is not written to.
+        expect(scarred.flags).toHaveLength(3);
+        expect(scarred.player.maxHealth).toBe(92);
+    });
+
+    it('lets a scarred player rest at full VITAE, and refuses an unscarred one as before', () => {
+        const base = hurt(10, 95);
+        const scarred: GameState = { ...base, player: { ...base.player, maxHealth: 95 }, flags: ['hazard-scar:5'] };
+        expect(villageRestQuote(scarred.player, FRESH_VILLAGE_VISIT, scarred.flags)).toEqual({ price: 6, heal: 5, refusal: null });
+        const r = restAtVillage(scarred, FRESH_VILLAGE_VISIT);
+        if (!r.ok) throw new Error('refused');
+        expect(r.state.player).toMatchObject({ maxHealth: 100, health: 100, currency: 4 });
+        expect(r.state.flags).toEqual([]);
+        // Mended and full, a second inn has nothing to sell.
+        expect(restAtVillage(r.state, FRESH_VILLAGE_VISIT)).toEqual({ ok: false, refusal: 'your VITAE is already full' });
+        expect(r.state.player.currency).toBe(4);
+    });
+
+    it('a short purse mends nothing', () => {
+        const base = hurt(5, 95);
+        const scarred: GameState = { ...base, player: { ...base.player, maxHealth: 95 }, flags: ['hazard-scar:5'] };
+        expect(restAtVillage(scarred, FRESH_VILLAGE_VISIT)).toEqual({ ok: false, refusal: "you can't cover the 6 it costs" });
     });
 });

@@ -34,7 +34,7 @@ import {
     HAZARD_SHILLINGS_REWARD,
     HAZARD_VITAE_REWARD,
 } from '@mechanics';
-import { appendAcquiredCard, HAZARD_CARD_FLAG_PREFIX, hazardDeckBag } from '@mechanics';
+import { appendAcquiredCard, HAZARD_CARD_FLAG_PREFIX, HAZARD_SCAR_FLAG_PREFIX, hazardDeckBag } from '@mechanics';
 import type { HazardRouteKey, HazardSessionState } from '@mechanics';
 import { resolveMinigameSeed, resolveMinigameString } from '../minigame-seeds';
 import { armDeathReturn } from '../death-return';
@@ -53,16 +53,6 @@ export interface MobileHazardSlice {
 export const EMPTY_HAZARD_SLICE: MobileHazardSlice = Object.freeze({ session: null });
 
 /**
- * Flag prefix recording an unhealed max-VITAE scar from the `maxhp`
- * consequence. The suffix is the magnitude of max-VITAE lost. The scar
- * is also baked into `player.maxHealth` at claim (the live effect); the
- * flag is the durable record a rest reads to restore the loss
- * toward baseline. Mobile-only adapter — `axiomancer-mechanics` owns no
- * scar-recovery truth.
- */
-export const HAZARD_SCAR_FLAG_PREFIX = 'hazard-scar:';
-
-/**
  * Flag prefix recording an out-of-combat death. One flag is
  * stamped per fatal Hazard crossing — a crossing whose net VITAE swing
  * would drop the player to `health <= 0` by the engine's `isDefeated`
@@ -71,17 +61,6 @@ export const HAZARD_SCAR_FLAG_PREFIX = 'hazard-scar:';
  * a future deaths-this-save surface reads; engine owns no death counter.
  */
 export const HAZARD_DEATH_FLAG_PREFIX = 'hazard-death:';
-
-/** Sum the banked max-VITAE loss across all unhealed scar flags. */
-export function bankedScarMagnitude(flags: readonly string[]): number {
-    let total = 0;
-    for (const flag of flags) {
-        if (!flag.startsWith(HAZARD_SCAR_FLAG_PREFIX)) continue;
-        const magnitude = Number.parseInt(flag.slice(HAZARD_SCAR_FLAG_PREFIX.length), 10);
-        if (Number.isFinite(magnitude) && magnitude > 0) total += magnitude;
-    }
-    return total;
-}
 
 /** Count the out-of-combat deaths recorded across all tombstone flags. */
 export function hazardDeathCount(flags: readonly string[]): number {
