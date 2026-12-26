@@ -14,7 +14,7 @@ import type { AppStore } from '../store';
 import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode } from '@mechanics';
 
 import { readCurrentNodeId } from '../actions';
-import { getMapLayout } from '@/state/exploration-maps';
+import { getMapLayout, roadBends } from '@/state/exploration-maps';
 import type { MapSheet } from '@/state/exploration-maps';
 import { FALLBACK_SHEET, LEGACY_SHEET_SIZE } from '@/state/exploration-maps/sheet';
 import { freezeViewModel } from './freeze';
@@ -124,6 +124,12 @@ export interface ExplorationEdge {
      * itself open the first time it is drawn without it (phase ET1b).
      */
     held?: boolean;
+    /**
+     * The points the road is drawn through, in order from `fromId`, when it
+     * bends round a place it does not join (`MapLayout.bends`). Absent when it
+     * is drawn straight.
+     */
+    bends?: readonly { x: number; y: number }[];
 }
 
 export interface ExplorationAction {
@@ -473,6 +479,7 @@ function buildEdges(
     locked: readonly string[],
     blockedReason: (a: string, b: string) => string | null,
     isHeld: (a: string, b: string) => boolean = () => false,
+    bendsOf: (a: string, b: string) => readonly { x: number; y: number }[] = () => [],
 ): ExplorationEdge[] {
     const edges: ExplorationEdge[] = [];
     const seen = new Set<string>();
@@ -489,6 +496,7 @@ function buildEdges(
             // as untrodden).
             const traveled = spent.has(node.id) && spent.has(target);
             const isLocked = locked.includes(node.id) || locked.includes(target);
+            const bends = bendsOf(node.id, target);
             edges.push({
                 fromId: node.id,
                 toId: target,
@@ -497,6 +505,7 @@ function buildEdges(
                 lateral: !isForward(node.id, target),
                 blocked: blockedReason(node.id, target) !== null,
                 held: isHeld(node.id, target),
+                ...(bends.length > 0 ? { bends } : {}),
             });
         }
     }
@@ -858,7 +867,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
     const farActs = [...farWalk].filter(([, how]) => how === 'acts').map(([id]) => id);
     const farOptions = buildOptions(metaById, orderById, farActs, currentNodeId, layout.sheet, readCurrency(state));
     const actions = buildActions(options);
-    const edges = buildEdges(def.nodes, forward, spent, locked, blockedReason, (a, b) => isRoadHeld(def, world.currentMap, a, b));
+    const edges = buildEdges(def.nodes, forward, spent, locked, blockedReason, (a, b) => isRoadHeld(def, world.currentMap, a, b), (a, b) => roadBends(layout, a, b));
 
     return freezeViewModel({
         continent: layout.continent,
