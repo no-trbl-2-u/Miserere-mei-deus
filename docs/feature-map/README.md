@@ -58,6 +58,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Devart Rooms | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart Rooms") |
 | Devdefeat | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devdefeat") |
 | Devframes | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devframes") |
+| Devlevelup | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devlevelup") |
 | The hazard puzzle demos | dev route | yes | yes | yes | yes | no |
 | Devspare | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devspare") |
 | Devvictory | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devvictory") |
@@ -69,6 +70,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 
 - Game Over (`route:game-over`)
 - Devdefeat (`route:devdefeat`)
+- Devlevelup (`route:devlevelup`)
 - Devspare (`route:devspare`)
 - Devvictory (`route:devvictory`)
 
@@ -148,5 +150,6 @@ Features with no name from `game-model.md` vocabulary; each keeps its path-deriv
 - Devart Rooms (`route:devart/rooms`)
 - Devdefeat (`route:devdefeat`)
 - Devframes (`route:devframes`)
+- Devlevelup (`route:devlevelup`)
 - Devspare (`route:devspare`)
 - Devvictory (`route:devvictory`)

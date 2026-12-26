@@ -53,8 +53,8 @@ test('no written hazard may scroll, and thirteen cards must', () => {
     assert.equal(scrollRule('crowd', short), 'may')
 })
 
-test('checks the seven hazards, every card and a crowd, on both phones', () => {
+test('checks the seven hazards, every card and a crowd, on three phones and a short window', () => {
     assert.equal(HAND_IDS.filter((id) => id.startsWith('bw-')).length, 7)
     for (const id of ['every-card', 'crowd', 'crowd-13']) assert.ok(HAND_IDS.includes(id))
-    assert.deepEqual(HAND_VIEWPORTS.map((v) => `${v.width}x${v.height}`), ['360x740', '390x844'])
+    assert.deepEqual(HAND_VIEWPORTS.map((v) => `${v.width}x${v.height}`), ['360x740', '390x844', '375x667', '1280x720'])
 })

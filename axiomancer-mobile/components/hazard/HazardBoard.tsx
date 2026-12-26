@@ -15,7 +15,7 @@
  */
 
 import React, { useCallback, useRef } from 'react';
-import { StyleSheet, Text, View, useWindowDimensions } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { playEffect } from '@/lib/platform/audio';
 import { Haptics } from '@/lib/platform/haptics';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -40,7 +40,6 @@ import { HazardHeader } from './HazardHeader';
 import { LiveMeter } from './HazardMeters';
 import { HazardTray, HazardTrashBin } from './HazardTray';
 import { HZ } from './palette';
-import { boardFit } from './hazardBoardFit';
 import { dieFits, handFan, measureRect, rectContains } from './hazardDrop';
 import type { DragController, DragPayload } from './hazardDrop';
 import { useVerdictSound } from './useVerdictSound';
@@ -82,8 +81,6 @@ export const HazardBoard = React.memo(function HazardBoard({
 }: HazardBoardProps) {
     const AXM = usePalette();
     const styles = useStyles();
-    const window = useWindowDimensions();
-    const fit = boardFit(window, vm.play.length);
     const playAreaRef = useRef<View | null>(null);
     const trashRef = useRef<View | null>(null);
     const stagedRefs = useRef(new Map<string, View | null>());
@@ -214,17 +211,18 @@ export const HazardBoard = React.memo(function HazardBoard({
 
     return (
         <View style={styles.root} testID="hazard-board">
-            <HazardHeader vm={vm} sceneHeight={fit.storyHeight} />
+            <HazardHeader vm={vm} />
 
             <LiveMeter vm={vm} />
 
 
             <HazardTray vm={vm} drag={drag} />
 
-            {/* play area */}
+            {/* play area: as tall as its staged cards and their APPLY buttons ask,
+                never shorter; the story strip in the header gives up the room */}
             <View
                 ref={playAreaRef}
-                style={[styles.playArea, { minHeight: vm.play.length ? fit.playNeed : undefined, borderColor: vm.play.length ? `${HZ.acid}88` : AXM.ash }]}
+                style={[styles.playArea, { borderColor: vm.play.length ? `${HZ.acid}88` : AXM.ash }]}
                 testID="hazard-play-area"
             >
                 <View style={styles.playHead}>
@@ -268,11 +266,11 @@ export const HazardBoard = React.memo(function HazardBoard({
                         ))}
                     </View>
                 )}
-                <Text style={styles.playHint} numberOfLines={fit.hintLines}>{HAZARD_RESOLVE_HINT}</Text>
+                <Text style={styles.playHint}>{HAZARD_RESOLVE_HINT}</Text>
             </View>
 
             {/* hand dock + trash bin + PLAY button */}
-            <View style={styles.dock}>
+            <View style={styles.dock} testID="hazard-dock">
                 {/* trash bin — drag a card here to scrap it for its SALVAGE */}
                 <HazardTrashBin binRef={trashRef} dragging={drag.active?.type === 'card'} />
                 <View style={styles.fan} testID="hazard-hand">
@@ -314,7 +312,7 @@ export const HazardBoard = React.memo(function HazardBoard({
 
 const useStyles = makeStyles((AXM) => ({
     root: { flex: 1, backgroundColor: HUE.inkBg },
-    playArea: { flex: 1, marginHorizontal: 10, marginVertical: 8, borderWidth: 1.5, borderStyle: 'dashed', backgroundColor: 'rgba(134,168,33,0.04)', paddingHorizontal: 8, paddingVertical: 7 },
+    playArea: { flexGrow: 1, flexShrink: 0, marginHorizontal: 10, marginVertical: 8, borderWidth: 1.5, borderStyle: 'dashed', backgroundColor: 'rgba(134,168,33,0.04)', paddingHorizontal: 8, paddingVertical: 7 },
     playHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 },
     playLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.button.letterSpacing},
     deckCounts: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 10, color: AXM.bone},
@@ -323,6 +321,6 @@ const useStyles = makeStyles((AXM) => ({
     playCards: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, justifyContent: 'center', alignContent: 'flex-start' },
     stagedCol: { alignItems: 'center', gap: 3 },
     playHint: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10, color: AXM.bone, textAlign: 'center', marginTop: 4 },
-    dock: { height: 164, borderTopWidth: 1, borderTopColor: AXM.ash },
+    dock: { height: 164, flexShrink: 0, borderTopWidth: 1, borderTopColor: AXM.ash },
     fan: { ...StyleSheet.absoluteFillObject, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8 },
 }));

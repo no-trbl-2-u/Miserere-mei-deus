@@ -30,6 +30,8 @@ const ITEM_ART = 100;
 /** The new card of an upgrade or a change: the size the upgrade screen gives an old card. */
 const GIFT_CARD_W = 92;
 const GIFT_CARD_H = 135;
+/** Room over a gifted card for the badge that stands out of its top corner, so it clears the panel's edge. */
+const BADGE_ROOM = 14;
 /** The falling coins' square painting has a heap at its foot: the frame shows the heap alone, as shares of the square. */
 const HEAP_ART = 220;
 const HEAP = { left: 0.23, top: 0.752, width: 0.5, height: 0.248 };
@@ -182,7 +184,7 @@ const useStyles = makeStyles((AXM) => ({
     gift: { flex: 5, alignItems: 'center', paddingHorizontal: 4 },
     left: { flex: 4, alignItems: 'center', paddingHorizontal: 4 },
     rule: { width: StyleSheet.hairlineWidth, alignSelf: 'stretch', marginVertical: 10, backgroundColor: AXM.ash },
-    picture: { height: GIFT_CARD_H + 5, alignItems: 'center', justifyContent: 'center' },
+    picture: { height: GIFT_CARD_H + BADGE_ROOM, paddingTop: BADGE_ROOM - 4, alignItems: 'center', justifyContent: 'center' },
     light: {
         width: LIGHT,
         height: LIGHT,

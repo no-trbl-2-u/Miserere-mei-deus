@@ -3,20 +3,25 @@
  * card, the post, each die and CONFIRM go on a screen of a given size. Pure,
  * so a test can check that nothing overlaps and nothing is cut.
  *
- * The design is drawn at 390 by 844. A narrower screen scales it, a shorter
- * one shortens the road, and a card half never drops under a finger's height.
+ * The design is drawn at 390 by 844. A narrower screen scales it, a wider one
+ * scales it only as far as its height allows, a shorter one shortens the road,
+ * and a card half never drops under a finger's height.
  */
 
 import { ROAD_HEIGHT, ROAD_MIN_HEIGHT } from '../road/road.geometry';
 
 /** The least of the road that shows, so twelve open cards fit under it at 390 by 844. Past that the cards scroll. */
 const ROAD_SHOWN = 294;
+/** The least of it on a short screen, down from the light, so four open cards to a side still fit. */
+const ROAD_LEAST = 230;
 /** A folded card's one line. */
 const FOLD = 28;
 
 const DESIGN_WIDTH = 390;
 /** The widest the screen is drawn; a wider window centres it. */
 const MAX_WIDTH = 520;
+/** The height the design needs at full road and four cards to a side; a window under it is not drawn wider than the design. */
+const WIDE_HEIGHT = 706;
 
 const HEADER = 48;
 /** The post starts this far above the cards, where he stands on it. */
@@ -37,6 +42,8 @@ const CONFIRM_INSET = 20;
 const FOOT = 26;
 /** A column always has room for this many cards. */
 const MIN_ROWS = 4;
+/** And for this many at the very least, whatever is left of the road. */
+const LEAST_ROWS = 2;
 const MIN_SLOTS = 3;
 const DIE = 28;
 const DIE_SMALL = 22;
@@ -99,7 +106,7 @@ export interface HandInsets {
  * Outputs: every fixed box, in points from the screen's top left.
  */
 export function handFit(width: number, height: number, rows: number, insets: HandInsets = { top: 0, bottom: 0 }): HandFit {
-    const wide = Math.min(width, MAX_WIDTH);
+    const wide = Math.min(width, MAX_WIDTH, Math.max(DESIGN_WIDTH, (height * DESIGN_WIDTH) / WIDE_HEIGHT));
     const s = wide / DESIGN_WIDTH;
     const x0 = (width - wide) / 2;
     const nameHeight = NAME * s;
@@ -112,7 +119,8 @@ export function handFit(width: number, height: number, rows: number, insets: Han
     const roadY = insets.top + HEADER * s;
     const cardsEnd = confirmY - CONFIRM_GAP * s;
     const room = cardsEnd - POST_RISE * s - roadY;
-    const roadShown = Math.min(ROAD_HEIGHT * s, Math.max(ROAD_SHOWN * s, room - stack(Math.max(MIN_ROWS, rows))));
+    const least = Math.min(Math.max(ROAD_LEAST * s, Math.min(ROAD_SHOWN * s, room - stack(MIN_ROWS))), Math.max(0, room - stack(LEAST_ROWS)));
+    const roadShown = Math.min(ROAD_HEIGHT * s, Math.max(least, room - stack(Math.max(MIN_ROWS, rows))));
     const post: Box = { x: x0 + POST_LEFT * s, y: roadY + roadShown, width: POST_WIDTH * s, height: cardsEnd - roadY - roadShown };
 
     return {

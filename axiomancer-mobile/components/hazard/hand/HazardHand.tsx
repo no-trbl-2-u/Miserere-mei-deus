@@ -19,7 +19,15 @@ import type { HazardPuzzleGoal } from '@mechanics';
 
 import type { HazardDieRoll } from '@/state/presenters/hazard.engine';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
-import { selectHazardPost, type HazardHalf, type HazardHandCardVM, type HazardHandVM } from '@/state/presenters/hazard-hand.engine';
+import {
+    holdHazardPost,
+    isHazardStack,
+    selectHazardPost,
+    type HazardHalf,
+    type HazardHandCardVM,
+    type HazardHandVM,
+    type HazardPostPlace,
+} from '@/state/presenters/hazard-hand.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { usePalette } from '@/theme/runtime';
 
@@ -70,7 +78,7 @@ type Column = readonly { card: HazardHandCardVM; box: Box; folded: boolean }[];
 /** What moves when a card locks or a die is spent: the folded cards, and the post's places. */
 interface Shape {
     folded: ReadonlySet<string>;
-    post: readonly string[];
+    post: readonly HazardPostPlace[];
 }
 
 export function HazardHand(props: HazardHandProps) {
@@ -92,10 +100,11 @@ export function HazardHand(props: HazardHandProps) {
     const { scale: s } = fit;
 
     const post = selectHazardPost(vm.dice);
+    const postKey = post.map((p) => p.key).join();
     const locked = [...vm.left, ...vm.right].flatMap((c) => (c.state === 'locked' && c.uid !== opened ? [c.uid] : []));
     const foldedKey = locked.join();
-    const postKey = post.map((p) => p.key).join();
-    const wanted = useMemo((): Shape => ({ folded: new Set(foldedKey.split(',')), post: postKey === '' ? [] : postKey.split(',') }), [foldedKey, postKey]);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- `postKey` is `post`'s places, and what is on them is read live.
+    const wanted = useMemo((): Shape => ({ folded: new Set(foldedKey.split(',')), post }), [foldedKey, postKey]);
     const shape = useSettled(wanted, fingers > 0 || drag.active !== null);
 
     const column = (side: 'left' | 'right'): Column => {
@@ -109,7 +118,7 @@ export function HazardHand(props: HazardHandProps) {
     const foot = Math.max(...cards.filter((c) => c.card.state !== 'undrawn' || vm.drawLabel).map((c) => c.box.y + c.box.height));
     const scrolls = foot > fit.cards.y + fit.cards.height + 0.5;
 
-    const stacked = post.some((p) => p.count > 1);
+    const stacked = shape.post.some(isHazardStack);
     const slots = postFit(fit, shape.post.length, stacked);
     const label = stacked ? STACK_LABEL * s : 0;
 
@@ -118,7 +127,10 @@ export function HazardHand(props: HazardHandProps) {
             if (payload.type !== 'die' || (x < 0 && y < 0)) return;
             const root = await measureRect(rootRef);
             if (!root) return;
-            const under = cards.find(({ card, box }) => card.state !== 'undrawn' && rectContains(box, x - root.x, y - root.y + scrolled.current, DROP_PAD));
+            const [dx, dy] = [x - root.x, y - root.y];
+            // A card scrolled away still has its box, over the road or under CONFIRM.
+            if (!rectContains(fit.cards, dx, dy, DROP_PAD)) return;
+            const under = cards.find(({ card, box }) => card.state !== 'undrawn' && rectContains(box, dx, dy + scrolled.current, DROP_PAD));
             if (under && under.card.state !== 'undrawn') onDropDie(under.card.uid, payload.dieId);
         },
         // eslint-disable-next-line react-hooks/exhaustive-deps -- `cards` is these, laid out.
@@ -181,9 +193,10 @@ export function HazardHand(props: HazardHandProps) {
                 ) : null}
             </ScrollView>
             <Post fit={fit} slots={slots} />
-            {post.map(({ key, die, count }) => {
-                const slot = slots.slots[shape.post.indexOf(key)];
-                if (!slot) return null;
+            {holdHazardPost(shape.post, vm.dice).map((held, i) => {
+                const slot = slots.slots[i];
+                if (!held || !slot) return null;
+                const { key, die, count } = held;
                 return (
                     <Animated.View key={key} layout={slide} style={at(dieBox(slot, slots.dieSize, label))}>
                         <TrayDie die={die} drag={drag} ghosted={count === 1 && drag.active?.type === 'die' && drag.active.dieId === die.id} roll={dieRolls?.[die.id]} size={slots.dieSize} plain />

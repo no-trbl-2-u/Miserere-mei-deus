@@ -9,7 +9,8 @@
 // (uncapped — the whole hand can stage), drags mana dice onto staged
 // cards, presses PLAY (which auto-applies the staged set), taps
 // through the O/X stamps, the outcome modal, and the rewards ledger —
-// for BOTH routes. Asserts the no-re-cast doctrine (identical die ids
+// for BOTH routes. With four cards staged it checks, on each phone size, that
+// every APPLY and the PLAY disc stand whole and apart. Asserts the no-re-cast doctrine (identical die ids
 // across all three rounds) and the full phase order along the way.
 // Then it opens the puzzle's two-column hand on the dev gallery, checks that
 // every opening is whole at 360 by 740 and 390 by 844, and touches a card
@@ -34,7 +35,7 @@ import { readFile, mkdir, stat } from 'node:fs/promises'
 import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { openDevSection } from './dev-section.mjs'
-import { fitProblems, HAND_IDS, HAND_VIEWPORTS, readHand, scrollRule } from './lib/hazard-fit.mjs'
+import { BOARD_VIEWPORTS, fitProblems, HAND_IDS, HAND_VIEWPORTS, readBoard, readHand, scrollRule } from './lib/hazard-fit.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -193,6 +194,25 @@ async function discardCount(page) {
     return match ? Number(match[1]) : 0
 }
 
+/** Four staged cards: every APPLY can be pressed, and PLAY stands whole and clear of them, on each phone size. */
+async function checkBoardFit(page) {
+    const wrong = []
+    for (const viewport of BOARD_VIEWPORTS) {
+        await page.setViewportSize(viewport)
+        await page.waitForTimeout(400)
+        const seen = await readBoard(page)
+        const size = `${viewport.width} by ${viewport.height}`
+        if (seen.applies !== 4) fail(`the board fit needs four staged cards, saw ${seen.applies}`)
+        const problems = [...fitProblems(seen, viewport), ...seen.covered.map((c) => `${c} is covered`)]
+        await shot(page, `board-fit-${viewport.width}x${viewport.height}`)
+        if (problems.length > 0) wrong.push(`the board at ${size}: ${problems.join('; ')}`)
+        else log(`four staged cards fit at ${size}`)
+    }
+    await page.setViewportSize(VIEWPORT)
+    await page.waitForTimeout(400)
+    if (wrong.length > 0) fail(wrong.join('\n'))
+}
+
 async function playOneRound(page, round) {
     const playArea = page.getByTestId('hazard-play-area')
 
@@ -242,6 +262,7 @@ async function playOneRound(page, round) {
     if (staged === 0) fail(`round ${round}: nothing staged`)
     log(`round ${round}: staged ${staged} cards`)
     await shot(page, `round${round}-staged`)
+    if (round === 1) await checkBoardFit(page)
 
     // Drag every usable die onto each staged card until one sticks
     // (the engine rejects colour mismatches — that's part of the test).
