@@ -3477,6 +3477,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/deck",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -3555,7 +3561,19 @@
       "kind": "coupling",
       "from": "route:(tabs)/deck",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -3568,6 +3586,12 @@
       "from": "route:(tabs)/deck",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/deck.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -3604,6 +3628,12 @@
       "from": "route:(tabs)/deck",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4305,6 +4335,12 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -4377,6 +4413,12 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -4389,6 +4431,12 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/card-upgrade.engine.ts"
     },
     {
@@ -4396,6 +4444,12 @@
       "from": "route:blacksmith",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4420,6 +4474,12 @@
       "from": "route:blacksmith",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4515,6 +4575,12 @@
       "kind": "coupling",
       "from": "route:cache",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -4587,13 +4653,31 @@
       "kind": "coupling",
       "from": "route:cache",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
       "kind": "coupling",
       "from": "route:cache",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4618,6 +4702,12 @@
       "from": "route:cache",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4725,6 +4815,12 @@
       "kind": "coupling",
       "from": "route:card-reward",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -4803,6 +4899,12 @@
       "kind": "coupling",
       "from": "route:card-reward",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -4815,6 +4917,12 @@
       "kind": "coupling",
       "from": "route:card-reward",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/card-upgrade.engine.ts"
     },
     {
@@ -4822,6 +4930,12 @@
       "from": "route:card-reward",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4858,6 +4972,12 @@
       "from": "route:card-reward",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -5139,6 +5259,12 @@
       "kind": "coupling",
       "from": "route:combat-encounter",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -5271,6 +5397,12 @@
       "kind": "coupling",
       "from": "route:combat-encounter",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/lib/fightRecorder.ts"
     },
     {
@@ -5313,6 +5445,12 @@
       "kind": "coupling",
       "from": "route:combat-encounter",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/card-upgrade.engine.ts"
     },
     {
@@ -5326,6 +5464,12 @@
       "from": "route:combat-encounter",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/defeat-screen.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -5404,6 +5548,12 @@
       "from": "route:combat-encounter",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6597,6 +6747,12 @@
       "kind": "coupling",
       "from": "route:devvictory",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -6681,6 +6837,12 @@
       "kind": "coupling",
       "from": "route:devvictory",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -6693,6 +6855,12 @@
       "kind": "coupling",
       "from": "route:devvictory",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/card-upgrade.engine.ts"
     },
     {
@@ -6700,6 +6868,12 @@
       "from": "route:devvictory",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6748,6 +6922,12 @@
       "from": "route:devvictory",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7389,6 +7569,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -7473,7 +7659,19 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7486,6 +7684,12 @@
       "from": "route:quest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7516,6 +7720,12 @@
       "from": "route:quest",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7605,6 +7815,12 @@
       "kind": "coupling",
       "from": "route:rest",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -7677,7 +7893,19 @@
       "kind": "coupling",
       "from": "route:rest",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7690,6 +7918,12 @@
       "from": "route:rest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7714,6 +7948,12 @@
       "from": "route:rest",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -8169,6 +8409,12 @@
       "kind": "coupling",
       "from": "route:village/shop",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -8247,13 +8493,31 @@
       "kind": "coupling",
       "from": "route:village/shop",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
       "kind": "coupling",
       "from": "route:village/shop",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -8290,6 +8554,12 @@
       "from": "route:village/shop",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
