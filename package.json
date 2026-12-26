@@ -39,6 +39,7 @@
     "puzzle:times": "node scripts/puzzle-times.mjs",
     "api": "node scripts/api.mjs",
     "perf:audit": "node scripts/perf-audit.mjs",
+    "audit:flow": "node scripts/audit-flow.mjs",
     "measured:truth": "node scripts/measured-truth.mjs",
     "sim:run": "node scripts/sim-run.mjs",
     "sim:breaks": "node scripts/sim-breaks.mjs",

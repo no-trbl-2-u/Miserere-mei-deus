@@ -102,6 +102,55 @@
 
 ## Pending
 
+### [ ] [process] `HazardOverlays.tsx:313`: The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it… (PR #2372 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2372 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2372#issuecomment-8081364735). `axiomancer-mobile/components/hazard/HazardOverlays.tsx:313`: [control] The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it was a fixed `height`), but `H` at `HazardCard.tsx:256` still counts only two effect lines. In the flex:1 centred box above `HazardStatKey`, a two-effect card (for example RE-CAST plus a die, with a draw) can exceed the box at 375x667 and clip. The PR has no 375 screenshot and no test measures it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `audit-flow.test.mjs:158`: A14's "the digest's entry carries the AUDIT line" is not proven by a test of an entry: the test… (PR #2396 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2396 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2396#issuecomment-8088367996). `scripts/audit-flow.test.mjs:158`: [tests] A14's "the digest's entry carries the AUDIT line" is not proven by a test of an entry: the test builds the entry from `flowLine()` itself and parses it, so it checks the parser and its own template.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `audit-flow.test.mjs:155`: The skill-text regexes pin exact prose in `skills/digest.md`; they prove the wording exists, not… (PR #2396 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2396 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2396#issuecomment-8088367996). `scripts/audit-flow.test.mjs:155`: [tests] The skill-text regexes pin exact prose in `skills/digest.md`; they prove the wording exists, not that the line is first in `Needs you` of a real entry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `iterate.lanes.md:463`: The Sweep-mode branch-date edit (UTC day) is a prose change on a path no `verify-*` workflow… (PR #2396 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2396 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2396#issuecomment-8088367996). `skills/iterate.lanes.md:463`: [tests] The Sweep-mode branch-date edit (UTC day) is a prose change on a path no `verify-*` workflow covers, with no test in the diff. Low risk.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `pr-file-meds.mjs:152`: The echo match is a bare substring of the test path, base name and tested file name against all… (PR #2375 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2375 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2375#issuecomment-8084776626). `scripts/pr-file-meds.mjs:152`: [a1:logic][a1:seams][control] The echo match is a bare substring of the test path, base name and tested file name against all ticked-row text, with no tie to a backfill and no word boundary. A genuine "could-not-fail" MED on a new test is dropped whenever the PR ticks any row naming the tested file, and a `pass` verdict is final. `a.ts` matches inside `data.ts`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `pr-file-meds.test.mjs:455`: The git-reading `ticked()` is imported by no test; `run` tests inject a fake. (PR #2375 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2375 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2375#issuecomment-8084776626). `scripts/pr-file-meds.test.mjs:455`: [tests] The git-reading `ticked()` is imported by no test; `run` tests inject a fake. A wrong merge-subject regex or a swallowed git error disables the feature with every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatEncounterPanel.tsx:300`: The new `if (relicOnly) save()` in `applyHazardOutcome` has no test that fails without it; the… (PR #2380 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2380 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2380#issuecomment-8090679670). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:300`: [tests] The new `if (relicOnly) save()` in `applyHazardOutcome` has no test that fails without it; the elite-relic test calls `settleEliteRelicAction` directly, so XP and shillings saved with the owed relic are unpinned.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `combat-round-looks.test.mjs:55`: The node test covers only the pure judges and a stub-page `bossCardFits`. (PR #2401 review, 2026-12-26)
 - category: tests
 - impact: 5
@@ -175,33 +224,37 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-26: fixed: A7 now requires that more than 50 turns of the 200 fights healed (274 of 807 do), so the healing half of the sum is exercised.
 
-### [ ] [tests] `telemetry.test.mjs:480`: The new half-written-state test passes on the merge base and the PR does not change telemetry.mjs… (PR #2366 review, 2026-12-25)
+### [x] [tests] `telemetry.test.mjs:480`: The new half-written-state test passes on the merge base and the PR does not change telemetry.mjs… (PR #2366 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `.claude/hooks/telemetry.test.mjs:480`: [tests] The new half-written-state test passes on the merge base and the PR does not change telemetry.mjs, so it pins existing behaviour and cannot catch a regression in this change.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
 
-### [ ] [tests] `plan-check.test.mjs:1`: could-not-fail: the new footgun-cap cases pass on the base because no plan-check source is in the… (PR #2366 review, 2026-12-25)
+### [x] [tests] `plan-check.test.mjs:1`: could-not-fail: the new footgun-cap cases pass on the base because no plan-check source is in the… (PR #2366 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `scripts/__tests__/plan-check.test.mjs:1`: [tests] could-not-fail: the new footgun-cap cases pass on the base because no plan-check source is in the diff.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
 
-### [ ] [tests] `narrative-extract.test.mjs:1`: could-not-fail: the new --check exit 0/1 case passes on the base; narrative-extract.mjs is… (PR #2366 review, 2026-12-25)
+### [x] [tests] `narrative-extract.test.mjs:1`: could-not-fail: the new --check exit 0/1 case passes on the base; narrative-extract.mjs is… (PR #2366 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `scripts/narrative-extract.test.mjs:1`: [tests] could-not-fail: the new --check exit 0/1 case passes on the base; narrative-extract.mjs is unchanged.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
 
-### [ ] [tests] `retro-report.test.mjs:1`: could-not-fail: the merged-PR count cases pass on the base because retro-report.mjs is not in the… (PR #2366 review, 2026-12-25)
+### [x] [tests] `retro-report.test.mjs:1`: could-not-fail: the merged-PR count cases pass on the base because retro-report.mjs is not in the… (PR #2366 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `scripts/plan/retro-report.test.mjs:1`: [tests] could-not-fail: the merged-PR count cases pass on the base because retro-report.mjs is not in the diff; scripts/pr-retro.test.mjs (--dry-run) and scripts/skill-tune/card-reserve.test.mjs (shuffled A/B ballots) have the same result.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
 
 ### [ ] [process] `index.tsx:151`: The shadow guard `picture !== null && !wholePicture` also draws it under the goods moment's gold… (PR #2356 review, 2026-12-25)
 - category: process

@@ -17,6 +17,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Settings | route | yes | yes | no | yes | no |
 | The Anvil | route | yes | yes | yes | yes | no |
 | Loot cache | route | yes | yes | yes | yes | no |
+| Card Reward | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Card Reward") |
 | Chapter Complete | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Chapter Complete") |
 | Character Select | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Character Select") |
 | Encounter | route | yes | yes | yes | yes | no |
@@ -53,6 +54,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | The world | engine area | yes | yes | yes | yes | no |
 | The dev menu | dev route | yes | yes | yes | yes | no |
 | Devart | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart") |
+| Devart Roads | dev route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart Roads") |
 | Devart Rooms | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart Rooms") |
 | Devdefeat | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devdefeat") |
 | Devframes | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devframes") |
@@ -81,6 +83,7 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 
 - The Anvil (`route:blacksmith`)
 - Loot cache (`route:cache`)
+- Card Reward (`route:card-reward`)
 - Chapter Complete (`route:chapter-complete`)
 - Cutscene (`route:cutscene`)
 - Death Return (`route:death-return`)
@@ -95,6 +98,7 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 - Village Shop (`route:village/shop`)
 - The Labyrinth (`route:labyrinth`)
 - Devart (`route:devart`)
+- Devart Roads (`route:devart/roads`)
 - Devart Rooms (`route:devart/rooms`)
 - Devdefeat (`route:devdefeat`)
 - Devframes (`route:devframes`)
@@ -114,6 +118,7 @@ Features with no name from `game-model.md` vocabulary; each keeps its path-deriv
 - Inventory (`route:(tabs)/inventory`)
 - Memoir (`route:(tabs)/memoir`)
 - Settings (`route:(tabs)/settings`)
+- Card Reward (`route:card-reward`)
 - Chapter Complete (`route:chapter-complete`)
 - Character Select (`route:character-select`)
 - Death Return (`route:death-return`)
@@ -136,6 +141,7 @@ Features with no name from `game-model.md` vocabulary; each keeps its path-deriv
 - NPCs (`area:NPCs`)
 - Story (`area:Story`)
 - Devart (`route:devart`)
+- Devart Roads (`route:devart/roads`)
 - Devart Rooms (`route:devart/rooms`)
 - Devdefeat (`route:devdefeat`)
 - Devframes (`route:devframes`)

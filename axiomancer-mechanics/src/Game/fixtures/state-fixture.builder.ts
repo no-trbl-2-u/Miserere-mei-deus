@@ -145,6 +145,10 @@ const applyWorld = (target: StateFixtureWorld | undefined) => (state: GameState)
 const applyDying = (dying: true | undefined) => (state: GameState): GameState =>
     dying ? { ...state, dying: true } : state;
 
+/** The pick a won fight still owes, over the fixture's cards. */
+const applyOwedCards = (offers: readonly string[] | undefined) => (state: GameState): GameState =>
+    offers ? { ...state, owedCardReward: { offers: [...offers], upgrade: null } } : state;
+
 const applyFlags = (flags: readonly string[] | undefined) => (state: GameState): GameState =>
     flags ? { ...state, flags: dedupe([...state.flags, ...flags]) } : state;
 
@@ -183,6 +187,7 @@ export function buildStateFromFixture(fixture: StateFixture): GameState {
         applyGear(fixture.player),
         applyWorld(fixture.world),
         applyDying(fixture.dying),
+        applyOwedCards(fixture.owedCards),
         applyFlags(fixture.flags),
         applyQuestsCompleted(fixture.questsCompleted),
         withRewardLanes,

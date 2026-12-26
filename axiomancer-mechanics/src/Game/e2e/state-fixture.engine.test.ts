@@ -310,6 +310,14 @@ describe('createFixtureGameStore (src/test-utils/fixture-store.ts)', () => {
         expect(getQuestline('some-other-line')).toBeUndefined();
     });
 
+    it('"apprentice-owed-cards" boots with a won fight\'s card pick still owed', () => {
+        const { state } = createFixtureGameStore('apprentice-owed-cards');
+        expect(state.owedCardReward).toEqual({ offers: ['grey-strike', 'grey-ward'], upgrade: null });
+        expect(buildStateFromFixture({ id: 'x', preset: 'wanderer' }).owedCardReward).toBeUndefined();
+        expect(() => validateStateFixture({ id: 'x', owedCards: ['no-such-card'] })).toThrow(/owedCards/);
+        expect(() => validateStateFixture({ id: 'x', owedCards: [] })).toThrow(/owedCards/);
+    });
+
     it('"apprentice-staged-quest" stages the fixture questline\'s first node and registers the line', () => {
         const f = getStateFixtureById('apprentice-staged-quest')!;
         expect(f.stagedEvent?.kind).toBe('quest');

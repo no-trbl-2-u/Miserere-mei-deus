@@ -397,6 +397,8 @@ const SEAMS = {
     // The quest screen is provoked by the state fixture that stages the first
     // quest node of the fixture questline (hermetic: no walk to the chain's quest nodes).
     'route:quest': { fixture: 'apprentice-staged-quest', landing: 'quest-column' },
+    // The card pick a won fight still owes, as a run closed on it holds: the map opens it.
+    'route:card-reward': { fixture: 'apprentice-owed-cards', landing: 'combat-rewards-panel' },
     // The travel screen is provoked by the state fixture that arrives on the
     // far bank (bw-b2), whose offer opens "Move to The Charcoal Wood?".
     'route:travel': { fixture: 'wanderer-bw-door-arrive', landing: 'travel-question' },

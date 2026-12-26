@@ -112,6 +112,11 @@ export interface StateFixture {
      */
     dying?: true;
     /**
+     * Card ids of a won fight's pick still owed (`GameState.owedCardReward`), as
+     * a run closed on it holds, so the host opens the pick on boot.
+     */
+    owedCards?: string[];
+    /**
      * An event staged on the fixture's node: `arrive` resolves this payload
      * in place of the node's own pool (`resolveMapEvent`'s `staged`). How a
      * fixture reaches a shop or a cutscene now that Act 1 stages none
