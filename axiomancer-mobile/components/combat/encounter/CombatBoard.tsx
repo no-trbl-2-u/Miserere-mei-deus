@@ -2255,7 +2255,7 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
     /** The amounts to box: the ones the FREE mark's hexagon replaces. */
     pills?: readonly PaidPill[];
     /** The part of the line drawn struck through: a cost that cannot be paid. */
-    struck?: PaidPill | null;
+    struck?: Pick<PaidPill, 'start' | 'end'> | null;
 }) {
     const styles = useStyles();
     const rowH = Math.round(size * PAID_LINE_LEADING);
@@ -2439,7 +2439,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     /** The upgrade screen: the numbers this upgrade changed, drawn in its ink. */
     changed?: CardFaceChanged | null;
     /** The part of the PAID line drawn struck through (`struckDiscard`). */
-    struck?: PaidPill | null;
+    struck?: Pick<PaidPill, 'start' | 'end'> | null;
     children?: React.ReactNode;
 }) {
     const AXM = usePalette();

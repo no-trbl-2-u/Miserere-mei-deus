@@ -15,11 +15,12 @@
  */
 
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { View } from 'react-native';
 import { act, fireEvent, render, renderHook, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
+import { getAnimatedStyle } from 'react-native-reanimated';
 
 import {
     CombatBoard, FAN_REST_Y, HAND_CARD_H, HAND_CARD_W, HAND_FAN_PAD_BOTTOM, handFanLayout, resolveCardDrop, resolveCardTap,
@@ -75,7 +76,10 @@ const tap = (uid: string) => fire(`combat-card-tap-hand-${uid}`);
 const hold = (uid: string) => fire(`combat-card-hold-${uid}`);
 /** The uid of the card standing in the hand, or null. */
 const standing = (): string | null => board().vm.hand.map((c) => c.uid)
-    .find((uid) => screen.queryByTestId(`combat-hand-${uid}`)?.props.accessibilityState?.selected) ?? null;
+    .find((uid) => {
+        const props = screen.queryByTestId(`combat-hand-${uid}`)?.props;
+        return props?.['aria-selected'] ?? props?.accessibilityState?.selected;
+    }) ?? null;
 
 /** Spend every die that can still power a card, leaving the tray dead. */
 function spendTray() {
@@ -302,8 +306,8 @@ describe('standingFanLayout', () => {
         mountLiveBoard();
         const hand = board().vm.hand;
         await tap(hand[1].uid);
-        settle();
-        const move = (uid: string) => Object.assign({}, ...(StyleSheet.flatten(screen.getByTestId(`combat-hand-${uid}`).props.style) as { transform: object[] }).transform) as
+        act(() => { jest.advanceTimersByTime(STAND_MS * 2); });
+        const move = (uid: string) => Object.assign({}, ...(getAnimatedStyle(screen.getByTestId(`combat-hand-${uid}`) as never) as unknown as { transform: object[] }).transform) as
             { translateX: number; translateY: number; rotate: string; scale: number };
         const up = move(hand[1].uid);
         expect([up.rotate, up.scale]).toEqual(['0deg', STAND_SCALE]);
