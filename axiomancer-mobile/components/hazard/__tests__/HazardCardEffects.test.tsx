@@ -112,6 +112,7 @@ describe('the board speaks each effect (A3)', () => {
         onUnstage: jest.fn(),
         onPower: jest.fn(),
         onApply: jest.fn(),
+        onDiscard: jest.fn(),
         onResolve: jest.fn(),
         onInspect: jest.fn(),
     };

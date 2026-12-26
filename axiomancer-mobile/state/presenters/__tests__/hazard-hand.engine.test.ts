@@ -16,11 +16,14 @@ import {
     HAZARD_PUZZLE_CANDIDATES,
     hazardProjectedProgress,
     hazardPuzzleUnlockSubsets,
+    playHazardPuzzleMoves,
     solveHazardPuzzle,
     type HazardDieKind,
     type HazardPuzzleCandidate,
     type HazardPuzzleSession,
 } from '@mechanics';
+
+import meadowLine from '@/scripts/lib/hazard-meadow-line.json';
 
 import {
     dieForHalf,
@@ -120,7 +123,7 @@ describe('two touches play a card (341 A5)', () => {
         const haul = uidOf(s, 'haul');
         const def = getHazardCardDef('haul');
         const first = touchHalf(s, null, { uid: haul, half: 'die' });
-        expect(first).toEqual({ session: s, gold: { uid: haul, half: 'die' }, result: 'shown' });
+        expect(first).toEqual({ session: s, gold: { uid: haul, half: 'die' }, result: 'shown', moves: [] });
         expect(first.session).toBe(s);
         expect(previewHalf(s, first.gold!)!.change).toEqual({ force: def.fp ?? def.f, escape: def.ep ?? def.e });
         expect(selectHazardHandVM(s, handColumns(meadow(), []), first.gold).gain).toEqual({ force: def.fp ?? def.f, escape: def.ep ?? def.e });
@@ -141,22 +144,22 @@ describe('two touches play a card (341 A5)', () => {
         const s = open();
         const [a, b] = [uidOf(s, 'haul'), uidOf(s, 'scram')];
         const moved = touchHalf(s, { uid: a, half: 'die' }, { uid: a, half: 'free' });
-        expect(moved).toEqual({ session: s, gold: { uid: a, half: 'free' }, result: 'shown' });
+        expect(moved).toEqual({ session: s, gold: { uid: a, half: 'free' }, result: 'shown', moves: [] });
         const other = touchHalf(s, moved.gold, { uid: b, half: 'free' });
-        expect(other).toEqual({ session: s, gold: { uid: b, half: 'free' }, result: 'shown' });
+        expect(other).toEqual({ session: s, gold: { uid: b, half: 'free' }, result: 'shown', moves: [] });
     });
 
     it('a second touch too soon after the first plays nothing', () => {
         const s = open();
         const pick = { uid: uidOf(s, 'haul'), half: 'free' } as const;
-        expect(touchHalf(s, pick, pick, 249)).toEqual({ session: s, gold: pick, result: 'held' });
+        expect(touchHalf(s, pick, pick, 249)).toEqual({ session: s, gold: pick, result: 'held', moves: [] });
         expect(touchHalf(s, pick, pick, 250).result).toBe('played');
     });
 
     it('a half with no die for it refuses and leaves the gold where it was', () => {
         const s = withDice(open(), []);
         const gold = { uid: uidOf(s, 'scram'), half: 'free' } as const;
-        expect(touchHalf(s, gold, { uid: uidOf(s, 'haul'), half: 'die' })).toEqual({ session: s, gold, result: 'refused' });
+        expect(touchHalf(s, gold, { uid: uidOf(s, 'haul'), half: 'die' })).toEqual({ session: s, gold, result: 'refused', moves: [] });
         expect(playHalf(s, { uid: uidOf(s, 'haul'), half: 'die' })).toBe(s);
     });
 
@@ -165,10 +168,10 @@ describe('two touches play a card (341 A5)', () => {
         const haul = uidOf(s, 'haul');
         expect(dieForHalf(s, haul)).toBe('d0');
         const dropped = dropDieOnCard(s, null, haul, 'd1');
-        expect(dropped).toEqual({ session: s, gold: { uid: haul, half: 'die', dieId: 'd1' }, result: 'shown' });
+        expect(dropped).toEqual({ session: s, gold: { uid: haul, half: 'die', dieId: 'd1' }, result: 'shown', moves: [] });
         const played = touchHalf(s, dropped.gold, { uid: haul, half: 'die' }).session;
         expect(played.board.play[0]!.dieId).toBe('d1');
-        expect(dropDieOnCard(s, null, haul, 'd2')).toEqual({ session: s, gold: null, result: 'refused' });
+        expect(dropDieOnCard(s, null, haul, 'd2')).toEqual({ session: s, gold: null, result: 'refused', moves: [] });
     });
 
     it('a gold half is not played: a confirm counts only what was', () => {
@@ -176,6 +179,30 @@ describe('two touches play a card (341 A5)', () => {
         const shown = touchHalf(s, null, { uid: uidOf(s, 'haul'), half: 'die' });
         const result = confirmHazardPuzzle(shown.session).result!;
         expect([result.force, result.escape]).toEqual([0, 0]);
+    });
+});
+
+describe('the moves behind a touch (341 A20)', () => {
+    it('names the session\'s own moves, which replay to the same board', () => {
+        const s = open();
+        const pick = { uid: uidOf(s, 'windread'), half: 'die' } as const;
+        const played = touchHalf(s, pick, pick);
+        expect(played.moves.map((m) => m.type)).toEqual(['stage', 'power', 'apply']);
+        expect(playHazardPuzzleMoves(s, [...played.moves])).toEqual(played.session);
+        const haul = { uid: uidOf(s, 'haul'), half: 'free' } as const;
+        const staged = touchHalf(s, haul, haul);
+        expect(staged.moves).toEqual([{ type: 'stage', uid: haul.uid }]);
+        expect(touchHalf(staged.session, null, haul).moves).toEqual([{ type: 'unstage', uid: haul.uid }]);
+    });
+
+    it('the browser walk\'s touches win River meadow with no stats unlocked', () => {
+        const line = meadowLine as unknown as [string, HazardHalf][];
+        const end = line.reduce((s, [name, half]) => {
+            const next = playHalf(s, { uid: s.board.hand.find((h) => hazardFlatName(getHazardCardDef(h.cardId).name) === name)!.uid, half });
+            expect(next).not.toBe(s);
+            return next;
+        }, open());
+        expect(confirmHazardPuzzle(end).result!.cleared).toBe(true);
     });
 });
 
@@ -190,7 +217,7 @@ describe('taking a card back (341 A6)', () => {
                 const played = playHalf(s, pick);
                 const back = touchHalf(played, null, pick);
                 if (preview.locks) {
-                    expect(back).toEqual({ session: played, gold: null, result: 'held' });
+                    expect(back).toEqual({ session: played, gold: null, result: 'held', moves: [] });
                     expect(takeBack(played, h.uid)).toBe(played);
                 } else {
                     expect(back.result).toBe('taken-back');
@@ -215,7 +242,7 @@ describe('taking a card back (341 A6)', () => {
         const s = open();
         const pick = { uid: uidOf(s, 'haul'), half: 'free' } as const;
         const over = confirmHazardPuzzle(playHalf(s, pick));
-        expect(touchHalf(over, null, pick)).toEqual({ session: over, gold: null, result: 'held' });
+        expect(touchHalf(over, null, pick)).toEqual({ session: over, gold: null, result: 'held', moves: [] });
         expect(previewHalf(over, { uid: uidOf(s, 'scram'), half: 'free' })).toBeNull();
     });
 });

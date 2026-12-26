@@ -1,8 +1,8 @@
 /**
  * The puzzle's "how it plays" lines, in the Rulebook voice: three on the
  * stakes card, read before FACE IT, under the goal line whose step and lamp
- * they explain, and one in the old board's foot. Each says one rule of the
- * one-round board exactly as the engine plays it (`World/Hazard/puzzle`).
+ * they explain. Each says one rule of the one-round board exactly as the
+ * engine plays it (`World/Hazard/puzzle`).
  */
 
 export interface HazardRulesSlot {
@@ -18,9 +18,3 @@ export const HAZARD_RULES_CARD: readonly HazardRulesSlot[] = Object.freeze([
     // `roadStop`: where the steps end, or at the first dark lamp.
     { id: 'RULES_CARD_3', text: 'Touch once to see it, again to play it. Then CONFIRM, and he walks as far as you got.' },
 ]);
-
-/** `confirmHazardPuzzle`: the clock running out confirms the board as it stands. */
-export const HAZARD_RULES_BOARD: HazardRulesSlot = Object.freeze({
-    id: 'RULES_BOARD_1',
-    text: 'When time runs out, the board is confirmed as it stands.',
-});

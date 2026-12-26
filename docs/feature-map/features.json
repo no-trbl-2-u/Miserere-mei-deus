@@ -6207,6 +6207,12 @@
     {
       "kind": "coupling",
       "from": "route:devpuzzle",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
       "to": "area:Combat",
       "file": "axiomancer-mobile/lib/playLog.ts"
     },
@@ -6221,6 +6227,12 @@
       "from": "route:devpuzzle",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/GameStoreProvider.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6250,6 +6262,30 @@
       "kind": "coupling",
       "from": "route:devpuzzle",
       "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/hand/HandCard.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/hand/HandMarks.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/hand/HazardHand.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/hand/useHandTouches.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/hazardDrop.ts"
     },
     {
@@ -6257,6 +6293,12 @@
       "from": "route:devpuzzle",
       "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/palette.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/puzzle/HazardPuzzleBoard.tsx"
     },
     {
       "kind": "coupling",
@@ -6274,13 +6316,31 @@
       "kind": "coupling",
       "from": "route:devpuzzle",
       "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/road/HazardRoad.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/road/road.geometry.ts"
     },
     {
       "kind": "coupling",
       "from": "route:devpuzzle",
       "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/road/useRoadWalk.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
       "file": "axiomancer-mobile/lib/puzzleAttempts.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/hazard-hand.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6743,6 +6803,12 @@
       "from": "route:hazard",
       "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/palette.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:hazard",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/puzzle/HazardPuzzleBoard.tsx"
     },
     {
       "kind": "coupling",

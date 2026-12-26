@@ -71,7 +71,7 @@ describe('hazard overlays', () => {
                     vm={{ cleared: true, mark: 'O', headline: 'Through', reachedLabel: 'Reached', short: [], rewards: [], penalties: [] }}
                     onDone={jest.fn()}
                 />
-                <HazardPuzzleStrip clockLabel={null} clockUrgent={false} reserveLabel="0" unlockLine="" onBack={jest.fn()} />
+                <HazardPuzzleStrip reserveLabel="0" unlockLine="" onBack={jest.fn()} />
             </>,
         );
         expectNamed('hazard-puzzle-done', 'button', HAZARD_PUZZLE_CLAIM_LABEL);
