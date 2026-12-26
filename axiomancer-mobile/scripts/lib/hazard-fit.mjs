@@ -26,10 +26,11 @@ const inside = (a, b) =>
 const apart = (a, b) =>
     a.x + a.width <= b.x + SLACK || b.x + b.width <= a.x + SLACK || a.y + a.height <= b.y + SLACK || b.y + b.height <= a.y + SLACK
 
-/** What of `a` shows through `b`, as tall as nothing when none does. */
+/** What of `a` shows through `b`; none of it showing leaves a flat box on b's near edge. */
 const clip = (a, b) => {
-    const y = Math.max(a.y, b.y)
-    return { ...a, y, height: Math.max(0, Math.min(a.y + a.height, b.y + b.height) - y) }
+    const within = (y) => Math.min(b.y + b.height, Math.max(b.y, y))
+    const y = within(a.y)
+    return { ...a, y, height: within(a.y + a.height) - y }
 }
 
 /**

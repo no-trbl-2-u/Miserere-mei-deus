@@ -40,7 +40,8 @@ test('cards that scroll out of their list are out of the picture, but only where
         { id: 'b', box: box(5, 768, 168, 65), inList: true },
         { id: 'c', box: box(20, 772, 350, 50) },
     ]
-    assert.deepEqual(fitProblems({ blocks, names: [], list }, viewport, 'may'), [])
+    const hidden = { id: 'd', box: box(217, 780, 168, 65), inList: true }
+    assert.deepEqual(fitProblems({ blocks: [...blocks, hidden], names: [], list }, viewport, 'may'), [])
     assert.deepEqual(fitProblems({ blocks, names: [], list }, viewport), ['the cards scroll'])
     assert.deepEqual(fitProblems({ blocks, names: [] }, viewport, 'must'), ['the cards do not scroll', 'b overlaps c'])
 })
