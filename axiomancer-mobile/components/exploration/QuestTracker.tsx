@@ -9,6 +9,7 @@ import { trackerMoreLine } from '@/state/presenters/quest.copy';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { ErrandEye, EYE_RISE } from '@/components/exploration/ErrandEye';
+import { EyeAura } from '@/components/exploration/EyeAura';
 import { VELLUM_INK, INK_SOFT, VELLUM_OXBLOOD, overlay } from '@/components/exploration/wildsInk';
 
 /**
@@ -31,9 +32,13 @@ export function QuestTracker({ fallback = null, eye = null }: { fallback?: React
     return <QuestTrackerBody vm={vm} eye={eye} />;
 }
 
-/** The eye as the tracker draws it: whether its lamps burn, and its touch. */
+/** The eye as the tracker draws it: whether its lamps burn, its aura, and its touch. */
 export interface TrackerEye {
     lit: boolean;
+    /** The player has waited: the eye wears its aura. */
+    glowing: boolean;
+    /** Reduced motion: the aura is a steady ring. */
+    still: boolean;
     onPress: () => void;
 }
 
@@ -73,6 +78,7 @@ function QuestTrackerBody({ vm, eye }: { vm: ReturnType<typeof selectQuestTracke
         <View style={styles.withEye} pointerEvents="box-none">
             {card}
             <View style={styles.eye}>
+                {eye.glowing && <EyeAura still={eye.still} />}
                 <ErrandEye lit={eye.lit} onPress={eye.onPress} />
             </View>
         </View>

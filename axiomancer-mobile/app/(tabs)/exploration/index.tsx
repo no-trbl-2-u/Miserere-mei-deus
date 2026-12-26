@@ -8,6 +8,7 @@ import { NodeConfirmPanel } from '@/components/exploration/NodeConfirmPanel';
 import { EventBadge } from '@/components/exploration/EventBadge';
 import { NodeToast } from '@/components/exploration/NodeToast';
 import { QuestTracker } from '@/components/exploration/QuestTracker';
+import { useErrandGlow } from '@/components/exploration/useErrandGlow';
 import { MapOverlays } from '@/components/exploration/MapOverlays';
 import { useCombatMode } from '@/state/combat-mode';
 import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
@@ -158,8 +159,12 @@ export default function ExplorationScreen() {
     const errandKey = errand === null ? null : `${here}|${errand.goal}`;
     const [litWay, setLitWay] = useState<{ key: string; way: ErrandWay } | null>(null);
     if (litWay !== null && litWay.key !== errandKey) setLitWay(null);
+    // The eye glows once the player has waited on the map without tapping a place.
+    const { glowing, restart: restartWait } = useErrandGlow(errand !== null && litWay === null);
     const trackerEye = errand === null || errandKey === null ? null : {
         lit: litWay !== null,
+        glowing,
+        still: inkInstant,
         onPress: () => setLitWay((on) => (on === null ? { key: errandKey, way: errand } : null)),
     };
 
@@ -187,6 +192,7 @@ export default function ExplorationScreen() {
      * node the player is STANDING on.
      */
     const onNodePress = (node: ExplorationNode) => {
+        restartWait();
         if (node.kind === 'locked') {
             // A road blocked by a questline's lock or gate says why on the
             // confirm panel (the quest named, no way to travel); any other

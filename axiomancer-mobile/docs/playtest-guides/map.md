@@ -27,6 +27,7 @@
 | `node-confirm-cancel` | Close the sheet |
 | `quest-tracker` / `quest-tracker-row-<quest>` | The quest card at the map's foot: each errand on up to two lines. A tap opens the memoir |
 | `errand-eye` | The eye on the quest card's corner. A tap lights lamps along the way to the first errand on the card, and pulls the camera back once to show all of it; a second tap puts them out. Not there when that errand has no place on this map |
+| `errand-eye-aura` / `errand-eye-ring` | The eye glows after 12 s on the map with no tap on a place: turning rays, or a steady gold ring with reduced motion. A tap on a place, another screen or leaving the app starts the wait again; dragging the map does not. Never there while the lamps burn |
 | `way-lamps` / `way-step-<from>-<to>` / `way-goal` | The lamps, one group for each step (a passage's are smaller, on a dashed arc), and the glow behind the errand's place |
 | `exploration-node-toast` | 2 s toast ("Too far from here. Walk to the place beside it first." / "No road you have walked leads there." / "you stand here" / the name of the far place just walked to) |
 | `combat-encounter-live` | A fight, on its own `/combat-encounter` route over the map (see combat.md) |
