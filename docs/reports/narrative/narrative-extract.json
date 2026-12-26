@@ -1412,7 +1412,7 @@
   "line": 942,
   "symbol": "cwStairCave.entries.payload.prompt",
   "surface": "prompt",
-  "text": "A stair is cut up through the southern cliff, four hundred and eighty steps, and I have counted them. In your coat the harbour’s splinter and the Collier’s piece will not lie quiet together. Above the last step the beacon burns."
+  "text": "A stair is cut up through the southern cliff, four hundred and eighty steps. I counted them before the Lamp came down. In your coat the harbour’s splinter and the Collier’s piece will not lie quiet together. Above the last step the beacon burns."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -10333,7 +10333,7 @@
   "surface": "description",
   "mapId": "lantern-deep",
   "nodeId": "ld-8",
-  "text": "A Breakwater man, lost before the town boat, hangs in the jelly. His coat's elbow is darned."
+  "text": "A Breakwater man, lost before the town boat, hangs in the water. His coat's elbow is darned."
  },
  {
   "file": "axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts",

@@ -7,7 +7,7 @@
  *   NEW RUN    — `resetRun({ keepCharacter: false })`: a run end, as in play;
  *                saved, then character select for the slot.
  *   GALLERIES  — the dev-only visual routes: enemy art (`/devart`),
- *                Aporia rooms (`/devart/rooms`),
+ *                Aporia rooms (`/devart/rooms`), hazard roads (`/devart/roads`),
  *                and the frame-engine harness (`/devframes`).
  *
  * Renders null outside dev builds.
@@ -26,6 +26,7 @@ import { useActiveSlot } from '@/state/SaveSlotsProvider';
 const GALLERIES: readonly { label: string; route: string; testID: string }[] = [
     { label: 'ENEMY ART', route: '/devart', testID: 'debug-gallery-enemy-art' },
     { label: 'APORIA ROOMS', route: '/devart/rooms', testID: 'debug-gallery-rooms' },
+    { label: 'HAZARD ROADS', route: '/devart/roads', testID: 'debug-gallery-roads' },
     { label: 'FRAME ENGINE', route: '/devframes', testID: 'debug-gallery-frames' },
 ];
 

@@ -163,7 +163,13 @@ export function selectNavigationViewModel(state: AppStoreState): NavigationViewM
 }
 
 
-/** The minigame sessions, each with the route its gate opens. */
+/** A won fight's card pick still waits for its answer (`GameState.owedCardReward`); an owed relic has its own queue. */
+export function selectHasOwedPick(state: Pick<AppStoreState, 'owedCardReward'>): boolean {
+    const owed = state.owedCardReward;
+    return owed != null && (owed.offers.length > 0 || owed.upgrade != null);
+}
+
+/** The minigame sessions and the owed card pick, each with the route its gate opens. */
 const SESSION_ROUTES: readonly { open: (state: AppStoreState) => boolean; route: string }[] = [
     { open: selectHasActiveHazard, route: '/hazard' },
     { open: selectHasActiveCache, route: '/cache' },
@@ -172,6 +178,7 @@ const SESSION_ROUTES: readonly { open: (state: AppStoreState) => boolean; route:
     { open: (s) => selectHasActiveTravel(s) && s.travel?.chapterComplete === true, route: '/chapter-complete' },
     { open: selectHasActiveTravel, route: '/travel' },
     { open: selectHasActiveBlacksmith, route: '/blacksmith' },
+    { open: selectHasOwedPick, route: '/card-reward' },
 ];
 
 /**

@@ -18,7 +18,7 @@ const mockCardVM: HazardCardVM = {
     utility: false,
     free: { force: 3, escape: 1 },
     powered: { force: 5, escape: 2 },
-    freeEffectLabel: '',
+    freeEffects: [], poweredEffects: [], freeEffectLabel: '',
     poweredEffectLabel: '',
     flavor: 'A powerful card for testing',
     keywords: [],
@@ -204,7 +204,8 @@ describe('handEffectFontSize', () => {
     it('prints the whole label without the ⬡ mark in hand mode', () => {
         const wind = cardVMFromId('windread');
         const { getByText, queryByText } = render(<HazardCard card={wind} mode="hand" />);
-        expect(getByText('CONVERT ✕→◆ ALL')).toBeTruthy();
+        expect(getByText('ALL ✕→◆ +◆')).toBeTruthy();
+        expect(getByText('1 ✕→◆')).toBeTruthy();
         expect(queryByText(/⬡/)).toBeNull();
     });
 });
@@ -222,11 +223,12 @@ describe('detail mode effect line', () => {
         expect(getAllByText(/⬡ RE-CAST \+DIE/)).toHaveLength(2);
     });
 
+    // The close-up is at least this tall and grows to fit its effect sentences.
     it('grows a utility card by its two effect lines and leaves the rest at 330', () => {
         const height = (card: HazardCardVM) =>
             JSON.stringify(render(<HazardCard card={card} mode="detail" />).toJSON());
-        expect(height(cardVMFromId('blessing'))).toContain(`"height":${330 + 2 * DETAIL_EFFECT_LINE_H}`);
-        expect(height(mockCardVM)).toContain('"height":330');
+        expect(height(cardVMFromId('blessing'))).toContain(`"minHeight":${330 + 2 * DETAIL_EFFECT_LINE_H}`);
+        expect(height(mockCardVM)).toContain('"minHeight":330');
     });
 });
 

@@ -70,6 +70,7 @@ const SESSIONS: readonly [string, unknown, unknown][] = [
     ['/travel', { travel: { open: {} } }, { travel: { open: null } }],
     ['/chapter-complete', { travel: { open: {}, chapterComplete: true } }, { travel: { open: null } }],
     ['/blacksmith', { blacksmith: { session: {} } }, { blacksmith: { session: null } }],
+    ['/card-reward', { owedCardReward: { offers: ['grey-ward'], upgrade: null } }, { owedCardReward: undefined }],
     ['/cutscene', { event: cutscene }, { event: EMPTY_EVENT_SLICE }],
     ['/village', { event: village }, { event: EMPTY_EVENT_SLICE }],
     ['/combat-encounter', { currentEncounter: { enemies: [{ id: 'cairn-rot' }] } }, { currentEncounter: null }],

@@ -73,6 +73,8 @@ describe('DebugRunControls', () => {
         const tree = render(withProvider(createAppStore({ adapter: createMemoryAdapter() }), <DebugRunControls />));
         fireEvent.press(tree.getByTestId('debug-gallery-rooms'));
         expect(mockPush).toHaveBeenCalledWith('/devart/rooms');
+        fireEvent.press(tree.getByTestId('debug-gallery-roads'));
+        expect(mockPush).toHaveBeenCalledWith('/devart/roads');
         fireEvent.press(tree.getByTestId('debug-gallery-frames'));
         expect(mockPush).toHaveBeenCalledWith('/devframes');
     });

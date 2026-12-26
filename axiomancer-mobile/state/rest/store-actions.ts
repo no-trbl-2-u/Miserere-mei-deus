@@ -19,6 +19,7 @@ import {
     claimRestChoiceOutcome as engineClaim,
     createRestChoiceSession,
     DEFAULT_REST_SHELTER,
+    mendHazardScar,
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
@@ -30,7 +31,6 @@ import type {
     RestChoiceSession,
     RestShelter,
 } from '@mechanics';
-import { bankedScarMagnitude, HAZARD_SCAR_FLAG_PREFIX } from '../hazard/store-actions';
 
 import { settledPlace } from '../hosted-place';
 import { resolveMinigameSeed } from '../minigame-seeds';
@@ -161,7 +161,6 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
     const outcome = s.outcome;
     const state = store.getState() as unknown as GameState;
     let player: Character = state.player;
-    let flags = state.flags ?? [];
 
     // An `upgrade` swaps exactly one owned copy for its upgraded id; the
     // other copies stay as they were.
@@ -174,11 +173,8 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
         }
     }
 
-    const scarMended = bankedScarMagnitude(flags);
-    if (scarMended > 0) {
-        flags = flags.filter((f) => !f.startsWith(HAZARD_SCAR_FLAG_PREFIX));
-    }
-    const recoveredMax = player.maxHealth + scarMended;
+    // The one mend an inn's night shares (`restAtVillage`).
+    const { maxHealth: recoveredMax, flags, mended: scarMended } = mendHazardScar(player.maxHealth, state.flags ?? []);
 
     const healed = outcome.chosen !== 'rest'
         ? 0

@@ -46,6 +46,12 @@ Copy it out of the comment to make it one.
 - run: `node scripts/report-sweep.mjs --file`, as the notes below say under "Report sweep"; it never dispatches a verb or ends the tick
 - return: continue
 
+## lane: audit-sweep
+- hook: pre
+- when: script scripts/lanes/audit-sweep-due.mjs
+- run: `/iterate sweep`: read `skills/iterate.md` and the `sweep-mode` lane of `skills/iterate.lanes.md`, and execute them end-to-end (spec 340). The script lets it run once a UTC day, and only with six rows or more to pick
+- return: end-tick
+
 ## Notes: Miserere's landing, labels, PR body and retro (reference, not lanes)
 
 The v1 `skills/march.md` §3 text for what the kit does not do: landing a

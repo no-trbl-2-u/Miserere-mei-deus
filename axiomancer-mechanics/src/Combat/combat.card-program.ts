@@ -1603,7 +1603,7 @@ function floorShortfall(vitae: number, cost: number): ProgramShortfall | null {
  * Why a line cannot be played right now (null = it can). Covers printed
  * conditions, Curse targets, and the SACRIFICE floor (a line whose SACRIFICE
  * would leave less than 1 VITAE cannot be played). A Global is always
- * playable: copies stack (experimental). The die and the Color Law are
+ * playable: copies stack. The die and the Color Law are
  * checked by the play itself.
  *
  * @param x - The amount chosen for a "SACRIFICE any amount" line.

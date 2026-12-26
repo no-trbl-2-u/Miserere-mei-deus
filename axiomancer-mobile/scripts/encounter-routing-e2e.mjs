@@ -217,7 +217,7 @@ async function checkButton(page, baseUrl, c) {
 /** Session routes a reload or a typed address can open with no session to show. */
 const SESSION_ROUTES = [
     '/hazard', '/cache', '/rest', '/quest', '/travel', '/chapter-complete', '/blacksmith',
-    '/village', '/village/shop', '/dialogue', '/cutscene', '/combat-encounter', '/item-reward',
+    '/village', '/village/shop', '/dialogue', '/cutscene', '/combat-encounter', '/item-reward', '/card-reward',
 ]
 
 /** Opened by its address with nothing behind it, a session screen gives way to the map. */

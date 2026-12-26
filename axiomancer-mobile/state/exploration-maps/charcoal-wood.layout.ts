@@ -93,4 +93,10 @@ export const charcoalWoodLayout: MapLayout = {
         // ── c5 — the door ──
         { id: 'cw-20', ...at('cw-20'), label: 'The Stair Cave', description: 'A cave mouth, and a stair inside it climbing toward the beacon.' },
     ],
+    bends: {
+        // West of the Hermit's Hut, then between the Woodcutters' Camp and the Wayside Cross.
+        'cw-11|cw-16': [{ x: 784, y: 525 }, { x: 780, y: 665 }],
+        // East of the Hermit's Hut, then west of the Wayside Cross.
+        'cw-12|cw-16': [{ x: 856, y: 532 }, { x: 784, y: 676 }],
+    },
 };

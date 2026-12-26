@@ -5,6 +5,8 @@
  *   A7  In every turn of 200 seeded fights, the start, less the losses, plus
  *       the healing, equals the end, and each turn starts where the last ended.
  *   A8  A fight lost to a card's own cost ends with a record that names the card.
+ *       A counting move's hit keeps what it swung for past the last VITAE, and
+ *       whether the counted Curses were the whole of it.
  *   A9  `COMBAT_EVENT_KINDS` and the save shape are the same before and after.
  *
  * The 200 fights are Act 1 ledger foes against the measured lanes' test decks,
@@ -19,7 +21,8 @@ import { getCardLane } from '../../Cards/card.lanes';
 import { getCardById } from '../../Cards/cards.library';
 import { clearSandboxCards, registerSandboxCards } from '../../Cards/cards.sandbox';
 import type { Card } from '../../Cards/types';
-import { ENEMY_REGISTRY, Sandbag_01 } from '../../Enemy/enemy.library';
+import { ENEMY_REGISTRY, Sandbag_01, SaintBeneath, TitheCollector } from '../../Enemy/enemy.library';
+import type { Enemy } from '../../Enemy/types';
 import { act1FightLedger, stageStats, walkAct1 } from '../../Game/act1-progression';
 import { wearGreyPair } from '../../Items/equipment.library';
 import { scaleEnemyToLevel } from '../../World/encounter';
@@ -87,6 +90,7 @@ describe('A7: every turn of 200 seeded fights adds up', () => {
 
     it('start, less the losses, plus the healing, is the end; each turn starts where the last ended', () => {
         let turns = 0;
+        let healedTurns = 0;
         const sources = new Set<string>();
         for (const s of played) {
             expect(s.phase).toBe('complete');
@@ -103,12 +107,15 @@ describe('A7: every turn of 200 seeded fights adds up', () => {
                     expect(l.name.length).toBeGreaterThan(0);
                 }
                 expect(r.healed).toBeGreaterThanOrEqual(0);
+                if (r.healed > 0) healedTurns += 1;
                 turns += 1;
             });
             const last = s.turnRecords[s.turnRecords.length - 1]!;
             expect(last.vitaeEnd).toBe(s.player.health);
         }
         expect(turns).toBeGreaterThan(400);
+        // The sum above says nothing about healing unless some of these turns healed.
+        expect(healedTurns).toBeGreaterThan(50);
         // The 200 fights reach every kind of loss.
         expect([...sources].sort()).toEqual(['foe', 'own', 'status']);
     });
@@ -192,6 +199,63 @@ describe('the Curses a counting move read', () => {
         // A Pledge is no Curse: a move that counts Pledges counts no Curses.
         expect(cursesCountedBy(state, { kind: 'pledge-hand-hit', damage: 3 } as never)).toEqual([]);
         expect(cursesCountedBy(state, undefined)).toEqual([]);
+    });
+});
+
+describe('what a counting move\'s hit was made of', () => {
+    const BARNACLES = 5;
+
+    /** `foe` about to play `move` in `phase` against `vitae`, five Barnacles the only cards in the fight. */
+    function facing(foe: Enemy, move: string, phase: number, vitae: number, guard = 0): CombatEncounterState {
+        const s = rollEncounterDice(initializeCombatEncounter(
+            { ...deepClone(Player), health: 500, maxHealth: 500, effects: [] }, { ...deepClone(foe), effects: [] }, ['barnacle'], 7,
+        )).state;
+        const idx = s.threatPhases.findIndex(p => p.enemyMove?.name === move && p.enemyMove.phase === phase);
+        expect(idx, `${foe.id} has no ${move} in phase ${phase}`).toBeGreaterThanOrEqual(0);
+        const hand = Array.from({ length: BARNACLES }, (_, i) => ({ uid: `b${i}`, cardId: 'barnacle' }));
+        // The turn's record reads its start off the state it opened on.
+        return {
+            ...s, currentPhaseIndex: idx, hand, drawPile: [], discard: [], guard, conviction: 0,
+            player: { ...s.player, health: vitae }, turnOpen: { ...s.turnOpen!, vitaeStart: vitae },
+        };
+    }
+    /** The record of the turn the foe acts in. */
+    function recordOf(s: CombatEncounterState): CombatTurnRecord {
+        const acted = resolveThreatPhase(s, () => 0.5).state;
+        const closed = acted.finalOutcome ? acted : startTurn(acted).state;
+        return closed.turnRecords[0]!;
+    }
+    const swing = (r: CombatTurnRecord): number => r.losses.reduce((n, l) => n + l.amount + l.blocked + (l.overkill ?? 0), 0);
+
+    it('a last blow past the VITAE left records what it took, and the rest of its swing as overkill', () => {
+        const whole = recordOf(facing(SaintBeneath, 'Communion', 0, 500));
+        expect(whole.losses).toHaveLength(1);
+        expect(whole.losses[0]).not.toHaveProperty('overkill');
+        const hit = whole.losses[0]!.amount;
+        expect(hit % BARNACLES).toBe(0);
+        expect(hit).toBeGreaterThan(9);
+
+        const dead = recordOf(facing(SaintBeneath, 'Communion', 0, 9));
+        expect(dead.vitaeEnd).toBe(0);
+        expect(dead.losses).toEqual([{ source: 'foe', name: 'Communion', amount: 9, blocked: 0, overkill: hit - 9 }]);
+        const guarded = recordOf(facing(SaintBeneath, 'Communion', 0, 9, 4));
+        expect(guarded.losses).toEqual([{ source: 'foe', name: 'Communion', amount: 9, blocked: 4, overkill: hit - 13 }]);
+        expect(swing(guarded)).toBe(swing(whole));
+    });
+
+    it('says when the counted Curses only added to the hit, and not when they were the whole of it', () => {
+        const communion = recordOf(facing(SaintBeneath, 'Communion', 0, 500));
+        expect(communion.cursesCounted).toHaveLength(BARNACLES);
+        expect(communion).not.toHaveProperty('cursesAddOn');
+        for (const move of ['Assess', 'Garnish']) {
+            const later = recordOf(facing(TitheCollector, move, 1, 500));
+            expect(later.cursesCounted, move).toHaveLength(BARNACLES);
+            expect(later.cursesAddOn, move).toBe(true);
+            // The opening Assess and Garnish read no Lien: nothing counted, nothing added.
+            const opening = recordOf(facing(TitheCollector, move, 0, 500));
+            expect(opening.cursesCounted, move).toEqual([]);
+            expect(opening, move).not.toHaveProperty('cursesAddOn');
+        }
     });
 });
 

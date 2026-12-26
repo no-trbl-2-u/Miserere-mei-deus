@@ -62,7 +62,7 @@ function persist(store: AppStore): void {
 
 /**
  * Rests at the village: 25% of max VITAE for the rest price, once per visit.
- * Clears `dying` as a rest node's heal does.
+ * Mends a hazard's scar and clears `dying`, as a rest node's heal does.
  */
 export function restAtVillageAction(store: AppStore): VillageCounterResult {
     const at = villageAt(store);
@@ -71,6 +71,7 @@ export function restAtVillageAction(store: AppStore): VillageCounterResult {
     if (!result.ok) return { ok: false, refusal: result.refusal };
     store.setState({
         player: result.state.player,
+        flags: result.state.flags,
         // An explicit undefined: the store's set() merges.
         dying: result.state.dying,
         ...withVisit(store, result.visit),

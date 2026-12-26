@@ -60,7 +60,7 @@ describe('NodeGrid', () => {
     /**
      * React Native honours `TouchableOpacity`'s `disabled` PROP, not
      * `accessibilityState`, so the screen receives a locked node's press and
-     * answers it with "This path is sealed." NodeGrid reports every tap; the
+     * answers it with why it is out of reach. NodeGrid reports every tap; the
      * screen decides what a tap means (pinned in
      * `state/e2e/node-tap-affordance.S4-world-C06.test.tsx`).
      */
@@ -75,7 +75,7 @@ describe('NodeGrid', () => {
         fireEvent.press(getByTestId('node-node-2'));
         expect(mockOnNodePress).toHaveBeenCalledWith(mockNodes[1]);
 
-        // The sealed node too — a tap that says nothing back is the bug.
+        // The locked node too — a tap that says nothing back is the bug.
         fireEvent.press(getByTestId('node-node-3'));
         expect(mockOnNodePress).toHaveBeenCalledWith(mockNodes[2]);
         expect(mockOnNodePress).toHaveBeenCalledTimes(3);

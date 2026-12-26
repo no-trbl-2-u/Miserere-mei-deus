@@ -217,9 +217,9 @@ export interface MobileLabyrinthSlice {
  * reward the player has already earned: the offer is rolled once per won
  * encounter, held until the player picks or skips, and cleared on claim.
  *
- * Transient by design — the CLAIM is what persists (`addRewardCard` onto
- * `Character.combatRewardCards`, followed by an explicit `save()`), not the
- * pending offer.
+ * The open pick is saved beside it as `GameState.owedCardReward`, written with
+ * the win and dropped by the claim, so a reload shows the same offers
+ * (`reopenOwedRewardAction`).
  */
 export interface MobileCombatRewardSlice {
     /** Card ids offered by the current draft; empty when no draft is open. */
