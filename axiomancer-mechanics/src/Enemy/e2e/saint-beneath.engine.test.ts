@@ -95,8 +95,8 @@ describe('the Saint Beneath has no deck, no stages and no copied page (A4)', () 
             'Hear Me': 'SEIZED: your heart and mind dice sit out your next roll.',
         });
         expect(saint[1]!.danger!.text).toBe('3 BARNACLE, then TANGLE 1 per card in your hand.');
-        expect(saint[2]!.danger!.text).toBe('2 BARNACLE, then 3 damage per card in your hand.');
-        expect(saint[3]!.danger!.text).toBe('16 damage. If you are under half VITAE: 24 damage, and it MENDs 12.');
+        expect(saint[2]!.danger!.text).toBe('2 BARNACLE, then 14 damage per card in your hand.');
+        expect(saint[3]!.danger!.text).toBe('32 damage. If you are under half VITAE: 48 damage, and it MENDs 12.');
     });
 
     it('is the boss tier at 320 VITAE, with no enemy deck, stages or Beholder text', () => {
@@ -230,33 +230,33 @@ describe('Swell and the Tithe count the hand after their own BARNACLE', () => {
         expect(foeTurn(at('Swell', 1)).next.enemyWords?.tangle).toBe(3);
     });
 
-    it('the Tithe: an existing hand of 5 means 21 damage, one hit, and 2 BARNACLE land', () => {
+    it('the Tithe: an existing hand of 5 means 98 damage, one hit, and 2 BARNACLE land', () => {
         const s = { ...at('Tithe of the Drowned', 2), hand: hand(5) };
-        expect(threatHits(s)).toEqual([21]);
+        expect(threatHits(s)).toEqual([98]);
         const fired = foeTurn(s);
-        expect(fired.lost).toBe(21);
+        expect(fired.lost).toBe(98);
         expect(barnacles(fired.next)).toBe(2);
     });
 
     it('a hand already holding Barnacles counts them as cards', () => {
         const held = [...hand(3), { uid: 'b1', cardId: BARNACLE_ID }];
-        expect(threatHits({ ...at('Tithe of the Drowned', 2), hand: held })).toEqual([18]);
+        expect(threatHits({ ...at('Tithe of the Drowned', 2), hand: held })).toEqual([84]);
     });
 });
 
 describe('Pull Under, the renamed Drowning Mercy', () => {
-    it('16 damage at or above half VITAE', () => {
+    it('32 damage at or above half VITAE', () => {
         const s = at('Pull Under', 3);
         const fired = foeTurn({ ...s, enemy: { ...s.enemy, health: 100 } });
-        expect(fired.lost).toBe(16);
+        expect(fired.lost).toBe(32);
         expect(fired.next.enemy.health).toBe(100);
     });
 
-    it('under half VITAE: 24 damage, and it MENDs 12', () => {
+    it('under half VITAE: 48 damage, and it MENDs 12', () => {
         const s = at('Pull Under', 3);
         const low = { ...s, player: { ...s.player, health: 200 }, enemy: { ...s.enemy, health: 100 } };
         const fired = foeTurn(low);
-        expect(fired.lost).toBe(24);
+        expect(fired.lost).toBe(48);
         expect(fired.next.enemy.health).toBe(112);
     });
 });
@@ -267,11 +267,11 @@ describe('scaled with his level (level 1 is a scaling check; the chapter door fi
             const s = { ...at(name, phase, DOOR), hand: hand(5) };
             return threatHits(s);
         };
-        expect(doorHits('Tithe of the Drowned', 2)).toEqual([21]);
-        expect(doorHits('Pull Under', 3)).toEqual([14]);
+        expect(doorHits('Tithe of the Drowned', 2)).toEqual([91]);
+        expect(doorHits('Pull Under', 3)).toEqual([29]);
         const s = { ...at('Pull Under', 3, DOOR), player: { ...at('Pull Under', 3, DOOR).player, health: 200 }, enemy: { ...DOOR, health: 50 } };
         const fired = foeTurn(s);
-        expect(fired.lost).toBe(21);
+        expect(fired.lost).toBe(43);
         expect(fired.next.enemy.health).toBe(61);
         const c = { ...at('Communion', 0, DOOR), discard: [BARNACLE_ID, BARNACLE_ID] };
         expect(threatHits(c)).toEqual([8]);
@@ -281,6 +281,8 @@ describe('scaled with his level (level 1 is a scaling check; the chapter door fi
         const keep = saintAt(8);
         const s = { ...at('Communion', 0, keep), discard: [BARNACLE_ID, BARNACLE_ID, BARNACLE_ID] };
         expect(threatHits(s)).toEqual([24]);
+        expect(threatHits({ ...at('Tithe of the Drowned', 2, keep), hand: hand(5) })).toEqual([161]);
+        expect(threatHits(at('Tithe of the Drowned', 2, keep))).toEqual([46]);
         expect(barnacles(foeTurn(at('Communion', 0, keep)).next)).toBe(3);
         expect(barnacles(foeTurn(at('Swell', 1, keep)).next)).toBe(3);
     });

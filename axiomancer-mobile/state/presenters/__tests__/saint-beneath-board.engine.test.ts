@@ -30,7 +30,7 @@ describe('the Saint Beneath at the door', () => {
         const s = door();
         expect(revealDangers(s, NO_DANGERS_SEEN)?.map((d) => d.line)).toEqual([UNSEEN_DANGER_LINE, UNSEEN_DANGER_LINE, UNSEEN_DANGER_LINE]);
         const seen = revealDangers(s, new Set(['Pull Under']))!;
-        expect(seen[2]!.line).toBe('Pull Under: 16 damage. If you are under half VITAE: 24 damage, and it MENDs 12.');
+        expect(seen[2]!.line).toBe('Pull Under: 32 damage. If you are under half VITAE: 48 damage, and it MENDs 12.');
         expect(seen[0]!.line).toBe(UNSEEN_DANGER_LINE);
     });
 
