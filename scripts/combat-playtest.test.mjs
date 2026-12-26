@@ -71,6 +71,15 @@ test('the sheet says which row deals a deck a run built, and says nothing when n
   assert.match(sheet, /^Row 3 \(bw-k2\) deals the deck, stats and gear a whole run built, not the opening deck/m)
 })
 
+test('the report carries the built-deck caveat beside the verdicts, and none when no row deals one', () => {
+  const opts = { measured: MEASURED, sim: SIM, date: '2026-12-26', commit: 'def5678' }
+  const plainRows = buildRows(FIGHTS, MEASURED)
+  assert.doesNotMatch(renderReport(plainRows, parseVerdicts('1 y n', plainRows), opts), /a whole run built/)
+  const rows = buildRows(FIGHTS.map((f) => (f.nodeId === 'bw-k2' ? { ...f, built: true } : f)), MEASURED)
+  const report = renderReport(rows, parseVerdicts('3 y y', rows), opts)
+  assert.match(report, /^Row 3 \(bw-k2\) deals the deck, stats and gear a whole run built, not the opening deck/m)
+})
+
 test('parseVerdicts reads numbers or node ids, skips comments, and refuses bad lines', () => {
   const rows = buildRows(FIGHTS, MEASURED)
   const v = parseVerdicts('# my night\n1 y n easy\n\nbw-k2 Y y nearly died | twice\n', rows)

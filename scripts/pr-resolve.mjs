@@ -334,13 +334,21 @@ export function refreshPr(pr, deps) {
   return { refresh: true, reason: 'refresh', state: r.state }
 }
 
+/** The `gh pr list --json` fields a resolvable PR is read with; the refresh scan needs `baseRefName` and `headRefOid`. */
+export const RESOLVE_PR_FIELDS = 'number,headRefName,headRefOid,baseRefName,mergeable,isCrossRepository,labels'
+
+/** Minutes between a commit time (`git log --format=%ct`, Unix seconds) and `nowMs`. */
+export function minutesSince(commitSeconds, nowMs = Date.now()) {
+  return (nowMs / 1000 - Number(commitSeconds)) / 60
+}
+
 /** Open same-repo PRs under any RESOLVE_LABELS label (gh ANDs repeated --label). */
 function listResolvable() {
   const seen = new Map()
   for (const label of RESOLVE_LABELS) {
     const prs = JSON.parse(
       gh(['pr', 'list', '--state', 'open', '--label', label,
-        '--json', 'number,headRefName,headRefOid,baseRefName,mergeable,isCrossRepository,labels']),
+        '--json', RESOLVE_PR_FIELDS]),
     )
     for (const p of prs) if (!p.isCrossRepository) seen.set(p.number, p)
   }
@@ -531,7 +539,7 @@ async function main() {
     const refreshDeps = {
       fetch: (branch) => git(['fetch', 'origin', 'main', branch]),
       behind: (branch) => spawnSync('git', ['merge-base', '--is-ancestor', 'origin/main', `origin/${branch}`], { cwd: ROOT }).status !== 0,
-      headAge: (branch) => (Date.now() / 1000 - Number(git(['log', '-1', '--format=%ct', `origin/${branch}`]))) / 60,
+      headAge: (branch) => minutesSince(git(['log', '-1', '--format=%ct', `origin/${branch}`])),
       checks: checkConclusions,
       mainChecks: () => (mainChecks ??= mainChecksFrom(mainRootConclusion())),
       update: (branch) => updateBranchIsolated(branch),

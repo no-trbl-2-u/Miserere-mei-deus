@@ -383,15 +383,17 @@ test('a refused --auto merges plainly only when the checks have already ended, a
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'merge-step-'))
   const calls = path.join(dir, 'calls')
   // A `gh` that logs its call and refuses `--auto` with the words in $REFUSAL.
-  fs.writeFileSync(path.join(dir, 'gh'), '#!/bin/bash\necho "$*" >> "$CALLS"\nif [[ "$*" == *--auto* && -n "$REFUSAL" ]]; then echo "$REFUSAL" >&2; exit 1; fi\n', { mode: 0o755 })
-  const run = (refusal) => {
+  fs.writeFileSync(path.join(dir, 'gh'), '#!/bin/bash\necho "$*" >> "$CALLS"\nif [[ "$*" == *--auto* && -n "$REFUSAL" ]]; then echo "$REFUSAL" >&2; exit 1; fi\nif [[ "$*" == *"pr merge"* && "$*" != *--auto* && -n "$PLAIN_FAILS" ]]; then echo "plain merge refused" >&2; exit 1; fi\n', { mode: 0o755 })
+  const run = (refusal, plainFails = '') => {
     fs.writeFileSync(calls, '')
-    const r = spawnSync('bash', ['-e', '-c', script], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, CALLS: calls, REFUSAL: refusal, PR: '7', GH_REPO: 'o/r', HEAD_SHA: 'a'.repeat(40), GITHUB_RUN_ID: '1' } })
+    const r = spawnSync('bash', ['-e', '-c', script], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, CALLS: calls, REFUSAL: refusal, PLAIN_FAILS: plainFails, PR: '7', GH_REPO: 'o/r', HEAD_SHA: 'a'.repeat(40), GITHUB_RUN_ID: '1' } })
     const merges = fs.readFileSync(calls, 'utf8').split('\n').filter((l) => l.startsWith('pr merge'))
     return { status: r.status, auto: merges.map((l) => l.includes('--auto')), commented: fs.readFileSync(calls, 'utf8').includes('pr comment') }
   }
   assert.deepEqual(run(''), { status: 0, auto: [true], commented: true })
   assert.deepEqual(run('GraphQL: Pull request Pull request is in unstable status (enablePullRequestAutoMerge)'), { status: 0, auto: [true, false], commented: true })
+  assert.deepEqual(run('GraphQL: Pull request Pull request is in clean status (enablePullRequestAutoMerge)'), { status: 0, auto: [true, false], commented: true })
+  assert.deepEqual(run('GraphQL: Pull request Pull request is in unstable status', '1'), { status: 1, auto: [true, false], commented: false }, 'a failing plain retry fails the step')
   assert.deepEqual(run('GraphQL: Head branch was modified. Review and try the merge again.'), { status: 1, auto: [true], commented: false })
 })
 

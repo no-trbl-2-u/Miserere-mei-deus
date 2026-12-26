@@ -44,6 +44,9 @@ const AREA_PREFIXES = Object.freeze([
   ['plan/', 'loop'],
 ])
 
+/** The `loop-land.mjs open --area` label a sweep of one picked area lands under (its AREAS has no `engine` or `other`). */
+export const LAND_AREA = Object.freeze({ engine: 'combat', mobile: 'ui', loop: 'loop', other: 'loop' })
+
 /** The area one repo path belongs to. */
 export function areaOf(file) {
   const hit = AREA_PREFIXES.find(([p]) => file.startsWith(p))
@@ -147,7 +150,7 @@ export function pick(text, { today, openTicked = [], limit = SWEEP_ROWS } = {}) 
   if (!/^\d{4}-\d{2}-\d{2}$/.test(today ?? '')) throw new Error(`audit-sweep: today "${today}" is not YYYY-MM-DD`)
   const ticked = new Set([...openTicked].map((h) => String(h).trim()))
   const ok = parseRows(text).filter((r) => skipReason(r, { today, openTicked: ticked }) === null)
-  if (!ok.length) return { area: null, rows: [] }
+  if (!ok.length) return { area: null, landArea: null, rows: [] }
   const areas = new Map()
   for (const r of ok) areas.set(r.area, [...(areas.get(r.area) ?? []), r])
   const ranked = [...areas.entries()].map(([area, rows]) => ({ area, rows, oldest: [...rows].sort(byDate)[0] }))
@@ -160,7 +163,7 @@ export function pick(text, { today, openTicked = [], limit = SWEEP_ROWS } = {}) 
   }
   const ordered = [...groups.values()].map((g) => g.sort(byDate)).sort((a, b) => byDate(a[0], b[0]))
   const out = ordered.flat().slice(0, limit).map((r) => ({ title: r.title, date: r.date, pr: r.pr, paths: r.paths }))
-  return { area, rows: out }
+  return { area, landArea: LAND_AREA[area], rows: out }
 }
 
 /** The headings every open PR ticks in plan/AUDIT.md, through `loop-land.mjs rows`; none when GitHub cannot say. */

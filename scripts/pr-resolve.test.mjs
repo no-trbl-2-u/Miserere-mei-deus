@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 import { lintTree, treeVerdict } from './pr-merge.mjs'
 import { mergeAudit } from './audit-merge.mjs'
 import { lintQueue } from './check-plan-queues.mjs'
-import { conclusionsFromRuns, decideRefresh, driverCommand, MERGE_DRIVERS, mainChecksFrom, mergeMain, neverChecked, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
+import { conclusionsFromRuns, decideRefresh, driverCommand, MERGE_DRIVERS, mainChecksFrom, mergeMain, minutesSince, neverChecked, RESOLVE_PR_FIELDS, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
 import { reportSettle, settleMain, settleStuck } from './pr-settle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -952,6 +952,16 @@ test('refresh scan: a stacked PR is left alone until GitHub points it at main, t
   assert.deepEqual(refreshOne({ ...pr, baseRefName: 'main' }, deps), { refresh: true, reason: 'refresh', state: 'updated' })
   assert.deepEqual(seen.updated, ['loop/next-a'])
   assert.match(seen.logs[0], /#2261 loop\/next-a: refreshed from main \(no review check ever ran on this head\)/)
+})
+
+test('the head age is minutes since the git commit time, and the PR query asks for baseRefName', () => {
+  assert.equal(minutesSince('1000', 1000 * 1000 + 30 * 60 * 1000), 30)
+  assert.equal(minutesSince('1000\n', 1000 * 1000), 0, 'git prints a trailing newline')
+  const dir = scratch()
+  const out = git(dir.work, 'log', '-1', '--format=%ct', 'HEAD')
+  const mins = minutesSince(out)
+  assert.ok(mins >= 0 && mins < 60 * 24, `a fresh commit is minutes old, got ${mins}`)
+  assert.deepEqual(RESOLVE_PR_FIELDS.split(','), ['number', 'headRefName', 'headRefOid', 'baseRefName', 'mergeable', 'isCrossRepository', 'labels'])
 })
 
 test('refresh scan --dry-run decides but never merges or pushes', () => {
