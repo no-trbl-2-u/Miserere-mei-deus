@@ -74,7 +74,7 @@ function renderBoard(patch: (vm: CombatViewModel) => CombatViewModel, stage = fa
             onSignature={jest.fn()} onEndPhase={jest.fn()} onInspect={jest.fn()}
         />,
         { store },
-    ));
+    ).tree);
     return vm;
 }
 
@@ -114,7 +114,8 @@ describe('no line says that FREE plays still work', () => {
     const allMissed = (vm: CombatViewModel): CombatViewModel =>
         ({ ...vm, dice: vm.dice.map((d) => ({ ...d, face: 'miss' as const, spent: false, isX: false, draggable: false })) });
 
-    it.each([['nothing staged', false], ['a card staged', true]] as const)('all missed, %s', (_name, stage) => {
+    it.each(['nothing staged', 'a card staged'])('all missed, %s', (name) => {
+        const stage = name === 'a card staged';
         phoneWidth = 390;
         const vm = renderBoard(allMissed, stage);
         for (const d of vm.dice) expect(screen.getByTestId(`combat-hole-${d.id}`)).toBeTruthy();

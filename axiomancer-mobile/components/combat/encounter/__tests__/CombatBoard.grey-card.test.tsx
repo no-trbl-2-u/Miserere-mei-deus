@@ -155,7 +155,10 @@ describe('on the board', () => {
         await act(async () => { await Promise.resolve(); await Promise.resolve(); });
         act(() => { jest.advanceTimersByTime(STAND_MS); });
     }
-    const stands = (uid: string) => screen.getByTestId(`combat-hand-${uid}`).props.accessibilityState?.selected === true;
+    const stands = (uid: string) => {
+        const props = screen.getByTestId(`combat-hand-${uid}`).props;
+        return (props['aria-selected'] ?? props.accessibilityState?.selected) === true;
+    };
     const greys = () => screen.queryAllByTestId('combat-card-grey').length;
 
     /** A purple card and a grey-office one under TANGLE 2, with a blue die lit. */
