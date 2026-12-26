@@ -15,8 +15,8 @@ export function scrollRule(id, viewport) {
     return id === 'crowd-13' ? 'must' : 'never'
 }
 
-/** The two phones the design names. */
-export const HAND_VIEWPORTS = [{ width: 360, height: 740 }, { width: 390, height: 844 }]
+/** The two phones the design names, a short phone, and a short desktop window. */
+export const HAND_VIEWPORTS = [{ width: 360, height: 740 }, { width: 390, height: 844 }, { width: 375, height: 667 }, { width: 1280, height: 720 }]
 
 /** Rounding slack, in CSS pixels. */
 const SLACK = 1

@@ -19,8 +19,10 @@ const SCREENS: readonly (readonly [string, number, number, HandInsets?])[] = [
     ['390 by 844 with a notch and a bar', 390, 844, { top: 47, bottom: 34 }],
     ['360 by 740', 360, 740],
     ['320 by 568', 320, 568],
+    ['375 by 667', 375, 667],
     ['412 by 915', 412, 915],
     ['a desktop window', 1280, 800],
+    ['a short desktop window', 1280, 720],
 ];
 /** Rounding slack, in points. */
 const SLACK = 0.01;
@@ -38,7 +40,6 @@ const openingOf = (id: string) => {
 const open = (n: number) => Array.from({ length: n }, () => false);
 
 describe.each(SCREENS)('on %s', (_name, width, height, insets) => {
-    const small = height < 700;
     it.each(HAND_CASES.map((c) => [c.id]))('%s: nothing overlaps and nothing is cut (341 A10)', (id) => {
         const deal = openingOf(id);
         const fit = handFit(width, height, Math.max(deal.left, deal.right), insets);
@@ -54,14 +55,30 @@ describe.each(SCREENS)('on %s', (_name, width, height, insets) => {
         clear(dice);
         for (const d of dice) for (const c of cards) expect(apart(d, c)).toBe(true);
         expect(post.dieSize).toBeGreaterThan(12);
-        // A hazard written so far never scrolls on a phone of a usual height.
-        if (!small && deal.left + deal.right <= 7 && width < 520) for (const c of cards) expect(inside(c, fit.cards)).toBe(true);
+        // A hazard written so far never scrolls.
+        if (deal.left + deal.right <= 7) for (const c of cards) expect(inside(c, fit.cards)).toBe(true);
     });
 
     it('a half is never under a finger\'s height', () => {
         const fit = handFit(width, height, 4, insets);
         expect(fit.cardHeight - fit.nameHeight).toBeGreaterThanOrEqual(HALF_MIN - SLACK);
         expect(fit.confirm.height).toBeGreaterThanOrEqual(HALF_MIN);
+    });
+});
+
+describe('a window wider than it is tall', () => {
+    it('is drawn no wider than its height allows, and never narrower than the design', () => {
+        const widths = ([[1280, 1000], [1280, 800], [1280, 706], [1280, 500], [390, 600]] as const).map(([w, h]) => handFit(w, h, 4).column.width);
+        expect(widths.map(Math.round)).toEqual([520, 442, 390, 390, 390]);
+    });
+
+    it.each([500, 430, 360])('at 1280 by %i two cards to a side still show, over CONFIRM and under the header', (height) => {
+        const fit = handFit(1280, height, 4);
+        const boxes = columnBoxes(fit, 'left', open(2));
+        expect(boxes.every((b) => inside(b, fit.cards))).toBe(true);
+        expect(fit.road.height).toBeGreaterThanOrEqual(0);
+        expect(fit.cards.y + fit.cards.height).toBeLessThan(fit.confirm.y);
+        expect(fit.post.height).toBeGreaterThan(0);
     });
 });
 

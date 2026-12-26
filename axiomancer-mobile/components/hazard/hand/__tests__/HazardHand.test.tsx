@@ -74,6 +74,14 @@ const play = (uid: string, which: 'free' | 'die') => {
     touch(uid, which);
 };
 
+// `useWindowDimensions` is read off the module at call time, so pin it there.
+// eslint-disable-next-line @typescript-eslint/no-require-imports -- the module object itself, not an import's copy of it
+const RN = require('react-native') as Record<string, unknown>;
+const realUseWindowDimensions = RN.useWindowDimensions;
+afterEach(() => {
+    Object.defineProperty(RN, 'useWindowDimensions', { configurable: true, value: realUseWindowDimensions });
+});
+
 beforeEach(() => {
     jest.spyOn(Date, 'now').mockImplementation(() => now);
 });
@@ -199,6 +207,33 @@ describe('a locked card folds and a used die leaves (341 A14)', () => {
         expect(column()[2]!.top).toBeLessThan(before[2]!.top);
     });
 
+    it('the dice stay in view while a finger is down, though seven become six', () => {
+        open('crowd');
+        const dice = () => screen.getAllByTestId(/^hazard-die-d/).length;
+        // Ten dice, five stacks. Three spent leave seven, still stacked.
+        for (const cardId of ['haul', 'grip', 'scram']) play(uidOf(cardId), 'die');
+        const left = session.board.dice.filter((d) => d.state === 'available').length;
+        expect(left).toBe(7);
+        const stacks = dice();
+        expect(stacks).toBe(5);
+        const last = uidOf('leap');
+        touch(last, 'die');
+        fireEvent(table(), 'touchStart', fingers(1));
+        touch(last, 'die');
+        expect(session.board.dice.filter((d) => d.state === 'available')).toHaveLength(6);
+        // That was the last blue one, so its stack alone is gone.
+        expect(dice()).toBe(stacks - 1);
+        fireEvent(table(), 'touchEnd', fingers(0));
+        expect(dice()).toBe(6);
+        // And back: the six stay apart under the finger, then stack.
+        fireEvent(table(), 'touchStart', fingers(1));
+        touch(last, 'die');
+        expect(session.board.dice.filter((d) => d.state === 'available')).toHaveLength(7);
+        expect(dice()).toBe(6);
+        fireEvent(table(), 'touchEnd', fingers(0));
+        expect(dice()).toBe(stacks);
+    });
+
     it('the post closes up over a used die, and its die comes back with its card', () => {
         open('bw-m2');
         const haul = uidOf('haul');
@@ -230,14 +265,6 @@ describe('a crowded table (341 A15)', () => {
         expect(screen.queryByTestId(/^hazard-post-count-/)).toBeNull();
     });
 
-    // `useWindowDimensions` is read off the module at call time, so pin it there.
-    // eslint-disable-next-line @typescript-eslint/no-require-imports -- the module object itself, not an import's copy of it
-    const RN = require('react-native') as Record<string, unknown>;
-    const realUseWindowDimensions = RN.useWindowDimensions;
-    afterEach(() => {
-        Object.defineProperty(RN, 'useWindowDimensions', { configurable: true, value: realUseWindowDimensions });
-    });
-
     it.each([{ id: 'crowd', scrolls: false }, { id: 'crowd-13', scrolls: true }])('$id at 390 by 844 scrolls: $scrolls', ({ id, scrolls }) => {
         Object.defineProperty(RN, 'useWindowDimensions', { configurable: true, value: () => ({ width: 390, height: 844, scale: 1, fontScale: 1 }) });
         open(id);
@@ -265,6 +292,24 @@ describe('a die dragged onto a card', () => {
         expect(session.board.play).toHaveLength(1);
     });
 
+    it('let go over CONFIRM or the road reaches no card scrolled out under it', async () => {
+        Object.defineProperty(RN, 'useWindowDimensions', { configurable: true, value: () => ({ width: 390, height: 844, scale: 1, fontScale: 1 }) });
+        const warned = jest.spyOn(Haptics, 'notificationAsync').mockResolvedValue(undefined as never);
+        open('crowd-13');
+        const list = boxOf('hazard-hand-cards');
+        const die = session.board.dice.find((d) => d.kind === 'gold')!;
+        const dropAt = (y: number) => act(async () => drag.resolveDrop({ type: 'die', dieId: die.id, die: die as never }, list.left + 20, y));
+        // The seventh card on the left runs on under CONFIRM.
+        await dropAt(list.top + list.height + 12);
+        fireEvent.scroll(screen.getByTestId('hazard-hand-cards'), { nativeEvent: { contentOffset: { x: 0, y: 60 } } });
+        // And the first is now up over the road.
+        await dropAt(list.top - 20);
+        expect(screen.queryByTestId('hazard-half-gold')).toBeNull();
+        expect(warned).not.toHaveBeenCalled();
+        await dropAt(list.top + 40);
+        expect(screen.getByTestId('hazard-half-gold')).toBeTruthy();
+    });
+
     it('let go over nothing does nothing', async () => {
         open('bw-m2');
         const die = session.board.dice[0]!;
@@ -273,6 +318,8 @@ describe('a die dragged onto a card', () => {
         expect(screen.queryByTestId('hazard-half-gold')).toBeNull();
     });
 });
+
+const COLOR_WORD = { red: 'red', blue: 'blue', purple: 'purple', gold: 'yellow' } as const;
 
 describe('what a screen reader hears (341 A12)', () => {
     it('every half of every card is a button that says the card, the half, its numbers, its effects, its die and what a touch does', () => {
@@ -285,10 +332,11 @@ describe('what a screen reader hears (341 A12)', () => {
                 const said = button.props.accessibilityLabel as string;
                 expect(button.props.accessibilityRole).toBe('button');
                 expect(said).toContain(hazardFlatName(def.name));
-                expect(said).toContain(powered ? /half for a (red|blue|purple|yellow) die/.exec(said)![0] : 'free half');
+                expect(said).toContain(powered ? `half for a ${COLOR_WORD[def.kind]} die` : 'free half');
                 expect(said).toContain(hazardStatPairLabel(powered ? (def.fp ?? def.f) : def.f, powered ? (def.ep ?? def.e) : def.e));
                 expect(said).toContain(hazardEffectSpoken(hazardCardEffects(def, powered)));
-                if (powered) expect(said).toMatch(/Takes your (red|blue|purple|yellow) die\./);
+                // The table has one die of each colour, so each card takes its own.
+                if (powered) expect(said).toContain(`Takes your ${COLOR_WORD[def.kind]} die.`);
                 expect(said).toContain('Touch to see it, again to play it.');
             }
         }
@@ -318,6 +366,8 @@ describe('what a screen reader hears (341 A12)', () => {
             expect(count.props.accessibilityRole).toBe('progressbar');
             expect(count.props.accessibilityValue).toMatchObject({ now: 0, max: need });
         }
+        play(uidOf('haul'), 'free');
+        expect(screen.getByTestId('hazard-road-count-force').props.accessibilityValue).toMatchObject({ now: getHazardCardDef('haul').f, max: force });
     });
 });
 

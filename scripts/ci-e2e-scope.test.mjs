@@ -5,6 +5,12 @@ import { classifyE2EScope } from './ci-e2e-scope.mjs'
 
 const classify = (owner, files, forceFull = false) => classifyE2EScope({ owner, files, forceFull })
 
+test('the hazard walk\'s own data and fit rules select hazard', () => {
+    for (const file of ['hazard-e2e.mjs', 'lib/hazard-meadow-line.json', 'lib/hazard-fit.mjs']) {
+        assert.equal(classify('mobile', [`axiomancer-mobile/scripts/${file}`]).hazard, true, file)
+    }
+})
+
 test('mobile hazard screen selects hazard plus its route-entry evidence', () => {
     const result = classify('mobile', ['axiomancer-mobile/app/hazard/index.tsx'])
     assert.equal(result.hazard, true)
