@@ -141,10 +141,6 @@ export const NOTE_DAYS = 30
 - **A1** Given the four findings #2366's review raised, word for word, and the rows #2366 ticked, the filer files none of them and its summary counts four echoes.
 - **A2** A `[tests]` MED on one of those files with other words is filed. So is a could-not-fail MED on a test file no ticked row names.
 - **A3** The four rows filed from #2366 are ticked in `plan/AUDIT.md` with the reason.
-- **A4** On a fixture AUDIT file, `audit-sweep.mjs pick` returns rows of one area only, at most 12, oldest first with one PR's rows together, and none that is `content`, noted in the last 30 days, ticked by an open PR, or on a pipeline or content path.
-- **A5** The same fixture picked twice gives the same rows in the same order.
-- **A6** `skills/iterate.lanes.md` holds the sweep mode: check each row on `main` first, close a stale one with its reason, note one that waits on a person, prove each new test can fail, give an added backfill test file its `guard-test:` reason, never reword a row, one PR.
-- **A7** A sweep run on `main` by the build's own tick closes or notes every row it picked, and its PR body names each row and, for each new test, how it was shown to fail.
 - **A8** `audit-sweep-due.mjs` exits 0 with 6 rows to pick and no sweep PR today; it exits 1 with 5 rows, and with a sweep PR from today in any state.
 - **A9** `skills/march.lanes.md` holds the `audit-sweep` lane, `scripts/plan/lanes.mjs march pre` lists it, and `Lanes off: audit-sweep` drops it.
 - **A10** Two history lines that differ only in a cell's `playerLevel`, or only in its `enemyLevel`, give a ledger move and no drift, whatever its win rate did.
@@ -164,13 +160,11 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 14 open · 0 closed · next A15
+Measure: 10 open · 4 closed · next A15
 
 - [ ] **340.1** The filer leaves a backfill test alone · S · closes A1, A2, A3 · needs — · alias: AQ1a
   - Owns: `tickedRows` and `isBackfillEcho` in `scripts/pr-file-meds.mjs`, its test, and the four #2366 rows in `plan/AUDIT.md`. `pr-file-meds.mjs` is a pipeline path, so T merges this one.
-- [ ] **340.2** A sweep closes up to twelve rows in one PR · M · closes A4, A5, A6, A7 · needs — · alias: AQ1b
-  - Owns: the new `scripts/audit-sweep.mjs` and its test (listed in the root `package.json` `test` script if it sits outside the globs), the sweep mode in `skills/iterate.lanes.md`, and one real sweep as proof. Row shapes to parse are the ones in `plan/AUDIT.md` today; a row with no path is area "other".
-- [ ] **340.3** One tick a day goes to the sweep · S · closes A8, A9 · needs 340.2 · alias: AQ1c
+- [ ] **340.3** One tick a day goes to the sweep · S · closes A8, A9 · needs — · alias: AQ1c
   - Owns: the new `scripts/lanes/audit-sweep-due.mjs` and its test, the lane block in `skills/march.lanes.md`, the knob line in `plan/bearings.md`. The lane must not fire `/plot`, `/messy`, `/pilot` or `/heads-down` (`scripts/loop-pr.test.mjs`).
 - [ ] **340.4** A moved ledger is not a drift, and a run files one row · M · closes A10, A11, A12 · needs — · alias: AQ1d
   - Owns: `compare`, `fileDrifts`, `auditRowTitle`, `renderAuditRow`, `openDriftIssue` and `renderDigestSection` in `scripts/measured-compare.mjs`, their callers in `scripts/measured-truth.mjs`, both test files, the recipe in `skills/digest.md`, and the measured-truth section of `docs/truth-sources.md`. `splitExpected` and `expected-drift.json` keep their shape.

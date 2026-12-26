@@ -102,6 +102,13 @@
 
 ## Pending
 
+### [ ] [debt] `iterate.lanes.md:467`: The lane passes the pick's area to `loop-land.mjs open --area`, but the script returns `engine`… (PR #2376 review, 2026-12-26)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2376 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2376#issuecomment-8087284343). `skills/iterate.lanes.md:467`: [a1:seams][control] The lane passes the pick's area to `loop-land.mjs open --area`, but the script returns `engine`, `mobile`, `loop` or `other` and `AREAS` accepts only `combat, cards, ui, mobile, ci, loop`; an `engine` or `other` sweep fails at land time with no mapping given.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `game.cli.ts:763`: The CLI Save and Load tab change has no test beside it; reverting it leaves every test in the diff… (PR #2374 review, 2026-12-26)
 - category: tests
 - impact: 5
@@ -109,12 +116,13 @@
 - detail: MED from the `pass` verdict on #2374 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2374#issuecomment-8084836689). `axiomancer-mechanics/src/CLI/game.cli.ts:763`: [tests] The CLI Save and Load tab change has no test beside it; reverting it leaves every test in the diff green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `store-actions.ts:231`: No test enters a labyrinth room and reloads; dropping the `holdArrivalRng` call leaves every test… (PR #2374 review, 2026-12-26)
+### [x] [tests] `store-actions.ts:231`: No test enters a labyrinth room and reloads; dropping the `holdArrivalRng` call leaves every test… (PR #2374 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2374 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2374#issuecomment-8084836689). `axiomancer-mobile/state/labyrinth/store-actions.ts:231`: [tests] No test enters a labyrinth room and reloads; dropping the `holdArrivalRng` call leaves every test green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: `labyrinth.flow.engine.test.ts` now enters a room through `labyrinthMoveAction` and checks `arrivalRng` holds the pre-move random state and `savedRngState` returns it; dropping the `holdArrivalRng` call fails it.
 
 ### [ ] [tests] `walk-back.FW1a.test.tsx:216`: A6 is ticked but cannot exercise its claim: on the Breakwater every acts-again place is a dead end… (PR #2373 review, 2026-12-26)
 - category: tests
@@ -122,6 +130,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2373 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2373#issuecomment-8083370616). `axiomancer-mobile/state/e2e/walk-back.FW1a.test.tsx:216`: [tests] A6 is ticked but cannot exercise its claim: on the Breakwater every acts-again place is a dead end (the PR body says so), so no walk crosses a village, door or errand. The loop only re-checks the engine's `roadRouteTo`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: still true, and the fix is not in the test. On the Breakwater no acting place is crossed, so the loop proves nothing; a probe over every non-labyrinth map showed routes that do cross an acting place on beacon-crags and lantern-deep (`roadRouteTo` steps through any spent node), so a real A6 test needs the map-engine route rule settled first (World/**, mechanics).
 
 ### [ ] [finding] `defeat-screen.engine.ts:112`: `moveHit` sums `amount + blocked`, but the turn record caps each loss at the VITAE left, so an… (PR #2371 review, 2026-12-26)
 - category: finding
@@ -129,6 +138,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2371 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2371#issuecomment-8079344696). `axiomancer-mobile/state/presenters/defeat-screen.engine.ts:112`: [a1:logic][a1:seams][control] `moveHit` sums `amount + blocked`, but the turn record caps each loss at the VITAE left, so an overkilling last blow reads low and `eachOf` prints a wrong "N each" and "x N" (5 Curses at 16 with 50 VITAE left prints 10 each), or drops "each" when the capped figure does not divide evenly.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: still true, but the turn record keeps only the capped loss, so the presenter cannot recover the swing; the fix is a record field for the uncapped hit in `combat.turn-records.ts` (mechanics), and hiding "each" on every fatal blow in the presenter would drop the feature the screen is for.
 
 ### [ ] [finding] `defeat-screen.engine.ts:117`: `eachOf` divides the whole swing by the Curses counted, but for the `assess` and `garnish` riders… (PR #2371 review, 2026-12-26)
 - category: finding
@@ -136,13 +146,15 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2371 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2371#issuecomment-8079344696). `axiomancer-mobile/state/presenters/defeat-screen.engine.ts:117`: [a1:logic] `eachOf` divides the whole swing by the Curses counted, but for the `assess` and `garnish` riders the counted Barnacles are Liens in hand and the hit is base + perScrap + perLien x Liens, so "3 Barnacles, 4 each" prints where each added 2.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: still true, but the record's `cursesCounted` ids cannot tell a `curse-count-hit` count from the Barnacles of an `assess` or `garnish` rider (both read as `barnacle`); the fix is the rider kind or the per-Curse hit on the turn record (mechanics), not the presenter.
 
-### [ ] [tests] `CombatSummaryModal.test.tsx:137`: `parent-tests` reports `could-not-fail` for A14 (this is the only test it names), but A14 claims… (PR #2371 review, 2026-12-26)
+### [x] [tests] `CombatSummaryModal.test.tsx:137`: `parent-tests` reports `could-not-fail` for A14 (this is the only test it names), but A14 claims… (PR #2371 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2371 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2371#issuecomment-8079344696). `axiomancer-mobile/components/combat/encounter/__tests__/CombatSummaryModal.test.tsx:137`: [tests] `parent-tests` reports `could-not-fail` for A14 (this is the only test it names), but A14 claims the spared ending is unchanged, so passing before and after is expected, hence MED, not HIGH. Nothing here pins the new panel routing that keeps a spared foe off `DefeatScreen`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the Spare case in `CombatEncounterPanel.aftermath-line.test.tsx` now asserts the summary shows and `defeat-screen` is absent; routing a spared foe to `DefeatScreen` fails it.
 
 ### [ ] [tests] `turn-records.engine.test.ts:105`: A7 asserts `healed >= 0` only; nothing requires that any turn in the 200 fights healed, so the… (PR #2370 review, 2026-12-25)
 - category: tests
@@ -217,6 +229,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2347 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2347#issuecomment-8068052386). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.boss-card.test.tsx:79`: [tests] A2 is pinned only by style and child-order props; nothing renders or measures at 360x740 or 390x844.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: a measure at 360x740 and 390x844 needs a rendered layout (a browser or a visual baseline); jest's renderer has no layout engine, so a test here can only repeat the style and child-order props it already pins.
 
 ### [x] [finding] `release-apk.mjs:64`: `eas build:list` has no `--limit`, so only about 10 builds are listed; a tag whose production build… (PR #2334 review, 2026-12-25) (shipped: `--limit 100`, pinned by `buildListArgs`)
 - category: finding

@@ -127,6 +127,8 @@ describe('the mercy check answered', () => {
         asked();
         act(() => { fireEvent.press(screen.getByTestId('combat-mercy-spare')); });
         expect(textOf('combat-summary-mercy-line')).toBe(LINES.mercyLines.spare);
+        expect(screen.getByTestId('combat-summary')).toBeTruthy();
+        expect(screen.queryByTestId('defeat-screen')).toBeNull();
         expect(screen.queryByText(LINES.finalBlowLines.ironic)).toBeNull();
         expect(screen.queryByText(LINES.mercyLines.finish)).toBeNull();
     });

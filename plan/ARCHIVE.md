@@ -1082,3 +1082,4 @@
 - 2026-12-25 · 336.8 (alias: SW1h) · Discard asks once, and an empty filter says why · 1bbb722d..1bbb722d (#2362)
 - 2026-12-26 · 338.1 (alias: FW1a) · One tap walks back to any visited place · 6cb1af3e..b146fb4c (#2373)
 - 2026-12-26 · 339.2 (alias: PB1b) · A reload goes on with the live dice · 93c145b3..2fb60f20 (#2374)
+- 2026-12-26 · 340.2 (alias: AQ1b) · A sweep picks up to twelve AUDIT rows of one area · 10b51cdf..b9227140 (#2376)
