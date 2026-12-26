@@ -898,7 +898,7 @@ A cave mouth, and a stair inside it climbing toward the beacon. <!-- axiomancer-
 
 *(the exit: taking this stair travels to the next map)*
 
-A stair is cut up through the southern cliff, four hundred and eighty steps, and I have counted them. In your coat the harbour’s splinter and the Collier’s piece will not lie quiet together. Above the last step the beacon burns. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:942@f06fcd50 cwStairCave.entries.payload.prompt -->
+A stair is cut up through the southern cliff, four hundred and eighty steps. I counted them before the Lamp came down. In your coat the harbour’s splinter and the Collier’s piece will not lie quiet together. Above the last step the beacon burns. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:942@f06fcd50 cwStairCave.entries.payload.prompt -->
 
 ### The Beacon Crags
 
@@ -1224,7 +1224,7 @@ Crystals that hold no light of their own. In them you see yourself, and no one s
 
 *(node blurb on the map)*
 
-A Breakwater man, lost before the town boat, hangs in the jelly. His coat's elbow is darned. <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:82@f06fcd50 lanternDeepLayout.nodes.description -->
+A Breakwater man, lost before the town boat, hangs in the water. His coat's elbow is darned. <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:82@f06fcd50 lanternDeepLayout.nodes.description -->
 
 #### The Sleeping Giant <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:83@f06fcd50 lanternDeepLayout.nodes.label -->
 
