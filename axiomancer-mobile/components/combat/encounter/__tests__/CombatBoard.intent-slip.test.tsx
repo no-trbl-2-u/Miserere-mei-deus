@@ -133,7 +133,8 @@ describe('A2 — what the foe holds now', () => {
 });
 
 describe('the slip\'s place', () => {
-    it.each([[390, false], [360, false], [360, true], [375, true], [1280, false], [1280, true]] as const)(
+    const BOARDS: [number, boolean][] = [[390, false], [360, false], [360, true], [375, true], [1280, false], [1280, true]];
+    it.each(BOARDS)(
         'at %i wide (boss %s) it is on the board, clear of the runes, its point under the sign', (w, boss) => {
             const p = slipPlace(w, boss);
             expect(p.left).toBeGreaterThanOrEqual(SLIP_LEFT_CLEAR - 0.001);
