@@ -21,6 +21,7 @@ fd21d04ab:plan/steps/01_build_plan.md`.
 
 **Asap** (built before the table, in this order, once their
 needs are done):
+- **341.1** · HS1a: hazard cards say all they do; two hazards cannot be worked out without it (T's merge approves, 2026-12-25)
 
 
 
@@ -109,6 +110,7 @@ deadline; past it, or past
 | 338 | Walk back in one tap: any visited place you can reach, however far | [338-fw1-walk-back.md](338-fw1-walk-back.md) | planned (T, 2026-12-25; T's merge approves) | 2 left |
 | 339 | Playtest bugs: the game does what its own rules say | [339-pb1-playtest-bugs.md](339-pb1-playtest-bugs.md) | planned (T, 2026-12-25; T's merge approves) | 11 left |
 | 340 | The AUDIT queue drains as fast as it fills: a daily sweep, no echo rows, one row per drift run | [340-aq1-audit-drain.md](340-aq1-audit-drain.md) | planned (T, 2026-12-25; T's merge approves) | 5 left |
+| 341 | The hazard screen: steps, lamps, and every card in the hand | [341-hs1-hazard-screen.md](341-hs1-hazard-screen.md) | planned (T, 2026-12-25; T's merge approves) | 10 left |
 
 ## How the loop reads this folder
 
