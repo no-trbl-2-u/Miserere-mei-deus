@@ -136,6 +136,7 @@ import {
     removeVillageCardAction,
     restAtVillageAction,
     type VillageCounterResult,
+    type VillageRestResult,
 } from './village/store-actions';
 import type { DieGearColor, MapEventPayload } from '@mechanics';
 import {
@@ -658,7 +659,7 @@ export interface AppActions {
     // -----------------------------------------------------------------
 
     /** Rest at the village for shillings, once per visit. */
-    restAtVillage: () => VillageCounterResult;
+    restAtVillage: () => VillageRestResult;
     /** Buy one of the village card shop's cards. */
     buyVillageCard: (cardId: string) => VillageCounterResult;
     /** Buy one of the village's weapons or armor; it enters the satchel unworn. */

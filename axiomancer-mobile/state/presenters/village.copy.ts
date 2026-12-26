@@ -30,6 +30,8 @@ export const VILLAGE_REST_LINE = 'A bed with a door that bolts. It is not much, 
 export const VILLAGE_INNKEEPER_EYEBROW = 'THE INNKEEPER';
 export const VILLAGE_INNKEEPER_LINE = 'The innkeeper takes the price before the key and counts it twice. Every bed on this road is let by the night, and every night is owed for.';
 export const VILLAGE_REST_BUY_LABEL = 'REST';
+/** Said once a paid rest has mended a hazard's scar (T, 2026-12-26). */
+export const VILLAGE_SCAR_MENDED_LINE = 'You wake whole. The old wound has closed.';
 
 /** The shopkeeper on the Shop's own screen, in a village with no keepers of its own. */
 export const VILLAGE_SHOP_TITLE = 'THE SHOP';
