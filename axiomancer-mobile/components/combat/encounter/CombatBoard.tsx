@@ -2607,8 +2607,9 @@ export const FanCard = React.memo(function FanCard({
     const turn = partedX === null ? tilt * 3 : 0;
     const scale = standing ? STAND_SCALE : 1;
     const poseStyle = useAnimatedStyle(() => {
-        const to = (v: number) => (instant ? v : withTiming(v, { duration: STAND_MS, easing: STAND_EASING }));
-        return { transform: [{ translateX: to(x) }, { translateY: to(y) }, { rotate: instant ? `${turn}deg` : withTiming(`${turn}deg`, { duration: STAND_MS, easing: STAND_EASING }) }, { scale: to(scale) }] };
+        const how = { duration: STAND_MS, easing: STAND_EASING };
+        if (instant) return { transform: [{ translateX: x }, { translateY: y }, { rotate: `${turn}deg` }, { scale }] };
+        return { transform: [{ translateX: withTiming(x, how) }, { translateY: withTiming(y, how) }, { rotate: withTiming(`${turn}deg`, how) }, { scale: withTiming(scale, how) }] };
     });
     // The dim rides an inner node: FadeIn drives `opacity` on the outer
     // wrapper, and an `opacity` style on that same node is what Reanimated
