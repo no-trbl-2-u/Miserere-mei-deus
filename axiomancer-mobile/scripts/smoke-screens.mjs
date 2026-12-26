@@ -174,6 +174,10 @@ export const ROUTES = [
     { name: 'devpuzzle-list', path: '/devpuzzle', fixture: 'fresh-start' },
     { name: 'devpuzzle-board', path: '/devpuzzle?id=demo-undercroft-hard&route=risk&paused=1', fixture: 'fresh-start', settleRoll: true },
     { name: 'devpuzzle-outcome', path: '/devpuzzle?id=demo-undercroft-hard&route=risk&confirm=1', fixture: 'fresh-start' },
+    // The hazard road's gallery (341.3, a dev route): the seven goals and the odd
+    // cases as thumbnails, then River meadow at full width with a gold half up.
+    { name: 'hazard-roads', path: '/devart/roads', fixture: 'fresh-start', expectTestIds: ['devart-roads-gallery', 'devart-road-short-road'] },
+    { name: 'hazard-road', path: '/devart/roads?case=bw-m2', fixture: 'fresh-start', expectTestIds: ['devart-roads-one', 'hazard-road-preview', 'hazard-road-painting'] },
 ]
 
 // 0.5% of pixels may differ before a route is flagged. Bumps catch

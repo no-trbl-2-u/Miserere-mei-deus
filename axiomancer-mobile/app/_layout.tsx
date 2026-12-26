@@ -75,6 +75,7 @@ import DevToolsScreen from './dev/index';
 import LabyrinthScreen from './labyrinth/index';
 import DevArtGallery from './devart/index';
 import DevRoomGallery from './devart/rooms';
+import DevRoadGallery from './devart/roads';
 import DevHazardPuzzles from './devpuzzle/index';
 import DevDefeatPreview from './devdefeat/index';
 import DevVictoryPreview from './devvictory/index';
@@ -452,6 +453,11 @@ function RootLayout() {
             <Stack.Screen
               name="devart/rooms"
               component={DevRoomGallery}
+              options={{ headerShown: false, presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen
+              name="devart/roads"
+              component={DevRoadGallery}
               options={{ headerShown: false, presentation: 'fullScreenModal' }}
             />
             <Stack.Screen

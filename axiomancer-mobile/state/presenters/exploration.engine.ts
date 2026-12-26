@@ -11,7 +11,7 @@
 
 import type { GameState, GameStore, MapEventKind } from '@mechanics';
 import type { AppStore } from '../store';
-import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode } from '@mechanics';
+import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode } from '@mechanics';
 
 import { readCurrentNodeId } from '../actions';
 import { getMapLayout } from '@/state/exploration-maps';
@@ -84,6 +84,12 @@ export interface ExplorationNode {
      * reads as false.
      */
     showKind?: boolean;
+    /**
+     * A visited place, not next door, that a walk along visited places can
+     * reach. `quiet` moves on the tap; `acts` opens the confirm panel first.
+     * Absent when it is next door or cannot be walked to.
+     */
+    farWalk?: 'quiet' | 'acts';
 }
 
 export interface ExplorationEdge {
@@ -233,6 +239,8 @@ export interface ExplorationViewModel {
     actions: readonly ExplorationAction[];
     /** Next-step picker shown beneath the map (Q6). */
     options: readonly ExplorationOption[];
+    /** The confirm panel's entries for the `acts` far places. Kept apart from `options`. */
+    farOptions: readonly ExplorationOption[];
     /**
      * Drawer-strip copy. Lowercase ritual register where narrative;
      * uppercase chrome where chrome. The screen renders every field
@@ -630,6 +638,7 @@ const FALLBACK_VM: ExplorationViewModel = {
     edges: [],
     actions: [],
     options: [],
+    farOptions: [],
     drawerCopy: DRAWER_COPY,
     eventCallout: null,
     legend: { left: MAP_LEGEND_LEFT, right: '' },
@@ -729,6 +738,12 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
     const actsAgain: ReadonlySet<string> = new Set(
         legal.filter((id) => spent.has(id) && actsOnRevisit(state, id)),
     );
+    // The visited places further off that a walk across visited places reaches.
+    const farWalk = new Map<string, 'quiet' | 'acts'>();
+    for (const id of roadReachable(world.currentMap)) {
+        if (!spent.has(id) || legal.includes(id)) continue;
+        farWalk.set(id, actsOnRevisit(state, id) ? 'acts' : 'quiet');
+    }
     // What the confirm panel offers: the NEW nodes among the legal moves, and
     // the walked ones that act again.
     const reachable: readonly string[] = legal.filter((id) => !spent.has(id) || actsAgain.has(id));
@@ -796,6 +811,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             actsAgain: actsAgain.has(eng.id),
             blockedBy: heldBy,
             showKind: kindShown.has(eng.id),
+            ...(farWalk.has(eng.id) && nodeKind === 'completed' ? { farWalk: farWalk.get(eng.id) } : {}),
         };
     });
 
@@ -839,6 +855,8 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             || getNodeScene(continent, mapName, currentNodeId) !== undefined);
 
     const options = buildOptions(metaById, orderById, reachable, currentNodeId, layout.sheet, readCurrency(state));
+    const farActs = [...farWalk].filter(([, how]) => how === 'acts').map(([id]) => id);
+    const farOptions = buildOptions(metaById, orderById, farActs, currentNodeId, layout.sheet, readCurrency(state));
     const actions = buildActions(options);
     const edges = buildEdges(def.nodes, forward, spent, locked, blockedReason, (a, b) => isRoadHeld(def, world.currentMap, a, b));
 
@@ -856,6 +874,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
         edges,
         actions,
         options,
+        farOptions,
         drawerCopy: DRAWER_COPY,
         eventCallout: null,
         legend: {

@@ -86,13 +86,6 @@ walkTo(nodeId: string): MoveToResult;
 
 ## Acceptance
 
-- **A1** On the Breakwater with its roads visited, one tap on the windmill from the lighthouse moves the player there. The world, the save and the run log's places, in order, equal those of twelve single taps.
-- **A2** Over that walk VITAE, shillings, items, deck and quests do not change, no event screen opens and no arrival is owed.
-- **A3** With the Lighthouse Path's elite back after a rest, a tap on the lighthouse from the windmill moves nobody; a tap on the Cliff Road before it still walks.
-- **A4** For every pair of Breakwater places, with random sets visited, `walkTo` moves only when `roadRouteTo` has a route, and every place it crosses is visited (or the map's start).
-- **A5** A tap on a far visited village, travel door or quest place with business opens the panel. BACK moves nobody. TRAVEL HERE walks there and opens it once.
-- **A6** A walk that passes a village, a door or an errand opens none of them, and the errand can still be answered after.
-- **A7** From any place, `walkable`, `actsAgain`, `options`, the kind tokens and the camera's focus key are what they were.
 - **A8** The two new lines show for the two cases in the table, a visited place with no route gives the second, "sealed" is said only for a road that a quest holds, and that road's panel is unchanged.
 - **A9** Each place's spoken label agrees with what its tap does.
 
@@ -106,9 +99,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 9 open · 0 closed · next A10
+Measure: 2 open · 7 closed · next A10
 
-- [ ] **338.1** One tap walks back to any visited place · M · closes A1, A2, A3, A4, A5, A6, A7 · needs — · alias: FW1a
-  - Owns: `walkTo` in `axiomancer-mobile/state/actions.ts`, `farWalk` and `farOptions` in `exploration.engine.ts`, the tap and the confirm in `app/(tabs)/exploration/index.tsx`, a new e2e beside `revisit-nodes.WR1b.test.tsx`. Until 338.2 lands, a visited place with no route keeps "walked already".
-- [ ] **338.2** A far place says it is far, not sealed · S · closes A8, A9 · needs 338.1 · alias: FW1b
+- [ ] **338.2** A far place says it is far, not sealed · S · closes A8, A9 · needs — · alias: FW1b
   - Owns: `SEALED_NODE_TIP` in `narration.copy.ts` and its rows in `scripts/check-prose.mjs` and its test, `outOfReach`, the label in `ExplorationNode.tsx`, their tests, and `axiomancer-mobile/docs/playtest-guides/map.md`, which still describes a map with no walking back.

@@ -31,6 +31,7 @@ import {
     getPresetById,
     getCardById,
     healCharacter,
+    holdArrivalRng,
     isConsumable,
     arriveAtNode,
     isBeforeScene,
@@ -42,6 +43,7 @@ import {
     revealAdjacent,
     STARTING_CARD_IDS,
     legalMovesFrom,
+    roadRouteTo,
     type Character,
     type GameStore,
     type Consumable,
@@ -321,6 +323,8 @@ export interface AppActions {
      * fight settles. Checkpoints the save.
      */
     moveTo: (nodeId: string) => MoveToResult;
+    /** Walks `roadRouteTo(nodeId)`, one `moveTo` for each road. Moves nobody when there is no route. */
+    walkTo: (nodeId: string) => MoveToResult;
     /** Swap the active map within the current continent. */
     changeMap: (mapName: MapName) => void;
     /**
@@ -864,6 +868,7 @@ export function createAppActions(store: AppStore): AppActions {
         moveRelic: (from, to) => moveRelicAction(store, from, to),
         dropItem: (itemId) => dropItemAction(store, itemId),
         moveTo: (nodeId) => moveToAction(store, nodeId),
+        walkTo: (nodeId) => walkToAction(store, nodeId),
         changeMap: (mapName) => changeMapAction(store, mapName),
         debugSeed: () => debugSeedAction(store),
         populateAllItems: () => populateAllItemsAction(store),
@@ -1233,7 +1238,7 @@ function moveToAction(store: AppStore, nodeId: string): MoveToResult {
     if (nodeId === currentNodeId) {
         const retried = moveToNode(world, nodeId);
         if (retried !== world) {
-            store.setState({ world: retried });
+            store.setState({ world: retried, arrivalRng: holdArrivalRng(retried) });
             try { store.getState().save(); } catch { /* persistence must not block the road */ }
             recordNodeEntered(store);
             return { moved: true, currentNodeId, locked: false };
@@ -1282,7 +1287,9 @@ function moveToAction(store: AppStore, nodeId: string): MoveToResult {
         currentMap: revealAdjacent(nextWorld.currentMap, nodeId),
     };
 
-    store.setState({ world: nextWorld });
+    // The place just walked onto is owed with the random state of this moment,
+    // so nothing held for an earlier arrival can ride this node's saves.
+    store.setState({ world: nextWorld, arrivalRng: holdArrivalRng(nextWorld) });
 
     // Moving between nodes is a checkpoint. Saves are explicit on mobile,
     // and node movement mutates `currentNode`, `completedNodes`,
@@ -1314,6 +1321,28 @@ function moveToAction(store: AppStore, nodeId: string): MoveToResult {
     // The run log: this node's events follow the entry, the last node's batch goes first.
     recordNodeEntered(store);
     return { moved: true, currentNodeId: nodeId, locked: false };
+}
+
+/**
+ * The walk back: the same move a single tap makes, once for each road of the
+ * engine's shortest walk across visited places. Only a visited place is walked
+ * to, so nothing on the way (or at the end) owes an arrival. No route, or an
+ * unvisited target, moves nobody.
+ */
+function walkToAction(store: AppStore, nodeId: string): MoveToResult {
+    const world: WorldState | undefined = store.getState().world;
+    if (!world) return { moved: false, currentNodeId: '', locked: false };
+    const map = world.currentMap;
+    const stay = { moved: false, currentNodeId: readCurrentNodeId(world), locked: map.lockedNodes.includes(nodeId) };
+    const spent = map.completedNodes.includes(nodeId) || (map.consumedNodes ?? []).includes(nodeId);
+    const route = spent ? roadRouteTo(map, nodeId) : null;
+    if (route === null || route.length === 0) return stay;
+    let result = stay;
+    for (const id of route) {
+        result = moveToAction(store, id);
+        if (!result.moved) break;
+    }
+    return result;
 }
 
 function changeMapAction(store: AppStore, mapName: MapName): void {
@@ -1568,7 +1597,13 @@ function saveIfQuestsMoved(store: AppStore, before: GameState['quests']): void {
 function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, staged?: MapEventPayload): boolean {
     try {
         const state = store.getState();
-        const gameState = state as unknown as GameState;
+        // The random state as it is before the place opens: while the arrival
+        // stays owed every save writes this one, so a reload rolls the same
+        // foe, hand, dice and offers. The resolve carries it through.
+        const gameState: GameState = {
+            ...(state as unknown as GameState),
+            arrivalRng: holdArrivalRng(state.world),
+        };
         const result: ResolveMapEventResult = resolveMapEvent(gameState, undefined, staged);
 
         // When a non-'none' event resolves, mark the current node consumed
