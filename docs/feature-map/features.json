@@ -395,7 +395,7 @@
       },
       "driven": {
         "value": true,
-        "source": "axiomancer-mobile/scripts/feature-map-e2e.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
+        "source": "axiomancer-mobile/scripts/feature-map-e2e.mjs, axiomancer-mobile/scripts/fixture-e2e.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
       },
       "tested": {
         "value": true,
@@ -2327,6 +2327,12 @@
       "from": "area:Enemy",
       "to": "area:World",
       "file": "axiomancer-mechanics/src/Enemy/types.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Game",
+      "to": "area:Cards",
+      "file": "axiomancer-mechanics/src/Game/fixtures/state-fixture.registry.ts"
     },
     {
       "kind": "coupling",
