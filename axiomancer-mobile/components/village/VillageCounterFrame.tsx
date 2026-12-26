@@ -11,13 +11,17 @@
  * Inputs: `title` (the counter's name), `purse` (the purse line), `role` (the
  * keeper), `keeperEyebrow` and `keeperLine` (who speaks, and what), `backLabel`,
  * `onBack`, `testIDPrefix` (every testID here starts with it), `keeperExtra` (an
- * optional control beside the keeper), `children` (the counter's wares). Output: the screen's element tree.
+ * optional control beside the keeper), `foot` (a plate that takes the way back's
+ * place at the foot), `page` (which page of the counter is up: a new one opens
+ * at its top), `children` (the counter's wares). Output: the screen's element tree.
  */
 
-import React from 'react';
+import React, { useContext } from 'react';
 import { ScrollView, Text, View } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { keeperPortrait, type KeeperRole } from '@/assets/images/keepers';
+import { pinnedFootBottom } from '@/components/combat/encounter/pinned-continue';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { SCREEN_FRAME_INSET, ScreenBg } from '@/components/ScreenBg';
 import { Image } from '@/lib/platform/image';
@@ -44,16 +48,23 @@ export interface VillageCounterFrameProps {
     testIDBack: string;
     /** Beside the keeper, under their line (the Shop's REMOVE A CARD). */
     keeperExtra?: React.ReactNode;
+    /** Stands at the foot in place of the way back, while a list waits for its answer (the Shop's card removal). */
+    foot?: React.ReactNode;
+    /** Names the page the wares show. A change of it starts the scroller at the top. */
+    page?: string;
     children: React.ReactNode;
 }
 
 export function VillageCounterFrame({
-    title, purse, role, keeperEyebrow, keeperLine, backLabel, onBack, testIDPrefix, testIDBack, keeperExtra, children,
+    title, purse, role, keeperEyebrow, keeperLine, backLabel, onBack, testIDPrefix, testIDBack, keeperExtra, foot, page, children,
 }: VillageCounterFrameProps) {
     const styles = useStyles();
+    // Null with no SafeAreaProvider (tests).
+    const bottomInset = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
     return (
         <ScreenBg scrollable={false} art="village">
             <ScrollView
+                key={page}
                 style={styles.scrollOuter}
                 contentContainerStyle={styles.scroll}
                 testID={`${testIDPrefix}-scroll`}
@@ -83,14 +94,16 @@ export function VillageCounterFrame({
                     </View>
                 </View>
             </ScrollView>
-            <View style={styles.exitBar} testID={`${testIDPrefix}-exit-bar`}>
+            <View style={[styles.exitBar, { paddingBottom: pinnedFootBottom(bottomInset, SCREEN_FRAME_INSET) }]} testID={`${testIDPrefix}-exit-bar`}>
                 <View style={styles.column}>
-                    <BrassButton
-                        label={backLabel}
-                        onPress={onBack}
-                        align="center"
-                        testID={testIDBack}
-                    />
+                    {foot ?? (
+                        <BrassButton
+                            label={backLabel}
+                            onPress={onBack}
+                            align="center"
+                            testID={testIDBack}
+                        />
+                    )}
                 </View>
             </View>
         </ScreenBg>
@@ -132,6 +145,6 @@ const useStyles = makeStyles((AXM) => ({
     },
     keeperExtra: { marginTop: 10, alignSelf: 'stretch' },
     keeperLine: { fontFamily: TYPE_ROLES.spoken.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.parchment },
-    // The pinned exit keeps the page's 14pt gutter and clears the vignette below it.
-    exitBar: { paddingHorizontal: 14, paddingTop: 8, paddingBottom: SCREEN_FRAME_INSET },
+    // The pinned exit keeps the page's 14pt gutter; its bottom padding clears the vignette and the phone's bar.
+    exitBar: { paddingHorizontal: 14, paddingTop: 8 },
 }));
