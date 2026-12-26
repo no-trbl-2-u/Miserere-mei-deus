@@ -3,7 +3,6 @@
  *
  * Implements `selectCharacterViewModel` from engine state. Reads base
  * stats, active effects, and equipment slots directly from `state.player`.
- * The cards list is always empty.
  *
  * VM is *data only* per Q5 — no colour tokens, no icons. The screen
  * resolves `StanceGlyph` from `stanceKey`, etc.
@@ -77,16 +76,6 @@ export interface EquipmentSlotRow {
     grantsSignature: string | null;
 }
 
-export interface CharacterCardRow {
-    /**
-     * Engine card id, so the SELF tap-tooltip wrapper can fire
-     * `selectTooltipContentFor('card', id)`. `vm.cards` is always `[]`.
-     */
-    id: string;
-    name: string;
-    stanceKey: StanceKey;
-}
-
 export interface CharacterViewModel {
     /** Pre-formatted display name (may include explicit `\n` line breaks). */
     displayName: string;
@@ -99,33 +88,30 @@ export interface CharacterViewModel {
      * Label for the XP row.
      *
      * Says the progress is TO the next level, so it is not misread as the
-     * current level beside the level medallion. Kept short on purpose: the
-     * identity column is ~130px wide beside the portrait and the level
-     * medallion, and a longer label wraps to three lines there.
+     * current level in the medallion above it. Kept short: it shares one line
+     * with the subtitle and the numbers.
      */
     xpLabel: string;
     /**
      * Unspent stat-allocation points. Engine surfaces this
-     * via `Character.availableStatPoints`; the SELF-tab header inserts
-     * the `<AscendStrip>` between the level box and XP chain when
-     * `pendingPoints > 0`.
+     * via `Character.availableStatPoints`; the SELF tab shows the
+     * `<AscendBar>` while `pendingPoints > 0`.
      */
     pendingPoints: number;
     /**
      * True when XP has
      * crossed the level-up threshold but `levelUp` has not yet been
-     * dispatched. The SELF header mounts `<LevelReadyStrip>` in this
-     * state — tap drains XP via `actions.levelUp()` and converts to
-     * pending stat points (which then surface via `<AscendStrip>`).
-     * Mutually-prioritized below `pendingPoints > 0` at the view
-     * layer — when both are true, AscendStrip wins (spend before
-     * earning more).
+     * dispatched. The `<AscendBar>` shows in this state too; its tap
+     * drains XP via `actions.levelUp()`, converts it to pending stat
+     * points and opens the sheet. Below `pendingPoints > 0` at the view
+     * layer: when both are true, the points are spent before more are
+     * earned.
      */
     levelUpReady: boolean;
     /**
      * The level the player's XP reaches. Above `level` when
      * `levelUpReady`: one fight can be worth several levels, and the
-     * `<LevelReadyStrip>` names the level the tap lands on.
+     * `<AscendBar>` names the level the tap lands on.
      */
     readyLevel: number;
     /**
@@ -144,12 +130,12 @@ export interface CharacterViewModel {
      */
     showEffects: boolean;
     equipment: readonly EquipmentSlotRow[];
-    cards: readonly CharacterCardRow[];
     /** Accessibility labels for character screen elements. */
     a11y: {
         characterName: string;
         level: string;
         experience: string;
+        vitae: string;
         baseStats: string;
         equipment: string;
         effects: string;
@@ -225,8 +211,7 @@ function levelUpSummary(levels: number, points: number): string {
 
 /**
  * Derives the character view-model from game state.
- * All fields are driven by the engine's `state.player`. Cards are
- * always empty.
+ * All fields are driven by the engine's `state.player`.
  */
 export function selectCharacterViewModel(state: GameStore): CharacterViewModel {
     const player = state.player;
@@ -254,11 +239,11 @@ export function selectCharacterViewModel(state: GameStore): CharacterViewModel {
         effects,
         showEffects: effects.length > 0,
         equipment: buildEquipment(player),
-        cards: [],
         a11y: {
             characterName: `Character name: ${player.name}`,
             level: `Level ${player.level}`,
             experience: `Experience: ${player.experience} of ${player.experienceToNextLevel}`,
+            vitae: `VITAE ${player.health} of ${player.maxHealth}`,
             baseStats: 'Base statistics: Heart, Body, Mind',
             equipment: 'Equipment slots and equipped items',
             effects: `${effects.length} active effects`,
