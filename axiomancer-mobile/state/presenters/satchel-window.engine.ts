@@ -8,7 +8,7 @@
 
 import { getCardLane, type Character, type EquipmentSlot } from '@mechanics';
 
-import { setSign } from '@/components/icons/set-signs';
+import { laneSign } from '@/components/icons/lane-signs';
 import type { AxmIconName } from '@/components/icons/icon-registry';
 import { HUE } from '@/theme/axm';
 
@@ -84,7 +84,7 @@ export function selectSatchelWindow(player: Character, preview: SatchelPreview |
             kindLabel: slotSubLabel(row.key),
             item: piece === null ? null : { id: piece.id, name: piece.name, sub: slotSubLabel(piece.slot) },
             setName: laneId === null ? null : getCardLane(laneId)?.name ?? null,
-            sign: laneId === null ? null : setSign(laneId),
+            sign: laneId === null ? null : laneSign(laneId),
             light,
             glass,
         };
@@ -94,7 +94,7 @@ export function selectSatchelWindow(player: Character, preview: SatchelPreview |
         sets: [...counted, ...dropped].map(({ laneId, name, worn, total }) => ({
             laneId,
             name,
-            sign: setSign(laneId),
+            sign: laneSign(laneId),
             count: `${worn} of ${total}`,
             a11yLabel: `${name} set, ${worn} of ${total} worn`,
         })),

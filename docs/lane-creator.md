@@ -54,7 +54,7 @@ So every new lane's ballot, from the next one on, has six tabs: Payoff, Engine a
   pitch that needs a new one says so in its `why`.
 - **Icon.** Five pitches for the lane's sign. T gave no number; five matches every other part of this ballot. Each is
   a drawing, one shape in one colour, so it never reads as a die colour, and each must be told apart from the live lanes'
-  signs (the tab shows them, copied from `components/icons/set-signs.ts`) at the smallest size the page draws.
+  signs (the tab shows them, copied from `components/icons/lane-signs.ts`) at the smallest size the page draws.
 - **Potential pictures.** Under each worn piece, the art the repo already holds that could fit it, up to six. Look, in
   this order, at the spare cells of T's item sheets (`art-department/masters/items/sheet-*.png`, every cell
   `ITEM_CELLS` in `scripts/slice-item-sheet.mjs` does not name; `node scripts/slice-item-sheet.mjs <sheet.png> <out dir>`

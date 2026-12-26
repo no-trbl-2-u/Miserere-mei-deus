@@ -112,7 +112,7 @@ Say the step back to T in one line before doing anything.
    set: its own library file, one `TRIAL_SETS` line, its lane and test deck,
    and any engine work its keywords need. The same plot carries the kept relics, weapon, armor and icon, or the lane
    ships half a set: the relics and their signatures (`Items/relic.library.ts`, `Combat/combat.signature.ts`), the gear
-   and its lane (`Items/equipment.library.ts`, `EQUIPMENT_LANE`), the icon (`components/icons/set-signs.ts`), and
+   and its lane (`Items/equipment.library.ts`, `EQUIPMENT_LANE`), the icon (`components/icons/lane-signs.ts`), and
    the pictures: the ones T ticked, or T's sheets from the image prompt. The plot opens its own `plot` PR;
    T merges it and the loop builds it.
 9. **Measured.** The loop's (the trial set joins the measured-truth report).
