@@ -175,9 +175,6 @@ T plays two hazards on a preview build, one with two goals and one with a single
 
 ## Acceptance
 
-- **A1** For every card a hazard or a puzzle can deal, free and with a die, the effect list matches what applying the card does to the hand and the dice, checked by applying it in the engine. READ THE WIND is checked with no ✕, one and two. A new effect kind with no words fails the test.
-- **A2** No card prints an effect that does nothing: no "DRAW 0", and no empty effect line in the close-up. On a puzzle the close-up has no scrap line; on the three-round hazard it still has.
-- **A3** The spoken label of a card, in the hand and staged, names each effect of the half it speaks.
 - **A4** For all 30 candidates on their graded route, playing only through `playHalf` with the picked die reaches every winning set of cards that free choice of die reaches.
 - **A5** A first touch leaves the session unchanged and returns the change in both totals. A second plays the half. A touch on another half moves the gold and plays nothing.
 - **A6** Taking back a card with no effect restores the totals and puts its die back in its place. A card whose half had an effect refuses.
@@ -213,11 +210,9 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 21 open · 0 closed · next A22
+Measure: 18 open · 3 closed · next A22
 
-- [ ] **341.1** Hazard cards say all they do · S · closes A1, A2, A3 · needs — · alias: HS1a
-  - Owns: `hazardCardEffects`, `effectLabel` and both card view models in `hazard.engine.ts`; the effect and scrap lines in the close-up (`HazardOverlays.tsx`, `HazardCard.tsx`); the two spoken labels in `HazardBoard.tsx`; the CONVERT line of `HAZARD_KEYWORDS`, which leaves out the added die. New words, so T merges the PR by hand.
-- [ ] **341.2** Two touches play a card: the moves behind it · M · closes A4, A5, A6, A7 · needs 341.1 · alias: HS1b
+- [ ] **341.2** Two touches play a card: the moves behind it · M · closes A4, A5, A6, A7 · needs — · alias: HS1b
   - Owns: the new `hazard-hand.engine.ts` and its tests. No screen changes. The first unspent die matters to a turn, so the leftmost die of a colour is the one picked.
 - [ ] **341.3** The road, its steps and its lamps · M · closes A8 · needs — · alias: HS1c
   - Owns: the new `components/hazard/road/`, with a gallery entry for the seven goals and the odd cases. Not on the hazard screen yet.

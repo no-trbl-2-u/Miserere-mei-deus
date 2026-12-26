@@ -1092,3 +1092,6 @@
 - 2026-12-25 · 337 · spec complete: Three screens: the last turns, the Saint's numbers, the chest where it lies · axiomancer-mechanics/src/Combat/e2e/turn-records.engine.test.ts, axiomancer-mobile/state/presenters/__tests__/defeat-screen.engine.test.ts, axiomancer-mobile/assets/images/treasure/__tests__/cache-scenes.test.ts · deleted in (this commit)
 - 2026-12-26 · 339.4 (alias: PB1d) · The card pick survives a reload · f2500985..9a9013a5 (#2380)
 - 2026-12-26 · 340.1 (alias: AQ1a) · The filer leaves a backfill test echo alone · ef3b5dc3..ef3b5dc3 (#2375)
+- 2026-12-26 · 340.5 (alias: AQ1e) · The digest says whether the AUDIT queue drains · 767a1920..767a1920 (#2396)
+- 2026-12-26 · 341.1 (alias: HS1a) · Hazard cards print every effect they have · 90b568a3..90b568a3 (#2372)
+- 2026-12-26 · 340 · spec complete: The AUDIT queue drains as fast as it fills: a daily sweep, no echo rows, one row per drift run · docs/truth-sources.md (Measured truth), skills/iterate.lanes.md (Sweep mode), and the tests of audit-sweep, audit-sweep-due, audit-flow, measured-compare and pr-file-meds · deleted in (this commit)
