@@ -177,7 +177,7 @@ export const ROUTES = [
     // The hazard road's gallery (341.3, a dev route): the seven goals and the odd
     // cases as thumbnails, then River meadow at full width with a gold half up.
     { name: 'hazard-roads', path: '/devart/roads', fixture: 'fresh-start', expectTestIds: ['devart-roads-gallery', 'devart-road-short-road'] },
-    { name: 'hazard-road', path: '/devart/roads?case=bw-m2', fixture: 'fresh-start', expectTestIds: ['devart-roads-one', 'hazard-road-preview'] },
+    { name: 'hazard-road', path: '/devart/roads?case=bw-m2', fixture: 'fresh-start', expectTestIds: ['devart-roads-one', 'hazard-road-preview', 'hazard-road-painting'] },
 ]
 
 // 0.5% of pixels may differ before a route is flagged. Bumps catch

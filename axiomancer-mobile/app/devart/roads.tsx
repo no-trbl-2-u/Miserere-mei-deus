@@ -1,8 +1,9 @@
 /**
  * Dev-only hazard road gallery: the road on each of the seven Breakwater
- * goals, partway up, then the odd cases (points owed, a half that takes, past
- * the goal, the shortest road). `?case=<id>` draws one at the screen's full
- * width. Gated to dev builds; production renders nothing.
+ * goals, partway up and each over its own painting, then the odd cases on a
+ * plain dark ground (points owed, a half that takes, past the goal, the
+ * shortest road). `?case=<id>` draws one at the screen's full width. Gated to
+ * dev builds; production renders nothing.
  *
  * Route: /devart/roads
  */
@@ -13,6 +14,7 @@ import { ScrollView, Text, View, useWindowDimensions } from 'react-native';
 import { HazardRoad } from '@/components/hazard/road/HazardRoad';
 import { ROAD_CASES, type RoadCase } from '@/components/hazard/road/road.cases';
 import { ROAD_WIDTH } from '@/components/hazard/road/road.geometry';
+import { hazardRoadPlace } from '@/components/hazard/road/road.places';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { useLocalSearchParams } from '@/lib/platform/router';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -28,6 +30,7 @@ function Road({ road, width }: { road: RoadCase; width: number }) {
             force={road.now.force}
             escape={road.now.escape}
             gain={road.gain}
+            place={hazardRoadPlace(road.nodeId)}
             width={width}
             height={(road.height * width) / ROAD_WIDTH}
             walked={road.walked}
