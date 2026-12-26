@@ -805,7 +805,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/.lane/road.preview.test.tsx, axiomancer-mobile/app/__tests__/devart-roads.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/devart-roads.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx, axiomancer-mobile/components/hazard/road/__tests__/HazardRoad.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
