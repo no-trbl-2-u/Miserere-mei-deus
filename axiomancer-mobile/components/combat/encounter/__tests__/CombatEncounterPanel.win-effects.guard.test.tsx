@@ -143,6 +143,7 @@ const ANSWERS_THE_CHECK = /combat-mercy-(?:finish|spare|\$\{)/;
  */
 const NEVER_FIGHTS: Record<string, { why: string; holds: RegExp }> = {
     'smoke-screens.mjs': { why: 'reads the win screens off the dev route /devvictory', holds: /\/devvictory/ },
+    'fixture-e2e.mjs': { why: 'reads the buttons off /devvictory and a card pick owed from the save', holds: /\/devvictory\?elite=1[\s\S]*fixture=apprentice-owed-cards/ },
 };
 
 /**
