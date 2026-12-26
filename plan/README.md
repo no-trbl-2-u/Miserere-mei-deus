@@ -110,7 +110,6 @@ deadline; past it, or past
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 | 336 | The satchel window: five panes of worn gear over a lightly ruled grid | [336-sw1-satchel-window.md](336-sw1-satchel-window.md) | planned (T, 2026-12-24; T's merge approves) | 1 left |
-| 339 | Playtest bugs: the game does what its own rules say | [339-pb1-playtest-bugs.md](339-pb1-playtest-bugs.md) | planned (T, 2026-12-25; T's merge approves) | 1 left |
 | 341 | The hazard screen: steps, lamps, and every card in the hand | [341-hs1-hazard-screen.md](341-hs1-hazard-screen.md) | planned (T, 2026-12-25; T's merge approves) | 1 left |
 | 342 | Five picked designs: the lamps, the altarpiece, the triptych, the standing card, the dice shelf | [342-pk1-five-picks.md](342-pk1-five-picks.md) | planned (T, 2026-12-25 and 2026-12-26; T's merge approves) | 10 left |
 | 343 | Eleven settled calls: a warning at the Saint's door, and the records set straight | [343-tc1-settled-calls.md](343-tc1-settled-calls.md) | planned (settled 2026-12-24 as T asked; T's merge approves) | 4 left |
