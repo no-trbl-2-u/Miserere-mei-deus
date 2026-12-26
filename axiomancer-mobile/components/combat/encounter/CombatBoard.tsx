@@ -2642,7 +2642,7 @@ export const LIFTED_CARD_OPACITY = 0.3;
  *  standing one, above all but the lifted. */
 const LIFTED_CARD_Z = 30;
 const STANDING_CARD_Z = 29;
-const STAND_EASING = Easing.out(Easing.quad);
+const STAND_TIMING = { duration: STAND_MS, easing: Easing.out(Easing.quad) };
 /** What a screen reader can do to a card in the hand, with no gesture. */
 const HAND_CARD_ACTIONS = [
     { name: 'stand', label: HAND_CARD_COPY.stand },
@@ -2696,10 +2696,15 @@ export const FanCard = React.memo(function FanCard({
     const y = partedX === null ? FAN_REST_Y + Math.abs(tilt) * 3 : FAN_REST_Y + (standing ? 0 : STAND_RISE);
     const turn = partedX === null ? tilt * 3 : 0;
     const scale = standing ? STAND_SCALE : 1;
-    const poseStyle = useAnimatedStyle(() => {
-        const to = (v: number) => (instant ? v : withTiming(v, { duration: STAND_MS, easing: STAND_EASING }));
-        return { transform: [{ translateX: to(x) }, { translateY: to(y) }, { rotate: instant ? `${turn}deg` : withTiming(`${turn}deg`, { duration: STAND_MS, easing: STAND_EASING }) }, { scale: to(scale) }] };
-    });
+    const angle = `${turn}deg`;
+    const poseStyle = useAnimatedStyle(() => ({
+        transform: [
+            { translateX: instant ? x : withTiming(x, STAND_TIMING) },
+            { translateY: instant ? y : withTiming(y, STAND_TIMING) },
+            { rotate: instant ? angle : withTiming(angle, STAND_TIMING) },
+            { scale: instant ? scale : withTiming(scale, STAND_TIMING) },
+        ],
+    }));
     // The dim rides an inner node: FadeIn drives `opacity` on the outer
     // wrapper, and an `opacity` style on that same node is what Reanimated
     // warns "may be overwritten by a layout animation".
