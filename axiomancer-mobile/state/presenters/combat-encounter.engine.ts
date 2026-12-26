@@ -13,7 +13,7 @@ import {
     getSignatureSkill,
     signatureText,
     lookupEffect, paidFaceLine,
-    RESERVE_MAX,
+    RESERVE_MAX, ROUND_LIMIT,
     riderText,
     // The wall-math readout on the intent.
     projectIncomingThreat,
@@ -694,6 +694,8 @@ export interface CombatViewModel {
     ledger: ('clear' | 'overwhelmed' | 'pending')[];
     phaseBadge: string;
     roundLabel: string;
+    /** Rounds left after this one before the fight is lost (0 = this is the last). */
+    roundsLeft: number;
     turnLabel: string;
     deckCount: number;
     discardCount: number;
@@ -2815,6 +2817,7 @@ export function buildCombatViewModel(state: CombatEncounterState, seen: SeenDang
         ledger: state.threatMarks,
         phaseBadge: `PHASE ${idx + 1}/${total}`,
         roundLabel: `ROUND ${state.round}`,
+        roundsLeft: Math.max(0, ROUND_LIMIT - state.round),
         turnLabel: `TURN ${state.turn}`,
         deckCount: state.drawPile.length,
         discardCount: state.discard.length,
