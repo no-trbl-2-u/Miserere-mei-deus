@@ -140,8 +140,8 @@ describe('A4: the raster budget with the lamps lit', () => {
         const lamps = r.getByTestId('way-lamps');
         expect(lamps.findAllByType(Svg)).toHaveLength(0);
         const painted = lamps.findAllByType(View)
-            .map((v) => StyleSheet.flatten(v.props.style) as { backgroundColor?: string; width?: number })
-            .filter((s) => s?.backgroundColor !== undefined);
+            .map((v: { props: { style?: unknown } }) => StyleSheet.flatten(v.props.style as never) as { backgroundColor?: string; width?: number })
+            .filter((s: { backgroundColor?: string } | undefined) => s?.backgroundColor !== undefined);
         expect(painted.length).toBeGreaterThan(way.steps.length);
         for (const s of painted) expect(s.width!).toBeLessThan(100);
     });
