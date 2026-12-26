@@ -1,10 +1,11 @@
 /**
  * The Hazard board's top band: title, route badge, round label and the O/X
- * ledger, then the crisis scene strip. Extracted from `HazardBoard` with no
- * change.
+ * ledger, then the crisis scene strip. The strip is the one part of the board
+ * that gives way: on a short screen it shrinks, down to nothing, so the staged
+ * cards and the dock keep their full height.
  */
 
-import React from 'react';
+import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import type { HazardViewModel } from '@/state/presenters/hazard.engine';
@@ -14,9 +15,15 @@ import { makeStyles, usePalette } from '@/theme/runtime';
 import { Cracks, LedgerMark } from './glyphs';
 import { HZ, routeAccent } from './palette';
 
-export function HazardHeader({ vm, sceneHeight }: { vm: HazardViewModel; sceneHeight?: number }) {
+/** The strip's full height, and the least height that holds both its lines, then its title alone. */
+const SCENE_H = 64;
+export const SCENE_BOTH_H = 44;
+export const SCENE_TITLE_H = 26;
+
+export function HazardHeader({ vm }: { vm: HazardViewModel }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const [sceneHeight, setSceneHeight] = useState(SCENE_H);
     const routeBadgeColor = vm.routeKey ? routeAccent(AXM)[vm.routeKey] : AXM.bone;
     return (
         <>
@@ -38,13 +45,12 @@ export function HazardHeader({ vm, sceneHeight }: { vm: HazardViewModel; sceneHe
             </View>
 
             {/* crisis scene strip */}
-            {sceneHeight === 0 ? null : (
-                <View style={[styles.scene, sceneHeight === undefined ? null : { height: sceneHeight }]}>
-                    <Cracks seed={7} opacity={0.6} />
-                    <Text style={styles.sceneTitle} numberOfLines={1}>{vm.boardHeadline}</Text>
-                    <Text style={styles.sceneNote} numberOfLines={1}>— {vm.boardNote}</Text>
-                </View>
-            )}
+            <View style={styles.scene} onLayout={(e) => setSceneHeight(e.nativeEvent.layout.height)} testID="hazard-story-strip">
+                <Cracks seed={7} opacity={0.6} />
+                {/* A line that no longer fits whole is left out, never cut in half. */}
+                {sceneHeight >= SCENE_TITLE_H ? <Text style={styles.sceneTitle} numberOfLines={1}>{vm.boardHeadline}</Text> : null}
+                {sceneHeight >= SCENE_BOTH_H ? <Text style={styles.sceneNote} numberOfLines={1}>— {vm.boardNote}</Text> : null}
+            </View>
         </>
     );
 }
@@ -64,7 +70,7 @@ const useStyles = makeStyles((AXM) => ({
     headerSubtitle: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, marginTop: 2 },
     routeBadge: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, color: AXM.bg, paddingHorizontal: 5, paddingVertical: 1, overflow: 'hidden' },
     roundLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-    scene: { height: 64, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: AXM.ash, backgroundColor: HZ.stone, alignItems: 'center', justifyContent: 'center' },
+    scene: { flexBasis: SCENE_H, flexGrow: 0, flexShrink: 1, minHeight: 0, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: AXM.ash, backgroundColor: HZ.stone, alignItems: 'center', justifyContent: 'center' },
     sceneTitle: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 19, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing, textShadowColor: HUE.black, textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },
     sceneNote: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 12, color: AXM.bone, marginTop: 1 },
 }));

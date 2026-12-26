@@ -5,9 +5,10 @@
  */
 
 import { describe, expect, it, jest } from '@jest/globals';
-import { render, screen, within } from '@testing-library/react-native';
+import { act, render, screen, within } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
+import { getAnimatedStyle } from 'react-native-reanimated';
 
 import { selectHazardRoadShort } from '@/state/presenters/hazard-road.engine';
 import { createSettingsStore } from '@/state/settings';
@@ -27,6 +28,13 @@ function mount(props: Partial<HazardRoadProps> & Pick<HazardRoadProps, 'goal'>) 
 }
 const pieces = (kind: string, state: string) => screen.queryAllByTestId(new RegExp(`^hazard-road-${kind}-\\d+-${state}$`)).length;
 const words = (id: string) => within(screen.getByTestId(id)).queryAllByText(/./).map((t) => [t.props.children].flat().join(''));
+
+/** The top of him as drawn: where he is laid out, and how far he has moved from there. */
+const figureTop = () => {
+    const figure = screen.getByTestId('hazard-road-figure');
+    const { transform } = getAnimatedStyle(figure as never) as unknown as { transform: Record<string, number>[] };
+    return Number(StyleSheet.flatten(figure.props.style).top) + transform.find((t) => 'translateY' in t)!.translateY!;
+};
 
 describe('the hazard road', () => {
     it('two goals: a step per FORCE, a lamp per ESCAPE, the rest marked (341 A8)', () => {
@@ -97,12 +105,30 @@ describe('the hazard road', () => {
     });
 
     it('he stands at its foot, and further up once he has walked', () => {
-        const top = () => Number(StyleSheet.flatten(screen.getByTestId('hazard-road-figure').props.style).top);
         mount({ goal: 13 });
-        const foot = top();
+        const foot = figureTop();
         screen.unmount();
         mount({ goal: 13, walked: 1 });
-        expect(top()).toBeLessThan(foot - 250);
+        expect(figureTop()).toBeLessThan(foot - 250);
+    });
+
+    it('he sets off from where he stood, and a new size mid-walk leaves him where he is on the road', () => {
+        jest.useFakeTimers();
+        const road = (props: Partial<HazardRoadProps>) => withAllProviders(<HazardRoad goal={13} force={0} escape={0} width={390} height={430} {...props} />).tree;
+        const top = (scale = 1) => figureTop() / scale;
+        render(road({}));
+        const foot = top();
+        screen.rerender(road({ walked: 1, walkMs: 1000 }));
+        expect(top()).toBeCloseTo(foot, 0);
+        act(() => { jest.advanceTimersByTime(500); });
+        const half = top();
+        expect(half).toBeLessThan(foot - 20);
+        screen.rerender(road({ walked: 1, walkMs: 1000, width: 195, height: 215 }));
+        act(() => { jest.advanceTimersByTime(16); });
+        expect(Math.abs(top(0.5) - half)).toBeLessThan(20);
+        act(() => { jest.advanceTimersByTime(1100); });
+        expect(top(0.5)).toBeLessThan(foot - 250);
+        jest.useRealTimers();
     });
 
     it('a sign stands over him where the road ran out, with the picture of what was missing', () => {
@@ -110,8 +136,8 @@ describe('the hazard road', () => {
         mount({ goal: [18, 10], force: 9, escape: 10, walked: 0.5, short: selectHazardRoadShort([18, 10], { force: 9, escape: 10 }) });
         expect(words('hazard-road-sign')).toEqual(['9 short']);
         expect(screen.getByTestId('hazard-road-short').props.accessibilityLabel).toBe('Steps: 9 short');
-        const [sign, figure] = [box('hazard-road-sign'), box('hazard-road-figure')];
-        expect(Number(sign.top) + Number(sign.height)).toBeLessThan(Number(figure.top));
+        const sign = box('hazard-road-sign');
+        expect(Number(sign.top) + Number(sign.height)).toBeLessThan(figureTop());
         expect(Number(sign.left)).toBeGreaterThan(0);
         expect(Number(sign.left) + Number(sign.width)).toBeLessThan(390);
         screen.unmount();

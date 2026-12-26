@@ -71,7 +71,7 @@ export function useHandTouches(session: HazardPuzzleSession, commit: (next: Haza
         gold,
         opened,
         refused,
-        touch: (uid, half) => answer(uid, touchHalf(session, gold, { uid, half }, Date.now() - goldAt.current), half === 'die'),
-        dropDie: (uid, dieId) => answer(uid, dropDieOnCard(session, gold, uid, dieId), true),
+        touch: useCallback((uid, half) => answer(uid, touchHalf(session, gold, { uid, half }, Date.now() - goldAt.current), half === 'die'), [answer, session, gold]),
+        dropDie: useCallback((uid, dieId) => answer(uid, dropDieOnCard(session, gold, uid, dieId), true), [answer, session, gold]),
     };
 }

@@ -1,0 +1,121 @@
+/**
+ * The level-up sheet's measures: what it shows and how tall its three arches
+ * stand, from the room the sheet has.
+ *
+ * The sheet never scrolls. COMMIT and "keep deliberating" sit in a foot of
+ * fixed height at the bottom, and everything above them is fixed rows plus the
+ * triptych. When the rows and the arches at their full height do not fit, the
+ * quote goes first, then the summary line, then the arches shorten (their
+ * glyph is the first thing they lose). The plus and the minus never shrink.
+ */
+
+/** The plus: the wide control. Never smaller than this. */
+export const PLUS_SIZE = { minWidth: 44, height: 44 } as const;
+/** The minus: narrower and shorter than the plus. Never smaller than this. */
+export const MINUS_SIZE = { minWidth: 44, height: 38 } as const;
+
+/** Fixed row heights, in points; the sheet draws each row at exactly this height. */
+export const SHEET_ROWS = {
+    binder: 16,
+    padTop: 10,
+    eyebrow: 16,
+    levelRow: 20,
+    summary: 16,
+    title: 36,
+    quote: 40,
+    points: 40,
+    panelsGap: 10,
+    vitae: 26,
+    reset: 28,
+    footPadTop: 10,
+    footButton: 48,
+    consolation: 18,
+    footPadBottom: 10,
+} as const;
+
+/** The sheet's side padding, and the gap between two arches. */
+export const SHEET_SIDE_PAD = 16;
+export const ARCH_GAP = 8;
+
+/** Inside an arch: its side padding and the heights of what it stacks. */
+export const ARCH_PARTS = {
+    sidePad: 9,
+    glyph: 32,
+    glyphGap: 4,
+    name: 14,
+    number: 38,
+    from: 14,
+    controlsGap: 8,
+    buttonsGap: 6,
+    padBottom: 10,
+} as const;
+
+/** The foot's height above the bottom inset: the two buttons and the consolation line. */
+export const FOOT_HEIGHT =
+    SHEET_ROWS.footPadTop + SHEET_ROWS.footButton + SHEET_ROWS.consolation + SHEET_ROWS.footPadBottom;
+
+/** How high the pointed top of an arch of this width rises above its shoulders. */
+export function archRise(width: number): number {
+    return Math.round(Math.min(34, Math.max(14, width * 0.3)));
+}
+
+/** An arch's height with nothing left out, and with its glyph left out. */
+export function archHeights(width: number): { full: number; least: number } {
+    const p = ARCH_PARTS;
+    const least = archRise(width) + 4 + p.name + p.number + p.from + p.controlsGap
+        + PLUS_SIZE.height + p.buttonsGap + MINUS_SIZE.height + p.padBottom;
+    return { full: least + p.glyph + p.glyphGap, least };
+}
+
+/** One arch's width when three share the sheet's width. */
+export function archWidth(sheetWidth: number): number {
+    return Math.floor((sheetWidth - SHEET_SIDE_PAD * 2 - ARCH_GAP * 2) / 3);
+}
+
+/** The plus spans the arch; the minus is narrower. Both keep their least size. */
+export function controlWidths(width: number): { plus: number; minus: number } {
+    const inner = width - ARCH_PARTS.sidePad * 2;
+    return {
+        plus: Math.max(PLUS_SIZE.minWidth, inner),
+        minus: Math.max(MINUS_SIZE.minWidth, Math.round(inner * 0.78)),
+    };
+}
+
+export interface LevelUpSheetLayout {
+    showQuote: boolean;
+    showSummary: boolean;
+    showGlyph: boolean;
+    archWidth: number;
+    archHeight: number;
+}
+
+export interface LevelUpSheetRoom {
+    /** The sheet's own size (it fills the page). */
+    width: number;
+    height: number;
+    /** The safe-area insets the sheet pads by. */
+    insetTop?: number;
+    insetBottom?: number;
+    /** Whether there is a summary line to show at all. */
+    hasSummary: boolean;
+}
+
+/** What the sheet shows and how tall the arches stand, for the room it has. */
+export function levelUpSheetLayout(room: LevelUpSheetRoom): LevelUpSheetLayout {
+    const r = SHEET_ROWS;
+    const width = archWidth(room.width);
+    const { full, least } = archHeights(width);
+    const fixed = (room.insetTop ?? 0) + r.binder + r.padTop + r.eyebrow + r.levelRow + r.title
+        + r.points + r.panelsGap + r.vitae + r.reset + FOOT_HEIGHT + (room.insetBottom ?? 0);
+    const summary = room.hasSummary ? r.summary : 0;
+    let left = room.height - fixed;
+
+    let showQuote = true;
+    let showSummary = room.hasSummary;
+    if (left < full + summary + r.quote) showQuote = false;
+    if (!showQuote && left < full + summary) showSummary = false;
+    left -= (showQuote ? r.quote : 0) + (showSummary ? summary : 0);
+
+    const archHeight = Math.max(least, Math.min(full, Math.floor(left)));
+    return { showQuote, showSummary, showGlyph: archHeight >= full, archWidth: width, archHeight };
+}

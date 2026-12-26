@@ -119,16 +119,16 @@ Agents' default, not T's pick. [T to confirm #2]
 - **The second tap counts once the card has finished standing** (about a fifth of a second), so a double tap cannot play a card by accident.
 - **When no die could power it**, the second tap plays it free at once, by the same rule as a drop today (D126). When neither line can be played, it is refused as a drop is today.
 - **A drag starts on movement**, standing or not. Details open only if the finger stayed still for 450 ms, the hold the dice already use.
-- **No gold and no label** on a standing card: T, "don't highlight the cards/dice". [T to confirm #3]
+- **No gold and no label** on a standing card: T, "don't highlight the cards/dice". Accepted at merge (default).
 - Tapping a staged card still takes it back, and a drag to the board or to SCRAP works as before.
 - For a screen reader each card has three actions: stand, stage and read. Staging needs no gesture.
-- The first how-to line says "drag a card up to play it". Draft: "tap a card, then tap it again to play it". [T to confirm #7]
+- The first how-to line says "drag a card up to play it". Draft: "tap a card, then tap it again to play it". Accepted at merge (default).
 
 ### Nothing left to discard (342.8)
 
 - A card whose die line costs a discard, with too few other cards in hand, plays free at once on the second tap or a drop, even when a matching die is lit. The rule does not change; T confirmed it.
 - **It says why.** While such a card stands or is being dragged, a small red tag reads "Nothing left to discard", and the DISCARD on its die line is struck through. The tag shows in that case only.
-- When some cards are left but too few (DISCARD 2 with one left), the tag reads "Only 1 left to discard". Draft words, T's. [T to confirm #7]
+- When some cards are left but too few (DISCARD 2 with one left), the tag reads "Only 1 left to discard". Draft words, T's. Accepted at merge (default).
 
 ### A miss drops in its hole (342.9)
 
@@ -136,12 +136,12 @@ Agents' default, not T's pick. [T to confirm #2]
 - **A spent die** stays up on the shelf and dims, as now. The front faces do not change.
 - **The next throw** closes the holes and the dice drop again.
 - **All missed** is four holes and no words.
-- **Today's words go:** the line above the dice, and the hint under a staged card, that say FREE plays still work. END still says what happens to the dice. [T to confirm #4]
-- **A banked die** sits on a small second shelf above the first, with its BANKED mark. [T to confirm #5]
+- **Today's words go:** the line above the dice, and the hint under a staged card, that say FREE plays still work. END still says what happens to the dice. Accepted at merge (default).
+- **A banked die** sits on a small second shelf above the first, with its BANKED mark. Accepted at merge (default).
 - Only a MISS drops. A cracked, deadened or X die looks as it does now.
 - Holding a hole still reads what a MISS is, and its touch area stays the whole die's. A screen reader hears what it hears now.
 - With reduced motion the dice are drawn where they end.
-- **The shelf is drawn in code** as a stand-in, in one component, so a picture from T replaces it with no other change. [T to confirm #6]
+- **The shelf is drawn in code** as a stand-in, in one component, so a picture from T replaces it with no other change. Accepted at merge (default).
 
 ### T's phone (342.10, attended)
 
@@ -185,9 +185,6 @@ These are open, and nothing here answers them. A build that reaches one leaves t
 - **A4** The lamp layer stays inside the raster budget test at full zoom on every map, and the camera fits the whole way inside the free part of the screen.
 - **A5** At 390 by 844 and 360 by 740 the errand shows on two lines, and the eye, RECENTRE and the travel panel do not overlap.
 - **A6** The aura shows after 12 seconds without a tap on a place, not before. A tap on a place restarts the wait and a drag does not. It is steady with reduced motion.
-- **A7** In a browser at 390 by 844 and 360 by 740, COMMIT and all six plus and minus buttons are whole on screen the moment the sheet opens, before and after a point is spent, and nothing scrolls.
-- **A8** COMMIT is disabled until every point is spent and then allocates exactly what is shown. The discard question works as before.
-- **A9** The sheet covers the whole page however short the page behind it is.
 - **A10** The altarpiece shows name, level, XP, VITAE and three stats whole at both sizes without scrolling, with no effect, and scrolls when there are more effects than fit.
 - **A11** A test draws all 15 portraits in the arch: none is cut by it, each names its pose, and a new portrait with no pose fails.
 - **A12** The beads lit match the XP share, and a screen reader hears name, level, XP, VITAE and stats.
@@ -210,16 +207,16 @@ Each has a default. T's merge accepts the default.
 
 1. [T to confirm #1] How long before the eye glows. Default: 12 seconds.
 2. [T to confirm #2] Whether the finishing buttons also stay in view on the card pick and the shop's removal list. Default: yes. Or: only the level-up screen.
-3. [T to confirm #3] Whether "don't highlight the cards/dice" also means no gold on a standing card. Default: yes, it only stands. Or: a gold edge while it stands.
-4. [T to confirm #4] Whether "don't add the text" also means today's line above the dice, and the same words under a staged card, go. Default: both go. Or: today's line stays.
-5. [T to confirm #5] Where a banked die sits. Default: a small second shelf above the first. Or: at the end of the same shelf.
-6. [T to confirm #6] The shelf's picture. Default: drawn in code until T makes one.
-7. [T to confirm #7] The new words: "tap a card, then tap it again to play it", "Nothing left to discard", "Only 1 left to discard". Default: ship them as drafts T can edit on each build's own PR.
+3. Accepted at merge (default): Whether "don't highlight the cards/dice" also means no gold on a standing card. Default: yes, it only stands. Or: a gold edge while it stands.
+4. Accepted at merge (default): Whether "don't add the text" also means today's line above the dice, and the same words under a staged card, go. Default: both go. Or: today's line stays.
+5. Accepted at merge (default): Where a banked die sits. Default: a small second shelf above the first. Or: at the end of the same shelf.
+6. Accepted at merge (default): The shelf's picture. Default: drawn in code until T makes one.
+7. Accepted at merge (default): The new words: "tap a card, then tap it again to play it", "Nothing left to discard", "Only 1 left to discard". Default: ship them as drafts T can edit on each build's own PR.
 8. [T to confirm #8] The order. Default: 342.4 next, ahead of the table, because it is small and 23 of 24 testers met it. The rest joins the end of the table. Or: all of it in table order.
 
 ## Chunks
 
-Measure: 24 open · 0 closed · next A25
+Measure: 21 open · 3 closed · next A25
 
 - [ ] **342.1** Which place the errand wants, and the way there · S · closes A1, A2 · needs — · alias: PK1a
   - Owns: the new `quest-way.ts`, its tests and its exports. No screen changes.
@@ -227,9 +224,7 @@ Measure: 24 open · 0 closed · next A25
   - Owns: the eye and the two-line errand in `QuestTracker.tsx`, the new `WayLamps.tsx`, its mount and the pull-back in `MapCanvas.tsx`, the wiring in `app/(tabs)/exploration/index.tsx`, `docs/playtest-guides/map.md`, the tracker lines of `docs/game-model.md`.
 - [ ] **342.3** The eye glows when the player waits · S · closes A6 · needs 342.2 · alias: PK1c
   - Owns: the wait and the aura, beside the eye. Wait time as one named constant.
-- [ ] **342.4** Level up is a triptych with COMMIT always in view · M · closes A7, A8, A9 · needs — · alias: PK1d
-  - Owns: `LevelUpModal.tsx`, the new `StatArch.tsx` in place of `StanceRow.tsx`, and the sheet's mount in `app/(tabs)/character/index.tsx`. Adds a smoke route with a point to spend.
-- [ ] **342.5** The Character screen is an altarpiece · M · closes A10, A11, A12, A13 · needs 342.4 · alias: PK1e
+- [ ] **342.5** The Character screen is an altarpiece · M · closes A10, A11, A12, A13 · needs — · alias: PK1e
   - Owns: `app/(tabs)/character/index.tsx`, a new `components/character/` with the arch, beads and Ascend bar, the pose word in `assets/images/portraits/index.ts`, the baked backings, the growing move. Removes `AscendStrip.tsx`, `LevelReadyStrip.tsx` and what only this screen used.
 - [ ] **342.6** The finishing buttons stay in view on the card pick and the removal list · S · closes A14 · needs — · alias: PK1f
   - Owns: the foot of `CombatRewardsOverlay.tsx` on the dark ground, the removal list in `app/village/shop.tsx`. Not the vellum offer, the smith or the satchel.

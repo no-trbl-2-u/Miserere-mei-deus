@@ -63,7 +63,7 @@ No card, foe, price, reward or rule changes. Every chunk leaves a whole, playabl
 ### A card you cannot play is grey and says why (344.2)
 
 - **Grey** means neither line can be played now: the FREE line is shut and no die in the tray fits. Cards a die fits keep their colour. The whole card greys, its corner badge too, and no icon is added.
-- **This covers TANGLE, a foe's limit on cards a turn, and a card whose own cost cannot be paid.** T picked it for TANGLE. [T to confirm #3]
+- **This covers TANGLE, a foe's limit on cards a turn, and a card whose own cost cannot be paid.** T picked it for TANGLE. Accepted at merge (default).
 - **It stands** on a tap, still grey, with a red tag that says why. A second tap does nothing. A hold still opens its details.
 - **Dragged into play** it goes back to the hand, stands by itself and shows the tag. This replaces staging a card that could not be applied, and the line that is cut off today.
 - **It can still be scrapped.** A Barnacle never greys.
@@ -222,7 +222,6 @@ T plays one fight with TANGLE in it, spends a Signature skill, scraps two cards,
 - **A15** The bench, the bill row and the button are whole at 390 by 844 and 360 by 740 with nothing scrolling, in a browser picture, with an empty and a full bill.
 - **A16** The act 1 walk and the bots still work the smith, and spend what they spent before on the same seed.
 - **A17** Closing and reopening the game in the middle of a visit gives the same bill, purse and dice, and paying then charges once. A save from before this change still opens.
-- **A18** Every registered lane has a sign, and a lane without one fails. The satchel and the seal draw the same one. The five differ in shape in grey tones at the smallest size drawn.
 - **A19** The number beside a seal equals the cards of that lane in the deck, upgraded copies too, on the victory screen, a reopened pick, a cache and a quest's offer.
 - **A20** For every card in play and stats from 1 to 12, with and without worn stats, the deck, the shop, both pickers and an offer print the number the fight's hand prints on turn one.
 - **A21** Every card's deck row shows both lines uncut at 390 and 360 wide.
@@ -236,7 +235,7 @@ Each has a default. T's merge accepts the default.
 
 1. [T to confirm #1] Whether the slip also names the words the next move carries, such as WARD. Default: yes, never a number.
 2. [T to confirm #2] Whether the end-of-turn hint says the sign can be tapped. Default: yes, in place of today's words. Or: nothing says it.
-3. [T to confirm #3] Whether grey is only for TANGLE. Default: no, for any card that cannot be played now. Or: TANGLE only.
+3. Accepted at merge (default): Whether grey is only for TANGLE. Default: no, for any card that cannot be played now. Or: TANGLE only.
 4. [T to confirm #4] How long the hold is. Default: one second.
 5. [T to confirm #5] When the hourglass starts. Default: round 45.
 6. [T to confirm #6] Whether the card's and the iron's GOOD notices go too. Default: yes, the bill says it. Or: they stay.
@@ -249,7 +248,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 24 open · 0 closed · next A25
+Measure: 23 open · 1 closed · next A25
 
 - [ ] **344.1** A tap on the foe's sign says what it means · S · closes A1, A2 · needs 342.7 · alias: PT1a
   - Owns: the tap and the slip in `CombatCombatantPane.tsx` and `IntentIcon.tsx`, the new slip component, its words in a copy file, the end-of-turn hint.
@@ -267,13 +266,11 @@ Measure: 24 open · 0 closed · next A25
   - Owns: the tabs, the bench, the strip, the folded bill and the smith's greeting in `app/blacksmith/` and a new `components/blacksmith/`. Removes the net, the two offer plates and the words only they used.
 - [ ] **344.8** An unpaid bill waits when the game is closed · S · closes A17 · needs 344.6 · alias: PT1h
   - Owns: one optional field beside the saved village visit, written after each work, and the smith's reopening. No save version change (footgun `version-bump-deletes-saves`).
-- [ ] **344.9** Every lane has a seal · M · closes A18 · needs — · alias: PT1i
-  - Owns: `LANE_SIGNS` and its test, the five drawn drafts in the icon registry, `LaneSeal`, its place on the deck's, the shop's and an offer's card.
-- [ ] **344.10** An offer says how many of that lane you hold · S · closes A19 · needs 342.6, 344.9 · alias: PT1j
+- [ ] **344.10** An offer says how many of that lane you hold · S · closes A19 · needs 342.6 · alias: PT1j
   - Owns: the count and its hold in `CombatRewardsOverlay.tsx`, for every screen that uses it.
 - [ ] **344.11** Every card prints the number the fight will use · M · closes A20 · needs — · alias: PT1k
   - Owns: `cardVMsFor` and its callers in the deck, village, cache, quest, card-reward and card-upgrade presenters, and the pickers' line.
-- [ ] **344.12** The deck shows a card with and without a die · S · closes A21 · needs 344.9, 344.11 · alias: PT1l
+- [ ] **344.12** The deck shows a card with and without a die · S · closes A21 · needs 344.11 · alias: PT1l
   - Owns: the rows and heads in `components/deck/`, and the row's lines in `deck.engine.ts`.
 - [ ] **344.13** The spared end shows the gift and the card you left · M · closes A22 · needs — · alias: PT1m
   - Owns: a new panel in `CombatSummaryModal.tsx`, `spare-reward.engine.ts`, its words, a dev preview for each gift.

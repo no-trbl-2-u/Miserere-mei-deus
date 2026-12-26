@@ -226,6 +226,8 @@ export function roadPieces(line: RoadLine, goal: HazardPuzzleGoal, now: RoadTota
 
 /** How many owed pieces stand in one roadside row. */
 const DEBT_ROW = 3;
+/** How far the lowest row stands above the road's foot, clear of the counts there. */
+const DEBT_FOOT = 48;
 
 /** One crossed-out piece per point owed: lamps on the left of his feet, steps on the right. */
 export function roadDebts(line: RoadLine, now: RoadTotals, gain: RoadTotals = { force: 0, escape: 0 }): RoadDebt[] {
@@ -238,7 +240,7 @@ export function roadDebts(line: RoadLine, now: RoadTotals, gain: RoadTotals = { 
                 kind,
                 state: i < a && i < b ? 'laid' : i < b ? 'gain' : 'loss',
                 x: kind === 'lamp' ? aside : ROAD_WIDTH - aside,
-                y: 382 * line.squeeze - Math.floor(i / DEBT_ROW) * 28,
+                y: ROAD_HEIGHT * line.squeeze - DEBT_FOOT - Math.floor(i / DEBT_ROW) * 28,
             };
         });
     };

@@ -55,6 +55,13 @@ export const HUE = {
     foilRayGold: '#fff3c4',
     foilRayTeal: '#bff0ea',
 
+    // The gold wax of a lane's seal, dark edge to lit face, and the sign pressed in it
+    waxEdge: '#4a360c',
+    waxRim: '#a9812f',
+    waxRing: '#825913',
+    waxFace: '#c79b3e',
+    waxSign: '#2b1c06',
+
     // Combat feedback (floaters, intents, status glyphs, outcomes)
     damageRed: '#e2543b',
     tickPurple: '#a86bdc',
@@ -93,6 +100,11 @@ export const HUE = {
     dieGreyStroke: '#6f6a5e',
     dieUnderside: '#0b0812',
     dieCrackLine: '#b85c5c',
+    // The shelf the fight's dice stand on: its wood, its grain, and the light on its edges and holes.
+    shelfWood: '#3c2a1b',
+    shelfWoodDeep: '#2a1d13',
+    shelfGrain: '#4d3824',
+    shelfRim: '#6e5b38',
 
     // The satchel window's glass: six set colours, then a piece in no set, a
     // set piece that does not count yet, and an empty pane. Ivory text on each

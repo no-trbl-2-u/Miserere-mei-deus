@@ -84,15 +84,20 @@ export function HazardPuzzleBoard(props: HazardPuzzleBoardProps) {
 
     const vm = selectHazardPuzzleViewModel(layout, session, 'playing', place, nodeId);
     const strip = selectHazardPuzzleStripVM(session, remaining);
-    const inspect = (uid: string) => {
-        const entry = [...session.board.hand, ...session.board.play].find((e) => e.uid === uid);
-        if (entry) setDetailCard(hazardEntryCardVM(entry, session.board, { bin: false }));
-    };
+    // Both keep their identity between touches, so the clock's tick redraws no card.
+    const hand = useMemo(() => selectHazardHandVM(session, columns, playing ? gold : null), [session, columns, playing, gold]);
+    const inspect = useCallback(
+        (uid: string) => {
+            const entry = [...session.board.hand, ...session.board.play].find((e) => e.uid === uid);
+            if (entry) setDetailCard(hazardEntryCardVM(entry, session.board, { bin: false }));
+        },
+        [session.board],
+    );
 
     return (
         <View style={styles.root} testID={testID}>
             <HazardHand
-                vm={selectHazardHandVM(session, columns, playing ? gold : null)}
+                vm={hand}
                 goal={session.goal}
                 title={vm.title}
                 place={hazardRoadPlace(nodeId)}

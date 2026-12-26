@@ -5,7 +5,7 @@
  * the gold ring, a played one its frame, and the half not used is dimmed.
  */
 
-import React, { useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withRepeat, withSequence, withTiming } from 'react-native-reanimated';
 
@@ -188,8 +188,12 @@ function Half({ half, kind, width, scale: s, refused }: { half: HazardHalfVM; ki
 function Flash({ count, dim, style, children }: { count: number; dim: boolean; style: object; children: React.ReactNode }) {
     const rest = dim ? 0.3 : 1;
     const glow = useSharedValue(rest);
+    // A card opened again after a refusal does not blink for it, nor does one whose half dims later.
+    const answered = useRef(count);
     useEffect(() => {
-        glow.value = count === 0
+        const refusedNow = count !== 0 && count !== answered.current;
+        answered.current = count;
+        glow.value = !refusedNow
             ? rest
             : withSequence(withRepeat(withSequence(withTiming(1, { duration: FLASH_MS }), withTiming(0.1, { duration: FLASH_MS })), 2), withTiming(rest, { duration: FLASH_MS }));
     }, [count, rest, glow]);

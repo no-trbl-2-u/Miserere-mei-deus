@@ -30,6 +30,7 @@ import {
     dropDieOnCard,
     handColumns,
     hazardFlatName,
+    holdHazardPost,
     playHalf,
     previewHalf,
     selectHazardHandVM,
@@ -209,6 +210,7 @@ describe('the moves behind a touch (341 A20)', () => {
 describe('taking a card back (341 A6)', () => {
     it.each(BREAKWATER_HAZARD_NODES.map((n) => [n]))('%s: a half that only adds comes back whole, one that did something stays', (nodeId) => {
         const s = open(getHazardPuzzleCandidate(BREAKWATER_HAZARD_PUZZLES[nodeId]!));
+        const drawn = (at: HazardPuzzleSession) => [at.board.drawPile.length, at.board.rerollFaces?.length ?? 0];
         for (const h of s.board.hand) {
             for (const half of HALVES) {
                 const pick: HazardHalfPick = { uid: h.uid, half };
@@ -216,6 +218,9 @@ describe('taking a card back (341 A6)', () => {
                 if (!preview) continue;
                 const played = playHalf(s, pick);
                 const back = touchHalf(played, null, pick);
+                // Something was drawn or rolled, so it is locked, whatever the preview says.
+                if (String(drawn(played)) !== String(drawn(s))) expect(preview.locks).toBe(true);
+                expect(touchHalf(s, pick, pick).result).toBe(preview.locks ? 'locked-in' : 'played');
                 if (preview.locks) {
                     expect(back).toEqual({ session: played, gold: null, result: 'held', moves: [] });
                     expect(takeBack(played, h.uid)).toBe(played);
@@ -226,6 +231,14 @@ describe('taking a card back (341 A6)', () => {
                 }
             }
         }
+    });
+
+    it('River meadow has halves that lock and halves that come back, and these are which', () => {
+        const s = open();
+        const locks = (half: HazardHalf) => s.board.hand.filter((h) => previewHalf(s, { uid: h.uid, half })?.locks).map((h) => h.cardId).sort();
+        expect(locks('free')).toEqual(['footing', 'oath', 'windread']);
+        // Oath's die half needs the yellow die Read the Wind makes, so it cannot be played yet.
+        expect(locks('die')).toEqual(['footing', 'windread']);
     });
 
     it('either half of a played card takes it back, and drops the gold', () => {
@@ -255,6 +268,10 @@ describe('two columns that never shuffle (341 A7)', () => {
         const columns = handColumns(candidate, []);
         expect(Math.max(columns.left.length, columns.right.length)).toBeLessThanOrEqual(4);
         let boards = 0;
+        const where = (session: HazardPuzzleSession) => {
+            const vm = selectHazardHandVM(session, columns);
+            return [vm.left, vm.right].map((side) => side.map((c) => (c.state === 'undrawn' ? null : c.uid)));
+        };
         walk(open(candidate), (s) => {
             boards += 1;
             const vm = selectHazardHandVM(s, columns);
@@ -267,6 +284,7 @@ describe('two columns that never shuffle (341 A7)', () => {
             const named = [...vm.left, ...vm.right].filter((c) => c.state !== 'undrawn').length;
             expect(named).toBe(s.board.hand.length + s.board.play.length);
             expect(vm.toDraw).toBe(columns.left.length + columns.right.length - named);
+            for (const p of s.board.play) expect(where(takeBack(s, p.uid))).toEqual(where(s));
         });
         expect(boards).toBeGreaterThan(10);
     });
@@ -301,6 +319,20 @@ describe('two columns that never shuffle (341 A7)', () => {
         };
         expect([8, 9, 12, 13].map(sides)).toEqual([[4, 4], [5, 4], [6, 6], [7, 6]]);
     });
+
+    it('past eight cards a red one stays on its own side until half of them are there', () => {
+        const kinds = (hand: string[]) => {
+            const { left, right } = handColumns({ ...meadow(), hand, reserve: [] }, []);
+            return [left, right].map((side) => side.map((p) => p.kind).join(' '));
+        };
+        // Ten cards, so a side takes five: with four the fifth red one would cross over.
+        expect(kinds(['haul', 'haul', 'haul', 'haul', 'haul', 'haul', 'scram', 'scram', 'scram', 'scram'])).toEqual([
+            'red red red red red',
+            'red blue blue blue blue',
+        ]);
+    });
+
+    it('there are seven Breakwater hazards to walk', () => expect(BREAKWATER_HAZARD_NODES).toHaveLength(7));
 
     it('an undrawn card gives nothing away', () => {
         const s = open();
@@ -344,6 +376,26 @@ describe('what the screen reads', () => {
         expect([met([force, 0], true), met([force, 1], true)]).toEqual([true, false]);
     });
 
+    it('blames the dice only where a die could play the half', () => {
+        const half = (s: HazardPuzzleSession, which: HazardHalf) => {
+            const vm = selectHazardHandVM(s, handColumns(meadow(), []));
+            const card = [...vm.left, ...vm.right].find((c) => c.state !== 'undrawn' && c.uid === s.board.hand[0]!.uid)!;
+            if (card.state === 'undrawn') throw new Error('the first card is dealt');
+            return card[which];
+        };
+        const blames = 'No die you have fits it.';
+        const s = open();
+        expect(half(withDice(s, ['hex']), 'die').spoken).toContain(blames);
+        const cracked: HazardPuzzleSession = { ...s, board: { ...s.board, hand: s.board.hand.map((h, i) => (i === 0 ? { ...h, cardId: 'crack' } : h)) } };
+        expect(half(cracked, 'die').state).toBe('dim');
+        expect(half(cracked, 'die').spoken).not.toContain(blames);
+        const over = confirmHazardPuzzle(withDice(s, ['hex']));
+        for (const which of HALVES) {
+            expect(half(over, which).state).toBe('dim');
+            expect(half(over, which).spoken).not.toContain(blames);
+        }
+    });
+
     it('prints a name in upper and lower case', () => {
         expect(['READ THE WIND', 'DEAD-MAN HAUL', "WAYFARER'S TITHE"].map(hazardFlatName)).toEqual(['Read the Wind', 'Dead-Man Haul', "Wayfarer's Tithe"]);
     });
@@ -384,5 +436,16 @@ describe('the post (341 A14, A15)', () => {
         expect(places(dice(seven))).toEqual([['red', 'd0', 4], ['blue', 'd1', 2], ['gold', 'd3', 1]]);
         expect(places(dice([...seven, 'red'], [0]))).toEqual([['blue', 'd1', 2], ['red', 'd2', 4], ['gold', 'd3', 1]]);
         expect(selectHazardPost(dice(seven, [0]))).toHaveLength(6);
+    });
+
+    it('held still, keeps its places and says what is left on each', () => {
+        const seven = ['red', 'blue', 'red', 'gold', 'blue', 'red', 'red'] as const;
+        const held = (drawn: HazardDieVM[], now: HazardDieVM[]) => holdHazardPost(selectHazardPost(drawn), now).map((p) => p && [p.key, p.die.id, p.count]);
+        // Seven stacks, then one is spent: six would spread, but not under a finger.
+        expect(held(dice(seven), dice(seven, [0]))).toEqual([['red', 'd2', 3], ['blue', 'd1', 2], ['gold', 'd3', 1]]);
+        expect(held(dice(seven), dice(seven, [3]))).toEqual([['red', 'd0', 4], ['blue', 'd1', 2], null]);
+        // Six apart, then one comes back: seven would stack.
+        expect(held(dice(seven, [6]), dice(seven))).toEqual(['d0', 'd1', 'd2', 'd3', 'd4', 'd5'].map((id) => [id, id, 1]));
+        expect(held(dice(seven, [6]), dice(seven, [2, 6]))[2]).toBeNull();
     });
 });

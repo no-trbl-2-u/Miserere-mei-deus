@@ -18,8 +18,8 @@
  * no per-stance glyph. Every face is a circle:
  *   · hit (mana)  → a circle holding a small crystal — this face powers a card;
  *   · special     → a circle holding a SPARKLING crystal (the +◆ payload face);
- *   · miss        → a GREYED-OUT empty circle — dead, powers nothing (grey,
- *                   not stance-coloured, so "red missed" reads at a glance);
+ *   · miss        → no cube at all: it fell through the shelf, and only its
+ *                   top shows, down in a hole tinted its colour;
  *   · cracked     → the greyed circle struck through (an OVERHEAT crack, dead
  *                   this round); an X die reads the same dead way.
  * Colour is never the only a11y channel — the accessibility label still names
@@ -27,7 +27,8 @@
  */
 
 import React from 'react';
-import { View } from 'react-native';
+import { View, type StyleProp, type ViewStyle } from 'react-native';
+import Animated from 'react-native-reanimated';
 import Svg, { Circle, ClipPath, Defs, G, LinearGradient as SvgLinearGradient, Path, Polygon, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import type { CombatDieVM } from '@/state/presenters/combat-encounter.engine';
@@ -124,7 +125,33 @@ export function combatDieFootprint(size: number): { width: number; height: numbe
     return { width: size + o, height: size + o + size * 0.18 };
 }
 
-export const CombatDie = React.memo(function CombatDie({ die, size = 54, dimmed = false, testID, assigned = false, specialText, nested = false }: {
+/** A die that missed falls through the shelf. A cracked, deadened or X die, dead
+ *  for another reason, stays up on it. */
+export function dieFallsThrough(die: Pick<CombatDieVM, 'face' | 'isX' | 'cracked' | 'deadened'>): boolean {
+    return die.face === 'miss' && !die.isX && !die.cracked && !die.deadened;
+}
+
+/** The hole a missed die fell through, in points for a 47-point die: its place
+ *  in the die's box, its rim, and the top of the die down inside it. */
+const HOLE = { size: 47, left: -4, top: 42, width: 76, height: 24, rim: '0.7,23.3 56.7,23.3 75.3,0.7 18.7,0.7', dieTop: '7.6,17 51.2,17 68.4,2.2 20,2.2' };
+
+function DieHole({ die, size, style }: { die: CombatDieVM; size: number; style?: StyleProp<ViewStyle> }) {
+    const k = size / HOLE.size;
+    return (
+        <Animated.View
+            pointerEvents="none"
+            style={[{ position: 'absolute', left: HOLE.left * k, top: HOLE.top * k }, style]}
+            testID={`combat-hole-${die.id}`}
+        >
+            <Svg width={HOLE.width * k} height={HOLE.height * k} viewBox={`0 0 ${HOLE.width} ${HOLE.height}`}>
+                <Polygon points={HOLE.rim} fill={HUE.dieUnderside} stroke={HUE.shelfRim} strokeWidth={1.2} strokeLinejoin="round" />
+                <Polygon points={HOLE.dieTop} fill={mixHex(die.colorHex, HUE.dieGreyLite, 0.55)} />
+            </Svg>
+        </Animated.View>
+    );
+}
+
+export const CombatDie = React.memo(function CombatDie({ die, size = 54, dimmed = false, testID, assigned = false, specialText, nested = false, cube = false, holeStyle }: {
     die: CombatDieVM;
     size?: number;
     dimmed?: boolean;
@@ -143,8 +170,13 @@ export const CombatDie = React.memo(function CombatDie({ die, size = 54, dimmed 
      *  then not its own a11y element: the parent's label speaks for it, and
      *  on web a second role="button" would nest one `<button>` in another. */
     nested?: boolean;
+    /** Draw the cube even for a die that missed: the one still in the air. */
+    cube?: boolean;
+    /** Animates the hole of a die that missed, shut while its cube falls. */
+    holeStyle?: StyleProp<ViewStyle>;
 }) {
     const accent = die.colorHex;
+    const inHole = !cube && dieFallsThrough(die);
     const special = die.face === 'special';
     const cracked = die.cracked === true;
     const deadened = die.deadened === true;
@@ -177,6 +209,20 @@ export const CombatDie = React.memo(function CombatDie({ die, size = 54, dimmed 
     // The a11y state must not lie — see `combatDieA11yLabel` (colour, face,
     // what the die can do, spent / assigned).
     const a11yLabel = combatDieA11yLabel(die, { assigned, specialText });
+    if (inHole) {
+        // The whole die's box, so a hold on the hole still reads it.
+        return (
+            <View
+                testID={testID ?? `combat-die-${die.id}`}
+                accessible={!nested}
+                accessibilityRole={nested ? undefined : 'button'}
+                accessibilityLabel={nested ? undefined : a11yLabel}
+                style={{ width: W, height: H + size * 0.18, opacity: dimmed ? 0.45 : 1 }}
+            >
+                <DieHole die={die} size={size} style={holeStyle} />
+            </View>
+        );
+    }
     return (
         <View
             testID={testID ?? `combat-die-${die.id}`}
@@ -217,7 +263,7 @@ export const CombatDie = React.memo(function CombatDie({ die, size = 54, dimmed 
                     opacity: dead ? 0.35 : 0.75,
                 }}
             />
-            <Svg width={W} height={H} viewBox={`0 0 ${VB} ${VB}`}>
+            <Svg width={W} height={H} viewBox={`0 0 ${VB} ${VB}`} testID={`combat-cube-${die.id}`}>
                 <Defs>
                     {/* Front-face depth: a lit top-left falling to a dark lower edge. */}
                     <SvgLinearGradient id={bodyId} x1="0%" y1="0%" x2="80%" y2="100%">

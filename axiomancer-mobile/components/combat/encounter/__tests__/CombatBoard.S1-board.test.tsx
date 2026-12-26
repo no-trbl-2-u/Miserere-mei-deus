@@ -145,22 +145,20 @@ const withAllMiss = (vm: CombatViewModel): CombatViewModel => ({
 });
 
 describe('BC1 A6 — an all-MISS tray is a dead tray', () => {
-    it('shows the dead-tray line and END carries its consequence', () => {
+    it('END carries its consequence', () => {
         const vm = renderBoard(withAllMiss);
         expect(vm.hand.length).toBeGreaterThan(0);
-        expect(screen.getByTestId('combat-dead-tray')).toBeTruthy();
         expect(screen.getByTestId('combat-end-consequence').props.children).toBe(DEAD_TRAY_COPY.endConsequence);
     });
 
-    it('a tray whose every die is spent shows no line', () => {
+    it('a tray whose every die is spent has no consequence to tell', () => {
         renderBoard((vm) => ({ ...vm, dice: vm.dice.map((d) => ({ ...d, spent: true, draggable: false })) }));
-        expect(screen.queryByTestId('combat-dead-tray')).toBeNull();
         expect(screen.queryByTestId('combat-end-consequence')).toBeNull();
     });
 
     it('the off-colour dead tray still reads as before', () => {
         renderBoard(withDeadTray);
-        expect(screen.getByTestId('combat-dead-tray').props.children).toBe(DEAD_TRAY_COPY.line);
+        expect(screen.getByTestId('combat-end-consequence').props.children).toBe(DEAD_TRAY_COPY.endConsequence);
     });
 });
 
