@@ -82,4 +82,14 @@ describe('useRouter returns one handle', () => {
         expect(dispatch).toHaveBeenCalledTimes(1);
         expect(dispatch.mock.calls[0][0]).toMatchObject({ type: 'PUSH', payload: { name: 'cache/index' } });
     });
+
+    it('dismissTo pops to the map or stands it in for the screen it leaves, so that screen is not under it', () => {
+        renderHook(() => useRouter()).result.current.dismissTo('/exploration');
+        expect(dispatch.mock.calls[0][0]).toMatchObject({
+            type: 'POP_TO',
+            payload: { name: '(tabs)', params: { screen: 'exploration/index' } },
+        });
+        renderHook(() => useRouter()).result.current.dismissTo('/');
+        expect(dispatch.mock.calls[1][0]).toMatchObject({ type: 'POP_TO', payload: { name: 'index' } });
+    });
 });

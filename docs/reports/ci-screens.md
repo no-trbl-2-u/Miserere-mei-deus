@@ -15,6 +15,7 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-26 | #2381 | head 15715372 | mobile | mutation dry run failed | failed (exit 1): 07:34:53 (2616) ERROR DryRunExecutor One or more tests failed in the initial test run: 07:34:53 (2616) ERROR Stryker There were failed tests in the initial test run.; failing: the hazard road two goals: a step per FORCE, a lamp per ESCAPE, the rest marked (341 A8), the hazard road one goal for both shows one count, the hazard road the gold half shows its steps and lamps apart from what is earned and 8 more | - |
 | 2026-12-25 | #2371 | head 02b0eca1 | mobile | mutation over budget | over budget (899s): 44 of 411 tested, 2 survived | - |
 | 2026-12-25 | #2353 | head 5c570c20 | mobile | mutation dry run failed | failed (exit 1): 15:00:11 (4919) ERROR DryRunExecutor One or more tests failed in the initial test run: 15:00:11 (4919) ERROR Stryker There were failed tests in the initial test run. | - |
 | 2026-12-25 | #2345 | head 1b1a48b8 | mobile | mutation over budget | over budget (898s): 149 of 157 tested, 59 survived | - |

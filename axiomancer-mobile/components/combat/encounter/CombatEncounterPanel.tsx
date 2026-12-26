@@ -296,6 +296,10 @@ export function applyHazardOutcome(
     }
     // The run log: the node, the XP, the levels and the drops this fight paid.
     recordFightSettled(store, playerBefore, report ?? null, outcome);
+    // A relic is the whole reward: no draft follows to save the win with what it owes.
+    if (relicOnly) {
+        try { store.getState().save(); } catch { /* persistence must not block the victory screen */ }
+    }
     return fightPaidFrom(playerBefore, (store.getState() as unknown as GameState).player, report?.shillings ?? 0);
 }
 

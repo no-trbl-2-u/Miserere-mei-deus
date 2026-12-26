@@ -40,7 +40,7 @@ describe('hazard overlays', () => {
     const outcome: HazardOutcomeVM = { tier: 'complete', word: 'Victory', sub: 'Complete', line: 'Done.', ctaLabel: 'Continue', marks: [] };
     const card: HazardCardVM = {
         uid: 'u', cardId: 'c', name: 'Test Card', kind: 'red', rarity: 'common', dead: false, utility: false,
-        free: { force: 3, escape: 1 }, powered: { force: 5, escape: 2 }, freeEffectLabel: '', poweredEffectLabel: '',
+        free: { force: 3, escape: 1 }, powered: { force: 5, escape: 2 }, freeEffects: [], poweredEffects: [], freeEffectLabel: '', poweredEffectLabel: '',
         flavor: 'Free action description', keywords: [{ id: 'k', name: 'SALVAGE', desc: 'Keep it.' }],
         dieAvailable: true, poweredByDieId: null, applied: false, salvageLabel: null,
     };

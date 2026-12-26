@@ -15,10 +15,10 @@
 
 import { describe, expect, it } from '@jest/globals';
 import type { GameState } from '@mechanics';
-import { debtPoints, getAporiaAct } from '@mechanics';
+import { debtPoints, getAporiaAct, getRng, savedRngState } from '@mechanics';
 
 import { createAppActions, type AppActions } from '@/state/actions';
-import { labyrinthProgressOf } from '@/state/labyrinth/store-actions';
+import { labyrinthMoveAction, labyrinthProgressOf } from '@/state/labyrinth/store-actions';
 import {
     buildFogMap,
     selectLabyrinthFinaleViewModel,
@@ -93,6 +93,19 @@ describe('labyrinth store flow — enter / walk / exit', () => {
         // The boss antechamber is not adjacent to ap1-2.
         expect(actions.labyrinthMove('ap1-15')).toBe(false);
         expect(currentNode(store)).toBe('ap1-2');
+    });
+
+    it('a room entered and still owed holds the random state from before it opened, for a save to write', () => {
+        const { store, actions } = makeStoreAndActions();
+        actions.enterLabyrinth('act1');
+        // The store action alone leaves the room owed: the wrapper that resolves it is not run.
+        const before = getRng().getState();
+        expect(labyrinthMoveAction(store, 'ap1-2')).toBe(true);
+        const room = currentNode(store);
+        expect(store.getState().world.currentMap.pendingArrival).toBe(room);
+        expect(store.getState().arrivalRng).toEqual({ nodeId: room, rngState: before });
+        getRng().random();
+        expect(savedRngState(store.getState())).toBe(before);
     });
 });
 

@@ -33,6 +33,7 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { Animated, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -105,7 +106,7 @@ export default function CutsceneScreen() {
 
     useEffect(() => {
         if (active) leftForNode.current = false;
-        else if (!leftForNode.current && router.canGoBack()) router.back();
+        else if (!leftForNode.current) leaveScreen(router);
     }, [active, router]);
 
     // Fade the current line in whenever the cursor moves (and on first mount).
@@ -133,7 +134,7 @@ export default function CutsceneScreen() {
             // Pop the scene first, then let the node's own event push its screen: a push
             // made while the scene is still on the stack would be popped by this back.
             leftForNode.current = true;
-            if (router.canGoBack()) router.back();
+            leaveScreen(router);
             actions.continueToNode();
         } else actions.dismissEvent();
     }, [actions, router, slice]);

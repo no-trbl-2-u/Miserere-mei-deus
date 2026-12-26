@@ -153,9 +153,9 @@ describe('selectCacheVM - the outcome carries what the screen draws (LC1a)', () 
         expect(vm.moment).toBe('card');
     });
 
-    it('a goods outcome carries one row per item with sprite and line, and the purse after paying', () => {
+    it('a goods outcome carries one row per item with sprite and line, and the purse the TAKE already filled', () => {
         const potion = getConsumableById('healing-potion')!;
-        const vm = selectCacheVM(outcomeState({ chosen: 'item', rewardCardId: null, items: [potion], currency: 6 }, 15));
+        const vm = selectCacheVM(outcomeState({ chosen: 'item', rewardCardId: null, items: [potion], currency: 6 }, 21));
         const o = vm.outcome!;
         expect(o.moment).toBe('goods');
         expect(o.card).toBeNull();

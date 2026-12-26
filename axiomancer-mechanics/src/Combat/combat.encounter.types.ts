@@ -720,6 +720,8 @@ export interface CombatTurnLoss {
     amount: number;
     /** What GUARD and BARRIER took off a foe's hit before it landed (0 for every other loss). */
     blocked: number;
+    /** What the loss swung for past the VITAE that was left. Absent when it took its whole amount. */
+    overkill?: number;
 }
 
 /** One turn of a fight, as the player lived it (`combat.turn-records.ts`). */
@@ -735,6 +737,8 @@ export interface CombatTurnRecord {
     losses: readonly CombatTurnLoss[];
     /** The Curses a counting move read, by card id. */
     cursesCounted: readonly string[];
+    /** The counted Curses only added to the move's own hit. Absent when they were the whole of it. */
+    cursesAddOn?: true;
     barnaclesGained: number;
 }
 
@@ -749,6 +753,7 @@ export interface CombatTurnOpen {
     logStart: number;
     move: { name: string; kind: string } | null;
     cursesCounted: string[];
+    cursesAddOn?: true;
     /** The cards behind each `self-loss` tick, in order. */
     ownLossCards: string[];
     /** Foe hits the wall stopped whole: the log position they sit before, and what they blocked. */
