@@ -34,6 +34,7 @@
 import React, { useEffect, useMemo } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { ScreenBg } from '@/components/ScreenBg';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
@@ -69,7 +70,7 @@ export default function ItemRewardScreen() {
     useEffect(() => () => { dismissItemRewardAction(store); }, [store]);
 
     useEffect(() => {
-        if (!vm.active && router.canGoBack()) router.back();
+        if (!vm.active) leaveScreen(router);
     }, [vm.active, router]);
 
     // Inactive shell — visible for a frame while the router unwinds; never a

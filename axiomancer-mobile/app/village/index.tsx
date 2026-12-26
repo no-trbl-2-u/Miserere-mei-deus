@@ -17,6 +17,7 @@
  */
 
 import React, { useEffect, useMemo } from 'react';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { ScrollView, Text, View } from 'react-native';
 
@@ -75,7 +76,7 @@ export default function VillageScreen() {
     const router = useRouter();
 
     useEffect(() => {
-        if (!vm.active && router.canGoBack()) router.back();
+        if (!vm.active) leaveScreen(router);
     }, [vm.active, router]);
 
     // Inactive shell — visible for a frame while the router unwinds; never a

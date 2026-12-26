@@ -180,19 +180,8 @@ interface MapLayout {
 
 - **A1** Playing a Barnacle removes that one, costs 15 VITAE and spends no die, with a deck that holds trial cards and with one that does not. At 15, 7 and 1 VITAE it still works, leaves 1 and does not end the fight.
 - **A2** From a hand of only Barnacles, under TANGLE, under a spent curfew, with no dice left and at 1 VITAE, every one can be paid off, and none of these moves the momentum, TANGLE or the curfew's count. Against each foe that adds Barnacles, a player who ends each turn holding none starts the next with at least two other cards.
-- **A3** Save, roll, save and load: the next roll equals the one an unbroken run gives. Two loads made at two points of a run do not open on the same dice.
-- **A4** A reload during a fight, or on an open chest, hazard or rest, deals the same foe, hand, dice, offers and hazard as before it.
-- **A5** For a chest, a hazard and a rest: close the store with the screen open, load, and the same screen opens again with the place unspent and nothing paid.
-- **A6** For the same three: finish, load, and the place is spent, paid once, and does not open again. A quest that counts the arrival counts it once.
-- **A7** Taking from a chest and closing at once keeps what was taken.
-- **A8** Close the store on a card pick after a plain fight and after an elite, load, and the same offers, upgrade and relic are there. Pick or skip, load, and none is.
-- **A9** With each kind of session open, Android's back is held. With none open it works as today.
-- **A10** With each kind of session open, a browser Back leaves the player on that session's screen, and after it is finished the next arrival opens as usual.
-- **A11** Each session screen, opened by its address with no session and no history, ends on the map. Character select ends on the title.
 - **A12** A Barnacle's face and detail show SACRIFICE 15 and its written rule, and neither "utility" nor "minor for now". No card in the game reaches that placeholder.
 - **A13** In the app, a Barnacle dragged up and applied with no die leaves the hand and takes the VITAE shown beside it, also under TANGLE. The spoken label says the cost. A body die spent on another card still knocks one off for nothing.
-- **A14** A stopped sound files no crash. A thrown error and any other rejected promise still file one.
-- **A15** With a long report at 360 by 740, a close button is in view without scrolling.
 - **A16** No text on a screen holds "sub-lane", "trial card", "player.", "experimental" or a card id. A lint over the card library, the tooltips and the refusals keeps it so.
 - **A17** The effect popup and the effect's spoken chip give the same span. "ANY/WILD" never breaks inside a word at 360 wide. The summary's plays equal the cards played.
 - **A18** At an inn, a scarred player at full VITAE can rest, the lost limit comes back and the scar's flag is gone. An unscarred player at full VITAE is refused as now.
@@ -211,22 +200,12 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 22 open · 0 closed · next A23
+Measure: 11 open · 11 closed · next A23
 
 - [ ] **339.1** A Barnacle can be paid off · M · closes A1, A2 · needs — · alias: PB1a
   - Owns: `BARNACLE_SACRIFICE` and the card's text in `Cards/library/enemy-curses.cards.ts`, the refusal in `playCombatCard` and the new action beside `payTheToll` in `combat.engine.ts` (`programPaySacrifice` already stops at 1 VITAE), the simulator's player, the CLI, their pinned tests, and the BARNACLE line in `docs/game-model.md`.
-- [ ] **339.2** The save keeps the live dice · M · closes A3, A4 · needs — · alias: PB1b
-  - Owns: `save()` and the load in `axiomancer-mechanics/src/Game/store.ts`, `hydrateStoreWithGameState` in the app's `state/menu/store-actions.ts`, and the held state from just before a place opens. The state is taken before `resolveMapEvent`, so the foe is the same too.
-- [ ] **339.3** An unfinished chest, hazard or rest is still there · M · closes A5, A6, A7 · needs 339.2 · alias: PB1c
-  - Owns: the three branches in `resolveCurrentMapEventInner` (`axiomancer-mobile/state/actions.ts`) and each screen's finish. The quest branch in the same function is the pattern.
-- [ ] **339.4** The card pick after a fight is saved · M · closes A8 · needs — · alias: PB1d
-  - Owns: `owedCardReward` in the engine's `GameState`, its save list and its load check in `game.migrate.ts`, and the `combatReward` slice.
-- [ ] **339.5** Back never strands the player, and no screen is a dead end · M · closes A9, A10, A11 · needs — · alias: PB1e
-  - Owns: `HardwareBackHandler.tsx`, the `*Gate.tsx` files, the empty view of each session screen, the X on character select.
 - [ ] **339.6** The Barnacle shows its cost and its rule · S · closes A12, A13 · needs 339.1 · alias: PB1f
   - Owns: `handVM`, the card's lines and the detail in `combat-encounter.engine.ts`, the APPLY of a Barnacle in `CombatEncounterPanel.tsx`, its spoken label. Until it lands the app still shows the old placeholder, so build it next after 339.1.
-- [ ] **339.7** A stopped sound is not a crash · S · closes A14, A15 · needs — · alias: PB1g
-  - Owns: the `play()` calls in `lib/platform/audio.ts` and `BackgroundMusic.tsx`, `installWebErrorHandlers` in `state/logging.ts`, `PrevSessionCrashPrompt.tsx`.
 - [ ] **339.8** No builder's notes on screen · M · closes A16, A17 · needs — · alias: PB1h
   - Owns: the card families' descriptions and the reward's flavour line, `tooltip.engine.ts`, `keywords.ts`, `card.removal.ts`, the effect popup in `CombatEncounterPanel.tsx`, the play count in `combat.attribution.ts`, and the lint.
 - [ ] **339.9** The inn mends a scar · S · closes A18 · needs — · alias: PB1i

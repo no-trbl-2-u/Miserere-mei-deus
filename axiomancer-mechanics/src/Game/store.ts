@@ -48,6 +48,7 @@ import { PersistenceAdapter } from './persistence/types';
 import { encounterWage, totalEncounterXp } from './combat-grants';
 import { spareWage } from '../Combat/combat.mercy-check';
 import { rollSpareReward, type SpareReward } from '../Combat/combat.spare-reward';
+import { savedRngState } from './arrival-rng';
 import { getRng } from '../Utils/rng';
 import { getLogger, isLoggingEnabled } from '../Log';
 import { getAvailableCards } from '../Cards';
@@ -293,25 +294,29 @@ function logGameEventSanitized(event: GameEvent): void {
 
 /**
  * The part of the state a save writes: every durable `GameState` field, and
- * not the transient `currentEncounter` (encounters re-roll on load)
- * or the store's verbs. One list for the autosave and the explicit `save()`.
+ * not the transient `currentEncounter` (encounters re-roll on load),
+ * the transient `arrivalRng` or the store's verbs. One list for the autosave and
+ * the explicit `save()`. `rngState` is the live random state, or the one held for
+ * the place the player still owes (`savedRngState`), never the one the run was
+ * born with.
  * `labyrinth` is the Aporia's durable progress, and with it an open
  * visit's way back; it is absent until the player first
  * enters, so saves from before then are unchanged. `runLog` is left out the
- * same way while the state has none.
+ * same way while the state has none, and so is `owedCardReward`.
  */
 function durableSlice(next: GameState): GameState {
     const {
         version, runId, player, world, quests, flags,
-        rngState, codex, labyrinth, dying, runOver, runLog,
+        codex, labyrinth, dying, runOver, runLog, owedCardReward,
     } = next;
     return {
         version, runId, player, world, quests, flags,
-        rngState, codex,
+        rngState: savedRngState(next), codex,
         ...(labyrinth ? { labyrinth } : {}),
         ...(dying ? { dying } : {}),
         ...(runOver ? { runOver } : {}),
         ...(runLog ? { runLog } : {}),
+        ...(owedCardReward ? { owedCardReward } : {}),
     };
 }
 

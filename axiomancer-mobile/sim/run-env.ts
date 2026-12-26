@@ -2,9 +2,9 @@
  * The run driver's seeded world (phase SM1e): one seed pins every source of
  * chance a run can reach.
  *
- * The engine draws from its global stream (`setSeed`); a few app paths still
- * call `Math.random` (reward rolls, the minigame seed fallback) or mix in
- * `Date.now` (that fallback, the hazard tombstone flag). While a run plays,
+ * The engine and the minigame seeds draw from its global stream (`setSeed`); a
+ * few app paths still call `Math.random` (reward rolls) or stamp `Date.now`
+ * (the hazard tombstone flag). While a run plays,
  * `Math.random` draws from the engine's seeded stream and `Date.now` is a
  * counter, so the same seed and policy give the same run. Both are restored
  * when the run ends, thrown or not.

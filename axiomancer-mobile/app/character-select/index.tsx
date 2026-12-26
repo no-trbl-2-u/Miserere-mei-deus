@@ -27,6 +27,7 @@ import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import { Image } from '@/lib/platform/image';
+import { TITLE_ROUTE, leaveScreen } from '@/lib/leave-screen';
 import { useLocalSearchParams, useRouter } from '@/lib/platform/router';
 import { useGameStore } from '@/state/GameStoreProvider';
 import { useSaveSlots } from '@/state/SaveSlotsProvider';
@@ -142,7 +143,7 @@ export default function CharacterSelectScreen() {
                     </View>
                     <Pressable
                         style={styles.backBtn}
-                        onPress={() => (runEnd ? router.replace('/saves?mode=load') : router.back())}
+                        onPress={() => (runEnd ? router.replace('/saves?mode=load') : leaveScreen(router, TITLE_ROUTE))}
                         accessibilityRole="button"
                         accessibilityLabel={COPY.back}
                         testID="character-select-back"

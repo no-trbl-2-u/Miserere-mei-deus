@@ -74,6 +74,7 @@ export function runOverState(
         labyrinth: undefined,
         dying: undefined,
         runLog: [],
+        owedCardReward: undefined,
     };
 }
 
@@ -105,6 +106,7 @@ export function freshRunKeepingCharacter(
         dying: undefined,
         runOver: undefined,
         runLog: [],
+        owedCardReward: undefined,
     };
 }
 

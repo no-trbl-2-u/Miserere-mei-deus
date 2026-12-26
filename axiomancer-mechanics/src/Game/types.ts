@@ -2,6 +2,8 @@ import { WorldState, QuestLog, Encounter, NodeId } from '../World/types';
 import { LabyrinthProgress } from '../World/Labyrinth/types';
 import { Character } from '../Character/types';
 import type { EnemySlug } from '../Enemy/enemy.library';
+import type { EliteRewardUpgrade } from '../Combat/combat.rewards';
+import type { Equipment } from '../Items/types';
 
 /**
  * Top-level game state. The root object that aggregates the player,
@@ -22,9 +24,10 @@ import type { EnemySlug } from '../Enemy/enemy.library';
  * @property flags            - Generic world flags set by dialogue / events.
  *                              Used by dialogue `requires.flag` gates and by
  *                              quest objectives of type `'flag'`.
- * @property rngState         - Current RNG seed state for deterministic replays.
- *                              Persisted and restored to maintain reproducible
- *                              random sequences across save/load cycles.
+ * @property rngState         - The random state the run was built or loaded with.
+ *                              A save writes the live state in its place
+ *                              (`savedRngState` in `arrival-rng.ts`), and a load
+ *                              restores it.
  */
 /**
  * Per-foe codex / journal entry unlocked when the player
@@ -117,6 +120,18 @@ export type RunLogEntry =
     | { kind: 'fall'; cause: 'fight' | 'hazard'; node: NodeId }
     | { kind: 'errand'; quest: string };
 
+/** The card pick a won fight still owes: what the pick showed, so a load shows the same. */
+export interface OwedCardReward {
+    /** Card ids on offer; empty when the reward was the relic alone. */
+    offers: readonly string[];
+    /** After an elite, the upgrade offered beside the cards. */
+    upgrade: EliteRewardUpgrade | null;
+    /** The pick's lane set line, when a set fills a slot. */
+    laneLine?: string | null;
+    /** The relic an elite dropped, already in the inventory, whose screen is not answered yet. */
+    relicDrop?: { item: Equipment; eliteName: string } | null;
+}
+
 export interface GameState {
     version: number;
     /**
@@ -133,6 +148,12 @@ export interface GameState {
     quests: QuestLog;
     flags: string[];
     rngState: number;
+    /**
+     * The random state from just before the place the player still owes opened
+     * (`arrival-rng.ts`): what a save writes as `rngState` until that place is
+     * settled. Transient like `currentEncounter`: never written under this name.
+     */
+    arrivalRng?: { nodeId: NodeId; rngState: number };
     /**
      * Codex slice. Required state slice; defaults to
      * `{ unlockedEntries: [] }` on new games.
@@ -165,4 +186,9 @@ export interface GameState {
      * it has none, and the first logged event creates it.
      */
     runLog?: RunLogEntry[];
+    /**
+     * The card pick a won fight still owes. Written with the win and dropped by
+     * the answer. Absent when none is owed, as in every save written before it.
+     */
+    owedCardReward?: OwedCardReward;
 }

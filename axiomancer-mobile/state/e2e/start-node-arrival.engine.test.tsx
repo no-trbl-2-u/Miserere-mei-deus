@@ -129,6 +129,17 @@ describe('start-node arrival: the map resolves the node it puts you on', () => {
         expect(selectHasAnyActiveSession(store.getState())).toBe(true);
     });
 
+    it('waits for the card pick a won fight still owes, then plays', () => {
+        const store = makeStore();
+        store.setState({ owedCardReward: { offers: ['grey-ward'], upgrade: null } } as never);
+        mountExploration(store);
+        expect(store.getState().event?.pending ?? null).toBeNull();
+
+        act(() => { store.setState({ owedCardReward: undefined } as never); });
+        act(() => { jest.runOnlyPendingTimers(); });
+        expect(store.getState().event?.pending?.event).toMatchObject({ kind: 'cutscene', scene: 'windmill-headland' });
+    });
+
     it('stands down when the session opens a tick AFTER this screen mounts', () => {
         // The other half of the same bug: callers push this route and open
         // their session in the same handler, so the screen can mount one

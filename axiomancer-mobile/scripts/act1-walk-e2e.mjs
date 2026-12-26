@@ -25,7 +25,8 @@
 // `globalThis.__AXM_SKIP_EVENT__`, and only after the walk has seen the
 // encounter reveal or the hazard route select mount. Playing a round is
 // `combat-round-e2e.mjs`'s job and playing a board is `hazard-e2e.mjs`'s; this
-// pins routing, resolution and the crossings.
+// pins routing, resolution and the crossings. A boss's title card is measured
+// at both phone sizes first (`boss-card-fit.mjs`): only a walked boss draws it.
 //
 // The run fails, naming the kind, if any kind the Act 1 pools carry is never
 // met, and ends with a per-kind count of nodes resolved by screen and by skip.
@@ -39,12 +40,14 @@
 // Exit codes: 0 = walk clean · 1 = assertion failed ·
 // 3 = boot failure (plan / export / server / browser).
 
+import { bossCardFits } from './boss-card-fit.mjs'
 import { createServer } from 'node:http'
 import { execFileSync } from 'node:child_process'
 import { readFile, stat, writeFile } from 'node:fs/promises'
 import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureWebExport } from './lib/web-export.mjs'
+import { mendIfLow } from './mend-if-low.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
@@ -340,42 +343,6 @@ async function vitae(page) {
     return m ? [Number(m[1]), Number(m[2])] : null
 }
 
-const POTIONS = ['greater-healing-potion', 'healing-potion', 'minor-healing-potion']
-
-/**
- * Drink the satchel's healing potions before a fight or a hazard when VITAE
- * is under half, as a player would. The skip seam's fights bleed (a witness
- * toll), and the Breakwater's questline puts five fights before the door
- * (QL1d), so a walk that never drinks reaches the Charcoal Wood's first
- * hazard at 1 VITAE and dies on its arrival damage. Back on the map after.
- */
-async function mendIfLow(page, what) {
-    const before = await vitae(page)
-    if (!before || before[0] * 2 >= before[1]) return
-    await page.locator('[aria-label="Inventory tab"]:visible').first().click({ timeout: 5000 })
-        .catch(() => fail(`${what}: no satchel tab to mend from`))
-    // The satchel opens on the gear; the phials are listed behind their own word.
-    await waitFor(page, 'tab-consumable', `${what}: the Phials tab`, 5000)
-    await tap(page, 'tab-consumable')
-    await sleep(200)
-    let drunk = 0
-    for (const id of POTIONS) {
-        for (let k = 0; k < 5; k++) {
-            if (!(await page.getByTestId(`item-${id}`).count())) break
-            // A tap opens the panel; its button drinks the potion.
-            await tap(page, `item-${id}`)
-            await waitFor(page, 'panel-action', `${what}: the ${id} panel`, 5000)
-            await tap(page, 'panel-action')
-            drunk += 1
-            await sleep(250)
-        }
-    }
-    await page.locator('[aria-label="Exploration tab"]:visible').first().click({ timeout: 5000 })
-        .catch(() => fail(`${what}: no map tab to come back to`))
-    await settleOnMap(page, `${what} mend`)
-    log(`${what}: VITAE ${before[0]}/${before[1]}, drank ${drunk} potion(s), now ${(await vitae(page))?.join('/') ?? '?'}`)
-}
-
 /** Fire the dev skip seam once its bridge has mounted; returns its `{ kind, nodeId, outcome }`. */
 async function skipEvent(page, what) {
     await page.waitForFunction(() => typeof globalThis.__AXM_SKIP_EVENT__ === 'function', null, { timeout: 10000 })
@@ -391,6 +358,9 @@ async function skipEvent(page, what) {
 // ---------------------------------------------------------------------------
 // One node per kind: how a player resolves it
 // ---------------------------------------------------------------------------
+
+/** The bosses whose title cards the walk has measured. */
+const bossCards = []
 
 /** Each returns 'screen' or 'skip', how the node was resolved. */
 const RESOLVERS = {
@@ -440,6 +410,7 @@ const RESOLVERS = {
     },
     async encounter(page, nodeId) {
         await waitFor(page, 'combat-reveal', `${nodeId} encounter reveal`)
+        if (await bossCardFits(page, nodeId, { sleep, fail, log })) bossCards.push(nodeId)
         const r = await skipEvent(page, nodeId)
         if (r.kind !== 'encounter' || r.outcome !== 'victory') fail(`${nodeId}: the skip did not win the fight (${r.kind} ${r.outcome})`)
         return 'skip'
@@ -598,7 +569,7 @@ async function walk(page, baseUrl, plan, tally) {
             }
             const resolve = RESOLVERS[step.kind]
             if (!resolve) fail(`${step.nodeId}: the walk has no way to resolve a ${step.kind} node`)
-            if (step.kind === 'encounter' || step.kind === 'hazard') await mendIfLow(page, step.nodeId)
+            if (step.kind === 'encounter' || step.kind === 'hazard') await mendIfLow(page, step.nodeId, { vitae, tap, waitFor, settleOnMap, sleep, fail, log })
             await travelTo(page, step.nodeId, { playScene: step.kind !== 'cutscene' })
             const how = await resolve(page, step.nodeId, { next: nextStep })
             await settleOnMap(page, step.nodeId)
@@ -641,6 +612,7 @@ async function main() {
         await walk(page, baseUrl, plan, tally)
         if (pageErrors.length) fail(`${pageErrors.length} page error(s) during the walk`)
         const unmet = plan.carried.filter((kind) => !tally[kind])
+        if (!bossCards.length) fail('the walk never met a boss\'s title card')
         if (unmet.length) fail(`the walk never met these kinds the Act 1 pools carry: ${unmet.join(', ')}`)
         await context.close()
     } finally {

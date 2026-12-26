@@ -44,6 +44,8 @@ import {
 } from './dev-tools';
 import type { CodexEntry } from '../Game/types';
 import { createGameStore } from '../Game/store';
+import { savedRngState } from '../Game/arrival-rng';
+import { getRng } from '../Utils/rng';
 import { GAME_STATE_VERSION } from '../Game/game.reducer';
 import { migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, seedFoesLedger } from '../Game/game.migrate';
 import { buildStateFromFixture } from '../Game/fixtures';
@@ -758,8 +760,8 @@ function saveTab(store: GameStoreHandle, snapshotAdapter: PersistenceAdapter | n
         return;
     }
     const before = store.getState();
-    const { currentEncounter: _drop, ...persistable } = before;
-    snapshotAdapter.save(persistable);
+    const { currentEncounter: _drop, arrivalRng: _held, ...persistable } = before;
+    snapshotAdapter.save({ ...persistable, rngState: savedRngState(before) });
     logState('save', before, store.getState());
     emit({ type: 'game:saved', payload: { state: store.getState() } });
     log('\nGame saved.');
@@ -786,7 +788,8 @@ function loadTab(store: GameStoreHandle, snapshotAdapter: PersistenceAdapter | n
     const syncedWorld = loaded.world ? syncWorldMoveLists(loaded.world) : loaded.world;
     const current = syncedWorld === loaded.world ? loaded : { ...loaded, world: syncedWorld };
     const { currentEncounter: _transient, ...restored } = current;
-    store.setState(restored);
+    store.setState({ ...restored, arrivalRng: undefined, owedCardReward: restored.owedCardReward });
+    getRng().setState(restored.rngState);
     logState('load', before, store.getState());
     emit({ type: 'game:loaded', payload: { state: store.getState() } });
     log('\nGame loaded.');

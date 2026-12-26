@@ -71,7 +71,7 @@ export type { BreakwaterEncounterTier } from './MapEvents/arrival-lines';
 export {
     resolveMapEvent,
     settleArrival,
-    answerUnsettledArrival,
+    answerUnsettledArrival, openHostedPlace, settleHostedPlace,
     retreatFromArrival,
     getNodeEventPool,
     getNodePrimaryEventKind,
@@ -81,6 +81,7 @@ export {
     getNodeScene,
     isBeforeScene,
 } from './MapEvents/resolve-map-event';
+export type { HostedPlaceKind } from './MapEvents/resolve-map-event';
 // Travel: the yes to a "move to X?" (phase NK1d).
 export { takeTravel, travelPayloadAt } from './MapEvents/travel';
 export { isTravelOpen } from './MapEvents/handlers';

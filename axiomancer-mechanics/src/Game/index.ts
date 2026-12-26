@@ -8,12 +8,13 @@ export {
     selectVersion,
 } from './store';
 export type { GameStore, StoreApi } from './store';
+export { holdArrivalRng, savedRngState } from './arrival-rng';
 
 export { createNewGameState, GAME_STATE_VERSION } from './game.reducer';
 export { resolveDeath, clearDying, runOverState } from './death';
 export type { DeathCause, DeathResult } from './death';
 export type { NewGameOptions } from './game.reducer';
-export type { GameState, CodexEntry, RunLogEntry } from './types';
+export type { GameState, CodexEntry, OwedCardReward, RunLogEntry } from './types';
 export { runLogEntries, runLogFightsWon, runLogFalls } from './run-log';
 
 export { migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, seedFoesLedger } from './game.migrate';
