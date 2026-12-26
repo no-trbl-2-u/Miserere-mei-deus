@@ -138,9 +138,6 @@ export const NOTE_DAYS = 30
 
 ## Acceptance
 
-- **A1** Given the four findings #2366's review raised, word for word, and the rows #2366 ticked, the filer files none of them and its summary counts four echoes.
-- **A2** A `[tests]` MED on one of those files with other words is filed. So is a could-not-fail MED on a test file no ticked row names.
-- **A3** The four rows filed from #2366 are ticked in `plan/AUDIT.md` with the reason.
 - **A13** `audit-flow.mjs`, on a scratch repository with a known history, prints the open count and each day's filed and closed counts, and "not measured" for a day before the clone's first commit.
 - **A14** The digest's entry carries the AUDIT line, and it reads "not draining" only when more were filed than closed and more than 60 are open.
 
@@ -155,9 +152,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 5 open · 9 closed · next A15
+Measure: 2 open · 12 closed · next A15
 
-- [ ] **340.1** The filer leaves a backfill test alone · S · closes A1, A2, A3 · needs — · alias: AQ1a
-  - Owns: `tickedRows` and `isBackfillEcho` in `scripts/pr-file-meds.mjs`, its test, and the four #2366 rows in `plan/AUDIT.md`. `pr-file-meds.mjs` is a pipeline path, so T merges this one.
 - [ ] **340.5** The digest says whether the queue drains · S · closes A13, A14 · needs — · alias: AQ1e
   - Owns: the new `scripts/audit-flow.mjs` and its test, an `audit:flow` script in the root `package.json`, and the entry's line in `skills/digest.md`.
