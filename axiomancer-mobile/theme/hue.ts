@@ -48,7 +48,7 @@ export const HUE = {
     sparedCard: '#1b150a',
     sparedCardEdge: '#a9863a',
     sparedCardLine: '#5e4c24',
-    sparedEmber: '#e08a3c',
+    sparedEmber: '#e58f3a',
 
     // The foil on a card upgraded three times: over the painting, along the frame, the rays
     foilRose: '#8a2a3a',
