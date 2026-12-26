@@ -38,7 +38,7 @@ import {
 
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
 import { FreeMarkLegend } from '@/components/combat/encounter/FreeFaceMark';
-import { CombatBoard, CombatCardFace, OutcomeText, HAND_CARD_W, HAND_CARD_H, type DragController, type DragPayload, type Rect } from '@/components/combat/encounter/CombatBoard';
+import { CardTag, CombatBoard, CombatCardFace, OutcomeText, HAND_CARD_W, HAND_CARD_H, type DragController, type DragPayload, type Rect } from '@/components/combat/encounter/CombatBoard';
 import { useDragInterruptRecovery } from '@/components/combat/encounter/useDragInterruptRecovery';
 import { startDragSpan, type DragSpanEnd, type DragSpanKind, type DragSpanOutcome } from '@/lib/monitoring';
 import { type CombatFx } from '@/components/combat/encounter/CombatCombatantPane';
@@ -58,10 +58,11 @@ import { RevealGround } from '@/components/combat/encounter/RevealGround';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
 import { buildRevealVM } from '@/state/presenters/encounter-reveal.engine';
+import { struckDiscard } from '@/state/presenters/paid-line.engine';
 import { fightRecorder } from '@/lib/fightRecorder';
 import { getEncounterEnemyArt } from '@/assets/images/enemies';
 import {
-    buildCombatViewModel, effectTipMeta, rewardCardVMs, STANCE_COLORS,
+    buildCombatViewModel, cardTagText, effectTipMeta, rewardCardVMs, STANCE_COLORS,
     selectCombatLogHistory, NO_DANGERS_SEEN, signatureInfoLines, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
     COMBAT_BADGE_SIGNATURE, COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, boardGlossA11yParts,
@@ -1459,8 +1460,11 @@ export function CombatEncounterPanel({
                     style={[styles.ghost, ghostPayload.type === 'card' ? cardGhostStyle : dieGhostStyle]}
                 >
                     {ghostPayload.type === 'card' ? (
-                        // The dragged card keeps its real face.
-                        <CombatCardFace card={ghostPayload.card} width={HAND_CARD_W} height={HAND_CARD_H} />
+                        // The dragged card keeps its real face, and says why its die line is shut.
+                        <>
+                            <CombatCardFace card={ghostPayload.card} width={HAND_CARD_W} height={HAND_CARD_H} struck={struckDiscard(ghostPayload.card)} />
+                            <CardTag text={cardTagText(ghostPayload.card)} />
+                        </>
                     ) : (
                         <>
                             <CombatDie die={ghostPayload.die} size={DIE_GHOST_SIZE} testID="combat-drag-ghost-die" />

@@ -122,13 +122,13 @@ Agents' default, not T's pick. [T to confirm #2]
 - **No gold and no label** on a standing card: T, "don't highlight the cards/dice". Accepted at merge (default).
 - Tapping a staged card still takes it back, and a drag to the board or to SCRAP works as before.
 - For a screen reader each card has three actions: stand, stage and read. Staging needs no gesture.
-- The first how-to line says "drag a card up to play it". Draft: "tap a card, then tap it again to play it". [T to confirm #7]
+- The first how-to line says "drag a card up to play it". Draft: "tap a card, then tap it again to play it". Accepted at merge (default).
 
 ### Nothing left to discard (342.8)
 
 - A card whose die line costs a discard, with too few other cards in hand, plays free at once on the second tap or a drop, even when a matching die is lit. The rule does not change; T confirmed it.
 - **It says why.** While such a card stands or is being dragged, a small red tag reads "Nothing left to discard", and the DISCARD on its die line is struck through. The tag shows in that case only.
-- When some cards are left but too few (DISCARD 2 with one left), the tag reads "Only 1 left to discard". Draft words, T's. [T to confirm #7]
+- When some cards are left but too few (DISCARD 2 with one left), the tag reads "Only 1 left to discard". Draft words, T's. Accepted at merge (default).
 
 ### A miss drops in its hole (342.9)
 
@@ -211,7 +211,7 @@ Each has a default. T's merge accepts the default.
 4. [T to confirm #4] Whether "don't add the text" also means today's line above the dice, and the same words under a staged card, go. Default: both go. Or: today's line stays.
 5. [T to confirm #5] Where a banked die sits. Default: a small second shelf above the first. Or: at the end of the same shelf.
 6. [T to confirm #6] The shelf's picture. Default: drawn in code until T makes one.
-7. [T to confirm #7] The new words: "tap a card, then tap it again to play it", "Nothing left to discard", "Only 1 left to discard". Default: ship them as drafts T can edit on each build's own PR.
+7. Accepted at merge (default): The new words: "tap a card, then tap it again to play it", "Nothing left to discard", "Only 1 left to discard". Default: ship them as drafts T can edit on each build's own PR.
 8. [T to confirm #8] The order. Default: 342.4 next, ahead of the table, because it is small and 23 of 24 testers met it. The rest joins the end of the table. Or: all of it in table order.
 
 ## Chunks

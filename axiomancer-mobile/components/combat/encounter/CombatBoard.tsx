@@ -52,12 +52,13 @@ import type {
     CombatMomentumV2VM,
 } from '@/state/presenters/combat-encounter.engine';
 import { upgradeLevel, type SecondDieOffer } from '@mechanics';
-import { dieCanPowerCardVM, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
+import { cardTagText, dieCanPowerCardVM, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
 import { compactFree } from './free-value';
 export { compactFree };
 import { drawnFreeFace, FreeFaceMark } from './FreeFaceMark';
-import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
+import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, struckDiscard, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
 import type { PaidPill } from '@/state/presenters/free-face.engine';
+import type { GlyphKeyword } from '@/state/presenters/keyword-glyph.engine';
 import { KeywordGlyph } from '@/components/keyword-glyphs';
 import { fitCardNameSize } from '@/components/combat/encounter/card-name-fit';
 import { useSetting, type CardTextMode } from '@/state/settings';
@@ -223,7 +224,8 @@ export function resolveDieDropTarget(
  *   · 'play'   — nothing in the tray could power it and its free line is open,
  *     so staging buys nothing: it plays FREE on landing (the APPLY-with-no-die
  *     call). A die that matches in colour but cannot go on the card because
- *     its paid line is blocked does not count (T open call #1).
+ *     its paid line is blocked does not count: such a card plays free, and
+ *     when it is the line's discard that cannot be paid, `CardTag` says so.
  * A Barnacle always stages: its price must show before APPLY takes it.
  * "Could power it" is `dieCanPowerCardVM` over the UNSPENT dice, the same rule
  * `resolveDieDropTarget` applies; a grey card takes every die.
@@ -2210,7 +2212,7 @@ export interface CardFaceChanged {
  * every keyword that has one. `rows` caps it (the small face); left out, it
  * wraps as far as it needs (the large face).
  */
-function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, changed, pills }: {
+function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, changed, pills, struck }: {
     line: string;
     mode: CardTextMode;
     size: number;
@@ -2224,6 +2226,8 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
     changed?: CardFaceChanged | null;
     /** The amounts to box: the ones the FREE mark's hexagon replaces. */
     pills?: readonly PaidPill[];
+    /** The part of the line drawn struck through: a cost that cannot be paid. */
+    struck?: PaidPill | null;
 }) {
     const styles = useStyles();
     const rowH = Math.round(size * PAID_LINE_LEADING);
@@ -2238,11 +2242,13 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
         const isNumber = /\d/.test(text);
         if (isNumber) numberAt += 1;
         const lit = isNumber && changed != null && changed.paid.includes(numberAt);
+        const out = !!struck && struck.start < cursor && struck.end > start;
         const runStyle = [
             caps ? styles.paidRunCaps : styles.paidRunSerif,
             { fontSize: size, lineHeight: rowH, color: lit ? changed.ink : ink },
+            out ? styles.paidStruck : null,
         ];
-        const litId = lit ? 'combat-card-face-changed-number' : undefined;
+        const litId = lit ? 'combat-card-face-changed-number' : out ? 'combat-card-face-struck' : undefined;
         const boxes = (pills ?? []).filter((p) => p.start < cursor && p.end > start);
         if (boxes.length === 0) return <Text key={key} style={runStyle} testID={litId} allowFontScaling={false}>{text}</Text>;
         const piece = (from: number, to: number, boxed: boolean) => (
@@ -2267,6 +2273,18 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
         if (cursor > at) parts.push(piece(at, cursor, false));
         return parts;
     };
+    // A struck keyword wears the line across its glyph.
+    const glyphRun = ({ text }: PaidRun, keyword: GlyphKeyword, key: number) => {
+        const start = line.indexOf(text, cursor);
+        cursor = start + text.length;
+        const out = !!struck && struck.start < cursor && struck.end > start;
+        return (
+            <View key={key} style={{ marginHorizontal: GLYPH_GAP }} testID="combat-card-face-glyph">
+                <KeywordGlyph keyword={keyword} size={Math.round(GLYPH_EM * size)} color={glyphInk} />
+                {out ? <View style={styles.paidStruckBar} testID="combat-card-face-struck" /> : null}
+            </View>
+        );
+    };
     if (mode === 'glyphs') {
         // A glyph is a view, which a Text cannot hold: each word is a token in a wrapping row.
         return (
@@ -2278,11 +2296,7 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
             >
                 {paidLineWords(line, mode).map((word, wi) => (
                     <View key={wi} style={styles.paidToken}>
-                        {word.flatMap((run, i) => run.glyph ? (
-                            <View key={i} style={{ marginHorizontal: GLYPH_GAP }} testID="combat-card-face-glyph">
-                                <KeywordGlyph keyword={run.glyph} size={Math.round(GLYPH_EM * size)} color={glyphInk} />
-                            </View>
-                        ) : printRun(run, i))}
+                        {word.flatMap((run, i) => run.glyph ? glyphRun(run, run.glyph, i) : printRun(run, i))}
                     </View>
                 ))}
             </View>
@@ -2386,7 +2400,7 @@ const styles0 = StyleSheet.create({
 });
 
 export const CombatCardFace = React.memo(function CombatCardFace({
-    card, width, height, large = false, accent = null, changed = null, children,
+    card, width, height, large = false, accent = null, changed = null, struck = null, children,
 }: {
     card: CombatCardVM;
     width: number;
@@ -2396,6 +2410,8 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     accent?: string | null;
     /** The upgrade screen: the numbers this upgrade changed, drawn in its ink. */
     changed?: CardFaceChanged | null;
+    /** The part of the PAID line drawn struck through (`struckDiscard`). */
+    struck?: PaidPill | null;
     children?: React.ReactNode;
 }) {
     const AXM = usePalette();
@@ -2547,7 +2563,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                                 </View>
                             )}
                             <View style={styles.paidColumn}>
-                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
+                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
                             </View>
                         </View>
                     </View>
@@ -2566,7 +2582,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                                 </Text>
                             </View>
                         )}
-                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
+                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
                     </View>
                 )}
                 {children}
@@ -2674,31 +2690,46 @@ export const FanCard = React.memo(function FanCard({
                 // screen-reader player gets it. This pressable is
                 // `accessible`, which collapses the face's own
                 // track label, so the word has to be said here.
-                accessibilityLabel={`${[card.name, RARITY_LABEL[rarityFor(card)], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}`}
+                accessibilityLabel={`${[card.name, RARITY_LABEL[rarityFor(card)], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}${cardTagText(card) ? ` ${cardTagText(card)}.` : ''}`}
                 accessibilityHint={HAND_CARD_COPY.hint}
             >
                 <Animated.View style={liftDimStyle}>
-                    <HandCard card={card} />
+                    <HandCard card={card} standing={standing} />
                 </Animated.View>
             </Animated.View>
         </GestureDetector>
     );
 });
 
-function HandCard({ card }: { card: CombatCardVM }) {
+/**
+ * The red tag on a card that stands or is being dragged, over its picture: why
+ * its die line cannot be played. Nothing when there is nothing to say.
+ */
+export function CardTag({ text }: { text: string | null }) {
+    const styles = useStyles();
+    if (!text) return null;
+    return (
+        <View style={styles.cardTag} pointerEvents="none" testID="combat-card-tag">
+            <Text style={styles.cardTagText} allowFontScaling={false}>{text}</Text>
+        </View>
+    );
+}
+
+function HandCard({ card, standing }: { card: CombatCardVM; standing: boolean }) {
     const styles = useStyles();
     // A program card neither of whose lines can be played now reads dimmed
     // and says so; the overlay (tap) gives the reasons.
     const stuck = !!card.play?.freeBlock && !!card.play?.paidBlock;
     return (
         <View style={stuck ? styles.handCardStuck : null}>
-            <CombatCardFace card={card} width={HAND_CARD_W} height={HAND_CARD_H}>
+            <CombatCardFace card={card} width={HAND_CARD_W} height={HAND_CARD_H} struck={standing ? struckDiscard(card) : null}>
                 {stuck ? (
                     <View style={styles.stuckBadge} pointerEvents="none" testID="combat-card-stuck">
                         <Text style={styles.stuckBadgeText} allowFontScaling={false}>{PROGRAM_COPY.cantPlay}</Text>
                     </View>
                 ) : null}
             </CombatCardFace>
+            {standing ? <CardTag text={cardTagText(card)} /> : null}
         </View>
     );
 }
@@ -2872,6 +2903,9 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         position: 'absolute', left: 6, right: 6, top: '42%', alignItems: 'center',
         backgroundColor: 'rgba(0,0,0,0.8)', borderWidth: 1, borderColor: AXM.blood, borderRadius: 3, paddingVertical: 2,
     },
+    // The tag sits on the picture, just over the die line it is about, the card's own width.
+    cardTag: { position: 'absolute', left: 0, right: 0, bottom: SMALL_LEDGER_H + 2, backgroundColor: AXM.blood, paddingVertical: 3, paddingHorizontal: 4 },
+    cardTagText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 12, lineHeight: 15, color: HUE.black, textAlign: 'center' },
     stuckBadgeText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9, color: AXM.blood },
     typeTag: {
         position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center',
@@ -3008,6 +3042,9 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // The boxed amount: a filled plate, so it reads by shape and not by ink alone.
     // It adds no width, so the line wraps exactly as it does unboxed.
     paidPill: { backgroundColor: HUE.paidPill, color: HUE.markIvory, borderRadius: 3 },
+    // A cost that cannot be paid, in the tag's red with a line through it.
+    paidStruck: { color: AXM.blood, textDecorationLine: 'line-through', textDecorationColor: AXM.blood },
+    paidStruckBar: { position: 'absolute', left: -1, right: -1, top: '50%', height: 1.5, marginTop: -0.75, backgroundColor: AXM.blood },
     // The GLOBAL plate sits in the FREE pill's place and shape, text only.
     globalPlate: { paddingHorizontal: 7 },
     globalPlateLarge: { paddingHorizontal: 11 },
