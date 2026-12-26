@@ -3,8 +3,8 @@
  * what each touch does to the session, with the board's own buzz and sounds.
  *
  * Inputs: `session`, the round; `commit`, called with the session after a
- * touch that changed it. Outputs: the gold half, the last refused card, and
- * the handlers for a touch and a dropped die.
+ * touch that changed it. Outputs: the gold half, the locked card opened to be
+ * read, the last refused card, and the handlers for a touch and a dropped die.
  */
 
 import { useCallback, useRef, useState } from 'react';
@@ -17,6 +17,8 @@ import { dropDieOnCard, touchHalf, type HazardHalf, type HazardHalfPick, type Ha
 
 export interface HandTouches {
     gold: HazardHalfPick | null;
+    /** The locked card opened to be read; the others stay folded. */
+    opened: string | null;
     refused: { uid: string; count: number } | null;
     touch: (uid: string, half: HazardHalf) => void;
     dropDie: (uid: string, dieId: string) => void;
@@ -28,6 +30,7 @@ const buzz = (style: ImpactFeedbackStyle) => {
 
 export function useHandTouches(session: HazardPuzzleSession, commit: (next: HazardPuzzleSession) => void): HandTouches {
     const [gold, setGold] = useState<HazardHalfPick | null>(null);
+    const [opened, setOpened] = useState<string | null>(null);
     const [refused, setRefused] = useState<HandTouches['refused']>(null);
     const goldAt = useRef(0);
 
@@ -41,10 +44,12 @@ export function useHandTouches(session: HazardPuzzleSession, commit: (next: Haza
                     break;
                 case 'played':
                 case 'locked-in':
+                    setOpened(null);
                     buzz(after.result === 'played' ? Haptics.ImpactFeedbackStyle.Medium : Haptics.ImpactFeedbackStyle.Rigid);
                     if (withDie) playEffect('die');
                     break;
                 case 'taken-back':
+                    setOpened(null);
                     buzz(Haptics.ImpactFeedbackStyle.Light);
                     break;
                 case 'refused':
@@ -52,6 +57,8 @@ export function useHandTouches(session: HazardPuzzleSession, commit: (next: Haza
                     setRefused((last) => ({ uid, count: (last?.count ?? 0) + 1 }));
                     break;
                 case 'held':
+                    // Only a locked card can be touched and hold still, apart from a double tap on the gold half.
+                    if (after.gold?.uid !== uid) setOpened((last) => (last === uid ? null : uid));
                     break;
             }
             if (after.session !== session) commit(after.session);
@@ -61,6 +68,7 @@ export function useHandTouches(session: HazardPuzzleSession, commit: (next: Haza
 
     return {
         gold,
+        opened,
         refused,
         touch: (uid, half) => answer(uid, touchHalf(session, gold, { uid, half }, Date.now() - goldAt.current), half === 'die'),
         dropDie: (uid, dieId) => answer(uid, dropDieOnCard(session, gold, uid, dieId), true),
