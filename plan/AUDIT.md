@@ -102,6 +102,13 @@
 
 ## Pending
 
+### [ ] [finding] `combat-playtest.mjs:138`: The built-deck caveat is printed only on the sheet; `renderReport` (line 176) never reads `built`… (PR #2408 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2408 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2408#issuecomment-8092638006). `scripts/combat-playtest.mjs:138`: [a2:logic][a2:seams] The built-deck caveat is printed only on the sheet; `renderReport` (line 176) never reads `built`, so the committed report shows T's verdict on the Saint row beside the opening-deck new-run number with no note.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `CombatBoard.program-cards.test.tsx:147`: The fit check asserts `2 * X_STEP_MIN_W + 4 <= 92` against a hard-coded 92, never the rendered card… (PR #2387 review, 2026-12-26)
 - category: tests
 - impact: 5
