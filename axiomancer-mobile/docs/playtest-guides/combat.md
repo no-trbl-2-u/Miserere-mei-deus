@@ -51,7 +51,7 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-card-detail` / `combat-card-detail-close` | Card detail modal (deliberate; has a dismiss) |
 | `combat-mercy` / `combat-mercy-spare` / `combat-mercy-finish` | The mercy check: now and then a normal foe, falling, asks spare or finish. `/dev` ENCOUNTERS, `debug-mercy-check-toggle`, forces it |
 | `combat-summary-spare-reward` / `combat-summary-spare-journal` | A spared foe's one table roll, and the journal entry it opened, on the summary |
-| `combat-rewards` / `combat-reward-<cardId>` / `combat-reward-preview` / `combat-reward-preview-select` / `combat-reward-preview-close` / `combat-reward-confirm` / `combat-reward-skip` | SPOILS card pick |
+| `combat-rewards` / `combat-reward-<cardId>` / `combat-reward-preview` / `combat-reward-preview-select` / `combat-reward-preview-close` / `combat-reward-confirm` / `combat-reward-skip` | SPOILS card pick. The cards scroll; TAKE NOTHING, TAKE CARD and an elite's UPGRADE INSTEAD stay at the screen's foot |
 | `combat-summary` / `combat-summary-close` | Post-fight summary; Continue ends the fight and the route leaves for the map (`app/combat-encounter/index.tsx` `onExit`; after a defeat the run resets first, keeping the character) |
 | `combat-encounter-empty` | The route opened with no staged fight (it leaves at once) |
 
