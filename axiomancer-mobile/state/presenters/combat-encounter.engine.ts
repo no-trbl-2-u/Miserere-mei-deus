@@ -20,7 +20,7 @@ import {
     // The status kill-path foresight on the enemy pane.
     projectCombatOutcome,
     // The signature bar reads the engine's own cast gate.
-    signatureCastBlock,
+    signatureCastBlock, scrapOffer, type ScrapOffer,
     // The momentum chain and the die-gear rail.
     MOMENTUM_CHAIN_ORDER, MOMENTUM_SURGE_LENGTH, activeDieGear, DEFAULT_DIE_GEAR,
     // Stat scaling: the hand prints final numbers in the family colour.
@@ -707,6 +707,8 @@ export interface CombatViewModel {
     dice: CombatDieVM[];
     diceRolled: boolean;        // a turn pool exists
     conviction: number;
+    /** What a scrap would get now: how many still pay, and a trade pending. */
+    scrap: ScrapOffer;
     signatures: CombatSignatureVM[];
     hand: CombatCardVM[];
     /** Room left in the Reserve (drives the bank-or-burn chip). */
@@ -2819,6 +2821,7 @@ export function buildCombatViewModel(state: CombatEncounterState, seen: SeenDang
         resonance: { heart: 0, body: 0, mind: 0, ...(state.resonance ?? {}) },
         diceRolled: state.dice.length > 0,
         conviction: state.conviction,
+        scrap: scrapOffer(state),
         signatures: signaturesVM(state),
         hand: handVM(state),
         ledger: state.threatMarks,

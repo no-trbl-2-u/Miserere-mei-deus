@@ -783,13 +783,32 @@ function applyBoonAndMomentumV2(
     return { state: withLog(state, events), events: [...transition.events, ...events] };
 }
 
+/** What scrapping a card from the hand gets now. */
+export interface ScrapOffer {
+    /** How many more scraps this turn would pay +1 Conviction, as things stand. */
+    paying: number;
+    /** The next scrap trades for the top of the discard first, and pays nothing. */
+    trades: boolean;
+}
+
+/**
+ * What a scrap would get in this state. `discardCombatCard` pays by the same
+ * answer, so a screen that prints it never promises what the engine will not do.
+ * A full Conviction pool pays nothing.
+ */
+export function scrapOffer(state: CombatEncounterState): ScrapOffer {
+    const used = (state.scrapsThisTurn ?? 0) - (state.iron?.turn.unpaidScraps ?? 0);
+    const paying = Math.min(SCRAP_CONVICTION_CAP_PER_TURN - used, CONVICTION_CAP - state.conviction);
+    return { paying: Math.max(0, paying), trades: ironScrapTrades(state) };
+}
+
 /**
  * Scrap a hand card for +1 Conviction. Turns a dead draw into resolve
  * toward a Signature Skill (the agency lever through a bad hand). Phase-play only.
  *
  * Only the first {@link SCRAP_CONVICTION_CAP_PER_TURN} scraps per turn PAY;
- * beyond the cap a scrap still cycles the dead card
- * (agency preserved) but pays nothing. The `conviction-gained` event carries
+ * beyond the cap, or with the pool full, a scrap still cycles the dead card
+ * (agency preserved) but pays nothing ({@link scrapOffer}). The `conviction-gained` event carries
  * `reason: 'scrap'` so the gate is testable and telemetry can see it.
  */
 export function discardCombatCard(state: CombatEncounterState, uid: string): CombatTransition {
@@ -809,15 +828,14 @@ export function discardCombatCard(state: CombatEncounterState, uid: string): Com
     // A worn rule acts before the card moves; its scrap may pay nothing.
     const rule = ironScrap(state, uid);
     const from = rule.state;
-    const scrapsThisTurn = state.scrapsThisTurn ?? 0;
-    const pays = !rule.free && scrapsThisTurn - (state.iron?.turn.unpaidScraps ?? 0) < SCRAP_CONVICTION_CAP_PER_TURN;
-    const conviction = pays ? Math.min(CONVICTION_CAP, from.conviction + 1) : from.conviction;
+    const pays = !rule.free && scrapOffer(state).paying > 0;
+    const conviction = pays ? from.conviction + 1 : from.conviction;
     let next: CombatEncounterState = {
         ...from,
         hand: from.hand.filter(h => h.uid !== uid),
         discard: [...from.discard, entry.cardId],
         conviction,
-        scrapsThisTurn: scrapsThisTurn + 1,
+        scrapsThisTurn: (state.scrapsThisTurn ?? 0) + 1,
         ...(rule.free && from.iron
             ? { iron: { ...from.iron, turn: { ...from.iron.turn, unpaidScraps: (from.iron.turn.unpaidScraps ?? 0) + 1 } } }
             : {}),

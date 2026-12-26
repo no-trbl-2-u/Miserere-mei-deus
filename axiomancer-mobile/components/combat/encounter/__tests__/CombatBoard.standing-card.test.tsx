@@ -37,7 +37,7 @@ const CARDS = ['grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-war
 beforeEach(() => {
     // `runOnJS` and the board's touch check hand over on microtasks.
     jest.useFakeTimers({ doNotFake: ['queueMicrotask', 'nextTick'] });
-    // Jest lays nothing out: the play area is the big box, the scrap bin a small one far from it.
+    // Jest lays nothing out: the play area is the big box, the Conviction box a small one far from it.
     jest.spyOn(View.prototype as unknown as { measure: (cb: (...a: number[]) => void) => void }, 'measure')
         .mockImplementation(function (this: { props?: { testID?: string } }, cb) {
             if (this.props?.testID === 'combat-trash') cb(0, 0, 40, 40, 900, 900);
@@ -323,7 +323,7 @@ describe('a screen reader', () => {
         mountLiveBoard();
         const [first, second] = board().vm.hand;
         expect(screen.getByTestId(`combat-hand-${first.uid}`).props.accessibilityActions.map((a: { name: string }) => a.name))
-            .toEqual(['stand', 'stage', 'read']);
+            .toEqual(['stand', 'stage', 'read', 'scrap']);
         run(first.uid, 'stand');
         expect(standing()).toBe(first.uid);
         run(second.uid, 'stage');
