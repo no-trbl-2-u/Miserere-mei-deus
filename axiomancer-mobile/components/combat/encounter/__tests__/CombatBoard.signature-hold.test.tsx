@@ -169,7 +169,7 @@ describe('a hold', () => {
     });
 
     it.each([
-        ['a card lifting', { drag: drag({ type: 'card', from: 'hand', uid: 'x' }) }],
+        ['a card lifting', { drag: drag({ type: 'card', from: 'hand', uid: 'x', card: {} }) }],
         ['the phase resolving', { resolving: true }],
     ])('%s ends it with nothing spent', (_name, over) => {
         const { onSignature, update } = mount(6);
