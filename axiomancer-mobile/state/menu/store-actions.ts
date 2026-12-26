@@ -66,6 +66,8 @@ export function hydrateStoreWithGameState(store: AppStore, next: GameState): voi
     const patch: Partial<AppStoreState> = {
         ...next,
         currentEncounter: next.currentEncounter,
+        // Nor the random state held for a place the previous run still owed.
+        arrivalRng: undefined,
         // Spelled out, as `currentEncounter` is: a loaded run must not inherit a run-over marker.
         runOver: next.runOver,
         // Likewise: a save with no log must not keep the last run's.
