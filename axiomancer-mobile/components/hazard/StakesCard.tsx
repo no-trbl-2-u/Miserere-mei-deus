@@ -1,7 +1,8 @@
 /**
  * The hazard's stakes card (phase ET1b, trimmed by 154.5): one card before the
- * board with the place, the goal and the time, and nothing else (T). Costs and
- * pay stay in the presenter for the rules. "Face it" leads on to the route select.
+ * board with the place, the goal and the time (T), the road's step and lamp
+ * beside the two goals they stand for, how it plays, and the node's own line.
+ * Costs and pay stay in the presenter for the rules. "Face it" leads on.
  */
 
 import React from 'react';
@@ -13,9 +14,15 @@ import { PLACE_PIECES, lookOf } from '@/components/experience/looks';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
+import { TYPE_INK } from './palette';
+import { RoadLampIcon, RoadStepIcon } from './road/RoadPieces';
+
 /** The vellum panel the stakes card wears (H-01). */
 const [PANEL] = PLACE_PIECES['H-01'];
 const WANTS_KIT = lookOf('H-01') !== 'normal';
+const GOAL_PICTURE = 20;
+/** The pictures' colours: a card's own inks on vellum, the road's on a dark card. */
+const PICTURE_INK = WANTS_KIT ? { step: TYPE_INK.force, lamp: TYPE_INK.escape } : { step: HUE.roadStep, lamp: HUE.roadLamp };
 
 export function StakesCard({ stakes, onFace }: { stakes: HazardStakesVM; onFace: () => void }) {
     const AXM = usePalette();
@@ -29,8 +36,19 @@ export function StakesCard({ stakes, onFace }: { stakes: HazardStakesVM; onFace:
                     style={[styles.card, WANTS_KIT ? styles.cardKit : [styles.cardPlain, { borderColor: AXM.blood }]]}
                 >
                     <Text style={[styles.place, WANTS_KIT && styles.placeKit]} testID="hazard-stakes-place">{stakes.place}</Text>
+                    {stakes.storyLine ? (
+                        <Text style={[styles.story, WANTS_KIT && styles.valueKit]} testID="hazard-node-line">{stakes.storyLine}</Text>
+                    ) : null}
                     {stakes.goalLine ? (
-                        <Text style={[styles.value, WANTS_KIT && styles.valueKit]} testID="hazard-stakes-goal">{stakes.goalLine}</Text>
+                        <View style={styles.goal} accessible accessibilityLabel={stakes.goalLine} testID="hazard-stakes-goal">
+                            {stakes.goalParts.map((part) => (
+                                <View key={part.text} style={styles.goalPart}>
+                                    {part.picture === 'step' ? <RoadStepIcon size={GOAL_PICTURE} color={PICTURE_INK.step} /> : null}
+                                    {part.picture === 'lamp' ? <RoadLampIcon size={GOAL_PICTURE} color={PICTURE_INK.lamp} /> : null}
+                                    <Text style={[styles.value, WANTS_KIT && styles.valueKit]}>{part.text}</Text>
+                                </View>
+                            ))}
+                        </View>
                     ) : null}
                     {stakes.timeLine ? (
                         <Text style={[styles.value, WANTS_KIT && styles.valueKit]} testID="hazard-stakes-time">{stakes.timeLine}</Text>
@@ -38,6 +56,9 @@ export function StakesCard({ stakes, onFace }: { stakes: HazardStakesVM; onFace:
                     {stakes.rulesLines?.map((line) => (
                         <Text key={line.id} style={[styles.rules, WANTS_KIT && styles.valueKit]} testID={`hazard-stakes-${line.id}`}>{line.text}</Text>
                     ))}
+                    {stakes.unlockLine ? (
+                        <Text style={[styles.rules, WANTS_KIT && styles.valueKit]} testID="hazard-puzzle-unlocks">{stakes.unlockLine}</Text>
+                    ) : null}
                 </KitSurface>
                 <Pressable
                     accessibilityRole="button"
@@ -63,6 +84,9 @@ const useStyles = makeStyles((AXM) => ({
     place: { ...TYPE_ROLES.title, color: AXM.parchment },
     placeKit: { color: HUE.hzCardInk },
     value: { ...TYPE_ROLES.sectionHead, color: AXM.parchment },
+    story: { ...TYPE_ROLES.rules, fontStyle: 'italic', color: AXM.parchment },
+    goal: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 7, rowGap: 2 },
+    goalPart: { flexDirection: 'row', alignItems: 'center', gap: 4 },
     rules: { ...TYPE_ROLES.rules, color: AXM.parchment },
     valueKit: { color: HUE.hzCardInk },
     cta: { borderWidth: 1, paddingVertical: 14, alignItems: 'center' },
