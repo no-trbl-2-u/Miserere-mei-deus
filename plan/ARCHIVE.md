@@ -1087,3 +1087,4 @@
 - 2026-12-26 · 339.5 (alias: PB1e) · Back never strands the player; no screen is a dead end · 10b6ef3d..10b6ef3d (#2378)
 - 2026-12-26 · 339.7 (alias: PB1g) · A stopped sound is no crash; the report's close stays in view · 89e9d755..89e9d755 (#2382)
 - 2026-12-26 · 340.3 (alias: AQ1c) · One march tick a day sweeps the AUDIT queue · 6fa2f917..6fa2f917 (#2390)
+- 2026-12-26 · 340.4 (alias: AQ1d) · A truth run files one row, none for moved levels · 346fb37d..346fb37d (#2391)
