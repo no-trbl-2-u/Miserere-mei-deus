@@ -111,6 +111,7 @@ deadline; past it, or past
 | 339 | Playtest bugs: the game does what its own rules say | [339-pb1-playtest-bugs.md](339-pb1-playtest-bugs.md) | planned (T, 2026-12-25; T's merge approves) | 1 left |
 | 341 | The hazard screen: steps, lamps, and every card in the hand | [341-hs1-hazard-screen.md](341-hs1-hazard-screen.md) | planned (T, 2026-12-25; T's merge approves) | 2 left |
 | 342 | Five picked designs: the lamps, the altarpiece, the triptych, the standing card, the dice shelf | [342-pk1-five-picks.md](342-pk1-five-picks.md) | planned (T, 2026-12-25 and 2026-12-26; T's merge approves) | 10 left |
+| 343 | Eleven settled calls: a warning at the Saint's door, and the records set straight | [343-tc1-settled-calls.md](343-tc1-settled-calls.md) | planned (settled 2026-12-24 as T asked; T's merge approves) | 4 left |
 
 ## How the loop reads this folder
 

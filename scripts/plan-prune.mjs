@@ -57,10 +57,12 @@ export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
  * the measurement run after each filed 38 open drift rows (about 350 lines),
  * which are the owner's to settle and never move while open. 2800 since
  * 2026-12-25 (owner): it passed 2400 three times that day on review rows
- * filed by one parallel run, with no ticked row old enough to move.
+ * filed by one parallel run, with no ticked row old enough to move. 3000
+ * since 2026-12-26 (owner): the review rows of a day of merges took it past
+ * 2800, a few hours before the first ticked rows were old enough to move.
  */
 export const BUDGETS = {
-  'plan/AUDIT.md': 2800,
+  'plan/AUDIT.md': 3000,
   'plan/CANDIDATES.md': 1900,
   'plan/CRITIQUE.md': 700,
 }
