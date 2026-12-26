@@ -1,10 +1,10 @@
 /**
  * /card-reward: the card pick of a fight won before the game was closed.
  *
- * The same draft the victory screen shows (`CombatRewardsOverlay`), with the
- * same offers, lane line and elite upgrade, reopened from the save by
- * `<OwedRewardGate>`. Taking a card, taking the upgrade or skipping answers it,
- * saves, and goes back to the map.
+ * The same draft the victory screen shows (`CombatRewardsOverlay` on the dark
+ * ground, its buttons at the screen's foot), with the same offers, lane line and
+ * elite upgrade, reopened from the save by `<OwedRewardGate>`. Taking a card,
+ * taking the upgrade or skipping answers it, saves, and goes back to the map.
  */
 
 import React, { useCallback, useEffect, useMemo } from 'react';
@@ -60,6 +60,7 @@ export default function CardRewardScreen() {
         <ScreenBg scrollable={false}>
             {open && (
                 <CombatRewardsOverlay
+                    ground
                     offers={cardVMsFor(player, reward.offers)}
                     onPick={onPick}
                     upgradeRows={upgradeRows}
