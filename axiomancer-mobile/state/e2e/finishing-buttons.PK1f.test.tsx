@@ -129,11 +129,11 @@ describe('a won fight', () => {
 });
 
 describe('CONTINUE, on the ends with no card to take', () => {
-    it.each([
+    it.each<[string, () => React.ReactElement, string, string]>([
         ['a victory', DevVictoryPreview, 'combat-victory-continue-row', 'combat-victory-continue'],
         ['a defeat', DevDefeatPreview, 'defeat-continue-row', 'combat-summary-close'],
         ['a spare', DevSparePreview, 'combat-summary-continue-row', 'combat-summary-close'],
-    ] as const)('%s: it clears the phone\'s own bar, as high as TAKE CARD', (_name, Preview, rowId, buttonId) => {
+    ])('%s: it clears the phone\'s own bar, as high as TAKE CARD', (_name, Preview, rowId, buttonId) => {
         mockParams.line = '1';
         render(phone(withAllProviders(<Preview />).tree));
         expect(styleOf(rowId).paddingBottom).toBe(pinnedFootBottom(BAR));

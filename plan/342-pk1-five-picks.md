@@ -189,7 +189,6 @@ These are open, and nothing here answers them. A build that reaches one leaves t
 - **A11** A test draws all 15 portraits in the arch: none is cut by it, each names its pose, and a new portrait with no pose fails.
 - **A12** The beads lit match the XP share, and a screen reader hears name, level, XP, VITAE and stats.
 - **A13** Ascend shows for a waiting point and for a ready level, does what today's two strips do, and is absent otherwise. The stat icons are in the browser picture.
-- **A14** On the victory screen, on the reopened card pick and in the shop's removal list, the buttons are in view at 360 by 740 with the longest page the fixtures make.
 - **A15** The six rows of the touch table hold, driven through the real gestures. A second tap before the card has stood does nothing.
 - **A16** For 1 to 7 cards, the standing card is whole, no covered card shows less than 20 points, and it covers no die.
 - **A17** A tapped card and a dropped card get the same result in every row of `resolveCardDrop`'s test table, and a staged card sits where it did.
@@ -216,7 +215,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 21 open · 3 closed · next A25
+Measure: 20 open · 4 closed · next A25
 
 - [ ] **342.1** Which place the errand wants, and the way there · S · closes A1, A2 · needs — · alias: PK1a
   - Owns: the new `quest-way.ts`, its tests and its exports. No screen changes.
@@ -226,13 +225,11 @@ Measure: 21 open · 3 closed · next A25
   - Owns: the wait and the aura, beside the eye. Wait time as one named constant.
 - [ ] **342.5** The Character screen is an altarpiece · M · closes A10, A11, A12, A13 · needs — · alias: PK1e
   - Owns: `app/(tabs)/character/index.tsx`, a new `components/character/` with the arch, beads and Ascend bar, the pose word in `assets/images/portraits/index.ts`, the baked backings, the growing move. Removes `AscendStrip.tsx`, `LevelReadyStrip.tsx` and what only this screen used.
-- [ ] **342.6** The finishing buttons stay in view on the card pick and the removal list · S · closes A14 · needs — · alias: PK1f
-  - Owns: the foot of `CombatRewardsOverlay.tsx` on the dark ground, the removal list in `app/village/shop.tsx`. Not the vellum offer, the smith or the satchel.
 - [ ] **342.7** Tap stands a card, tap again plays it · M · closes A15, A16, A17, A18 · needs — · alias: PK1g
   - Owns: `cardGestureFor`, `FanCard`, the dock's clipping, `standingFanLayout` and `resolveCardTap` in `CombatBoard.tsx`, the first hint in `play-hint.copy.ts`, `scripts/combat-round-e2e.mjs`, `docs/playtest-guides/combat.md`. New words, so T merges the PR by hand.
 - [ ] **342.8** Nothing left to discard says so · S · closes A19 · needs 342.7 · alias: PK1h
   - Owns: the tag on the standing card and the drag ghost, the struck DISCARD, its words in `PROGRAM_COPY`, and the comment on `resolveCardDrop` that still calls the case open. New words, so T merges the PR by hand.
 - [ ] **342.9** A miss drops in its hole · M · closes A20, A21, A22, A23 · needs 342.7 · alias: PK1i
   - Owns: `DiceRow`, the new shelf component, the hole in `CombatDie.tsx`, the drop in `RollingDie.tsx`, and two lines of `DEAD_TRAY_COPY`. The hazard dice do not change.
-- [ ] **342.10** T tries the five on a phone (attended) · S · closes A24 · needs 342.3, 342.5, 342.6, 342.8, 342.9 · alias: PK1j
+- [ ] **342.10** T tries the five on a phone (attended) · S · closes A24 · needs 342.3, 342.5, 342.8, 342.9 · alias: PK1j
   - T opens the map, levels up once and plays one fight on a preview build.
