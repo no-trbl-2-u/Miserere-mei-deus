@@ -1,11 +1,12 @@
 /**
  * The two counts at the hazard road's foot: a step and "10 of 18", a lamp and
  * "4 of 10", each with what the gold half would change. One goal for both
- * shows one count. Pure: the totals come from the session's own projection.
+ * shows one count. And what a confirmed road was short of. Pure: the totals come from the session's own projection.
  */
 
 import type { HazardPuzzleGoal } from '@mechanics';
 
+import { HAZARD_ROAD_SHORT_OF, hazardRoadShort } from './hazard-puzzle.copy';
 import { hazardMeterSpokenLabel, hazardRouteMeters, hazardSignedNumber, type HazardMeterVM } from './hazard.engine';
 
 export interface HazardRoadCountVM {
@@ -56,4 +57,23 @@ export function selectHazardRoadCounts(
             spoken: by === 0 ? spoken : `${spoken}, ${hazardSignedNumber(meter.value + by)} if played`,
         };
     });
+}
+
+/** One goal the road fell short of. */
+export interface HazardRoadShortVM {
+    key: HazardMeterVM['key'];
+    pictures: HazardRoadCountVM['pictures'];
+    /** How many points were missing, e.g. "6 short". */
+    label: string;
+    spoken: string;
+}
+
+/** What a confirmed road was short of, FORCE first; empty when it was whole. */
+export function selectHazardRoadShort(goal: HazardPuzzleGoal, totals: { force: number; escape: number }): HazardRoadShortVM[] {
+    return selectHazardRoadCounts(goal, totals)
+        .filter((c) => !c.met)
+        .map(({ key, pictures, need, value }) => {
+            const label = hazardRoadShort(need - value);
+            return { key, pictures, label, spoken: `${HAZARD_ROAD_SHORT_OF[key]}: ${label}` };
+        });
 }

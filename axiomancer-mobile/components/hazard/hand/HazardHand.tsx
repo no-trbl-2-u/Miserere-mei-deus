@@ -26,6 +26,7 @@ import { usePalette } from '@/theme/runtime';
 import { TrayDie } from '../HazardControls';
 import { measureRect, rectContains, type DragController, type DragPayload } from '../hazardDrop';
 import { HazardRoad, type HazardRoadPlace } from '../road/HazardRoad';
+import type { RoadWalk } from '../road/useRoadWalk';
 
 import { FoldedCard, HandCard, type HandCardVM } from './HandCard';
 import { CardBack } from './HandMarks';
@@ -44,6 +45,8 @@ export interface HazardHandProps {
     /** The round is still open. */
     open: boolean;
     drag: DragController;
+    /** The walk after CONFIRM; null while the hazard is played. */
+    walk?: RoadWalk | null;
     dieRolls?: Readonly<Record<string, HazardDieRoll>>;
     /** The locked card opened to be read. */
     opened: string | null;
@@ -71,7 +74,7 @@ interface Shape {
 }
 
 export function HazardHand(props: HazardHandProps) {
-    const { vm, goal, title, place, clock, confirmLabel, open, drag, dieRolls, opened, refused, onTouch, onHold, onDropDie, onConfirm } = props;
+    const { vm, goal, title, place, clock, confirmLabel, open, drag, walk, dieRolls, opened, refused, onTouch, onHold, onDropDie, onConfirm } = props;
     const { width, height } = useWindowDimensions();
     // Null with no SafeAreaProvider, as in a test.
     const insets = useContext(SafeAreaInsetsContext);
@@ -130,7 +133,18 @@ export function HazardHand(props: HazardHandProps) {
     return (
         <View ref={rootRef} style={styles.root} onTouchStart={countFingers} onTouchEnd={countFingers} onTouchCancel={countFingers} testID="hazard-hand-screen">
             <View style={[at(fit.road), fit.road.height < fit.roadHeight ? styles.cut : null]}>
-                <HazardRoad goal={goal} force={vm.totals.force} escape={vm.totals.escape} gain={vm.gain} place={place} width={fit.road.width} height={fit.roadHeight} />
+                <HazardRoad
+                    goal={goal}
+                    force={vm.totals.force}
+                    escape={vm.totals.escape}
+                    gain={vm.gain}
+                    place={place}
+                    width={fit.road.width}
+                    height={fit.roadHeight}
+                    walked={walk?.walked}
+                    walkMs={walk?.ms}
+                    short={walk?.short}
+                />
             </View>
             <View style={[at(fit.header), styles.header, { paddingHorizontal: 18 * s }]}>
                 <Text numberOfLines={1} style={[styles.title, { fontSize: 22 * s, lineHeight: 30 * s, color: AXM.parchment }]} testID="hazard-hand-place">{title}</Text>

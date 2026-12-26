@@ -246,6 +246,28 @@ export function roadDebts(line: RoadLine, now: RoadTotals, gain: RoadTotals = { 
 }
 
 // ---------------------------------------------------------------------------
+// How far he gets
+// ---------------------------------------------------------------------------
+
+/**
+ * How far up the road he walks once it is confirmed, 0 at his feet to 1 at the
+ * light: to the light when the goal is met, else to where his steps end or the
+ * first dark lamp, whichever is nearer. With one goal for both that is where
+ * the steps stop and the gap begins.
+ */
+export function roadStop(goal: HazardPuzzleGoal, totals: RoadTotals): number {
+    const need = roadGoals(goal);
+    if (need.shared) {
+        const places = sharedFill(need.steps, totals);
+        return places.includes(null) ? places.filter((kind) => kind === 'step').length / need.steps : 1;
+    }
+    const steps = Math.min(need.steps, Math.max(0, totals.force));
+    const lit = Math.min(need.lamps, Math.max(0, totals.escape));
+    const firstDark = lit < need.lamps ? (lit + 0.5) / need.lamps : 1;
+    return Math.min(steps / need.steps, firstDark);
+}
+
+// ---------------------------------------------------------------------------
 // The ground
 // ---------------------------------------------------------------------------
 

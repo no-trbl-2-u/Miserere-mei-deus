@@ -27,6 +27,7 @@ import { playEffect } from '@/lib/platform/audio';
 import { createAppActions } from '@/state/actions';
 import { combatStepSounds, useCombatSounds } from '@/state/combat/useCombatSounds';
 import { devSettingsStore } from '@/state/dev/dev-settings';
+import { ROAD_STAND_MS, ROAD_WALK_MS } from '@/components/hazard/road/useRoadWalk';
 import { HAZARD_SECOND_TOUCH_MS } from '@/state/presenters/hazard-hand.engine';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -215,6 +216,9 @@ describe('a hazard', () => {
         clear();
         act(() => { fireEvent.press(screen.getByTestId('hazard-play-button')); });
         expect(store.getState().hazard.puzzle?.session.result?.cleared).toBe(false);
+        // He stands at the end of the road first; the sound comes with the result.
+        expect(asked()).toEqual([]);
+        act(() => { jest.advanceTimersByTime(ROAD_STAND_MS + 10); });
         act(() => { jest.advanceTimersByTime(2000); });
         expect(asked()).toEqual(['fall']);
     });
@@ -228,6 +232,10 @@ describe('a hazard', () => {
         clear();
         act(() => { fireEvent.press(screen.getByTestId('hazard-play-button')); });
         expect(store.getState().hazard.puzzle?.session.result?.cleared).toBe(true);
+        expect(asked()).toEqual([]);
+        act(() => { jest.advanceTimersByTime(ROAD_WALK_MS); });
+        expect(asked()).toEqual([]);
+        act(() => { jest.advanceTimersByTime(ROAD_STAND_MS); });
         expect(asked()).toEqual(['win']);
     });
 });
