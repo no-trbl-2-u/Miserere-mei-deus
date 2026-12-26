@@ -1,0 +1,197 @@
+/**
+ * StatArch: one arched panel for a stat (HEART, BODY or MIND).
+ *
+ * The level-up triptych stands three of them side by side, each with a wide
+ * plus and a narrower minus. Without `controls` the arch draws only the glyph,
+ * the name and the number, at whatever size it is given, so the Character
+ * screen can stand three small ones and grow them into the triptych.
+ *
+ * A panel with a point in it (`spent > 0`) takes a gold edge and says
+ * "from N" under the number, N being the stat before the session.
+ */
+
+import React from 'react';
+import { Pressable, Text, View } from 'react-native';
+import Svg, { Path } from 'react-native-svg';
+
+import { StanceGlyph } from '@/components/StanceGlyph';
+import { ARCH_PARTS, MINUS_SIZE, PLUS_SIZE, archRise, controlWidths } from '@/components/levelup/levelUpLayout';
+import { TYPE_ROLES } from '@/theme/axm';
+import { makeStyles, usePalette } from '@/theme/runtime';
+
+export type LevelStance = 'heart' | 'body' | 'mind';
+
+export interface StatArchControls {
+    canInc: boolean;
+    canDec: boolean;
+    onInc: () => void;
+    onDec: () => void;
+}
+
+export interface StatArchProps {
+    stance: LevelStance;
+    /** The stat before the session. */
+    current: number;
+    /** Points put into it this session. */
+    spent: number;
+    width: number;
+    height: number;
+    /** Draw the glyph (a short arch leaves it out first). Default true. */
+    showGlyph?: boolean;
+    /** The plus and minus; absent, the arch only shows the stat. */
+    controls?: StatArchControls;
+    testID?: string;
+}
+
+/** The outline of a pointed arch `w` wide and `h` tall, inset by half the stroke. */
+export function archPath(w: number, h: number, stroke: number): string {
+    const s = stroke / 2;
+    const rise = archRise(w);
+    const l = s;
+    const r = w - s;
+    const mid = w / 2;
+    const top = s;
+    const shoulder = rise;
+    return [
+        `M ${l} ${h - s}`,
+        `L ${l} ${shoulder}`,
+        `C ${l} ${shoulder * 0.45} ${w * 0.32} ${top + rise * 0.18} ${mid} ${top}`,
+        `C ${w * 0.68} ${top + rise * 0.18} ${r} ${shoulder * 0.45} ${r} ${shoulder}`,
+        `L ${r} ${h - s}`,
+        'Z',
+    ].join(' ');
+}
+
+export function StatArch({
+    stance,
+    current,
+    spent,
+    width,
+    height,
+    showGlyph = true,
+    controls,
+    testID,
+}: StatArchProps) {
+    const styles = useStyles();
+    const AXM = usePalette();
+    const lit = spent > 0;
+    const stroke = lit ? 2 : 1;
+    const buttons = controlWidths(width);
+    return (
+        <View style={[styles.arch, { width, height }]} testID={testID}>
+            <Svg width={width} height={height} style={styles.ground} pointerEvents="none">
+                <Path
+                    d={archPath(width, height, stroke)}
+                    fill={AXM.panelBg}
+                    stroke={lit ? AXM.sulfur : AXM.ash}
+                    strokeWidth={stroke}
+                />
+            </Svg>
+            <View style={[styles.body, { paddingTop: archRise(width) + 4 }]}>
+                {showGlyph && (
+                    <View style={styles.glyph}>
+                        <StanceGlyph kind={stance} size={ARCH_PARTS.glyph} color={AXM.parchment} />
+                    </View>
+                )}
+                <Text style={styles.name} numberOfLines={1}>{stance.toUpperCase()}</Text>
+                <Text style={styles.number} numberOfLines={1}>{current + spent}</Text>
+                {/* The line is kept when empty, so a spent point moves nothing. */}
+                <Text style={styles.from} numberOfLines={1}>{lit ? `from ${current}` : ''}</Text>
+                {controls && (
+                    <View style={styles.controls}>
+                        <Pressable
+                            onPress={controls.canInc ? controls.onInc : undefined}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Increment ${stance}`}
+                            accessibilityState={{ disabled: !controls.canInc }}
+                            testID={`levelup-modal-inc-${stance}`}
+                            style={[
+                                styles.btn,
+                                styles.plus,
+                                { width: buttons.plus },
+                                controls.canInc ? styles.plusLive : styles.btnDead,
+                            ]}
+                        >
+                            <Text style={[styles.btnGlyph, { color: controls.canInc ? AXM.sulfur : AXM.ash }]}>+</Text>
+                        </Pressable>
+                        <Pressable
+                            onPress={controls.canDec ? controls.onDec : undefined}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Decrement ${stance}`}
+                            accessibilityState={{ disabled: !controls.canDec }}
+                            testID={`levelup-modal-dec-${stance}`}
+                            style={[
+                                styles.btn,
+                                styles.minus,
+                                { width: buttons.minus },
+                                controls.canDec ? styles.minusLive : styles.btnDead,
+                            ]}
+                        >
+                            <Text style={[styles.btnGlyph, { color: controls.canDec ? AXM.parchment : AXM.ash }]}>−</Text>
+                        </Pressable>
+                    </View>
+                )}
+            </View>
+        </View>
+    );
+}
+
+const useStyles = makeStyles((AXM) => ({
+    arch: { position: 'relative' },
+    ground: { position: 'absolute', top: 0, left: 0 },
+    body: {
+        flex: 1,
+        alignItems: 'center',
+        paddingHorizontal: ARCH_PARTS.sidePad,
+        paddingBottom: ARCH_PARTS.padBottom,
+    },
+    glyph: {
+        height: ARCH_PARTS.glyph,
+        marginBottom: ARCH_PARTS.glyphGap,
+        alignItems: 'center',
+        justifyContent: 'center',
+    },
+    name: {
+        fontFamily: TYPE_ROLES.eyebrow.fontFamily,
+        fontSize: 10,
+        lineHeight: ARCH_PARTS.name,
+        height: ARCH_PARTS.name,
+        letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
+        color: AXM.parchment,
+    },
+    number: {
+        fontFamily: TYPE_ROLES.bigNumber.fontFamily,
+        fontSize: 32,
+        lineHeight: ARCH_PARTS.number,
+        height: ARCH_PARTS.number,
+        color: AXM.sulfur,
+    },
+    from: {
+        fontFamily: TYPE_ROLES.rules.fontFamily,
+        fontSize: 10,
+        lineHeight: ARCH_PARTS.from,
+        height: ARCH_PARTS.from,
+        color: AXM.bone,
+    },
+    controls: {
+        marginTop: 'auto',
+        paddingTop: ARCH_PARTS.controlsGap,
+        alignItems: 'center',
+        gap: ARCH_PARTS.buttonsGap,
+    },
+    btn: {
+        alignItems: 'center',
+        justifyContent: 'center',
+        backgroundColor: AXM.silhouette,
+    },
+    plus: { height: PLUS_SIZE.height, borderWidth: 1 },
+    plusLive: { borderColor: AXM.sulfur },
+    minus: { height: MINUS_SIZE.height, borderWidth: 1, borderStyle: 'dashed' },
+    minusLive: { borderColor: AXM.parchment },
+    btnDead: { borderColor: AXM.ash },
+    btnGlyph: {
+        fontFamily: TYPE_ROLES.button.fontFamily,
+        fontSize: 22,
+        lineHeight: 24,
+    },
+}));
