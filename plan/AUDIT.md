@@ -102,6 +102,20 @@
 
 ## Pending
 
+### [ ] [tests] `game.cli.ts:763`: The CLI Save and Load tab change has no test beside it; reverting it leaves every test in the diff… (PR #2374 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2374 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2374#issuecomment-8084836689). `axiomancer-mechanics/src/CLI/game.cli.ts:763`: [tests] The CLI Save and Load tab change has no test beside it; reverting it leaves every test in the diff green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `store-actions.ts:231`: No test enters a labyrinth room and reloads; dropping the `holdArrivalRng` call leaves every test… (PR #2374 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2374 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2374#issuecomment-8084836689). `axiomancer-mobile/state/labyrinth/store-actions.ts:231`: [tests] No test enters a labyrinth room and reloads; dropping the `holdArrivalRng` call leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `walk-back.FW1a.test.tsx:216`: A6 is ticked but cannot exercise its claim: on the Breakwater every acts-again place is a dead end… (PR #2373 review, 2026-12-26)
 - category: tests
 - impact: 5
