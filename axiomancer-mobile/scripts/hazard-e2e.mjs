@@ -455,7 +455,7 @@ async function playTwoTouches(browser, baseUrl) {
     await shot(page, 'hand-folded')
     await wait()
     await fold.click()
-    if (await fold.count()) fail('a touch on a folded card did not open it')
+    await fold.waitFor({ state: 'detached', timeout: 3000 }).catch(() => fail('a touch on a folded card did not open it'))
     await context.close()
     log('the two-column hand shows, plays, takes back and folds a card')
 }
