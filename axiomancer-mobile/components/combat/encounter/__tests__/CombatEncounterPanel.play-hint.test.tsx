@@ -52,7 +52,7 @@ function board(): CombatBoardProps {
 describe('the first-fight play hint', () => {
     it('A1: a fresh run shows the line on the empty play region', () => {
         mount();
-        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent(PLAY_HINT_COPY.stage);
+        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent('tap a card, then tap it again to play it');
     });
 
     it('A3: the card detail shows the same line until the first stage', () => {
