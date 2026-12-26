@@ -4,10 +4,11 @@
 // The measured-truth run (phase R12a). Runs the engine's measured-truth CLI
 // (the Act 1 ledger x stat spread x deck table), appends one line to
 // `docs/reports/measured/history.jsonl`, rewrites
-// `docs/reports/measured/latest.md`, and files a `[content]` row in
-// plan/AUDIT.md (plus its issue) for every drift past
+// `docs/reports/measured/latest.md`, and files one `[content]` row in
+// plan/AUDIT.md (plus its issue) for all the run's drifts past
 // `docs/reports/measured/thresholds.json` against the previous line, except
-// the drifts a brief named in `expected-drift.json`. A
+// the drifts a brief named in `expected-drift.json`. A cell whose player or
+// foe changed level is a ledger move: `latest.md` counts it, no row does. A
 // measurement, not a gate (D57): it exits 0 whenever it measured, whatever
 // the numbers say, and non-zero only when the measurer crashed.
 //
@@ -30,7 +31,7 @@ import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-import { compare, expectedEntryProblem, fileDrifts, splitExpected, historyLine, openDriftIssue, renderLatest } from './measured-compare.mjs'
+import { compare, expectedEntryProblem, fileDrifts, splitExpected, historyLine, ledgerText, openDriftIssue, renderLatest } from './measured-compare.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -123,7 +124,7 @@ function joinShards(dir, { root, run }) {
   }
 }
 
-/** Opens the issue for a new `[content]` row; a failure is a warning, never a crash. */
+/** Opens the issue for the run's `[content]` row; a failure is a warning, never a crash. */
 function openIssue(title, body, { root, run }) {
   const dir = mkdtempSync(join(tmpdir(), 'measured-truth-'))
   const bodyFile = join(dir, 'body.md')
@@ -152,6 +153,18 @@ function openDriftIssues({ root, run }) {
     log('warning: could not list the open drift issues')
     return []
   }
+}
+
+/** `<sha> <subject>` for each commit in `from..to` that touched the engine's source, merges left out; null when git cannot say (a shallow clone lacks `from`). */
+function engineCommits(from, to, { root, run }) {
+  const r = run('git', ['log', '--no-merges', '--format=%h %s', `${from}..${to}`, '--', 'axiomancer-mechanics/src/'], {
+    cwd: root, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'], maxBuffer: 16 * 1024 * 1024,
+  })
+  if (r.status !== 0) {
+    log(`warning: could not read the commits in ${from}..${to}`)
+    return null
+  }
+  return r.stdout.split('\n').filter((l) => l.trim())
 }
 
 /** Records an issue number directly under a filed row's heading. */
@@ -186,32 +199,33 @@ export async function main({ argv = process.argv.slice(2), root = ROOT, start = 
     const problem = expectedEntryProblem(entry)
     if (problem) throw new Error(`expected-drift.json: ${problem}: ${JSON.stringify(entry)}`)
   }
-  const { filed: drifts, expected: expectedDrifts } = splitExpected(compare({ current, previous, thresholds }), expectedEntries)
+  const { drifts: moved, ledgerMoves } = compare({ current, previous, thresholds })
+  const { filed: drifts, expected: expectedDrifts } = splitExpected(moved, expectedEntries)
   if (expectedDrifts.length) log(`${expectedDrifts.length} drift(s) a brief named in expected-drift.json; no AUDIT row filed`)
-  let { text: audit, added, evidenced } = fileDrifts(readOr(auditFile, ''), drifts, date)
-  const latest = renderLatest(current)
+  const ledger = ledgerText(ledgerMoves, { previous, current })
+  if (ledger) log(ledger)
+  const commits = drifts.length ? engineCommits(previous.commit, commit, context) : null
+  let { text: audit, title } = fileDrifts(readOr(auditFile, ''), drifts, { date, commits })
+  const latest = renderLatest(current, { ledger })
 
   if (flags.dryRun) {
     process.stdout.write(latest)
-    for (const { title } of added) log(`would file: ${title}`)
-    for (const key of evidenced) log(`would add evidence to: ${key}`)
+    if (title) log(`would file: ${title}`)
     log(`dry run: ${current.cells.length} cells, ${drifts.length} drift(s); nothing written`)
     return
   }
 
-  if (!flags.noIssues && added.length) {
-    const open = openDriftIssues(context)
-    for (const { drift, title } of added) {
-      const block = audit.slice(audit.indexOf(title)).split('\n\n')[0]
-      const issue = openDriftIssue(open, drift) ?? openIssue(title.replace(/^### \[ \] /, ''), `${block}\n\n_Filed by the measured-truth run (\`scripts/measured-truth.mjs\`)._\n`, context)
-      if (issue) audit = addIssueLine(audit, title, issue)
-    }
+  if (!flags.noIssues && title) {
+    const block = audit.slice(audit.indexOf(title)).split(/\r?\n\r?\n/)[0]
+    const issue = openDriftIssue(openDriftIssues(context), drifts)
+      ?? openIssue(title.replace(/^### \[ \] /, ''), `${block}\n\n_Filed by the measured-truth run (\`scripts/measured-truth.mjs\`)._\n`, context)
+    if (issue) audit = addIssueLine(audit, title, issue)
   }
 
   mkdirSync(reportDir, { recursive: true })
   appendFileSync(historyFile, `${JSON.stringify(current)}\n`)
   writeFileSync(latestFile, latest)
-  if (drifts.length) writeFileSync(auditFile, audit)
+  if (title) writeFileSync(auditFile, audit)
   if (env.GITHUB_OUTPUT) appendFileSync(env.GITHUB_OUTPUT, `drifts=${drifts.length}\n`)
   log(`${current.cells.length} cells, ${drifts.length} drift(s); history appended, latest.md rewritten`)
 }
