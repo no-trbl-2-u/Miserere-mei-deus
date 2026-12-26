@@ -59,13 +59,14 @@ describe('A11 — END and the rounds left', () => {
         expect(end().props.accessibilityLabel).toBe('End phase — the enemy acts, then the next phase begins.');
     });
 
-    it.each([
+    const ROUNDS: [number, string, 'sulfur' | 'blood'][] = [
         [45, '15', 'sulfur'],
         [57, '3', 'sulfur'],
         [58, '2', 'blood'],
         [59, '1', 'blood'],
         [60, '0', 'blood'],
-    ] as const)('round %i shows %s in %s, and the button keeps its size', (round, left, ink) => {
+    ];
+    it.each(ROUNDS)('round %i shows %s in %s, and the button keeps its size', (round, left, ink) => {
         renderAt(round);
         const colour = currentPalette()[ink];
         expect(screen.getByTestId('combat-end-rounds-left').props.children).toBe(Number(left));
