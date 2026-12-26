@@ -175,3 +175,6 @@ Defaults taken: the sheet covers the page down to the dock; the arch shows "from
 - The list and the wares each open at their top.
 - The foot clears the phone's own bottom bar by 12 points on the card pick and on the village counters. CONTINUE on the victory and defeat screens still sits 20 points up whatever the bar is; not in this chunk.
 - `/devvictory?elite=1&line=long&levelled=1` draws the longest victory page. `npm run e2e:fixture` measures all three screens at 360 by 740 and 390 by 844.
+
+- A won fight that pays an errand now logs the fight first, then the errand.
+- Finishing a chest, a rest or a hazard passes the run log through with the quests, so an errand paid there is kept.

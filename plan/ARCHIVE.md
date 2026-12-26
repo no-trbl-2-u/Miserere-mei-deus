@@ -1116,3 +1116,5 @@
 - 2026-12-26 · 344.9 (alias: PT1i) · Every lane has a sign and its cards wear the seal · 5aa35e3a..6957a526 (#2423)
 - 2026-12-26 · 342.4 (alias: PK1d) · Level up is a triptych with COMMIT fixed in view · 1eb481fb..c13267ff (#2427)
 - 2026-12-26 · 342.6 (alias: PK1f) · Card pick and removal buttons stay at the foot · e9d4c52f..30972b38 (#2424)
+- 2026-12-26 · 342.1 (alias: PK1a) · The engine names the place an errand wants and the way · 0939cedd..a5060658 (#2436)
+- 2026-12-26 · 343.2 (alias: TC1b) · The Chronicle lists each finished errand · 16e478f4..16e478f4 (#2433)

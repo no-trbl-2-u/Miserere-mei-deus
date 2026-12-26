@@ -179,8 +179,6 @@ These are open, and nothing here answers them. A build that reaches one leaves t
 
 ## Acceptance
 
-- **A1** For each step of the Breakwater questline, the place the errand wants is the one the design names, before and after its objective is met. A quest with no place returns none.
-- **A2** From every place on the Breakwater, at every step, the way ends at the goal or at the last place before a shut road, uses the fewest steps, and crosses the sea cave where the camp needs it.
 - **A3** Touching the eye lights lamps on every road of the way and no other, bends followed, and marks the goal. A second touch, or arriving at another place, puts them out. The card's own tap still opens the memoir.
 - **A4** The lamp layer stays inside the raster budget test at full zoom on every map, and the camera fits the whole way inside the free part of the screen.
 - **A5** At 390 by 844 and 360 by 740 the errand shows on two lines, and the eye, RECENTRE and the travel panel do not overlap.
@@ -215,11 +213,9 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 20 open · 4 closed · next A25
+Measure: 18 open · 6 closed · next A25
 
-- [ ] **342.1** Which place the errand wants, and the way there · S · closes A1, A2 · needs — · alias: PK1a
-  - Owns: the new `quest-way.ts`, its tests and its exports. No screen changes.
-- [ ] **342.2** The eye lights lamps to the errand · M · closes A3, A4, A5 · needs 342.1 · alias: PK1b
+- [ ] **342.2** The eye lights lamps to the errand · M · closes A3, A4, A5 · needs — · alias: PK1b
   - Owns: the eye and the two-line errand in `QuestTracker.tsx`, the new `WayLamps.tsx`, its mount and the pull-back in `MapCanvas.tsx`, the wiring in `app/(tabs)/exploration/index.tsx`, `docs/playtest-guides/map.md`, the tracker lines of `docs/game-model.md`.
 - [ ] **342.3** The eye glows when the player waits · S · closes A6 · needs 342.2 · alias: PK1c
   - Owns: the wait and the aura, beside the eye. Wait time as one named constant.
