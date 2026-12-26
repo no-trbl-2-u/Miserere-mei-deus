@@ -2,14 +2,15 @@
  * Hermetic E2E Tests — the `/hazard` screen at a puzzle hazard node (phase
  * HP6c, A6, A7). The wreck (`bw-h4`) opens on the stakes card with its one
  * goal (no routes line), then the two-column hand with no route select; CONFIRM
- * resolves and claims the round, the outcome panel shows, and its button
- * closes the board and takes the player back to the map. The clock running
- * out confirms the board as it stands. A Charcoal Wood hazard still opens on
+ * resolves and claims the round, he walks the road as far as it was built, the
+ * outcome panel shows, and its button closes the board and takes the player
+ * back to the map. The clock running out confirms the board as it stands and
+ * walks the same. A Charcoal Wood hazard still opens on
  * the three-round route select.
  */
 
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import {
     BREAKWATER_HAZARD_PUZZLES,
@@ -17,19 +18,26 @@ import {
     getHazardPuzzleCandidate,
     getNodeEventPool,
     nodePlace,
+    playHazardPuzzleMove,
+    solveHazardPuzzleSession,
     syncMoveLists,
+    type GameState,
+    type HazardPuzzleSession,
     type WorldState,
 } from '@mechanics';
 
 import HazardScreen from '@/app/hazard/index';
 import { DICE_ROLL_OVERLAY_MS } from '@/components/hazard/HazardOverlays';
 import { HAZARD_PUZZLE_TICK_MS } from '@/components/hazard/puzzle/useHazardPuzzleClock';
+import { ROAD_STAND_MS, ROAD_WALK_MS } from '@/components/hazard/road/useRoadWalk';
 import { createAppActions } from '@/state/actions';
+import { playHalf } from '@/state/presenters/hazard-hand.engine';
 import { hazardPuzzleClockFor } from '@/state/presenters/hazard-puzzle.engine';
+import { createSettingsStore, type SettingsStore } from '@/state/settings';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { settledBreakwater } from '@/test-utils/settledBreakwater';
-import { withAllProviders } from '@/test-utils/withAllProviders';
+import { NO_STORAGE, withAllProviders } from '@/test-utils/withAllProviders';
 
 const mockBack = jest.fn();
 jest.mock('@/lib/platform/router', () => ({
@@ -67,11 +75,15 @@ afterEach(() => {
     delete (globalThis as { __AXM_HAZARD_SEED__?: number }).__AXM_HAZARD_SEED__;
 });
 
-function mountOn(world: WorldState) {
-    const store = createAppStore({ adapter: createMemoryAdapter(), overrides: { world } });
+const wait = (ms: number) => act(() => {
+    jest.advanceTimersByTime(ms);
+});
+
+function mountOn(world: WorldState, adapter = createMemoryAdapter(), settings?: SettingsStore) {
+    const store = createAppStore({ adapter, overrides: { world } });
     const p = store.getState().player;
     store.setState({ player: { ...p, health: 40, maxHealth: 40 } } as never);
-    const { tree } = withAllProviders(<HazardScreen />, { store });
+    const { tree } = withAllProviders(<HazardScreen />, { store, settings });
     render(tree);
     return { store, actions: createAppActions(store) };
 }
@@ -103,8 +115,9 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
             expect(screen.getByTestId(`hazard-stakes-${id}`)).toBeTruthy();
         }
         expect(screen.queryByTestId('hazard-stakes-RULES_CARD_4')).toBeNull();
+        expect(screen.getByText(/^Red cards add steps\. Blue cards light lamps\./)).toBeTruthy();
         fireEvent.press(screen.getByTestId('hazard-stakes-face'));
-        for (const gone of ['hazard-board-RULES_BOARD_1', 'hazard-header-subtitle', 'hazard-puzzle-reserve', 'hazard-puzzle-unlocks', 'hazard-deck-counts']) {
+        for (const gone of ['hazard-stakes-RULES_CARD_1', 'hazard-stakes-goal', 'hazard-node-line', 'hazard-board-RULES_BOARD_1', 'hazard-header-subtitle', 'hazard-puzzle-reserve', 'hazard-puzzle-unlocks', 'hazard-deck-counts']) {
             expect(screen.queryByTestId(gone)).toBeNull();
         }
     });
@@ -128,6 +141,8 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
         fireEvent.press(screen.getByTestId('hazard-play-button'));
         expect(store.getState().hazard.puzzle?.claim).toBeTruthy();
         expect(store.getState().player.experience).toBeGreaterThan(xpBefore);
+        expect(screen.queryByTestId('hazard-puzzle-outcome')).toBeNull();
+        fireEvent.press(screen.getByTestId('hazard-road-walk'));
         expect(screen.getByTestId('hazard-puzzle-outcome')).toBeTruthy();
 
         fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
@@ -149,7 +164,84 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
             });
         }
         expect(store.getState().hazard.puzzle?.timedOut).toBe(true);
+        expect(screen.queryByTestId('hazard-puzzle-outcome')).toBeNull();
+        wait(ROAD_STAND_MS + 10);
         expect(screen.getByTestId('hazard-puzzle-outcome')).toBeTruthy();
+        expect(screen.getByTestId('hazard-puzzle-outcome-headline').props.children).toBe('TIME RAN OUT');
+    });
+});
+
+describe('hazard screen — he walks as far as the road was built (341 A16, A17)', () => {
+    /** Faces a node's puzzle, plays `moves` on it, and stands ready to confirm. */
+    function readyAt(nodeId: string, moves: (s: HazardPuzzleSession) => HazardPuzzleSession = (s) => s, settings?: SettingsStore) {
+        const adapter = createMemoryAdapter();
+        const mounted = mountOn(settledBreakwater(nodeId), adapter, settings);
+        act(() => {
+            mounted.actions.beginHazard();
+        });
+        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+        wait(DICE_ROLL_OVERLAY_MS);
+        act(() => mounted.actions.moveHazardPuzzleNode(moves));
+        return { ...mounted, adapter };
+    }
+    const solve = (s: HazardPuzzleSession) => solveHazardPuzzleSession(s).winningLine!.reduce((at, m) => playHazardPuzzleMove(at, m), s);
+    /** Plays the free half of the first card of a kind. */
+    const free = (cardId: string) => (s: HazardPuzzleSession) =>
+        playHalf(s, { uid: s.board.hand.find((h) => h.cardId === cardId)!.uid, half: 'free' });
+    const confirm = () => fireEvent.press(screen.getByTestId('hazard-play-button'));
+    const panel = () => screen.queryByTestId('hazard-puzzle-outcome');
+    const signs = () => screen.queryAllByTestId(/^hazard-road-short-/).map((t) => t.props.children);
+
+    it('a full road takes him to the light with no sign, then the panel', () => {
+        const { store } = readyAt('bw-m2', solve);
+        confirm();
+        expect(store.getState().hazard.puzzle?.session.result?.cleared).toBe(true);
+        wait(ROAD_WALK_MS);
+        wait(ROAD_STAND_MS - 100);
+        expect([panel(), signs()]).toEqual([null, []]);
+        wait(100);
+        expect(panel()).toBeTruthy();
+        expect(screen.getByText('100% OF THE GOAL')).toBeTruthy();
+    });
+
+    it('a short road stops him, a sign says by how much, and the panel says the same instead of a percent', () => {
+        readyAt('bw-m2', free('haul'));
+        confirm();
+        expect(signs()).toEqual([]);
+        wait(ROAD_WALK_MS);
+        expect(panel()).toBeNull();
+        expect(signs()).toEqual(['15 short', '10 short']);
+        wait(ROAD_STAND_MS);
+        expect(panel()).toBeTruthy();
+        expect(within(panel()!).getAllByTestId(/^hazard-road-short-/).map((t) => t.props.children)).toEqual(['15 short', '10 short']);
+        expect(screen.queryByText(/% OF THE GOAL/)).toBeNull();
+    });
+
+    it('reduced motion stands him at the end at once, with the sign, then the panel', () => {
+        const settings = createSettingsStore({ storage: NO_STORAGE, initial: { reducedMotion: 'on' } });
+        readyAt('bw-m2', solve, settings);
+        confirm();
+        wait(1);
+        expect(panel()).toBeNull();
+        wait(ROAD_STAND_MS);
+        expect(panel()).toBeTruthy();
+    });
+
+    it('the claim is saved before he takes a step, so closing the game mid-walk keeps it', () => {
+        const { store, adapter } = readyAt('bw-m2', solve);
+        const before = store.getState().player.experience;
+        confirm();
+        expect(screen.getByTestId('hazard-road-walk')).toBeTruthy();
+        const saved = JSON.parse(JSON.stringify(adapter.load())) as GameState;
+        expect(saved.player.experience).toBe(store.getState().player.experience);
+        expect(saved.player.experience).toBeGreaterThan(before);
+        // Coming back to a hazard already claimed shows its result, not the walk again.
+        const { tree } = withAllProviders(<HazardScreen />, { store });
+        screen.unmount();
+        render(tree);
+        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+        expect(panel()).toBeTruthy();
+        expect(screen.queryByTestId('hazard-road-walk')).toBeNull();
     });
 });
 
@@ -168,10 +260,10 @@ describe("hazard screen — the node's own line (NV1t, A21)", () => {
         return mounted;
     }
 
-    it('every Breakwater hazard node shows its own line over the stakes card, wrapping unclipped, and not on the board', () => {
+    it('every Breakwater hazard node shows its own line on the stakes card, wrapping unclipped, and not on the board', () => {
         for (const id of hazardNodes) {
             const { store } = arriveAt(id);
-            const text = screen.getByTestId('hazard-node-line');
+            const text = within(screen.getByTestId('hazard-stakes')).getByTestId('hazard-node-line');
             expect(text.props.children).toBe(lineOf(id));
             expect(text.props.numberOfLines).toBeUndefined();
             fireEvent.press(screen.getByTestId('hazard-stakes-face'));
@@ -203,6 +295,7 @@ describe("hazard screen — the node's own line (NV1t, A21)", () => {
             jest.advanceTimersByTime(DICE_ROLL_OVERLAY_MS);
         });
         fireEvent.press(screen.getByTestId('hazard-play-button'));
+        fireEvent.press(screen.getByTestId('hazard-road-walk'));
         fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
         expect(store.getState().hazard.puzzle).toBeNull();
         expect(store.getState().hazard.line ?? null).toBeNull();

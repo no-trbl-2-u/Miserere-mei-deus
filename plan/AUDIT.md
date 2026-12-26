@@ -15,29 +15,19 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
-### [x] [MED] Charcoal Wood foe test reads its level from the source table (review of #2141, 321.10)
-- category: review-finding
-- impact: 3
-- ease: 8
-- next: `axiomancer-mechanics/src/Enemy/e2e/charcoal-wood-foes.engine.test.ts:92` sets `LEVEL` from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow any level; could-not-fail on the parent. Pin the literal level (10) or assert the scaled numbers against fixed values.
-
-### [x] [MED] Collier test asserts the door level against the table it read it from (review of #2141, 321.10)
-- category: review-finding
-- impact: 3
-- ease: 8
-- next: `axiomancer-mechanics/src/Enemy/e2e/collier.engine.test.ts:57` reads `DOOR_LEVEL` from `CW_ENCOUNTER_FOES['cw-17'].level` and asserts it back; a wrong Collier level passes. Pin 19 as a literal.
-
 ### [x] [MED] No test ties the boss sweep's nearest-band pick to the pinned Act Boss level 67 (review of #2141, 321.10)
 - category: review-finding
 - impact: 3
 - ease: 6
 - next: `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:50` only checks the win rate falls as level rises. Add a case asserting `nearestBandLevel(bossSweep(...))` equals the Creditor's pinned level.
+- closed 2026-12-23: ticked in 9d61a447b.
 
 ### [x] [MED] The deck-boss fixture's BLIZZARD-cut case could not fail on the Creditor change (review of #2137, 321.8)
 - category: review-finding
 - impact: 3
 - ease: 7
 - next: `axiomancer-mobile/state/presenters/__tests__/board-cues.engine.test.ts:103` only gained `foe: DECK_BOSS_FOE`, so it passes at the merge base; it guards the test-only foe swap in `test-utils/realFight.ts`, not the Creditor. Add a case that fails if `startRealFight`'s `foe` option is ignored (assert the staged foe's id), so the swap itself is tested.
+- closed 2026-12-23: ticked in ad981c126.
 
 ### [x] [MED] The "no dangers for a foe without phases" case could not fail on the Creditor change (review of #2137, 321.8)
 - category: review-finding
@@ -70,6 +60,7 @@
 - impact: 5
 - ease: 8
 - next: in `axiomancer-mechanics/src/Enemy/e2e/act-boss.engine.test.ts` (around line 177), play a Pledge under TANGLE and under the curfew and assert it is refused, and assert the FREE line's exact GUARD 6 and DEAL 6.
+- closed 2026-12-24: ticked in 017529dc4.
 
 ### [x] [MED] act1-elites' table-row case cannot fail (review of #2118, 321.2)
 - category: review-finding
@@ -88,19 +79,116 @@
 
 ## Top 5 findings (scored)
 
-### [x] [2.4] CRITIQUE pass 100 [LOW]: the critique-drive hazard capture is unseeded (shipped db0dc4f6, `openScreenContext` injects the shared seeds)
-- category: external-critique
-- impact: 3
-- ease: 8
-- next: `/iterate`: inject a fixed seed with `minigame-seed-injector.mjs`
-
-### [x] [2.1] CRITIQUE [LOW]: the opening hand never reaches the fight's event stream (BE2f) (shipped 13312468d, `fightRecorder.ts` stamps one `hand-drawn`)
-- category: external-critique
-- impact: 3
-- ease: 7
-- next: `/iterate`: the recorder stamps one `hand-drawn` at ms 0
-
 ## Pending
+
+### [ ] [tests] `hazard-puzzle-node.screen.test.tsx:118`: A18 names the three new lines, but only line 1's text is asserted; lines 2 and 3 are checked only… (PR #2404 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2404 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2404#issuecomment-8098800207). `axiomancer-mobile/state/e2e/hazard-puzzle-node.screen.test.tsx:118`: [tests] A18 names the three new lines, but only line 1's text is asserted; lines 2 and 3 are checked only by pre-existing testIDs, so rewording them would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hazard-puzzle-node.screen.test.tsx:120`: The unlock line now lives on the card, but no test with real store state sees it there (the card… (PR #2404 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2404 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2404#issuecomment-8098800207). `axiomancer-mobile/state/e2e/hazard-puzzle-node.screen.test.tsx:120`: [tests] The unlock line now lives on the card, but no test with real store state sees it there (the card test hand-builds it, the engine test has no `storyLine`/`unlockLine` case); a presenter that dropped `play.unlocks` would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `hazardBoardFit.ts:57`: ABOVE_PLAY (311) is an estimate below what the siblings render (tray about 97 not 86, meters and… (PR #2414 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2414 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2414#issuecomment-8098469001). `axiomancer-mobile/components/hazard/hazardBoardFit.ts:57`: [a1:logic][a1:seams][control] ABOVE_PLAY (311) is an estimate below what the siblings render (tray about 97 not 86, meters and ladder 95 to 135) and omits host chrome (node line in app/hazard/index.tsx, puzzle strip in HazardPuzzleDemo.tsx), so at 360x740 with 4 staged the strip is fitted too tall and the play area minHeight still pushes the dock and CONFIRM disc down.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hazardBoardFit.test.ts:28`: The A21 proof checks a model built from the same constants it asserts on; the disc sits far below… (PR #2414 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2414 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2414#issuecomment-8098469001). `axiomancer-mobile/components/hazard/__tests__/hazardBoardFit.test.ts:28`: [tests][control] The A21 proof checks a model built from the same constants it asserts on; the disc sits far below the APPLY rects so no-intersect cannot fail, and nothing ties the model to the real styles or to HazardBoard's wiring.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:Acceptance`: The [x] A21 line names only hazardBoardFit.test.ts; reverting the HazardBoard.tsx wiring… (PR #2414 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2414 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2414#issuecomment-8098469001). `PR body:Acceptance`: [tests] The [x] A21 line names only hazardBoardFit.test.ts; reverting the HazardBoard.tsx wiring (sceneHeight, minHeight, numberOfLines) leaves every test green, and the body admits no device or screenshot check.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hazard-puzzle-node.screen.test.tsx:218`: The reduced-motion case claims he stands at the end with the sign, but only checks the panel is… (PR #2403 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2403 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2403#issuecomment-8097394587). `axiomancer-mobile/state/e2e/hazard-puzzle-node.screen.test.tsx:218`: [tests] The reduced-motion case claims he stands at the end with the sign, but only checks the panel is absent after 1 ms and present after ROAD_STAND_MS; it never reads the `hazard-road-short-*` sign or the figure position.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `hand.geometry.ts:115`: `roadShown` is floored at `ROAD_SHOWN * s`, which scales with width only. (PR #2398 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2398 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2398#issuecomment-8095405813). `axiomancer-mobile/components/hazard/hand/hand.geometry.ts:115`: [a1:logic][control] `roadShown` is floored at `ROAD_SHOWN * s`, which scales with width only. In a short, wide window (1280x720, 1280x800) the post and card area collapses: 4-row written hazards scroll, and stacked dice get a `dieSize` near 2pt. Below that the post height goes negative. The old `handFit` cut the road to fit the cards. The geometry test and `HAND_VIEWPORTS` only render phone sizes plus 1280x800, and the test exempts `width < 520`. At 375x667 written hazards also scroll about 12px; the test skips that size as `small`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hazard-hand.engine.test.ts:270`: 'past eight cards a side is full at half of them' passes on the merge base. (PR #2398 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2398 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2398#issuecomment-8095405813). `axiomancer-mobile/state/presenters/__tests__/hazard-hand.engine.test.ts:270`: [tests] 'past eight cards a side is full at half of them' passes on the merge base. It uses all-red `haul` cards, which the old fixed `COLUMN_FULL=4` rule also alternates to the same counts. Reverting `most = max(4, ceil(n/2))` would not fail it. Use mixed kinds so one side reaches 4 while the other is shorter.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [content] measured drift: 32 cells moved, e9bf5e302 to 9e9fe8ad9
+- issue: #2412
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run of 2026-12-26 moved 32 cells past the thresholds, all of them at the Saint Beneath's door (bw-k2). The table of before and after is in issue #2412; the numbers are in `docs/reports/measured/history.jsonl` and `latest.md`.
+- commits: in `e9bf5e302..9e9fe8ad9`, these touched `axiomancer-mechanics/src/`:
+  - 67cfbce22 feat: the Saint's late attacks hit harder, now a Barnacle can be paid off (339.1)
+  - 21e7dba9f feat: a Barnacle can be paid off for 15 VITAE (339.1)
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits above and add what it finds here, nothing more.
+
+### [ ] [process] `combat.engine.ts:2360`: `payOffBarnacle` guards only `phase-play` and `finalOutcome`, not `mercyCheckOpen`; the paid… (PR #2393 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2393 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2393#issuecomment-8095485801). `axiomancer-mechanics/src/Combat/combat.engine.ts:2360`: [control] `payOffBarnacle` guards only `phase-play` and `finalOutcome`, not `mercyCheckOpen`; the paid SACRIFICE can open a mercy check, and the sim, CLI and panel loops then keep paying while it is pending.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `enemy.library.ts:1886`: The Saint's Tithe (3 to 14 per card) and Pull Under (16/24 to 32/48) get harder, but mobile cannot… (PR #2386 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/Enemy/enemy.library.ts:1886`: [control] The Saint's Tithe (3 to 14 per card) and Pull Under (16/24 to 32/48) get harder, but mobile cannot pay a Barnacle until 339.6, so app players get the harder Saint with no counterplay. The 69% figure comes from bots that can pay.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `combat.cli.ts:321`: `rankedAutoCards` still ranks the Barnacle, so the `--auto` paid-play loop (about line 287) can… (PR #2386 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/CLI/combat.cli.ts:321`: [a3:logic][a3:seams] `rankedAutoCards` still ranks the Barnacle, so the `--auto` paid-play loop (about line 287) can pick it. The engine refuses it, state does not change, and the loop spins until `safety` runs out. Only the wind-down drain was filtered.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `combat.engine.ts:2336`: `BARNACLE_PLAY_REFUSAL` tells the player to SACRIFICE 15, but the app has no control to do so until… (PR #2386 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/Combat/combat.engine.ts:2336`: [control] `BARNACLE_PLAY_REFUSAL` tells the player to SACRIFICE 15, but the app has no control to do so until 339.6.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `index.ts:105`: `payOffBarnacle` and `barnaclePayCost` have no mobile consumer, so only the CLI and sim can pay a… (PR #2386 review, 2026-12-26)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/index.ts:105`: [a1:seams] `payOffBarnacle` and `barnaclePayCost` have no mobile consumer, so only the CLI and sim can pay a Barnacle.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `combat.cli.ts:310`: No test covers the CLI `pay:<uid>` branch, the `payOff` dispatch, the `--auto` pay-off loop or the… (PR #2386 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/CLI/combat.cli.ts:310`: [tests] No test covers the CLI `pay:<uid>` branch, the `payOff` dispatch, the `--auto` pay-off loop or the wind-down filter.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `combat-cards.test.ts:23`: `parent-tests` reports could-not-fail: the edit only drops the description-length assertion, so the… (PR #2383 review, 2026-12-26)
 - category: tests
@@ -1669,20 +1757,6 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: fixed: Exported renderWordmark; new test compares a fresh render with the shipped splash-icon.png; added to assets:check.
 
-### [x] [tests] `charcoal-wood-foes.engine.test.ts:92`: `LEVEL` is read from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow… (PR #2141 review, 2026-12-22)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2141 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2141#issuecomment-7950092963). `axiomancer-mechanics/src/Enemy/e2e/charcoal-wood-foes.engine.test.ts:92`: [tests] `LEVEL` is read from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow whatever level the source holds; could-not-fail on the parent. The pinned levels are asserted only in the World/e2e tests.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `collier.engine.test.ts:57`: `DOOR_LEVEL` is read from the source table and asserted back against it, so a wrong Collier level… (PR #2141 review, 2026-12-22)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2141 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2141#issuecomment-7950092963). `axiomancer-mechanics/src/Enemy/e2e/collier.engine.test.ts:57`: [tests] `DOOR_LEVEL` is read from the source table and asserted back against it, so a wrong Collier level passes; could-not-fail on the parent. Only `charcoal-wood.engine.test.ts` pins 19.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [x] [tests] `chapter2-4-enemies.engine.test.ts:50`: No test links `nearestBandLevel(bossSweep(...))` to the pinned Act Boss level 67; the sweep test… (PR #2141 review, 2026-12-22)
 - category: tests
 - impact: 5
@@ -1690,20 +1764,6 @@
 - detail: MED from the `pass` verdict on #2141 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2141#issuecomment-7950092963). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:50`: [tests] No test links `nearestBandLevel(bossSweep(...))` to the pinned Act Boss level 67; the sweep test only checks the win rate falls as level rises.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: superseded: the level sweep is gone; the boss is set by a VITAE and digits search, and a test holds the shipped setting against the nearest one.
-
-### [x] [tests] `PR body:15`: Acceptance A1 is ticked as proven by `npm run assets:check`, but that script (asset-provenance and… (PR #2140 review, 2026-12-22)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2140 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2140#issuecomment-7948292702). `PR body:15`: [tests] Acceptance A1 is ticked as proven by `npm run assets:check`, but that script (asset-provenance and its siblings) checks only that date, tool, license and covers are present; nothing greps for "stand-in", "TEMP" or "no source traced", so the stale labels could return with it green.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `keepers.test.ts:38`: The test title still says "upgrade screen stand-in figure", and it asserts only that the export is… (PR #2140 review, 2026-12-22)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2140 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2140#issuecomment-7948292702). `axiomancer-mobile/assets/images/keepers/__tests__/keepers.test.ts:38`: [tests][control] The test title still says "upgrade screen stand-in figure", and it asserts only that the export is defined and the covers text names the figure; it does not check the stand-in label is gone from `provenance.json`.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [x] [tests] `board-cues.engine.test.ts:103`: could-not-fail: only adds `foe: DECK_BOSS_FOE`, passes at the merge base; guards the fixture swap… (PR #2137 review, 2026-12-22)
 - category: tests

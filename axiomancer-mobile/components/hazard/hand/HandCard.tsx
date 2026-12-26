@@ -17,7 +17,6 @@ import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { CARD_INK, DIE } from '../palette';
 
 import { DiePlace, HalfEffects, HalfValues, PlayedBadge, effectsWidth, valuesWidth } from './HandMarks';
-import type { Box } from './hand.geometry';
 
 const PAPER: Readonly<Record<HazardColor, string>> = {
     red: HUE.hzPaperRed,
@@ -38,7 +37,8 @@ export type HandCardVM = Exclude<HazardHandCardVM, { state: 'undrawn' }>;
 
 export interface HandCardProps {
     card: HandCardVM;
-    box: Box;
+    width: number;
+    height: number;
     nameHeight: number;
     freeWidth: number;
     scale: number;
@@ -48,11 +48,63 @@ export interface HandCardProps {
     onHold: (uid: string) => void;
 }
 
-export const HandCard = React.memo(function HandCard({ card, box, nameHeight, freeWidth, scale: s, refused, onTouch, onHold }: HandCardProps) {
+const FOLD_NAME_SIZE = 12;
+/** The folded line's paper, at its right end, and the room its numbers have on it. */
+const FOLD_PAPER = 57;
+const FOLD_VALUE_SIZE = 15;
+
+export interface FoldedCardProps {
+    card: HandCardVM;
+    width: number;
+    height: number;
+    scale: number;
+    onTouch: (uid: string, half: HazardHalf) => void;
+    onHold: (uid: string) => void;
+}
+
+/** A locked card on one line: its lock, its name and what it gave. A touch opens it to be read. */
+export const FoldedCard = React.memo(function FoldedCard({ card, width, height, scale: s, onTouch, onHold }: FoldedCardProps) {
+    const gave = card.die.state === 'used' ? card.die : card.free;
+    const hasValues = gave.force !== 0 || gave.escape !== 0;
+    const room = (FOLD_PAPER - 4) * s;
+    const size = (at: number, drawn: number) => at * Math.min(1, room / Math.max(1, drawn));
+    const base = FOLD_VALUE_SIZE * s;
+    return (
+        <Pressable
+            onPress={() => onTouch(card.uid, gave.half)}
+            onLongPress={() => onHold(card.uid)}
+            delayLongPress={HOLD_MS}
+            accessibilityRole="button"
+            accessibilityLabel={`${gave.spoken} Folded away.`}
+            accessibilityHint="Touch to open it and read it"
+            accessibilityState={{ expanded: false }}
+            style={[styles.fold, { width, height, borderRadius: 4 * s, backgroundColor: DIE[card.kind].c }]}
+            testID={`hazard-fold-${card.uid}`}
+        >
+            <View style={{ marginLeft: 2.5 * s }}>
+                <PlayedBadge locked size={16 * s} />
+            </View>
+            <Text
+                numberOfLines={1}
+                style={[styles.foldName, { marginLeft: 1.5 * s, fontSize: FOLD_NAME_SIZE * s, lineHeight: height, color: card.kind === 'gold' ? CARD_INK : HUE.hzNameInk }]}
+                testID={`hazard-hand-name-${card.uid}`}
+            >
+                {card.name}
+            </Text>
+            <View style={[styles.foldPaper, { width: FOLD_PAPER * s, height: height - 6 * s, marginRight: 3 * s, borderRadius: 3 * s, backgroundColor: PAPER[card.kind] }]}>
+                {hasValues
+                    ? <HalfValues force={gave.force} escape={gave.escape} size={size(base, valuesWidth(gave.force, gave.escape, base))} />
+                    : <HalfEffects effects={gave.effects} size={size(EFFECT_SIZE * s, effectsWidth(gave.effects, EFFECT_SIZE * s))} />}
+            </View>
+        </Pressable>
+    );
+});
+
+export const HandCard = React.memo(function HandCard({ card, width, height, nameHeight, freeWidth, scale: s, refused, onTouch, onHold }: HandCardProps) {
     const color = DIE[card.kind].c;
     const nameSize = NAME_SIZE * s;
     return (
-        <View style={[styles.card, { left: box.x, top: box.y, width: box.width, height: box.height, borderRadius: 4 * s, backgroundColor: PAPER[card.kind] }]} testID={`hazard-hand-${card.uid}`}>
+        <View style={{ width, height, borderRadius: 4 * s, backgroundColor: PAPER[card.kind] }}>
             <View style={[styles.name, { height: nameHeight, backgroundColor: color, borderTopLeftRadius: 4 * s, borderTopRightRadius: 4 * s }]}>
                 <Text
                     numberOfLines={1}
@@ -64,7 +116,7 @@ export const HandCard = React.memo(function HandCard({ card, box, nameHeight, fr
             </View>
             <View style={[styles.halves, { top: nameHeight }]} pointerEvents="none">
                 <Half half={card.free} kind={card.kind} width={freeWidth} scale={s} refused={0} />
-                <Half half={card.die} kind={card.kind} width={box.width - freeWidth} scale={s} refused={refused} />
+                <Half half={card.die} kind={card.kind} width={width - freeWidth} scale={s} refused={refused} />
                 <View style={[styles.rule, { left: freeWidth, backgroundColor: color }]} />
             </View>
             {card.state !== 'open' ? (
@@ -83,7 +135,7 @@ export const HandCard = React.memo(function HandCard({ card, box, nameHeight, fr
                     accessibilityLabel={card[half].spoken}
                     accessibilityHint="Hold to read the card"
                     accessibilityState={{
-                        disabled: card.state === 'locked' || (card.state === 'open' && card[half].state === 'dim'),
+                        disabled: card.state === 'open' && card[half].state === 'dim',
                         selected: card[half].state === 'gold' || card[half].state === 'used',
                     }}
                     style={half === 'free' ? [styles.touch, { left: 0, width: freeWidth }] : [styles.touch, { left: freeWidth, right: 0 }]}
@@ -146,7 +198,9 @@ function Flash({ count, dim, style, children }: { count: number; dim: boolean; s
 }
 
 const styles = StyleSheet.create({
-    card: { position: 'absolute' },
+    fold: { flexDirection: 'row', alignItems: 'center' },
+    foldName: { flex: 1, fontFamily: TYPE_ROLES.entry.fontFamily },
+    foldPaper: { alignItems: 'center', justifyContent: 'center' },
     name: { alignItems: 'center', justifyContent: 'center' },
     halves: { position: 'absolute', left: 0, right: 0, bottom: 0, flexDirection: 'row' },
     rule: { position: 'absolute', top: 4, bottom: 5, width: 1, opacity: 0.5 },

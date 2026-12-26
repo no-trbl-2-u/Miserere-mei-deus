@@ -178,10 +178,6 @@ interface MapLayout {
 
 ## Acceptance
 
-- **A1** Playing a Barnacle removes that one, costs 15 VITAE and spends no die, with a deck that holds trial cards and with one that does not. At 15, 7 and 1 VITAE it still works, leaves 1 and does not end the fight.
-- **A2** From a hand of only Barnacles, under TANGLE, under a spent curfew, with no dice left and at 1 VITAE, every one can be paid off, and none of these moves the momentum, TANGLE or the curfew's count. Against each foe that adds Barnacles, a player who ends each turn holding none starts the next with at least two other cards.
-- **A12** A Barnacle's face and detail show SACRIFICE 15 and its written rule, and neither "utility" nor "minor for now". No card in the game reaches that placeholder.
-- **A13** In the app, a Barnacle dragged up and applied with no die leaves the hand and takes the VITAE shown beside it, also under TANGLE. The spoken label says the cost. A body die spent on another card still knocks one off for nothing.
 - **A21** With four cards staged at 360 by 740 and at 390 by 844, no staged APPLY is under the CONFIRM disc.
 
 ## Open questions
@@ -194,12 +190,8 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 5 open · 17 closed · next A23
+Measure: 1 open · 21 closed · next A23
 
-- [ ] **339.1** A Barnacle can be paid off · M · closes A1, A2 · needs — · alias: PB1a
-  - Owns: `BARNACLE_SACRIFICE` and the card's text in `Cards/library/enemy-curses.cards.ts`, the refusal in `playCombatCard` and the new action beside `payTheToll` in `combat.engine.ts` (`programPaySacrifice` already stops at 1 VITAE), the simulator's player, the CLI, their pinned tests, and the BARNACLE line in `docs/game-model.md`.
-- [ ] **339.6** The Barnacle shows its cost and its rule · S · closes A12, A13 · needs 339.1 · alias: PB1f
-  - Owns: `handVM`, the card's lines and the detail in `combat-encounter.engine.ts`, the APPLY of a Barnacle in `CombatEncounterPanel.tsx`, its spoken label. Until it lands the app still shows the old placeholder, so build it next after 339.1.
 - [ ] **339.12** CONFIRM never covers a staged card's APPLY · S · closes A21 · needs —
   - Split from 339.11, because 341.1's open pull request changes the same file. Start it from main after that one merges.
   - Owns: the play area and dock in `HazardBoard.tsx`. Spacing and touch only; screenshots before and after, at 360 by 740 and 390 by 844, go on the PR.

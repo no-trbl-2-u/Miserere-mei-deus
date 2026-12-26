@@ -9,7 +9,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React, { useState } from 'react';
 import { StyleSheet } from 'react-native';
 
-import { createHazardPuzzleSession, getHazardCardDef, type HazardPuzzleSession } from '@mechanics';
+import { confirmHazardPuzzle, createHazardPuzzleSession, getHazardCardDef, type HazardPuzzleSession } from '@mechanics';
 
 import { playEffect } from '@/lib/platform/audio';
 import { Haptics } from '@/lib/platform/haptics';
@@ -38,6 +38,7 @@ jest.mock('../../hazardDrop', () => ({
 
 let now = 1000;
 let session: HazardPuzzleSession;
+let setSession: (next: HazardPuzzleSession) => void;
 const drag = { active: null, begin: jest.fn(), move: jest.fn(), end: jest.fn() } as unknown as DragController & {
     resolveDrop: (payload: DragPayload, x: number, y: number) => Promise<void>;
 };
@@ -48,12 +49,13 @@ function Table({ id }: { id: string }) {
     const { layout, title } = HAND_CASES.find((c) => c.id === id)!;
     const [live, setLive] = useState(() => createHazardPuzzleSession(layout, layout.route));
     session = live;
-    const { gold, refused, touch, dropDie } = useHandTouches(live, setLive);
+    setSession = setLive;
+    const { gold, opened, refused, touch, dropDie } = useHandTouches(live, setLive);
     return (
         <HazardHand
             vm={selectHazardHandVM(live, handColumns(layout, []), gold)}
             goal={live.goal} title={title} place={null} clock={{ label: '0:41', urgent: false }} confirmLabel="CONFIRM" open
-            drag={drag} refused={refused} onTouch={touch} onHold={onHold} onDropDie={dropDie} onConfirm={onConfirm}
+            drag={drag} opened={opened} refused={refused} onTouch={touch} onHold={onHold} onDropDie={dropDie} onConfirm={onConfirm}
         />
     );
 }
@@ -64,6 +66,12 @@ const half = (uid: string, which: 'free' | 'die') => screen.getByTestId(`hazard-
 const touch = (uid: string, which: 'free' | 'die', after = HAZARD_SECOND_TOUCH_MS) => {
     now += after;
     fireEvent.press(half(uid, which));
+};
+
+const boxOf = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style) as { left: number; top: number; width: number; height: number };
+const play = (uid: string, which: 'free' | 'die') => {
+    touch(uid, which);
+    touch(uid, which);
 };
 
 beforeEach(() => {
@@ -109,17 +117,6 @@ describe('a touch, a second and a third', () => {
         expect(session.board.play).toHaveLength(1);
     });
 
-    it('a half that did something wears the lock and stays', () => {
-        open('bw-m2');
-        const wind = uidOf('windread');
-        touch(wind, 'free');
-        touch(wind, 'free');
-        expect(screen.getByTestId('hazard-badge-lock')).toBeTruthy();
-        touch(wind, 'free');
-        expect(session.board.play.map((p) => p.uid)).toEqual([wind]);
-        expect(half(wind, 'free').props.accessibilityState).toMatchObject({ disabled: true });
-    });
-
     it('a half with no die for it buzzes and plays nothing', () => {
         const warned = jest.spyOn(Haptics, 'notificationAsync').mockResolvedValue(undefined as never);
         open('bw-m2');
@@ -138,15 +135,125 @@ describe('a touch, a second and a third', () => {
     });
 });
 
+describe('a locked card folds and a used die leaves (341 A14)', () => {
+    const fingers = (n: number) => ({ nativeEvent: { touches: Array.from({ length: n }, () => ({})) } });
+    const table = () => screen.getByTestId('hazard-hand-screen');
+    /** The left column of River meadow, top to bottom: haul, windread, oath. */
+    const column = () => ['haul', 'windread', 'oath'].map((id) => boxOf(`hazard-hand-${[...session.board.hand, ...session.board.play].find((e) => e.cardId === id)!.uid}`));
+
+    it('becomes one line where it lies, and the card under it moves up', () => {
+        open('bw-m2');
+        const wind = uidOf('windread');
+        const before = column();
+        play(wind, 'free');
+        const after = column();
+        expect(screen.getByTestId(`hazard-fold-${wind}`)).toBeTruthy();
+        expect(screen.getByTestId('hazard-badge-lock')).toBeTruthy();
+        expect(screen.queryByTestId(`hazard-half-${wind}-free`)).toBeNull();
+        expect([after[0], after[1]!.top]).toEqual([before[0], before[1]!.top]);
+        expect(before[2]!.top - after[2]!.top).toBeCloseTo(before[1]!.height - after[1]!.height, 5);
+        expect(after[1]!.height).toBeLessThan(before[1]!.height / 2);
+    });
+
+    it('a card that can still come back stays open', () => {
+        open('bw-m2');
+        const before = column();
+        const haul = uidOf('haul');
+        play(haul, 'free');
+        expect(screen.queryByTestId(`hazard-fold-${haul}`)).toBeNull();
+        expect(column()).toEqual(before);
+    });
+
+    it('a touch opens it to be read, and another touch or any play folds it', () => {
+        open('bw-m2');
+        const wind = uidOf('windread');
+        play(wind, 'free');
+        const line = () => screen.queryByTestId(`hazard-fold-${wind}`);
+        fireEvent.press(line()!);
+        expect(line()).toBeNull();
+        expect(half(wind, 'free')).toBeTruthy();
+        expect(session.board.play).toHaveLength(1);
+        touch(wind, 'free');
+        expect(line()).toBeTruthy();
+        fireEvent.press(line()!);
+        const haul = uidOf('haul');
+        touch(haul, 'free');
+        expect(line()).toBeNull();
+        touch(haul, 'free');
+        expect(line()).toBeTruthy();
+        expect(session.board.play).toHaveLength(2);
+    });
+
+    it('nothing moves while a finger is down', () => {
+        open('bw-m2');
+        const wind = uidOf('windread');
+        const before = column();
+        touch(wind, 'free');
+        fireEvent(table(), 'touchStart', fingers(2));
+        touch(wind, 'free');
+        expect(session.board.play).toHaveLength(1);
+        expect(column()).toEqual(before);
+        fireEvent(table(), 'touchEnd', fingers(1));
+        expect(column()).toEqual(before);
+        fireEvent(table(), 'touchEnd', fingers(0));
+        expect(column()[2]!.top).toBeLessThan(before[2]!.top);
+    });
+
+    it('the post closes up over a used die, and its die comes back with its card', () => {
+        open('bw-m2');
+        const haul = uidOf('haul');
+        const slots = () => screen.getAllByTestId('hazard-post-slot').length;
+        const [before, dice] = [slots(), session.board.dice.length];
+        expect(before).toBe(dice);
+        play(haul, 'die');
+        expect(slots()).toBe(before - 1);
+        expect(screen.getAllByTestId(/^hazard-die-d/)).toHaveLength(dice - 1);
+        touch(haul, 'die');
+        expect(slots()).toBe(before);
+        expect(screen.getAllByTestId(/^hazard-die-d/)).toHaveLength(dice);
+    });
+
+    it('CONFIRM folds nothing that was open', () => {
+        open('bw-m2');
+        play(uidOf('haul'), 'free');
+        act(() => setSession(confirmHazardPuzzle(session)));
+        expect(screen.queryAllByTestId(/^hazard-fold-/)).toEqual([]);
+    });
+});
+
+describe('a crowded table (341 A15)', () => {
+    it('stacks ten dice by colour with a count', () => {
+        open('crowd');
+        expect(['red', 'blue', 'purple', 'gold', 'hex'].map((k) => screen.getByTestId(`hazard-post-count-${k}`).props.children)).toEqual([3, 2, 1, 3, 1]);
+        screen.unmount();
+        open('bw-m2');
+        expect(screen.queryByTestId(/^hazard-post-count-/)).toBeNull();
+    });
+
+    // `useWindowDimensions` is read off the module at call time, so pin it there.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports -- the module object itself, not an import's copy of it
+    const RN = require('react-native') as Record<string, unknown>;
+    const realUseWindowDimensions = RN.useWindowDimensions;
+    afterEach(() => {
+        Object.defineProperty(RN, 'useWindowDimensions', { configurable: true, value: realUseWindowDimensions });
+    });
+
+    it.each([{ id: 'crowd', scrolls: false }, { id: 'crowd-13', scrolls: true }])('$id at 390 by 844 scrolls: $scrolls', ({ id, scrolls }) => {
+        Object.defineProperty(RN, 'useWindowDimensions', { configurable: true, value: () => ({ width: 390, height: 844, scale: 1, fontScale: 1 }) });
+        open(id);
+        expect(screen.getByTestId('hazard-hand-cards').props.scrollEnabled).toBe(scrolls);
+    });
+});
+
 describe('a die dragged onto a card', () => {
     it('turns that card\'s right half gold, and one it does not fit buzzes', async () => {
         const warned = jest.spyOn(Haptics, 'notificationAsync').mockResolvedValue(undefined as never);
         open('bw-m2');
         const haul = uidOf('haul');
-        const frame = StyleSheet.flatten(screen.getByTestId(`hazard-hand-${haul}`).props.style) as { left: number; top: number };
+        const [table, card] = [boxOf('hazard-hand-cards'), boxOf(`hazard-hand-${haul}`)];
         const drop = (kind: 'red' | 'purple') => {
             const die = session.board.dice.find((d) => d.kind === kind)!;
-            return act(async () => drag.resolveDrop({ type: 'die', dieId: die.id, die: die as never }, frame.left + 20, frame.top + 20));
+            return act(async () => drag.resolveDrop({ type: 'die', dieId: die.id, die: die as never }, table.left + card.left + 20, table.top + card.top + 20));
         };
         await drop('purple');
         expect(warned).toHaveBeenCalled();
@@ -199,7 +306,8 @@ describe('what a screen reader hears (341 A12)', () => {
         expect(said(haul, 'free')).toContain('The other half is played. Touch to take it back.');
         touch(wind, 'free');
         touch(wind, 'free');
-        expect(said(wind, 'free')).toContain('Played. It cannot be taken back.');
+        expect(screen.getByTestId(`hazard-fold-${wind}`).props.accessibilityLabel).toContain('Played. It cannot be taken back.');
+        expect(screen.getByTestId(`hazard-fold-${wind}`).props.accessibilityState).toEqual({ expanded: false });
     });
 
     it('the two counts read as progress', () => {
@@ -232,16 +340,11 @@ describe('the post, the pile and CONFIRM', () => {
         fireEvent.press(screen.getByTestId('hazard-play-button'));
         expect(onConfirm).toHaveBeenCalledTimes(1);
         expect(screen.getByTestId('hazard-play-button').props.accessibilityLabel).toContain('not reached yet');
-        const play = (cardId: string, which: 'free' | 'die') => {
-            const uid = uidOf(cardId);
-            touch(uid, which);
-            touch(uid, which);
-        };
-        play('windread', 'die');
-        play('footing', 'free');
-        play('haul', 'die');
-        play('grip', 'die');
-        play('scram', 'free');
+        play(uidOf('windread'), 'die');
+        play(uidOf('footing'), 'free');
+        play(uidOf('haul'), 'die');
+        play(uidOf('grip'), 'die');
+        play(uidOf('scram'), 'free');
         expect(screen.getByTestId('hazard-play-button').props.accessibilityLabel).toContain('The goal is reached.');
         expect(fill()).not.toBe(empty);
     });
