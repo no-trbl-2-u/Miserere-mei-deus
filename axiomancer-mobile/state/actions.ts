@@ -42,6 +42,7 @@ import {
     revealAdjacent,
     STARTING_CARD_IDS,
     legalMovesFrom,
+    roadRouteTo,
     type Character,
     type GameStore,
     type Consumable,
@@ -321,6 +322,8 @@ export interface AppActions {
      * fight settles. Checkpoints the save.
      */
     moveTo: (nodeId: string) => MoveToResult;
+    /** Walks `roadRouteTo(nodeId)`, one `moveTo` for each road. Moves nobody when there is no route. */
+    walkTo: (nodeId: string) => MoveToResult;
     /** Swap the active map within the current continent. */
     changeMap: (mapName: MapName) => void;
     /**
@@ -864,6 +867,7 @@ export function createAppActions(store: AppStore): AppActions {
         moveRelic: (from, to) => moveRelicAction(store, from, to),
         dropItem: (itemId) => dropItemAction(store, itemId),
         moveTo: (nodeId) => moveToAction(store, nodeId),
+        walkTo: (nodeId) => walkToAction(store, nodeId),
         changeMap: (mapName) => changeMapAction(store, mapName),
         debugSeed: () => debugSeedAction(store),
         populateAllItems: () => populateAllItemsAction(store),
@@ -1314,6 +1318,28 @@ function moveToAction(store: AppStore, nodeId: string): MoveToResult {
     // The run log: this node's events follow the entry, the last node's batch goes first.
     recordNodeEntered(store);
     return { moved: true, currentNodeId: nodeId, locked: false };
+}
+
+/**
+ * The walk back: the same move a single tap makes, once for each road of the
+ * engine's shortest walk across visited places. Only a visited place is walked
+ * to, so nothing on the way (or at the end) owes an arrival. No route, or an
+ * unvisited target, moves nobody.
+ */
+function walkToAction(store: AppStore, nodeId: string): MoveToResult {
+    const world: WorldState | undefined = store.getState().world;
+    if (!world) return { moved: false, currentNodeId: '', locked: false };
+    const map = world.currentMap;
+    const stay = { moved: false, currentNodeId: readCurrentNodeId(world), locked: map.lockedNodes.includes(nodeId) };
+    const spent = map.completedNodes.includes(nodeId) || (map.consumedNodes ?? []).includes(nodeId);
+    const route = spent ? roadRouteTo(map, nodeId) : null;
+    if (route === null || route.length === 0) return stay;
+    let result = stay;
+    for (const id of route) {
+        result = moveToAction(store, id);
+        if (!result.moved) break;
+    }
+    return result;
 }
 
 function changeMapAction(store: AppStore, mapName: MapName): void {
