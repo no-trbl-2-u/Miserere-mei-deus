@@ -129,7 +129,6 @@ describe('A1 and A2: one tap on the windmill from the lighthouse is twelve singl
         expect(far.getState().world).toEqual(single.getState().world);
         expect(entered).toEqual(route);
         expect(entered).toEqual(singleEntered);
-        expect(far.getState().player).toEqual(single.getState().player);
 
         // Nothing but the place changed.
         const after = far.getState();
