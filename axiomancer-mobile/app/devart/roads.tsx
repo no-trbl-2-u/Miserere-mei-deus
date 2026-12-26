@@ -20,6 +20,7 @@ import { useHandTouches } from '@/components/hazard/hand/useHandTouches';
 import { HazardRoad } from '@/components/hazard/road/HazardRoad';
 import { ROAD_CASES, type RoadCase } from '@/components/hazard/road/road.cases';
 import { ROAD_WIDTH } from '@/components/hazard/road/road.geometry';
+import { useRoadWalk } from '@/components/hazard/road/useRoadWalk';
 import { hazardRoadPlace } from '@/components/hazard/road/road.places';
 import { useHazardDrag } from '@/components/hazard/useHazardDrag';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
@@ -54,6 +55,7 @@ function Hand({ hand }: { hand: HandCase }) {
     const [session, setSession] = useState(() => createHazardPuzzleSession(layout, layout.route));
     const { gold, opened, refused, touch, dropDie } = useHandTouches(session, setSession);
     const { drag, ghost } = useHazardDrag();
+    const { walk } = useRoadWalk(session.result);
     const columns = useMemo(() => handColumns(layout, []), [layout]);
     return (
         <>
@@ -65,6 +67,7 @@ function Hand({ hand }: { hand: HandCase }) {
                 clock={STILL_CLOCK}
                 confirmLabel={HAZARD_PUZZLE_CONFIRM_LABEL}
                 open={session.phase === 'playing'}
+                walk={walk}
                 drag={drag}
                 opened={opened}
                 refused={refused}

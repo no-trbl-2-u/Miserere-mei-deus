@@ -4,24 +4,29 @@
  * them, and him where he stands.
  */
 
-import { afterEach, describe, expect, it } from '@jest/globals';
+import { describe, expect, it, jest } from '@jest/globals';
 import { render, screen, within } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
-import { settingsStore } from '@/state/settings';
-import { withAllProviders } from '@/test-utils/withAllProviders';
+import { selectHazardRoadShort } from '@/state/presenters/hazard-road.engine';
+import { createSettingsStore } from '@/state/settings';
+import { NO_STORAGE, withAllProviders } from '@/test-utils/withAllProviders';
 
 import { HazardRoad, type HazardRoadProps } from '../HazardRoad';
 import { ROAD_CASES, breakwaterRoadGoal } from '../road.cases';
+
+const mockRepeat = jest.fn();
+jest.mock('react-native-reanimated', () => {
+    const actual = jest.requireActual<Record<string, unknown>>('react-native-reanimated');
+    return { ...actual, __esModule: true, withRepeat: (v: unknown) => { mockRepeat(); return v; } };
+});
 
 function mount(props: Partial<HazardRoadProps> & Pick<HazardRoadProps, 'goal'>) {
     return render(withAllProviders(<HazardRoad force={0} escape={0} width={390} height={430} {...props} />).tree);
 }
 const pieces = (kind: string, state: string) => screen.queryAllByTestId(new RegExp(`^hazard-road-${kind}-\\d+-${state}$`)).length;
 const words = (id: string) => within(screen.getByTestId(id)).queryAllByText(/./).map((t) => [t.props.children].flat().join(''));
-
-afterEach(() => settingsStore.set({ reducedMotion: 'system' }));
 
 describe('the hazard road', () => {
     it('two goals: a step per FORCE, a lamp per ESCAPE, the rest marked (341 A8)', () => {
@@ -100,10 +105,29 @@ describe('the hazard road', () => {
         expect(top()).toBeLessThan(foot - 250);
     });
 
+    it('a sign stands over him where the road ran out, with the picture of what was missing', () => {
+        const box = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style);
+        mount({ goal: [18, 10], force: 9, escape: 10, walked: 0.5, short: selectHazardRoadShort([18, 10], { force: 9, escape: 10 }) });
+        expect(words('hazard-road-sign')).toEqual(['9 short']);
+        expect(screen.getByTestId('hazard-road-short').props.accessibilityLabel).toBe('Steps: 9 short');
+        const [sign, figure] = [box('hazard-road-sign'), box('hazard-road-figure')];
+        expect(Number(sign.top) + Number(sign.height)).toBeLessThan(Number(figure.top));
+        expect(Number(sign.left)).toBeGreaterThan(0);
+        expect(Number(sign.left) + Number(sign.width)).toBeLessThan(390);
+        screen.unmount();
+        mount({ goal: 13, walked: 1, short: null });
+        expect(screen.queryByTestId('hazard-road-sign')).toBeNull();
+    });
+
     it('reduced motion holds the preview still', () => {
-        settingsStore.set({ reducedMotion: 'on' });
-        mount({ goal: 13, gain: { force: 3, escape: 0 } });
-        expect(StyleSheet.flatten(screen.getByTestId('hazard-road-preview').props.style).opacity).toBe(0.95);
+        const breathes = (reducedMotion: 'on' | 'off') => {
+            const settings = createSettingsStore({ storage: NO_STORAGE, initial: { reducedMotion } });
+            mockRepeat.mockClear();
+            render(withAllProviders(<HazardRoad goal={13} force={0} escape={0} gain={{ force: 3, escape: 0 }} width={390} height={430} />, { settings }).tree);
+            screen.unmount();
+            return mockRepeat.mock.calls.length > 0;
+        };
+        expect([breathes('off'), breathes('on')]).toEqual([true, false]);
     });
 
     it('the gallery holds the seven goals first, then the odd cases', () => {
