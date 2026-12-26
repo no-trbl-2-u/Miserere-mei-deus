@@ -3,7 +3,7 @@ import { View, Text, Pressable } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { ActionIcon } from '@/components/ActionIcon';
-import { ACTION_ICON_BY_TYPE, NODE_KIND_LABEL, nodePurseLines, type ExplorationNode, type ExplorationOption } from '@/state/presenters/exploration.engine';
+import { ACTION_ICON_BY_TYPE, NODE_KIND_LABEL, nodePurseLines, nodeWarningLine, type ExplorationNode, type ExplorationOption } from '@/state/presenters/exploration.engine';
 import { SHUT_ROAD_HEAD, shutRoadQuestLine } from '@/state/presenters/quest.copy';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
@@ -31,7 +31,8 @@ interface NodeConfirmPanelProps {
  * node, briefly explains what it is, and offers a Confirm button to travel
  * there. Confirm commits the move; Cancel clears the selection. At a node
  * that can charge shillings it prints the purse, so the player reads it
- * before the walk rather than inside.
+ * before the walk rather than inside. At the door of a boss above the
+ * player's level it says both levels, and still travels on one tap.
  */
 export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, emptyMessage }: NodeConfirmPanelProps) {
     const base = useStyles();
@@ -92,6 +93,7 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
     const kindLabel = NODE_KIND_LABEL[selected.type];
     const iconKey = ACTION_ICON_BY_TYPE[selected.type] ?? 'sword';
     const purse = nodePurseLines(selected);
+    const warning = nodeWarningLine(selected);
 
     return (
         <View style={styles.panel} testID="node-confirm-panel">
@@ -100,11 +102,15 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
                 <View style={styles.iconWrap}>
                     <ActionIcon kind={iconKey} size={22} color={iconInk} />
                 </View>
-                <View style={styles.text}>
+                {/* Read as one with a warning in it, so a screen reader hears it with the place. */}
+                <View style={styles.text} accessible={warning !== null} testID="node-confirm-text">
                     <Text style={styles.kind}>{kindLabel}</Text>
                     <Text style={styles.name} numberOfLines={1}>{selected.label}</Text>
                     {selected.description.length > 0 && (
                         <Text style={styles.blurb} numberOfLines={2}>{selected.description}</Text>
+                    )}
+                    {warning !== null && (
+                        <Text style={styles.warning} testID="node-confirm-warning">{warning}</Text>
                     )}
                     {purse !== null && (
                         <Text style={styles.purse} testID="node-confirm-purse">
@@ -131,6 +137,7 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
                     onPress={onConfirm}
                     accessibilityRole="button"
                     accessibilityLabel={`Travel to ${selected.label}`}
+                    accessibilityHint={warning ?? undefined}
                     testID="node-confirm-go"
                     style={[styles.confirm, btn?.box]}
                 >
@@ -162,6 +169,7 @@ const useVellumStyles = makeStyles(() => ({
     kind: { color: VELLUM_OXBLOOD },
     name: { color: VELLUM_INK },
     blurb: { color: INK_SOFT },
+    warning: { color: VELLUM_OXBLOOD },
     purse: { color: VELLUM_INK },
     purseShort: { color: VELLUM_OXBLOOD },
     buttonBox: {
@@ -222,6 +230,13 @@ const useStyles = makeStyles((AXM) => ({
         fontSize: 12,
         color: AXM.bone,
         marginTop: 2,
+    },
+    warning: {
+        fontFamily: TYPE_ROLES.narration.fontFamily,
+        fontSize: 13,
+        lineHeight: 17,
+        color: AXM.blood,
+        marginTop: 5,
     },
     purse: {
         fontFamily: TYPE_ROLES.count.fontFamily,

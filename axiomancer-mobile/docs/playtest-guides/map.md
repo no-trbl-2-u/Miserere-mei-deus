@@ -23,6 +23,7 @@
 | `node-<id>-road-back` | The dashed ring on a visited node next door |
 | `node-confirm-shut-reason` | The panel's reason for a road a quest holds shut |
 | `node-confirm-panel` | Selected-node sheet |
+| `node-confirm-warning` | On a place that holds a boss, below his level: your level and his, and that there is no leaving. It locks nothing |
 | `node-confirm-go` | TRAVEL HERE |
 | `node-confirm-cancel` | Close the sheet |
 | `quest-tracker` / `quest-tracker-row-<quest>` | The quest card at the map's foot: each errand on up to two lines. A tap opens the memoir |

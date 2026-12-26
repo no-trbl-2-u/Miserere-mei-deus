@@ -69,6 +69,7 @@ const BATTLE = {
     leagues: 'near',
     purse: null,
     cheapestWork: null,
+    warning: null,
 } as never;
 
 /** Every `color` a rendered Text carries, with its words, flattened. */
