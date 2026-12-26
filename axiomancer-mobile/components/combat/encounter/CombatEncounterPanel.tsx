@@ -38,7 +38,7 @@ import {
 
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
 import { FreeMarkLegend } from '@/components/combat/encounter/FreeFaceMark';
-import { CardTag, CombatBoard, CombatCardFace, OutcomeText, HAND_CARD_W, HAND_CARD_H, type DragController, type DragPayload, type Rect } from '@/components/combat/encounter/CombatBoard';
+import { CardTag, cardStuck, CombatBoard, CombatCardFace, GreyCard, OutcomeText, HAND_CARD_W, HAND_CARD_H, type DragController, type DragPayload, type Rect } from '@/components/combat/encounter/CombatBoard';
 import { useDragInterruptRecovery } from '@/components/combat/encounter/useDragInterruptRecovery';
 import { startDragSpan, type DragSpanEnd, type DragSpanKind, type DragSpanOutcome } from '@/lib/monitoring';
 import { type CombatFx } from '@/components/combat/encounter/CombatCombatantPane';
@@ -1462,7 +1462,9 @@ export function CombatEncounterPanel({
                     {ghostPayload.type === 'card' ? (
                         // The dragged card keeps its real face, and says why its die line is shut.
                         <>
-                            <CombatCardFace card={ghostPayload.card} width={HAND_CARD_W} height={HAND_CARD_H} struck={struckDiscard(ghostPayload.card)} />
+                            <GreyCard on={vm.diceRolled && cardStuck(ghostPayload.card, vm.dice) !== null}>
+                                <CombatCardFace card={ghostPayload.card} width={HAND_CARD_W} height={HAND_CARD_H} struck={struckDiscard(ghostPayload.card)} />
+                            </GreyCard>
                             <CardTag text={cardTagText(ghostPayload.card)} />
                         </>
                     ) : (

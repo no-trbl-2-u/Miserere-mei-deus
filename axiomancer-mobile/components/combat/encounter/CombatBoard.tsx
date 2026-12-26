@@ -53,6 +53,7 @@ import type {
 } from '@/state/presenters/combat-encounter.engine';
 import { upgradeLevel, type SecondDieOffer } from '@mechanics';
 import { cardTagText, dieCanPowerCardVM, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
+import type { ProgramPlayVM } from '@/state/presenters/card-program.engine';
 import { compactFree } from './free-value';
 export { compactFree };
 import { drawnFreeFace, FreeFaceMark } from './FreeFaceMark';
@@ -215,12 +216,11 @@ export function resolveDieDropTarget(
 /**
  * What a card dropped on the play area does. Pure, so a
  * test can ask it for every row of the spec's table.
- *   · 'refuse' — neither line can be played now (the engine would refuse both).
+ *   · 'stand'  — neither line can be played now (`cardStuck`): the card goes
+ *     back to the hand and stands there with the reason on its tag.
  *   · 'stage'  — at least one unspent die in the tray could power the card, so
  *     it waits for APPLY or END TURN and the player may still drag that die on.
  *     A die another staged card holds still counts, hence no pending-die input.
- *     A card with a blocked free line and a playable paid line and no die also
- *     stages, as it did before: only the player can give it a die.
  *   · 'play'   — nothing in the tray could power it and its free line is open,
  *     so staging buys nothing: it plays FREE on landing (the APPLY-with-no-die
  *     call). A die that matches in colour but cannot go on the card because
@@ -230,17 +230,35 @@ export function resolveDieDropTarget(
  * "Could power it" is `dieCanPowerCardVM` over the UNSPENT dice, the same rule
  * `resolveDieDropTarget` applies; a grey card takes every die.
  */
-export type CardDropVerdict = 'refuse' | 'stage' | 'play';
-export function resolveCardDrop(
-    card: { stance: string; play?: { freeBlock: string | null; paidBlock: string | null; payOff?: number } | null },
-    dice: readonly { color: string; isX?: boolean; face?: 'special' | 'mana' | 'miss'; spent: boolean }[],
-): CardDropVerdict {
-    const freeBlock = card.play?.freeBlock ?? null;
-    const paidBlock = card.play?.paidBlock ?? null;
-    if (freeBlock && paidBlock) return 'refuse';
+export type CardDropVerdict = 'stand' | 'stage' | 'play';
+type DropCard = { stance: string; play?: Partial<ProgramPlayVM> | null };
+type DropDie = { color: string; isX?: boolean; face?: 'special' | 'mana' | 'miss'; spent: boolean };
+const dieFits = (card: DropCard, dice: readonly DropDie[]): boolean =>
+    dice.some((d) => !d.spent && dieCanPowerCardVM(d, card.stance));
+export function resolveCardDrop(card: DropCard, dice: readonly DropDie[]): CardDropVerdict {
     if (card.play?.payOff !== undefined) return 'stage';
-    const hasDie = !paidBlock && dice.some((d) => !d.spent && dieCanPowerCardVM(d, card.stance));
-    return hasDie || freeBlock ? 'stage' : 'play';
+    if (cardStuck(card, dice) !== null) return 'stand';
+    return !card.play?.paidBlock && dieFits(card, dice) ? 'stage' : 'play';
+}
+
+/**
+ * Why a card can be played by neither line now, as its tag says it, or null
+ * when one line is open: the FREE line is refused, and the die line is refused
+ * too or no unspent die in the tray fits it. A tap, a drop and the grey face
+ * all read this. A Barnacle is outside every refusal.
+ */
+export function cardStuck(card: DropCard, dice: readonly DropDie[]): string | null {
+    const play = card.play;
+    if (!play?.freeBlock || play.payOff !== undefined) return null;
+    if (!play.paidBlock && dieFits(card, dice)) return null;
+    if (play.shutBy === 'limit') return PROGRAM_COPY.stuckLimit;
+    // The die line's own cost: no die would open it.
+    if (play.paidDiscard) return PROGRAM_COPY.discardTag(play.paidDiscard.held);
+    if (play.paidBlock) return PROGRAM_COPY.stuckCost(play.paidBlock);
+    if (play.shutBy !== 'tangle') return PROGRAM_COPY.stuckCost(play.freeBlock);
+    // A grey card takes any die, so with one left it is never here.
+    const anyDie = dice.some((d) => !d.spent && dieCanPowerCardVM(d, 'any'));
+    return anyDie ? PROGRAM_COPY.stuckTangled(card.stance) : PROGRAM_COPY.stuckNoDie;
 }
 
 /**
@@ -601,7 +619,7 @@ export function dieGlossTerms(die: Pick<CombatDieVM, 'isX' | 'face' | 'cracked' 
 // Memoized: a card drag's pickup and drop re-render the board, and the tray's
 // GestureDetectors must not re-push their configs to the native module then.
 const DiceRow = React.memo(function DiceRow({
-    vm, dieGesture, draggingDieId, assignedDieIds, onGloss,
+    vm, dieGesture, draggingDieId, assignedDieIds, onGloss, onLanded,
 }: {
     vm: CombatViewModel;
     dieGesture: (die: CombatDieVM) => ReturnType<typeof Gesture.Exclusive> | ReturnType<typeof Gesture.LongPress>;
@@ -609,6 +627,8 @@ const DiceRow = React.memo(function DiceRow({
     assignedDieIds: Set<string>;
     /** Opens the X die's gloss on a tap (a live die opens its gloss on a long-press instead). */
     onGloss?: BoardGlossOpen;
+    /** Says whether every die of this roll lies still. Stable. */
+    onLanded?: (landed: boolean) => void;
 }) {
     const AXM = usePalette();
     const styles = useStyles();
@@ -639,7 +659,8 @@ const DiceRow = React.memo(function DiceRow({
         const s = tumblingIds.current;
         if (on) s.add(id); else s.delete(id);
         setAnyTumbling(s.size > 0);
-    }, []);
+        onLanded?.(s.size === 0);
+    }, [onLanded]);
 
     return (
         <View style={styles.diceRow} testID="combat-dice-tray" pointerEvents="box-none">
@@ -1195,6 +1216,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     // a card is staged or taken back; the touches below move it.
     const [standingUid, setStandingUid] = useState<string | null>(null);
     const standSettled = useRef(false);
+    const [diceLanded, setDiceLanded] = useState(true);
     useEffect(() => { setStandingUid(null); }, [vm.turnLabel, stagedKey]);
     useEffect(() => {
         standSettled.current = false;
@@ -1303,18 +1325,21 @@ export const CombatBoard = React.memo(function CombatBoard({
     // A card played out of the hand, by a drop on the play area or by the second
     // tap: `resolveCardDrop` decides for both. Latest-closure ref, because the
     // cached gestures and the drop read the tray at release.
-    const stageFromHand = useRef<(uid: string) => void>(() => undefined);
-    stageFromHand.current = (uid: string) => {
+    const stageFromHand = useRef<(uid: string, by: 'tap' | 'drop') => void>(() => undefined);
+    stageFromHand.current = (uid, by) => {
         const card = vm.hand.find((c) => c.uid === uid);
         const verdict = card ? resolveCardDrop(card, vm.dice) : 'stage';
-        // A card neither of whose lines can be played now is refused loudly at
-        // the stage, so it cannot sit staged holding a die.
-        if (card && verdict === 'refuse') {
+        // Neither line can be played now: a tap on the standing card does
+        // nothing, and a card dropped into play stands with the reason.
+        if (card && verdict === 'stand') {
+            if (by === 'tap') return;
             juiceHaptics.notify(Haptics.NotificationFeedbackType.Error);
-            setDropReject((prev) => ({ uid: '', reason: PROGRAM_COPY.blocked(card.name, card.play!.freeBlock!), n: prev.n + 1 }));
+            setStandingUid(uid);
+            AccessibilityInfo.announceForAccessibility(cardStuck(card, vm.dice) ?? '');
             flagShortfall(card.play!.freeShortfall);
             return;
         }
+        setStandingUid(null);
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
         // No die in the tray could power it: staging would only park the
         // card on the enemy until END TURN. Play it now, the way APPLY
@@ -1374,7 +1399,6 @@ export const CombatBoard = React.memo(function CombatBoard({
             return;
         }
         if (payload.from === 'hand') {
-            setStandingUid(null);
             const trashRect = await measureRect(trashRef);
             if (rectContains(trashRect, x, y, 18)) {
                 // A Curse cannot be scrapped: refuse it loudly, the way an
@@ -1385,12 +1409,12 @@ export const CombatBoard = React.memo(function CombatBoard({
                     return;
                 }
                 Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => undefined);
+                setStandingUid(null);
                 onDiscard(payload.uid); return;
             }
             const playRect = await measureRect(playAreaRef);
-            if (rectContains(playRect, x, y)) {
-                stageFromHand.current(payload.uid);
-            }
+            if (rectContains(playRect, x, y)) stageFromHand.current(payload.uid, 'drop');
+            else setStandingUid(null);
             // Drag that misses the play area is a no-op — the pan gesture already
             // fired, so the Exclusive hold and tap handlers are suppressed.
             return;
@@ -1446,12 +1470,12 @@ export const CombatBoard = React.memo(function CombatBoard({
     const tapHandJS = useCallback((uid: string) => {
         const does = resolveCardTap(standingRef.current, uid, standSettled.current);
         if (does === 'stand') standJS(uid);
-        else if (does === 'stage') stageFromHand.current(uid);
+        else if (does === 'stage') stageFromHand.current(uid, 'tap');
     }, [standJS]);
     // A screen reader reaches each of the three without a gesture.
     const handActionJS = useCallback((uid: string, action: string) => {
         if (action === 'stand') standJS(uid);
-        else if (action === 'stage') stageFromHand.current(uid);
+        else if (action === 'stage') stageFromHand.current(uid, 'drop');
         else if (action === 'read') inspectJS(uid);
     }, [standJS, inspectJS]);
     // Tap-to-power. With
@@ -1612,6 +1636,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     const standing = fan.findIndex((c) => c.uid === standingUid);
     const parted = standing < 0 ? null : standingFanLayout(screenW, n, standing);
     const reducedMotion = useReducedMotion();
+    // No card goes grey before the dice it is judged by have landed.
+    const stuckOf = (card: CombatCardVM): string | null => (vm.diceRolled && diceLanded ? cardStuck(card, vm.dice) : null);
     const draggingDieId = drag.active?.type === 'die' ? drag.active.dieId : null;
     const secondCue = stagedCards.reduce<number | null>((adds, c) => adds ?? secondCueFor(c.uid), null);
     // The full VM of the die in flight — the COLOR LAW dimming keys off its color.
@@ -1683,7 +1709,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     // what to do next.
     const hint = hintFlags && !restartNotice && secondCue === null && !(deadTray && stagedUnarmed)
         ? playHintDue(hintFlags, {
-            canStage: stagedCards.length === 0 && fan.some((c) => resolveCardDrop(c, vm.dice) !== 'refuse'),
+            canStage: stagedCards.length === 0 && fan.some((c) => resolveCardDrop(c, vm.dice) !== 'stand'),
             priceUnpaid: stagedUnarmed && stagedCards.some(dieCanPay),
             intentShown: vm.enemy.intent.type !== 'unknown',
             cannotAfford: vm.diceRolled && fan.some((c) => !c.play?.unscrappable && !dieCanPay(c)),
@@ -1952,7 +1978,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                     style={styles.trayLayer}
                     testID="combat-tray-layer"
                 >
-                    <DiceRow vm={vm} dieGesture={dieGesture} draggingDieId={draggingDieId} assignedDieIds={assignedDieIds} onGloss={openGloss} />
+                    <DiceRow vm={vm} dieGesture={dieGesture} draggingDieId={draggingDieId} assignedDieIds={assignedDieIds} onGloss={openGloss} onLanded={setDiceLanded} />
                 </View>
 
                 {/* signature rune column — left edge. A sibling of the tray
@@ -1999,6 +2025,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                                 liftedUid={liftedUid}
                                 partedX={parted ? parted[i] : null}
                                 standing={i === standing}
+                                stuck={stuckOf(card)}
                                 instant={reducedMotion}
                                 onAction={handActionJS}
                             />
@@ -2634,7 +2661,7 @@ const HAND_CARD_ACTIONS = [
  * both on the commit the drag ghost waits on. (Drag-perf hypothesis 1/4.)
  */
 export const FanCard = React.memo(function FanCard({
-    card, gesture, marginLeft, tilt, zIndex, liftedUid, partedX, standing, instant, onAction,
+    card, gesture, marginLeft, tilt, zIndex, liftedUid, partedX, standing, stuck, instant, onAction,
 }: {
     card: CombatCardVM;
     /** Cached per uid by the board — identity-stable for the card's life. */
@@ -2650,12 +2677,15 @@ export const FanCard = React.memo(function FanCard({
     partedX: number | null;
     /** This is the card that stands. */
     standing: boolean;
+    /** Why neither line can be played now (null = one can): the card is grey. */
+    stuck: string | null;
     /** Reduced motion: every move lands at once. */
     instant: boolean;
     /** Stable: runs one of `HAND_CARD_ACTIONS` on this card. */
     onAction: (uid: string, action: string) => void;
 }) {
     const uid = card.uid;
+    const tag = stuck ?? cardTagText(card);
     // Raise above the neighbours while in flight — on the outer node, the one
     // the fan's stacking compares.
     const restZ = standing ? STANDING_CARD_Z : zIndex;
@@ -2690,11 +2720,11 @@ export const FanCard = React.memo(function FanCard({
                 // screen-reader player gets it. This pressable is
                 // `accessible`, which collapses the face's own
                 // track label, so the word has to be said here.
-                accessibilityLabel={`${[card.name, RARITY_LABEL[rarityFor(card)], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}${cardTagText(card) ? ` ${cardTagText(card)}.` : ''}`}
+                accessibilityLabel={`${[card.name, RARITY_LABEL[rarityFor(card)], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}${tag ? ` ${tag.replace(/\.$/, '')}.` : ''}`}
                 accessibilityHint={HAND_CARD_COPY.hint}
             >
                 <Animated.View style={liftDimStyle}>
-                    <HandCard card={card} standing={standing} />
+                    <HandCard card={card} standing={standing} grey={stuck !== null} tag={tag} />
                 </Animated.View>
             </Animated.View>
         </GestureDetector>
@@ -2715,21 +2745,34 @@ export function CardTag({ text }: { text: string | null }) {
     );
 }
 
-function HandCard({ card, standing }: { card: CombatCardVM; standing: boolean }) {
+/** What a face may draw past its own edge, in points. */
+const GREY_REACH = 18;
+/** iOS filters no view to grey: there a wash stands in for it. */
+const FILTERS_GREY = Platform.OS !== 'ios';
+
+/**
+ * A card face drawn grey, corner badge and gold corners too, when `on`: it
+ * cannot be played now. The wrapper reaches past the face on every side, since
+ * a filter clips to its own box.
+ */
+export function GreyCard({ on, children }: { on: boolean; children: React.ReactNode }) {
     const styles = useStyles();
-    // A program card neither of whose lines can be played now reads dimmed
-    // and says so; the overlay (tap) gives the reasons.
-    const stuck = !!card.play?.freeBlock && !!card.play?.paidBlock;
+    // One tree either way, so a card turning grey never remounts its face.
     return (
-        <View style={stuck ? styles.handCardStuck : null}>
-            <CombatCardFace card={card} width={HAND_CARD_W} height={HAND_CARD_H} struck={standing ? struckDiscard(card) : null}>
-                {stuck ? (
-                    <View style={styles.stuckBadge} pointerEvents="none" testID="combat-card-stuck">
-                        <Text style={styles.stuckBadgeText} allowFontScaling={false}>{PROGRAM_COPY.cantPlay}</Text>
-                    </View>
-                ) : null}
-            </CombatCardFace>
-            {standing ? <CardTag text={cardTagText(card)} /> : null}
+        <View style={on ? [styles.greyCard, FILTERS_GREY ? styles.greyFiltered : styles.greyDimmed] : null} testID={on ? 'combat-card-grey' : undefined}>
+            {children}
+            {on && !FILTERS_GREY ? <View style={styles.greyWash} pointerEvents="none" /> : null}
+        </View>
+    );
+}
+
+function HandCard({ card, standing, grey, tag }: { card: CombatCardVM; standing: boolean; grey: boolean; tag: string | null }) {
+    return (
+        <View>
+            <GreyCard on={grey}>
+                <CombatCardFace card={card} width={HAND_CARD_W} height={HAND_CARD_H} struck={standing ? struckDiscard(card) : null} />
+            </GreyCard>
+            {standing ? <CardTag text={tag} /> : null}
         </View>
     );
 }
@@ -2897,16 +2940,15 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         ...StyleSheet.absoluteFillObject, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center',
         paddingHorizontal: HAND_FAN_BOARD_EDGE, paddingBottom: HAND_FAN_PAD_BOTTOM,
     },
-    // The hand card whose drag ghost is in flight — dimmed in place.
-    handCardStuck: { opacity: 0.6 },
-    stuckBadge: {
-        position: 'absolute', left: 6, right: 6, top: '42%', alignItems: 'center',
-        backgroundColor: 'rgba(0,0,0,0.8)', borderWidth: 1, borderColor: AXM.blood, borderRadius: 3, paddingVertical: 2,
-    },
+    // A card that cannot be played now. The padding holds what the face draws
+    // past its edges (the FREE pill, the gold corners) and the margin takes it back.
+    greyCard: { margin: -GREY_REACH, padding: GREY_REACH },
+    greyFiltered: { filter: 'grayscale(1) brightness(0.6)' },
+    greyDimmed: { opacity: 0.6 },
+    greyWash: { position: 'absolute', top: GREY_REACH, left: GREY_REACH, right: GREY_REACH, bottom: GREY_REACH, backgroundColor: AXM.ash, opacity: 0.35, borderRadius: 6 },
     // The tag sits on the picture, just over the die line it is about, the card's own width.
     cardTag: { position: 'absolute', left: 0, right: 0, bottom: SMALL_LEDGER_H + 2, backgroundColor: AXM.blood, paddingVertical: 3, paddingHorizontal: 4 },
     cardTagText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 12, lineHeight: 15, color: HUE.black, textAlign: 'center' },
-    stuckBadgeText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9, color: AXM.blood },
     typeTag: {
         position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center',
         backgroundColor: 'rgba(0,0,0,0.72)', paddingVertical: 1,
