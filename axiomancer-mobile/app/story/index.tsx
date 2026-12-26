@@ -15,6 +15,7 @@ import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 import { KitDivider, KitHeader } from '@/components/experience/KitBackdrop';
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { useGameState, useGameStore } from '@/state/GameStoreProvider';
 import { selectStoryPage, STORY_UNREAD_LABEL } from '@/state/presenters/story.engine';
@@ -61,7 +62,7 @@ export default function StoryScreen() {
                     <TouchableOpacity
                         accessibilityRole="button"
                         accessibilityLabel={vm.backLabel}
-                        onPress={() => router.back()}
+                        onPress={() => leaveScreen(router)}
                         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                         testID="story-back"
                     >

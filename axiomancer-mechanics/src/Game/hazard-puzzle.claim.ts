@@ -15,15 +15,10 @@
  */
 
 import type { HazardPuzzleOutcome } from '../World/Hazard/puzzle/hazard-puzzle.outcome';
+import { HAZARD_SCAR_FLAG_PREFIX } from '../World/Hazard/hazard-scar';
 import { grantItem } from '../Items/item-grant';
 import { gameReducer } from './game.reducer';
 import type { GameState } from './types';
-
-/**
- * Flag prefix for an unhealed hazard scar; the suffix is the max VITAE it
- * took. The same prefix mobile's live hazard claim writes and its rest reads.
- */
-export const HAZARD_SCAR_FLAG_PREFIX = 'hazard-scar:';
 
 /** Max VITAE a scar never pushes below (the live hazard claim's floor). */
 const MIN_MAX_VITAE = 5;

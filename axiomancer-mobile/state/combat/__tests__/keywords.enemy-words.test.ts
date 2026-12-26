@@ -22,7 +22,7 @@ const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
     leech: /race a LEECH on you/,
     tangle: /Pay for them with dice/,
     seized: /banked in the Reserve/,
-    barnacle: /Spend a body die on a card/,
+    barnacle: /SACRIFICE 15 to be rid of it, or spend a body die on another card/,
     shock: /GUARD still blocks the larger hit/,
     unbroken: /left when your turn ends, the clause pays at the start of your next turn.*Break the WARD and it pays nothing/,
 };

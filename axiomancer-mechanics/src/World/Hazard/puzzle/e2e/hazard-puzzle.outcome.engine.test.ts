@@ -6,7 +6,8 @@
 import { describe, expect, it } from 'vitest';
 
 import { rollCacheReward } from '../../../../Items/cache-reward';
-import { claimHazardPuzzleOutcome, HAZARD_SCAR_FLAG_PREFIX } from '../../../../Game/hazard-puzzle.claim';
+import { claimHazardPuzzleOutcome } from '../../../../Game/hazard-puzzle.claim';
+import { HAZARD_SCAR_FLAG_PREFIX } from '../../hazard-scar';
 import { createNewGameState, gameReducer } from '../../../../Game/game.reducer';
 import type { GameState } from '../../../../Game/types';
 import { HAZARD_TUNING } from '../../hazard.tuning';

@@ -33,8 +33,8 @@ jest.mock('@/lib/platform/router', () => ({
 const CARDS = ['grey-strike', 'grey-ward', 'grey-word'];
 
 /** A hurt player standing in a village with every counter. */
-function makeStore(currency: number): AppStore {
-    const store = createAppStore({ adapter: createMemoryAdapter() });
+function makeStore(currency: number, adapter = createMemoryAdapter()): AppStore {
+    const store = createAppStore({ adapter });
     const { player } = store.getState() as unknown as GameState;
     store.setState({
         player: {
@@ -105,6 +105,32 @@ describe('the village paid rest (NK1c A8)', () => {
         expect(screen.getByTestId('village-rest')).toBeTruthy();
         expect(screen.getByTestId('village-rest').props.accessibilityState).toEqual({ disabled: true });
         expect(screen.getByTestId('village-rest-refusal').props.children).toBe("you can't cover the 6 it costs");
+    });
+
+    it('mends a hazard scar at full VITAE, and the save keeps it mended', () => {
+        const adapter = createMemoryAdapter();
+        const store = makeStore(20, adapter);
+        store.setState({
+            player: { ...playerOf(store), health: 95, maxHealth: 95 },
+            flags: ['hazard-scar:5'],
+        } as never);
+        renderRest(store);
+        expect(screen.getByTestId('village-rest').props.accessibilityState).toEqual({ disabled: false });
+        expect(screen.getByTestId('village-rest-effect').props.children).toBe('restores 5 VITAE');
+        fireEvent.press(screen.getByTestId('village-rest'));
+        expect(playerOf(store)).toMatchObject({ health: 100, maxHealth: 100, currency: 14 });
+        expect((store.getState() as unknown as GameState).flags).toEqual([]);
+        const saved = adapter.load()!;
+        expect(saved.player).toMatchObject({ health: 100, maxHealth: 100, currency: 14 });
+        expect(saved.flags).toEqual([]);
+    });
+
+    it('refuses an unscarred player at full VITAE', () => {
+        const store = makeStore(20);
+        store.setState({ player: { ...playerOf(store), health: 100 } } as never);
+        renderRest(store);
+        expect(screen.getByTestId('village-rest').props.accessibilityState).toEqual({ disabled: true });
+        expect(screen.getByTestId('village-rest-refusal').props.children).toBe('your VITAE is already full');
     });
 });
 

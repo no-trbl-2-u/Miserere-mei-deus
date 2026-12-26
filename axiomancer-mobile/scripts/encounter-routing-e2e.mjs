@@ -23,6 +23,11 @@
 // route to; `DebugTriggerEncounter.test.tsx` covers the inline-grant
 // contract at the unit level instead.)
 //
+// It also pins that no screen strands the player (spec 339): the browser's
+// Back out of an open session brings its screen back, a session screen opened
+// by its address with no session ends on the map, and character select's X
+// ends on the title.
+//
 // Usage:
 //   node scripts/encounter-routing-e2e.mjs                  # export + run
 //   AXM_FORCE_EXPORT=1 node scripts/...       # re-export (else .smoke-dist is reused on a stamp hit)
@@ -188,6 +193,54 @@ async function checkButton(page, baseUrl, c) {
         .catch(() => fail(`${c.button} routed to ${c.route} but '${c.landing}' never rendered`))
 
     log(`${c.button}: opened ${c.name} at ${c.route}`)
+
+    // The browser's own Back, twice: an open session's screen comes back each time.
+    for (let k = 1; k <= 2; k += 1) {
+        await page.evaluate(() => {
+            globalThis.__AXM_LEFT__ = false
+            addEventListener('popstate', () => { globalThis.__AXM_LEFT__ = true }, { once: true })
+            history.back()
+        })
+        await page.waitForFunction(() => globalThis.__AXM_LEFT__ === true, null, { timeout: 5000 })
+        await page
+            .waitForURL((url) => url.pathname === c.route, { timeout: 5000 })
+            .catch(() => fail(`Back ${k} out of ${c.route} left the player on ${new URL(page.url()).pathname}`))
+        // Settled, not mid-flight: still there, and drawn, a moment later.
+        await page.waitForTimeout(500)
+        if (new URL(page.url()).pathname !== c.route) fail(`Back ${k}: ${c.route} came back and left again`)
+        const shown = await page.getByTestId(c.landing).filter({ visible: true }).count()
+        if (shown !== 1) fail(`Back ${k}: ${c.route} shows '${c.landing}' ${shown} times`)
+    }
+    log(`${c.button}: Back brings ${c.route} back`)
+}
+
+/** Session routes a reload or a typed address can open with no session to show. */
+const SESSION_ROUTES = [
+    '/hazard', '/cache', '/rest', '/quest', '/travel', '/chapter-complete', '/blacksmith',
+    '/village', '/village/shop', '/dialogue', '/cutscene', '/combat-encounter', '/item-reward', '/card-reward',
+]
+
+/** Opened by its address with nothing behind it, a session screen gives way to the map. */
+async function checkColdRoute(page, baseUrl, route) {
+    await page.goto(`${baseUrl}${route}`, { waitUntil: 'networkidle' })
+    // A fresh run's first scene may open over the map at once, so ask that the map is there, not on top.
+    await page
+        .getByTestId('map-canvas-wrapper')
+        .first()
+        .waitFor({ state: 'attached', timeout: 15000 })
+        .catch(() => fail(`${route} opened cold is a dead end (at ${new URL(page.url()).pathname})`))
+    const at = new URL(page.url()).pathname
+    if (at === route && route !== '/cutscene') fail(`${route} opened cold never left`)
+    log(`${route}: opened cold, ends on the map`)
+}
+
+async function checkCharacterSelect(page, baseUrl) {
+    await page.goto(`${baseUrl}/character-select?slot=1`, { waitUntil: 'networkidle' })
+    await page.getByTestId('character-select-back').click()
+    await page
+        .waitForURL((url) => url.pathname === '/', { timeout: 10000 })
+        .catch(() => fail(`character select's X left the player on ${new URL(page.url()).pathname}`))
+    log('/character-select: opened cold, its X ends on the title')
 }
 
 // ---------------------------------------------------------------------------
@@ -215,7 +268,15 @@ async function main() {
             await checkButton(page, baseUrl, c)
             await context.close()
         }
-        log('ALL PASS — every minigame trigger routed to its screen')
+        for (const route of SESSION_ROUTES) {
+            const context = await browser.newContext({ viewport: VIEWPORT, hasTouch: false })
+            await checkColdRoute(await context.newPage(), baseUrl, route)
+            await context.close()
+        }
+        const context = await browser.newContext({ viewport: VIEWPORT, hasTouch: false })
+        await checkCharacterSelect(await context.newPage(), baseUrl)
+        await context.close()
+        log('ALL PASS — every minigame trigger routed to its screen, Back brings it back, and no screen is a dead end')
     } finally {
         await browser.close()
         server.close()

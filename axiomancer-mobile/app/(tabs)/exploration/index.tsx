@@ -20,7 +20,7 @@ import {
     type ExplorationOption,
 } from '@/state/presenters/exploration.engine';
 import { selectHasAnyActiveSession } from '@/state/presenters/navigation.engine';
-import { SEALED_NODE_TIP } from '@/state/presenters/narration.copy';
+import { FAR_NODE_TIP, NO_ROAD_NODE_TIP } from '@/state/presenters/narration.copy';
 import { selectIsInCombat } from '@mechanics';
 import { lookOf } from '@/components/experience/looks';
 import { BAND_BLACK } from '@/components/exploration/wildsInk';
@@ -171,9 +171,9 @@ export default function ExplorationScreen() {
         if (node.kind === 'locked') {
             // A road blocked by a questline's lock or gate says why on the
             // confirm panel (the quest named, no way to travel); any other
-            // locked node is simply out of reach.
+            // locked node says whether it is only far or has no road to it.
             if (node.blockedReason) setSelectedNodeId((prev) => (prev === node.id ? null : node.id));
-            else setNodeTip(SEALED_NODE_TIP);
+            else setNodeTip(node.outOfReach === 'far' ? FAR_NODE_TIP : NO_ROAD_NODE_TIP);
             return;
         }
         if (node.kind === 'completed') {
@@ -203,7 +203,8 @@ export default function ExplorationScreen() {
                 if (actions.walkTo(node.id).moved) setNodeTip(node.label);
                 return;
             }
-            setNodeTip('walked already');
+            // Cut off: the only road back is shut (an elite stands on it again).
+            setNodeTip(NO_ROAD_NODE_TIP);
             return;
         }
         if (node.kind === 'current') {

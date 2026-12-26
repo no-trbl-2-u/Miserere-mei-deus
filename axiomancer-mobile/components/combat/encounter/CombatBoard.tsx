@@ -222,17 +222,19 @@ export function resolveDieDropTarget(
  *     so staging buys nothing: it plays FREE on landing (the APPLY-with-no-die
  *     call). A die that matches in colour but cannot go on the card because
  *     its paid line is blocked does not count (T open call #1).
+ * A Barnacle always stages: its price must show before APPLY takes it.
  * "Could power it" is `dieCanPowerCardVM` over the UNSPENT dice, the same rule
  * `resolveDieDropTarget` applies; a grey card takes every die.
  */
 export type CardDropVerdict = 'refuse' | 'stage' | 'play';
 export function resolveCardDrop(
-    card: { stance: string; play?: { freeBlock: string | null; paidBlock: string | null } | null },
+    card: { stance: string; play?: { freeBlock: string | null; paidBlock: string | null; payOff?: number } | null },
     dice: readonly { color: string; isX?: boolean; face?: 'special' | 'mana' | 'miss'; spent: boolean }[],
 ): CardDropVerdict {
     const freeBlock = card.play?.freeBlock ?? null;
     const paidBlock = card.play?.paidBlock ?? null;
     if (freeBlock && paidBlock) return 'refuse';
+    if (card.play?.payOff !== undefined) return 'stage';
     const hasDie = !paidBlock && dice.some((d) => !d.spent && dieCanPowerCardVM(d, card.stance));
     return hasDie || freeBlock ? 'stage' : 'play';
 }
@@ -671,6 +673,15 @@ const DiceRow = React.memo(function DiceRow({
 
 // ── Staged card (die socket · fused APPLY ribbon) ────────────────────────────
 
+/** The amount stepper's − and +, in points: full-size targets, two abreast on
+ *  the narrowest staged card (92). */
+export const X_STEP_MIN_W = 44;
+export const X_STEP_H = 36;
+/** How far the APPLY ribbon's touch area reaches past the ribbon; under the
+ *  stepper not upward, where the buttons are. */
+const APPLY_SLOP = 8;
+const APPLY_SLOP_UNDER_STEPPER = { top: 0, bottom: APPLY_SLOP, left: APPLY_SLOP, right: APPLY_SLOP };
+
 export const StagedCard = React.memo(function StagedCard({
     card, assignedDie, onApply, gesture, register, compact = false, popKey = 0, socketPulse = false,
     dropIneligible = false, rejectKey = 0, freeProminent = false, x = null, onX, onRefuse, onRefuseDiscard,
@@ -741,8 +752,12 @@ export const StagedCard = React.memo(function StagedCard({
     // the reason and refuses the tap (a die does not change a FREE refusal).
     const blocked = card.play ? (armed ? card.play.paidBlock : card.play.freeBlock) : null;
     const xRange = armed ? card.play?.xRange ?? null : null;
+    const stepping = xRange !== null && x !== null;
+    const payOff = card.play?.payOff;
     const applyLabel = blocked
         ? `✕ ${blocked}`
+        : payOff !== undefined
+        ? PROGRAM_COPY.payOff(payOff)
         : !armed
         ? 'APPLY · FREE'
         : secondDie
@@ -788,7 +803,7 @@ export const StagedCard = React.memo(function StagedCard({
                     {/* die socket notched into the top-right corner: dashed target while
                         empty (highlighted during a die drag), the assigned die once armed. */}
                     {/* testID must NOT share the `combat-die-` prefix (e2e drags dice by prefix) */}
-                    <View style={[styles.dieSocket, socketPulse && !assignedDie ? { transform: [{ scale: 1.12 }] } : null]} testID={assignedDie ? undefined : `combat-socket-${card.uid}`}>
+                    {payOff !== undefined ? null : <View style={[styles.dieSocket, socketPulse && !assignedDie ? { transform: [{ scale: 1.12 }] } : null]} testID={assignedDie ? undefined : `combat-socket-${card.uid}`}>
                         {assignedDie ? (
                             <View testID="combat-staged-die">
                                 {/* The socket's copy answers to its OWN id — the prefix
@@ -802,7 +817,7 @@ export const StagedCard = React.memo(function StagedCard({
                                 <Text style={[styles.dieSocketGlyph, socketPulse ? { color: AXM.sulfur } : null]}>⬡</Text>
                             </View>
                         )}
-                    </View>
+                    </View>}
                   </Animated.View>
                   </Animated.View>
                 </Animated.View>
@@ -844,20 +859,24 @@ export const StagedCard = React.memo(function StagedCard({
                     )}
                 </View>
             ) : null}
-            {xRange && x !== null ? (
+            {stepping ? (
                 <View style={[styles.xRow, { width: cardW }]} testID={`combat-x-${card.uid}`}>
-                    <Pressable onPress={() => onX?.(card.uid, -1)} hitSlop={6} accessibilityRole="button" accessibilityLabel={PROGRAM_COPY.xLess} testID={`combat-x-less-${card.uid}`}>
-                        <Text style={styles.xStep}>−</Text>
-                    </Pressable>
                     {/* The label gives way first; the amount never shrinks, so a
                         two-digit amount is never the part that is cut. */}
                     <View style={styles.xMiddle}>
                         <Text style={styles.xLabel} numberOfLines={1} testID={`combat-x-label-${card.uid}`}>{PROGRAM_COPY.xLabel}</Text>
                         <Text style={styles.xAmount} numberOfLines={1} testID={`combat-x-value-${card.uid}`}>{String(x)}</Text>
                     </View>
-                    <Pressable onPress={() => onX?.(card.uid, 1)} hitSlop={6} accessibilityRole="button" accessibilityLabel={PROGRAM_COPY.xMore} testID={`combat-x-more-${card.uid}`}>
-                        <Text style={styles.xStep}>+</Text>
-                    </Pressable>
+                    {/* Each button is its whole touch area: no hitSlop, so
+                        neither reaches the other or the ribbon below. */}
+                    <View style={styles.xSteps}>
+                        <Pressable onPress={() => onX?.(card.uid, -1)} style={styles.xStep} accessibilityRole="button" accessibilityLabel={PROGRAM_COPY.xLess} testID={`combat-x-less-${card.uid}`}>
+                            <Text style={styles.xStepGlyph}>−</Text>
+                        </Pressable>
+                        <Pressable onPress={() => onX?.(card.uid, 1)} style={styles.xStep} accessibilityRole="button" accessibilityLabel={PROGRAM_COPY.xMore} testID={`combat-x-more-${card.uid}`}>
+                            <Text style={styles.xStepGlyph}>+</Text>
+                        </Pressable>
+                    </View>
                 </View>
             ) : null}
             <Pressable
@@ -874,10 +893,13 @@ export const StagedCard = React.memo(function StagedCard({
                 testID={`combat-apply-${card.uid}`}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !!blocked }}
-                accessibilityLabel={blocked ? `Cannot apply: ${blocked}` : armed ? `Apply powered: ${card.bottomActionText}` : `Apply free: ${card.topActionText}`}
-                hitSlop={8}
+                accessibilityLabel={blocked ? `Cannot apply: ${blocked}` : payOff !== undefined ? PROGRAM_COPY.payOffA11y(card.name, payOff) : armed ? `Apply powered: ${card.bottomActionText}` : `Apply free: ${card.topActionText}`}
+                // Under the amount stepper the ribbon's touch area stops at its
+                // own top edge, so − and + share none of it.
+                hitSlop={stepping ? APPLY_SLOP_UNDER_STEPPER : APPLY_SLOP}
                 style={[
                     styles.applyRibbon,
+                    stepping && { marginTop: 0 },
                     { borderColor: armed ? armedColor : AXM.bone, backgroundColor: armed ? 'rgba(91,191,106,0.16)' : 'rgba(0,0,0,0.55)', width: cardW },
                     // Dead-tray telegraph: the FREE line is the live out — the
                     // ribbon lights sulfur so it reads as THE button to press.
@@ -2397,10 +2419,12 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         testID="combat-card-face-ledger"
                     >
                         <View style={styles.paidGroupLarge}>
-                            <View style={[styles.paidLead, { height: paidRowH }]} testID="combat-card-face-cube">
-                                <StanceCube color={band} size={ledgerCube} />
-                                <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>:</Text>
-                            </View>
+                            {f.dieless ? null : (
+                                <View style={[styles.paidLead, { height: paidRowH }]} testID="combat-card-face-cube">
+                                    <StanceCube color={band} size={ledgerCube} />
+                                    <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>:</Text>
+                                </View>
+                            )}
                             <View style={styles.paidColumn}>
                                 <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
                             </View>
@@ -2413,12 +2437,14 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         testID="combat-card-face-ledger"
                     >
                         {/* The die leads the line: `<die>: <PAID line>`, the text beside it. */}
-                        <View style={[styles.paidLead, styles.paidLeadSmall, { height: paidRowH }]} testID="combat-card-face-cube">
-                            <StanceCube color={band} size={ledgerCube} />
-                            <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>
-                                :
-                            </Text>
-                        </View>
+                        {f.dieless ? null : (
+                            <View style={[styles.paidLead, styles.paidLeadSmall, { height: paidRowH }]} testID="combat-card-face-cube">
+                                <StanceCube color={band} size={ledgerCube} />
+                                <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>
+                                    :
+                                </Text>
+                            </View>
+                        )}
                         <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
                     </View>
                 )}
@@ -2704,14 +2730,18 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     },
     typeTagText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 8, color: AXM.sulfur },
     typeTagTextLarge: { fontSize: 12 },
-    xRow: {
-        flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 2,
-        paddingHorizontal: 8, paddingVertical: 2, backgroundColor: 'rgba(0,0,0,0.65)', borderRadius: 4,
+    // The amount over its two buttons. The padding under the buttons is the gap
+    // that keeps them clear of the APPLY ribbon.
+    xRow: { marginTop: 2, paddingTop: 2, paddingBottom: 6, backgroundColor: 'rgba(0,0,0,0.65)', borderRadius: 4 },
+    xSteps: { flexDirection: 'row', justifyContent: 'space-between', gap: 4, marginTop: 2 },
+    xStep: {
+        flex: 1, minWidth: X_STEP_MIN_W, height: X_STEP_H, alignItems: 'center', justifyContent: 'center',
+        borderWidth: 1, borderColor: AXM.ash, borderRadius: 4,
     },
-    xStep: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 16, lineHeight: 18, color: AXM.sulfur, paddingHorizontal: 4 },
-    // The middle: label then amount, centred between the buttons. `minWidth: 0`
+    xStepGlyph: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 20, lineHeight: 24, color: AXM.sulfur },
+    // The middle: label then amount, centred over the buttons. `minWidth: 0`
     // lets the label shrink inside the row; the amount keeps its own width.
-    xMiddle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', flexShrink: 1, minWidth: 0 },
+    xMiddle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minWidth: 0, paddingHorizontal: 8 },
     xLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 10, color: AXM.parchment, flexShrink: 1, minWidth: 0, marginRight: 4 },
     xAmount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 10, color: AXM.parchment, flexShrink: 0 },
     globalsRow: {

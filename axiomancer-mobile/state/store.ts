@@ -80,8 +80,8 @@ export interface MobileNotificationsSlice {
  * Mobile-only Hazard minigame slice. Holds the active hazard
  * session (engine: `axiomancer-mechanics` World/Hazard; mobile glue:
  * `state/hazard/store-actions.ts`) — `null` outside a hazard.
- * Sessions are transient by design: abandoning mid-hazard forfeits
- * progress. The persistent piece (the player's hazard action deck)
+ * Sessions are transient by design: a reload opens the hazard again from its
+ * start. The persistent piece (the player's hazard action deck)
  * rides `GameState.flags` via the package's deck-flags codec.
  *
  * `puzzle` is the one-round board a puzzle hazard node opens instead (phase
@@ -92,6 +92,8 @@ export interface MobileHazardSlice {
     session: HazardSessionState | null;
     puzzle?: HazardPuzzleNodePlay | null;
     line?: string | null;
+    /** The map node whose arrival opened it, unspent until the claim (`state/hosted-place.ts`); none for a dev or labyrinth one. */
+    arrival?: string | null;
 }
 
 /**
@@ -104,6 +106,8 @@ export interface MobileHazardSlice {
  */
 export interface MobileRestSlice {
     session: RestChoiceSession | null;
+    /** The map node whose arrival opened it, unspent until the claim (`state/hosted-place.ts`). */
+    arrival?: string | null;
 }
 
 /**
@@ -158,10 +162,13 @@ export interface MobileTravelSlice {
  * Mobile-only Loot-cache-choice encounter slice ("The Reliquary"). Holds
  * the active two-offer session (engine: World/LootCacheChoice) — `null`
  * outside one. The engine deals in real `Item`s directly (no opaque-ref
- * indirection).
+ * indirection). A session in its `outcome` phase is already paid: the TAKE
+ * paid it.
  */
 export interface MobileCacheSlice {
     session: LootCacheChoiceSession | null;
+    /** The map node whose arrival opened it, unspent until the TAKE (`state/hosted-place.ts`). */
+    arrival?: string | null;
 }
 
 /**
@@ -210,9 +217,9 @@ export interface MobileLabyrinthSlice {
  * reward the player has already earned: the offer is rolled once per won
  * encounter, held until the player picks or skips, and cleared on claim.
  *
- * Transient by design — the CLAIM is what persists (`addRewardCard` onto
- * `Character.combatRewardCards`, followed by an explicit `save()`), not the
- * pending offer.
+ * The open pick is saved beside it as `GameState.owedCardReward`, written with
+ * the win and dropped by the claim, so a reload shows the same offers
+ * (`reopenOwedRewardAction`).
  */
 export interface MobileCombatRewardSlice {
     /** Card ids offered by the current draft; empty when no draft is open. */

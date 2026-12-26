@@ -14,7 +14,7 @@ export { createNewGameState, GAME_STATE_VERSION } from './game.reducer';
 export { resolveDeath, clearDying, runOverState } from './death';
 export type { DeathCause, DeathResult } from './death';
 export type { NewGameOptions } from './game.reducer';
-export type { GameState, CodexEntry, RunLogEntry } from './types';
+export type { GameState, CodexEntry, OwedCardReward, RunLogEntry } from './types';
 export { runLogEntries, runLogFightsWon, runLogFalls } from './run-log';
 
 export { migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, seedFoesLedger } from './game.migrate';
@@ -26,7 +26,7 @@ export type { StoryBeat, StoryTrigger } from '../Story/story-beats';
 export { selectBestiary, BESTIARY_REGIONS } from './bestiary';
 export type { Bestiary, BestiaryRegion, BestiaryEntry, BestiaryRank, BestiaryState, RegionId } from './bestiary';
 
-export { claimHazardPuzzleOutcome, HAZARD_SCAR_FLAG_PREFIX } from './hazard-puzzle.claim';
+export { claimHazardPuzzleOutcome } from './hazard-puzzle.claim';
 export type { HazardPuzzleClaim } from './hazard-puzzle.claim';
 
 export {

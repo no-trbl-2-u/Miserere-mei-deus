@@ -14,7 +14,7 @@ import type { AppStore } from '../store';
 import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode } from '@mechanics';
 
 import { readCurrentNodeId } from '../actions';
-import { getMapLayout } from '@/state/exploration-maps';
+import { getMapLayout, roadBends } from '@/state/exploration-maps';
 import type { MapSheet } from '@/state/exploration-maps';
 import { FALLBACK_SHEET, LEGACY_SHEET_SIZE } from '@/state/exploration-maps/sheet';
 import { freezeViewModel } from './freeze';
@@ -66,8 +66,8 @@ export interface ExplorationNode {
     /**
      * For a locked node shut behind a BLOCKED ROAD from where the player has
      * been (a questline's lock on its next quest node), the road's one-line
-     * reason; the tap on it says this instead of the bare "sealed". Absent
-     * or null otherwise.
+     * reason; the tap on it says this, and only such a node is "sealed".
+     * Absent or null otherwise.
      */
     blockedReason?: string | null;
     /**
@@ -90,6 +90,13 @@ export interface ExplorationNode {
      * Absent when it is next door or cannot be walked to.
      */
     farWalk?: 'quiet' | 'acts';
+    /**
+     * Why a tap on this node does nothing: `far` when a walk across visited
+     * places leads right up to it (it only has to be tapped from next door),
+     * `no-road` when none does, a visited node cut off from the player
+     * included. Absent when the tap does something or names a blocked road.
+     */
+    outOfReach?: 'far' | 'no-road';
 }
 
 export interface ExplorationEdge {
@@ -124,6 +131,12 @@ export interface ExplorationEdge {
      * itself open the first time it is drawn without it (phase ET1b).
      */
     held?: boolean;
+    /**
+     * The points the road is drawn through, in order from `fromId`, when it
+     * bends round a place it does not join (`MapLayout.bends`). Absent when it
+     * is drawn straight.
+     */
+    bends?: readonly { x: number; y: number }[];
 }
 
 export interface ExplorationAction {
@@ -473,6 +486,7 @@ function buildEdges(
     locked: readonly string[],
     blockedReason: (a: string, b: string) => string | null,
     isHeld: (a: string, b: string) => boolean = () => false,
+    bendsOf: (a: string, b: string) => readonly { x: number; y: number }[] = () => [],
 ): ExplorationEdge[] {
     const edges: ExplorationEdge[] = [];
     const seen = new Set<string>();
@@ -489,6 +503,7 @@ function buildEdges(
             // as untrodden).
             const traveled = spent.has(node.id) && spent.has(target);
             const isLocked = locked.includes(node.id) || locked.includes(target);
+            const bends = bendsOf(node.id, target);
             edges.push({
                 fromId: node.id,
                 toId: target,
@@ -497,6 +512,7 @@ function buildEdges(
                 lateral: !isForward(node.id, target),
                 blocked: blockedReason(node.id, target) !== null,
                 held: isHeld(node.id, target),
+                ...(bends.length > 0 ? { bends } : {}),
             });
         }
     }
@@ -590,9 +606,10 @@ function buildActions(options: readonly ExplorationOption[]): ExplorationAction[
  * A sealed node recedes rather than shouting: it is most of the chart and
  * means "nothing for you here".
  *
- * SEALED, not SHUT — one word for the state across the
- * legend, the counter beside it, the node tap-tip, and every locked node's
- * accessible name.
+ * SEALED, not SHUT — one word for the state across the legend and the counter
+ * beside it (neither is drawn). What a tap says is finer: only a road a quest
+ * holds is "sealed" there; any other such node is far or has no road
+ * (`ExplorationNode.outOfReach`).
  */
 export const MAP_LEGEND_KEYS = [
     { glyph: '\u25CF', label: 'TRODDEN' },
@@ -739,8 +756,9 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
         legal.filter((id) => spent.has(id) && actsOnRevisit(state, id)),
     );
     // The visited places further off that a walk across visited places reaches.
+    const walkReach: ReadonlySet<string> = new Set(roadReachable(world.currentMap));
     const farWalk = new Map<string, 'quiet' | 'acts'>();
-    for (const id of roadReachable(world.currentMap)) {
+    for (const id of walkReach) {
         if (!spent.has(id) || legal.includes(id)) continue;
         farWalk.set(id, actsOnRevisit(state, id) ? 'acts' : 'quiet');
     }
@@ -798,6 +816,8 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             : neighboursOf(eng.id).filter(been).find((n) => blockedReason(n, eng.id) !== null);
         const reason = holdingRoad === undefined ? null : blockedReason(holdingRoad, eng.id);
         const heldBy = holdingRoad === undefined ? null : questHoldingRoad(mapName, holdingRoad, eng.id);
+        const walkedOff = nodeKind === 'completed' && !legal.includes(eng.id) && !farWalk.has(eng.id);
+        const unreached = nodeKind === 'locked' && reason === null;
         return {
             id: eng.id,
             x: meta.x,
@@ -812,6 +832,8 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             blockedBy: heldBy,
             showKind: kindShown.has(eng.id),
             ...(farWalk.has(eng.id) && nodeKind === 'completed' ? { farWalk: farWalk.get(eng.id) } : {}),
+            ...(walkedOff ? { outOfReach: 'no-road' as const } : {}),
+            ...(unreached ? { outOfReach: walkReach.has(eng.id) ? 'far' as const : 'no-road' as const } : {}),
         };
     });
 
@@ -858,7 +880,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
     const farActs = [...farWalk].filter(([, how]) => how === 'acts').map(([id]) => id);
     const farOptions = buildOptions(metaById, orderById, farActs, currentNodeId, layout.sheet, readCurrency(state));
     const actions = buildActions(options);
-    const edges = buildEdges(def.nodes, forward, spent, locked, blockedReason, (a, b) => isRoadHeld(def, world.currentMap, a, b));
+    const edges = buildEdges(def.nodes, forward, spent, locked, blockedReason, (a, b) => isRoadHeld(def, world.currentMap, a, b), (a, b) => roadBends(layout, a, b));
 
     return freezeViewModel({
         continent: layout.continent,
@@ -879,8 +901,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
         eventCallout: null,
         legend: {
             // SEALED, not SHUT: the counter at the other end of this strip
-            // says 'N sealed', the node tap-tip says 'This path is sealed. ...',
-            // and every locked node's accessible name ends 'sealed'.
+            // says 'N sealed'.
             left: MAP_LEGEND_LEFT,
             // Count the nodes the pips are drawn from (`classifyNode`), not
             // `world.currentMap.lockedNodes`: the two disagree (the start node

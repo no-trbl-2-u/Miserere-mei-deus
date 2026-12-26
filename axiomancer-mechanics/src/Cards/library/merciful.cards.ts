@@ -82,8 +82,6 @@ function turnGlobal(text: string, body: (c: ProgramCtx) => void): CardProgram {
     return { global: { trigger: 'turn', text, run: c => body(c) } };
 }
 
-const SUB_LANE: Record<string, string> = { P: 'Payoff', E: 'Engine', M: 'Misc' };
-
 const ENTRIES: Entry[] = [
     // ── PAYOFF: paid for heals that land and MERCY that comes due ────────────
     { slot: 'P-01', option: 'a', name: 'Searing Mend', type: 'attack', color: RED, rank: 2, program: u => ({
@@ -230,7 +228,7 @@ function toCard(e: Entry): Card {
         id: idOf(e),
         name: e.name,
         color: e.color,
-        description: `Merciful trial card, ${SUB_LANE[e.slot[0]]} sub-lane.`,
+        description: '',
         tier: 1, rank: e.rank ?? 1, cardType: e.type,
         targetType: e.type === 'attack' ? 'enemy' : 'self',
         program: build(upgradeScale(0)),

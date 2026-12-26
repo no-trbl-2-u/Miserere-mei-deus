@@ -9,7 +9,7 @@ import { Circle } from 'react-native-svg';
 import { NODE_MARK_RADIUS, SEALED_MARK_OPACITY } from '@/components/NodeMark';
 import { KIND_TOKEN_COLOR, KIND_TOKEN_RADIUS, kindTokenRadius } from '../KindToken';
 import { DEFAULT_THEME_ID, paletteFor } from '@/theme/palette';
-import type { NodeType } from '@/state/presenters/exploration.engine';
+import type { ExplorationNode as ExplorationNodeType, NodeType } from '@/state/presenters/exploration.engine';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 const mockNode = {
@@ -80,14 +80,35 @@ describe('ExplorationNode', () => {
 });
 
 describe('a node behind a blocked road reads its reason (QL1d)', () => {
-    it('a locked node with a blocked road says sealed and the road\'s reason; without one, sealed alone', () => {
+    it('a locked node with a blocked road says sealed and the road\'s reason; without one, too far or no road', () => {
         const locked = { ...mockNode, id: 'lock-1', label: 'The Marker', kind: 'locked' as const };
         const { getByTestId, rerender } = render(
             <ExplorationNode node={{ ...locked, blockedReason: 'Not yet.' }} onNodePress={mockOnNodePress} isSelected={false} />,
         );
         expect(getByTestId('node-lock-1').props.accessibilityLabel).toBe('The Marker, sealed: Not yet.');
-        rerender(<ExplorationNode node={{ ...locked, blockedReason: null }} onNodePress={mockOnNodePress} isSelected={false} />);
-        expect(getByTestId('node-lock-1').props.accessibilityLabel).toBe('The Marker, sealed');
+        const labelOf = (node: ExplorationNodeType) => {
+            rerender(<ExplorationNode node={node} onNodePress={mockOnNodePress} isSelected={false} />);
+            return getByTestId('node-lock-1').props.accessibilityLabel;
+        };
+        expect(labelOf({ ...locked, blockedReason: null, outOfReach: 'far' })).toBe('The Marker, too far');
+        expect(labelOf({ ...locked, blockedReason: null, outOfReach: 'no-road' })).toBe('The Marker, no road');
+    });
+
+    it('a walked node says whether the player can get back to it', () => {
+        const walked = { ...mockNode, id: 'walked-1', label: 'The Quay', kind: 'completed' as const, type: 'village' as const };
+        const labelOf = (node: ExplorationNodeType) => {
+            const tree = render(<ExplorationNode node={node} onNodePress={mockOnNodePress} isSelected={false} />);
+            const label = tree.getByTestId('node-walked-1').props.accessibilityLabel;
+            tree.unmount();
+            return label;
+        };
+        const next = labelOf({ ...walked, walkable: true });
+        expect(next).toBe('The Quay, walked, a road back');
+        expect(labelOf({ ...walked, farWalk: 'quiet' })).toBe(next);
+        const again = labelOf({ ...walked, walkable: true, actsAgain: true });
+        expect(again).toBe('The Quay, walked, a road back, village again');
+        expect(labelOf({ ...walked, farWalk: 'acts' })).toBe(again);
+        expect(labelOf({ ...walked, outOfReach: 'no-road' })).toBe('The Quay, walked, no road');
     });
 });
 

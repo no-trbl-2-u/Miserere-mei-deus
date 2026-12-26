@@ -23,6 +23,17 @@ export function getMapLayout(mapId: string): MapLayout | null {
 }
 
 /**
+ * The points the road between two places is drawn through, in order from
+ * `fromId`; empty for a road drawn straight. Either way round finds it.
+ */
+export function roadBends(layout: Pick<MapLayout, 'bends'>, fromId: string, toId: string): readonly { x: number; y: number }[] {
+    const ahead = layout.bends?.[`${fromId}|${toId}`];
+    if (ahead) return ahead;
+    const back = layout.bends?.[`${toId}|${fromId}`];
+    return back ? [...back].reverse() : [];
+}
+
+/**
  * The plate a map is drawn on, for a screen opened from one of its nodes
  * (the cache, the Anvil), so the screen stands in the same place as the map.
  *

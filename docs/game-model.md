@@ -333,9 +333,12 @@ rules.
     next turn. Counter: a banked Reserve die is not on the tray, so it is not
     lost.
   - **BARNACLE** puts a Barnacle Curse in your hand (`barnacle`, outside the
-    player library). It cannot be played or scrapped and holds a slot; it
-    falls off when you spend a body die on a card, one Barnacle per such
-    play. A count, not scaled with level.
+    player library). It holds a slot and cannot be scrapped. Playing it is a
+    SACRIFICE 15 (`BARNACLE_SACRIFICE`, `payOffBarnacle`): it leaves the fight,
+    takes no die and is not a card play, so neither TANGLE nor a curfew stops
+    it. Short of VITAE it takes what is there and leaves 1. A body die spent
+    on another card also knocks one off, for nothing, one per such play. A
+    count, not scaled with level.
   - **SHOCK n** (`debuff_shock`): every DEAL against the bearer deals n more,
     per hit, before VULNERABLE and unscaled by the foe's clock. It lasts 3
     turns; a new SHOCK resets the turns to 3 and adds to n. It works on either
@@ -584,8 +587,9 @@ levels under each lord; their numbers were set against a player at the lord's le
   per Curse you carry, 8 at his level 8, or 3 BARNACLE with none), The Faithful Gather (MEND 10, SCOUR 1) and
   Hear Me (SEIZED on the Heart and Mind dice). Its DANGERs, in order: Swell
   (3 BARNACLE, then TANGLE 1 per card in hand), Tithe of the Drowned (2
-  BARNACLE, then 3 damage per card in hand; both count the hand after their
-  own BARNACLE) and Pull Under (16 damage, or 24 and MEND 12 under half VITAE).
+  BARNACLE, then 14 damage per card in hand, 23 at his level 8; both count the
+  hand after their own BARNACLE) and Pull Under (32 damage, or 48 and MEND 12
+  under half VITAE).
 
 ## Relics and The Open Hand
 
@@ -707,7 +711,8 @@ levels under each lord; their numbers were set against a player at the lord's le
   beside a locked "???" slot). Card removal is the village's.
 - **The village** (one per region, near its exit; `World/Village/`,
   `VILLAGE_TUNING`) is a hub of three counters. A paid rest heals 25% of
-  maximum VITAE for 6 shillings, once per visit. The card shop offers three
+  maximum VITAE for 6 shillings, once per visit; it mends a hazard's scar
+  first, so a scarred player at full VITAE may pay for it. The card shop offers three
   cards from the player's reward pool at 6 shillings each, seeded by the run
   and the node so a village offers the same three all run (each sells once a
   visit), and removes a card for 5, 10, 15 … shillings
@@ -733,7 +738,8 @@ levels under each lord; their numbers were set against a player at the lord's le
 - **The hazard minigame** (`World/Hazard/`): a ten-card deck
   (`hazardLiveDeck()`, `HAZARD_DECK` less its puzzle-only cards) and four dice rolled once; the player fills the route's meters with FORCE
   and ESCAPE cards for shillings or VITAE. A failure scars: maximum VITAE
-  drops (`HAZARD_MAXHP_SCAR`) until the next rest.
+  drops (`HAZARD_MAXHP_SCAR`) until the next rest, at a rest place or an
+  inn (`mendHazardScar`).
 - **The hazard puzzle demos** (`World/Hazard/puzzle/`, dev menu only): a
   hazard played as one fixed round with no roll, on the same cards and dice.
   A layout sets the hand, a reserve the DRAW cards pull from, the dice, a goal

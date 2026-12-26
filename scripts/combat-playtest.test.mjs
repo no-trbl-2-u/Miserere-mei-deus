@@ -63,6 +63,14 @@ test('the sheet numbers each fight and names where its numbers come from', () =>
   assert.ok(sheet.includes(`(${DEFAULT_BASE_URL}/exploration?fixture=`))
 })
 
+test('the sheet says which row deals a deck a run built, and says nothing when none does', () => {
+  const plain = renderSheet(buildRows(FIGHTS, MEASURED), { measured: MEASURED, sim: SIM, date: '2026-12-26' })
+  assert.doesNotMatch(plain, /a whole run built/)
+  const built = FIGHTS.map((f) => (f.nodeId === 'bw-k2' ? { ...f, built: true } : f))
+  const sheet = renderSheet(buildRows(built, MEASURED), { measured: MEASURED, sim: SIM, date: '2026-12-26' })
+  assert.match(sheet, /^Row 3 \(bw-k2\) deals the deck, stats and gear a whole run built, not the opening deck/m)
+})
+
 test('parseVerdicts reads numbers or node ids, skips comments, and refuses bad lines', () => {
   const rows = buildRows(FIGHTS, MEASURED)
   const v = parseVerdicts('# my night\n1 y n easy\n\nbw-k2 Y y nearly died | twice\n', rows)
