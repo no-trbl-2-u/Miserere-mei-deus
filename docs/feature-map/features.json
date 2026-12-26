@@ -9447,6 +9447,12 @@
     {
       "kind": "flow",
       "from": "route:devart/roads",
+      "to": "route:card-reward",
+      "file": "axiomancer-mobile/components/OwedRewardGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/roads",
       "to": "route:chapter-complete",
       "file": "axiomancer-mobile/components/TravelGate.tsx"
     },
