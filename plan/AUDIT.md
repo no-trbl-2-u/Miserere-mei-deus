@@ -102,6 +102,13 @@
 
 ## Pending
 
+### [ ] [debt] `iterate.lanes.md:467`: The lane passes the pick's area to `loop-land.mjs open --area`, but the script returns `engine`… (PR #2376 review, 2026-12-26)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2376 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2376#issuecomment-8087284343). `skills/iterate.lanes.md:467`: [a1:seams][control] The lane passes the pick's area to `loop-land.mjs open --area`, but the script returns `engine`, `mobile`, `loop` or `other` and `AREAS` accepts only `combat, cards, ui, mobile, ci, loop`; an `engine` or `other` sweep fails at land time with no mapping given.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `game.cli.ts:763`: The CLI Save and Load tab change has no test beside it; reverting it leaves every test in the diff… (PR #2374 review, 2026-12-26)
 - category: tests
 - impact: 5
