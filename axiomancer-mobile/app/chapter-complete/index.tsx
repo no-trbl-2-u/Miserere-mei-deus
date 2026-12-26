@@ -16,6 +16,7 @@ import { Text, View } from 'react-native';
 
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ScreenBg } from '@/components/ScreenBg';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
 import {
@@ -44,7 +45,7 @@ export default function ChapterCompleteScreen() {
 
     // The slice empties on CONTINUE (or a stale open): leave once.
     useEffect(() => {
-        if (!shown && router.canGoBack()) router.back();
+        if (!shown) leaveScreen(router);
     }, [shown, router]);
 
     if (!shown) return <View style={styles.empty} testID="chapter-complete-empty" />;

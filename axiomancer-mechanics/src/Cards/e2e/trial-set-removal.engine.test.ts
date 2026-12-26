@@ -87,6 +87,8 @@ const ALLOWED = new Set([
     path.join('axiomancer-mechanics', 'src', 'Cards', 'e2e', 'merciful.engine.test.ts'),
     path.join('axiomancer-mechanics', 'src', 'Cards', 'e2e', 'merciful-lines.engine.test.ts'),
     path.join('axiomancer-mobile', 'assets', 'images', 'cards', 'index.ts'),
+    // The playtest link to the Saint deals the deck a real run brought him; every reward card is a trial card.
+    path.join('axiomancer-mechanics', 'src', 'Game', 'act1-playtest.ts'),
     // The upgrade picker's test needs upgradable cards with paid and free changes; only trial cards have them.
     path.join('axiomancer-mobile', 'components', 'upgrade', '__tests__', 'CardUpgradePicker.test.tsx'),
     // The village Shop's carousel test stocks five cards, two of them trial cards, to fill the five slots.

@@ -145,7 +145,7 @@ describe('NODE_MARK_COLOURLESS: the three states separate without hue', () => {
             render(<NodeMark kind={kind} />).UNSAFE_getByType(Svg).props.accessibilityLabel as string;
         expect(label('available')).toMatch(/available/i);
         expect(label('completed')).toMatch(/trodden/i);
-        expect(label('locked')).toMatch(/sealed/i);
+        expect(label('locked')).toMatch(/out of reach/i);
         expect(label('current')).toMatch(/current/i);
     });
 });

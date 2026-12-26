@@ -89,7 +89,7 @@ by default; `--auto` lets a bot play.
 | `--max-turns <n>` | Stop an auto run after this many phases (default 8). |
 
 In a `--script` file, a card answer is `top:<uid>` or `bot:<uid>`; a card
-with a chosen X takes `bot:<uid>:<X>`.
+with a chosen X takes `bot:<uid>:<X>`. `pay:<uid>` pays a Barnacle off.
 
 Events on stdout: `hazardCombat:start`, `hazardCombat:card`,
 `hazardCombat:turnEnd`, `hazardCombat:resolvedPhase`, `hazardCombat:mercy`,

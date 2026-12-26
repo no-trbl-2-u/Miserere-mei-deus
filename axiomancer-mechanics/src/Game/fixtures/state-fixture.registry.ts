@@ -94,6 +94,14 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         stagedEvent: FIXTURE_QUEST_EVENT,
     },
     {
+        id: 'apprentice-owed-cards',
+        description: 'Apprentice on the Breakwater\'s first fight (bw-w2), won, with its card pick still owed (closed before the answer); the map opens /card-reward.',
+        seed: 'fixture-apprentice-owed-cards',
+        preset: 'apprentice',
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w2' },
+        owedCards: ['grey-strike', 'grey-ward'],
+    },
+    {
         id: 'wanderer-bw-keep-gate-offer',
         description: 'Wanderer (L8) on the Breakwater\'s keep gate (bw-k1) with chain steps 1 to 3 turned in and step 4 not yet accepted; `arrive` opens the gate warden\'s offer → /quest (the quest card\'s route shot).',
         seed: 'fixture-wanderer-bw-keep-gate-offer',

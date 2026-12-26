@@ -6,9 +6,9 @@ name: measured-truth
 # sampled families (elementalist~20of30 and mixed~20of60, `draws` seeded
 # draws each, reported as median and range) and every deck's VITAE lost to its
 # own INFERNO (phase EM1); appends one line to docs/reports/measured/history.jsonl,
-# rewrites docs/reports/measured/latest.md, and files a `[content]` row in
-# plan/AUDIT.md (plus its issue) for each drift past thresholds.json against
-# the previous line. A measurement, not a gate (D57): a number never fails this
+# rewrites docs/reports/measured/latest.md, and files one `[content]` row in
+# plan/AUDIT.md (plus its issue) for the run's drifts past thresholds.json
+# against the previous line. A measurement, not a gate (D57): a number never fails this
 # workflow; only a measurer crash does.
 #
 # Runs on every merge to main that touches the engine's source, on Sundays at
@@ -89,6 +89,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
+          # The row names the commits since the previous history line.
+          fetch-depth: 0
           token: ${{ secrets.GH_PAT || github.token }}
 
       - name: Setup Node

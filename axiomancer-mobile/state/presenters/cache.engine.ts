@@ -60,7 +60,7 @@ export interface CacheChoiceOutcomeVM {
     card: CombatCardVM | null;
     /** One row per item taken; empty for a card. */
     goods: readonly CacheGoodVM[];
-    /** The purse once the take is paid (today's purse plus the goods' shillings). */
+    /** The purse with the take paid. The TAKE pays as it is chosen, so this is the player's own purse. */
     purseAfter: number;
     /** Set iff `chosen === 'card'`. */
     cardName: string | null;
@@ -77,7 +77,7 @@ export interface CacheChoiceVM {
     outcome: CacheChoiceOutcomeVM | null;
     /** The picture moment: `choice` on the offer, else the outcome's. */
     moment: CacheMoment;
-    /** The purse the bar shows: today's on the offer, as it will stand once paid on the outcome. */
+    /** The purse the bar shows: the player's own, which a TAKE of the goods has already filled. */
     purse: number;
     /** The authored MapEvent one-liner — the cache's flavour line; `null` when the node authored none. */
     description: string | null;
@@ -150,16 +150,15 @@ export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick
     const s = state.cache?.session;
     if (!s) return EMPTY_VM;
 
-    const purseNow = state.player?.currency ?? 0;
+    const purse = state.player?.currency ?? 0;
     const o = s.outcome;
-    const purseAfter = purseNow + (o?.chosen === 'item' ? o.currency : 0);
     const outcome: CacheChoiceOutcomeVM | null = o === null ? null : {
         chosen: o.chosen,
         label: CACHE_CHOICE_OFFER_LABEL[o.chosen],
         moment: o.chosen === 'item' ? 'goods' : 'card',
         card: o.rewardCardId === null ? null : (rewardCardVMs([o.rewardCardId], state.player?.baseStats)[0] ?? null),
         goods: foldGoods(o.items),
-        purseAfter,
+        purseAfter: purse,
         cardName: o.rewardCardId === null ? null : (getCardById(o.rewardCardId)?.name ?? o.rewardCardId),
         itemNames: o.items.map(i => i.name),
         currency: o.currency,
@@ -171,7 +170,7 @@ export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick
         offers: offersFor(s),
         outcome,
         moment: outcome ? outcome.moment : 'choice',
-        purse: outcome ? outcome.purseAfter : purseNow,
+        purse,
         description: s.description,
     };
 }

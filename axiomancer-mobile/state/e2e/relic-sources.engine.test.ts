@@ -109,13 +109,18 @@ describe('a quest relic reaches the item-reward screen', () => {
         expectQuestRelicQueued(seeded, q);
     });
 
-    it('a host that restores the pre-event player (rest) keeps a reach reward paid', () => {
+    it('from a reach on a rest: finishing the rest pays it, not opening it', () => {
         const store = createAppStore({ adapter: createMemoryAdapter() });
         const here = gs(store).world.currentMap.currentNode;
         const q = quest({ id: 'reach-here', type: 'reach', target: here }, { kind: 'currency', amount: 6 });
         const seeded = storeWith(q, here);
+        seeded.setState({ player: { ...gs(seeded).player, health: 1 } } as never);
         const before = gs(seeded).player.currency;
-        createAppActions(seeded).resolveCurrentMapEvent(undefined, { kind: 'rest', shelter: 'camp' } as never);
+        const actions = createAppActions(seeded);
+        actions.resolveCurrentMapEvent(undefined, { kind: 'rest', shelter: 'camp' } as never);
+        expect(gs(seeded).quests.completed).not.toContain(q.name);
+        actions.chooseRestChoiceOffer('rest');
+        expect(actions.claimRestOutcome().applied).toBe(true);
         expect(gs(seeded).quests.completed).toContain(q.name);
         expect(gs(seeded).player.currency).toBe(before + 6);
     });

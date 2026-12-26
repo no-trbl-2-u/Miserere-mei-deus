@@ -136,6 +136,12 @@ D1 (2026-09-21) replaced Spec 08's linear, no-back-travel rule.
   consumed, its roads open). A flee or a defeat only answers the arrival
   (`answerUnsettledArrival`): the node stays unspent, counts nothing, and is
   a fresh fight on the next arrival.
+- **Hosted places settle on a finish.** A client that plays a chest, a hazard
+  or a rest on its own screen opens it with `openHostedPlace` (the arrival
+  stays owed, nothing is spent or counted) and ends it with
+  `settleHostedPlace` (objectives tick, the node is spent, its roads open).
+  A save taken with the screen open offers the place again. The engine-only
+  path still spends them as `resolveMapEvent` resolves them.
 - **Held roads.** `MapDefinition.holdRoadsUntilSettled` lists nodes that add
   their roads to the frontier only once spent (`isHoldingRoads`): standing
   on one opens nothing. It is a list, never map-wide (the rule would empty

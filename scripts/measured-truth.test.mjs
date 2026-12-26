@@ -17,15 +17,15 @@ const CELL = {
 const DECKS = { grey: { deckCards: ['grey-strike'], deadCardRate: 0 } }
 const REPORT = { runs: 300, seed: 1, cells: [CELL], decks: DECKS }
 const PREVIOUS = { date: '2026-10-06', commit: 'aaaaaaa', runs: 300, seed: 1, cells: [{ ...CELL, winRate: 0.5 }], decks: DECKS }
-const [DRIFT] = compare({ current: { ...PREVIOUS, commit: 'bbbbbbb', cells: [CELL] }, previous: PREVIOUS })
-const TITLE = auditRowTitle(DRIFT, '2026-10-01').replace(/^### \[ \] /, '')
+const { drifts: DRIFTS } = compare({ current: { ...PREVIOUS, commit: 'bbbbbbb', cells: [CELL] }, previous: PREVIOUS })
+const TITLE = auditRowTitle(DRIFTS).replace(/^### \[ \] /, '')
 
 /** A throwaway repo holding one history line, an empty AUDIT and one shard file. */
-function repo({ expected } = {}) {
+function repo({ expected, previous = PREVIOUS } = {}) {
   const root = mkdtempSync(join(tmpdir(), 'measured-truth-test-'))
   const reportDir = join(root, 'docs/reports/measured')
   for (const dir of [reportDir, join(root, 'plan'), join(root, 'shards')]) mkdirSync(dir, { recursive: true })
-  writeFileSync(join(reportDir, 'history.jsonl'), `${JSON.stringify(PREVIOUS)}\n`)
+  writeFileSync(join(reportDir, 'history.jsonl'), `${JSON.stringify(previous)}\n`)
   if (expected) writeFileSync(join(reportDir, 'expected-drift.json'), JSON.stringify(expected))
   writeFileSync(join(root, 'plan/AUDIT.md'), '# Audit\n\n## Pending\n')
   writeFileSync(join(root, 'shards/shard-1.json'), '{}')
@@ -33,18 +33,21 @@ function repo({ expected } = {}) {
   return { root, read, audit: () => read('plan/AUDIT.md'), history: () => read('docs/reports/measured/history.jsonl') }
 }
 
-/** Runs the join-and-report half against stubbed npm, git, gh and node. */
-async function reportOn(root, { open = [], argv = [] } = {}) {
+/** Runs the join-and-report half against stubbed npm, git, gh and node; `commits` null is a git log that fails. */
+async function reportOn(root, { open = [], argv = [], report = REPORT, commits = ['c1c1c1c tune: the Beholder hits harder'] } = {}) {
   const calls = []
+  const bodies = []
   const run = (command, args) => {
     calls.push([command, ...args])
-    const stdout = { npm: JSON.stringify(REPORT), git: 'bbbbbbb\n', gh: JSON.stringify(open), node: '99\n' }[command]
+    if (command === 'node') bodies.push(readFileSync(args[args.indexOf('--body-file') + 1], 'utf8'))
+    if (command === 'git' && args[0] === 'log') return commits ? { status: 0, stdout: `${commits.join('\n')}\n` } : { status: 128, stdout: '' }
+    const stdout = { npm: JSON.stringify(report), git: 'bbbbbbb\n', gh: JSON.stringify(open), node: '99\n' }[command]
     return { status: 0, stdout }
   }
   const output = join(root, 'output')
   const start = () => assert.fail('a join measures nothing')
   await main({ argv: [`--from=${join(root, 'shards')}`, ...argv], root, run, start, env: { GITHUB_OUTPUT: output } })
-  return { calls, of: (command) => calls.filter((c) => c[0] === command), output }
+  return { calls, of: (command) => calls.filter((c) => c[0] === command), output, bodies }
 }
 
 test('parseFlags: defaults, and every flag the header names', () => {
@@ -94,9 +97,12 @@ test('main --from: joins the shard files, stamps --commit and files the drift wi
   const { root, history, audit, read } = repo()
   const { of, output } = await reportOn(root, { argv: ['--commit=cafe123'] })
   assert.deepEqual(of('npm')[0].slice(-2), ['--json', `--merge=${join(root, 'shards', 'shard-1.json')}`])
-  assert.deepEqual(of('git'), [['git', 'rev-parse', '--short', 'cafe123']])
+  assert.deepEqual(of('git'), [
+    ['git', 'rev-parse', '--short', 'cafe123'],
+    ['git', 'log', '--no-merges', '--format=%h %s', 'aaaaaaa..bbbbbbb', '--', 'axiomancer-mechanics/src/'],
+  ])
   assert.equal(of('node').length, 1)
-  assert.match(audit(), /### \[ \] \[content\] measured drift: bw-17\/death-beholder grey winRate .*\n- issue: #99\n/)
+  assert.match(audit(), /### \[ \] \[content\] measured drift: 1 cell moved, aaaaaaa to bbbbbbb\n- issue: #99\n/)
   assert.equal(history().trim().split('\n').length, 2)
   assert.match(read('docs/reports/measured/latest.md'), /measured at bbbbbbb/)
   assert.equal(readFileSync(output, 'utf8'), 'drifts=1\n')
@@ -125,4 +131,50 @@ test('main: a bad expected-drift.json entry throws before anything is written', 
   const before = [history(), audit()]
   await assert.rejects(reportOn(root), /expected-drift\.json: names no fight, deck, metric or spread/)
   assert.deepEqual([history(), audit()], before)
+})
+
+const FIGHTS = ['bw-1/a', 'bw-2/b', 'bw-3/c'].map((fight) => ({ ...CELL, fight }))
+const THREE = { report: { ...REPORT, cells: FIGHTS }, previous: { ...PREVIOUS, cells: FIGHTS.map((c) => ({ ...c, winRate: 0.5 })) } }
+
+test('A11: three drifted cells write one AUDIT row and open one issue, with three table lines and the engine commits', async () => {
+  const { root, audit } = repo({ previous: THREE.previous })
+  const { of, bodies } = await reportOn(root, { report: THREE.report })
+  assert.equal(audit().match(/^### /gm).length, 1)
+  assert.match(audit(), /^### \[ \] \[content\] measured drift: 3 cells moved, aaaaaaa to bbbbbbb\n- issue: #99\n- category: content$/m)
+  assert.equal(of('node').length, 1)
+  assert.equal(of('node')[0][of('node')[0].indexOf('--title') + 1], '[content] measured drift: 3 cells moved, aaaaaaa to bbbbbbb')
+  for (const text of [audit(), bodies[0]]) {
+    assert.deepEqual(text.match(/^  \| bw-.*$/gm), FIGHTS.map((c) => `  | ${c.fight} | grey | even | winRate | 50% | 90% |`))
+    assert.match(text, /^  - c1c1c1c tune: the Beholder hits harder$/m)
+  }
+})
+
+test('A11: a run with no drift writes no row, asks git for no commits and opens no issue', async () => {
+  const { root, audit } = repo({ previous: { ...PREVIOUS, cells: [CELL] } })
+  const before = audit()
+  const { of } = await reportOn(root)
+  assert.equal(audit(), before)
+  assert.deepEqual([of('gh'), of('node')], [[], []])
+  assert.equal(of('git').some((c) => c[1] === 'log'), false)
+})
+
+test('A10: a cell that changed level files nothing, and latest.md counts it', async () => {
+  const { root, audit, read } = repo({ previous: { ...PREVIOUS, cells: [{ ...CELL, winRate: 0.5, enemyLevel: 3 }] } })
+  const before = audit()
+  const { of, output } = await reportOn(root)
+  assert.equal(audit(), before)
+  assert.deepEqual([of('gh'), of('node')], [[], []])
+  assert.match(read('docs/reports/measured/latest.md'), /^ledger moved: 1 cell changed level between `aaaaaaa` and `bbbbbbb`\. /m)
+  assert.equal(readFileSync(output, 'utf8'), 'drifts=0\n')
+})
+
+test('main: when git cannot read the range the row is still filed, and says so', async () => {
+  const { root, audit } = repo()
+  await reportOn(root, { commits: null })
+  assert.match(audit(), /- commits: the ones in `aaaaaaa\.\.bbbbbbb` that touched .* could not be read/)
+})
+
+test('the workflow gives the report job the whole history, which the commit list reads', () => {
+  const report = readFileSync(new URL('../.github/workflows/measured-truth.yml', import.meta.url), 'utf8').split('\n  report:\n')[1]
+  assert.match(report, /uses: actions\/checkout@v4\n        with:\n(?: {10}.*\n)*? {10}fetch-depth: 0\n/)
 })

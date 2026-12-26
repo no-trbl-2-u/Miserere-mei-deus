@@ -5,7 +5,7 @@
  * On a new game the keep gate (bw-k1 -> bw-k2) and the river bridge
  * (bw-b1 -> bw-b2) are blocked until their quest steps are turned in. The map
  * draws such a road closed, and a tap on the node behind it says the road's
- * reason instead of the bare "sealed". A quest node draws as any node.
+ * reason. A quest node draws as any node.
  */
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';

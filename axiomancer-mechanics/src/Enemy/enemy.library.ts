@@ -1884,8 +1884,8 @@ export const SaintBeneath = createEnemy({
             entry: { name: 'THE ROWS STIR', text: 'The drowned he kept laid out in rows turn their faces toward you.' },
             danger: {
                 name: 'Tithe of the Drowned', kind: 'danger',
-                text: '2 BARNACLE, then 3 damage per card in your hand.',
-                barnacle: 2, rider: { kind: 'hand-size-damage', damage: 3 },
+                text: '2 BARNACLE, then 14 damage per card in your hand.',
+                barnacle: 2, rider: { kind: 'hand-size-damage', damage: 14 },
             },
             moves: [COMMUNION, THE_FAITHFUL_GATHER, HEAR_ME],
         },
@@ -1894,8 +1894,8 @@ export const SaintBeneath = createEnemy({
             entry: { name: 'WHAT HE BOUGHT', text: 'He bought the light to keep it safe. He will not let it go, and he takes you down with it.' },
             danger: {
                 name: 'Pull Under', kind: 'danger',
-                text: '16 damage. If you are under half VITAE: 24 damage, and it MENDs 12.',
-                damage: 16, rider: { kind: 'below-half-vitae', damage: 24, mend: 12 },
+                text: '32 damage. If you are under half VITAE: 48 damage, and it MENDs 12.',
+                damage: 32, rider: { kind: 'below-half-vitae', damage: 48, mend: 12 },
             },
             moves: [COMMUNION, THE_FAITHFUL_GATHER, HEAR_ME],
         },
