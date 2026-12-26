@@ -19,6 +19,7 @@
  * pop (card face, glossary header). The combat log uses Title-Case directly.
  */
 
+import { BARNACLE_SACRIFICE } from '../../../axiomancer-mechanics/src/Cards/library/enemy-curses.cards';
 import { RESERVE_MAX, RESERVE_PIP_CAP } from '../../../axiomancer-mechanics/src/Combat/combat.dice';
 
 /** Effect id → keyword (Title-Case). The CARD vocabulary. */
@@ -128,8 +129,8 @@ const KEYWORD_GLOSS: Record<string, string> = {
         'One named die does not roll on your next turn. '
         + 'A die banked in the Reserve is not on the tray, so bank one to cover it.',
     Barnacle:
-        'A Barnacle Curse joins your hand, and it cannot be played or scrapped. '
-        + 'Spend a body die on a card to knock it off.',
+        'A Barnacle Curse joins your hand, and it cannot be scrapped. '
+        + `SACRIFICE ${BARNACLE_SACRIFICE} to be rid of it, or spend a body die on another card.`,
     Shock:
         'Every DEAL against the bearer deals that much more, per hit, for 3 turns, and a new SHOCK resets the turns and adds to the number. '
         + 'GUARD still blocks the larger hit.',

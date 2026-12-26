@@ -22,7 +22,10 @@ import {
     resolveThreatPhase, startTurn, endTurn,
     playSignatureSkill, handCards, getSignatureSkill,
     signatureCastBlock, PROGRAM_KIT, discardCombatCard, secondDieOffer,
+    barnaclePayCost, payOffBarnacle, projectIncomingThreat,
 } from './combat.engine';
+import { COMBAT_HAND_SIZE } from './combat.deck';
+import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
 import { ironFreeTwice } from './iron/play-rules';
 import { wornIron } from './iron/worn';
 import { isCurseCard, programIllegalReason, programLineValue } from './combat.card-program';
@@ -233,6 +236,24 @@ interface Source { dieId: string; color: string }
 
 function dieFits(card: CombatCard, color: string): boolean {
     return color === 'wild' || card.stance === 'any' || card.stance === color;
+}
+
+/** The Barnacles a bot lives with: with two held, the next refill still deals three cards. */
+export const BOT_BARNACLES_KEPT = 2;
+
+/**
+ * The Barnacle a bot pays off now (its uid), or null to keep them all: it pays
+ * down to `BOT_BARNACLES_KEPT`, and never into the telegraphed hit unless the
+ * hand has no room left for a card.
+ *
+ * @example barnacleToPayOff(state) // 'bn1' with three Barnacles held at full VITAE
+ */
+export function barnacleToPayOff(s: CombatEncounterState): string | null {
+    const held = s.hand.filter(h => h.cardId === BARNACLE_ID);
+    if (held.length <= BOT_BARNACLES_KEPT) return null;
+    const left = s.player.health - barnaclePayCost(s);
+    const survives = left > projectIncomingThreat(s).netDamage;
+    return survives || held.length >= COMBAT_HAND_SIZE ? held[0].uid : null;
 }
 
 /** `free-twice`: the card with the best FREE line among those that would land
@@ -560,6 +581,13 @@ function playUpgradeablePhase(
         if (!attempted) break;
     }
 
+    // Whatever Barnacles no body die knocked off: pay for a hand that can still draw.
+    for (let uid = barnacleToPayOff(working); uid !== null && working.phase === 'phase-play'; uid = barnacleToPayOff(working)) {
+        const paid = payOffBarnacle(working, uid);
+        took(working, paid.state);
+        working = paid.state;
+    }
+
     // Wind-down: drain the leftover hand through the FREE tops, then end the turn.
     // A FREE line that fizzles (its condition or its SACRIFICE cannot be met)
     // is held for the rest of the phase, so the rest of the hand still drains.
@@ -569,7 +597,7 @@ function playUpgradeablePhase(
         drain++;
         // A FREE line that would land twice goes first.
         const echo = echoCard(working, heldUids);
-        let resT = echo ?? handCards(working).find(c => c.card.verbClass !== 'retreat' && !heldUids.has(c.uid));
+        let resT = echo ?? handCards(working).find(c => c.card.verbClass !== 'retreat' && c.card.id !== BARNACLE_ID && !heldUids.has(c.uid));
         if (!resT) break;
         if (!echo && isValueWitnessCard(resT.card.id)) {
             // The best FREE line first; one worth less than nothing is held.

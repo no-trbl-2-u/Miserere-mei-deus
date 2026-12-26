@@ -106,7 +106,7 @@ import {
     causewayFightStart, causewayFoeTurnEnd, settleToll, tollOwed, tollOwedBlock,
 } from './combat.enemy-riders';
 export { playLimitBlock };
-import { BARNACLE_ID, PLEDGE_ID } from '../Cards/library/enemy-curses.cards';
+import { BARNACLE_ID, BARNACLE_SACRIFICE, PLEDGE_ID } from '../Cards/library/enemy-curses.cards';
 import type {
     CombatCard, CombatDieColor, CombatEncounterState, CombatEvent, CardPlay,
     CombatManaDie, CombatPhaseResult, CombatTransition, LandedEffect,
@@ -555,8 +555,8 @@ export function playCombatCard(
         const events: CombatEvent[] = [{ kind: 'effect-fizzled', cardId: held?.cardId ?? '', effectId: '', message }];
         return { state: withLog(state, events), events };
     };
-    // BARNACLE: the Curse cannot be played; a body die on a card knocks it off.
-    if (held?.cardId === BARNACLE_ID) return refuse('a Barnacle cannot be played, spend a body die on a card to knock it off');
+    // BARNACLE: getting rid of the Curse is not a card play (`payOffBarnacle`), and it takes no die.
+    if (held?.cardId === BARNACLE_ID) return refuse(BARNACLE_PLAY_REFUSAL);
     // The curfew: past its limit no card can be played.
     const curfew = held ? playLimitBlock(state) : null;
     if (curfew) return refuse(curfew);
@@ -801,7 +801,7 @@ export function discardCombatCard(state: CombatEncounterState, uid: string): Com
         const events: CombatEvent[] = [{
             kind: 'effect-fizzled', cardId: entry.cardId, effectId: '',
             message: entry.cardId === BARNACLE_ID
-                ? 'a Barnacle cannot be scrapped, spend a body die on a card to knock it off'
+                ? `a Barnacle cannot be scrapped, ${BARNACLE_WAY_OUT}`
                 : 'a Curse cannot be scrapped — play it to be rid of it',
         }];
         return { state: withLog(state, events), events };
@@ -2325,6 +2325,47 @@ export function payTheToll(state: CombatEncounterState): CombatTransition {
     const paid = programPaySacrifice(state, tollOwed(state), TOLL_SOURCE, PROGRAM_KIT);
     const settled = settleToll(paid.state);
     return checkImmediateOutcome(withLog(settled, paid.events), paid.events);
+}
+
+// ── Paying a Barnacle off ────────────────────────────────────────────────────
+
+/** The two ways to be rid of a Barnacle, as a refusal says them. */
+const BARNACLE_WAY_OUT = `SACRIFICE ${BARNACLE_SACRIFICE} or spend a body die on another card to be rid of it`;
+
+/** Why a Barnacle cannot be played as a card, FREE or with a die. */
+export const BARNACLE_PLAY_REFUSAL = `a Barnacle takes no die and is not a card play, ${BARNACLE_WAY_OUT}`;
+
+/**
+ * What paying one Barnacle off costs now: `BARNACLE_SACRIFICE` after the
+ * turn's modifiers (0 under a WAIVE), never the last VITAE.
+ *
+ * @example barnaclePayCost(state) // 15 at 200 VITAE, 6 at 7, 0 at 1
+ */
+export function barnaclePayCost(state: CombatEncounterState): number {
+    const cost = programSacrificeCost(state, BARNACLE_SACRIFICE, PROGRAM_KIT);
+    return Math.max(0, Math.min(cost, state.player.health - 1));
+}
+
+/**
+ * Pays one Barnacle off on your turn: a SACRIFICE of `BARNACLE_SACRIFICE`
+ * through the card-program path (WAIVE, the SACRIFICE Globals, worn gear and
+ * TETHER all apply), and the Barnacle leaves the fight. Never refused for low
+ * VITAE: it takes what is there and leaves 1. Not a card play: it never counts
+ * against a curfew, moves momentum or meets TANGLE. A `uid` that is no
+ * Barnacle in your hand changes nothing.
+ *
+ * @example payOffBarnacle(state, 'bn1').state.hand // without 'bn1'
+ */
+export function payOffBarnacle(state: CombatEncounterState, uid: string): CombatTransition {
+    if (state.phase !== 'phase-play' || state.finalOutcome) return { state, events: [] };
+    if (!state.hand.some(h => h.uid === uid && h.cardId === BARNACLE_ID)) return { state, events: [] };
+    const without = { ...state, hand: state.hand.filter(h => h.uid !== uid) };
+    const paid = programPaySacrifice(without, BARNACLE_SACRIFICE, BARNACLE_ID, PROGRAM_KIT);
+    const events: CombatEvent[] = [
+        { kind: 'enemy-word', word: 'barnacle', op: 'shed', amount: 1 },
+        ...paid.events,
+    ];
+    return checkImmediateOutcome(withLog(paid.state, events), events);
 }
 
 /** The baseline signature kit (for the presenter / UI bar). */

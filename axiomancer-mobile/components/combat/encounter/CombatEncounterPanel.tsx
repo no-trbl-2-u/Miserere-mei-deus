@@ -28,7 +28,7 @@ import Animated, { FadeInDown, useAnimatedStyle, useSharedValue } from 'react-na
 import Svg, { Circle, Defs, Line, Polygon, RadialGradient, Stop } from 'react-native-svg';
 import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, secondDieOffer, resolveThreatPhase,
-    startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll,
+    startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll, payOffBarnacle, BARNACLE_ID,
     getFloatingDiceColors, unbrokenPayoutEvents,
     buildCombatSummary,
     getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled,
@@ -660,7 +660,10 @@ export function CombatEncounterPanel({
             // "choose a die to power this card"). `playCombatCard` also
             // advances the momentum wheel and grants its die internally.
             // `x`: the amount chosen for a "SACRIFICE any amount" line.
-            const t = playCombatCard(s, { uid }, power, dieId ?? undefined, undefined, x, secondDieId);
+            // A Barnacle is paid off, not played: a SACRIFICE with no die.
+            const t = s.hand.some((h) => h.uid === uid && h.cardId === BARNACLE_ID)
+                ? payOffBarnacle(s, uid)
+                : playCombatCard(s, { uid }, power, dieId ?? undefined, undefined, x, secondDieId);
             fxRef.current = t.events;
             return t.state;
         });
@@ -1083,7 +1086,7 @@ export function CombatEncounterPanel({
                                     <Text style={styles.detailPlayTag}>{`◇ ${detailCard.detail.freeTag}`}</Text>
                                     <Text style={styles.detailPlayText}>{detailCard.detail.freePill}</Text>
                                 </View>
-                                <View style={[styles.detailPlayRow, styles.detailPlayRowSep]}>
+                                {detailCard.detail.rule ? null : <View style={[styles.detailPlayRow, styles.detailPlayRowSep]}>
                                     <Text style={[styles.detailPlayTag, { color: detailCard.face.categoryColor }]}>{`◆ ${detailCard.detail.paidTag}`}</Text>
                                     <View style={styles.detailPlayBody}>
                                         <OutcomeText
@@ -1093,8 +1096,9 @@ export function CombatEncounterPanel({
                                             bold={[styles.detailPlayText, styles.detailPlayBold, { color: detailCard.face.categoryColor }]}
                                         />
                                     </View>
-                                </View>
+                                </View>}
                             </View>
+                            {detailCard.detail.rule ? <Text style={styles.detailStacks} testID="combat-card-detail-rule">{detailCard.detail.rule}</Text> : null}
                             {/* STACKS stays: whether a status stacks is exactly why a
                                 player replays a card mid-fight.
                                 The ▲/—/▼ legend rides the triplet itself and the

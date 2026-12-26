@@ -210,7 +210,7 @@ export function isCurseCard(cardId: string): boolean {
     return getCardById(cardId)?.cardType === 'curse';
 }
 
-/** A Curse a card can play or exile from the hand: every Curse but a foe's Barnacle, which only a body die removes. */
+/** A Curse a card can play or exile from the hand: every Curse but a foe's Barnacle, which `payOffBarnacle` or a body die removes. */
 function isClearableCurse(cardId: string): boolean {
     return cardId !== BARNACLE_ID && isCurseCard(cardId);
 }
@@ -2012,10 +2012,11 @@ export function programSacrificeShortfall(state: CombatEncounterState, n: number
 }
 
 /**
- * A SACRIFICE n outside any card line (the Toll-Keeper's toll): the turn's
+ * A SACRIFICE n outside any card line (the Toll-Keeper's toll, a Barnacle paid off): the turn's
  * modifiers, the payment, the ledger, the SACRIFICE Globals and TETHER, as a
  * card line's SACRIFICE. `sourceId` names it in the log. Creates the ledger
- * when the fight has none. The caller checks the floor first.
+ * when the fight has none. The payment stops at 1 VITAE; a caller that
+ * refuses at the floor instead checks it first.
  */
 export function programPaySacrifice(
     state: CombatEncounterState, n: number, sourceId: string, kit: ProgramKit,

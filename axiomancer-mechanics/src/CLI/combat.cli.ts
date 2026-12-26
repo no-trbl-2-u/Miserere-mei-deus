@@ -29,7 +29,7 @@
  *                        answer the card prompt as `top:<uid>` or `bot:<uid>`;
  *                        a chosen-X card (WS7.2 `recoil_x`) takes an optional
  *                        X argument: `bot:<uid>:<X>` (engine-clamped to
- *                        [min, affordable])
+ *                        [min, affordable]); `pay:<uid>` pays a Barnacle off
  *   --stdin              JSONL answers (shared io.ts layer)
  *   --json-events        machine-clean stdout event stream; --auto runs emit
  *                        the full per-play transcript (turnStart /
@@ -50,6 +50,8 @@ import {
     startTurn,
     endTurn,
     playCombatCard,
+    payOffBarnacle,
+    barnaclePayCost,
     playSignatureSkill,
     resolveThreatPhase,
     handCards,
@@ -61,7 +63,9 @@ import type {
     CombatEncounterState,
     CombatOutcome,
 } from '../Combat/combat.encounter.types';
+import { barnacleToPayOff } from '../Combat/combat.encounter.sim';
 import { chooseMercyCheck } from '../Combat/combat.mercy-check';
+import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import type { EnemySlug } from '../Enemy/enemy.library';
 import { getPresetById, buildCharacterFromPreset } from '../Character';
@@ -303,11 +307,18 @@ function autoPlayPhase(
         });
     }
 
+    // Pay off the Barnacles that would leave the next hand short of cards.
+    for (let uid = barnacleToPayOff(s); uid !== null && s.phase === 'phase-play'; uid = barnacleToPayOff(s)) {
+        const paid = payOffBarnacle(s, uid);
+        s = paid.state;
+        emit({ type: 'hazardCombat:card', payload: { uid, cardId: BARNACLE_ID, useBottom: false, events: paid.events } });
+    }
+
     // Wind-down: drain the leftover hand via the FREE tops, then end the turn.
     let drain = 0;
     while (s.phase === 'phase-play' && !s.finalOutcome && drain < 30) {
         drain++;
-        const topCard = handCards(s).find(c => c.card.verbClass !== 'retreat');
+        const topCard = handCards(s).find(c => c.card.verbClass !== 'retreat' && c.card.id !== BARNACLE_ID);
         if (!topCard) break;
         const free = playCombatCard(s, { uid: topCard.uid }, false);
         s = free.state;
@@ -327,10 +338,13 @@ function autoPlayPhase(
 
 // ── New Hazard-style combat loop (interactive) ───────────────────────────────
 
-async function promptCardChoice(state: CombatEncounterState): Promise<{ uid: string; useBottom: boolean } | null> {
+async function promptCardChoice(state: CombatEncounterState): Promise<{ uid: string; useBottom: boolean; payOff?: boolean } | null> {
     const cards = handCards(state);
     if (cards.length === 0) return null;
     const choices = cards.flatMap(({ uid, card }) => {
+        if (card.id === BARNACLE_ID) {
+            return [{ name: `[pay] ${card.name}  (SACRIFICE ${barnaclePayCost(state)})`, value: `pay:${uid}` }];
+        }
         // A powered play costs exactly one live die of the card's
         // colour (gold = any); the CLI powers it with the first legal one.
         const die = firstLegalPoweringDie(state, card);
@@ -348,9 +362,9 @@ async function promptCardChoice(state: CombatEncounterState): Promise<{ uid: str
     }]);
     if (action === '__resolve__') return null;
     if (action === '__end__') return { uid: '__end__', useBottom: false };
-    // Play-step grammar: `top:<uid>` | `bot:<uid>`.
+    // Play-step grammar: `top:<uid>` | `bot:<uid>` | `pay:<uid>`.
     const [mode, uid] = action.split(':') as [string, string];
-    return { uid, useBottom: mode === 'bot' };
+    return { uid, useBottom: mode === 'bot', ...(mode === 'pay' ? { payOff: true } : {}) };
 }
 
 async function promptSignatureChoice(state: CombatEncounterState): Promise<string | null> {
@@ -427,7 +441,9 @@ async function interactiveHazardCombatLoop(
             const dieId = cardChoice.useBottom && chosen
                 ? firstLegalPoweringDie(s, chosen.card)?.id
                 : undefined;
-            const res = playCombatCard(s, { uid: cardChoice.uid }, cardChoice.useBottom, dieId);
+            const res = cardChoice.payOff
+                ? payOffBarnacle(s, cardChoice.uid)
+                : playCombatCard(s, { uid: cardChoice.uid }, cardChoice.useBottom, dieId);
             s = finishMercyCheck(res.state);
             logState('hazardCombat:playCard', beforeCard, s, {
                 uid: cardChoice.uid, useBottom: cardChoice.useBottom,
