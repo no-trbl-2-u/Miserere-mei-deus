@@ -680,3 +680,6 @@ export type {
     ChapterContent, ChapterNode, ChapterQuest, ChapterQuestStep, ChapterObjective, ChapterEnemy, ChapterStaging,
     ChapterHazard, ChapterItem, ChapterItemSource, ChapterGate, ChapterRegion,
 } from './World';
+
+// The Barnacle's id and price: the app shows both and pays it off (`payOffBarnacle`).
+export { BARNACLE_ID, BARNACLE_SACRIFICE } from './Cards/library/enemy-curses.cards';

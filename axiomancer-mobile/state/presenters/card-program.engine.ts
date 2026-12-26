@@ -12,7 +12,7 @@
 
 import {
     programFaceText, freeLineBlock, playLimitBlock, programLineBlock, programLineShortfall, programLineDiscardShortfall, programXChoice, isCurseCard,
-    GLOBAL_FREE_TURNS,
+    BARNACLE_ID, BARNACLE_SACRIFICE, barnaclePayCost, GLOBAL_FREE_TURNS,
     type Card, type CombatEncounterState, type ProgramShortfall, type DiscardShortfall,
 } from '@mechanics';
 
@@ -204,10 +204,29 @@ export interface ProgramPlayVM {
     unscrappable: boolean;
     /** The amounts a "SACRIFICE any amount" PAID line accepts, or null. */
     xRange: { min: number; max: number } | null;
+    /** A Barnacle: the VITAE that paying it off takes now (less than printed
+     *  when VITAE is short, 0 under a WAIVE). Absent on every other card. */
+    payOff?: number;
+}
+
+/** Why a die never lands on a Barnacle. */
+export const BARNACLE_NO_DIE = 'it takes no die';
+
+/** The line a Barnacle prints, as every SACRIFICE card prints one. */
+export const BARNACLE_LINE = `SACRIFICE ${BARNACLE_SACRIFICE}`;
+
+/** Paying a Barnacle off is never refused: not by TANGLE, a curfew or low VITAE. Only a die is. */
+function barnaclePlayVM(state: CombatEncounterState): ProgramPlayVM {
+    return {
+        freeBlock: null, paidBlock: BARNACLE_NO_DIE,
+        freeShortfall: null, paidShortfall: null, paidDiscard: null,
+        unscrappable: true, xRange: null, payOff: barnaclePayCost(state),
+    };
 }
 
 /** The engine's read of whether each line of a hand card can be played now. */
 export function programPlayVM(state: CombatEncounterState, uid: string, cardId: string): ProgramPlayVM {
+    if (cardId === BARNACLE_ID) return barnaclePlayVM(state);
     const freeBlock = freeLineBlock(state, uid);
     // The shortfall belongs to the SACRIFICE floor alone: when TANGLE is the
     // refusal (`freeBlock` is not the card's own), no SACRIFICE is owed.

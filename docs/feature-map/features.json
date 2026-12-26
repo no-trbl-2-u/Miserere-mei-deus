@@ -660,7 +660,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/CombatGate.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.dieless-drop.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.glossary.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/CombatGate.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.barnacle.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.dieless-drop.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -3360,6 +3360,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/deck",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -3810,6 +3816,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/inventory",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/equipment-detail.engine.ts"
     },
     {
@@ -4169,6 +4181,12 @@
     {
       "kind": "coupling",
       "from": "route:(tabs)/settings",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/settings",
       "to": "area:Character",
       "file": "axiomancer-mobile/state/SaveSlotsProvider.tsx"
     },
@@ -4243,6 +4261,12 @@
       "from": "route:blacksmith",
       "to": "area:Cards",
       "file": "axiomancer-mobile/components/combat/encounter/card-art-facing.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
       "kind": "coupling",
@@ -4435,6 +4459,12 @@
       "from": "route:cache",
       "to": "area:Cards",
       "file": "axiomancer-mobile/components/combat/encounter/card-art-facing.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
       "kind": "coupling",
@@ -4908,6 +4938,12 @@
       "kind": "coupling",
       "from": "route:combat-encounter",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/components/combat/encounter/card-art-facing.ts"
     },
     {
@@ -4915,6 +4951,12 @@
       "from": "route:combat-encounter",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
       "kind": "coupling",
@@ -6276,6 +6318,12 @@
       "kind": "coupling",
       "from": "route:devvictory",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -7098,6 +7146,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -7273,6 +7327,12 @@
       "from": "route:rest",
       "to": "area:Cards",
       "file": "axiomancer-mobile/components/combat/encounter/card-art-facing.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
       "kind": "coupling",
@@ -7643,6 +7703,12 @@
     {
       "kind": "coupling",
       "from": "route:settings",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:settings",
       "to": "area:Character",
       "file": "axiomancer-mobile/state/SaveSlotsProvider.tsx"
     },
@@ -7957,6 +8023,12 @@
       "from": "route:village/shop",
       "to": "area:Cards",
       "file": "axiomancer-mobile/components/combat/encounter/card-art-facing.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
       "kind": "coupling",

@@ -222,17 +222,19 @@ export function resolveDieDropTarget(
  *     so staging buys nothing: it plays FREE on landing (the APPLY-with-no-die
  *     call). A die that matches in colour but cannot go on the card because
  *     its paid line is blocked does not count (T open call #1).
+ * A Barnacle always stages: its price must show before APPLY takes it.
  * "Could power it" is `dieCanPowerCardVM` over the UNSPENT dice, the same rule
  * `resolveDieDropTarget` applies; a grey card takes every die.
  */
 export type CardDropVerdict = 'refuse' | 'stage' | 'play';
 export function resolveCardDrop(
-    card: { stance: string; play?: { freeBlock: string | null; paidBlock: string | null } | null },
+    card: { stance: string; play?: { freeBlock: string | null; paidBlock: string | null; payOff?: number } | null },
     dice: readonly { color: string; isX?: boolean; face?: 'special' | 'mana' | 'miss'; spent: boolean }[],
 ): CardDropVerdict {
     const freeBlock = card.play?.freeBlock ?? null;
     const paidBlock = card.play?.paidBlock ?? null;
     if (freeBlock && paidBlock) return 'refuse';
+    if (card.play?.payOff !== undefined) return 'stage';
     const hasDie = !paidBlock && dice.some((d) => !d.spent && dieCanPowerCardVM(d, card.stance));
     return hasDie || freeBlock ? 'stage' : 'play';
 }
@@ -741,8 +743,11 @@ export const StagedCard = React.memo(function StagedCard({
     // the reason and refuses the tap (a die does not change a FREE refusal).
     const blocked = card.play ? (armed ? card.play.paidBlock : card.play.freeBlock) : null;
     const xRange = armed ? card.play?.xRange ?? null : null;
+    const payOff = card.play?.payOff;
     const applyLabel = blocked
         ? `✕ ${blocked}`
+        : payOff !== undefined
+        ? PROGRAM_COPY.payOff(payOff)
         : !armed
         ? 'APPLY · FREE'
         : secondDie
@@ -788,7 +793,7 @@ export const StagedCard = React.memo(function StagedCard({
                     {/* die socket notched into the top-right corner: dashed target while
                         empty (highlighted during a die drag), the assigned die once armed. */}
                     {/* testID must NOT share the `combat-die-` prefix (e2e drags dice by prefix) */}
-                    <View style={[styles.dieSocket, socketPulse && !assignedDie ? { transform: [{ scale: 1.12 }] } : null]} testID={assignedDie ? undefined : `combat-socket-${card.uid}`}>
+                    {payOff !== undefined ? null : <View style={[styles.dieSocket, socketPulse && !assignedDie ? { transform: [{ scale: 1.12 }] } : null]} testID={assignedDie ? undefined : `combat-socket-${card.uid}`}>
                         {assignedDie ? (
                             <View testID="combat-staged-die">
                                 {/* The socket's copy answers to its OWN id — the prefix
@@ -802,7 +807,7 @@ export const StagedCard = React.memo(function StagedCard({
                                 <Text style={[styles.dieSocketGlyph, socketPulse ? { color: AXM.sulfur } : null]}>⬡</Text>
                             </View>
                         )}
-                    </View>
+                    </View>}
                   </Animated.View>
                   </Animated.View>
                 </Animated.View>
@@ -874,7 +879,7 @@ export const StagedCard = React.memo(function StagedCard({
                 testID={`combat-apply-${card.uid}`}
                 accessibilityRole="button"
                 accessibilityState={{ disabled: !!blocked }}
-                accessibilityLabel={blocked ? `Cannot apply: ${blocked}` : armed ? `Apply powered: ${card.bottomActionText}` : `Apply free: ${card.topActionText}`}
+                accessibilityLabel={blocked ? `Cannot apply: ${blocked}` : payOff !== undefined ? PROGRAM_COPY.payOffA11y(card.name, payOff) : armed ? `Apply powered: ${card.bottomActionText}` : `Apply free: ${card.topActionText}`}
                 hitSlop={8}
                 style={[
                     styles.applyRibbon,
@@ -2397,10 +2402,12 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         testID="combat-card-face-ledger"
                     >
                         <View style={styles.paidGroupLarge}>
-                            <View style={[styles.paidLead, { height: paidRowH }]} testID="combat-card-face-cube">
-                                <StanceCube color={band} size={ledgerCube} />
-                                <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>:</Text>
-                            </View>
+                            {f.dieless ? null : (
+                                <View style={[styles.paidLead, { height: paidRowH }]} testID="combat-card-face-cube">
+                                    <StanceCube color={band} size={ledgerCube} />
+                                    <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>:</Text>
+                                </View>
+                            )}
                             <View style={styles.paidColumn}>
                                 <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
                             </View>
@@ -2413,12 +2420,14 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         testID="combat-card-face-ledger"
                     >
                         {/* The die leads the line: `<die>: <PAID line>`, the text beside it. */}
-                        <View style={[styles.paidLead, styles.paidLeadSmall, { height: paidRowH }]} testID="combat-card-face-cube">
-                            <StanceCube color={band} size={ledgerCube} />
-                            <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>
-                                :
-                            </Text>
-                        </View>
+                        {f.dieless ? null : (
+                            <View style={[styles.paidLead, styles.paidLeadSmall, { height: paidRowH }]} testID="combat-card-face-cube">
+                                <StanceCube color={band} size={ledgerCube} />
+                                <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>
+                                    :
+                                </Text>
+                            </View>
+                        )}
                         <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
                     </View>
                 )}
