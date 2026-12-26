@@ -40,6 +40,7 @@ export type {
     CombatThreatPhase, CombatThreatAction, CombatThreatEffect,
     CombatOutcome, CombatEvent, IronState, IronTurn, IronWorn,
     CombatSummary, DefeatCause, FinalBlowTier,
+    CombatTurnRecord, CombatTurnLoss,
     // Intents and signature skills
     CombatIntentType,
     SignatureSkill,

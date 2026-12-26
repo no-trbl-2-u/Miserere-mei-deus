@@ -478,7 +478,6 @@ export interface AppActions {
     /** Apply a staged card: fire its utility and lock it in (one-way). */
     applyHazardCard: (uid: string) => void;
     /** CHOOSE card (TWIN PATHS): pick which meter its surge value feeds. */
-    /** Confirm FORETELL/SCOUR: pass kept card ids in draw-order; omitted ids go to discard. */
     /** Commit the staged set; the engine stamps O or X. */
     resolveHazardRound: () => void;
     /** Dismiss the resolve flash; advances the round or computes the outcome. */

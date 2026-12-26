@@ -111,6 +111,7 @@
 - proposed scope: 1 to 2 small phases. (a) A grouping step in `/iterate` (or a `refill`-style generator) that folds Pending MED rows by file into one fix row per PR and drops the ones `main` already fixed (the #1878 shape). (b) A first sweep of the 36 test rows, one chunk per area (mechanics engine tests, `scripts/`, mobile), each adding the missing failing-case test. No game text.
 - estimated phases: 2
 - conflicts: none. Loop and test files only (D88 untouched).
+- **Note (2026-12-25):** plotted as AQ1a to AQ1c (spec 340; `/plot`, T in the session): a daily sweep of up to twelve rows, not a fold. The first sweep ran by hand the same day (#2365 to #2368).
 
 ### [ ] [score 4.5] `card-round.mjs` judges its kept card against a blind draft, so its before/after scores are biased once the judge is measurable
 - proposed: 2026-12-07, expand pass 61
@@ -949,6 +950,7 @@
 - proposed scope: 1 phase, size S. `compare` reports a cell whose `playerLevel` or `enemyLevel` changed as a `ledger` move, not a drift; `fileDrifts` files no AUDIT row or issue for it; `latest.md` and the DevLog section print one line per run ("ledger moved: N cells changed arrival level at <commit>"). `measured-compare.test.mjs` pins both cases. The six open rows and issues are closed with the levels above as the reason (the BW1b curve question stays with CRITIQUE's `[MED]` and B2). Measurement only; nothing tuned.
 - estimated phases: 1
 - conflicts: none. Not content (D88): it changes what the filer files, not a number in the game. An enemy level change (B2) also moves `enemyLevel`, so whether a re-authored foe at the same fight id should still drift is the one call the brief has to make; the default is "no", since its old numbers measured a different foe.
+- **Note (2026-12-25):** plotted as AQ1d (spec 340; `/plot`, T in the session), with one row per run added.
 
 ### [ ] [owner] [score 4.5] The five STALE font-width estimates remeasured, so the guard's STALE set is empty
 - proposed: 2026-11-09, T at the /pilot end gate (parked from 99.6, #1507)

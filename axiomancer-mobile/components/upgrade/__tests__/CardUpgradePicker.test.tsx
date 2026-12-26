@@ -16,7 +16,7 @@ import { StyleSheet, type StyleProp, type TextStyle } from 'react-native';
 
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { CardUpgradePicker, HOLD_MS, UPGRADE_A11Y_ACTION } from '@/components/upgrade/CardUpgradePicker';
-import { getCardById, upgradableCardIds } from '@mechanics';
+import { getCardById, nextUpgradeId, upgradableCardIds } from '@mechanics';
 import { cardUpgradePreviewVM, cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { DEFAULT_THEME_ID, THEME_SPECS } from '@/theme/palette';
@@ -96,6 +96,13 @@ describe('CardUpgradePicker: the string of beads', () => {
         fireEvent.press(screen.getByTestId('card-upgrade-centre'));
         act(() => { jest.advanceTimersByTime(HOLD_MS * 2); });
         expect(onConfirm).not.toHaveBeenCalled();
+    });
+
+    it('both halves of the pair say how many times the card has been upgraded', () => {
+        const once = nextUpgradeId('bp-m-01d')!;
+        render(<CardUpgradePicker rows={cardUpgradeRowsVM([once], [once])} onConfirm={jest.fn()} />);
+        expect(screen.getByTestId('card-upgrade-now').props.accessibilityLabel).toMatch(/, upgraded once$/);
+        expect(screen.getByTestId('card-upgrade-after').props.accessibilityLabel).toMatch(/, upgraded twice$/);
     });
 
     it('the pair is the centre card as it is and as it will be, the change alone under it (A13)', () => {

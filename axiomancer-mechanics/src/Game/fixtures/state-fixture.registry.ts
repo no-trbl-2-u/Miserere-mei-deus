@@ -159,6 +159,14 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         arrive: true,
     },
     {
+        id: 'apprentice-bw-sheds-cache',
+        description: 'Apprentice on the Breakwater\'s boat sheds loot cache (bw-d2), the longest Chapter 1 cache text, standing on the harbour quay scene; `arrive` starts the cache session → /cache.',
+        seed: 'fixture-apprentice-bw-sheds-cache',
+        preset: 'apprentice',
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-d2' },
+        arrive: true,
+    },
+    {
         id: 'apprentice-cw-cache',
         description: 'Apprentice on the Charcoal Wood\'s cave cache (cw-6), the one cache with T\'s action lines; `arrive` starts the cache session → /cache. `verify:visual`\'s cache routes (seed pinned by the injector).',
         seed: 'fixture-apprentice-cw-cache',

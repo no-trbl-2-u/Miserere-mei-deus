@@ -5,7 +5,7 @@ import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } f
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import test from 'node:test'
-import { FAMILIES, loadFamily } from './card-data.mjs'
+import { FAMILIES, loadFamily, readCardPage } from './card-data.mjs'
 import { RESERVE_FILE, buildReserve, renderReserve, reserveEntries } from './card-reserve.mjs'
 
 const LEDGER = 'plan/ballots/rehearsal-defender.md'
@@ -109,4 +109,29 @@ test('A12: step 3 and step 5 of /lane-creator and docs/lane-creator.md name the 
     assert.match(text, /card-reserve\.mjs/, `${name} names the script`)
   }
   assert.match(cmd, /fresh id/)
+})
+
+test('the committed A/B ballots are shuffled, and nothing they show says which card is new', () => {
+  for (const family of ['blood-price', 'elementalist']) {
+    const ledger = readFileSync(`plan/ballots/rehearsal-${family}.md`, 'utf8')
+    const key = new Map([...ledger.matchAll(/^([A-Z]-\d{2}[a-z]) = (new|original)$/gm)].map((m) => [m[1], m[2]]))
+    const file = `plan/ballots/${family}-ab.ballot.html`
+    const cards = [...readCardPage(file, family).cards.values()]
+    const slots = new Map()
+    for (const c of cards.sort((a, b) => (a.id < b.id ? -1 : 1))) slots.set(c.id.slice(0, -1), [...(slots.get(c.id.slice(0, -1)) ?? []), key.get(c.id)])
+    const orders = [...slots.values()]
+    for (const o of orders) assert.equal(o.filter((x) => x === 'new').length * 2, o.length, `${family}: half of each slot is new`)
+    assert.deepEqual([...new Set(orders.map((o) => o[0]))].sort(), ['new', 'original'], `${family}: either kind can come first`)
+    const blocked = orders.filter((o) => o.filter((x, i) => i && x !== o[i - 1]).length === 1)
+    assert.ok(blocked.length < orders.length / 3, `${family}: ${blocked.length} of ${orders.length} slots list one kind as a block`)
+
+    for (const c of cards) assert.doesNotMatch(`${c.type} ${c.free} ${c.paid}`, /\b(new|original)\b/i, c.id)
+    const html = readFileSync(file, 'utf8')
+    for (const [entry] of html.matchAll(/^\s*\{\s*id: *["'][A-Z]-\d{2}[a-z]["'].*$/gm)) {
+      const fields = [...entry.replace(/(["'])(?:\\.|(?!\1)[^\\])*\1/g, '""').matchAll(/(\w+) *:/g)].map((m) => m[1])
+      for (const f of fields) assert.ok(['id', 'type', 'free', 'paid', 'why', 'trig', 'body', 'paidDelta', 'el'].includes(f), `${family}: CARDS field ${f}`)
+    }
+    assert.doesNotMatch(html, /\$\{[^}]*\.why\b/, `${family}: the why is not shown`)
+    assert.doesNotMatch(html, /\b(bp|el)-[a-z]-\d{2}[a-z]?\b/, `${family}: no card's old id`)
+  }
 })

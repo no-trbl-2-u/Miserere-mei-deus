@@ -111,12 +111,6 @@ interface CombatTurnRecord {
 
 ## Acceptance
 
-- **A4** Each of the Breakwater's five caches shows its scene from the table, and a row for a node that is no cache fails a test that names it.
-- **A5** A cache with no row shows the map behind the chest, and today's pictures after the take.
-- **A6** At 360 × 740, with the longest Chapter 1 cache text (the boat sheds), both TAKE buttons are on the screen without a scroll.
-- **A7** In every turn of 200 seeded fights, the start, less the losses, plus the healing, equals the end, and each turn starts where the last one ended.
-- **A8** A fight lost to a card's own cost ends with a record that names the card.
-- **A9** `COMBAT_EVENT_KINDS` and the save shape are the same before and after.
 - **A10** A lost fight shows the foe, the turn, what the foe had left, up to four earlier turns oldest first, and the last blow set apart.
 - **A11** Each row's move, loss and VITAE left match that turn's record, for a hit, a full block, a turn with no attack and a turn the foe lost.
 - **A12** A last blow that counted Curses shows how many and what each dealt; seven Curses draw five pictures and "+2".
@@ -127,18 +121,14 @@ interface CombatTurnRecord {
 
 Each has a default. T's merge accepts the default.
 
-1. [T to confirm #1] The boat sheds chest has no picture of its own. Default: it borrows the harbour quay.
-2. [T to confirm #2] After the take, the same place stays behind the gold or the card. Default: yes.
+1. Accepted at merge (default): the boat sheds chest has no picture of its own and borrows the harbour quay.
+2. Accepted at merge (default): after the take, the same place stays behind the gold or the card.
 3. [T to confirm #3] The defeat screen drops the player's damage by card and the best card. Default: yes, as in the picture.
 4. [T to confirm #4] The new words on the defeat screen: "Your last turns", "Your VITAE", "blocked", "each", "left" and "The turns ran out". Default: ship them as drafts T can edit on the build's own PR.
 
 ## Chunks
 
-Measure: 11 open · 3 closed · next A15
+Measure: 5 open · 9 closed · next A15
 
-- [ ] **337.3** The chest stands where it was found · M · closes A4, A5, A6 · needs — · alias: TS1c
-  - Owns: the scene table beside `cache-pictures.ts`, the band in `app/cache/index.tsx`, `axiomancer-mobile/design/encounters/loot-cache.md`, a Breakwater cache fixture and its baselines.
-- [ ] **337.4** The fight keeps a record of each turn · M · closes A7, A8, A9 · needs — · alias: TS1d
-  - Owns: `combat.encounter.types.ts`, the turn's start and end in `combat.engine.ts`, `loseVitae` in `combat.card-program.ts`, a new e2e test.
-- [ ] **337.5** The defeat screen shows the last turns · L · closes A10, A11, A12, A13, A14 · needs 337.4 · alias: TS1e
+- [ ] **337.5** The defeat screen shows the last turns · L · closes A10, A11, A12, A13, A14 · needs — · alias: TS1e
   - Owns: new `DefeatScreen.tsx` and its presenter, the defeat branch in `CombatEncounterPanel.tsx` and `CombatSummaryModal.tsx`, `app/devdefeat/index.tsx`, the `defeat-panel` baseline.

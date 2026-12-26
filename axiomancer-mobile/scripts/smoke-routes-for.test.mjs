@@ -73,7 +73,7 @@ test('several paths select the union', () => {
 })
 
 test('the cache screen selects the three cache shots (plan 174)', () => {
-    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/cache/index.tsx'], names).routes, ['cache', 'cache-card', 'cache-goods'])
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/cache/index.tsx'], names).routes, ['cache', 'cache-card', 'cache-goods', 'cache-sheds', 'cache-sheds-card', 'cache-sheds-goods'])
 })
 
 test('app-wide code, the engine and the lockfile select all', () => {

@@ -6,6 +6,7 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { ENEMY_REGISTRY, type EnemySlug } from '../Enemy/enemy.library';
 import { resolveMapEvent } from '../World/MapEvents/resolve-map-event';
 import { act1PlaytestFights } from './act1-playtest';
 import { act1FightLedger, stageStats, walkAct1 } from './act1-progression';
@@ -38,6 +39,17 @@ describe('act1PlaytestFights', () => {
             expect(state.player.baseStats).toMatchObject(stageStats(f.playerLevel, 'even'));
             expect(f.fixture.arrive).toBe(true);
             expect(resolveMapEvent(state, () => 0).event.kind, f.fight).toBe('encounter');
+        }
+    });
+
+    it('opens the foe the sheet names, whatever the node\'s draw rolls', () => {
+        for (const f of fights) {
+            const state = buildStateFromFixture(f.fixture);
+            for (const roll of [0, 0.5, 0.999]) {
+                const { event } = resolveMapEvent(state, () => roll, f.fixture.stagedEvent);
+                const foe = event.kind === 'encounter' ? event.encounter.enemies[0]?.id : undefined;
+                expect(foe, f.fight).toBe(ENEMY_REGISTRY[f.enemySlug as EnemySlug].id);
+            }
         }
     });
 });

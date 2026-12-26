@@ -86,6 +86,15 @@ describe('the five panes (A3)', () => {
         expect(screen.getByTestId('satchel-set-merciful')).toHaveTextContent('Merciful 1 of 5');
     });
 
+    it('names each pane and each set line for a screen reader', () => {
+        const screen = mount(playerWearing([gear('Opening Blade'), RING()]));
+        const said = (id: string) => screen.getByTestId(id).props.accessibilityLabel;
+        expect(said('dock-slot-weapon')).toBe('WEAPON slot, Opening Blade');
+        expect(said('dock-slot-relic-0')).toBe("RELIC I slot, Suppliant's Ring, Merciful set");
+        expect(said('dock-slot-armor')).toBe('ARMOR slot, empty');
+        expect(said('satchel-set-merciful')).toBe('Merciful set, 1 of 5 worn');
+    });
+
     it('draws no set line when nothing counts', () => {
         const screen = mount(playerWearing([gear('Opening Blade'), gear('Bloodward Mail')]));
         expect(screen.queryByTestId(/^satchel-set-/)).toBeNull();

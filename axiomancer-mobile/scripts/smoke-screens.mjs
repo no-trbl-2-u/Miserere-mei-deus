@@ -43,6 +43,7 @@ import { enterLiveFight } from './live-fight-entry.mjs'
 import { waitForReady } from './lib/page-ready.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
 import { changedPaths, chooseRoutes } from './lib/smoke-routes-for.mjs'
+import { FALLBACK_CHROME } from './playtest-session.mjs'
 import { buildVisualSummary, renderStepSummary } from './visual-report.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -148,6 +149,11 @@ export const ROUTES = [
     { name: 'cache', path: '/exploration', fixture: 'apprentice-cw-cache', waitForPath: '/cache', expectTestIds: ['cache-choice-offer-card', 'cache-choice-offer-item'] },
     { name: 'cache-goods', path: '/exploration', fixture: 'apprentice-cw-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-item', expectTestIds: ['cache-outcome', 'cache-claim'] },
     { name: 'cache-card', path: '/exploration', fixture: 'apprentice-cw-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-card', expectTestIds: ['cache-outcome-card', 'cache-claim'] },
+    // The boat sheds cache (bw-d2): the longest Chapter 1 cache text on the harbour quay scene,
+    // the chest standing in front (337.3); the hoard, then the card moment with the scene alone.
+    { name: 'cache-sheds', path: '/exploration', fixture: 'apprentice-bw-sheds-cache', waitForPath: '/cache', expectTestIds: ['cache-scene', 'cache-choice-offer-card', 'cache-choice-offer-item'] },
+    { name: 'cache-sheds-goods', path: '/exploration', fixture: 'apprentice-bw-sheds-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-item', expectTestIds: ['cache-scene', 'cache-outcome', 'cache-claim'] },
+    { name: 'cache-sheds-card', path: '/exploration', fixture: 'apprentice-bw-sheds-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-card', expectTestIds: ['cache-scene', 'cache-outcome-card', 'cache-claim'] },
     // The full-screen moment after a first death; `preview=1` shows it on a
     // dev build (a real revive arms it in memory), hence the forced context.
     { name: 'death-return', path: '/death-return?preview=1', fixture: 'fresh-start' },
@@ -362,6 +368,26 @@ export function browserLaunchOptions(env) {
 }
 
 /**
+ * Launches the harness browser. When Playwright's pinned build is not on disk
+ * (a cloud image ships another) and no `SMOKE_CHROME` is set, retries once on
+ * the image's chromium and says so: its shots may differ from the baselines.
+ *
+ * @param {Pick<import('playwright').BrowserType, 'launch'>} chromium the browser type.
+ * @param {Record<string, string | undefined>} env the process environment.
+ * @param {{ fallbackExists?: boolean, warn?: (message: string) => void }} [deps] injectable for tests.
+ */
+export async function launchBrowser(chromium, env, { fallbackExists = existsSync(FALLBACK_CHROME), warn = console.warn } = {}) {
+    const options = browserLaunchOptions(env)
+    try {
+        return await chromium.launch(options)
+    } catch (error) {
+        if (options.executablePath || !fallbackExists || !/executable doesn't exist/i.test(String(error?.message))) throw error
+        warn(`smoke-screens: the pinned chromium is missing; using ${FALLBACK_CHROME}, whose shots may differ from the baselines`)
+        return chromium.launch({ ...options, executablePath: FALLBACK_CHROME })
+    }
+}
+
+/**
  * Gives every image under the element with `testId` its own compositor layer,
  * then waits two frames, so the layer is rastered before the shot.
  *
@@ -562,8 +588,7 @@ async function captureAndDiff({ playwright, PNG, pixelmatch }, baseUrl, routes) 
 
     // SMOKE_CHROME=/path/to/chrome overrides the browser binary (the other
     // scripts/*-e2e.mjs drivers expose the same escape hatch).
-    const launchOptions = browserLaunchOptions(process.env)
-    const browser = await playwright.chromium.launch(launchOptions)
+    const browser = await launchBrowser(playwright.chromium, process.env)
     const contextOptions = {
         viewport: VIEWPORT,
         deviceScaleFactor: 1,

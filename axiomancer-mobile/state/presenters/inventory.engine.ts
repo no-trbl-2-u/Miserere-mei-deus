@@ -26,6 +26,7 @@ import {
     type Item,
 } from '@mechanics';
 import { ownedSets, pieceSet } from './lane-set.engine';
+import { NOTHING_FITS_MESSAGE, SET_ALL_WORN_MESSAGE } from './satchel-panel.copy';
 import { setSign } from '@/components/icons/set-signs';
 import type { AxmIconName } from '@/components/icons/icon-registry';
 
@@ -138,9 +139,9 @@ export interface InventoryViewModel {
     purseLine: string;
     /** Label above the purse line. */
     purseLabel: string;
-    /** True when the inventory is empty — the screen shows the empty state. */
+    /** True when the grid has nothing to list; the screen shows `emptyMessage`. */
     isEmpty: boolean;
-    /** Empty-state copy. No second-person archaic pronouns. */
+    /** Why: the satchel is empty, a set is worn whole, or nothing fits the filter. */
     emptyMessage: string;
     /**
      * Display header above the category list (rendered uppercased by
@@ -416,6 +417,9 @@ export function selectInventoryViewModel(
         ? filterRowsByTab(rows, activeTab)
         : filterRowsBySlot(rows, rowSlotKind(selectedRow));
     const items = onGear ? filterRowsBySet(slotRows, inventory, setRow.selected) : slotRows;
+    // A set is worn whole when nothing of it is carried at all, whatever pane is picked.
+    const setWornWhole = onGear && setRow.selected !== 'all' && setRow.selected !== 'none'
+        && filterRowsBySet(rows, inventory, setRow.selected).length === 0;
 
     return freezeViewModel({
         tabs,
@@ -425,8 +429,10 @@ export function selectInventoryViewModel(
         shilling: readShilling(state),
         purseLine: `${readShilling(state)} SHILLINGS`,
         purseLabel: PURSE_LABEL,
-        isEmpty: rows.length === 0,
-        emptyMessage: EMPTY_MESSAGE,
+        isEmpty: items.length === 0,
+        emptyMessage: rows.length === 0 ? EMPTY_MESSAGE
+            : setWornWhole ? SET_ALL_WORN_MESSAGE
+            : NOTHING_FITS_MESSAGE,
         sectionHeader: SECTION_HEADER,
     });
 }

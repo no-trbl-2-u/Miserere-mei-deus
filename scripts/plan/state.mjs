@@ -114,7 +114,7 @@ export function doneRows(text, { blame = () => null } = {}) {
 export function compactText(text, { date = today(), days = DONE_DAYS, blame, file } = {}) { // Miserere: `file`
   const eol = /\r\n/.test(text) ? '\r\n' : '\n';
   const lines = text.replace(/\r\n/g, '\n').split('\n');
-  const removed = doneRows(text, { blame }).filter((r) => r.date && daysBetween(r.date, date) > days && !(file && prunesTickedRows(file, r.heading))); // Miserere: the prune's rows stay
+  const removed = doneRows(text, { blame }).filter((r) => r.date && daysBetween(r.date, date) > days && !(file && prunesTickedRows(file, lines.slice(r.start, r.end).join('\n')))); // Miserere: the prune's rows stay
   if (!removed.length) return { text, removed };
   const drop = new Set(removed.flatMap((r) => Array.from({ length: r.end - r.start }, (_, k) => r.start + k)));
   const kept = lines.filter((_, i) => !drop.has(i));

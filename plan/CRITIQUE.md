@@ -67,6 +67,15 @@
 
 ## Pending
 
+### [LOW] /settings — the sound note says effects are still to come, and seven play
+- pass: session 2026-12-25 (commit 67a5b0e2c)
+- viewport: both
+- category: copy
+- observation: under SOUND EFFECTS the Settings screen says "sound effects are still to come — the slider is kept for the build that brings them", while the game plays seven effects (card, die, hit, block, fall, win, reward) at that slider's volume
+- evidence: `axiomancer-mobile/state/presenters/settings.engine.ts:55` (`soundNote`), drawn at `components/settings/SettingsBody.tsx:185`; `state/presenters/sound.engine.ts` (`SOUND_EFFECTS`), played by `playEffect` in `lib/platform/audio.ts`
+- suggested fix: game copy, so T's words: drop the note, or have it say what the slider does now
+- source: user + session closeout
+
 ### [LOW] /exploration — the region blurb's first line runs to the parchment border
 - pass: 137 (commit 4c37afb9d)
 - viewport: mobile

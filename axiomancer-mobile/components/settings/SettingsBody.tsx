@@ -15,7 +15,7 @@
  * Copy and option sets: `state/presenters/settings.engine.ts`.
  */
 
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { DevToolsLink } from '@/components/dev/DevToolsLink';
@@ -86,6 +86,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
     const [creditsOpen, setCreditsOpen] = useState(false);
     const [feedbackOpen, setFeedbackOpen] = useState(false);
     const [thanks, setThanks] = useState(false);
+    const feedbackCloses = useRef(0);
 
     const onReturnToTitle = useCallback(() => {
         void returnToTitle().then(() => router.replace('/?menu=1'));
@@ -250,11 +251,13 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
             <FeedbackSheet
                 visible={feedbackOpen}
                 onSubmit={async (draft) => {
+                    const sentFrom = feedbackCloses.current;
                     const sent = await sendFeedback(draft);
-                    if (sent) { setFeedbackOpen(false); setThanks(true); }
+                    // A send the player closed the sheet on must not close or thank a later one.
+                    if (sent && feedbackCloses.current === sentFrom) { setFeedbackOpen(false); setThanks(true); }
                     return sent;
                 }}
-                onClose={() => setFeedbackOpen(false)}
+                onClose={() => { feedbackCloses.current += 1; setFeedbackOpen(false); }}
             />
 
             <ConfirmSheet

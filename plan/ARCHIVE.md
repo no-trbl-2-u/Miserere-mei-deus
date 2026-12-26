@@ -1077,3 +1077,5 @@
 - 2026-12-25 · 336.5 (alias: SW1e) · One panel previews a swap in the satchel's window · ad3df8bc..94f86bcd (#2352)
 - 2026-12-25 · 337.2 (alias: TS1b) · The chest stands cut out of its black box, with a shadow · 367eee2a..84e20559 (#2356)
 - 2026-12-25 · 336.6 (alias: SW1f) · A new run and a full bag are fixtures · bb481541..6e071274 (#2353)
+- 2026-12-25 · 337.3 (alias: TS1c) · Cache chest stands in its scene picture, edge to edge · c484f6c6..212b8c07 (#2364)
+- 2026-12-25 · 337.4 (alias: TS1d) · The fight keeps a record of each turn · cac3e76b..c254e69f (#2370)

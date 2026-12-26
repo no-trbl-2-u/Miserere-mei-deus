@@ -181,3 +181,6 @@ Defaults taken: black means max channel 30 or less; edge softened with a Gaussia
 - `LOOKS['B-04']` is `normal` with no pieces; B-05 stays vellum, because the Foes region tabs draw its piece.
 - `selectItemModalViewModel` is now read only by tests; its suite is the broad cover for `phialLines`.
 - A comment in `lane-set.copy.ts` still names the dock: that path is game writing, so it was left alone.
+
+- Defaults taken: losses are capped at the VITAE left; a foe hit fully stopped by GUARD or BARRIER is a loss of 0 with its blocked amount; the barrels export CombatTurnRecord and CombatTurnLoss for 337.5.
+- Seen outside scope: playCombatCard does not end the fight when the player's own card takes their last VITAE; a lethal foe hit logs its full swing, not the VITAE taken.
