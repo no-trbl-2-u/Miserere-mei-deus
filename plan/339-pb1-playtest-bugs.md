@@ -180,8 +180,6 @@ interface MapLayout {
 
 - **A1** Playing a Barnacle removes that one, costs 15 VITAE and spends no die, with a deck that holds trial cards and with one that does not. At 15, 7 and 1 VITAE it still works, leaves 1 and does not end the fight.
 - **A2** From a hand of only Barnacles, under TANGLE, under a spent curfew, with no dice left and at 1 VITAE, every one can be paid off, and none of these moves the momentum, TANGLE or the curfew's count. Against each foe that adds Barnacles, a player who ends each turn holding none starts the next with at least two other cards.
-- **A3** Save, roll, save and load: the next roll equals the one an unbroken run gives. Two loads made at two points of a run do not open on the same dice.
-- **A4** A reload during a fight, or on an open chest, hazard or rest, deals the same foe, hand, dice, offers and hazard as before it.
 - **A5** For a chest, a hazard and a rest: close the store with the screen open, load, and the same screen opens again with the place unspent and nothing paid.
 - **A6** For the same three: finish, load, and the place is spent, paid once, and does not open again. A quest that counts the arrival counts it once.
 - **A7** Taking from a chest and closing at once keeps what was taken.
@@ -211,13 +209,11 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 22 open · 0 closed · next A23
+Measure: 20 open · 2 closed · next A23
 
 - [ ] **339.1** A Barnacle can be paid off · M · closes A1, A2 · needs — · alias: PB1a
   - Owns: `BARNACLE_SACRIFICE` and the card's text in `Cards/library/enemy-curses.cards.ts`, the refusal in `playCombatCard` and the new action beside `payTheToll` in `combat.engine.ts` (`programPaySacrifice` already stops at 1 VITAE), the simulator's player, the CLI, their pinned tests, and the BARNACLE line in `docs/game-model.md`.
-- [ ] **339.2** The save keeps the live dice · M · closes A3, A4 · needs — · alias: PB1b
-  - Owns: `save()` and the load in `axiomancer-mechanics/src/Game/store.ts`, `hydrateStoreWithGameState` in the app's `state/menu/store-actions.ts`, and the held state from just before a place opens. The state is taken before `resolveMapEvent`, so the foe is the same too.
-- [ ] **339.3** An unfinished chest, hazard or rest is still there · M · closes A5, A6, A7 · needs 339.2 · alias: PB1c
+- [ ] **339.3** An unfinished chest, hazard or rest is still there · M · closes A5, A6, A7 · needs — · alias: PB1c
   - Owns: the three branches in `resolveCurrentMapEventInner` (`axiomancer-mobile/state/actions.ts`) and each screen's finish. The quest branch in the same function is the pattern.
 - [ ] **339.4** The card pick after a fight is saved · M · closes A8 · needs — · alias: PB1d
   - Owns: `owedCardReward` in the engine's `GameState`, its save list and its load check in `game.migrate.ts`, and the `combatReward` slice.
