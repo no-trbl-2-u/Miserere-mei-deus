@@ -5,6 +5,7 @@ import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { NodeMark } from '@/components/NodeMark';
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useTooltip } from '@/hooks/useTooltip';
 import { MapCameraContext, MapSheetContext } from './mapSheetContext';
 import { KindToken } from './KindToken';
@@ -79,9 +80,11 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
     const ref = useRef<View | null>(null);
 
     // Pulse glow for available (tappable) nodes so new players see they're interactive.
+    // It holds at full with reduced motion.
+    const still = useReducedMotion();
     const pulseOpacity = useSharedValue(1);
     useEffect(() => {
-        if (n.kind === 'available') {
+        if (n.kind === 'available' && !still) {
             pulseOpacity.value = withRepeat(
                 withSequence(
                     withTiming(0.45, { duration: 900 }),
@@ -93,7 +96,7 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
         } else {
             pulseOpacity.value = 1;
         }
-    }, [n.kind, pulseOpacity]);
+    }, [n.kind, still, pulseOpacity]);
     const pulseStyle = useAnimatedStyle(() => ({ opacity: pulseOpacity.value }));
     const counterScale = useAnimatedStyle(() => ({
         transform: [{ scale: camera ? nodeCounterScale(camera.value) : 1 }], // worklet-safe: nodeCounterScale is a worklet
