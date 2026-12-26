@@ -148,7 +148,8 @@ describe('A9: the map marks every legal move, walked ones in their own look', ()
         expect(tree.getByTestId('node-bw-m2-road-back')).toBeTruthy();
         expect(tree.getByTestId('node-bw-m2').props.accessibilityLabel).toMatch(/walked, a road back$/);
         expect(tree.queryByTestId('node-bw-m1-road-back')).toBeNull();
-        expect(tree.getByTestId('node-bw-m1').props.accessibilityLabel).toMatch(/walked$/);
+        // Two roads off: no ring, but one tap still walks there, and the label says so.
+        expect(tree.getByTestId('node-bw-m1').props.accessibilityLabel).toMatch(/walked, a road back$/);
     });
 
     it('a walked door reads as a road back that acts again', () => {
