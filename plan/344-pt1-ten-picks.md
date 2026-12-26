@@ -222,7 +222,6 @@ T plays one fight with TANGLE in it, spends a Signature skill, scraps two cards,
 - **A15** The bench, the bill row and the button are whole at 390 by 844 and 360 by 740 with nothing scrolling, in a browser picture, with an empty and a full bill.
 - **A16** The act 1 walk and the bots still work the smith, and spend what they spent before on the same seed.
 - **A17** Closing and reopening the game in the middle of a visit gives the same bill, purse and dice, and paying then charges once. A save from before this change still opens.
-- **A18** Every registered lane has a sign, and a lane without one fails. The satchel and the seal draw the same one. The five differ in shape in grey tones at the smallest size drawn.
 - **A19** The number beside a seal equals the cards of that lane in the deck, upgraded copies too, on the victory screen, a reopened pick, a cache and a quest's offer.
 - **A20** For every card in play and stats from 1 to 12, with and without worn stats, the deck, the shop, both pickers and an offer print the number the fight's hand prints on turn one.
 - **A21** Every card's deck row shows both lines uncut at 390 and 360 wide.
@@ -249,7 +248,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 24 open · 0 closed · next A25
+Measure: 23 open · 1 closed · next A25
 
 - [ ] **344.1** A tap on the foe's sign says what it means · S · closes A1, A2 · needs 342.7 · alias: PT1a
   - Owns: the tap and the slip in `CombatCombatantPane.tsx` and `IntentIcon.tsx`, the new slip component, its words in a copy file, the end-of-turn hint.
@@ -267,13 +266,11 @@ Measure: 24 open · 0 closed · next A25
   - Owns: the tabs, the bench, the strip, the folded bill and the smith's greeting in `app/blacksmith/` and a new `components/blacksmith/`. Removes the net, the two offer plates and the words only they used.
 - [ ] **344.8** An unpaid bill waits when the game is closed · S · closes A17 · needs 344.6 · alias: PT1h
   - Owns: one optional field beside the saved village visit, written after each work, and the smith's reopening. No save version change (footgun `version-bump-deletes-saves`).
-- [ ] **344.9** Every lane has a seal · M · closes A18 · needs — · alias: PT1i
-  - Owns: `LANE_SIGNS` and its test, the five drawn drafts in the icon registry, `LaneSeal`, its place on the deck's, the shop's and an offer's card.
-- [ ] **344.10** An offer says how many of that lane you hold · S · closes A19 · needs 342.6, 344.9 · alias: PT1j
+- [ ] **344.10** An offer says how many of that lane you hold · S · closes A19 · needs 342.6 · alias: PT1j
   - Owns: the count and its hold in `CombatRewardsOverlay.tsx`, for every screen that uses it.
 - [ ] **344.11** Every card prints the number the fight will use · M · closes A20 · needs — · alias: PT1k
   - Owns: `cardVMsFor` and its callers in the deck, village, cache, quest, card-reward and card-upgrade presenters, and the pickers' line.
-- [ ] **344.12** The deck shows a card with and without a die · S · closes A21 · needs 344.9, 344.11 · alias: PT1l
+- [ ] **344.12** The deck shows a card with and without a die · S · closes A21 · needs 344.11 · alias: PT1l
   - Owns: the rows and heads in `components/deck/`, and the row's lines in `deck.engine.ts`.
 - [ ] **344.13** The spared end shows the gift and the card you left · M · closes A22 · needs — · alias: PT1m
   - Owns: a new panel in `CombatSummaryModal.tsx`, `spare-reward.engine.ts`, its words, a dev preview for each gift.
