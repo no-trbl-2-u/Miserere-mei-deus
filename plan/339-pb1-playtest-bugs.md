@@ -180,9 +180,6 @@ interface MapLayout {
 
 - **A1** Playing a Barnacle removes that one, costs 15 VITAE and spends no die, with a deck that holds trial cards and with one that does not. At 15, 7 and 1 VITAE it still works, leaves 1 and does not end the fight.
 - **A2** From a hand of only Barnacles, under TANGLE, under a spent curfew, with no dice left and at 1 VITAE, every one can be paid off, and none of these moves the momentum, TANGLE or the curfew's count. Against each foe that adds Barnacles, a player who ends each turn holding none starts the next with at least two other cards.
-- **A5** For a chest, a hazard and a rest: close the store with the screen open, load, and the same screen opens again with the place unspent and nothing paid.
-- **A6** For the same three: finish, load, and the place is spent, paid once, and does not open again. A quest that counts the arrival counts it once.
-- **A7** Taking from a chest and closing at once keeps what was taken.
 - **A8** Close the store on a card pick after a plain fight and after an elite, load, and the same offers, upgrade and relic are there. Pick or skip, load, and none is.
 - **A9** With each kind of session open, Android's back is held. With none open it works as today.
 - **A10** With each kind of session open, a browser Back leaves the player on that session's screen, and after it is finished the next arrival opens as usual.
@@ -209,12 +206,10 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 20 open · 2 closed · next A23
+Measure: 17 open · 5 closed · next A23
 
 - [ ] **339.1** A Barnacle can be paid off · M · closes A1, A2 · needs — · alias: PB1a
   - Owns: `BARNACLE_SACRIFICE` and the card's text in `Cards/library/enemy-curses.cards.ts`, the refusal in `playCombatCard` and the new action beside `payTheToll` in `combat.engine.ts` (`programPaySacrifice` already stops at 1 VITAE), the simulator's player, the CLI, their pinned tests, and the BARNACLE line in `docs/game-model.md`.
-- [ ] **339.3** An unfinished chest, hazard or rest is still there · M · closes A5, A6, A7 · needs — · alias: PB1c
-  - Owns: the three branches in `resolveCurrentMapEventInner` (`axiomancer-mobile/state/actions.ts`) and each screen's finish. The quest branch in the same function is the pattern.
 - [ ] **339.4** The card pick after a fight is saved · M · closes A8 · needs — · alias: PB1d
   - Owns: `owedCardReward` in the engine's `GameState`, its save list and its load check in `game.migrate.ts`, and the `combatReward` slice.
 - [ ] **339.5** Back never strands the player, and no screen is a dead end · M · closes A9, A10, A11 · needs — · alias: PB1e

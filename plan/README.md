@@ -108,7 +108,7 @@ deadline; past it, or past
 | 336 | The satchel window: five panes of worn gear over a lightly ruled grid | [336-sw1-satchel-window.md](336-sw1-satchel-window.md) | planned (T, 2026-12-24; T's merge approves) | 1 left |
 | 337 | Three screens: the last turns, the Saint's numbers, the chest where it lies | [337-ts1-three-screens.md](337-ts1-three-screens.md) | planned (T, 2026-12-25; T's merge approves) | 1 left |
 | 338 | Walk back in one tap: any visited place you can reach, however far | [338-fw1-walk-back.md](338-fw1-walk-back.md) | planned (T, 2026-12-25; T's merge approves) | 1 left |
-| 339 | Playtest bugs: the game does what its own rules say | [339-pb1-playtest-bugs.md](339-pb1-playtest-bugs.md) | planned (T, 2026-12-25; T's merge approves) | 10 left |
+| 339 | Playtest bugs: the game does what its own rules say | [339-pb1-playtest-bugs.md](339-pb1-playtest-bugs.md) | planned (T, 2026-12-25; T's merge approves) | 9 left |
 | 340 | The AUDIT queue drains as fast as it fills: a daily sweep, no echo rows, one row per drift run | [340-aq1-audit-drain.md](340-aq1-audit-drain.md) | planned (T, 2026-12-25; T's merge approves) | 4 left |
 | 341 | The hazard screen: steps, lamps, and every card in the hand | [341-hs1-hazard-screen.md](341-hs1-hazard-screen.md) | planned (T, 2026-12-25; T's merge approves) | 10 left |
 
