@@ -7,7 +7,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
-import type { HazardDieRoll, HazardViewModel } from '@/state/presenters/hazard.engine';
+import type { HazardViewModel } from '@/state/presenters/hazard.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
@@ -16,15 +16,7 @@ import { TrashGlyph } from './glyphs';
 import { HZ } from './palette';
 import type { DragController } from './hazardDrop';
 
-export function HazardTray({
-    vm,
-    drag,
-    dieRolls,
-}: {
-    vm: HazardViewModel;
-    drag: DragController;
-    dieRolls?: Readonly<Record<string, HazardDieRoll>>;
-}) {
+export function HazardTray({ vm, drag }: { vm: HazardViewModel; drag: DragController }) {
     const AXM = usePalette();
     const styles = useStyles();
     return (
@@ -43,7 +35,6 @@ export function HazardTray({
                         die={die}
                         drag={drag}
                         ghosted={drag.active?.type === 'die' && drag.active.dieId === die.id}
-                        roll={dieRolls?.[die.id]}
                     />
                 ))}
             </View>

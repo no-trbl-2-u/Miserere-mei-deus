@@ -3,13 +3,14 @@
  * what each touch does to the session, with the board's own buzz and sounds.
  *
  * Inputs: `session`, the round; `commit`, called with the session after a
- * touch that changed it. Outputs: the gold half, the locked card opened to be
- * read, the last refused card, and the handlers for a touch and a dropped die.
+ * touch that changed it and the session's own moves that did. Outputs: the
+ * gold half, the locked card opened to be read, the last refused card, and the
+ * handlers for a touch and a dropped die.
  */
 
 import { useCallback, useRef, useState } from 'react';
 
-import type { HazardPuzzleSession } from '@mechanics';
+import type { HazardPuzzleMove, HazardPuzzleSession } from '@mechanics';
 
 import { playEffect } from '@/lib/platform/audio';
 import { Haptics, type ImpactFeedbackStyle } from '@/lib/platform/haptics';
@@ -28,7 +29,7 @@ const buzz = (style: ImpactFeedbackStyle) => {
     Haptics.impactAsync(style).catch(() => undefined);
 };
 
-export function useHandTouches(session: HazardPuzzleSession, commit: (next: HazardPuzzleSession) => void): HandTouches {
+export function useHandTouches(session: HazardPuzzleSession, commit: (next: HazardPuzzleSession, moves: readonly HazardPuzzleMove[]) => void): HandTouches {
     const [gold, setGold] = useState<HazardHalfPick | null>(null);
     const [opened, setOpened] = useState<string | null>(null);
     const [refused, setRefused] = useState<HandTouches['refused']>(null);
@@ -61,7 +62,7 @@ export function useHandTouches(session: HazardPuzzleSession, commit: (next: Haza
                     if (after.gold?.uid !== uid) setOpened((last) => (last === uid ? null : uid));
                     break;
             }
-            if (after.session !== session) commit(after.session);
+            if (after.session !== session) commit(after.session, after.moves);
         },
         [session, commit],
     );

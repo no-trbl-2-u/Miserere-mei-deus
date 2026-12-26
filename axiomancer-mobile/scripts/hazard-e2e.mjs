@@ -13,7 +13,8 @@
 // across all three rounds) and the full phase order along the way.
 // Then it opens the puzzle's two-column hand on the dev gallery, checks that
 // every opening is whole at 360 by 740 and 390 by 844, and touches a card
-// three times: shown, played, taken back.
+// three times: shown, played, taken back. Last it plays River meadow, a real
+// puzzle node, to a win by touch.
 //
 // Deterministic: the hazard RNG seed + hazard id are pinned through
 // the dev hooks (`globalThis.__AXM_HAZARD_SEED__` / `__AXM_HAZARD_ID__`)
@@ -40,6 +41,9 @@ const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
 const EXPORT_DIR = resolve(REPO_ROOT, '.smoke-dist')
 const SHOT_DIR = resolve(REPO_ROOT, 'screenshots/hazard-e2e')
+
+/** The touches that win River meadow, checked against the engine by `hazard-hand.engine.test.ts`. */
+const MEADOW_LINE = JSON.parse(await readFile(resolve(__dirname, 'lib/hazard-meadow-line.json'), 'utf8'))
 
 const VIEWPORT = { width: 390, height: 844 }
 const SEED = 424242
@@ -458,6 +462,46 @@ async function playTwoTouches(browser, baseUrl) {
     log('the two-column hand shows, plays, takes back and folds a card')
 }
 
+/**
+ * River meadow (bw-m2) on the real hazard screen, played to a win by touch
+ * alone: the stakes card, each card's two touches, CONFIRM, the walk to the
+ * light, the result, and the way back to the map.
+ */
+async function winRiverMeadow(browser, baseUrl) {
+    const context = await browser.newContext({ viewport: VIEWPORT })
+    const page = await context.newPage()
+    await page.addInitScript(() => { globalThis.__AXM_FORCE_DEV_TOOLS__ = true })
+    await page.goto(`${baseUrl}/exploration?fixture=l30-bw-hazard-arrive`, { waitUntil: 'networkidle', timeout: 60000 })
+    const see = (id, what, timeout = 15000) =>
+        page.getByTestId(id).first().waitFor({ state: 'visible', timeout }).catch(() => fail(`River meadow: ${what} never showed`))
+    await see('hazard-stakes', 'the stakes card')
+    await page.getByTestId('hazard-stakes-face').click()
+    await page.getByTestId('hazard-dice-roll').waitFor({ state: 'hidden', timeout: 10000 })
+    for (const [name, half] of MEADOW_LINE) {
+        // The first copy that can still be played, before and after its first touch.
+        const can = ':is([aria-label*="Touch to see it"], [aria-label*="Shown on the road"])'
+        const touch = page.locator(`[data-testid$="-${half}"][aria-label^="${name}"]${can}`).first()
+        await touch.click()
+        await see('hazard-road-preview', `${name} on the road`)
+        await page.waitForTimeout(300)
+        await touch.click()
+        await page.getByTestId('hazard-half-gold').waitFor({ state: 'detached', timeout: 3000 }).catch(() => fail(`River meadow: ${name} did not play`))
+        // The cards slide once the finger is up.
+        await page.waitForTimeout(400)
+    }
+    await shot(page, 'meadow-ready')
+    await page.getByTestId('hazard-play-button').click()
+    await see('hazard-road-walk', 'the walk', 2000)
+    if (await page.getByTestId('hazard-puzzle-outcome').count()) fail('River meadow: the result came before the walk')
+    await see('hazard-puzzle-outcome', 'the result', 8000)
+    const headline = (await page.getByTestId('hazard-puzzle-outcome-headline').innerText()).trim()
+    if (headline !== 'CLEARED') fail(`River meadow: the winning line ended "${headline}"`)
+    await page.getByTestId('hazard-puzzle-done').click()
+    await page.waitForURL((url) => url.pathname.startsWith('/exploration'), { timeout: 10000 }).catch(() => fail('River meadow: no way back to the map'))
+    await context.close()
+    log('River meadow won by touch, walked to the light, and back on the map')
+}
+
 async function main() {
     await runExpoExport()
     const { server, baseUrl } = await startStaticServer(EXPORT_DIR)
@@ -479,7 +523,8 @@ async function main() {
         }
         await checkHandFit(browser, baseUrl)
         await playTwoTouches(browser, baseUrl)
-        log('ALL PASS — both routes played end-to-end, and the two-column hand fits and plays')
+        await winRiverMeadow(browser, baseUrl)
+        log('ALL PASS — both routes played end-to-end, the two-column hand fits and plays, and River meadow is won by touch')
     } finally {
         await browser.close()
         server.close()

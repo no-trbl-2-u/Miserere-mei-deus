@@ -10,8 +10,8 @@
  *  - drag a mana die onto a staged card of its colour to power it.
  *
  * The drag ghost renders at screen level (`useHazardDrag`, shared by
- * `/hazard` and the dev-menu puzzle board); this board reports gestures
- * up through the `drag` controller.
+ * `/hazard` and the puzzle board, which plays on `HazardHand`); this board
+ * reports gestures up through the `drag` controller.
  */
 
 import React, { useCallback, useRef } from 'react';
@@ -28,7 +28,6 @@ import Animated, {
 
 import type {
     HazardCardVM,
-    HazardDieRoll,
     HazardViewModel,
 } from '@/state/presenters/hazard.engine';
 import { hazardHandCardSpokenLabel, hazardStagedCardSpokenLabel } from '@/state/presenters/hazard.engine';
@@ -58,26 +57,15 @@ export interface HazardBoardProps {
     onUnstage: (uid: string) => void;
     onPower: (uid: string, dieId: string) => void;
     onApply: (uid: string) => void;
-    /** Scrap a hand card for its salvage. Omitted (the puzzle board), the
-     *  board draws no bin and a card dropped where it would be is not scrapped. */
-    onDiscard?: (uid: string) => void;
+    /** Scrap a hand card for its salvage. */
+    onDiscard: (uid: string) => void;
     onResolve: () => void;
     onInspect: (card: HazardCardVM) => void;
-    /** The resolve button's face; the puzzle board reads CONFIRM. Defaults to the live PLAY. */
-    resolveLabel?: string;
-    /** The play area's foot line, naming the resolve button. Defaults to the live line. */
-    resolveHint?: string;
-    /** One rules line under the foot hint (the puzzle board). */
-    rulesLine?: { id: string; text: string };
-    /** Dice to replay the cast tumble on, by die id (the puzzle board's rerolls). The live board passes none. */
-    dieRolls?: Readonly<Record<string, HazardDieRoll>>;
-    /** The puzzle boards' verdict once resolved; the live board reads its own from `vm.outcome`. */
-    solved?: boolean | null;
 }
 
-/** The live board's resolve button face. */
+/** The resolve button's face. */
 export const HAZARD_RESOLVE_LABEL = 'PLAY';
-/** The live board's play-area foot line. */
+/** The play area's foot line, naming the resolve button. */
 export const HAZARD_RESOLVE_HINT = 'drop dice to power cards — PLAY commits and resolves the whole set';
 
 export const HazardBoard = React.memo(function HazardBoard({
@@ -90,11 +78,6 @@ export const HazardBoard = React.memo(function HazardBoard({
     onDiscard,
     onResolve,
     onInspect,
-    resolveLabel = HAZARD_RESOLVE_LABEL,
-    resolveHint = HAZARD_RESOLVE_HINT,
-    rulesLine,
-    dieRolls,
-    solved,
 }: HazardBoardProps) {
     const AXM = usePalette();
     const styles = useStyles();
@@ -103,7 +86,7 @@ export const HazardBoard = React.memo(function HazardBoard({
     const stagedRefs = useRef(new Map<string, View | null>());
 
     // Win or fall as the hazard ends.
-    useVerdictSound(solved ?? (vm.outcome ? vm.outcome.tier !== 'failure' : null));
+    useVerdictSound(vm.outcome ? vm.outcome.tier !== 'failure' : null);
 
     // Drop resolution: called by the screen-level drag controller when a
     // gesture ends. Coordinates are window-absolute.
@@ -113,8 +96,8 @@ export const HazardBoard = React.memo(function HazardBoard({
             // Discard is HAND-ONLY: a hand card dropped on the trash bin
             // scraps for salvage. The bin gets a generous pad.
             if (payload.type === 'card' && payload.from === 'hand') {
-                const trashRect = onDiscard ? await measureRect(trashRef) : null;
-                if (onDiscard && rectContains(trashRect, x, y, 18)) {
+                const trashRect = await measureRect(trashRef);
+                if (rectContains(trashRect, x, y, 18)) {
                     Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => undefined);
                     onDiscard(payload.uid);
                     return;
@@ -233,7 +216,7 @@ export const HazardBoard = React.memo(function HazardBoard({
             <LiveMeter vm={vm} />
 
 
-            <HazardTray vm={vm} drag={drag} dieRolls={dieRolls} />
+            <HazardTray vm={vm} drag={drag} />
 
             {/* play area */}
             <View
@@ -282,14 +265,13 @@ export const HazardBoard = React.memo(function HazardBoard({
                         ))}
                     </View>
                 )}
-                <Text style={styles.playHint}>{resolveHint}</Text>
-                {rulesLine ? <Text style={styles.playHint} testID={`hazard-board-${rulesLine.id}`}>{rulesLine.text}</Text> : null}
+                <Text style={styles.playHint}>{HAZARD_RESOLVE_HINT}</Text>
             </View>
 
             {/* hand dock + trash bin + PLAY button */}
             <View style={styles.dock}>
                 {/* trash bin — drag a card here to scrap it for its SALVAGE */}
-                {onDiscard ? <HazardTrashBin binRef={trashRef} dragging={drag.active?.type === 'card'} /> : null}
+                <HazardTrashBin binRef={trashRef} dragging={drag.active?.type === 'card'} />
                 <View style={styles.fan} testID="hazard-hand">
                     {vm.hand.map((card, i) => (
                         <GestureDetector key={card.uid} gesture={handCardGesture(card)}>
@@ -318,7 +300,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                 </View>
                 <PlayButton
                     enabled={vm.resolveEnabled}
-                    label={resolveLabel}
+                    label={HAZARD_RESOLVE_LABEL}
                     subLabel={vm.resolveSubLabel}
                     onPress={onResolve}
                 />

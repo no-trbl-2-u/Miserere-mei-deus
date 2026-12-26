@@ -39,8 +39,6 @@ export const HAZARD_PUZZLE_STAT_LABEL: Record<HazardPuzzleStat, string> = Object
 
 export const HAZARD_PUZZLE_CONFIRM_LABEL = 'CONFIRM';
 export const HAZARD_PUZZLE_CONFIRM_SUB = 'RESOLVE';
-/** The play area's foot line on the puzzle board (the live board names its PLAY). */
-export const HAZARD_PUZZLE_RESOLVE_HINT = 'drop dice to power cards — CONFIRM resolves the round';
 export const HAZARD_PUZZLE_CLAIM_LABEL = 'CLAIM AND LEAVE ›';
 /** The board's one round, as the live header prints its round count. */
 export const HAZARD_PUZZLE_ROUND_LABEL = 'ROUND I / I';

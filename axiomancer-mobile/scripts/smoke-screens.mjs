@@ -127,10 +127,9 @@ export const ROUTES = [
     { name: 'chapter-complete', path: '/exploration', fixture: 'wanderer-bw-door-arrive', waitForPath: '/travel', tapTestId: 'travel-move', waitForTestId: 'chapter-complete', expectTestIds: ['chapter-complete-title', 'chapter-complete-stats', 'chapter-complete-continue'] },
     // The cave shortcut: the map zoomed on the Cave Face.
     { name: 'travel-cave', path: '/exploration', fixture: 'wanderer-bw-cave-mouth-arrive', waitForPath: '/travel' },
-    // The live hazard on its board, the parity baseline for the puzzle
-    // board: the fixture's arrival starts the hazard (seed pinned by the
-    // minigame-seed injector), `hazardRoute` picks the route, and the shot
-    // waits out the dice roll.
+    // The live three-round hazard on its board: the fixture's arrival starts
+    // the hazard (seed pinned by the minigame-seed injector), `hazardRoute`
+    // picks the route, and the shot waits out the dice roll.
     // The injector pins a hazard id, and a pinned id keeps the three-round
     // board even on a Breakwater puzzle node (HP6c), so this shot is unchanged.
     { name: 'hazard-board', path: '/exploration', fixture: 'l30-bw-hazard-arrive', waitForPath: '/hazard', hazardRoute: 'risk' },
@@ -166,14 +165,15 @@ export const ROUTES = [
     { name: 'victory-plain', path: '/devvictory', fixture: 'fresh-start', expectTestIds: ['combat-victory', 'victory-level-panel', 'combat-rewards', 'combat-reward-skip', 'combat-reward-confirm'] },
     // The full-screen moment after a run end (CH1j); `preview=1` shows it on a dev build.
     { name: 'game-over', path: '/game-over?slot=1&preview=1', fixture: 'fresh-start' },
-    // Dev-menu HAZARD PUZZLES board on the live hazard board (a dev route,
-    // so it needs the forced dev-tools context a fixture route gets): the
-    // hard demo's board, and its outcome panel after an immediate confirm.
+    // Dev-menu HAZARD PUZZLES on the puzzle board the map's nodes play (a dev
+    // route, so it needs the forced dev-tools context a fixture route gets):
+    // the hard demo's board, and its outcome panel after an immediate confirm,
+    // which waits out his walk.
     // The board opens with the live dice roll, so its shot waits it out.
     // The list: the three demos, then the candidates grouped by intended band.
     { name: 'devpuzzle-list', path: '/devpuzzle', fixture: 'fresh-start' },
     { name: 'devpuzzle-board', path: '/devpuzzle?id=demo-undercroft-hard&route=risk&paused=1', fixture: 'fresh-start', settleRoll: true },
-    { name: 'devpuzzle-outcome', path: '/devpuzzle?id=demo-undercroft-hard&route=risk&confirm=1', fixture: 'fresh-start' },
+    { name: 'devpuzzle-outcome', path: '/devpuzzle?id=demo-undercroft-hard&route=risk&confirm=1', fixture: 'fresh-start', waitForTestId: 'hazard-puzzle-outcome' },
     // The hazard road's gallery (341.3, a dev route): the seven goals and the odd
     // cases as thumbnails, then River meadow at full width with a gold half up.
     { name: 'hazard-roads', path: '/devart/roads', fixture: 'fresh-start', expectTestIds: ['devart-roads-gallery', 'devart-road-short-road'] },
