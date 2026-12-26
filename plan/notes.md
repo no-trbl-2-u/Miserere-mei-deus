@@ -159,3 +159,6 @@ Built inline by the lead, on 339.1's branch. Defaults taken: the staged button r
 - The dev menu's move log still records the session's own moves; a touch's stage, die and apply share one time.
 - `scripts/lib/hazard-meadow-line.json` is the winning line the browser walk plays, checked against the engine by a test.
 - A removed line of rules copy, so this PR waits for T.
+
+- The fit is computed from `ABOVE_PLAY` (311), an estimate of the header, meters and tray heights, not a device measurement; a real 360 by 740 and 390 by 844 screenshot with four staged cards would settle it.
+- The strip shrinks before the hint does; the hint drops from two lines to one only when the strip alone cannot make room.
