@@ -16,6 +16,7 @@ import React from 'react';
 
 const mockPush = jest.fn();
 jest.mock('@/lib/platform/router', () => ({
+    onNavigation: () => () => undefined,
     useRouter: () => ({ replace: jest.fn(), dismissTo: jest.fn(), push: mockPush, back: jest.fn(), canGoBack: () => false }),
 }));
 

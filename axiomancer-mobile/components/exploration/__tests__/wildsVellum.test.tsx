@@ -21,6 +21,7 @@ const mockTabsComponent = jest.fn((props: { children?: unknown }) => {
 });
 const mockTabsScreen = jest.fn((_props: unknown) => null);
 jest.mock('@/lib/platform/router', () => ({
+    onNavigation: () => () => undefined,
     useRouter: () => ({ replace: jest.fn(), push: jest.fn(), back: jest.fn(), canGoBack: () => false }),
     Tabs: Object.assign((props: { children?: unknown }) => mockTabsComponent(props), {
         Screen: (props: unknown) => mockTabsScreen(props),
