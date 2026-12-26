@@ -31,9 +31,10 @@
  * live only in `card-rarity.engine.ts`.
  */
 
-import React, { useState } from 'react';
+import React, { useContext, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
 import { LaneSeal } from '@/components/card/LaneSeal';
@@ -43,6 +44,7 @@ import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
+import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, pinnedFootBottom } from '@/components/combat/encounter/pinned-continue';
 import { SpoilsButton } from '@/components/combat/encounter/SpoilsButton';
 import { OFFER_FRAME_BORDER, OFFER_FRAME_PAD, SPOILS_INK, VELLUM_OFFER_H, VELLUM_OFFER_W, VELLUM_PANEL_PAD } from '@/components/combat/encounter/spoils-ink';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
@@ -109,8 +111,9 @@ export function CombatRewardsOverlay({
     onUpgrade?: (cardId: string) => void;
     /** The lane set behind the first offers, under the title. */
     laneLine?: string | null;
-    /** The victory screen's offer (FE1b): the screen's dark ground, no vellum,
-     *  the buttons on the brass plate, the whole screen scrolling under `header`. */
+    /** A won fight's offer (the victory screen, `/card-reward`): the screen's
+     *  dark ground, no vellum, the page scrolling under `header`, and the
+     *  buttons on the brass plate at the screen's foot, always in view. */
     ground?: boolean;
     /** What stands above the offer on the ground (the victory screen's top). */
     header?: React.ReactNode;
@@ -123,6 +126,8 @@ export function CombatRewardsOverlay({
     const previewCard = preview ? offers.find((o) => o.cardId === preview) ?? null : null;
     const v = VELLUM_PANEL && !ground;
     const vb = VELLUM_BUTTONS && !ground;
+    // Null with no SafeAreaProvider (tests).
+    const bottomInset = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
     const upgradeRow = upgradeRows && upgradeRows.length > 0 && onUpgrade ? upgradeRows[0] : null;
 
     if (upgrading && upgradeRow && onUpgrade) {
@@ -216,42 +221,7 @@ export function CombatRewardsOverlay({
                     })}
                 </View>
 
-                {ground ? (
-                    <>
-                        <View style={[styles.btnRow, styles.groundBtnRow]}>
-                            <BrassButton
-                                label={SPOILS_SKIP_LABEL}
-                                align="center"
-                                onPress={() => onPick(null)}
-                                testID="combat-reward-skip"
-                                accessibilityLabel={SPOILS_SKIP_A11Y}
-                                style={styles.groundBtn}
-                                labelSize={GROUND_BTN_LABEL_SIZE}
-                            />
-                            <BrassButton
-                                label={SPOILS_TAKE_LABEL}
-                                align="center"
-                                disabled={!picked}
-                                onPress={() => onPick(picked)}
-                                testID="combat-reward-confirm"
-                                accessibilityLabel={SPOILS_TAKE_A11Y}
-                                style={styles.groundBtn}
-                                labelSize={GROUND_BTN_LABEL_SIZE}
-                            />
-                        </View>
-                        {upgradeRow && (
-                            <BrassButton
-                                label={ELITE_UPGRADE_OPEN_LABEL}
-                                detail={eliteUpgradeNote(upgradeRow.name)}
-                                align="center"
-                                onPress={() => setUpgrading(true)}
-                                testID="combat-reward-upgrade-open"
-                                accessibilityLabel={`Upgrade ${upgradeRow.name} instead of taking a card`}
-                                style={styles.groundUpgrade}
-                            />
-                        )}
-                    </>
-                ) : (
+                {!ground && (
                 <>
                 <View style={styles.btnRow}>
                     <PlateButton
@@ -292,6 +262,47 @@ export function CombatRewardsOverlay({
                 </>
                 )}
             </View>
+    );
+
+    // The ground's foot: the column's last row, outside the scroll, so the
+    // buttons are in view however long the page above them is.
+    const groundFoot = (
+        <View style={[styles.groundFoot, { paddingBottom: pinnedFootBottom(bottomInset) }]} testID="combat-rewards-foot">
+            <View style={styles.groundFootColumn}>
+                <View style={styles.groundBtnRow}>
+                    <BrassButton
+                        label={SPOILS_SKIP_LABEL}
+                        align="center"
+                        onPress={() => onPick(null)}
+                        testID="combat-reward-skip"
+                        accessibilityLabel={SPOILS_SKIP_A11Y}
+                        style={styles.groundBtn}
+                        labelSize={GROUND_BTN_LABEL_SIZE}
+                    />
+                    <BrassButton
+                        label={SPOILS_TAKE_LABEL}
+                        align="center"
+                        disabled={!picked}
+                        onPress={() => onPick(picked)}
+                        testID="combat-reward-confirm"
+                        accessibilityLabel={SPOILS_TAKE_A11Y}
+                        style={styles.groundBtn}
+                        labelSize={GROUND_BTN_LABEL_SIZE}
+                    />
+                </View>
+                {upgradeRow && (
+                    <BrassButton
+                        label={ELITE_UPGRADE_OPEN_LABEL}
+                        detail={eliteUpgradeNote(upgradeRow.name)}
+                        align="center"
+                        onPress={() => setUpgrading(true)}
+                        testID="combat-reward-upgrade-open"
+                        accessibilityLabel={`Upgrade ${upgradeRow.name} instead of taking a card`}
+                        style={styles.groundUpgrade}
+                    />
+                )}
+            </View>
+        </View>
     );
 
     const previewLayer = (
@@ -358,10 +369,11 @@ export function CombatRewardsOverlay({
     if (ground) {
         return (
             <View style={[styles.groundBackdrop, { backgroundColor: AXM.deepBg }]} testID="combat-rewards">
-                <ScrollView style={styles.groundScroll} contentContainerStyle={styles.groundScrollContent} testID="combat-rewards-scroll">
+                <ScrollView style={styles.groundScroll} contentContainerStyle={[styles.groundScrollContent, !header && styles.groundScrollBare]} testID="combat-rewards-scroll">
                     {header}
                     {panel}
                 </ScrollView>
+                {groundFoot}
                 {previewLayer}
             </View>
         );
@@ -376,12 +388,17 @@ export function CombatRewardsOverlay({
 }
 
 const useStyles = makeStyles((AXM) => ({
-    // The victory screen's ground (FE1b): the whole screen, scrolling, no panel.
+    // A won fight's ground: a full-height column, the page scrolling above the buttons, no panel.
     groundBackdrop: { ...StyleSheet.absoluteFillObject, zIndex: 60 },
-    groundScroll: { flex: 1 },
+    groundScroll: PINNED_CONTINUE_SCROLL,
     groundScrollContent: { flexGrow: 1, alignItems: 'center', paddingBottom: 24 },
+    // With nothing above it the offer stands in the middle of the room it has.
+    groundScrollBare: { justifyContent: 'center' },
     groundPanel: { width: '100%', maxWidth: 420, paddingHorizontal: 12, paddingTop: 14, alignItems: 'center' },
-    groundBtnRow: { alignSelf: 'stretch' },
+    // The panel's own width, so the buttons line up under the cards.
+    groundFoot: { ...PINNED_CONTINUE_ROW, paddingHorizontal: 12 },
+    groundFootColumn: { width: '100%', maxWidth: 396 },
+    groundBtnRow: { flexDirection: 'row', gap: 10 },
     groundBtn: { flex: 1, paddingHorizontal: 16 },
     groundUpgrade: { alignSelf: 'stretch', marginTop: 10, paddingHorizontal: 16 },
     backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(0,0,0,0.85)', alignItems: 'center', justifyContent: 'center', padding: 12, zIndex: 60 },

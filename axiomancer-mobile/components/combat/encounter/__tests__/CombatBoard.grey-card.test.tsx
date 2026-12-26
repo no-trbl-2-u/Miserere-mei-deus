@@ -38,7 +38,7 @@ const TRAYS: Record<string, CombatManaDie[]> = {
     'the gold die only': [die('wild')],
     'only spent dice': [die('body', { state: 'spent' }), die('wild', { state: 'spent' })],
     'a miss and a spent die': [die('body', { face: 'miss' }), die('mind', { state: 'spent' })],
-    'an X die and a miss': [die('x'), die('heart', { face: 'miss' })],
+    'an X die and a miss': [die('x', { state: 'locked' }), die('heart', { face: 'miss' })],
 };
 
 function fight(hand: string[], dice: CombatManaDie[], over: Partial<CombatEncounterState> = {}) {
@@ -128,7 +128,10 @@ describe('what the tag says', () => {
 describe('on the board', () => {
     type Resolver = (payload: unknown, x: number, y: number) => Promise<void>;
 
-    function mount(vm: CombatViewModel, store: ReturnType<typeof startRealFight>['store'], at: { trash?: boolean } = {}) {
+    /** Let the thrown dice land: their report crosses back on a microtask. */
+    const land = () => act(async () => { jest.advanceTimersByTime(5000); await Promise.resolve(); await Promise.resolve(); });
+
+    async function mount(vm: CombatViewModel, store: ReturnType<typeof startRealFight>['store'], at: { trash?: boolean } = {}) {
         jest.spyOn(View.prototype as unknown as { measure: (cb: (...a: number[]) => void) => void }, 'measure')
             .mockImplementation(function (this: { props?: { testID?: string } }, cb) {
                 if (this.props?.testID === 'combat-trash' && !at.trash) cb(0, 0, 40, 40, 900, 900);
@@ -141,12 +144,12 @@ describe('on the board', () => {
         const drag = { begin: () => undefined, end: () => undefined, active: null, x: { value: 0 }, y: { value: 0 } } as unknown as DragController;
         const tree = (v: CombatViewModel) => withAllProviders(<CombatBoard vm={v} drag={drag} stagedUids={[]} {...cbs} />, { store }).tree;
         const view = render(tree(vm));
-        act(() => { jest.advanceTimersByTime(5000); });
+        await land();
         const drop = async (card: CombatCardVM) => {
             const resolver = (drag as DragController & { resolveDrop?: Resolver }).resolveDrop!;
             await act(async () => { await resolver({ type: 'card', from: 'hand', uid: card.uid, card }, 100, 100); });
         };
-        return { cbs, drop, show: (v: CombatViewModel) => { view.rerender(tree(v)); act(() => { jest.advanceTimersByTime(5000); }); } };
+        return { cbs, drop, show: async (v: CombatViewModel) => { view.rerender(tree(v)); await land(); } };
     }
     async function tap(uid: string) {
         fireGestureHandler(getByGestureTestId(`combat-card-tap-hand-${uid}`), [
@@ -174,7 +177,7 @@ describe('on the board', () => {
 
     it('greys only the card no die fits; a tap stands it with the tag, a second tap plays nothing', async () => {
         const { vm, store } = tangled();
-        const { cbs } = mount(vm, store);
+        const { cbs } = await mount(vm, store);
         expect(greys()).toBe(1);
         expect(screen.queryByTestId('combat-card-tag')).toBeNull();
         expect(screen.getByTestId('combat-hand-h0').props.accessibilityLabel).toContain('Tangled: needs a purple die.');
@@ -189,7 +192,7 @@ describe('on the board', () => {
 
     it('dropped into play it goes back to the hand and stands with the same tag', async () => {
         const { vm, store } = tangled();
-        const { cbs, drop } = mount(vm, store);
+        const { cbs, drop } = await mount(vm, store);
         await drop(vm.hand[0]);
         expect(stands('h0')).toBe(true);
         expect(screen.getByTestId('combat-card-tag')).toHaveTextContent('Tangled: needs a purple die');
@@ -200,29 +203,29 @@ describe('on the board', () => {
 
     it('dropped on SCRAP it is scrapped', async () => {
         const { vm, store } = tangled();
-        const { cbs, drop } = mount(vm, store, { trash: true });
+        const { cbs, drop } = await mount(vm, store, { trash: true });
         await drop(vm.hand[0]);
         expect(cbs.onDiscard).toHaveBeenCalledWith('h0');
     });
 
-    it('playing the matching die ungreys the hand when TANGLE reaches 0, and a fitting die ungreys at once', () => {
+    it('playing the matching die ungreys the hand when TANGLE reaches 0, and a fitting die ungreys at once', async () => {
         const { state, store } = tangled([die('mind', { state: 'spent' })]);
-        const { show } = mount(buildCombatViewModel(state), store);
+        const { show } = await mount(buildCombatViewModel(state), store);
         expect(greys()).toBe(2);
-        show(buildCombatViewModel({ ...state, dice: [die('heart')] }));
+        await show(buildCombatViewModel({ ...state, dice: [die('heart')] }));
         expect(greys()).toBe(0);
         const one = { ...state, ...tangle(state, 1), dice: [die('heart')], hand: [...state.hand, { uid: 'h2', cardId: PURPLE.id }] };
         const paid = playCombatCard(one, { uid: 'h2' }, true, 'd-heart').state;
         expect(paid.enemyWords?.tangle ?? 0).toBe(0);
-        show(buildCombatViewModel(paid));
+        await show(buildCombatViewModel(paid));
         expect(greys()).toBe(0);
     });
 
-    it('nothing is grey while the dice are in the air, or before they are thrown', () => {
+    it('nothing is grey while the dice are in the air, or before they are thrown', async () => {
         const { vm, store } = tangled();
-        const { show } = mount({ ...vm, dice: [], diceRolled: false }, store);
+        const { show } = await mount({ ...vm, dice: [], diceRolled: false }, store);
         expect(greys()).toBe(0);
-        show(vm);
+        await show(vm);
         expect(greys()).toBe(1);
     });
 });
