@@ -23,8 +23,9 @@
  * the screen without a scroll.
  *
  * The screen says what you DO, never what you get, until the take: the offer
- * VM carries no reward. `resolveMapEvent` consumes the node on entry, so there
- * is no back-out: no header back, no swipe-dismiss (`gestureEnabled: false` in
+ * VM carries no reward. A TAKE pays, spends the node and saves in one step, and
+ * MOVE ON only closes. Closing the game before the TAKE brings the offer back;
+ * on the screen there is no back-out: no header back, no swipe-dismiss (`gestureEnabled: false` in
  * the root layout), no Android hardware-back (`<HardwareBackHandler>`). All
  * rules live in `axiomancer-mechanics` (World/LootCacheChoice); this screen
  * renders the presenter VM and dispatches store actions only. Pictures come

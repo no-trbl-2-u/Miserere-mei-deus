@@ -38,6 +38,8 @@ import { appendAcquiredCard, HAZARD_CARD_FLAG_PREFIX, hazardDeckBag } from '@mec
 import type { HazardRouteKey, HazardSessionState } from '@mechanics';
 import { resolveMinigameSeed, resolveMinigameString } from '../minigame-seeds';
 import { armDeathReturn } from '../death-return';
+import { settledPlace } from '../hosted-place';
+import { offerCompletedQuestExtrasAction } from '../quest/store-actions';
 import { beginHazardPuzzleNodeAction, type HazardPuzzleNodePlay } from './puzzle-node-actions';
 import { recordHazardEnded, recordNodeResolved } from '../run-log';
 import type { AppStore } from '../store';
@@ -48,6 +50,8 @@ export interface MobileHazardSlice {
     puzzle?: HazardPuzzleNodePlay | null;
     /** The node's own line (its map description), shown above the board; null for a dev-opened hazard. */
     line?: string | null;
+    /** The map node whose arrival opened it, unspent until the claim (`state/hosted-place.ts`). */
+    arrival?: string | null;
 }
 
 export const EMPTY_HAZARD_SLICE: MobileHazardSlice = Object.freeze({ session: null });
@@ -120,6 +124,8 @@ export interface BeginHazardOptions {
     seed?: number;
     /** The node's own line, carried into the slice for the screen. */
     line?: string | null;
+    /** The map node this hazard was reached on; the claim spends it. */
+    arrival?: string | null;
 }
 
 export type HazardDeckPresetId = 'starter-baseline' | 'straightforward' | 'utility';
@@ -186,7 +192,9 @@ export function beginHazardAction(store: AppStore, options: BeginHazardOptions =
     const opened = openHazard(store, options);
     if (opened) {
         const prev = store.getState().hazard;
-        store.setState({ hazard: { ...prev, session: prev?.session ?? null, line: options.line ?? null } });
+        store.setState({
+            hazard: { ...prev, session: prev?.session ?? null, line: options.line ?? null, arrival: options.arrival ?? null },
+        });
     }
     return opened;
 }
@@ -355,7 +363,12 @@ export function claimHazardRewardsAction(
     if (done.phase !== 'done') return NOOP_CLAIM;
 
     const outcome = s.outcome;
-    const state = store.getState() as unknown as GameState;
+    // Finished, whatever it cost: the hazard counts and its node is spent (a
+    // fatal crossing's death rule opens the node again). Written with the
+    // spoils below, or just before the death rule moves the player.
+    const before = store.getState() as unknown as GameState;
+    const questsBefore = before.quests;
+    const state = { ...before, ...settledPlace(before, 'hazard', store.getState().hazard?.arrival) };
     let flags = (state.flags ?? []).slice();
     let vitaeDelta = 0;
     let maxVitaeDelta = 0;
@@ -399,6 +412,7 @@ export function claimHazardRewardsAction(
         // hazard is logged on the run it happened in (a run over gives the store a new id).
         const hazardRun = state.runId;
         recordNodeResolved(store, 'hazard-died');
+        store.setState({ player: state.player, quests: state.quests, world: state.world } as never);
         const outcomeKind = die('hazard');
         // A revive leaves the player at the VITAE the death rule gave; a run over leaves none.
         const vitaeAfter = outcomeKind === 'revived' ? (store.getState() as unknown as GameState).player.health : 0;
@@ -408,12 +422,13 @@ export function claimHazardRewardsAction(
         // never written here: the death rule owns it.
         const afterDeath = store.getState() as unknown as GameState;
         const tombstoned = [...(afterDeath.flags ?? []), `${HAZARD_DEATH_FLAG_PREFIX}${Date.now()}`];
-        store.setState({ flags: tombstoned, hazard: { session: null } } as never);
+        store.setState({ flags: tombstoned, hazard: EMPTY_HAZARD_SLICE } as never);
         try {
             store.getState().save();
         } catch {
             // Persistence failures must not strand the player on the modal.
         }
+        offerCompletedQuestExtrasAction(store, questsBefore);
         return {
             applied: true,
             vitaeDelta: 0,
@@ -443,7 +458,9 @@ export function claimHazardRewardsAction(
             currency: player.currency + shillings,
         },
         flags,
-        hazard: { session: null },
+        quests: state.quests,
+        world: state.world,
+        hazard: EMPTY_HAZARD_SLICE,
     } as never);
 
     // Persist immediately — the hazard's spoils and scars are exactly the
@@ -458,6 +475,7 @@ export function claimHazardRewardsAction(
     const cleared = outcome.tier !== 'failure';
     recordHazardEnded(store, { hazardId: s.hazardId, cleared, vitaeBefore: player.health, vitaeAfter: newHealth });
     recordNodeResolved(store, cleared ? 'hazard-cleared' : 'hazard-failed');
+    offerCompletedQuestExtrasAction(store, questsBefore);
 
     return {
         applied: true,
@@ -471,9 +489,13 @@ export function claimHazardRewardsAction(
     };
 }
 
-/** Clears the session without rewards or penalties (dev / navigation escape). */
+/** Clears the hazard without rewards or penalties; the node it was reached on is spent (dev / navigation escape). */
 export function abandonHazardAction(store: AppStore): void {
-    setSession(store, null);
+    const state = store.getState() as unknown as GameState;
+    store.setState({
+        ...settledPlace(state, 'hazard', store.getState().hazard?.arrival),
+        hazard: EMPTY_HAZARD_SLICE,
+    } as never);
 }
 
 /** Acquired cards granted by the dev deck-randomizer. */
