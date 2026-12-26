@@ -788,7 +788,7 @@ function loadTab(store: GameStoreHandle, snapshotAdapter: PersistenceAdapter | n
     const syncedWorld = loaded.world ? syncWorldMoveLists(loaded.world) : loaded.world;
     const current = syncedWorld === loaded.world ? loaded : { ...loaded, world: syncedWorld };
     const { currentEncounter: _transient, ...restored } = current;
-    store.setState({ ...restored, arrivalRng: undefined, owedCardReward: restored.owedCardReward });
+    store.setState({ ...restored, arrivalRng: undefined, owedCardReward: restored.owedCardReward, unpaidAnvil: restored.unpaidAnvil });
     getRng().setState(restored.rngState);
     logState('load', before, store.getState());
     emit({ type: 'game:loaded', payload: { state: store.getState() } });

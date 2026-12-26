@@ -174,9 +174,12 @@ function applyUpgrade(
     color: DieGearColor,
     gear: UpgradeableDieGear,
     cost: number,
+    variantId?: string,
 ): BlacksmithSession {
     const rail: DieGearRail = { ...s.rail, [color]: gear };
-    return withWork({ ...s, rail }, { verb, color, cost, before: { ...s.rail[color] } });
+    return withWork({ ...s, rail }, {
+        verb, color, cost, before: { ...s.rail[color] }, ...(variantId ? { variantId } : {}),
+    });
 }
 
 /** Guard shared by every verb: must be forging, and must afford the price. */
@@ -256,7 +259,7 @@ export function swapBlacksmith(s: BlacksmithSession, variantId: string): Blacksm
 
     const reason = validateDieGear(gear, color);
     if (reason) return { ...s, phase: 'card', card: refusalCard('swap', color, reason) };
-    return applyUpgrade(s, 'swap', color, gear, price);
+    return applyUpgrade(s, 'swap', color, gear, price, offer.id);
 }
 
 // ---------------------------------------------------------------------------
@@ -440,6 +443,34 @@ export function undoBlacksmith(s: BlacksmithSession, line: BlacksmithBillLineId)
         work: s.work.filter((_, i) => i !== at),
         ...('before' in undone ? { rail: { ...s.rail, [undone.color]: { ...undone.before } } } : {}),
     };
+}
+
+/** Does one saved work again through its own verb; the session itself when it no longer goes. */
+function redo(s: BlacksmithSession, work: BlacksmithWork): BlacksmithSession {
+    const done = ((): BlacksmithSession => {
+        switch (work.verb) {
+            case 'hone': return honeBlacksmith(s, work.color);
+            case 'temper': return temperBlacksmith(s, work.color);
+            case 'swap': return swapBlacksmith(s, work.variantId ?? '');
+            case 'upgrade':
+                return pickBlacksmithCardUpgrade(chooseBlacksmithCardUpgrade(s), work.cardUpgrade.fromCardId);
+            case 'iron': {
+                const { weaponId, worn } = work.ironTrade.given;
+                return confirmBlacksmithIron(pickBlacksmithIronWeapon(chooseBlacksmithIron(s), weaponId, worn));
+            }
+        }
+    })();
+    return done.phase === 'forging' ? done : s;
+}
+
+/**
+ * Puts a saved bill's work back on a fresh visit, in the order it was done. Each
+ * work goes through the verb that first did it, so the bill can never hold more
+ * than the purse, the dice and the deck allow now; one that no longer goes is
+ * left off.
+ */
+export function restoreBlacksmith(s: BlacksmithSession, work: readonly BlacksmithWork[]): BlacksmithSession {
+    return work.reduce(redo, s);
 }
 
 // ---------------------------------------------------------------------------

@@ -1,4 +1,5 @@
 import { WorldState, QuestLog, Encounter, NodeId } from '../World/types';
+import type { UnpaidAnvil } from '../World/Blacksmith/blacksmith.types';
 import { LabyrinthProgress } from '../World/Labyrinth/types';
 import { Character } from '../Character/types';
 import type { EnemySlug } from '../Enemy/enemy.library';
@@ -191,4 +192,10 @@ export interface GameState {
      * the answer. Absent when none is owed, as in every save written before it.
      */
     owedCardReward?: OwedCardReward;
+    /**
+     * A smith's bill not yet paid, with the village node it stands at. Written
+     * after each work, dropped when the bill is paid or empty. Absent when
+     * nothing is owed, as in every save written before it.
+     */
+    unpaidAnvil?: UnpaidAnvil;
 }

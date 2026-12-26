@@ -33,6 +33,7 @@ import { SessionBackGuard } from '@/components/SessionBackGuard';
 import { BlacksmithGate } from '@/components/BlacksmithGate';
 import { CacheGate } from '@/components/CacheGate';
 import { OwedRewardGate } from '@/components/OwedRewardGate';
+import { UnpaidAnvilGate } from '@/components/UnpaidAnvilGate';
 import { QuestGate } from '@/components/QuestGate';
 import { TravelGate } from '@/components/TravelGate';
 import { EventGate } from '@/components/EventGate';
@@ -286,6 +287,7 @@ function RootLayout() {
           <CacheGate />
           <QuestGate />
           <OwedRewardGate />
+          <UnpaidAnvilGate />
           <TravelGate />
           <ItemRewardGate />
           <BlacksmithGate />

@@ -17,7 +17,8 @@
  * steps that pick a card or a weapon take the whole screen and have their own
  * way back, so the foot steps aside for them.
  *
- * The smith's line stands over his picture until the first touch. Holding a
+ * The smith's line stands over his picture until the first touch; a visit that
+ * comes back with work on its bill has been greeted already. Holding a
  * face puts what it does in the same place, until the next touch.
  *
  * Owner-UI doctrine: a cap-violating OR unaffordable offer wears the disabled
@@ -206,7 +207,7 @@ export default function BlacksmithScreen() {
     const router = useRouter();
     const [tab, setTab] = useState<Tab>('dice');
     const [billOpen, setBillOpen] = useState(false);
-    const [greeting, setGreeting] = useState(true);
+    const [greeting, setGreeting] = useState((slice?.session?.work.length ?? 0) === 0);
     const [note, setNote] = useState<BoardGlossView | null>(null);
     const screen = useWindowDimensions();
     const [bench, setBench] = useState<{ width: number; height: number } | null>(null);

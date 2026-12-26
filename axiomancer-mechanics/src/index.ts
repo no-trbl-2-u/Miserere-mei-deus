@@ -499,11 +499,11 @@ export {
     blacksmithIronRefusal, chooseBlacksmithIron, pickBlacksmithIronWeapon,
     cancelBlacksmithIron, confirmBlacksmithIron,
     continueBlacksmithCard, billOf, billTotal, undoBlacksmith,
-    settleBlacksmith,
+    restoreBlacksmith, settleBlacksmith,
 } from './World/Blacksmith';
 export type {
     BlacksmithVariantOffer, BlacksmithSession, BlacksmithCardUpgrade,
-    BlacksmithBillLine, BlacksmithBillLineId, BlacksmithWork,
+    BlacksmithBillLine, BlacksmithBillLineId, BlacksmithWork, UnpaidAnvil,
 } from './World/Blacksmith';
 // The smiths' own iron: the node table, the price and the swap.
 export { IRON_PRICE, IRON_WEAPON_NODES, IRON_ARMOR_NODES, ironOfferFor, applyIronTrade } from './Items/iron-trade';

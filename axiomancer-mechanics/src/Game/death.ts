@@ -75,6 +75,7 @@ export function runOverState(
         dying: undefined,
         runLog: [],
         owedCardReward: undefined,
+        unpaidAnvil: undefined,
     };
 }
 
@@ -107,6 +108,7 @@ export function freshRunKeepingCharacter(
         runOver: undefined,
         runLog: [],
         owedCardReward: undefined,
+        unpaidAnvil: undefined,
     };
 }
 
