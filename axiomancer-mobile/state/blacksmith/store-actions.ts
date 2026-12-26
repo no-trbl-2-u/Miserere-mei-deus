@@ -85,7 +85,7 @@ function smithyHere(store: AppStore): { nodeId: string; variants: readonly Black
     const event = state.event?.pending?.event;
     const nodeId = (state as unknown as GameState).world?.currentMap?.currentNode;
     return event?.kind === 'village' && event.anvil && nodeId
-        ? { nodeId, variants: event.anvil.variants }
+        ? { nodeId, variants: event.anvil.variants ?? [] }
         : null;
 }
 
