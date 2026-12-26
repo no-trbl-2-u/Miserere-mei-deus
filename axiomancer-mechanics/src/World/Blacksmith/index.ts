@@ -7,7 +7,8 @@
  * (`ANVIL_VERB_PRICING`). The engine is two-way like the
  * other minigames — it never reads `GameState`; the host passes the rail +
  * budget + variant offers and applies the upgraded rail to `Character.dieGear`
- * at claim.
+ * when the visit is settled. Everything bought waits on one bill (`billOf`)
+ * until then, and any of it can be taken back (`undoBlacksmith`).
  *
  * The seeded RNG (`blacksmith.rng.ts`) is internal: the engine threads its
  * state but never draws from it, so nothing re-exports it.
@@ -18,6 +19,9 @@ export type {
     BlacksmithVariantOffer,
     BlacksmithSession,
     BlacksmithCardUpgrade,
+    BlacksmithBillLine,
+    BlacksmithBillLineId,
+    BlacksmithWork,
 } from './blacksmith.types';
 
 // ── Tuning ─────────────────────────────────────────────────────────────────
@@ -43,6 +47,8 @@ export {
     cancelBlacksmithIron,
     confirmBlacksmithIron,
     continueBlacksmithCard,
-    leaveBlacksmith,
-    claimBlacksmithOutcome,
+    billOf,
+    billTotal,
+    undoBlacksmith,
+    settleBlacksmith,
 } from './blacksmith.engine';
