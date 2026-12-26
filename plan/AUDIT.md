@@ -102,6 +102,60 @@
 
 ## Pending
 
+### [ ] [content] measured drift: 32 cells moved, e9bf5e302 to 9e9fe8ad9
+- issue: #2412
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run of 2026-12-26 moved these past the thresholds (`docs/reports/measured/history.jsonl`, `latest.md`):
+  | fight | deck | spread | metric | before | after |
+  |---|---|---|---|---|---|
+  | bw-k2/saint-beneath | grey | even | meanRounds | 21.6 | 18.7 |
+  | bw-k2/saint-beneath | blood-price | even | meanRounds | 9.9 | 6.2 |
+  | bw-k2/saint-beneath | elementalist | even | winRate | 92% | 67% |
+  | bw-k2/saint-beneath | elementalist | even | lowestVitaeFractionP10 | 0.36 | 0.00 |
+  | bw-k2/saint-beneath | defender | even | winRate | 83% | 66% |
+  | bw-k2/saint-beneath | merciful | even | meanRounds | 15.5 | 11.7 |
+  | bw-k2/saint-beneath | blood-price+half | even | meanRounds | 9.4 | 5.7 |
+  | bw-k2/saint-beneath | elementalist~20of30 | even | winRate | 86% | 70% |
+  | bw-k2/saint-beneath | defender~20of30 | even | winRate | 83% | 62% |
+  | bw-k2/saint-beneath | merciful~20of30 | even | meanRounds | 20.2 | 17.4 |
+  | bw-k2/saint-beneath | mixed~20of60 | even | meanRounds | 12.9 | 9.4 |
+  | bw-k2/saint-beneath | grey | body-mind | winRate | 18% | 0% |
+  | bw-k2/saint-beneath | grey | body-mind | meanRounds | 20.1 | 16.8 |
+  | bw-k2/saint-beneath | blood-price | body-mind | winRate | 18% | 30% |
+  | bw-k2/saint-beneath | blood-price | body-mind | meanRounds | 9.9 | 5.9 |
+  | bw-k2/saint-beneath | elementalist | body-mind | winRate | 94% | 71% |
+  | bw-k2/saint-beneath | elementalist | body-mind | lowestVitaeFractionP10 | 0.33 | 0.00 |
+  | bw-k2/saint-beneath | defender | body-mind | winRate | 83% | 65% |
+  | bw-k2/saint-beneath | merciful | body-mind | meanRounds | 15.6 | 11.6 |
+  | bw-k2/saint-beneath | blood-price+half | body-mind | meanRounds | 9.1 | 5.3 |
+  | bw-k2/saint-beneath | grey+bare | body-mind | meanRounds | 22.7 | 20.6 |
+  | bw-k2/saint-beneath | elementalist~20of30 | body-mind | winRate | 85% | 69% |
+  | bw-k2/saint-beneath | defender~20of30 | body-mind | winRate | 82% | 66% |
+  | bw-k2/saint-beneath | merciful~20of30 | body-mind | meanRounds | 19.7 | 16.7 |
+  | bw-k2/saint-beneath | mixed~20of60 | body-mind | meanRounds | 12.4 | 8.8 |
+  | bw-k2/saint-beneath | grey | body | winRate | 30% | 0% |
+  | bw-k2/saint-beneath | grey | body | meanRounds | 19.1 | 15.1 |
+  | bw-k2/saint-beneath | blood-price | body | winRate | 20% | 33% |
+  | bw-k2/saint-beneath | blood-price | body | meanRounds | 9.6 | 5.5 |
+  | bw-k2/saint-beneath | elementalist | body | winRate | 92% | 72% |
+  | bw-k2/saint-beneath | elementalist | body | lowestVitaeFractionP10 | 0.42 | 0.00 |
+  | bw-k2/saint-beneath | defender | body | winRate | 81% | 69% |
+  | bw-k2/saint-beneath | merciful | body | meanRounds | 15.7 | 11.3 |
+  | bw-k2/saint-beneath | blood-price+half | body | winRate | 25% | 39% |
+  | bw-k2/saint-beneath | blood-price+half | body | meanRounds | 8.9 | 5.0 |
+  | bw-k2/saint-beneath | grey+bare | body | winRate | 14% | 0% |
+  | bw-k2/saint-beneath | grey+bare | body | meanRounds | 21.6 | 18.5 |
+  | bw-k2/saint-beneath | elementalist~20of30 | body | winRate | 85% | 70% |
+  | bw-k2/saint-beneath | defender~20of30 | body | winRate | 81% | 70% |
+  | bw-k2/saint-beneath | merciful~20of30 | body | meanRounds | 19.1 | 16.1 |
+  | bw-k2/saint-beneath | mixed~20of60 | body | meanRounds | 12.1 | 8.5 |
+- commits: in `e9bf5e302..9e9fe8ad9`, these touched `axiomancer-mechanics/src/`:
+  - 67cfbce22 feat: the Saint's late attacks hit harder, now a Barnacle can be paid off (339.1)
+  - 21e7dba9f feat: a Barnacle can be paid off for 15 VITAE (339.1)
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits above and add what it finds here, nothing more.
+
 ### [ ] [process] `combat.engine.ts:2360`: `payOffBarnacle` guards only `phase-play` and `finalOutcome`, not `mercyCheckOpen`; the paid… (PR #2393 review, 2026-12-26)
 - category: process
 - impact: 5
