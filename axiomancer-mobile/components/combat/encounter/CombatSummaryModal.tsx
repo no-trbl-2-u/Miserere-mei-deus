@@ -3,17 +3,20 @@
  *
  * It shows which cards dealt the enemy damage, naming the best card. Only
  * damage is attributed, so a GUARD card never has a row. Engine-built
- * (`buildCombatSummary`); this is pure presentation. A lost fight ends on
+ * (`buildCombatSummary`); this is pure presentation. Under it stands what
+ * mercy gave and the card not taken (`SparedGiftPanel`). A lost fight ends on
  * `DefeatScreen`, a foe that falls on `VictoryScreen`.
  */
 
-import React from 'react';
+import React, { useMemo } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import type { CombatSummary } from '@mechanics';
 import { AftermathLine, useAftermathReveal } from '@/components/combat/encounter/AftermathLine';
 import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
 import { DEFEAT_CONTINUE_LABEL, summaryShillingsLabel, summaryShillingsValue } from '@/components/combat/encounter/combat-summary.copy';
-import type { SpareSummaryLine } from '@/state/presenters/spare-reward.engine';
+import { SparedGiftPanel } from '@/components/combat/encounter/SparedGiftPanel';
+import { useSparedBurn } from '@/components/combat/encounter/useSparedBurn';
+import type { SpareGiftVM, SpareSummaryLine } from '@/state/presenters/spare-reward.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
@@ -41,16 +44,27 @@ export interface CombatSummaryModalProps {
     summary: CombatSummary;
     shillings?: number;
     spareLines?: readonly SpareSummaryLine[];
+    /** A spared foe's gift, in the panel over CONTINUE. */
+    spareGift?: SpareGiftVM;
     /** A spared foe's one aftermath line. */
     mercyLine?: string;
-    /** Draw the aftermath line fully shown at once (the dev preview's shot). */
+    /** Draw the aftermath line fully shown and the card not taken already gone (the dev preview's shot). */
     settled?: boolean;
     onClose: () => void;
 }
 
-export function CombatSummaryModal({ summary, shillings = 0, spareLines, mercyLine, settled, onClose }: CombatSummaryModalProps) {
+export function CombatSummaryModal({ summary, shillings = 0, spareLines, spareGift, mercyLine, settled, onClose }: CombatSummaryModalProps) {
     const styles = useStyles();
     const reveal = useAftermathReveal(settled);
+    const burn = useSparedBurn(spareGift !== undefined, settled);
+    const skipBurn = burn.skip;
+    // One touch anywhere ends both; it is watched, never claimed, so the button under it still gets its press.
+    const sparedTap = useMemo(() => ({
+        onStartShouldSetResponderCapture: () => {
+            skipBurn();
+            return reveal.tapProps.onStartShouldSetResponderCapture();
+        },
+    }), [skipBurn, reveal.tapProps]);
     const AXM = usePalette();
     // A spared foe wears the house look: the dark ground in place of the
     // vellum panel, and CONTINUE on the brass plate. A foe that falls ends on
@@ -105,13 +119,15 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, mercyLi
             )}
         </>
     );
-    // A spared foe: the content scrolls and CONTINUE stays pinned to the bottom, where the victory screen's is.
+    // A spared foe: the content scrolls; the gift's panel and CONTINUE stay pinned under it, CONTINUE where the
+    // victory screen's is.
     if (house) {
         return (
-            <View style={[styles.backdrop, styles.houseBackdrop]} testID="combat-summary" {...reveal.tapProps}>
+            <View style={[styles.backdrop, styles.houseBackdrop]} testID="combat-summary" {...sparedTap}>
                 <ScrollView style={styles.houseScroll} contentContainerStyle={styles.houseScrollContent} testID="combat-summary-scroll">
                     <View style={styles.housePanel}>{content}</View>
                 </ScrollView>
+                {spareGift && <SparedGiftPanel gift={spareGift} burn={burn} />}
                 <View style={styles.pinnedRow} testID="combat-summary-continue-row">
                     <BrassButton label={DEFEAT_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.houseBtn} />
                 </View>

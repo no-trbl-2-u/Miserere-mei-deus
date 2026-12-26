@@ -43,9 +43,9 @@ Paced (narrative-choice) events sit in the event slice and `<EventGate>` (`compo
 | `village-equipment-<pieceId>-price` / `village-equipment-<pieceId>-effect` / `village-equipment-<pieceId>-refusal` | Gear price (SOLD once bought), effect line and refusal |
 | `village-card-<cardId>-buy` | Tap to buy (disabled when refused) |
 | `village-card-<cardId>-price` / `village-card-<cardId>-refusal` | Card price (SOLD once bought) and refusal |
-| `village-remove` | Tap to open card removal (disabled when refused) |
+| `village-remove` | Tap to open card removal: the deck's list stands in place of the wares, from the top (disabled when refused) |
 | `village-remove-card-<cardId>` | Tap to remove that card |
-| `village-remove-cancel` | Tap to close removal |
+| `village-remove-cancel` | KEEP THEM ALL, at the screen's foot in place of `village-shop-back` while the list is open. Tap to close removal |
 | `village-anvil` | Tap to open the Anvil (the hub's BLACKSMITH button) |
 | `village-leave` | TAKE THE ROAD |
 | `cutscene-inactive` | `/cutscene` with no event |

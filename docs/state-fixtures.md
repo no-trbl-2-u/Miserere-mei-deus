@@ -28,7 +28,7 @@ current-version state every time it runs.
 | Mobile adapter | `axiomancer-mobile/state/persistence/fixtureBootAdapter.ts` | In-memory `PersistenceAdapter`: the store boots from the fixture and **never touches the AsyncStorage save slot**. |
 | `<FixtureBoot>` | `axiomancer-mobile/components/FixtureBoot.tsx` | Honours `arrive`: fires the current node's event once navigation is ready, so `<EventGate>` pushes `/dialogue`, `/village`, `/cutscene`, `/event`. |
 | Playwright | `axiomancer-mobile/scripts/fixture-injector.mjs` | `injectStateFixture(context, idOrObject)` / `forceDevTools(context)` — sibling of the minigame-seed injector. |
-| Browser proof | `axiomancer-mobile/scripts/fixture-e2e.mjs` (`npm run e2e:fixture`) | Three cold boots (URL deep link, inline fixture with `arrive`, unknown-id fallback), then the Deck tab from `deck-full` at 390 and 360 wide: no word of a card's two lines is cut. Wired into both verify workflows on integration runs. |
+| Browser proof | `axiomancer-mobile/scripts/fixture-e2e.mjs` (`npm run e2e:fixture`) | Cold boots: URL deep link, inline fixture with `arrive`, unknown-id fallback, three screens whose finishing buttons must be in view at 360 by 740 (`scripts/foot-fit.mjs`), then the Deck tab from `deck-full` at 390 and 360 wide: no word of a card's two lines is cut. Wired into both verify workflows on integration runs. |
 
 ## The document
 

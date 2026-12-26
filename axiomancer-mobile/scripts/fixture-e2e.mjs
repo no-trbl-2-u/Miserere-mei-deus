@@ -3,7 +3,7 @@
 //
 // State-fixture boot — browser-driven end-to-end proof (2026-09-07).
 //
-// Boots the exported web build four ways and asserts what the player
+// Boots the exported web build five ways and asserts what the player
 // sees, so the UI half of `docs/state-fixtures.md` is evidenced by the
 // same registry the CLI's `--fixture` flag boots from:
 //
@@ -14,7 +14,11 @@
 //      `/cutscene` cold.
 //   C. Fallback: an unknown id (`?fixture=no-such-fixture`) is ignored →
 //      the fresh-game map opens with bw-k1 NOT live and no runtime error.
-//   D. `/deck?fixture=deck-full`, 390 and 360 wide → every card's two lines
+//   D. Three screens a player finishes at the foot of (`foot-fit.mjs`): the
+//      longest victory page (`/devvictory`), the owed card pick and the
+//      Shop's removal list. Their buttons are whole and in view at 360x740
+//      and 390x844, with the page at its top and at its end.
+//   E. `/deck?fixture=deck-full`, 390 and 360 wide → every card's two lines
 //      are on the Deck tab whole: no word broken, nothing past its column
 //      or its row (jest lays no text out, so this is where that is seen).
 //
@@ -28,7 +32,7 @@
 //   AXM_FORCE_EXPORT=1 node scripts/...       # re-export (else .smoke-dist is reused on a stamp hit)
 //   FIXTURE_E2E_CHROME=/path/to/chrome ...       # custom browser binary
 //
-// Exit codes: 0 = all four cases pass · 1 = assertion failed ·
+// Exit codes: 0 = all five cases pass · 1 = assertion failed ·
 // 3 = boot failure (export / server / browser).
 
 import { createServer } from 'node:http'
@@ -36,6 +40,7 @@ import { readFile, stat } from 'node:fs/promises'
 import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { forceDevTools, injectStateFixture } from './fixture-injector.mjs'
+import { footFits } from './foot-fit.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -210,6 +215,44 @@ async function caseUnknownIdFallback(browser, baseUrl) {
     if (unexpected.length) fail(`C: runtime errors\n  ${unexpected.join('\n  ')}`)
 }
 
+/** The screens whose finishing buttons stand at the foot, and how a cold boot reaches each. */
+const FOOTS = [
+    {
+        what: 'D (victory, an elite\'s, the longest page)', url: '/devvictory?elite=1&line=long&levelled=1&fixture=fresh-start',
+        scroll: 'combat-rewards-scroll', buttons: ['combat-reward-skip', 'combat-reward-confirm', 'combat-reward-upgrade-open'],
+    },
+    {
+        what: 'D (owed card pick)', url: '/exploration?fixture=apprentice-owed-cards',
+        scroll: 'combat-rewards-scroll', buttons: ['combat-reward-skip', 'combat-reward-confirm'],
+    },
+    {
+        what: 'D (shop removal list)', url: '/exploration?fixture=wanderer-bw-blacksmith', press: ['village-open-shop', 'village-remove'],
+        scroll: 'village-shop-scroll', buttons: ['village-remove-cancel'],
+    },
+]
+
+async function caseButtonsInView(browser, baseUrl) {
+    for (const { what, url, press = [], scroll, buttons } of FOOTS) {
+        const context = await browser.newContext({ viewport: VIEWPORT })
+        const errors = []
+        try {
+            await forceDevTools(context)
+            const page = await context.newPage()
+            trackErrors(page, errors)
+            await page.goto(`${baseUrl}${url}`, { waitUntil: 'networkidle', timeout: 30000 })
+            for (const id of press) {
+                await page.getByTestId(id).waitFor({ state: 'visible', timeout: 20000 }).catch(() => fail(`${what}: ${id} never rendered`))
+                await page.getByTestId(id).click({ force: true, timeout: 5000 })
+            }
+            await page.getByTestId(buttons[0]).waitFor({ state: 'visible', timeout: 20000 }).catch(() => fail(`${what}: ${buttons[0]} never rendered`))
+            await footFits(page, what, scroll, buttons, { sleep: (ms) => page.waitForTimeout(ms), fail, log })
+        } finally {
+            await context.close()
+        }
+        if (errors.length) fail(`${what}: runtime errors\n  ${errors.join('\n  ')}`)
+    }
+}
+
 /**
  * Every deck row's lines, as the browser laid them out: a word that sits on two
  * rows was broken, and a word outside its column or its row is cut or covered.
@@ -239,7 +282,7 @@ function readDeckRows() {
 }
 
 async function caseDeckLinesUncut(browser, baseUrl, width) {
-    const label = `D (deck lines, ${width} wide)`
+    const label = `E (deck lines, ${width} wide)`
     const context = await browser.newContext({ viewport: { ...VIEWPORT, width } })
     const errors = []
     try {
@@ -278,8 +321,9 @@ async function main() {
         await caseUrlDeepLink(browser, baseUrl)
         await caseInlineArrive(browser, baseUrl)
         await caseUnknownIdFallback(browser, baseUrl)
+        await caseButtonsInView(browser, baseUrl)
         for (const width of [390, 360]) await caseDeckLinesUncut(browser, baseUrl, width)
-        log('all four cases passed')
+        log('all five cases passed')
     } finally {
         if (browser) await browser.close().catch(() => {})
         server.close()

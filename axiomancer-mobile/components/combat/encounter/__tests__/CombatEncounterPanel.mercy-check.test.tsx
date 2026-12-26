@@ -22,7 +22,8 @@ import { fightRecorder } from '@/lib/fightRecorder';
 import { runLogPoster } from '@/lib/runLog';
 import { mockFixedRng } from '@/test-utils/rng';
 import { devSettingsStore } from '@/state/dev/dev-settings';
-import { MERCY_CHECK_PROMPT, spareRewardLabel } from '@/state/presenters/mercy-check.copy';
+import { MERCY_CHECK_PROMPT, SPARED_LEFT_ELITE_LABEL, SPARED_LEFT_LABEL } from '@/state/presenters/mercy-check.copy';
+import { spareRewardValue } from '@/state/presenters/spare-reward.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -117,7 +118,11 @@ describe('the prompt, before the choice', () => {
         expect(screen.queryByText(QuayCrab.mercyLines!.spare)).toBeNull();
         expect(screen.queryByText(QuayCrab.mercyLines!.finish)).toBeNull();
         expect(screen.queryByText(/shilling/i)).toBeNull();
-        expect(screen.queryByText(new RegExp(spareRewardLabel))).toBeNull();
+        expect(screen.queryByTestId('combat-summary-spared-panel')).toBeNull();
+        for (const hint of [SPARED_LEFT_LABEL, SPARED_LEFT_ELITE_LABEL]) {
+            expect(screen.queryByText(hint, { includeHiddenElements: true })).toBeNull();
+        }
+        expect(screen.queryByLabelText(/^Mercy gave you|passed on/, { includeHiddenElements: true })).toBeNull();
     });
 
     it('holds the foe at 1 VITAE, the fight not ended, and takes no other input', () => {
@@ -174,7 +179,8 @@ describe('Spare', () => {
         expect(textsUnder('combat-summary').join(' ')).toMatch(/spared/);
         expect(screen.getByTestId('combat-summary-shillings')).toBeTruthy();
         expect(textsUnder('combat-summary-shillings').join('')).toContain(`+${spareWage(enemy.level)}`);
-        expect(textsUnder('combat-summary-spare-reward').join('')).toContain(spareRewardLabel);
+        expect(textsUnder('spared-gift-name')).toEqual([spareRewardValue(store.getState().combatReward!.spare!.reward)]);
+        expect(textsUnder('spared-left-name')).toEqual([SPARED_LEFT_LABEL]);
         expect(textsUnder('combat-summary-mercy-line')).toEqual([QuayCrab.mercyLines!.spare]);
 
         const after = store.getState();
@@ -219,6 +225,7 @@ describe('Finish', () => {
         act(() => { fireEvent.press(screen.getByTestId('combat-reward-skip')); });
         expect(screen.queryByTestId('combat-summary')).toBeNull();
         expect(screen.queryByTestId('combat-summary-spare-reward')).toBeNull();
+        expect(screen.queryByTestId('combat-summary-spared-panel')).toBeNull();
         expect(screen.queryByTestId('combat-victory')).toBeNull();
     });
 });
@@ -229,6 +236,7 @@ describe('who asks', () => {
         expect(screen.getByTestId('combat-mercy')).toBeTruthy();
         act(() => { fireEvent.press(screen.getByTestId('combat-mercy-spare')); });
         expect(textsUnder('combat-summary').join(' ')).toMatch(/spared/);
+        expect(textsUnder('spared-left-name')).toEqual([SPARED_LEFT_ELITE_LABEL]);
     });
 });
 
