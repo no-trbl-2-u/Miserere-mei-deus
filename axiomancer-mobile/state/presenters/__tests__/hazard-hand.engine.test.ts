@@ -26,6 +26,7 @@ import {
     dieForHalf,
     dropDieOnCard,
     handColumns,
+    hazardFlatName,
     playHalf,
     previewHalf,
     selectHazardHandVM,
@@ -291,6 +292,23 @@ describe('what the screen reads', () => {
         expect([played.state, played.free.state, played.die.state, played.die.dieKind]).toEqual(['played', 'dim', 'used', 'red']);
         const free = find(playHalf(s, { uid: haul, half: 'free' }));
         expect([free.state, free.free.state, free.die.state]).toEqual(['played', 'used', 'dim']);
+    });
+
+    it('knows the goal is reached from what is played, not from the gold half', () => {
+        const base = open();
+        const uid = uidOf(base, 'haul');
+        const met = (goal: HazardPuzzleSession['goal'], played: boolean) => {
+            const s = { ...base, goal };
+            const pick = { uid, half: 'free' } as const;
+            return selectHazardHandVM(played ? playHalf(s, pick) : s, handColumns(meadow(), []), played ? null : pick).met;
+        };
+        const force = getHazardCardDef('haul').f;
+        expect([met(force, false), met(force, true), met(force + 1, true)]).toEqual([false, true, false]);
+        expect([met([force, 0], true), met([force, 1], true)]).toEqual([true, false]);
+    });
+
+    it('prints a name in upper and lower case', () => {
+        expect(['READ THE WIND', 'DEAD-MAN HAUL', "WAYFARER'S TITHE"].map(hazardFlatName)).toEqual(['Read the Wind', 'Dead-Man Haul', "Wayfarer's Tithe"]);
     });
 
     it('a half that did something is locked', () => {

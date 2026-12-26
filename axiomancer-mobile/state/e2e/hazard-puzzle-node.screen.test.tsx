@@ -1,7 +1,7 @@
 /**
  * Hermetic E2E Tests — the `/hazard` screen at a puzzle hazard node (phase
  * HP6c, A6, A7). The wreck (`bw-h4`) opens on the stakes card with its one
- * goal (no routes line), then the puzzle board with no route select; CONFIRM
+ * goal (no routes line), then the two-column hand with no route select; CONFIRM
  * resolves and claims the round, the outcome panel shows, and its button
  * closes the board and takes the player back to the map. The clock running
  * out confirms the board as it stands. A Charcoal Wood hazard still opens on
@@ -16,17 +16,15 @@ import {
     createStartingWorld,
     getHazardPuzzleCandidate,
     getNodeEventPool,
-    hazardTextAtNode,
+    nodePlace,
     syncMoveLists,
     type WorldState,
 } from '@mechanics';
 
 import HazardScreen from '@/app/hazard/index';
-import { HazardBoard } from '@/components/hazard/HazardBoard';
 import { DICE_ROLL_OVERLAY_MS } from '@/components/hazard/HazardOverlays';
 import { HAZARD_PUZZLE_TICK_MS } from '@/components/hazard/puzzle/useHazardPuzzleClock';
 import { createAppActions } from '@/state/actions';
-import { HAZARD_PUZZLE_RESOLVE_HINT } from '@/state/presenters/hazard-puzzle.copy';
 import { hazardPuzzleClockFor } from '@/state/presenters/hazard-puzzle.engine';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -43,7 +41,7 @@ jest.mock('@/lib/platform/router', () => ({
     }),
 }));
 
-// The live board's gestures, as its own test mocks them; moves go through its callbacks.
+// The dice are dragged; the cards are plain touches.
 jest.mock('react-native-gesture-handler', () => {
     const chainable = () => {
         const gesture: Record<string, unknown> = {};
@@ -78,12 +76,6 @@ function mountOn(world: WorldState) {
     return { store, actions: createAppActions(store) };
 }
 
-function boardProps() {
-    // `HazardBoard` is memoised; the rendered node is the wrapped function.
-    const inner = (HazardBoard as unknown as { type: React.ComponentType<unknown> }).type;
-    return screen.UNSAFE_getByType(inner).props as React.ComponentProps<typeof HazardBoard>;
-}
-
 function openWreck() {
     const mounted = mountOn(settledBreakwater('bw-h4'));
     act(() => {
@@ -105,21 +97,24 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
         expect(screen.getByText(`Time: ${seconds} secs`)).toBeTruthy();
     });
 
-    it('the stakes card shows the three-line how-it-plays block and the board foot shows one rules line', () => {
+    it('the stakes card shows the three-line how-it-plays block, and the board none', () => {
         openWreck();
         for (const id of ['RULES_CARD_1', 'RULES_CARD_2', 'RULES_CARD_3']) {
             expect(screen.getByTestId(`hazard-stakes-${id}`)).toBeTruthy();
         }
         expect(screen.queryByTestId('hazard-stakes-RULES_CARD_4')).toBeNull();
         fireEvent.press(screen.getByTestId('hazard-stakes-face'));
-        expect(screen.getByTestId('hazard-board-RULES_BOARD_1')).toBeTruthy();
-        expect(screen.getByText(HAZARD_PUZZLE_RESOLVE_HINT)).toBeTruthy();
+        for (const gone of ['hazard-board-RULES_BOARD_1', 'hazard-header-subtitle', 'hazard-puzzle-reserve', 'hazard-puzzle-unlocks', 'hazard-deck-counts']) {
+            expect(screen.queryByTestId(gone)).toBeNull();
+        }
     });
 
     it('Face it opens the puzzle board with no route select; CONFIRM claims; the outcome closes back to the map', () => {
         const { store } = openWreck();
         fireEvent.press(screen.getByTestId('hazard-stakes-face'));
         expect(screen.getByTestId('hazard-puzzle-node')).toBeTruthy();
+        expect(screen.getByTestId('hazard-hand-screen')).toBeTruthy();
+        expect(screen.queryByTestId('hazard-board')).toBeNull();
         expect(screen.queryByTestId('hazard-route-select')).toBeNull();
         expect(screen.queryByTestId('hazard-route-safe')).toBeNull();
         // The opening roll plays first, then the board is live.
@@ -130,9 +125,7 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
         expect(screen.queryByTestId('hazard-dice-roll')).toBeNull();
 
         const xpBefore = store.getState().player.experience;
-        act(() => {
-            boardProps().onResolve();
-        });
+        fireEvent.press(screen.getByTestId('hazard-play-button'));
         expect(store.getState().hazard.puzzle?.claim).toBeTruthy();
         expect(store.getState().player.experience).toBeGreaterThan(xpBefore);
         expect(screen.getByTestId('hazard-puzzle-outcome')).toBeTruthy();
@@ -175,74 +168,32 @@ describe("hazard screen — the node's own line (NV1t, A21)", () => {
         return mounted;
     }
 
-    it('every Breakwater hazard node shows its own line above the board, wrapping unclipped', () => {
+    it('every Breakwater hazard node shows its own line over the stakes card, wrapping unclipped, and not on the board', () => {
         for (const id of hazardNodes) {
-            arriveAt(id);
-            fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+            const { store } = arriveAt(id);
             const text = screen.getByTestId('hazard-node-line');
             expect(text.props.children).toBe(lineOf(id));
             expect(text.props.numberOfLines).toBeUndefined();
+            fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+            expect(screen.queryByTestId('hazard-node-line')).toBeNull();
+            expect(screen.getByTestId('hazard-hand-place').props.children).toBe(nodePlace(id));
+            expect(store.getState().hazard.line).toBe(lineOf(id));
             screen.unmount();
         }
     });
 
-    it.each([
-        ['bw-h4', 'THE RISING WATER'],
-        ['bw-m2', 'THE SOFT GROUND'],
-        ['bw-p1', 'THE PULLED CAIRNS'],
-        ['bw-m4', 'THE BLACK RUTS'],
-        ['bw-t5', 'THE UNLIT LANES'],
-        ['bw-l2', 'THE OPEN SEAM'],
-        ['bw-d4', 'THE FAILING LEDGE'],
-    ])('%s wears %s under its place, with that hazard\'s headline and note', (id, title) => {
-        arriveAt(id);
-        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
-        const candidate = getHazardPuzzleCandidate(BREAKWATER_HAZARD_PUZZLES[id]!);
-        const text = hazardTextAtNode(id, candidate.hazardId);
-        expect(screen.getByTestId('hazard-header-subtitle').props.children).toBe(title);
-        expect(screen.getByText(text.boardHeadline)).toBeTruthy();
-        expect(boardProps().vm.boardNote).toBe(candidate.route === 'risk' ? text.riskBoardNote : text.safeBoardNote);
-        expect(boardProps().vm.scenario).toBe(text.scenario);
-        screen.unmount();
-    });
-
-    it('holds the line back over the stakes card, then pins the longest on the puzzle board after Face it', () => {
-        const longest = [...hazardNodes].sort((a, b) => lineOf(b).length - lineOf(a).length)[0]!;
-        const { store } = arriveAt(longest);
-        expect(screen.queryByTestId('hazard-node-line')).toBeNull();
-        expect(store.getState().hazard.line).toBe(lineOf(longest));
-        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
-        expect(screen.getByTestId('hazard-node-line').props.children).toBe(lineOf(longest));
-        expect(store.getState().hazard.line).toBe(lineOf(longest));
-    });
-
-    it('draws the line inside the puzzle board, so the board (and its drag ghost) is the first child of the screen root', () => {
-        type Json = { props?: { testID?: string }; children?: Array<Json | string> | null };
-        const find = (n: Json | string, id: string): Json | null => {
+    it('keeps the puzzle board (and its drag ghost) the first child of the screen root', () => {
+        type Json = { props?: { testID?: string }; children?: (Json | string)[] | null };
+        const holder = (n: Json | string): Json | null => {
             if (typeof n === 'string') return null;
-            if (n.props?.testID === id) return n;
-            for (const c of n.children ?? []) {
-                const hit = find(c, id);
-                if (hit) return hit;
-            }
-            return null;
-        };
-        const parentOf = (n: Json | string, child: Json): Json | null => {
-            if (typeof n === 'string') return null;
-            if ((n.children ?? []).includes(child)) return n;
-            for (const c of n.children ?? []) {
-                const hit = parentOf(c, child);
-                if (hit) return hit;
-            }
-            return null;
+            const kids = n.children ?? [];
+            if (kids.some((c) => typeof c !== 'string' && c.props?.testID === 'hazard-puzzle-node')) return n;
+            return kids.map(holder).find((hit) => hit !== null) ?? null;
         };
         arriveAt(hazardNodes[0]!);
         fireEvent.press(screen.getByTestId('hazard-stakes-face'));
-        const tree = screen.toJSON() as unknown as Json;
-        const board = find(tree, 'hazard-puzzle-node')!;
-        expect(board).toBeTruthy();
-        expect(parentOf(tree, board)!.children![0]).toBe(board);
-        expect(find(board, 'hazard-node-line')).toBeTruthy();
+        const first = holder(screen.toJSON() as unknown as Json)!.children![0] as Json;
+        expect(first.props?.testID).toBe('hazard-puzzle-node');
     });
 
     it('clears the line when the puzzle ends and the screen leaves it', () => {
@@ -251,9 +202,7 @@ describe("hazard screen — the node's own line (NV1t, A21)", () => {
         act(() => {
             jest.advanceTimersByTime(DICE_ROLL_OVERLAY_MS);
         });
-        act(() => {
-            boardProps().onResolve();
-        });
+        fireEvent.press(screen.getByTestId('hazard-play-button'));
         fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
         expect(store.getState().hazard.puzzle).toBeNull();
         expect(store.getState().hazard.line ?? null).toBeNull();

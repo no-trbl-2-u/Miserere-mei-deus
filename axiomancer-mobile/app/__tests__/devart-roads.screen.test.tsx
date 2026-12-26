@@ -1,10 +1,10 @@
 /**
  * Hermetic screen test: the hazard road gallery's dev route. It draws every
- * case, `?case=<id>` draws one, and a build without dev tools draws nothing.
+ * case, `?case=<id>` draws one, `?hand=<id>` plays an opening, and a build without dev tools draws nothing.
  */
 
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { render, screen } from '@testing-library/react-native';
+import { fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 
 const mockParams: Record<string, string> = {};
@@ -28,6 +28,7 @@ const mount = () => render(withAllProviders(<DevRoadGallery />).tree);
 beforeEach(() => {
     mockDevTools = true;
     delete mockParams.case;
+    delete mockParams.hand;
 });
 
 describe('/devart/roads', () => {
@@ -43,6 +44,15 @@ describe('/devart/roads', () => {
         mount();
         expect(screen.getByTestId('devart-roads-one')).toBeTruthy();
         expect(screen.getAllByTestId('hazard-road')).toHaveLength(1);
+    });
+
+    it('?hand plays an opening on the two-column screen', () => {
+        mockParams.hand = 'bw-m2';
+        mount();
+        expect(screen.getByTestId('devart-roads-hand')).toBeTruthy();
+        expect(screen.getByTestId('hazard-hand-place').props.children).toBe('River meadow');
+        fireEvent.press(screen.getByTestId('hazard-play-button'));
+        expect(screen.getByTestId('hazard-play-button').props.accessibilityState).toEqual({ disabled: true });
     });
 
     it('draws nothing without dev tools', () => {
