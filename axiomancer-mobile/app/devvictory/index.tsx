@@ -21,7 +21,7 @@ import { getEncounterEnemyArt } from '@/assets/images/enemies';
 import { VictoryScreen } from '@/components/combat/encounter/VictoryScreen';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { useLocalSearchParams, useRouter } from '@/lib/platform/router';
-import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
+import { cardVMsFor } from '@/state/presenters/combat-encounter.engine';
 import { fightPaidFrom, victoryChapterName } from '@/state/presenters/fight-end.engine';
 import { HUE } from '@/theme/axm';
 
@@ -56,7 +56,7 @@ export default function DevVictoryPreview() {
                 foeArt={getEncounterEnemyArt(FOE.portraitAsset ?? FOE.id)}
                 foeName={FOE.name}
                 line={params.line === 'long' ? LONG_TEST_LINE : params.line === '1' ? TEST_LINE : undefined}
-                offers={params.line === 'long' || params.line === '1' ? [] : rewardCardVMs(OFFER_IDS)}
+                offers={params.line === 'long' || params.line === '1' ? [] : cardVMsFor(null, OFFER_IDS)}
                 onPick={leave}
                 onContinue={leave}
                 settled

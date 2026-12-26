@@ -17,13 +17,14 @@
  *
  * - the DECK LIST is `buildCombatDeck(player)`, the engine function the
  *   fight itself deals from, copies preserved;
- * - every printed LINE is the engine's own card projection, `toCombatCard`
- *   (`axiomancer-mechanics/src/Combat/combat.cards.ts`);
+ * - every printed LINE and the open card's FACE come from `cardVMsFor` in
+ *   `combat-encounter.engine.ts`, so a card reads here as the hand will print
+ *   it at the start of the next fight, worn stats counted;
  * - the ◇ NO DIE / ◆ +DIE shorthand and the KEYWORD ledger come from
- *   `detailStats` in `combat-encounter.engine.ts` — the SAME presenter call
- *   the combat detail overlay makes, so the two panels cannot disagree. That
- *   call bottoms out in `axiomancer-mechanics/src/Combat/combat.card-text.ts`
- *   (`paidClauses`), the engine-side clause list;
+ *   that VM's `detail`, the SAME one the combat detail overlay shows, so the
+ *   two panels cannot disagree. It bottoms out in
+ *   `axiomancer-mechanics/src/Combat/combat.card-text.ts` (`paidClauses`), the
+ *   engine-side clause list;
  * - RARITY comes from `card-rarity.engine.ts`, never re-banded here;
  * - FLAVOR is `Card.description`, read straight off the authored row. Flavor
  *   shows here rather than in the combat overlay: out of a fight, prose is
@@ -34,14 +35,9 @@
 
 import {
     buildCombatDeck,
-    getCardById,
-    lookupEffect,
-    toCombatCard,
-    type Card,
     type CardAspect,
     type CardRarity,
     type CardType,
-    type CombatCard,
 } from '@mechanics';
 
 import { cardArtFor } from '@/assets/images/cards';
@@ -53,7 +49,7 @@ import {
 } from '@/state/presenters/card-rarity.engine';
 import { upgradePhrase } from '@/state/presenters/card-upgrade.copy';
 import { keywordGloss, keywordsInText } from '@/state/combat/keywords';
-import { detailStats, STANCE_COLORS } from '@/state/presenters/combat-encounter.engine';
+import { cardVMsFor, STANCE_COLORS, type CombatCardVM } from '@/state/presenters/combat-encounter.engine';
 import { freezeViewModel } from '@/state/presenters/freeze';
 import { cardLane } from '@/state/presenters/lane-set.engine';
 import type { AppStoreState } from '@/state/store';
@@ -102,6 +98,8 @@ export interface DeckCardVM {
     name: string;
     /** The card's painting (required asset id; the fallback when unmapped). */
     art: number;
+    /** The one card face, at the numbers the next fight will print. */
+    face: CombatCardVM;
     /** The play lines of the open card (no outcome summary among them): free, then paid when there is one. */
     lines: DeckLineVM[];
     /** Copies of this card in the deck the next fight deals. */
@@ -330,28 +328,14 @@ function playLine(label: string, text: string, own: readonly { name: string; def
     };
 }
 
-/**
- * Build one card's VM from the engine projection plus the SHARED combat
- * detail presenter. Returns null for an id the card library does not know
- * (e.g. a save holding a card the library lacks), so an unknown id drops out of the list
- * instead of rendering a blank row.
- */
-function deckCardVM(cardId: string, count: number): DeckCardVM | null {
-    const sourceCard: Card | undefined = getCardById(cardId);
-    const projected: CombatCard | null = toCombatCard(cardId, getCardById, lookupEffect);
-    if (!sourceCard || !projected) return null;
-
-    // The same call the combat detail overlay makes. No enemy is in play on
-    // this screen, so `enemyDifficulty` is omitted and every number falls back
-    // to its un-scaled, authored value — which is the honest thing to print
-    // for a card sitting in a deck rather than pointed at a foe.
-    const detail = detailStats(projected, sourceCard);
-
-    const band = rarityFor(projected);
-    const rarity = rarityVM(band);
-    const stance = projected.stance;
+/** One deck row from the card as the next fight's hand will print it. */
+function deckCardVM(face: CombatCardVM, count: number): DeckCardVM {
+    const { cardId, name, detail } = face;
+    const rarity = rarityVM(rarityFor(face));
+    const stance = face.stance as CardAspect;
     const stanceLabel = STANCE_LABEL[stance] ?? String(stance).toUpperCase();
-    const cardType = projected.cardType ?? sourceCard.cardType;
+    // Every library card authors a type; the projection's field is optional.
+    const cardType = face.cardType ?? 'skill';
     const copies = count > 1 ? `, ${count} copies` : '';
 
     const own = detail.keywords;
@@ -362,23 +346,24 @@ function deckCardVM(cardId: string, count: number): DeckCardVM | null {
 
     return {
         cardId,
-        name: projected.name,
+        name,
         art: cardArtFor(cardId),
+        face,
         lines,
         count,
         stance,
         stanceLabel,
         stanceColor: STANCE_COLORS[stance] ?? STANCE_COLORS.any,
         cardType,
-        rank: projected.rank ?? null,
+        rank: face.rank ?? null,
         rarity,
         outcomeLine: detail.outcomeLine,
         freeText: detail.freePill,
         paidText: detail.diePaidLine,
         stacksText: detail.stacksText,
         keywords: detail.keywords.map((k) => ({ ...k })),
-        flavor: sourceCard.description || null,
-        a11yLabel: `${[projected.name, rarity.label, upgradePhrase(sourceCard.id), cardLane(cardId)?.name, stanceLabel].filter(Boolean).join(', ')} ${cardType}${copies}`,
+        flavor: face.flavor,
+        a11yLabel: `${[name, rarity.label, upgradePhrase(cardId), cardLane(cardId)?.name, stanceLabel].filter(Boolean).join(', ')} ${cardType}${copies}`,
     };
 }
 
@@ -405,11 +390,9 @@ export function selectDeckViewModel(
     const copies = new Map<string, number>();
     for (const id of deck) tallyInc(copies, id);
 
-    const cards: DeckCardVM[] = [];
-    for (const [cardId, count] of copies) {
-        const vm = deckCardVM(cardId, count);
-        if (vm) cards.push(vm);
-    }
+    // An id the card library does not know (a save holding a card the library
+    // lacks) drops out here instead of rendering a blank row.
+    const cards = cardVMsFor(player, [...copies.keys()]).map((face) => deckCardVM(face, copies.get(face.cardId) ?? 1));
     if (cards.length === 0) return EMPTY_VM;
 
     const rarityCounts = new Map<CardRarity, number>();

@@ -5,15 +5,16 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import React from 'react';
 import { ScrollView } from 'react-native';
-import { relicLibrary, type GameState, type OwedCardReward } from '@mechanics';
+import { getRelicById, relicLibrary, type GameState, type OwedCardReward } from '@mechanics';
 
 import CardRewardScreen from '@/app/card-reward/index';
 import { OwedRewardGate } from '@/components/OwedRewardGate';
 import { reopenOwedRewardAction } from '@/state/combat/store-actions';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
+import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { createAppStore, type AppStore } from '@/state/store';
 import { createFixtureStore } from '@/test-utils/fixtureStore';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -122,6 +123,21 @@ describe('the /card-reward screen', () => {
         expect(gs(store).player.combatRewardCards).toContain('grey-ward');
         expect(gs(store).owedCardReward).toBeUndefined();
         expect(mockBack).toHaveBeenCalledTimes(1);
+    });
+
+    it('prints each card at the numbers the next fight will use, worn stats counted', () => {
+        const store = open();
+        // +5 Body worn over a base of 5.
+        act(() => {
+            store.setState({ player: {
+                ...gs(store).player, baseStats: { heart: 5, body: 5, mind: 5 },
+                equipment: { weapon: null, armor: null, relics: [getRelicById('relic-crimson-circlet')!] },
+            } } as never);
+        });
+        const line = within(screen.getByTestId('combat-reward-grey-strike')).getByTestId('combat-card-face-paid-line');
+        const [worn] = rewardCardVMs(['grey-strike'], { heart: 5, body: 10, mind: 5 });
+        expect(line.props.accessibilityLabel).toBe(worn.face.paidLine);
+        expect(worn.face.paidLine).not.toBe(rewardCardVMs(['grey-strike'])[0].face.paidLine);
     });
 
     it('fills the screen: the overlay is absolute, so a scrolling ground would shrink it to a strip', () => {

@@ -403,7 +403,9 @@ rules.
 - **S3 scaling** (`scaleAmount`): a one-shot amount is base × stat ÷ 5; a
   repeating amount is base × (stat + 5) ÷ 10. Durations do not scale. The
   result floors, minimum 1, no cap. `NEUTRAL_STAT` = 5. The card face
-  prints the scaled number.
+  prints the scaled number, worn stats counted, in the fight and on every
+  screen outside it (`cardVMsFor`: the deck, the shop, the upgrade screen and
+  every card offer).
 - **Levels:** level 1 to 2 costs `EXPERIENCE_BASE` = 70 XP. Each later step
   costs the one before it times its band's growth (`EXPERIENCE_GROWTH`):
   10% more for the steps out of levels 2-20, 15% more out of 21-40, 20%

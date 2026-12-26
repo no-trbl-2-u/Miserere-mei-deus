@@ -18,11 +18,11 @@
  * a finger still down would land its release on whatever is behind.
  * A screen reader turns the wheel with the centre bead's adjust actions and
  * upgrades through its `upgrade` action instead of the hold. Every number on
- * the pair and the change line is the presenter's (`cardUpgradePreviewVM`);
+ * the pair and the change line is the presenter's (the row's `preview`);
  * every rule is the engine's.
  */
 
-import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Pressable, StyleSheet, Text, View, type AccessibilityActionEvent, type LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
@@ -53,7 +53,7 @@ import {
     cardUpgradePairA11yLabel,
     spokenCardName,
 } from '@/state/presenters/card-upgrade.copy';
-import { cardUpgradePreviewVM, type CardUpgradeRowVM } from '@/state/presenters/card-upgrade.engine';
+import type { CardUpgradeRowVM } from '@/state/presenters/card-upgrade.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
@@ -239,7 +239,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
     const [wheelW, setWheelW] = useState(360);
     const centreIndex = n === 0 ? 0 : Math.min(centre, n - 1);
     const row = n === 0 ? null : rows[centreIndex];
-    const preview = useMemo(() => (row === null ? null : cardUpgradePreviewVM(row.cardId)), [row]);
+    const preview = row?.preview ?? null;
 
     // ── The hold ──
     const [holding, setHolding] = useState(false);
@@ -409,6 +409,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
             {preview?.changeLine ? (
                 <Text style={[styles.changeLine, { color: gold }]} testID="card-upgrade-change">{preview.changeLine}</Text>
             ) : null}
+            {preview?.sameLine ? <Text style={styles.sameLine} testID="card-upgrade-same">{preview.sameLine}</Text> : null}
 
             <GestureDetector gesture={pan}>
                 <View style={styles.wheel} onLayout={onWheelLayout} testID="card-upgrade-wheel">
@@ -502,6 +503,7 @@ const useStyles = makeStyles((AXM) => ({
         textAlign: 'center',
         marginTop: 8,
     },
+    sameLine: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, color: AXM.bone, textAlign: 'center', marginTop: 8 },
     wheel: { height: WHEEL_H, marginTop: 10, overflow: 'hidden' },
     beadSlot: { position: 'absolute', top: NOTCH_ROOM, width: CENTRE_BEAD, height: CENTRE_BEAD },
     bead: {

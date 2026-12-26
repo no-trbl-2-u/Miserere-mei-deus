@@ -24,13 +24,13 @@ import {
     // The momentum chain and the die-gear rail.
     MOMENTUM_CHAIN_ORDER, MOMENTUM_SURGE_LENGTH, activeDieGear, DEFAULT_DIE_GEAR,
     // Stat scaling: the hand prints final numbers in the family colour.
-    scaleCardForStats,
+    scaleCardForStats, statsWithWorn,
     weatherReading, yourInferno,
     spikeReading, mercyReading,
     type StatFamily,
     type CombatEncounterState, type CombatCard, type CombatManaDie, type CombatEvent,
     type CombatThreatPhase, type CombatIntentType,
-    type CombatSummary, type SignatureSkill,
+    type Character, type CombatSummary, type SignatureSkill,
     type Card, type CardCombatEffects, type CardType,
     type UpgradeableDieGear,
     type WheelStance,
@@ -2682,6 +2682,9 @@ function signaturesVM(state: CombatEncounterState): CombatSignatureVM[] {
  *
  * There is no encounter state here (the reward is post-combat), so there is no
  * live enemy difficulty and no chosen-X clamp.
+ *
+ * A fight's own state already holds the worn stats, so its Globals row calls
+ * this. A screen outside a fight calls `cardVMsFor`.
  */
 export function rewardCardVMs(ids: readonly string[], stats?: PlayerStats): CombatCardVM[] {
     const scaledLookup = (id: string): Card | undefined => {
@@ -2696,6 +2699,22 @@ export function rewardCardVMs(ids: readonly string[], stats?: PlayerStats): Comb
         out.push(scaledCardVM(`reward-${id}`, card, stats));
     }
     return out;
+}
+
+/** The player fields a card's numbers depend on. */
+export type CardStatsPlayer = Pick<Character, 'baseStats' | 'equipment'>;
+
+/**
+ * The one way a screen outside a fight asks for card numbers: each card as the
+ * hand would print it at the start of the player's next fight, worn gear
+ * counted. What only a fight can know (the foe's VULNERABLE, a piece that adds
+ * to the first DEAL of a turn) stays out. Unknown ids drop out.
+ *
+ * Pass the saved player, never a fight's own `state.player`: that one already
+ * has the worn stats added, so they would count twice.
+ */
+export function cardVMsFor(player: CardStatsPlayer | null | undefined, ids: readonly string[]): CombatCardVM[] {
+    return rewardCardVMs(ids, player?.baseStats ? statsWithWorn(player) : undefined);
 }
 
 // ── The momentum chain chip ──────────────────────────────────────────────────

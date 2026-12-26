@@ -30,7 +30,7 @@ import { RelicRise } from '@/components/quest/QuestGiverScene';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
-import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
+import { cardVMsFor } from '@/state/presenters/combat-encounter.engine';
 import { selectHasActiveQuest, selectQuestVM } from '@/state/presenters/quest.engine';
 import {
     QUEST_ACCEPT_LABEL,
@@ -108,7 +108,7 @@ export default function QuestScreen() {
     const styles = useStyles();
     const slice = useGameState(s => s.quest);
     const quests = useGameState(s => s.quests);
-    const baseStats = useGameState(s => s.player?.baseStats);
+    const player = useGameState(s => s.player);
     const active = useGameState(selectHasActiveQuest);
     const vm = useMemo(() => selectQuestVM({ quest: slice, quests }), [slice, quests]);
     const actions = useGameActions();
@@ -265,7 +265,7 @@ export default function QuestScreen() {
 
             {vm.cardOffers.length > 0 && (
                 <CombatRewardsOverlay
-                    offers={rewardCardVMs([...vm.cardOffers], baseStats)}
+                    offers={cardVMsFor(player, vm.cardOffers)}
                     onPick={actions.claimQuestCard}
                 />
             )}
