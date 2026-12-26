@@ -20,6 +20,7 @@ import { BrassButton } from '@/components/experience/BrassButton';
 import { ScreenBg } from '@/components/ScreenBg';
 import { StatBar } from '@/components/StatBar';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useLocalSearchParams, useRouter } from '@/lib/platform/router';
 import { clearDeathReturn, isDeathReturnArmed } from '@/state/death-return';
 import { useGameState } from '@/state/GameStoreProvider';
@@ -40,8 +41,7 @@ export default function DeathReturnScreen() {
     // there is nothing to pop (a cold web load).
     const toMap = useCallback(() => {
         clearDeathReturn();
-        if (router.canGoBack()) router.back();
-        else router.replace('/exploration');
+        leaveScreen(router);
     }, [router]);
 
     // Mount only: an unarmed open leaves once.

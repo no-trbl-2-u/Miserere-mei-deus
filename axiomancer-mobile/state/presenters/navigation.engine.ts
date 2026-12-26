@@ -9,7 +9,7 @@
 import { selectIsInCombat, type Enemy, type GameStore } from '@mechanics';
 
 import type { AppStoreState } from '../store';
-import { selectHasActiveEvent } from './event.engine';
+import { selectHasActiveEvent, selectPacedEventRoute } from './event.engine';
 import { selectHasActiveBlacksmith } from './blacksmith.engine';
 import { selectHasActiveCache } from './cache.engine';
 import { selectHasActiveHazard } from './hazard.engine';
@@ -17,6 +17,9 @@ import { selectHasActiveQuest } from './quest.engine';
 import { selectHasActiveTravel } from './travel.engine';
 import { selectHasActiveRest } from './rest.engine';
 import { freezeViewModel } from './freeze';
+
+/** The fight screen's route, opened by `<CombatGate>`. */
+export const COMBAT_ROUTE = '/combat-encounter';
 
 export type TabRoute = 'exploration' | 'character' | 'memoir' | 'inventory' | 'deck';
 export type ActiveRoute = TabRoute;
@@ -160,9 +163,21 @@ export function selectNavigationViewModel(state: AppStoreState): NavigationViewM
 }
 
 
+/** The minigame sessions, each with the route its gate opens. */
+const SESSION_ROUTES: readonly { open: (state: AppStoreState) => boolean; route: string }[] = [
+    { open: selectHasActiveHazard, route: '/hazard' },
+    { open: selectHasActiveCache, route: '/cache' },
+    { open: selectHasActiveRest, route: '/rest' },
+    { open: selectHasActiveQuest, route: '/quest' },
+    { open: (s) => selectHasActiveTravel(s) && s.travel?.chapterComplete === true, route: '/chapter-complete' },
+    { open: selectHasActiveTravel, route: '/travel' },
+    { open: selectHasActiveBlacksmith, route: '/blacksmith' },
+];
+
 /**
- * True when ANY full-screen session already owns the app — a paced event or
- * any of the minigames.
+ * True when ANY full-screen session already owns the app: a paced event or
+ * any of the minigames. The one answer to "may Back leave this screen", and to
+ * "may an arrival resolve now".
  *
  * Each gate (`<EventGate>`, `<HazardGate>`, `<CacheGate>`, …) watches its own
  * slice and pushes its own route, and those slices are genuinely separate:
@@ -173,17 +188,19 @@ export function selectNavigationViewModel(state: AppStoreState): NavigationViewM
  *
  * For example, a dev treasure trigger navigates to the map and then opens the
  * CACHE slice; a check of `selectHasActiveEvent` alone would see an "empty"
- * event slice and let an arrival cutscene steal the route. Composed from the gates' own selectors rather than re-reading the
- * slices, so a new gate is one import here and cannot be forgotten twice.
+ * event slice and let an arrival cutscene steal the route. A new gate is one
+ * row of `SESSION_ROUTES`.
  */
 export function selectHasAnyActiveSession(state: AppStoreState): boolean {
-    return (
-        selectHasActiveEvent(state)
-        || selectHasActiveHazard(state)
-        || selectHasActiveCache(state)
-        || selectHasActiveRest(state)
-        || selectHasActiveQuest(state)
-        || selectHasActiveTravel(state)
-        || selectHasActiveBlacksmith(state)
-    );
+    return selectHasActiveEvent(state) || SESSION_ROUTES.some((s) => s.open(state));
+}
+
+/**
+ * The route that shows what is open right now, or `null` when the player is
+ * free: a staged fight first (it is fought over whatever opened it), then the
+ * minigame sessions, then a paced event.
+ */
+export function selectOpenSessionRoute(state: AppStoreState): string | null {
+    if (selectIsInCombat(state)) return COMBAT_ROUTE;
+    return SESSION_ROUTES.find((s) => s.open(state))?.route ?? selectPacedEventRoute(state);
 }

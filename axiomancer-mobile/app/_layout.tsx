@@ -29,6 +29,7 @@ import { SettingsProvider, settingsStore } from '@/state/settings';
 import { devSettingsStore } from '@/state/dev/dev-settings';
 import { PrevSessionCrashPrompt } from '@/components/PrevSessionCrashPrompt';
 import { HardwareBackHandler } from '@/components/HardwareBackHandler';
+import { SessionBackGuard } from '@/components/SessionBackGuard';
 import { BlacksmithGate } from '@/components/BlacksmithGate';
 import { CacheGate } from '@/components/CacheGate';
 import { QuestGate } from '@/components/QuestGate';
@@ -285,6 +286,7 @@ function RootLayout() {
           <ItemRewardGate />
           <BlacksmithGate />
           <LabyrinthGate />
+          <SessionBackGuard />
           {/* Dev-only: `globalThis.__AXM_SKIP_EVENT__` for browser drivers
               (docs/dev-tools.md → "Skip the current event"). Lazy AND
               gated, so production bundles never load the skip module. */}
