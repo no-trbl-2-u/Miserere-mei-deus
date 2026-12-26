@@ -9,7 +9,10 @@
  *
  * Route: /devvictory (no level: XP +40, "30 XP to level 2").
  * `?levelled=1`: the level-up (XP +70, "LEVEL 2").
- * `?line=1`: the foe's aftermath line, a test-only one shown fully (`?line=long` a long one).
+ * `?line=1`: the foe's aftermath line, a test-only one shown fully (`?line=long` a long one),
+ * with CONTINUE in place of the cards.
+ * `?elite=1`: the cards with the elite's upgrade and a lane line, beside any `line`.
+ * `?elite=1&line=long&levelled=1` is the longest page a won fight makes.
  */
 
 import React from 'react';
@@ -21,6 +24,7 @@ import { getEncounterEnemyArt } from '@/assets/images/enemies';
 import { VictoryScreen } from '@/components/combat/encounter/VictoryScreen';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { useLocalSearchParams, useRouter } from '@/lib/platform/router';
+import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { fightPaidFrom, victoryChapterName } from '@/state/presenters/fight-end.engine';
 import { HUE } from '@/theme/axm';
@@ -30,6 +34,8 @@ const REGION = 'The Breakwater';
 const PURSE = 41;
 const WAGE = 15;
 const OFFER_IDS = ['grey-strike', 'grey-ward', 'grey-word'];
+/** The owned card an elite's upgrade names in the `elite` preview. */
+const UPGRADE_ID = OFFER_IDS[0]!;
 /** The engine's own headline for a foe that falls (`buildCombatSummary`). */
 const HEADLINE = 'Victory — the enemy falls';
 
@@ -41,10 +47,12 @@ const LEVELLED = fightPaidFrom({ experience: 0, level: 1 }, { experience: 70, le
 const PLAIN = fightPaidFrom({ experience: 0, level: 1 }, { experience: 40, level: 1 }, WAGE);
 
 export default function DevVictoryPreview() {
-    const params = useLocalSearchParams<{ levelled?: string; line?: string }>();
+    const params = useLocalSearchParams<{ levelled?: string; line?: string; elite?: string }>();
     const router = useRouter();
     if (!isDevToolsEnabled()) return <View style={styles.root} testID="devvictory-disabled" />;
     const leave = () => router.back();
+    const elite = params.elite === '1';
+    const lined = params.line === 'long' || params.line === '1';
     return (
         <View style={styles.root} testID="devvictory-screen">
             <VictoryScreen
@@ -56,7 +64,10 @@ export default function DevVictoryPreview() {
                 foeArt={getEncounterEnemyArt(FOE.portraitAsset ?? FOE.id)}
                 foeName={FOE.name}
                 line={params.line === 'long' ? LONG_TEST_LINE : params.line === '1' ? TEST_LINE : undefined}
-                offers={params.line === 'long' || params.line === '1' ? [] : rewardCardVMs(OFFER_IDS)}
+                offers={lined && !elite ? [] : rewardCardVMs(OFFER_IDS)}
+                upgradeRows={elite ? cardUpgradeRowsVM([UPGRADE_ID], [UPGRADE_ID]) : null}
+                onUpgrade={leave}
+                laneLine={elite ? TEST_LINE : null}
                 onPick={leave}
                 onContinue={leave}
                 settled
