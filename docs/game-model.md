@@ -587,8 +587,9 @@ levels under each lord; their numbers were set against a player at the lord's le
   per Curse you carry, 8 at his level 8, or 3 BARNACLE with none), The Faithful Gather (MEND 10, SCOUR 1) and
   Hear Me (SEIZED on the Heart and Mind dice). Its DANGERs, in order: Swell
   (3 BARNACLE, then TANGLE 1 per card in hand), Tithe of the Drowned (2
-  BARNACLE, then 3 damage per card in hand; both count the hand after their
-  own BARNACLE) and Pull Under (16 damage, or 24 and MEND 12 under half VITAE).
+  BARNACLE, then 14 damage per card in hand, 23 at his level 8; both count the
+  hand after their own BARNACLE) and Pull Under (32 damage, or 48 and MEND 12
+  under half VITAE).
 
 ## Relics and The Open Hand
 
