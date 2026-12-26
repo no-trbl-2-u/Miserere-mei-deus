@@ -10,13 +10,19 @@
  *   - COMMIT button ghost ↔ live transition
  *   - "keep deliberating" cancel path
  *   - discard-confirm inset when canceling with sumSpent > 0
+ *   - no scrolling: COMMIT in a fixed foot; a short sheet drops the quote,
+ *     then the summary
  */
 
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, within } from '@testing-library/react-native';
 import React from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
 
 import { LevelUpModal } from '@/components/levelup/LevelUpModal';
+
+/** A node of the rendered tree. */
+type TestNode = ReturnType<ReturnType<typeof render>['getByTestId']>;
 
 const BASE_PROPS = {
     characterName: 'Grief-for-No-One',
@@ -202,3 +208,92 @@ describe('LevelUpModal: keep-deliberating + discard-confirm', () => {
     });
 });
 
+
+/** Every node under `node` in the rendered tree, `node` included. */
+function descendants(node: TestNode): TestNode[] {
+    return [node, ...node.children.flatMap((c: TestNode | string) => (typeof c === 'string' ? [] : descendants(c)))];
+}
+
+describe('LevelUpModal: COMMIT allocates exactly what is shown (A8)', () => {
+    it('a press on dark COMMIT does nothing while a point is left', () => {
+        const onCommit = jest.fn();
+        const tree = render(<LevelUpModal {...BASE_PROPS} onCommit={onCommit} />);
+        fireEvent.press(tree.getByTestId('levelup-modal-commit'));
+        fireEvent.press(tree.getByTestId('levelup-modal-inc-heart'));
+        fireEvent.press(tree.getByTestId('levelup-modal-inc-heart'));
+        fireEvent.press(tree.getByTestId('levelup-modal-commit'));
+        expect(tree.getByTestId('levelup-modal-commit').props.accessibilityState?.disabled).toBe(true);
+        expect(onCommit).not.toHaveBeenCalled();
+    });
+
+    it('commits the numbers the panels show, after a change of mind', () => {
+        const onCommit = jest.fn();
+        const tree = render(<LevelUpModal {...BASE_PROPS} onCommit={onCommit} />);
+        fireEvent.press(tree.getByTestId('levelup-modal-inc-heart'));
+        fireEvent.press(tree.getByTestId('levelup-modal-inc-heart'));
+        fireEvent.press(tree.getByTestId('levelup-modal-dec-heart'));
+        fireEvent.press(tree.getByTestId('levelup-modal-inc-mind'));
+        fireEvent.press(tree.getByTestId('levelup-modal-inc-mind'));
+        const shown = (stance: 'heart' | 'body' | 'mind') =>
+            Number(within(tree.getByTestId(`levelup-modal-row-${stance}`)).getByText(/^\d+$/).props.children);
+        expect([shown('heart'), shown('body'), shown('mind')]).toEqual([12, 13, 11]);
+        expect(within(tree.getByTestId('levelup-modal-row-heart')).queryByText('from 11')).not.toBeNull();
+        expect(within(tree.getByTestId('levelup-modal-row-body')).queryByText(/from/)).toBeNull();
+        fireEvent.press(tree.getByTestId('levelup-modal-commit'));
+        expect(onCommit).toHaveBeenCalledTimes(1);
+        const spent = onCommit.mock.calls[0][0] as { heart: number; body: number; mind: number };
+        expect(spent).toEqual({ heart: 1, body: 0, mind: 2 });
+        expect([11 + spent.heart, 13 + spent.body, 9 + spent.mind]).toEqual([shown('heart'), shown('body'), shown('mind')]);
+    });
+});
+
+describe('LevelUpModal: COMMIT always in view', () => {
+    it('does not scroll: no scroll view anywhere in the sheet', () => {
+        const tree = render(<LevelUpModal {...BASE_PROPS} />);
+        expect(tree.UNSAFE_queryAllByType(ScrollView)).toHaveLength(0);
+    });
+
+    it('COMMIT and keep deliberating sit in the foot, outside the body, from the start', () => {
+        const tree = render(<LevelUpModal {...BASE_PROPS} />);
+        const foot = tree.getByTestId('levelup-modal-foot');
+        const body = tree.getByTestId('levelup-modal-body');
+        const inFoot = descendants(foot).map((n) => n.props.testID);
+        expect(inFoot).toContain('levelup-modal-commit');
+        expect(inFoot).toContain('levelup-modal-deliberate');
+        expect(descendants(body).map((n) => n.props.testID)).not.toContain('levelup-modal-commit');
+        // The foot is the sheet's last row; the body takes the rest and clips.
+        expect(StyleSheet.flatten(body.props.style)).toMatchObject({ flex: 1, overflow: 'hidden' });
+    });
+
+    it('the foot is the same before and after every point is spent', () => {
+        const tree = render(<LevelUpModal {...BASE_PROPS} />);
+        const footStyle = () => StyleSheet.flatten(tree.getByTestId('levelup-modal-foot').props.style);
+        const before = footStyle();
+        const commitHeight = () => StyleSheet.flatten(tree.getByTestId('levelup-modal-commit').props.style).height;
+        const h = commitHeight();
+        fireEvent.press(tree.getByTestId('levelup-modal-inc-heart'));
+        fireEvent.press(tree.getByTestId('levelup-modal-inc-body'));
+        fireEvent.press(tree.getByTestId('levelup-modal-inc-mind'));
+        expect(footStyle()).toEqual(before);
+        expect(commitHeight()).toBe(h);
+    });
+
+    it('on a short sheet the quote goes first, then the summary', () => {
+        const tree = render(<LevelUpModal {...BASE_PROPS} summary="1 level gained · 3 points banked" />);
+        expect(tree.queryByTestId('levelup-modal-quote')).not.toBeNull();
+        expect(tree.queryByTestId('levelup-modal-summary')).not.toBeNull();
+        const at = (height: number) =>
+            fireEvent(tree.getByTestId('levelup-modal'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 390, height } } });
+        act(() => at(580));
+        expect(tree.queryByTestId('levelup-modal-quote')).toBeNull();
+        expect(tree.queryByTestId('levelup-modal-summary')).not.toBeNull();
+        act(() => at(540));
+        expect(tree.queryByTestId('levelup-modal-quote')).toBeNull();
+        expect(tree.queryByTestId('levelup-modal-summary')).toBeNull();
+        // The controls are all still there.
+        for (const stance of ['heart', 'body', 'mind']) {
+            expect(tree.queryByTestId(`levelup-modal-inc-${stance}`)).not.toBeNull();
+            expect(tree.queryByTestId(`levelup-modal-dec-${stance}`)).not.toBeNull();
+        }
+    });
+});

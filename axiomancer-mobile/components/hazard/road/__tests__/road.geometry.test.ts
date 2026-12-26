@@ -107,6 +107,11 @@ describe('what the gold half would do', () => {
 });
 
 describe('points owed', () => {
+    it.each([ROAD_MIN_HEIGHT, 360, ROAD_HEIGHT])('stand clear of the counts at the foot of a road %i tall', (tall) => {
+        const [counts, half] = [29, 10.4];
+        for (const d of roadDebts(roadLine(tall), at(-7, -7))) expect(d.y + half).toBeLessThan(tall - counts);
+    });
+
     it('one crossed piece per point below zero, lamps left and steps right', () => {
         const owed = roadDebts(LINE, at(-2, -4));
         expect(owed.map((d) => d.kind)).toEqual(['lamp', 'lamp', 'lamp', 'lamp', 'step', 'step']);

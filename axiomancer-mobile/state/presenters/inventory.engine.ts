@@ -27,7 +27,7 @@ import {
 } from '@mechanics';
 import { ownedSets, pieceSet } from './lane-set.engine';
 import { NOTHING_FITS_MESSAGE, SET_ALL_WORN_MESSAGE } from './satchel-panel.copy';
-import { setSign } from '@/components/icons/set-signs';
+import { laneSign } from '@/components/icons/lane-signs';
 import type { AxmIconName } from '@/components/icons/icon-registry';
 
 import { freezeViewModel } from './freeze';
@@ -375,7 +375,7 @@ function buildSetRow(player: Character, picked: SetFilter, dimmed: boolean): Set
     const options: SetRowOption[] = [
         { key: 'all', label: ALL_SETS_LABEL, a11yLabel: ALL_SETS_LABEL, sign: null },
         { key: 'none', label: NO_SET_LABEL, a11yLabel: NO_SET_LABEL, sign: null },
-        ...ownedSets(player).map(({ laneId, name }) => ({ key: laneId, label: name, a11yLabel: name, sign: setSign(laneId) })),
+        ...ownedSets(player).map(({ laneId, name }) => ({ key: laneId, label: name, a11yLabel: name, sign: laneSign(laneId) })),
     ];
     // A set whose last piece has gone falls back to All.
     const selected = options.some((o) => o.key === picked) ? picked : 'all';
