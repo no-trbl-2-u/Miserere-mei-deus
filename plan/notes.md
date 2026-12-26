@@ -154,3 +154,8 @@ Built inline by the lead, on 339.1's branch. Defaults taken: the staged button r
 
 - The three rules lines are the plan's drafts, word for word. New words, so this PR waits for T.
 - The old foot line about time running out stays in `hazard-rules.copy.ts` until 341.9 takes the old puzzle board out.
+
+- `HazardPuzzleBoard` holds the clock, the touches, the walk and the result; the node board and the dev menu each own their session and mount it.
+- The dev menu's move log still records the session's own moves; a touch's stage, die and apply share one time.
+- `scripts/lib/hazard-meadow-line.json` is the winning line the browser walk plays, checked against the engine by a test.
+- A removed line of rules copy, so this PR waits for T.

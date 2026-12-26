@@ -1110,3 +1110,4 @@
 - 2026-12-26 · 341.6 (alias: HS1f) · A locked hazard card folds to one line and a used die leaves the post · 50cf5b6b..16acb847 (#2398)
 - 2026-12-26 · 341.7 (alias: HS1g) · He walks the hazard's road as far as it was built, then the result · f8f0a962..6ce48f97 (#2403)
 - 2026-12-26 · 341.8 (alias: HS1h) · The stakes card shows the step and the lamp and says how the new screen plays · 58fcae99..b059ea1b (#2404)
+- 2026-12-26 · 341.9 (alias: HS1i) · One hazard puzzle board, on the map and in the dev menu · de4c67b0..e29a267b (#2405)
