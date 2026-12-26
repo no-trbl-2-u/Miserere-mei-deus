@@ -252,3 +252,25 @@ test('A11: every existing ledger reads unchanged, with no liked mark and no reas
   }
   assert.equal(records.length, 120)
 })
+
+test('a paste that also votes the rest of the lane reads the same thirty cards', () => {
+  const line = readFileSync('plan/ballots/rehearsal-merciful.md', 'utf8').split('\n').find((l) => l.startsWith('P-01: KEEP '))
+  const lane = [
+    '-- Relics --',
+    'R-01: KEEP R-01c | cut: R-01a, R-01b, R-01d, R-01e | note: cost 4',
+    'G-01: USE G-01b, for R-01',
+    '-- Weapon + armor --',
+    'W-01: MERGE W-01a + W-01b | cut: W-01c, W-01d, W-01e',
+    'A-01: CUT slot',
+    '-- Icon --',
+    'I-01: KEEP I-01c | cut: I-01a, I-01b, I-01d, I-01e',
+    '-- Image prompt --',
+    'G-00: IMAGE PROMPT yes, 30 images, 6 each of R-01, R-02, R-03, W-01, A-01',
+  ]
+  const root = scratch({ file: 'rehearsal-merciful.md', from: line, to: [line, ...lane].join('\n') })
+  try {
+    assert.deepEqual(loadFamily('merciful', root).records, fam('merciful').records)
+  } finally {
+    rmSync(root, { recursive: true })
+  }
+})
