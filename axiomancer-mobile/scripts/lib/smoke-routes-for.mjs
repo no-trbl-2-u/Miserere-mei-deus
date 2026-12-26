@@ -45,7 +45,9 @@ export const NO_RENDER = [
 export const RULES = [
     { test: /^axiomancer-mobile\/app\/index\.tsx$/, routes: ['root'] },
     { test: /^axiomancer-mobile\/components\/TitleScreen\.tsx$/, routes: ['root'] },
-    { test: /^axiomancer-mobile\/app\/\(tabs\)\/character\//, routes: ['character'] },
+    { test: /^axiomancer-mobile\/app\/\(tabs\)\/character\//, routes: ['character', 'levelup'] },
+    { test: /^axiomancer-mobile\/app\/devlevelup\//, routes: ['levelup'] },
+    { test: /^axiomancer-mobile\/components\/levelup\//, routes: ['character', 'levelup'] },
     { test: /^axiomancer-mobile\/app\/\(tabs\)\/inventory\//, routes: SATCHEL },
     { test: /^axiomancer-mobile\/components\/inventory\//, routes: SATCHEL },
     { test: /^axiomancer-mobile\/app\/\(tabs\)\/deck\//, routes: ['deck'] },

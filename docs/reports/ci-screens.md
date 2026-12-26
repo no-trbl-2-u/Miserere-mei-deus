@@ -15,6 +15,7 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-26 | #2425 | head 1dbd8d85 | mobile | mutation over budget | over budget (898s): 39 of 313 tested, 6 survived | - |
 | 2026-12-26 | #2405 | head a0d04336 | mobile | mutation over budget | over budget (899s): 85 of 185 tested, 20 survived | - |
 | 2026-12-26 | #2405 | head 8e17e0bf | mobile | mutation over budget | over budget (899s): 91 of 185 tested, 21 survived | - |
 | 2026-12-26 | #2405 | 51984482748 | devpuzzle-board | load-failed | - | - |
