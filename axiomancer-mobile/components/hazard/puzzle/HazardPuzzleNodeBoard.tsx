@@ -7,12 +7,13 @@
  * run's puzzle records nothing beyond the run log.
  *
  * CONFIRM (or the clock running out) resolves the round and claims it onto
- * the player; the outcome panel's button closes the board, and the hazard
- * screen goes back to the map.
+ * the player, then he walks the road as far as it was built. The outcome panel
+ * and its sound come after the walk, and a touch skips to them; the panel's
+ * button closes the board, and the hazard screen goes back to the map.
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { getHazardPuzzleCandidate, type HazardPuzzleSession } from '@mechanics';
 
@@ -21,6 +22,7 @@ import { StakesCard } from '@/components/hazard/StakesCard';
 import { HazardHand } from '@/components/hazard/hand/HazardHand';
 import { useHandTouches } from '@/components/hazard/hand/useHandTouches';
 import { hazardRoadPlace } from '@/components/hazard/road/road.places';
+import { useRoadWalk } from '@/components/hazard/road/useRoadWalk';
 import { useHazardDrag } from '@/components/hazard/useHazardDrag';
 import { useVerdictSound } from '@/components/hazard/useVerdictSound';
 import type { HazardPuzzleNodePlay } from '@/state/hazard/puzzle-node-actions';
@@ -36,6 +38,7 @@ import {
     selectHazardPuzzleUnlockLine,
     selectHazardPuzzleViewModel,
 } from '@/state/presenters/hazard-puzzle.engine';
+import { HAZARD_ROAD_WALK_LABEL } from '@/state/presenters/hazard-puzzle.copy';
 import { selectHazardPuzzleStakes } from '@/state/presenters/hazard-stakes.engine';
 import { HUE } from '@/theme/axm';
 
@@ -85,7 +88,8 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
     );
     const { gold, opened, refused, touch, dropDie } = useHandTouches(session, commit);
     const columns = useMemo(() => handColumns(layout, play.unlocks), [layout, play.unlocks]);
-    useVerdictSound(session.result?.cleared ?? null);
+    const { walk, done, skip } = useRoadWalk(play.claim !== null ? session.result : null);
+    useVerdictSound(done ? session.result?.cleared ?? null : null);
 
     if (!faced && stakes !== null) {
         return (
@@ -102,7 +106,7 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
     const vm = selectHazardPuzzleViewModel(layout, session, 'playing', selectCurrentNodePlace({ world }), play.nodeId);
     const strip = selectHazardPuzzleStripVM(session, remaining);
     const outcome =
-        play.claim !== null && session.result
+        done && play.claim !== null && session.result
             ? selectHazardPuzzleOutcomeVM(session.result, play.claim.outcome, play.timedOut, play.claim)
             : null;
     const inspect = (uid: string) => {
@@ -113,13 +117,14 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
     return (
         <View style={styles.root} testID="hazard-puzzle-node">
             <HazardHand
-                vm={selectHazardHandVM(session, columns, gold)}
+                vm={selectHazardHandVM(session, columns, playing ? gold : null)}
                 goal={session.goal}
                 title={vm.title}
                 place={hazardRoadPlace(play.nodeId)}
                 clock={{ label: strip.clockLabel, urgent: strip.clockUrgent }}
                 confirmLabel={vm.resolveLabel}
                 open={playing}
+                walk={walk}
                 drag={drag}
                 dieRolls={dieRolls}
                 opened={opened}
@@ -129,6 +134,15 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
                 onDropDie={dropDie}
                 onConfirm={() => actions.confirmHazardPuzzleNode()}
             />
+            {walk && !done ? (
+                <Pressable
+                    onPress={skip}
+                    accessibilityRole="button"
+                    accessibilityLabel={HAZARD_ROAD_WALK_LABEL}
+                    style={StyleSheet.absoluteFill}
+                    testID="hazard-road-walk"
+                />
+            ) : null}
             {outcome ? <HazardPuzzleOutcomePanel vm={outcome} onDone={() => actions.leaveHazardPuzzleNode()} /> : null}
             {!rolled && playing && vm.routeKey !== null ? (
                 <DiceRollOverlay
@@ -138,7 +152,7 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
                     onDone={() => setRolled(true)}
                 />
             ) : null}
-            {detailCard !== null ? <CardDetailOverlay card={detailCard} onClose={() => setDetailCard(null)} /> : null}
+            {playing && detailCard !== null ? <CardDetailOverlay card={detailCard} onClose={() => setDetailCard(null)} /> : null}
             {ghost}
         </View>
     );

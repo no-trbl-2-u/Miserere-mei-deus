@@ -21,6 +21,7 @@ import {
     roadPieces,
     roadShape,
     roadStand,
+    roadStop,
     type RoadPiece,
     type RoadTotals,
 } from '../road.geometry';
@@ -175,5 +176,40 @@ describe('the drawing', () => {
         expect(roadShape(LINE)).toMatch(/^M[\d. L-]+Z$/);
         expect(roadCobbles(LINE)).toBe(roadCobbles(roadLine(ROAD_HEIGHT)));
         expect(roadCobbles(LINE, 3).match(/M/g)).toHaveLength(3);
+    });
+});
+
+describe('how far he walks (341 A16)', () => {
+    it.each(GOALS)('%s: to the light on a full road, and not a step short of it', (_id, goal) => {
+        const [f, e] = typeof goal === 'number' ? [goal, 0] : goal;
+        expect(roadStop(goal, at(f, e))).toBe(1);
+        expect(roadStop(goal, at(f + 4, e + 4))).toBe(1);
+        expect(roadStop(goal, at(f - 1, e))).toBeLessThan(1);
+        expect(roadStop(goal, at(0, 0))).toBe(0);
+    });
+
+    it('short of steps he stops where they end; short of lamps, at the first dark one', () => {
+        expect(roadStop([18, 10], at(9, 10))).toBe(0.5);
+        expect(roadStop([18, 10], at(18, 5))).toBe(0.55);
+        // Whichever comes first, when both are short.
+        expect(roadStop([18, 10], at(9, 8))).toBe(0.5);
+        expect(roadStop([18, 10], at(16, 2))).toBe(0.25);
+    });
+
+    it('at the Clifftop chapel 15 steps and no lamp stop him by the lamp, not at the start', () => {
+        const goal = breakwaterRoadGoal('bw-l2');
+        expect(goal).toEqual([19, 1]);
+        const lamp = roadPieces(LINE, goal, at(15, 0)).find((p) => p.kind === 'lamp')!;
+        const stop = roadStop(goal, at(15, 0));
+        expect(stop).toBeGreaterThan(0.3);
+        // The lamp hangs on its post, above the ground it stands on.
+        expect(Math.abs(roadStand(LINE, stop).y - lamp.y)).toBeLessThan(60);
+    });
+
+    it('with one goal he stops at the gap, and points owed pull him back', () => {
+        expect(roadStop(20, at(10, 4))).toBe(0.5);
+        expect(roadStop(20, at(10, -2))).toBe(0.4);
+        expect(roadStop(20, at(-3, 12))).toBe(0);
+        expect(roadStop([18, 4], at(-2, 4))).toBe(0);
     });
 });

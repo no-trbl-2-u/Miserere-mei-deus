@@ -2,7 +2,8 @@
  * The hazard puzzle outcome, in the live hazard outcome's look (the
  * `OutcomeOverlay` stock: a near-black full cover, the round's ledger mark,
  * the gothic verdict word, the sans sub-line and a bordered call to action),
- * with what was gained and lost listed under the verdict.
+ * with what the road was short of, and what was gained and lost, listed under
+ * the verdict.
  */
 
 import React from 'react';
@@ -20,6 +21,7 @@ import { makeStyles, usePalette } from '@/theme/runtime';
 
 import { LedgerMark } from '../glyphs';
 import { HZ } from '../palette';
+import { RoadShort } from '../road/RoadShort';
 
 export function HazardPuzzleOutcomePanel({ vm, onDone }: { vm: HazardPuzzleOutcomeVM; onDone: () => void }) {
     const AXM = usePalette();
@@ -32,7 +34,11 @@ export function HazardPuzzleOutcomePanel({ vm, onDone }: { vm: HazardPuzzleOutco
             <Text style={[styles.word, { color }]} testID="hazard-puzzle-outcome-headline">
                 {vm.headline}
             </Text>
-            <Text style={styles.sub}>{vm.reachedLabel}</Text>
+            {vm.reachedLabel === null ? (
+                <View style={styles.short}><RoadShort short={vm.short} size={16} /></View>
+            ) : (
+                <Text style={styles.sub}>{vm.reachedLabel}</Text>
+            )}
             <View style={styles.lists}>
                 <Text style={styles.section}>{HAZARD_PUZZLE_REWARDS_LABEL}</Text>
                 {/* A roll can repeat an item, so rows are keyed by position. */}
@@ -82,6 +88,7 @@ const useStyles = makeStyles((AXM) => ({
         textShadowRadius: 0,
     },
     sub: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 10 },
+    short: { marginTop: 10 },
     lists: { marginTop: 16, alignItems: 'center', gap: 3 },
     section: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.ash, marginTop: 8 },
     reward: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 12, color: AXM.parchment },

@@ -144,6 +144,21 @@ export function hazardPuzzleReached(percent: number): string {
     return `${percent}% OF THE GOAL`;
 }
 
+/** The sign over him where the road stops short, and the result panel's line; the picture beside it says of what. */
+export function hazardRoadShort(points: number): string {
+    return `${points} short`;
+}
+
+/** The same as a screen reader says it: which of the two ran out. */
+export const HAZARD_ROAD_SHORT_OF: Record<'force' | 'escape' | 'passage', string> = Object.freeze({
+    force: 'Steps',
+    escape: 'Lamps',
+    passage: 'Steps or lamps',
+});
+
+/** What a touch does while he walks. */
+export const HAZARD_ROAD_WALK_LABEL = 'He walks the road. Touch to see the result.';
+
 export function hazardPuzzleXpChip(xp: number): string {
     return `+${xp} XP`;
 }
