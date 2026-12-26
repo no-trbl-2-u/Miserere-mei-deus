@@ -119,7 +119,7 @@ Agents' default, not T's pick. [T to confirm #2]
 - **The second tap counts once the card has finished standing** (about a fifth of a second), so a double tap cannot play a card by accident.
 - **When no die could power it**, the second tap plays it free at once, by the same rule as a drop today (D126). When neither line can be played, it is refused as a drop is today.
 - **A drag starts on movement**, standing or not. Details open only if the finger stayed still for 450 ms, the hold the dice already use.
-- **No gold and no label** on a standing card: T, "don't highlight the cards/dice". [T to confirm #3]
+- **No gold and no label** on a standing card: T, "don't highlight the cards/dice". Accepted at merge (default).
 - Tapping a staged card still takes it back, and a drag to the board or to SCRAP works as before.
 - For a screen reader each card has three actions: stand, stage and read. Staging needs no gesture.
 - The first how-to line says "drag a card up to play it". Draft: "tap a card, then tap it again to play it". [T to confirm #7]
@@ -207,7 +207,7 @@ Each has a default. T's merge accepts the default.
 
 1. [T to confirm #1] How long before the eye glows. Default: 12 seconds.
 2. [T to confirm #2] Whether the finishing buttons also stay in view on the card pick and the shop's removal list. Default: yes. Or: only the level-up screen.
-3. [T to confirm #3] Whether "don't highlight the cards/dice" also means no gold on a standing card. Default: yes, it only stands. Or: a gold edge while it stands.
+3. Accepted at merge (default): Whether "don't highlight the cards/dice" also means no gold on a standing card. Default: yes, it only stands. Or: a gold edge while it stands.
 4. [T to confirm #4] Whether "don't add the text" also means today's line above the dice, and the same words under a staged card, go. Default: both go. Or: today's line stays.
 5. [T to confirm #5] Where a banked die sits. Default: a small second shelf above the first. Or: at the end of the same shelf.
 6. [T to confirm #6] The shelf's picture. Default: drawn in code until T makes one.
