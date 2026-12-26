@@ -29,14 +29,26 @@ Each kind starts its own session slice in `state/actions.ts` (`resolveCurrentMap
 | `cache-outcome` / `cache-claim` | Outcome; CLAIM |
 | `blacksmith-inactive` | `/blacksmith` with no session |
 | `blacksmith-scroll` | The scroll view |
-| `blacksmith-smith-line` / `blacksmith-tab-<color>` | The smith's line; the die tabs (no intro step since 168.5) |
-| `blacksmith-forging` / `blacksmith-budget` / `blacksmith-face-key` | Forging phase, the purse less what stands on the bill, face legend |
-| `blacksmith-die-<color>` / `blacksmith-die-<color>-faces` | One die and its faces |
-| `blacksmith-offer-<id>` / `blacksmith-offer-<id>-effect` / `blacksmith-offer-<id>-reason` | Hone/temper/swap offers (disabled ones carry a reason) |
-| `blacksmith-swap-<id>` | Swap offer block |
-| `blacksmith-foot` | The bill and its button, below the scroll view; only in the forging phase |
-| `blacksmith-bill` / `blacksmith-bill-line-<id>` / `blacksmith-bill-cost-<id>` | The unpaid bill, one line per `<id>` (`heart`, `body`, `mind`, `wild`, `card`, `iron`) and its price; no `blacksmith-bill` when nothing is bought |
-| `blacksmith-undo-<id>` | The line's cross: takes back the last work on that die, or the whole card or iron line; the shillings come back at once |
+| `blacksmith-room` | Everything above the bill's row; it measures the space the bench has, and any touch in it puts away the words over the picture |
+| `blacksmith-forging` / `blacksmith-budget` | Forging phase, and the purse less what stands on the bill |
+| `blacksmith-tab-dice` / `blacksmith-tab-card` / `blacksmith-tab-iron` | The three tabs; the iron one only where the smith sells some |
+| `blacksmith-picture` / `blacksmith-smith` | His picture's window, and him in it; it shortens on a short screen |
+| `blacksmith-smith-line` | His own line over the picture, gone at the first touch |
+| `blacksmith-face-note` | What the held face does, in the same place, gone at the next touch |
+| `blacksmith-strip` / `blacksmith-trade-<verb>` / `blacksmith-trade-<verb>-price` | The two trades (`hone`, `temper`) and their prices; a price is red when the purse is short of it |
+| `blacksmith-bench` / `blacksmith-die-<color>` | The bench and a die's row on it; all four are open at once |
+| `blacksmith-die-<color>-face-<n>` | One face, `<n>` 0 to 5: a tap on a dark one hones it, on a bright one tempers it; hold it (or its `explain` action) for what it does. 5 is the nailed one, which stays |
+| `blacksmith-die-<color>-face-<n>-stands` | The lit edge under a face that can be worked; a face without it lies flat, and its label says why |
+| `blacksmith-die-<color>-holes` / `blacksmith-die-<color>-hole-<n>` | The BOON faces the die takes, filled as they are made |
+| `blacksmith-card-upgrade` / `blacksmith-offer-upgrade` | The CARD tab's block and its offer |
+| `blacksmith-iron` / `blacksmith-iron-offer` / `blacksmith-iron-reason` | The IRON tab's block, its offer, and why it is refused |
+| `blacksmith-offer-<id>-price` / `blacksmith-offer-<id>-effect` / `blacksmith-offer-<id>-reason` | The price, the effect and the refusal of an offer (`upgrade`, or a swap's id) |
+| `blacksmith-swap-<id>` | Swap offer block, under the bench; no smith offers one today |
+| `blacksmith-foot` | The bill's row and the button, below the scroll view; only in the forging phase |
+| `blacksmith-bill-row` / `blacksmith-bill-count-<id>` / `blacksmith-bill-total` | The bill folded to one row: a mark for each line with its cross, how many works stand on a die's, and the sum |
+| `blacksmith-bill-toggle` | The sum; a tap opens the bill over the bench, or folds it |
+| `blacksmith-bill` / `blacksmith-bill-line-<id>` / `blacksmith-bill-cost-<id>` | The bill opened, one line per `<id>` (`heart`, `body`, `mind`, `wild`, `card`, `iron`) and its price; no `blacksmith-bill` while it is folded or empty |
+| `blacksmith-undo-<id>` | The cross, on the folded row or on the open line: takes back the last work on that die, or the whole card or iron line; the shillings come back at once |
 | `blacksmith-settle` | The one way out: `LEAVE` with nothing bought, `PAY <n> AND GO` with a bill; one tap pays and closes the visit |
 | `blacksmith-card` / `blacksmith-continue` | A refusal, in the smith's words; HEAR HIM OUT returns to the bench |
 
@@ -44,15 +56,16 @@ Each kind starts its own session slice in `state/actions.ts` (`resolveCurrentMap
 
 - Rest: on `rest-choice-offers` tap an enabled `rest-choice-offer-<id>` (card removal is the village's now; if you chose the upgrade, tap the card's `card-upgrade-bead-<cardId>` to bring it to `card-upgrade-centre`, then hold `card-upgrade-hold` for one second); `rest-outcome` → `rest-claim`. A new game hands over no relic, so no `/item-reward` stacks on the start rest; a relic reward elsewhere still opens `/item-reward` over the map — `item-reward-equip` or `item-reward-confirm` to reach it.
 - Cache: tap a `cache-choice-offer-<id>`; `cache-outcome` → `cache-claim`.
-- Blacksmith: tap one enabled `blacksmith-offer-<id>` (watch `blacksmith-budget`); its line appears on `blacksmith-bill` with its price; `blacksmith-undo-<id>` takes it back if you want; `blacksmith-settle` pays and leaves in one tap. If `blacksmith-card` appears, `blacksmith-continue`.
+- Blacksmith: tap a standing `blacksmith-die-<color>-face-<n>` (watch it turn over and `blacksmith-budget` drop); its mark appears on `blacksmith-bill-row`; `blacksmith-bill-toggle` opens the bill to its lines; `blacksmith-undo-<id>` takes the last work back if you want; the card upgrade and the smith's iron are on `blacksmith-tab-card` and `blacksmith-tab-iron`; `blacksmith-settle` pays and leaves in one tap. If `blacksmith-card` appears, `blacksmith-continue`.
 
 ## 5. Looks stuck but isn't
 
-- A greyed offer is `disabled` + `aria-disabled` with its reason in `*-reason` (rest's upgrade with no upgradable card; blacksmith offers over budget or with nothing to hone). Pick another.
+- A greyed offer is `disabled` + `aria-disabled` with its reason in `*-reason` (rest's upgrade with no upgradable card; the blacksmith's card and iron over budget). Pick another.
+- A face that does nothing when tapped lies flat on purpose: it is a BOON, the nailed one, on a die that is full, or over budget. Its label says which. A face just honed also ignores a touch for half a second, so a double tap never tempers it.
 - `*-inactive` for a frame after CLAIM or `blacksmith-settle` while the gate pops the route is normal.
 - HOLD pressed and nothing upgraded: a release before one second empties `card-upgrade-hold-ring` and commits nothing, by design; hold it down (mouse down, wait, mouse up) until the ring closes.
 - One-way note (`*-intro-one-way`): there is no back button by design; the only exits are an offer or (blacksmith) `blacksmith-settle`.
-- A Blacksmith work with no notice after it: the new line on `blacksmith-bill` and the lower `blacksmith-budget` are the receipt. Nothing is paid until `blacksmith-settle`.
+- A Blacksmith work with no notice after it: the new mark on `blacksmith-bill-row` and the lower `blacksmith-budget` are the receipt. Nothing is paid until `blacksmith-settle`.
 - No `blacksmith-foot` while a card or a weapon is being picked, or a refusal is open: `blacksmith-upgrade-back`, `blacksmith-iron-back` or `blacksmith-continue` brings it back with the bill whole.
 
 ## 6. Actually stuck
