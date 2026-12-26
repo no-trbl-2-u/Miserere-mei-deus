@@ -35,7 +35,6 @@ const HAND = 'sig-disarming-plea';
 const WORN: CombatEncounterState['signatures'] = [HAND, RUBY, THORN];
 const NO_GUARD = 'No GUARD to turn into THORNS';
 const HAND_COST = getSignatureSkill(HAND)!.cost;
-const THORN_COST = getSignatureSkill(THORN)!.cost;
 const RUBY_COST = getSignatureSkill(RUBY)!.cost;
 
 function fight(conviction: number) {
