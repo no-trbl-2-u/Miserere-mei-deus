@@ -52,6 +52,8 @@ its own cadence.
    `plan/AUDIT.md` pending, `plan/CRITIQUE.md` pending + last
    pass age, `plan/CANDIDATES.md` pending, open
    `loop:do` issues, deploy state (`npm run deploy:check`).
+   `npm run audit:flow` says whether AUDIT drains: its last line (also
+   `node scripts/audit-flow.mjs --line`) goes into the entry (step 4).
    Name the phase in flight (an open `loop:pr` PR) and the next
    pickable row (`skills/march.md` §3), and list open `loop:pr` PRs
    with their age.
@@ -152,6 +154,14 @@ its own cadence.
      pilgrim, a map tap that silently does nothing) is written into
      `Queues now` as well, in plain words. Only the correspondence
      is withheld; nothing about the game's real state is.
+
+     **The AUDIT line** (spec 340) is the first line of `Needs you`,
+     word for word as `node scripts/audit-flow.mjs --line` prints it:
+     "AUDIT: 31 open. Last 7 days: 62 filed, 70 closed." When it ends
+     "not draining", more rows were filed than closed and over 60 are
+     open: then `Needs you` moves up to be the entry's first section,
+     above the work-item cards, so the line comes first. Never round
+     it, reword it or guess a day it calls "not measured".
 
      Write the other three for a stranger: `While you were out`
      publishes as *The night's watch*, `Tuning proposals` as *The
@@ -396,6 +406,7 @@ npm run devlog:shots -- <ref> <date> # collect UI before/after/diff (if screens 
 npm run site:build                   # catalog (export+render) + entry HTML + hub (gitignored output)
 npm run site:public                  # the public build into dist/ (gitignored)
 plan/AUDIT.md                        # breadth failures land here
+npm run audit:flow                   # is AUDIT draining; its last line opens `Needs you`
 plan/CANDIDATES.md             # tuning proposals land here
 gh run list --workflow march -L 20   # the invisible no-ops
 npm --workspace axiomancer-mobile run e2e:minigames  # nightly breadth leg
