@@ -69,7 +69,7 @@ function arm(store: AppStore, worn: string | null, satchel: readonly string[], c
     } as never);
 }
 
-/** A store seated on a smith's village node, the visit open and its screen mounted. */
+/** A store seated on a smith's village node, the visit open, its screen mounted and the IRON tab up where there is one. */
 function anvilAt(
     node: string,
     worn: string | null,
@@ -92,11 +92,20 @@ function anvilAt(
             <BlacksmithScreen />
         </GameStoreProvider>,
     );
+    const ironTab = r.queryByTestId('blacksmith-tab-iron');
+    if (ironTab) fireEvent.press(ironTab);
     return { store, r };
 }
 
-/** What the iron's line on the bill says and costs. */
+/** The purse prints a number beside a coin; the unit is read aloud. */
+function expectPurse(r: ReturnType<typeof anvilAt>['r'], shillings: number): void {
+    expect(within(r.getByLabelText(`${shillings} shillings`)).getByTestId('blacksmith-budget'))
+        .toHaveTextContent(`${shillings}`);
+}
+
+/** What the iron's line on the opened bill says and costs. */
 function expectIronOnTheBill(r: ReturnType<typeof anvilAt>['r'], givenId: string): void {
+    fireEvent.press(r.getByTestId('blacksmith-bill-toggle'));
     const line = within(r.getByTestId('blacksmith-bill-line-iron'));
     expect(line.getByText(`${piece(HOOK).name} for your ${piece(givenId).name}`)).toBeTruthy();
     expect(r.getByTestId('blacksmith-bill-cost-iron')).toHaveTextContent('40');
@@ -125,7 +134,7 @@ describe('the Anvil: the smith\'s own iron', () => {
         fireEvent.press(r.getByTestId('blacksmith-iron-yes'));
 
         expectIronOnTheBill(r, GREY_WEAPON_ID);
-        expect(r.getByTestId('blacksmith-budget')).toHaveTextContent('10 SHILLINGS');
+        expectPurse(r, 10);
         // Nothing moves until the bill is paid.
         expect(playerOf(store).equipment.weapon?.id).toBe(GREY_WEAPON_ID);
         expect(playerOf(store).currency).toBe(50);
@@ -190,7 +199,8 @@ describe('the Anvil: the smith\'s own iron', () => {
         fireEvent.press(r.getByTestId('blacksmith-iron-offer'));
         fireEvent.press(r.getByTestId(`blacksmith-iron-weapon-${GREY_WEAPON_ID}-worn`));
         fireEvent.press(r.getByTestId('blacksmith-iron-yes'));
-        fireEvent.press(r.getByTestId('blacksmith-offer-hone:heart'));
+        fireEvent.press(r.getByTestId('blacksmith-tab-dice'));
+        fireEvent.press(r.getByTestId('blacksmith-die-heart-face-3'));
         expect(r.getByTestId('blacksmith-settle')).toHaveTextContent('PAY 43 AND GO');
         fireEvent.press(r.getByTestId('blacksmith-settle'));
         expect(playerOf(store).currency).toBe(2);
@@ -204,7 +214,7 @@ describe('the Anvil: the smith\'s own iron', () => {
         fireEvent.press(r.getByTestId('blacksmith-iron-offer'));
         fireEvent.press(r.getByTestId(`blacksmith-iron-weapon-${GREY_WEAPON_ID}-worn`));
         fireEvent.press(r.getByTestId('blacksmith-iron-back'));
-        expect(r.getByTestId('blacksmith-budget')).toHaveTextContent('50 SHILLINGS');
+        expectPurse(r, 50);
         expect(r.getByTestId('blacksmith-settle')).toHaveTextContent('LEAVE');
         fireEvent.press(r.getByTestId('blacksmith-settle'));
         expect(playerOf(store).equipment.weapon?.id).toBe(GREY_WEAPON_ID);
@@ -228,6 +238,10 @@ describe('the Anvil: the smith\'s own iron', () => {
 
     it('offers no iron at the walled manor', () => {
         const { r } = anvilAt('bw-m5', GREY_WEAPON_ID, [], 50);
+        expect(r.queryByTestId('blacksmith-tab-iron')).toBeNull();
+        expect(r.queryByTestId('blacksmith-iron')).toBeNull();
+        // The other tabs hold none either.
+        fireEvent.press(r.getByTestId('blacksmith-tab-card'));
         expect(r.queryByTestId('blacksmith-iron')).toBeNull();
     });
 
