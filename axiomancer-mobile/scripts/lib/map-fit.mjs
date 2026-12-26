@@ -88,7 +88,6 @@ export function doorFitProblems(seen, viewport) {
     for (const id of ['warning', 'back', 'travel']) if (!inside(seen.door[id], seen.door.panel)) problems.push(`the ${id} runs out of the panel`)
     for (const id of ['back', 'travel']) if (overlaps(seen.door.warning, seen.door[id])) problems.push(`the warning runs under ${id}`)
     if (overlaps(seen.door.back, seen.door.travel)) problems.push('the buttons overlap')
-    if (seen.warningCut) problems.push('the warning is cut short')
     if (seen.top && overlaps(seen.door.panel, seen.top)) problems.push('the panel covers the status card')
     if (seen.pageScrolls) problems.push('the page scrolls')
     return problems
@@ -107,6 +106,13 @@ export function readMap(page) {
         const box = (id) => rect(all(id)[0])
         const objective = all('quest-tracker-objective')[0] ?? null
         const warning = all('node-confirm-warning')[0] ?? null
+        // The written lines' own extent: nothing clips the warning, so what it could do is run over a neighbour.
+        const written = (el) => {
+            if (!el) return null
+            const r = document.createRange()
+            r.selectNodeContents(el)
+            return rect(r)
+        }
         const range = document.createRange()
         if (objective) range.selectNodeContents(objective)
         const tops = objective ? new Set([...range.getClientRects()].map((r) => Math.round(r.top))) : new Set()
@@ -122,11 +128,10 @@ export function readMap(page) {
             objectiveLines: tops.size,
             door: {
                 panel: box('node-confirm-panel'),
-                warning: rect(warning),
+                warning: written(warning),
                 back: box('node-confirm-cancel'),
                 travel: box('node-confirm-go'),
             },
-            warningCut: warning ? warning.scrollHeight > warning.clientHeight + 1 : false,
             lamps: all('way-lamp').map(rect),
             goal: box('way-goal'),
             pageScrolls: (document.scrollingElement?.scrollHeight ?? 0) > window.innerHeight + 1,

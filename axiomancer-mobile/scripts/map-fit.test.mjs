@@ -55,7 +55,6 @@ test('names lamps and a goal under a card, and a way with no lamps', () => {
 const door = (over = {}) => ({
     top: box(0, 0, 360, 110),
     door: { panel: box(8, 470, 344, 180), warning: box(82, 540, 240, 51), back: box(120, 600, 92, 36), travel: box(220, 600, 120, 36), ...over },
-    warningCut: false,
     pageScrolls: false,
 })
 
@@ -63,9 +62,9 @@ test('a warned panel with both buttons whole fits', () => {
     assert.deepEqual(doorFitProblems(door(), VIEW), [])
 })
 
-test('names a warning under a button, one cut short, and a missing button', () => {
+test('names a warning under a button, one out of the panel, and a missing button', () => {
     assert.deepEqual(doorFitProblems(door({ warning: box(82, 560, 100, 51) }), VIEW), ['the warning runs under back'])
-    assert.deepEqual(doorFitProblems({ ...door(), warningCut: true }, VIEW), ['the warning is cut short'])
+    assert.deepEqual(doorFitProblems(door({ warning: box(82, 540, 275, 51) }), VIEW), ['the warning runs out of the panel'])
     assert.deepEqual(doorFitProblems(door({ travel: null }), VIEW), ['the travel is not drawn'])
 })
 
