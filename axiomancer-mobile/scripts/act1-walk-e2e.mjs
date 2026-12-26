@@ -45,6 +45,7 @@ import { readFile, stat, writeFile } from 'node:fs/promises'
 import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureWebExport } from './lib/web-export.mjs'
+import { mendIfLow } from './mend-if-low.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
@@ -340,42 +341,6 @@ async function vitae(page) {
     return m ? [Number(m[1]), Number(m[2])] : null
 }
 
-const POTIONS = ['greater-healing-potion', 'healing-potion', 'minor-healing-potion']
-
-/**
- * Drink the satchel's healing potions before a fight or a hazard when VITAE
- * is under half, as a player would. The skip seam's fights bleed (a witness
- * toll), and the Breakwater's questline puts five fights before the door
- * (QL1d), so a walk that never drinks reaches the Charcoal Wood's first
- * hazard at 1 VITAE and dies on its arrival damage. Back on the map after.
- */
-async function mendIfLow(page, what) {
-    const before = await vitae(page)
-    if (!before || before[0] * 2 >= before[1]) return
-    await page.locator('[aria-label="Inventory tab"]:visible').first().click({ timeout: 5000 })
-        .catch(() => fail(`${what}: no satchel tab to mend from`))
-    // The satchel opens on the gear; the phials are listed behind their own word.
-    await waitFor(page, 'tab-consumable', `${what}: the Phials tab`, 5000)
-    await tap(page, 'tab-consumable')
-    await sleep(200)
-    let drunk = 0
-    for (const id of POTIONS) {
-        for (let k = 0; k < 5; k++) {
-            if (!(await page.getByTestId(`item-${id}`).count())) break
-            // A tap opens the panel; its button drinks the potion.
-            await tap(page, `item-${id}`)
-            await waitFor(page, 'panel-action', `${what}: the ${id} panel`, 5000)
-            await tap(page, 'panel-action')
-            drunk += 1
-            await sleep(250)
-        }
-    }
-    await page.locator('[aria-label="Exploration tab"]:visible').first().click({ timeout: 5000 })
-        .catch(() => fail(`${what}: no map tab to come back to`))
-    await settleOnMap(page, `${what} mend`)
-    log(`${what}: VITAE ${before[0]}/${before[1]}, drank ${drunk} potion(s), now ${(await vitae(page))?.join('/') ?? '?'}`)
-}
-
 /** Fire the dev skip seam once its bridge has mounted; returns its `{ kind, nodeId, outcome }`. */
 async function skipEvent(page, what) {
     await page.waitForFunction(() => typeof globalThis.__AXM_SKIP_EVENT__ === 'function', null, { timeout: 10000 })
@@ -598,7 +563,7 @@ async function walk(page, baseUrl, plan, tally) {
             }
             const resolve = RESOLVERS[step.kind]
             if (!resolve) fail(`${step.nodeId}: the walk has no way to resolve a ${step.kind} node`)
-            if (step.kind === 'encounter' || step.kind === 'hazard') await mendIfLow(page, step.nodeId)
+            if (step.kind === 'encounter' || step.kind === 'hazard') await mendIfLow(page, step.nodeId, { vitae, tap, waitFor, settleOnMap, sleep, fail, log })
             await travelTo(page, step.nodeId, { playScene: step.kind !== 'cutscene' })
             const how = await resolve(page, step.nodeId, { next: nextStep })
             await settleOnMap(page, step.nodeId)
