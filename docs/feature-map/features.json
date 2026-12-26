@@ -544,7 +544,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/state/e2e/blacksmith-forge.VL1e.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/components/blacksmith/__tests__/bench-layout.test.ts, ..."
       },
       "needsPitch": {
         "value": false,
@@ -4276,6 +4276,24 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Character",
+      "file": "axiomancer-mobile/app/blacksmith/index.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/components/blacksmith/SmithBench.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/components/blacksmith/SmithDie.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Character",
       "file": "axiomancer-mobile/state/presenters/blacksmith.engine.ts"
     },
     {
@@ -4379,6 +4397,12 @@
       "from": "route:blacksmith",
       "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/equipment-effect-line.ts"
     },
     {
       "kind": "coupling",
