@@ -180,24 +180,9 @@ interface MapLayout {
 
 - **A1** Playing a Barnacle removes that one, costs 15 VITAE and spends no die, with a deck that holds trial cards and with one that does not. At 15, 7 and 1 VITAE it still works, leaves 1 and does not end the fight.
 - **A2** From a hand of only Barnacles, under TANGLE, under a spent curfew, with no dice left and at 1 VITAE, every one can be paid off, and none of these moves the momentum, TANGLE or the curfew's count. Against each foe that adds Barnacles, a player who ends each turn holding none starts the next with at least two other cards.
-- **A5** For a chest, a hazard and a rest: close the store with the screen open, load, and the same screen opens again with the place unspent and nothing paid.
-- **A6** For the same three: finish, load, and the place is spent, paid once, and does not open again. A quest that counts the arrival counts it once.
-- **A7** Taking from a chest and closing at once keeps what was taken.
-- **A8** Close the store on a card pick after a plain fight and after an elite, load, and the same offers, upgrade and relic are there. Pick or skip, load, and none is.
-- **A9** With each kind of session open, Android's back is held. With none open it works as today.
-- **A10** With each kind of session open, a browser Back leaves the player on that session's screen, and after it is finished the next arrival opens as usual.
-- **A11** Each session screen, opened by its address with no session and no history, ends on the map. Character select ends on the title.
 - **A12** A Barnacle's face and detail show SACRIFICE 15 and its written rule, and neither "utility" nor "minor for now". No card in the game reaches that placeholder.
 - **A13** In the app, a Barnacle dragged up and applied with no die leaves the hand and takes the VITAE shown beside it, also under TANGLE. The spoken label says the cost. A body die spent on another card still knocks one off for nothing.
-- **A14** A stopped sound files no crash. A thrown error and any other rejected promise still file one.
-- **A15** With a long report at 360 by 740, a close button is in view without scrolling.
-- **A16** No text on a screen holds "sub-lane", "trial card", "player.", "experimental" or a card id. A lint over the card library, the tooltips and the refusals keeps it so.
-- **A17** The effect popup and the effect's spoken chip give the same span. "ANY/WILD" never breaks inside a word at 360 wide. The summary's plays equal the cards played.
-- **A18** At an inn, a scarred player at full VITAE can rest, the lost limit comes back and the scar's flag is gone. An unscarred player at full VITAE is refused as now.
-- **A19** On every Act 1 map, no drawn road passes within 30 units of a place it does not join. No place has moved.
-- **A20** The touch areas of −, + and APPLY do not meet, and − and + are each at least 44 points wide and 36 tall.
 - **A21** With four cards staged at 360 by 740 and at 390 by 844, no staged APPLY is under the CONFIRM disc.
-- **A22** A full hold upgrades the card once and the release presses nothing on the next screen. Letting go early upgrades nothing.
 
 ## Open questions
 
@@ -209,25 +194,12 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 20 open · 2 closed · next A23
+Measure: 5 open · 17 closed · next A23
 
 - [ ] **339.1** A Barnacle can be paid off · M · closes A1, A2 · needs — · alias: PB1a
   - Owns: `BARNACLE_SACRIFICE` and the card's text in `Cards/library/enemy-curses.cards.ts`, the refusal in `playCombatCard` and the new action beside `payTheToll` in `combat.engine.ts` (`programPaySacrifice` already stops at 1 VITAE), the simulator's player, the CLI, their pinned tests, and the BARNACLE line in `docs/game-model.md`.
-- [ ] **339.3** An unfinished chest, hazard or rest is still there · M · closes A5, A6, A7 · needs — · alias: PB1c
-  - Owns: the three branches in `resolveCurrentMapEventInner` (`axiomancer-mobile/state/actions.ts`) and each screen's finish. The quest branch in the same function is the pattern.
-- [ ] **339.4** The card pick after a fight is saved · M · closes A8 · needs — · alias: PB1d
-  - Owns: `owedCardReward` in the engine's `GameState`, its save list and its load check in `game.migrate.ts`, and the `combatReward` slice.
-- [ ] **339.5** Back never strands the player, and no screen is a dead end · M · closes A9, A10, A11 · needs — · alias: PB1e
-  - Owns: `HardwareBackHandler.tsx`, the `*Gate.tsx` files, the empty view of each session screen, the X on character select.
 - [ ] **339.6** The Barnacle shows its cost and its rule · S · closes A12, A13 · needs 339.1 · alias: PB1f
   - Owns: `handVM`, the card's lines and the detail in `combat-encounter.engine.ts`, the APPLY of a Barnacle in `CombatEncounterPanel.tsx`, its spoken label. Until it lands the app still shows the old placeholder, so build it next after 339.1.
-- [ ] **339.7** A stopped sound is not a crash · S · closes A14, A15 · needs — · alias: PB1g
-  - Owns: the `play()` calls in `lib/platform/audio.ts` and `BackgroundMusic.tsx`, `installWebErrorHandlers` in `state/logging.ts`, `PrevSessionCrashPrompt.tsx`.
-- [ ] **339.8** No builder's notes on screen · M · closes A16, A17 · needs — · alias: PB1h
-  - Owns: the card families' descriptions and the reward's flavour line, `tooltip.engine.ts`, `keywords.ts`, `card.removal.ts`, the effect popup in `CombatEncounterPanel.tsx`, the play count in `combat.attribution.ts`, and the lint.
-- [ ] **339.9** The inn mends a scar · S · closes A18 · needs — · alias: PB1i
-  - Owns: `villageRestQuote` and `restAtVillage` in `village.engine.ts`, sharing the mend with the rest place rather than copying it.
-- [ ] **339.10** Roads bend around places they do not join · M · closes A19 · needs — · alias: PB1j
-  - Owns: `bends` in the map layout, the road drawing in `MapCanvas.tsx` with its strips and its opening animation, and a test over every map.
-- [ ] **339.11** Three touches that land wrong · M · closes A20, A21, A22 · needs — · alias: PB1k
-  - Owns: the cost stepper in `CombatBoard.tsx`, the play area and dock in `HazardBoard.tsx`, the hold in `CardUpgradePicker.tsx`. Spacing and touch only; screenshots before and after go on the PR.
+- [ ] **339.12** CONFIRM never covers a staged card's APPLY · S · closes A21 · needs —
+  - Split from 339.11, because 341.1's open pull request changes the same file. Start it from main after that one merges.
+  - Owns: the play area and dock in `HazardBoard.tsx`. Spacing and touch only; screenshots before and after, at 360 by 740 and 390 by 844, go on the PR.

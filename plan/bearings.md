@@ -657,6 +657,10 @@ I), `UI:` (the browser walk).
 - Promote: owner
 - stall_action: alert
 - loop: off
+- AUDIT sweep: on. The `audit-sweep` lane (`skills/march.lanes.md`, spec 340)
+  gives one of the day's twelve `/march` ticks to `/iterate sweep` when at
+  least six rows can be picked. To turn it off, add a knob line here that
+  reads `Lanes off: audit-sweep`.
 - Landing: pr (hybrid, D119). Every change lands by PR: code as a `loop:pr`
   PR on `loop/<verb>-<slug>` that the review merges (D84, D95), and `plot`,
   `review:rules-change` and `nexus-sync` PRs that T merges (D93, D101,

@@ -77,7 +77,7 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, mercyLi
                         <Text style={[styles.rowName, v && styles.vBody]} numberOfLines={1}>{row.name}</Text>
                         <Text style={[styles.rowVal, v && styles.vRowVal]}>
                             {row.dotDamage > 0 ? `${row.dotDamage} dmg` : `${row.damageDealt} dmg`}
-                            {row.phases > 0 && <Text style={{ color: v ? SPOILS_INK.soft : AXM.bone }}> · {playsLabel(row.phases)}</Text>}
+                            {(row.plays ?? 0) > 0 && <Text style={{ color: v ? SPOILS_INK.soft : AXM.bone }}> · {playsLabel(row.plays ?? 0)}</Text>}
                         </Text>
                     </View>
                 ))}

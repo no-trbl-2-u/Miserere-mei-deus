@@ -233,7 +233,7 @@ export function selectVillageVM(
 
     let rest: VillageRestVM | null = null;
     if (event.rest && player) {
-        const quote = villageRestQuote(player, visit);
+        const quote = villageRestQuote(player, visit, state.flags ?? []);
         rest = {
             price: quote.price,
             heal: quote.heal,

@@ -158,4 +158,10 @@ export const breakwaterLayout: MapLayout = {
         { id: 'bw-p1', ...at('bw-p1'), label: 'The Foothills', description: 'The foothills climb to the pass. The men at the top keep fee and boots.' },
         { id: 'bw-p3', ...at('bw-p3'), label: 'The High Pass', description: 'The toll men keep a tally of the boots they took, read aloud at feasts.' },
     ],
+    bends: {
+        // Under the Windmill, which it does not join.
+        'bw-w2|bw-w4': [{ x: 495, y: 699 }],
+        // Above the Boat Sheds.
+        'bw-l1|bw-d1': [{ x: 686, y: 201 }],
+    },
 };

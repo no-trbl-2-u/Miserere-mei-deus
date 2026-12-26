@@ -89,4 +89,10 @@ export const beaconCragsLayout: MapLayout = {
         // ── c6 — the door ──
         { id: 'bc-17', ...at('bc-17'), label: 'The Glacier Shrine', description: 'A shrine in the glacier. Behind its altar the stair goes down, and warm air breathes up.' },
     ],
+    bends: {
+        // Below the Arch Bridge.
+        'bc-8|bc-14': [{ x: 320, y: 658 }],
+        // Above the Mountain Inn.
+        'bc-11|bc-15': [{ x: 451, y: 663 }],
+    },
 };

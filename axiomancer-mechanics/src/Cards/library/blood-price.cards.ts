@@ -71,8 +71,6 @@ const S = spellPaidScale;
 /** A Spell's PAID line EXILEs (the Spell law). */
 const EX: Partial<ProgramLine> = { exile: true };
 
-const SUB_LANE: Record<string, string> = { P: 'Payoff', E: 'Engine', M: 'Misc' };
-
 /** An uncapped line's upgrade growth (T, 2026-10-26: no caps): a flat MAGNITUDE
  *  bonus, "+2" a step, printed only once the card is upgraded. */
 const mPlus = (u: UpgradeScale): string => (u.plus > 0 ? ` +${u.plus}` : '');
@@ -202,12 +200,11 @@ const ENTRIES: Entry[] = [
 ];
 
 function toCard(e: Entry): Card {
-    const proposal = e.slot.toUpperCase();
     return {
         id: `bp-${e.slot}`,
         name: e.name,
         color: e.color,
-        description: `Blood Price trial card, ${SUB_LANE[proposal[0]]} sub-lane.`,
+        description: '',
         tier: 1, rank: e.rank ?? 1, cardType: e.type,
         targetType: e.color === BLUE ? 'self' : 'enemy',
         program: e.program(upgradeScale(0)),

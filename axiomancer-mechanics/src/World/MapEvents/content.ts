@@ -1026,7 +1026,7 @@ const cwStairCave: MapEventPool = {
         payload: {
             kind: 'travel',
             destination: { map: 'beacon-crags', continent: 'northern-continent' },
-            prompt: 'A stair is cut up through the southern cliff, four hundred and eighty steps, and I have counted them. In your coat the harbour’s splinter and the Collier’s piece will not lie quiet together. Above the last step the beacon burns.',
+            prompt: 'A stair is cut up through the southern cliff, four hundred and eighty steps. I counted them before the Lamp came down. In your coat the harbour’s splinter and the Collier’s piece will not lie quiet together. Above the last step the beacon burns.',
         },
     }],
 };

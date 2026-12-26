@@ -8,7 +8,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { lintQueue } from './check-plan-queues.mjs'
-import { alreadyFiled, auditRow, categoryOf, fileMeds, fileRows, medRows, mergedPrs, parseFindings, passVerdict, lookbackBase, pushedPrs, run } from './pr-file-meds.mjs'
+import { alreadyFiled, auditRow, categoryOf, fileMeds, fileRows, isBackfillEcho, medRows, mergedPrs, parseFindings, passVerdict, lookbackBase, pushedPrs, run, tickedRows } from './pr-file-meds.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const HEAD = '541afb10b6c85bf50d501945bb5f748f6c505478'
@@ -417,5 +417,79 @@ describe('lookbackBase takes the older of before and after~30', () => {
     } finally {
       fs.rmSync(dir, { recursive: true, force: true })
     }
+  })
+})
+
+describe('a backfill test is left alone', () => {
+  const row = (title, detail, mark = ' ') => `### [${mark}] ${title}\n- category: tests\n- detail: ${detail}\n- next: x\n`
+  const T = (file, text) => ({ severity: 'MED', where: `${file}:1`, text: `[tests] ${text}` })
+  const echoes = [
+    T('.claude/hooks/telemetry.test.mjs', 'The new half-written-state test passes on the merge base and the PR does not change telemetry.mjs, so it pins existing behaviour and cannot catch a regression in this change.'),
+    T('scripts/__tests__/plan-check.test.mjs', 'could-not-fail: the new footgun-cap cases pass on the base because no plan-check source is in the diff.'),
+    T('scripts/narrative-extract.test.mjs', 'could-not-fail: the new --check exit 0/1 case passes on the base; narrative-extract.mjs is unchanged.'),
+    T('scripts/plan/retro-report.test.mjs', 'could-not-fail: the merged-PR count cases pass on the base because retro-report.mjs is not in the diff.'),
+  ]
+  const open = [
+    row('telemetry.test.mjs: add a half-written case', 'a test for telemetry.mjs'),
+    row('plan-check.test.mjs: cap the footguns', 'scripts/__tests__/plan-check.test.mjs'),
+    row('narrative-extract: --check exit codes', 'covers narrative-extract.mjs'),
+    row('retro-report.test.mjs counts', 'scripts/plan/retro-report.test.mjs'),
+    row('unrelated', 'something else'),
+  ].join('\n')
+  const done = open.replace(/### \[ \]/g, '### [x]')
+
+  it('tickedRows returns only the rows that went from open to done', () => {
+    const t = tickedRows(open.replace('### [ ] unrelated', '### [x] unrelated'), done)
+    assert.equal(t.length, 4)
+    assert.ok(t.every((x) => !x.includes('unrelated')))
+    assert.deepEqual(tickedRows(done, done), [])
+  })
+
+  it('A1: the four findings are echoes, none is filed, the summary counts them', async () => {
+    const ticked = tickedRows(open, done)
+    for (const m of echoes) assert.equal(isBackfillEcho(m, ticked), true, m.where)
+    const said = []
+    let wrote = 0
+    const code = await run({
+      prs: () => [2366],
+      ticked: () => ticked,
+      view: () => ({ state: 'MERGED', mergedAt: '2026-12-25T10:00:00Z', comments: [{ body: verdict(`| Severity | Where | Finding |\n|---|---|---|\n${echoes.map((m) => `| MED | \`${m.where}\` | ${m.text} |`).join('\n')}`), createdAt: '2026-12-25T09:00:00Z', author: 'no-trbl-2-u', url: URL }] }),
+      write: () => {
+        wrote += 1
+        return { state: 'filed', filed: [] }
+      },
+      log: () => {},
+      summary: (s) => said.push(s),
+    })
+    assert.equal(code, 0)
+    assert.equal(wrote, 0)
+    assert.ok(said.some((s) => s.includes('4 backfill echoes not filed')), said.join('\n'))
+  })
+
+  it('A2: other words, or a test file no ticked row names, is still filed', () => {
+    const ticked = tickedRows(open, done)
+    assert.equal(isBackfillEcho(T('.claude/hooks/telemetry.test.mjs', 'The new case asserts only the exit code, not the state file.'), ticked), false)
+    assert.equal(isBackfillEcho(T('scripts/other.test.mjs', 'could-not-fail: passes on the base.'), ticked), false)
+    assert.equal(isBackfillEcho({ severity: 'MED', where: 'scripts/telemetry.mjs:4', text: '[logic] could-not-fail on the base' }, ticked), false)
+  })
+
+  it('a mixed verdict files the rest and counts the echo', async () => {
+    const ticked = tickedRows(open, done)
+    const other = T('scripts/other.test.mjs', 'Only the happy path is driven.')
+    const seen = []
+    const said = []
+    await run({
+      prs: () => [2366],
+      ticked: () => ticked,
+      view: () => ({ state: 'MERGED', mergedAt: '2026-12-25T10:00:00Z', comments: [{ body: verdict(`| Severity | Where | Finding |\n|---|---|---|\n| MED | \`${echoes[0].where}\` | ${echoes[0].text} |\n| MED | \`${other.where}\` | ${other.text} |`), createdAt: '2026-12-25T09:00:00Z', author: 'no-trbl-2-u', url: URL }] }),
+      write: (a) => {
+        seen.push(...a.meds)
+        return { state: 'filed', filed: a.meds }
+      },
+      log: () => {},
+      summary: (s) => said.push(s),
+    })
+    assert.deepEqual(seen.map((m) => m.where), [other.where])
+    assert.ok(said.some((s) => s.includes('1 backfill echo not filed')), said.join('\n'))
   })
 })

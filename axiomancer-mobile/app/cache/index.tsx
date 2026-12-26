@@ -23,8 +23,9 @@
  * the screen without a scroll.
  *
  * The screen says what you DO, never what you get, until the take: the offer
- * VM carries no reward. `resolveMapEvent` consumes the node on entry, so there
- * is no back-out: no header back, no swipe-dismiss (`gestureEnabled: false` in
+ * VM carries no reward. A TAKE pays, spends the node and saves in one step, and
+ * MOVE ON only closes. Closing the game before the TAKE brings the offer back;
+ * on the screen there is no back-out: no header back, no swipe-dismiss (`gestureEnabled: false` in
  * the root layout), no Android hardware-back (`<HardwareBackHandler>`). All
  * rules live in `axiomancer-mechanics` (World/LootCacheChoice); this screen
  * renders the presenter VM and dispatches store actions only. Pictures come
@@ -33,6 +34,7 @@
  */
 
 import React, { useContext, useEffect, useMemo } from 'react';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { ScrollView, Text, View } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
@@ -157,7 +159,7 @@ export default function CacheScreen() {
     const inset = useContext(SafeAreaInsetsContext)?.top ?? 0;
 
     useEffect(() => {
-        if (!vm.active && router.canGoBack()) router.back();
+        if (!vm.active) leaveScreen(router);
     }, [vm.active, router]);
 
     // Inactive shell — visible for a frame while the router unwinds; never a

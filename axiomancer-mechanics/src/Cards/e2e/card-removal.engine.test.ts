@@ -149,7 +149,8 @@ describe('Phase 52a — refusals are first-class, loud, and inert', () => {
         if (result.ok) return;
         expect(result.refusal.code).toBe('not-in-deck');
         expect(result.refusal.reason).toMatch(/not in the combat deck/i);
-        expect(result.refusal.reason).toContain('no-such-card');
+        expect(result.refusal.reason).toContain('that card');
+        expect(result.refusal.reason).not.toContain('no-such-card');
         // The player reference itself comes straight back — provably untouched.
         expect(result.player).toBe(player);
         expect(result.removedFrom).toBeNull();

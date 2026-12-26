@@ -39,11 +39,21 @@
 			"color": "4"
 		},
 		{
+			"id": "route:card-reward",
+			"type": "file",
+			"file": "Features/Card Reward.md",
+			"x": 640,
+			"y": 40,
+			"width": 260,
+			"height": 90,
+			"color": "1"
+		},
+		{
 			"id": "route:chapter-complete",
 			"type": "file",
 			"file": "Features/Chapter Complete.md",
-			"x": 640,
-			"y": 40,
+			"x": 40,
+			"y": 170,
 			"width": 260,
 			"height": 90,
 			"color": "1"
@@ -52,7 +62,7 @@
 			"id": "route:character-select",
 			"type": "file",
 			"file": "Features/Character Select.md",
-			"x": 40,
+			"x": 340,
 			"y": 170,
 			"width": 260,
 			"height": 90,
@@ -62,7 +72,7 @@
 			"id": "route:combat-encounter",
 			"type": "file",
 			"file": "Features/Encounter.md",
-			"x": 340,
+			"x": 640,
 			"y": 170,
 			"width": 260,
 			"height": 90,
@@ -72,8 +82,8 @@
 			"id": "route:cutscene",
 			"type": "file",
 			"file": "Features/Cutscene.md",
-			"x": 640,
-			"y": 170,
+			"x": 40,
+			"y": 300,
 			"width": 260,
 			"height": 90,
 			"color": "4"
@@ -82,7 +92,7 @@
 			"id": "route:death-return",
 			"type": "file",
 			"file": "Features/Death Return.md",
-			"x": 40,
+			"x": 340,
 			"y": 300,
 			"width": 260,
 			"height": 90,
@@ -92,7 +102,7 @@
 			"id": "route:dialogue",
 			"type": "file",
 			"file": "Features/Dialogue.md",
-			"x": 340,
+			"x": 640,
 			"y": 300,
 			"width": 260,
 			"height": 90,
@@ -102,8 +112,8 @@
 			"id": "route:foes",
 			"type": "file",
 			"file": "Features/Foes.md",
-			"x": 640,
-			"y": 300,
+			"x": 40,
+			"y": 430,
 			"width": 260,
 			"height": 90,
 			"color": "4"
@@ -112,7 +122,7 @@
 			"id": "route:foes/[slug]",
 			"type": "file",
 			"file": "Features/Foes -Slug-.md",
-			"x": 40,
+			"x": 340,
 			"y": 430,
 			"width": 260,
 			"height": 90,
@@ -122,7 +132,7 @@
 			"id": "route:game-over",
 			"type": "file",
 			"file": "Features/Game Over.md",
-			"x": 340,
+			"x": 640,
 			"y": 430,
 			"width": 260,
 			"height": 90,
@@ -132,8 +142,8 @@
 			"id": "route:index",
 			"type": "file",
 			"file": "Features/Index.md",
-			"x": 640,
-			"y": 430,
+			"x": 40,
+			"y": 560,
 			"width": 260,
 			"height": 90,
 			"color": "1"
@@ -142,7 +152,7 @@
 			"id": "route:item-reward",
 			"type": "file",
 			"file": "Features/Reward.md",
-			"x": 40,
+			"x": 340,
 			"y": 560,
 			"width": 260,
 			"height": 90,
@@ -152,7 +162,7 @@
 			"id": "route:quest",
 			"type": "file",
 			"file": "Features/Quest.md",
-			"x": 340,
+			"x": 640,
 			"y": 560,
 			"width": 260,
 			"height": 90,
@@ -162,8 +172,8 @@
 			"id": "route:rest",
 			"type": "file",
 			"file": "Features/Rest.md",
-			"x": 640,
-			"y": 560,
+			"x": 40,
+			"y": 690,
 			"width": 260,
 			"height": 90,
 			"color": "4"
@@ -172,7 +182,7 @@
 			"id": "route:saves",
 			"type": "file",
 			"file": "Features/Saves.md",
-			"x": 40,
+			"x": 340,
 			"y": 690,
 			"width": 260,
 			"height": 90,
@@ -182,7 +192,7 @@
 			"id": "route:settings",
 			"type": "file",
 			"file": "Features/Settings (route-settings).md",
-			"x": 340,
+			"x": 640,
 			"y": 690,
 			"width": 260,
 			"height": 90,
@@ -192,8 +202,8 @@
 			"id": "route:story",
 			"type": "file",
 			"file": "Features/Story.md",
-			"x": 640,
-			"y": 690,
+			"x": 40,
+			"y": 820,
 			"width": 260,
 			"height": 90,
 			"color": "4"
@@ -202,7 +212,7 @@
 			"id": "route:travel",
 			"type": "file",
 			"file": "Features/Travel.md",
-			"x": 40,
+			"x": 340,
 			"y": 820,
 			"width": 260,
 			"height": 90,
@@ -212,7 +222,7 @@
 			"id": "route:village",
 			"type": "file",
 			"file": "Features/Village.md",
-			"x": 340,
+			"x": 640,
 			"y": 820,
 			"width": 260,
 			"height": 90,
@@ -222,8 +232,8 @@
 			"id": "route:village/rest",
 			"type": "file",
 			"file": "Features/Village Rest.md",
-			"x": 640,
-			"y": 820,
+			"x": 40,
+			"y": 950,
 			"width": 260,
 			"height": 90,
 			"color": "1"
@@ -232,7 +242,7 @@
 			"id": "route:village/shop",
 			"type": "file",
 			"file": "Features/Village Shop.md",
-			"x": 40,
+			"x": 340,
 			"y": 950,
 			"width": 260,
 			"height": 90,
@@ -338,12 +348,6 @@
 			"fromEnd": "arrow"
 		},
 		{
-			"id": "flow:route:combat-encounter->elsewhere:route:(tabs)/exploration",
-			"fromNode": "route:combat-encounter",
-			"toNode": "elsewhere:route:(tabs)/exploration",
-			"color": "5"
-		},
-		{
 			"id": "flow:route:combat-encounter->route:death-return",
 			"fromNode": "route:combat-encounter",
 			"toNode": "route:death-return",
@@ -353,12 +357,6 @@
 			"id": "flow:route:combat-encounter->route:saves",
 			"fromNode": "route:combat-encounter",
 			"toNode": "route:saves",
-			"color": "5"
-		},
-		{
-			"id": "flow:route:death-return->elsewhere:route:(tabs)/exploration",
-			"fromNode": "route:death-return",
-			"toNode": "elsewhere:route:(tabs)/exploration",
 			"color": "5"
 		},
 		{
@@ -426,15 +424,13 @@
 			"id": "flow:route:village->route:village/rest",
 			"fromNode": "route:village",
 			"toNode": "route:village/rest",
-			"color": "5",
-			"fromEnd": "arrow"
+			"color": "5"
 		},
 		{
 			"id": "flow:route:village->route:village/shop",
 			"fromNode": "route:village",
 			"toNode": "route:village/shop",
-			"color": "5",
-			"fromEnd": "arrow"
+			"color": "5"
 		}
 	]
 }

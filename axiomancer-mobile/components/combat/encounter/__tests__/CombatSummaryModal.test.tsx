@@ -28,8 +28,8 @@ const SUMMARY: CombatSummary = {
     outcome: 'victory',
     headline: 'Victory — the enemy falls',
     rows: [
-        { cardId: 'spoiled-poultice', name: 'Spoiled Poultice', dotDamage: 14, damageDealt: 0, phases: 4 },
-        { cardId: 'thin-hymn', name: 'Thin Hymn', dotDamage: 0, damageDealt: 6, phases: 2 },
+        { cardId: 'spoiled-poultice', name: 'Spoiled Poultice', dotDamage: 14, damageDealt: 0, phases: 9, plays: 4 },
+        { cardId: 'thin-hymn', name: 'Thin Hymn', dotDamage: 0, damageDealt: 6, phases: 2, plays: 2 },
     ],
     totalDotDamage: 14,
     directDamage: 6,
@@ -99,7 +99,7 @@ describe('CombatSummaryModal', () => {
 
     it('caps the row list at six so the panel cannot run off the screen', () => {
         const rows = Array.from({ length: 9 }, (_, i) => ({
-            cardId: `card-${i}`, name: `Card ${i}`, dotDamage: i, damageDealt: 0, phases: 1,
+            cardId: `card-${i}`, name: `Card ${i}`, dotDamage: i, damageDealt: 0, phases: 1, plays: 1,
         }));
         renderSummary({ ...SUMMARY, rows });
         expect(screen.getByTestId('combat-summary-row-card-5')).toBeTruthy();

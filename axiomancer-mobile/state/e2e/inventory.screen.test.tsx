@@ -153,4 +153,18 @@ describe('inventory screen: a phial', () => {
         expect(inv.find((i: Item) => i.id === 'phial')).toBeUndefined();
         expect(after.health).toBeGreaterThan(5);
     });
+
+    it('a stack is drunk down by the same two taps, one phial at a time (`scripts/mend-if-low.mjs` takes them)', () => {
+        const store = makeStore([sword, { ...potion, quantity: 3 }]);
+        act(() => { store.setState({ player: { ...store.getState().player, health: 1, maxHealth: 100 } }); });
+        const tree = render(withProviders(store));
+
+        fireEvent.press(tree.getByTestId('tab-consumable'));
+        for (const vitae of [7, 13, 19]) {
+            fireEvent.press(tree.getByTestId('item-phial'));
+            fireEvent.press(tree.getByTestId('panel-action'));
+            expect(store.getState().player.health).toBe(vitae);
+        }
+        expect(tree.queryByTestId('item-phial')).toBeNull();
+    });
 });

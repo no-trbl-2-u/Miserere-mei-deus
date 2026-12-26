@@ -80,7 +80,7 @@ export interface DefeatCursesVM {
     pictures: readonly string[];
     /** "+2" past the five, or null. */
     more: string | null;
-    /** "× 16", or null when the hit does not divide evenly. */
+    /** "× 16", or null when the hit was not theirs alone or does not divide evenly. */
     each: string | null;
 }
 
@@ -105,15 +105,17 @@ const cardName = (id: string): string => getCardById(id)?.name ?? id;
 /** The VITAE the turn took. */
 const lostIn = (r: CombatTurnRecord): number => r.losses.reduce((n, l) => n + l.amount, 0);
 
-/** What the foe's move swung for, before the wall: its hits' losses plus what was blocked. */
+/** What the foe's move swung for: its hits' losses, what was blocked, and what fell past the last VITAE. */
 function moveHit(r: CombatTurnRecord): number {
     if (!r.move) return 0;
     const name = r.move.name;
-    return r.losses.filter(l => l.source === 'foe' && l.name === name).reduce((n, l) => n + l.amount + l.blocked, 0);
+    return r.losses.filter(l => l.source === 'foe' && l.name === name)
+        .reduce((n, l) => n + l.amount + l.blocked + (l.overkill ?? 0), 0);
 }
 
-/** What each counted Curse dealt, or null when the hit does not divide evenly among them. */
+/** What each counted Curse dealt, or null when the hit is not theirs alone or does not divide evenly among them. */
 function eachOf(r: CombatTurnRecord): number | null {
+    if (r.cursesAddOn) return null;
     const count = r.cursesCounted.length;
     const swing = moveHit(r);
     if (count === 0 || swing <= 0 || swing % count !== 0) return null;

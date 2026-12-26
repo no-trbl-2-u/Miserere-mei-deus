@@ -86,7 +86,7 @@ export interface VillageAccepted<S extends VillageHost> {
 }
 
 export type VillageRestResult<S extends VillageHost> =
-    | (VillageAccepted<S> & { healed: number })
+    | (VillageAccepted<S> & { healed: number; /** Max VITAE given back from hazard scars. */ scarMended: number })
     | VillageRefused;
 
 export type VillageBuyResult<S extends VillageHost> =

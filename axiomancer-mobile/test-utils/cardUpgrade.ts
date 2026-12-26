@@ -8,7 +8,7 @@
 import { jest } from '@jest/globals';
 import { act, fireEvent, screen } from '@testing-library/react-native';
 
-import { HOLD_MS, UPGRADE_A11Y_ACTION } from '@/components/upgrade/CardUpgradePicker';
+import { HOLD_MS, RELEASE_MS, UPGRADE_A11Y_ACTION } from '@/components/upgrade/CardUpgradePicker';
 
 type Queries = Pick<typeof screen, 'getByTestId' | 'queryByTestId'>;
 
@@ -34,6 +34,7 @@ export function holdToUpgrade(r: Queries = screen): void {
     fireEvent(hold, 'pressIn');
     act(() => { jest.advanceTimersByTime(HOLD_MS); });
     fireEvent(hold, 'pressOut');
+    act(() => { jest.advanceTimersByTime(RELEASE_MS); });
 }
 
 /** The screen reader's way: the centre bead's `upgrade` accessibility action. */

@@ -376,7 +376,7 @@ function deckCardVM(cardId: string, count: number): DeckCardVM | null {
         paidText: detail.diePaidLine,
         stacksText: detail.stacksText,
         keywords: detail.keywords.map((k) => ({ ...k })),
-        flavor: sourceCard.description ?? null,
+        flavor: sourceCard.description || null,
         a11yLabel: `${[projected.name, rarity.label, upgradePhrase(sourceCard.id), stanceLabel].filter(Boolean).join(', ')} ${cardType}${copies}`,
     };
 }

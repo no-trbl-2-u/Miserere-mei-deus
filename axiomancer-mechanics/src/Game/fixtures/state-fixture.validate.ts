@@ -13,6 +13,7 @@
  *   validateStateFixture(raw)     the typed fixture, or throws
  */
 
+import { getCardById } from '../../Cards/cards.library';
 import { getPresetById } from '../../Character/presets';
 import { getCharacterDefinition } from '../../Character/roster';
 import { getEquipmentPieceById } from '../../Items/equipment.library';
@@ -43,6 +44,10 @@ const isStringArray = (x: unknown): x is string[] =>
 const isGearIds = (x: unknown): boolean =>
     isStringArray(x) && x.every(id => getRelicById(id) !== undefined || getEquipmentPieceById(id) !== undefined);
 
+/** Every id a live card: a deck that names a dead one would deal fewer cards than it says. */
+const isDeck = (x: unknown): boolean =>
+    isStringArray(x) && x.length > 0 && x.every(id => getCardById(id) !== undefined);
+
 const isFiniteNumber = (x: unknown): x is number =>
     typeof x === 'number' && Number.isFinite(x);
 
@@ -65,6 +70,7 @@ function playerProblems(player: unknown): string[] {
         ...optional(player.health, v => isFiniteNumber(v) && v >= 1, 'player.health', 'a number ≥ 1'),
         ...optional(player.currency, v => isFiniteNumber(v) && v >= 0, 'player.currency', 'a number ≥ 0'),
         ...optional(player.knownCards, isStringArray, 'player.knownCards', 'an array of card ids'),
+        ...optional(player.deck, isDeck, 'player.deck', 'a non-empty array of live card ids'),
         ...optional(
             player.relics,
             v => isStringArray(v) && v.length <= 3 && v.every(id => getRelicById(id) !== undefined),
@@ -134,6 +140,12 @@ export function problemsFor(raw: unknown): string[] {
         ...optional(raw.flags, isStringArray, 'flags', 'an array of strings'),
         ...optional(raw.questsCompleted, isStringArray, 'questsCompleted', 'an array of strings'),
         ...optional(raw.dying, v => v === true, 'dying', 'true'),
+        ...optional(
+            raw.owedCards,
+            v => isStringArray(v) && v.length > 0 && v.every(id => getCardById(id) !== undefined),
+            'owedCards',
+            'a non-empty array of live card ids',
+        ),
         ...optional(raw.arrive, v => typeof v === 'boolean', 'arrive', 'a boolean'),
         ...optional(raw.stagedEvent, v => isRecord(v) && typeof v.kind === 'string', 'stagedEvent', 'a map event payload'),
         ...optional(raw.stagedDialogue, v => isRecord(v) && typeof v.rootId === 'string' && isRecord(v.nodes), 'stagedDialogue', 'a dialogue tree'),

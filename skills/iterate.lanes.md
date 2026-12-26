@@ -460,7 +460,8 @@ finds no new work: it drains what is filed.
 8. **Gate and land as one PR.** The gates are the usual ones for
    each workspace touched (Step 4) plus the root `npm test`. Run
    the Retro (Step 5.5), then land one `loop:pr` PR from
-   `loop/iterate-sweep-<date>`:
+   `loop/iterate-sweep-<date>`, the date being the UTC day
+   (`date -u +%F`), which is the one the march lane looks for:
 
 ```bash
 git fetch origin main && git switch -c loop/iterate-sweep-<date> origin/main   # before step 3

@@ -99,7 +99,11 @@ const applyPlayer = (overrides: StateFixturePlayer | undefined) => (state: GameS
             ],
         })
         : { ...current, name: overrides.name ?? current.name };
-    const knownCards = dedupe([...rebuilt.knownCards, ...(overrides.knownCards ?? [])]);
+    const knownCards = overrides.deck
+        ? [...overrides.deck]
+        : dedupe([...rebuilt.knownCards, ...(overrides.knownCards ?? [])]);
+    // The deck named is the whole deck: the cards a run won are already in it.
+    const won = overrides.deck ? { combatRewardCards: [] } : {};
     const currency = overrides.currency ?? rebuilt.currency;
     const health = overrides.health === undefined
         ? rebuilt.health
@@ -113,7 +117,7 @@ const applyPlayer = (overrides: StateFixturePlayer | undefined) => (state: GameS
     const clampedHealth = overrides.health === undefined
         ? health
         : clamp(Math.floor(overrides.health), 1, wornRelics.maxHealth);
-    return { ...state, player: { ...wornRelics, knownCards, currency, health: clampedHealth } };
+    return { ...state, player: { ...wornRelics, ...won, knownCards, currency, health: clampedHealth } };
 };
 
 /** Continent → map (unlocked + fresh `MapState`) → completed maps → node. */
@@ -140,6 +144,10 @@ const applyWorld = (target: StateFixtureWorld | undefined) => (state: GameState)
 
 const applyDying = (dying: true | undefined) => (state: GameState): GameState =>
     dying ? { ...state, dying: true } : state;
+
+/** The pick a won fight still owes, over the fixture's cards. */
+const applyOwedCards = (offers: readonly string[] | undefined) => (state: GameState): GameState =>
+    offers ? { ...state, owedCardReward: { offers: [...offers], upgrade: null } } : state;
 
 const applyFlags = (flags: readonly string[] | undefined) => (state: GameState): GameState =>
     flags ? { ...state, flags: dedupe([...state.flags, ...flags]) } : state;
@@ -179,6 +187,7 @@ export function buildStateFromFixture(fixture: StateFixture): GameState {
         applyGear(fixture.player),
         applyWorld(fixture.world),
         applyDying(fixture.dying),
+        applyOwedCards(fixture.owedCards),
         applyFlags(fixture.flags),
         applyQuestsCompleted(fixture.questsCompleted),
         withRewardLanes,

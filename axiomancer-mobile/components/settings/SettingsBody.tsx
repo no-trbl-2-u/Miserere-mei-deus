@@ -32,6 +32,7 @@ import { RulesGlossarySheet } from '@/components/settings/RulesGlossarySheet';
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
+import { TITLE_ROUTE, leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { useSaveSlots, useSaveSlotSummaries } from '@/state/SaveSlotsProvider';
 import {
@@ -103,7 +104,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                 {showClose ? (
                     <Pressable
                         style={styles.backBtn}
-                        onPress={() => router.back()}
+                        onPress={() => leaveScreen(router, TITLE_ROUTE)}
                         accessibilityRole="button"
                         accessibilityLabel={SETTINGS_COPY.back}
                         testID="settings-back"

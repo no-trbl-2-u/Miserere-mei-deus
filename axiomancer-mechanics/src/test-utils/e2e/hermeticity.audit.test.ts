@@ -120,6 +120,7 @@ describe('hermeticity guard: isolation (no disk / network / subprocess)', () => 
         'CLI/e2e/combat.cli.engine.test.ts',
         'CLI/e2e/game.cli.route-hazard.engine.test.ts',
         'CLI/e2e/game.cli.route-audit.engine.test.ts',
+        'CLI/e2e/game.cli.save-load.engine.test.ts',
         'CLI/e2e/cli.docs-examples.engine.test.ts',
         'CLI/e2e/cli.process-smoke.engine.test.ts',
         'CLI/e2e/puzzle-audit.cli.engine.test.ts',

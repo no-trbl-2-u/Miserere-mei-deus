@@ -340,7 +340,7 @@ export {
 } from './Game';
 export type {
     StateFixture,
-    GameState, GameStore, PersistenceAdapter, StoreApi,
+    GameState, OwedCardReward, GameStore, PersistenceAdapter, StoreApi,
     DeathCause, DeathResult,
     GameEvent, GameEventEmitter, GameEventHandler,
     CodexEntry, RunLogEntry,
@@ -408,7 +408,7 @@ export {
     HAZARD_PUZZLE_FAILURE, HAZARD_PUZZLE_REWARDS, hazardPuzzleOutcome,
 } from './World/Hazard';
 export type { HazardPuzzleOutcome, HazardPuzzleOutcomeContext } from './World/Hazard';
-export { claimHazardPuzzleOutcome, HAZARD_SCAR_FLAG_PREFIX } from './Game';
+export { claimHazardPuzzleOutcome } from './Game';
 export type { HazardPuzzleClaim } from './Game';
 export type { Bestiary, BestiaryRegion, BestiaryEntry, BestiaryRank, BestiaryState, RegionId } from './Game';
 
@@ -555,7 +555,7 @@ export {
 export {
     resolveMapEvent,
     settleArrival,
-    answerUnsettledArrival,
+    answerUnsettledArrival, openHostedPlace, settleHostedPlace,
     retreatFromArrival,
     getNodeEventPool,
     getNodePrimaryEventKind,
@@ -569,7 +569,7 @@ export {
     isTravelOpen,
 } from './World';
 export type {
-    MapEventKind, QuestPayload, QuestGiver, TravelPayload, TravelDestination,
+    HostedPlaceKind, MapEventKind, QuestPayload, QuestGiver, TravelPayload, TravelDestination,
     MapEventPayload, ResolvedEvent, ResolveMapEventResult, NodeScene, CutscenePayload,
     Questline, QuestlineStep, QuestlineId, QuestlineSettle, QuestNodeStage, QuestStepView, RouteRef,
     QuestStepState,
@@ -591,7 +591,9 @@ export {
     heldRoadPlaceAt, breakwaterPlaceAt, arrivalCardPanel, isPlaceholderLine, _setApprovedArrivalLineForTest,
 } from './World';
 export type { BreakwaterEncounterTier } from './World';
-// Rest shelter classification. Mobile gates the hazard-scar max-VITAE mend on this.
+// The hazard scar: its flag, and the one mend a rest place and an inn share.
+export { HAZARD_SCAR_FLAG_PREFIX, bankedScarMagnitude, mendHazardScar } from './World/Hazard';
+// Rest shelter classification.
 export type { RestShelter } from './World';
 export {
     DEFAULT_REST_SHELTER, isInnShelter,
