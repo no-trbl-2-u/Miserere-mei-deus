@@ -55,6 +55,7 @@ The gatherers checked these in code. None contradicts the story, but no player r
 
 ## Findings not filed as rows
 
+- **NC-06:** the Half-Taken's spare line against his mercy entry. It has no SC row; CH1-24 closed it later (`2026-12-20-ch1-swaps.md`).
 - **NC-08:** the Death Beholder at all three doors, by design (G9).
 - **NC-29:** an extraction artefact, withdrawn.
 - **NC-32:** foe move names with no text. Moves are rules text, outside the narrative.

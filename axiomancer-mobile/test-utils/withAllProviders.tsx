@@ -42,7 +42,7 @@ export interface AllProvidersOptions {
 }
 
 /** A settings store under test never reaches AsyncStorage. */
-const NO_STORAGE = {
+export const NO_STORAGE = {
     getItem: async () => null,
     setItem: async () => undefined,
     removeItem: async () => undefined,

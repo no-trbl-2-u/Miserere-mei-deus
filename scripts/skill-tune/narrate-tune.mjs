@@ -158,6 +158,23 @@ export function rejectedAfter(prior, res) {
 
 // ------------------------------------------------------------ main
 
+/**
+ * Writes a finished round under `root`: the proposal and the round report, nothing else.
+ * Refused, with nothing written, when the skill is no longer the text the round scored.
+ */
+export function writeRound(root, { date, sha, res, prior, text, skillText }) {
+  if (readFileSync(join(root, SKILL), 'utf8') !== skillText) throw new Error(`${SKILL} changed during the round`)
+  const proposal = `${TUNING_DIR}/narrate-${date}.md`
+  const files = [[proposal, text], [REPORT, renderReport({ date, sha, res, rejected: rejectedAfter(prior, res), proposal })]]
+  const bad = checkChangeSet(files.map(([p]) => p))
+  if (bad.length) throw new Error(bad.join('\n'))
+  for (const [p, body] of files) {
+    mkdirSync(join(root, dirname(p)), { recursive: true })
+    writeFileSync(join(root, p), body)
+  }
+  return proposal
+}
+
 function main() {
   const argv = process.argv.slice(2)
   const dry = argv.includes('--dry-run')
@@ -177,18 +194,10 @@ function main() {
 
   const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()
   const date = new Date().toISOString().slice(0, 10)
-  const proposal = `${TUNING_DIR}/narrate-${date}.md`
   const text = renderProposal({ date, sha, res, judge, heldPairs: ctx.heldPairs.length, dry })
   console.log(text)
   if (dry) return
-  if (readFileSync(join(ROOT, SKILL), 'utf8') !== ctx.skillText) throw new Error(`${SKILL} changed during the round`)
-  const files = [[proposal, text], [REPORT, renderReport({ date, sha, res, rejected: rejectedAfter(prior, res), proposal })]]
-  const bad = checkChangeSet(files.map(([p]) => p))
-  if (bad.length) throw new Error(bad.join('\n'))
-  for (const [p, body] of files) {
-    mkdirSync(join(ROOT, dirname(p)), { recursive: true })
-    writeFileSync(join(ROOT, p), body)
-  }
+  writeRound(ROOT, { date, sha, res, prior, text, skillText: ctx.skillText })
   if (res.stoppedAt) process.exitCode = 1
 }
 

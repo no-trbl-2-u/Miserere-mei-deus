@@ -17,6 +17,8 @@ import { nullAdapter } from '../persistence/null.adapter';
 import { GAME_STATE_VERSION, createNewGameState } from '../game.reducer';
 import { migrate } from '../game.migrate';
 import { setSeed } from '../../Utils/rng';
+import { armorLibrary, weaponLibrary } from '../../Items/equipment.library';
+import { relicLibrary } from '../../Items/relic.library';
 import { getMapDefinition } from '../../World/map.registry';
 import { resolveMapEvent, registerArrivalCardSource } from '../../World/MapEvents/resolve-map-event';
 import { arrivalCardPanel, BREAKWATER_ENCOUNTER_NODES } from '../../World/MapEvents/arrival-lines';
@@ -158,6 +160,13 @@ describe('buildStateFromFixture', () => {
         expect(() => validateStateFixture({ id: 'x', player: { relics: ['nope'] } })).toThrow(/player\.relics/);
     });
 
+    it('player.deck is the whole deck, copies kept, in place of the preset\'s cards and any won', () => {
+        const deck = ['grey-strike+', 'grey-strike+', 'grey-ward', 'grey-word'];
+        const { player } = buildStateFromFixture({ id: 'built-deck', preset: 'wanderer', player: { level: 8, deck } });
+        expect(player.knownCards).toEqual(deck);
+        expect(player.combatRewardCards).toEqual([]);
+    });
+
     it('"wanderer-bw-fight-dying" boots at 1 VITAE with dying set, arriving on a fight node', () => {
         const f = getStateFixtureById('wanderer-bw-fight-dying')!;
         const state = buildStateFromFixture(f);
@@ -203,6 +212,13 @@ describe('validateStateFixture', () => {
             expect.stringContaining('arrive:'),
         ]));
         expect(() => validateStateFixture(bad)).toThrow(StateFixtureError);
+    });
+
+    it('refuses a deck that is empty or names a card that is not live', () => {
+        for (const deck of [[], ['grey-strike', 'no-such-card'], 'grey-strike']) {
+            expect(() => validateStateFixture({ id: 'bad-deck', player: { deck } }), JSON.stringify(deck)).toThrow(/player\.deck/);
+        }
+        expect(validateStateFixture({ id: 'good-deck', player: { deck: ['grey-strike', 'grey-strike+'] } }).player?.deck).toHaveLength(2);
     });
 
     it('checks stagedDialogue is a tree: an object with a string rootId and a nodes object', () => {
@@ -294,6 +310,14 @@ describe('createFixtureGameStore (src/test-utils/fixture-store.ts)', () => {
         expect(getQuestline('some-other-line')).toBeUndefined();
     });
 
+    it('"apprentice-owed-cards" boots with a won fight\'s card pick still owed', () => {
+        const { state } = createFixtureGameStore('apprentice-owed-cards');
+        expect(state.owedCardReward).toEqual({ offers: ['grey-strike', 'grey-ward'], upgrade: null });
+        expect(buildStateFromFixture({ id: 'x', preset: 'wanderer' }).owedCardReward).toBeUndefined();
+        expect(() => validateStateFixture({ id: 'x', owedCards: ['no-such-card'] })).toThrow(/owedCards/);
+        expect(() => validateStateFixture({ id: 'x', owedCards: [] })).toThrow(/owedCards/);
+    });
+
     it('"apprentice-staged-quest" stages the fixture questline\'s first node and registers the line', () => {
         const f = getStateFixtureById('apprentice-staged-quest')!;
         expect(f.stagedEvent?.kind).toBe('quest');
@@ -369,5 +393,36 @@ describe('the staged node scene is marked seen, node by node (builder line: scen
         } finally {
             registerArrivalCardSource(arrivalCardPanel);
         }
+    });
+});
+
+describe('the satchel\'s two fixtures', () => {
+    const build = (id: string) => buildStateFromFixture(getStateFixtureById(id)!);
+    const wornIds = (p: ReturnType<typeof build>['player']) =>
+        [p.equipment.weapon, p.equipment.armor, ...p.equipment.relics].map(piece => piece?.id ?? null);
+
+    it('opens the run-start fixture exactly as the character\'s new run does', () => {
+        const state = build('satchel-run-start');
+        setSeed('fixture-satchel-run-start');
+        const newRun = createNewGameState({ characterId: 'the-chosen' });
+        expect(state.player).toEqual(newRun.player);
+        expect(wornIds(state.player)).toEqual(['weapon-opening-blade', 'armor-bracing-coat', 'relic-disarming-plea', null, null]);
+    });
+
+    it('holds every weapon, armor and relic the libraries have, each once', () => {
+        const state = build('satchel-full');
+        const held = state.player.inventory.filter(item => item.category === 'equipment').map(item => item.id);
+        const all = [...weaponLibrary, ...armorLibrary, ...relicLibrary].map(piece => piece.id);
+        expect([...held].sort()).toEqual([...all].sort());
+        expect(wornIds(state.player)).toEqual([
+            'weapon-cradle-hammer', 'armor-bloodward-mail',
+            'relic-thornback-signet', 'relic-mirror-brooch', 'relic-ruby-signet',
+        ]);
+        expect(state.player.inventory.some(item => item.category === 'consumable')).toBe(true);
+    });
+
+    it('names each unknown gear id and character', () => {
+        const problems = problemsFor({ id: 'x', character: 'nobody', player: { gear: ['no-such'], worn: 'weapon-cradle-hammer' } });
+        expect(problems.map(p => p.split(':')[0])).toEqual(['character', 'player.gear', 'player.worn']);
     });
 });

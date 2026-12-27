@@ -11,11 +11,12 @@ import { fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 
 const mockReplace = jest.fn();
+const mockDismissTo = jest.fn();
 const mockBack = jest.fn();
 let mockCanGoBack = true;
 const mockParams: Record<string, string> = {};
 jest.mock('@/lib/platform/router', () => ({
-    useRouter: () => ({ replace: mockReplace, push: jest.fn(), back: mockBack, canGoBack: () => mockCanGoBack }),
+    useRouter: () => ({ replace: mockReplace, dismissTo: mockDismissTo, push: jest.fn(), back: mockBack, canGoBack: () => mockCanGoBack }),
     useLocalSearchParams: () => mockParams,
 }));
 
@@ -90,14 +91,14 @@ describe('the return moment screen', () => {
         expect(mockReplace).not.toHaveBeenCalled();
     });
 
-    it('CONTINUE replaces to the map when there is nothing to go back to', () => {
+    it('CONTINUE goes to the map when there is nothing to go back to', () => {
         mockCanGoBack = false;
         armDeathReturn();
         const tree = mount();
 
         fireEvent.press(tree.getByTestId('death-return-continue'));
 
-        expect(mockReplace).toHaveBeenCalledWith('/exploration');
+        expect(mockDismissTo).toHaveBeenCalledWith('/exploration');
     });
 
     it('not armed (a reload during it), it goes straight to the map and shows nothing', () => {

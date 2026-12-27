@@ -50,7 +50,10 @@ const rec = (family, slot, kept = 'a') => ({
   family, slot, pitch: `pitch ${slot}`, kept, alsoKept: [], note: '', keep: 'clean', keptOffPage: false, cuts: [],
   candidates: ['a', 'b', 'c'].map((s) => ({ id: `${slot}${s}`, type: 'Attack', free: `free ${slot}${s}`, paid: null, why: 'w' })),
 })
-const recs = [...['T1', 'T2'].map((s) => rec('x', s)), ...['H1', 'H2'].map((s) => rec('y', s))].map((r) => ({ ...r, kept: `${r.slot}a` }))
+// the judge takes four worked examples, two a family at most, so two families beside the judged one
+const recs = [...['T1', 'T2'].map((s) => rec('x', s)), ...['H1', 'H2'].map((s) => rec('y', s)), ...['Z1', 'Z2'].map((s) => rec('z', s))].map((r) => ({ ...r, kept: `${r.slot}a` }))
+// the judged slot of a judge prompt, without the worked examples above it
+const judged = (p) => p.slice(p.indexOf('The slot to fill:'))
 
 test('not measurable: no model call, nothing kept, the proposal says so', () => {
   const model = makeModel({ cap: 10, run: () => { throw new Error('must not be called') } })
@@ -68,7 +71,7 @@ test('measurable: a strictly better candidate is kept and three before/after dra
     if (p.startsWith(PROPOSE_START)) return 'ADD: rule alpha'
     if (p.startsWith(DRAFT_START)) return p.includes('rule alpha') ? 'GOOD card' : 'plain card'
     // judge: pick the kept card (a) unless the draft is GOOD
-    const blocks = p.split(/\n(?=[A-D]: )/).filter((b) => /^[A-D]: /.test(b))
+    const blocks = judged(p).split(/\n(?=[A-D]: )/).filter((b) => /^[A-D]: /.test(b))
     const k = blocks.findIndex((b) => !/GOOD|plain/.test(b))
     const g = blocks.findIndex((b) => b.includes('GOOD'))
     return 'ABCD'[g >= 0 ? g : k]
@@ -90,7 +93,7 @@ test('the judge sees the same Why line on the draft and the kept card', () => {
   const run = (p) => {
     if (p.startsWith(PROPOSE_START)) return 'NONE'
     if (p.startsWith(DRAFT_START)) return 'plain card'
-    whys.push(...[...p.matchAll(/^\s*Why: (.*)$/gm)].map((m) => m[1]))
+    whys.push(...[...judged(p).matchAll(/^\s*Why: (.*)$/gm)].map((m) => m[1]))
     return 'A'
   }
   const model = makeModel({ cap: 100, run })
@@ -105,7 +108,7 @@ test('measurable: a candidate that only ties the baseline is rejected', () => {
     if (p.startsWith(PROPOSE_START)) return 'ADD: rule beta'
     if (p.startsWith(DRAFT_START)) return 'plain card'
     // the judge always names the kept card, whatever the guidance: no candidate can beat the baseline
-    const blocks = p.split(/\n(?=[A-D]: )/).filter((b) => /^[A-D]: /.test(b))
+    const blocks = judged(p).split(/\n(?=[A-D]: )/).filter((b) => /^[A-D]: /.test(b))
     return 'ABCD'[blocks.findIndex((b) => !/plain/.test(b))]
   }
   const model = makeModel({ cap: 100, run })
@@ -156,4 +159,30 @@ test('main: a bad --cap or an unknown --held family is refused', () => {
   const held = cli('--dry-run', '--held', 'no-such-family')
   assert.notEqual(held.status, 0)
   assert.match(held.stderr, /--held needs one of/)
+})
+
+test('the round asks the judge with worked examples from the other families only', () => {
+  const prompts = []
+  const run = (p) => {
+    if (p.startsWith(PROPOSE_START)) return 'NONE'
+    if (p.startsWith(DRAFT_START)) return 'plain card'
+    prompts.push(p)
+    return 'A'
+  }
+  runCardRound({ records: recs, rulingsOf: () => '', guidance: [], model: makeModel({ cap: 100, run }), measurable: true, heldOut: 'y' })
+  assert.ok(prompts.length > 0)
+  for (const p of prompts) {
+    assert.match(p, /^Example 4\. The slot: /m)
+    const own = /The slot to fill: pitch (\w)/.exec(p)[1]
+    assert.doesNotMatch(p, new RegExp(`Example \\d\\. The slot: pitch ${own}`), 'no example from the judged family')
+  }
+})
+
+test('an unreadable judge reply stops the round and scores nothing', () => {
+  const run = (p) => (p.startsWith(PROPOSE_START) ? 'ADD: rule gamma' : p.startsWith(DRAFT_START) ? 'plain card' : 'I cannot say.')
+  const res = runCardRound({ records: recs, rulingsOf: () => '', guidance: [], model: makeModel({ cap: 100, run }), measurable: true, heldOut: 'y' })
+  assert.match(res.stoppedAt, /unreadable judge reply/)
+  assert.equal(res.before, null)
+  assert.equal(res.trainScore, null)
+  assert.deepEqual(res.kept, [])
 })

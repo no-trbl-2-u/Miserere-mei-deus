@@ -163,10 +163,10 @@ function batchRound(state: CombatEncounterState, cardId: string, maxPlays: numbe
 describe('Spec 26 §2 — intent derivation', () => {
     it('classifies damage / debuff / buff / combo / pass', () => {
         expect(deriveIntentType([{ damage: 5 }])).toBe('damage');
-        expect(deriveIntentType([{ effectId: 'debuff_bleed' }])).toBe('debuff');
+        expect(deriveIntentType([{ effectId: 'debuff_poison' }])).toBe('debuff');
         expect(deriveIntentType([{ enemyHeal: 6 }])).toBe('buff');
         expect(deriveIntentType([{ enemyCleanse: 1 }])).toBe('debuff');
-        expect(deriveIntentType([{ damage: 5, effectId: 'debuff_bleed' }])).toBe('combo');
+        expect(deriveIntentType([{ damage: 5, effectId: 'debuff_poison' }])).toBe('combo');
         expect(deriveIntentType([{}])).toBe('pass');
     });
     it('stamps an intentType on every resolved threat phase', () => {

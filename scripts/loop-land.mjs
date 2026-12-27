@@ -284,8 +284,21 @@ function cli() {
     }
     return
   }
+  if (mode === 'check') {
+    try {
+      const o = parseArgs(rest)
+      if (!o.bodyFile) throw new Error('land: --body-file is required')
+      const banned = attributionIn(`${o.title ?? ''}\n${readFileSync(o.bodyFile, 'utf8')}`)
+      if (banned) console.error(`land: the PR title or body carries a ${banned}; loop PRs carry no attribution and no emoji`)
+      process.exitCode = banned ? 1 : 0
+    } catch (err) {
+      console.error(String(err?.message ?? err))
+      process.exitCode = 64
+    }
+    return
+  }
   if (mode !== 'open') {
-    console.error('usage: loop-land.mjs open --verb <v> --slug <s> --size S|M|L --area <a> [--area <a>] [--review <r>] --title <t> --body-file <f> [--chunk <id>] | count | inflight <verb> | rows [--json]')
+    console.error('usage: loop-land.mjs open --verb <v> --slug <s> --size S|M|L --area <a> [--area <a>] [--review <r>] --title <t> --body-file <f> [--chunk <id>] | check --body-file <f> [--title <t>] | count | inflight <verb> | rows [--json]')
     process.exitCode = 64
     return
   }

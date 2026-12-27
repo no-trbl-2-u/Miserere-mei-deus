@@ -2,8 +2,9 @@
  * The boss's held title card (the whole reveal for a boss): two gold rules
  * across the top and two across the foot, the eyebrow in spaced gold capitals,
  * the boss's name huge in gold (wrapped, never cut), the place in spaced bone
- * capitals, and the boss's painting rising from below on the shared warm
- * ground, with the tap hint over its foot. One tap anywhere starts the fight;
+ * capitals, the LEVEL and VITAE line the ordinary reveal prints, and the boss's
+ * painting rising from below on the shared warm ground, with the tap hint
+ * below the figure's box so no foot or fin sits under it. One tap anywhere starts the fight;
  * a screen reader reaches it as one button.
  */
 
@@ -20,6 +21,9 @@ export interface BossTitleCardProps {
     readonly name: string;
     readonly place: string;
     readonly eyebrow: string;
+    /** The boss's level and the VITAE the fight starts with. */
+    readonly level: number;
+    readonly vitae: number;
     readonly hint: string;
     readonly art: React.ComponentProps<typeof Image>['source'];
     /** True lands the figure at once (reduced motion). */
@@ -37,7 +41,7 @@ function Rules({ testID }: { testID: string }) {
     );
 }
 
-export function BossTitleCard({ name, place, eyebrow, hint, art, instant, onPress }: BossTitleCardProps) {
+export function BossTitleCard({ name, place, eyebrow, level, vitae, hint, art, instant, onPress }: BossTitleCardProps) {
     const styles = useStyles();
     return (
         <Pressable
@@ -45,12 +49,19 @@ export function BossTitleCard({ name, place, eyebrow, hint, art, instant, onPres
             onPress={onPress}
             testID="combat-reveal-boss-card"
             accessibilityRole="button"
-            accessibilityLabel={`${name}. ${place}. ${eyebrow}. ${hint}`}
+            accessibilityLabel={`${name}. ${place}. ${eyebrow}. Level ${level}. ${vitae} VITAE. ${hint}`}
         >
             <Rules testID="combat-reveal-boss-rules-top" />
             <Text style={styles.eyebrow} testID="combat-reveal-boss-eyebrow">{eyebrow}</Text>
             <Text style={styles.name} testID="combat-reveal-boss-name">{name}</Text>
             <Text style={styles.place} testID="combat-reveal-boss-place">{place}</Text>
+            <Text style={styles.stats} testID="combat-reveal-boss-stats">
+                <Text style={styles.statWord}>LEVEL </Text>
+                <Text style={styles.statNum}>{level}</Text>
+                <Text style={styles.statWord}>{'   '}</Text>
+                <Text style={styles.statNum}>{vitae}</Text>
+                <Text style={styles.statWord}> VITAE</Text>
+            </Text>
             <View style={styles.stage} testID="combat-reveal-frame-boss">
                 <RevealGround tier="boss" />
                 <Animated.View
@@ -66,8 +77,8 @@ export function BossTitleCard({ name, place, eyebrow, hint, art, instant, onPres
                         accessibilityLabel={name}
                     />
                 </Animated.View>
-                <Text style={styles.hint} testID="combat-reveal-boss-hint">{hint}</Text>
             </View>
+            <Text style={styles.hint} testID="combat-reveal-boss-hint">{hint}</Text>
             <Rules testID="combat-reveal-boss-rules-foot" />
         </Pressable>
     );
@@ -80,8 +91,11 @@ const useStyles = makeStyles((AXM) => ({
     eyebrow: { marginTop: 18, fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: 5, color: AXM.sulfur, textTransform: 'uppercase', textAlign: 'center' },
     name: { marginTop: 10, fontFamily: TYPE_ROLES.foeName.fontFamily, fontSize: 44, lineHeight: 50, color: AXM.sulfur, textAlign: 'center' },
     place: { marginTop: 10, fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: 4, color: AXM.bone, textTransform: 'uppercase', textAlign: 'center' },
-    stage: { flex: 1, alignSelf: 'stretch', marginHorizontal: -22, marginVertical: 12, minHeight: 0, justifyContent: 'flex-end', alignItems: 'center' },
+    stats: { marginTop: 10, textAlign: 'center' },
+    statWord: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
+    statNum: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 30, color: AXM.parchment },
+    stage: { flex: 1, alignSelf: 'stretch', marginHorizontal: -22, marginTop: 12, minHeight: 0, justifyContent: 'flex-end', alignItems: 'center' },
     figureWrap: { width: '100%', height: '100%', justifyContent: 'flex-end' },
     figure: { width: '100%', height: '100%' },
-    hint: { position: 'absolute', bottom: 14, alignSelf: 'center', fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, letterSpacing: 2, color: AXM.parchment },
+    hint: { marginTop: 10, marginBottom: 10, minHeight: 44, textAlignVertical: 'center', textAlign: 'center', fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, letterSpacing: 2, color: AXM.parchment },
 }));

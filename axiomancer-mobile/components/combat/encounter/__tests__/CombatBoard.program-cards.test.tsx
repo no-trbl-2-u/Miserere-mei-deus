@@ -17,7 +17,7 @@ import {
     cardLibrary, rollEncounterDice, playCombatCard,
     type Card, type CombatEncounterState,
 } from '@mechanics';
-import { CombatBoard, type DragController } from '@/components/combat/encounter/CombatBoard';
+import { CombatBoard, X_STEP_MIN_W, type DragController } from '@/components/combat/encounter/CombatBoard';
 import { buildCombatViewModel, type CombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -122,6 +122,28 @@ describe('CombatBoard — program cards', () => {
         let middle = label.parent!;
         while (!StyleSheet.flatten(middle.props.style)?.flexDirection) middle = middle.parent!;
         expect(StyleSheet.flatten(middle.props.style).flexDirection).toBe('row');
+    });
+
+    it('− and + are full-size targets, and share none of their area with APPLY or each other (339 A20)', async () => {
+        const { store, s: opened } = open([X_LINE.id], 100);
+        mount(buildCombatViewModel(opened), ['h0'], store);
+        // With no amount to choose, the ribbon keeps its touch area on every side.
+        expect(screen.getByTestId('combat-apply-h0').props.hitSlop).toBe(8);
+        await tapCombatDie('w');
+        const flat = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style);
+        for (const id of ['combat-x-less-h0', 'combat-x-more-h0']) {
+            expect(flat(id).minWidth).toBeGreaterThanOrEqual(44);
+            expect(flat(id).height).toBeGreaterThanOrEqual(36);
+            // No reach past the drawn button.
+            expect(screen.getByTestId(id).props.hitSlop).toBeUndefined();
+        }
+        // The amount block ends under the buttons with a gap, and the ribbon
+        // below starts there: no upward reach, no pull into the block.
+        expect(flat('combat-x-h0').paddingBottom).toBeGreaterThan(0);
+        expect(screen.getByTestId('combat-apply-h0').props.hitSlop.top).toBe(0);
+        expect(flat('combat-apply-h0').marginTop).toBe(0);
+        // Both fit side by side on the narrowest staged card.
+        expect(2 * X_STEP_MIN_W + 4).toBeLessThanOrEqual(92);
     });
 
     it('lists a Global in play and opens its card', () => {

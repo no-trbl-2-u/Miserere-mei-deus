@@ -21,6 +21,7 @@ import { KitBackdrop, KitDivider, KitHeader, VELLUM_INK, VELLUM_OXBLOOD } from '
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
 import { Image } from '@/lib/platform/image';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useLocalSearchParams, useRouter } from '@/lib/platform/router';
 import { useGameState } from '@/state/GameStoreProvider';
 import {
@@ -91,7 +92,7 @@ export default function FoeEntryScreen() {
     );
     const touch = useRef<{ x: number; y: number } | null>(null);
 
-    const goBack = () => router.back();
+    const goBack = () => leaveScreen(router);
     const stepTo = (step: FoeEntryStep) => router.replace(step.href);
 
     if (!entry) {

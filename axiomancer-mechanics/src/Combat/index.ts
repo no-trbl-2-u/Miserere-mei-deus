@@ -40,6 +40,7 @@ export type {
     CombatThreatPhase, CombatThreatAction, CombatThreatEffect,
     CombatOutcome, CombatEvent, IronState, IronTurn, IronWorn,
     CombatSummary, DefeatCause, FinalBlowTier,
+    CombatTurnRecord, CombatTurnLoss,
     // Intents and signature skills
     CombatIntentType,
     SignatureSkill,
@@ -52,7 +53,7 @@ export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
     // The Cradle Hammer: may this PAID attack take a second die, and what would it add
     secondDieOffer,
-    resolveThreatPhase, processBetweenPhases,
+    resolveThreatPhase, processBetweenPhases, ROUND_LIMIT,
     getCard,
     handCards, buildCombatSummary, finalBlowTier,
     // Turn lifecycle + Conviction + Signature Skills
@@ -73,7 +74,7 @@ export {
 // A held UNBROKEN clause's events, off the tail of a turn start (the board's fx).
 export { unbrokenPayoutEvents } from './combat.enemy-words';
 // The keep causeway (phase EN1l): paying the Toll-Keeper's toll, and the TOLL and TIDE reads.
-export { payTheToll, tollPayBlock, tollPayShortfall, tollPayCost, TOLL_SOURCE } from './combat.engine';
+export { payTheToll, tollPayBlock, tollPayShortfall, tollPayCost, TOLL_SOURCE, payOffBarnacle, barnaclePayCost, BARNACLE_PLAY_REFUSAL } from './combat.engine';
 export {
     tollOwed, tideOf, carriesToll, carriesTide, TIDE_MAX, LOW_TIDE, LOW_TIDE_VULNERABLE_PCT,
 } from './combat.enemy-riders';

@@ -14,7 +14,8 @@
 
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 
-import { GAME_STATE_VERSION, getStateFixtureById } from '@mechanics';
+import { GAME_STATE_VERSION, buildCombatDeck, getStateFixtureById } from '@mechanics';
+import { act1PlaytestFights } from '@mechanics/Game/act1-playtest';
 
 import { createAppActions } from '@/state/actions';
 import { createAppStore, type AppStore } from '@/state/store';
@@ -189,6 +190,7 @@ describe('createFixtureStore + arriveFromFixture (test-utils/fixtureStore.ts)', 
         ['wanderer-staged-cutscene', (s: ReturnType<AppStore['getState']>) => selectPacedEventRoute(s) === '/cutscene'],
         ['apprentice-bw-rest', (s: ReturnType<AppStore['getState']>) => s.rest.session !== null],
         ['apprentice-bw-cache', (s: ReturnType<AppStore['getState']>) => s.cache.session !== null],
+        ['apprentice-bw-sheds-cache', (s: ReturnType<AppStore['getState']>) => s.cache.session !== null && s.world.currentMap.currentNode === 'bw-d2'],
         ['apprentice-cw-cache', (s: ReturnType<AppStore['getState']>) => s.cache.session !== null && s.cache.session.actions?.card === 'Read the runes inside the cave'],
         ['wanderer-bw-blacksmith', (s: ReturnType<AppStore['getState']>) => s.event.pending?.event.kind === 'village'],
         // A Breakwater hazard opens its puzzle (HP6c); the Charcoal Wood's keeps the three-round board.
@@ -199,5 +201,20 @@ describe('createFixtureStore + arriveFromFixture (test-utils/fixtureStore.ts)', 
         expect(h.fixture.arrive).toBe(true);
         expect(arriveFromFixture(h)).toBe(true);
         expect(landed(h.store.getState())).toBe(true);
+    });
+});
+
+describe('the combat playtest sheet\'s link to the Saint', () => {
+    it('opens his fight in the app with the deck and gear the run built, no starter card added', () => {
+        const link = act1PlaytestFights().find((f) => f.nodeId === 'bw-k2')!.fixture;
+        const handle = createFixtureStore(JSON.parse(JSON.stringify(link)));
+        expect(arriveFromFixture(handle)).toBe(true);
+        const { store, actions } = handle;
+        const foe = actions.beginHazardEncounter();
+        expect(foe?.name).toBe('The Saint Beneath');
+        const { player } = store.getState();
+        expect(buildCombatDeck(player)).toEqual(link.player!.deck);
+        expect(player.equipment.weapon?.id).toBe('weapon-siphoning-blade');
+        expect(player.equipment.relics.map((r) => r?.id)).toEqual(link.player!.worn!.slice(2));
     });
 });

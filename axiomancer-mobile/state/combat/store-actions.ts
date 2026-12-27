@@ -25,6 +25,7 @@ import {
     type Enemy,
     type Equipment,
     type GameState,
+    type OwedCardReward,
     type SpareReward,
     type WorldState,
 } from '@mechanics';
@@ -45,6 +46,11 @@ import { offerEliteRelicAction, offerElitePieceAction } from '../item-reward/rel
 // offers the best cards or a random upgrade). Mobile owns exactly two things: WHEN the draft
 // opens, and persisting the claim.
 // ---------------------------------------------------------------------------
+
+/** Saves without letting a persistence failure strand the reward screen. */
+function saveQuietly(store: AppStore): void {
+    try { store.getState().save(); } catch { /* persistence must not strand the reward screen */ }
+}
 
 /** Offers shown per reward screen. */
 export const COMBAT_REWARD_OFFER_COUNT = 3;
@@ -88,6 +94,7 @@ export function settleEliteRelicAction(
     const eliteName = enemy.name ?? '';
     const patch: Record<string, unknown> = {
         combatReward: { offers: [], claimed: true, upgrade: null, relicDrop: { item: relic, eliteName } },
+        owedCardReward: { offers: [], upgrade: null, relicDrop: { item: relic, eliteName } } satisfies OwedCardReward,
     };
     if (node) patch.world = retireEliteNode(state.world, node);
     store.setState(patch as never);
@@ -152,7 +159,8 @@ export function settleSpareAction(
  * already claimed this encounter (an elite whose relic dropped,
  * `settleEliteRelicAction`, closes it as claimed), or when no player is
  * loaded, so a re-render (or a panel remount mid-draft) re-reads the SAME
- * offer instead of rerolling it.
+ * offer instead of rerolling it. The offer is saved with the win
+ * (`owedCardReward`), so a reload shows it again too.
  */
 export function rollCombatRewardAction(
     store: AppStore,
@@ -169,13 +177,46 @@ export function rollCombatRewardAction(
         const node = eliteFightNode(game.world);
         const upgradeTaken = node !== null && isEliteUpgradeTaken(game.world, node);
         const upgrade = upgradeTaken ? null : elite.upgrade;
-        store.setState({ combatReward: { offers: elite.cards, claimed: false, upgrade, relicDrop: null } } as never);
+        openDraft(store, { offers: elite.cards, upgrade });
         return elite.cards;
     }
     const offers = rollCombatCardRewards(player, Math.random, COMBAT_REWARD_OFFER_COUNT);
     const laneLine = rewardLaneLine(player, offers);
-    store.setState({ combatReward: { offers, claimed: false, upgrade: null, laneLine } } as never);
+    openDraft(store, { offers, upgrade: null, laneLine });
     return offers;
+}
+
+/** Opens a rolled draft and saves it as owed; a draft with nothing in it owes nothing. */
+function openDraft(store: AppStore, draft: OwedCardReward): void {
+    const owed = draft.offers.length > 0 || draft.upgrade !== null;
+    store.setState({
+        combatReward: { ...draft, claimed: false },
+        owedCardReward: owed ? draft : undefined,
+    } as never);
+    saveQuietly(store);
+}
+
+/**
+ * Brings back what a won fight still owes after a load, with no fight on
+ * screen: the card pick exactly as it was saved, or the elite relic's screen.
+ * A relic no longer carried owes nothing. Returns what it reopened.
+ */
+export function reopenOwedRewardAction(store: AppStore): 'cards' | 'relic' | null {
+    const game = store.getState() as unknown as GameState;
+    const owed = game.owedCardReward;
+    if (!owed) return null;
+    if (owed.offers.length > 0 || owed.upgrade) {
+        const { offers, upgrade, laneLine } = owed;
+        store.setState({ combatReward: { offers, claimed: false, upgrade, laneLine: laneLine ?? null } } as never);
+        return 'cards';
+    }
+    const drop = owed.relicDrop;
+    if (drop && game.player.inventory.some(row => row.id === drop.item.id)) {
+        offerEliteRelicAction(store, drop.item, drop.eliteName);
+        return 'relic';
+    }
+    store.setState({ owedCardReward: undefined } as never);
+    return null;
 }
 
 /**
@@ -189,7 +230,10 @@ export function rollCombatRewardAction(
 export function claimCombatRewardAction(store: AppStore, cardId: string | null): void {
     const offered = [...(store.getState().combatReward?.offers ?? [])];
     const player = (store.getState() as unknown as GameState).player;
-    const patch: Record<string, unknown> = { combatReward: { offers: [], claimed: true, upgrade: null } };
+    const patch: Record<string, unknown> = {
+        combatReward: { offers: [], claimed: true, upgrade: null },
+        owedCardReward: undefined,
+    };
     if (cardId && player) patch.player = addRewardCard(player, cardId);
     store.setState(patch as never);
     try { store.getState().save(); } catch { /* persistence must not strand the reward screen */ }
@@ -230,6 +274,7 @@ export function claimCombatUpgradeAction(store: AppStore, cardId: string): void 
     const patch: Record<string, unknown> = {
         player: replaceCard(player, upgrade.fromCardId, upgrade.toCardId),
         combatReward: { offers: [], claimed: true, upgrade: null },
+        owedCardReward: undefined,
     };
     const node = eliteFightNode(game.world);
     if (node) patch.world = markEliteUpgradeTaken(game.world, node);

@@ -35,11 +35,23 @@ export interface StateFixturePlayer {
     /** Extra card ids learned on top of the preset's known set (deduped). */
     knownCards?: string[];
     /**
+     * The whole deck a run holds, copies kept: it replaces the preset's cards
+     * and any cards won, so a fixture can carry a deck built in play.
+     */
+    deck?: string[];
+    /**
      * Live relic ids (`relicLibrary`) worn after the rebuild, filling the relic
      * positions in order (at most three). A preset starts with none ("a run
      * starts with none"), so this is how a fixture shows a worn relic.
      */
     relics?: string[];
+    /** Weapon, armor and relic ids put in the satchel, unworn unless `worn` or `relics` wears them. */
+    gear?: string[];
+    /**
+     * Weapon, armor and relic ids worn after the rebuild, each also carried as
+     * every worn piece is. A relic takes the first free position.
+     */
+    worn?: string[];
 }
 
 /** Where the player stands. `map` must belong to `continent`. */
@@ -72,6 +84,11 @@ export interface StateFixture {
     seed?: string | number;
     /** `CharacterPreset` id: apprentice | wanderer | sage | kid-l1 | kid-l15 | kid-l30 | kid-l50. */
     preset?: string;
+    /**
+     * Roster character id: the state opens as that character's new run (its
+     * worn pieces, satchel and deck), before `preset` and `player` apply.
+     */
+    character?: string;
     player?: StateFixturePlayer;
     world?: StateFixtureWorld;
     /** Flags appended to the new-game flag set (deduped). */
@@ -94,6 +111,11 @@ export interface StateFixture {
      * combat board shows its dying portrait. Pair with `player.health: 1`.
      */
     dying?: true;
+    /**
+     * Card ids of a won fight's pick still owed (`GameState.owedCardReward`), as
+     * a run closed on it holds, so the host opens the pick on boot.
+     */
+    owedCards?: string[];
     /**
      * An event staged on the fixture's node: `arrive` resolves this payload
      * in place of the node's own pool (`resolveMapEvent`'s `staged`). How a

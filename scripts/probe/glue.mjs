@@ -31,15 +31,48 @@ export function shardOf(sessionId, { dir, keep = false }) {
   return text
 }
 
-// Every place `source` starts `claude`, with the argument text that follows
-// the command. A start with no argument list (a whole command line in one
-// string) has `args: ''`. The pin test requires each `args` to open with
-// `probeArgs(`, so the tool limits of args.mjs cannot be bypassed.
+// Comments blanked, strings kept: a `/*` inside a string opens no comment.
+const COMMENT_OR_STRING = /('(?:\\.|[^'\\\n])*'|"(?:\\.|[^"\\\n])*"|`(?:\\.|[^`\\])*`)|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g
+
+// String contents replaced, length kept, so a bracket in a string is not counted.
+const maskStrings = (text) => text.replace(COMMENT_OR_STRING, (m, string) => (string ? `'${'_'.repeat(string.length - 2)}'` : m))
+
+// The expression that opens `text`, up to the `,` `)` or `;` that ends it.
+function expressionAt(text) {
+  const masked = maskStrings(text)
+  let depth = 0
+  for (let i = 0; i < masked.length; i++) {
+    const c = masked[i]
+    if ('([{'.includes(c)) depth++
+    else if (depth && ')]}'.includes(c)) depth--
+    else if (!depth && ',);'.includes(c)) return text.slice(0, i).trim()
+  }
+  return text.trim()
+}
+
+// Whether `args` is one `probeArgs(...)` call and nothing after it.
+export function isProbeArgsCall(args) {
+  if (!args.startsWith('probeArgs(')) return false
+  const masked = maskStrings(args)
+  let depth = 0
+  for (let i = 'probeArgs'.length; i < masked.length; i++) {
+    if (masked[i] === '(') depth++
+    else if (masked[i] === ')' && --depth === 0) return i === masked.length - 1
+  }
+  return false
+}
+
+// Every place `source` starts `claude`, with the argument expression that
+// follows the command. A start with no argument list (a whole command line in
+// one string) has `args: ''`. The pin test requires each `args` to be one
+// `probeArgs(...)` call, so the tool limits of args.mjs cannot be bypassed.
 export function claudeStarts(source) {
-  const code = source.split('\n').filter((l) => !/^\s*\/\//.test(l)).join('\n')
+  const code = source.replace(COMMENT_OR_STRING, (m, string) => string ?? ' ')
   const starts = []
-  for (const m of code.matchAll(/(['"`])claude(?:\s[^'"`]*)?\1(\s*,\s*)?([^\n]*)/g)) {
-    starts.push({ command: m[0].slice(0, m[0].indexOf(m[1], 1) + 1), args: m[2] ? m[3].trim() : '' })
+  for (const m of code.matchAll(/(['"`])claude(?:\s[^'"`]*)?\1/g)) {
+    const rest = code.slice(m.index + m[0].length)
+    const comma = /^\s*,\s*/.exec(rest)
+    starts.push({ command: m[0], args: comma ? expressionAt(rest.slice(comma[0].length)) : '' })
   }
   return starts
 }

@@ -9,7 +9,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { claudeStarts, eventsOf, shardOf } from './glue.mjs'
+import { claudeStarts, eventsOf, isProbeArgsCall, shardOf } from './glue.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 
@@ -71,7 +71,7 @@ const RUN = fs.readFileSync(path.join(HERE, 'run.mjs'), 'utf8')
 const argsStarts = (src) => claudeStarts(src).map((s) => s.args)
 const allBuiltByProbeArgs = (src) => {
   const starts = claudeStarts(src)
-  return starts.length > 0 && starts.every((s) => s.args.startsWith('probeArgs('))
+  return starts.length > 0 && starts.every((s) => isProbeArgsCall(s.args))
 }
 
 test('run.mjs starts claude exactly once, with an argument list built by probeArgs', () => {
@@ -89,4 +89,20 @@ test('the pin fails a runner that passes a literal array, a local list or a comm
   assert.ok(!allBuiltByProbeArgs(`${RUN}\nspawn("claude", ['-p', 'x'])`), 'a second, unguarded start fails')
   assert.ok(!allBuiltByProbeArgs('// nothing starts claude here'), 'no start at all fails')
   assert.ok(allBuiltByProbeArgs("spawnSync('claude', probeArgs(a, b), {})"), 'control: a guarded start passes')
+})
+
+test('the pin sees a second start on one line and anything added to the probeArgs list', () => {
+  const two = "spawn('claude', probeArgs(a, b)); spawn('claude', ['-p', 'x'])"
+  assert.deepEqual(argsStarts(two), ['probeArgs(a, b)', "['-p', 'x']"])
+  assert.ok(!allBuiltByProbeArgs(two))
+  assert.ok(!allBuiltByProbeArgs("spawn('claude', probeArgs(a, b).concat(['--x']))"), 'concat fails')
+  assert.ok(!allBuiltByProbeArgs("spawn('claude', probeArgs(a) ?? more(b))"), 'a fallback fails')
+  assert.ok(!allBuiltByProbeArgs("const BIN = 'claude'\nspawn(BIN, ['-p'])"), 'a named command fails')
+  assert.ok(allBuiltByProbeArgs("spawn('claude', probeArgs(f(a), ')'), {})"), 'control: nested parens')
+})
+
+test('the pin ignores comments, and a comment opener inside a string hides nothing', () => {
+  assert.equal(claudeStarts("/* 'claude' */ x() // spawn('claude')\n/*\n 'claude'\n*/").length, 0)
+  const hidden = "const a = 'src/**'; spawn('claude', ['-p']); const b = '**/x'"
+  assert.deepEqual(argsStarts(hidden), ["['-p']"])
 })

@@ -46,7 +46,8 @@ Say the step back to T in one line before doing anything.
    sub-lane shape (Payoff / Engine / Misc, about ten each, unless T rules
    otherwise), the mechanics or elements and their roles, the keywords the
    family needs and T's rulings on how they work, and how the family pairs
-   with the lanes that exist. Record T's answers in T's words in a new ledger,
+   with the lanes that exist. If T says anything about the lane's relics, weapon, armor or icon, record it for
+   step 3; do not ask for it. Record T's answers in T's words in a new ledger,
    `## Session 0 — rulings (T, <date>)`, with an `### Open` list for what T
    left unsettled. Never invent a ruling; a gap is an Open line.
 2. **Slot pitches (session drafts, T approves).** Ten slot roles per
@@ -71,30 +72,48 @@ Say the step back to T in one line before doing anything.
    `plan/ballots/card-reserve.md` (generated, never edited): where a reserved card fits a slot's job it may stand
    as one of the slot's candidates, as it is or reworked to this family's rulings, under a fresh id like any
    candidate; it is ballot material only and reaches the game as a keep on this ballot (D88, D99).
+   **The rest of the lane is on the same ballot, every time** (`docs/lane-creator.md` "The whole lane on one ballot",
+   T, 2026-12-26: "All of this should be included every time I ask for a card lane ballot"): the Relics tab (3 relics,
+   5 signature effects each), the Weapon + armor tab (5 of each), the Icon tab (5 drawn signs), the art the repo
+   already holds that could fit each piece, and the image prompt box. Fill the shell's `LANE_*` and `PICTURES` data;
+   the kit test fails an open lane ballot that lacks any of it. Look at every picture and every icon you offer before
+   you land it.
 4. **The vote (T, on the phone).** Nothing to run. Tell T the ballot id and
    link, and stop.
 5. **The verdicts (session).** Read the newest `final` row for the ballot id
    (the D1 query tool on `miserere`, table `ballot_verdicts`, or `GET
    /v1/ballot-verdicts?ballot=<id>&status=final`); a `draft` row is never a
    verdict. Never ask T to paste. Write `## Verdicts` (keepers per slot, T's
-   slot notes and general note), then set the `BALLOTS` entry
+   slot notes and general note; the relics, weapon, armor, icon and picture lines
+   too, as T sent them), then set the `BALLOTS` entry
    `closed`. Then regenerate the reserve, `node scripts/skill-tune/card-reserve.mjs`, and commit
    `plan/ballots/card-reserve.md` with the ledger. If no `final` row exists yet, say so and stop.
+   **The image prompt.** When the `G-00` line says yes, write it now, in this sitting: the prompt that makes 30 images,
+   6 of each kept relic, weapon and armor, into `art-department/masters/items/prompts/<family>.md` from the template
+   in `docs/lane-image-prompt.md`, and paste it to T in the reply. When it says no, write none.
+   A relic, weapon, armor or icon slot T cut is redrawn before step 8: five fresh pitches, put to T at step 7.
    Then run `node scripts/skill-tune/status.mjs`: when the card target shows new slots, run a card tuning round
-   (spec 191) and have T rule on it before the next family's step 3.
+   (spec 191) and have T rule on it before the next family's step 3. The ruling is the `## Ruling` section of the
+   round's `plan/ballots/tuning/card-*-<date>.md` file, and it carries one `- Ballots seen: <ids>` line naming every
+   voted card ballot the round read, A/B ballots included: `status.mjs` stops on a ruling without it, and a ballot
+   left off the line counts as new in every later round.
 6. **The sims (session).** Simulate the kept cards against the Act 1 fights
    on a `sandbox/<family>-sims` branch, as `sandbox/elementalist-sims` did,
    and write the numbers and what they suggest into the ledger. A
    measurement, not a gate; the sandbox is never merged.
 7. **The revisions (with T).** Put the sims' findings and every Open line
    to T in batches: cuts, additions and number changes, the open keyword
-   math, names (content T approves, D99), the test deck and the family
-   relic. Propose each kept lane card's colour, split evenly within each
+   math, names (content T approves, D99; the three relics, their skills, the weapon and the armor get theirs here too),
+   the test deck, and any relic, weapon, armor or icon still without a keep.
+   Propose each kept lane card's colour, split evenly within each
    sub-lane (`docs/lane-creator.md` "Colours after the picks"), and let T
    edit it. Record each ruling under `## Revisions` in T's words.
 8. **The trial set.** Run `/plot` (`skills/plot.md`) for the removable trial
    set: its own library file, one `TRIAL_SETS` line, its lane and test deck,
-   and any engine work its keywords need. The plot opens its own `plot` PR;
+   and any engine work its keywords need. The same plot carries the kept relics, weapon, armor and icon, or the lane
+   ships half a set: the relics and their signatures (`Items/relic.library.ts`, `Combat/combat.signature.ts`), the gear
+   and its lane (`Items/equipment.library.ts`, `EQUIPMENT_LANE`), the icon (`components/icons/lane-signs.ts`), and
+   the pictures: the ones T ticked, or T's sheets from the image prompt. The plot opens its own `plot` PR;
    T merges it and the loop builds it.
 9. **Measured.** The loop's (the trial set joins the measured-truth report).
    Nothing to run here.
@@ -116,7 +135,7 @@ Say the step back to T in one line before doing anything.
 
 ## Landing
 
-Steps 1-3, 5, 6 and 7 write only the ledger and the ballot files. Each sitting
+Steps 1-3, 5, 6 and 7 write only the ledger, the ballot files and, when T asked for it, the image prompt. Each sitting
 lands as one plan PR from a fresh branch off `origin/main`,
 `plan/<family>-<step slug>` (for example `plan/elementalist-ballot`), titled
 `plan: <Family> — <what this sitting did>`, labelled `area:cards`,

@@ -81,6 +81,7 @@ function solveHardRisk(screen: ReturnType<typeof render>) {
         jest.advanceTimersByTime(2_000);
     });
     fireEvent.press(screen.getByTestId('hazard-play-button'));
+    fireEvent.press(screen.getByTestId('hazard-road-walk'));
     fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
 }
 

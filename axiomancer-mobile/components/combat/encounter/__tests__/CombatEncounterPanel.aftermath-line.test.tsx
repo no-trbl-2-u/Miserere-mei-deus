@@ -127,6 +127,8 @@ describe('the mercy check answered', () => {
         asked();
         act(() => { fireEvent.press(screen.getByTestId('combat-mercy-spare')); });
         expect(textOf('combat-summary-mercy-line')).toBe(LINES.mercyLines.spare);
+        expect(screen.getByTestId('combat-summary')).toBeTruthy();
+        expect(screen.queryByTestId('defeat-screen')).toBeNull();
         expect(screen.queryByText(LINES.finalBlowLines.ironic)).toBeNull();
         expect(screen.queryByText(LINES.mercyLines.finish)).toBeNull();
     });
@@ -142,12 +144,21 @@ describe('a lost fight', () => {
 
     it('shows the foe\'s brutal cause line in the cause slot, whatever the cause', () => {
         lost(LINES);
-        expect(screen.getByTestId('combat-summary')).toBeTruthy();
-        expect(textOf('combat-summary-cause')).toBe(LINES.causeLines.brutal);
+        expect(screen.getByTestId('defeat-screen')).toBeTruthy();
+        expect(screen.queryByTestId('combat-summary-best')).toBeNull();
+        expect(textOf('defeat-cause')).toBe(LINES.causeLines.brutal);
     });
 
     it('keeps the generic cause for a foe with no lines', () => {
         lost({ finalBlowLines: undefined, mercyLines: undefined, causeLines: undefined });
-        expect(textOf('combat-summary-cause')).toBe(DEFEAT_CAUSE_LINES.vitae);
+        expect(textOf('defeat-cause')).toBe(DEFEAT_CAUSE_LINES.vitae);
+    });
+
+    it('shows the last turn that lost it, read off the fight\'s own turn records', () => {
+        lost(LINES);
+        const last = screen.getByTestId('defeat-last');
+        expect(last.props.accessibilityLabel).toMatch(/^Turn \d+: .+\. \d+ VITAE lost, 0 left\.$/);
+        expect(textOf('defeat-last-left')).toBe('0');
+        expect(textOf('defeat-turn-line')).toMatch(/^Turn \d+ · \d+ of \d+ left$/);
     });
 });

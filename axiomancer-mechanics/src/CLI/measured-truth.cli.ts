@@ -59,6 +59,12 @@ function printTable(report: MeasuredTruthReport): void {
     }
 }
 
+/** `--shard=i/n` counts from 1; the measurement's shard index counts from 0. */
+export function parseShard(value: string | undefined): { index: number; count: number } {
+    const [place, count] = (value ?? '1/1').split('/').map(Number);
+    return { index: place! - 1, count: count! };
+}
+
 if (require.main === module) {
     const flag = (k: string): string | undefined => {
         const a = process.argv.find(x => x.startsWith(`--${k}=`));
@@ -67,12 +73,12 @@ if (require.main === module) {
     const runs = Number(flag('runs') ?? '300');
     const seed = Number(flag('seed') ?? '1');
     const sampleDraws = Number(flag('draws') ?? '16');
-    const [place, count] = (flag('shard') ?? '1/1').split('/').map(Number);
+    const shard = parseShard(flag('shard'));
     const out = flag('out');
     const merge = flag('merge');
     const parts = merge
         ? merge.split(',').map(f => JSON.parse(readFileSync(f, 'utf8')) as MeasuredTruthPart)
-        : [measuredTruthPart({ runs, seed, sampleDraws }, { index: place! - 1, count: count! })];
+        : [measuredTruthPart({ runs, seed, sampleDraws }, shard)];
     if (out) writeFileSync(out, JSON.stringify(parts[0]));
     else {
         const report = merge ? mergeMeasuredTruth(parts) : parts[0]!.report;

@@ -1,13 +1,20 @@
 # Critique log
 
-> Last pass: 2026-12-24 at commit 4c37afb9d
-> Pass count: 137
+> Last pass: 2026-12-26 at commit 5b9e3f1bb
+> Pass count: 140
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
 > `playtester` agent — there is no hosted URL), drained by
 > `/iterate`. See `skills/critique.md` for the contract and
 > `plan/bearings.md` § Surface for the local-build adaptation.
+
+> **[critique pass 140, 2026-12-26, commit 5b9e3f1bb] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812, 19 screens, 0 nav
+> trouble, 0 console/page errors. Read the title, combat-board, exploration
+> hub and settings captures. Only the already-filed hand-card text cut-off
+> at hand width reconfirmed, not re-filed. `deploy:check`: no verify-*
+> workflow for HEAD (plan-only). Zero fresh findings this pass.
 
 > **[critique pass 135, 2026-12-22, commit 2ea68ff43] Unattended `/march`
 > tick.** `critique:drive` (§3.5), mobile 375x812 and desktop 1280x800,
@@ -147,15 +154,6 @@
 - observation: on the Inventory screen the Suppliant's Ring row prints its grant in one line that ends "GRANTS THE OPEN HA..." at 375px, so the player cannot read what the relic grants without opening it.
 - evidence: mobile/13-satchel.png, RELIC I row
 - suggested fix: let the grant line wrap to two lines in the relic row, or shorten the label, instead of truncating.
-- source: critique:drive
-
-### [LOW] /cache — the chest art sits in a hard black square over the parchment map band, so it reads as a pasted image
-- pass: 125 (commit ceb3bb7f5)
-- viewport: mobile
-- category: visual
-- observation: the red chest is drawn on an opaque black 160px square centred on the sepia map header; the square's edges cut across the map at both viewports.
-- evidence: `mobile/12-cache.png`, the square at roughly x 108-267, y 65-222.
-- suggested fix: ship the chest with a transparent background (or mask it to the band's vignette) so it sits on the map like the arena plates do.
 - source: critique:drive
 
 ### [MED] quest / card offer, village shop — the 80px vellum offer tile and the ~84px shop peek faces cannot hold VULNERABLE at a readable size, so the keyword still clips
@@ -506,6 +504,24 @@
 - source: loop
 
 ## Done
+
+### [x] [LOW] /settings — the sound note says effects are still to come, and seven play — RESOLVED 2026-12-26 (branch loop/next-343.3: the note says what plays and that the music switch leaves it alone)
+- pass: session 2026-12-25 (commit 67a5b0e2c)
+- viewport: both
+- category: copy
+- observation: under SOUND EFFECTS the Settings screen says "sound effects are still to come — the slider is kept for the build that brings them", while the game plays seven effects (card, die, hit, block, fall, win, reward) at that slider's volume
+- evidence: `axiomancer-mobile/state/presenters/settings.engine.ts:55` (`soundNote`), drawn at `components/settings/SettingsBody.tsx:185`; `state/presenters/sound.engine.ts` (`SOUND_EFFECTS`), played by `playEffect` in `lib/platform/audio.ts`
+- suggested fix: game copy, so T's words: drop the note, or have it say what the slider does now
+- source: user + session closeout
+
+### [x] [LOW] /cache — the chest art sits in a hard black square over the parchment map band, so it reads as a pasted image — RESOLVED 2026-12-25 (commit 367eee2a6, branch loop/next-337.2; the chest is re-keyed clear of its black box and a soft shadow is drawn under it)
+- pass: 125 (commit ceb3bb7f5)
+- viewport: mobile
+- category: visual
+- observation: the red chest is drawn on an opaque black 160px square centred on the sepia map header; the square's edges cut across the map at both viewports.
+- evidence: `mobile/12-cache.png`, the square at roughly x 108-267, y 65-222.
+- suggested fix: ship the chest with a transparent background (or mask it to the band's vignette) so it sits on the map like the arena plates do.
+- source: critique:drive
 
 ### [x] [MED] docs / loop — four files still say the loop is off until NX1i, which T closed — RESOLVED 2026-12-24 (branch loop/iterate-nx1i-wording)
 - pass: `/oversight`, 2026-12-23

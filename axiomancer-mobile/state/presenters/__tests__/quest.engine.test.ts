@@ -55,6 +55,16 @@ describe('selectQuestVM', () => {
         expect(questRewardLine(owed[0]!)).toBe('+40 XP');
     });
 
+    it('says nothing for a node with no authored lines: the presenter has no fallback', () => {
+        const vm = selectQuestVM({
+            quest: { ...EMPTY_QUEST_SLICE, open: { questline: FIXTURE_LINE, node: 1, description: undefined as unknown as string } },
+            quests: base.quests,
+        });
+        expect(vm.active).toBe(true);
+        expect(vm.giverLine).toBeFalsy();
+        expect(vm.lockedLine).toBeFalsy();
+    });
+
     it('the giver line is the node payload line', () => {
         const withLine = selectQuestVM({
             quest: { ...EMPTY_QUEST_SLICE, open: { questline: FIXTURE_LINE, node: 1, description: 'Take it.' } },

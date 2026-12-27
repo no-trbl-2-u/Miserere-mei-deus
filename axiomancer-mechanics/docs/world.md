@@ -136,6 +136,12 @@ D1 (2026-09-21) replaced Spec 08's linear, no-back-travel rule.
   consumed, its roads open). A flee or a defeat only answers the arrival
   (`answerUnsettledArrival`): the node stays unspent, counts nothing, and is
   a fresh fight on the next arrival.
+- **Hosted places settle on a finish.** A client that plays a chest, a hazard
+  or a rest on its own screen opens it with `openHostedPlace` (the arrival
+  stays owed, nothing is spent or counted) and ends it with
+  `settleHostedPlace` (objectives tick, the node is spent, its roads open).
+  A save taken with the screen open offers the place again. The engine-only
+  path still spends them as `resolveMapEvent` resolves them.
 - **Held roads.** `MapDefinition.holdRoadsUntilSettled` lists nodes that add
   their roads to the frontier only once spent (`isHoldingRoads`): standing
   on one opens nothing. It is a list, never map-wide (the rule would empty
@@ -330,7 +336,7 @@ reads node 1 as `offer` and every later node as `locked`.
 | `questNodeStage(log, questline, node)` | Node 1 reads `offer`; node k reads step k-1: `locked` (not accepted), `waiting` (accepted, unmet), `turn-in` (met), `offer` (turned in). |
 | `acceptQuestStep(state, questline, step)` | At the step's own node, with the step before turned in: starts the step's quest with every count at 0 (nothing before acceptance counts) and spends the node, which opens its held roads. |
 | `turnInQuestStep(state, questline, step, rng?)` | At the NEXT quest node, a ready `settle: 'turn-in'` step: completes it and pays it once; the node then offers the next step. Returns `{ state, paid }` (`paid` carries items and card offers). |
-| `settleQuestLog(state, quests, rng?)` | THE settle seam: pays what completed (`payCompletedQuests`) and opens the `opensOnReady` roads of a step that became ready. `END_COMBAT`, the hazard, reach and collect branches of `resolveMapEvent`, the dialogue effects and the turn-in all go through it. |
+| `settleQuestLog(state, quests, rng?)` | THE settle seam: pays what completed (`payCompletedQuests`), logs each paid questline quest as a finished errand (`GameState.runLog`) and opens the `opensOnReady` roads of a step that became ready. `END_COMBAT`, the hazard, reach and collect branches of `resolveMapEvent`, the dialogue effects and the turn-in all go through it. |
 | `winQuestItems(state)` | The items a win over `state.currentEncounter` would pay through its quests: the kills `END_COMBAT` advances, settled with a constant rng. Draws nothing and changes no state. |
 | `playerWithWinQuestItems(state)` | The player with those items in the satchel, for an elite's relic and piece rolls to read (D166). Never stored. |
 

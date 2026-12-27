@@ -28,7 +28,7 @@ current-version state every time it runs.
 | Mobile adapter | `axiomancer-mobile/state/persistence/fixtureBootAdapter.ts` | In-memory `PersistenceAdapter`: the store boots from the fixture and **never touches the AsyncStorage save slot**. |
 | `<FixtureBoot>` | `axiomancer-mobile/components/FixtureBoot.tsx` | Honours `arrive`: fires the current node's event once navigation is ready, so `<EventGate>` pushes `/dialogue`, `/village`, `/cutscene`, `/event`. |
 | Playwright | `axiomancer-mobile/scripts/fixture-injector.mjs` | `injectStateFixture(context, idOrObject)` / `forceDevTools(context)` — sibling of the minigame-seed injector. |
-| Browser proof | `axiomancer-mobile/scripts/fixture-e2e.mjs` (`npm run e2e:fixture`) | Three cold boots: URL deep link, inline fixture with `arrive`, unknown-id fallback. Wired into both verify workflows on integration runs. |
+| Browser proof | `axiomancer-mobile/scripts/fixture-e2e.mjs` (`npm run e2e:fixture`) | Cold boots: URL deep link, inline fixture with `arrive`, unknown-id fallback, and three screens whose finishing buttons must be in view at 360 by 740 (`scripts/foot-fit.mjs`). Wired into both verify workflows on integration runs. |
 
 ## The document
 
@@ -38,7 +38,8 @@ current-version state every time it runs.
   "description": "…",                 // shown by `--fixture list`
   "seed": "fixture-sage-bw-door-gate",// engine RNG seed → reproducible run id + rolls
   "preset": "sage",                   // apprentice | wanderer | sage | kid-l1 | kid-l15 | kid-l30 | kid-l50
-  "player": { "level": 7, "baseStats": { "body": 9 }, "health": 5, "currency": 33, "knownCards": ["thin-hymn"], "name": "Tester" },
+  "character": "the-chosen",         // roster id: open as that character's new run
+  "player": { "level": 7, "baseStats": { "body": 9 }, "health": 5, "currency": 33, "knownCards": ["thin-hymn"], "name": "Tester", "gear": ["weapon-cradle-hammer"], "worn": ["relic-ruby-signet"] },
   "world": { "continent": "coastal-continent", "map": "fishing-village", "node": "fv-9", "completedMaps": [] },
   "flags": ["hazard-scar:5"],         // appended to the new-game flags, deduped
   "arrive": true                      // fire the node's event on boot (CLI: --resolve-start; mobile: <FixtureBoot>)
@@ -50,6 +51,8 @@ Semantics worth knowing:
 - `player.level` / `player.baseStats` **rebuild** the character through
   `createCharacter`, so max health, XP thresholds, and the relic kit stay
   consistent; `health` is then clamped to `[1, maxHealth]`.
+- `player.gear` puts weapons, armor and relics in the satchel; `player.worn`
+  wears them (and carries them too).
 - `world.node` defaults to the map's starting node. `completedMaps` are
   stamped on the continent first (and unlocked), then `map` is unlocked
   and entered fresh.

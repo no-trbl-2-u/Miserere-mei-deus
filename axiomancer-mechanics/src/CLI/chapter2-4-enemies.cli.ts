@@ -455,18 +455,25 @@ export function greyShortfall(grey: readonly number[]): number {
     return Math.max(0, ...grey.map(g => Math.max(GREY_BAND.atLeast - g, g - GREY_BAND.atMost)));
 }
 
+/** The grey deck's win rate against a lord at a setting, one per seed. */
+export function lordGreyRates(slug: LordSlug, setting: BossSetting, runs: number, seeds: readonly number[]): number[] {
+    const { level } = lordFight(slug).foe;
+    const grey = measuredDecks().find(d => d.id === 'grey')!;
+    const enemy = stagedLord(slug, setting, LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
+    return seeds.map(seed => harness(fighter(level, 'even', grey), enemy, grey, runs, seed).winRate);
+}
+
 /** Measures a lord's settings against a player at his level, at live VITAE and the even spread. */
 export function lordSearch(
     slug: LordSlug, runs: number, seeds: readonly number[], settings: readonly BossSetting[] = LORD_GRIDS[slug],
 ): LordRow[] {
     const { level } = lordFight(slug).foe;
-    const grey = measuredDecks().find(d => d.id === 'grey')!;
     const mean = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
     return settings.map(setting => {
         const enemy = stagedLord(slug, setting, LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
         const rate = (deck: MeasuredDeckList, seed: number) =>
             harness(fighter(level, 'even', deck), enemy, deck, runs, seed).winRate;
-        const rates = seeds.map(seed => rate(grey, seed));
+        const rates = lordGreyRates(slug, setting, runs, seeds);
         const lanes = greyShortfall(rates) > 0
             ? {}
             : { lanes: mean(laneDecks().flatMap(deck => seeds.map(seed => rate(deck, seed)))) };

@@ -280,6 +280,18 @@ jobs:
         if: steps.impact.outputs.run_integration == 'true'
         run: npm run e2e:theme --workspace axiomancer-mobile
 
+      # The satchel's drag and drop, and its pane names measured uncut at 360
+      # and 390 wide, which no Jest test can lay out.
+      - name: Satchel drag and pane names
+        if: steps.impact.outputs.run_integration == 'true'
+        run: npm run e2e:dock-drag --workspace axiomancer-mobile
+
+      # The Character screen and the level-up sheet whole at 390 by 844 and 360
+      # by 740 with nothing scrolling, and the three stat icons in the picture.
+      - name: Character screen and level-up sheet fit
+        if: steps.impact.outputs.run_integration == 'true'
+        run: npm run e2e:levelup --workspace axiomancer-mobile
+
       - name: Exploration <-> combat round trip (and mid-fight reload)
         if: steps.impact.outputs.encounters == 'true'
         run: npm run e2e:exploration-roundtrip --workspace axiomancer-mobile

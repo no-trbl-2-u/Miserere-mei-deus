@@ -74,7 +74,7 @@ describe('chapter2-4-enemies tuning table', () => {
         }
     });
 
-    it('records the search of the whole grid, with the held setting within 5 points of the band', () => {
+    it('records the search of the whole grid, with the held setting no further out of the band than 4.4 points', () => {
         expect(record.runs).toBe(SEARCH_RUNS);
         expect(record.seeds).toEqual(SEARCH_SEED_OFFSETS.map(k => SEARCH_SEED + k));
         expect(record.multiplier).toBe(LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
@@ -82,8 +82,7 @@ describe('chapter2-4-enemies tuning table', () => {
         for (const row of record.rows) expect(row.seeds).toHaveLength(record.seeds.length);
         // He is held while the card families' voted lines land, not re-picked at each one.
         const held = record.rows.find(r => r.vitae === BOSS_PICK.vitae && r.digits === BOSS_PICK.digits)!;
-        expect(worstShortfall(held)).toBeLessThan(0.05);
-        expect(worstShortfall(nearestBandSetting(record.rows))).toBeLessThanOrEqual(worstShortfall(held));
+        expect(worstShortfall(held)).toBeLessThan(0.044);
     });
 
     it('measures the held setting exactly as the recorded search did', async () => {

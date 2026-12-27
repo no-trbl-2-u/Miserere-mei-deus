@@ -91,6 +91,7 @@ import {
 import { ironAdvanceSurge, ironBankDice, ironRipenReserve, ironScrap } from './iron/turn-rules';
 import { initIronState, ironFired, ironTurnReset } from './iron/worn';
 import { spikeEvents } from './combat.spikes';
+import { closeTurnRecord, noteFoeMove, noteFullBlocks, noteHeldClausePaid, openTurnRecord } from './combat.turn-records';
 import { TANGLE_FREE_REFUSAL, cutGuardGain, soakDealWithWard, unbrokenPayout } from './combat.enemy-words';
 import {
     applyEnemyWordEffects, enemyWordsAfterPlay, enemyWordsFoeTurnStart, enemyWordsPlayerTurnStart,
@@ -105,7 +106,7 @@ import {
     causewayFightStart, causewayFoeTurnEnd, settleToll, tollOwed, tollOwedBlock,
 } from './combat.enemy-riders';
 export { playLimitBlock };
-import { BARNACLE_ID, PLEDGE_ID } from '../Cards/library/enemy-curses.cards';
+import { BARNACLE_ID, BARNACLE_SACRIFICE, PLEDGE_ID } from '../Cards/library/enemy-curses.cards';
 import type {
     CombatCard, CombatDieColor, CombatEncounterState, CombatEvent, CardPlay,
     CombatManaDie, CombatPhaseResult, CombatTransition, LandedEffect,
@@ -114,8 +115,8 @@ import type {
 
 // ── Tunable constants (HP model) ─────────────────────────────────────────────
 
-/** Safety cap on total phases processed — prevents a degenerate stalemate loop. */
-const MAX_PHASES = 60;
+/** The last round a fight may reach: ending it without a winner is a defeat. */
+export const ROUND_LIMIT = 60;
 
 /**
  * Always 1: threat scaling lives in `threatDamageBudget` (`combat.threat.ts`),
@@ -302,6 +303,7 @@ export function initializeCombatEncounter(
         guard: 0,
         directDamageDealt: 0,
         log: [],
+        turnRecords: [],
         finalOutcome: null,
         // Wild-die permanent-growth pool. Starts empty; grown
         // for the rest of the encounter by `grant_permanent_wild_die` cards.
@@ -378,6 +380,11 @@ export function startTurn(
         // (auditor transcripts must show illegal rolls being refused).
         return { state: withLog(state, blocked), events: blocked };
     }
+    return rollTurn(closeTurnRecord(state), rng);
+}
+
+/** `startTurn` past the round-turn law, with the turn before it written up. */
+function rollTurn(state: CombatEncounterState, rng: () => number): CombatTransition {
     const turn = state.turn + 1;
     const cracked = crackedColorsForTurn(state, turn);
     let dice = rollUpgradeableDice(turn, state, cracked, rng);
@@ -430,7 +437,7 @@ export function startTurn(
     events.push({ kind: 'dice-rolled', dice });
     events.push(...gate.events);
     // The worn gear's "first each turn" triggers re-arm.
-    let started = withLog(ironTurnReset(equipmentTurnStart(next)), events);
+    let started = withLog(openTurnRecord(ironTurnReset(equipmentTurnStart(next)), turn), events);
     // A foe's LEECH on you ticks at the start of your turn, and can kill you.
     const leeched = enemyWordsPlayerTurnStart(started);
     if (leeched.events.length > 0) {
@@ -451,7 +458,7 @@ export function startTurn(
     // A held UNBROKEN clause pays last, so the board's fx can read it off the tail.
     const paid = payHeldClause(started, rng);
     if (paid.events.length > 0) {
-        started = withLog(paid.state, paid.events);
+        started = noteHeldClausePaid(withLog(paid.state, paid.events));
         events.push(...paid.events);
         if (isDefeated(started.player)) return endCombat(started, 'defeat', events);
         if (isDefeated(started.enemy)) return endCombat(started, 'victory', events, rng);
@@ -548,8 +555,8 @@ export function playCombatCard(
         const events: CombatEvent[] = [{ kind: 'effect-fizzled', cardId: held?.cardId ?? '', effectId: '', message }];
         return { state: withLog(state, events), events };
     };
-    // BARNACLE: the Curse cannot be played; a body die on a card knocks it off.
-    if (held?.cardId === BARNACLE_ID) return refuse('a Barnacle cannot be played, spend a body die on a card to knock it off');
+    // BARNACLE: getting rid of the Curse is not a card play (`payOffBarnacle`), and it takes no die.
+    if (held?.cardId === BARNACLE_ID) return refuse(BARNACLE_PLAY_REFUSAL);
     // The curfew: past its limit no card can be played.
     const curfew = held ? playLimitBlock(state) : null;
     if (curfew) return refuse(curfew);
@@ -794,7 +801,7 @@ export function discardCombatCard(state: CombatEncounterState, uid: string): Com
         const events: CombatEvent[] = [{
             kind: 'effect-fizzled', cardId: entry.cardId, effectId: '',
             message: entry.cardId === BARNACLE_ID
-                ? 'a Barnacle cannot be scrapped, spend a body die on a card to knock it off'
+                ? `a Barnacle cannot be scrapped, ${BARNACLE_WAY_OUT}`
                 : 'a Curse cannot be scrapped — play it to be rid of it',
         }];
         return { state: withLog(state, events), events };
@@ -1382,9 +1389,11 @@ function checkImmediateOutcome(
  * ends it; its FINISH lands on exactly the state this returns for a kill.
  */
 function endCombat(
-    state: CombatEncounterState, outcome: CombatEncounterState['finalOutcome'], events: CombatEvent[],
+    stateIn: CombatEncounterState, outcome: CombatEncounterState['finalOutcome'], events: CombatEvent[],
     rng: () => number = defaultRng,
 ): CombatTransition {
+    // The fight ends mid-turn: the turn's record is written now.
+    const state = closeTurnRecord(stateIn);
     if (outcome === 'victory') {
         const asked = offerMercyAtBlow(state, rng);
         if (asked) return { state: asked, events };
@@ -1662,7 +1671,10 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
     let attackLess = state.program?.attackLess ?? 0;
     const guardBefore = state.guard ?? 0;
     let convictionStolen = 0;
+    // Hits the wall stopped whole, by their place in `events`, for the turn's record.
+    const fullBlocks: { pos: number; blocked: number }[] = [];
     if (!hindered && !isDefeated(enemy)) {
+        state = noteFoeMove(state, phase, stateIn);
         events.push(...plan.events);
         // The enemy attacks: its telegraphed threat action fires on the player.
         const playerTakenMult = getDamageTakenMultiplier(state.player);
@@ -1715,7 +1727,10 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
                     enemyDamageDealt += struck.dealt;
                     convictionStolen += riderStealPerHit(rider);
                 }
-                else attacksFullyBlocked += 1;
+                else {
+                    attacksFullyBlocked += 1;
+                    if (preSoakDmg > 0) fullBlocks.push({ pos: events.length, blocked: preSoakDmg });
+                }
                 const answered = spikesAnswerStrike(state, enemy, preSoakDmg, enemyDamageDealt === 0, directDamage, events);
                 state = answered.state;
                 enemy = answered.enemy;
@@ -1879,6 +1894,8 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
         }
     }
 
+    const logBase = next.log.length;
+    next = noteFullBlocks(next, fullBlocks.map(b => ({ at: logBase + b.pos, blocked: b.blocked })));
     next = withLog(next, events);
 
     // Outcome checks after the threat action.
@@ -2128,7 +2145,7 @@ export function processBetweenPhases(
     if (outcome) return endCombat(next, outcome, [...priorEvents, ...events], rng);
 
     // 9. Safety cap — a degenerate stalemate resolves as defeat (couldn't close).
-    if (next.round > MAX_PHASES) return endCombat(next, 'defeat', [...priorEvents, ...events]);
+    if (next.round > ROUND_LIMIT) return endCombat(next, 'defeat', [...priorEvents, ...events]);
 
     return { state: next, events: [...priorEvents, ...events] };
 }
@@ -2308,6 +2325,47 @@ export function payTheToll(state: CombatEncounterState): CombatTransition {
     const paid = programPaySacrifice(state, tollOwed(state), TOLL_SOURCE, PROGRAM_KIT);
     const settled = settleToll(paid.state);
     return checkImmediateOutcome(withLog(settled, paid.events), paid.events);
+}
+
+// ── Paying a Barnacle off ────────────────────────────────────────────────────
+
+/** The two ways to be rid of a Barnacle, as a refusal says them. */
+const BARNACLE_WAY_OUT = `SACRIFICE ${BARNACLE_SACRIFICE} or spend a body die on another card to be rid of it`;
+
+/** Why a Barnacle cannot be played as a card, FREE or with a die. */
+export const BARNACLE_PLAY_REFUSAL = `a Barnacle takes no die and is not a card play, ${BARNACLE_WAY_OUT}`;
+
+/**
+ * What paying one Barnacle off costs now: `BARNACLE_SACRIFICE` after the
+ * turn's modifiers (0 under a WAIVE), never the last VITAE.
+ *
+ * @example barnaclePayCost(state) // 15 at 200 VITAE, 6 at 7, 0 at 1
+ */
+export function barnaclePayCost(state: CombatEncounterState): number {
+    const cost = programSacrificeCost(state, BARNACLE_SACRIFICE, PROGRAM_KIT);
+    return Math.max(0, Math.min(cost, state.player.health - 1));
+}
+
+/**
+ * Pays one Barnacle off on your turn: a SACRIFICE of `BARNACLE_SACRIFICE`
+ * through the card-program path (WAIVE, the SACRIFICE Globals, worn gear and
+ * TETHER all apply), and the Barnacle leaves the fight. Never refused for low
+ * VITAE: it takes what is there and leaves 1. Not a card play: it never counts
+ * against a curfew, moves momentum or meets TANGLE. A `uid` that is no
+ * Barnacle in your hand changes nothing.
+ *
+ * @example payOffBarnacle(state, 'bn1').state.hand // without 'bn1'
+ */
+export function payOffBarnacle(state: CombatEncounterState, uid: string): CombatTransition {
+    if (state.phase !== 'phase-play' || state.finalOutcome) return { state, events: [] };
+    if (!state.hand.some(h => h.uid === uid && h.cardId === BARNACLE_ID)) return { state, events: [] };
+    const without = { ...state, hand: state.hand.filter(h => h.uid !== uid) };
+    const paid = programPaySacrifice(without, BARNACLE_SACRIFICE, BARNACLE_ID, PROGRAM_KIT);
+    const events: CombatEvent[] = [
+        { kind: 'enemy-word', word: 'barnacle', op: 'shed', amount: 1 },
+        ...paid.events,
+    ];
+    return checkImmediateOutcome(withLog(paid.state, events), events);
 }
 
 /** The baseline signature kit (for the presenter / UI bar). */

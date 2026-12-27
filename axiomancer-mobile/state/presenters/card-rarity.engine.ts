@@ -25,9 +25,8 @@
  * This module is for CARDS. The signet `Equipment` carries no `rarity`
  * field, every relic is `common` by
  * construction, and the aftermath panel hardcodes `'common'`. Do not reach
- * for this module from an equipment or loot surface (that is
- * `components/inventory/rarityAffordance.ts`), and do not reach for it from
- * the Hazard deck (hazard cards carry their own rarity in
+ * for this module from an equipment or loot surface, and do not reach for it
+ * from the Hazard deck (hazard cards carry their own rarity in
  * `src/World/Hazard/hazard.content.ts`). Different systems, deliberately.
  *
  * ## On the fixed hues below

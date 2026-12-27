@@ -75,7 +75,7 @@ export {
     secondDieOffer,
     // Climber's Irons: the chain's colours and what would advance it
     ironSurgeReading,
-    resolveThreatPhase, processBetweenPhases,
+    resolveThreatPhase, processBetweenPhases, ROUND_LIMIT,
     getCard,
     handCards, buildCombatSummary, finalBlowTier,
     combatDieCanPower,
@@ -102,6 +102,7 @@ export {
     liveEncounterHpMultiplier,
     // The keep causeway (phase EN1l): the toll, TOLL and TIDE
     payTheToll, tollPayBlock, tollPayShortfall, tollPayCost, TOLL_SOURCE,
+    payOffBarnacle, barnaclePayCost, BARNACLE_PLAY_REFUSAL,
     tollOwed, tideOf, carriesToll, carriesTide, TIDE_MAX, LOW_TIDE, LOW_TIDE_VULNERABLE_PCT,
     // The Act Boss: DEBT and the Pledges in hand
     debtOf, carriesDebt, pledgesInHand,
@@ -147,6 +148,7 @@ export type {
     CombatThreatPhase, CombatThreatAction, CombatThreatEffect,
     CombatOutcome, CombatEvent, IronState, IronTurn, IronWorn,
     CombatSummary, DefeatCause, FinalBlowTier,
+    CombatTurnRecord, CombatTurnLoss,
     CombatIntentType,
     SignatureSkill,
     // The three chain colours (momentum chain)
@@ -309,6 +311,7 @@ export {
 // ─── Game (state, store, persistence, constants) ──────────────────────────────
 export {
     createGameStore, createNewGameState, GAME_STATE_VERSION,
+    holdArrivalRng, savedRngState,
     migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, seedFoesLedger, createEventEmitter,
     foeTallies, foeTally, seedFoes, selectBestiary, BESTIARY_REGIONS,
     selectPlayer, selectIsInCombat,
@@ -338,7 +341,7 @@ export {
 } from './Game';
 export type {
     StateFixture,
-    GameState, GameStore, PersistenceAdapter, StoreApi,
+    GameState, OwedCardReward, GameStore, PersistenceAdapter, StoreApi,
     DeathCause, DeathResult,
     GameEvent, GameEventEmitter, GameEventHandler,
     CodexEntry, RunLogEntry,
@@ -406,7 +409,7 @@ export {
     HAZARD_PUZZLE_FAILURE, HAZARD_PUZZLE_REWARDS, hazardPuzzleOutcome,
 } from './World/Hazard';
 export type { HazardPuzzleOutcome, HazardPuzzleOutcomeContext } from './World/Hazard';
-export { claimHazardPuzzleOutcome, HAZARD_SCAR_FLAG_PREFIX } from './Game';
+export { claimHazardPuzzleOutcome } from './Game';
 export type { HazardPuzzleClaim } from './Game';
 export type { Bestiary, BestiaryRegion, BestiaryEntry, BestiaryRank, BestiaryState, RegionId } from './Game';
 
@@ -495,11 +498,12 @@ export {
     pickBlacksmithCardUpgrade, blacksmithCardUpgradeRefusal,
     blacksmithIronRefusal, chooseBlacksmithIron, pickBlacksmithIronWeapon,
     cancelBlacksmithIron, confirmBlacksmithIron,
-    continueBlacksmithCard, leaveBlacksmith,
-    claimBlacksmithOutcome,
+    continueBlacksmithCard, billOf, billTotal, undoBlacksmith,
+    settleBlacksmith,
 } from './World/Blacksmith';
 export type {
     BlacksmithVariantOffer, BlacksmithSession, BlacksmithCardUpgrade,
+    BlacksmithBillLine, BlacksmithBillLineId, BlacksmithWork,
 } from './World/Blacksmith';
 // The smiths' own iron: the node table, the price and the swap.
 export { IRON_PRICE, IRON_WEAPON_NODES, IRON_ARMOR_NODES, ironOfferFor, applyIronTrade } from './Items/iron-trade';
@@ -547,13 +551,15 @@ export {
     roadRouteTo, walkRoadTo, roadReachable,
     auditRoadReachability, mapPassages,
     heldRoadTargets, heldRoadPlaces, nodePlace, isRoadHeld,
+    // The place an errand wants next, and the way there.
+    questGoalNode, wayTo,
     // The forward skeleton the progression audits walk.
     forwardEdges,
 } from './World';
 export {
     resolveMapEvent,
     settleArrival,
-    answerUnsettledArrival,
+    answerUnsettledArrival, openHostedPlace, settleHostedPlace,
     retreatFromArrival,
     getNodeEventPool,
     getNodePrimaryEventKind,
@@ -567,10 +573,10 @@ export {
     isTravelOpen,
 } from './World';
 export type {
-    MapEventKind, QuestPayload, QuestGiver, TravelPayload, TravelDestination,
+    HostedPlaceKind, MapEventKind, QuestPayload, QuestGiver, TravelPayload, TravelDestination,
     MapEventPayload, ResolvedEvent, ResolveMapEventResult, NodeScene, CutscenePayload,
     Questline, QuestlineStep, QuestlineId, QuestlineSettle, QuestNodeStage, QuestStepView, RouteRef,
-    QuestStepState,
+    QuestStepState, Way, WayStep,
 } from './World';
 // Quest gates: the authoring check that a gate holds its road.
 export type { QuestGate } from './World';
@@ -589,7 +595,9 @@ export {
     heldRoadPlaceAt, breakwaterPlaceAt, arrivalCardPanel, isPlaceholderLine, _setApprovedArrivalLineForTest,
 } from './World';
 export type { BreakwaterEncounterTier } from './World';
-// Rest shelter classification. Mobile gates the hazard-scar max-VITAE mend on this.
+// The hazard scar: its flag, and the one mend a rest place and an inn share.
+export { HAZARD_SCAR_FLAG_PREFIX, bankedScarMagnitude, mendHazardScar } from './World/Hazard';
+// Rest shelter classification.
 export type { RestShelter } from './World';
 export {
     DEFAULT_REST_SHELTER, isInnShelter,
@@ -677,3 +685,6 @@ export type {
     ChapterContent, ChapterNode, ChapterQuest, ChapterQuestStep, ChapterObjective, ChapterEnemy, ChapterStaging,
     ChapterHazard, ChapterItem, ChapterItemSource, ChapterGate, ChapterRegion,
 } from './World';
+
+// The Barnacle's id and price: the app shows both and pays it off (`payOffBarnacle`).
+export { BARNACLE_ID, BARNACLE_SACRIFICE } from './Cards/library/enemy-curses.cards';

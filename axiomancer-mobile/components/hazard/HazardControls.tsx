@@ -35,11 +35,16 @@ export function TrayDie({
     drag,
     ghosted,
     roll,
+    size = 42,
+    plain = false,
 }: {
     die: HazardDieVM;
     drag: DragController;
     ghosted: boolean;
     roll?: HazardDieRoll;
+    size?: number;
+    /** The die alone: no glow, and no tag under a conjured one. */
+    plain?: boolean;
 }) {
     const styles = useStyles();
     const pan = Gesture.Pan()
@@ -69,12 +74,12 @@ export function TrayDie({
             >
                 {roll ? (
                     <DieTumble key={roll.count} index={roll.order} testID={`hazard-die-roll-${die.id}-${roll.count}`}>
-                        <HazardDie kind={die.kind} size={42} state={die.state} glow={die.usable} temporary={die.temporary} />
+                        <HazardDie kind={die.kind} size={size} state={die.state} glow={die.usable && !plain} temporary={die.temporary} />
                     </DieTumble>
                 ) : (
-                    <HazardDie kind={die.kind} size={42} state={die.state} glow={die.usable} temporary={die.temporary} />
+                    <HazardDie kind={die.kind} size={size} state={die.state} glow={die.usable && !plain} temporary={die.temporary} />
                 )}
-                {die.temporary && <Text style={styles.dieTag}>CONJURED</Text>}
+                {!plain && die.temporary && <Text style={styles.dieTag}>CONJURED</Text>}
             </Animated.View>
         </GestureDetector>
     );

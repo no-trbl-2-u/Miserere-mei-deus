@@ -9,8 +9,9 @@
  */
 
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, waitFor } from '@testing-library/react-native';
+import { fireEvent, render, waitFor, within } from '@testing-library/react-native';
 import React from 'react';
+import { StyleSheet } from 'react-native';
 
 import { PrevSessionCrashPrompt } from '@/components/PrevSessionCrashPrompt';
 
@@ -104,5 +105,25 @@ describe('PrevSessionCrashPrompt: previous session crashed', () => {
         fireEvent.press(rendered.getByTestId('prev-crash-close'));
 
         expect(rendered.queryByTestId('prev-crash-banner')).toBeNull();
+    });
+
+    it('a long report never scrolls the close button away: it stands above the report (339 A15)', async () => {
+        mockGetPrevSessionCrash.mockReturnValue({ kind: 'global-error', message: 'boom '.repeat(400) });
+        mockGetPrevSessionLogTail.mockReturnValue(
+            Array.from({ length: 200 }, (_, seq) => ({ seq, t: seq, level: 'info', domain: 'ui', kind: 'line' })),
+        );
+        const rendered = render(<PrevSessionCrashPrompt />);
+        await waitFor(() => expect(rendered.queryByTestId('prev-crash-banner')).not.toBeNull());
+        fireEvent.press(rendered.getByTestId('prev-crash-view'));
+
+        const report = within(rendered.getByTestId('prev-crash-report'));
+        expect(report.queryByTestId('prev-crash-technical')).not.toBeNull();
+        expect(report.queryByTestId('prev-crash-close')).toBeNull();
+
+        const close = rendered.getByTestId('prev-crash-close');
+        expect(StyleSheet.flatten(close.props.style)).toMatchObject({ minHeight: 44 });
+        // Before the report in the tree, so it is drawn at its top.
+        const order = JSON.stringify(rendered.toJSON());
+        expect(order.indexOf('prev-crash-close')).toBeLessThan(order.indexOf('prev-crash-report'));
     });
 });

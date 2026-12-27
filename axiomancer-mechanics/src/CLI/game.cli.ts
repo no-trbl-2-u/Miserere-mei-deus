@@ -44,6 +44,8 @@ import {
 } from './dev-tools';
 import type { CodexEntry } from '../Game/types';
 import { createGameStore } from '../Game/store';
+import { savedRngState } from '../Game/arrival-rng';
+import { getRng } from '../Utils/rng';
 import { GAME_STATE_VERSION } from '../Game/game.reducer';
 import { migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, seedFoesLedger } from '../Game/game.migrate';
 import { buildStateFromFixture } from '../Game/fixtures';
@@ -508,7 +510,7 @@ async function villageLoop(
         log(`\n— ${event.villageName} — currency: ${player.currency}, VITAE ${player.health}/${player.maxHealth}`);
         const choices: { name: string; value: string }[] = [];
         if (event.rest) {
-            const q = villageRestQuote(player, visit);
+            const q = villageRestQuote(player, visit, store.getState().flags);
             choices.push({ name: `rest   — +${q.heal} VITAE for ${q.price}${q.refusal ? ` (${q.refusal})` : ''}`, value: 'rest' });
         }
         if (event.cardShop) {
@@ -530,10 +532,10 @@ async function villageLoop(
         if (action === 'rest') {
             const r = restAtVillage(before, visit);
             if (!r.ok) { log(`Refused: ${r.refusal}.`); continue; }
-            store.setState({ player: r.state.player, dying: r.state.dying });
+            store.setState({ player: r.state.player, flags: r.state.flags, dying: r.state.dying });
             visit = r.visit;
-            log(`Rested: +${r.healed} VITAE for ${r.spent}.`);
-            logState('villageRest', before, store.getState(), { healed: r.healed, spent: r.spent });
+            log(`Rested: +${r.healed} VITAE for ${r.spent}.${r.scarMended > 0 ? ` A scar mended: maximum VITAE +${r.scarMended}.` : ''}`);
+            logState('villageRest', before, store.getState(), { healed: r.healed, scarMended: r.scarMended, spent: r.spent });
             continue;
         }
         if (action.startsWith('buy:') && event.cardShop) {
@@ -758,8 +760,8 @@ function saveTab(store: GameStoreHandle, snapshotAdapter: PersistenceAdapter | n
         return;
     }
     const before = store.getState();
-    const { currentEncounter: _drop, ...persistable } = before;
-    snapshotAdapter.save(persistable);
+    const { currentEncounter: _drop, arrivalRng: _held, ...persistable } = before;
+    snapshotAdapter.save({ ...persistable, rngState: savedRngState(before) });
     logState('save', before, store.getState());
     emit({ type: 'game:saved', payload: { state: store.getState() } });
     log('\nGame saved.');
@@ -786,7 +788,8 @@ function loadTab(store: GameStoreHandle, snapshotAdapter: PersistenceAdapter | n
     const syncedWorld = loaded.world ? syncWorldMoveLists(loaded.world) : loaded.world;
     const current = syncedWorld === loaded.world ? loaded : { ...loaded, world: syncedWorld };
     const { currentEncounter: _transient, ...restored } = current;
-    store.setState(restored);
+    store.setState({ ...restored, arrivalRng: undefined, owedCardReward: restored.owedCardReward });
+    getRng().setState(restored.rngState);
     logState('load', before, store.getState());
     emit({ type: 'game:loaded', payload: { state: store.getState() } });
     log('\nGame loaded.');

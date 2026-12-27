@@ -55,6 +55,7 @@ describe('/cache outcomes show what was rolled and MOVE ON pays it', () => {
         const store = openCache();
         renderCache(store);
         expect(screen.getByTestId('cache-band-choice')).toBeTruthy();
+        expect(screen.getByTestId('cache-shadow')).toBeTruthy();
         expect(screen.getByTestId('cache-purse').props.children).toBe(`${purseOf(store)} shillings`);
         expect(screen.queryByTestId('cache-outcome')).toBeNull();
     });
@@ -68,6 +69,7 @@ describe('/cache outcomes show what was rolled and MOVE ON pays it', () => {
         fireEvent.press(screen.getByTestId('cache-choice-offer-card'));
 
         expect(screen.getByTestId('cache-band-card')).toBeTruthy();
+        expect(screen.queryByTestId('cache-shadow')).toBeNull();
         expect(screen.getByText('TAKE A CARD')).toBeTruthy();
         expect(screen.getByTestId('cache-outcome-card')).toBeTruthy();
         expect(screen.getByTestId('cache-purse').props.children).toBe(`${purse} shillings`);

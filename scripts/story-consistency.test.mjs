@@ -105,6 +105,15 @@ test('every row is well formed and agrees with the game', () => {
   assert.deepEqual(problems(ledger(), read), [])
 })
 
+const CANON = 'axiomancer-mechanics/content/story/canon'
+const CANON_FILES = ['README.md', 'act1-ending.md', 'open.md', 'people.md', 'places.md', 'the-lamp.md', 'timeline.md']
+
+test('the seven canon files exist with text, and the canon README lists the other six', () => {
+  for (const file of CANON_FILES) assert.ok(read(`${CANON}/${file}`).trim().length > 0, `${file} is empty`)
+  const readme = read(`${CANON}/README.md`)
+  for (const file of CANON_FILES.slice(1)) assert.ok(readme.includes(`\n| \`${file}\` |`), `README.md has no row for ${file}`)
+})
+
 /** A synthetic row and its source, so these cases hold whichever real rows are open or fixed. */
 const fixture = { id: 'SC-01', where: 'a/b.ts', old: ['the old line'], oldHeader: true, contradicts: 'a ruling', fix: 'a rewrite', replacement: '`a new line`', status: 'open' }
 const sourceWith = (text) => () => text

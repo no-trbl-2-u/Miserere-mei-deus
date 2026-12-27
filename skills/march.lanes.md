@@ -46,6 +46,12 @@ Copy it out of the comment to make it one.
 - run: `node scripts/report-sweep.mjs --file`, as the notes below say under "Report sweep"; it never dispatches a verb or ends the tick
 - return: continue
 
+## lane: audit-sweep
+- hook: pre
+- when: script scripts/lanes/audit-sweep-due.mjs
+- run: `/iterate sweep`: read `skills/iterate.md` and the `sweep-mode` lane of `skills/iterate.lanes.md`, and execute them end-to-end (spec 340). The script lets it run once a UTC day, and only with six rows or more to pick
+- return: end-tick
+
 ## Notes: Miserere's landing, labels, PR body and retro (reference, not lanes)
 
 The v1 `skills/march.md` §3 text for what the kit does not do: landing a
@@ -247,6 +253,7 @@ for l in area:combat:1D76DB:"Combat engine, dice, stances, hazards" \
   gh label create "$(echo "$l" | cut -d: -f1-2)" --repo "$GH_REPO" \
     --color "$(echo "$l" | cut -d: -f3)" --description "$(echo "$l" | cut -d: -f4-)" 2>/dev/null || true
 done
+node scripts/loop-land.mjs check --title "<subject naming the claim>" --body-file "$body" || exit 1   # no attribution, no emoji
 node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-gate would fail: fix the body first
 gh pr create --repo "$GH_REPO" --base main --head "loop/<verb>-<slug>" \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
@@ -514,6 +521,7 @@ main once the PR merges. The chunk's spec, `plan/README.md` and
 git add plan/pending/<chunk id>.md
 git commit -m "plan: close <chunk id> — <one-line>" -m "Closes #<phase-issue-number>"
 git push -u origin "loop/next-<chunk id>"
+node scripts/loop-land.mjs check --title "<type>: <summary> (<alias>)" --body-file "$body" || exit 1   # no attribution, no emoji
 gh pr create --repo "$GH_REPO" --base main --head "loop/next-<chunk id>" \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
   --title "<type>: <summary> (<alias>)" --body-file "$body"

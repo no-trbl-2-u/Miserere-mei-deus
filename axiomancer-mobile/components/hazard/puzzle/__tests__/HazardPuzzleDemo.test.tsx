@@ -1,26 +1,26 @@
 /**
- * Hermetic component tests — the HAZARD PUZZLES flow on the live hazard
- * surface (A15, A18, A19, A20, A21, A23): the list, the live route select
- * before the clock, the live board with every engine move reached through
- * its own callbacks, the clock expiry confirming the board as it stands, a
- * manual CONFIRM, the outcome reaching the player, and no tap-button view.
+ * Hermetic component tests: the dev menu's HAZARD PUZZLES flow on the one
+ * puzzle board (A15, A18, A19, A20, A21; 341 A20): the list, the live route
+ * select before the clock, every engine move reached by touches on the
+ * two-column hand, the clock expiry confirming the board as it stands, a manual
+ * CONFIRM, and the outcome reaching the player after the walk.
  * HP3a (A1, A2, A4): the opening roll lands on the layout's faces and holds
- * the clock, a DRAW's cards enter the hand in reserve order, nothing reads
- * an RNG, and the board's results equal the engine's replay of its moves.
+ * the clock, a DRAW's cards come in reserve order, nothing reads an RNG, and
+ * the board's results equal the engine's replay of its moves.
  * HP3b (A3): a reroll replays the cast tumble on the dice it turns, landing
- * on the layout's next set faces, and a gained die arrives in the tray as a
- * live salvage die does.
+ * on the layout's next set faces, and a gained die joins the post.
  */
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, within } from '@testing-library/react-native';
 import React from 'react';
 
-import { HazardBoard } from '@/components/hazard/HazardBoard';
 import { HazardDie } from '@/components/hazard/HazardDie';
 import { DICE_ROLL_OVERLAY_MS } from '@/components/hazard/HazardOverlays';
+import { HazardHand } from '@/components/hazard/hand/HazardHand';
 import { HazardPuzzleDemo } from '@/components/hazard/puzzle/HazardPuzzleDemo';
 import { HAZARD_PUZZLE_TICK_MS } from '@/components/hazard/puzzle/useHazardPuzzleClock';
+import { HAZARD_SECOND_TOUCH_MS, hazardFlatName } from '@/state/presenters/hazard-hand.engine';
 import { createAppStore } from '@/state/store';
 import { CANDIDATE_FIXTURE } from '@/test-utils/hazardPuzzleCandidateFixture';
 import { addRerollFixture, removeRerollFixture, REROLL_PUZZLE_ID } from '@/test-utils/hazardPuzzleRerollFixture';
@@ -30,15 +30,14 @@ import {
     activeHazardPuzzleUnlocks,
     confirmHazardPuzzle,
     createHazardPuzzleSession,
+    getHazardCardDef,
     getHazardPuzzleLayout,
+    hazardProjectedProgress,
     playHazardPuzzleMoves,
     type BaseStats,
-    type HazardPuzzleMove,
 } from '@mechanics';
 
-// The live board's gestures, as its own test mocks them: a chainable
-// builder (every configurator returns the gesture) and a pass-through
-// detector. Moves are driven through the board's callbacks instead.
+// The dice are dragged; the cards are plain touches.
 jest.mock('react-native-gesture-handler', () => {
     const chainable = () => {
         const gesture: Record<string, unknown> = {};
@@ -97,12 +96,25 @@ function rolledFaces(screen: ReturnType<typeof render>): string[] {
         .map((d) => (d.props as { kind: string }).kind);
 }
 
-/** The live board's props as the puzzle mounted them (its VM and callbacks). */
-function boardProps(screen: ReturnType<typeof render>) {
-    // `HazardBoard` is memoised; the rendered node is the wrapped function.
-    const inner = (HazardBoard as unknown as { type: React.ComponentType<unknown> }).type;
-    return screen.UNSAFE_getByType(inner).props as React.ComponentProps<typeof HazardBoard>;
+/** The hand as the puzzle mounted it: its cards and dice. */
+const handVM = (screen: ReturnType<typeof render>) => screen.UNSAFE_getByType(HazardHand).props.vm as React.ComponentProps<typeof HazardHand>['vm'];
+const cardsOf = (screen: ReturnType<typeof render>) => {
+    const vm = handVM(screen);
+    return [...vm.left, ...vm.right].flatMap((c) => (c.state === 'undrawn' ? [] : [c]));
+};
+const diceOf = (screen: ReturnType<typeof render>) => handVM(screen).dice;
+
+/** Shows a half, then plays it. */
+function play(screen: ReturnType<typeof render>, uid: string, half: 'free' | 'die') {
+    fireEvent.press(screen.getByTestId(`hazard-half-${uid}-${half}`));
+    act(() => {
+        jest.advanceTimersByTime(HAZARD_SECOND_TOUCH_MS);
+    });
+    fireEvent.press(screen.getByTestId(`hazard-half-${uid}-${half}`));
 }
+
+/** Touches through the walk to the result. */
+const toResult = (screen: ReturnType<typeof render>) => fireEvent.press(screen.getByTestId('hazard-road-walk'));
 
 describe('HazardPuzzleDemo', () => {
     it('lists the three demos', () => {
@@ -131,71 +143,57 @@ describe('HazardPuzzleDemo', () => {
         expect(screen.getByTestId('hazard-puzzle-list')).toBeTruthy();
     });
 
-    it('starts the live board with the hard risk clock, hand and reserve', () => {
+    it('starts the board with the hard risk clock, hand and reserve', () => {
         const { screen } = openHardRisk();
-        expect(screen.getByTestId('hazard-board')).toBeTruthy();
+        expect(screen.getByTestId('hazard-hand-screen')).toBeTruthy();
+        expect(screen.queryByTestId('hazard-board')).toBeNull();
         expect(screen.getByTestId('hazard-puzzle-clock').props.children).toBe('1:00');
-        expect(screen.getByTestId('hazard-puzzle-reserve').props.children).toBe('2 CARDS IN RESERVE');
-        expect(screen.getByTestId('hazard-puzzle-unlocks').props.children).toBe('Your stats unlock nothing here.');
+        expect(screen.getByText('2 to draw')).toBeTruthy();
         expect(screen.getAllByTestId(/^hazard-hand-c\d+$/)).toHaveLength(3);
         expect(screen.getAllByTestId(/^hazard-die-d\d+$/)).toHaveLength(3);
     });
 
-    it('a Mind of 3 unlocks a second SCRAMBLE into the hand, and the strip names it', () => {
-        const { screen } = openHardRisk({ heart: 1, body: 1, mind: 3 });
-        expect(screen.getByTestId('hazard-puzzle-unlocks').props.children).toBe(
-            'Your stats unlock: SCRAMBLE joins the hand (MIND 3).',
-        );
+    it('a Mind of 3 unlocks a second SCRAMBLE into the hand, and the route pick names it', () => {
+        const store = createAppStore({ adapter: createMemoryAdapter() });
+        store.setState({ player: { ...store.getState().player, baseStats: { heart: 1, body: 1, mind: 3 } } } as never);
+        const screen = render(withAllProviders(<HazardPuzzleDemo />, { store }).tree);
+        fireEvent.press(screen.getByTestId('hazard-puzzle-pick-demo-undercroft-hard'));
+        expect(screen.getByTestId('hazard-puzzle-reserve').props.children).toBe('2 CARDS IN RESERVE');
+        expect(screen.getByTestId('hazard-puzzle-unlocks').props.children).toBe('Your stats unlock: SCRAMBLE joins the hand (MIND 3).');
+        fireEvent.press(screen.getByTestId('hazard-route-risk'));
+        settleRoll();
         expect(screen.getAllByTestId(/^hazard-hand-c\d+$/)).toHaveLength(4);
     });
 
-    it('reaches every engine move through the live board (A20)', () => {
+    it('reaches every engine move by touch (A20)', () => {
         const { screen } = openHardRisk();
-        // stage: a hand card into the play area.
-        act(() => boardProps(screen).onStage('c1'));
-        expect(screen.getByTestId('hazard-staged-c1')).toBeTruthy();
-        expect(screen.queryByTestId('hazard-hand-c1')).toBeNull();
-        // unstage: a staged card back to the hand.
-        act(() => boardProps(screen).onUnstage('c1'));
-        expect(screen.getByTestId('hazard-hand-c1')).toBeTruthy();
-        // power: the purple die onto the purple card.
-        act(() => boardProps(screen).onStage('c1'));
-        act(() => boardProps(screen).onPower('c1', 'd4'));
-        expect(boardProps(screen).vm.play[0].poweredByDieId).toBe('d4');
-        // apply: SURE FOOTING is a DRAW card, so the reserve feeds the hand.
-        act(() => boardProps(screen).onApply('c1'));
-        expect(screen.getByTestId('hazard-applied-c1')).toBeTruthy();
-        expect(boardProps(screen).vm.hand.map((c) => c.cardId)).toContain('grip');
-        expect(screen.getByTestId('hazard-puzzle-reserve').props.children).not.toBe('2 CARDS IN RESERVE');
-        // no bin: the board gets no discard handler and draws no bin.
-        expect(boardProps(screen).onDiscard).toBeUndefined();
-        expect(screen.queryByTestId('hazard-trash')).toBeNull();
-        // inspect: a hand card opens the live card detail.
-        act(() => boardProps(screen).onInspect(boardProps(screen).vm.hand[0]));
+        // A card with no effect: played, then taken back.
+        const plain = cardsOf(screen).find((c) => c.uid !== 'c1')!.uid;
+        play(screen, plain, 'free');
+        expect(cardsOf(screen).find((c) => c.uid === plain)!.state).toBe('played');
+        fireEvent.press(screen.getByTestId(`hazard-half-${plain}-free`));
+        expect(cardsOf(screen).find((c) => c.uid === plain)!.state).toBe('open');
+        // SURE FOOTING with the purple die: it draws, so it locks and its die is spent.
+        play(screen, 'c1', 'die');
+        expect(screen.getByTestId('hazard-fold-c1')).toBeTruthy();
+        expect(diceOf(screen).find((d) => d.id === 'd4')!.state).toBe('spent');
+        expect(cardsOf(screen).map((c) => c.name)).toContain('Iron Grip');
+        expect(screen.queryByText('2 to draw')).toBeNull();
+        // Holding a card reads it.
+        fireEvent(screen.getByTestId(`hazard-half-${plain}-free`), 'longPress');
         expect(screen.getByTestId('hazard-card-detail')).toBeTruthy();
         fireEvent.press(screen.getByTestId('hazard-card-detail'));
         expect(screen.queryByTestId('hazard-card-detail')).toBeNull();
-        // confirm: the board's CONFIRM resolves the round.
+        // CONFIRM resolves the round, he walks, and the result shows.
         fireEvent.press(screen.getByTestId('hazard-play-button'));
+        expect(screen.queryByTestId('hazard-puzzle-outcome')).toBeNull();
+        toResult(screen);
         expect(screen.getByTestId('hazard-puzzle-outcome')).toBeTruthy();
-    });
-
-    it('has no tap-button view: the resolve reads CONFIRM and no PLAY, BIN, POWER or RETURN button remains (A23)', () => {
-        const { screen } = openHardRisk();
-        expect(screen.getByText('CONFIRM')).toBeTruthy();
-        for (const word of ['PLAY', 'BIN', 'RETURN', 'APPLY']) expect(screen.queryByText(word)).toBeNull();
-        expect(screen.queryByText(/^POWER/)).toBeNull();
-        expect(screen.queryAllByTestId(/^hazard-puzzle-(hand|staged|power|apply|return|bin|stage|confirm)/)).toHaveLength(0);
-        // Staging shows only the live board's own per-card APPLY.
-        act(() => boardProps(screen).onStage('c1'));
-        expect(screen.getAllByText('APPLY')).toHaveLength(1);
-        expect(screen.getByTestId('hazard-apply-c1')).toBeTruthy();
     });
 
     it('when the clock runs out, confirms the board as it stands and pays the outcome', () => {
         const { screen, store } = openHardRisk();
         const before = store.getState().player;
-        act(() => boardProps(screen).onStage('c1'));
         act(() => {
             jest.advanceTimersByTime(59 * HAZARD_PUZZLE_TICK_MS);
         });
@@ -204,6 +202,7 @@ describe('HazardPuzzleDemo', () => {
         act(() => {
             jest.advanceTimersByTime(HAZARD_PUZZLE_TICK_MS);
         });
+        toResult(screen);
         expect(screen.getByTestId('hazard-puzzle-outcome-headline').props.children).toBe('TIME RAN OUT');
         const after = store.getState().player;
         expect(after.experience).toBeGreaterThan(before.experience);
@@ -220,6 +219,7 @@ describe('HazardPuzzleDemo', () => {
         act(() => {
             jest.advanceTimersByTime(60 * HAZARD_PUZZLE_TICK_MS);
         });
+        toResult(screen);
         expect(screen.getByTestId('hazard-puzzle-outcome-headline').props.children).toBe('TIME RAN OUT');
         fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
         fireEvent.press(screen.getByTestId('hazard-puzzle-pick-demo-undercroft-hard'));
@@ -231,6 +231,7 @@ describe('HazardPuzzleDemo', () => {
         act(() => {
             jest.advanceTimersByTime(60 * HAZARD_PUZZLE_TICK_MS);
         });
+        toResult(screen);
         expect(screen.getByTestId('hazard-puzzle-outcome-headline').props.children).toBe('TIME RAN OUT');
         expect(store.getState().player.experience).toBeGreaterThan(xp);
     });
@@ -238,6 +239,7 @@ describe('HazardPuzzleDemo', () => {
     it('a manual CONFIRM resolves at once, without waiting for the clock', () => {
         const { screen } = openHardRisk();
         fireEvent.press(screen.getByTestId('hazard-play-button'));
+        toResult(screen);
         expect(screen.getByTestId('hazard-puzzle-outcome-headline').props.children).toBe('FELL SHORT');
         fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
         expect(screen.getByTestId('hazard-puzzle-list')).toBeTruthy();
@@ -251,7 +253,7 @@ describe('HazardPuzzleDemo', () => {
         // The overlay rolls the layout's own faces, in layout order, and the board under it holds the same dice.
         const layout = getHazardPuzzleLayout('demo-undercroft-hard');
         expect(rolledFaces(screen)).toEqual([...layout.dice]);
-        expect(boardProps(screen).vm.dice.map((d) => d.kind)).toEqual([...layout.dice]);
+        expect(diceOf(screen).map((d) => d.kind)).toEqual([...layout.dice]);
         expect(screen.getAllByTestId(/^hazard-die-d\d+$/)).toHaveLength(layout.dice.length);
         // The clock holds while the roll plays.
         act(() => {
@@ -281,51 +283,36 @@ describe('HazardPuzzleDemo', () => {
         expect(rolledFaces(screen)).toEqual(session.board.dice.map((d) => d.kind));
     });
 
-    it('a DRAW brings the reserve into the hand in reserve order, with the live hand entry, reading no RNG (HP3a A2)', () => {
+    it('a DRAW brings the reserve in reserve order, reading no RNG (HP3a A2)', () => {
         const random = jest.spyOn(Math, 'random');
         const { screen } = openHardRisk();
-        const before = boardProps(screen).vm.hand.map((c) => c.uid);
-        act(() => boardProps(screen).onStage('c1'));
-        act(() => boardProps(screen).onPower('c1', 'd4'));
-        act(() => boardProps(screen).onApply('c1'));
-        const hand = boardProps(screen).vm.hand;
-        const drawn = hand.filter((c) => !before.includes(c.uid));
-        expect(drawn.length).toBeGreaterThan(0);
+        const before = cardsOf(screen).map((c) => c.uid);
+        play(screen, 'c1', 'die');
+        const drawn = cardsOf(screen).filter((c) => !before.includes(c.uid)).sort((a, b) => a.index - b.index);
         // The reserve's own order: the layout's reserve list, from the top.
-        const reserve = getHazardPuzzleLayout('demo-undercroft-hard').reserve;
-        expect(drawn.map((c) => c.cardId)).toEqual(reserve.slice(0, drawn.length));
-        // Each drawn card mounts with the live board's hand-entry animation.
-        for (const card of drawn) {
-            expect(screen.getByTestId(`hazard-hand-${card.uid}`).props.entering).toBeDefined();
-        }
+        const { reserve } = getHazardPuzzleLayout('demo-undercroft-hard');
+        expect(drawn.map((c) => c.name)).toEqual(reserve.slice(0, drawn.length).map((id) => hazardFlatName(getHazardCardDef(id).name)));
+        expect(drawn.length).toBeGreaterThan(0);
         expect(random).not.toHaveBeenCalled();
         random.mockRestore();
     });
 
     it('the board\'s result equals the engine\'s replay of the same moves (HP3a A4)', () => {
         const { screen } = openHardRisk();
-        const moves: HazardPuzzleMove[] = [
+        play(screen, 'c1', 'die');
+        play(screen, 'c2', 'free');
+        const layout = getHazardPuzzleLayout('demo-undercroft-hard');
+        const replay = playHazardPuzzleMoves(createHazardPuzzleSession(layout, 'risk', []), [
             { type: 'stage', uid: 'c1' },
             { type: 'power', uid: 'c1', dieId: 'd4' },
             { type: 'apply', uid: 'c1' },
             { type: 'stage', uid: 'c2' },
-        ];
-        for (const m of moves) {
-            act(() => {
-                const p = boardProps(screen);
-                if (m.type === 'stage') p.onStage(m.uid);
-                else if (m.type === 'power') p.onPower(m.uid, m.dieId);
-                else if (m.type === 'apply') p.onApply(m.uid);
-                else p.onUnstage(m.uid);
-            });
-        }
-        const layout = getHazardPuzzleLayout('demo-undercroft-hard');
-        const replay = playHazardPuzzleMoves(createHazardPuzzleSession(layout, 'risk', []), moves);
-        const vm = boardProps(screen).vm;
-        expect(vm.hand.map((c) => c.uid)).toEqual(replay.board.hand.map((e) => e.uid));
-        expect(vm.play.map((c) => c.uid)).toEqual(replay.board.play.map((e) => e.uid));
-        expect(vm.dice.map((d) => d.id)).toEqual(replay.board.dice.map((d) => d.id));
+        ]);
+        expect(cardsOf(screen).map((c) => c.uid).sort()).toEqual([...replay.board.hand, ...replay.board.play].map((e) => e.uid).sort());
+        expect(diceOf(screen).map((d) => [d.id, d.kind, d.state])).toEqual(replay.board.dice.map((d) => [d.id, d.kind, d.state]));
+        expect(handVM(screen).totals).toEqual(hazardProjectedProgress(replay.board));
         fireEvent.press(screen.getByTestId('hazard-play-button'));
+        toResult(screen);
         const result = confirmHazardPuzzle(replay).result;
         expect(result).not.toBeNull();
         expect(screen.getByTestId('hazard-puzzle-outcome-headline').props.children).toBe(
@@ -346,63 +333,48 @@ describe('HazardPuzzleDemo', () => {
             const random = jest.spyOn(Math, 'random');
             const { screen } = openReroll();
             expect(screen.queryAllByTestId(/^hazard-die-roll-/)).toHaveLength(0);
-            act(() => boardProps(screen).onStage('c1'));
-            act(() => boardProps(screen).onApply('c1'));
+            play(screen, 'c1', 'free');
             // Only the turned die tumbles, and it lands on the first set face.
             expect(screen.getByTestId('hazard-die-roll-d6-1')).toBeTruthy();
             expect(screen.queryAllByTestId(/^hazard-die-roll-/)).toHaveLength(1);
-            expect(boardProps(screen).vm.dice.map((d) => d.kind)).toEqual(['gold', 'red', 'blue']);
+            expect(diceOf(screen).map((d) => d.kind)).toEqual(['gold', 'red', 'blue']);
             expect(random).not.toHaveBeenCalled();
             random.mockRestore();
         });
 
         it('a powered reroll tumbles each die it turns, staggered, onto the next faces in order', () => {
             const { screen } = openReroll();
-            act(() => boardProps(screen).onStage('c1'));
-            act(() => boardProps(screen).onPower('c1', 'd6'));
-            act(() => boardProps(screen).onApply('c1'));
+            play(screen, 'c1', 'die');
             // The purple die powers the card, so the reroll turns the two dice still available.
-            expect(boardProps(screen).vm.dice.map((d) => d.kind)).toEqual(['purple', 'gold', 'gold']);
-            expect(boardProps(screen).dieRolls).toEqual({ d7: { count: 1, order: 0 }, d8: { count: 1, order: 1 } });
+            expect(diceOf(screen).map((d) => d.kind)).toEqual(['purple', 'gold', 'gold']);
+            expect(screen.UNSAFE_getByType(HazardHand).props.dieRolls).toEqual({ d7: { count: 1, order: 0 }, d8: { count: 1, order: 1 } });
             expect(screen.getByTestId('hazard-die-roll-d7-1')).toBeTruthy();
             expect(screen.getByTestId('hazard-die-roll-d8-1')).toBeTruthy();
         });
 
-        it('a gained die arrives in the tray as a live salvage die does', () => {
+        it('a gained die joins the post and does not tumble', () => {
             const { screen } = openReroll();
-            const before = boardProps(screen).vm.dice.map((d) => d.id);
-            act(() => boardProps(screen).onStage('c2'));
-            act(() => boardProps(screen).onApply('c2'));
-            const gained = boardProps(screen).vm.dice.filter((d) => !before.includes(d.id));
+            const before = diceOf(screen).map((d) => d.id);
+            play(screen, 'c2', 'free');
+            const gained = diceOf(screen).filter((d) => !before.includes(d.id));
             expect(gained).toHaveLength(1);
             expect(gained[0]).toMatchObject({ kind: 'purple', temporary: true });
-            // The live tray's arrival: the die mounts with its entry animation and the CONJURED tag, and does not tumble.
-            const chip = screen.getByTestId(`hazard-die-${gained[0].id}`);
-            expect(chip.props.entering).toBeDefined();
-            expect(within(chip).getByText('CONJURED')).toBeTruthy();
+            expect(screen.getByTestId(`hazard-die-${gained[0].id}`)).toBeTruthy();
             expect(screen.queryAllByTestId(/^hazard-die-roll-/)).toHaveLength(0);
         });
 
         it('the board\'s dice equal the engine\'s replay of the same reroll and gain', () => {
             const { screen } = openReroll();
-            const moves: HazardPuzzleMove[] = [
+            play(screen, 'c2', 'free');
+            play(screen, 'c1', 'free');
+            const layout = getHazardPuzzleLayout(REROLL_PUZZLE_ID);
+            const replay = playHazardPuzzleMoves(createHazardPuzzleSession(layout, 'risk', []), [
                 { type: 'stage', uid: 'c2' },
                 { type: 'apply', uid: 'c2' },
                 { type: 'stage', uid: 'c1' },
                 { type: 'apply', uid: 'c1' },
-            ];
-            for (const m of moves) {
-                act(() => {
-                    const p = boardProps(screen);
-                    if (m.type === 'stage') p.onStage(m.uid);
-                    else if (m.type === 'apply') p.onApply(m.uid);
-                });
-            }
-            const layout = getHazardPuzzleLayout(REROLL_PUZZLE_ID);
-            const replay = playHazardPuzzleMoves(createHazardPuzzleSession(layout, 'risk', []), moves);
-            expect(boardProps(screen).vm.dice.map((d) => [d.id, d.kind])).toEqual(
-                replay.board.dice.map((d) => [d.id, d.kind]),
-            );
+            ]);
+            expect(diceOf(screen).map((d) => [d.id, d.kind])).toEqual(replay.board.dice.map((d) => [d.id, d.kind]));
         });
     });
 
@@ -411,7 +383,8 @@ describe('HazardPuzzleDemo', () => {
             <HazardPuzzleDemo initialId="demo-cliff-easy" initialRoute="safe" autoConfirm />,
         );
         const screen = render(tree);
-        expect(screen.getByTestId('hazard-board')).toBeTruthy();
+        expect(screen.getByTestId('hazard-hand-screen')).toBeTruthy();
+        toResult(screen);
         expect(screen.getByTestId('hazard-puzzle-outcome')).toBeTruthy();
     });
 });
@@ -440,14 +413,14 @@ describe('HazardPuzzleDemo — the candidates (HP4d A8)', () => {
         expect(screen.queryByText('None authored yet.')).toBeNull();
     });
 
-    it('picking a candidate skips the route pick and starts the live board on its nominated route, at its intended band clock', () => {
+    it('picking a candidate skips the route pick and starts the board on its nominated route, at its intended band clock', () => {
         const { tree } = withAllProviders(<HazardPuzzleDemo candidates={CANDIDATE_FIXTURE} />);
         const screen = render(tree);
         fireEvent.press(screen.getByTestId('hazard-puzzle-candidate-cand-hard-a'));
         expect(screen.queryByTestId('hazard-route-select')).toBeNull();
         settleRoll();
-        expect(screen.getByTestId('hazard-board')).toBeTruthy();
-        expect(boardProps(screen).vm.routeKey).toBe('safe');
+        expect(screen.getByTestId('hazard-hand-screen')).toBeTruthy();
+        expect(typeof screen.UNSAFE_getByType(HazardHand).props.goal).toBe('number');
         expect(screen.getByTestId('hazard-puzzle-clock').props.children).toBe('1:00');
     });
 
@@ -456,9 +429,10 @@ describe('HazardPuzzleDemo — the candidates (HP4d A8)', () => {
         const screen = render(tree);
         fireEvent.press(screen.getByTestId('hazard-puzzle-candidate-cand-medium-a'));
         settleRoll();
-        expect(boardProps(screen).vm.routeKey).toBe('risk');
+        expect(screen.UNSAFE_getByType(HazardHand).props.goal).toHaveLength(2);
         expect(screen.getByTestId('hazard-puzzle-clock').props.children).toBe('1:15');
         fireEvent.press(screen.getByTestId('hazard-play-button'));
+        toResult(screen);
         expect(screen.getByTestId('hazard-puzzle-outcome')).toBeTruthy();
         fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
         expect(screen.getByTestId('hazard-puzzle-list')).toBeTruthy();
@@ -471,8 +445,9 @@ describe('HazardPuzzleDemo — the candidates (HP4d A8)', () => {
             <HazardPuzzleDemo initialId="cand-easy-b" candidates={CANDIDATE_FIXTURE} autoConfirm />,
         );
         const screen = render(tree);
-        expect(screen.getByTestId('hazard-board')).toBeTruthy();
-        expect(boardProps(screen).vm.routeKey).toBe('risk');
+        expect(screen.getByTestId('hazard-hand-screen')).toBeTruthy();
+        expect(screen.UNSAFE_getByType(HazardHand).props.goal).toHaveLength(2);
+        toResult(screen);
         expect(screen.getByTestId('hazard-puzzle-outcome')).toBeTruthy();
     });
 });

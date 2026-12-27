@@ -91,6 +91,42 @@ export function parseProgress(output) {
   return { tested: Number(last[1]), total: Number(last[2]), survived: Number(last[3]), timedOut: Number(last[4]) }
 }
 
+/**
+ * The tests Stryker names under "One or more tests failed in the initial test run": the lines indented by one tab
+ * (each failure's message is indented by two, or runs on unindented).
+ *
+ * @param {string} output Stryker's console output.
+ * @returns {string[]} the test names, empty when the run failed no test.
+ */
+export function failedTestNames(output) {
+  const plain = String(output).replace(/\x1b\[[0-9;]*m/g, '')
+  const at = plain.indexOf('One or more tests failed in the initial test run:')
+  if (at < 0) return []
+  const names = []
+  for (const line of plain.slice(at).split(/\r?\n/).slice(1)) {
+    if (/\(\d+\) (ERROR|WARN|INFO|DEBUG) /.test(line)) break
+    const name = /^\t([^\t].*)$/.exec(line)?.[1].trim()
+    if (name) names.push(name)
+  }
+  return names
+}
+
+/**
+ * The outcome of a run that left no report: the exit code, Stryker's first two ERROR lines and, when its initial
+ * test run failed, the tests that failed (the first three named).
+ *
+ * @param {number|null} code Stryker's exit code.
+ * @param {string} output Stryker's console output.
+ * @returns {string} the outcome.
+ */
+export function failureOutcome(code, output) {
+  const errors = output.split('\n').filter((l) => /ERROR/.test(l)).slice(0, 2).join(' ').slice(0, 200)
+  const names = failedTestNames(output)
+  const more = names.length > 3 ? ` and ${names.length - 3} more` : ''
+  const failed = names.length ? `; failing: ${names.slice(0, 3).map((n) => clip(n, 120)).join(', ')}${more}` : ''
+  return `failed (exit ${code}): ${errors}${failed}`
+}
+
 const oneLine = (s) => s.replace(/\s+/g, ' ').trim()
 const cell = (s) => String(s).replace(/\|/g, '\\|')
 const clip = (s, n) => (s.length > n ? `${s.slice(0, n - 3)}...` : s)

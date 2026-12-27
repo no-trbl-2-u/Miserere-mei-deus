@@ -26,6 +26,7 @@ import {
     getMapDefinition,
     getRoom,
     hintPrice,
+    holdArrivalRng,
     inspectPoi,
     isSophistTrueName,
     lastWaystone,
@@ -227,8 +228,11 @@ export function labyrinthMoveAction(store: AppStore, to: string): boolean {
     const progress = labyrinthProgressOf(state as unknown as GameState);
     const door = visibleDoors(act, progress, from).find((d) => d.to === to);
     if (!door || door.gated) return false;
+    const world = moveToNode(state.world, to);
     store.setState({
-        world: moveToNode(state.world, to),
+        world,
+        // As the map's own move does: the room owes with this moment's random state.
+        arrivalRng: holdArrivalRng(world),
         labyrinth: recordWalk(progress, from, to),
         labyrinthUi: { session: { ...session, lastRemark: null } },
     });

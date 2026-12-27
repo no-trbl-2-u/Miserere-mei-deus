@@ -212,7 +212,7 @@ describe('selectExplorationViewModel: engine reads', () => {
 // ---------------------------------------------------------------------------
 
 describe('moveTo action: happy path', () => {
-    it('marks the target completed, advances currentNodeId, and unlocks connected nodes', () => {
+    it('advances currentNodeId, leaves a rest open until it is finished, and unlocks connected nodes', () => {
         const store = createAppStore({ adapter: createMemoryAdapter(), overrides: { world: createStartingWorld('breakwater') } });
         const actions = createAppActions(store);
         // The first fight won, so its roads on are open.
@@ -227,7 +227,7 @@ describe('moveTo action: happy path', () => {
         expect(vm.currentNodeId).toBe('bw-w4');
         const byId = Object.fromEntries(vm.nodes.map((n) => [n.id, n]));
         expect(byId['bw-w4'].kind).toBe('current');
-        expect(store.getState().world.currentMap.completedNodes).toContain('bw-w4');
+        expect(store.getState().world.currentMap.completedNodes).not.toContain('bw-w4');
         // The camp's one road on (the causeway elite bw-w5) opens; the keep
         // gate bw-k1 opens only once the player stands past the elite.
         expect(byId['bw-w5'].kind).toBe('available');
@@ -249,7 +249,7 @@ describe('moveTo action: happy path', () => {
 
         actions.moveTo('bw-w2'); // the first fight
         fightOut(store);
-        actions.moveTo('bw-w4'); // the camp — a rest, completed on entry
+        actions.moveTo('bw-w4'); // the camp — a rest, completed once it is finished
 
         const vm = selectExplorationViewModel(store.getState());
         const optionIds = vm.options.map((o) => o.nodeId).sort();
@@ -375,10 +375,10 @@ describe('exploration lifecycle: multi-step navigation', () => {
         actions.moveTo('bw-w4'); // the camp — a rest, completed on entry
 
         const completed = store.getState().world.currentMap.completedNodes;
-        // bw-w2 is an engine `encounter` kind, so it does not complete on
-        // entry (the fight settles it); the camp bw-w4 is a one-shot.
+        // Neither completes on entry: the fight settles bw-w2, and the player's
+        // choice at the camp settles bw-w4.
         expect(completed).not.toContain('bw-w2');
-        expect(completed).toContain('bw-w4');
+        expect(completed).not.toContain('bw-w4');
 
         const vm = selectExplorationViewModel(store.getState());
         const byId = Object.fromEntries(vm.nodes.map((n) => [n.id, n]));
@@ -525,7 +525,7 @@ describe('moveTo action: engine discoveredNodes population (Phase 27)', () => {
 });
 
 describe('resolveCurrentMapEvent: engine consumedNodes population (Phase 27)', () => {
-    it('marks the current node consumed when a non-none event resolves', () => {
+    it('marks a chest consumed when its offer is taken, not when it opens', () => {
         const store = createAppStore({ adapter: createMemoryAdapter(), overrides: { world: bwWorldOn('bw-m2') } });
         const actions = createAppActions(store);
         // Walk to a node before resolving — the starting node may be a
@@ -537,15 +537,13 @@ describe('resolveCurrentMapEvent: engine consumedNodes population (Phase 27)', (
 
         const produced = resolvePastScene(store, actions);
 
+        expect(produced).toBe(true);
+        expect(store.getState().world.currentMap.consumedNodes).toHaveLength(before);
+
+        actions.chooseLootCacheChoiceOffer('item');
         const after = store.getState().world.currentMap.consumedNodes;
-        // If an event was produced, consumedNodes grew by 1; if 'none'
-        // (no event), it should NOT have grown.
-        if (produced) {
-            expect(after.length).toBe(before + 1);
-            expect(after).toContain(store.getState().world.currentMap.currentNode);
-        } else {
-            expect(after.length).toBe(before);
-        }
+        expect(after).toHaveLength(before + 1);
+        expect(after).toContain('bw-m3');
     });
 
     it('does NOT mark consumed when event.kind is “none”', () => {

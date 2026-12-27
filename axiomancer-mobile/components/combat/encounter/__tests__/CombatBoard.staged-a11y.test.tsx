@@ -11,7 +11,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react-native';
 import { describe, expect, it, jest } from '@jest/globals';
 
-import { rollEncounterDice } from '@mechanics';
+import { nextUpgradeId, rollEncounterDice } from '@mechanics';
 import { CombatBoard, type DragController } from '@/components/combat/encounter/CombatBoard';
 import { combatDieA11yLabel } from '@/components/combat/encounter/CombatDie';
 import { buildCombatViewModel } from '@/state/presenters/combat-encounter.engine';
@@ -51,5 +51,32 @@ describe('CombatBoard — the staged card speaks for its socketed die', () => {
         const face = screen.getByTestId('combat-staged-die-face');
         expect(face.props.accessibilityRole).toBeUndefined();
         expect(face.props.accessibilityLabel).toBeUndefined();
+    });
+
+    it('says how many times an upgraded card was upgraded, in the hand, staged and staged with a die', async () => {
+        const up = nextUpgradeId('grey-strike')!;
+        const { store, combat } = startRealFight(REAL_FIGHT_FIXTURE, { player: { knownCards: [up, up, up, up], baseStats: { heart: 8, body: 8, mind: 8 }, health: 200, maxHealth: 200 }, seed: 16 });
+        const s = rollEncounterDice(combat).state;
+        const first = s.dice.findIndex(d => d.state === 'available' && !d.floating && d.face !== 'miss');
+        const dice = s.dice.map((d, i) => (i === first ? { ...d, color: 'body' as const, face: 'mana' as const } : d));
+        const vm = buildCombatViewModel({ ...s, dice });
+        const [held, stagedCard] = vm.hand.filter(c => c.cardId === up);
+
+        const { tree } = withAllProviders(
+            <CombatBoard
+                vm={vm} drag={noopDrag()} stagedUids={[stagedCard.uid]}
+                onApply={jest.fn()} onStage={jest.fn()} onUnstage={jest.fn()} onDiscard={jest.fn()}
+                onSignature={jest.fn()} onEndPhase={jest.fn()} onInspect={jest.fn()}
+            />,
+            { store },
+        );
+        render(tree);
+
+        const label = () => screen.getByTestId(`combat-staged-${stagedCard.uid}`).props.accessibilityLabel as string;
+        expect(screen.getByTestId(`combat-hand-${held.uid}`).props.accessibilityLabel).toContain(', upgraded once, ');
+        expect(label().startsWith(`${stagedCard.name}, upgraded once staged`)).toBe(true);
+        await tapCombatDie(vm.dice.find(d => d.id === dice[first].id)!.id);
+        expect(label()).toContain('BODY');
+        expect(label().startsWith(`${stagedCard.name}, upgraded once staged`)).toBe(true);
     });
 });

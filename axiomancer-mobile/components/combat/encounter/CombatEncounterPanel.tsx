@@ -28,7 +28,7 @@ import Animated, { FadeInDown, useAnimatedStyle, useSharedValue } from 'react-na
 import Svg, { Circle, Defs, Line, Polygon, RadialGradient, Stop } from 'react-native-svg';
 import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, secondDieOffer, resolveThreatPhase,
-    startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll,
+    startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll, payOffBarnacle, BARNACLE_ID,
     getFloatingDiceColors, unbrokenPayoutEvents,
     buildCombatSummary,
     getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled,
@@ -45,6 +45,7 @@ import { type CombatFx } from '@/components/combat/encounter/CombatCombatantPane
 import { CombatDie, combatDieFootprint } from '@/components/combat/encounter/CombatDie';
 import { RASTER_LAYER } from '@/components/combat/encounter/rasterLayer';
 import { CombatSummaryModal } from '@/components/combat/encounter/CombatSummaryModal';
+import { DefeatScreen } from '@/components/combat/encounter/DefeatScreen';
 import { VictoryScreen } from '@/components/combat/encounter/VictoryScreen';
 import { ARENA_PLATES_SHOWN, arenaBackdropFor } from '@/assets/images/combat';
 import { nodeArenaFor } from '@/state/exploration-maps';
@@ -60,7 +61,7 @@ import { buildRevealVM } from '@/state/presenters/encounter-reveal.engine';
 import { fightRecorder } from '@/lib/fightRecorder';
 import { getEncounterEnemyArt } from '@/assets/images/enemies';
 import {
-    buildCombatViewModel, rewardCardVMs, STANCE_COLORS,
+    buildCombatViewModel, effectTipMeta, rewardCardVMs, STANCE_COLORS,
     selectCombatLogHistory, NO_DANGERS_SEEN, signatureInfoLines, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
     COMBAT_BADGE_SIGNATURE, COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, boardGlossA11yParts,
@@ -295,6 +296,10 @@ export function applyHazardOutcome(
     }
     // The run log: the node, the XP, the levels and the drops this fight paid.
     recordFightSettled(store, playerBefore, report ?? null, outcome);
+    // A relic is the whole reward: no draft follows to save the win with what it owes.
+    if (relicOnly) {
+        try { store.getState().save(); } catch { /* persistence must not block the victory screen */ }
+    }
     return fightPaidFrom(playerBefore, (store.getState() as unknown as GameState).player, report?.shillings ?? 0);
 }
 
@@ -655,7 +660,10 @@ export function CombatEncounterPanel({
             // "choose a die to power this card"). `playCombatCard` also
             // advances the momentum wheel and grants its die internally.
             // `x`: the amount chosen for a "SACRIFICE any amount" line.
-            const t = playCombatCard(s, { uid }, power, dieId ?? undefined, undefined, x, secondDieId);
+            // A Barnacle is paid off, not played: a SACRIFICE with no die.
+            const t = s.hand.some((h) => h.uid === uid && h.cardId === BARNACLE_ID)
+                ? payOffBarnacle(s, uid)
+                : playCombatCard(s, { uid }, power, dieId ?? undefined, undefined, x, secondDieId);
             fxRef.current = t.events;
             return t.state;
         });
@@ -918,6 +926,8 @@ export function CombatEncounterPanel({
                         name={revealVM.name}
                         place={revealVM.bossCard.place}
                         eyebrow={revealVM.bossCard.subtitle}
+                        level={revealVM.level}
+                        vitae={revealVM.vitae}
                         hint={BOSS_CARD_HINT}
                         art={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
                         instant={inkInstant}
@@ -1076,7 +1086,7 @@ export function CombatEncounterPanel({
                                     <Text style={styles.detailPlayTag}>{`◇ ${detailCard.detail.freeTag}`}</Text>
                                     <Text style={styles.detailPlayText}>{detailCard.detail.freePill}</Text>
                                 </View>
-                                <View style={[styles.detailPlayRow, styles.detailPlayRowSep]}>
+                                {detailCard.detail.rule ? null : <View style={[styles.detailPlayRow, styles.detailPlayRowSep]}>
                                     <Text style={[styles.detailPlayTag, { color: detailCard.face.categoryColor }]}>{`◆ ${detailCard.detail.paidTag}`}</Text>
                                     <View style={styles.detailPlayBody}>
                                         <OutcomeText
@@ -1086,8 +1096,9 @@ export function CombatEncounterPanel({
                                             bold={[styles.detailPlayText, styles.detailPlayBold, { color: detailCard.face.categoryColor }]}
                                         />
                                     </View>
-                                </View>
+                                </View>}
                             </View>
+                            {detailCard.detail.rule ? <Text style={styles.detailStacks} testID="combat-card-detail-rule">{detailCard.detail.rule}</Text> : null}
                             {/* STACKS stays: whether a status stacks is exactly why a
                                 player replays a card mid-fight.
                                 The ▲/—/▼ legend rides the triplet itself and the
@@ -1131,7 +1142,7 @@ export function CombatEncounterPanel({
                         testID="combat-effect-tip"
                         onPress={() => setTipEffect(null)}
                         accessibilityRole="button"
-                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, tipEffect.noBadge ? null : `intensity ${tipEffect.intensity} · ${tipEffect.duration} turns left`)}
+                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, effectTipMeta(tipEffect))}
                     >
                         <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }]}>
                             {/* corner brackets */}
@@ -1146,9 +1157,7 @@ export function CombatEncounterPanel({
                             {tipEffect.gloss && <Text style={styles.tipGloss}>{tipEffect.gloss}</Text>}
                             {/* A chip with no badge (UNBROKEN, the lamp, the bait) has no stack or clock to print. */}
                             {tipEffect.noBadge ? null : (
-                                <Text style={styles.tipMeta}>
-                                    {`intensity ${tipEffect.intensity} · ${tipEffect.duration} turns left`}
-                                </Text>
+                                <Text style={styles.tipMeta} testID="combat-effect-tip-meta">{effectTipMeta(tipEffect)}</Text>
                             )}
                             <View style={styles.tipBadgeWrap} pointerEvents="none">
                                 <Svg width={128} height={30} viewBox="0 0 128 30">
@@ -1411,9 +1420,28 @@ export function CombatEncounterPanel({
                 />
             )}
 
-            {/* The summary: a defeat, or a spared foe's mercy ending. */}
-            {summary && mercyCheckSettled(live) && !fell && (
-                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} mercyLine={live.mercyCheck === 'spared' ? aftermathLine : undefined} causeLine={causeLine} onClose={handleExit} />
+            {/* A lost fight: the defeat screen, the last turns that lost it. */}
+            {summary && summary.outcome === 'defeat' && mercyCheckSettled(live) && (
+                <DefeatScreen
+                    headline={summary.headline}
+                    defeat={{
+                        foeName: vm.enemy.name,
+                        turn: live.turn,
+                        foeVitae: live.enemy.health,
+                        foeMaxVitae: live.enemy.maxHealth,
+                        playerMaxVitae: live.player.maxHealth,
+                        records: live.turnRecords ?? [],
+                        cause: summary.defeatCause,
+                    }}
+                    foeArt={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
+                    causeLine={causeLine}
+                    onClose={handleExit}
+                />
+            )}
+
+            {/* The summary: a spared foe's mercy ending. */}
+            {summary && summary.outcome !== 'defeat' && mercyCheckSettled(live) && !fell && (
+                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} mercyLine={live.mercyCheck === 'spared' ? aftermathLine : undefined} onClose={handleExit} />
             )}
 
             {/* drag ghost — persistently mounted after the first drag; dragShown

@@ -1,7 +1,8 @@
 /**
  * Hermetic checks on the region lords' search: the shipped library numbers are
  * the search's picks, each move's text says its numbers, the levels and the
- * level a full clear arrives at are pinned, and the choice rule reads the band. No long simulation.
+ * level a full clear arrives at are pinned, the choice rule reads the band, and
+ * each shipped pick still measures inside it.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -9,7 +10,7 @@ import { describe, expect, it } from 'vitest';
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import type { Enemy, EnemyMove } from '../Enemy/types';
 import {
-    chapterFights, lordChoice, greyShortfall, laneDecks, retunedLord,
+    chapterFights, lordChoice, lordGreyRates, greyShortfall, laneDecks, retunedLord,
     GREY_BAND, LORD_BASE, LORD_PICKS, LORD_SLUGS,
 } from './chapter2-4-enemies.cli';
 
@@ -39,6 +40,18 @@ describe('the region lords\' shipped numbers', () => {
                 for (const n of digitsOf(move)) expect(said, `${move.name}: ${move.text}`).toContain(n);
             }
         });
+    }
+
+    for (const slug of ['collier', 'beaconward'] as const) {
+        it(`${slug}: the grey deck still wins inside the band on both seeds`, async () => {
+            const rates: number[] = [];
+            for (const seed of [1, 1001]) {
+                rates.push(...lordGreyRates(slug, LORD_PICKS[slug], 600, [seed]));
+                // A long synchronous run starves the test runner's own messages.
+                await new Promise(resolve => setImmediate(resolve));
+            }
+            expect(greyShortfall(rates), `${slug} grey win rates ${rates.join(', ')}`).toBe(0);
+        }, 120_000);
     }
 
     it('the levels stay put, and a full clear arrives one or two levels under them', () => {

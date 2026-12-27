@@ -51,6 +51,9 @@
 //     "CUT slot" and are not cuts): a KEEP or MERGE or REDRAW of any sitting beats a CUT slot,
 //     and among equals the later sitting wins. `general:` lines (and the lines that continue
 //     one) are family-wide notes, exported as `general`, not slot notes.
+//     Since 2026-12-26 a lane's paste also votes its relics (R), weapon (W), armor (A), icon (I)
+//     and pictures (G, the image prompt too). They are not cards: those lines are skipped here
+//     and live in the ledger alone.
 //   The pitch and the sub-lane name come from the ballot page (SLOTS.role, TABS), the rulings
 //   from the ledger's `## Session 0` section, verbatim.
 //
@@ -247,6 +250,9 @@ export function parseCardVerdictLine(raw, file = '(line)', lineNo = 0) {
   }
 }
 
+/** A paste line about the rest of the lane (relics, weapon, armor, icon, pictures), never a card. */
+const LANE_LINE = /^[RWAIG]-\d{2}: /
+
 /** The fenced pastes of the Verdicts section to { entries, general }. */
 function readPastes(text, file) {
   const entries = []
@@ -269,7 +275,7 @@ function readPastes(text, file) {
         continue
       }
       inGeneral = false
-      if (/^-- .+ --$/.test(t) || /^(REHEARSAL )?BALLOT\b/.test(t)) continue
+      if (/^-- .+ --$/.test(t) || /^(REHEARSAL )?BALLOT\b/.test(t) || LANE_LINE.test(t)) continue
       const k = /^kept (\d+) of \d+(?::.*)?$/.exec(t)
       if (k) {
         claimed = Number(k[1])

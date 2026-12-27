@@ -67,6 +67,7 @@ import {
     type HazardRouteChoiceVM,
     type HazardViewModel,
 } from './hazard.engine';
+import { selectHazardRoadShort, type HazardRoadShortVM } from './hazard-road.engine';
 
 // ---------------------------------------------------------------------------
 // The list
@@ -292,8 +293,8 @@ export function selectHazardPuzzleViewModel(
         meters,
         meterDetail,
         momentumNote: null,
-        hand: board.hand.map((entry) => hazardEntryCardVM(entry, board)),
-        play: board.play.map((entry) => hazardEntryCardVM(entry, board)),
+        hand: board.hand.map((entry) => hazardEntryCardVM(entry, board, { bin: false })),
+        play: board.play.map((entry) => hazardEntryCardVM(entry, board, { bin: false })),
         deckCount: board.drawPile.length,
         discardCount: board.discardPile.length,
         thresholdLadder: hazardThresholdLadder(route, [routeGoal(layout, route)]),
@@ -375,7 +376,9 @@ export interface HazardPuzzleOutcomeVM {
     /** The round's one ledger mark. */
     mark: 'O' | 'X';
     headline: string;
-    reachedLabel: string;
+    /** How much of the goal a clear reached; null on a short road, which says what it was short of instead. */
+    reachedLabel: string | null;
+    short: readonly HazardRoadShortVM[];
     rewards: string[];
     penalties: string[];
 }
@@ -408,8 +411,8 @@ export function selectHazardPuzzleOutcomeVM(
         cleared: result.cleared,
         mark: result.cleared ? 'O' : 'X',
         headline,
-        // Floored, so a short resolve never reads "100%" (p = 199/200 rounds up).
-        reachedLabel: hazardPuzzleReached(Math.floor(result.p * 100)),
+        reachedLabel: result.cleared ? hazardPuzzleReached(100) : null,
+        short: result.cleared ? [] : selectHazardRoadShort(result.goal, result),
         rewards,
         penalties,
     };

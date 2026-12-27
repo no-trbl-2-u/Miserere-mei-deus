@@ -45,7 +45,7 @@ taken — by driving the same store actions the screens use:
 | hazard | median crossing: `complete` tier, ceil(rounds/2) cleared, engine outcome path, first offered card claimed |
 | rest | the free REST offer, claimed |
 | loot-cache | the ITEM offer, claimed |
-| blacksmith | leave unchanged, claimed |
+| blacksmith | leave by its one button; a bill already open is paid |
 | interaction / narration / village / cutscene / gathering | dismissed (the screen pops itself) |
 | travel ("Move to X?") | YES: a crossing reports the map it reached (`crossed:<map>`), a passage the node (`passage:<node>`); a shut way is answered NO (`shut`) |
 | queued item reward | every item confirmed |
@@ -373,7 +373,7 @@ shaping who the player is.
 | Leaf | What it does | Test ids |
 |---|---|---|
 | `DebugCurrencyControl` | +50S, +500S, BROKE (wallet to zero). Lived under PLAYER until 2026-10-16 | `debug-currency-{small-grant,large-grant,broke}` |
-| `DebugRunControls` | SAVE, RESET RUN (keep character), NEW RUN; gallery links to `/devart`, `/devart/rooms` | `debug-run-{save,reset,new}`, `debug-gallery-{enemy-art,rooms}` |
+| `DebugRunControls` | SAVE, RESET RUN (keep character), NEW RUN; gallery links to `/devart`, `/devart/rooms`, `/devart/roads` (the hazard road on each Breakwater goal and its odd cases; `?case=<id>` draws one full size, `?hand=<id>` plays an opening on the two-column screen) | `debug-run-{save,reset,new}`, `debug-gallery-{enemy-art,rooms,roads}` |
 | `DebugLogViewer` | AXM Log ring buffer with level / domain filters and the previous-session tail | `debug-log-viewer`, … |
 
 ## Retired in the 2026-09 audit

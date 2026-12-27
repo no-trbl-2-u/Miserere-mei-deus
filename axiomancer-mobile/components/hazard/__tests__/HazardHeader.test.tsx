@@ -1,5 +1,5 @@
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render } from '@testing-library/react-native';
 
 
 // Mock react-native-reanimated
@@ -40,7 +40,7 @@ jest.mock('react-native-gesture-handler', () => {
 
 
 import type { HazardViewModel } from '@/state/presenters/hazard.engine';
-import { HazardHeader } from '../HazardHeader';
+import { HazardHeader, SCENE_BOTH_H, SCENE_TITLE_H } from '../HazardHeader';
 
 const vm = {
     title: 'Forest Ambush',
@@ -60,6 +60,23 @@ describe('HazardHeader', () => {
         expect(getByText('Round 2')).toBeTruthy();
         expect(getByText('The Ambush Springs')).toBeTruthy();
         expect(getByText('— Cast your dice')).toBeTruthy();
+    });
+
+    it('leaves out a story line the strip no longer holds whole, the note first', () => {
+        const { getByTestId, queryByText } = render(<HazardHeader vm={vm} />);
+        const strip = (height: number) =>
+            fireEvent(getByTestId('hazard-story-strip'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 360, height } } });
+        const shown = () => [queryByText('The Ambush Springs') !== null, queryByText(`— ${vm.boardNote}`) !== null];
+        strip(64);
+        expect(shown()).toEqual([true, true]);
+        strip(SCENE_BOTH_H - 1);
+        expect(shown()).toEqual([true, false]);
+        strip(SCENE_TITLE_H - 1);
+        expect(shown()).toEqual([false, false]);
+        expect(queryByText('Forest Ambush')).toBeTruthy();
+        // The room comes back when the cards leave the play area.
+        strip(64);
+        expect(shown()).toEqual([true, true]);
     });
 
     it('draws the subtitle under the title when the vm has one', () => {

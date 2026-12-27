@@ -36,6 +36,9 @@
  * settles: `settleArrival` below, which `END_COMBAT` runs on a victory.
  * A flee or a defeat only answers the arrival
  * (`answerUnsettledArrival`): the node stays unspent, to be tried again.
+ * A chest, a hazard or a rest that a host plays on its own screen owes the same
+ * way: the host opens it with `openHostedPlace` and ends it with
+ * `settleHostedPlace`, not with the state this function returns.
  * The fight itself is never saved (`currentEncounter` is transient), so a
  * save taken mid-fight must still say what the player owes, or a reload
  * lands past the fight.
@@ -45,7 +48,7 @@
 
 import type { GameState } from '../../Game/types';
 import {
-    revealAdjacent, markNodeConsumed, unlockAdjacent, isHoldingRoads, syncMoveLists, isNodeSpent,
+    revealAdjacent, markNodeConsumed, unlockAdjacent, isHoldingRoads, syncMoveLists, isNodeSpent, completeNode,
 } from '../world.reducer';
 import { getMapDefinition } from '../map.registry';
 import { getRng } from '../../Utils/rng';
@@ -435,6 +438,46 @@ export function settleArrival(state: GameState): GameState {
     const opened = unlockAdjacent(revealAdjacent(map, nodeId), nodeId);
     const settled = markNodeConsumed({ ...opened, pendingArrival: null }, nodeId);
     return { ...state, world: { ...state.world, currentMap: settled } };
+}
+
+/** The kinds a host plays on a screen of its own and settles when the player finishes it. */
+export type HostedPlaceKind = 'hazard' | 'rest' | 'loot-cache';
+
+/**
+ * Opens the place underfoot for a host that plays it on a screen of its own (a
+ * chest, a hazard, a rest) without spending it: the adjacents are revealed and
+ * the arrival is owed until `settleHostedPlace`. No objective ticks here: a save
+ * taken meanwhile opens the place again, and an arrival opened twice counts once.
+ */
+export function openHostedPlace(state: GameState): GameState {
+    const nodeId = state.world.currentMap.currentNode;
+    const revealed = revealAdjacent(state.world.currentMap, nodeId);
+    return { ...state, world: { ...state.world, currentMap: { ...revealed, pendingArrival: nodeId } } };
+}
+
+/**
+ * The player finished the hosted place at `nodeId`: a `reach` objective naming
+ * it ticks, a hazard ticks the hazard objectives of its map (the quests they
+ * complete pay here), the node is spent and its adjacents open, and the
+ * arrival it owed is answered. Names the node, not the cursor, so finishing a
+ * place the player has since stepped off spends that place and no other.
+ * Identity-stable when the current map does not hold the node.
+ */
+export function settleHostedPlace(
+    state: GameState,
+    nodeId: NodeId,
+    kind: HostedPlaceKind,
+    rng: () => number = () => getRng().random(),
+): GameState {
+    const here = state.world.currentMap;
+    if (!getMapDefinition(here.continent, here.name).nodes.some(n => n.id === nodeId)) return state;
+    const reached = advanceReachObjectives(state.quests, nodeId);
+    const quests = kind === 'hazard' ? advanceHazardObjectives(reached, here.name).log : reached;
+    const counted = withQuestLog(state, quests, rng);
+    const world = completeNode(counted.world, nodeId);
+    const opened = unlockAdjacent(revealAdjacent(world.currentMap, nodeId), nodeId);
+    const answered = (opened.pendingArrival ?? null) === nodeId ? { ...opened, pendingArrival: null } : opened;
+    return { ...counted, world: { ...world, currentMap: markNodeConsumed(answered, nodeId) } };
 }
 
 /**

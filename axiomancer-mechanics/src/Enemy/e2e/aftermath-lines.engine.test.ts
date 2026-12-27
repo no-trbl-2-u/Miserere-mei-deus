@@ -76,6 +76,36 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
         expect(missing).toEqual([]);
     });
 
+    // Foes whose lore speaks of a region lord. Any other cross-mention fails.
+    const LORD_MENTIONS = [
+        'enemy-curfew-ringer names The Creditor',
+        'enemy-wreck-picker names The Creditor',
+        'enemy-rimed-climber names The Beaconward',
+        'enemy-tallyman names The Creditor',
+        'enemy-lampwright names The Creditor',
+    ];
+
+    it('no foe\'s lore names another creature, the listed lord mentions aside', () => {
+        const short = (name: string) => name.replace(/^The /, '');
+        const crossed: string[] = [];
+        for (const enemy of EnemyLibrary) {
+            const lore = [
+                enemy.description,
+                ...Object.values(enemy.journalEntry ?? {}),
+                ...Object.values(enemy.mercyEntry ?? {}),
+                ...Object.values(enemy.finalBlowLines ?? {}),
+                ...Object.values(enemy.causeLines ?? {}),
+                ...Object.values(enemy.mercyLines ?? {}),
+            ].join('\n');
+            for (const other of EnemyLibrary) {
+                const name = short(other.name);
+                if (name === short(enemy.name)) continue;
+                if (new RegExp(`\\b${name}\\b`, 'i').test(lore)) crossed.push(`${enemy.id} names ${other.name}`);
+            }
+        }
+        expect(crossed).toEqual(LORD_MENTIONS);
+    });
+
     it('a boss carries no mercy fields: it is never spared', () => {
         const bosses = EnemyLibrary.filter(e => e.difficulty === 'boss');
         expect(bosses.length).toBeGreaterThan(0);

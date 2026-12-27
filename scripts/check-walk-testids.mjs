@@ -23,6 +23,8 @@ export const COMPOSED = {
     'combat-enemy-action-dismiss': 'built at runtime',
     'combat-summary-spare-reward': 'built at runtime',
     'dock-slot-relic-0': 'built at runtime',
+    'pane-outline-relic-0': 'built at runtime',
+    'tab-consumable': 'built at runtime',
     'debug-trigger-encounter-encounter': 'built at runtime',
     'node-bw-k1': 'built at runtime',
     'node-bw-k2': 'built at runtime',

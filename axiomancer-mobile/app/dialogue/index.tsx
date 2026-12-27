@@ -14,6 +14,7 @@
  */
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { ScrollView, Text, View } from 'react-native';
 
@@ -197,7 +198,7 @@ export default function DialogueScreen() {
     );
 
     useEffect(() => {
-        if (!hasEvent && router.canGoBack()) router.back();
+        if (!hasEvent) leaveScreen(router);
     }, [hasEvent, router]);
 
     // Inactive shell — visible for a frame while the router unwinds; never a

@@ -158,19 +158,29 @@ describe('the Charcoal Wood\'s written lines', () => {
         expect(payloadOf('cw-20').prompt).toMatch(/the beacon burns\.$/);
     });
 
-    it('plays the camp, hazard and cache lines word for word on their own nodes', () => {
+    it('plays the camp, hazard and last fight lines word for word on their own nodes', () => {
         const text = (id: string) => JSON.stringify(getNodeEventPool('coastal-continent', 'charcoal-wood', id) ?? {});
         const LINES: ReadonlyArray<readonly [string, string]> = [
             ['cw-3', 'Before the shrine the bowls hold charcoal where a pilgrim once left bread, for here even prayer is paid in fire.'],
             ['cw-9', 'I remember the deer standing in the open like cattle.'],
             ['cw-11', 'You climb and pull it up after you and sleep above the water, and nothing below can reach.'],
             ['cw-15', 'Caleb Sowerby, the burners’ reeve, gives the price before he gives his name.'],
-            ['cw-2', 'Climb the bare wall to the cradle and see what the warden watched for'],
-            ['cw-2', 'Search the warden’s coat where he sat down beside the cradle'],
-            ['cw-13', 'Sit at the cold hearth and read what the hermit scratched above it'],
-            ['cw-13', 'Take what the hermit left on his shelf, and leave the kindling be'],
+            ['cw-19', 'Caves lie in the south where many have entered only to exit as a shadow of who they once were. They went in to wait out the cold.'],
         ];
         for (const [id, line] of LINES) expect(text(id), id).toContain(line);
+    });
+
+    it('gives each tower and hermit cache action to its own choice', () => {
+        const actions = (id: string) =>
+            (getNodeEventPool('coastal-continent', 'charcoal-wood', id)!.entries[0]!.payload as { actions?: unknown }).actions;
+        expect(actions('cw-2')).toEqual({
+            card: 'Climb the bare wall to the cradle and see what the warden watched for',
+            item: 'Search the warden’s coat where he sat down beside the cradle',
+        });
+        expect(actions('cw-13')).toEqual({
+            card: 'Sit at the cold hearth and read what the hermit scratched above it',
+            item: 'Take what the hermit left on his shelf, and leave the kindling be',
+        });
     });
 
     it('carries no [content] placeholder on any node', () => {

@@ -1,0 +1,330 @@
+[
+  {
+    "generated_by": "AI (ChatGPT built-in image generator)",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable.sheet.webp",
+      "enoch-marrable-01.webp",
+      "enoch-marrable-02.webp",
+      "enoch-marrable-03.webp",
+      "enoch-marrable-04.webp",
+      "enoch-marrable-05.webp",
+      "enoch-marrable-06.webp"
+    ],
+    "source": [
+      "../../../../axiomancer-mobile/assets/images/enemies/tallyman.webp",
+      "../../../../axiomancer-mobile/assets/images/enemies/beaconward.webp",
+      "../../../../axiomancer-mobile/assets/images/enemies/creditor.webp",
+      "../../../../axiomancer-mobile/assets/images/enemies/tithe-collector.webp"
+    ],
+    "prompt": "Six full-length variations of Enoch Marrable, keeper of the dark lighthouse. Proud and precise, with an empty lantern cage, smoked spectacles, ink-stained fingers, an upright quill and an open log hanging from waist chains. Prussian blue greatcoat, bone white and tarnished brass in rough brush ink and woodcut hatching on black.",
+    "method": "Generated together on a 1254 × 1254 sheet. Set pixels with all RGB channels at or below 10/255 to black. Cropped in reading order using the source rectangles below, centered horizontally and padded with black to 448 × 672 with 28 pixels below the boots. All WebPs are lossless. No rescaling.",
+    "source_rectangles_xywh": [
+      [
+        134,
+        4,
+        183,
+        599
+      ],
+      [
+        444,
+        17,
+        293,
+        588
+      ],
+      [
+        891,
+        4,
+        233,
+        597
+      ],
+      [
+        108,
+        618,
+        254,
+        619
+      ],
+      [
+        514,
+        611,
+        212,
+        627
+      ],
+      [
+        835,
+        618,
+        340,
+        618
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
+  },
+  {
+    "generated_by": "AI (ChatGPT built-in image generator), derived from original variation 05",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable-closed.sheet.webp",
+      "enoch-marrable-closed-01.webp",
+      "enoch-marrable-closed-02.webp",
+      "enoch-marrable-closed-03.webp",
+      "enoch-marrable-closed-04.webp",
+      "enoch-marrable-closed-05.webp",
+      "enoch-marrable-closed-06.webp"
+    ],
+    "source": "enoch-marrable-05.webp",
+    "prompt": "Change the open logbook to a huge closed, strapped leather ledger with brass buckle, hung by one taut short chain at Enoch's left hip; restore the coat and buttons behind the old book. Six binding variations, all based on original portrait 05.",
+    "method": "Generated six book variants together from a tiled reference of original portrait 05; composited the revised book and adjacent coat/belt areas onto the original to preserve the rest of the figure. Split the approved 1344 × 1344 sheet into equal 448 × 672 portraits in reading order; lossless WebP with no resizing or color changes. Reassembled decoded crops and verified zero differing pixels against the approved sheet.",
+    "source_rectangles_xywh": [
+      [
+        0,
+        0,
+        448,
+        672
+      ],
+      [
+        448,
+        0,
+        448,
+        672
+      ],
+      [
+        896,
+        0,
+        448,
+        672
+      ],
+      [
+        0,
+        672,
+        448,
+        672
+      ],
+      [
+        448,
+        672,
+        448,
+        672
+      ],
+      [
+        896,
+        672,
+        448,
+        672
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
+  },
+  {
+    "generated_by": "AI (ChatGPT built-in image generator) and compositing",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable-chain.sheet.webp",
+      "enoch-marrable-chain-01.webp",
+      "enoch-marrable-chain-02.webp",
+      "enoch-marrable-chain-03.webp",
+      "enoch-marrable-chain-04.webp",
+      "enoch-marrable-chain-05.webp",
+      "enoch-marrable-chain-06.webp"
+    ],
+    "source": [
+      "enoch-marrable-05.webp",
+      "enoch-marrable-closed-05.webp",
+      "enoch-marrable-closed-03.webp"
+    ],
+    "prompt": "Six closed logbooks at Enoch's left hip. One taut chain passes through the binding and emerges below with visible links and a crosspin in 01–04. Horizontal books 01–02 hang from the middle of the upper spine. Vertical books 03–04 hang at an angle from a channel beside the spine. Two alternative bindings hang from a single ring in 05–06.",
+    "method": "Generated six isolated book and chain illustrations using the previous designs as references. Aligned the belt attachment, hand and coat to the original tower-cage portrait. Kept the hanging chain ends vertical as the off-center books tilt. Assembled six opaque lossless 448 × 672 WebPs in reading order. Verified pixel equality between the reassembled portraits and the 1344 × 1344 master.",
+    "source_rectangles_xywh": [
+      [
+        0,
+        0,
+        448,
+        672
+      ],
+      [
+        448,
+        0,
+        448,
+        672
+      ],
+      [
+        896,
+        0,
+        448,
+        672
+      ],
+      [
+        0,
+        672,
+        448,
+        672
+      ],
+      [
+        448,
+        672,
+        448,
+        672
+      ],
+      [
+        896,
+        672,
+        448,
+        672
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
+  },
+  {
+    "generated_by": "AI (ChatGPT built-in image generator) and compositing",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable-maritime.sheet.webp",
+      "enoch-marrable-maritime-01.webp",
+      "enoch-marrable-maritime-02.webp",
+      "enoch-marrable-maritime-03.webp",
+      "enoch-marrable-maritime-04.webp",
+      "enoch-marrable-maritime-05.webp",
+      "enoch-marrable-maritime-06.webp"
+    ],
+    "source": [
+      "enoch-marrable-05.webp",
+      "enoch-marrable-chain-03.webp",
+      "enoch-marrable-chain.sheet.webp"
+    ],
+    "prompt": "Six distinct closed maritime logbooks on the same Enoch portrait. A single chain passes through the book from top to bottom and ends in a toggle in 01–04. The first two are landscape, the next two portrait. The last two hang on a single bolted ring.",
+    "motifs_in_reading_order": [
+      "Anchor",
+      "Waves",
+      "Compass",
+      "Scallop shell",
+      "Porthole",
+      "Crossed straps"
+    ],
+    "method": "Generated the bindings as isolated parts. Aligned the chain tops to the belt and the book faces behind the original hand. Angled the vertical threaded volumes at their spine with the exposed links hanging vertically. Assembled the 1344 × 1344 sheet and cut it into 448 × 672 lossless WebPs. Decoded tiles exactly reconstruct the sheet.",
+    "source_rectangles_xywh": [
+      [
+        0,
+        0,
+        448,
+        672
+      ],
+      [
+        448,
+        0,
+        448,
+        672
+      ],
+      [
+        896,
+        0,
+        448,
+        672
+      ],
+      [
+        0,
+        672,
+        448,
+        672
+      ],
+      [
+        448,
+        672,
+        448,
+        672
+      ],
+      [
+        896,
+        672,
+        448,
+        672
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
+  },
+  {
+    "generated_by": "AI (ChatGPT built-in image generator) and compositing",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable-gothic.sheet.webp",
+      "enoch-marrable-gothic-01.webp",
+      "enoch-marrable-gothic-02.webp",
+      "enoch-marrable-gothic-03.webp",
+      "enoch-marrable-gothic-04.webp",
+      "enoch-marrable-gothic-05.webp",
+      "enoch-marrable-gothic-06.webp"
+    ],
+    "source": [
+      "enoch-marrable-05.webp",
+      "enoch-marrable-chain-03.webp",
+      "enoch-marrable-chain.sheet.webp"
+    ],
+    "prompt": "Six distinct closed gothic logbooks on the same Enoch portrait. A single chain passes through the book from top to bottom and ends in a toggle in 01–04. The first two are landscape, the next two portrait. The last two hang on a single bolted ring.",
+    "motifs_in_reading_order": [
+      "Chapel arches",
+      "Sun",
+      "Lantern cage",
+      "Skull",
+      "Hourglass",
+      "Verdigris scales"
+    ],
+    "method": "Generated the bindings as isolated parts. Aligned the chain tops to the belt and the book faces behind the original hand. Angled the vertical threaded volumes at their spine with the exposed links hanging vertically. Assembled the 1344 × 1344 sheet and cut it into 448 × 672 lossless WebPs. Decoded tiles exactly reconstruct the sheet.",
+    "source_rectangles_xywh": [
+      [
+        0,
+        0,
+        448,
+        672
+      ],
+      [
+        448,
+        0,
+        448,
+        672
+      ],
+      [
+        896,
+        0,
+        448,
+        672
+      ],
+      [
+        0,
+        672,
+        448,
+        672
+      ],
+      [
+        448,
+        672,
+        448,
+        672
+      ],
+      [
+        896,
+        672,
+        448,
+        672
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
+  }
+]

@@ -18,6 +18,8 @@
  *   listStateFixtureIds()       ids in declaration order
  */
 
+import { armorLibrary, weaponLibrary } from '../../Items/equipment.library';
+import { relicLibrary } from '../../Items/relic.library';
 import type { StateFixture } from './state-fixture.types';
 import { FIXTURE_CUTSCENE_EVENT, FIXTURE_NPC, FIXTURE_QUEST_EVENT, FIXTURE_VILLAGE_EVENT } from './fixture-content';
 
@@ -92,6 +94,14 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         stagedEvent: FIXTURE_QUEST_EVENT,
     },
     {
+        id: 'apprentice-owed-cards',
+        description: 'Apprentice on the Breakwater\'s first fight (bw-w2), won, with its card pick still owed (closed before the answer); the map opens /card-reward.',
+        seed: 'fixture-apprentice-owed-cards',
+        preset: 'apprentice',
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w2' },
+        owedCards: ['grey-strike', 'grey-ward'],
+    },
+    {
         id: 'wanderer-bw-keep-gate-offer',
         description: 'Wanderer (L8) on the Breakwater\'s keep gate (bw-k1) with chain steps 1 to 3 turned in and step 4 not yet accepted; `arrive` opens the gate warden\'s offer → /quest (the quest card\'s route shot).',
         seed: 'fixture-wanderer-bw-keep-gate-offer',
@@ -154,6 +164,14 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         seed: 'fixture-apprentice-bw-cache',
         preset: 'apprentice',
         world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-m3' },
+        arrive: true,
+    },
+    {
+        id: 'apprentice-bw-sheds-cache',
+        description: 'Apprentice on the Breakwater\'s boat sheds loot cache (bw-d2), the longest Chapter 1 cache text, standing on the harbour quay scene; `arrive` starts the cache session → /cache.',
+        seed: 'fixture-apprentice-bw-sheds-cache',
+        preset: 'apprentice',
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-d2' },
         arrive: true,
     },
     {
@@ -238,6 +256,29 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         player: { health: 1 },
         dying: true,
         arrive: true,
+    },
+    {
+        id: 'satchel-run-start',
+        description: 'The first moment of a run as The Chosen: the grey weapon and armor and the Suppliant\'s Ring worn, two relic places empty. The satchel\'s bare window and empty grid.',
+        seed: 'fixture-satchel-run-start',
+        character: 'the-chosen',
+    },
+    {
+        id: 'satchel-full',
+        description: 'Wanderer (L8) with every weapon, armor and relic in the libraries, the Cradle Hammer, Bloodward Mail and three relics of two sets worn. The satchel full: coloured panes, every set sign, a grid that scrolls.',
+        seed: 'fixture-satchel-full',
+        preset: 'wanderer',
+        player: {
+            currency: 75,
+            gear: [...weaponLibrary, ...armorLibrary, ...relicLibrary].map(piece => piece.id),
+            worn: [
+                'weapon-cradle-hammer',
+                'armor-bloodward-mail',
+                'relic-thornback-signet',
+                'relic-mirror-brooch',
+                'relic-ruby-signet',
+            ],
+        },
     },
 ]);
 

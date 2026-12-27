@@ -9,8 +9,13 @@
 // (uncapped — the whole hand can stage), drags mana dice onto staged
 // cards, presses PLAY (which auto-applies the staged set), taps
 // through the O/X stamps, the outcome modal, and the rewards ledger —
-// for BOTH routes. Asserts the no-re-cast doctrine (identical die ids
+// for BOTH routes. With four cards staged it checks, on each phone size, that
+// every APPLY and the PLAY disc stand whole and apart. Asserts the no-re-cast doctrine (identical die ids
 // across all three rounds) and the full phase order along the way.
+// Then it opens the puzzle's two-column hand on the dev gallery, checks that
+// every opening is whole at 360 by 740 and 390 by 844, and touches a card
+// three times: shown, played, taken back. Last it plays River meadow, a real
+// puzzle node, to a win by touch.
 //
 // Deterministic: the hazard RNG seed + hazard id are pinned through
 // the dev hooks (`globalThis.__AXM_HAZARD_SEED__` / `__AXM_HAZARD_ID__`)
@@ -30,12 +35,16 @@ import { readFile, mkdir, stat } from 'node:fs/promises'
 import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { openDevSection } from './dev-section.mjs'
+import { BOARD_VIEWPORTS, fitProblems, HAND_IDS, HAND_VIEWPORTS, readBoard, readHand, scrollRule } from './lib/hazard-fit.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
 const EXPORT_DIR = resolve(REPO_ROOT, '.smoke-dist')
 const SHOT_DIR = resolve(REPO_ROOT, 'screenshots/hazard-e2e')
+
+/** The touches that win River meadow, checked against the engine by `hazard-hand.engine.test.ts`. */
+const MEADOW_LINE = JSON.parse(await readFile(resolve(__dirname, 'lib/hazard-meadow-line.json'), 'utf8'))
 
 const VIEWPORT = { width: 390, height: 844 }
 const SEED = 424242
@@ -185,6 +194,25 @@ async function discardCount(page) {
     return match ? Number(match[1]) : 0
 }
 
+/** Four staged cards: every APPLY can be pressed, and PLAY stands whole and clear of them, on each phone size. */
+async function checkBoardFit(page) {
+    const wrong = []
+    for (const viewport of BOARD_VIEWPORTS) {
+        await page.setViewportSize(viewport)
+        await page.waitForTimeout(400)
+        const seen = await readBoard(page)
+        const size = `${viewport.width} by ${viewport.height}`
+        if (seen.applies !== 4) fail(`the board fit needs four staged cards, saw ${seen.applies}`)
+        const problems = [...fitProblems(seen, viewport), ...seen.covered.map((c) => `${c} is covered`)]
+        await shot(page, `board-fit-${viewport.width}x${viewport.height}`)
+        if (problems.length > 0) wrong.push(`the board at ${size}: ${problems.join('; ')}`)
+        else log(`four staged cards fit at ${size}`)
+    }
+    await page.setViewportSize(VIEWPORT)
+    await page.waitForTimeout(400)
+    if (wrong.length > 0) fail(wrong.join('\n'))
+}
+
 async function playOneRound(page, round) {
     const playArea = page.getByTestId('hazard-play-area')
 
@@ -234,6 +262,7 @@ async function playOneRound(page, round) {
     if (staged === 0) fail(`round ${round}: nothing staged`)
     log(`round ${round}: staged ${staged} cards`)
     await shot(page, `round${round}-staged`)
+    if (round === 1) await checkBoardFit(page)
 
     // Drag every usable die onto each staged card until one sticks
     // (the engine rejects colour mismatches — that's part of the test).
@@ -400,6 +429,103 @@ async function playHazard(page, baseUrl, route, seed) {
 // Main
 // ---------------------------------------------------------------------------
 
+/** Opens the two-column hand's gallery case in a dev-tools context. */
+async function openHand(browser, baseUrl, id, viewport) {
+    const context = await browser.newContext({ viewport, reducedMotion: 'reduce' })
+    const page = await context.newPage()
+    await page.addInitScript(() => { globalThis.__AXM_FORCE_DEV_TOOLS__ = true })
+    await page.goto(`${baseUrl}/devart/roads?hand=${id}`, { waitUntil: 'networkidle', timeout: 60000 })
+    await page.getByTestId('hazard-hand-screen').waitFor({ state: 'visible', timeout: 15000 })
+        .catch(() => fail(`the hand gallery never showed ${id}`))
+    await page.evaluate(() => document.fonts.ready)
+    return { context, page }
+}
+
+/** Every opening, and every card there is, whole on both phones the design names. */
+async function checkHandFit(browser, baseUrl) {
+    const wrong = []
+    for (const viewport of HAND_VIEWPORTS) {
+        for (const id of HAND_IDS) {
+            const { context, page } = await openHand(browser, baseUrl, id, viewport)
+            const problems = fitProblems(await readHand(page), viewport, scrollRule(id, viewport))
+            await shot(page, `hand-${id}-${viewport.width}`)
+            if (problems.length > 0) wrong.push(`${id} at ${viewport.width} by ${viewport.height}: ${problems.join('; ')}`)
+            await context.close()
+        }
+        if (wrong.length === 0) log(`the two-column hand fits at ${viewport.width} by ${viewport.height} (${HAND_IDS.length} tables)`)
+    }
+    if (wrong.length > 0) fail(wrong.join('\n'))
+}
+
+/** A first touch shows a half on the road, a second plays it, a third takes it back. */
+async function playTwoTouches(browser, baseUrl) {
+    const { context, page } = await openHand(browser, baseUrl, 'bw-m2', VIEWPORT)
+    const half = page.locator('[data-testid^="hazard-half-"][data-testid$="-free"]').first()
+    const wait = () => page.waitForTimeout(300)
+    await half.click()
+    if (!(await page.getByTestId('hazard-half-gold').count())) fail('a first touch did not show the half')
+    await wait()
+    await half.click()
+    if (!(await page.getByTestId('hazard-half-used').count())) fail('a second touch did not play the half')
+    await wait()
+    await half.click()
+    if (await page.getByTestId('hazard-half-used').count()) fail('a third touch did not take the card back')
+    const wind = page.locator('[data-testid$="-free"][aria-label^="Read the Wind"]').first()
+    await wait()
+    await wind.click()
+    await wait()
+    await wind.click()
+    const fold = page.locator('[data-testid^="hazard-fold-"]')
+    await fold.waitFor({ state: 'visible', timeout: 3000 }).catch(() => fail('a card that cannot come back did not fold'))
+    await shot(page, 'hand-folded')
+    await wait()
+    await fold.click()
+    await fold.waitFor({ state: 'detached', timeout: 3000 }).catch(() => fail('a touch on a folded card did not open it'))
+    await context.close()
+    log('the two-column hand shows, plays, takes back and folds a card')
+}
+
+/**
+ * River meadow (bw-m2) on the real hazard screen, played to a win by touch
+ * alone: the stakes card, each card's two touches, CONFIRM, the walk to the
+ * light, the result, and the way back to the map.
+ */
+async function winRiverMeadow(browser, baseUrl) {
+    const context = await browser.newContext({ viewport: VIEWPORT })
+    const page = await context.newPage()
+    await page.addInitScript(() => { globalThis.__AXM_FORCE_DEV_TOOLS__ = true })
+    await page.goto(`${baseUrl}/exploration?fixture=l30-bw-hazard-arrive`, { waitUntil: 'networkidle', timeout: 60000 })
+    const see = (id, what, timeout = 15000) =>
+        page.getByTestId(id).first().waitFor({ state: 'visible', timeout }).catch(() => fail(`River meadow: ${what} never showed`))
+    await see('hazard-stakes', 'the stakes card')
+    await page.getByTestId('hazard-stakes-face').click()
+    await see('hazard-puzzle-node', 'the board')
+    await page.getByTestId('hazard-dice-roll').waitFor({ state: 'hidden', timeout: 10000 })
+    for (const [name, half] of MEADOW_LINE) {
+        // The first copy that can still be played, before and after its first touch.
+        const can = ':is([aria-label*="Touch to see it"], [aria-label*="Shown on the road"])'
+        const touch = page.locator(`[data-testid$="-${half}"][aria-label^="${name}"]${can}`).first()
+        await touch.click()
+        await see('hazard-road-preview', `${name} on the road`)
+        await page.waitForTimeout(300)
+        await touch.click()
+        await page.getByTestId('hazard-half-gold').waitFor({ state: 'detached', timeout: 3000 }).catch(() => fail(`River meadow: ${name} did not play`))
+        // The cards slide once the finger is up.
+        await page.waitForTimeout(400)
+    }
+    await shot(page, 'meadow-ready')
+    await page.getByTestId('hazard-play-button').click()
+    await see('hazard-road-walk', 'the walk', 2000)
+    if (await page.getByTestId('hazard-puzzle-outcome').count()) fail('River meadow: the result came before the walk')
+    await see('hazard-puzzle-outcome', 'the result', 8000)
+    const headline = (await page.getByTestId('hazard-puzzle-outcome-headline').innerText()).trim()
+    if (headline !== 'CLEARED') fail(`River meadow: the winning line ended "${headline}"`)
+    await page.getByTestId('hazard-puzzle-done').click()
+    await page.waitForURL((url) => url.pathname.startsWith('/exploration'), { timeout: 10000 }).catch(() => fail('River meadow: no way back to the map'))
+    await context.close()
+    log('River meadow won by touch, walked to the light, and back on the map')
+}
+
 async function main() {
     await runExpoExport()
     const { server, baseUrl } = await startStaticServer(EXPORT_DIR)
@@ -419,7 +545,10 @@ async function main() {
             await playHazard(page, baseUrl, route, SEED + (route === 'risk' ? 1 : 0))
             await context.close()
         }
-        log('ALL PASS — both routes played end-to-end')
+        await checkHandFit(browser, baseUrl)
+        await playTwoTouches(browser, baseUrl)
+        await winRiverMeadow(browser, baseUrl)
+        log('ALL PASS — both routes played end-to-end, the two-column hand fits and plays, and River meadow is won by touch')
     } finally {
         await browser.close()
         server.close()

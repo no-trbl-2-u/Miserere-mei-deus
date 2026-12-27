@@ -9,15 +9,19 @@ import type { Card } from '../types';
 /** The BARNACLE word's card: a foe's move puts it in your hand. */
 export const BARNACLE_ID = 'barnacle';
 
+/** What playing a Barnacle costs, as a SACRIFICE. A tuning value. */
+export const BARNACLE_SACRIFICE = 15;
+
 /**
- * BARNACLE: a Curse that holds a hand slot. It cannot be played or scrapped;
- * it falls off when you spend a body die on a card (`combat.engine.ts`).
+ * BARNACLE: a Curse that holds a hand slot. A SACRIFICE pays it off
+ * (`payOffBarnacle`), and a body die spent on another card knocks it off for
+ * nothing (`combat.engine.ts`). It cannot be scrapped.
  */
 export const BARNACLE_CARD: Card = {
     id: BARNACLE_ID,
     name: 'Barnacle',
     color: 'any',
-    description: 'A dead card that holds a hand slot. It cannot be played or scrapped. It falls off when you spend a body die on a card.',
+    description: `A dead card that holds a hand slot. SACRIFICE ${BARNACLE_SACRIFICE} to be rid of it, or spend a body die on another card to knock it off. It cannot be scrapped.`,
     tier: 1, rank: 1, cardType: 'curse', targetType: 'self',
     tags: ['enemy-word', 'curse'],
 };

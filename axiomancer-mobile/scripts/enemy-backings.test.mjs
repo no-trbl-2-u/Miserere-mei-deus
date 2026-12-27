@@ -27,7 +27,7 @@ import sharp from 'sharp'
 
 import {
   BACKINGS, BACKING_TUNING, ENEMIES, backingDir, backingFile, bakeAlpha, dilate, drawnFiles, dropIslands, erode,
-  figureShape, fillHoles, hasTransparency, readAlpha, rosterKeys,
+  figureShape, fillHoles, hasTransparency, provenanceEntry, readAlpha, rosterKeys,
 } from './bake-backings.mjs'
 
 const REGISTRY = fs.readFileSync(path.join(BACKINGS, 'index.ts'), 'utf-8')
@@ -273,4 +273,51 @@ test('the shape steps do what they say', () => {
   assert.equal(erode(filled, 5, 5, 1)[12], 1, 'erode keeps the middle')
   const spark = Uint8Array.from([1, 0, 1, 1])
   assert.deepEqual([...dropIslands(spark, 4, 2)], [0, 0, 1, 1])
+})
+
+test('provenanceEntry takes a still foe licence from the record that covers it, and throws without one', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'backing-provenance-'))
+  try {
+    fs.writeFileSync(path.join(dir, 'provenance.json'), JSON.stringify([
+      { covers: ['other.webp'], license: 'wrong' },
+      { covers: ['still.webp'], license: 'right', license_note: 'note' },
+    ]))
+    const entry = provenanceEntry('still', [path.join(dir, 'still.webp')], dir, '2026-01-01')
+    assert.equal(entry.license, 'right')
+    assert.equal(entry.license_note, 'note')
+    assert.deepEqual(entry.covers, ['still.backing.webp'])
+    assert.throws(() => provenanceEntry('ghost', [path.join(dir, 'ghost.webp')], dir, '2026-01-01'), /Missing provenance for ghost/)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('bakeAlpha closes a narrow gap on an animation cell and leaves it open on a plane over 256px', async () => {
+  // Two blocks three pixels apart: narrow enough for the close to bridge at both sizes.
+  const gapAlpha = async (size) => {
+    const alpha = new Uint8Array(size * size)
+    const mid = Math.floor(size / 2)
+    for (let y = 40; y < size - 40; y++) {
+      for (let x = 40; x < size - 40; x++) if (Math.abs(x - mid) > 1) alpha[y * size + x] = 255
+    }
+    const baked = await bakeAlpha(sharp, { alpha, width: size, height: size })
+    return baked.alpha[mid * size + mid]
+  }
+  assert.equal(await gapAlpha(256), 255, 'a cell is closed')
+  assert.ok(await gapAlpha(300) < VISIBLE, 'a full-size still keeps its gap')
+})
+
+test('every set that records its backing QA states the backing bytes on disk', () => {
+  let checked = 0
+  for (const key of keys) {
+    const file = path.join(ENEMIES, 'anim', key, 'provenance.json')
+    if (!fs.existsSync(file)) continue
+    const qa = JSON.parse(fs.readFileSync(file, 'utf-8'))[0].backing_qa
+    if (!qa) continue
+    checked++
+    const bytes = drawnFiles(key)
+      .reduce((sum, f) => sum + fs.statSync(path.join(backingDir(key), backingFile(f))).size, 0)
+    assert.equal(qa.backingBytes, bytes, `${key}: stale backing_qa.backingBytes`)
+  }
+  assert.ok(checked >= 9, 'the sets with a backing QA record went missing')
 })

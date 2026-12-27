@@ -15,12 +15,15 @@
  * Adding an icon: add a manifest row in the extraction script, run it,
  * give the mark a label here, and add a row to the `AxmIcon` test —
  * never inline a new one-off `<Svg>` icon in a component. An inventory
- * item wears a registry icon through its row in `item-glyphs.ts`. Screens that
+ * item wears a registry icon through its row in `item-glyphs.ts`, and a card
+ * lane its sign through `lane-signs.ts`. The lane signs are the one part drawn
+ * here and not taken from the library (`lane-sign-drafts.ts`). Screens that
  * need the same mark must consume the registry so the art can be
  * upgraded in one place (see `SVG_ASSET_SPEC.md`).
  */
 
 import { GAME_ICON_PATHS, type GameIconName } from './game-icon-paths';
+import { LANE_SIGN_DRAFTS, type LaneSignDraftName } from './lane-sign-drafts';
 
 /** One drawable primitive of an icon, in source order. */
 export interface IconPrimitive {
@@ -74,7 +77,7 @@ export interface AxmIconSpec {
     readonly viewBox: string;
     /** Accessibility label (callers may override per placement). */
     readonly label: string;
-    /** Attribution: `<artist>/<icon>` on game-icons.net. */
+    /** Attribution: `<artist>/<icon>` on game-icons.net, or `miserere/<name>` for the game's own. */
     readonly source: string;
     readonly primitives: readonly IconPrimitive[];
 }
@@ -130,23 +133,29 @@ const ICON_LABELS: Record<GameIconName, string> = {
     'action-settings': 'Cog or settings',
 };
 
-function buildSpecs(): Record<GameIconName, AxmIconSpec> {
-    const out = {} as Record<GameIconName, AxmIconSpec>;
+function spec(geo: { viewBox: string; source: string; ds: readonly string[] }, label: string): AxmIconSpec {
+    return {
+        viewBox: geo.viewBox,
+        label,
+        source: geo.source,
+        primitives: geo.ds.map((d) => ({ d, fill: true })),
+    };
+}
+
+export type AxmIconName = GameIconName | LaneSignDraftName;
+
+function buildSpecs(): Record<AxmIconName, AxmIconSpec> {
+    const out = {} as Record<AxmIconName, AxmIconSpec>;
     for (const name of Object.keys(GAME_ICON_PATHS) as GameIconName[]) {
-        const geo = GAME_ICON_PATHS[name];
-        out[name] = {
-            viewBox: geo.viewBox,
-            label: ICON_LABELS[name],
-            source: geo.source,
-            primitives: geo.ds.map((d) => ({ d, fill: true })),
-        };
+        out[name] = spec(GAME_ICON_PATHS[name], ICON_LABELS[name]);
+    }
+    for (const name of Object.keys(LANE_SIGN_DRAFTS) as LaneSignDraftName[]) {
+        out[name] = spec(LANE_SIGN_DRAFTS[name], LANE_SIGN_DRAFTS[name].label);
     }
     return out;
 }
 
-export const AXM_ICON_SPECS: Record<GameIconName, AxmIconSpec> = buildSpecs();
-
-export type AxmIconName = GameIconName;
+export const AXM_ICON_SPECS: Record<AxmIconName, AxmIconSpec> = buildSpecs();
 
 export const AXM_ICON_NAMES = Object.keys(AXM_ICON_SPECS) as readonly AxmIconName[];
 

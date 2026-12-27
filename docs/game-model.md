@@ -333,9 +333,12 @@ rules.
     next turn. Counter: a banked Reserve die is not on the tray, so it is not
     lost.
   - **BARNACLE** puts a Barnacle Curse in your hand (`barnacle`, outside the
-    player library). It cannot be played or scrapped and holds a slot; it
-    falls off when you spend a body die on a card, one Barnacle per such
-    play. A count, not scaled with level.
+    player library). It holds a slot and cannot be scrapped. Playing it is a
+    SACRIFICE 15 (`BARNACLE_SACRIFICE`, `payOffBarnacle`): it leaves the fight,
+    takes no die and is not a card play, so neither TANGLE nor a curfew stops
+    it. Short of VITAE it takes what is there and leaves 1. A body die spent
+    on another card also knocks one off, for nothing, one per such play. A
+    count, not scaled with level.
   - **SHOCK n** (`debuff_shock`): every DEAL against the bearer deals n more,
     per hit, before VULNERABLE and unscaled by the foe's clock. It lasts 3
     turns; a new SHOCK resets the turns to 3 and adds to n. It works on either
@@ -383,8 +386,8 @@ rules.
   same rule by its player's level; `npm run lane-pacing`, the Atlas and the
   Chapter 1 tuning table show the base ×2.
 - **Ending:** the player wins when the foe's VITAE reaches 0, and only then. The
-  player loses a fight at 0 VITAE or after `MAX_PHASES`
-  = 60. A first loss does not end the run; the next one does (see Death under
+  player loses a fight at 0 VITAE or after round
+  `ROUND_LIMIT` = 60. END shows the rounds left from round 45. A first loss does not end the run; the next one does (see Death under
   The world).
 
 ## VITAE and stats
@@ -584,8 +587,9 @@ levels under each lord; their numbers were set against a player at the lord's le
   per Curse you carry, 8 at his level 8, or 3 BARNACLE with none), The Faithful Gather (MEND 10, SCOUR 1) and
   Hear Me (SEIZED on the Heart and Mind dice). Its DANGERs, in order: Swell
   (3 BARNACLE, then TANGLE 1 per card in hand), Tithe of the Drowned (2
-  BARNACLE, then 3 damage per card in hand; both count the hand after their
-  own BARNACLE) and Pull Under (16 damage, or 24 and MEND 12 under half VITAE).
+  BARNACLE, then 14 damage per card in hand, 23 at his level 8; both count the
+  hand after their own BARNACLE) and Pull Under (32 damage, or 48 and MEND 12
+  under half VITAE).
 
 ## Relics and The Open Hand
 
@@ -619,8 +623,8 @@ levels under each lord; their numbers were set against a player at the lord's le
   Signet, the Carapace Belt and the Suppliant's Ring) the player does not carry and no quest pays
   in that same fight, unless the fight lists drops of its own; the dev menu's relic chips, which wear the relic while a
   position is free, hand over the rest; a relic
-  carried unworn shows NOT WORN in the satchel, its signature off until the
-  player taps WEAR. A new run also wears the grey pair, the Opening Blade and
+  carried unworn sits in the satchel's grid, which lists carried pieces only,
+  its signature off until the player taps WEAR. A new run also wears the grey pair, the Opening Blade and
   the Bracing Coat (`createNewGameState`; a save made before them is not
   granted them). A character wears one weapon, one armor and up to three
   relics (`SLOT_CAPACITY.relic`); any relic fits any relic slot, a relic keeps
@@ -657,6 +661,10 @@ levels under each lord; their numbers were set against a player at the lord's le
   Defender armor, and it opens the bridge. The weapon and the armor are of the
   lane of the relic paid before. The quest names and log lines are T's; the
   four objective lines are still `[content]`.
+- **The run log** (`GameState.runLog`, `Game/run-log.ts`) keeps this run's won
+  fights, falls and finished errands, and the Chronicle lists them newest first.
+  An errand is one questline step, written as it is paid (`settleQuestLog`): turned
+  in, on arrival or on a won fight. So Chapter 1 leaves four.
 - **Several quests at once** (`World/questline.ts`, phase MQ1a): any number
   of questlines run side by side, each reading only its own steps off the
   one quest log; a side quest is a one-step questline turned in at its own
@@ -707,7 +715,8 @@ levels under each lord; their numbers were set against a player at the lord's le
   beside a locked "???" slot). Card removal is the village's.
 - **The village** (one per region, near its exit; `World/Village/`,
   `VILLAGE_TUNING`) is a hub of three counters. A paid rest heals 25% of
-  maximum VITAE for 6 shillings, once per visit. The card shop offers three
+  maximum VITAE for 6 shillings, once per visit; it mends a hazard's scar
+  first, so a scarred player at full VITAE may pay for it. The card shop offers three
   cards from the player's reward pool at 6 shillings each, seeded by the run
   and the node so a village offers the same three all run (each sells once a
   visit), and removes a card for 5, 10, 15 … shillings
@@ -719,7 +728,11 @@ levels under each lord; their numbers were set against a player at the lord's le
 - **The Anvil** (the village's third counter; `ANVIL_VERB_PRICING`,
   `World/Blacksmith/blacksmith.engine.ts`): HONE turns a miss face to mana
   (3 shillings), TEMPER a mana face to special (5), SWAP changes a die's
-  gear (8). This is the only way dice grow. It also upgrades one card a
+  gear (8). This is the only way dice grow. Everything bought waits on one
+  bill, a line for each die, one for the card, one for the iron (`billOf`);
+  a line's cross takes back the last thing done on it
+  (`undoBlacksmith`), and one button pays the bill and leaves
+  (`settleBlacksmith`). It also upgrades one card a
   visit for 5 shillings (Phase UP1e), on the rest site's upgrade screen;
   refused when the purse is short or no card can take another upgrade. Four
   smiths also trade one weapon of their own for 40 shillings and a weapon
@@ -733,7 +746,8 @@ levels under each lord; their numbers were set against a player at the lord's le
 - **The hazard minigame** (`World/Hazard/`): a ten-card deck
   (`hazardLiveDeck()`, `HAZARD_DECK` less its puzzle-only cards) and four dice rolled once; the player fills the route's meters with FORCE
   and ESCAPE cards for shillings or VITAE. A failure scars: maximum VITAE
-  drops (`HAZARD_MAXHP_SCAR`) until the next rest.
+  drops (`HAZARD_MAXHP_SCAR`) until the next rest, at a rest place or an
+  inn (`mendHazardScar`).
 - **The hazard puzzle demos** (`World/Hazard/puzzle/`, dev menu only): a
   hazard played as one fixed round with no roll, on the same cards and dice.
   A layout sets the hand, a reserve the DRAW cards pull from, the dice, a goal
@@ -794,8 +808,14 @@ levels under each lord; their numbers were set against a player at the lord's le
   that fires after its `effect` when a die powers it. `validateHazardCardDef`
   checks these rules and a puzzle refuses a card that fails them. Neither
   utility has a keyword yet. The dev menu's
-  HAZARD PUZZLES board plays them on the live hazard board (the same cards,
-  dice, drag and route select as a live hazard, with no bin) under a per-band clock. The outcome pays XP,
+  HAZARD PUZZLES and the Breakwater's hazard nodes play them on one puzzle
+  board, under a per-band clock: the goal is a road, with a step for each
+  FORCE and a lamp for each ESCAPE, and each card has a free half and a half
+  that takes a die. A first touch on a half shows what it would do, a second
+  plays it with a die picked for the player (its own colour, else yellow), and
+  a touch on a played card takes it back unless it drew, turned or gained
+  something. On CONFIRM he walks the road as far as it was built: to the light,
+  or to where the steps end or the first dark lamp. The outcome pays XP,
   a modest consumable and a region material; full completion adds the purse,
   and falling short costs VITAE. The Breakwater's seven hazard nodes play one
   puzzle each (`BREAKWATER_HAZARD_PUZZLES`, picked from the middle third of

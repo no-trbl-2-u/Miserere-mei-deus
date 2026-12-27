@@ -115,6 +115,15 @@ test('the cache, satchel, quest and death-return screens are in the set', async 
     assert.equal(byName['death-return'].devTools, true)
 })
 
+test('the satchel capture opens Phials, the carried items its fixture holds: Gear holds none', async () => {
+    const { SCREENS } = await import('./critique-drive.mjs')
+    const calls = []
+    await SCREENS.find((s) => s.name === 'satchel').prepare?.({
+        getByTestId: (id) => ({ click: async () => { calls.push(`click ${id}`) } }),
+    })
+    assert.deepEqual(calls, ['click tab-consumable'])
+})
+
 // CRITIQUE pass 114: no pass could see /settings (MU1's MUSIC row).
 test('the settings screen is in the set, cold-enterable', async () => {
     const { SCREENS } = await import('./critique-drive.mjs')

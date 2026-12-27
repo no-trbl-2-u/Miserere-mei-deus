@@ -38,14 +38,17 @@ test('a screen change selects its own route', () => {
     assert.deepEqual(routesForPaths(['axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx'], names).routes, ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'victory-levelled', 'victory-plain'])
     assert.deepEqual(routesForPaths(['axiomancer-mobile/app/combat-encounter/index.tsx'], names).routes, ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'victory-levelled', 'victory-plain'])
     assert.deepEqual(routesForPaths(['axiomancer-mobile/app/devvictory/index.tsx'], names).routes, ['victory-levelled', 'victory-plain'])
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/devlevelup/index.tsx'], names).routes, ['levelup'])
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/components/levelup/StatArch.tsx'], names).routes, ['character', 'levelup'])
     assert.deepEqual(
         routesForPaths(['axiomancer-mobile/components/hazard/HazardBoard.tsx'], names).routes,
-        ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes', 'victory-levelled', 'victory-plain'],
+        ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes', 'hazard-road', 'hazard-roads', 'victory-levelled', 'victory-plain'],
     )
     assert.deepEqual(
         routesForPaths(['axiomancer-mobile/app/devpuzzle/index.tsx'], names).routes,
-        ['devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes'],
+        ['devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes', 'hazard-road', 'hazard-roads'],
     )
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/devart/roads.tsx'], names).routes, ['hazard-road', 'hazard-roads'])
 })
 
 test('the Deck and Settings tabs select only their own route', () => {
@@ -73,7 +76,7 @@ test('several paths select the union', () => {
 })
 
 test('the cache screen selects the three cache shots (plan 174)', () => {
-    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/cache/index.tsx'], names).routes, ['cache', 'cache-card', 'cache-goods'])
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/cache/index.tsx'], names).routes, ['cache', 'cache-card', 'cache-goods', 'cache-sheds', 'cache-sheds-card', 'cache-sheds-goods'])
 })
 
 test('app-wide code, the engine and the lockfile select all', () => {
@@ -107,7 +110,7 @@ test('a changed baseline PNG selects its route; an unknown one selects all', () 
 test('tests, prose and plans render nothing, and a diff of only those selects all', () => {
     const quiet = [
         'axiomancer-mobile/app/(tabs)/memoir/__tests__/memoir.test.tsx',
-        'axiomancer-mobile/components/inventory/SlotBanner.test.tsx',
+        'axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx',
         'plan/steps/01_build_plan.md',
         '.github/workflows/verify-mobile.yml',
         'scripts/ci-e2e-scope.mjs',

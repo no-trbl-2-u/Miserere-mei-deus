@@ -11,9 +11,14 @@
  * The die-gear upgrade surface: HONE (add a mana face), TEMPER (mana face →
  * special face), gear SWAP, and one card UPGRADE a visit on the shared
  * upgrade screen (Phase UP1e). Four smiths also trade their own iron for a
- * weapon the player carries: offer, pick, confirm, result. All rules live in `axiomancer-mechanics`
+ * weapon the player carries: offer, pick, confirm. All rules live in `axiomancer-mechanics`
  * (World/Blacksmith); this screen renders the presenter VM and dispatches
  * store actions only.
+ *
+ * Everything bought stands on one bill at the foot (`SmithBill`), below the
+ * scroller so it never leaves the screen; its one button pays and leaves. The
+ * steps that pick a card or a weapon take the whole screen and have their own
+ * way back, so the foot steps aside for them.
  *
  * Owner-UI doctrine: a cap-violating OR unaffordable offer wears the disabled
  * plate AND names its reason out loud (never a silent no-op) — the reason is
@@ -21,14 +26,16 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
+import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { ScrollView, Text, View } from 'react-native';
 import { Haptics, ImpactFeedbackStyle } from '@/lib/platform/haptics';
 
 import { LeaveRow } from '@/components/LeaveRow';
 import { BrassPlate } from '@/components/blacksmith/BrassPlate';
+import { SmithBill } from '@/components/blacksmith/SmithBill';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
-import { ScreenBg } from '@/components/ScreenBg';
+import { SCREEN_FRAME_INSET, ScreenBg } from '@/components/ScreenBg';
 import { Image } from '@/lib/platform/image';
 import { UPGRADE_FIGURE, keeperPortrait } from '@/assets/images/keepers';
 import { mapBackdropFor } from '@/state/exploration-maps';
@@ -47,7 +54,6 @@ import {
     BLACKSMITH_IRON_CONFIRM_TITLE,
     BLACKSMITH_IRON_PICK_HINT,
     BLACKSMITH_IRON_SECTION_LABEL,
-    blacksmithUpgradedChip,
 } from '@/state/presenters/blacksmith.copy';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
@@ -190,7 +196,7 @@ export default function BlacksmithScreen() {
     const [chosen, setChosen] = useState<BlacksmithDieVM['color']>('heart');
 
     useEffect(() => {
-        if (!vm.active && router.canGoBack()) router.back();
+        if (!vm.active) leaveScreen(router);
     }, [vm.active, router]);
 
     // Inactive shell — visible for a frame while the router unwinds; never a
@@ -311,15 +317,6 @@ export default function BlacksmithScreen() {
                                 ))}
                             </>
                         )}
-
-                        <View style={styles.wide}>
-                            <BrassPlate
-                                accessibilityLabel="Take your dice and leave the anvil"
-                                label="TAKE THEM AND GO"
-                                onPress={actions.leaveBlacksmith}
-                                testID="blacksmith-leave"
-                            />
-                        </View>
                     </View>
                 )}
 
@@ -398,73 +395,33 @@ export default function BlacksmithScreen() {
                     </View>
                 )}
 
-                {vm.phase === 'card' && vm.card !== null && (
-                    <View
-                        style={[styles.card, vm.card.refused && { borderColor: AXM.blood }]}
-                        testID="blacksmith-card"
-                    >
-                        <Text style={[styles.cardTitle, vm.card.refused && { color: AXM.blood }]}>
-                            {vm.card.title}
-                        </Text>
-                        <Text style={styles.body}>{vm.card.body}</Text>
-                        {!vm.card.refused && vm.card.cost > 0 && (
-                            <View style={styles.chipRow}>
-                                <Text style={styles.chip} testID="blacksmith-card-cost">−{vm.card.cost} SHILLINGS</Text>
-                                {vm.card.upgraded !== null ? (
-                                    <Text style={styles.chip} testID="blacksmith-card-upgraded">
-                                        {blacksmithUpgradedChip(vm.card.upgraded.fromName, vm.card.upgraded.toName)}
-                                    </Text>
-                                ) : vm.card.verb === 'iron' && vm.iron?.trade ? (
-                                    <Text style={styles.chip} testID="blacksmith-card-traded">{vm.iron.trade.chip}</Text>
-                                ) : vm.card.color !== null && (
-                                    <Text style={styles.chip}>{vm.card.verb.toUpperCase()} · {vm.card.color.toUpperCase()}</Text>
-                                )}
-                            </View>
-                        )}
-                        {vm.card.verb === 'iron' && !vm.card.refused && vm.iron?.trade?.landingLine ? (
-                            <Text style={styles.body} testID="blacksmith-card-landing">{vm.iron.trade.landingLine}</Text>
-                        ) : null}
+                {vm.phase === 'card' && vm.refusal !== null && (
+                    <View style={[styles.card, { borderColor: AXM.blood }]} testID="blacksmith-card">
+                        <Text style={[styles.cardTitle, { color: AXM.blood }]}>{vm.refusal.title}</Text>
+                        <Text style={styles.body}>{vm.refusal.body}</Text>
                         <View style={styles.wide}>
                             <BrassPlate
                                 accessibilityLabel="Continue"
-                                label={vm.card.refused ? 'HEAR HIM OUT' : 'GOOD'}
+                                label="HEAR HIM OUT"
                                 onPress={actions.continueBlacksmithCard}
                                 testID="blacksmith-continue"
                             />
                         </View>
                     </View>
                 )}
-
-                {vm.phase === 'outcome' && vm.outcome !== null && (
-                    <View style={styles.card} testID="blacksmith-outcome">
-                        <Text style={styles.eyebrow}>THE RECKONING</Text>
-                        <Text style={[styles.cardTitle, { color: AXM.sulfur }]}>WORK DONE</Text>
-                        <View style={styles.chipRow}>
-                            {vm.outcome.chips.map((chip, i) => (
-                                <Text key={i} style={styles.chip}>{chip}</Text>
-                            ))}
-                        </View>
-                        <View style={styles.wide}>
-                            <BrassPlate
-                                accessibilityLabel="Pay the smith and pocket your dice"
-                                label="PAY AND POCKET THEM"
-                                onPress={actions.claimBlacksmithOutcome}
-                                testID="blacksmith-claim"
-                            />
-                        </View>
-                    </View>
-                )}
-
-                {/* Shared bordered control — see LeaveRow. */}
-                {vm.phase === 'forging' && (
-                    <LeaveRow
-                        label="LET THE COALS DIE"
-                        accessibilityLabel="Leave the forge untouched"
-                        onPress={actions.abandonBlacksmith}
-                        testID="blacksmith-abandon"
-                    />
-                )}
             </ScrollView>
+            {vm.phase === 'forging' && (
+                <View style={styles.foot}>
+                    <SmithBill
+                        bill={vm.bill}
+                        onUndo={actions.undoBlacksmith}
+                        onSettle={() => {
+                            hapticImpact(Haptics.ImpactFeedbackStyle.Medium);
+                            actions.settleBlacksmith();
+                        }}
+                    />
+                </View>
+            )}
         </ScreenBg>
     );
 }
@@ -480,6 +437,15 @@ const useStyles = makeStyles((AXM) => ({
         width: '100%',
         maxWidth: SCENE_MAX_WIDTH,
         alignSelf: 'center',
+    },
+    // The foot keeps the scroller's column and clears the vignette below it.
+    foot: {
+        width: '100%',
+        maxWidth: SCENE_MAX_WIDTH,
+        alignSelf: 'center',
+        paddingHorizontal: 14,
+        paddingTop: 8,
+        paddingBottom: SCREEN_FRAME_INSET,
     },
     forge: { flexGrow: 1 },
     topRow: {
@@ -594,16 +560,6 @@ const useStyles = makeStyles((AXM) => ({
         lineHeight: 26,
         color: AXM.parchment,
         marginBottom: 6,
-    },
-    chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 4 },
-    chip: {
-        fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 12,
-        color: AXM.parchment,
-        borderWidth: 1,
-        borderColor: AXM.ash,
-        paddingHorizontal: 5,
-        paddingVertical: 2,
     },
     inactiveWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
     inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },

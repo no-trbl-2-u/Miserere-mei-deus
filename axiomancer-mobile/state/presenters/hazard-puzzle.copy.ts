@@ -39,8 +39,6 @@ export const HAZARD_PUZZLE_STAT_LABEL: Record<HazardPuzzleStat, string> = Object
 
 export const HAZARD_PUZZLE_CONFIRM_LABEL = 'CONFIRM';
 export const HAZARD_PUZZLE_CONFIRM_SUB = 'RESOLVE';
-/** The play area's foot line on the puzzle board (the live board names its PLAY). */
-export const HAZARD_PUZZLE_RESOLVE_HINT = 'drop dice to power cards — CONFIRM resolves the round';
 export const HAZARD_PUZZLE_CLAIM_LABEL = 'CLAIM AND LEAVE ›';
 /** The board's one round, as the live header prints its round count. */
 export const HAZARD_PUZZLE_ROUND_LABEL = 'ROUND I / I';
@@ -93,10 +91,18 @@ export function hazardPuzzleStakesGoal(goal: number | readonly [number, number])
     return `FORCE ${goal[0]} and ESCAPE ${goal[1]} in one round`;
 }
 
-/** The stakes card's goal line: "Goal: Force 18 | Escape 10" (the safe route adds the two in one meter). */
-export function hazardPuzzleStakesGoalLine(goal: number | readonly [number, number]): string {
-    if (typeof goal === 'number') return `Goal: Force + Escape ${goal}`;
-    return `Goal: Force ${goal[0]} | Escape ${goal[1]}`;
+/** A stretch of the stakes card's goal line, with the road's picture for it: a step for Force, a lamp for Escape. */
+export interface HazardPuzzleGoalPart {
+    text: string;
+    picture?: 'step' | 'lamp';
+}
+
+/** The stakes card's goal line, "Goal: Force 18 | Escape 10", in the stretches its pictures stand before (the safe route adds the two in one meter). */
+export function hazardPuzzleStakesGoalParts(goal: number | readonly [number, number]): HazardPuzzleGoalPart[] {
+    if (typeof goal === 'number') {
+        return [{ text: 'Goal:' }, { picture: 'step', text: 'Force' }, { text: '+' }, { picture: 'lamp', text: `Escape ${goal}` }];
+    }
+    return [{ text: 'Goal:' }, { picture: 'step', text: `Force ${goal[0]}` }, { text: '|' }, { picture: 'lamp', text: `Escape ${goal[1]}` }];
 }
 
 /** The stakes card's time line: "Time: 60 secs". */
@@ -143,6 +149,21 @@ export const HAZARD_PUZZLE_TIME_UP = 'TIME RAN OUT';
 export function hazardPuzzleReached(percent: number): string {
     return `${percent}% OF THE GOAL`;
 }
+
+/** The sign over him where the road stops short, and the result panel's line; the picture beside it says of what. */
+export function hazardRoadShort(points: number): string {
+    return `${points} short`;
+}
+
+/** The same as a screen reader says it: which of the two ran out. */
+export const HAZARD_ROAD_SHORT_OF: Record<'force' | 'escape' | 'passage', string> = Object.freeze({
+    force: 'Steps',
+    escape: 'Lamps',
+    passage: 'Steps or lamps',
+});
+
+/** What a touch does while he walks. */
+export const HAZARD_ROAD_WALK_LABEL = 'He walks the road. Touch to see the result.';
 
 export function hazardPuzzleXpChip(xp: number): string {
     return `+${xp} XP`;

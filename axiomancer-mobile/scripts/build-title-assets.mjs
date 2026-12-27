@@ -14,7 +14,8 @@
 //    background, and the title screen opens on the same wordmark at the same
 //    size and place before lifting it into the plate's sky, so the launch reads
 //    as one shot. `SPLASH_WORDMARK_WIDTH` in `state/presenters/title.engine.ts`
-//    must equal app.json's `imageWidth`; a test pins the two together.
+//    must equal app.json's `imageWidth`; a test pins the two together. Its
+//    record is `assets/images/splash-icon.provenance.json`.
 //
 // 2. The launcher icons (`icon.png`, `favicon.png` and the three Android
 //    adaptive layers): a square crop of the title plate around its three
@@ -87,17 +88,20 @@ export function iconBox(crop, sq = ICON_SQUARE) {
   return { left, top, width: side, height: side }
 }
 
-async function renderWordmark(sharp, widthPx) {
+/** What sharp is asked to draw for the wordmark, before the trim and resize. Pure. */
+export function wordmarkTextOptions() {
+  return {
+    text: `<span foreground="#${PARCHMENT.map((c) => c.toString(16).padStart(2, '0')).join('')}">${WORDMARK_TEXT}</span>`,
+    font: `${WORDMARK_FONT} 300`,
+    fontfile: require.resolve(WORDMARK_FONT_FILE),
+    rgba: true,
+    dpi: 72,
+  }
+}
+
+export async function renderWordmark(sharp, widthPx) {
   // Render large, trim to ink, then fit to the target width.
-  const big = await sharp({
-    text: {
-      text: `<span foreground="#${PARCHMENT.map((c) => c.toString(16).padStart(2, '0')).join('')}">${WORDMARK_TEXT}</span>`,
-      font: `${WORDMARK_FONT} 300`,
-      fontfile: require.resolve(WORDMARK_FONT_FILE),
-      rgba: true,
-      dpi: 72,
-    },
-  }).png().toBuffer()
+  const big = await sharp({ text: wordmarkTextOptions() }).png().toBuffer()
   return sharp(big).trim({ threshold: 1 }).resize({ width: widthPx }).png().toBuffer()
 }
 

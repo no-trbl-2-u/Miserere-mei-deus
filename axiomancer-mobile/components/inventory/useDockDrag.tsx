@@ -4,11 +4,11 @@
  * in page coordinates, drop targets measured when a drag begins, and a ghost
  * of the piece's glyph and name that follows the finger.
  *
- * The five dock rows and the satchel list register their views; `end(x, y)`
+ * The five window panes and the satchel list register their views; `end(x, y)`
  * finds the target under the point and `resolveDockDrop` decides what that
  * does. Wears, moves and take-offs go to `onDrop` (the screen dispatches them
- * to the store); a refusal is kept here so the dock can flash the row and show
- * its one-line reason. `(-1, -1)` is a cancelled drag and does nothing.
+ * to the store); a refusal is kept here so the window can outline the pane and
+ * show its one-line reason. `(-1, -1)` is a cancelled drag and does nothing.
  *
  * Gestures come from `gestureFor`: a `Gesture.Pan` that starts only after the
  * pointer has moved past a few points, so a tap and a long press on the same

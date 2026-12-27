@@ -15,7 +15,7 @@
  * Copy and option sets: `state/presenters/settings.engine.ts`.
  */
 
-import React, { useCallback, useState } from 'react';
+import React, { useCallback, useRef, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { DevToolsLink } from '@/components/dev/DevToolsLink';
@@ -32,6 +32,7 @@ import { RulesGlossarySheet } from '@/components/settings/RulesGlossarySheet';
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
 import { ThemeSwitcher } from '@/components/ThemeSwitcher';
+import { TITLE_ROUTE, leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { useSaveSlots, useSaveSlotSummaries } from '@/state/SaveSlotsProvider';
 import {
@@ -86,6 +87,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
     const [creditsOpen, setCreditsOpen] = useState(false);
     const [feedbackOpen, setFeedbackOpen] = useState(false);
     const [thanks, setThanks] = useState(false);
+    const feedbackCloses = useRef(0);
 
     const onReturnToTitle = useCallback(() => {
         void returnToTitle().then(() => router.replace('/?menu=1'));
@@ -102,7 +104,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                 {showClose ? (
                     <Pressable
                         style={styles.backBtn}
-                        onPress={() => router.back()}
+                        onPress={() => leaveScreen(router, TITLE_ROUTE)}
                         accessibilityRole="button"
                         accessibilityLabel={SETTINGS_COPY.back}
                         testID="settings-back"
@@ -250,11 +252,13 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
             <FeedbackSheet
                 visible={feedbackOpen}
                 onSubmit={async (draft) => {
+                    const sentFrom = feedbackCloses.current;
                     const sent = await sendFeedback(draft);
-                    if (sent) { setFeedbackOpen(false); setThanks(true); }
+                    // A send the player closed the sheet on must not close or thank a later one.
+                    if (sent && feedbackCloses.current === sentFrom) { setFeedbackOpen(false); setThanks(true); }
                     return sent;
                 }}
-                onClose={() => setFeedbackOpen(false)}
+                onClose={() => { feedbackCloses.current += 1; setFeedbackOpen(false); }}
             />
 
             <ConfirmSheet

@@ -16,7 +16,7 @@ import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { loadAll } from './card-data.mjs'
-import { FLOOR, cardJudgePrompt, hash, keepIds, parseChoice, skipReason, slotKey } from './card-score.mjs'
+import { FLOOR, cardJudgePrompt, hash, keepIds, parseChoice, pickExamples, skipReason, slotKey } from './card-score.mjs'
 import { DEFAULT_CAP, MODEL, makeModel } from './model.mjs'
 import { MAX_EDITS, applyEdit, parseEdits, planBudget, showEdit } from './round.mjs'
 
@@ -145,8 +145,12 @@ export function runCardRound(ctx) {
     // a draft has no why, so neither card shows one: a blank "Why:" on the draft alone would give it away
     const noWhy = (c) => ({ ...c, why: '-' })
     const order = (keptFirst ? [keptCard(r), draft] : [draft, keptCard(r)]).map(noWhy)
-    const i = parseChoice(model(cardJudgePrompt(r, ctx.rulingsOf(r.family), order)), 2)
-    return i >= 0 && order[i].id !== 'draft'
+    // the judge the floor certified: worked examples from the other families
+    const reply = model(cardJudgePrompt(r, ctx.rulingsOf(r.family), order, pickExamples(records, r.family)))
+    const i = parseChoice(reply, 2)
+    // an unread reply is no score: counting it either way would move the result
+    if (i < 0) throw new Error(`unreadable judge reply for ${slotKey(r)}: ${JSON.stringify(String(reply).slice(0, 60))}`)
+    return order[i].id !== 'draft'
   }
   const scoreTrain = (r, d) => (keptWins(r, d, hash(slotKey(r)) % 2 === 0) ? 0 : 1)
   const scoreHeld = (r, d) => (keptWins(r, d, true) && keptWins(r, d, false) ? 0 : 1)

@@ -105,7 +105,7 @@ describe('the end-of-run checks fire', () => {
         } as unknown as Quest;
         const result = playRun({
             policy: WANDERER_POLICY,
-            seed: 2,
+            seed: 3,
             onStep: (store) => {
                 const here = store.getState().world.currentMap.currentNode;
                 if (planted || (here !== 'bw-b1' && here !== 'bw-b2')) return;
@@ -121,7 +121,7 @@ describe('the end-of-run checks fire', () => {
         expect(found[0]!.message).toMatch(/stranded.*bw-nowhere/);
         const lines = breaksOf([result], null);
         expect(lines.map((b) => b.kind)).toContain('quest-unfinishable');
-        expect(lines.find((b) => b.kind === 'quest-unfinishable')).toMatchObject({ persona: 'wanderer', seed: 2, build: null });
+        expect(lines.find((b) => b.kind === 'quest-unfinishable')).toMatchObject({ persona: 'wanderer', seed: 3, build: null });
     });
 });
 

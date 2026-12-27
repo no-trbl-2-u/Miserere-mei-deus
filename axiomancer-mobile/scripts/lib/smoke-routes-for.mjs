@@ -13,11 +13,12 @@ export const ALL = 'all'
 
 // The reveal and the board behind it: the same fight, two shots.
 const COMBAT = ['combat-encounter', 'combat-board', 'combat-elite', 'combat-boss', 'defeat-panel', 'victory-levelled', 'victory-plain']
-const CACHE = ['cache', 'cache-goods', 'cache-card']
-const HAZARD = ['hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'devpuzzle-list', 'devpuzzle-board', 'devpuzzle-outcome']
+const SATCHEL = ['inventory', 'satchel-run-start', 'satchel-full']
+const CACHE = ['cache', 'cache-goods', 'cache-card', 'cache-sheds', 'cache-sheds-goods', 'cache-sheds-card']
+const HAZARD = ['hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'devpuzzle-list', 'devpuzzle-board', 'devpuzzle-outcome', 'hazard-roads', 'hazard-road']
 // The fixture shots boot on /exploration and wait for the screen its
 // event gate pushes, so the exploration tab is under each of them.
-const VIA_EXPLORATION = ['exploration', 'dialogue', 'village', 'cutscene', 'quest', 'quest-locked', 'quest-paid', 'quest-two-lines', 'travel', 'travel-cave', 'chapter-complete', 'hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'cache', 'cache-goods', 'cache-card']
+const VIA_EXPLORATION = ['exploration', 'dialogue', 'village', 'cutscene', 'quest', 'quest-locked', 'quest-paid', 'quest-two-lines', 'travel', 'travel-cave', 'chapter-complete', 'hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'cache', 'cache-goods', 'cache-card', 'cache-sheds', 'cache-sheds-goods', 'cache-sheds-card']
 
 /**
  * Paths that cannot change a pixel: tests, prose, plans, tooling outside the
@@ -44,9 +45,11 @@ export const NO_RENDER = [
 export const RULES = [
     { test: /^axiomancer-mobile\/app\/index\.tsx$/, routes: ['root'] },
     { test: /^axiomancer-mobile\/components\/TitleScreen\.tsx$/, routes: ['root'] },
-    { test: /^axiomancer-mobile\/app\/\(tabs\)\/character\//, routes: ['character'] },
-    { test: /^axiomancer-mobile\/app\/\(tabs\)\/inventory\//, routes: ['inventory'] },
-    { test: /^axiomancer-mobile\/components\/inventory\//, routes: ['inventory'] },
+    { test: /^axiomancer-mobile\/app\/\(tabs\)\/character\//, routes: ['character', 'levelup'] },
+    { test: /^axiomancer-mobile\/app\/devlevelup\//, routes: ['levelup'] },
+    { test: /^axiomancer-mobile\/components\/levelup\//, routes: ['character', 'levelup'] },
+    { test: /^axiomancer-mobile\/app\/\(tabs\)\/inventory\//, routes: SATCHEL },
+    { test: /^axiomancer-mobile\/components\/inventory\//, routes: SATCHEL },
     { test: /^axiomancer-mobile\/app\/\(tabs\)\/deck\//, routes: ['deck'] },
     { test: /^axiomancer-mobile\/app\/\(tabs\)\/settings\//, routes: ['settings'] },
     { test: /^axiomancer-mobile\/app\/\(tabs\)\/exploration\//, routes: VIA_EXPLORATION },
@@ -74,6 +77,7 @@ export const RULES = [
     // reward host the same screen).
     { test: /^axiomancer-mobile\/components\/upgrade\//, routes: ['rest-upgrade'] },
     { test: /^axiomancer-mobile\/app\/(hazard|devpuzzle)\//, routes: HAZARD },
+    { test: /^axiomancer-mobile\/app\/devart\/roads\.tsx$/, routes: ['hazard-roads', 'hazard-road'] },
     // The combat board draws two hazard glyphs.
     { test: /^axiomancer-mobile\/components\/hazard\//, routes: [...HAZARD, ...COMBAT] },
     // Everything else the bundle reads: the root layout, the tab bar,

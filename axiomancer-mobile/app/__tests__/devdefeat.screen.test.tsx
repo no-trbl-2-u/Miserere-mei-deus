@@ -1,9 +1,10 @@
-// guard-test: pins the dev defeat route's ?line params, which already behave this way on main and had no test.
 /**
- * Hermetic screen test: the defeat screen's dev preview. `?line=1` and
+ * Hermetic screen test: the defeat screen's dev preview. It mounts the defeat
+ * screen on a fixed fight: the Saint Beneath's last five turns, the last blow
+ * framed. `?cause=turn-limit` ends it on the turn limit. `?line=1` and
  * `?line=long` swap the foe's cause line for a test-only one; without the
- * param the screen reads the engine's own cause line. A build without dev
- * tools renders nothing.
+ * param the screen reads the foe's own cause line. A build without dev tools
+ * renders nothing.
  */
 
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
@@ -28,7 +29,8 @@ import { withAllProviders } from '@/test-utils/withAllProviders';
 function mount() {
     return render(withAllProviders(<DevDefeatPreview />).tree);
 }
-const cause = () => String(screen.getByTestId('combat-summary-cause').props.children);
+const cause = () => String(screen.getByTestId('defeat-cause').props.children);
+const textOf = (testID: string) => ([] as unknown[]).concat(screen.getByTestId(testID).props.children).join('');
 
 beforeEach(() => {
     mockDevTools = true;
@@ -41,6 +43,21 @@ describe('/devdefeat', () => {
         mount();
         expect(cause()).not.toMatch(/^TEST LINE/);
         expect(cause().length).toBeGreaterThan(0);
+    });
+
+    it('draws the defeat screen: four earlier turns and the last blow', () => {
+        mount();
+        expect(screen.getByTestId('defeat-screen')).toBeTruthy();
+        for (const t of [10, 11, 12, 13]) expect(screen.getByTestId(`defeat-row-${t}`)).toBeTruthy();
+        expect(textOf('defeat-last-title')).toBe('Communion');
+        expect(screen.getByTestId('defeat-last-curses')).toBeTruthy();
+        expect(screen.getByTestId('combat-summary-close')).toBeTruthy();
+    });
+
+    it('?cause=turn-limit: the last row says the turns ran out', () => {
+        mockParams.cause = 'turn-limit';
+        mount();
+        expect(textOf('defeat-last-title')).toBe('The turns ran out');
     });
 
     it('?line=1: the test cause line', () => {

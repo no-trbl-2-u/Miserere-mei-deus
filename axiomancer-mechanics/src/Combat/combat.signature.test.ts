@@ -107,6 +107,25 @@ describe('A11 · each signature is gated and paid at its own cost', () => {
     });
 });
 
+describe('the Blood Price and Defender signatures read as written', () => {
+    it.each([
+        [CIRCLET, 'Debt Forgiven',
+            'Your next SACRIFICE costs no VITAE. It heals you by the VITAE it would have cost, and it still counts as a SACRIFICE.'],
+        [RUBY, 'Owed in Blood',
+            'Your next SACRIFICE also gives the foe LEECH equal to the VITAE it pays.'],
+        [VEIN, 'Settle Up',
+            "HEAL {heal:5}, then trigger the foe's LEECH: it loses its LEECH now, you HEAL what it lost, and no LEECH turn passes."],
+        [D_SIGNET, 'Lee Shore',
+            'Gain THORNS equal to your GUARD.'],
+        [D_BROOCH, 'Borrowed Light',
+            'Gain REFLECT 50% for 2 turns. It adds to any REFLECT you have.'],
+        [D_BELT, 'Stand the Tide',
+            "Your GUARD isn't lost at the end of the foe's next turn."],
+    ])('%s is %s', (id, name, description) => {
+        expect(getSignatureSkill(id)).toMatchObject({ name, description });
+    });
+});
+
 describe('a relic names the signature it grants', () => {
     it('reads Grants <signature>: on every relic that grants one, so its text cannot drift from the skill', () => {
         const granting = relicLibrary.filter(r => r.grantsSignature);

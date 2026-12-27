@@ -26,7 +26,9 @@ import {
 import type { CacheLootTier, LootCacheChoiceOfferId, LootCacheChoiceOutcome, LootCacheChoiceSession } from '@mechanics';
 import { deckEventPoster, deckEventRunId, deckEventWhere, runDeck, type DeckEventState } from '@/lib/deckEvents';
 
+import { settledPlace } from '../hosted-place';
 import { resolveMinigameSeed } from '../minigame-seeds';
+import { offerCompletedQuestExtrasAction } from '../quest/store-actions';
 import { recordItemGained, recordNodeResolved } from '../run-log';
 import { EMPTY_CACHE_SLICE, type AppStore } from '../store';
 
@@ -47,10 +49,6 @@ declare global {
     var __AXM_CACHE_SEED__: number | undefined;
 }
 
-function setSession(store: AppStore, session: LootCacheChoiceSession | null): void {
-    store.setState({ cache: { session } });
-}
-
 export interface BeginLootCacheChoiceOptions {
     /** The authored node's currency (offered whole by the `item` branch). */
     currency?: number;
@@ -61,6 +59,8 @@ export interface BeginLootCacheChoiceOptions {
     /** Reward depth for the `item` offer's roll — caller derives from the current map. */
     tier?: CacheLootTier;
     seed?: number;
+    /** The map node this cache was reached on; the TAKE spends it. */
+    arrival?: string | null;
 }
 
 /** Start a loot-cache-choice node. One cache at a time. */
@@ -74,21 +74,57 @@ export function beginLootCacheChoiceAction(store: AppStore, options: BeginLootCa
     const itemCandidates = rollCacheReward({ seed, tier, ...(player ? { carrier: player } : {}) });
     const cardCandidate = rollCombatCardRewards(player as Character, cacheCardRng(seed), 1)[0];
 
-    setSession(store, createLootCacheChoiceSession(seed, {
+    const session = createLootCacheChoiceSession(seed, {
         cardCandidate,
         itemCandidates,
         currencyCandidate: options.currency ?? 0,
         description: options.description,
         actions: options.actions,
-    }));
+    });
+    store.setState({ cache: { session, arrival: options.arrival ?? null } });
     return true;
 }
 
-/** offer -> outcome. Commits ONE offer — the other vanishes. */
+/**
+ * offer -> outcome: the TAKE. Commits ONE offer (the other vanishes) and, in the
+ * one write it saves, pays it onto the engine `GameState` and spends the node:
+ * `card` appends the rolled card to the deck, `item` appends the rolled items
+ * and the currency. Closing the game on the ledger keeps what was taken.
+ */
 export function chooseLootCacheChoiceOfferAction(store: AppStore, offer: LootCacheChoiceOfferId): void {
-    const s = store.getState().cache?.session;
-    if (!s) return;
-    setSession(store, engineChooseOffer(s, offer));
+    const slice = store.getState().cache;
+    const s = slice?.session;
+    if (!s || s.phase !== 'offer') return;
+    const taken = engineChooseOffer(s, offer);
+    const outcome = taken.outcome;
+    if (taken.phase !== 'outcome' || !outcome) return;
+
+    const state = store.getState() as unknown as GameState;
+    let player: Character = state.player;
+    if (outcome.chosen === 'card' && outcome.rewardCardId) {
+        player = addRewardCard(player, outcome.rewardCardId);
+    } else if (outcome.chosen === 'item') {
+        player = {
+            ...player,
+            inventory: [...player.inventory, ...(outcome.items as Item[])],
+            currency: player.currency + outcome.currency,
+        };
+    }
+    store.setState({
+        ...settledPlace({ ...state, player }, 'loot-cache', slice?.arrival),
+        cache: { session: taken, arrival: null },
+    } as never);
+    try {
+        store.getState().save();
+    } catch {
+        // Persistence failures must not strand the player on the ledger.
+    }
+
+    postCacheRewardEvent(store, s.cardCandidate, outcome.chosen === 'card' ? outcome.rewardCardId : null);
+    // The run log: the offer taken, and each item of the haul.
+    recordNodeResolved(store, outcome.chosen);
+    if (outcome.chosen === 'item') for (const item of outcome.items as Item[]) recordItemGained(store, item, 'cache');
+    offerCompletedQuestExtrasAction(store, state.quests);
 }
 
 export interface ClaimLootCacheChoiceResult {
@@ -101,47 +137,21 @@ const NOOP_CLAIM: ClaimLootCacheChoiceResult = Object.freeze({
     outcome: null,
 });
 
-/**
- * Confirms the outcome ledger and applies the cache node to the engine
- * `GameState`: `card` appends the rolled card to the deck, `item` appends
- * the rolled items + currency to the inventory. Clears the slice and persists.
- */
+/** MOVE ON: closes the ledger of a cache the TAKE already paid. Names what was taken. */
 export function claimLootCacheChoiceOutcomeAction(store: AppStore): ClaimLootCacheChoiceResult {
     const s = store.getState().cache?.session;
     if (!s || s.phase !== 'outcome' || !s.outcome) return NOOP_CLAIM;
     const done = engineClaim(s);
     if (done.phase !== 'done') return NOOP_CLAIM;
 
-    const outcome = s.outcome;
+    store.setState({ cache: EMPTY_CACHE_SLICE });
+    return { applied: true, outcome: s.outcome };
+}
+
+/** Closes the cache with nothing taken; its node is spent (dev escape). */
+export function abandonCacheAction(store: AppStore): void {
     const state = store.getState() as unknown as GameState;
-    let player: Character = state.player;
-
-    if (outcome.chosen === 'card' && outcome.rewardCardId) {
-        player = addRewardCard(player, outcome.rewardCardId);
-    } else if (outcome.chosen === 'item') {
-        player = {
-            ...player,
-            inventory: [...player.inventory, ...(outcome.items as Item[])],
-            currency: player.currency + outcome.currency,
-        };
-    }
-
-    store.setState({
-        player,
-        cache: EMPTY_CACHE_SLICE,
-    } as never);
-
-    try {
-        store.getState().save();
-    } catch {
-        // Persistence failures must not strand the player on the ledger.
-    }
-
-    postCacheRewardEvent(store, s.cardCandidate, outcome.chosen === 'card' ? outcome.rewardCardId : null);
-    // The run log: the offer taken, and each item of the haul.
-    recordNodeResolved(store, outcome.chosen);
-    if (outcome.chosen === 'item') for (const item of outcome.items as Item[]) recordItemGained(store, item, 'cache');
-    return { applied: true, outcome };
+    store.setState({ ...settledPlace(state, 'loot-cache', store.getState().cache?.arrival), cache: EMPTY_CACHE_SLICE } as never);
 }
 
 /**

@@ -70,8 +70,7 @@ describe('blacksmith work screen (VL1e)', () => {
         expect(r.getByTestId('blacksmith-offer-hone:heart')).toBeTruthy();
         expect(r.getByTestId('blacksmith-offer-temper:heart')).toBeTruthy();
         expect(r.getByTestId('blacksmith-offer-upgrade')).toBeTruthy();
-        expect(r.getByTestId('blacksmith-leave')).toBeTruthy();
-        expect(r.getByTestId('blacksmith-abandon')).toBeTruthy();
+        expect(r.getByTestId('blacksmith-settle')).toBeTruthy();
         // No smith offers a variant today, so SWAP is not drawn.
         expect(r.queryByTestId('blacksmith-swap-swap:anything')).toBeNull();
     });
@@ -100,11 +99,11 @@ describe('blacksmith work screen (VL1e)', () => {
         fireEvent.press(r.getByTestId('blacksmith-tab-mind'));
         fireEvent.press(r.getByTestId('blacksmith-offer-hone:mind'));
 
-        expect(r.getByTestId('blacksmith-card')).toBeTruthy();
-        expect(store.getState().blacksmith.session!.rail.mind.manaFaces).toBe(before + 1);
-        fireEvent.press(r.getByTestId('blacksmith-continue'));
+        // The bench stays open: no notice stands between one work and the next.
+        expect(r.queryByTestId('blacksmith-card')).toBeNull();
         expect(r.getByTestId('blacksmith-forging')).toBeTruthy();
-        expect(r.getByTestId('blacksmith-budget')).toHaveTextContent(/SHILLINGS/);
+        expect(store.getState().blacksmith.session!.rail.mind.manaFaces).toBe(before + 1);
+        expect(r.getByTestId('blacksmith-budget')).toHaveTextContent('97 SHILLINGS');
     });
 
     it('a die with no MISS face has HONE refused: disabled plate, reason named, nothing happens', () => {

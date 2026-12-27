@@ -48,6 +48,9 @@ export { auditRoadReachability, mapPassages } from './road-reachability';
 export { heldRoadTargets, heldRoadPlaces, nodePlace } from './held-roads';
 export { isRoadHeld } from './roads';
 export type { MapPassage, RoadReachabilityAudit } from './road-reachability';
+// The place an errand wants next, and the way there.
+export { questGoalNode, wayTo } from './quest-way';
+export type { Way, WayStep } from './quest-way';
 
 // MapEvents engine.
 // Importing `./MapEvents/content` for its side effect registers every
@@ -71,7 +74,7 @@ export type { BreakwaterEncounterTier } from './MapEvents/arrival-lines';
 export {
     resolveMapEvent,
     settleArrival,
-    answerUnsettledArrival,
+    answerUnsettledArrival, openHostedPlace, settleHostedPlace,
     retreatFromArrival,
     getNodeEventPool,
     getNodePrimaryEventKind,
@@ -81,6 +84,7 @@ export {
     getNodeScene,
     isBeforeScene,
 } from './MapEvents/resolve-map-event';
+export type { HostedPlaceKind } from './MapEvents/resolve-map-event';
 // Travel: the yes to a "move to X?" (phase NK1d).
 export { takeTravel, travelPayloadAt } from './MapEvents/travel';
 export { isTravelOpen } from './MapEvents/handlers';

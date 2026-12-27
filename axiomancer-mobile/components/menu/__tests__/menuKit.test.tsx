@@ -100,4 +100,19 @@ describe('FeedbackSheet', () => {
         expect(screen.queryByTestId('piece-segment-button-selected')).toBeNull();
         expect(screen.queryByTestId('piece-segment-button-idle')).toBeNull();
     });
+
+    it('a send still in flight when the sheet closes leaves no message on the reopened sheet', async () => {
+        let settle: (sent: boolean) => void = noop;
+        const onSubmit = () => new Promise<boolean>((resolve) => { settle = resolve; });
+        const sheet = (visible: boolean) => <FeedbackSheet visible={visible} onSubmit={onSubmit} onClose={noop} />;
+        const tree = render(sheet(true));
+        fireEvent.press(screen.getByTestId('feedback-sheet-kind-bug'));
+        fireEvent.changeText(screen.getByTestId('feedback-sheet-text'), 'the map froze');
+        fireEvent.press(screen.getByTestId('feedback-sheet-submit'));
+        expect(screen.getByTestId('feedback-sheet-status')).toBeTruthy();
+        tree.rerender(sheet(false));
+        tree.rerender(sheet(true));
+        await act(async () => { settle(false); });
+        expect(screen.queryByTestId('feedback-sheet-status')).toBeNull();
+    });
 });

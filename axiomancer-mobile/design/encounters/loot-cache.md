@@ -30,9 +30,55 @@ onto the screen — no sub-flows, no picker sheets:
 
 | Engine phase | Screen state |
 |---|---|
-| `offer` | The title, the cache's flavour line, and two offer buttons: TAKE A CARD / TAKE THE GOODS |
+| `offer` | The place with the chest, the title and purse over it; below it the cache's flavour line and two offer buttons: TAKE A CARD / TAKE THE GOODS |
 | `outcome` | Outcome panel with the settled grant (none for sacrifice) + a claim button |
 | `done` | *(auto-exit)* |
+
+---
+
+## The place (the picture band)
+
+The band is the place the cache was found, not a box with a picture in it.
+One scene picture runs edge to edge from the top of the screen (under the
+status bar) and fades into the screen black at its foot; the closed chest
+stands in front on a soft shadow; the title and the purse sit over the top
+on a short dark fade. Nothing in it is touchable.
+
+The scene comes from one table, `assets/images/treasure/cache-scenes.ts`
+(`CACHE_SCENE_BY_NODE`, map node id to a `CUTSCENE_SCENES` id):
+
+| Cache | Scene |
+|---|---|
+| `bw-h8` pier end | `harbour-quay` |
+| `bw-d2` boat sheds | `harbour-quay` (no picture of its own) |
+| `bw-m3` riverbank | `river-bridge` |
+| `bw-d5` old watchtower | `old-watchtower` |
+| `bw-p3` high pass | `high-pass` |
+
+A cache with no row (the six later caches) keeps the map's plate behind the
+chest. Adding a row is the whole change once T has a picture. A test fails a
+row for a node that is no cache.
+
+**Height.** On the choice the scene takes the height the words leave:
+`SCENE_MAX_HEIGHT` 488 pt at most, `SCENE_MIN_HEIGHT` 200 pt at least (the
+status bar's inset on top of both). The flavour line and the two rows sit
+below it in a plain view, never a scroll, so both TAKE buttons are on
+screen on a 360 x 740 phone even with the longest Chapter 1 text (the boat
+sheds). After the take the band is a fixed 240 pt and the goods scroll
+under it.
+
+| Moment | With a scene row | With no row |
+|---|---|---|
+| `choice` | scene, chest in front | map plate, chest in front |
+| `goods` | scene stays, the gold hoard where the chest stood | map plate, the hoard |
+| `card` | the scene alone | the stand-in cave picture, whole |
+
+testIDs: `cache-scene` (the scene picture, present only with a row),
+`cache-picture` (the chest or hoard, or the stand-in cave), `cache-shadow`,
+`cache-fade-top`, `cache-fade-bottom`. Shots: `cache-sheds`,
+`cache-sheds-goods` and `cache-sheds-card` (fixture
+`apprentice-bw-sheds-cache`) beside the cave cache's `cache`, `cache-goods`
+and `cache-card`.
 
 ---
 

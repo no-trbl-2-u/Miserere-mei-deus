@@ -23,7 +23,7 @@ import { fileURLToPath } from 'node:url'
 import { probeArgs } from './args.mjs'
 import { eventsOf, shardOf } from './glue.mjs'
 import { grade } from './grade.mjs'
-import { REPORT_PATH, writeReport } from './report.mjs'
+import { REPORT_PATH, finishRun } from './report.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const args = process.argv.slice(2)
@@ -53,11 +53,7 @@ for (const route of routes) {
   console.log(`${result.pass ? 'PASS' : 'FAIL'}  ${route.id}${result.reason ? `  ${result.reason}` : ''}`)
 }
 console.log(`${routes.length - failed}/${routes.length} passed`)
-if (only.length) {
-  console.log(`${REPORT_PATH} not written: only a run of every sentence writes it`)
-} else {
-  const head = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' })
-  writeReport(ROOT, { date: new Date().toISOString().slice(0, 10), commit: head.stdout.trim() || 'unknown', results })
-  console.log(`wrote ${REPORT_PATH}`)
-}
+const head = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' })
+const written = finishRun(ROOT, only, { date: new Date().toISOString().slice(0, 10), commit: head.stdout.trim() || 'unknown', results })
+console.log(written ? `wrote ${REPORT_PATH}` : `${REPORT_PATH} not written: only a run of every sentence writes it`)
 process.exit(failed ? 1 : 0)

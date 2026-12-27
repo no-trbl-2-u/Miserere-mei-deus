@@ -1,7 +1,7 @@
 /**
  * The Narrator's lines that sit on screens whose presenters are mostly logic:
  * the event modal's fallback bodies, the hazard board's outcome lines, the
- * Story page's empty lines and the sealed node's tip. They
+ * Story page's empty lines and the map's out-of-reach tips. They
  * live here, in a copy file, so the prose lint reads them and a change to one
  * waits for T like any other game writing; the presenters import them.
  */
@@ -35,5 +35,8 @@ export const STORY_ROW_EMPTY_LINE = 'Nothing told yet.';
 /** The Story page's line before anything is told. */
 export const STORY_PAGE_EMPTY_LINE = 'Nothing is told yet. The telling starts at the sea, and it keeps the count of every step you take from there.';
 
-/** The tip a tap on a sealed map node shows. */
-export const SEALED_NODE_TIP = 'This path is sealed. I will not say for how long.';
+/** The tip a tap on a map node shows when a walk can reach the place beside it. */
+export const FAR_NODE_TIP = 'Too far from here. Walk to the place beside it first.';
+
+/** The tip a tap on a map node shows when no walk leads up to it. */
+export const NO_ROAD_NODE_TIP = 'No road you have walked leads there.';

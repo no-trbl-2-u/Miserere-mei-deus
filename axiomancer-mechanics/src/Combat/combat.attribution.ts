@@ -105,7 +105,7 @@ export function buildCombatSummary(state: CombatEncounterState): CombatSummary {
     // it as a mercy ending: its own headline and purple `OUTCOME_COLOR`.
     const outcome = state.mercyCheck === 'spared' ? 'mercy' : (state.finalOutcome ?? 'defeat');
     // Work on clones — dotDamage is (re)derived from the log, not from state.
-    const rows = Object.values(state.attribution).map(r => ({ ...r, dotDamage: 0 }));
+    const rows: CombatAttributionRow[] = Object.values(state.attribution).map(r => ({ ...r, dotDamage: 0 }));
     const byCard = new Map(rows.map(r => [r.cardId, r]));
     // effectId → applying card (last applier wins on re-application).
     const effectToCard = new Map<string, string>();
@@ -113,15 +113,18 @@ export function buildCombatSummary(state: CombatEncounterState): CombatSummary {
 
     let totalDotDamage = 0;
     let lingering = 0;
+    const plays = new Map<string, number>();
     for (const ev of state.log) {
+        if (ev.kind === 'card-played') plays.set(ev.cardId, (plays.get(ev.cardId) ?? 0) + 1);
         if (ev.kind !== 'dot-tick' || ev.target !== 'enemy') continue;
         totalDotDamage += ev.amount;
         const row = byCard.get(effectToCard.get(ev.effectId) ?? '');
         if (row) row.dotDamage += ev.amount;
         else lingering += ev.amount;
     }
+    for (const r of rows) r.plays = plays.get(r.cardId) ?? 0;
     if (lingering > 0) {
-        const row = { cardId: LINGERING_ROW_ID, name: 'Lingering afflictions', dotDamage: lingering, damageDealt: 0, phases: 0 };
+        const row = { cardId: LINGERING_ROW_ID, name: 'Lingering afflictions', dotDamage: lingering, damageDealt: 0, phases: 0, plays: 0 };
         rows.push(row);
     }
 

@@ -28,6 +28,13 @@
        token (the text is copied to paste to Claude), or "Generate" and
        copy the plain-text sheet.
   Unticked cards are CUT by default.
+
+  The rest of the lane (T, 2026-12-26): a new lane's ballot also carries its
+  three relics, its weapon, its armor and its icon, five pitches each, on three
+  tabs (Relics, Weapon + armor, Icon), with the pictures the repo already holds and one box that asks
+  for an image prompt. They are the LANE_* arrays and PICTURES below. Each is a
+  `.pick` box under an id the kit and the Worker already take, so they save,
+  load and submit as a card does.
 -->
 <style>
   /* ---- Colour tokens (light default, dark via media query or toggle) ---- */
@@ -115,6 +122,29 @@
   .pick { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; accent-color: var(--sel); }
   .top { padding-right: 26px; }
 
+  /* ---- The rest of the lane: relics, weapon, armor, icon ---- */
+  .slot .role b { color: var(--ink); }
+  label.card.item { min-height: 0; }
+  .tag.cost { background: var(--accent); }
+  .tag.plain { background: var(--muted); }
+  .look { margin: 6px 0 0; font-size: .88rem; color: var(--muted); }
+  .look b { color: var(--ink); }
+  .pics { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 10px; }
+  label.card.pic { min-height: 0; padding: 6px; }
+  label.card.pic img { width: 100%; aspect-ratio: 1; object-fit: contain; display: block; border-radius: 6px; background: #17110d; }
+  label.card.pic .cap { font-size: .78rem; color: var(--muted); margin-top: 4px; }
+  .sub3 { font-size: .95rem; margin: 14px 0 6px; }
+  label.ask { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; margin: 8px 0;
+              padding: 14px; background: var(--card); border: 2px dashed var(--accent); border-radius: 10px; }
+  label.ask .pick { position: static; flex: none; width: 26px; height: 26px; margin: 0; }
+  label.ask b { display: block; color: var(--ink); font-size: 1.05rem; }
+  label.ask span { color: var(--muted); font-size: .9rem; }
+  .signs { display: flex; align-items: center; gap: 16px; margin: 10px 0; }
+  .signs svg { display: block; }
+  .beside { display: flex; flex-wrap: wrap; gap: 14px; margin: 8px 0 0; }
+  .beside div { text-align: center; font-size: .78rem; color: var(--muted); }
+  .beside svg { display: block; margin: 0 auto 2px; }
+
   .banner { margin: 0 0 10px; padding: 8px 10px; border: 2px dashed var(--accent); border-radius: 6px; color: var(--accent); }
   /* ---- Tabs ---- */
   .tabs { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
@@ -124,6 +154,13 @@
   .tabs .n { font-size: .8rem; opacity: .8; margin-left: 4px; }
   .family { font-size: .85rem; color: var(--muted); margin-left: auto; }
   .panel[hidden] { display: none; }
+  /* On a phone the six tabs sit three to a row, count under the name, all in view. */
+  @media (max-width: 640px) {
+    .tabs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; }
+    .tabs button { padding: 5px 2px; font-size: .88rem; line-height: 1.2; min-height: 44px; }
+    .tabs .n { display: block; margin: 0; }
+    .note { font-size: 16px; }
+  }
   .blurb { color: var(--muted); margin: 10px 0 0; }
   .tally { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
   /* ---- Footer / output ---- */
@@ -144,14 +181,16 @@
   <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
   <p class="banner" role="note"><b>BALLOT SHELL</b> — sample candidates only. Copy this file to start a family's ballot; nothing here ships.</p>
   <h1>The Family — ballot</h1>
-  <p class="sub">Family: the one-line fantasy. Three sub-lanes, one per tab: Payoff, Engine, Misc. Each has 10 slots × 3 candidates (90 cards in all); the target is about 1 survivor per slot, 30 in all.</p>
+  <p class="sub">Family: the one-line fantasy. Six tabs. <b>Cards:</b> Payoff, Engine and Misc, 10 slots × 3 candidates each (90 in all); the target is about 1 survivor per slot, 30 in all. <b>The rest of the lane:</b> 3 relics, 1 weapon, 1 armor and 1 icon, 5 pitches each; the target is 1 of each five.</p>
   <p class="legend">
     <b>Tick</b> each card you keep. Ticking two in one slot means "merge". <b>Unticked = CUT</b>.
     Use a slot's note box for a TWEAK (one number), a merge rule, or a colour change ("make it blue").<br>
     <b>DEAL</b>: damage. <b>GUARD</b>: block. <b>HEAL</b>: restore VITAE. <b>VULNERABLE</b>: the foe takes more damage from DEALs.
     Numbers are base values before stat scaling. For reference, A Plain Blow is FREE DEAL 2 / PAID DEAL 5.<br>
     <b>Globals:</b> FREE ⏳3 = in play 3 turns, PAID ∞ = rest of combat; all open on ⟳ start of your turn. A PAID line shows only what changes.
-    <b>Scrap floor:</b> no line gives only "gain 1 Conviction".
+    <b>Scrap floor:</b> no line gives only "gain 1 Conviction".<br>
+    <b>Relics, weapon, armor:</b> the effects are the pitch; names come after the vote. <b>◆</b> is what a relic's skill costs in Conviction.
+    A picture is optional: tick one to use it, or tick "Write me an image prompt" on the Relics tab.
   </p>
 </header>
 
@@ -187,6 +226,7 @@ const LIKED_BOX = true;
 const TABS = [
   { key: 'P', name: 'Payoff', blurb: 'What the family is paid for doing its thing.' },
   { key: 'E', name: 'Engine', blurb: 'What sets the family\'s thing up and makes it grow.' },
+  { key: 'M', name: 'Misc', blurb: 'Utility around it.' },
 ];
 
 const SLOTS = [
@@ -196,6 +236,8 @@ const SLOTS = [
   // Engine
   { slot: 'E-01', role: 'Spell — a sample affliction, with a hit and some utility beside it', glyph: '✦' },
   { slot: 'E-02', role: 'Global — a sample colourless engine', glyph: '⟳' },
+  // Misc
+  { slot: 'M-01', role: 'Skill — a sample utility card', glyph: '✧' },
 ];
 
 const CARDS = [
@@ -215,7 +257,115 @@ const CARDS = [
   { id: 'E-02a', type: 'Global', trig: 'turn', body: 'GUARD 1.', paidDelta: null, why: 'A colourless engine; not counted in the balance.' },
   { id: 'E-02b', type: 'Global', trig: 'turn', body: 'HEAL 1.', paidDelta: null, why: 'A colourless engine; not counted in the balance.' },
   { id: 'E-02c', type: 'Global', trig: 'turn', body: 'Gain 1 Conviction and GUARD 1.', paidDelta: null, why: 'A colourless engine; not counted in the balance.' },
+  // M-01
+  { id: 'M-01a', type: 'Skill', free: 'DRAW 1.', paid: 'DRAW 2.', why: 'Plain card flow.' },
+  { id: 'M-01b', type: 'Skill', free: 'GUARD 2. HEAL 1.', paid: 'GUARD 4. HEAL 2.', why: 'A little of both walls.' },
+  { id: 'M-01c', type: 'Attack', free: 'DEAL 2. DRAW 1.', paid: 'DEAL 4. DRAW 1.', why: 'A hit that replaces itself.' },
 ];
+
+/* =====================================================================
+   DATA — the rest of the lane (docs/lane-creator.md "The whole lane on one
+   ballot"). A lane is five worn pieces and a sign: three relics, a weapon,
+   an armor and an icon, five pitches each.
+   LANE_TABS    key, name, blurb, and the slots the tab holds.
+   LANE_SLOTS   slot: R-01 to R-03, W-01, A-01, I-01; title; role: the fixed
+                part (the kind of thing, its stat line, where it comes from);
+                pics: the slot its pictures are voted under.
+   LANE_PITCHES id: slot + letter; lines: [label, text] pairs, a relic's first
+                label its cost (◆4); look: what the piece looks like, which the
+                image prompt is written from (a relic's look sits on its slot);
+                why. An icon has name, viewBox and ds, the shape
+                `components/icons/game-icon-paths.ts` holds, in one colour.
+   PICTURES     art the repo already holds that could fit, copied beside this
+                page: id: G-01 to G-05 + letter; src; from: where it was found.
+   LIVE_SIGNS   the signs the live lanes wear now
+                (`components/icons/lane-signs.ts`), so a new one is told apart.
+   ===================================================================== */
+const LANE_TABS = [
+  { key: 'R', name: 'Relics', slots: ['R-01', 'R-02', 'R-03'], blurb: 'SAMPLE relics. Three relics, five pitches for what each one\'s skill does. Tick one per relic.' },
+  { key: 'W', name: 'Weapon + armor', slots: ['W-01', 'A-01'], blurb: 'SAMPLE gear. Five weapons, then five armors. Tick one of each.' },
+  { key: 'I', name: 'Icon', slots: ['I-01'], blurb: 'SAMPLE signs. The lane\'s icon: one shape, one colour, so it never reads as a die colour. Tick one.' },
+];
+
+const LANE_SLOTS = [
+  { slot: 'R-01', title: 'Relic 1', role: 'A ring. +5 Heart and +20 max VITAE while worn. Elites only.', look: 'a heavy ring with one stone', pics: 'G-01' },
+  { slot: 'R-02', title: 'Relic 2', role: 'A brooch. +5 Mind while worn. From a quest.', look: 'a pinned brooch on a short chain', pics: 'G-02' },
+  { slot: 'R-03', title: 'Relic 3', role: 'A belt. +5 Body while worn. From a quest.', look: 'a wide belt with a worked buckle', pics: 'G-03' },
+  { slot: 'W-01', title: 'The weapon', role: 'Worn in the weapon slot. One effect, and what its special pays.', pics: 'G-04' },
+  { slot: 'A-01', title: 'The armor', role: 'Worn in the armor slot. One effect, and one change to a die.', pics: 'G-05' },
+  { slot: 'I-01', title: 'The lane\'s icon', role: 'Shown large, on the wax seal a reward card carries, and at the smallest size.' },
+];
+
+const LANE_PITCHES = [
+  // R-01
+  { id: 'R-01a', lines: [['◆5', 'GUARD 8.']], why: 'The plain wall, bought when you need it.' },
+  { id: 'R-01b', lines: [['◆4', 'HEAL 5. DRAW 1.']], why: 'Sustain that keeps the hand moving.' },
+  { id: 'R-01c', lines: [['◆5', 'DEAL damage equal to half your GUARD.']], why: 'Turns the wall into the blow.' },
+  { id: 'R-01d', lines: [['◆4', 'Your next HEAL this turn also gives you that much GUARD.']], why: 'Joins the two halves of the sample lane.' },
+  { id: 'R-01e', lines: [['◆6', 'The foe is VULNERABLE this turn. DRAW 2.']], why: 'Opens the big turn.' },
+  // R-02
+  { id: 'R-02a', lines: [['◆3', 'DRAW 2.']], why: 'Cheap and never dead.' },
+  { id: 'R-02b', lines: [['◆3', 'GUARD 3. HEAL 3.']], why: 'A small bundle for a bad turn.' },
+  { id: 'R-02c', lines: [['◆4', 'Return the last card you played to your hand.']], why: 'Asks which card deserves two landings.' },
+  { id: 'R-02d', lines: [['◆3', 'Remove one debuff from yourself.']], why: 'An answer, not an engine.' },
+  { id: 'R-02e', lines: [['◆4', 'The next card you play this turn is paid for free.']], why: 'Lets a dead roll still pay.' },
+  // R-03
+  { id: 'R-03a', lines: [['◆3', 'Your GUARD is not lost at the end of this turn.']], why: 'Saves a wall you overbuilt.' },
+  { id: 'R-03b', lines: [['◆4', 'DEAL 6.']], why: 'Finishes a foe when the hand cannot.' },
+  { id: 'R-03c', lines: [['◆3', 'Reroll every die that missed.']], why: 'Fixes the tray, not the hand.' },
+  { id: 'R-03d', lines: [['◆4', 'HEAL 3 at the start of your next two turns.']], why: 'Slow sustain, bought early.' },
+  { id: 'R-03e', lines: [['◆5', 'If you were not hit last turn, GUARD 10. Otherwise GUARD 4.']], why: 'Pays the player who is ahead.' },
+  // W-01
+  { id: 'W-01a', lines: [['WORN', 'Your first DEAL each turn deals +3.'], ['SPECIAL', 'GUARD 4.']], look: 'a long hunting bow, wood and bone', why: 'Steady, reads at a glance.' },
+  { id: 'W-01b', lines: [['WORN', 'Your DEALs deal +2 while you have GUARD.'], ['SPECIAL', 'DEAL 5.']], look: 'a double-headed axe', why: 'Rewards setting the wall first.' },
+  { id: 'W-01c', lines: [['WORN', 'HEAL 2 on each card DEAL.'], ['SPECIAL', 'HEAL 4.']], look: 'a thin rapier with a bone guard', why: 'Every hit mends.' },
+  { id: 'W-01d', lines: [['WORN', 'When a DEAL leaves the foe below half VITAE, DRAW 1.'], ['SPECIAL', 'Gain 2 Conviction.']], look: 'a bow with a winged grip', why: 'Speeds the last stretch.' },
+  { id: 'W-01e', lines: [['WORN', 'Your third card each turn deals +4 if it DEALs.'], ['SPECIAL', 'The foe is VULNERABLE this turn.']], look: 'paired short blades tied with a ribbon', why: 'Pays for a full turn.' },
+  // A-01
+  { id: 'A-01a', lines: [['WORN', 'Your first GUARD each turn gives +2.'], ['DIE', '+1 hit on the blue die.']], look: 'a ribbed breastplate, pale as bone', why: 'The plain wall.' },
+  { id: 'A-01b', lines: [['WORN', 'Each HEAL gives you GUARD 1.'], ['DIE', 'One hit on the red die becomes a special.']], look: 'a belted robe', why: 'Joins the two halves.' },
+  { id: 'A-01c', lines: [['WORN', '+1 Conviction when a foe\'s attack is fully guarded.'], ['DIE', '+1 hit on the red die.']], look: 'a heavy hooded mantle, clasped at the neck', why: 'Feeds the relics.' },
+  { id: 'A-01d', lines: [['WORN', 'The first time you would be hit each fight, GUARD 6 first.'], ['DIE', 'A miss on the gold die becomes a hit.']], look: 'a coat of small riveted plates', why: 'Forgives a bad opening.' },
+  { id: 'A-01e', lines: [['WORN', 'End your turn with no GUARD: HEAL 2.'], ['DIE', '+1 hit on the purple die.']], look: 'a thin mail shirt over linen', why: 'A floor for the turn that went wrong.' },
+  // I-01
+  { id: 'I-01a', name: 'A bell', viewBox: '0 0 24 24', ds: ['M12 1.5a2 2 0 0 0-1.9 2.6C6.9 5 5 7.7 5 11.5V16l-2.2 3h18.4L19 16v-4.5C19 7.7 17.1 5 13.9 4.1A2 2 0 0 0 12 1.5ZM9.2 20.3a2.9 2.9 0 0 0 5.6 0Z'], why: 'Reads from its outline alone.' },
+  { id: 'I-01b', name: 'A key', viewBox: '0 0 24 24', ds: ['M7.5 2a5.5 5.5 0 0 0-1.4 10.8A5.5 5.5 0 0 0 11 12l2 2-1.3 1.3 2 2L15 16l1.5 1.5-1.3 1.3 2 2 1.3-1.3L20.5 21.5 22.5 19.5 12.3 9.3A5.5 5.5 0 0 0 7.5 2Zm0 3a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z'], why: 'Long and thin, like no live sign.' },
+  { id: 'I-01c', name: 'An hourglass', viewBox: '0 0 24 24', ds: ['M4.5 2h15v3h-1.5c0 3.5-2 5.5-4 7 2 1.5 4 3.5 4 7h1.5v3h-15v-3H6c0-3.5 2-5.5 4-7-2-1.5-4-3.5-4-7H4.5Z'], why: 'Symmetric, holds up when small.' },
+  { id: 'I-01d', name: 'A sun', viewBox: '0 0 24 24', ds: ['M12 7a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM10.9 1h2.2l.6 4h-3.4ZM10.9 23h2.2l.6-4h-3.4ZM1 10.9v2.2l4 .6v-3.4ZM23 10.9v2.2l-4 .6v-3.4ZM3.4 5l1.6-1.6 3.2 2.4-2.4 2.4ZM20.6 5 19 3.4l-3.2 2.4 2.4 2.4ZM3.4 19 5 20.6l3.2-2.4-2.4-2.4ZM20.6 19 19 20.6l-3.2-2.4 2.4-2.4Z'], why: 'Brightest shape; its rays blur first when small.' },
+  { id: 'I-01e', name: 'A tower', viewBox: '0 0 24 24', ds: ['M5 2h3v2.5h2.5V2h3v2.5H16V2h3v7l-2 2v7l2 2v2h-5v-4.5a2 2 0 0 0-4 0V22H5v-2l2-2v-7L5 9Z'], why: 'Square and heavy.' },
+];
+
+const PICTURES = [
+  { id: 'G-01a', src: 'ballot-shell/G-01a.webp', from: 'spare art, sheet D' },
+  { id: 'G-01b', src: 'ballot-shell/G-01b.webp', from: 'spare art, sheet D' },
+  { id: 'G-01c', src: 'ballot-shell/G-01c.webp', from: 'spare art, sheet D' },
+  { id: 'G-02a', src: 'ballot-shell/G-02a.webp', from: 'spare art, sheet D' },
+  { id: 'G-02b', src: 'ballot-shell/G-02b.webp', from: 'spare art, sheet D' },
+  { id: 'G-02c', src: 'ballot-shell/G-02c.webp', from: 'spare art, sheet D' },
+  { id: 'G-03a', src: 'ballot-shell/G-03a.webp', from: 'spare art, sheet D' },
+  { id: 'G-03b', src: 'ballot-shell/G-03b.webp', from: 'spare art, sheet D' },
+  { id: 'G-04a', src: 'ballot-shell/G-04a.webp', from: 'spare art, sheet A' },
+  { id: 'G-04b', src: 'ballot-shell/G-04b.webp', from: 'spare art, sheet A' },
+  { id: 'G-04c', src: 'ballot-shell/G-04c.webp', from: 'spare art, sheet D' },
+  { id: 'G-04d', src: 'ballot-shell/G-04d.webp', from: 'spare art, sheet D' },
+  { id: 'G-05a', src: 'ballot-shell/G-05a.webp', from: 'spare art, sheet D' },
+  { id: 'G-05b', src: 'ballot-shell/G-05b.webp', from: 'spare art, sheet D' },
+  { id: 'G-05c', src: 'ballot-shell/G-05c.webp', from: 'spare art, sheet D' },
+];
+
+/* The repo's own draft signs (axiomancer-mobile/components/icons/lane-sign-drafts.ts). */
+const LIVE_SIGNS = [
+  { lane: 'Grey office', source: 'miserere/lane-candle', viewBox: '0 0 512 512', ds: ['M256 24C286 68 304 92 304 120C304 148 282 168 256 168C230 168 208 148 208 120C208 92 226 68 256 24Z', 'M190 200H322V396H436L396 472H116L76 396H190Z'] },
+  { lane: 'Blood Price', source: 'miserere/lane-drop', viewBox: '0 0 512 512', ds: ['M256 36C292 108 404 220 404 326C404 410 338 476 256 476C174 476 108 410 108 326C108 220 220 108 256 36Z'] },
+  { lane: 'Elementalist', source: 'miserere/lane-flame', viewBox: '0 0 512 512', ds: ['M286 24C296 124 424 186 424 326C424 422 350 488 256 488C162 488 88 422 88 326C88 258 116 204 158 158C162 200 180 224 208 236C194 156 224 76 286 24ZM264 288C244 328 200 352 200 398C200 432 226 452 258 452C290 452 316 432 316 398C316 352 286 328 264 288Z'] },
+  { lane: 'Defender', source: 'miserere/lane-shield', viewBox: '0 0 512 512', ds: ['M256 44C300 72 352 90 416 94V262C416 354 348 426 256 472C164 426 96 354 96 262V94C160 90 212 72 256 44Z'] },
+  { lane: 'Merciful', source: 'miserere/lane-dove', viewBox: '0 0 512 512', ds: ['M492 196L430 172C416 138 372 130 344 152C330 164 322 184 318 204C300 150 262 84 196 36C176 116 190 190 226 244C160 228 84 224 20 256C48 300 92 322 140 326C128 350 116 364 100 376C176 424 262 430 324 396C388 360 424 300 432 236Z'] },
+];
+
+/* The one box that asks for an image prompt, and what the prompt makes. */
+const PROMPT_ID = 'G-00a';
+const PROMPT_ASSETS = LANE_SLOTS.filter((s) => s.pics).map((s) => s.slot);
+const PROMPT_PER_ASSET = 6;
 
 /* Globals use the turn trigger only (the trigger set is closed). */
 const TRIGGERS = {
@@ -231,7 +381,7 @@ const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>'
 
 /** Wrap the known keywords in styled spans. */
 const markKeywords = (s) =>
-  esc(s).replace(/\b(DEAL|GUARD|HEAL|VULNERABLE|EXILE)\b/g, '<span class="kw">$1</span>');
+  esc(s).replace(/\b(DEAL|GUARD|HEAL|DRAW|VULNERABLE|EXILE)\b/g, '<span class="kw">$1</span>');
 
 /** Body of a Global card: duration badges, trigger line, optional PAID delta. */
 const globalBody = (card) => {
@@ -277,36 +427,138 @@ const panelHtml = (t, i) => `
     ${SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map(slotHtml).join('')}
   </div>`;
 
+/** One sign as an SVG `size` pixels wide. */
+const signSvg = (sign, size) =>
+  `<svg width="${size}" height="${size}" viewBox="${sign.viewBox}" fill="currentColor" fill-rule="evenodd" aria-hidden="true">${sign.ds.map((d) => `<path d="${d}"/>`).join('')}</svg>`;
+
+/** A sign on the wax seal of a reward card, with the count of that lane's cards beside it when `count` is given. */
+const sealSvg = (sign, count) => `
+  <svg width="${count === undefined ? 40 : 78}" height="40" viewBox="${count === undefined ? '-20 -20 40 40' : '-58 -20 78 40'}" aria-hidden="true">
+    ${count === undefined ? '' : `<rect x="-56" y="-10" width="46" height="20" rx="10" fill="#17110a" stroke="#7a5a1a" stroke-width="1.3"/><text x="-38" y="5.5" font-size="16" font-weight="600" text-anchor="middle" fill="#e8c04a">${count}</text>`}
+    <path d="M0 -17C5 -19 8 -14 13 -13C18 -11 16 -6 18 -2C20 3 16 6 15 10C13 16 8 14 4 17C-1 20 -5 16 -10 15C-16 14 -15 8 -17 4C-20 -1 -16 -5 -15 -9C-13 -15 -7 -13 0 -17Z" fill="#a9812f" stroke="#3d2a08" stroke-width="1.4"/>
+    <circle r="12.5" fill="#c79b3e" stroke="#7a5a1a" stroke-width="1.2"/>
+    <svg x="-9" y="-9" width="18" height="18" viewBox="${sign.viewBox}" fill="#2b1c06" fill-rule="evenodd">${sign.ds.map((d) => `<path d="${d}"/>`).join('')}</svg>
+  </svg>`;
+
+/** The slots a tab of the rest of the lane holds. */
+const slotsOf = (t) => LANE_SLOTS.filter((s) => t.slots.includes(s.slot));
+
+/** The candidates of `list` that belong to one slot. */
+const ofSlot = (list, slot) => list.filter((c) => c.id.slice(0, -1) === slot);
+
+/** The colour class of a pitch line's label: a cost, a die or special, or a plain one. */
+const lineClass = (label) => (label.startsWith('◆') ? 'cost' : label === 'WORN' ? 'free' : label === 'SPECIAL' || label === 'DIE' ? 'paid' : 'plain');
+
+/** One relic, weapon, armor or icon pitch as a card face. */
+const pitchHtml = (p) => `
+  <div class="cardwrap">
+  <label class="card item" data-id="${p.id}">
+    <input class="pick" type="checkbox" value="${p.id}" aria-label="Keep ${p.id}">
+    <div class="top"><span class="name">${p.id}</span>${p.name ? `<span class="type">${esc(p.name)}</span>` : ''}</div>
+    ${p.ds ? `<div class="signs">${signSvg(p, 72)}${sealSvg(p, 3)}${signSvg(p, 16)}</div>` : ''}
+    ${(p.lines || []).map(([label, text]) => `<div class="line"><span class="tag ${lineClass(label)}">${esc(label)}</span>${markKeywords(text)}</div>`).join('')}
+    ${p.look ? `<p class="look"><b>Looks like:</b> ${esc(p.look)}</p>` : ''}
+    <div class="why">${esc(p.why)}</div>
+  </label></div>`;
+
+/** One picture the repo already holds, tickable. */
+const pictureHtml = (p) => `
+  <label class="card pic" data-id="${p.id}">
+    <input class="pick" type="checkbox" value="${p.id}" aria-label="Use picture ${p.id}">
+    <img src="${p.src}" alt="Picture ${p.id}" loading="lazy"><span class="cap">${p.id} · ${esc(p.from)}</span>
+  </label>`;
+
+/** One slot of the rest of the lane: heading, the fixed part, five pitches, its pictures, a note box. */
+const laneSlotHtml = (s) => `
+  <section class="slot" data-slot="${s.slot}">
+    <h2>${s.slot} · ${esc(s.title)}</h2>
+    <p class="role">${esc(s.role)}${s.look ? ` <b>Looks like:</b> ${esc(s.look)}.` : ''}</p>
+    <div class="row">${ofSlot(LANE_PITCHES, s.slot).map(pitchHtml).join('')}</div>
+    ${s.pics ? `<h3 class="sub3">Pictures we already have (optional)</h3>
+    ${ofSlot(PICTURES, s.pics).length ? `<div class="pics">${ofSlot(PICTURES, s.pics).map(pictureHtml).join('')}</div>` : '<p class="role">Nothing in the repo fits this one.</p>'}` : ''}
+    <input class="note" type="text" data-note="${s.slot}" placeholder="Note for ${s.slot} (optional)">
+  </section>`;
+
+/** The box that asks for the image prompt, at the foot of the first tab. */
+const promptHtml = () => `
+  <section class="slot" id="image-prompt" data-slot="G-00">
+    <h2>New pictures</h2>
+    <label class="ask"><input class="pick" type="checkbox" value="${PROMPT_ID}" aria-label="Write me an image prompt">
+      <span><b>Write me an image prompt</b>After you submit, Claude writes one prompt that makes ${PROMPT_ASSETS.length * PROMPT_PER_ASSET} pictures of the pieces you kept: ${PROMPT_PER_ASSET} variations each of the 3 relics, the weapon and the armor.</span></label>
+    <input class="note" type="text" data-note="G-00" placeholder="Note for the prompt (optional)">
+  </section>`;
+
+/** What sits under a lane tab's slots: the prompt box, a way to it, or the live lanes' signs. */
+const laneFootHtml = (key) =>
+  key === 'R' ? promptHtml()
+  : key === 'I' ? `<h3 class="sub3">The signs the live lanes wear today</h3><div class="beside">${LIVE_SIGNS.map((s) => `<div>${sealSvg(s)}${esc(s.lane)}</div>`).join('')}</div>`
+  : '<p class="role">Want new pictures instead? <button type="button" data-goto="image-prompt">Go to the image prompt box</button></p>';
+
+/** A tab panel of the rest of the lane. */
+const lanePanelHtml = (t) => `
+  <div class="panel" id="panel-${t.key}" role="tabpanel" hidden>
+    <p class="blurb"><b>${t.name}</b>: ${esc(t.blurb)}</p>
+    ${slotsOf(t).map(laneSlotHtml).join('')}
+    ${laneFootHtml(t.key)}
+  </div>`;
+
 /** Tab button with a live "kept / total" counter. */
 const tabHtml = (t, i) =>
   `<button type="button" role="tab" data-tab="${t.key}" aria-selected="${i === 0}">${t.name}<span class="n" data-n="${t.key}"></span></button>`;
 
-document.getElementById('slots').innerHTML = TABS.map(panelHtml).join('');
-document.getElementById('tabs').innerHTML = TABS.map(tabHtml).join('');
+const ALL_TABS = [...TABS, ...LANE_TABS];
+document.getElementById('slots').innerHTML = TABS.map(panelHtml).join('') + LANE_TABS.map(lanePanelHtml).join('');
+document.getElementById('tabs').innerHTML = ALL_TABS.map(tabHtml).join('');
 
 /** Show one tab's panel, hide the others. */
 const showTab = (key) => {
   document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === key)));
-  TABS.forEach((t) => { document.getElementById(`panel-${t.key}`).hidden = t.key !== key; });
+  ALL_TABS.forEach((t) => { document.getElementById(`panel-${t.key}`).hidden = t.key !== key; });
 };
 document.getElementById('tabs').addEventListener('click', (e) => {
   const b = e.target.closest('[data-tab]');
-  if (b) showTab(b.dataset.tab);
+  if (!b) return;
+  showTab(b.dataset.tab);
+  // Every tab opens at its own top, under the tab bar, wherever the last one was scrolled to.
+  window.scrollTo(0, document.getElementById('slots').offsetTop - document.getElementById('tabs').offsetHeight);
+});
+document.getElementById('slots').addEventListener('click', (e) => {
+  const b = e.target.closest && e.target.closest('[data-goto]');
+  if (!b) return;
+  showTab('R');
+  document.getElementById(b.dataset.goto).scrollIntoView({ block: 'center' });
 });
 
 /* =====================================================================
    STATE — read straight from the DOM (the kit saves and restores it).
    ===================================================================== */
 
+/** Ids of everything ticked: cards, pitches, pictures and the prompt box. */
+const ticked = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+
 /** Ids of every ticked card. */
-const kept = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+const kept = () => ticked().filter((id) => CARDS.some((c) => c.id === id));
+
+/** How many of a lane tab's slots have a pitch ticked, and how many there are. */
+const laneTally = (t, ids) => {
+  const slots = slotsOf(t);
+  return [slots.filter((s) => ids.some((id) => id.slice(0, -1) === s.slot)).length, slots.length];
+};
 
 /** Update the selected-card ring and the running counts. */
 const refresh = () => {
   const k = kept();
   document.querySelectorAll('label.card').forEach((l) =>
     l.classList.toggle('on', l.querySelector('.pick').checked));
-  document.getElementById('count').textContent = `${k.length} kept of ${CARDS.length}`;
+  const all = ticked();
+  document.getElementById('count').textContent = [
+    `${k.length} kept of ${CARDS.length} cards`,
+    ...LANE_TABS.map((t) => `${t.name.toLowerCase()} ${laneTally(t, all).join(' of ')}`),
+    `image prompt: ${all.includes(PROMPT_ID) ? 'yes' : 'no'}`,
+  ].join(' · ');
+  LANE_TABS.forEach((t) => {
+    document.querySelector(`[data-n="${t.key}"]`).textContent = laneTally(t, all).join('/');
+  });
   TABS.forEach((t) => {
     const cards = CARDS.filter((c) => c.id.startsWith(t.key + '-'));
     const here = k.filter((id) => id.startsWith(t.key + '-'));
@@ -338,9 +590,27 @@ const slotLine = (s, keptIds) => {
   return BallotKit.cardVerdictLine(s.slot, ids, keptIds, liked, reasonBox ? reasonBox.value : '', note);
 };
 
-/** The whole sheet: header, the kept count, one line per slot, general notes. */
+/** A slot of the rest of the lane: its verdict line, and its pictures' line when it has any. */
+const laneSlotLines = (s, ids) => {
+  const note = document.querySelector(`[data-note="${s.slot}"]`).value;
+  const pictures = s.pics ? ofSlot(PICTURES, s.pics).map((p) => p.id).filter((id) => ids.includes(id)) : [];
+  return [
+    BallotKit.cardVerdictLine(s.slot, ofSlot(LANE_PITCHES, s.slot).map((p) => p.id), ids, [], '', note),
+    s.pics ? `${s.pics}: ${pictures.length ? `USE ${pictures.join(' + ')}` : 'no picture picked'}, for ${s.slot}` : null,
+  ];
+};
+
+/** The image prompt's line: whether T asked for one, what it makes, and the note. */
+const promptLine = (ids) => {
+  const note = document.querySelector('[data-note="G-00"]').value.trim();
+  return `G-00: IMAGE PROMPT ${ids.includes(PROMPT_ID)
+    ? `yes, ${PROMPT_ASSETS.length * PROMPT_PER_ASSET} images, ${PROMPT_PER_ASSET} each of ${PROMPT_ASSETS.join(', ')}` : 'no'}${note ? ` | note: ${note}` : ''}`;
+};
+
+/** The whole sheet: header, the kept count, one line per slot, the rest of the lane, general notes. */
 const sheet = () => {
   const k = kept();
+  const all = ticked();
   const general = document.getElementById('general').value.trim();
   return [
     'BALLOT — the Family (ballot shell; sample candidates)',
@@ -349,6 +619,12 @@ const sheet = () => {
       `-- ${t.name} --`,
       ...SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map((s) => slotLine(s, k)),
     ]),
+    ...LANE_TABS.flatMap((t) => [
+      `-- ${t.name} --`,
+      ...slotsOf(t).flatMap((s) => laneSlotLines(s, all)),
+    ]),
+    '-- Image prompt --',
+    promptLine(all),
     general ? `general: ${general}` : null,
   ].filter(Boolean).join('\n');
 };

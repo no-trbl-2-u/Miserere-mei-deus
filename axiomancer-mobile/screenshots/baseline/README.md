@@ -13,6 +13,8 @@ One PNG per route, named after the route's stable `name` in
 | `root.png` | `/` | redirects to the active tab |
 | `character.png` | `/character` | `app/(tabs)/character/index.tsx` |
 | `inventory.png` | `/inventory` | `app/(tabs)/inventory/index.tsx` |
+| `satchel-run-start.png` | `/inventory` + fixture `satchel-run-start`: a run's first moment as The Chosen | `app/(tabs)/inventory/index.tsx`, `components/inventory/SatchelWindow.tsx` |
+| `satchel-full.png` | `/inventory` + fixture `satchel-full`: every weapon, armor and relic held, two sets counted | `app/(tabs)/inventory/index.tsx`, `components/inventory/SatchelWindow.tsx`, `SetRow.tsx`, `ItemGrid.tsx` |
 | `deck.png` | `/deck` | `app/(tabs)/deck/index.tsx` |
 | `settings.png` | `/settings` | `app/(tabs)/settings/index.tsx` |
 | `exploration.png` | `/exploration` | `app/(tabs)/exploration/index.tsx` |
@@ -37,13 +39,17 @@ One PNG per route, named after the route's stable `name` in
 | `death-return.png` | `/death-return?preview=1` + fixture `fresh-start` | `app/death-return/index.tsx` (the full-screen moment after a first death) |
 | `victory-levelled.png` | `/devvictory?levelled=1` + fixture `fresh-start` | `components/combat/encounter/VictoryScreen.tsx`, `VictoryLevelPanel.tsx` (a won fight with a level-up, the bar at its settled end) |
 | `victory-plain.png` | `/devvictory` + fixture `fresh-start` | `components/combat/encounter/VictoryScreen.tsx`, `VictoryLevelPanel.tsx` (a won fight with no level-up, "k XP to level n+1") |
+| `levelup.png` | `/devlevelup` + fixture `fresh-start` → `/character` (one point left to spend), ASCEND tapped (`tapTestId`), waits on the sheet, COMMIT, keep deliberating and the six plus and minus buttons | `components/levelup/LevelUpModal.tsx`, `StatArch.tsx` (the triptych over the Character page) |
 | `hazard-board.png` | `/exploration` + fixture `l30-bw-hazard-arrive` → `/hazard` (the injector's pinned hazard id keeps the three-round board), risk route picked, dice settled | `app/hazard/index.tsx` (the three-round board, still on every non-Breakwater hazard; the puzzle board's parity baseline) |
 | `hazard-puzzle-stakes.png` | `/exploration` + fixture `l30-bw-hazard-arrive`, hazard-id pin dropped → `/hazard`, the stakes card with the one goal | `components/hazard/puzzle/HazardPuzzleNodeBoard.tsx`, `state/presenters/hazard-stakes.engine.ts` (HP6c) |
 | `hazard-puzzle-node.png` | `/exploration` + fixture `l30-bw-hazard-arrive`, hazard-id pin dropped → `/hazard`, Face it pressed, dice settled, clock held | `components/hazard/puzzle/HazardPuzzleNodeBoard.tsx` (a Breakwater hazard's puzzle, HP6c) |
 | `rest-upgrade.png` | `/exploration` + fixture `apprentice-bw-rest` → `/rest`, UPGRADE A CARD tapped (`tapTestId`), waits on the figure, the centre bead, HOLD and the way back | `components/upgrade/CardUpgradePicker.tsx` at `app/rest/index.tsx` (the string of beads, spec 127 A17; the Anvil and the elite reward host the same screen) |
-| `cache.png` | `/exploration` + fixture `apprentice-cw-cache` (the cave cache, cw-6) → `/cache`, the choice, seed pinned by the injector | `app/cache/index.tsx` (plan 174: top bar, picture band, two rows each with a brass TAKE) |
+| `cache.png` | `/exploration` + fixture `apprentice-cw-cache` (the cave cache, cw-6) → `/cache`, the choice, seed pinned by the injector | `app/cache/index.tsx` (the map's plate behind the chest, the title and purse over it, two rows each with a brass TAKE; no scene row for cw-6) |
 | `cache-goods.png` | the same, TAKE THE GOODS tapped (`tapTestId`) | `app/cache/index.tsx` (the gold band, a row per good, the shillings, MOVE ON) |
 | `cache-card.png` | the same, TAKE A CARD tapped (`tapTestId`) | `app/cache/index.tsx` (the card picture band, the one card in `CombatCardFace`, MOVE ON) |
+| `cache-sheds.png` | `/exploration` + fixture `apprentice-bw-sheds-cache` (the boat sheds, bw-d2, the longest Chapter 1 cache text) → `/cache`, the choice on the harbour quay scene | `app/cache/index.tsx`, `assets/images/treasure/cache-scenes.ts` (the scene edge to edge, fading into the black, the chest in front, both TAKE on screen) |
+| `cache-sheds-goods.png` | the same, TAKE THE GOODS tapped (`tapTestId`) | `app/cache/index.tsx` (the scene stays, the hoard where the chest stood) |
+| `cache-sheds-card.png` | the same, TAKE A CARD tapped (`tapTestId`) | `app/cache/index.tsx` (the scene alone, the one card in `CombatCardFace`) |
 | `devpuzzle-list.png` | `/devpuzzle` + fixture `fresh-start` | `app/devpuzzle/index.tsx` (the demos, then the candidates grouped easy, medium, hard) |
 | `devpuzzle-board.png` | `/devpuzzle?id=demo-undercroft-hard&route=risk&paused=1` + fixture `fresh-start` | `app/devpuzzle/index.tsx` (the puzzle on the live board) |
 | `devpuzzle-outcome.png` | `/devpuzzle?id=demo-undercroft-hard&route=risk&confirm=1` + fixture `fresh-start` | `app/devpuzzle/index.tsx` (outcome panel) |

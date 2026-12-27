@@ -43,6 +43,7 @@ import { enterLiveFight } from './live-fight-entry.mjs'
 import { waitForReady } from './lib/page-ready.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
 import { changedPaths, chooseRoutes } from './lib/smoke-routes-for.mjs'
+import { FALLBACK_CHROME } from './playtest-session.mjs'
 import { buildVisualSummary, renderStepSummary } from './visual-report.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
@@ -69,10 +70,24 @@ export const BOARD_PLACES = [
     'combat-rail-vitae-bar',
 ]
 
+/**
+ * The level-up sheet's controls: COMMIT, keep deliberating, and the plus and
+ * minus of each of the three arches.
+ */
+export const LEVELUP_PLACES = [
+    'levelup-modal-commit',
+    'levelup-modal-deliberate',
+    ...['heart', 'body', 'mind'].flatMap((s) => [`levelup-modal-inc-${s}`, `levelup-modal-dec-${s}`]),
+]
+
 export const ROUTES = [
     { name: 'root', path: '/' },
     { name: 'character', path: '/character' },
     { name: 'inventory', path: '/inventory' },
+    // The satchel at both ends: a run's first moment as a character, and a bag
+    // holding every weapon, armor and relic, its sets' panes coloured.
+    { name: 'satchel-run-start', path: '/inventory', fixture: 'satchel-run-start', expectTestIds: ['satchel-window'] },
+    { name: 'satchel-full', path: '/inventory', fixture: 'satchel-full', expectTestIds: ['satchel-window', 'satchel-set-defender', 'satchel-set-blood-price'] },
     { name: 'deck', path: '/deck' },
     { name: 'settings', path: '/settings' },
     { name: 'exploration', path: '/exploration' },
@@ -122,10 +137,9 @@ export const ROUTES = [
     { name: 'chapter-complete', path: '/exploration', fixture: 'wanderer-bw-door-arrive', waitForPath: '/travel', tapTestId: 'travel-move', waitForTestId: 'chapter-complete', expectTestIds: ['chapter-complete-title', 'chapter-complete-stats', 'chapter-complete-continue'] },
     // The cave shortcut: the map zoomed on the Cave Face.
     { name: 'travel-cave', path: '/exploration', fixture: 'wanderer-bw-cave-mouth-arrive', waitForPath: '/travel' },
-    // The live hazard on its board, the parity baseline for the puzzle
-    // board: the fixture's arrival starts the hazard (seed pinned by the
-    // minigame-seed injector), `hazardRoute` picks the route, and the shot
-    // waits out the dice roll.
+    // The live three-round hazard on its board: the fixture's arrival starts
+    // the hazard (seed pinned by the minigame-seed injector), `hazardRoute`
+    // picks the route, and the shot waits out the dice roll.
     // The injector pins a hazard id, and a pinned id keeps the three-round
     // board even on a Breakwater puzzle node (HP6c), so this shot is unchanged.
     { name: 'hazard-board', path: '/exploration', fixture: 'l30-bw-hazard-arrive', waitForPath: '/hazard', hazardRoute: 'risk' },
@@ -144,26 +158,40 @@ export const ROUTES = [
     { name: 'cache', path: '/exploration', fixture: 'apprentice-cw-cache', waitForPath: '/cache', expectTestIds: ['cache-choice-offer-card', 'cache-choice-offer-item'] },
     { name: 'cache-goods', path: '/exploration', fixture: 'apprentice-cw-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-item', expectTestIds: ['cache-outcome', 'cache-claim'] },
     { name: 'cache-card', path: '/exploration', fixture: 'apprentice-cw-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-card', expectTestIds: ['cache-outcome-card', 'cache-claim'] },
+    // The boat sheds cache (bw-d2): the longest Chapter 1 cache text on the harbour quay scene,
+    // the chest standing in front (337.3); the hoard, then the card moment with the scene alone.
+    { name: 'cache-sheds', path: '/exploration', fixture: 'apprentice-bw-sheds-cache', waitForPath: '/cache', expectTestIds: ['cache-scene', 'cache-choice-offer-card', 'cache-choice-offer-item'] },
+    { name: 'cache-sheds-goods', path: '/exploration', fixture: 'apprentice-bw-sheds-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-item', expectTestIds: ['cache-scene', 'cache-outcome', 'cache-claim'] },
+    { name: 'cache-sheds-card', path: '/exploration', fixture: 'apprentice-bw-sheds-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-card', expectTestIds: ['cache-scene', 'cache-outcome-card', 'cache-claim'] },
     // The full-screen moment after a first death; `preview=1` shows it on a
     // dev build (a real revive arms it in memory), hence the forced context.
     { name: 'death-return', path: '/death-return?preview=1', fixture: 'fresh-start' },
     // The post-fight summary on a lost fight, with its cause line:
     // a dev route mounts the panel from a fixed summary.
-    { name: 'defeat-panel', path: '/devdefeat', fixture: 'fresh-start', expectTestIds: ['combat-summary', 'combat-summary-cause', 'combat-summary-close'] },
+    { name: 'defeat-panel', path: '/devdefeat', fixture: 'fresh-start', expectTestIds: ['defeat-screen', 'defeat-cause', 'defeat-last', 'combat-summary-close'] },
     // The victory screen, with a level-up and without one: a dev route
     // mounts it from a fixed fight, drawn at the level panel's settled end.
     { name: 'victory-levelled', path: '/devvictory?levelled=1', fixture: 'fresh-start', expectTestIds: ['combat-victory', 'victory-level-panel', 'combat-rewards', 'combat-reward-skip', 'combat-reward-confirm'] },
     { name: 'victory-plain', path: '/devvictory', fixture: 'fresh-start', expectTestIds: ['combat-victory', 'victory-level-panel', 'combat-rewards', 'combat-reward-skip', 'combat-reward-confirm'] },
+    // The level-up triptych over the Character page: a dev route leaves one point
+    // to spend and opens the tab, ASCEND tapped (`tapTestId`); COMMIT and all six
+    // plus and minus buttons in the first shot.
+    { name: 'levelup', path: '/devlevelup', fixture: 'fresh-start', waitForPath: '/character', tapTestId: 'ascend-bar', waitForTestId: 'levelup-modal', expectTestIds: LEVELUP_PLACES },
     // The full-screen moment after a run end (CH1j); `preview=1` shows it on a dev build.
     { name: 'game-over', path: '/game-over?slot=1&preview=1', fixture: 'fresh-start' },
-    // Dev-menu HAZARD PUZZLES board on the live hazard board (a dev route,
-    // so it needs the forced dev-tools context a fixture route gets): the
-    // hard demo's board, and its outcome panel after an immediate confirm.
+    // Dev-menu HAZARD PUZZLES on the puzzle board the map's nodes play (a dev
+    // route, so it needs the forced dev-tools context a fixture route gets):
+    // the hard demo's board, and its outcome panel after an immediate confirm,
+    // which waits out his walk.
     // The board opens with the live dice roll, so its shot waits it out.
     // The list: the three demos, then the candidates grouped by intended band.
     { name: 'devpuzzle-list', path: '/devpuzzle', fixture: 'fresh-start' },
     { name: 'devpuzzle-board', path: '/devpuzzle?id=demo-undercroft-hard&route=risk&paused=1', fixture: 'fresh-start', settleRoll: true },
-    { name: 'devpuzzle-outcome', path: '/devpuzzle?id=demo-undercroft-hard&route=risk&confirm=1', fixture: 'fresh-start' },
+    { name: 'devpuzzle-outcome', path: '/devpuzzle?id=demo-undercroft-hard&route=risk&confirm=1', fixture: 'fresh-start', waitForTestId: 'hazard-puzzle-outcome' },
+    // The hazard road's gallery (341.3, a dev route): the seven goals and the odd
+    // cases as thumbnails, then River meadow at full width with a gold half up.
+    { name: 'hazard-roads', path: '/devart/roads', fixture: 'fresh-start', expectTestIds: ['devart-roads-gallery', 'devart-road-short-road'] },
+    { name: 'hazard-road', path: '/devart/roads?case=bw-m2', fixture: 'fresh-start', expectTestIds: ['devart-roads-one', 'hazard-road-preview', 'hazard-road-painting'] },
 ]
 
 // 0.5% of pixels may differ before a route is flagged. Bumps catch
@@ -358,6 +386,26 @@ export function browserLaunchOptions(env) {
 }
 
 /**
+ * Launches the harness browser. When Playwright's pinned build is not on disk
+ * (a cloud image ships another) and no `SMOKE_CHROME` is set, retries once on
+ * the image's chromium and says so: its shots may differ from the baselines.
+ *
+ * @param {Pick<import('playwright').BrowserType, 'launch'>} chromium the browser type.
+ * @param {Record<string, string | undefined>} env the process environment.
+ * @param {{ fallbackExists?: boolean, warn?: (message: string) => void }} [deps] injectable for tests.
+ */
+export async function launchBrowser(chromium, env, { fallbackExists = existsSync(FALLBACK_CHROME), warn = console.warn } = {}) {
+    const options = browserLaunchOptions(env)
+    try {
+        return await chromium.launch(options)
+    } catch (error) {
+        if (options.executablePath || !fallbackExists || !/executable doesn't exist/i.test(String(error?.message))) throw error
+        warn(`smoke-screens: the pinned chromium is missing; using ${FALLBACK_CHROME}, whose shots may differ from the baselines`)
+        return chromium.launch({ ...options, executablePath: FALLBACK_CHROME })
+    }
+}
+
+/**
  * Gives every image under the element with `testId` its own compositor layer,
  * then waits two frames, so the layer is rastered before the shot.
  *
@@ -397,7 +445,7 @@ export async function loadRoute(target, baseUrl, route, { enter = enterLiveFight
     if (route.hazardRoute) await pickHazardRoute(target, route.hazardRoute)
     if (route.hazardPuzzle) await faceHazardPuzzle(target)
     if (route.settleRoll) {
-        await target.getByTestId('hazard-board').waitFor({ state: 'visible', timeout: 10_000 })
+        await target.getByTestId('hazard-puzzle-board').waitFor({ state: 'visible', timeout: 10_000 })
         await settleDiceRoll(target)
     }
     // SKIP's plate centre is a 367px image drawn at 0.36 of its size at a fractional offset; left on the page layer
@@ -558,8 +606,7 @@ async function captureAndDiff({ playwright, PNG, pixelmatch }, baseUrl, routes) 
 
     // SMOKE_CHROME=/path/to/chrome overrides the browser binary (the other
     // scripts/*-e2e.mjs drivers expose the same escape hatch).
-    const launchOptions = browserLaunchOptions(process.env)
-    const browser = await playwright.chromium.launch(launchOptions)
+    const browser = await launchBrowser(playwright.chromium, process.env)
     const contextOptions = {
         viewport: VIEWPORT,
         deviceScaleFactor: 1,

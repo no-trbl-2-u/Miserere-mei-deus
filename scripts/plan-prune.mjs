@@ -55,10 +55,14 @@ export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
  * ticked row was old enough to move. Proposed 2400 the same day, again for
  * the owner to accept by merging: two rules changes merged that morning and
  * the measurement run after each filed 38 open drift rows (about 350 lines),
- * which are the owner's to settle and never move while open.
+ * which are the owner's to settle and never move while open. 2800 since
+ * 2026-12-25 (owner): it passed 2400 three times that day on review rows
+ * filed by one parallel run, with no ticked row old enough to move. 3000
+ * since 2026-12-26 (owner): the review rows of a day of merges took it past
+ * 2800, a few hours before the first ticked rows were old enough to move.
  */
 export const BUDGETS = {
-  'plan/AUDIT.md': 2400,
+  'plan/AUDIT.md': 3000,
   'plan/CANDIDATES.md': 1900,
   'plan/CRITIQUE.md': 700,
 }
@@ -288,12 +292,14 @@ function entryText(m) {
 }
 
 /**
- * True when the prune archives a ticked row of this queue file, so
- * `state.mjs compact` must leave it for the prune.
+ * True when the prune archives this ticked row of this queue file, so
+ * `state.mjs compact` must leave it for the prune. A row with no date in its
+ * text is not one: the prune never moves it. A date still ahead counts, since
+ * the prune reads it once the day has passed.
  */
-export function prunesTickedRows(file, headingLine) {
+export function prunesTickedRows(file, rowText) {
   const src = SOURCES.find((s) => s.file === file)
-  return src !== undefined && src.pick === pickAudit && /^### \[x\]/.test(headingLine)
+  return src !== undefined && src.pick === pickAudit && /^### \[x\]/.test(rowText) && blockDate(rowText, '9999-12-31') !== null
 }
 
 /**

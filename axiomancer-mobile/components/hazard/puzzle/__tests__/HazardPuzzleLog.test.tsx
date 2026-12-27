@@ -8,10 +8,10 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { act, fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 
-import { HazardBoard } from '@/components/hazard/HazardBoard';
 import { DICE_ROLL_OVERLAY_MS } from '@/components/hazard/HazardOverlays';
 import { HazardPuzzleDemo } from '@/components/hazard/puzzle/HazardPuzzleDemo';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
+import { HAZARD_SECOND_TOUCH_MS } from '@/state/presenters/hazard-hand.engine';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 jest.mock('@/lib/buildProfile', () => ({
@@ -79,10 +79,19 @@ afterEach(() => {
     delete (globalThis as { navigator?: unknown }).navigator;
 });
 
-/** The live board's props as the puzzle mounted them. */
-function boardProps(screen: ReturnType<typeof render>) {
-    const inner = (HazardBoard as unknown as { type: React.ComponentType<unknown> }).type;
-    return screen.UNSAFE_getByType(inner).props as React.ComponentProps<typeof HazardBoard>;
+/** Shows a half, then plays it a quarter second later. */
+function play(screen: ReturnType<typeof render>, uid: string, half: 'free' | 'die') {
+    fireEvent.press(screen.getByTestId(`hazard-half-${uid}-${half}`));
+    act(() => {
+        jest.advanceTimersByTime(HAZARD_SECOND_TOUCH_MS);
+    });
+    fireEvent.press(screen.getByTestId(`hazard-half-${uid}-${half}`));
+}
+
+/** Touches through the walk, then closes the result. */
+function done(screen: ReturnType<typeof render>) {
+    fireEvent.press(screen.getByTestId('hazard-road-walk'));
+    fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
 }
 
 /** Plays the opening roll out, so the board is live and the clock runs. */
@@ -113,7 +122,7 @@ async function copyLog(screen: ReturnType<typeof render>): Promise<LoggedAttempt
 }
 
 describe('the dev-only puzzle move log (A4)', () => {
-    it('logs three moves with milliseconds from the clock start, and COPY LOG hands over the JSON', async () => {
+    it('logs the session\'s own moves behind each touch, with milliseconds from the clock start, and COPY LOG hands over the JSON', async () => {
         const screen = openHardRisk();
         const firstStart = Date.now();
         // The first board is abandoned by letting its clock run out, then the
@@ -121,31 +130,31 @@ describe('the dev-only puzzle move log (A4)', () => {
         act(() => {
             jest.advanceTimersByTime(60_000);
         });
-        fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
+        done(screen);
         fireEvent.changeText(screen.getByTestId('hazard-puzzle-log-solver'), 'T');
         fireEvent.press(screen.getByTestId('hazard-puzzle-pick-demo-undercroft-hard'));
         fireEvent.press(screen.getByTestId('hazard-route-risk'));
         settleRoll();
         const startedAt = new Date(Date.now()).toISOString();
-        // Three moves, each a second apart.
+        // A half is shown, played, and a second card played and taken back.
+        act(() => {
+            jest.advanceTimersByTime(1_000 - HAZARD_SECOND_TOUCH_MS);
+        });
+        play(screen, 'c1', 'die');
+        act(() => {
+            jest.advanceTimersByTime(1_000 - HAZARD_SECOND_TOUCH_MS);
+        });
+        play(screen, 'c2', 'free');
         act(() => {
             jest.advanceTimersByTime(1_000);
         });
-        act(() => boardProps(screen).onStage('c1'));
-        act(() => {
-            jest.advanceTimersByTime(1_000);
-        });
-        act(() => boardProps(screen).onPower('c1', 'd4'));
-        act(() => {
-            jest.advanceTimersByTime(1_000);
-        });
-        act(() => boardProps(screen).onApply('c1'));
+        fireEvent.press(screen.getByTestId('hazard-half-c2-free'));
         // CONFIRM ends the attempt; DONE returns to the list, where the log lives.
         act(() => {
             jest.advanceTimersByTime(2_000);
         });
         fireEvent.press(screen.getByTestId('hazard-play-button'));
-        fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
+        done(screen);
 
         const attempts = await copyLog(screen);
         expect(attempts).toHaveLength(2);
@@ -159,8 +168,11 @@ describe('the dev-only puzzle move log (A4)', () => {
         });
         expect(attempt.moves).toEqual([
             { n: 1, kind: 'stage', uid: 'c1', ms: 1_000 },
-            { n: 2, kind: 'power', uid: 'c1', dieId: 'd4', ms: 2_000 },
-            { n: 3, kind: 'apply', uid: 'c1', ms: 3_000 },
+            // The starting stats add a card, so the dice are numbered from d5.
+            { n: 2, kind: 'power', uid: 'c1', dieId: 'd5', ms: 1_000 },
+            { n: 3, kind: 'apply', uid: 'c1', ms: 1_000 },
+            { n: 4, kind: 'stage', uid: 'c2', ms: 2_000 },
+            { n: 5, kind: 'unstage', uid: 'c2', ms: 3_000 },
         ]);
         expect(attempt.end).toMatchObject({ kind: 'confirm', ms: 5_000, cleared: false });
         // The clock start is the roll settling, not the mount: the overlay's
@@ -169,7 +181,7 @@ describe('the dev-only puzzle move log (A4)', () => {
         // The panel names the solve time it derived, and the name typed between
         // the two boards labels both attempts.
         expect(screen.getByTestId('hazard-puzzle-log-attempt-1').props.children).toBe(
-            'demo-undercroft-hard · risk · 3 moves · 5 s · short',
+            'demo-undercroft-hard · risk · 5 moves · 5 s · short',
         );
         expect(attempts[0].solver).toBe('T');
         expect(screen.getByTestId('hazard-puzzle-log-feedback').props.children).toBe('copied as JSON');
@@ -177,11 +189,11 @@ describe('the dev-only puzzle move log (A4)', () => {
 
     it('records the clock running out as the end of the attempt', async () => {
         const screen = openHardRisk();
-        act(() => boardProps(screen).onStage('c1'));
+        play(screen, 'c2', 'free');
         act(() => {
             jest.advanceTimersByTime(60_000);
         });
-        fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
+        done(screen);
         const attempts = await copyLog(screen);
         expect(attempts).toHaveLength(1);
         expect(attempts[0].end).toMatchObject({ kind: 'expiry', cleared: false });
@@ -190,9 +202,9 @@ describe('the dev-only puzzle move log (A4)', () => {
 
     it('CLEAR empties the log', async () => {
         const screen = openHardRisk();
-        act(() => boardProps(screen).onStage('c1'));
+        play(screen, 'c2', 'free');
         fireEvent.press(screen.getByTestId('hazard-play-button'));
-        fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
+        done(screen);
         expect(screen.getByTestId('hazard-puzzle-log-attempt-0')).toBeTruthy();
         fireEvent.press(screen.getByTestId('hazard-puzzle-log-clear'));
         expect(screen.queryByTestId('hazard-puzzle-log-attempt-0')).toBeNull();
@@ -209,9 +221,9 @@ describe('the dev-only puzzle move log (A4)', () => {
         fireEvent.press(screen.getByTestId('hazard-puzzle-pick-demo-undercroft-hard'));
         fireEvent.press(screen.getByTestId('hazard-route-risk'));
         settleRoll();
-        act(() => boardProps(screen).onStage('c1'));
+        play(screen, 'c2', 'free');
         fireEvent.press(screen.getByTestId('hazard-play-button'));
-        fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
+        done(screen);
         expect(screen.queryByTestId('hazard-puzzle-log')).toBeNull();
         expect(copied).toEqual([]);
     });

@@ -55,6 +55,13 @@ export const HUE = {
     foilRayGold: '#fff3c4',
     foilRayTeal: '#bff0ea',
 
+    // The gold wax of a lane's seal, dark edge to lit face, and the sign pressed in it
+    waxEdge: '#4a360c',
+    waxRim: '#a9812f',
+    waxRing: '#825913',
+    waxFace: '#c79b3e',
+    waxSign: '#2b1c06',
+
     // Combat feedback (floaters, intents, status glyphs, outcomes)
     damageRed: '#e2543b',
     tickPurple: '#a86bdc',
@@ -93,6 +100,19 @@ export const HUE = {
     dieGreyStroke: '#6f6a5e',
     dieUnderside: '#0b0812',
     dieCrackLine: '#b85c5c',
+
+    // The satchel window's glass: six set colours, then a piece in no set, a
+    // set piece that does not count yet, and an empty pane. Ivory text on each
+    // measures 5.8:1 or better.
+    glassRed: '#6b1a20',
+    glassOchre: '#664611',
+    glassJade: '#1c5a50',
+    glassUltramarine: '#1f3a6e',
+    glassViolet: '#4a2a5e',
+    glassRose: '#6e2f52',
+    glassClear: '#4b5160',
+    glassDark: '#2a1316',
+    glassEmpty: '#111116',
 
     // Rarity
     rareViolet: '#9a6ad6',
@@ -137,6 +157,51 @@ export const HUE = {
     hzRouteSafeFailEdge: '#7a3a3a',
     hzRouteSafeFailText: '#a85a5a',
 
+    // The hazard road: its ground, then steps (red), lamps (blue), and the gold
+    // and amber a held half shows them in.
+    roadGround: '#0d0b09',
+    roadNight: '#0b0a09',
+    roadFar: '#23211d',
+    roadNear: '#1e1a15',
+    roadEdgeFar: '#8f8778',
+    roadEdgeNear: '#6d6250',
+    roadCobble: '#5d584e',
+    roadLightCore: '#f3dfae',
+    roadLightHalo: '#caa65c',
+    roadFogCore: '#a4a7aa',
+    roadFogMid: '#777a7e',
+    roadFogEdge: '#5a5c60',
+    roadStep: '#e8604f',
+    roadStepEdge: '#3d0f09',
+    roadStepMark: '#e9dcc0',
+    roadLamp: '#a9c8f0',
+    roadLampBody: '#4f7fc0',
+    roadLampPane: '#dbeaff',
+    roadLampGlow: '#cfe2ff',
+    roadLampOut: '#8b8f98',
+    roadLampOutBody: '#1a1612',
+    roadPostEdge: '#120d08',
+    roadPost: '#6d5a42',
+    roadGain: '#ffd76a',
+    roadLoss: '#f0a93c',
+    roadMet: '#ffe9a8',
+
+    // The hazard's two-column hand: a paper per card colour, and the post the
+    // dice stand in.
+    hzPaperRed: '#ecc9b6',
+    hzPaperBlue: '#d3d9da',
+    hzPaperPurple: '#dcd3cf',
+    hzPaperGold: '#e6d9ae',
+    hzNameInk: '#fff6e4',
+    hzPlate: '#1b150b',
+    hzRingDark: '#2b1a05',
+    hzPost: '#4a3420',
+    hzPostSlot: '#0d0906',
+    hzPostSlotEdge: '#5e4a2c',
+    hzBack: '#2b2016',
+    hzBackEdge: '#a08a66',
+    hzBackLine: '#6b5a42',
+
     // Danger-card scene art
     artStone: '#1d1813',
     artSmoke: '#2a231b',
@@ -155,5 +220,4 @@ export const HUE = {
     vellumVictory: '#16401c',
     vellumMercy: '#3a2557',
     // The vellum looks' quiet ink (UK1e).
-    vellumInkQuiet: '#4a3826',
 } as const;

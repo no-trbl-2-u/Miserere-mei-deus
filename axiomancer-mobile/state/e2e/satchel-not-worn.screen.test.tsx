@@ -2,10 +2,10 @@
  * SATCHEL × a relic carried unworn (phase SG1 A5).
  *
  * A run starts with no relic, so the satchel is empty and the dock bare. A
- * relic the player carries without wearing has its signature off: its row
- * shows NOT WORN where a worn one shows WORN, its detail names the signature
- * that is off above a WEAR button, and pressing WEAR wears it so the next
- * fight from the store carries the signature.
+ * relic the player carries without wearing has its signature off: it sits in
+ * the grid, which holds no worn piece and no badge, its detail names the
+ * signature that is off above a WEAR button, and pressing WEAR wears it so the
+ * next fight from the store carries the signature.
  */
 
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
@@ -20,6 +20,7 @@ jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({ replace: jest.fn(), push: jest.fn(), back: jest.fn() }),
 }));
 
+import { selectSatchelWindow } from '@/state/presenters/satchel-window.engine';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, type AppStore } from '@/state/store';
@@ -68,23 +69,22 @@ function nextFightSignatures(store: AppStore) {
 }
 
 describe('SATCHEL — a brand-new run', () => {
-    it('is empty, with a bare dock: a run starts with no relic', () => {
-        const vm = selectInventoryViewModel(createAppStore({ adapter: createMemoryAdapter() }).getState(), {});
+    it('is empty, with a bare window: a run starts with no relic', () => {
+        const store = createAppStore({ adapter: createMemoryAdapter() });
+        const vm = selectInventoryViewModel(store.getState(), {});
         expect(vm.isEmpty).toBe(true);
-        for (const slot of vm.equipmentDock.slots) expect(slot.item).toBeNull();
+        for (const pane of selectSatchelWindow(store.getState().player).panes) expect(pane.item).toBeNull();
     });
 });
 
 describe('SATCHEL — NOT WORN (SG1 A5)', () => {
-    it('a carried, unworn relic shows NOT WORN; a worn one shows WORN and no NOT WORN', () => {
+    it('a carried, unworn relic is in the grid; a worn one is not, and neither has a badge', () => {
         const store = storeWith([relic(SIGNET)], [relic(RING)]);
-        const rows = selectInventoryViewModel(store.getState(), {}).items;
-        expect(rows.find((r) => r.id === SIGNET)?.wornLabel).toBe('NOT WORN');
-        expect(rows.find((r) => r.id === RING)?.wornLabel).toBe('WORN');
 
         const tree = screen(store);
-        expect(tree.getByTestId(`item-not-worn-${SIGNET}`)).toBeTruthy();
-        expect(tree.queryByTestId(`item-not-worn-${RING}`)).toBeNull();
+        expect(tree.getByTestId(`item-${SIGNET}`)).toBeTruthy();
+        expect(tree.queryByTestId(`item-${RING}`)).toBeNull();
+        expect(tree.queryByText(/^(NOT )?WORN$/)).toBeNull();
     });
 
     it('the detail names the signature that is off, above WEAR; a worn relic shows neither', () => {
@@ -105,20 +105,16 @@ describe('SATCHEL — NOT WORN (SG1 A5)', () => {
         expect(vm.confirmLabel).toBe(`WEAR · REPLACE ${last.name.toUpperCase()}`);
     });
 
-    it('pressing WEAR wears it: the badge becomes WORN and the next fight carries Settle Up', () => {
+    it('pressing WEAR wears it: it leaves the grid and the next fight carries Settle Up', () => {
         const store = storeWith([relic(SIGNET)]);
         expect(nextFightSignatures(store)).toEqual([]);
 
         const tree = screen(store);
         fireEvent.press(tree.getByTestId(`item-${SIGNET}`));
-        expect(tree.getByTestId('modal-not-worn')).toBeTruthy();
-        expect(tree.getByText('Not worn: Settle Up is off.')).toBeTruthy();
-        expect(tree.getByText('WEAR')).toBeTruthy();
-        fireEvent.press(tree.getByTestId('modal-confirm'));
+        expect(tree.getByTestId('panel-signature')).toHaveTextContent(/^Settle Up/);
+        fireEvent.press(tree.getByLabelText('Wear Bleeding Signet'));
 
-        expect(tree.queryByTestId(`item-not-worn-${SIGNET}`)).toBeNull();
-        expect(selectInventoryViewModel(store.getState(), {}).items.find((r) => r.id === SIGNET)?.wornLabel)
-            .toBe('WORN');
+        expect(tree.queryByTestId(`item-${SIGNET}`)).toBeNull();
         expect(nextFightSignatures(store)).toEqual(['sig-bleeding-signet']);
     });
 });

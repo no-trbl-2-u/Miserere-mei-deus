@@ -9,8 +9,11 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
-    BOARD_PLACES, browserLaunchOptions, DIFF_THRESHOLD_RATIO, ROUTES, compareCapture, diffRatioFor, expectPlaces, isOverThreshold, loadRoute, pickHazardRoute, pinImageLayers, pixelDiffRatio, selectRoutes, settleDiceRoll,
+    BOARD_PLACES, browserLaunchOptions, launchBrowser, DIFF_THRESHOLD_RATIO, ROUTES, compareCapture, diffRatioFor, expectPlaces, isOverThreshold, loadRoute, pickHazardRoute, pinImageLayers, pixelDiffRatio, selectRoutes, settleDiceRoll,
 } from './smoke-screens.mjs'
+import { GALLERY } from './fixture-gallery.mjs'
+import { FALLBACK_CHROME } from './playtest-session.mjs'
+import { routesForPaths } from './lib/smoke-routes-for.mjs'
 
 /** A page stand-in that records every locator call in order. */
 function fakePage() {
@@ -65,6 +68,15 @@ test('the devpuzzle list shot opens the bare route in the forced dev-tools conte
     assert.equal(list.fixture, 'fresh-start')
 })
 
+test('the hazard road shots open the dev gallery in the forced dev-tools context', () => {
+    const [all, one] = ['hazard-roads', 'hazard-road'].map((name) => ROUTES.find((r) => r.name === name))
+    for (const r of [all, one]) {
+        assert.equal(r.path.split('?')[0], '/devart/roads')
+        assert.equal(r.fixture, 'fresh-start')
+    }
+    assert.match(one.path, /\?case=bw-m2$/)
+})
+
 test('pickHazardRoute clicks the route, then waits for the board and for the roll to settle', async () => {
     const page = fakePage()
     await pickHazardRoute(page, 'risk')
@@ -79,6 +91,12 @@ test('pickHazardRoute clicks the route, then waits for the board and for the rol
 test('the devpuzzle board shot waits out the opening roll; the outcome shot does not need to', () => {
     assert.equal(ROUTES.find((r) => r.name === 'devpuzzle-board').settleRoll, true)
     assert.equal(ROUTES.find((r) => r.name === 'devpuzzle-outcome').settleRoll, undefined)
+})
+
+test('the devpuzzle board shot waits for the puzzle board, the one the dev menu mounts, then for the roll', async () => {
+    const log = []
+    await loadRoute(recordingPage(log), 'http://x', ROUTES.find((r) => r.name === 'devpuzzle-board'))
+    assert.deepEqual(log.filter((l) => l.startsWith('waitFor ')), ['waitFor hazard-puzzle-board visible', 'waitFor hazard-dice-roll hidden'])
 })
 
 test('settleDiceRoll waits for the roll overlay to hide', async () => {
@@ -234,6 +252,15 @@ test('loadRoute rejects when a place never shows, so the route is load-failed an
     )
 })
 
+test('both satchel fixtures are shot by the visual set and the gallery, and a satchel change selects them', () => {
+    const picked = routesForPaths(['axiomancer-mobile/components/inventory/ItemGrid.tsx'], ROUTES.map((r) => r.name)).routes
+    for (const id of ['satchel-run-start', 'satchel-full']) {
+        assert.equal(ROUTES.find((r) => r.name === id)?.fixture, id)
+        assert.equal(GALLERY.find((s) => s.name === id)?.fixture, id)
+        assert.ok(picked.includes(id), id)
+    }
+})
+
 test('the harness browser launches with full-tile raster, so the board shoots the same every load', () => {
     const options = browserLaunchOptions({})
     assert.ok(options.args.includes('--disable-partial-raster'))
@@ -241,6 +268,37 @@ test('the harness browser launches with full-tile raster, so the board shoots th
     assert.equal(options.executablePath, undefined)
     assert.equal(browserLaunchOptions({ SMOKE_CHROME: '/opt/chrome' }).executablePath, '/opt/chrome')
     assert.ok(browserLaunchOptions({ SMOKE_CHROME: '/opt/chrome' }).args.includes('--disable-partial-raster'))
+})
+
+/** A browser type whose pinned build is missing: a launch with no executablePath throws. */
+function missingPinned() {
+    const calls = []
+    return {
+        calls,
+        async launch(options) {
+            calls.push(options.executablePath)
+            if (!options.executablePath) throw new Error("browserType.launch: Executable doesn't exist at /pinned")
+            return 'browser'
+        },
+    }
+}
+
+test('a missing pinned build retries once on the image chromium, and says so', async () => {
+    const chromium = missingPinned()
+    const warned = []
+    assert.equal(await launchBrowser(chromium, {}, { fallbackExists: true, warn: (m) => warned.push(m) }), 'browser')
+    assert.deepEqual(chromium.calls, [undefined, FALLBACK_CHROME])
+    assert.equal(warned.length, 1)
+})
+
+test('with no image chromium, another error, or SMOKE_CHROME set, the launch failure stands', async () => {
+    await assert.rejects(launchBrowser(missingPinned(), {}, { fallbackExists: false }), /Executable doesn't exist/)
+    const broken = { launch: async () => { throw new Error('crashed') } }
+    await assert.rejects(launchBrowser(broken, {}, { fallbackExists: true }), /crashed/)
+    const chosen = { launch: async () => { throw new Error("Executable doesn't exist") } }
+    let warned = 0
+    await assert.rejects(launchBrowser(chosen, { SMOKE_CHROME: '/nope' }, { fallbackExists: true, warn: () => warned++ }), /Executable/)
+    assert.equal(warned, 0)
 })
 
 test('the cutscene shot pins its SKIP plate images to their own layers before the shot', async () => {

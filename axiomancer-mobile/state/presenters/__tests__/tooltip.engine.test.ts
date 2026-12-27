@@ -207,7 +207,7 @@ describe('selectTooltipContentFor', () => {
         });
 
         it('derives the accent from each damage-over-time effect\'s own damageOverTime.accent', () => {
-            const dots = ['debuff_poison', 'debuff_bleed', 'debuff_creeping_doom']
+            const dots = ['debuff_poison', 'debuff_creeping_doom']
                 .map((id) => ({ id, payload: lookupEffect(id)?.payload }))
                 .filter((e) => e.payload?.damageOverTime?.accent !== undefined);
             expect(dots.length).toBeGreaterThan(0);

@@ -19,7 +19,6 @@ import { playCombatCard, handCards } from '../combat.engine';
 import { cardLibrary } from '../../Cards/cards.library';
 import { CARD_SPECIAL_MECHANIC_KINDS } from '../../Cards/types';
 import { lookupEffect, applyEffect } from '../../Effects';
-import { PLEDGE_CARD } from '../../Cards/library/enemy-curses.cards';
 import { paidFaceLine } from '../combat.cards';
 import { getDamageTakenMultiplier } from '../effects';
 import {
@@ -236,17 +235,12 @@ describe('S3 — the hand prints final numbers (display only)', () => {
         const big = scaleCardForStats(pledge, { body: 20, mind: 10, heart: 5 });
         expect(big.paidSummary).toBe('Repay: his debt falls 1');
         expect(big.free).toMatchObject({ guard: 12, damage: 24 });
+        expect(paidFaceLine(big, lookupEffect)).toBe('Repay: his debt falls 1');
         expect(scaleCardForStats(getCardById('grey-strike')!, { body: 20, mind: 5, heart: 5 }).paidSummary).toBeUndefined();
     });
 
     it('play still executes the library card: a scaled face never double-scales', () => {
         // 47 body: the face prints 47 and the hit lands 47, not 47 × 9.4.
         expect(hitOf(paid('grey-strike', [47, 5, 5]))).toBe(47);
-    });
-
-    it('the Pledge keeps its authored PAID line at non-neutral stats', () => {
-        const scaled = scaleCardForStats(PLEDGE_CARD, { body: 20, mind: 5, heart: 5 });
-        expect(scaled.paidSummary).toBe('Repay: his debt falls 1');
-        expect(paidFaceLine(scaled, lookupEffect)).toBe('Repay: his debt falls 1');
     });
 });

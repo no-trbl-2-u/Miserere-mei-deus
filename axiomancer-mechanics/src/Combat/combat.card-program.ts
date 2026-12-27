@@ -72,6 +72,7 @@ import { spendDice } from './combat.dice';
 import { brineCut, cutGuardGain, soakDealWithWard, veilHeal, wardSoak, wordsOf } from './combat.enemy-words';
 import { recordAttribution } from './combat.attribution';
 import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
+import { noteOwnLoss, SELF_LOSS_TICK } from './combat.turn-records';
 import type {
     CombatEncounterState, CombatEvent, CombatHandEntry, CombatManaDie,
 } from './combat.encounter.types';
@@ -209,7 +210,7 @@ export function isCurseCard(cardId: string): boolean {
     return getCardById(cardId)?.cardType === 'curse';
 }
 
-/** A Curse a card can play or exile from the hand: every Curse but a foe's Barnacle, which only a body die removes. */
+/** A Curse a card can play or exile from the hand: every Curse but a foe's Barnacle, which `payOffBarnacle` or a body die removes. */
 function isClearableCurse(cardId: string): boolean {
     return cardId !== BARNACLE_ID && isCurseCard(cardId);
 }
@@ -1242,10 +1243,11 @@ class LineCtx implements ProgramCtx {
         const p = this.w.s.player;
         const lost = Math.min(n, Math.max(0, p.health));
         if (lost <= 0) return;
-        this.w.s = { ...this.w.s, player: { ...p, health: p.health - lost } };
+        // The turn's record names the card; the log line stays as it is.
+        this.w.s = noteOwnLoss({ ...this.w.s, player: { ...p, health: p.health - lost } }, this.f.cardId);
         this.w.l.lostThisCombat += lost;
         this.w.l.lostThisRound += lost;
-        this.w.events.push({ kind: 'dot-tick', effectId: 'self-loss', label: 'VITAE lost', amount: lost, target: 'self' });
+        this.w.events.push({ kind: 'dot-tick', effectId: SELF_LOSS_TICK, label: 'VITAE lost', amount: lost, target: 'self' });
     }
 
     drain(perHit: number, turns: number): void {
@@ -1601,7 +1603,7 @@ function floorShortfall(vitae: number, cost: number): ProgramShortfall | null {
  * Why a line cannot be played right now (null = it can). Covers printed
  * conditions, Curse targets, and the SACRIFICE floor (a line whose SACRIFICE
  * would leave less than 1 VITAE cannot be played). A Global is always
- * playable: copies stack (experimental). The die and the Color Law are
+ * playable: copies stack. The die and the Color Law are
  * checked by the play itself.
  *
  * @param x - The amount chosen for a "SACRIFICE any amount" line.
@@ -2010,10 +2012,11 @@ export function programSacrificeShortfall(state: CombatEncounterState, n: number
 }
 
 /**
- * A SACRIFICE n outside any card line (the Toll-Keeper's toll): the turn's
+ * A SACRIFICE n outside any card line (the Toll-Keeper's toll, a Barnacle paid off): the turn's
  * modifiers, the payment, the ledger, the SACRIFICE Globals and TETHER, as a
  * card line's SACRIFICE. `sourceId` names it in the log. Creates the ledger
- * when the fight has none. The caller checks the floor first.
+ * when the fight has none. The payment stops at 1 VITAE; a caller that
+ * refuses at the floor instead checks it first.
  */
 export function programPaySacrifice(
     state: CombatEncounterState, n: number, sourceId: string, kit: ProgramKit,

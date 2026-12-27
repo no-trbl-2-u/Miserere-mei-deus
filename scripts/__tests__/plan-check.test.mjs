@@ -323,6 +323,43 @@ test('a pending footgun line over the byte cap is red, whether a ## Footguns lin
   } finally { fs.rmSync(dir, { recursive: true, force: true }) }
 })
 
+// The list as the view carries it from one pending file to the next, and what it leaves out.
+test('the footgun list carries each pending edit to the next file, skips a held file and survives a bad old text', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plan-footgun-carry-'))
+  const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), text) }
+  const line = (slug, pad) => `- **${slug}** · a trap ${'x'.repeat(pad)} → a rule · seen 1× · last 2026-12-01 · watch`
+  const edit = (path_, old, next) => `## Edit ${path_}\n~~~ old\n${old}\n~~~\n~~~ new\n${next}\n~~~\n`
+  const pend = (name, date, ...edits) => put(`plan/pending/${name}.md`, `---\ndate: ${date}\n---\n${edits.join('')}`)
+  const drop = () => fs.rmSync(path.join(dir, 'plan/pending'), { recursive: true, force: true })
+  const failures = () => runCheck({ repoAbs: dir }).failures
+  const FG = 'identity/footguns.md'
+  try {
+    put('plan/07-search.md', `# 07 — Search\n\n${GOOD}`)
+    put('plan/README.md', `**Asap**\n\n- (none)\n\n| # | Initiative | Spec | Status | Progress |\n|---|---|---|---|---|\n${README}\n`)
+    put('plan/ARCHIVE.md', '# Archive\n')
+    put(FG, `# Footguns\n\n## Watch\n\n${line('one', 0)}\n${line('two', 0)}\n`)
+
+    pend('a-first', '2026-12-17', edit(FG, line('one', 0), line('one', 100)))
+    pend('b-second', '2026-12-18', edit(FG, line('one', 100), line('one', 600)))
+    const carried = failures()
+    assert.equal(carried.length, 1, carried.join('\n'))
+    assert.match(carried[0], /b-second\.md: the footgun lint would refuse .*footgun one is \d{3,} bytes/)
+
+    drop()
+    const chunks = GOOD.slice(GOOD.indexOf('- [ ] **07.2**'))
+    pend('held', '2026-12-17', edit('plan/07-search.md', chunks.trimEnd(), ''), edit(FG, line('one', 0), line('one', 600)))
+    assert.deepEqual(failures(), [], 'a held file never settles, so its footgun edit is not judged')
+
+    drop()
+    pend('a-missing', '2026-12-17', edit(FG, 'a line that is not there', line('one', 600)))
+    pend('b-doubled', '2026-12-18', edit(FG, 'a trap', 'a snare'))
+    pend('c-long', '2026-12-19', edit(FG, line('two', 0), line('two', 600)))
+    const after = failures()
+    assert.equal(after.length, 1, after.join('\n'))
+    assert.match(after[0], /c-long\.md: .*footgun two is \d{3,} bytes/)
+  } finally { fs.rmSync(dir, { recursive: true, force: true }) }
+})
+
 // A chunk's `secrets` field names the secrets it needs (never a
 // value); nexus.secrets.json, beside plan/, must declare each one.
 test('parseChunk reads a secrets field, comma or space separated, and refuses a name that is not an env var', () => {

@@ -29,7 +29,7 @@
  *               claimed with the first offered card.
  *   rest        the free REST offer, claimed (flat heal; mends scars).
  *   loot-cache  the ITEM offer, claimed (rolled items + the node's coin).
- *   blacksmith  leave the anvil unchanged, claimed (nothing spent).
+ *   blacksmith  leave the anvil by its one way out (nothing bought, nothing spent).
  *   village / cutscene
  *               dismissed — the slice clears and the screen pops itself
  *               (each paced screen already does `router.back()` when its
@@ -78,12 +78,12 @@ import { isDevToolsEnabled } from '@/lib/buildProfile';
 import type { AppActions } from '@/state/actions';
 import {
     abandonBlacksmithAction,
-    claimBlacksmithOutcomeAction,
     continueBlacksmithCardAction,
-    leaveBlacksmithAction,
+    settleBlacksmithAction,
     startBlacksmithForgingAction,
 } from '@/state/blacksmith/store-actions';
 import {
+    abandonCacheAction,
     chooseLootCacheChoiceOfferAction,
     claimLootCacheChoiceOutcomeAction,
 } from '@/state/cache/store-actions';
@@ -100,14 +100,13 @@ import { selectHasActiveQuest } from '@/state/presenters/quest.engine';
 import { closeQuestAction, offerCompletedQuestExtrasAction } from '@/state/quest/store-actions';
 import { closeTravelAction, continueChapterAction, takeTravelAction } from '@/state/travel/store-actions';
 import {
+    abandonRestAction,
     chooseRestChoiceOfferAction,
     claimRestChoiceOutcomeAction,
     pickRestChoiceUpgradeAction,
 } from '@/state/rest/store-actions';
 import {
-    EMPTY_CACHE_SLICE,
     EMPTY_EVENT_SLICE,
-    EMPTY_REST_SLICE,
     type AppStore,
 } from '@/state/store';
 
@@ -588,7 +587,7 @@ function skipRest(store: AppStore, nodeId: string | null): SkipEventResult {
     }
     const claim = claimRestChoiceOutcomeAction(store);
     if (!claim.applied) {
-        store.setState({ rest: EMPTY_REST_SLICE });
+        abandonRestAction(store);
         return { kind: 'rest', nodeId, outcome: 'abandoned', detail: { shelter: session?.shelter ?? null } };
     }
     return {
@@ -611,7 +610,7 @@ function skipCache(store: AppStore, nodeId: string | null): SkipEventResult {
     if (session?.phase === 'offer') chooseLootCacheChoiceOfferAction(store, 'item');
     const claim = claimLootCacheChoiceOutcomeAction(store);
     if (!claim.applied || !claim.outcome) {
-        store.setState({ cache: EMPTY_CACHE_SLICE });
+        abandonCacheAction(store);
         return { kind: 'loot-cache', nodeId, outcome: 'abandoned' };
     }
     const outcome = claim.outcome;
@@ -634,19 +633,18 @@ function skipBlacksmith(store: AppStore, nodeId: string | null): SkipEventResult
         const phase = store.getState().blacksmith.session?.phase;
         if (phase === 'intro') startBlacksmithForgingAction(store);
         else if (phase === 'card') continueBlacksmithCardAction(store);
-        else if (phase === 'forging') leaveBlacksmithAction(store);
         else break;
     }
-    const claim = claimBlacksmithOutcomeAction(store);
-    if (!claim.applied) {
+    const settled = settleBlacksmithAction(store);
+    if (!settled.applied) {
         abandonBlacksmithAction(store);
         return { kind: 'blacksmith', nodeId, outcome: 'abandoned' };
     }
     return {
         kind: 'blacksmith',
         nodeId,
-        outcome: `left:spent=${claim.spent}`,
-        detail: { spent: claim.spent, honed: claim.honed, tempered: claim.tempered, swapped: claim.swapped },
+        outcome: `left:spent=${settled.spent}`,
+        detail: { spent: settled.spent, honed: settled.honed, tempered: settled.tempered, swapped: settled.swapped },
     };
 }
 

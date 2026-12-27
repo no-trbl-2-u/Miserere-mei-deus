@@ -20,6 +20,9 @@ import fs from 'node:fs'
 import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
+import sharp from 'sharp'
+
+import { readAlpha } from './bake-backings.mjs'
 
 const MOBILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ENEMIES = path.join(MOBILE, 'assets', 'images', 'enemies')
@@ -167,5 +170,27 @@ test('a frame set records that it was NOT graded on the way in (A6b)', () => {
     const record = JSON.parse(fs.readFileSync(path.join(dir, 'provenance.json'), 'utf-8'))[0]
     assert.equal(record.graded_in_this_run, false, `${key}: the ingest must have run --no-grade`)
     assert.ok(/no-grade/.test(record.tool), `${key}: the record must name the flag it ingested with`)
+  }
+})
+
+// A one-shot (struck, attacking) ends on the pose the idle starts on, byte for
+// byte. The older sets were not cut that way, so they are not listed.
+test('the newer sets return to the first idle cell: cells 00, 15 and 23 are one image', () => {
+  for (const key of ['beaconward', 'collier', 'creditor', 'lampwright', 'lightless-brother', 'night-seller', 'rimed-climber', 'root-wife', 'tallyman']) {
+    const set = sets.find((s) => s.key === key)
+    const [first, struck, attacking] = [0, 15, 23].map((i) => fs.readFileSync(path.join(set.dir, set.cells[i])))
+    assert.ok(first.equals(struck), `${key}: cell 15 is not cell 00`)
+    assert.ok(first.equals(attacking), `${key}: cell 23 is not cell 00`)
+  }
+})
+
+// The generator left a faint haze over the whole Lightless Brother sheet, on
+// about half of each cell. Cleaned, only antialiasing is that faint.
+test('the lightless-brother cells carry no background haze', async () => {
+  const set = sets.find((s) => s.key === 'lightless-brother')
+  for (const cell of set.cells) {
+    const { alpha } = await readAlpha(sharp, path.join(set.dir, cell))
+    const faint = alpha.filter((a) => a > 0 && a <= 10).length / alpha.length
+    assert.ok(faint < 0.05, `${cell}: ${(faint * 100).toFixed(1)}% of pixels are a faint haze`)
   }
 })
