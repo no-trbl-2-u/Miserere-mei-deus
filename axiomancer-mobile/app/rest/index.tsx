@@ -88,7 +88,8 @@ export default function RestScreen() {
     const AXM = usePalette();
     const slice = useGameState((s) => s.rest);
     const world = useGameState((s) => s.world);
-    const vm = useMemo(() => selectRestVM({ rest: slice, world }), [slice, world]);
+    const player = useGameState((s) => s.player);
+    const vm = useMemo(() => selectRestVM({ rest: slice, world, player }), [slice, world, player]);
     const actions = useGameActions();
     const router = useRouter();
 

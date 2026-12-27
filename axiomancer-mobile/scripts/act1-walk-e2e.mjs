@@ -27,6 +27,8 @@
 // `combat-round-e2e.mjs`'s job and playing a board is `hazard-e2e.mjs`'s; this
 // pins routing, resolution and the crossings. A boss's title card is measured
 // at both phone sizes first (`boss-card-fit.mjs`): only a walked boss draws it.
+// The smith's bench is measured the same way at each village, with an empty bill and
+// with work on it (`smith-bench-fit.mjs`).
 //
 // The run fails, naming the kind, if any kind the Act 1 pools carry is never
 // met, and ends with a per-kind count of nodes resolved by screen and by skip.
@@ -48,6 +50,7 @@ import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureWebExport } from './lib/web-export.mjs'
 import { mendIfLow } from './mend-if-low.mjs'
+import { smithBenchFits } from './smith-bench-fit.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
@@ -361,6 +364,8 @@ async function skipEvent(page, what) {
 
 /** The bosses whose title cards the walk has measured. */
 const bossCards = []
+/** The most lines any smith's bill held while his bench was measured. */
+let billLines = 0
 
 /** Each returns 'screen' or 'skip', how the node was resolved. */
 const RESOLVERS = {
@@ -393,6 +398,7 @@ const RESOLVERS = {
         await tap(page, 'village-anvil')
         await expectPath(page, '/blacksmith', nodeId)
         await waitFor(page, 'blacksmith-settle', `${nodeId} anvil forging`)
+        billLines = Math.max(billLines, await smithBenchFits(page, nodeId, { sleep, fail, log }))
         await tap(page, 'blacksmith-settle')
         await expectPath(page, '/village', nodeId)
         await waitFor(page, 'village-leave', `${nodeId} village exit`)
@@ -610,6 +616,7 @@ async function main() {
         if (pageErrors.length) fail(`${pageErrors.length} page error(s) during the walk`)
         const unmet = plan.carried.filter((kind) => !tally[kind])
         if (!bossCards.length) fail('the walk never met a boss\'s title card')
+        if (!billLines) fail('the walk never put a work on a smith\'s bill')
         if (unmet.length) fail(`the walk never met these kinds the Act 1 pools carry: ${unmet.join(', ')}`)
         await context.close()
     } finally {

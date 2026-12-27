@@ -12,13 +12,13 @@ import { spawnSync } from 'node:child_process'
 export const ALL = 'all'
 
 // The reveal and the board behind it: the same fight, two shots.
-const COMBAT = ['combat-encounter', 'combat-board', 'combat-elite', 'combat-boss', 'defeat-panel', 'victory-levelled', 'victory-plain']
+const COMBAT = ['combat-encounter', 'combat-board', 'combat-elite', 'combat-boss', 'defeat-panel', 'spared-end', 'victory-levelled', 'victory-plain']
 const SATCHEL = ['inventory', 'satchel-run-start', 'satchel-full']
 const CACHE = ['cache', 'cache-goods', 'cache-card', 'cache-sheds', 'cache-sheds-goods', 'cache-sheds-card']
 const HAZARD = ['hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'devpuzzle-list', 'devpuzzle-board', 'devpuzzle-outcome', 'hazard-roads', 'hazard-road']
 // The fixture shots boot on /exploration and wait for the screen its
 // event gate pushes, so the exploration tab is under each of them.
-const VIA_EXPLORATION = ['exploration', 'dialogue', 'village', 'cutscene', 'quest', 'quest-locked', 'quest-paid', 'quest-two-lines', 'travel', 'travel-cave', 'chapter-complete', 'hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'cache', 'cache-goods', 'cache-card', 'cache-sheds', 'cache-sheds-goods', 'cache-sheds-card']
+const VIA_EXPLORATION = ['exploration', 'exploration-errand', 'exploration-boss-door', 'dialogue', 'village', 'cutscene', 'quest', 'quest-locked', 'quest-paid', 'quest-two-lines', 'travel', 'travel-cave', 'chapter-complete', 'hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'cache', 'cache-goods', 'cache-card', 'cache-sheds', 'cache-sheds-goods', 'cache-sheds-card']
 
 /**
  * Paths that cannot change a pixel: tests, prose, plans, tooling outside the
@@ -59,6 +59,7 @@ export const RULES = [
     { test: /^axiomancer-mobile\/(app|components)\/foes\//, routes: ['foes', 'foe-entry'] },
     { test: /^axiomancer-mobile\/app\/combat-encounter\//, routes: COMBAT },
     { test: /^axiomancer-mobile\/app\/devdefeat\//, routes: ['defeat-panel'] },
+    { test: /^axiomancer-mobile\/app\/devspare\//, routes: ['spared-end'] },
     { test: /^axiomancer-mobile\/app\/devvictory\//, routes: ['victory-levelled', 'victory-plain'] },
     { test: /^axiomancer-mobile\/components\/combat\//, routes: COMBAT },
     { test: /^axiomancer-mobile\/app\/labyrinth\//, routes: ['labyrinth'] },

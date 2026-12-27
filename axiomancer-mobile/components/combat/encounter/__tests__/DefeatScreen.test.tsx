@@ -162,7 +162,7 @@ describe('DefeatScreen: the cause line and CONTINUE', () => {
         render(withAllProviders(
             <VictoryScreen
                 headline="Victory" paid={fightPaidFrom({ experience: 0, level: 1 }, { experience: 10, level: 1 }, 5)}
-                chapter="BREAKWATER" purse={1} arena={null} foeArt={2} foeName="Quay-Crab" offers={[]}
+                chapter="BREAKWATER" purse={1} arena={null} foeArt={2} foeName="Quay-Crab" offers={[]} deck={[]}
                 onPick={() => undefined} onContinue={() => undefined}
             />,
         ).tree);

@@ -37,6 +37,7 @@ jest.mock('@/lib/platform/router', () => {
         { Screen: mockTabsScreenComponent },
     );
     return {
+        onNavigation: () => () => undefined,
         useRouter: () => ({ replace: mockReplace, push: mockPush, back: mockBack, canGoBack: () => true }),
         Tabs: mockTabsComponent,
     };

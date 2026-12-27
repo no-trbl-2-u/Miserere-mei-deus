@@ -60,6 +60,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Devframes | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devframes") |
 | Devlevelup | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devlevelup") |
 | The hazard puzzle demos | dev route | yes | yes | yes | yes | no |
+| Devspare | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devspare") |
 | Devvictory | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devvictory") |
 <!-- feature-table:end -->
 
@@ -70,6 +71,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 - Game Over (`route:game-over`)
 - Devdefeat (`route:devdefeat`)
 - Devlevelup (`route:devlevelup`)
+- Devspare (`route:devspare`)
 - Devvictory (`route:devvictory`)
 
 ### Wired but not played
@@ -105,6 +107,7 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 - Devdefeat (`route:devdefeat`)
 - Devframes (`route:devframes`)
 - The hazard puzzle demos (`route:devpuzzle`)
+- Devspare (`route:devspare`)
 - Devvictory (`route:devvictory`)
 
 ### game-model.md sections that match no feature
@@ -148,4 +151,5 @@ Features with no name from `game-model.md` vocabulary; each keeps its path-deriv
 - Devdefeat (`route:devdefeat`)
 - Devframes (`route:devframes`)
 - Devlevelup (`route:devlevelup`)
+- Devspare (`route:devspare`)
 - Devvictory (`route:devvictory`)

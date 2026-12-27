@@ -41,6 +41,7 @@ describe('the victory panel after the Saint Beneath falls', () => {
                 foeArt={getEncounterEnemyArt(boss.foe.portraitAsset ?? boss.foe.id)}
                 foeName={boss.foe.name}
                 offers={[]}
+                deck={[]}
                 onPick={() => {}}
                 onContinue={() => {}}
             />,

@@ -41,7 +41,9 @@ export type {
 // ─── Enemy ────────────────────────────────────────────────────────────────────
 export {
     createEnemy, hasEnemyPhases,
+    ENEMY_KEYWORDS, moveKeywords,
 } from './Enemy';
+export type { UnbrokenPayout } from './Enemy/types';
 export { hasDefeatedEnemy, defeatedEnemies, enemySlugOf } from './Game/defeat-ledger';
 export { dangerKey, seenDangers, hasSeenDanger, seenDangerNames, firedDangerKeys } from './Game/seen-dangers';
 export type {
@@ -83,7 +85,7 @@ export {
     getThreatSequence, nextEnemyPhaseIndex,
     mechanicText,
     // Turn lifecycle, Conviction, Signature Skills
-    startTurn, endTurn, discardCombatCard,
+    startTurn, endTurn, discardCombatCard, scrapOffer,
     playSignatureSkill,
     getSignatureSkill, signatureCastBlock, signatureText,
     // Incoming-threat readout
@@ -132,7 +134,7 @@ export {
     DEFAULT_DIE_GEAR, activeDieGear,
 } from './Combat';
 export type { UpgradeableDieGear, EliteReward, EliteRewardUpgrade, RewardLaneSlots } from './Combat';
-export type { SecondDieOffer } from './Combat';
+export type { ScrapOffer, SecondDieOffer } from './Combat';
 // Stat scaling.
 export {
     scaleAmount, scaleFor, statFor, scaleRider, scaleCardForStats,
@@ -297,7 +299,7 @@ export {
     baseCardId, isUpgradedCardId, getUpgradedCardById,
     nextUpgradeId, upgradableCardIds,
     // Card lanes (the dev menu's CARDS section)
-    CARD_LANES, GREY_LANE, getCardLane, laneRewardPool, deckLaneIds,
+    CARD_LANES, GREY_LANE, getCardLane, laneRewardPool, deckLaneIds, laneCardCount,
     // Runtime enumeration of the CardSpecialMechanic union, bound to
     // the type by compile-time assertions. Mobile KW-2 walks this list.
     CARD_SPECIAL_MECHANIC_KINDS,
@@ -499,11 +501,11 @@ export {
     blacksmithIronRefusal, chooseBlacksmithIron, pickBlacksmithIronWeapon,
     cancelBlacksmithIron, confirmBlacksmithIron,
     continueBlacksmithCard, billOf, billTotal, undoBlacksmith,
-    settleBlacksmith,
+    restoreBlacksmith, settleBlacksmith,
 } from './World/Blacksmith';
 export type {
     BlacksmithVariantOffer, BlacksmithSession, BlacksmithCardUpgrade,
-    BlacksmithBillLine, BlacksmithBillLineId, BlacksmithWork,
+    BlacksmithBillLine, BlacksmithBillLineId, BlacksmithWork, UnpaidAnvil,
 } from './World/Blacksmith';
 // The smiths' own iron: the node table, the price and the swap.
 export { IRON_PRICE, IRON_WEAPON_NODES, IRON_ARMOR_NODES, ironOfferFor, applyIronTrade } from './Items/iron-trade';

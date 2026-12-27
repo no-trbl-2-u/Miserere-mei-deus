@@ -60,6 +60,10 @@ export function trackerMoreLine(n: number): string {
     return `+${n} more`;
 }
 
+/** What a screen reader calls the tracker's eye, dark and lit. */
+export const ERRAND_EYE_LABEL = 'Light the way to this errand';
+export const ERRAND_EYE_LIT_LABEL = 'Put out the lamps';
+
 /** The node confirm panel's line over a shut road. */
 export const SHUT_ROAD_HEAD = 'THE ROAD IS SHUT';
 

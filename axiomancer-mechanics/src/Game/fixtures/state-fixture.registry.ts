@@ -18,10 +18,19 @@
  *   listStateFixtureIds()       ids in declaration order
  */
 
+import { nextUpgradeId } from '../../Cards/card-upgrades';
+import { cardLibrary } from '../../Cards/cards.library';
+import { BARNACLE_ID } from '../../Cards/library/enemy-curses.cards';
 import { armorLibrary, weaponLibrary } from '../../Items/equipment.library';
 import { relicLibrary } from '../../Items/relic.library';
 import type { StateFixture } from './state-fixture.types';
 import { FIXTURE_CUTSCENE_EVENT, FIXTURE_NPC, FIXTURE_QUEST_EVENT, FIXTURE_VILLAGE_EVENT } from './fixture-content';
+
+/** A card id and every upgrade it can take, in order. */
+const withUpgrades = (id: string): string[] => {
+    const next = nextUpgradeId(id);
+    return next === undefined ? [id] : [id, ...withUpgrades(next)];
+};
 
 export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
     {
@@ -70,6 +79,28 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         preset: 'kid-l1',
         world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w4' },
         player: { currency: 0, health: 1 },
+    },
+    {
+        id: 'apprentice-bw-errand',
+        description: 'Apprentice on the Breakwater\'s first fight (bw-w2) with the first errand taken: the map with the errand\'s eye on the quest card and its lamps to light (the lit map\'s route shot).',
+        seed: 'fixture-apprentice-bw-errand',
+        preset: 'apprentice',
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w2' },
+        questsActive: ['The Boat on the Rocks'],
+    },
+    {
+        id: 'l5-bw-saint-door',
+        description: 'A level 5 player on the Breakwater\'s keep gate (bw-k1), the gate open and the last errand taken: tapping the sea keep (bw-k2) shows the warning at its door (the warned panel\'s route shot).',
+        seed: 'fixture-l5-bw-saint-door',
+        preset: 'apprentice',
+        player: { level: 5 },
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-k1', questNodesSettled: true },
+        questsCompleted: [
+            'The Boat on the Rocks',
+            'The Light He Saw',
+            'The Paid Key',
+        ],
+        questsActive: ['The Saint Beneath'],
     },
     // ── Arrival fixtures (2026-09-08) — one per state-gated screen ────────
     // Each stands the player on a node of the named kind with `arrive`, so
@@ -279,6 +310,13 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
                 'relic-ruby-signet',
             ],
         },
+    },
+    {
+        id: 'deck-full',
+        description: 'Wanderer (L8) with every card in the library, every upgrade of each, and a Barnacle in one deck. The Deck tab full: every line a row can print.',
+        seed: 'fixture-deck-full',
+        preset: 'wanderer',
+        player: { deck: [...cardLibrary.flatMap(card => withUpgrades(card.id)), BARNACLE_ID] },
     },
 ]);
 

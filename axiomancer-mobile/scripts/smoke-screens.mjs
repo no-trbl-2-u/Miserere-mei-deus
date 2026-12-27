@@ -91,6 +91,10 @@ export const ROUTES = [
     { name: 'deck', path: '/deck' },
     { name: 'settings', path: '/settings' },
     { name: 'exploration', path: '/exploration' },
+    // The errand's eye touched (`tapTestId`): the lamps burning along the road to it.
+    { name: 'exploration-errand', path: '/exploration', fixture: 'apprentice-bw-errand', tapTestId: 'errand-eye', waitForTestId: 'way-lamps', expectTestIds: ['quest-tracker'] },
+    // The boss's door tapped below its level: the travel panel with its warning.
+    { name: 'exploration-boss-door', path: '/exploration', fixture: 'l5-bw-saint-door', tapTestId: 'node-bw-k2', waitForTestId: 'node-confirm-warning', expectTestIds: ['node-confirm-go', 'node-confirm-cancel'] },
     // The live fight holds only a staged fight, so it is entered through
     // /dev's encounter trigger with the engine seed pinned.
     { name: 'combat-encounter', path: '/combat-encounter', liveFight: true },
@@ -173,6 +177,10 @@ export const ROUTES = [
     // mounts it from a fixed fight, drawn at the level panel's settled end.
     { name: 'victory-levelled', path: '/devvictory?levelled=1', fixture: 'fresh-start', expectTestIds: ['combat-victory', 'victory-level-panel', 'combat-rewards', 'combat-reward-skip', 'combat-reward-confirm'] },
     { name: 'victory-plain', path: '/devvictory', fixture: 'fresh-start', expectTestIds: ['combat-victory', 'victory-level-panel', 'combat-rewards', 'combat-reward-skip', 'combat-reward-confirm'] },
+    // A spared foe's end, on its longest page with a changed card for a gift: the
+    // panel and CONTINUE stand under the words, which scroll. A dev route mounts
+    // it from a fixed fight, the card not taken already burnt to its outline.
+    { name: 'spared-end', path: '/devspare?gift=transform&line=long', fixture: 'fresh-start', expectTestIds: ['combat-summary-spare-reward', 'spared-card-gone', 'combat-summary-close'] },
     // The level-up triptych over the Character page: a dev route leaves one point
     // to spend and opens the tab, ASCEND tapped (`tapTestId`); COMMIT and all six
     // plus and minus buttons in the first shot.

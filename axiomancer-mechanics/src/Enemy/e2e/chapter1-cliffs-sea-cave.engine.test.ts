@@ -366,7 +366,8 @@ describe('the LEDGER counts what you scrap and spend', () => {
     });
 
     it('every scrap names its card, paid or not', () => {
-        let s = play();
+        // Room in the pool: a full one pays nothing.
+        let s: CombatEncounterState = { ...play(), conviction: 0 };
         const scraps = ['h0', 'h1', 'h2'].map(uid => {
             const hand = s.hand.find(h => h.uid === uid)!;
             const out = discardCombatCard(s, uid);

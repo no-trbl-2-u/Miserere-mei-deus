@@ -3,7 +3,7 @@
 //
 // State-fixture boot — browser-driven end-to-end proof (2026-09-07).
 //
-// Boots the exported web build four ways and asserts what the player
+// Boots the exported web build five ways and asserts what the player
 // sees, so the UI half of `docs/state-fixtures.md` is evidenced by the
 // same registry the CLI's `--fixture` flag boots from:
 //
@@ -18,6 +18,9 @@
 //      longest victory page (`/devvictory`), the owed card pick and the
 //      Shop's removal list. Their buttons are whole and in view at 360x740
 //      and 390x844, with the page at its top and at its end.
+//   E. `/deck?fixture=deck-full`, 390 and 360 wide → every card's two lines
+//      are on the Deck tab whole: no word broken, nothing past its column
+//      or its row (jest lays no text out, so this is where that is seen).
 //
 // The production gate (`isDevToolsEnabled()` false → any request ignored)
 // is pinned by the Jest suite `state/e2e/state-fixture.engine.test.ts`; a
@@ -29,7 +32,7 @@
 //   AXM_FORCE_EXPORT=1 node scripts/...       # re-export (else .smoke-dist is reused on a stamp hit)
 //   FIXTURE_E2E_CHROME=/path/to/chrome ...       # custom browser binary
 //
-// Exit codes: 0 = all four cases pass · 1 = assertion failed ·
+// Exit codes: 0 = all five cases pass · 1 = assertion failed ·
 // 3 = boot failure (export / server / browser).
 
 import { createServer } from 'node:http'
@@ -250,6 +253,60 @@ async function caseButtonsInView(browser, baseUrl) {
     }
 }
 
+/**
+ * Every deck row's lines, as the browser laid them out: a word that sits on two
+ * rows was broken, and a word outside its column or its row is cut or covered.
+ */
+function readDeckRows() {
+    const faults = []
+    const lines = [...document.querySelectorAll('[data-testid^="deck-no-die-"], [data-testid^="deck-with-die-"]')]
+    for (const line of lines) {
+        const id = line.getAttribute('data-testid')
+        const style = getComputedStyle(line)
+        if (style.textOverflow === 'ellipsis' || !['none', ''].includes(style.webkitLineClamp)) faults.push(`${id}: the line can be cut short`)
+        const column = line.parentElement.getBoundingClientRect()
+        const row = line.closest('[data-testid^="deck-card-"]').getBoundingClientRect()
+        const node = line.firstChild
+        for (const word of node.data.matchAll(/\S+/g)) {
+            const range = document.createRange()
+            range.setStart(node, word.index)
+            range.setEnd(node, word.index + word[0].length)
+            const box = range.getBoundingClientRect()
+            if (new Set([...range.getClientRects()].map((r) => Math.round(r.bottom))).size > 1) faults.push(`${id}: "${word[0]}" is broken over two rows`)
+            if (box.left < column.left - 1 || box.right > column.right + 1 || box.right > window.innerWidth) faults.push(`${id}: "${word[0]}" runs out of its column`)
+            if (box.top < row.top || box.bottom > row.bottom) faults.push(`${id}: "${word[0]}" runs out of its row`)
+        }
+    }
+    const rows = document.querySelectorAll('[data-testid^="deck-row-"]').length
+    return { faults, rows, noDie: lines.filter((l) => l.getAttribute('data-testid').startsWith('deck-no-die-')).length, lines: lines.length }
+}
+
+async function caseDeckLinesUncut(browser, baseUrl, width) {
+    const label = `E (deck lines, ${width} wide)`
+    const context = await browser.newContext({ viewport: { ...VIEWPORT, width } })
+    const errors = []
+    try {
+        await forceDevTools(context)
+        const page = await context.newPage()
+        trackErrors(page, errors)
+        await page.goto(`${baseUrl}/deck?fixture=deck-full`, { waitUntil: 'networkidle', timeout: 30000 })
+        await page.getByTestId('deck-ledger').waitFor({ state: 'visible', timeout: 20000 }).catch(() => fail(`${label}: the deck never rendered`))
+        await page.evaluate(() => document.fonts.ready)
+        const face = await page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Rosarivo_400Regular') && f.status === 'loaded'))
+        if (!face) fail(`${label}: the rules face is not loaded, so nothing here is measured`)
+        const summary = await page.getByTestId('deck-summary').innerText()
+        const different = Number(summary.match(/(\d+) different/)?.[1])
+        const { faults, rows, noDie, lines } = await page.evaluate(readDeckRows)
+        if (!(different > 100) || rows !== different) fail(`${label}: ${rows} rows for ${different} different cards`)
+        if (noDie !== rows) fail(`${label}: ${rows - noDie} rows have no "No die" line`)
+        if (faults.length) fail(`${label}: ${faults.length} faults\n  ${faults.slice(0, 20).join('\n  ')}`)
+        log(`${label}: ${lines} lines of ${rows} cards, no word cut ✔`)
+    } finally {
+        await context.close()
+    }
+    if (errors.length) fail(`${label}: runtime errors\n  ${errors.join('\n  ')}`)
+}
+
 // ---------------------------------------------------------------------------
 // Main
 // ---------------------------------------------------------------------------
@@ -265,7 +322,8 @@ async function main() {
         await caseInlineArrive(browser, baseUrl)
         await caseUnknownIdFallback(browser, baseUrl)
         await caseButtonsInView(browser, baseUrl)
-        log('all four cases passed')
+        for (const width of [390, 360]) await caseDeckLinesUncut(browser, baseUrl, width)
+        log('all five cases passed')
     } finally {
         if (browser) await browser.close().catch(() => {})
         server.close()

@@ -28,7 +28,7 @@ current-version state every time it runs.
 | Mobile adapter | `axiomancer-mobile/state/persistence/fixtureBootAdapter.ts` | In-memory `PersistenceAdapter`: the store boots from the fixture and **never touches the AsyncStorage save slot**. |
 | `<FixtureBoot>` | `axiomancer-mobile/components/FixtureBoot.tsx` | Honours `arrive`: fires the current node's event once navigation is ready, so `<EventGate>` pushes `/dialogue`, `/village`, `/cutscene`, `/event`. |
 | Playwright | `axiomancer-mobile/scripts/fixture-injector.mjs` | `injectStateFixture(context, idOrObject)` / `forceDevTools(context)` — sibling of the minigame-seed injector. |
-| Browser proof | `axiomancer-mobile/scripts/fixture-e2e.mjs` (`npm run e2e:fixture`) | Cold boots: URL deep link, inline fixture with `arrive`, unknown-id fallback, and three screens whose finishing buttons must be in view at 360 by 740 (`scripts/foot-fit.mjs`). Wired into both verify workflows on integration runs. |
+| Browser proof | `axiomancer-mobile/scripts/fixture-e2e.mjs` (`npm run e2e:fixture`) | Cold boots: URL deep link, inline fixture with `arrive`, unknown-id fallback, three screens whose finishing buttons must be in view at 360 by 740 (`scripts/foot-fit.mjs`), then the Deck tab from `deck-full` at 390 and 360 wide: no word of a card's two lines is cut. Wired into both verify workflows on integration runs. |
 
 ## The document
 
@@ -42,6 +42,7 @@ current-version state every time it runs.
   "player": { "level": 7, "baseStats": { "body": 9 }, "health": 5, "currency": 33, "knownCards": ["thin-hymn"], "name": "Tester", "gear": ["weapon-cradle-hammer"], "worn": ["relic-ruby-signet"] },
   "world": { "continent": "coastal-continent", "map": "fishing-village", "node": "fv-9", "completedMaps": [] },
   "flags": ["hazard-scar:5"],         // appended to the new-game flags, deduped
+  "questsActive": ["The Boat on the Rocks"], // questline steps started in the quest log, counts at 0
   "arrive": true                      // fire the node's event on boot (CLI: --resolve-start; mobile: <FixtureBoot>)
 }
 ```
@@ -59,6 +60,8 @@ Semantics worth knowing:
 - `world.questNodesSettled: true` settles the map's quest nodes after the
   placement (the markers spent, their locks open; the quest log untouched),
   so a fixture past the Breakwater's questline pockets reads every road open.
+- `questsActive` starts each named questline step after `questsCompleted` is
+  set; a step whose step before is not completed does not start.
 - An empty fixture (`{ "id": "x" }`) is byte-equal to a new game.
 
 ## Using one

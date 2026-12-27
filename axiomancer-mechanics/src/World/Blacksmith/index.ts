@@ -22,6 +22,7 @@ export type {
     BlacksmithBillLine,
     BlacksmithBillLineId,
     BlacksmithWork,
+    UnpaidAnvil,
 } from './blacksmith.types';
 
 // ── Tuning ─────────────────────────────────────────────────────────────────
@@ -50,5 +51,6 @@ export {
     billOf,
     billTotal,
     undoBlacksmith,
+    restoreBlacksmith,
     settleBlacksmith,
 } from './blacksmith.engine';

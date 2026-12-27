@@ -3,13 +3,12 @@
  * draws) beside its play lines, whose keywords open their gloss.
  */
 
-import React, { useMemo } from 'react';
+import React from 'react';
 import { Text, View } from 'react-native';
 
 import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { DeckPlayLine } from '@/components/deck/DeckPlayLine';
-import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import type { DeckCardVM } from '@/state/presenters/deck.engine';
 import { cardLane } from '@/state/presenters/lane-set.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -21,16 +20,12 @@ const SEAL = 32;
 
 export function DeckCardDetail({ card }: { card: DeckCardVM }) {
     const styles = useStyles();
-    // No stats passed: the face prints authored numbers, as the lines do.
-    const face = useMemo(() => rewardCardVMs([card.cardId])[0], [card.cardId]);
     return (
         <View style={styles.root} testID={`deck-detail-${card.cardId}`}>
-            {face !== undefined && (
-                <View testID="deck-detail-face">
-                    <CombatCardFace card={face} width={FACE_W} height={FACE_H} />
-                    <LaneSeal laneId={cardLane(card.cardId)?.id} size={SEAL} style={styles.seal} />
-                </View>
-            )}
+            <View testID="deck-detail-face">
+                <CombatCardFace card={card.face} width={FACE_W} height={FACE_H} />
+                <LaneSeal laneId={cardLane(card.cardId)?.id} size={SEAL} style={styles.seal} />
+            </View>
             <View style={styles.lines}>
                 <Text style={styles.name}>{card.name}</Text>
                 {card.lines.map((line, i) => (

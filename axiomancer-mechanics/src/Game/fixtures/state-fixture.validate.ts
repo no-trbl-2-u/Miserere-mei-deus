@@ -19,6 +19,7 @@ import { getCharacterDefinition } from '../../Character/roster';
 import { getEquipmentPieceById } from '../../Items/equipment.library';
 import { getRelicById } from '../../Items/relic.library';
 import { getMapDefinition, MapNotFoundError } from '../../World/map.registry';
+import { findQuestlineStep } from './quest-nodes';
 import type { ContinentName, MapName } from '../../World/map.library';
 import type { StateFixture } from './state-fixture.types';
 
@@ -139,6 +140,12 @@ export function problemsFor(raw: unknown): string[] {
         ...worldProblems(raw.world),
         ...optional(raw.flags, isStringArray, 'flags', 'an array of strings'),
         ...optional(raw.questsCompleted, isStringArray, 'questsCompleted', 'an array of strings'),
+        ...optional(
+            raw.questsActive,
+            v => isStringArray(v) && v.every(name => findQuestlineStep(name) !== undefined),
+            'questsActive',
+            'an array of questline step quest names',
+        ),
         ...optional(raw.dying, v => v === true, 'dying', 'true'),
         ...optional(
             raw.owedCards,

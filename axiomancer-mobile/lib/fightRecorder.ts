@@ -21,7 +21,7 @@
  *
  * Phase LR1g adds what was worn: the relic ids come with `start`, the signature
  * ids from the first state `observe` sees (the engine derived them from the
- * same loadout), and `signatureRefused` records a tap on a signature the engine
+ * same loadout), and `signatureRefused` records a hold on a signature the engine
  * would not cast, with the reason.
  *
  * Nothing is recorded while the play-log gate is shut at `start`, and nothing
@@ -74,7 +74,7 @@ export interface FightRecorder {
     observe(state: ObservedFight): void;
     /** Adds a screen event for `cardId` to the open fight's stream; no-op when none is open. */
     screen(kind: Exclude<PlayLogUiEventKind, 'ui-signature-refused'>, cardId: string): void;
-    /** Adds a refused signature tap (LR1g) with the engine's reason; no-op when no fight is open. */
+    /** Adds a refused signature hold (LR1g) with the engine's reason; no-op when no fight is open. */
     signatureRefused(signatureId: string, reason: string): void;
     /** Ends the open fight with `outcome` and posts it; resolves false when nothing was posted. */
     end(outcome: CombatOutcome): Promise<boolean>;

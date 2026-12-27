@@ -269,7 +269,8 @@ rules.
   refills to 5 each phase. The discard reshuffles when the draw pile empties.
   EXILED cards and Globals in play are out of the cycle.
 - **Scrap:** discarding a card pays +1 Conviction, for the first
-  `SCRAP_CONVICTION_CAP_PER_TURN` = 2 each turn. A Curse cannot be scrapped.
+  `SCRAP_CONVICTION_CAP_PER_TURN` = 2 each turn, and nothing while the pool
+  is full. A Curse cannot be scrapped.
 - **Conviction** is capped at `CONVICTION_CAP` = 12. It is spent only on
   signatures, each at its own cost (`SignatureSkill.cost`,
   `Combat/combat.signature.ts`), one per worn signet relic: The Open Hand
@@ -403,7 +404,9 @@ rules.
 - **S3 scaling** (`scaleAmount`): a one-shot amount is base × stat ÷ 5; a
   repeating amount is base × (stat + 5) ÷ 10. Durations do not scale. The
   result floors, minimum 1, no cap. `NEUTRAL_STAT` = 5. The card face
-  prints the scaled number.
+  prints the scaled number, worn stats counted, in the fight and on every
+  screen outside it (`cardVMsFor`: the deck, the shop, the upgrade screen and
+  every card offer).
 - **Levels:** level 1 to 2 costs `EXPERIENCE_BASE` = 70 XP. Each later step
   costs the one before it times its band's growth (`EXPERIENCE_GROWTH`):
   10% more for the steps out of levels 2-20, 15% more out of 21-40, 20%
@@ -685,7 +688,12 @@ levels under each lord; their numbers were set against a player at the lord's le
   declares no gates yet. On screen (phase MQ1c): the exploration screen carries
   a quest tracker (each active quest's name and next unmet objective with its
   count, three rows then `+n more`, a tap opens the memoir; none for an empty
-  log), a tap on a node behind a shut road shows the road's reason and the
+  log). An eye on its corner lights lamps along the way to the first errand:
+  the place its quest wants next (`questGoalNode`) and the fewest steps there
+  over roads and passages, visited or not, up to a shut road (`wayTo`, both
+  `World/quest-way.ts`). They change nothing and go out when the player arrives
+  at another place. The eye glows after 12 s on the map without a tap on a
+  place. On screen too: a tap on a node behind a shut road shows the road's reason and the
   quest holding it on the node confirm panel (no travel), and `/quest` shows
   an arrival-settled step's payout, a `carry` objective as `Bring: <item>`, and
   the nodes of any questline.
@@ -732,12 +740,14 @@ levels under each lord; their numbers were set against a player at the lord's le
   bill, a line for each die, one for the card, one for the iron (`billOf`);
   a line's cross takes back the last thing done on it
   (`undoBlacksmith`), and one button pays the bill and leaves
-  (`settleBlacksmith`). It also upgrades one card a
+  (`settleBlacksmith`). Closing the game keeps an unpaid bill
+  (`GameState.unpaidAnvil`): the run opens at the same smith, with the same
+  work on it. It also upgrades one card a
   visit for 5 shillings (Phase UP1e), on the rest site's upgrade screen;
   refused when the purse is short or no card can take another upgrade. Four
   smiths also trade one weapon of their own for 40 shillings and a weapon
   handed over, one a visit (`Items/iron-trade.ts`), offered on the Anvil's
-  screen below the card upgrade.
+  screen on a tab of its own.
 - **Items** are healing potions (`Items/consumable.library.ts`): Minor 10
   VITAE (15 below half), Healing 20 (30), Greater 50 (75).
 - **Is X reachable in play?** `npm run roster-health -w axiomancer-mechanics`

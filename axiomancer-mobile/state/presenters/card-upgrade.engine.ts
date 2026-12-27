@@ -6,25 +6,25 @@
  * upgrade does, are the engine's (`nextUpgradeId`, `getCardById`); this
  * module only shapes them for render.
  *
- * Every number comes from the same `detailStats` projection the deck screen
- * and the combat detail print, so the preview cannot disagree with the card
- * the player will draw.
+ * Every number comes from `cardVMsFor`, the one card VM every screen outside a
+ * fight prints, so the preview cannot disagree with the card the player will
+ * draw.
  *
  * The string of beads adds the pair as the one card face and the
  * change line under the new card ('LEECH 4 → 5'), diffed from those faces.
  */
 
 import {
+    NEUTRAL_STAT,
     getCardById,
-    lookupEffect,
     nextUpgradeId,
-    toCombatCard,
+    statsWithWorn,
     upgradeLevel,
     upgradeLimit,
 } from '@mechanics';
 
-import { detailStats, rewardCardVMs, type CombatCardVM } from '@/state/presenters/combat-encounter.engine';
-import { cardUpgradeStepLabel } from '@/state/presenters/card-upgrade.copy';
+import { cardVMsFor, type CardStatsPlayer, type CombatCardVM } from '@/state/presenters/combat-encounter.engine';
+import { cardUpgradeSameLine, cardUpgradeStepLabel } from '@/state/presenters/card-upgrade.copy';
 
 /** One card face in the preview: the printed lines that carry its numbers. */
 export interface CardUpgradeFaceVM {
@@ -48,6 +48,8 @@ export interface CardUpgradeRowVM {
     stepLabel: string;
     /** The card's own colour, the ring its bead wears on the wheel. */
     ringColor: string;
+    /** The card as it is beside the card after this upgrade, at the player's stats. */
+    preview: CardUpgradePreviewVM | null;
 }
 
 /** Which printed numbers on the upgraded card changed, for the face to draw in gold. */
@@ -65,7 +67,7 @@ export interface CardUpgradePreviewVM {
     before: CardUpgradeFaceVM;
     after: CardUpgradeFaceVM;
     stepLabel: string;
-    /** The one card face of the card as it is, numbers as authored. */
+    /** The one card face of the card as it is, at the numbers the next fight prints. */
     beforeCard: CombatCardVM;
     /** The one card face of the card after this upgrade. */
     afterCard: CombatCardVM;
@@ -73,22 +75,50 @@ export interface CardUpgradePreviewVM {
      *  with ' · '. Read off the PAID line the face prints, else the FREE line
      *  when only that moved; null when neither line shows a number moving. */
     changeLine: string | null;
+    /** Said instead of a change when the player's stats round this upgrade
+     *  away: 'The same for now, at BODY 3'. Null when the two cards differ. */
+    sameLine: string | null;
     changed: CardUpgradeChangedVM;
 }
 
-function faceVM(cardId: string): CardUpgradeFaceVM | null {
-    const source = getCardById(cardId);
-    const projected = toCombatCard(cardId, getCardById, lookupEffect);
-    if (!source || !projected) return null;
-    // No foe is in play here, so every number is the un-scaled, authored one.
-    const detail = detailStats(projected, source);
+function faceVM(card: CombatCardVM): CardUpgradeFaceVM {
     return {
-        cardId,
-        name: projected.name,
-        outcomeLine: detail.outcomeLine,
-        freeText: detail.freePill,
-        paidText: detail.diePaidLine,
+        cardId: card.cardId,
+        name: card.name,
+        outcomeLine: card.detail.outcomeLine,
+        freeText: card.detail.freePill,
+        paidText: card.detail.diePaidLine,
     };
+}
+
+/** Whether two cards print the same lines and the same FREE mark. */
+function printsTheSame(a: CombatCardVM, b: CombatCardVM): boolean {
+    const print = (c: CombatCardVM) => JSON.stringify([
+        c.detail.outcomeLine, c.detail.freePill, c.detail.diePaidLine,
+        c.face.paidLine, c.face.freeValue, c.face.freeFace,
+    ]);
+    return print(a) === print(b);
+}
+
+/**
+ * The line for an upgrade that rounds away, or null when the two cards differ
+ * or no stat is the reason. Each number follows one stat, so a stat hides the
+ * change exactly when the pair differs with that stat alone at its neutral
+ * value; the scaling itself stays the engine's.
+ */
+function sameLineFor(player: CardStatsPlayer | null | undefined, before: CombatCardVM, after: CombatCardVM): string | null {
+    if (!player?.baseStats || !printsTheSame(before, after)) return null;
+    const stats = statsWithWorn(player);
+    const hiding = (['heart', 'body', 'mind'] as const).filter((stat) => {
+        // The worn bonus is added on top, so take it off the base first.
+        const neutral = player.baseStats[stat] + NEUTRAL_STAT - stats[stat];
+        const [a, b] = cardVMsFor(
+            { ...player, baseStats: { ...player.baseStats, [stat]: neutral } },
+            [before.cardId, after.cardId],
+        );
+        return !printsTheSame(a, b);
+    });
+    return hiding.length === 0 ? null : cardUpgradeSameLine(hiding.map((stat) => ({ stat, value: stats[stat] })));
 }
 
 function stepLabelFor(cardId: string): string | null {
@@ -99,10 +129,12 @@ function stepLabelFor(cardId: string): string | null {
 
 /**
  * The picker rows, one per id in `upgradableIds` (the engine's list, already
- * distinct and filtered), each with how many copies `deckCardIds` carries.
+ * distinct and filtered), each with how many copies `deckCardIds` carries and
+ * its preview at the player's stats (no player prints the authored numbers).
  * An id the library cannot resolve drops out rather than rendering blank.
  */
 export function cardUpgradeRowsVM(
+    player: CardStatsPlayer | null | undefined,
     upgradableIds: readonly string[],
     deckCardIds: readonly string[],
 ): CardUpgradeRowVM[] {
@@ -116,7 +148,8 @@ export function cardUpgradeRowsVM(
             name: card.name,
             count: deckCardIds.filter((id) => id === cardId).length,
             stepLabel,
-            ringColor: rewardCardVMs([cardId])[0]?.stanceColor ?? '',
+            ringColor: cardVMsFor(player, [cardId])[0]?.stanceColor ?? '',
+            preview: cardUpgradePreviewVM(player, cardId),
         });
     }
     return rows;
@@ -135,15 +168,14 @@ function markAmounts(card: CombatCardVM): string[] {
  * Null when the card cannot take another upgrade (so a screen never shows
  * an AFTER the commit would refuse).
  */
-export function cardUpgradePreviewVM(cardId: string): CardUpgradePreviewVM | null {
+export function cardUpgradePreviewVM(player: CardStatsPlayer | null | undefined, cardId: string): CardUpgradePreviewVM | null {
     const to = nextUpgradeId(cardId);
     if (to === undefined) return null;
-    const before = faceVM(cardId);
-    const after = faceVM(to);
     const stepLabel = stepLabelFor(cardId);
-    // No player stats: both faces print the authored numbers, like `faceVM`.
-    const [beforeCard, afterCard] = rewardCardVMs([cardId, to]);
-    if (!before || !after || stepLabel === null || !beforeCard || afterCard?.cardId !== to) return null;
+    const [beforeCard, afterCard] = cardVMsFor(player, [cardId, to]);
+    if (stepLabel === null || !beforeCard || afterCard?.cardId !== to) return null;
+    const before = faceVM(beforeCard);
+    const after = faceVM(afterCard);
     const paid = cardUpgradeLineChange(beforeCard.face.paidLine, afterCard.face.paidLine);
     const free = cardUpgradeLineChange(before.freeText, after.freeText);
     const amountsBefore = markAmounts(beforeCard);
@@ -155,6 +187,7 @@ export function cardUpgradePreviewVM(cardId: string): CardUpgradePreviewVM | nul
         beforeCard,
         afterCard,
         changeLine: paid.text ?? free.text,
+        sameLine: sameLineFor(player, beforeCard, afterCard),
         changed: {
             paid: paid.changedNumbers,
             free: (beforeCard.face.freeValue ?? '') !== (afterCard.face.freeValue ?? '') || freeAmounts.length > 0,

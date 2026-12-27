@@ -65,7 +65,6 @@ import {
     cacheOutcomeItemChip,
     cachePurseLine,
 } from '@/state/presenters/cache.copy';
-import { cardLane } from '@/state/presenters/lane-set.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
@@ -287,7 +286,7 @@ export default function CacheScreen() {
                                 <View style={styles.cardWrap} testID="cache-outcome-card">
                                     <View>
                                         <CombatCardFace card={outcome.card} width={CARD_W} height={CARD_H} />
-                                        <LaneSeal laneId={cardLane(outcome.card.cardId)?.id} size={CARD_SEAL} style={styles.cardSeal} />
+                                        <LaneSeal laneId={outcome.held?.laneId} size={CARD_SEAL} count={outcome.held?.count} countSide="right" label={outcome.held?.line} style={styles.cardSeal} />
                                     </View>
                                 </View>
                             )}

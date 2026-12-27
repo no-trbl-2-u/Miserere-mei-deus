@@ -6,6 +6,7 @@
 
 import React from 'react';
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
+import { StyleSheet } from 'react-native';
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 
 import { BARNACLE_ID, CARD_LANES, getCardById, nextUpgradeId, rollEncounterDice } from '@mechanics';
@@ -24,9 +25,11 @@ import { selectDeckViewModel } from '@/state/presenters/deck.engine';
 import { cardLane } from '@/state/presenters/lane-set.engine';
 import type { InventoryItemRow } from '@/state/presenters/inventory.engine';
 import { EMPTY_EVENT_SLICE, createAppStore, type AppStore } from '@/state/store';
+import { LANE_STEP_DECK, laneStep } from '@/test-utils/laneDeck';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
+import { TYPE_ROLES } from '@/theme/axm';
 
 jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({
@@ -73,9 +76,23 @@ describe('LaneSeal', () => {
         expect(words()).toBe('Other words');
     });
 
+    it.each([0, 3, 12])('stands the number %i beside it, in the count face', (count) => {
+        mount(<LaneSeal laneId="merciful" size={36} count={count} label={`${count} words`} />);
+        const digits = within(screen.getByTestId('lane-count-merciful')).getByText(String(count));
+        expect(StyleSheet.flatten(digits.props.style).fontFamily).toBe(TYPE_ROLES.count.fontFamily);
+        fireEvent(screen.getByTestId('lane-seal-press-merciful'), 'longPress');
+        expect(StyleSheet.flatten(screen.getByTestId('lane-seal-words').props.style).fontFamily).toBe(TYPE_ROLES.count.fontFamily);
+    });
+
+    it('has no number unless one is given', () => {
+        mount(<LaneSeal laneId="merciful" size={36} />);
+        expect(screen.queryByTestId(/^lane-count-/)).toBeNull();
+    });
+
     it.each([null, undefined, 'invented-lane'])('draws nothing for %s', (laneId) => {
-        mount(<LaneSeal laneId={laneId} size={36} />);
+        mount(<LaneSeal laneId={laneId} size={36} count={2} />);
         expect(seals()).toHaveLength(0);
+        expect(screen.queryByTestId(/^lane-count-/)).toBeNull();
     });
 
     it('draws the sign the satchel draws for that lane', () => {
@@ -105,7 +122,7 @@ describe('cardLane', () => {
 describe('an offer', () => {
     const OFFERS = ONE_OF_EACH.slice(0, 3);
     const draft = (ground: boolean) =>
-        mount(<CombatRewardsOverlay ground={ground} offers={rewardCardVMs(OFFERS.map(([, cardId]) => cardId))} onPick={() => undefined} />);
+        mount(<CombatRewardsOverlay ground={ground} offers={rewardCardVMs(OFFERS.map(([, cardId]) => cardId))} deck={[]} onPick={() => undefined} />);
 
     it.each([[true], [false]])('wears its lane\'s seal on every tile, on the victory ground: %s', (ground) => {
         draft(ground);
@@ -163,13 +180,20 @@ describe('a card elsewhere', () => {
         expect(within(screen.getByTestId(`village-card-${nextCard}`)).getByTestId(`lane-seal-${nextLane}`)).toBeTruthy();
     });
 
-    it('a cache: the card taken wears its seal', () => {
+    it('a cache: the card taken wears its seal, and its number is the deck before the take', () => {
         const store = createAppStore({ adapter: createMemoryAdapter() });
+        store.setState({ player: { ...store.getState().player, knownCards: [...LANE_STEP_DECK], combatRewardCards: [] } } as never);
         createAppActions(store).beginLootCacheChoice({ tier: 'modest', currency: 6, seed: 626262, description: 'A niche.' });
         mount(<CacheScreen />, store);
         fireEvent.press(screen.getByTestId('cache-choice-offer-card'));
-        const lane = cardLane(store.getState().cache!.session!.outcome!.rewardCardId!);
-        expect(within(screen.getByTestId('cache-outcome-card')).getByTestId(`lane-seal-${lane!.id}`)).toBeTruthy();
+        const taken = store.getState().cache!.session!.outcome!.rewardCardId!;
+        const lane = cardLane(taken)!;
+        const card = within(screen.getByTestId('cache-outcome-card'));
+        expect(card.getByTestId(`lane-seal-${lane.id}`)).toBeTruthy();
+        // The take has already put the card in the deck; the number leaves it out.
+        expect(store.getState().player.combatRewardCards).toEqual([taken]);
+        expect(card.getByTestId(`lane-count-${lane.id}`)).toHaveTextContent(String(laneStep(taken)));
+        expect(card.getByTestId(`lane-seal-press-${lane.id}`).props.accessibilityLabel).toBe(`${laneStep(taken)} ${lane.name} in your deck`);
     });
 
     it('a fight: no card in the hand wears one', () => {

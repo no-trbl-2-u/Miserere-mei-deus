@@ -18,6 +18,8 @@ One PNG per route, named after the route's stable `name` in
 | `deck.png` | `/deck` | `app/(tabs)/deck/index.tsx` |
 | `settings.png` | `/settings` | `app/(tabs)/settings/index.tsx` |
 | `exploration.png` | `/exploration` | `app/(tabs)/exploration/index.tsx` |
+| `exploration-errand.png` | `/exploration` + fixture `apprentice-bw-errand`, the errand's eye tapped (`tapTestId`), waits on the lamps | `components/exploration/WayLamps.tsx`, `ErrandEye.tsx`, `QuestTracker.tsx` (the lit way to the first errand) |
+| `exploration-boss-door.png` | `/exploration` + fixture `l5-bw-saint-door`, the sea keep tapped (`tapTestId`), waits on the warning and both buttons | `components/exploration/NodeConfirmPanel.tsx` (the travel panel at a boss's door, the player under its level) |
 | `combat-encounter.png` | `/combat-encounter` | `app/combat-encounter/index.tsx` |
 | `combat-elite.png` | `/exploration` + fixture `wanderer-bw-elite-arrive` → `/combat-encounter`, the elite's reveal with its ELITE chip | `components/combat/encounter/CombatEncounterPanel.tsx`, `RevealGround.tsx` |
 | `combat-boss.png` | `/exploration` + fixture `wanderer-bw-boss-arrive` → `/combat-encounter`, the boss's held title card | `components/combat/encounter/BossTitleCard.tsx`, `RevealGround.tsx` |
@@ -39,6 +41,7 @@ One PNG per route, named after the route's stable `name` in
 | `death-return.png` | `/death-return?preview=1` + fixture `fresh-start` | `app/death-return/index.tsx` (the full-screen moment after a first death) |
 | `victory-levelled.png` | `/devvictory?levelled=1` + fixture `fresh-start` | `components/combat/encounter/VictoryScreen.tsx`, `VictoryLevelPanel.tsx` (a won fight with a level-up, the bar at its settled end) |
 | `victory-plain.png` | `/devvictory` + fixture `fresh-start` | `components/combat/encounter/VictoryScreen.tsx`, `VictoryLevelPanel.tsx` (a won fight with no level-up, "k XP to level n+1") |
+| `spared-end.png` | `/devspare?gift=transform&line=long` + fixture `fresh-start` | `components/combat/encounter/CombatSummaryModal.tsx`, `SparedGiftPanel.tsx` (a spared foe's end on its longest page, a changed card for a gift, the card not taken burnt to its outline) |
 | `levelup.png` | `/devlevelup` + fixture `fresh-start` → `/character` (one point left to spend), ASCEND tapped (`tapTestId`), waits on the sheet, COMMIT, keep deliberating and the six plus and minus buttons | `components/levelup/LevelUpModal.tsx`, `StatArch.tsx` (the triptych over the Character page) |
 | `hazard-board.png` | `/exploration` + fixture `l30-bw-hazard-arrive` → `/hazard` (the injector's pinned hazard id keeps the three-round board), risk route picked, dice settled | `app/hazard/index.tsx` (the three-round board, still on every non-Breakwater hazard; the puzzle board's parity baseline) |
 | `hazard-puzzle-stakes.png` | `/exploration` + fixture `l30-bw-hazard-arrive`, hazard-id pin dropped → `/hazard`, the stakes card with the one goal | `components/hazard/puzzle/HazardPuzzleNodeBoard.tsx`, `state/presenters/hazard-stakes.engine.ts` (HP6c) |

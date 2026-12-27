@@ -2,13 +2,13 @@
  * The quest tracker's presenter (phase MQ1c): what the exploration screen
  * shows of the quests in the log. Pure: it words the log's own progress (the
  * counts `settleQuestLog`, `acceptQuestStep` and `turnInQuestStep` leave,
- * `carry` objectives included) and decides no rule. Also the two lookups the
- * quest screens share: the name of a `carry` item, and the quest holding a
- * shut road.
+ * `carry` objectives included) and decides no rule. Also the way its eye
+ * lights (`selectErrandWay`), and the two lookups the quest screens share: the
+ * name of a `carry` item, and the quest holding a shut road.
  */
 
-import { listQuestlines } from '@mechanics';
-import type { GameState, Quest, QuestObjective, Reward } from '@mechanics';
+import { listQuestlines, questGoalNode, wayTo } from '@mechanics';
+import type { GameState, Quest, QuestObjective, Reward, WayStep } from '@mechanics';
 import {
     TRACKER_READY_LINE,
     questBringLine,
@@ -106,4 +106,25 @@ export function selectQuestTrackerVM(state: { quests?: GameState['quests'] | nul
         rows: active.slice(0, TRACKER_MAX_ROWS).map(rowOf),
         more: Math.max(0, active.length - TRACKER_MAX_ROWS),
     };
+}
+
+/** The first errand's place on the map underfoot, and the way there. */
+export interface ErrandWay {
+    /** The node the errand wants. */
+    goal: string;
+    /** The steps from the node underfoot, in order; they stop short of `goal` at a shut road. */
+    steps: readonly WayStep[];
+}
+
+/**
+ * Where the tracker's first row leads: the engine's `questGoalNode` and
+ * `wayTo` for the first active quest. `null` with no active quest, or when the
+ * first one has no place on this map (its eye is not drawn then).
+ */
+export function selectErrandWay(state: Pick<GameState, 'world'> & { quests?: GameState['quests'] | null }): ErrandWay | null {
+    const first = state.quests?.active[0];
+    if (!first || !state.world?.currentMap) return null;
+    const goal = questGoalNode(state, first);
+    if (goal === null) return null;
+    return { goal, steps: wayTo(state.world.currentMap, goal).steps };
 }

@@ -23,6 +23,7 @@ jest.mock('@/lib/platform/router', () => {
         { Screen: mockTabsScreenComponent },
     );
     return {
+        onNavigation: () => () => undefined,
         useRouter: () => ({ replace: jest.fn(), push: jest.fn(), back: jest.fn(), canGoBack: () => false }),
         Tabs: mockTabsComponent,
     };
@@ -86,6 +87,19 @@ describe('the map description', () => {
         expect(tree.queryByText(TEXT)).toBeNull();
 
         act(() => { createAppActions(store).continueToNode(); });
+        tick();
+        expect(tree.getByText(TEXT)).toBeTruthy();
+    });
+
+    it('never opens over the lit way to the errand: it waits until the lamps are out', () => {
+        const { store } = freshRun();
+        const tree = mount(store);
+        act(() => { createAppActions(store).continueToNode(); });
+        fireEvent.press(tree.getByTestId('errand-eye'));
+        tick();
+        expect(tree.getByTestId('way-lamps')).toBeTruthy();
+        expect(tree.queryByText(TEXT)).toBeNull();
+        fireEvent.press(tree.getByTestId('errand-eye'));
         tick();
         expect(tree.getByText(TEXT)).toBeTruthy();
     });
