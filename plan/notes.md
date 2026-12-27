@@ -199,3 +199,16 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - The new lines are drafts, listed in the pull request for T.
 - Holding END opens the round 60 line at any round; the number and the running glass show only from round 45.
 - `ROUND_LIMIT` is now exported by the engine, so the screen never keeps its own 60.
+
+- `struckDiscard` finds the word to strike in the paid line; `cardTagText` gives the tag. The drag ghost wears both.
+
+- The gift's caption keeps the words the "Mercy pays:" line printed ("+15 shillings", "Blow becomes Blow+"); only the label went.
+- The shillings' heap is the foot of the falling coins' painting, framed; the face-down card and its burn are drawn in code.
+- A spared elite's card says "What you left", the spec's default; T edits the new words on the PR.
+- A gifted card prints its numbers with worn gear counted, as a fight would.
+- `/devspare?gift=` stands up each gift; `combat-round-e2e` measures all six at 360 by 740 and 390 by 844 on the longest page.
+- The `spared-end` picture has no baseline until CI stamps one.
+
+- What a held face says comes from `BOARD_GLOSSARY` and `specialFaceText`, so the anvil no longer names a Conviction payload.
+- The bench's fit is computed by `benchLayout`, and the act 1 walk measures it in a browser at 390 by 844 and 360 by 740, with an empty bill and with work on each die.
+- The new words are drafts, listed in the pull request for T.
