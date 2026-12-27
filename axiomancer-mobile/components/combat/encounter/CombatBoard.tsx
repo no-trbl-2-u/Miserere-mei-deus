@@ -75,9 +75,10 @@ import { SACRIFICE_CALLOUT_MS } from './VitaeSacrificeCallout';
 import { HAND_CARD_COPY } from './play-hint.copy';
 import { CARD_ENTER_MS, CARD_LAYOUT_MS } from './cardMotion';
 import type { BoardGlossLive, BoardTermId } from '@/state/combat/keywords';
-import { CombatDie, combatDieA11yLabel } from './CombatDie';
+import { CombatDie, combatDieA11yLabel, combatDieFootprint } from './CombatDie';
 import { RASTER_LAYER } from './rasterLayer';
 import { RollingDie } from './RollingDie';
+import { BANKED_DIE_GAP, BANKED_DIE_SIZE, DiceShelf, shelfRows, TRAY_DIE_SIZE } from './DiceShelf';
 import { CombatGear, useGearFired } from './CombatGear';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import {
@@ -445,9 +446,7 @@ const SignatureColumn = React.memo(function SignatureColumn({ conviction, signat
 /** How long a die or a card in the hand is held still before it is read. */
 const HOLD_TO_READ_MS = 450;
 
-// ── Dice row (free-floating gems above the hand) ─────────────────────────────
-
-const TRAY_DIE_SIZE = 47;
+// ── Dice row (the shelf above the hand) ─────────────────────────────────
 
 // The rune column's anchor: it starts just under the foe's intent block (the
 // HUD's measured bottom plus a small gap), and keeps a clearance above the
@@ -563,11 +562,14 @@ export const STAND_SCALE = 1.06;
 export const STAND_RISE = 10;
 /** The height a card in the middle of the resting fan lies at, and a standing one keeps. */
 export const FAN_REST_Y = 2;
-/** The least of a covered card that shows while another stands. */
+/** The least of a covered card that shows while another stands, for as many
+ *  cards as the screen has room to show that much of. */
 export const STAND_MIN_SLIVER = 20;
 /** The parted fan's edge inset: its cards lie level, so only the FREE pill's
  *  overhang needs the room. */
 export const STAND_EDGE = 8;
+/** How far a standing card's FREE pill reaches past its left edge. */
+export const STAND_PILL_LEFT = 6 * STAND_SCALE;
 
 /**
  * Part the fan round the standing card so the whole of it can be read.
@@ -576,7 +578,8 @@ export const STAND_EDGE = 8;
  * Output: how far each card moves sideways from where {@link handFanLayout}
  * lays it. Cards before the standing one show their left edge, cards after it
  * start at its right edge, and each shows the same width, never under
- * `STAND_MIN_SLIVER`. The last card has none over it, so it lies whole and
+ * `STAND_MIN_SLIVER` unless a very full hand would then leave the screen. The
+ * last card has none over it, so it lies whole and
  * the parted fan stays on the screen.
  */
 export function standingFanLayout(screenW: number, n: number, standing: number): number[] {
@@ -587,8 +590,10 @@ export function standingFanLayout(screenW: number, n: number, standing: number):
     const whole = standing === n - 1 ? standW : standW + HAND_CARD_W;
     const covered = standing === n - 1 ? n - 1 : n - 2;
     const room = screenW - STAND_EDGE * 2 - whole;
+    // A full hand may use the edge inset too, down to the FREE pill's overhang.
+    const least = Math.min(STAND_MIN_SLIVER, (screenW - STAND_PILL_LEFT * 2 - whole) / Math.max(1, covered));
     const shown = covered > 0
-        ? Math.min(HAND_CARD_W + HAND_FAN_GAP, Math.max(STAND_MIN_SLIVER, room / covered))
+        ? Math.min(HAND_CARD_W + HAND_FAN_GAP, Math.max(least, room / covered))
         : 0;
     const left = (screenW - whole - covered * shown) / 2;
     return Array.from({ length: n }, (_, i) => {
@@ -666,81 +671,97 @@ const DiceRow = React.memo(function DiceRow({
         onLanded?.(s.size === 0);
     }, [onLanded]);
 
+    const { width: screenW } = useWindowDimensions();
+    const drawDie = (die: CombatDieVM, size: number) => {
+        // Every live die — tray face, Reserve, or GHOST — drags onto a
+        // card until it is spent (one die per play).
+        // Presenter-computed (CombatDieVM.draggable) so it can never flip
+        // while the die's own drag is live. Every die keeps ONE mounted
+        // GestureDetector for the same reason: unmounting it mid-gesture
+        // killed the pan on web without onEnd/onFinalize (the drop never
+        // resolved and the ghost stuck).
+        const isAssigned = assignedDieIds.has(die.id);
+        // An X die (the `reroll_spent` bag can still land one) is
+        // dead — a static struck pip, never draggable.
+        if (die.isX) {
+            return (
+                <View key={die.id} style={[styles.dieXSlot, { width: combatDieFootprint(size).width, height: combatDieFootprint(size).height }]} pointerEvents="box-none">
+                <Pressable
+                    style={styles.dieXPip}
+                    onPress={() => onGloss?.(dieGlossTerms(die))}
+                    testID={`combat-die-x-${die.id}`}
+                    accessibilityRole="button"
+                    accessibilityLabel="X die — blocked, powers nothing"
+                    accessibilityHint="Tap to read what an X die is"
+                >
+                    <Text style={styles.dieXGlyph}>✕</Text>
+                </Pressable>
+                </View>
+            );
+        }
+        const dieDimmed = draggingDieId === die.id;
+        // What the worn weapon's special does, spoken in the die's a11y label.
+        const special = vm.specialGloss;
+        const node = (
+            <View style={[{ width: combatDieFootprint(size).width }, isAssigned ? styles.dieAssigned : null]}>
+                {plansById[die.id] ? (
+                    <RollingDie
+                        die={die}
+                        size={size}
+                        dimmed={dieDimmed}
+                        mode={mode}
+                        plan={plansById[die.id]}
+                        skipNonce={skipNonce}
+                        onTumbleChange={onTumbleChange}
+                        assigned={isAssigned}
+                        specialText={special}
+                    />
+                ) : (
+                    <CombatDie die={die} size={size} dimmed={dieDimmed} assigned={isAssigned} specialText={special} />
+                )}
+                {die.reserve ? (
+                    <Text style={[styles.dieConv, { color: AXM.sulfur }]} testID={`combat-reserve-${die.id}`}>
+                        ⏳{die.pips ? ` +${die.pips}✦` : ''} BANKED
+                    </Text>
+                ) : null}
+                {die.deadened ? (
+                    <Text style={[styles.dieConv, { color: AXM.bone }]} testID={`combat-deadened-${die.id}`}>
+                        ✕ DEAD
+                    </Text>
+                ) : null}
+                {die.floating ? (
+                    <Text style={[styles.dieConv, { color: AXM.sulfur }]} testID={`combat-floating-${die.id}`}>
+                        ✦ GHOST
+                    </Text>
+                ) : null}
+            </View>
+        );
+        // A die that cannot be dragged (a MISS face, a spent die) still
+        // reads on a long-press, so it keeps a detector with the hold alone.
+        return (
+            <GestureDetector key={die.id} gesture={dieGesture(die)}>
+                <Animated.View>
+                    {node}
+                </Animated.View>
+            </GestureDetector>
+        );
+    };
+    const shelf = (key: string, dice: CombatDieVM[], size: number, gap: number) => (
+        <View key={key} style={[styles.diceRow, size === BANKED_DIE_SIZE ? styles.bankedRow : null, { gap }]} pointerEvents="box-none" testID={`combat-shelf-${key}`}>
+            {dice.length > 0 ? <DiceShelf n={dice.length} size={size} gap={gap} /> : null}
+            {dice.map((die) => drawDie(die, size))}
+        </View>
+    );
+    const banked = vm.dice.filter((d) => d.reserve);
+    const thrown = vm.dice.filter((d) => !d.reserve);
+
     return (
-        <View style={styles.diceRow} testID="combat-dice-tray" pointerEvents="box-none">
-            {vm.dice.map((die) => {
-                // Every live die — tray face, Reserve, or GHOST — drags onto a
-                // card until it is spent (one die per play).
-                // Presenter-computed (CombatDieVM.draggable) so it can never flip
-                // while the die's own drag is live. Every die keeps ONE mounted
-                // GestureDetector for the same reason: unmounting it mid-gesture
-                // killed the pan on web without onEnd/onFinalize (the drop never
-                // resolved and the ghost stuck).
-                const isAssigned = assignedDieIds.has(die.id);
-                // An X die (the `reroll_spent` bag can still land one) is
-                // dead — a static struck pip, never draggable.
-                if (die.isX) {
-                    return (
-                        <Pressable
-                            key={die.id}
-                            style={styles.dieXPip}
-                            onPress={() => onGloss?.(dieGlossTerms(die))}
-                            testID={`combat-die-x-${die.id}`}
-                            accessibilityRole="button"
-                            accessibilityLabel="X die — blocked, powers nothing"
-                            accessibilityHint="Tap to read what an X die is"
-                        >
-                            <Text style={styles.dieXGlyph}>✕</Text>
-                        </Pressable>
-                    );
-                }
-                const dieDimmed = draggingDieId === die.id;
-                // What the worn weapon's special does, spoken in the die's a11y label.
-                const special = vm.specialGloss;
-                const node = (
-                    <View style={isAssigned ? styles.dieAssigned : undefined}>
-                        {plansById[die.id] ? (
-                            <RollingDie
-                                die={die}
-                                size={TRAY_DIE_SIZE}
-                                dimmed={dieDimmed}
-                                mode={mode}
-                                plan={plansById[die.id]}
-                                skipNonce={skipNonce}
-                                onTumbleChange={onTumbleChange}
-                                assigned={isAssigned}
-                                specialText={special}
-                            />
-                        ) : (
-                            <CombatDie die={die} size={TRAY_DIE_SIZE} dimmed={dieDimmed} assigned={isAssigned} specialText={special} />
-                        )}
-                        {die.reserve ? (
-                            <Text style={[styles.dieConv, { color: AXM.sulfur }]} testID={`combat-reserve-${die.id}`}>
-                                ⏳{die.pips ? ` +${die.pips}✦` : ''} BANKED
-                            </Text>
-                        ) : null}
-                        {die.deadened ? (
-                            <Text style={[styles.dieConv, { color: AXM.bone }]} testID={`combat-deadened-${die.id}`}>
-                                ✕ DEAD
-                            </Text>
-                        ) : null}
-                        {die.floating ? (
-                            <Text style={[styles.dieConv, { color: AXM.sulfur }]} testID={`combat-floating-${die.id}`}>
-                                ✦ GHOST
-                            </Text>
-                        ) : null}
-                    </View>
-                );
-                // A die that cannot be dragged (a MISS face, a spent die) still
-                // reads on a long-press, so it keeps a detector with the hold alone.
-                return (
-                    <GestureDetector key={die.id} gesture={dieGesture(die)}>
-                        <Animated.View>
-                            {node}
-                        </Animated.View>
-                    </GestureDetector>
-                );
-            })}
+        <View testID="combat-dice-tray" pointerEvents="box-none">
+            {/* A banked die waits on a small shelf of its own, above this turn's. */}
+            {banked.length > 0 ? shelf('banked', banked, BANKED_DIE_SIZE, BANKED_DIE_GAP) : null}
+            {thrown.length > 0
+                ? shelfRows(thrown, screenW).map((row, i) => shelf(`tray-${i}`, row.dice, TRAY_DIE_SIZE, row.gap))
+                : shelf('tray-0', [], TRAY_DIE_SIZE, 0)}
             {/* Tap-to-skip: while any die is mid-tumble a
                 transparent overlay catches a tap and snaps every die to its
                 settled (engine-rolled) face. Absent once settled, so it never
@@ -1711,7 +1732,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     const restartLine = stagedCards.length === 0 ? restartNotice : undefined;
     // At most one how-to-play hint, and none beside another line that says
     // what to do next.
-    const hint = hintFlags && !restartNotice && secondCue === null && !(deadTray && stagedUnarmed)
+    const hint = hintFlags && !restartNotice && secondCue === null
         ? playHintDue(hintFlags, {
             canStage: stagedCards.length === 0 && fan.some((c) => resolveCardDrop(c, vm.dice) !== 'stand'),
             priceUnpaid: stagedUnarmed && stagedCards.some(dieCanPay),
@@ -1893,12 +1914,6 @@ export const CombatBoard = React.memo(function CombatBoard({
                                 {SECOND_DIE_COPY.hint(secondCue)}
                             </Text>
                         ) : null}
-                        {deadTray && stagedUnarmed && !cardDragLive && !dropReject.reason ? (
-                            <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
-                                {/* This line is for the card already lifted out of the fan. */}
-                                {DEAD_TRAY_COPY.stageHint}
-                            </Text>
-                        ) : null}
                         {hint && !cardDragLive && !dropReject.reason ? (
                             <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
                                 {hint.line}
@@ -1951,14 +1966,6 @@ export const CombatBoard = React.memo(function CombatBoard({
                     </View>
                 )}
 
-                {/* DEAD TRAY (no-softlock telegraph): nothing in the tray can
-                    power any card in hand — say so where the dice live, and
-                    point at the outs (FREE plays; END rolls fresh). */}
-                {deadTray && stagedCards.length === 0 ? (
-                    <Text style={styles.deadTrayLine} numberOfLines={2} testID="combat-dead-tray">
-                        {DEAD_TRAY_COPY.line}
-                    </Text>
-                ) : null}
                 {/* The tray outranks the rune column in z-order. `sigTop` keeps the column clear of the
                     tray whenever there is room, but it is derived from THREE
                     measured values (`hudMeasuredH`, `trayTop`, `sigH`) held in
@@ -2820,12 +2827,6 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         color: AXM.blood, textAlign: 'center',
         textShadowColor: 'rgba(0,0,0,0.95)', textShadowRadius: 3,
     },
-    // Dead-tray telegraph — sits directly above the dice it describes.
-    deadTrayLine: {
-        alignSelf: 'center', marginBottom: 2, paddingHorizontal: 12, fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10,
-        color: AXM.sulfur, textAlign: 'center',
-        textShadowColor: 'rgba(0,0,0,0.95)', textShadowRadius: 3,
-    },
     stagedCol: { alignItems: 'center' },
     dieSocket: { position: 'absolute', top: -10, right: -10, zIndex: 4 },
     // The second die's row, between a staged card and its ribbon.
@@ -2896,14 +2897,18 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     sigRefusedText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 9, lineHeight: 12 },
 
     // ── dice row ──
-    // gap 14 + wrap: four gems + the spare chip must fit a 375pt viewport
-    // without clipping a die off-screen.
-    diceRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, justifyContent: 'center', alignItems: 'flex-start', minHeight: 74, paddingBottom: 2 },
+    // One shelf: as wide as its dice, so the board behind them is placed from
+    // the first die. `shelfRows` sets the gap and starts a new shelf in time.
+    diceRow: { alignSelf: 'center', flexDirection: 'row', alignItems: 'flex-start', minHeight: 74, paddingBottom: 2 },
+    bankedRow: { minHeight: 0 },
     dieAssigned: { opacity: 0.4 },
-    // Drawn X/dud die — a small greyed pip, not a full slot.
+    // Drawn X/dud die — a small greyed pip, in the middle of a die's place.
+    dieXSlot: { alignItems: 'center', justifyContent: 'center' },
     dieXPip: { width: 24, height: 24, borderRadius: 6, borderWidth: 1, borderColor: HUE.deadGrey, backgroundColor: 'rgba(0,0,0,0.4)', alignItems: 'center', justifyContent: 'center', opacity: 0.6, alignSelf: 'center' },
     dieXGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, color: HUE.stoneGrey },
-    dieConv: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, color: AXM.bone, textAlign: 'center', marginTop: 2, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3 },
+    // A die's mark is wider than a small die: it reaches past the die's place
+    // on both sides, so the dice stay where the shelf expects them.
+    dieConv: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, color: AXM.bone, textAlign: 'center', marginTop: 2, marginHorizontal: -20, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3 },
 
     // ── the hand dock ── (fits the 176pt hand card above the fan's 20pt bottom
     // padding and the FREE corner pill's overhang above the card tops). It does

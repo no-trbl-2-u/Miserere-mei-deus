@@ -24,7 +24,7 @@ import { getAnimatedStyle } from 'react-native-reanimated';
 
 import {
     CombatBoard, FAN_REST_Y, HAND_CARD_H, HAND_CARD_W, HAND_FAN_PAD_BOTTOM, handFanLayout, resolveCardDrop, resolveCardTap,
-    STAND_MIN_SLIVER, STAND_MS, STAND_RISE, STAND_SCALE, standingFanLayout, useCombatBoardStyles,
+    STAND_MIN_SLIVER, STAND_MS, STAND_PILL_LEFT, STAND_RISE, STAND_SCALE, standingFanLayout, useCombatBoardStyles,
     type CombatBoardProps, type DragController,
 } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
@@ -262,7 +262,7 @@ describe('a tap and a drop give the same result', () => {
 
 describe('standingFanLayout', () => {
     const W = HAND_CARD_W * STAND_SCALE;
-    const PILL_LEFT = 6 * STAND_SCALE;
+    const PILL_LEFT = STAND_PILL_LEFT;
     const spans = (screenW: number, n: number, s: number) => {
         const { step } = handFanLayout(screenW, n);
         const rest = (screenW - HAND_CARD_W - (n - 1) * step) / 2;
@@ -290,6 +290,17 @@ describe('standingFanLayout', () => {
         }
     });
 
+    it.each([360, 375, 390, 430])('at %i wide a hand of 8 to 10 stays on the screen too, each card showing', (screenW) => {
+        for (let n = 8; n <= 10; n++) for (let s = 0; s < n; s++) {
+            const { left, standLeft, standRight } = spans(screenW, n, s);
+            expect(standLeft - PILL_LEFT).toBeGreaterThanOrEqual(-1e-6);
+            expect(standRight).toBeLessThanOrEqual(screenW);
+            expect(left[0]).toBeGreaterThanOrEqual(0);
+            expect(left[n - 1] + HAND_CARD_W).toBeLessThanOrEqual(screenW);
+            for (let i = 0; i + 1 < n; i++) if (i !== s && i + 1 !== s) expect(left[i + 1] - left[i]).toBeGreaterThanOrEqual(12);
+        }
+    });
+
     it('parts nothing for a card alone', () => {
         expect(standingFanLayout(390, 1, 0)[0]).toBeCloseTo(0, 6);
     });
@@ -302,6 +313,7 @@ describe('standingFanLayout', () => {
         const headroom = (sheet.dock.height as number) - HAND_FAN_PAD_BOTTOM - HAND_CARD_H;
         const underDice = (sheet.diceRow.minHeight as number) - combatDieFootprint(47).height;
         expect(pillTop - headroom).toBeLessThanOrEqual(underDice);
+        expect(-(sheet.freePill.left as number) * STAND_SCALE).toBeCloseTo(STAND_PILL_LEFT, 6);
         expect(FAN_REST_Y + STAND_RISE).toBeLessThanOrEqual(HAND_FAN_PAD_BOTTOM);
     });
 
