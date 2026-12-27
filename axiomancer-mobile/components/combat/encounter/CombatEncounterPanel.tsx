@@ -861,10 +861,11 @@ export function CombatEncounterPanel({
     // curtain now starts covered beneath it, so the map's is lifted.
     useEffect(() => { clearMapInk(); }, []);
 
+    const [diceLanded, setDiceLanded] = useState(true);
     const lastDragRef = useRef<DragPayload | null>(null);
     if (ghostDrag) lastDragRef.current = ghostDrag;
     const ghostPayload = ghostDrag ?? lastDragRef.current;
-    const ghostStuck = vm.diceRolled && ghostPayload?.type === 'card' ? cardStuck(ghostPayload.card, vm.dice) : null;
+    const ghostStuck = vm.diceRolled && diceLanded && ghostPayload?.type === 'card' ? cardStuck(ghostPayload.card, vm.dice) : null;
 
     if (!vm) {
         return <View style={styles.root} testID="combat-encounter-empty" />;
@@ -894,6 +895,7 @@ export function CombatEncounterPanel({
             {!showReveal && (
                 <CombatBoard
                     vm={vm}
+                    onDiceLanded={setDiceLanded}
                     drag={drag}
                     stagedUids={stagedUids}
                     hintFlags={hintFlags}

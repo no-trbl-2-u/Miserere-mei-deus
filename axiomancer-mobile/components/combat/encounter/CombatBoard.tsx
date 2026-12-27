@@ -996,6 +996,8 @@ const MomentumChainChip = React.memo(function MomentumChainChip({ vm, onPress }:
 
 export interface CombatBoardProps {
     vm: CombatViewModel;
+    /** Told when the dice stop or start tumbling, so the drag ghost greys on the same beat as the hand. */
+    onDiceLanded?: (landed: boolean) => void;
     drag: DragController;
     stagedUids: string[];
     /** Commit the staged card. `power` true → power it with `dieId` (the die the
@@ -1054,7 +1056,7 @@ export interface CombatBoardProps {
 
 export const CombatBoard = React.memo(function CombatBoard({
     vm, drag, stagedUids, hintFlags, restartNotice, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureRefused, onPlayerInspect, onMomentumInfo, fx,
-    onHudLayout, region, nodeId, onPayToll, secondDie,
+    onHudLayout, region, nodeId, onPayToll, secondDie, onDiceLanded,
 }: CombatBoardProps) {
     const AXM = usePalette();
     const styles = useStyles();
@@ -1121,7 +1123,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     // a card is staged or taken back; the touches below move it.
     const [standingUid, setStandingUid] = useState<string | null>(null);
     const standSettled = useRef(false);
-    const [diceLanded, setDiceLanded] = useState(true);
+    const [diceLanded, setDiceLandedState] = useState(true);
+    const setDiceLanded = useCallback((landed: boolean) => { setDiceLandedState(landed); onDiceLanded?.(landed); }, [onDiceLanded]);
     useEffect(() => { setStandingUid(null); }, [vm.turnLabel, stagedKey]);
     useEffect(() => {
         standSettled.current = false;
