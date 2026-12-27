@@ -193,3 +193,9 @@ Defaults taken: the sheet covers the page down to the dock; the arch shows "from
 - The bill's new words are drafts, listed in the pull request for T.
 - The iron's price is paid by the trade itself, so `SettleBlacksmithResult.spent` still leaves it out.
 - With no work on the bill, leaving writes nothing on the player.
+
+Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, flying ones the Bard, the Elf Fighter, the Air Elemental Lord, the Haniel and the Fairy, and the other eight stand. The brass looks F-01, F-02, F-03 and F-05 are retired and their ids kept, as T-01 is. The browser fit check (`npm run e2e:levelup`) now covers this screen and runs in CI.
+
+- The new lines are drafts, listed in the pull request for T.
+- Holding END opens the round 60 line at any round; the number and the running glass show only from round 45.
+- `ROUND_LIMIT` is now exported by the engine, so the screen never keeps its own 60.
