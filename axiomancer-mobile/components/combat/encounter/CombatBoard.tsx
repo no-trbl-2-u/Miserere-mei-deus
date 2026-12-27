@@ -2684,8 +2684,10 @@ const FILTERS_GREY = Platform.OS !== 'ios';
 export function GreyCard({ on, children }: { on: boolean; children: React.ReactNode }) {
     const styles = useStyles();
     // One tree either way, so a card turning grey never remounts its face.
+    // Not `auto` when off: on the web that takes touch even inside a parent
+    // that refuses it, and the hidden drag ghost holds one of these.
     return (
-        <View pointerEvents={on ? 'none' : 'auto'} style={on ? [styles.greyCard, FILTERS_GREY ? styles.greyFiltered : styles.greyDimmed] : null} testID={on ? 'combat-card-grey' : undefined}>
+        <View pointerEvents={on ? 'none' : undefined} style={on ? [styles.greyCard, FILTERS_GREY ? styles.greyFiltered : styles.greyDimmed] : null} testID={on ? 'combat-card-grey' : undefined}>
             {children}
             {on && !FILTERS_GREY ? <View style={styles.greyWash} pointerEvents="none" /> : null}
         </View>

@@ -12,14 +12,14 @@
  */
 
 import React from 'react';
-import { View } from 'react-native';
+import { Text, View } from 'react-native';
 import { act, render, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
 import { BARNACLE_ID, cardLibrary, playCombatCard, rollEncounterDice, type CombatEncounterState, type CombatManaDie } from '@mechanics';
-import { cardStuck, CombatBoard, HAND_CARD_W, resolveCardDrop, STAND_MS, type DragController } from '@/components/combat/encounter/CombatBoard';
+import { cardStuck, CombatBoard, GreyCard, HAND_CARD_W, resolveCardDrop, STAND_MS, type DragController } from '@/components/combat/encounter/CombatBoard';
 import { buildCombatViewModel, PROGRAM_COPY, type CombatCardVM, type CombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import { realFightFixture, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -126,6 +126,14 @@ describe('what the tag says', () => {
 });
 
 describe('on the board', () => {
+    it('a card that is not grey leaves touch to its parent, so the hidden drag ghost takes none', async () => {
+        const { toJSON, rerender } = await render(<GreyCard on><Text>face</Text></GreyCard>);
+        const wrapper = () => (toJSON() as { props: { pointerEvents?: string } }).props.pointerEvents;
+        expect(wrapper()).toBe('none');
+        await rerender(<GreyCard on={false}><Text>face</Text></GreyCard>);
+        expect(wrapper()).toBeUndefined();
+    });
+
     type Resolver = (payload: unknown, x: number, y: number) => Promise<void>;
 
     /** Let the thrown dice land: their report crosses back on a microtask. */
