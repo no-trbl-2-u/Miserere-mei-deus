@@ -6,7 +6,7 @@
 			"x": 0,
 			"y": 0,
 			"width": 940,
-			"height": 430,
+			"height": 560,
 			"label": "Dev routes"
 		},
 		{
@@ -99,11 +99,21 @@
 			"color": "4"
 		},
 		{
+			"id": "route:devspare",
+			"type": "file",
+			"file": "Features/Devspare.md",
+			"x": 640,
+			"y": 300,
+			"width": 260,
+			"height": 90,
+			"color": "1"
+		},
+		{
 			"id": "route:devvictory",
 			"type": "file",
 			"file": "Features/Devvictory.md",
-			"x": 640,
-			"y": 300,
+			"x": 40,
+			"y": 430,
 			"width": 260,
 			"height": 90,
 			"color": "1"

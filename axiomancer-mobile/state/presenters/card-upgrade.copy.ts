@@ -2,8 +2,9 @@
  * The shared card-upgrade screen's copy (Phase UP1d; the string of beads,
  * UP1i). The rest site, the blacksmith and the elite reward all use it.
  * Neutral register, so it can be rethemed without touching the component or
- * the presenter. The screen prints only HOLD and the change line; the rest is
- * what a screen reader says.
+ * the presenter. The screen prints only HOLD, the change line and, when no
+ * number moves yet, the line that says why; the rest is what a screen reader
+ * says.
  */
 
 import { upgradeLevel } from '@mechanics';
@@ -14,6 +15,14 @@ export const CARD_UPGRADE_HOLD_LABEL = 'HOLD';
 /** 'UPGRADE 1 OF 3': which upgrade this is, out of the card's rarity limit. */
 export function cardUpgradeStepLabel(step: number, limit: number): string {
     return `UPGRADE ${step} OF ${limit}`;
+}
+
+/** Under the pair when an upgrade rounds away at the player's stats, naming
+ *  each stat that hides it: 'The same for now, at BODY 3'. */
+export function cardUpgradeSameLine(stats: readonly { stat: 'heart' | 'body' | 'mind'; value: number }[]): string {
+    const named = stats.map((s) => `${s.stat.toUpperCase()} ${s.value}`);
+    const last = named.pop() ?? '';
+    return `The same for now, at ${named.length > 0 ? `${named.join(', ')} and ${last}` : last}`;
 }
 
 /** A bead's count mark when the deck carries the card more than once: '×3'. */

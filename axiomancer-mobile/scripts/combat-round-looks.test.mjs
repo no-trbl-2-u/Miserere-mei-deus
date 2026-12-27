@@ -1,6 +1,6 @@
 // scripts/combat-round-looks.test.mjs
 //
-// The two looks `combat-round-e2e.mjs` takes at a live fight (the foe's cells, the boss's title card), judged
+// The looks the fight walks take (the foe's cells, the boss's title card, a spared foe's end), judged
 // on made-up measurements. No browser, disk or network.
 
 import { test } from 'node:test'
@@ -8,6 +8,7 @@ import assert from 'node:assert/strict'
 
 import { ENDS_TO_ACT, foeCellProblem, newFoeCells } from './foe-cells.mjs'
 import { LEAST_FIGURE, bossCardFits, bossCardProblem } from './boss-card-fit.mjs'
+import { LEAST_WORDS, SPARED_GIFTS, sparedEndProblem, sparedEndProblems } from './spared-end-fit.mjs'
 
 const fight = (over) => ({ ...newFoeCells(), rest: [0, 1, 2, 3], ...over })
 
@@ -88,4 +89,50 @@ test('a fight with no boss card is passed over', async () => {
     const page = cardPage(null)
     assert.equal(await bossCardFits(page, 'bw-3', tools()), false)
     assert.deepEqual(page.sizes, [])
+})
+
+const name = (over) => ({ top: 600, bottom: 640, left: 20, right: 190, text: 'Bloodward Mail', clipped: false, ...over })
+const end = (over) => ({
+    width: 360,
+    height: 740,
+    words: { top: 0, bottom: 452, left: 0, right: 360 },
+    panel: { top: 452, bottom: 652, left: 0, right: 360 },
+    picture: { top: 465, bottom: 589, left: 40, right: 164 },
+    names: [name({}), name({ left: 210, right: 340, text: 'The card you left' })],
+    button: { top: 664, bottom: 720, left: 16, right: 344 },
+    ...over,
+})
+
+test('a spared end with its panel and CONTINUE whole on the screen is sound', () => {
+    assert.equal(sparedEndProblem(end({})), null)
+})
+
+test('a spared end that hides CONTINUE, cuts a name, loses its picture or crowds its words out is named', () => {
+    assert.match(sparedEndProblem(end({ button: { top: 700, bottom: 756 } })), /16 px past the foot/)
+    assert.match(sparedEndProblem(end({ button: { top: 640, bottom: 696 } })), /under CONTINUE/)
+    assert.match(sparedEndProblem(end({ names: [name({ clipped: true }), name({})] })), /"Bloodward Mail" is cut/)
+    assert.match(sparedEndProblem(end({ names: [name({ bottom: 660 }), name({})] })), /"Bloodward Mail" is cut/)
+    assert.match(sparedEndProblem(end({ names: [name({})] })), /name both its sides/)
+    assert.match(sparedEndProblem(end({ picture: { top: 465, bottom: 470 } })), /no picture/)
+    assert.match(sparedEndProblem(end({ picture: { top: 440, bottom: 575 } })), /spills out/)
+    assert.match(sparedEndProblem(end({ words: { top: 0, bottom: 500 } })), /under the panel/)
+    assert.match(sparedEndProblem(end({ words: { top: 452 - LEAST_WORDS + 1, bottom: 452 } })), /199 px left/)
+    assert.match(sparedEndProblem(end({ panel: null })), /missing/)
+})
+
+test('every gift is measured at both phone sizes, and a bad one names its gift and size', async () => {
+    let size
+    let gift
+    const page = {
+        goto: async (url) => { gift = new URL(url).searchParams.get('gift') },
+        getByTestId: () => ({ waitFor: async () => {} }),
+        setViewportSize: async (next) => { size = next },
+        waitForTimeout: async () => {},
+        evaluate: async () => (size === undefined ? undefined : gift === 'relic' && size.width === 360 ? end({ picture: null }) : end({ ...size })),
+    }
+    const shots = []
+    const wrong = await sparedEndProblems(page, 'http://localhost', { shot: async (_, what) => shots.push(what) })
+    assert.equal(shots.length, SPARED_GIFTS.length * 2)
+    assert.equal(wrong.length, 1)
+    assert.match(wrong[0], /^relic at 360x740: .*missing/)
 })

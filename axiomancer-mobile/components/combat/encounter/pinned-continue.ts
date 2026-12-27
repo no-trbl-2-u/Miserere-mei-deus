@@ -8,7 +8,9 @@
  * stand on the same foot.
  */
 
+import { useContext } from 'react';
 import type { ViewStyle } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 /** The gap under the plate, from the screen's bottom edge. */
 export const PINNED_CONTINUE_BOTTOM = 20;
@@ -21,7 +23,14 @@ export function pinnedFootBottom(inset: number, least: number = PINNED_CONTINUE_
     return Math.max(least, inset > 0 ? inset + PINNED_BAR_GAP : 0);
 }
 
-/** The plate's row: the screen's width, the column's foot. */
+/** `pinnedFootBottom` for the phone the screen stands on, to lay over the plate's row. */
+export function usePinnedFoot(least?: number): { paddingBottom: number } {
+    // Null with no SafeAreaProvider (tests).
+    const inset = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
+    return { paddingBottom: pinnedFootBottom(inset, least) };
+}
+
+/** The plate's row: the screen's width, the column's foot. `usePinnedFoot` lifts it over the phone's own bar. */
 export const PINNED_CONTINUE_ROW: ViewStyle = {
     width: '100%',
     flexShrink: 0,

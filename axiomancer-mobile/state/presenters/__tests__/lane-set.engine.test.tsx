@@ -230,7 +230,7 @@ describe('the draft lane line', () => {
     });
 
     it('the draft prints the line under its title', () => {
-        render(<CombatRewardsOverlay offers={rewardCardVMs(blood.slice(0, 3))} onPick={() => {}} laneLine="Blood Price set, 3 of 5: two cards from Blood Price." />);
+        render(<CombatRewardsOverlay offers={rewardCardVMs(blood.slice(0, 3))} deck={[]} onPick={() => {}} laneLine="Blood Price set, 3 of 5: two cards from Blood Price." />);
         expect(screen.getByTestId('combat-reward-lane-line')).toHaveTextContent('Blood Price set, 3 of 5: two cards from Blood Price.');
     });
 });

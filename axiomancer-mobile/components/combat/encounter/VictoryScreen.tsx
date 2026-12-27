@@ -22,7 +22,7 @@ import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { AftermathLine, useAftermathReveal, type AftermathReveal } from '@/components/combat/encounter/AftermathLine';
-import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
+import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, usePinnedFoot } from '@/components/combat/encounter/pinned-continue';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { VictoryLevelPanel } from '@/components/combat/encounter/VictoryLevelPanel';
 import { BrassButton } from '@/components/experience/BrassButton';
@@ -55,6 +55,8 @@ export interface VictoryScreenProps {
     line?: string;
     /** The card offer; empty shows CONTINUE in its place. */
     offers: CombatCardVM[];
+    /** The deck before the offer (`buildCombatDeck`), which its seals count. */
+    deck: readonly string[];
     onPick: (cardId: string | null) => void;
     upgradeRows?: readonly CardUpgradeRowVM[] | null;
     onUpgrade?: (cardId: string) => void;
@@ -119,8 +121,9 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
 export function VictoryScreen(props: VictoryScreenProps) {
     const styles = useStyles();
     const AXM = usePalette();
-    const { offers, onPick, upgradeRows, onUpgrade, laneLine, onContinue } = props;
+    const { offers, deck, onPick, upgradeRows, onUpgrade, laneLine, onContinue } = props;
     const reveal = useAftermathReveal(props.settled);
+    const lift = usePinnedFoot();
     const header = <VictoryHeader {...props} reveal={reveal} />;
     if (offers.length > 0) {
         return (
@@ -129,6 +132,7 @@ export function VictoryScreen(props: VictoryScreenProps) {
                     ground
                     header={header}
                     offers={offers}
+                    deck={deck}
                     onPick={onPick}
                     upgradeRows={upgradeRows}
                     onUpgrade={onUpgrade}
@@ -146,7 +150,7 @@ export function VictoryScreen(props: VictoryScreenProps) {
             >
                 {header}
             </ScrollView>
-            <View style={styles.continueRow} testID="combat-victory-continue-row">
+            <View style={[styles.continueRow, lift]} testID="combat-victory-continue-row">
                 <BrassButton
                     label={FIGHT_END_CONTINUE_LABEL}
                     align="center"

@@ -4,7 +4,7 @@
  * A dropped card used to stage and wait for APPLY or END TURN, so a card that
  * no die in the tray could power still sat on the enemy until END TURN played
  * the whole pile at once. Now the drop decides (`resolveCardDrop`):
- *   · neither line playable           → refused, as before;
+ *   · neither line playable           → stands in the hand with its reason;
  *   · some unspent die could power it → stages, as before (a die another
  *     staged card holds still counts);
  *   · no die could, free line open    → plays FREE on landing, through the same
@@ -75,19 +75,19 @@ describe('resolveCardDrop — the drop table', () => {
         expect(resolveCardDrop({ stance: 'body', play: { freeBlock: null, paidBlock: WHY } }, [die('body'), die('wild')])).toBe('play');
     });
 
-    it('no die, free line blocked, paid line open: stages as before, never plays', () => {
-        expect(resolveCardDrop({ stance: 'body', play: { freeBlock: 'needs a die', paidBlock: null } }, [])).toBe('stage');
-        expect(resolveCardDrop({ stance: 'body', play: { freeBlock: 'needs a die', paidBlock: null } }, [die('mind')])).toBe('stage');
+    it('no die, free line blocked, paid line open: neither line can be played, so it stands', () => {
+        expect(resolveCardDrop({ stance: 'body', play: { freeBlock: 'needs a die', paidBlock: null } }, [])).toBe('stand');
+        expect(resolveCardDrop({ stance: 'body', play: { freeBlock: 'needs a die', paidBlock: null } }, [die('mind')])).toBe('stand');
     });
 
     it('a die and the free line blocked: stages (the die can go on the paid line)', () => {
         expect(resolveCardDrop({ stance: 'body', play: { freeBlock: 'needs a die', paidBlock: null } }, [die('body')])).toBe('stage');
     });
 
-    it('both lines blocked: refused, with or without a die', () => {
+    it('both lines blocked: it stands, with or without a die', () => {
         const play = { freeBlock: 'a', paidBlock: 'b' };
-        expect(resolveCardDrop({ stance: 'body', play }, [])).toBe('refuse');
-        expect(resolveCardDrop({ stance: 'body', play }, [die('body')])).toBe('refuse');
+        expect(resolveCardDrop({ stance: 'body', play }, [])).toBe('stand');
+        expect(resolveCardDrop({ stance: 'body', play }, [die('body')])).toBe('stand');
     });
 
     it('a card with no play read (a plain card) follows the dice alone', () => {

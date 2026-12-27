@@ -213,16 +213,19 @@ describe('blacksmith refusals are loud and no-op', () => {
         expect(JSON.stringify(session(store).rail)).toBe(railBefore);
     });
 
-    it('the presenter greys the same offer with the same reason', () => {
+    it('the presenter lays the same face flat for the same reason', () => {
         const { store, actions } = makeStoreAndActions();
         setCurrency(store, 100);
         actions.beginBlacksmith({ budget: 1 });
         actions.startBlacksmithForging();
 
         const vm = selectBlacksmithVM(store.getState());
-        const heart = vm.dice.find((d) => d.color === 'heart')!;
-        expect(heart.hone.enabled).toBe(false);
-        expect(heart.hone.reason).toMatch(/cover/i);
+        const dark = vm.dice.find((d) => d.color === 'heart')!.faces.filter((f) => f.kind === 'MISS' && !f.nailed);
+        expect(dark).toHaveLength(2);
+        for (const face of dark) {
+            expect(face.work).toBeNull();
+            expect(face.a11yLabel).toMatch(/cover/i);
+        }
     });
 });
 

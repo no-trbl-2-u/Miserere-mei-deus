@@ -15,7 +15,7 @@ const DECK = ['grey-strike', 'grey-strike', 'grey-ward', 'grey-word+', `${RARE}+
 
 describe('cardUpgradeRowsVM', () => {
     it('one row per upgradable card, with its copies and which upgrade it is', () => {
-        const rows = cardUpgradeRowsVM(upgradableCardIds(DECK), DECK);
+        const rows = cardUpgradeRowsVM(null, upgradableCardIds(DECK), DECK);
         expect(rows.map((r) => r.cardId)).toEqual(['grey-strike', 'grey-ward', `${RARE}+`]);
         expect(rows[0]).toMatchObject({ name: getCardById('grey-strike')!.name, count: 2, stepLabel: 'UPGRADE 1 OF 1' });
         // The rare takes three upgrades, and this copy has had one.
@@ -23,13 +23,13 @@ describe('cardUpgradeRowsVM', () => {
     });
 
     it('drops an id the library cannot resolve', () => {
-        expect(cardUpgradeRowsVM(['no-such-card'], ['no-such-card'])).toEqual([]);
+        expect(cardUpgradeRowsVM(null, ['no-such-card'], ['no-such-card'])).toEqual([]);
     });
 });
 
 describe('cardUpgradePreviewVM', () => {
     it('a grey card: NOW is the card, AFTER is its + copy with different printed numbers', () => {
-        const vm = cardUpgradePreviewVM('grey-strike')!;
+        const vm = cardUpgradePreviewVM(null, 'grey-strike')!;
         expect(vm.before.cardId).toBe('grey-strike');
         expect(vm.after.cardId).toBe('grey-strike+');
         expect(vm.after.name).toBe(getCardById('grey-strike+')!.name);
@@ -37,7 +37,7 @@ describe('cardUpgradePreviewVM', () => {
     });
 
     it('the rare, a Blood Price program card, prints its scaled payoff in the AFTER face', () => {
-        const vm = cardUpgradePreviewVM(`${RARE}+`)!;
+        const vm = cardUpgradePreviewVM(null, `${RARE}+`)!;
         expect(vm.after.cardId).toBe(`${RARE}++`);
         const before = [vm.before.outcomeLine, vm.before.freeText, vm.before.paidText].join(' ');
         const after = [vm.after.outcomeLine, vm.after.freeText, vm.after.paidText].join(' ');
@@ -45,8 +45,8 @@ describe('cardUpgradePreviewVM', () => {
     });
 
     it('is null for a card at its limit, so no AFTER is shown that the commit would refuse', () => {
-        expect(cardUpgradePreviewVM('grey-word+')).toBeNull();
-        expect(cardUpgradePreviewVM(`${RARE}+++`)).toBeNull();
-        expect(cardUpgradePreviewVM('no-such-card')).toBeNull();
+        expect(cardUpgradePreviewVM(null, 'grey-word+')).toBeNull();
+        expect(cardUpgradePreviewVM(null, `${RARE}+++`)).toBeNull();
+        expect(cardUpgradePreviewVM(null, 'no-such-card')).toBeNull();
     });
 });
