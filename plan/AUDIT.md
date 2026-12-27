@@ -15,20 +15,6 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
-### [x] [MED] No test ties the boss sweep's nearest-band pick to the pinned Act Boss level 67 (review of #2141, 321.10)
-- category: review-finding
-- impact: 3
-- ease: 6
-- next: `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:50` only checks the win rate falls as level rises. Add a case asserting `nearestBandLevel(bossSweep(...))` equals the Creditor's pinned level.
-- closed 2026-12-23: ticked in 9d61a447b.
-
-### [x] [MED] The deck-boss fixture's BLIZZARD-cut case could not fail on the Creditor change (review of #2137, 321.8)
-- category: review-finding
-- impact: 3
-- ease: 7
-- next: `axiomancer-mobile/state/presenters/__tests__/board-cues.engine.test.ts:103` only gained `foe: DECK_BOSS_FOE`, so it passes at the merge base; it guards the test-only foe swap in `test-utils/realFight.ts`, not the Creditor. Add a case that fails if `startRealFight`'s `foe` option is ignored (assert the staged foe's id), so the swap itself is tested.
-- closed 2026-12-23: ticked in ad981c126.
-
 ### [x] [MED] The "no dangers for a foe without phases" case could not fail on the Creditor change (review of #2137, 321.8)
 - category: review-finding
 - impact: 3
@@ -80,6 +66,48 @@
 ## Top 5 findings (scored)
 
 ## Pending
+
+### [ ] [finding] `CombatEncounterPanel.tsx:1469`: Drag ghost greys without the `diceLanded` gate the hand fan uses, so it can go grey mid-tumble; its… (PR #2441 review, 2026-12-27)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2441 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2441#issuecomment-8109713461). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1469`: [a3:logic][a3:seams][control] Drag ghost greys without the `diceLanded` gate the hand fan uses, so it can go grey mid-tumble; its tag reads `cardTagText`, not `cardStuck`, so a TANGLE, limit or cost-stuck ghost has no reason.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.grey-card.test.tsx:72`: The engine sweep never sets a foe card-limit; the `shutBy: 'limit'` branch and its tag are checked… (PR #2441 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2441 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2441#issuecomment-8109713461). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.grey-card.test.tsx:72`: [tests] The engine sweep never sets a foe card-limit; the `shutBy: 'limit'` branch and its tag are checked only on a hand-built `play` object.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.nothing-to-discard.test.tsx:122`: The dragged-card ghost path in `CombatEncounterPanel.tsx` is untested, though the PR body and A19… (PR #2440 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2440 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2440#issuecomment-8108226503). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:122`: [tests] The dragged-card ghost path in `CombatEncounterPanel.tsx` is untested, though the PR body and A19 claim it. The test mounts `<CardTag>` alone and never renders the ghost block, so removing `<CardTag>` or the `struck` prop from the ghost would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.nothing-to-discard.test.tsx:109`: A19's "only when" is checked on the board path only. (PR #2440 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2440 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2440#issuecomment-8108226503). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:109`: [tests] A19's "only when" is checked on the board path only. The three negative cases override `play.paidDiscard` by hand, so they prove the board hides the mark for that input, not the engine's decision. No negative case covers the ghost.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `givers.test.ts:21`: The only file check is `fs.existsSync`, so the old copy of `host.webp` would still pass. (PR #2335 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2335 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2335#issuecomment-8058044930). `axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts:21`: [tests] The only file check is `fs.existsSync`, so the old copy of `host.webp` would still pass. Nothing asserts the new `lighthouse-keeper.webp` is 640x640, has alpha, or differs from `keepers/host.webp`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `givers.test.ts:30`: The provenance check only does `covers` contains `<id>.webp`, so a stale or wrong lighthouse-keeper… (PR #2335 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2335 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2335#issuecomment-8058044930). `axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts:30`: [tests] The provenance check only does `covers` contains `<id>.webp`, so a stale or wrong lighthouse-keeper entry passes. Nothing checks the new `source` and sha256 against the file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `altarpiece.test.ts:62`: A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover… (PR #2439 review, 2026-12-27)
 - category: tests
@@ -1699,20 +1727,6 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: fixed: Held boss setting pinned to worst shortfall < 0.044 (recorded 0.0433) instead of < 0.05; trivially true nearest-band line deleted; test title updated.
 
-### [x] [finding] `keywords.ts:233`: The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS'… (PR #2164 review, 2026-12-23) — closed 2026-12-23: the entry now names ½ for "half" and 1× for "=" or a bare stat
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2164 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2164#issuecomment-7978224452). `axiomancer-mobile/state/combat/keywords.ts:233`: [a1:logic][control] The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS' means", but Bristling Blow's second hexagon shows `½` (from "half your THORNS"), which the entry never explains; the bare-THORNS 1x sits on the PAID side. "all" shows in no hexagon on the six cards, and the 1x on Thornwall, Mended Wrath and Cool the Burn comes from `=` or a bare BLIZZARD, not THORNS. The legend under the opened face (`FreeFaceMark.tsx:172`) reads this entry, so the weakest blind-read card (Bristling Blow, 3.0) gets the least accurate text.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `CombatBoard.iron-rules.test.tsx:176`: The new Surge popup and broken-chain cases pass on the merge base (could-not-fail); they pin 327.7… (PR #2179 review, 2026-12-23) — closed 2026-12-23: not reproduced; the Surge popup and broken-chain cases are on main and guard it
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2179 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2179#issuecomment-7986832047). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.iron-rules.test.tsx:176`: [tests] The new Surge popup and broken-chain cases pass on the merge base (could-not-fail); they pin 327.7 behaviour this PR does not change.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [x] [tests] `iron-report.engine.test.ts:62`: The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and… (PR #2178 review, 2026-12-23)
 - category: tests
 - impact: 5
@@ -1729,13 +1743,6 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: a heading's inside and over, a marked figure, the firings and the limits are asserted.
 
-### [x] [tests] `CombatBoard.iron-rules.test.tsx:68`: The Surge popup's any-order text (`MOMENTUM_ANY_ORDER_GLOSS`, the `momentumGloss` swap, the… (PR #2175 review, 2026-12-23) — closed 2026-12-23: fixed by #2179, the popup tests compare to MOMENTUM_ANY_ORDER_GLOSS and MOMENTUM_GLOSS
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2175 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2175#issuecomment-7985078694). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.iron-rules.test.tsx:68`: [tests] The Surge popup's any-order text (`MOMENTUM_ANY_ORDER_GLOSS`, the `momentumGloss` swap, the any-order broken a11y branch) has no test; reverting the swap leaves every test green
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [x] [tests] `iron-trade.engine.test.ts:253`: The armor-counter tests assert a bare `toBe(40)` for `shop.price` (and for `bought.spent` at line… (PR #2174 review, 2026-12-23)
 - category: tests
 - impact: 5
@@ -1751,14 +1758,6 @@
 - detail: MED from the `pass` verdict on #2169 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2169#issuecomment-7982209086). `PR body:Acceptance A13`: [tests] A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command that re-measures it. The Act Boss gets a recorded-search test plus a live re-measure of its pick; the lords have neither, so a later sim or engine change could leave them out of band with every test still green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: fixed: Added a live re-measure (600 runs, seeds 1 and 1001) that each lord's shipped pick keeps the grey deck in the band, yielding between seeds; extracted lordGreyRates from lordSearch so the test skips the lane decks (about 8s total instead of 64s). Measured now: collier 25.3%/26.8%, beaconward 26.8%/27.2%.
-
-### [x] [finding] `enemy.library.ts:2502`: The comment "authored at library level 8" is wrong: boss move numbers are authored at… (PR #2167 review, 2026-12-23)
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2167 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2167#issuecomment-7979740935). `axiomancer-mechanics/src/Enemy/enemy.library.ts:2502`: [a1:logic] The comment "authored at library level 8" is wrong: boss move numbers are authored at `PHASES_AUTHORED_LEVEL.boss` = 2 and scaled to the foe level (`combat.threat.ts:414`); the old "the boss's level 2" was correct. Revert the comment edit.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-- fixed 2026-12-23: the comment says the boss's level 2 again (`PHASES_AUTHORED_LEVEL.boss`).
 
 ### [x] [tests] `PR body:Acceptance (third [x])`: The "byte-identical to main over 180 seeded fights" line names no test ("a one-time comparison of… (PR #2168 review, 2026-12-23)
 - category: tests
@@ -1783,21 +1782,6 @@
 - detail: MED from the `pass` verdict on #2168 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2168#issuecomment-7980003157). `axiomancer-mechanics/src/Combat/e2e/iron-seams.engine.test.ts:65`: [tests] The older-save case round-trips `createNewGameState()`, which wears none of the six pieces, and the version case asserts only the constant 41; neither proves a save carrying its pieces loads unchanged.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: not reproduced: the same file's "keeps the rule on a carried piece" case round-trips a save carrying the Boat-Breaker's Hook and asserts it loads unchanged.
-
-### [x] [debt] `chapter2-4-enemies.engine.test.ts:74`: The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit… (PR #2162 review, 2026-12-23)
-- category: debt
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2162 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2162#issuecomment-7977103776). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:74`: [a2:seams][tests] The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit suite and showed a vitest worker onTaskUpdate timeout once, so it can flake CI; it also would not catch BOSS_PICK drifting to another locally nearest cell.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-- fixed 2026-12-23: `--write` commits the full search as `chapter2-4-enemies.search.json`; the suite applies the pick rule to all 72 cells and re-measures only the picked one. The file took 60.8s before and 15.1s after on the same machine.
-
-### [x] [finding] `FreeFaceMark.tsx:160`: `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace`… (PR #2160 review, 2026-12-23) — RESOLVED 2026-12-23 (branch loop/iterate-free-legend-both: freeMarkEntry narrows through drawnFreeFace; pinned in CombatCardFace.free-mark.test.tsx)
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `axiomancer-mobile/components/combat/encounter/FreeFaceMark.tsx:160`: [a1:logic][a1:seams][control] `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace` does not draw (the face keeps the plain pill); the opened card and reward preview print a legend for hexagons that are not there.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [x] [tests] `PR body:A7`: Ticked, but the one test renders the legend only for Salve (tile) and Siphon (none); the hexagon… (PR #2160 review, 2026-12-23)
 - category: tests
@@ -1830,13 +1814,6 @@
 - detail: MED from the `pass` verdict on #2114 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2114#issuecomment-7973525059). `.github/workflows/measured-truth.yml:49`: [control] `timeout-minutes: 40` is unchanged while the PR adds 2 decks and 2 sampled families; the PR body says a local run already exceeds 25 minutes. No CI wall-clock was checked, so a cancelled run would write no history line or `latest.md`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: no longer applies: the run is split over a matrix with its own limits, and the last five runs succeeded.
-
-### [x] [tests] `DeckScreen.directions.test.tsx:95`: The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so… (PR #2157 review, 2026-12-23)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2157 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2157#issuecomment-7973635518). `axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.directions.test.tsx:95`: [tests] The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so `queryByTestId('deck-sheet')` being null also passes if the sheet never opened or the testID is wrong.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [x] [tests] `narrate-tune.test.mjs:67`: A7 (the proposal holds diff, scores, agreement, three drafts) is proven only on `renderProposal`… (PR #2155 review, 2026-12-22)
 - category: tests
