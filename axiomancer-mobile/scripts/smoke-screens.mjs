@@ -180,7 +180,7 @@ export const ROUTES = [
     // The level-up triptych over the Character page: a dev route leaves one point
     // to spend and opens the tab, ASCEND tapped (`tapTestId`); COMMIT and all six
     // plus and minus buttons in the first shot.
-    { name: 'levelup', path: '/devlevelup', fixture: 'fresh-start', waitForPath: '/character', tapTestId: 'ascend-strip', waitForTestId: 'levelup-modal', expectTestIds: LEVELUP_PLACES },
+    { name: 'levelup', path: '/devlevelup', fixture: 'fresh-start', waitForPath: '/character', tapTestId: 'ascend-bar', waitForTestId: 'levelup-modal', expectTestIds: LEVELUP_PLACES },
     // The full-screen moment after a run end (CH1j); `preview=1` shows it on a dev build.
     { name: 'game-over', path: '/game-over?slot=1&preview=1', fixture: 'fresh-start' },
     // Dev-menu HAZARD PUZZLES on the puzzle board the map's nodes play (a dev

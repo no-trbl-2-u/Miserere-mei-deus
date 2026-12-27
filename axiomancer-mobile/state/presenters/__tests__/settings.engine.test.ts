@@ -9,6 +9,7 @@ import { DEFAULT_SETTINGS, TEXT_SCALES } from '@/state/settings';
 import {
     CARD_TEXT_OPTIONS,
     REDUCED_MOTION_OPTIONS,
+    SETTINGS_COPY,
     TEXT_SCALE_OPTIONS,
     TOGGLE_OPTIONS,
     FEEDBACK_MAX_CHARS,
@@ -26,6 +27,19 @@ jest.mock('@/state/combat/keywords', () => {
         ...actual,
         allRegistryKeywords: () => (mockRegistryOrder === 'reversed' ? [...actual.allRegistryKeywords()].reverse() : actual.allRegistryKeywords()),
     };
+});
+
+describe('the sound lines', () => {
+    it('say what plays, and that the music switch leaves the effects alone', () => {
+        expect(SETTINGS_COPY.musicSwitchHint).toBe('the music on the road and in fights; the volume below is kept');
+        expect(SETTINGS_COPY.soundNote).toBe('cards, dice, blows and rewards; the music switch does not mute them');
+    });
+
+    it('turning the music off leaves the effects volume where it was', () => {
+        const vm = selectSettingsViewModel({ ...DEFAULT_SETTINGS, musicOn: false }, false);
+        expect(vm.musicOn).toBe(false);
+        expect(vm.sfxVolume).toBe(DEFAULT_SETTINGS.sfxVolume);
+    });
 });
 
 describe('option lists', () => {

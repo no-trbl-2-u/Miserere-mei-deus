@@ -29,7 +29,7 @@ test('the wordmark is drawn from the Uncial Antiqua family and its own TTF', () 
 })
 
 test('the splash record names Uncial Antiqua and no Pirata One font is bundled', () => {
-  const record = fs.readFileSync(path.join(MOBILE, 'assets', 'images', 'icon.provenance.json'), 'utf-8')
+  const record = fs.readFileSync(path.join(MOBILE, 'assets', 'images', 'splash-icon.provenance.json'), 'utf-8')
   assert.match(record, /set in Uncial Antiqua/)
   assert.doesNotMatch(record, /Pirata/)
   const fontsDir = path.join(MOBILE, 'assets', 'fonts')

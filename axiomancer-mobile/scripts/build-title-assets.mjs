@@ -14,7 +14,8 @@
 //    background, and the title screen opens on the same wordmark at the same
 //    size and place before lifting it into the plate's sky, so the launch reads
 //    as one shot. `SPLASH_WORDMARK_WIDTH` in `state/presenters/title.engine.ts`
-//    must equal app.json's `imageWidth`; a test pins the two together.
+//    must equal app.json's `imageWidth`; a test pins the two together. Its
+//    record is `assets/images/splash-icon.provenance.json`.
 //
 // 2. The launcher icons (`icon.png`, `favicon.png` and the three Android
 //    adaptive layers): a square crop of the title plate around its three
