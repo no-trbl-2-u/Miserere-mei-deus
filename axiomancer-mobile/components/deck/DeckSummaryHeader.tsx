@@ -47,7 +47,7 @@ export function DeckGroupHeading({ title, count }: { title: string; count: numbe
         <View style={styles.group} accessibilityRole="header" accessible accessibilityLabel={`${title}, ${cardCount(count)}`}>
             <Text style={[styles.groupText, styles.groupTitle]}>{title}</Text>
             <View style={styles.noDie} testID="deck-head-no-die">
-                <Text style={styles.groupText}>{NO_DIE_HEAD}</Text>
+                <Text style={[styles.groupText, styles.noDieText]}>{NO_DIE_HEAD}</Text>
             </View>
             <View style={styles.die}>
                 <StanceCube color={STANCE_COLORS.any} size={DECK_ROW.die} />
@@ -74,8 +74,10 @@ const useStyles = makeStyles((AXM) => ({
     },
     groupText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bone },
     groupTitle: { width: DECK_ROW.thumb + DECK_ROW.gap },
+    noDie: { flex: 1 },
     // Set in from its column's edge, so it does not read on from the group's name.
-    noDie: { flex: 1, paddingLeft: 30 },
+    // On the words, not the column: a padded column is wider than the rows' below.
+    noDieText: { marginLeft: 30 },
     die: { marginLeft: DECK_ROW.between, marginRight: DECK_ROW.dieGap },
     withDie: { flex: 1, flexDirection: 'row', justifyContent: 'space-between' },
     withDieText: { color: AXM.parchment },
