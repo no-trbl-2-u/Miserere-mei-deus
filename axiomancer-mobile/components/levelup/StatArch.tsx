@@ -2,9 +2,9 @@
  * StatArch: one arched panel for a stat (HEART, BODY or MIND).
  *
  * The level-up triptych stands three of them side by side, each with a wide
- * plus and a narrower minus. Without `controls` the arch draws only the glyph,
- * the name and the number, at whatever size it is given, so the Character
- * screen can stand three small ones and grow them into the triptych.
+ * plus and a narrower minus. The Character screen stands three `small` ones
+ * under the pilgrim (the glyph, the number, then the name, in a gold edge) and
+ * grows them into the triptych.
  *
  * A panel with a point in it (`spent > 0`) takes a gold edge and says
  * "from N" under the number, N being the stat before the session.
@@ -40,8 +40,13 @@ export interface StatArchProps {
     showGlyph?: boolean;
     /** The plus and minus; absent, the arch only shows the stat. */
     controls?: StatArchControls;
+    /** The Character screen's small arch. */
+    small?: boolean;
     testID?: string;
 }
+
+/** What a small arch stacks, in points. */
+const SMALL_ARCH = { glyph: 22, number: 28, name: 14 } as const;
 
 /** The outline of a pointed arch `w` wide and `h` tall, inset by half the stroke. */
 export function archPath(w: number, h: number, stroke: number): string {
@@ -70,6 +75,7 @@ export function StatArch({
     height,
     showGlyph = true,
     controls,
+    small = false,
     testID,
 }: StatArchProps) {
     const styles = useStyles();
@@ -77,6 +83,29 @@ export function StatArch({
     const lit = spent > 0;
     const stroke = lit ? 2 : 1;
     const buttons = controlWidths(width);
+    if (small) {
+        return (
+            <View style={[styles.arch, { width, height }]} testID={testID}>
+                <Svg width={width} height={height} style={styles.ground} pointerEvents="none">
+                    <Path
+                        d={archPath(width, height, 1.5)}
+                        fill={AXM.panelBg}
+                        stroke={AXM.sulfur}
+                        strokeOpacity={0.75}
+                        strokeWidth={1.5}
+                    />
+                </Svg>
+                {/* Positioned, so the web draws it over the ground and not under it. */}
+                <View style={[styles.smallBody, { paddingTop: Math.round(archRise(width) * 0.5) }]}>
+                    <View style={styles.smallGlyph} testID={testID ? `${testID}-glyph` : undefined}>
+                        <StanceGlyph kind={stance} size={SMALL_ARCH.glyph} color={AXM.parchment} />
+                    </View>
+                    <Text style={styles.smallNumber} numberOfLines={1}>{current}</Text>
+                    <Text style={styles.smallName} numberOfLines={1}>{stance.toUpperCase()}</Text>
+                </View>
+            </View>
+        );
+    }
     return (
         <View style={[styles.arch, { width, height }]} testID={testID}>
             <Svg width={width} height={height} style={styles.ground} pointerEvents="none">
@@ -139,6 +168,23 @@ export function StatArch({
 const useStyles = makeStyles((AXM) => ({
     arch: { position: 'relative' },
     ground: { position: 'absolute', top: 0, left: 0 },
+    smallBody: { flex: 1, position: 'relative', alignItems: 'center' },
+    smallGlyph: { width: SMALL_ARCH.glyph, height: SMALL_ARCH.glyph, alignItems: 'center', justifyContent: 'center' },
+    smallNumber: {
+        fontFamily: TYPE_ROLES.bigNumber.fontFamily,
+        fontSize: 25,
+        lineHeight: SMALL_ARCH.number,
+        height: SMALL_ARCH.number,
+        color: AXM.sulfur,
+    },
+    smallName: {
+        fontFamily: TYPE_ROLES.eyebrow.fontFamily,
+        fontSize: 11,
+        lineHeight: SMALL_ARCH.name,
+        height: SMALL_ARCH.name,
+        letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
+        color: AXM.bone,
+    },
     body: {
         flex: 1,
         alignItems: 'center',
