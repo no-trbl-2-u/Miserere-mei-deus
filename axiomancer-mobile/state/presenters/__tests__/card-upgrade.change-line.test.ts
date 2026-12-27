@@ -62,7 +62,7 @@ describe('cardUpgradeLineChange', () => {
 
 describe('cardUpgradePreviewVM carries the pair and the change', () => {
     it('the change line reads the numbers off the two faces it hands the screen', () => {
-        const vm = cardUpgradePreviewVM('grey-strike')!;
+        const vm = cardUpgradePreviewVM(null, 'grey-strike')!;
         expect(vm.beforeCard.cardId).toBe('grey-strike');
         expect(vm.afterCard.cardId).toBe('grey-strike+');
         expect(vm.afterCard.name).toBe(getCardById('grey-strike+')!.name);
@@ -74,8 +74,8 @@ describe('cardUpgradePreviewVM carries the pair and the change', () => {
     });
 
     it('a row carries its bead ring, the card colour of its face', () => {
-        const [row] = cardUpgradeRowsVM(['grey-strike'], ['grey-strike']);
-        expect(row.ringColor).toBe(cardUpgradePreviewVM('grey-strike')!.beforeCard.stanceColor);
+        const [row] = cardUpgradeRowsVM(null, ['grey-strike'], ['grey-strike']);
+        expect(row.ringColor).toBe(cardUpgradePreviewVM(null, 'grey-strike')!.beforeCard.stanceColor);
         expect(row.ringColor).not.toBe('');
     });
 });

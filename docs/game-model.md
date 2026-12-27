@@ -269,7 +269,8 @@ rules.
   refills to 5 each phase. The discard reshuffles when the draw pile empties.
   EXILED cards and Globals in play are out of the cycle.
 - **Scrap:** discarding a card pays +1 Conviction, for the first
-  `SCRAP_CONVICTION_CAP_PER_TURN` = 2 each turn. A Curse cannot be scrapped.
+  `SCRAP_CONVICTION_CAP_PER_TURN` = 2 each turn, and nothing while the pool
+  is full. A Curse cannot be scrapped.
 - **Conviction** is capped at `CONVICTION_CAP` = 12. It is spent only on
   signatures, each at its own cost (`SignatureSkill.cost`,
   `Combat/combat.signature.ts`), one per worn signet relic: The Open Hand
@@ -403,7 +404,9 @@ rules.
 - **S3 scaling** (`scaleAmount`): a one-shot amount is base × stat ÷ 5; a
   repeating amount is base × (stat + 5) ÷ 10. Durations do not scale. The
   result floors, minimum 1, no cap. `NEUTRAL_STAT` = 5. The card face
-  prints the scaled number.
+  prints the scaled number, worn stats counted, in the fight and on every
+  screen outside it (`cardVMsFor`: the deck, the shop, the upgrade screen and
+  every card offer).
 - **Levels:** level 1 to 2 costs `EXPERIENCE_BASE` = 70 XP. Each later step
   costs the one before it times its band's growth (`EXPERIENCE_GROWTH`):
   10% more for the steps out of levels 2-20, 15% more out of 21-40, 20%

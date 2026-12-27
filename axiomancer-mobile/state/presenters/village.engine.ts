@@ -30,7 +30,7 @@ import {
     type VillageVisit,
 } from '@mechanics';
 import type { AppStoreState } from '@/state/store';
-import { rewardCardVMs, type CombatCardVM } from './combat-encounter.engine';
+import { cardVMsFor, type CombatCardVM } from './combat-encounter.engine';
 import { equipmentEffectLine } from './equipment-effect-line';
 import {
     VILLAGE_IRON_ARMOR_LINES,
@@ -246,7 +246,7 @@ export function selectVillageVM(
     let cardShop: VillageCardShopVM | null = null;
     if (event.cardShop && player) {
         const shop = event.cardShop;
-        const faces = rewardCardVMs(shop.cardIds);
+        const faces = cardVMsFor(player, shop.cardIds);
         const cards: VillageShopCardVM[] = faces.map(face => {
             const quote = villageCardQuote(player, visit, shop, face.cardId);
             return {

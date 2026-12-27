@@ -40,6 +40,7 @@ import {
     DECK_SOURCE_NOTE,
     runsFor,
     capitaliseKeywords,
+    printedLine,
     selectDeckViewModel,
     type DeckCardVM,
 } from '@/state/presenters/deck.engine';
@@ -227,9 +228,8 @@ describe('selectDeckViewModel: printed text is shared, not forked', () => {
 
             expect(card.name).toBe(projected!.name);
             expect(card).not.toHaveProperty('metaChip');
-            expect(card.outcomeLine).toBe(detail.outcomeLine);
-            expect(card.freeText).toBe(detail.freePill);
-            expect(card.paidText).toBe(detail.diePaidLine);
+            expect(card.freeText).toBe(printedLine(detail.freePill));
+            expect(card.paidText).toBe(printedLine(detail.diePaidLine!));
             expect(card.keywords).toEqual(detail.keywords);
         }
     });
@@ -239,7 +239,6 @@ describe('selectDeckViewModel: printed text is shared, not forked', () => {
 
         for (const card of vm.groups.flatMap((g) => g.cards)) {
             expect(card.freeText.length).toBeGreaterThan(0);
-            expect(card.outcomeLine.length).toBeGreaterThan(0);
             if (card.paidText !== null) expect(card.paidText.length).toBeGreaterThan(0);
         }
     });
@@ -266,7 +265,7 @@ describe('selectDeckViewModel: flavor', () => {
         // distinct field, not spliced into the text the player reads to act.
         const card = findCard(selectDeckViewModel(runWith([BLOW])), BLOW);
 
-        expect(card.outcomeLine).not.toBe(card.flavor);
+        expect(card.paidText).not.toBe(card.flavor);
         expect(card.freeText).not.toContain(card.flavor);
     });
 });
@@ -355,10 +354,9 @@ describe('selectDeckViewModel: the open card (155.1)', () => {
             card.lines[i].runs.map((r) => (r.kind === 'keyword' ? r.word : r.text)).join('');
         expect(card.lines[0].label).toBe('◇ No die');
         expect(card.lines[0].runs[0]).toEqual({ kind: 'label', text: '◇ No die' });
-        expect(joined(0)).toBe(`◇ No die · ${capitaliseKeywords(detail.freePill)}`);
-        expect(card.lines.length).toBe(detail.diePaidLine === null ? 1 : 2);
-        // The outcome summary is not a line on this screen.
-        expect(card.lines.some((_, i) => joined(i) === detail.outcomeLine)).toBe(false);
+        expect(joined(0)).toBe(`◇ No die · ${printedLine(detail.freePill)}`);
+        expect(joined(1)).toBe(`◆ +Die · ${printedLine(detail.diePaidLine!)}`);
+        expect(card.lines).toHaveLength(2);
     });
 
     it('presses the same keyword in the free and the paid line of Word', () => {
@@ -390,6 +388,17 @@ describe('runsFor: keywords in a printed line', () => {
     it("prefers the card's own entry over the registry's, keeping minor", () => {
         const runs = runsFor('Gain GUARD.', [{ name: 'GUARD', def: 'Own words.', minor: true }]);
         expect(runs[1]).toEqual({ kind: 'keyword', word: 'GUARD', keyword: 'Guard', gloss: 'Own words.', minor: true });
+    });
+});
+
+describe('printedLine: a free line stands beside its paid one', () => {
+    it('prints a starter\'s DEAL and its keywords in capitals', () => {
+        expect(printedLine('Deal 2')).toBe('DEAL 2');
+        expect(printedLine('vulnerable +10% · 1 turn')).toBe('VULNERABLE +10% · 1 turn');
+    });
+    it('leaves a line already in the card voice as it is', () => {
+        const line = 'DEAL 1, HEAL damage dealt';
+        expect(printedLine(line)).toBe(line);
     });
 });
 

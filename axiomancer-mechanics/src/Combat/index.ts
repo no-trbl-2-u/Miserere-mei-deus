@@ -29,6 +29,7 @@ export type {
 export { heal as healCharacter } from './health';
 
 export type { SecondDieOffer } from './iron/play-rules';
+export type { ScrapOffer } from './combat.engine';
 export { ironSurgeReading } from './iron/turn-rules';
 
 // ─── Hazard-pattern combat ───────────────────────────────────────────────────
@@ -57,7 +58,7 @@ export {
     getCard,
     handCards, buildCombatSummary, finalBlowTier,
     // Turn lifecycle + Conviction + Signature Skills
-    startTurn, endTurn, discardCombatCard,
+    startTurn, endTurn, discardCombatCard, scrapOffer,
     playSignatureSkill,
     getSignatureSkill, signatureCastBlock, signatureText,
     // The dice get a second read

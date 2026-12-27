@@ -267,7 +267,7 @@ function systemDef(term: string): string {
 }
 
 export const BOARD_GLOSSARY: Readonly<Record<BoardTermId, BoardGlossEntry>> = {
-    conviction: { title: 'CONVICTION ◆', def: systemDef('CONVICTION ◆'), more: null },
+    conviction: { title: 'CONVICTION ◆', def: systemDef('CONVICTION ◆'), more: 'The first two scraps a turn pay 1 each.' },
     boon: { title: 'BOON', def: KEYWORD_GLOSS.Boon, more: null },
     mana: {
         title: 'MANA',

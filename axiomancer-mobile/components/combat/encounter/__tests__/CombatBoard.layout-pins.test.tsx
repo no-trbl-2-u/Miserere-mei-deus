@@ -40,7 +40,8 @@ import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { rollEncounterDice } from '@mechanics';
-import { CombatBoard, SIG_CONVICTION_CHIP_H, SIG_RUNE_SIZE, SIG_COLUMN_GAP, type DragController } from '@/components/combat/encounter/CombatBoard';
+import { CombatBoard, type DragController } from '@/components/combat/encounter/CombatBoard';
+import { SIG_CONVICTION_CHIP_H, SIG_RUNE_SIZE, SIG_COLUMN_GAP } from '@/components/combat/encounter/SignatureColumn';
 import {
     DOCK_ROW_H, DOCK_PAD_V, DOCK_PAD_H, DOCK_GAP, END_BTN_W, END_BTN_H,
     VITAE_BAR_H, DOCK_VITAE_MAX_WIDTH, dockMinHeight,

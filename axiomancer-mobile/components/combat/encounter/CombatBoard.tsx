@@ -4,7 +4,8 @@
  *
  * The interaction model:
  *   1. tap a card and it STANDS, tap it again and it is STAGED (or drag it up into
- *      the play region; drag to SCRAP to discard; hold it still to read it);
+ *      the play region; drag it onto the Conviction box to scrap it; hold it
+ *      still to read it);
  *   2. drag a DIE onto the staged card to power it (the die is *selected*, not
  *      yet committed — you can re-drag a different die);
  *   3. read the card's live keyword line (the stance-read + projected hit);
@@ -17,8 +18,9 @@
  *   battlefield + top HUD      → CombatCombatantPane (absolute-fill overlay)
  *   play region                → invisible drop target; dashed affordance only
  *                                while a card drag is live; staged cards float
- *   signature rune column      → left edge, under the foe's intent
- *                                (conviction chip + circular runes)
+ *   Signature skill column     → left edge, under the foe's intent: Conviction
+ *                                and the skills (tap reads, hold spends;
+ *                                `SignatureColumn`)
  *   dice row                   → free-floating gem dice above the hand
  *   hand fan                   → full board width, no corner chrome
  *   footer dock                → avatar (tap = pilgrim modal) · VITAE column
@@ -30,7 +32,7 @@
 
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import type { LayoutChangeEvent, StyleProp, TextStyle, ViewStyle } from 'react-native';
+import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 import { Image } from '@/lib/platform/image';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { Haptics } from '@/lib/platform/haptics';
@@ -43,8 +45,6 @@ import Animated, {
 import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect as SvgRect, Stop } from 'react-native-svg';
 
 import { HUE, TYPE_ROLES } from '@/theme/axm';
-import { KitBackdrop } from '@/components/experience/KitBackdrop';
-import { lookOf } from '@/components/experience/looks';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import type {
     CombatViewModel, CombatCardVM, CombatDieVM,
@@ -52,30 +52,39 @@ import type {
     CombatMomentumV2VM,
 } from '@/state/presenters/combat-encounter.engine';
 import { upgradeLevel, type SecondDieOffer } from '@mechanics';
-import { dieCanPowerCardVM, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
+import { cardTagText, dieCanPowerCardVM, isTelegraphKind, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
+import type { ProgramPlayVM } from '@/state/presenters/card-program.engine';
 import { compactFree } from './free-value';
 export { compactFree };
 import { drawnFreeFace, FreeFaceMark } from './FreeFaceMark';
-import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
+import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, struckDiscard, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
 import type { PaidPill } from '@/state/presenters/free-face.engine';
+import type { GlyphKeyword } from '@/state/presenters/keyword-glyph.engine';
 import { KeywordGlyph } from '@/components/keyword-glyphs';
 import { fitCardNameSize } from '@/components/combat/encounter/card-name-fit';
 import { useSetting, type CardTextMode } from '@/state/settings';
 // The ONE mobile source for the rarity band. The face never
 // re-bands a rank and never re-types a rarity hue; see `card-rarity.engine.ts`.
 import { rarityFor, RARITY_LABEL, RARITY_COLOR } from '@/state/presenters/card-rarity.engine';
-import { TrashGlyph } from '@/components/hazard/glyphs';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
 import { CombatCombatantPane, EffectChips, PlayerMedallion, COMBAT_HUD_HEIGHT, type CombatFx } from './CombatCombatantPane';
-import { CombatFooterDock, dockMinHeight } from './CombatFooterDock';
+import { CombatFooterDock } from './CombatFooterDock';
+import { SignatureColumn, SignatureDetails, signatureColumnTop, signatureNamesFit } from './SignatureColumn';
+import { useSkillHold } from './useSkillHold';
+import { ScrapBox, SCRAP_BOX_REACH } from './ScrapBox';
+import { SCRAP_BOX_COPY } from './scrap-box.copy';
 import { SeamFog } from './SeamFog';
+import { IntentSlip } from './IntentSlip';
+import { useSignSlip } from './useSignSlip';
+import { intentSlip } from '@/state/presenters/intent-slip.engine';
 import { SACRIFICE_CALLOUT_MS } from './VitaeSacrificeCallout';
 import { HAND_CARD_COPY } from './play-hint.copy';
 import { CARD_ENTER_MS, CARD_LAYOUT_MS } from './cardMotion';
 import type { BoardGlossLive, BoardTermId } from '@/state/combat/keywords';
-import { CombatDie, combatDieA11yLabel } from './CombatDie';
+import { CombatDie, combatDieA11yLabel, combatDieFootprint } from './CombatDie';
 import { RASTER_LAYER } from './rasterLayer';
 import { RollingDie } from './RollingDie';
+import { BANKED_DIE_GAP, BANKED_DIE_SIZE, DiceShelf, shelfRows, TRAY_DIE_SIZE } from './DiceShelf';
 import { CombatGear, useGearFired } from './CombatGear';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import {
@@ -214,31 +223,49 @@ export function resolveDieDropTarget(
 /**
  * What a card dropped on the play area does. Pure, so a
  * test can ask it for every row of the spec's table.
- *   · 'refuse' — neither line can be played now (the engine would refuse both).
+ *   · 'stand'  — neither line can be played now (`cardStuck`): the card goes
+ *     back to the hand and stands there with the reason on its tag.
  *   · 'stage'  — at least one unspent die in the tray could power the card, so
  *     it waits for APPLY or END TURN and the player may still drag that die on.
  *     A die another staged card holds still counts, hence no pending-die input.
- *     A card with a blocked free line and a playable paid line and no die also
- *     stages, as it did before: only the player can give it a die.
  *   · 'play'   — nothing in the tray could power it and its free line is open,
  *     so staging buys nothing: it plays FREE on landing (the APPLY-with-no-die
  *     call). A die that matches in colour but cannot go on the card because
- *     its paid line is blocked does not count (T open call #1).
+ *     its paid line is blocked does not count: such a card plays free, and
+ *     when it is the line's discard that cannot be paid, `CardTag` says so.
  * A Barnacle always stages: its price must show before APPLY takes it.
  * "Could power it" is `dieCanPowerCardVM` over the UNSPENT dice, the same rule
  * `resolveDieDropTarget` applies; a grey card takes every die.
  */
-export type CardDropVerdict = 'refuse' | 'stage' | 'play';
-export function resolveCardDrop(
-    card: { stance: string; play?: { freeBlock: string | null; paidBlock: string | null; payOff?: number } | null },
-    dice: readonly { color: string; isX?: boolean; face?: 'special' | 'mana' | 'miss'; spent: boolean }[],
-): CardDropVerdict {
-    const freeBlock = card.play?.freeBlock ?? null;
-    const paidBlock = card.play?.paidBlock ?? null;
-    if (freeBlock && paidBlock) return 'refuse';
+export type CardDropVerdict = 'stand' | 'stage' | 'play';
+type DropCard = { stance: string; play?: Partial<ProgramPlayVM> | null };
+type DropDie = { color: string; isX?: boolean; face?: 'special' | 'mana' | 'miss'; spent: boolean };
+const dieFits = (card: DropCard, dice: readonly DropDie[]): boolean =>
+    dice.some((d) => !d.spent && dieCanPowerCardVM(d, card.stance));
+export function resolveCardDrop(card: DropCard, dice: readonly DropDie[]): CardDropVerdict {
     if (card.play?.payOff !== undefined) return 'stage';
-    const hasDie = !paidBlock && dice.some((d) => !d.spent && dieCanPowerCardVM(d, card.stance));
-    return hasDie || freeBlock ? 'stage' : 'play';
+    if (cardStuck(card, dice) !== null) return 'stand';
+    return !card.play?.paidBlock && dieFits(card, dice) ? 'stage' : 'play';
+}
+
+/**
+ * Why a card can be played by neither line now, as its tag says it, or null
+ * when one line is open: the FREE line is refused, and the die line is refused
+ * too or no unspent die in the tray fits it. A tap, a drop and the grey face
+ * all read this. A Barnacle is outside every refusal.
+ */
+export function cardStuck(card: DropCard, dice: readonly DropDie[]): string | null {
+    const play = card.play;
+    if (!play?.freeBlock || play.payOff !== undefined) return null;
+    if (!play.paidBlock && dieFits(card, dice)) return null;
+    if (play.shutBy === 'limit') return PROGRAM_COPY.stuckLimit;
+    // The die line's own cost: no die would open it.
+    if (play.paidDiscard) return PROGRAM_COPY.discardTag(play.paidDiscard.held);
+    if (play.paidBlock) return PROGRAM_COPY.stuckCost(play.paidBlock);
+    if (play.shutBy !== 'tangle') return PROGRAM_COPY.stuckCost(play.freeBlock);
+    // A grey card takes any die, so with one left it is never here.
+    const anyDie = dice.some((d) => !d.spent && dieCanPowerCardVM(d, 'any'));
+    return anyDie ? PROGRAM_COPY.stuckTangled(card.stance) : PROGRAM_COPY.stuckNoDie;
 }
 
 /**
@@ -334,139 +361,10 @@ export function OutcomeText({ text, names, base, bold, numberOfLines }: { text: 
     );
 }
 
-// ── Signature rune column (left edge) ────────────────────────────────────────
-
-const SignatureColumn = React.memo(function SignatureColumn({ conviction, signatures, onCast, onInfo, onConviction, top, onMeasureHeight }: {
-    conviction: number;
-    /** Tap the Conviction chip: opens its gloss. */
-    onConviction?: () => void;
-    signatures: CombatSignatureVM[];
-    onCast: (id: string) => void;
-    /** `tapped` is true when a tap on a rune that cannot fire opened it (not a long-press). */
-    onInfo?: (s: CombatSignatureVM, tapped?: boolean) => void;
-    /** Measured anchor that keeps the column clear of the dice tray (see
-     *  `sigTop` in `CombatBoard`). Undefined until the first layout pass, when
-     *  the stylesheet's proportional `top` stands in. */
-    top?: number;
-    onMeasureHeight?: (h: number) => void;
-}) {
-    const AXM = usePalette();
-    const styles = useStyles();
-    // The chip's look is the place's; the runes below it are not a kit place
-    // and keep today's rings.
-    const convictionBrass = lookOf('S-04') === 'brass';
-    return (
-        <View
-            style={[styles.sigColumn, top !== undefined ? { top } : null]}
-            testID="combat-signature-bar"
-            pointerEvents="box-none"
-            onLayout={(e) => onMeasureHeight?.(e.nativeEvent.layout.height)}
-        >
-            <Pressable
-                style={[styles.convictionChip, convictionBrass ? styles.convictionChipBare : null]}
-                testID="combat-conviction"
-                onPress={onConviction}
-                accessibilityRole="button"
-                accessibilityLabel={`${conviction} conviction`}
-                accessibilityHint="Tap to read what Conviction is"
-            >
-                {/* 0.17 holds the plate's end ornaments inside the chip's 7pt
-                  * side padding, so the chip keeps the width it has today. */}
-                {convictionBrass ? <KitBackdrop piece="combat-badge" scale={0.17} /> : null}
-                <Text style={[styles.convictionText, { color: AXM.sulfur }]} allowFontScaling={false}>◆ {conviction}</Text>
-                {/* Name the economy: every rune below is priced in ◆ and the
-                  * enemy telegraph offers '+1◆', so the chip prints the word
-                  * CONVICTION rather than leaving it to the a11y label. */}
-                <Text style={styles.convictionCaption}>CONVICTION</Text>
-            </Pressable>
-            {signatures.map((s) => {
-                // Three faces: castable (sulfur), short of Conviction (dim, ◆n),
-                // refused for another reason (dashed blood ring and a ✕ mark), so
-                // a rune more Conviction will not unlock never reads as a wait.
-                const refused = !s.affordable && !!s.refused;
-                const ring = s.affordable ? AXM.sulfur : refused ? AXM.blood : AXM.ash;
-                return (
-                <Pressable
-                    key={s.id}
-                    // NOT disabled while unaffordable — a tap then opens the info popup
-                    // instead of casting, and a long-press explains any rune.
-                    onPress={() => {
-                        if (s.affordable) { Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined); onCast(s.id); }
-                        else onInfo?.(s, true);
-                    }}
-                    onLongPress={() => onInfo?.(s)}
-                    delayLongPress={350}
-                    testID={`combat-signature-${s.id}`}
-                    accessibilityRole="button"
-                    accessibilityState={{ disabled: !s.affordable }}
-                    accessibilityLabel={`${s.name}, costs ${s.cost} conviction. ${s.description}${s.affordable ? '' : ` — ${refused ? 'refused: ' : ''}${s.reason ?? 'not enough conviction'}`}`}
-                    accessibilityHint="Long press for details"
-                    style={[styles.sigRune, {
-                        borderColor: ring, borderStyle: refused ? 'dashed' : 'solid',
-                        opacity: s.affordable ? 1 : refused ? 0.8 : 0.55,
-                    }]}
-                >
-                    <Text style={[styles.sigRuneIcon, { color: s.affordable ? AXM.sulfur : AXM.bone }]}>{s.icon}</Text>
-                    {refused && (
-                        <View style={[styles.sigRefusedMark, { borderColor: AXM.blood }]} testID={`combat-signature-refused-${s.id}`} pointerEvents="none">
-                            <Text style={[styles.sigRefusedText, { color: AXM.blood }]} allowFontScaling={false}>✕</Text>
-                        </View>
-                    )}
-                    <View style={styles.sigCostBadge}>
-                        <Text style={[styles.sigCostText, { color: s.affordable ? AXM.sulfur : AXM.ash }]} allowFontScaling={false}>◆{s.cost}</Text>
-                    </View>
-                </Pressable>
-                );
-            })}
-        </View>
-    );
-});
-
 /** How long a die or a card in the hand is held still before it is read. */
 const HOLD_TO_READ_MS = 450;
 
-// ── Dice row (free-floating gems above the hand) ─────────────────────────────
-
-const TRAY_DIE_SIZE = 47;
-
-// The rune column's anchor: it starts just under the foe's intent block (the
-// HUD's measured bottom plus a small gap), and keeps a clearance above the
-// dice tray when a long signature list would otherwise push it onto the dice.
-// The stylesheet's `top` stands in only until the first layout pass.
-const SIG_COLUMN_TOP_FALLBACK = '34%' as const;
-export const SIG_HUD_GAP = 8;
-export const SIG_TRAY_CLEARANCE = 10;
-// The column's own geometry (`sigColumn`, `convictionChip`, `sigRune` below),
-// named so its height for N runes can be computed without a layout pass. The
-// chip is its 1pt border twice, 3pt padding twice, the 18pt value line and
-// the caption's 1pt margin plus 11pt line. A rune is 44pt (the touch-target
-// floor) at a 6pt gap, so five fit between the intent block and the tray on a
-// 375x812 screen (`CombatBoard.sig-column.test.tsx`).
-export const SIG_RUNE_SIZE = 44;
-export const SIG_COLUMN_GAP = 6;
-export const SIG_CONVICTION_CHIP_H = 38;
-
-/** The rune column's height for `runes` signatures: the conviction chip, then
- *  one rune per signature, `SIG_COLUMN_GAP` apart. */
-export function signatureColumnHeight(runes: number): number {
-    return SIG_CONVICTION_CHIP_H + runes * (SIG_RUNE_SIZE + SIG_COLUMN_GAP);
-}
-
-/**
- * Where the rune column starts, in the board's content coordinates.
- *
- * Inputs: the HUD's measured bottom (`hudBottom`, the foe's intent block
- * included), the dice tray's measured top (`trayTop`) and the column's
- * measured height (`sigH`). Undefined until all three have landed.
- *
- * The column sits `SIG_HUD_GAP` under the intent block; when that would run
- * its last rune into the tray, the tray clamp wins and the column rises (never
- * above the board's top).
- */
-export function signatureColumnTop(hudBottom: number, trayTop: number, sigH: number): number | undefined {
-    if (hudBottom <= 0 || trayTop <= 0 || sigH <= 0) return undefined;
-    return Math.max(0, Math.min(hudBottom + SIG_HUD_GAP, trayTop - sigH - SIG_TRAY_CLEARANCE));
-}
+// ── Dice row (the shelf above the hand) ─────────────────────────────────
 
 // ── The hand fan's band ──────────────────────────────────────────────────────
 // No corner chrome sits beside the hand: the avatar and END live in the
@@ -543,11 +441,14 @@ export const STAND_SCALE = 1.06;
 export const STAND_RISE = 10;
 /** The height a card in the middle of the resting fan lies at, and a standing one keeps. */
 export const FAN_REST_Y = 2;
-/** The least of a covered card that shows while another stands. */
+/** The least of a covered card that shows while another stands, for as many
+ *  cards as the screen has room to show that much of. */
 export const STAND_MIN_SLIVER = 20;
 /** The parted fan's edge inset: its cards lie level, so only the FREE pill's
  *  overhang needs the room. */
 export const STAND_EDGE = 8;
+/** How far a standing card's FREE pill reaches past its left edge. */
+export const STAND_PILL_LEFT = 6 * STAND_SCALE;
 
 /**
  * Part the fan round the standing card so the whole of it can be read.
@@ -556,7 +457,8 @@ export const STAND_EDGE = 8;
  * Output: how far each card moves sideways from where {@link handFanLayout}
  * lays it. Cards before the standing one show their left edge, cards after it
  * start at its right edge, and each shows the same width, never under
- * `STAND_MIN_SLIVER`. The last card has none over it, so it lies whole and
+ * `STAND_MIN_SLIVER` unless a very full hand would then leave the screen. The
+ * last card has none over it, so it lies whole and
  * the parted fan stays on the screen.
  */
 export function standingFanLayout(screenW: number, n: number, standing: number): number[] {
@@ -567,8 +469,10 @@ export function standingFanLayout(screenW: number, n: number, standing: number):
     const whole = standing === n - 1 ? standW : standW + HAND_CARD_W;
     const covered = standing === n - 1 ? n - 1 : n - 2;
     const room = screenW - STAND_EDGE * 2 - whole;
+    // A full hand may use the edge inset too, down to the FREE pill's overhang.
+    const least = Math.min(STAND_MIN_SLIVER, (screenW - STAND_PILL_LEFT * 2 - whole) / Math.max(1, covered));
     const shown = covered > 0
-        ? Math.min(HAND_CARD_W + HAND_FAN_GAP, Math.max(STAND_MIN_SLIVER, room / covered))
+        ? Math.min(HAND_CARD_W + HAND_FAN_GAP, Math.max(least, room / covered))
         : 0;
     const left = (screenW - whole - covered * shown) / 2;
     return Array.from({ length: n }, (_, i) => {
@@ -603,7 +507,7 @@ export function dieGlossTerms(die: Pick<CombatDieVM, 'isX' | 'face' | 'cracked' 
 // Memoized: a card drag's pickup and drop re-render the board, and the tray's
 // GestureDetectors must not re-push their configs to the native module then.
 const DiceRow = React.memo(function DiceRow({
-    vm, dieGesture, draggingDieId, assignedDieIds, onGloss,
+    vm, dieGesture, draggingDieId, assignedDieIds, onGloss, onLanded,
 }: {
     vm: CombatViewModel;
     dieGesture: (die: CombatDieVM) => ReturnType<typeof Gesture.Exclusive> | ReturnType<typeof Gesture.LongPress>;
@@ -611,6 +515,8 @@ const DiceRow = React.memo(function DiceRow({
     assignedDieIds: Set<string>;
     /** Opens the X die's gloss on a tap (a live die opens its gloss on a long-press instead). */
     onGloss?: BoardGlossOpen;
+    /** Says whether every die of this roll lies still. Stable. */
+    onLanded?: (landed: boolean) => void;
 }) {
     const AXM = usePalette();
     const styles = useStyles();
@@ -641,83 +547,100 @@ const DiceRow = React.memo(function DiceRow({
         const s = tumblingIds.current;
         if (on) s.add(id); else s.delete(id);
         setAnyTumbling(s.size > 0);
-    }, []);
+        onLanded?.(s.size === 0);
+    }, [onLanded]);
+
+    const { width: screenW } = useWindowDimensions();
+    const drawDie = (die: CombatDieVM, size: number) => {
+        // Every live die — tray face, Reserve, or GHOST — drags onto a
+        // card until it is spent (one die per play).
+        // Presenter-computed (CombatDieVM.draggable) so it can never flip
+        // while the die's own drag is live. Every die keeps ONE mounted
+        // GestureDetector for the same reason: unmounting it mid-gesture
+        // killed the pan on web without onEnd/onFinalize (the drop never
+        // resolved and the ghost stuck).
+        const isAssigned = assignedDieIds.has(die.id);
+        // An X die (the `reroll_spent` bag can still land one) is
+        // dead — a static struck pip, never draggable.
+        if (die.isX) {
+            return (
+                <View key={die.id} style={[styles.dieXSlot, { width: combatDieFootprint(size).width, height: combatDieFootprint(size).height }]} pointerEvents="box-none">
+                <Pressable
+                    style={styles.dieXPip}
+                    onPress={() => onGloss?.(dieGlossTerms(die))}
+                    testID={`combat-die-x-${die.id}`}
+                    accessibilityRole="button"
+                    accessibilityLabel="X die — blocked, powers nothing"
+                    accessibilityHint="Tap to read what an X die is"
+                >
+                    <Text style={styles.dieXGlyph}>✕</Text>
+                </Pressable>
+                </View>
+            );
+        }
+        const dieDimmed = draggingDieId === die.id;
+        // What the worn weapon's special does, spoken in the die's a11y label.
+        const special = vm.specialGloss;
+        const node = (
+            <View style={[{ width: combatDieFootprint(size).width }, isAssigned ? styles.dieAssigned : null]}>
+                {plansById[die.id] ? (
+                    <RollingDie
+                        die={die}
+                        size={size}
+                        dimmed={dieDimmed}
+                        mode={mode}
+                        plan={plansById[die.id]}
+                        skipNonce={skipNonce}
+                        onTumbleChange={onTumbleChange}
+                        assigned={isAssigned}
+                        specialText={special}
+                    />
+                ) : (
+                    <CombatDie die={die} size={size} dimmed={dieDimmed} assigned={isAssigned} specialText={special} />
+                )}
+                {die.reserve ? (
+                    <Text style={[styles.dieConv, { color: AXM.sulfur }]} testID={`combat-reserve-${die.id}`}>
+                        ⏳{die.pips ? ` +${die.pips}✦` : ''} BANKED
+                    </Text>
+                ) : null}
+                {die.deadened ? (
+                    <Text style={[styles.dieConv, { color: AXM.bone }]} testID={`combat-deadened-${die.id}`}>
+                        ✕ DEAD
+                    </Text>
+                ) : null}
+                {die.floating ? (
+                    <Text style={[styles.dieConv, { color: AXM.sulfur }]} testID={`combat-floating-${die.id}`}>
+                        ✦ GHOST
+                    </Text>
+                ) : null}
+            </View>
+        );
+        // A die that cannot be dragged (a MISS face, a spent die) still
+        // reads on a long-press, so it keeps a detector with the hold alone.
+        return (
+            <GestureDetector key={die.id} gesture={dieGesture(die)}>
+                <Animated.View>
+                    {node}
+                </Animated.View>
+            </GestureDetector>
+        );
+    };
+    const shelf = (key: string, dice: CombatDieVM[], size: number, gap: number) => (
+        <View key={key} style={[styles.diceRow, size === BANKED_DIE_SIZE ? styles.bankedRow : null, { gap }]} pointerEvents="box-none" testID={`combat-shelf-${key}`}>
+            {dice.length > 0 ? <DiceShelf n={dice.length} size={size} gap={gap} /> : null}
+            {dice.map((die) => drawDie(die, size))}
+        </View>
+    );
+    const banked = vm.dice.filter((d) => d.reserve);
+    const thrown = vm.dice.filter((d) => !d.reserve);
 
     return (
-        <View style={styles.diceRow} testID="combat-dice-tray" pointerEvents="box-none">
-            {vm.dice.map((die) => {
-                // Every live die — tray face, Reserve, or GHOST — drags onto a
-                // card until it is spent (one die per play).
-                // Presenter-computed (CombatDieVM.draggable) so it can never flip
-                // while the die's own drag is live. Every die keeps ONE mounted
-                // GestureDetector for the same reason: unmounting it mid-gesture
-                // killed the pan on web without onEnd/onFinalize (the drop never
-                // resolved and the ghost stuck).
-                const isAssigned = assignedDieIds.has(die.id);
-                // An X die (the `reroll_spent` bag can still land one) is
-                // dead — a static struck pip, never draggable.
-                if (die.isX) {
-                    return (
-                        <Pressable
-                            key={die.id}
-                            style={styles.dieXPip}
-                            onPress={() => onGloss?.(dieGlossTerms(die))}
-                            testID={`combat-die-x-${die.id}`}
-                            accessibilityRole="button"
-                            accessibilityLabel="X die — blocked, powers nothing"
-                            accessibilityHint="Tap to read what an X die is"
-                        >
-                            <Text style={styles.dieXGlyph}>✕</Text>
-                        </Pressable>
-                    );
-                }
-                const dieDimmed = draggingDieId === die.id;
-                // What the worn weapon's special does, spoken in the die's a11y label.
-                const special = vm.specialGloss;
-                const node = (
-                    <View style={isAssigned ? styles.dieAssigned : undefined}>
-                        {plansById[die.id] ? (
-                            <RollingDie
-                                die={die}
-                                size={TRAY_DIE_SIZE}
-                                dimmed={dieDimmed}
-                                mode={mode}
-                                plan={plansById[die.id]}
-                                skipNonce={skipNonce}
-                                onTumbleChange={onTumbleChange}
-                                assigned={isAssigned}
-                                specialText={special}
-                            />
-                        ) : (
-                            <CombatDie die={die} size={TRAY_DIE_SIZE} dimmed={dieDimmed} assigned={isAssigned} specialText={special} />
-                        )}
-                        {die.reserve ? (
-                            <Text style={[styles.dieConv, { color: AXM.sulfur }]} testID={`combat-reserve-${die.id}`}>
-                                ⏳{die.pips ? ` +${die.pips}✦` : ''} BANKED
-                            </Text>
-                        ) : null}
-                        {die.deadened ? (
-                            <Text style={[styles.dieConv, { color: AXM.bone }]} testID={`combat-deadened-${die.id}`}>
-                                ✕ DEAD
-                            </Text>
-                        ) : null}
-                        {die.floating ? (
-                            <Text style={[styles.dieConv, { color: AXM.sulfur }]} testID={`combat-floating-${die.id}`}>
-                                ✦ GHOST
-                            </Text>
-                        ) : null}
-                    </View>
-                );
-                // A die that cannot be dragged (a MISS face, a spent die) still
-                // reads on a long-press, so it keeps a detector with the hold alone.
-                return (
-                    <GestureDetector key={die.id} gesture={dieGesture(die)}>
-                        <Animated.View>
-                            {node}
-                        </Animated.View>
-                    </GestureDetector>
-                );
-            })}
+        <View testID="combat-dice-tray" pointerEvents="box-none">
+            {/* A banked die waits on a small shelf of its own, above this turn's. */}
+            {banked.length > 0 ? shelf('banked', banked, BANKED_DIE_SIZE, BANKED_DIE_GAP) : null}
+            {thrown.length > 0
+                ? shelfRows(thrown, screenW).map((row, i) => shelf(`tray-${i}`, row.dice, TRAY_DIE_SIZE, row.gap))
+                : shelf('tray-0', [], TRAY_DIE_SIZE, 0)}
             {/* Tap-to-skip: while any die is mid-tumble a
                 transparent overlay catches a tap and snaps every die to its
                 settled (engine-rolled) face. Absent once settled, so it never
@@ -1099,8 +1022,8 @@ export interface CombatBoardProps {
      *  `IN PLAY`) asks the glossary to open. The board drops
      *  the touch while a drag is live or a phase resolves. */
     onGloss?: BoardGlossOpen;
-    /** Long-press (or tap while unaffordable) on a signature rune → info popup. */
-    onSignatureInfo?: (s: CombatSignatureVM, tapped?: boolean) => void;
+    /** A hold on a Signature skill that cannot be spent. */
+    onSignatureRefused?: (s: CombatSignatureVM) => void;
     /** Tap the player avatar → the pilgrim modal (stats, effects, combat log). */
     onPlayerInspect?: () => void;
     /** Tap the momentum chip → how-momentum-works popup. */
@@ -1130,7 +1053,7 @@ export interface CombatBoardProps {
 }
 
 export const CombatBoard = React.memo(function CombatBoard({
-    vm, drag, stagedUids, hintFlags, restartNotice, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureInfo, onPlayerInspect, onMomentumInfo, fx,
+    vm, drag, stagedUids, hintFlags, restartNotice, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureRefused, onPlayerInspect, onMomentumInfo, fx,
     onHudLayout, region, nodeId, onPayToll, secondDie,
 }: CombatBoardProps) {
     const AXM = usePalette();
@@ -1150,7 +1073,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     }, [onHudLayout]);
     const { width: screenW } = useWindowDimensions();
     const playAreaRef = useRef<View | null>(null);
-    const trashRef = useRef<View | null>(null);
+    const scrapRef = useRef<View | null>(null);
+    const setScrapRef = useCallback((node: View | null) => { scrapRef.current = node; }, []);
     // Per-staged-card measurable frames — used to drop a die onto a SPECIFIC card.
     const stagedRefs = useRef<Map<string, View>>(new Map());
 
@@ -1197,6 +1121,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     // a card is staged or taken back; the touches below move it.
     const [standingUid, setStandingUid] = useState<string | null>(null);
     const standSettled = useRef(false);
+    const [diceLanded, setDiceLanded] = useState(true);
     useEffect(() => { setStandingUid(null); }, [vm.turnLabel, stagedKey]);
     useEffect(() => {
         standSettled.current = false;
@@ -1305,18 +1230,21 @@ export const CombatBoard = React.memo(function CombatBoard({
     // A card played out of the hand, by a drop on the play area or by the second
     // tap: `resolveCardDrop` decides for both. Latest-closure ref, because the
     // cached gestures and the drop read the tray at release.
-    const stageFromHand = useRef<(uid: string) => void>(() => undefined);
-    stageFromHand.current = (uid: string) => {
+    const stageFromHand = useRef<(uid: string, by: 'tap' | 'drop') => void>(() => undefined);
+    stageFromHand.current = (uid, by) => {
         const card = vm.hand.find((c) => c.uid === uid);
         const verdict = card ? resolveCardDrop(card, vm.dice) : 'stage';
-        // A card neither of whose lines can be played now is refused loudly at
-        // the stage, so it cannot sit staged holding a die.
-        if (card && verdict === 'refuse') {
+        // Neither line can be played now: a tap on the standing card does
+        // nothing, and a card dropped into play stands with the reason.
+        if (card && verdict === 'stand') {
+            if (by === 'tap') return;
             juiceHaptics.notify(Haptics.NotificationFeedbackType.Error);
-            setDropReject((prev) => ({ uid: '', reason: PROGRAM_COPY.blocked(card.name, card.play!.freeBlock!), n: prev.n + 1 }));
+            setStandingUid(uid);
+            AccessibilityInfo.announceForAccessibility(cardStuck(card, vm.dice) ?? '');
             flagShortfall(card.play!.freeShortfall);
             return;
         }
+        setStandingUid(null);
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
         // No die in the tray could power it: staging would only park the
         // card on the enemy until END TURN. Play it now, the way APPLY
@@ -1324,6 +1252,32 @@ export const CombatBoard = React.memo(function CombatBoard({
         if (verdict === 'play') onApply(uid, null, false);
         else onStage(uid);
     };
+    // A card scrapped out of the hand, by a drop on the Conviction box or by a
+    // screen reader. "+1" rises only when the pool has really grown.
+    const scrapDue = useRef<number | null>(null);
+    const [scrapPaid, setScrapPaid] = useState(0);
+    const scrapFromHand = useRef<(uid: string) => void>(() => undefined);
+    scrapFromHand.current = (uid: string) => {
+        // A Curse cannot be scrapped: refuse it loudly, the way an off-colour
+        // die is refused.
+        if (vm.hand.find((c) => c.uid === uid)?.play?.unscrappable) {
+            juiceHaptics.notify(Haptics.NotificationFeedbackType.Error);
+            setDropReject((prev) => ({ uid: '', reason: PROGRAM_COPY.noScrap, n: prev.n + 1 }));
+            AccessibilityInfo.announceForAccessibility(PROGRAM_COPY.noScrap);
+            return;
+        }
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => undefined);
+        setStandingUid(null);
+        scrapDue.current = vm.scrap.paying > 0 && !vm.scrap.trades ? vm.conviction : null;
+        onDiscard(uid);
+    };
+    useEffect(() => {
+        const from = scrapDue.current;
+        scrapDue.current = null;
+        if (from === null || vm.conviction <= from) return;
+        setScrapPaid((n) => n + 1);
+        AccessibilityInfo.announceForAccessibility(SCRAP_BOX_COPY.paidA11y);
+    }, [vm]);
 
     const resolveDrop = useCallback(async (payload: DragPayload, x: number, y: number) => {
         if (x < 0 && y < 0) return;
@@ -1376,23 +1330,16 @@ export const CombatBoard = React.memo(function CombatBoard({
             return;
         }
         if (payload.from === 'hand') {
-            setStandingUid(null);
-            const trashRect = await measureRect(trashRef);
-            if (rectContains(trashRect, x, y, 18)) {
-                // A Curse cannot be scrapped: refuse it loudly, the way an
-                // off-colour die is refused.
-                if (vm.hand.find((c) => c.uid === payload.uid)?.play?.unscrappable) {
-                    juiceHaptics.notify(Haptics.NotificationFeedbackType.Error);
-                    setDropReject((prev) => ({ uid: '', reason: PROGRAM_COPY.noScrap, n: prev.n + 1 }));
-                    return;
-                }
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => undefined);
-                onDiscard(payload.uid); return;
+            // The box lies inside the play region, so it answers first: a drop
+            // on it is never read as a play.
+            const scrapRect = await measureRect(scrapRef);
+            if (rectContains(scrapRect, x, y, SCRAP_BOX_REACH)) {
+                scrapFromHand.current(payload.uid);
+                return;
             }
             const playRect = await measureRect(playAreaRef);
-            if (rectContains(playRect, x, y)) {
-                stageFromHand.current(payload.uid);
-            }
+            if (rectContains(playRect, x, y)) stageFromHand.current(payload.uid, 'drop');
+            else setStandingUid(null);
             // Drag that misses the play area is a no-op — the pan gesture already
             // fired, so the Exclusive hold and tap handlers are suppressed.
             return;
@@ -1404,7 +1351,7 @@ export const CombatBoard = React.memo(function CombatBoard({
         // `vm.hand` / `vm.dice`: the drop reads the tray and each card's play read at
         // release, so a closure from before a die was spent would stage a dieless card.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [onDiscard, onStage, onApply, onUnstage, onInspect, stagedKey, pendingDieByUid, pendingSecondByUid, secondDie, xByUid, vm.hand, vm.dice]);
+    }, [onStage, onApply, onUnstage, onInspect, stagedKey, pendingDieByUid, pendingSecondByUid, secondDie, xByUid, vm.hand, vm.dice]);
 
     (drag as DragController & { resolveDrop?: typeof resolveDrop }).resolveDrop = resolveDrop;
 
@@ -1448,13 +1395,14 @@ export const CombatBoard = React.memo(function CombatBoard({
     const tapHandJS = useCallback((uid: string) => {
         const does = resolveCardTap(standingRef.current, uid, standSettled.current);
         if (does === 'stand') standJS(uid);
-        else if (does === 'stage') stageFromHand.current(uid);
+        else if (does === 'stage') stageFromHand.current(uid, 'tap');
     }, [standJS]);
-    // A screen reader reaches each of the three without a gesture.
+    // A screen reader reaches each of the four without a gesture.
     const handActionJS = useCallback((uid: string, action: string) => {
         if (action === 'stand') standJS(uid);
-        else if (action === 'stage') stageFromHand.current(uid);
+        else if (action === 'stage') stageFromHand.current(uid, 'drop');
         else if (action === 'read') inspectJS(uid);
+        else if (action === 'scrap') scrapFromHand.current(uid);
     }, [standJS, inspectJS]);
     // Tap-to-power. With
     // exactly ONE card staged, a tap routes the die to it exactly as a drop
@@ -1587,8 +1535,8 @@ export const CombatBoard = React.memo(function CombatBoard({
                 .withTestId(`combat-die-tap-${die.id}`)
                 .onEnd(() => { runOnJS(tapDieJS)(die.id); });
             // A held press reads the die. The tap above already powers the
-            // staged card, so the gloss rides the long-press (the way a rune
-            // explains itself); a drag moves past the hold's slop first.
+            // staged card, so the gloss rides the long-press (the way a card
+            // is read); a drag moves past the hold's slop first.
             const hold = Gesture.LongPress().minDuration(HOLD_TO_READ_MS).maxDistance(9)
                 .withTestId(`combat-die-hold-${die.id}`)
                 .onStart(() => { runOnJS(glossDieJS)(die.id); });
@@ -1614,12 +1562,16 @@ export const CombatBoard = React.memo(function CombatBoard({
     const standing = fan.findIndex((c) => c.uid === standingUid);
     const parted = standing < 0 ? null : standingFanLayout(screenW, n, standing);
     const reducedMotion = useReducedMotion();
+    // No card goes grey before the dice it is judged by have landed.
+    const stuckOf = (card: CombatCardVM): string | null => (vm.diceRolled && diceLanded ? cardStuck(card, vm.dice) : null);
     const draggingDieId = drag.active?.type === 'die' ? drag.active.dieId : null;
     const secondCue = stagedCards.reduce<number | null>((adds, c) => adds ?? secondCueFor(c.uid), null);
     // The full VM of the die in flight — the COLOR LAW dimming keys off its color.
     const draggingDie = drag.active?.type === 'die' ? drag.active.die : null;
     const draggingCardUid = drag.active?.type === 'card' ? drag.active.uid : null;
     const cardDragLive = draggingCardUid !== null;
+    // The Conviction box opens for a card out of the hand that may be scrapped.
+    const scrapOpen = drag.active?.type === 'card' && drag.active.from === 'hand' && !drag.active.card.play?.unscrappable;
     const dieDragLive = draggingDieId !== null;
 
     // A staged card is drop-INELIGIBLE for the die in flight when it is
@@ -1654,15 +1606,16 @@ export const CombatBoard = React.memo(function CombatBoard({
     // ── the rune column must never sit on the tray ──────────────────────────
     // `sigColumn` is absolutely positioned under the foe's intent block (the
     // HUD's measured bottom) and grows DOWNWARD with the signature count; with
-    // a long loadout it can reach into the dice row, where a rune button would
-    // swallow a die's drag and a tap aimed at the die would cast a signature
-    // instead. The MEASURED tray top clamps it, so its last rune always clears
+    // a long loadout it can reach into the dice row, where a skill would
+    // swallow a die's drag and take a tap aimed at the die. The MEASURED tray top clamps it, so its last rune always clears
     // the tray however many signatures the loadout grants and however many rows
     // the tray wraps to (`signatureColumnTop`). Falls back to the stylesheet's
     // proportional `top` until the first layout pass lands.
     const [trayTop, setTrayTop] = useState(0);
     const [sigH, setSigH] = useState(0);
     const sigTop = signatureColumnTop(hudMeasuredH, trayTop, sigH);
+    // The names under the skills go first when the screen has no room for them.
+    const skillNames = signatureNamesFit(hudMeasuredH, trayTop, vm.signatures.length);
 
     // NO-SOFTLOCK telegraph — the DEAD TRAY: at
     // least one die is still playable but NONE of them can power ANY card in
@@ -1683,11 +1636,12 @@ export const CombatBoard = React.memo(function CombatBoard({
     const restartLine = stagedCards.length === 0 ? restartNotice : undefined;
     // At most one how-to-play hint, and none beside another line that says
     // what to do next.
-    const hint = hintFlags && !restartNotice && secondCue === null && !(deadTray && stagedUnarmed)
+    const hint = hintFlags && !restartNotice && secondCue === null
         ? playHintDue(hintFlags, {
-            canStage: stagedCards.length === 0 && fan.some((c) => resolveCardDrop(c, vm.dice) !== 'refuse'),
+            canStage: stagedCards.length === 0 && fan.some((c) => resolveCardDrop(c, vm.dice) !== 'stand'),
             priceUnpaid: stagedUnarmed && stagedCards.some(dieCanPay),
             intentShown: vm.enemy.intent.type !== 'unknown',
+            signReads: isTelegraphKind(vm.enemy.intent.type),
             cannotAfford: vm.diceRolled && fan.some((c) => !c.play?.unscrappable && !dieCanPay(c)),
         })
         : null;
@@ -1764,16 +1718,23 @@ export const CombatBoard = React.memo(function CombatBoard({
     }, [vm.hand]);
     // Stable, so the memoized medallion sits out the drag re-renders.
     const handleEndPhase = useCallback(() => handleEndPhaseRef.current(), []);
-
-    // The footer dock is at least one row plus its padding and the
-    // home-indicator inset, and it GROWS rather than clips. The floating SCRAP
-    // bin keys off the MEASURED height so it always sits above the dock.
-    const [railMeasuredH, setRailMeasuredH] = useState(0);
-    const railH = Math.max(dockMinHeight(bottomInset), railMeasuredH);
-    const handleDockLayout = useCallback((e: LayoutChangeEvent) => setRailMeasuredH(e.nativeEvent.layout.height), []);
+    // The foe's sign: a tap opens its slip, and the next touch anywhere, a lift
+    // or the turn's end closes it.
+    const closeKey = `${vm.turnLabel}:${resolving}:${drag.active !== null}`;
+    const sign = useSignSlip(closeKey);
+    const slip = sign.foot === null ? null : intentSlip(vm.enemy.intent, vm.enemy.holding ?? null);
+    // A Signature skill: a tap opens its details, a hold spends it.
+    const skill = useSkillHold({
+        signatures: vm.signatures, conviction: vm.conviction, closeKey, onSpend: onSignature, onRefused: onSignatureRefused,
+    });
 
     return (
-        <View style={styles.root} testID="combat-board" onStartShouldSetResponderCapture={onBoardTouch}>
+        <View
+            style={styles.root}
+            testID="combat-board"
+            // Watched, never taken: the touch still does its own work.
+            onStartShouldSetResponderCapture={() => { sign.watchTouch(); skill.watchTouch(); return onBoardTouch(); }}
+        >
             {/* layers 0–2: battlefield scene, scrims, top HUD, player medallion */}
             <CombatCombatantPane
                 enemy={vm.enemy}
@@ -1785,6 +1746,8 @@ export const CombatBoard = React.memo(function CombatBoard({
                 region={region}
                 nodeId={nodeId}
                 onPayToll={onPayToll}
+                onSign={sign.toggle}
+                signOpen={slip !== null}
             />
 
             {/* the fog over the plate's foot: under the hand and the dice,
@@ -1865,14 +1828,8 @@ export const CombatBoard = React.memo(function CombatBoard({
                                 {SECOND_DIE_COPY.hint(secondCue)}
                             </Text>
                         ) : null}
-                        {deadTray && stagedUnarmed && !cardDragLive && !dropReject.reason ? (
-                            <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
-                                {/* This line is for the card already lifted out of the fan. */}
-                                {DEAD_TRAY_COPY.stageHint}
-                            </Text>
-                        ) : null}
                         {hint && !cardDragLive && !dropReject.reason ? (
-                            <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
+                            <Text style={styles.stageHint} numberOfLines={hint.id === 'endTurn' ? 2 : 1} testID="combat-stage-hint">
                                 {hint.line}
                             </Text>
                         ) : null}
@@ -1923,14 +1880,6 @@ export const CombatBoard = React.memo(function CombatBoard({
                     </View>
                 )}
 
-                {/* DEAD TRAY (no-softlock telegraph): nothing in the tray can
-                    power any card in hand — say so where the dice live, and
-                    point at the outs (FREE plays; END rolls fresh). */}
-                {deadTray && stagedCards.length === 0 ? (
-                    <Text style={styles.deadTrayLine} numberOfLines={2} testID="combat-dead-tray">
-                        {DEAD_TRAY_COPY.line}
-                    </Text>
-                ) : null}
                 {/* The tray outranks the rune column in z-order. `sigTop` keeps the column clear of the
                     tray whenever there is room, but it is derived from THREE
                     measured values (`hudMeasuredH`, `trayTop`, `sigH`) held in
@@ -1938,8 +1887,8 @@ export const CombatBoard = React.memo(function CombatBoard({
                     that follows it, the column is still at its previous anchor
                     and can sit over the tray. In that frame `elementFromPoint`
                     at a die's centre returns a rune button, so the die cannot
-                    be dragged and a tap aimed at it casts a signature and
-                    spends Conviction instead. Ranking the tray's zIndex (31)
+                    be dragged and a tap aimed at it opens a skill's
+                    details instead. Ranking the tray's zIndex (31)
                     above the column's (30) is only real if they are SIBLINGS —
                     react-native-web gives every plain View `position: relative;
                     z-index: 0` by default, so a tray nested in another
@@ -1954,17 +1903,23 @@ export const CombatBoard = React.memo(function CombatBoard({
                     style={styles.trayLayer}
                     testID="combat-tray-layer"
                 >
-                    <DiceRow vm={vm} dieGesture={dieGesture} draggingDieId={draggingDieId} assignedDieIds={assignedDieIds} onGloss={openGloss} />
+                    <DiceRow vm={vm} dieGesture={dieGesture} draggingDieId={draggingDieId} assignedDieIds={assignedDieIds} onGloss={openGloss} onLanded={setDiceLanded} />
                 </View>
 
-                {/* signature rune column — left edge. A sibling of the tray
+                {/* Signature skills — left edge. A sibling of the tray
                     layer above (both direct children of `content`) so their
                     explicit zIndex values actually compete in one stacking
                     context — see the comment on the tray layer. */}
                 <SignatureColumn
-                    conviction={vm.conviction} signatures={vm.signatures} onCast={onSignature} onInfo={onSignatureInfo}
+                    conviction={vm.conviction} signatures={vm.signatures} touch={skill} names={skillNames}
                     onConviction={openConvictionGloss}
                     top={sigTop} onMeasureHeight={setSigH}
+                >
+                    <ScrapBox target={setScrapRef} open={scrapOpen} conviction={vm.conviction} offer={vm.scrap} paidKey={scrapPaid} />
+                </SignatureColumn>
+                <SignatureDetails
+                    signatures={vm.signatures} conviction={vm.conviction} touch={skill}
+                    names={skillNames} columnTop={sigTop} floor={trayTop}
                 />
                 {/* The worn weapon and armor icons are hidden at T's request (2026-11-01).
                     To restore, set SHOW_COMBAT_GEAR to true (and flip the absence test in
@@ -2001,6 +1956,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                                 liftedUid={liftedUid}
                                 partedX={parted ? parted[i] : null}
                                 standing={i === standing}
+                                stuck={stuckOf(card)}
                                 instant={reducedMotion}
                                 onAction={handActionJS}
                             />
@@ -2025,24 +1981,12 @@ export const CombatBoard = React.memo(function CombatBoard({
                     endConsequence={endConsequence}
                     resolving={resolving}
                     onGloss={openGloss}
-                    onLayout={handleDockLayout}
                 />
             </View>
 
-            {/* SCRAP — only present while a card is being dragged (no permanent
-                footprint). Kept mounted/hidden rather than unmounted so the drop
-                measurement still resolves against its ref after the drag ends. */}
-            <View
-                ref={trashRef}
-                pointerEvents={draggingCardUid ? 'auto' : 'none'}
-                style={[styles.trashBin, { bottom: railH + 108 }, draggingCardUid ? { borderColor: AXM.blood, backgroundColor: AXM.bloodSubtle, opacity: 1 } : { opacity: 0 }]}
-                testID="combat-trash"
-                accessible
-                accessibilityLabel="Scrap bin. Drag a card here to discard it."
-            >
-                <TrashGlyph size={20} color={draggingCardUid ? AXM.blood : AXM.bone} />
-                <Text style={[styles.trashLabel, draggingCardUid ? { color: AXM.blood } : null]}>SCRAP</Text>
-            </View>
+            {slip && sign.foot !== null ? (
+                <IntentSlip slip={slip} color={vm.enemy.intent.color} boss={vm.enemy.isBoss} top={sign.foot} />
+            ) : null}
         </View>
     );
 });
@@ -2062,7 +2006,7 @@ function darkenHex(hex: string, f: number): string {
 
 // The stance cube — a small isometric die that flags "this line costs a die",
 // tinted the card's stance colour.
-function StanceCube({ color, size }: { color: string; size: number }) {
+export function StanceCube({ color, size }: { color: string; size: number }) {
     return (
         <Svg width={size} height={size} viewBox="0 0 24 24">
             <Path d="M12 3 L21 8 L12 13 L3 8Z" fill={color} />
@@ -2214,7 +2158,7 @@ export interface CardFaceChanged {
  * every keyword that has one. `rows` caps it (the small face); left out, it
  * wraps as far as it needs (the large face).
  */
-function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, changed, pills }: {
+function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, changed, pills, struck }: {
     line: string;
     mode: CardTextMode;
     size: number;
@@ -2228,6 +2172,8 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
     changed?: CardFaceChanged | null;
     /** The amounts to box: the ones the FREE mark's hexagon replaces. */
     pills?: readonly PaidPill[];
+    /** The part of the line drawn struck through: a cost that cannot be paid. */
+    struck?: Pick<PaidPill, 'start' | 'end'> | null;
 }) {
     const styles = useStyles();
     const rowH = Math.round(size * PAID_LINE_LEADING);
@@ -2242,11 +2188,13 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
         const isNumber = /\d/.test(text);
         if (isNumber) numberAt += 1;
         const lit = isNumber && changed != null && changed.paid.includes(numberAt);
+        const out = !!struck && struck.start < cursor && struck.end > start;
         const runStyle = [
             caps ? styles.paidRunCaps : styles.paidRunSerif,
             { fontSize: size, lineHeight: rowH, color: lit ? changed.ink : ink },
+            out ? styles.paidStruck : null,
         ];
-        const litId = lit ? 'combat-card-face-changed-number' : undefined;
+        const litId = lit ? 'combat-card-face-changed-number' : out ? 'combat-card-face-struck' : undefined;
         const boxes = (pills ?? []).filter((p) => p.start < cursor && p.end > start);
         if (boxes.length === 0) return <Text key={key} style={runStyle} testID={litId} allowFontScaling={false}>{text}</Text>;
         const piece = (from: number, to: number, boxed: boolean) => (
@@ -2271,6 +2219,18 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
         if (cursor > at) parts.push(piece(at, cursor, false));
         return parts;
     };
+    // A struck keyword wears the line across its glyph.
+    const glyphRun = ({ text }: PaidRun, keyword: GlyphKeyword, key: number) => {
+        const start = line.indexOf(text, cursor);
+        cursor = start + text.length;
+        const out = !!struck && struck.start < cursor && struck.end > start;
+        return (
+            <View key={key} style={{ marginHorizontal: GLYPH_GAP }} testID="combat-card-face-glyph">
+                <KeywordGlyph keyword={keyword} size={Math.round(GLYPH_EM * size)} color={glyphInk} />
+                {out ? <View style={styles.paidStruckBar} testID="combat-card-face-struck" /> : null}
+            </View>
+        );
+    };
     if (mode === 'glyphs') {
         // A glyph is a view, which a Text cannot hold: each word is a token in a wrapping row.
         return (
@@ -2282,11 +2242,7 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
             >
                 {paidLineWords(line, mode).map((word, wi) => (
                     <View key={wi} style={styles.paidToken}>
-                        {word.flatMap((run, i) => run.glyph ? (
-                            <View key={i} style={{ marginHorizontal: GLYPH_GAP }} testID="combat-card-face-glyph">
-                                <KeywordGlyph keyword={run.glyph} size={Math.round(GLYPH_EM * size)} color={glyphInk} />
-                            </View>
-                        ) : printRun(run, i))}
+                        {word.flatMap((run, i) => run.glyph ? glyphRun(run, run.glyph, i) : printRun(run, i))}
                     </View>
                 ))}
             </View>
@@ -2390,7 +2346,7 @@ const styles0 = StyleSheet.create({
 });
 
 export const CombatCardFace = React.memo(function CombatCardFace({
-    card, width, height, large = false, accent = null, changed = null, children,
+    card, width, height, large = false, accent = null, changed = null, struck = null, children,
 }: {
     card: CombatCardVM;
     width: number;
@@ -2400,6 +2356,8 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     accent?: string | null;
     /** The upgrade screen: the numbers this upgrade changed, drawn in its ink. */
     changed?: CardFaceChanged | null;
+    /** The part of the PAID line drawn struck through (`struckDiscard`). */
+    struck?: Pick<PaidPill, 'start' | 'end'> | null;
     children?: React.ReactNode;
 }) {
     const AXM = usePalette();
@@ -2551,7 +2509,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                                 </View>
                             )}
                             <View style={styles.paidColumn}>
-                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
+                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
                             </View>
                         </View>
                     </View>
@@ -2570,7 +2528,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                                 </Text>
                             </View>
                         )}
-                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
+                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
                     </View>
                 )}
                 {children}
@@ -2609,6 +2567,7 @@ const HAND_CARD_ACTIONS = [
     { name: 'stand', label: HAND_CARD_COPY.stand },
     { name: 'stage', label: HAND_CARD_COPY.stage },
     { name: 'read', label: HAND_CARD_COPY.read },
+    { name: 'scrap', label: HAND_CARD_COPY.scrap },
 ];
 
 /**
@@ -2622,7 +2581,7 @@ const HAND_CARD_ACTIONS = [
  * both on the commit the drag ghost waits on. (Drag-perf hypothesis 1/4.)
  */
 export const FanCard = React.memo(function FanCard({
-    card, gesture, marginLeft, tilt, zIndex, liftedUid, partedX, standing, instant, onAction,
+    card, gesture, marginLeft, tilt, zIndex, liftedUid, partedX, standing, stuck, instant, onAction,
 }: {
     card: CombatCardVM;
     /** Cached per uid by the board — identity-stable for the card's life. */
@@ -2638,12 +2597,15 @@ export const FanCard = React.memo(function FanCard({
     partedX: number | null;
     /** This is the card that stands. */
     standing: boolean;
+    /** Why neither line can be played now (null = one can): the card is grey. */
+    stuck: string | null;
     /** Reduced motion: every move lands at once. */
     instant: boolean;
     /** Stable: runs one of `HAND_CARD_ACTIONS` on this card. */
     onAction: (uid: string, action: string) => void;
 }) {
     const uid = card.uid;
+    const tag = stuck ?? cardTagText(card);
     // Raise above the neighbours while in flight — on the outer node, the one
     // the fan's stacking compares.
     const restZ = standing ? STANDING_CARD_Z : zIndex;
@@ -2683,31 +2645,59 @@ export const FanCard = React.memo(function FanCard({
                 // screen-reader player gets it. This pressable is
                 // `accessible`, which collapses the face's own
                 // track label, so the word has to be said here.
-                accessibilityLabel={`${[card.name, RARITY_LABEL[rarityFor(card)], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}`}
+                accessibilityLabel={`${[card.name, RARITY_LABEL[rarityFor(card)], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}${tag ? ` ${tag.replace(/\.$/, '')}.` : ''}`}
                 accessibilityHint={HAND_CARD_COPY.hint}
             >
                 <Animated.View style={liftDimStyle}>
-                    <HandCard card={card} />
+                    <HandCard card={card} standing={standing} grey={stuck !== null} tag={tag} />
                 </Animated.View>
             </Animated.View>
         </GestureDetector>
     );
 });
 
-function HandCard({ card }: { card: CombatCardVM }) {
+/**
+ * The red tag on a card that stands or is being dragged, over its picture: why
+ * its die line cannot be played. Nothing when there is nothing to say.
+ */
+export function CardTag({ text }: { text: string | null }) {
     const styles = useStyles();
-    // A program card neither of whose lines can be played now reads dimmed
-    // and says so; the overlay (tap) gives the reasons.
-    const stuck = !!card.play?.freeBlock && !!card.play?.paidBlock;
+    if (!text) return null;
     return (
-        <View style={stuck ? styles.handCardStuck : null}>
-            <CombatCardFace card={card} width={HAND_CARD_W} height={HAND_CARD_H}>
-                {stuck ? (
-                    <View style={styles.stuckBadge} pointerEvents="none" testID="combat-card-stuck">
-                        <Text style={styles.stuckBadgeText} allowFontScaling={false}>{PROGRAM_COPY.cantPlay}</Text>
-                    </View>
-                ) : null}
-            </CombatCardFace>
+        <View style={styles.cardTag} pointerEvents="none" testID="combat-card-tag">
+            <Text style={styles.cardTagText} allowFontScaling={false}>{text}</Text>
+        </View>
+    );
+}
+
+/** What a face may draw past its own edge, in points. */
+const GREY_REACH = 18;
+/** iOS filters no view to grey: there a wash stands in for it. */
+const FILTERS_GREY = Platform.OS !== 'ios';
+
+/**
+ * A card face drawn grey, corner badge and gold corners too, when `on`: it
+ * cannot be played now. The wrapper reaches past the face on every side, since
+ * a filter clips to its own box.
+ */
+export function GreyCard({ on, children }: { on: boolean; children: React.ReactNode }) {
+    const styles = useStyles();
+    // One tree either way, so a card turning grey never remounts its face.
+    return (
+        <View style={on ? [styles.greyCard, FILTERS_GREY ? styles.greyFiltered : styles.greyDimmed] : null} testID={on ? 'combat-card-grey' : undefined}>
+            {children}
+            {on && !FILTERS_GREY ? <View style={styles.greyWash} pointerEvents="none" /> : null}
+        </View>
+    );
+}
+
+function HandCard({ card, standing, grey, tag }: { card: CombatCardVM; standing: boolean; grey: boolean; tag: string | null }) {
+    return (
+        <View>
+            <GreyCard on={grey}>
+                <CombatCardFace card={card} width={HAND_CARD_W} height={HAND_CARD_H} struck={standing ? struckDiscard(card) : null} />
+            </GreyCard>
+            {standing ? <CardTag text={tag} /> : null}
         </View>
     );
 }
@@ -2746,12 +2736,6 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         color: AXM.blood, textAlign: 'center',
         textShadowColor: 'rgba(0,0,0,0.95)', textShadowRadius: 3,
     },
-    // Dead-tray telegraph — sits directly above the dice it describes.
-    deadTrayLine: {
-        alignSelf: 'center', marginBottom: 2, paddingHorizontal: 12, fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10,
-        color: AXM.sulfur, textAlign: 'center',
-        textShadowColor: 'rgba(0,0,0,0.95)', textShadowRadius: 3,
-    },
     stagedCol: { alignItems: 'center' },
     dieSocket: { position: 'absolute', top: -10, right: -10, zIndex: 4 },
     // The second die's row, between a staged card and its ribbon.
@@ -2779,57 +2763,23 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     },
     applyText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing},
 
-    // ── signature rune column ──
-    sigColumn: { position: 'absolute', left: 6, top: SIG_COLUMN_TOP_FALLBACK, alignItems: 'center', gap: SIG_COLUMN_GAP, zIndex: 30 },
     // One rung above `sigColumn`'s 30, so a die is never swallowed by a rune
     // (see the comment at the tray's call site). Still below the SCRAP bin at
     // 40, the topmost board chrome while a card drag is live.
     trayLayer: { zIndex: 31 },
-    convictionChip: {
-        borderWidth: 1, borderColor: AXM.sulfur, borderRadius: 6, backgroundColor: 'rgba(0,0,0,0.6)',
-        paddingHorizontal: 7, paddingVertical: 3,
-    },
-    // The plate replaces the drawn chip. The 1pt border's WIDTH stays, because
-    // the chip is sized by its padding and content: dropping the border would
-    // shorten it by 2pt and `SIG_CONVICTION_CHIP_H` (38) would stop being the
-    // chip's real height, moving every rune below it.
-    convictionChipBare: {
-        borderColor: 'transparent', backgroundColor: 'transparent',
-        borderTopColor: 'transparent', borderRightColor: 'transparent',
-        borderBottomColor: 'transparent', borderLeftColor: 'transparent',
-    },
-    convictionText: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 15, lineHeight: 18, textAlign: 'center' },
-    // The CONVICTION caption — small enough to stay chrome, large enough to
-    // read: 9px, the floor the HUD clock line was raised past, and it scales
-    // with the system text size, so the chip widens rather than shrinks it.
-    convictionCaption: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, lineHeight: 11, letterSpacing: 0.4, color: AXM.bone, textAlign: 'center', marginTop: 1 },
-    sigRune: {
-        width: SIG_RUNE_SIZE, height: SIG_RUNE_SIZE, borderRadius: SIG_RUNE_SIZE / 2, borderWidth: 1.5, backgroundColor: 'rgba(0,0,0,0.6)',
-        alignItems: 'center', justifyContent: 'center',
-    },
-    sigRuneIcon: { fontSize: 18, lineHeight: 22 },
-    sigCostBadge: {
-        position: 'absolute', right: -4, bottom: -3, backgroundColor: 'rgba(0,0,0,0.92)', borderRadius: 7,
-        borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 3, paddingVertical: 0,
-    },
-    sigCostText: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 9, lineHeight: 12 },
-    // The refused mark sits opposite the cost badge, inside the rune's box, so
-    // the column's measured height does not move.
-    sigRefusedMark: {
-        position: 'absolute', left: -4, top: -3, backgroundColor: 'rgba(0,0,0,0.92)', borderRadius: 7,
-        borderWidth: 1, paddingHorizontal: 3, paddingVertical: 0,
-    },
-    sigRefusedText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 9, lineHeight: 12 },
-
     // ── dice row ──
-    // gap 14 + wrap: four gems + the spare chip must fit a 375pt viewport
-    // without clipping a die off-screen.
-    diceRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, justifyContent: 'center', alignItems: 'flex-start', minHeight: 74, paddingBottom: 2 },
+    // One shelf: as wide as its dice, so the board behind them is placed from
+    // the first die. `shelfRows` sets the gap and starts a new shelf in time.
+    diceRow: { alignSelf: 'center', flexDirection: 'row', alignItems: 'flex-start', minHeight: 74, paddingBottom: 2 },
+    bankedRow: { minHeight: 0 },
     dieAssigned: { opacity: 0.4 },
-    // Drawn X/dud die — a small greyed pip, not a full slot.
+    // Drawn X/dud die — a small greyed pip, in the middle of a die's place.
+    dieXSlot: { alignItems: 'center', justifyContent: 'center' },
     dieXPip: { width: 24, height: 24, borderRadius: 6, borderWidth: 1, borderColor: HUE.deadGrey, backgroundColor: 'rgba(0,0,0,0.4)', alignItems: 'center', justifyContent: 'center', opacity: 0.6, alignSelf: 'center' },
     dieXGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, color: HUE.stoneGrey },
-    dieConv: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, color: AXM.bone, textAlign: 'center', marginTop: 2, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3 },
+    // A die's mark is wider than a small die: it reaches past the die's place
+    // on both sides, so the dice stay where the shelf expects them.
+    dieConv: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, color: AXM.bone, textAlign: 'center', marginTop: 2, marginHorizontal: -20, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3 },
 
     // ── the hand dock ── (fits the 176pt hand card above the fan's 20pt bottom
     // padding and the FREE corner pill's overhang above the card tops). It does
@@ -2875,13 +2825,15 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         ...StyleSheet.absoluteFillObject, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center',
         paddingHorizontal: HAND_FAN_BOARD_EDGE, paddingBottom: HAND_FAN_PAD_BOTTOM,
     },
-    // The hand card whose drag ghost is in flight — dimmed in place.
-    handCardStuck: { opacity: 0.6 },
-    stuckBadge: {
-        position: 'absolute', left: 6, right: 6, top: '42%', alignItems: 'center',
-        backgroundColor: 'rgba(0,0,0,0.8)', borderWidth: 1, borderColor: AXM.blood, borderRadius: 3, paddingVertical: 2,
-    },
-    stuckBadgeText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9, color: AXM.blood },
+    // A card that cannot be played now. The padding holds what the face draws
+    // past its edges (the FREE pill, the gold corners) and the margin takes it back.
+    greyCard: { margin: -GREY_REACH, padding: GREY_REACH },
+    greyFiltered: { filter: 'grayscale(1) brightness(0.6)' },
+    greyDimmed: { opacity: 0.6 },
+    greyWash: { position: 'absolute', top: GREY_REACH, left: GREY_REACH, right: GREY_REACH, bottom: GREY_REACH, backgroundColor: AXM.ash, opacity: 0.35, borderRadius: 6 },
+    // The tag sits on the picture, just over the die line it is about, the card's own width.
+    cardTag: { position: 'absolute', left: 0, right: 0, bottom: SMALL_LEDGER_H + 2, backgroundColor: AXM.blood, paddingVertical: 3, paddingHorizontal: 4 },
+    cardTagText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 12, lineHeight: 15, color: HUE.black, textAlign: 'center' },
     typeTag: {
         position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center',
         backgroundColor: 'rgba(0,0,0,0.72)', paddingVertical: 1,
@@ -2913,14 +2865,6 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     },
     globalChipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, letterSpacing: 0.4, color: AXM.parchment },
     globalChipTurns: { color: AXM.sulfur },
-
-    // ── SCRAP medallion (drag-time only) ──
-    trashBin: {
-        position: 'absolute', left: 10, zIndex: 40, width: 60, height: 60, borderRadius: 30,
-        borderWidth: 2, borderStyle: 'solid', borderColor: AXM.ash, backgroundColor: 'rgba(0,0,0,0.6)',
-        alignItems: 'center', justifyContent: 'center',
-    },
-    trashLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 1 },
 
     // ── player status strip (in-flow, above the dice; RIGHT-aligned so the
     //    left signature-rune column never covers it) ──
@@ -3017,6 +2961,9 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // The boxed amount: a filled plate, so it reads by shape and not by ink alone.
     // It adds no width, so the line wraps exactly as it does unboxed.
     paidPill: { backgroundColor: HUE.paidPill, color: HUE.markIvory, borderRadius: 3 },
+    // A cost that cannot be paid, in the tag's red with a line through it.
+    paidStruck: { color: AXM.blood, textDecorationLine: 'line-through', textDecorationColor: AXM.blood },
+    paidStruckBar: { position: 'absolute', left: -1, right: -1, top: '50%', height: 1.5, marginTop: -0.75, backgroundColor: AXM.blood },
     // The GLOBAL plate sits in the FREE pill's place and shape, text only.
     globalPlate: { paddingHorizontal: 7 },
     globalPlateLarge: { paddingHorizontal: 11 },

@@ -106,15 +106,14 @@ describe('CombatEncounterPanel — screen events in the play log', () => {
         expect([...ms].sort((a, b) => a - b)).toEqual(ms);
     });
 
-    it('A21: a tap on a refused signature logs ui-signature-refused with the reason; a long-press does not', async () => {
+    it('A21: a hold on a refused signature logs ui-signature-refused with the reason', async () => {
         const { health } = mountLiveBoard(true);
         const rune = {
             id: 'sig-bleeding-signet', name: 'Settle Up', description: '', cost: 4, affordable: false,
             icon: 'x', reason: 'Need 4 ◆ Conviction',
         };
 
-        act(() => { board().onSignatureInfo?.(rune); }); // long-press: info only
-        act(() => { board().onSignatureInfo?.(rune, true); });
+        act(() => { board().onSignatureRefused?.(rune); });
 
         const events = await postedScreenEvents();
         expect(events).toHaveLength(1);
@@ -124,13 +123,13 @@ describe('CombatEncounterPanel — screen events in the play log', () => {
         expect(events[0].ms).toBeGreaterThanOrEqual(0);
     });
 
-    it('a refused signature tap on a panel that does not persist its outcome records nothing', async () => {
+    it('a refused signature hold on a panel that does not persist its outcome records nothing', async () => {
         mountLiveBoard(false);
         act(() => {
-            board().onSignatureInfo?.({
+            board().onSignatureRefused?.({
                 id: 'sig-bleeding-signet', name: 'Settle Up', description: '', cost: 4, affordable: false,
                 icon: 'x', reason: 'Need 4 ◆ Conviction',
-            }, true);
+            });
         });
         expect(await postedScreenEvents()).toEqual([]);
     });

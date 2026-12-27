@@ -151,7 +151,8 @@ The card lanes' signs are the exception to where geometry comes from: five
 drafts drawn for this game (`lane-sign-drafts.ts`), worn through one table,
 `LANE_SIGNS` (`lane-signs.ts`). The satchel's sets and the gold wax seal on a
 card (`components/card/LaneSeal.tsx`) both read it. The seal stands on a card
-in the deck, the shop and a reward, never in a fight.
+in the deck, the shop and a reward, never in a fight. On a reward a number
+stands beside it: how many cards of that lane the deck held before this one.
 
 `ActionIcon` / `EffectGlyph` / the tab bar's `TabIcon` are thin adapters
 over `AxmIcon` that keep their historical short keys (`'sword'`,
