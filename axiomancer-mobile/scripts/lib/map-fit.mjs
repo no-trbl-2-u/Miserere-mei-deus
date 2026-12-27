@@ -75,6 +75,25 @@ export function litWayProblems(seen, viewport) {
     return problems
 }
 
+/**
+ * What is wrong with the travel panel at a boss's door; an empty list is a
+ * fit. The place, the warning and both buttons must be whole on screen, none
+ * over another.
+ */
+export function doorFitProblems(seen, viewport) {
+    const screen = { x: 0, y: 0, ...viewport }
+    const parts = Object.entries(seen.door)
+    const missing = parts.filter(([, box]) => !box || box.width === 0 || box.height === 0).map(([id]) => `the ${id} is not drawn`)
+    if (missing.length > 0) return missing
+    const problems = parts.filter(([, box]) => !inside(box, screen)).map(([id]) => `the ${id} is cut by the screen`)
+    for (const id of ['warning', 'back', 'travel']) if (!inside(seen.door[id], seen.door.panel)) problems.push(`the ${id} runs out of the panel`)
+    for (const id of ['back', 'travel']) if (overlaps(seen.door.warning, seen.door[id])) problems.push(`the warning runs under ${id}`)
+    if (overlaps(seen.door.back, seen.door.travel)) problems.push('the buttons overlap')
+    if (seen.top && overlaps(seen.door.panel, seen.top)) problems.push('the panel covers the status card')
+    if (seen.pageScrolls) problems.push('the page scrolls')
+    return problems
+}
+
 /** Reads what the checks above need, in the page. */
 export function readMap(page) {
     return page.evaluate(() => {
@@ -87,6 +106,14 @@ export function readMap(page) {
         // The web stack can keep a hidden copy of a screen; take the drawn one.
         const box = (id) => rect(all(id)[0])
         const objective = all('quest-tracker-objective')[0] ?? null
+        const warning = all('node-confirm-warning')[0] ?? null
+        // The written lines' own extent: nothing clips the warning, so what it could do is run over a neighbour.
+        const written = (el) => {
+            if (!el) return null
+            const r = document.createRange()
+            r.selectNodeContents(el)
+            return rect(r)
+        }
         const range = document.createRange()
         if (objective) range.selectNodeContents(objective)
         const tops = objective ? new Set([...range.getClientRects()].map((r) => Math.round(r.top))) : new Set()
@@ -101,6 +128,12 @@ export function readMap(page) {
             objective: rect(objective),
             objectiveCut: objective ? objective.scrollHeight > objective.clientHeight + 1 || objective.scrollWidth > objective.clientWidth + 1 : false,
             objectiveLines: tops.size,
+            door: {
+                panel: box('node-confirm-panel'),
+                warning: written(warning),
+                back: box('node-confirm-cancel'),
+                travel: box('node-confirm-go'),
+            },
             lamps: all('way-lamp').map(rect),
             goal: box('way-goal'),
             pageScrolls: (document.scrollingElement?.scrollHeight ?? 0) > window.innerHeight + 1,

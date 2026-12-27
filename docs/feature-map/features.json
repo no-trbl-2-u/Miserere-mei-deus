@@ -3788,6 +3788,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/exploration",
       "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/exploration.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/exploration",
+      "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/navigation.engine.ts"
     },
     {
@@ -5660,6 +5666,12 @@
       "kind": "coupling",
       "from": "route:combat-encounter",
       "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/exploration.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
@@ -6117,6 +6129,12 @@
       "from": "route:dev",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/dev/skip-event.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:dev",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/exploration.engine.ts"
     },
     {
       "kind": "coupling",

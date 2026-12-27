@@ -24,6 +24,7 @@ const REPO_ROOT = path.resolve(__dirname, '..', '..');
 
 // Mock expo-router for all tests
 jest.mock('@/lib/platform/router', () => ({
+    onNavigation: () => () => undefined,
     useRouter: () => ({
         replace: jest.fn(),
         push: jest.fn(),

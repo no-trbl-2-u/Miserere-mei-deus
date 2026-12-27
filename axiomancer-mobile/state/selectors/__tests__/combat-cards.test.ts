@@ -27,6 +27,14 @@ describe('COMBAT_CARDS: library coverage', () => {
         }
     });
 
+    it('every description is the engine card description verbatim', () => {
+        for (const card of COMBAT_CARDS) {
+            const engine = cardLibrary.find(c => c.id === card.id);
+            expect(engine).toBeDefined();
+            expect(card.description).toBe(engine!.description);
+        }
+    });
+
     it('every name is uppercase', () => {
         for (const card of COMBAT_CARDS) {
             expect(card.name).toBe(card.name.toUpperCase());

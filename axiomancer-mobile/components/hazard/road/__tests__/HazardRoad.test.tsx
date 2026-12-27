@@ -145,6 +145,16 @@ describe('the hazard road', () => {
         expect(screen.queryByTestId('hazard-road-sign')).toBeNull();
     });
 
+    it('a road the screen cuts at the top keeps the whole sign below the cut, even with him far up it', () => {
+        const box = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style);
+        const short = selectHazardRoadShort([18, 10], { force: 9, escape: 10 });
+        const cutTop = 43;
+        mount({ goal: [18, 10], force: 9, escape: 10, walked: 1, short, width: 320, height: 249, cutTop });
+        const sign = box('hazard-road-sign');
+        // The board is a line of lettering (17 by 1.3) and its padding and border tall, at the sign's foot, on a 390-wide design.
+        expect(Number(sign.top) + Number(sign.height) - ((17 * 1.3 + 8) * 320) / 390).toBeGreaterThanOrEqual(cutTop);
+    });
+
     it('reduced motion holds the preview still', () => {
         const breathes = (reducedMotion: 'on' | 'off') => {
             const settings = createSettingsStore({ storage: NO_STORAGE, initial: { reducedMotion } });

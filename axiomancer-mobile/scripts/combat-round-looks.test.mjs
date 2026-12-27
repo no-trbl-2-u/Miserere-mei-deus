@@ -6,8 +6,8 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { ENDS_TO_ACT, foeCellProblem, newFoeCells } from './foe-cells.mjs'
-import { LEAST_FIGURE, bossCardFits, bossCardProblem } from './boss-card-fit.mjs'
+import { ACT_ROW, ENDS_TO_ACT, foeCellProblem, newFoeCells, takeFoeCells, waitForFoeRow, watchFoeCells } from './foe-cells.mjs'
+import { LEAST_FIGURE, bossCardFits, bossCardProblem, measureBossCard } from './boss-card-fit.mjs'
 import { LEAST_WORDS, SPARED_GIFTS, sparedEndProblem, sparedEndProblems } from './spared-end-fit.mjs'
 
 const fight = (over) => ({ ...newFoeCells(), rest: [0, 1, 2, 3], ...over })
@@ -89,6 +89,107 @@ test('a fight with no boss card is passed over', async () => {
     const page = cardPage(null)
     assert.equal(await bossCardFits(page, 'bw-3', tools()), false)
     assert.deepEqual(page.sizes, [])
+})
+
+/** Runs a page function against stand-in globals, as the browser's `evaluate` would. */
+const inPage = (globals) => ({
+    async evaluate(fn, arg) {
+        const before = Object.fromEntries(Object.keys(globals).map((k) => [k, globalThis[k]]))
+        Object.assign(globalThis, globals)
+        try { return fn(arg) } finally { Object.assign(globalThis, before) }
+    },
+})
+
+test('measureBossCard reads the top and bottom of the figure, the hint and the foot rules, and the window height', async () => {
+    const rects = {
+        'combat-reveal-frame-boss': { top: 10, bottom: 300 },
+        'combat-reveal-boss-hint': { top: 310, bottom: 350 },
+        'combat-reveal-boss-rules-foot': { top: 360, bottom: 380 },
+    }
+    const document = {
+        querySelector: (selector) => {
+            const id = selector.match(/data-testid="(.*)"/)?.[1]
+            return rects[id] ? { getBoundingClientRect: () => ({ ...rects[id], left: 0, right: 5 }) } : null
+        },
+    }
+    const read = await measureBossCard(inPage({ document, window: { innerHeight: 740 } }))
+    assert.deepEqual(read, { height: 740, figure: rects['combat-reveal-frame-boss'], hint: rects['combat-reveal-boss-hint'], foot: rects['combat-reveal-boss-rules-foot'] })
+    assert.equal(bossCardProblem(read), null)
+    const without = await measureBossCard(inPage({ document: { querySelector: () => null }, window: { innerHeight: 740 } }))
+    assert.equal(without.hint, null)
+    assert.match(bossCardProblem(without), /missing/)
+})
+
+/**
+ * A frame set of 24 cells with the given opacities, under `ancestors` opacities (nearest first), and a frame
+ * loop the test steps by hand.
+ */
+function frameSet(cellOpacity, ancestors = [1]) {
+    const style = new Map()
+    const root = { parentElement: null }
+    let parent = root
+    const chain = []
+    for (const o of [...ancestors].reverse()) { const n = { parentElement: parent }; style.set(n, o); chain.push(n); parent = n }
+    const box = { parentElement: parent, children: cellOpacity.map(() => ({})) }
+    box.children.forEach((c, i) => style.set(c, cellOpacity[i]))
+    style.set(box, 1)
+    style.set(root, 1)
+    const frames = []
+    const globals = {
+        document: { querySelector: (s) => (s.includes('combat-enemy-frames') ? box : null) },
+        getComputedStyle: (n) => ({ opacity: String(style.get(n) ?? 1) }),
+        requestAnimationFrame: (fn) => { frames.push(fn) },
+    }
+    // The watch lives past `evaluate`, so these stay installed until `done`.
+    const keys = Object.keys(globals)
+    const page = { evaluate: async (fn, arg) => fn(arg) }
+    Object.assign(globalThis, globals)
+    return {
+        page,
+        step: () => { frames.splice(0).forEach((fn) => fn()) },
+        done: () => { keys.forEach((k) => delete globalThis[k]); delete globalThis.__AXM_FOE_CELLS__ },
+    }
+}
+const cells = (...on) => Array.from({ length: 24 }, (_, i) => (on.includes(i) ? 1 : 0))
+
+test('the foe watch keeps the cells over half opaque, takes them in order, and empties itself', async () => {
+    const { page, step, done } = frameSet(cells(9, 2))
+    await watchFoeCells(page)
+    step()
+    try {
+        assert.deepEqual(await takeFoeCells(page), [2, 9])
+        assert.deepEqual(await takeFoeCells(page), [])
+    } finally { done() }
+})
+
+test('a cell under a faded ancestor is not counted, and a second watch call changes nothing', async () => {
+    const { page, step, done } = frameSet(cells(4), [0.3])
+    await watchFoeCells(page)
+    await watchFoeCells(page)
+    step()
+    try {
+        assert.deepEqual(await takeFoeCells(page), [])
+    } finally { done() }
+    const clear = frameSet(cells(4), [1])
+    await watchFoeCells(clear.page)
+    clear.step()
+    try {
+        assert.deepEqual(await takeFoeCells(clear.page), [4])
+    } finally { clear.done() }
+})
+
+test('waitForFoeRow asks for a cell in the row it is given and answers true or false', async () => {
+    const calls = []
+    const holds = (seen) => ({
+        waitForFunction: async (fn, arg, options) => {
+            calls.push({ arg, options })
+            globalThis.__AXM_FOE_CELLS__ = new Set(seen)
+            try { if (!fn(arg)) throw new Error('timeout') } finally { delete globalThis.__AXM_FOE_CELLS__ }
+        },
+    })
+    assert.equal(await waitForFoeRow(holds([17]), ACT_ROW, 3000), true)
+    assert.equal(await waitForFoeRow(holds([3, 9]), ACT_ROW, 3000), false)
+    assert.deepEqual(calls[0], { arg: [16, 24], options: { timeout: 3000 } })
 })
 
 const name = (over) => ({ top: 600, bottom: 640, left: 20, right: 190, text: 'Bloodward Mail', clipped: false, ...over })

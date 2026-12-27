@@ -692,7 +692,8 @@ levels under each lord; their numbers were set against a player at the lord's le
   the place its quest wants next (`questGoalNode`) and the fewest steps there
   over roads and passages, visited or not, up to a shut road (`wayTo`, both
   `World/quest-way.ts`). They change nothing and go out when the player arrives
-  at another place. On screen too: a tap on a node behind a shut road shows the road's reason and the
+  at another place. The eye glows after 12 s on the map without a tap on a
+  place. On screen too: a tap on a node behind a shut road shows the road's reason and the
   quest holding it on the node confirm panel (no travel), and `/quest` shows
   an arrival-settled step's payout, a `carry` objective as `Bring: <item>`, and
   the nodes of any questline.

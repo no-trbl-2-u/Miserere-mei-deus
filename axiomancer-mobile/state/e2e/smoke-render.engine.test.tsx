@@ -35,6 +35,7 @@ interface TreeNode {
 }
 
 jest.mock('@/lib/platform/router', () => ({
+    onNavigation: () => () => undefined,
     useRouter: () => ({
         replace: jest.fn(),
         push: jest.fn(),

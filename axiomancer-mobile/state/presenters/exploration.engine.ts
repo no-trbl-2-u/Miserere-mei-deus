@@ -11,7 +11,7 @@
 
 import type { GameState, GameStore, MapEventKind } from '@mechanics';
 import type { AppStore } from '../store';
-import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode } from '@mechanics';
+import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode, ENEMY_REGISTRY } from '@mechanics';
 
 import { readCurrentNodeId } from '../actions';
 import { getMapLayout, roadBends } from '@/state/exploration-maps';
@@ -19,7 +19,7 @@ import type { MapSheet } from '@/state/exploration-maps';
 import { FALLBACK_SHEET, LEGACY_SHEET_SIZE } from '@/state/exploration-maps/sheet';
 import { freezeViewModel } from './freeze';
 import { questHoldingRoad } from './quest-tracker.engine';
-import { anvilShortLine, nodePurseLine } from './node-confirm.copy';
+import { anvilShortLine, bossDoorLine, nodePurseLine } from './node-confirm.copy';
 
 export type NodeKind = 'completed' | 'current' | 'available' | 'locked';
 export type NodeType =
@@ -175,6 +175,9 @@ export interface ExplorationOption {
     /** The Anvil counter's cheapest work in shillings (`ANVIL_VERB_PRICING.hone`),
      *  on a village that has one; null on every other node. */
     cheapestWork: number | null;
+    /** The two levels to warn with, on a place that holds a boss above the
+     *  player's level; null on every other place, and at his level or over it. */
+    warning: { playerLevel: number; foeLevel: number } | null;
 }
 
 /** The node kinds whose confirm panel shows the purse: the ones that can charge. */
@@ -414,6 +417,20 @@ export function kindTokenNodes(
     return shown;
 }
 
+/**
+ * The level of the boss `nodeId`'s pool stages, or null when it stages none:
+ * the level its event names, else the foe's own (the engine scales such a foe
+ * up to the player, never below it).
+ */
+function bossLevelAt(continent: string, mapName: string, nodeId: string): number | null {
+    for (const { payload } of getNodeEventPool(continent, mapName, nodeId)?.entries ?? []) {
+        if (payload.kind !== 'encounter' || payload.isBoss !== true) continue;
+        const level = payload.level ?? (payload.enemySlug ? ENEMY_REGISTRY[payload.enemySlug]?.level : undefined);
+        if (level !== undefined) return level;
+    }
+    return null;
+}
+
 /** Whether the node's pool authors a village with the Anvil counter. */
 function nodeHasAnvil(continent: string, mapName: string, nodeId: string): boolean {
     const pool = getNodeEventPool(continent, mapName, nodeId);
@@ -466,6 +483,8 @@ interface ResolvedNodeMeta {
     type: NodeType;
     /** True on a village whose pool carries the Anvil counter. */
     anvil: boolean;
+    /** The level of the boss the node holds, or null. */
+    bossLevel: number | null;
 }
 
 // Edges come from the ENGINE graph (`getMapDefinition().nodes[].connectedNodes`).
@@ -541,6 +560,7 @@ function buildOptions(
     currentNodeId: string,
     sheet: MapSheet,
     currency: number,
+    playerLevel: number,
 ): ExplorationOption[] {
     // Leagues are calibrated on `LEGACY_SHEET_SIZE`. Measure in rendered
     // device px, then express that in its units, so the same on-screen hop
@@ -563,6 +583,7 @@ function buildOptions(
                 description: n.description,
                 leagues: leaguesFromDistance(distance),
                 ...purseFieldsFor(n.type, currency, n.anvil),
+                warning: n.bossLevel !== null && playerLevel < n.bossLevel ? { playerLevel, foeLevel: n.bossLevel } : null,
             };
         });
 }
@@ -579,6 +600,11 @@ export function nodePurseLines(option: ExplorationOption): { purse: string; shor
             ? anvilShortLine(option.cheapestWork)
             : null;
     return { purse: nodePurseLine(option.purse), short };
+}
+
+/** The selected option's warning for the node panel, or null when there is nothing to warn of. */
+export function nodeWarningLine(option: ExplorationOption): string | null {
+    return option.warning === null ? null : bossDoorLine(option.warning.playerLevel, option.warning.foeLevel);
 }
 
 function buildActions(options: readonly ExplorationOption[]): ExplorationAction[] {
@@ -669,25 +695,33 @@ const FALLBACK_VM: ExplorationViewModel = {
 // The other presenters dodge this by returning frozen singletons; this one
 // builds a fresh frozen VM, so we cache it against the immutable `world`
 // reference (Zustand replaces it only when the world actually changes).
-// The purse on the node options and the quest log (whether a walked quest
-// node has business again, `actsOnRevisit`) are the reads outside `world`, so
-// the shilling count and the log's reference are part of the key.
+// The purse and the boss warning on the node options, and the quest log
+// (whether a walked quest node has business again, `actsOnRevisit`), are the
+// reads outside `world`, so the shilling count, the player's level and the
+// log's reference are part of the key.
 let _expWorldRef: unknown;
 let _expQuestsRef: unknown;
 let _expCurrency: number | undefined;
+let _expLevel: number | undefined;
 let _expVm: ExplorationViewModel | null = null;
 
 function readCurrency(state: GameStore): number {
     return Number(state.player?.currency ?? 0);
 }
 
+function readLevel(state: GameStore): number {
+    return Number(state.player?.level ?? 1);
+}
+
 export function selectExplorationViewModel(state: GameStore): ExplorationViewModel {
     const currency = readCurrency(state);
-    if (state.world === _expWorldRef && state.quests === _expQuestsRef && currency === _expCurrency && _expVm !== null) return _expVm;
+    const level = readLevel(state);
+    if (state.world === _expWorldRef && state.quests === _expQuestsRef && currency === _expCurrency && level === _expLevel && _expVm !== null) return _expVm;
     const vm = computeExplorationViewModel(state);
     _expWorldRef = state.world;
     _expQuestsRef = state.quests;
     _expCurrency = currency;
+    _expLevel = level;
     _expVm = vm;
     return vm;
 }
@@ -785,6 +819,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             description: lay?.description ?? '',
             type: engineNodeType(continent, mapName, eng.id, def.startingNode.id),
             anvil: nodeHasAnvil(continent, mapName, eng.id),
+            bossLevel: bossLevelAt(continent, mapName, eng.id),
         });
     }
 
@@ -876,9 +911,9 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
         && (getNodeEventPool(continent, mapName, currentNodeId) !== undefined
             || getNodeScene(continent, mapName, currentNodeId) !== undefined);
 
-    const options = buildOptions(metaById, orderById, reachable, currentNodeId, layout.sheet, readCurrency(state));
+    const options = buildOptions(metaById, orderById, reachable, currentNodeId, layout.sheet, readCurrency(state), readLevel(state));
     const farActs = [...farWalk].filter(([, how]) => how === 'acts').map(([id]) => id);
-    const farOptions = buildOptions(metaById, orderById, farActs, currentNodeId, layout.sheet, readCurrency(state));
+    const farOptions = buildOptions(metaById, orderById, farActs, currentNodeId, layout.sheet, readCurrency(state), readLevel(state));
     const actions = buildActions(options);
     const edges = buildEdges(def.nodes, forward, spent, locked, blockedReason, (a, b) => isRoadHeld(def, world.currentMap, a, b), (a, b) => roadBends(layout, a, b));
 

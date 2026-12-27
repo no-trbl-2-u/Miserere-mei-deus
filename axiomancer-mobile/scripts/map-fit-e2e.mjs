@@ -8,7 +8,9 @@
 //   - with an errand taken: its text is whole on two lines at most, and the
 //     errand's eye covers neither the text, the count nor the recentre button;
 //   - the eye touched: every lamp and the goal stand on the free part of the
-//     map; touched again: no lamp burns.
+//     map; touched again: no lamp burns;
+//   - a boss's door tapped below its level: the travel panel is whole, with its
+//     warning and both buttons.
 //
 // Usage:
 //   npm run e2e:map-fit                          # export + run
@@ -23,7 +25,7 @@ import { fileURLToPath } from 'node:url'
 
 import { startStaticServer } from './critique-drive.mjs'
 import { injectStateFixture } from './fixture-injector.mjs'
-import { MAP_VIEWPORTS, errandFitProblems, litWayProblems, readMap } from './lib/map-fit.mjs'
+import { MAP_VIEWPORTS, doorFitProblems, errandFitProblems, litWayProblems, readMap } from './lib/map-fit.mjs'
 import { waitForReady } from './lib/page-ready.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
 import { launchBrowser } from './smoke-screens.mjs'
@@ -75,6 +77,14 @@ async function checkErrand(viewport, page, report) {
     await report('put-out', left === 0 ? [] : [`${left} lamps still burn`])
 }
 
+/** The travel panel at a boss's door, the player under its level. */
+async function checkDoor(viewport, page, report) {
+    // Through the DOM: the node may lie past the edge of the opening frame.
+    await page.evaluate(() => document.querySelector('[data-testid="node-bw-k2"]').click())
+    await page.getByTestId('node-confirm-warning').first().waitFor({ state: 'visible', timeout: 10_000 }).catch(() => {})
+    await report('boss-door', doorFitProblems(await readMap(page), viewport))
+}
+
 async function main() {
     const exported = await ensureWebExport({ outDir: EXPORT_DIR, log })
     if (!exported.ok) {
@@ -88,6 +98,7 @@ async function main() {
         browser = await launchBrowser(chromium, process.env)
         for (const viewport of MAP_VIEWPORTS) {
             await onMap(browser, baseUrl, viewport, 'apprentice-bw-errand', (page, report) => checkErrand(viewport, page, report))
+            await onMap(browser, baseUrl, viewport, 'l5-bw-saint-door', (page, report) => checkDoor(viewport, page, report))
         }
     } finally {
         if (browser) await browser.close().catch(() => {})

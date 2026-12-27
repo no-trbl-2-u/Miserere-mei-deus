@@ -9,6 +9,7 @@
  *   A6  finished: the place is spent, paid once and does not open again, and a
  *       quest that counts the arrival counts it once
  *   A7  a TAKE and a close at once keeps what was taken
+ *   A8  an errand the arrival completes is logged in the run log, with the place's reward
  */
 
 import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
@@ -202,6 +203,17 @@ describe.each(PLACES)('an open $name', (place) => {
         expect(countOf(again, 'cross one')).toBe(crossed);
         expect(countOf(reload(again), 'cross one')).toBe(crossed);
         expect(countOf(reload(again), 'reach it')).toBe(1);
+    });
+
+    it('A8: an errand the arrival completes is logged in the run log', () => {
+        const mapName = place.world().currentMap.name;
+        const errand = { ...quest('the errand', 'reach', place.node, mapName), questline: 'pb1c-errand-line' } as Quest;
+        const objective = errand.objectives[0]!;
+        const run = walkOnto(place, [{ ...errand, objectives: [{ ...objective, requiredCount: 1 }] }]);
+        expect(gs(run).runLog ?? []).not.toContainEqual({ kind: 'errand', quest: 'the errand' });
+        place.finish(run);
+        expect(gs(run).quests.completed).toContain('the errand');
+        expect(gs(run).runLog).toContainEqual({ kind: 'errand', quest: 'the errand' });
     });
 
     it('opens from a save an older build took between the move and the screen', () => {

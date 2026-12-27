@@ -88,6 +88,20 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w2' },
         questsActive: ['The Boat on the Rocks'],
     },
+    {
+        id: 'l5-bw-saint-door',
+        description: 'A level 5 player on the Breakwater\'s keep gate (bw-k1), the gate open and the last errand taken: tapping the sea keep (bw-k2) shows the warning at its door (the warned panel\'s route shot).',
+        seed: 'fixture-l5-bw-saint-door',
+        preset: 'apprentice',
+        player: { level: 5 },
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-k1', questNodesSettled: true },
+        questsCompleted: [
+            'The Boat on the Rocks',
+            'The Light He Saw',
+            'The Paid Key',
+        ],
+        questsActive: ['The Saint Beneath'],
+    },
     // ── Arrival fixtures (2026-09-08) — one per state-gated screen ────────
     // Each stands the player on a node of the named kind with `arrive`, so
     // `/critique`'s drive, `verify:visual`, and the Playwright harnesses

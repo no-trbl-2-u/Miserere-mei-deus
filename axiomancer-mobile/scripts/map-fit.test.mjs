@@ -3,7 +3,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { errandFitProblems, litWayProblems } from './lib/map-fit.mjs'
+import { doorFitProblems, errandFitProblems, litWayProblems } from './lib/map-fit.mjs'
 
 const VIEW = { width: 360, height: 740 }
 const box = (x, y, width, height) => ({ x, y, width, height })
@@ -50,4 +50,25 @@ test('names lamps and a goal under a card, and a way with no lamps', () => {
     assert.deepEqual(litWayProblems(under, VIEW), ['1 of 2 lamps stand outside the free part of the map', 'the goal stands outside the free part of the map'])
     assert.deepEqual(litWayProblems({ ...fitting(), lamps: [] }, VIEW), ['no lamp burns'])
     assert.deepEqual(litWayProblems({ ...fitting(), description: box(0, 120, 360, 160) }, VIEW), ['the map\'s description covers the lamps'])
+})
+
+/** The travel panel at a boss's door, whole at the foot of the screen. */
+const door = (over = {}) => ({
+    top: box(0, 0, 360, 110),
+    door: { panel: box(8, 470, 344, 180), warning: box(82, 540, 240, 51), back: box(120, 600, 92, 36), travel: box(220, 600, 120, 36), ...over },
+    pageScrolls: false,
+})
+
+test('a warned panel with both buttons whole fits', () => {
+    assert.deepEqual(doorFitProblems(door(), VIEW), [])
+})
+
+test('names a warning under a button, one out of the panel, and a missing button', () => {
+    assert.deepEqual(doorFitProblems(door({ warning: box(82, 560, 100, 51) }), VIEW), ['the warning runs under back'])
+    assert.deepEqual(doorFitProblems(door({ warning: box(82, 540, 275, 51) }), VIEW), ['the warning runs out of the panel'])
+    assert.deepEqual(doorFitProblems(door({ travel: null }), VIEW), ['the travel is not drawn'])
+})
+
+test('names a panel that covers the status card', () => {
+    assert.deepEqual(doorFitProblems(door({ panel: box(8, 90, 344, 560) }), VIEW), ['the panel covers the status card'])
 })

@@ -93,6 +93,8 @@ export const ROUTES = [
     { name: 'exploration', path: '/exploration' },
     // The errand's eye touched (`tapTestId`): the lamps burning along the road to it.
     { name: 'exploration-errand', path: '/exploration', fixture: 'apprentice-bw-errand', tapTestId: 'errand-eye', waitForTestId: 'way-lamps', expectTestIds: ['quest-tracker'] },
+    // The boss's door tapped below its level: the travel panel with its warning.
+    { name: 'exploration-boss-door', path: '/exploration', fixture: 'l5-bw-saint-door', tapTestId: 'node-bw-k2', waitForTestId: 'node-confirm-warning', expectTestIds: ['node-confirm-go', 'node-confirm-cancel'] },
     // The live fight holds only a staged fight, so it is entered through
     // /dev's encounter trigger with the engine seed pinned.
     { name: 'combat-encounter', path: '/combat-encounter', liveFight: true },
