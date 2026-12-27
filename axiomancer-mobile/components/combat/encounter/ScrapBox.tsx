@@ -59,7 +59,7 @@ export const ScrapBox = React.memo(function ScrapBox({ target, open, conviction,
                                     {offer.trades ? COPY.trades : COPY.left(offer.paying)}
                                 </Text>
                             </View>
-                            <Text style={styles.here} allowFontScaling={false} testID="combat-scrap-here">{COPY.here}</Text>
+                            <Text style={styles.here} allowFontScaling={false} numberOfLines={1} testID="combat-scrap-here">{COPY.here}</Text>
                         </>
                     ) : null}
                 </Animated.View>
@@ -97,7 +97,8 @@ const useStyles = makeStyles((AXM) => ({
     row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline' },
     have: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.sulfur },
     left: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.sulfur },
-    here: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.sulfur },
+    // One line: at 14 the words are wider than the box and spill over its border.
+    here: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, lineHeight: 20, color: AXM.sulfur },
     paid: {
         position: 'absolute', left: SCRAP_BOX_W + 8, top: 10, borderRadius: 4, backgroundColor: AXM.sulfur,
         paddingHorizontal: 8, paddingVertical: 2,
