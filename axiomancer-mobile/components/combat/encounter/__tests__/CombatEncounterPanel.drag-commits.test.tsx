@@ -127,6 +127,24 @@ describe('CombatEncounterPanel — the dragged card says why it is stuck', () =>
     });
 });
 
+describe('CombatEncounterPanel — the dragged card waits for the dice to land', () => {
+    it('the ghost carries no stuck tag while the dice tumble, and the tag comes when they land', () => {
+        jest.useFakeTimers();
+        try {
+            const { board } = mountLiveBoard();
+            const base = board().vm.hand[0];
+            const card = { ...base, play: { ...base.play, freeBlock: { shut: true }, paidBlock: { shut: true }, shutBy: 'limit' } } as unknown as typeof base;
+            act(() => { board().onDiceLanded?.(false); });
+            act(() => { board().drag.begin({ type: 'card', from: 'hand', uid: card.uid, card }, 100, 600); });
+            expect(screen.queryByText(PROGRAM_COPY.stuckLimit, { includeHiddenElements: true })).toBeNull();
+            act(() => { board().onDiceLanded?.(true); });
+            expect(screen.getByText(PROGRAM_COPY.stuckLimit, { includeHiddenElements: true })).toBeTruthy();
+        } finally {
+            jest.useRealTimers();
+        }
+    });
+});
+
 describe('prunePending / clearPending — identity-stable when nothing changes', () => {
     it('returns the same object when every pick is still staged', () => {
         const prev = { a: 'd1', b: 'd2' };
