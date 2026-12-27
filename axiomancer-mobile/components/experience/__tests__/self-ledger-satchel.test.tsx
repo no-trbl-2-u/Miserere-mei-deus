@@ -1,5 +1,5 @@
 /**
- * UK1e: Self in brass, the Ledger on vellum and ink. Each place reads its look
+ * UK1e: Self's VITAE bar in brass, the Ledger on vellum and ink. Each place reads its look
  * from `LOOKS`; the places T kept Normal keep today's code.
  */
 
@@ -42,7 +42,7 @@ const screen = (node: React.ReactElement, store = createAppStore({ adapter: crea
     </CombatModeProvider>
 );
 
-/** Self with one effect, so the Afflictions and Blessings heading is drawn too. */
+/** Self with one effect, so its chip is drawn too. */
 function afflictedSelf() {
     const store = createAppStore({ adapter: createMemoryAdapter() });
     const effect = [...effectsLibrary.registry.values()][0];
@@ -53,28 +53,17 @@ function afflictedSelf() {
 
 describe('the picks this chunk wires', () => {
     it('are the ones T made', () => {
-        for (const id of ['F-01', 'F-02', 'F-03', 'F-05', 'F-06'] as const) expect(LOOKS[id]).toBe('brass');
+        expect(LOOKS['F-06']).toBe('brass');
         for (const id of ['L-01', 'B-05'] as const) expect(LOOKS[id]).toBe('vellum');
-        for (const id of ['F-04', 'B-01', 'B-02', 'B-03', 'B-04', 'B-06'] as const) expect(LOOKS[id]).toBe('normal');
+        for (const id of ['F-01', 'F-02', 'F-03', 'F-04', 'F-05', 'B-01', 'B-02', 'B-03', 'B-04', 'B-06'] as const) expect(LOOKS[id]).toBe('normal');
     });
 });
 
 describe('Self (A6)', () => {
     const drawn = piecesDrawn(render(afflictedSelf()).UNSAFE_root);
 
-    it('wears the portrait frame, level badge, stat tiles, headings, divider and VITAE bar in brass', () => {
-        for (const piece of [
-            'character-portrait-frame',
-            'level-badge-dark',
-            'stat-tile',
-            'section-header-dark-star',
-            'section-header-dark-quatrefoil',
-            'divider-ornate-brass',
-            'combat-vitae-track',
-            'combat-vitae-fill',
-        ] as const) {
-            expect(drawn.has(piece)).toBe(true);
-        }
+    it('wears brass on the VITAE bar and nowhere else: the altarpiece draws its own gold', () => {
+        expect([...drawn].sort()).toEqual(['combat-vitae-fill', 'combat-vitae-track']);
     });
 
     it('has no hazard deck link (UX1e)', () => {

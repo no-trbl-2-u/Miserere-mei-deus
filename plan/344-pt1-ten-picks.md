@@ -215,7 +215,6 @@ T plays one fight with TANGLE in it, spends a Signature skill, scraps two cards,
 - **A8** Three skills with their names clear the dice and the foe's sign at 390 by 844. At 375 by 667 the names go first and every skill keeps its 44 points.
 - **A9** The box's number equals what the next scraps would pay, at every count from 0 to 12 Conviction, with and without the Hook.
 - **A10** A card dropped on the box is scrapped and never played, for each place in the hand. No bin shows over the hand. A Curse is refused with its reason.
-- **A11** END shows no number at round 44, 15 at 45, 2 in red at 58 and 0 at 60, and ending round 60 is the defeat. Holding END does not end the turn.
 - **A14** On the bench, tapping any standing face does the trade its look says, for every state a die can reach, and a flat face does nothing. Two taps within half a second hone once and temper never.
 - **A15** The bench, the bill row and the button are whole at 390 by 844 and 360 by 740 with nothing scrolling, in a browser picture, with an empty and a full bill.
 - **A17** Closing and reopening the game in the middle of a visit gives the same bill, purse and dice, and paying then charges once. A save from before this change still opens.
@@ -245,7 +244,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 20 open · 4 closed · next A25
+Measure: 19 open · 5 closed · next A25
 
 - [ ] **344.1** A tap on the foe's sign says what it means · S · closes A1, A2 · needs — · alias: PT1a
   - Owns: the tap and the slip in `CombatCombatantPane.tsx` and `IntentIcon.tsx`, the new slip component, its words in a copy file, the end-of-turn hint.
@@ -255,8 +254,6 @@ Measure: 20 open · 4 closed · next A25
   - Owns: `SignatureColumn`, moved to its own file, the details beside it, the end of the overlay in `CombatEncounterPanel.tsx`, and the combat walk's cast.
 - [ ] **344.4** The Conviction box takes a scrap · M · closes A9, A10 · needs 344.3 · alias: PT1d
   - Owns: the box, the drop in `resolveDrop`, the end of the bin, `scrapOffer`, the scrap hint, Conviction's help.
-- [ ] **344.5** END's hourglass runs from round 45 · S · closes A11 · needs — · alias: PT1e
-  - Owns: `EndPhaseButton` in `CombatFooterDock.tsx`, `ROUND_LIMIT`, `roundsLeft`, the line a hold opens.
 - [ ] **344.7** Hone and temper are one bench · M · closes A14, A15 · needs — · alias: PT1g
   - Owns: the tabs, the bench, the strip, the folded bill and the smith's greeting in `app/blacksmith/` and a new `components/blacksmith/`. Removes the net, the two offer plates and the words only they used.
 - [ ] **344.8** An unpaid bill waits when the game is closed · S · closes A17 · needs — · alias: PT1h
@@ -269,5 +266,5 @@ Measure: 20 open · 4 closed · next A25
   - Owns: the rows and heads in `components/deck/`, and the row's lines in `deck.engine.ts`.
 - [ ] **344.13** The spared end shows the gift and the card you left · M · closes A22 · needs — · alias: PT1m
   - Owns: a new panel in `CombatSummaryModal.tsx`, `spare-reward.engine.ts`, its words, a dev preview for each gift.
-- [ ] **344.14** T tries the ten on a phone (attended) · S · closes A23, A24 · needs 344.1, 344.2, 344.4, 344.5, 344.7, 344.8, 344.10, 344.12, 344.13 · alias: PT1n
+- [ ] **344.14** T tries the ten on a phone (attended) · S · closes A23, A24 · needs 344.1, 344.2, 344.4, 344.7, 344.8, 344.10, 344.12, 344.13 · alias: PT1n
   - T plays one fight, visits a smith and spares a foe on a preview build. The builder checks A23 on the same build first.
