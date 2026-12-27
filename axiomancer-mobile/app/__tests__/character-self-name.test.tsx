@@ -1,11 +1,7 @@
 /**
- * Self shows the character's whole name beside the level badge, at 360, 390 and
- * 430 wide ("The Chosen", not "The Ch...").
- *
- * The widths are from a rendered web export: "Chosen" (the longest word of
- * "The Chosen") measured 89.2 wide at 22 points in UncialAntiqua, and the name
- * column measured 76 at 360, 106 at 390 and 146 at 430. The name wraps between
- * words and steps its font down only until that word fits.
+ * Self shows the character's whole name at the arch's foot ("The Chosen", not
+ * "The Ch..."), at 360, 390 and 430 wide: one line, its font stepped down only
+ * until the name fits, and a second line for a name too long for that.
  */
 
 import React from 'react';
@@ -23,40 +19,42 @@ jest.mock('@/lib/platform/router', () => ({
     useLocalSearchParams: () => ({}),
 }));
 
-const layout = (width: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height: 24 } } });
+const layout = (width: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height: 28 } } });
+
+/** The room for the name in the arch at each width: the arch less 14 a side. */
+const ROOM = { 360: 276, 390: 292, 430: 292 } as const;
 
 /** Mount Self, give the name its measured widths, read what it draws. */
-function nameAt(column: number) {
+function drawnName(name: string, natural: number, room: number) {
     const slots = createMemorySlotStore({ activeSlot: 1 });
     const store = createAppStore({ adapter: slots });
-    store.setState({ player: { ...store.getState().player, name: 'The Chosen' } });
-    render(withAllProviders(<CharacterScreen />, { store, slots }).tree);
-    const name = screen.getByTestId('self-character-name');
+    store.setState({ player: { ...store.getState().player, name } });
+    const view = render(withAllProviders(<CharacterScreen />, { store, slots }).tree);
     act(() => {
-        fireEvent(screen.getByTestId('self-character-name-probe', { includeHiddenElements: true }), 'layout', layout(89.2));
-        fireEvent(name, 'layout', layout(column));
+        fireEvent(screen.getByTestId('self-character-name-probe', { includeHiddenElements: true }), 'layout', layout(natural));
+        fireEvent(screen.getByTestId('self-character-name'), 'layout', layout(room));
     });
     const drawn = screen.getByTestId('self-character-name');
-    return { text: drawn.props.children, numberOfLines: drawn.props.numberOfLines, size: StyleSheet.flatten(drawn.props.style).fontSize as number };
+    const out = { text: drawn.props.children, lines: drawn.props.numberOfLines, size: StyleSheet.flatten(drawn.props.style).fontSize as number };
+    view.unmount();
+    return out;
 }
 
 describe('Self name', () => {
-    it('keeps the whole name and its full size where the column is wide enough (390, 430)', () => {
-        for (const column of [106, 146]) {
-            const { text, size } = nameAt(column);
-            expect(text).toBe('The Chosen');
-            expect(size).toBe(22);
+    it('is whole and at its full size at every phone width', () => {
+        for (const room of Object.values(ROOM)) {
+            // "The Chosen" at 26 points in UncialAntiqua is about 170 wide.
+            expect(drawnName('The Chosen', 170, room)).toMatchObject({ text: 'The Chosen', size: 26 });
         }
     });
 
-    it('steps down only until "Chosen" fits the 76 column at 360, and still shows the whole name', () => {
-        const { text, size, numberOfLines } = nameAt(76);
-        expect(text).toBe('The Chosen');
-        expect(size).toBeLessThan(22);
-        expect(size).toBeGreaterThanOrEqual(14);
-        // "Chosen" at that size fits the column that was measured.
-        expect(89.2 * (size / 22)).toBeLessThanOrEqual(76);
-        // A name that cannot share a line wraps between words instead of being cut.
-        expect(numberOfLines).toBeGreaterThanOrEqual(2);
+    it('steps a longer name down to fit, and lets one longer still take a second line', () => {
+        const long = drawnName('Grief-for-No-One the Elder', 400, ROOM[360]);
+        expect(long.text).toBe('Grief-for-No-One the Elder');
+        expect(long.size).toBeLessThan(26);
+        expect(400 * (long.size / 26)).toBeLessThanOrEqual(ROOM[360]);
+        const longest = drawnName('A name that goes on and on past any arch', 900, ROOM[360]);
+        expect(longest.size).toBe(15);
+        expect(longest.lines).toBe(2);
     });
 });

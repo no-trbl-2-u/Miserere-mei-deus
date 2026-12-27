@@ -1,0 +1,15 @@
+{
+  "generated_by": "derived",
+  "date": "2026-10-11",
+  "tool": "scripts/build-title-assets.mjs (sharp)",
+  "license": "SIL Open Font License 1.1",
+  "license_note": "The licence is the typeface's, read from LICENSE_FONT in the @expo-google-fonts/uncial-antiqua package.",
+  "artist": "Brian J. Bonislawsky DBA Astigmatic",
+  "covers": [
+    "splash-icon.png"
+  ],
+  "source": "The 'Miserere Mei, Deus' wordmark, set in Uncial Antiqua (the TTF in the @expo-google-fonts/uncial-antiqua package, the same face as the title screen; scripts/build-title-assets.mjs, WORDMARK_FONT).",
+  "used_by": [
+    "app.json (expo-splash-screen image)"
+  ]
+}
