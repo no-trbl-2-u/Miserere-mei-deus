@@ -80,9 +80,20 @@ export type BlacksmithWork =
         cost: number;
         /** The die's gear just before this work: what taking it back restores. */
         before: UpgradeableDieGear;
+        /** The offer a SWAP took, so the work can be done again (`restoreBlacksmith`). */
+        variantId?: string;
     }
     | { verb: 'upgrade'; cost: number; cardUpgrade: BlacksmithCardUpgrade }
     | { verb: 'iron'; cost: number; ironTrade: IronTrade };
+
+/**
+ * A bill left unpaid when the game was closed: the village node whose smith it
+ * is, and the work on it. Saved beside the run; absent when nothing is owed.
+ */
+export interface UnpaidAnvil {
+    nodeId: string;
+    work: readonly BlacksmithWork[];
+}
 
 /** Which line of the bill: one for each die, one for the card, one for the iron. */
 export type BlacksmithBillLineId = DieGearColor | 'card' | 'iron';

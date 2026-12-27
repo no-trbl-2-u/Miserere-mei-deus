@@ -739,7 +739,9 @@ levels under each lord; their numbers were set against a player at the lord's le
   bill, a line for each die, one for the card, one for the iron (`billOf`);
   a line's cross takes back the last thing done on it
   (`undoBlacksmith`), and one button pays the bill and leaves
-  (`settleBlacksmith`). It also upgrades one card a
+  (`settleBlacksmith`). Closing the game keeps an unpaid bill
+  (`GameState.unpaidAnvil`): the run opens at the same smith, with the same
+  work on it. It also upgrades one card a
   visit for 5 shillings (Phase UP1e), on the rest site's upgrade screen;
   refused when the purse is short or no card can take another upgrade. Four
   smiths also trade one weapon of their own for 40 shillings and a weapon

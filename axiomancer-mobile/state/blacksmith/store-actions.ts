@@ -13,6 +13,10 @@
  * `Character.dieGear` and closes the visit (the wallet floors at 0 — the
  * anvil charges, it never indebts).
  *
+ * A bill at a village's smith is saved after each work (`unpaidAnvil`), so
+ * closing the game keeps it; `restoreUnpaidAnvilAction` puts it back on the smith's
+ * bench on the next load.
+ *
  * Cap-violating OR unaffordable upgrades are refused LOUDLY by the engine
  * (a refusal card, rail + budget untouched); the slice just relays them.
  *
@@ -33,6 +37,7 @@ import {
     swapBlacksmith as engineSwap,
     continueBlacksmithCard as engineContinueCard,
     undoBlacksmith as engineUndo,
+    restoreBlacksmith as engineRestore,
     settleBlacksmith as engineSettle,
     chooseBlacksmithCardUpgrade as engineChooseCardUpgrade,
     cancelBlacksmithCardUpgrade as engineCancelCardUpgrade,
@@ -72,6 +77,38 @@ declare global {
 function setSession(store: AppStore, session: BlacksmithSession | null): void {
     const prev = store.getState().blacksmith ?? EMPTY_BLACKSMITH_SLICE;
     store.setState({ blacksmith: { ...prev, session } });
+}
+
+/** The village underfoot, open now, when it has a smith; null at an anvil with no village round it. */
+function smithyHere(store: AppStore): { nodeId: string; variants: readonly BlacksmithVariantOffer[] } | null {
+    const state = store.getState();
+    const event = state.event?.pending?.event;
+    const nodeId = (state as unknown as GameState).world?.currentMap?.currentNode;
+    return event?.kind === 'village' && event.anvil && nodeId
+        ? { nodeId, variants: event.anvil.variants ?? [] }
+        : null;
+}
+
+/** Writes the run to its slot; a failed write never strands the player at the anvil. */
+function persist(store: AppStore): void {
+    try {
+        store.getState().save();
+    } catch {
+        // The visit goes on; the next work writes again.
+    }
+}
+
+/** Sets the session a work or an undo gave, and saves the bill when it changed. */
+function setWorked(store: AppStore, session: BlacksmithSession): void {
+    const before = store.getState().blacksmith?.session?.work;
+    setSession(store, session);
+    if (session.work === before) return;
+    const smithy = smithyHere(store);
+    if (!smithy) return;
+    store.setState({
+        unpaidAnvil: session.work.length > 0 ? { nodeId: smithy.nodeId, work: session.work } : undefined,
+    } as never);
+    persist(store);
 }
 
 /** Materialise the player's current die-gear into a full concrete rail. */
@@ -144,21 +181,21 @@ export function startBlacksmithForgingAction(store: AppStore): void {
 export function honeBlacksmithAction(store: AppStore, color: DieGearColor): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
-    setSession(store, engineHone(s, color));
+    setWorked(store, engineHone(s, color));
 }
 
 /** TEMPER a die (mana face → special face): onto the bill, or a loud refusal. */
 export function temperBlacksmithAction(store: AppStore, color: DieGearColor): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
-    setSession(store, engineTemper(s, color));
+    setWorked(store, engineTemper(s, color));
 }
 
 /** SWAP an offered variant gear piece in for its die: onto the bill, or a loud refusal. */
 export function swapBlacksmithAction(store: AppStore, variantId: string): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
-    setSession(store, engineSwap(s, variantId));
+    setWorked(store, engineSwap(s, variantId));
 }
 
 /** Open the card upgrade's picker: forging → upgrade-pick (or a loud refusal card). */
@@ -179,7 +216,7 @@ export function cancelBlacksmithCardUpgradeAction(store: AppStore): void {
 export function pickBlacksmithCardUpgradeAction(store: AppStore, cardId: string): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
-    setSession(store, enginePickCardUpgrade(s, cardId));
+    setWorked(store, enginePickCardUpgrade(s, cardId));
 }
 
 /** Ask for the smith's iron: forging → iron-pick (or a loud refusal card). */
@@ -207,7 +244,7 @@ export function cancelBlacksmithIronAction(store: AppStore): void {
 export function confirmBlacksmithIronAction(store: AppStore): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
-    setSession(store, engineConfirmIron(s));
+    setWorked(store, engineConfirmIron(s));
 }
 
 /** Acknowledge the open refusal: card → forging. */
@@ -221,7 +258,7 @@ export function continueBlacksmithCardAction(store: AppStore): void {
 export function undoBlacksmithAction(store: AppStore, line: BlacksmithBillLineId): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
-    setSession(store, engineUndo(s, line));
+    setWorked(store, engineUndo(s, line));
 }
 
 export interface SettleBlacksmithResult {
@@ -292,13 +329,9 @@ export function settleBlacksmithAction(store: AppStore): SettleBlacksmithResult 
             },
         } : {}),
         blacksmith: EMPTY_BLACKSMITH_SLICE,
+        unpaidAnvil: undefined,
     } as never);
-
-    try {
-        store.getState().save();
-    } catch {
-        // Persistence failures must not strand the player at the anvil.
-    }
+    persist(store);
 
     // The run log: what the visit came to, and the card upgrade as a deck change.
     const forged = outcome.honed + outcome.tempered + outcome.swapped > 0 || ironPieceId !== null;
@@ -318,8 +351,23 @@ export function settleBlacksmithAction(store: AppStore): SettleBlacksmithResult 
     };
 }
 
-/** Clears the anvil without applying anything (dev / navigation escape). */
+/**
+ * Puts a saved bill back on the bench: called with the village at its node open
+ * again. The bill is dropped when that village has no smith.
+ */
+export function restoreUnpaidAnvilAction(store: AppStore): boolean {
+    const unpaid = (store.getState() as unknown as GameState).unpaidAnvil;
+    const smithy = smithyHere(store);
+    if (!unpaid || smithy?.nodeId !== unpaid.nodeId || !beginBlacksmithAction(store, { variants: smithy.variants })) {
+        store.setState({ unpaidAnvil: undefined } as never);
+        return false;
+    }
+    setWorked(store, engineRestore(store.getState().blacksmith.session!, unpaid.work));
+    return true;
+}
+
+/** Clears the anvil and its bill without applying anything (dev / navigation escape). */
 export function abandonBlacksmithAction(store: AppStore): void {
     const prev = store.getState().blacksmith ?? EMPTY_BLACKSMITH_SLICE;
-    store.setState({ blacksmith: { ...prev, session: null } });
+    store.setState({ blacksmith: { ...prev, session: null }, unpaidAnvil: undefined } as never);
 }
