@@ -91,6 +91,19 @@ describe('the map description', () => {
         expect(tree.getByText(TEXT)).toBeTruthy();
     });
 
+    it('never opens over the lit way to the errand: it waits until the lamps are out', () => {
+        const { store } = freshRun();
+        const tree = mount(store);
+        act(() => { createAppActions(store).continueToNode(); });
+        fireEvent.press(tree.getByTestId('errand-eye'));
+        tick();
+        expect(tree.getByTestId('way-lamps')).toBeTruthy();
+        expect(tree.queryByText(TEXT)).toBeNull();
+        fireEvent.press(tree.getByTestId('errand-eye'));
+        tick();
+        expect(tree.getByText(TEXT)).toBeTruthy();
+    });
+
     it('is dismissed by a tap and does not come back unprompted after a reload', () => {
         const { tree, adapter } = arrive();
         fireEvent.press(tree.getByTestId('map-description'));

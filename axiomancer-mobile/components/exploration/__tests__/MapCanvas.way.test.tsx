@@ -180,6 +180,12 @@ describe('A4: the camera fits the whole way', () => {
         light(way);
         const over = cameraOf(r);
         expect(over.scale).toBeLessThan(before.scale);
+        // The canvas's own camera, not only the sum: the whole way and the player stand in the free part.
+        const byId = new Map(vm.nodes.map((n) => [n.id, n]));
+        const here = vm.nodes.find((n) => n.kind === 'current')!;
+        const points = [here, ...wayPathsOf(way, byId, vm.edges).flatMap((p) => p.road.points), byId.get('bw-c2')!];
+        expect(shows(before, points, vm.sheet)).toBe(false);
+        expect(shows(over, points, vm.sheet)).toBe(true);
         fireEvent.press(r.getByTestId('map-recenter'));
         light(way);
         expect(cameraOf(r).scale).toBeCloseTo(before.scale);

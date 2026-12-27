@@ -129,14 +129,17 @@ export default function ExplorationScreen() {
     }, [vm.mapId, vm.currentNodeId, arrivalOwed, anySession, inCombat, store, actions]);
     // The map's description: opens by itself once the first arrival at a map
     // has played out, later only from the map's name. It is pinned to the node
-    // it was opened on, so any move closes it.
+    // it was opened on, so any move closes it. While the errand's lamps burn it
+    // waits, so it never opens over them.
     const description = useGameState(selectMapDescription);
     const descriptionDue = useGameState(selectMapDescriptionDue);
     const here = `${vm.mapId}|${vm.currentNodeId}`;
     const [describedAt, setDescribedAt] = useState<string | null>(null);
     if (describedAt !== null && describedAt !== here) setDescribedAt(null);
+    const [litWay, setLitWay] = useState<{ key: string; way: ErrandWay } | null>(null);
+    const lampsLit = litWay !== null;
     useEffect(() => {
-        if (!descriptionDue || arrivalOwed || anySession || inCombat) return;
+        if (!descriptionDue || lampsLit || arrivalOwed || anySession || inCombat) return;
         const settle = setTimeout(() => {
             const now = store.getState();
             if (selectHasAnyActiveSession(now) || selectIsInCombat(now) || now.runOver === true) return;
@@ -144,7 +147,7 @@ export default function ExplorationScreen() {
             setDescribedAt(here);
         }, 0);
         return () => clearTimeout(settle);
-    }, [here, descriptionDue, arrivalOwed, anySession, inCombat, store]);
+    }, [here, descriptionDue, lampsLit, arrivalOwed, anySession, inCombat, store]);
 
     // The way to the first errand, and its lamps. They are lit for one errand
     // from one place: arriving at another, or a changed errand, puts them out.
@@ -157,7 +160,6 @@ export default function ExplorationScreen() {
         return way !== null && vm.nodes.some((n) => n.id === way.goal) ? way : null;
     }, [vm.nodes, world, quests]);
     const errandKey = errand === null ? null : `${here}|${errand.goal}`;
-    const [litWay, setLitWay] = useState<{ key: string; way: ErrandWay } | null>(null);
     if (litWay !== null && litWay.key !== errandKey) setLitWay(null);
     // The eye glows once the player has waited on the map without tapping a place.
     const { glowing, restart: restartWait } = useErrandGlow(errand !== null && litWay === null);
