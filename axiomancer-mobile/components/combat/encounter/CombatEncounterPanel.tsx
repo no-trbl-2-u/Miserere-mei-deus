@@ -31,7 +31,7 @@ import {
     startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll, payOffBarnacle, BARNACLE_ID,
     getFloatingDiceColors, unbrokenPayoutEvents,
     buildCombatSummary,
-    getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled, statsWithWorn,
+    getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled,
     type CombatEncounterState, type CombatOutcome, type Character, type Enemy, type CombatEvent,
     type Equipment, type GameState, type PlayLogUiEventKind,
 } from '@mechanics';
@@ -62,7 +62,7 @@ import { struckDiscard } from '@/state/presenters/paid-line.engine';
 import { fightRecorder } from '@/lib/fightRecorder';
 import { getEncounterEnemyArt } from '@/assets/images/enemies';
 import {
-    buildCombatViewModel, cardTagText, effectTipMeta, rewardCardVMs, STANCE_COLORS,
+    buildCombatViewModel, cardTagText, cardVMsFor, effectTipMeta, STANCE_COLORS,
     selectCombatLogHistory, NO_DANGERS_SEEN, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
     COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, boardGlossA11yParts,
@@ -397,7 +397,7 @@ export function CombatEncounterPanel({
     const rewardLane = useGameState((s) => s.combatReward?.laneLine ?? null);
     const spare = useGameState((s) => s.combatReward?.spare ?? null);
     const spareGift = useMemo(
-        () => (spare ? spareGiftVM(spare.reward, enemy, player ? statsWithWorn(player) : undefined) : undefined),
+        () => (spare ? spareGiftVM(spare.reward, enemy, player) : undefined),
         [spare, enemy, player],
     );
     // What the engine paid for this fight (shillings, XP, levels), for the
@@ -821,7 +821,7 @@ export function CombatEncounterPanel({
     // The elite reward's upgrade as the shared picker's one row (null hides it).
     const rewardUpgradeRows = useMemo(
         () => (rewardUpgrade && player
-            ? cardUpgradeRowsVM([rewardUpgrade.fromCardId], [...player.knownCards, ...(player.combatRewardCards ?? [])])
+            ? cardUpgradeRowsVM(player, [rewardUpgrade.fromCardId], [...player.knownCards, ...(player.combatRewardCards ?? [])])
             : null),
         [rewardUpgrade, player],
     );
@@ -1377,7 +1377,7 @@ export function CombatEncounterPanel({
                     foeArt={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
                     foeName={vm.enemy.name}
                     line={aftermathLine}
-                    offers={rewardsClaimed ? [] : rewardCardVMs(rewardOffers, live.player.baseStats)}
+                    offers={rewardsClaimed ? [] : cardVMsFor(player, rewardOffers)}
                     onPick={onRewardPick}
                     upgradeRows={rewardUpgradeRows}
                     laneLine={rewardLane}

@@ -200,6 +200,10 @@ describe('hermeticity guard: isolation (no disk in tests)', () => {
         // branch saves or opens a host that does; the branch structure is a
         // source fact, unprovable by rendering.
         'state/__tests__/resolve-saves-source.test.ts',
+        // The card-numbers guard reads the committed screens, components and
+        // presenters to prove none asks for a card but through `cardVMsFor`; a
+        // screen added later is swept with no edit to the test.
+        'state/presenters/__tests__/card-numbers-source.test.ts',
     ]);
 
     const FS_PATTERN =

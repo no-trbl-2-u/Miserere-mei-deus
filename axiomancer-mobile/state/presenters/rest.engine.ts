@@ -10,6 +10,7 @@
 
 import { ENEMY_REGISTRY, getCardById, previewRestChoiceHeal, settledEliteNodes } from '@mechanics';
 import type {
+    Character,
     RestChoiceOfferId,
     RestChoiceSession,
     WorldState,
@@ -130,7 +131,7 @@ export function eliteReturnLines(world: WorldState | null | undefined): string[]
 }
 
 export function selectRestVM(
-    state: Pick<AppStoreState, 'rest'> & { world?: WorldState | null },
+    state: Pick<AppStoreState, 'rest'> & { world?: WorldState | null; player?: Character | null },
 ): RestChoiceVM {
     const s = state.rest?.session;
     if (!s) return EMPTY_VM;
@@ -148,7 +149,7 @@ export function selectRestVM(
         disabledReason: o.disabledReason ?? null,
     }));
 
-    const upgrade = s.phase !== 'upgrade-pick' ? null : cardUpgradeRowsVM(s.upgradableCardIds, s.deckCardIds);
+    const upgrade = s.phase !== 'upgrade-pick' ? null : cardUpgradeRowsVM(state.player, s.upgradableCardIds, s.deckCardIds);
 
     const outcome: RestChoiceOutcomeVM | null = s.outcome === null ? null : {
         chosen: s.outcome.chosen,

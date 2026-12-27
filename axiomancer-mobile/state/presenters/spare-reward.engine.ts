@@ -9,11 +9,11 @@
 
 import {
     getCard, isEliteEnemy,
-    type BaseStats, type CombatEncounterState, type Enemy, type MercyLines, type SpareReward,
+    type CombatEncounterState, type Enemy, type MercyLines, type SpareReward,
 } from '@mechanics';
 
 import { foldGoods } from '@/state/presenters/cache.engine';
-import { rewardCardVMs, type CombatCardVM } from '@/state/presenters/combat-encounter.engine';
+import { cardVMsFor, type CardStatsPlayer, type CombatCardVM } from '@/state/presenters/combat-encounter.engine';
 import type { InventoryCategory } from '@/state/presenters/inventory.engine';
 import {
     SPARED_LEFT_A11Y, SPARED_LEFT_ELITE_A11Y, SPARED_LEFT_ELITE_LABEL, SPARED_LEFT_LABEL,
@@ -68,7 +68,7 @@ export interface SpareGiftVM {
 /** The face-down card's time, in milliseconds: how long it lies, then how long it burns. */
 export const SPARED_BURN = { lieMs: 3000, burnMs: 1400 } as const;
 
-function giftPicture(reward: SpareReward, stats: BaseStats | undefined): SpareGiftPicture {
+function giftPicture(reward: SpareReward, player: CardStatsPlayer | null | undefined): SpareGiftPicture {
     switch (reward.kind) {
         case 'shillings':
             return { kind: 'shillings' };
@@ -80,7 +80,7 @@ function giftPicture(reward: SpareReward, stats: BaseStats | undefined): SpareGi
         }
         case 'upgrade':
         case 'transform': {
-            const card = rewardCardVMs([reward.toCardId], stats)[0];
+            const card = cardVMsFor(player, [reward.toCardId])[0];
             // An id the library no longer holds still shows an item mark over its name.
             return card ? { kind: 'card', card } : { kind: 'item', itemId: reward.toCardId, category: 'material', sub: null };
         }
@@ -106,12 +106,12 @@ function giftWords(reward: SpareReward): string {
  *
  * @param reward - what the Spare table paid.
  * @param foe - the spared foe: an elite's finish may give a relic, so its words name no card.
- * @param stats - the player's stats with worn gear, so a gifted card prints the numbers a fight will use.
+ * @param player - the saved player, so a gifted card prints the numbers the next fight will use.
  */
-export function spareGiftVM(reward: SpareReward, foe: Pick<Enemy, 'difficulty'>, stats?: BaseStats): SpareGiftVM {
+export function spareGiftVM(reward: SpareReward, foe: Pick<Enemy, 'difficulty'>, player?: CardStatsPlayer | null): SpareGiftVM {
     const elite = isEliteEnemy(foe);
     return {
-        picture: giftPicture(reward, stats),
+        picture: giftPicture(reward, player),
         name: spareRewardValue(reward),
         giftLabel: spareGiftA11yLabel(giftWords(reward)),
         leftName: elite ? SPARED_LEFT_ELITE_LABEL : SPARED_LEFT_LABEL,

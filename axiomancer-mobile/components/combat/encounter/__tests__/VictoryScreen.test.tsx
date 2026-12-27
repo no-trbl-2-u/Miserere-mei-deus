@@ -102,7 +102,7 @@ describe('the victory screen', () => {
 
     it('after an elite, UPGRADE INSTEAD opens the shared upgrade screen and commits', () => {
         const rare = cardLibrary.find((card) => upgradeLimit(card) === 3)!.id;
-        const { onUpgrade } = mount({ upgradeRows: cardUpgradeRowsVM([rare], [rare]) });
+        const { onUpgrade } = mount({ upgradeRows: cardUpgradeRowsVM(null, [rare], [rare]) });
         expect(screen.getByText(`chance picked ${getCardById(rare)!.name}`)).toBeTruthy();
         fireEvent.press(screen.getByTestId('combat-reward-upgrade-open'));
         expect(screen.getByTestId('card-upgrade-sheet')).toBeTruthy();
