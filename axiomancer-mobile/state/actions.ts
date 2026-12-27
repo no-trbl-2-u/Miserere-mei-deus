@@ -119,6 +119,7 @@ import {
     chooseBlacksmithIronAction,
     confirmBlacksmithIronAction,
     pickBlacksmithIronWeaponAction,
+    restoreUnpaidAnvilAction,
     settleBlacksmithAction,
     continueBlacksmithCardAction,
     honeBlacksmithAction,
@@ -618,6 +619,12 @@ export interface AppActions {
     undoBlacksmith: (line: BlacksmithBillLineId) => void;
     /** Pay the bill and close the visit in one step; persists. */
     settleBlacksmith: () => SettleBlacksmithResult;
+    /**
+     * Open the smith a saved bill was left with: the village underfoot, then its
+     * anvil with the same work on it. False (and the bill dropped) when the
+     * player no longer stands there.
+     */
+    reopenUnpaidAnvil: () => boolean;
     /** Clear the anvil without applying anything (dev / escape hatch). */
     abandonBlacksmith: () => void;
 
@@ -1030,6 +1037,7 @@ export function createAppActions(store: AppStore): AppActions {
         confirmBlacksmithIron: () => confirmBlacksmithIronAction(store),
         undoBlacksmith: (line) => undoBlacksmithAction(store, line),
         settleBlacksmith: () => settleBlacksmithAction(store),
+        reopenUnpaidAnvil: () => reopenUnpaidAnvilAction(store),
         abandonBlacksmith: () => abandonBlacksmithAction(store),
         restAtVillage: () => restAtVillageAction(store),
         buyVillageCard: (cardId) => buyVillageCardAction(store, cardId),
@@ -1933,6 +1941,14 @@ function pickEventChoiceAction(store: AppStore, choiceId: string): void {
         console.error('Failed to pick event choice:', error);
         clearEventSlice(store);
     }
+}
+
+/** The village a saved bill stands at, open again with its smith (`AppActions.reopenUnpaidAnvil`). */
+function reopenUnpaidAnvilAction(store: AppStore): boolean {
+    const { unpaidAnvil, world } = store.getState() as unknown as GameState;
+    if (!unpaidAnvil) return false;
+    if (unpaidAnvil.nodeId === world.currentMap.currentNode) resolveCurrentMapEventAction(store, 'village');
+    return restoreUnpaidAnvilAction(store);
 }
 
 function dismissEventAction(store: AppStore): void {
