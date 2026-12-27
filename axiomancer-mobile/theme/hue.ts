@@ -166,6 +166,11 @@ export const HUE = {
     hzRouteSafeFailEdge: '#7a3a3a',
     hzRouteSafeFailText: '#a85a5a',
 
+    // The smith's bench: its planks, a die's place on it, the grain between
+    benchWood: '#2b1a10',
+    benchPlace: '#1a100a',
+    benchGrain: '#46301d',
+
     // The hazard road: its ground, then steps (red), lamps (blue), and the gold
     // and amber a held half shows them in.
     roadGround: '#0d0b09',
