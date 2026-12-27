@@ -392,11 +392,8 @@ const RESOLVERS = {
         await waitFor(page, 'village-anvil', `${nodeId} village anvil counter`)
         await tap(page, 'village-anvil')
         await expectPath(page, '/blacksmith', nodeId)
-        
-        await waitFor(page, 'blacksmith-leave', `${nodeId} anvil forging`)
-        await tap(page, 'blacksmith-leave')
-        await waitFor(page, 'blacksmith-claim', `${nodeId} anvil outcome`)
-        await tap(page, 'blacksmith-claim')
+        await waitFor(page, 'blacksmith-settle', `${nodeId} anvil forging`)
+        await tap(page, 'blacksmith-settle')
         await expectPath(page, '/village', nodeId)
         await waitFor(page, 'village-leave', `${nodeId} village exit`)
         await tap(page, 'village-leave')

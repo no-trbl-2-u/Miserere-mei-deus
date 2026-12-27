@@ -81,6 +81,55 @@
 
 ## Pending
 
+### [ ] [tests] `altarpiece.test.ts:62`: A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover… (PR #2439 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2439 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2439#issuecomment-8107625565). `axiomancer-mobile/components/character/__tests__/altarpiece.test.ts:62`: [tests] A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover a 300-high page with one chip row and one chip row at the phone sizes. No test passes more effects than fit, and `levelup-fit-e2e.mjs` runs with no effects.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `run-driver.test.ts:258`: `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what… (PR #2426 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `axiomancer-mobile/sim/run-driver.test.ts:258`: [tests] `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what that came to, once" case passes on the merge base too, and it is one of the two things A16 names.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:37`: A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or… (PR #2426 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `PR body:37`: [tests] A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or command in the diff runs that 48-run comparison; the single-seed case passes on the old code and the Act 1 walk is a browser script no `verify-*` gate runs.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `settings.screen.test.tsx:68`: The largest-text-size test is could-not-fail (the old lines also had no `numberOfLines`) and jest… (PR #2434 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2434 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2434#issuecomment-8105522950). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:68`: [tests][control] The largest-text-size test is could-not-fail (the old lines also had no `numberOfLines`) and jest cannot measure clipping; it is the only proof of the ticked "neither line is cut" half of the acceptance line.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `settings.engine.test.ts:32`: The ticked "neither old sentence is left in the app or its docs" names a test that only asserts the… (PR #2434 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2434 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2434#issuecomment-8105522950). `axiomancer-mobile/state/presenters/__tests__/settings.engine.test.ts:32`: [tests] The ticked "neither old sentence is left in the app or its docs" names a test that only asserts the new strings; nothing searches for the old ones. True today by grep, unproven by the test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `combat-round-e2e.mjs:391`: stageByTwoTaps throws tap-no-stage when the card stays in the hand after the second tap, which also… (PR #2438 review, 2026-12-27)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2438 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2438#issuecomment-8106929130). `axiomancer-mobile/scripts/combat-round-e2e.mjs:391`: [a2:logic][control] stageByTwoTaps throws tap-no-stage when the card stays in the hand after the second tap, which also happens on the refuse verdict that the old drag path skipped quietly; a refused round-1 card fails the run as a crash
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `CombatBoard.tsx:573`: standingFanLayout clamps shown to STAND_MIN_SLIVER, so at 375 wide with 8 or more cards the parted… (PR #2438 review, 2026-12-27)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2438 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2438#issuecomment-8106929130). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:573`: [control] standingFanLayout clamps shown to STAND_MIN_SLIVER, so at 375 wide with 8 or more cards the parted fan overhangs or sits inside STAND_EDGE, and the dock no longer clips it
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `store-actions.ts:82`: `acceptQuestStepAction` writes back only `quests` and `world`, but `acceptQuestStep` now reaches… (PR #2433 review, 2026-12-26)
 - category: debt
 - impact: 5
@@ -2889,7 +2938,7 @@
 - category: content
 - impact: 6
 - ease: 4
-- next: T call on each. (1) Since #2260, a fights-only clear meets the Creditor at level 30, not 31, and half-upgraded Blood Price wins 30% (was 55%), under the boss band (335.4, #2264): accept until Chapter 4, or plot a fix. (2) The Saint's door has no player-level check (`BW_DOOR_LEVEL` is his level only): leave, warn or gate. (3) A Breakwater hazard's scenario and intro lines are written (#2256) but never shown, since the puzzle board skips the route pick: show them or cut them. (4) Many provenance records give "Open source" as the licence and the theme's gives none; the credits sheet prints them as written: T supplies the real terms, then `node scripts/build-credits.mjs`. (5) "About 70%" for the Saint was built as the whole run, a retry after a first loss counted (68%); the first fight alone is 52% (#2266): say which was meant. (6) Against the Saint a hand can fill with Barnacles that cannot be shed (164 of 296 fights reached five or more Curses, 28 of those won): keep or soften. (7) The seven fight sounds (#2259) were picked by name, length and pitch, never heard; "win" plays at 0.75 speed, "win" and "reward" overlap on the victory screen, and "hit" plays on a self-sacrifice (#2265): listen and rule. (8) The Breakwater's four quests are one questline, so the Chronicle shows one finished errand per chapter while the Completed list shows four (#2258): one line or four. (9) The chapter-complete picture's Relics total went from 0/6 to 0/10 in #2261's re-stamp, with no cause in that diff: look once. (10) The Chronicle no longer lists a level gained, a new continent or a dialogue, and a fight row no longer shows XP (#2263; the spec named fights, falls and errands only): say if any should return. (11) The credits line for the app icon reads "Public domain (icons); SIL Open Font License 1.1 (wordmark face)" under Gustave Doré's name (`assets/images/icon.provenance.json`): split the record so the font's licence sits with the font. (12) The music switch does not mute the sound effects; only the effects volume does (#2250): keep, or tie them. (13) The Settings music hint still says "the theme under the road" (`state/presenters/settings.engine.ts`), though fights and hazards now have their own track (#2254): reword or keep. ([loop-call] for T.)
+- next: eleven are settled (spec 343, and the Saint and Barnacle calls by T, 2026-12-26); two are left for T's ears and eyes. (7) The seven fight sounds (#2259) were picked by name, length and pitch, never heard; "win" plays at 0.75 speed, "win" and "reward" overlap on the victory screen, and "hit" plays on a self-sacrifice (#2265): listen and rule. (9) The chapter-complete picture's Relics total went from 0/6 to 0/10 in #2261's re-stamp, with no cause in that diff: look once. ([loop-call] for T.)
 
 ### [x] [debt] Three loose ends the Chapter 1 pilot's builders reported (session ccfe163b, 2026-12-24)
 - category: debt

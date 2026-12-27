@@ -1,5 +1,5 @@
 /**
- * CombatEncounterPanel — the first-fight "drag a card up to play it" hint
+ * CombatEncounterPanel — the first-fight "tap a card, then tap it again" hint
  * (phase CA1a, A1-A3).
  *
  * A fresh run's empty play region and the card detail sheet both carry the one
@@ -52,7 +52,7 @@ function board(): CombatBoardProps {
 describe('the first-fight play hint', () => {
     it('A1: a fresh run shows the line on the empty play region', () => {
         mount();
-        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent(PLAY_HINT_COPY.stage);
+        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent('tap a card, then tap it again to play it');
     });
 
     it('A3: the card detail shows the same line until the first stage', () => {

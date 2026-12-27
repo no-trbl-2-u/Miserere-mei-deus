@@ -1,9 +1,9 @@
 // scripts/lib/levelup-fit.mjs
 //
-// Does the level-up sheet fit a phone, in a real browser? Reads the boxes the
-// browser drew for the sheet over the Character page and names what is cut,
-// what is under the minimum size, what scrolls and what moved. Driven by
-// `scripts/levelup-fit-e2e.mjs`.
+// Do the Character page and its level-up sheet fit a phone, in a real browser?
+// Reads the boxes the browser drew and names what is cut, what is under the
+// minimum size, what scrolls and what moved, and counts a stat icon's drawn
+// pixels. Driven by `scripts/levelup-fit-e2e.mjs`.
 
 /** The two phones the design names. */
 export const LEVELUP_VIEWPORTS = [{ width: 390, height: 844 }, { width: 360, height: 740 }]
@@ -85,4 +85,72 @@ export function readLevelUp(page, controls = LEVELUP_CONTROLS) {
             scrollers,
         }
     }, controls)
+}
+
+/** What the Character page shows whole with a point waiting and no effect, by test id. */
+export const ALTARPIECE_PLACES = [
+    'self-arch', 'self-level', 'self-identity', 'self-vitae',
+    ...['heart', 'body', 'mind'].map((s) => `self-base-arch-${s}`),
+    'ascend-bar',
+]
+
+/** The three stat icons, by test id. */
+export const STAT_GLYPHS = ['heart', 'body', 'mind'].map((s) => `self-base-arch-${s}-glyph`)
+
+/** The least share of an icon's box that is bright when the icon is drawn. */
+export const LEAST_GLYPH_SHARE = 0.03
+
+/**
+ * What is wrong with the Character page; an empty list is a fit.
+ *
+ * @param {{ page: DOMRect | null, places: Record<string, DOMRect | null>, scrollers: string[], glyphs: Record<string, number> }} seen
+ *   the page's box, each place's, what scrolls in it, and each stat icon's bright share.
+ * @returns {string[]} one line per problem.
+ */
+export function altarpieceProblems(seen) {
+    if (!seen.page) return ['the Character page is not drawn']
+    const problems = []
+    for (const id of ALTARPIECE_PLACES) {
+        const box = seen.places[id]
+        if (!box || box.width === 0 || box.height === 0) problems.push(`${id} is not drawn`)
+        else if (!inside(box, seen.page)) problems.push(`${id} is cut by the page`)
+    }
+    for (const id of STAT_GLYPHS) {
+        const share = seen.glyphs[id] ?? 0
+        if (share < LEAST_GLYPH_SHARE) problems.push(`${id} is not in the picture (${(share * 100).toFixed(1)}% bright)`)
+    }
+    for (const s of seen.scrollers) problems.push(`${s} scrolls`)
+    return problems
+}
+
+/** The share of a picture's pixels brighter than the panel behind an icon. */
+export function brightShare({ data, width, height }) {
+    let bright = 0
+    for (let i = 0; i < width * height; i += 1) {
+        const [r, g, b] = [data[i * 4], data[i * 4 + 1], data[i * 4 + 2]]
+        if (0.2126 * r + 0.7152 * g + 0.0722 * b > 120) bright += 1
+    }
+    return bright / (width * height)
+}
+
+/** Reads the boxes `altarpieceProblems` checks, in the page. */
+export function readAltarpiece(page, places = ALTARPIECE_PLACES) {
+    return page.evaluate((ids) => {
+        const visible = (id) => [...document.querySelectorAll(`[data-testid="${id}"]`)]
+            .find((el) => el.getBoundingClientRect().width > 0) ?? null
+        const rect = (el) => {
+            if (!el) return null
+            const { x, y, width, height } = el.getBoundingClientRect()
+            return { x, y, width, height }
+        }
+        const root = visible('self-page')
+        const scrolls = (el) => {
+            const { overflowY } = getComputedStyle(el)
+            return (overflowY === 'auto' || overflowY === 'scroll') && el.scrollHeight > el.clientHeight + 1
+        }
+        const scrollers = root
+            ? [...root.querySelectorAll('*')].filter(scrolls).map((el) => el.getAttribute('data-testid') ?? 'the Character page')
+            : []
+        return { page: rect(root), places: Object.fromEntries(ids.map((id) => [id, rect(visible(id))])), scrollers }
+    }, places)
 }

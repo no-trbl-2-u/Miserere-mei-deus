@@ -7,19 +7,21 @@
  * engine NEVER reads `GameState`. The slice seeds the session from the
  * player's current rail (`player.dieGear`, materialised to a concrete
  * rail) and the player's spendable currency (the PLACEHOLDER budget unit
- * the host maps to ◆/souls). At claim it writes
- * `outcome.rail` back to `Character.dieGear` and deducts `outcome.spent`
- * from the wallet (floors at 0 — the anvil charges, it never indebts).
+ * the host maps to ◆/souls). Everything bought waits on the session's bill,
+ * line by line, and any of it can be taken back; the one way out
+ * (`settleBlacksmithAction`) pays it, writes `outcome.rail` back to
+ * `Character.dieGear` and closes the visit (the wallet floors at 0 — the
+ * anvil charges, it never indebts).
  *
  * Cap-violating OR unaffordable upgrades are refused LOUDLY by the engine
  * (a refusal card, rail + budget untouched); the slice just relays them.
  *
  * The anvil also upgrades one card a visit (Phase UP1e): the session is
- * seeded with the deck (`buildCombatDeck`), and the claim swaps the one
+ * seeded with the deck (`buildCombatDeck`), and the settle swaps the one
  * picked copy through `replaceCard`, the rest site's split.
  *
  * At a smith who sells his own iron the session is also seeded with
- * `ironOfferFor`, and the claim swaps and charges through `applyIronTrade`.
+ * `ironOfferFor`, and the settle swaps and charges through `applyIronTrade`.
  */
 
 import type { GameState } from '@mechanics';
@@ -30,8 +32,8 @@ import {
     temperBlacksmith as engineTemper,
     swapBlacksmith as engineSwap,
     continueBlacksmithCard as engineContinueCard,
-    leaveBlacksmith as engineLeave,
-    claimBlacksmithOutcome as engineClaim,
+    undoBlacksmith as engineUndo,
+    settleBlacksmith as engineSettle,
     chooseBlacksmithCardUpgrade as engineChooseCardUpgrade,
     cancelBlacksmithCardUpgrade as engineCancelCardUpgrade,
     pickBlacksmithCardUpgrade as enginePickCardUpgrade,
@@ -47,6 +49,7 @@ import {
     DIE_GEAR_COLORS,
 } from '@mechanics';
 import type {
+    BlacksmithBillLineId,
     BlacksmithSession,
     BlacksmithVariantOffer,
     DieGearColor,
@@ -89,7 +92,7 @@ export interface BeginBlacksmithOptions {
     variants?: readonly BlacksmithVariantOffer[];
     /**
      * Spendable budget for the visit. Defaults to the player's currency
-     * (the wallet the claim deducts from — keeps affordability honest).
+     * (the wallet the settle deducts from — keeps affordability honest).
      */
     budget?: number;
     seed?: number;
@@ -137,21 +140,21 @@ export function startBlacksmithForgingAction(store: AppStore): void {
     setSession(store, engineBegin(s));
 }
 
-/** HONE a die (add a mana face). forging → card (success or loud refusal). */
+/** HONE a die (add a mana face): onto the bill, or a loud refusal. */
 export function honeBlacksmithAction(store: AppStore, color: DieGearColor): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
     setSession(store, engineHone(s, color));
 }
 
-/** TEMPER a die (mana face → special face). forging → card. */
+/** TEMPER a die (mana face → special face): onto the bill, or a loud refusal. */
 export function temperBlacksmithAction(store: AppStore, color: DieGearColor): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
     setSession(store, engineTemper(s, color));
 }
 
-/** SWAP an offered variant gear piece in for its die. forging → card. */
+/** SWAP an offered variant gear piece in for its die: onto the bill, or a loud refusal. */
 export function swapBlacksmithAction(store: AppStore, variantId: string): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
@@ -172,7 +175,7 @@ export function cancelBlacksmithCardUpgradeAction(store: AppStore): void {
     setSession(store, engineCancelCardUpgrade(s));
 }
 
-/** Upgrade the picked card: upgrade-pick → card. Must be one of `upgradableCardIds`. */
+/** Upgrade the picked card: upgrade-pick → forging, onto the bill. Must be one of `upgradableCardIds`. */
 export function pickBlacksmithCardUpgradeAction(store: AppStore, cardId: string): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
@@ -200,28 +203,28 @@ export function cancelBlacksmithIronAction(store: AppStore): void {
     setSession(store, engineCancelIron(s));
 }
 
-/** Agree the trade: iron-confirm → card. The swap itself waits for the claim. */
+/** Agree the trade: iron-confirm → forging, onto the bill. The swap itself waits for the settle. */
 export function confirmBlacksmithIronAction(store: AppStore): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
     setSession(store, engineConfirmIron(s));
 }
 
-/** Acknowledge the open result/refusal flash: card → forging. */
+/** Acknowledge the open refusal: card → forging. */
 export function continueBlacksmithCardAction(store: AppStore): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
     setSession(store, engineContinueCard(s));
 }
 
-/** Leave the anvil, sealing the ledger: forging → outcome. */
-export function leaveBlacksmithAction(store: AppStore): void {
+/** Take back the last work on one line of the bill, and its shillings. */
+export function undoBlacksmithAction(store: AppStore, line: BlacksmithBillLineId): void {
     const s = store.getState().blacksmith?.session;
     if (!s) return;
-    setSession(store, engineLeave(s));
+    setSession(store, engineUndo(s, line));
 }
 
-export interface ClaimBlacksmithResult {
+export interface SettleBlacksmithResult {
     applied: boolean;
     spent: number;
     honed: number;
@@ -233,7 +236,7 @@ export interface ClaimBlacksmithResult {
     ironPieceId: string | null;
 }
 
-const NOOP_CLAIM: ClaimBlacksmithResult = Object.freeze({
+const NOOP_SETTLE: SettleBlacksmithResult = Object.freeze({
     applied: false,
     spent: 0,
     honed: 0,
@@ -244,19 +247,20 @@ const NOOP_CLAIM: ClaimBlacksmithResult = Object.freeze({
 });
 
 /**
- * Confirms the ledger and applies the outcome to the engine `GameState`:
+ * The one way out: pays the bill and closes the visit in one step.
  * `outcome.rail` is written to `Character.dieGear`, `outcome.spent` is
  * deducted from the wallet (floors at 0), a card upgrade swaps exactly one
  * owned copy for its upgraded id, and an iron trade swaps the weapons and
- * charges its own price (`applyIronTrade`). Clears the slice and persists.
+ * charges its own price (`applyIronTrade`). An empty bill leaves the player as
+ * they came. Clears the slice and persists. Nothing happens while a card or a
+ * weapon is being picked, or a refusal is open.
  */
-export function claimBlacksmithOutcomeAction(store: AppStore): ClaimBlacksmithResult {
+export function settleBlacksmithAction(store: AppStore): SettleBlacksmithResult {
     const s = store.getState().blacksmith?.session;
-    if (!s || !s.outcome) return NOOP_CLAIM;
-    const done = engineClaim(s);
-    if (done.phase !== 'done') return NOOP_CLAIM;
+    if (!s) return NOOP_SETTLE;
+    const outcome = engineSettle(s).outcome;
+    if (!outcome) return NOOP_SETTLE;
 
-    const outcome = s.outcome;
     const state = store.getState() as unknown as GameState;
     let player = state.player;
 
@@ -278,19 +282,22 @@ export function claimBlacksmithOutcomeAction(store: AppStore): ClaimBlacksmithRe
         }
     }
 
+    const worked = s.work.length > 0;
     store.setState({
-        player: {
-            ...player,
-            currency: Math.max(0, player.currency - outcome.spent),
-            dieGear: outcome.rail,
-        },
+        ...(worked ? {
+            player: {
+                ...player,
+                currency: Math.max(0, player.currency - outcome.spent),
+                dieGear: outcome.rail,
+            },
+        } : {}),
         blacksmith: EMPTY_BLACKSMITH_SLICE,
     } as never);
 
     try {
         store.getState().save();
     } catch {
-        // Persistence failures must not strand the player on the ledger.
+        // Persistence failures must not strand the player at the anvil.
     }
 
     // The run log: what the visit came to, and the card upgrade as a deck change.
