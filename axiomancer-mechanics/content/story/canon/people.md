@@ -39,7 +39,7 @@ the cast is in the overview's cast tables.
 - **His body.** An old man, very thin, with a shadow, a lamplighter's pole
   across his knees, palms scored by the chain, the left thumbnail split by
   the winch (N:1339, N:1359). He casts a shadow because he has stood under no
-  piece since the fall (canon, 2026-12-21). His pole is the one
+  piece since the fall (canon, 2026-12-21; T, 2026-12-27). His pole is the one
   missing from the east stairs, where forty-one of forty-two lean by the door
   (Overview, Chapter 4 facts; N:1319).
 
@@ -114,7 +114,7 @@ the cast is in the overview's cast tables.
   him nothing (N:161).
 - **His shadow left because he stood under a piece,** where nothing casts one
   (N:245; `the-lamp.md`). It stayed with his father rather than going to the
-  sea (canon, 2026-12-21).
+  sea (canon, 2026-12-21; T, 2026-12-27).
 - **After the keep goes dark** the son is still behind the gate and the
   serjeant still brings the bread (canon, 2026-12-21). Whether the son
   recovers out of the light is not decided and nothing in Act 1 needs it.
