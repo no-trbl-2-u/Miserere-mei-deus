@@ -22,6 +22,7 @@ import { describe, expect, it, jest } from '@jest/globals';
 
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { clearPending, prunePending, type CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
+import { PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -105,6 +106,21 @@ describe('CombatEncounterPanel — drag commit budget', () => {
             expect(commitsOf(commits, () => board().drag.end(-1, -1))).toBe(1);
             // Unstaging is one commit too.
             expect(commitsOf(commits, () => board().onUnstage(card.uid))).toBe(1);
+        } finally {
+            jest.useRealTimers();
+        }
+    });
+});
+
+describe('CombatEncounterPanel — the dragged card says why it is stuck', () => {
+    it('a limit-shut card in hand carries the limit tag on its ghost, not its own tag', () => {
+        jest.useFakeTimers();
+        try {
+            const { board } = mountLiveBoard();
+            const base = board().vm.hand[0];
+            const card = { ...base, play: { ...base.play, freeBlock: { shut: true }, paidBlock: { shut: true }, shutBy: 'limit' } } as unknown as typeof base;
+            act(() => { board().drag.begin({ type: 'card', from: 'hand', uid: card.uid, card }, 100, 600); });
+            expect(screen.getByText(PROGRAM_COPY.stuckLimit, { includeHiddenElements: true })).toBeTruthy();
         } finally {
             jest.useRealTimers();
         }
