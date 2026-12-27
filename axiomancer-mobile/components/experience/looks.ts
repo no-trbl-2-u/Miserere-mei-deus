@@ -77,11 +77,11 @@ export const LOOKS: Record<PlaceId, Look> = {
     'P-02': 'vellum', // Spoils: CONTINUE
     'P-03': 'vellum', // Spoils: card offer panel
     'P-04': 'vellum', // Spoils: TAKE NOTHING / TAKE CARD
-    'F-01': 'brass', // Self: portrait frame
-    'F-02': 'brass', // Self: level badge
-    'F-03': 'brass', // Self: HEART / BODY / MIND tiles
+    'F-01': 'normal', // Self: retired: the portrait stands in the altarpiece's arch; id kept so the catalog stays stable
+    'F-02': 'normal', // Self: retired: the level is the arch's medallion; id kept
+    'F-03': 'normal', // Self: retired: HEART / BODY / MIND are small arches; id kept
     'F-04': 'normal', // Self: HAZARD DECK link
-    'F-05': 'brass', // Self: section headings and divider
+    'F-05': 'normal', // Self: retired: the altarpiece has no headings or dividers; id kept
     'F-06': 'brass', // Self: VITAE pool bar
     'L-01': 'vellum', // Ledger: section headings and dividers
     'B-01': 'normal', // Satchel: purse
@@ -151,11 +151,11 @@ export const PLACE_PIECES: Record<PlaceId, readonly KitPiece[]> = {
     'P-02': ['action-button-vellum'],
     'P-03': ['modal-panel-vellum'],
     'P-04': ['action-button-vellum'],
-    'F-01': ['character-portrait-frame'],
-    'F-02': ['level-badge-dark'],
-    'F-03': ['stat-tile'],
+    'F-01': [],
+    'F-02': [],
+    'F-03': [],
     'F-04': [],
-    'F-05': ['section-header-dark-star', 'section-header-dark-quatrefoil', 'divider-ornate-brass', 'nav-count-shield-dark'],
+    'F-05': [],
     'F-06': ['combat-vitae-track', 'combat-vitae-fill'],
     'L-01': ['section-header-vellum-star', 'section-header-vellum-leaf', 'divider-ornate-ink', 'divider-plain-ink', 'divider-short-ink'],
     'B-01': [],

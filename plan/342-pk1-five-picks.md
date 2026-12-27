@@ -119,7 +119,7 @@ Agents' default, not T's pick. [T to confirm #2]
 - **The second tap counts once the card has finished standing** (about a fifth of a second), so a double tap cannot play a card by accident.
 - **When no die could power it**, the second tap plays it free at once, by the same rule as a drop today (D126). When neither line can be played, it is refused as a drop is today.
 - **A drag starts on movement**, standing or not. Details open only if the finger stayed still for 450 ms, the hold the dice already use.
-- **No gold and no label** on a standing card: T, "don't highlight the cards/dice". [T to confirm #3]
+- **No gold and no label** on a standing card: T, "don't highlight the cards/dice". Accepted at merge (default).
 - Tapping a staged card still takes it back, and a drag to the board or to SCRAP works as before.
 - For a screen reader each card has three actions: stand, stage and read. Staging needs no gesture.
 - The first how-to line says "drag a card up to play it". Draft: "tap a card, then tap it again to play it". [T to confirm #7]
@@ -179,24 +179,10 @@ These are open, and nothing here answers them. A build that reaches one leaves t
 
 ## Acceptance
 
-- **A1** For each step of the Breakwater questline, the place the errand wants is the one the design names, before and after its objective is met. A quest with no place returns none.
-- **A2** From every place on the Breakwater, at every step, the way ends at the goal or at the last place before a shut road, uses the fewest steps, and crosses the sea cave where the camp needs it.
 - **A3** Touching the eye lights lamps on every road of the way and no other, bends followed, and marks the goal. A second touch, or arriving at another place, puts them out. The card's own tap still opens the memoir.
 - **A4** The lamp layer stays inside the raster budget test at full zoom on every map, and the camera fits the whole way inside the free part of the screen.
 - **A5** At 390 by 844 and 360 by 740 the errand shows on two lines, and the eye, RECENTRE and the travel panel do not overlap.
 - **A6** The aura shows after 12 seconds without a tap on a place, not before. A tap on a place restarts the wait and a drag does not. It is steady with reduced motion.
-- **A7** In a browser at 390 by 844 and 360 by 740, COMMIT and all six plus and minus buttons are whole on screen the moment the sheet opens, before and after a point is spent, and nothing scrolls.
-- **A8** COMMIT is disabled until every point is spent and then allocates exactly what is shown. The discard question works as before.
-- **A9** The sheet covers the whole page however short the page behind it is.
-- **A10** The altarpiece shows name, level, XP, VITAE and three stats whole at both sizes without scrolling, with no effect, and scrolls when there are more effects than fit.
-- **A11** A test draws all 15 portraits in the arch: none is cut by it, each names its pose, and a new portrait with no pose fails.
-- **A12** The beads lit match the XP share, and a screen reader hears name, level, XP, VITAE and stats.
-- **A13** Ascend shows for a waiting point and for a ready level, does what today's two strips do, and is absent otherwise. The stat icons are in the browser picture.
-- **A14** On the victory screen, on the reopened card pick and in the shop's removal list, the buttons are in view at 360 by 740 with the longest page the fixtures make.
-- **A15** The six rows of the touch table hold, driven through the real gestures. A second tap before the card has stood does nothing.
-- **A16** For 1 to 7 cards, the standing card is whole, no covered card shows less than 20 points, and it covers no die.
-- **A17** A tapped card and a dropped card get the same result in every row of `resolveCardDrop`'s test table, and a staged card sits where it did.
-- **A18** A screen reader can stand, stage and read a card with no gesture. The combat walk plays a card by two taps in a browser.
 - **A19** The tag and the struck DISCARD show when, and only when, the die line is refused for its discard. The card then plays free with a matching die lit.
 - **A20** A missed die draws a hole and no cube, a spent one a dimmed cube, for every colour. In grey tones a miss and a spent die still differ in shape.
 - **A21** Nothing on the fight screen says FREE plays still work, with a dead tray, all missed, or a card staged. END's own line stays.
@@ -210,7 +196,7 @@ Each has a default. T's merge accepts the default.
 
 1. [T to confirm #1] How long before the eye glows. Default: 12 seconds.
 2. [T to confirm #2] Whether the finishing buttons also stay in view on the card pick and the shop's removal list. Default: yes. Or: only the level-up screen.
-3. [T to confirm #3] Whether "don't highlight the cards/dice" also means no gold on a standing card. Default: yes, it only stands. Or: a gold edge while it stands.
+3. Accepted at merge (default): Whether "don't highlight the cards/dice" also means no gold on a standing card. Default: yes, it only stands. Or: a gold edge while it stands.
 4. [T to confirm #4] Whether "don't add the text" also means today's line above the dice, and the same words under a staged card, go. Default: both go. Or: today's line stays.
 5. [T to confirm #5] Where a banked die sits. Default: a small second shelf above the first. Or: at the end of the same shelf.
 6. [T to confirm #6] The shelf's picture. Default: drawn in code until T makes one.
@@ -219,25 +205,15 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 24 open · 0 closed · next A25
+Measure: 10 open · 14 closed · next A25
 
-- [ ] **342.1** Which place the errand wants, and the way there · S · closes A1, A2 · needs — · alias: PK1a
-  - Owns: the new `quest-way.ts`, its tests and its exports. No screen changes.
-- [ ] **342.2** The eye lights lamps to the errand · M · closes A3, A4, A5 · needs 342.1 · alias: PK1b
+- [ ] **342.2** The eye lights lamps to the errand · M · closes A3, A4, A5 · needs — · alias: PK1b
   - Owns: the eye and the two-line errand in `QuestTracker.tsx`, the new `WayLamps.tsx`, its mount and the pull-back in `MapCanvas.tsx`, the wiring in `app/(tabs)/exploration/index.tsx`, `docs/playtest-guides/map.md`, the tracker lines of `docs/game-model.md`.
 - [ ] **342.3** The eye glows when the player waits · S · closes A6 · needs 342.2 · alias: PK1c
   - Owns: the wait and the aura, beside the eye. Wait time as one named constant.
-- [ ] **342.4** Level up is a triptych with COMMIT always in view · M · closes A7, A8, A9 · needs — · alias: PK1d
-  - Owns: `LevelUpModal.tsx`, the new `StatArch.tsx` in place of `StanceRow.tsx`, and the sheet's mount in `app/(tabs)/character/index.tsx`. Adds a smoke route with a point to spend.
-- [ ] **342.5** The Character screen is an altarpiece · M · closes A10, A11, A12, A13 · needs 342.4 · alias: PK1e
-  - Owns: `app/(tabs)/character/index.tsx`, a new `components/character/` with the arch, beads and Ascend bar, the pose word in `assets/images/portraits/index.ts`, the baked backings, the growing move. Removes `AscendStrip.tsx`, `LevelReadyStrip.tsx` and what only this screen used.
-- [ ] **342.6** The finishing buttons stay in view on the card pick and the removal list · S · closes A14 · needs — · alias: PK1f
-  - Owns: the foot of `CombatRewardsOverlay.tsx` on the dark ground, the removal list in `app/village/shop.tsx`. Not the vellum offer, the smith or the satchel.
-- [ ] **342.7** Tap stands a card, tap again plays it · M · closes A15, A16, A17, A18 · needs — · alias: PK1g
-  - Owns: `cardGestureFor`, `FanCard`, the dock's clipping, `standingFanLayout` and `resolveCardTap` in `CombatBoard.tsx`, the first hint in `play-hint.copy.ts`, `scripts/combat-round-e2e.mjs`, `docs/playtest-guides/combat.md`. New words, so T merges the PR by hand.
-- [ ] **342.8** Nothing left to discard says so · S · closes A19 · needs 342.7 · alias: PK1h
+- [ ] **342.8** Nothing left to discard says so · S · closes A19 · needs — · alias: PK1h
   - Owns: the tag on the standing card and the drag ghost, the struck DISCARD, its words in `PROGRAM_COPY`, and the comment on `resolveCardDrop` that still calls the case open. New words, so T merges the PR by hand.
-- [ ] **342.9** A miss drops in its hole · M · closes A20, A21, A22, A23 · needs 342.7 · alias: PK1i
+- [ ] **342.9** A miss drops in its hole · M · closes A20, A21, A22, A23 · needs — · alias: PK1i
   - Owns: `DiceRow`, the new shelf component, the hole in `CombatDie.tsx`, the drop in `RollingDie.tsx`, and two lines of `DEAD_TRAY_COPY`. The hazard dice do not change.
-- [ ] **342.10** T tries the five on a phone (attended) · S · closes A24 · needs 342.3, 342.5, 342.6, 342.8, 342.9 · alias: PK1j
+- [ ] **342.10** T tries the five on a phone (attended) · S · closes A24 · needs 342.3, 342.8, 342.9 · alias: PK1j
   - T opens the map, levels up once and plays one fight on a preview build.

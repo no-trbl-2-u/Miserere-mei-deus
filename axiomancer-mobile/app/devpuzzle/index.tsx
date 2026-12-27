@@ -1,7 +1,7 @@
 /**
  * Dev-only HAZARD PUZZLES board, full-screen like `/hazard`: the three demo
  * puzzles and the labelled candidates grouped easy, medium and hard, the
- * live route select, the live hazard board under its clock and the outcome.
+ * live route select, the live puzzle board under its clock and the outcome.
  * Gated to dev-tools builds (dev and preview); production renders nothing.
  *
  * Route: /devpuzzle. Optional `?id=<demo id>` opens a demo, `&route=safe|risk`

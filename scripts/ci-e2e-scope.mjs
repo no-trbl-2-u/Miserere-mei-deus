@@ -67,7 +67,7 @@ function classifyMobilePath(path, result) {
         /^axiomancer-mobile\/components\/(?:DebugHazard|HazardGate)/,
         /^axiomancer-mobile\/state\/hazard\//,
         /^axiomancer-mobile\/state\/(?:e2e|presenters)\/.*hazard/i,
-        /^axiomancer-mobile\/scripts\/hazard-e2e\.mjs$/,
+        /^axiomancer-mobile\/scripts\/(?:hazard-e2e\.mjs|lib\/hazard-[^/]+)$/,
     ]
     const combat = [
         /^axiomancer-mobile\/app\/combat-encounter\//,

@@ -55,6 +55,7 @@ import { upgradePhrase } from '@/state/presenters/card-upgrade.copy';
 import { keywordGloss, keywordsInText } from '@/state/combat/keywords';
 import { detailStats, STANCE_COLORS } from '@/state/presenters/combat-encounter.engine';
 import { freezeViewModel } from '@/state/presenters/freeze';
+import { cardLane } from '@/state/presenters/lane-set.engine';
 import type { AppStoreState } from '@/state/store';
 
 // ---------------------------------------------------------------------------
@@ -377,7 +378,7 @@ function deckCardVM(cardId: string, count: number): DeckCardVM | null {
         stacksText: detail.stacksText,
         keywords: detail.keywords.map((k) => ({ ...k })),
         flavor: sourceCard.description || null,
-        a11yLabel: `${[projected.name, rarity.label, upgradePhrase(sourceCard.id), stanceLabel].filter(Boolean).join(', ')} ${cardType}${copies}`,
+        a11yLabel: `${[projected.name, rarity.label, upgradePhrase(sourceCard.id), cardLane(cardId)?.name, stanceLabel].filter(Boolean).join(', ')} ${cardType}${copies}`,
     };
 }
 

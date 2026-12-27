@@ -1,28 +1,45 @@
 /**
- * LevelUpModal — "the ledger opens"
+ * LevelUpModal: "the ledger opens".
  *
- * Full-screen non-tap-out-dismissible stat-allocation modal. Three
- * stance rows (HEART / BODY / MIND) with ± controls, derived-preview
- * ribbon (ATK / SKL / DEF), reset link, COMMIT primary + "keep
- * deliberating" ghost, plus the discard-confirm inset when the player
- * cancels mid-allocation.
+ * A sheet over the whole page, not dismissed by a tap outside. Three arched
+ * panels (HEART, BODY, MIND) with a plus and a minus each stand between
+ * POINTS REMAINING and the VITAE the spend buys; COMMIT and "keep
+ * deliberating" sit in a fixed foot from the moment it opens, so they never
+ * move and never fall off the screen. The sheet does not scroll: on a short
+ * screen the quote goes first, then the summary line, then the arches shorten
+ * (`levelUpSheetLayout`). Cancelling mid-allocation asks before the marks fade.
  *
- * Mounted from `app/(tabs)/character/index.tsx` when the `<AscendStrip>`
- * tap fires. State (`spent: { heart, body, mind }`) lives locally
- * until COMMIT, then the engine's `actions.allocateStatPoint(stat)`
- * fires N times to materialize the allocations.
+ * Mounted beside the Character page (not inside its scroll view) when the
+ * Ascend bar is tapped. Given the page's three small arches (`growFrom`), its
+ * panels grow out of them in about half a second while the rest of the sheet
+ * fades in; with reduced motion it just opens. State (`spent: { heart, body, mind }`) lives
+ * locally until COMMIT, then the parent fires the engine's
+ * `actions.allocateStatPoint(stat)` once per point.
  */
 
-import React, { useCallback, useMemo, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { Pressable, Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { previewStatAllocation } from '@mechanics';
 
-import { StanceRow, type LevelStance } from '@/components/levelup/StanceRow';
+import { FitText } from '@/components/FitText';
+import { GrowingPanel, type PanelRect } from '@/components/levelup/GrowingPanel';
+import { StatArch, type LevelStance } from '@/components/levelup/StatArch';
+import { ARCH_GAP, SHEET_ROWS, SHEET_SIDE_PAD, levelUpSheetLayout, triptychRects } from '@/components/levelup/levelUpLayout';
 import { pickFlavor } from '@/components/levelup/levelUpFlavor';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 import { STANCES } from '@/state/presenters/stances';
 
+/** The name's size, and the least it steps down to before it fits one line. */
+const TITLE_SIZE = 28;
+const TITLE_FLOOR = 16;
+/** Outside a safe-area provider (a test, a preview) the sheet pads by nothing. */
+const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
+/** How long the small arches take to grow into the panels. */
+export const GROW_MS = 500;
 
 export interface LevelUpModalProps {
     characterName: string;
@@ -33,9 +50,13 @@ export interface LevelUpModalProps {
     summary?: string;
     /** Base-stat values BEFORE the allocation session. */
     current: { heart: number; body: number; mind: number };
+    /** The page's size, so the sheet's first frame is already the right one. */
+    room?: { width: number; height: number };
+    /** The page's three small arches (HEART, BODY, MIND) as they stand on it. */
+    growFrom?: readonly PanelRect[];
     /**
-     * Called once per allocation; the parent dispatches the engine
-     * action. The modal manages local `spent` state until COMMIT.
+     * Called once on COMMIT with every point placed; the parent dispatches the
+     * engine action. The modal manages local `spent` state until then.
      */
     onCommit: (spent: { heart: number; body: number; mind: number }) => void;
     /** Called when the player taps "keep deliberating" without spending. */
@@ -50,6 +71,8 @@ export function LevelUpModal({
     totalPoints,
     summary,
     current,
+    room: page,
+    growFrom,
     onCommit,
     onCancel,
 }: LevelUpModalProps) {
@@ -87,7 +110,7 @@ export function LevelUpModal({
     }, [sumSpent, onCancel]);
 
     const handleDiscardConfirm = useCallback(() => {
-        // Step back — discard local pending allocations + dismiss modal.
+        // Step back: discard local pending allocations and dismiss the sheet.
         setSpent({ heart: 0, body: 0, mind: 0 });
         setShowDiscard(false);
         onCancel();
@@ -108,107 +131,170 @@ export function LevelUpModal({
     const vitaeGain = previewStatAllocation(current, toLevel, spent).maxHealth
         - previewStatAllocation(current, toLevel, { heart: 0, body: 0, mind: 0 }).maxHealth;
 
+    // The sheet's own size decides the layout: the window until it is laid
+    // out, then what it measured (the page under the header, above the dock).
+    const window = useWindowDimensions();
+    const [size, setSize] = useState<{ width: number; height: number } | null>(page ?? null);
+    const onLayout = useCallback((e: LayoutChangeEvent) => {
+        const { width, height } = e.nativeEvent.layout;
+        setSize((prev) => (prev && prev.width === width && prev.height === height ? prev : { width, height }));
+    }, []);
+    const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
+    const room = {
+        width: size?.width ?? window.width,
+        height: size?.height ?? window.height,
+        insetTop: insets.top,
+        hasSummary: Boolean(summary),
+    };
+    const layout = levelUpSheetLayout(room);
+    const panels = triptychRects(room, layout);
+
+    // The growing move: once, when the sheet opens.
+    const reducedMotion = useReducedMotion();
+    const [growing, setGrowing] = useState(Boolean(growFrom) && !reducedMotion);
+    const progress = useSharedValue(growing ? 0 : 1);
+    useEffect(() => {
+        if (!growing) return undefined;
+        progress.value = withTiming(1, { duration: GROW_MS, easing: Easing.out(Easing.cubic) });
+        const done = setTimeout(() => {
+            progress.value = 1;
+            setGrowing(false);
+        }, GROW_MS + 60);
+        return () => clearTimeout(done);
+    }, [growing, progress]);
+    const fade = useAnimatedStyle(() => ({ opacity: progress.value }));
+
     const styles = useStyles();
 
     return (
-        <View style={styles.root} testID="levelup-modal">
+        <View
+            style={[styles.root, { paddingTop: insets.top }]}
+            onLayout={onLayout}
+            testID="levelup-modal"
+        >
+            <Animated.View style={[styles.ground, fade]} pointerEvents="none" />
             {/* Top binder */}
-            <View style={styles.topBinder}>
+            <Animated.View style={[styles.topBinder, fade]}>
                 <Text style={styles.binderGlyphs}>{'✠ ✠ ✠ ✠ ✠ ✠ ✠ ✠ ✠ ✠'}</Text>
-            </View>
+            </Animated.View>
 
-            <ScrollView
-                style={styles.scroll}
-                contentContainerStyle={styles.scrollContent}
-                showsVerticalScrollIndicator={false}
-            >
-                <Text style={styles.eyebrow}>✠ THE LEDGER OPENS</Text>
+            {/* The panels grow from below the body's edge, so it clips only once they stand. */}
+            <View style={[styles.body, growing && styles.bodyGrowing]} testID="levelup-modal-body">
+                <Animated.View style={fade}>
+                    <Text style={styles.eyebrow}>✠ THE LEDGER OPENS</Text>
 
-                {/* Level transition */}
-                <View style={styles.levelRow}>
-                    <Text style={styles.levelFromLabel}>
-                        level {fromLevel}
-                    </Text>
-                    <View style={styles.levelHairline} />
-                    <Text style={styles.levelToLabel}>
-                        level {toLevel}
-                    </Text>
-                </View>
+                    {/* Level transition */}
+                    <View style={styles.levelRow}>
+                        <Text style={styles.levelFromLabel}>
+                            level {fromLevel}
+                        </Text>
+                        <View style={styles.levelHairline} />
+                        <Text style={styles.levelToLabel}>
+                            level {toLevel}
+                        </Text>
+                    </View>
 
-                {summary ? (
-                    <Text style={styles.summary} testID="levelup-modal-summary">
-                        {summary}
-                    </Text>
-                ) : null}
+                    {summary && layout.showSummary ? (
+                        <Text style={styles.summary} numberOfLines={1} testID="levelup-modal-summary">
+                            {summary}
+                        </Text>
+                    ) : null}
 
-                {/* Title */}
-                <Text style={styles.title}>{characterName.toUpperCase()}</Text>
-
-                {/* Chronicle flavor */}
-                <Text style={styles.flavor}>“{flavor}”</Text>
-
-                {/* Points-remaining strip */}
-                <View
-                    style={[
-                        styles.pointsStrip,
-                        fullyAllocated && styles.pointsStripLit,
-                    ]}
-                    testID="levelup-modal-points-strip"
-                >
-                    <Text style={styles.pointsLabel}>POINTS REMAINING</Text>
-                    <Text
-                        style={[
-                            styles.pointsValue,
-                            fullyAllocated && styles.pointsValueLit,
-                        ]}
-                    >
-                        {remaining} / {totalPoints}
-                    </Text>
-                </View>
-
-                {/* Three stance rows */}
-                <View style={styles.stanceRows}>
-                    {STANCES.map((stance) => (
-                        <StanceRow
-                            key={stance}
-                            stance={stance}
-                            current={current[stance]}
-                            spent={spent[stance]}
-                            canInc={remaining > 0}
-                            canDec={spent[stance] > 0}
-                            onInc={() => onInc(stance)}
-                            onDec={() => onDec(stance)}
+                    {/* Title */}
+                    <View style={styles.titleRow}>
+                        <FitText
+                            text={characterName.toUpperCase()}
+                            style={styles.title}
+                            nominal={TITLE_SIZE}
+                            floor={TITLE_FLOOR}
+                            letterSpacing={TYPE_ROLES.title.letterSpacing}
+                            numberOfLines={1}
+                            testID="levelup-modal-title"
                         />
+                    </View>
+
+                    {/* Chronicle flavor */}
+                    {layout.showQuote && (
+                        <Text style={styles.flavor} numberOfLines={2} testID="levelup-modal-quote">
+                            “{flavor}”
+                        </Text>
+                    )}
+
+                    {/* Points-remaining strip */}
+                    <View
+                        style={[
+                            styles.pointsStrip,
+                            fullyAllocated && styles.pointsStripLit,
+                        ]}
+                        testID="levelup-modal-points-strip"
+                    >
+                        <Text style={styles.pointsLabel}>POINTS REMAINING</Text>
+                        <Text
+                            style={[
+                                styles.pointsValue,
+                                fullyAllocated && styles.pointsValueLit,
+                            ]}
+                        >
+                            {remaining} / {totalPoints}
+                        </Text>
+                    </View>
+                </Animated.View>
+
+                {/* The triptych */}
+                <View style={styles.triptych} testID="levelup-modal-triptych">
+                    {STANCES.map((stance, i) => (
+                        <GrowingPanel key={stance} from={growFrom?.[i]} to={panels[i]} progress={progress}>
+                            <StatArch
+                                stance={stance}
+                                current={current[stance]}
+                                spent={spent[stance]}
+                                width={layout.archWidth}
+                                height={layout.archHeight}
+                                showGlyph={layout.showGlyph}
+                                controls={{
+                                    canInc: remaining > 0,
+                                    canDec: spent[stance] > 0,
+                                    onInc: () => onInc(stance),
+                                    onDec: () => onDec(stance),
+                                }}
+                                testID={`levelup-modal-row-${stance}`}
+                            />
+                        </GrowingPanel>
                     ))}
                 </View>
 
-                {/* The VITAE this allocation buys */}
-                <View style={styles.vitaeRow} testID="levelup-modal-vitae">
-                    <Text style={styles.pointsLabel}>MAX VITAE</Text>
-                    <Text style={styles.vitaeValue}>+{vitaeGain}</Text>
-                </View>
+                <Animated.View style={fade}>
+                    {/* The VITAE this allocation buys */}
+                    <View style={styles.vitaeRow} testID="levelup-modal-vitae">
+                        <Text style={styles.pointsLabel}>MAX VITAE</Text>
+                        <Text style={styles.vitaeValue}>+{vitaeGain}</Text>
+                    </View>
 
-                {/* Reset link */}
-                <View style={styles.resetRow}>
-                    <Pressable
-                        onPress={sumSpent > 0 ? onReset : undefined}
-                        accessibilityRole="button"
-                        accessibilityLabel="Reset allocation"
-                        accessibilityState={{ disabled: sumSpent === 0 }}
-                        testID="levelup-modal-reset"
-                    >
-                        <Text
-                            style={[
-                                styles.resetLabel,
-                                sumSpent === 0 && styles.resetLabelDisabled,
-                            ]}
+                    {/* Reset link */}
+                    <View style={styles.resetRow}>
+                        <Pressable
+                            onPress={sumSpent > 0 ? onReset : undefined}
+                            accessibilityRole="button"
+                            accessibilityLabel="Reset allocation"
+                            accessibilityState={{ disabled: sumSpent === 0 }}
+                            testID="levelup-modal-reset"
+                            style={styles.resetBtn}
                         >
-                            ↺ reset
-                        </Text>
-                    </Pressable>
-                </View>
+                            <Text
+                                style={[
+                                    styles.resetLabel,
+                                    sumSpent === 0 && styles.resetLabelDisabled,
+                                ]}
+                            >
+                                ↺ reset
+                            </Text>
+                        </Pressable>
+                    </View>
+                </Animated.View>
+            </View>
 
-                {/* Action pair */}
+            {/* The foot: there from the start, the same place whatever is spent. */}
+            <Animated.View style={[styles.foot, fade]} testID="levelup-modal-foot">
                 <View style={styles.actions}>
                     <Pressable
                         onPress={fullyAllocated ? handleCommit : undefined}
@@ -247,7 +333,7 @@ export function LevelUpModal({
                 <Text style={styles.consolation}>
                     the chronicle records each change.
                 </Text>
-            </ScrollView>
+            </Animated.View>
 
             {showDiscard && (
                 <View style={styles.discardOverlay} testID="levelup-modal-discard">
@@ -282,7 +368,6 @@ export function LevelUpModal({
     );
 }
 
-
 const useStyles = makeStyles((AXM) => ({
     root: {
         position: 'absolute',
@@ -290,11 +375,11 @@ const useStyles = makeStyles((AXM) => ({
         left: 0,
         right: 0,
         bottom: 0,
-        backgroundColor: AXM.deepBg,
         zIndex: 50,
     },
+    ground: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: AXM.deepBg },
     topBinder: {
-        height: 16,
+        height: SHEET_ROWS.binder,
         borderBottomWidth: 1,
         borderBottomColor: AXM.ash,
         alignItems: 'center',
@@ -306,15 +391,19 @@ const useStyles = makeStyles((AXM) => ({
         fontSize: 8,
         color: AXM.sulfur,
     },
-    scroll: { flex: 1 },
-    scrollContent: {
-        paddingHorizontal: 18,
-        paddingTop: 16,
-        paddingBottom: 24,
+    // Fixed rows over the triptych; clipped rather than pushed past the foot.
+    body: {
+        flex: 1,
+        overflow: 'hidden',
+        paddingHorizontal: SHEET_SIDE_PAD,
+        paddingTop: SHEET_ROWS.padTop,
     },
+    bodyGrowing: { overflow: 'visible' },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
         fontSize: 11,
+        lineHeight: SHEET_ROWS.eyebrow,
+        height: SHEET_ROWS.eyebrow,
         color: AXM.sulfur,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         textAlign: 'center',
@@ -324,7 +413,7 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 10,
-        marginTop: 6,
+        height: SHEET_ROWS.levelRow,
     },
     levelFromLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
@@ -335,9 +424,10 @@ const useStyles = makeStyles((AXM) => ({
     summary: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
         fontSize: 10,
+        lineHeight: SHEET_ROWS.summary,
+        height: SHEET_ROWS.summary,
         color: AXM.bone,
         textAlign: 'center',
-        marginTop: 4,
     },
     levelHairline: {
         width: 32,
@@ -350,14 +440,18 @@ const useStyles = makeStyles((AXM) => ({
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
     },
+    titleRow: {
+        height: SHEET_ROWS.title,
+        justifyContent: 'flex-end',
+        alignItems: 'stretch',
+    },
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 28,
+        fontSize: TITLE_SIZE,
         lineHeight: 30,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         color: AXM.parchment,
         textAlign: 'center',
-        marginTop: 14,
         textShadowColor: AXM.bloodMed,
         textShadowOffset: { width: 1.5, height: 1.5 },
         textShadowRadius: 0,
@@ -366,14 +460,15 @@ const useStyles = makeStyles((AXM) => ({
         fontFamily: TYPE_ROLES.narration.fontFamily,
         fontSize: 13,
         lineHeight: 18,
+        height: SHEET_ROWS.quote,
+        paddingTop: 4,
         color: AXM.parchment,
-        marginTop: 8,
         textAlign: 'center',
         paddingHorizontal: 6,
     },
     pointsStrip: {
-        marginTop: 14,
-        paddingVertical: 6,
+        marginTop: 8,
+        height: SHEET_ROWS.points - 8,
         paddingHorizontal: 12,
         borderWidth: 1,
         borderColor: AXM.ash,
@@ -402,9 +497,14 @@ const useStyles = makeStyles((AXM) => ({
         textShadowOffset: { width: 0, height: 0 },
         textShadowRadius: 6,
     },
-    stanceRows: { marginTop: 12, gap: 6 },
+    triptych: {
+        marginTop: SHEET_ROWS.panelsGap,
+        flexDirection: 'row',
+        justifyContent: 'center',
+        gap: ARCH_GAP,
+    },
     vitaeRow: {
-        marginTop: 10,
+        height: SHEET_ROWS.vitae,
         paddingHorizontal: 12,
         flexDirection: 'row',
         alignItems: 'center',
@@ -415,22 +515,31 @@ const useStyles = makeStyles((AXM) => ({
         fontSize: 15,
         color: AXM.sulfur,
     },
-    resetRow: { alignItems: 'flex-end', marginTop: 8 },
+    resetRow: { alignItems: 'flex-end', height: SHEET_ROWS.reset, justifyContent: 'center' },
+    resetBtn: { paddingHorizontal: 12, paddingVertical: 4 },
     resetLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
         fontSize: 12,
         color: AXM.bone,
     },
     resetLabelDisabled: { opacity: 0.3 },
+    foot: {
+        paddingHorizontal: SHEET_SIDE_PAD,
+        paddingTop: SHEET_ROWS.footPadTop,
+        paddingBottom: SHEET_ROWS.footPadBottom,
+        borderTopWidth: 1,
+        borderTopColor: AXM.ash,
+        backgroundColor: AXM.deepBg,
+    },
     actions: {
-        marginTop: 16,
+        height: SHEET_ROWS.footButton,
         flexDirection: 'row',
         gap: 8,
         alignItems: 'center',
     },
     commitBtn: {
         flex: 1.4,
-        paddingVertical: 12,
+        height: SHEET_ROWS.footButton,
         alignItems: 'center',
         justifyContent: 'center',
         backgroundColor: AXM.silhouette,
@@ -461,7 +570,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     deliberateBtn: {
         flex: 1,
-        paddingVertical: 10,
+        height: SHEET_ROWS.footButton,
         alignItems: 'center',
         justifyContent: 'center',
     },
@@ -473,9 +582,10 @@ const useStyles = makeStyles((AXM) => ({
     consolation: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
         fontSize: 9,
+        lineHeight: SHEET_ROWS.consolation,
+        height: SHEET_ROWS.consolation,
         color: AXM.bone,
         textAlign: 'center',
-        marginTop: 16,
     },
     discardOverlay: {
         position: 'absolute',

@@ -15,6 +15,8 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-26 | #2439 | head 24526d4d | mobile | mutation dry run failed | failed (exit 1): 23:26:55 (3096) ERROR DryRunExecutor One or more tests failed in the initial test run: 23:26:55 (3096) ERROR Stryker There were failed tests in the initial test run.; failing: LevelUpModal: chrome render mounts the modal, LevelUpModal: chrome render renders the eyebrow + level transition in arabic, as SELF prints it, LevelUpModal: chrome render names a three-level grant once: the span and the points banked (LV1 A7) and 31 more | - |
+| 2026-12-26 | #2424 | head 7bf209df | mobile | mutation over budget | over budget (898s): 90 of 97 tested, 25 survived | - |
 | 2026-12-26 | #2405 | head a0d04336 | mobile | mutation over budget | over budget (899s): 85 of 185 tested, 20 survived | - |
 | 2026-12-26 | #2405 | head 8e17e0bf | mobile | mutation over budget | over budget (899s): 91 of 185 tested, 21 survived | - |
 | 2026-12-26 | #2405 | 51984482748 | devpuzzle-board | load-failed | - | - |

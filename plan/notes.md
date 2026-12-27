@@ -159,3 +159,43 @@ Built inline by the lead, on 339.1's branch. Defaults taken: the staged button r
 - The dev menu's move log still records the session's own moves; a touch's stage, die and apply share one time.
 - `scripts/lib/hazard-meadow-line.json` is the winning line the browser walk plays, checked against the engine by a test.
 - A removed line of rules copy, so this PR waits for T.
+
+- The fit is computed from `ABOVE_PLAY` (311), an estimate of the header, meters and tray heights, not a device measurement; a real 360 by 740 and 390 by 844 screenshot with four staged cards would settle it.
+- The strip shrinks before the hint does; the hint drops from two lines to one only when the strip alone cannot make room.
+
+- `components/icons/set-signs.ts` is now `lane-signs.ts`: `LANE_SIGNS` and `laneSign(laneId)`. The five drafts are drawn paths in `lane-sign-drafts.ts`, no library's art; a picked sign changes its row in `LANE_SIGNS`.
+- `cardLane(cardId)` in `lane-set.engine.ts` finds a card's lane; `LaneSeal` takes `laneId`, `size`, and an optional `label` (what a hold and a screen reader say), `onPress` and `style`. The held words grow to the left from the seal and are not kept on the screen, so long words on the first offer tile need a look (344.10).
+- Defaults taken: in the deck the seal stands on the opened card's face and not on the closed row, as the deck's picture shows no seal on a row. A cache's won card wears one too, as a reward. The shop's peeking neighbours, the offer's full-size preview and the upgrade pickers have none. The name shows only while the finger is held.
+- The look-alike test compares ink at 12 points, the satchel cell's sign and the smallest drawn; two signs closer than 0.3 of the lighter one's ink fail. The closest pair of the drafts, the drop and the flame, measures 0.40.
+
+Defaults taken: the sheet covers the page down to the dock; the arch shows "from N" in place of the old "+N"; the browser fit check (`npm run e2e:levelup`) is not wired into CI. The smoke route taps `ascend-strip`, which 342.5 replaces, so it must change that route's `tapTestId`.
+
+- The reopened card pick (`/card-reward`) moves from the vellum panel to the victory screen's dark ground, as the chunk's Owns line asks. The quest's card pick (`app/quest/index.tsx`) keeps the vellum.
+- While the removal list is open, KEEP THEM ALL stands in LEAVE THE SHOP's place, and REMOVE A CARD and the CARDS / GEAR button are away. No new words: REMOVE A CARD heads the list.
+- The list and the wares each open at their top.
+- The foot clears the phone's own bottom bar by 12 points on the card pick and on the village counters. CONTINUE on the victory and defeat screens still sits 20 points up whatever the bar is; not in this chunk.
+- `/devvictory?elite=1&line=long&levelled=1` draws the longest victory page. `npm run e2e:fixture` measures all three screens at 360 by 740 and 390 by 844.
+
+- A won fight that pays an errand now logs the fight first, then the errand.
+- Finishing a chest, a rest or a hazard passes the run log through with the quests, so an errand paid there is kept.
+
+- Seventeen named places keep their plates and every other place its region's default (spec 343, accepted at merge). No layout file changed.
+
+- `resolveCardTap` decides a tap; `stageFromHand` in `CombatBoard.tsx` is the one path for a drop and a second tap. `onBoardTouch` lays the card down on a touch off the hand.
+- The standing card keeps its height and its neighbours sink `STAND_RISE`, so its FREE pill covers no die.
+- `aria-selected` marks the standing card; `accessibilityState` does not reach the web page.
+
+- Both lines are the spec's drafts; T approves them by merging.
+
+- The lettering's credit reads "the launch screen lettering in Uncial Antiqua", new words for T to confirm.
+- Two calls stay on the audit row: the fight sounds that overlap, and the Relics total that went from 0/6 to 0/10.
+
+- The bill's new words are drafts, listed in the pull request for T.
+- The iron's price is paid by the trade itself, so `SettleBlacksmithResult.spent` still leaves it out.
+- With no work on the bill, leaving writes nothing on the player.
+
+Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, flying ones the Bard, the Elf Fighter, the Air Elemental Lord, the Haniel and the Fairy, and the other eight stand. The brass looks F-01, F-02, F-03 and F-05 are retired and their ids kept, as T-01 is. The browser fit check (`npm run e2e:levelup`) now covers this screen and runs in CI.
+
+- The new lines are drafts, listed in the pull request for T.
+- Holding END opens the round 60 line at any round; the number and the running glass show only from round 45.
+- `ROUND_LIMIT` is now exported by the engine, so the screen never keeps its own 60.

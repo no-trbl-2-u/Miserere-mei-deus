@@ -4,7 +4,7 @@
  * At 375x812 a five-card hand overlaps: every card but the last is covered by
  * its right-hand neighbour. One card face, everywhere: a name keeps ONE line
  * and is never capped to the visible sliver; a covered card's name runs on
- * under its neighbour, and a tap reads the card whole. (This reverses the
+ * under its neighbour, and a tap stands the card so it reads whole. (This reverses the
  * earlier "wrap inside the sliver" cap, by T's call, 2026-10-13.)
  *
  * What this suite pins:
@@ -16,7 +16,8 @@
  *   4. The fan carries no tap hint, so nothing sits in the strip the
  *      FREE corner pills overhang; the dock keeps room for that overhang
  *      above the cards; the staged hint fits its one line.
- *   5. Tapping a hand card reaches `onInspect`.
+ *   5. Holding a hand card reaches `onInspect`; a tap does not (the tap's own
+ *      suite is `CombatBoard.standing-card.test.tsx`).
  *   6. At 375 a five-card fan shows the start of every covered card's name
  *      (the full-width band, BT2b A6).
  */
@@ -208,7 +209,7 @@ const textOf = (node: { props: { children?: unknown } }): string => {
  */
 const ONE_LINE_BUDGET = 56;
 
-describe('tap-to-read — the fan carries no hint, and a tap still reads the card', () => {
+describe('hold-to-read — the fan carries no hint, and a held card is read', () => {
     it('renders no tap hint over the fan (BT2b A8)', () => {
         const { vm } = renderBoard();
         // Non-vacuity: a covered card exists, which is when the old hint showed.
@@ -217,8 +218,8 @@ describe('tap-to-read — the fan carries no hint, and a tap still reads the car
         expect(screen.queryByText(/tap .*card.* to read/i)).toBeNull();
     });
 
-    it('the hand dock keeps the FREE pill overhang above the card tops, inside its clip', () => {
-        // The pill straddles each card's top edge; the dock clips. The room
+    it('the hand dock keeps the FREE pill overhang above the card tops, and does not clip a standing card', () => {
+        // The pill straddles each card's top edge. The room
         // above the cards is the dock less the card and the fan's bottom pad,
         // and it must hold the pill's whole overhang, read off the SHIPPED
         // sheet. Nothing else is drawn in that strip.
@@ -227,7 +228,7 @@ describe('tap-to-read — the fan carries no hint, and a tap still reads the car
         const overhang = -(sheet.freePill.top as number);
         expect(overhang).toBeGreaterThan(0);
         expect(HAND_PILL_OVERHANG).toBeGreaterThanOrEqual(overhang);
-        expect(sheet.dock.overflow).toBe('hidden');
+        expect((sheet.dock as { overflow?: string }).overflow).toBeUndefined();
         expect(sheet.fan.paddingBottom).toBe(HAND_FAN_PAD_BOTTOM);
         const roomAbove = (sheet.dock.height as number) - HAND_FAN_PAD_BOTTOM - HAND_CARD_H;
         expect(roomAbove).toBeGreaterThanOrEqual(overhang);
@@ -240,11 +241,9 @@ describe('tap-to-read — the fan carries no hint, and a tap still reads the car
         expect(textOf(node).length).toBeLessThanOrEqual(ONE_LINE_BUDGET);
     });
 
-    it('tapping a hand card reaches onInspect', async () => {
-        // The hatch the two hints advertise. It is a gesture, not an onPress,
-        // so `fireEvent.press` never reaches it — driving the real
-        // `Gesture.Exclusive(pan, tap)` through its registered test id is the
-        // only way to assert the player's tap actually opens the card.
+    it('holding a hand card reaches onInspect, and a tap does not', async () => {
+        // Gestures, not an onPress, so `fireEvent.press` never reaches them:
+        // the real group is driven through its registered test ids.
         const { vm, cbs } = renderBoard();
         const card = vm.hand[0]!;
         fireGestureHandler(getByGestureTestId(`combat-card-tap-hand-${card.uid}`), [
@@ -253,15 +252,20 @@ describe('tap-to-read — the fan carries no hint, and a tap still reads the car
         // `runOnJS` hands the call to the JS thread via `queueMicrotask`
         // (react-native-worklets), so it lands after a flush, not inline.
         await act(async () => { await Promise.resolve(); });
+        expect(cbs.onInspect).not.toHaveBeenCalled();
+        fireGestureHandler(getByGestureTestId(`combat-card-hold-${card.uid}`), [
+            { state: State.BEGAN }, { state: State.ACTIVE }, { state: State.END },
+        ]);
+        await act(async () => { await Promise.resolve(); });
         expect(cbs.onInspect).toHaveBeenCalledTimes(1);
         expect((cbs.onInspect.mock.calls[0] as [{ uid: string }])[0].uid).toBe(card.uid);
     });
 
-    it('every hand card still announces the tap hatch to a screen reader', () => {
+    it('every hand card tells a screen reader what each touch does', () => {
         const { vm } = renderBoard();
         const first = vm.hand[0]!;
         const node = screen.getByTestId(`combat-hand-${first.uid}`);
-        expect(String(node.props.accessibilityHint)).toMatch(/tap to read/i);
+        expect(String(node.props.accessibilityHint)).toMatch(/tap to stand.*tap again to play.*hold to read/i);
     });
 });
 
