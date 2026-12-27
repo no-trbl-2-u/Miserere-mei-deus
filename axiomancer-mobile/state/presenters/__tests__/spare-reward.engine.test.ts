@@ -1,14 +1,16 @@
 /**
- * The spared end screen's lines: each table result reads as what it paid, and
- * the journal line shows only when an entry opened.
+ * The spared end: each table result has a picture and reads as what it paid,
+ * the card not taken is never identified, and the journal line shows only when
+ * an entry opened.
  */
 
 import { describe, expect, it } from '@jest/globals';
-import { getCard, relicLibrary, type Equipment, type SpareReward } from '@mechanics';
+import { getCard, getConsumableById, relicLibrary, type Equipment, type SpareReward } from '@mechanics';
 import { FloatEye } from '@mechanics/Enemy/enemy.library';
 
-import { spareRewardLabel, spareJournalLabel } from '@/state/presenters/mercy-check.copy';
-import { mercyLineFor, spareRewardValue, spareSummaryLines } from '@/state/presenters/spare-reward.engine';
+import { SPARED_LEFT_A11Y, SPARED_LEFT_ELITE_A11Y, SPARED_LEFT_ELITE_LABEL, SPARED_LEFT_LABEL, spareJournalLabel } from '@/state/presenters/mercy-check.copy';
+import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
+import { mercyLineFor, spareGiftVM, spareRewardValue, spareSummaryLines } from '@/state/presenters/spare-reward.engine';
 
 const RELIC = relicLibrary[0] as Equipment;
 
@@ -30,17 +32,51 @@ describe('spareRewardValue', () => {
     });
 });
 
-describe('spareSummaryLines', () => {
-    const reward: SpareReward = { kind: 'shillings', amount: 6 };
+describe('spareGiftVM', () => {
+    const NORMAL = { difficulty: 'normal' } as const;
+    const POTION = getConsumableById('minor-healing-potion')!;
 
-    it('is the one roll when no entry opened', () => {
-        expect(spareSummaryLines(reward)).toEqual([{ key: 'reward', label: spareRewardLabel, value: '+6 shillings' }]);
+    it('pictures an item by its id, and shillings as shillings', () => {
+        expect(spareGiftVM({ kind: 'relic', item: RELIC }, NORMAL).picture).toEqual({ kind: 'item', itemId: RELIC.id, category: 'equipment', sub: 'Relic' });
+        expect(spareGiftVM({ kind: 'consumable', item: POTION }, NORMAL).picture).toEqual({ kind: 'item', itemId: POTION.id, category: 'consumable', sub: null });
+        expect(spareGiftVM({ kind: 'shillings', amount: 6 }, NORMAL).picture).toEqual({ kind: 'shillings' });
     });
 
-    it('adds the journal line when one did', () => {
-        expect(spareSummaryLines(reward, 'The Green Jelly')[1]).toEqual({
-            key: 'journal', label: spareJournalLabel, value: 'The Green Jelly',
-        });
+    it.each(['upgrade', 'transform'] as const)('pictures a %s as the new card, with the numbers the stats give it', (kind) => {
+        const reward: SpareReward = { kind, fromCardId: 'grey-ward', toCardId: 'grey-strike' };
+        const stats = { heart: 8, body: 8, mind: 8 };
+        expect(spareGiftVM(reward, NORMAL, stats).picture).toEqual({ kind: 'card', card: rewardCardVMs(['grey-strike'], stats)[0] });
+        expect(rewardCardVMs(['grey-strike'], stats)[0]).not.toEqual(rewardCardVMs(['grey-strike'])[0]);
+        const { giftLabel } = spareGiftVM(reward, NORMAL);
+        expect(giftLabel).toBe(`Mercy gave you ${getCard('grey-strike')!.name} in place of ${getCard('grey-ward')!.name}.`);
+    });
+
+    it('says one shilling as one', () => {
+        expect(spareGiftVM({ kind: 'shillings', amount: 1 }, NORMAL).giftLabel).toBe('Mercy gave you 1 shilling.');
+    });
+
+    it('names no card for an elite, whose finish may give a relic', () => {
+        const words = (difficulty: 'normal' | 'elite') => {
+            const { leftName, leftLabel } = spareGiftVM({ kind: 'relic', item: RELIC }, { difficulty });
+            return [leftName, leftLabel];
+        };
+        expect(words('normal')).toEqual([SPARED_LEFT_LABEL, SPARED_LEFT_A11Y]);
+        expect(words('elite')).toEqual([SPARED_LEFT_ELITE_LABEL, SPARED_LEFT_ELITE_A11Y]);
+    });
+
+    it('holds nothing about the card not taken but fixed words', () => {
+        const one = spareGiftVM({ kind: 'shillings', amount: 6 }, NORMAL);
+        expect(Object.keys(one).sort()).toEqual(['giftLabel', 'leftLabel', 'leftName', 'name', 'picture']);
+    });
+});
+
+describe('spareSummaryLines', () => {
+    it('is empty when no entry opened: the panel says the gift', () => {
+        expect(spareSummaryLines()).toEqual([]);
+    });
+
+    it('is the journal line when one did', () => {
+        expect(spareSummaryLines('The Green Jelly')).toEqual([{ key: 'journal', label: spareJournalLabel, value: 'The Green Jelly' }]);
     });
 });
 

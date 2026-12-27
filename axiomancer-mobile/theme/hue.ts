@@ -41,6 +41,15 @@ export const HUE = {
     signGold4: '#77551f',
     signGoldLight: '#f3dfa6',
 
+    // The spared end: the gift's panel, the light behind the gift, the face-down card and its burning edge
+    sparedEdge: '#4b4168',
+    sparedGround: '#0e0b14',
+    sparedLight: '#2a241e',
+    sparedCard: '#1b150a',
+    sparedCardEdge: '#a9863a',
+    sparedCardLine: '#5e4c24',
+    sparedEmber: '#e58f3a',
+
     // The foil on a card upgraded three times: over the painting, along the frame, the rays
     foilRose: '#8a2a3a',
     foilAmber: '#a8762a',
@@ -161,6 +170,11 @@ export const HUE = {
     hzRouteRiskBg: '#12110b',
     hzRouteSafeFailEdge: '#7a3a3a',
     hzRouteSafeFailText: '#a85a5a',
+
+    // The smith's bench: its planks, a die's place on it, the grain between
+    benchWood: '#2b1a10',
+    benchPlace: '#1a100a',
+    benchGrain: '#46301d',
 
     // The hazard road: its ground, then steps (red), lamps (blue), and the gold
     // and amber a held half shows them in.
