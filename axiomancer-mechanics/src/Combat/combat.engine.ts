@@ -115,8 +115,8 @@ import type {
 
 // ── Tunable constants (HP model) ─────────────────────────────────────────────
 
-/** Safety cap on total phases processed — prevents a degenerate stalemate loop. */
-const MAX_PHASES = 60;
+/** The last round a fight may reach: ending it without a winner is a defeat. */
+export const ROUND_LIMIT = 60;
 
 /**
  * Always 1: threat scaling lives in `threatDamageBudget` (`combat.threat.ts`),
@@ -2163,7 +2163,7 @@ export function processBetweenPhases(
     if (outcome) return endCombat(next, outcome, [...priorEvents, ...events], rng);
 
     // 9. Safety cap — a degenerate stalemate resolves as defeat (couldn't close).
-    if (next.round > MAX_PHASES) return endCombat(next, 'defeat', [...priorEvents, ...events]);
+    if (next.round > ROUND_LIMIT) return endCombat(next, 'defeat', [...priorEvents, ...events]);
 
     return { state: next, events: [...priorEvents, ...events] };
 }

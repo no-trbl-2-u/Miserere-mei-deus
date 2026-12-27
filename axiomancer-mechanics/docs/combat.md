@@ -167,7 +167,7 @@ holds other entries that no live card or enemy card applies.
   checked after every play (`checkImmediateOutcome`) and after the threat
   and between-phases steps.
 - **Defeat:** the player's VITAE reaches 0, or the round passes
-  `MAX_PHASES` (a private constant in `combat.engine.ts`).
+  `ROUND_LIMIT` (`combat.engine.ts`).
 - **The mercy check:** a win over a `normal` or `elite` foe is first a lethal
   blow, and `endCombat` may pause it instead (`offerMercyAtBlow`,
   `Combat/combat.mercy-check.ts`): the foe stands at 1 VITAE, `phase` is

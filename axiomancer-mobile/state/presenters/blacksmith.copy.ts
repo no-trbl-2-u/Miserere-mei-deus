@@ -14,9 +14,71 @@ export function blacksmithCardUpgradePriceLine(price: number): string {
     return `The smith works one card a visit, for ${price} shillings.`;
 }
 
-/** The result chip and the ledger chip: the card before and after. */
-export function blacksmithUpgradedChip(fromName: string, toName: string): string {
-    return `UPGRADED: ${fromName} → ${toName}`;
+/** The bill's button with nothing bought. */
+export const BLACKSMITH_LEAVE = 'LEAVE';
+export const BLACKSMITH_LEAVE_A11Y = 'Leave the anvil. Nothing bought.';
+
+/** The bill's button: it pays and leaves in one tap. */
+export function blacksmithPayLabel(total: number): string {
+    return `PAY ${total} AND GO`;
+}
+
+/** The bill's button, read aloud. */
+export function blacksmithPayA11y(total: number): string {
+    return `Pay ${total} shillings and leave the anvil`;
+}
+
+/** The dice by name, on the bill. */
+const BILL_DIE_NAMES = Object.freeze({ heart: 'Heart', body: 'Body', mind: 'Mind', wild: 'Wild' });
+
+function counted(n: number, one: string): string {
+    return `${n} ${one}${n === 1 ? '' : 's'}`;
+}
+
+/** A die's line on the bill: "Heart, 2 hones, 1 temper". */
+export function blacksmithDieBillLine(
+    color: keyof typeof BILL_DIE_NAMES,
+    done: { honed: number; tempered: number; swapped: number },
+): string {
+    return [
+        BILL_DIE_NAMES[color],
+        ...(done.honed > 0 ? [counted(done.honed, 'hone')] : []),
+        ...(done.tempered > 0 ? [counted(done.tempered, 'temper')] : []),
+        ...(done.swapped > 0 ? [counted(done.swapped, 'new fitting')] : []),
+    ].join(', ');
+}
+
+/** The card's line on the bill: before and after. */
+export function blacksmithCardBillLine(fromName: string, toName: string): string {
+    return `${fromName} to ${toName}`;
+}
+
+/** The iron's line on the bill: what comes back for what is handed over. */
+export function blacksmithIronBillLine(piece: string, given: string): string {
+    return `${piece} for your ${given}`;
+}
+
+/** A line of the bill, read aloud. */
+export function blacksmithBillLineA11y(text: string, cost: number): string {
+    return `${text}: ${cost} shillings`;
+}
+
+const UNDO_DIE_WORK = Object.freeze({ hone: 'hone', temper: 'temper', swap: 'new fitting' });
+
+/** A die line's cross, read aloud: it takes back the last thing done. */
+export function blacksmithUndoDieA11y(
+    color: keyof typeof BILL_DIE_NAMES,
+    verb: keyof typeof UNDO_DIE_WORK,
+    cost: number,
+): string {
+    return `Take back the last ${UNDO_DIE_WORK[verb]} on the ${color} die, ${cost} shillings back`;
+}
+
+/** The card's or the iron's cross, read aloud: the line goes whole. */
+export function blacksmithUndoLineA11y(line: 'card' | 'iron', cost: number): string {
+    return line === 'card'
+        ? `Take back the card upgrade, ${cost} shillings back`
+        : `Take back the weapon trade, ${cost} shillings back`;
 }
 
 /**
@@ -79,9 +141,4 @@ export function blacksmithIronConfirmLine(given: string, piece: string, price: n
 /** Where the iron lands once paid for. */
 export function blacksmithIronLandingLine(piece: string, worn: boolean): string {
     return worn ? `You will wear the ${piece}.` : `The ${piece} goes into your satchel.`;
-}
-
-/** The result chip and the ledger chip: the weapon handed over and the iron. */
-export function blacksmithTradedChip(given: string, piece: string): string {
-    return `TRADED: ${given} → ${piece}`;
 }

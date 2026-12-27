@@ -428,13 +428,25 @@ function reduceGame(state: GameState, action: GameAction): GameState {
                 nextCodex = { ...nextCodex, seenDangers: [...known, ...fresh] };
             }
 
-            const over: GameState = settleQuestLog({
+            const fought: GameState = {
                 ...state,
                 player: nextPlayer,
                 flags: nextFlags,
                 codex: nextCodex,
                 currentEncounter: undefined,
-            }, nextQuests).state;
+            };
+            // A win goes on the run log, under the node it was fought on, ahead
+            // of any errand its quests pay.
+            const logged = outcome === 'victory'
+                ? appendRunLog(fought, {
+                    kind: 'fight',
+                    foe: foe.id,
+                    foeName: foe.name,
+                    node: state.world.currentMap.currentNode,
+                    spared,
+                })
+                : fought;
+            const over = settleQuestLog(logged, nextQuests).state;
 
             // A won fight settles the node it was
             // fought on: `resolveMapEvent` left the arrival owed so a save
@@ -443,16 +455,7 @@ function reduceGame(state: GameState, action: GameAction): GameState {
             // and can be tried again.
             // A flee also sends the player back to the node they came from
             // (`retreatFromArrival`); a defeat is the death rule's to move.
-            // A win goes on the run log, under the node it was fought on.
-            if (outcome === 'victory') {
-                return settleArrival(appendRunLog(over, {
-                    kind: 'fight',
-                    foe: foe.id,
-                    foeName: foe.name,
-                    node: state.world.currentMap.currentNode,
-                    spared,
-                }));
-            }
+            if (outcome === 'victory') return settleArrival(over);
             return outcome === 'flee' ? retreatFromArrival(over) : answerUnsettledArrival(over);
         }
 

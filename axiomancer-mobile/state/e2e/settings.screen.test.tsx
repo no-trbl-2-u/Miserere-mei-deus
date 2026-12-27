@@ -10,7 +10,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import SettingsTabScreen from '@/app/(tabs)/settings/index';
 import SettingsScreen from '@/app/settings/index';
 import { createMemorySlotStore } from '@/state/persistence/memorySlotStore';
-import { FEEDBACK_COPY } from '@/state/presenters/settings.engine';
+import { FEEDBACK_COPY, SETTINGS_COPY } from '@/state/presenters/settings.engine';
 import { DEFAULT_SETTINGS, createSettingsStore } from '@/state/settings';
 import { createAppStore } from '@/state/store';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -63,6 +63,14 @@ describe('/settings', () => {
         act(() => { fireEvent.press(screen.getByTestId('settings-reduced-motion-on')); });
         act(() => { fireEvent.press(screen.getByTestId('settings-haptics-false')); });
         expect(settings.get()).toEqual({ ...DEFAULT_SETTINGS, textScale: 1.3, reducedMotion: 'on', haptics: false });
+    });
+
+    it('the sound lines are whole at the largest text size: neither is cut to a line count', () => {
+        const { settings } = mount(false);
+        act(() => { settings.set({ textScale: 1.3 }); });
+        for (const line of [SETTINGS_COPY.musicSwitchHint, SETTINGS_COPY.soundNote]) {
+            expect(screen.getByText(line).props.numberOfLines).toBeUndefined();
+        }
     });
 
     it('Card text is Words until Glyphs is pressed, and writes the store', () => {

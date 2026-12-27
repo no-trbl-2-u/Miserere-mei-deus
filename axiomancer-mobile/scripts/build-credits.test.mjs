@@ -97,3 +97,19 @@ test('the icons line is the licence file sentence with the artists in it', () =>
   const by = icons.find((l) => l.licence === 'CC BY 3.0')
   assert.equal(by.creator, sentence.replace('{author}', 'Delapouite, Lorc, Sbed, Skoll'))
 })
+
+test('no line carries two licences, and the icons and the lettering each have their own', () => {
+  const lines = buildCredits()
+  assert.deepEqual(lines.filter((l) => /;/.test(l.licence)).map((l) => l.licence), [])
+  const icon = lines.find((l) => l.from.includes('assets/images/icon.provenance.json'))
+  assert.deepEqual([icon.creator, icon.licence], ['Gustave Doré', 'Public domain'])
+  assert.match(icon.use, /the app icon/)
+  const lettering = lines.find((l) => l.from.includes('assets/images/splash-icon.provenance.json'))
+  assert.equal(lettering.licence, 'SIL Open Font License 1.1')
+  assert.match(lettering.use, /Uncial Antiqua/)
+})
+
+test('the theme and the fight track share one line, with the free plan in it', () => {
+  const suno = buildCredits().filter((l) => /Suno/.test(l.creator))
+  assert.deepEqual(suno.map((l) => [l.licence, l.use]), [['Suno free plan: non-commercial use only', 'combat track, miserere theme']])
+})

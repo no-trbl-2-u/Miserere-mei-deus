@@ -4,7 +4,7 @@
  * The anvil upgrades one card a visit for 5 shillings, beside HONE, TEMPER
  * and SWAP. Refused loudly when the player can't afford it, has nothing to
  * upgrade, or has already had this visit's card worked. The engine names the
- * copy and the id it becomes; the host swaps it at claim.
+ * copy and the id it becomes; the host swaps it when the visit is settled.
  */
 
 import { describe, it, expect } from 'vitest';
@@ -17,9 +17,8 @@ import {
     cancelBlacksmithCardUpgrade,
     pickBlacksmithCardUpgrade,
     blacksmithCardUpgradeRefusal,
-    continueBlacksmithCard,
-    leaveBlacksmith,
-    claimBlacksmithOutcome,
+    billOf,
+    settleBlacksmith,
     ANVIL_VERB_PRICING as P,
 } from '../blacksmith.engine';
 import { concreteDefaultRail } from '../../../Character/dieGear.reducer';
@@ -50,21 +49,19 @@ describe('blacksmith card upgrade — price and offer', () => {
         const back = cancelBlacksmithCardUpgrade(picking);
         expect(back.phase).toBe('forging');
         expect(back.budget).toBe(20);
-        expect(back.cardUpgrade).toBeNull();
+        expect(back.work).toEqual([]);
     });
 });
 
 describe('blacksmith card upgrade — the pick', () => {
     it('charges 5 and names the copy and the id it becomes', () => {
         const s = pickBlacksmithCardUpgrade(chooseBlacksmithCardUpgrade(forging()), 'grey-strike');
-        expect(s.phase).toBe('card');
-        expect(s.card?.verb).toBe('upgrade');
-        expect(s.card?.refused).toBe(false);
-        expect(s.card?.cost).toBe(5);
-        expect(s.card?.cardUpgrade).toEqual({ fromCardId: 'grey-strike', toCardId: 'grey-strike+' });
+        expect(s.phase).toBe('forging');
+        expect(s.card).toBeNull();
         expect(s.budget).toBe(15);
-        expect(s.spent).toBe(5);
-        expect(s.cardUpgrade).toEqual({ fromCardId: 'grey-strike', toCardId: 'grey-strike+' });
+        expect(billOf(s)).toEqual([
+            { id: 'card', cost: 5, cardUpgrade: { fromCardId: 'grey-strike', toCardId: 'grey-strike+' } },
+        ]);
     });
 
     it('a card not on offer is a silent no-op', () => {
@@ -83,10 +80,10 @@ describe('blacksmith card upgrade — refusals', () => {
     it('is refused loudly when the player cannot afford it, and nothing is charged', () => {
         const s = chooseBlacksmithCardUpgrade(forging(4));
         expect(s.phase).toBe('card');
-        expect(s.card?.refused).toBe(true);
+        expect(s.card?.verb).toBe('upgrade');
         expect(s.card?.reason).toMatch(/can't cover the 5/);
         expect(s.budget).toBe(4);
-        expect(s.cardUpgrade).toBeNull();
+        expect(s.work).toEqual([]);
     });
 
     it('is refused loudly when nothing can take another upgrade', () => {
@@ -94,37 +91,35 @@ describe('blacksmith card upgrade — refusals', () => {
         const s = forging(20, atLimit);
         expect(s.upgradableCardIds).toEqual([]);
         const refused = chooseBlacksmithCardUpgrade(s);
-        expect(refused.card?.refused).toBe(true);
+        expect(refused.phase).toBe('card');
         expect(refused.card?.reason).toMatch(/nothing you carry/);
         expect(refused.budget).toBe(20);
     });
 
     it('works one card a visit: a second upgrade is refused', () => {
-        let s = pickBlacksmithCardUpgrade(chooseBlacksmithCardUpgrade(forging()), 'grey-ward');
-        s = continueBlacksmithCard(s);
-        expect(s.phase).toBe('forging');
+        const s = pickBlacksmithCardUpgrade(chooseBlacksmithCardUpgrade(forging()), 'grey-ward');
         const again = chooseBlacksmithCardUpgrade(s);
-        expect(again.card?.refused).toBe(true);
+        expect(again.phase).toBe('card');
         expect(again.card?.reason).toMatch(/one card a visit/);
         expect(again.budget).toBe(15);
-        expect(again.cardUpgrade).toEqual({ fromCardId: 'grey-ward', toCardId: 'grey-ward+' });
+        expect(billOf(again)).toEqual([
+            { id: 'card', cost: 5, cardUpgrade: { fromCardId: 'grey-ward', toCardId: 'grey-ward+' } },
+        ]);
     });
 });
 
-describe('blacksmith card upgrade — the ledger', () => {
-    it('sits beside the die verbs and seals into the outcome', () => {
-        let s = forging(20);
-        s = continueBlacksmithCard(honeBlacksmith(s, 'heart'));
-        s = continueBlacksmithCard(pickBlacksmithCardUpgrade(chooseBlacksmithCardUpgrade(s), 'grey-word'));
-        const left = leaveBlacksmith(s);
-        expect(left.outcome?.honed).toBe(1);
-        expect(left.outcome?.spent).toBe(P.hone + P.upgrade);
-        expect(left.outcome?.cardUpgrade).toEqual({ fromCardId: 'grey-word', toCardId: 'grey-word+' });
-        expect(claimBlacksmithOutcome(left).phase).toBe('done');
+describe('blacksmith card upgrade — the outcome', () => {
+    it('sits beside the die verbs and is handed over with them', () => {
+        let s = honeBlacksmith(forging(20), 'heart');
+        s = pickBlacksmithCardUpgrade(chooseBlacksmithCardUpgrade(s), 'grey-word');
+        const done = settleBlacksmith(s);
+        expect(done.phase).toBe('done');
+        expect(done.outcome?.honed).toBe(1);
+        expect(done.outcome?.spent).toBe(P.hone + P.upgrade);
+        expect(done.outcome?.cardUpgrade).toEqual({ fromCardId: 'grey-word', toCardId: 'grey-word+' });
     });
 
-    it('a visit with no card upgrade seals a null card upgrade', () => {
-        const left = leaveBlacksmith(forging());
-        expect(left.outcome?.cardUpgrade).toBeNull();
+    it('a visit with no card upgrade hands over a null card upgrade', () => {
+        expect(settleBlacksmith(forging()).outcome?.cardUpgrade).toBeNull();
     });
 });

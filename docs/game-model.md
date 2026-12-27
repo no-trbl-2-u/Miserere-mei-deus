@@ -387,8 +387,8 @@ rules.
   same rule by its player's level; `npm run lane-pacing`, the Atlas and the
   Chapter 1 tuning table show the base ×2.
 - **Ending:** the player wins when the foe's VITAE reaches 0, and only then. The
-  player loses a fight at 0 VITAE or after `MAX_PHASES`
-  = 60. A first loss does not end the run; the next one does (see Death under
+  player loses a fight at 0 VITAE or after round
+  `ROUND_LIMIT` = 60. END shows the rounds left from round 45. A first loss does not end the run; the next one does (see Death under
   The world).
 
 ## VITAE and stats
@@ -662,6 +662,10 @@ levels under each lord; their numbers were set against a player at the lord's le
   Defender armor, and it opens the bridge. The weapon and the armor are of the
   lane of the relic paid before. The quest names and log lines are T's; the
   four objective lines are still `[content]`.
+- **The run log** (`GameState.runLog`, `Game/run-log.ts`) keeps this run's won
+  fights, falls and finished errands, and the Chronicle lists them newest first.
+  An errand is one questline step, written as it is paid (`settleQuestLog`): turned
+  in, on arrival or on a won fight. So Chapter 1 leaves four.
 - **Several quests at once** (`World/questline.ts`, phase MQ1a): any number
   of questlines run side by side, each reading only its own steps off the
   one quest log; a side quest is a one-step questline turned in at its own
@@ -725,7 +729,11 @@ levels under each lord; their numbers were set against a player at the lord's le
 - **The Anvil** (the village's third counter; `ANVIL_VERB_PRICING`,
   `World/Blacksmith/blacksmith.engine.ts`): HONE turns a miss face to mana
   (3 shillings), TEMPER a mana face to special (5), SWAP changes a die's
-  gear (8). This is the only way dice grow. It also upgrades one card a
+  gear (8). This is the only way dice grow. Everything bought waits on one
+  bill, a line for each die, one for the card, one for the iron (`billOf`);
+  a line's cross takes back the last thing done on it
+  (`undoBlacksmith`), and one button pays the bill and leaves
+  (`settleBlacksmith`). It also upgrades one card a
   visit for 5 shillings (Phase UP1e), on the rest site's upgrade screen;
   refused when the purse is short or no card can take another upgrade. Four
   smiths also trade one weapon of their own for 40 shillings and a weapon

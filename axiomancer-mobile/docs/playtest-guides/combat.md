@@ -47,6 +47,8 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-skill-details` / `combat-skill-details-name` / `combat-skill-details-cost` / `combat-skill-details-what` / `combat-skill-details-line` / `combat-skill-ring` | The skill's details beside it; the line at the foot says "Hold to spend 4", "Keep holding", "Let go early: nothing spent", or why it cannot be spent. A tap anywhere closes them. The ring fills with the hold |
 | `combat-end-phase` | END PHASE (the button at the right of the footer dock) — closes your turn, enemy acts, tray re-rolls |
 | `combat-end-consequence` | Consequence line shown above END on a dead tray |
+| `combat-end-rounds-left` / `combat-end-hourglass` | From round 45: the rounds left after this one, beside the running hourglass (red for the last two); ending round 60 is a defeat |
+| `combat-end-held` | The round-limit line a hold on END opens; a hold never ends the turn |
 | `combat-rail` / `combat-rail-vitae` / `combat-rail-vitae-bar` | Footer dock: VITAE value and fill bar |
 | `combat-player-medallion` | The player avatar at the left of the footer dock; tap opens `combat-pilgrim-modal` |
 | `combat-pilgrim-log` / `combat-log` / `combat-pilgrim-log-back` / `combat-pilgrim-close` | Combat log, inside the pilgrim modal: LOG opens it, BACK returns to the stats |
