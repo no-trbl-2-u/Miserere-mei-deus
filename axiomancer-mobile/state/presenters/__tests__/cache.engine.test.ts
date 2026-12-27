@@ -12,6 +12,7 @@
  */
 import { describe, expect, it } from '@jest/globals';
 import {
+    BARNACLE_ID,
     CACHE_ACTION_PLACEHOLDER,
     createLootCacheChoiceSession,
     getCardById,
@@ -151,6 +152,12 @@ describe('selectCacheVM - the outcome carries what the screen draws (LC1a)', () 
         expect(o.purseAfter).toBe(15);
         expect(vm.purse).toBe(15);
         expect(vm.moment).toBe('card');
+    });
+
+    it('counts the card\'s lane in the deck before the take, a copy already held too', () => {
+        const state = outcomeState({ chosen: 'card', rewardCardId: 'grey-strike', items: [], currency: 0 });
+        const player = { currency: 0, knownCards: ['grey-strike', 'grey-ward+', BARNACLE_ID], combatRewardCards: ['grey-strike'] } as never;
+        expect(selectCacheVM({ ...state, player }).outcome!.held).toEqual({ laneId: 'grey', count: 2, line: '2 Grey office in your deck' });
     });
 
     it('a goods outcome carries one row per item with sprite and line, and the purse the TAKE already filled', () => {

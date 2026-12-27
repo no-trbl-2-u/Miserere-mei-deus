@@ -2006,7 +2006,7 @@ function darkenHex(hex: string, f: number): string {
 
 // The stance cube — a small isometric die that flags "this line costs a die",
 // tinted the card's stance colour.
-function StanceCube({ color, size }: { color: string; size: number }) {
+export function StanceCube({ color, size }: { color: string; size: number }) {
     return (
         <Svg width={size} height={size} viewBox="0 0 24 24">
             <Path d="M12 3 L21 8 L12 13 L3 8Z" fill={color} />

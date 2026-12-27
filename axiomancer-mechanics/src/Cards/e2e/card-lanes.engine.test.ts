@@ -10,6 +10,7 @@
  *   · the grey lane's test deck is the fresh-run deck;
  *   · `laneRewardPool` merges lanes in order, once per card, skipping
  *     unknown ids;
+ *   · `laneCardCount` counts a deck's copies and upgrades in one lane;
  *   · `rewardPoolFor` narrows the draft to the checked lanes and, when the
  *     override is absent, empty or unknown, falls back to the real rule: the
  *     worn relics' lanes, the grey office when none is worn.
@@ -17,8 +18,9 @@
 
 import { describe, it, expect } from 'vitest';
 
-import { CARD_LANES, GREY_LANE, getCardLane, laneRewardPool, type CardLane } from '../card.lanes';
+import { CARD_LANES, GREY_LANE, getCardLane, laneCardCount, laneRewardPool, type CardLane } from '../card.lanes';
 import { cardLibrary, getCardById } from '../cards.library';
+import { nextUpgradeId } from '../card-upgrades';
 import { STARTING_CARD_IDS, rewardPoolFor, rollCombatCardRewards } from '../../Combat/combat.rewards';
 import { Player } from '../../Character/characters.mock';
 import { deepClone } from '../../Utils';
@@ -62,6 +64,23 @@ describe('laneRewardPool', () => {
     it('skips unknown lane ids', () => {
         expect(laneRewardPool(['nope', 'blows'], FIXTURE_LANES)).toEqual(['grey-strike']);
         expect(laneRewardPool(['nope'], FIXTURE_LANES)).toEqual([]);
+    });
+});
+
+describe('laneCardCount', () => {
+    it.each(CARD_LANES.map(lane => [lane.id, lane] as const))('%s: counts every copy and upgrade in its lane and none outside it', (id, lane) => {
+        const [first, second] = [lane.cardIds[0]!, lane.cardIds[1]!];
+        const up = nextUpgradeId(first)!;
+        const outside = CARD_LANES.filter(other => other !== lane).map(other => other.cardIds.find(card => !lane.cardIds.includes(card))!);
+        const curse = cardLibrary.find(card => card.cardType === 'curse')!.id;
+        expect(laneCardCount(id, [first, ...outside, first, up, curse, second])).toBe(4);
+        expect(laneCardCount(id, [...outside, curse])).toBe(0);
+        expect(laneCardCount(id, [])).toBe(0);
+    });
+
+    it('is 0 for a lane no registry row carries', () => {
+        expect(laneCardCount('no-such-lane', ['grey-strike'])).toBe(0);
+        expect(laneCardCount('grey', ['grey-strike'], FIXTURE_LANES)).toBe(0);
     });
 });
 

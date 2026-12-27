@@ -55,6 +55,8 @@ export interface VictoryScreenProps {
     line?: string;
     /** The card offer; empty shows CONTINUE in its place. */
     offers: CombatCardVM[];
+    /** The deck before the offer (`buildCombatDeck`), which its seals count. */
+    deck: readonly string[];
     onPick: (cardId: string | null) => void;
     upgradeRows?: readonly CardUpgradeRowVM[] | null;
     onUpgrade?: (cardId: string) => void;
@@ -119,7 +121,7 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
 export function VictoryScreen(props: VictoryScreenProps) {
     const styles = useStyles();
     const AXM = usePalette();
-    const { offers, onPick, upgradeRows, onUpgrade, laneLine, onContinue } = props;
+    const { offers, deck, onPick, upgradeRows, onUpgrade, laneLine, onContinue } = props;
     const reveal = useAftermathReveal(props.settled);
     const lift = usePinnedFoot();
     const header = <VictoryHeader {...props} reveal={reveal} />;
@@ -130,6 +132,7 @@ export function VictoryScreen(props: VictoryScreenProps) {
                     ground
                     header={header}
                     offers={offers}
+                    deck={deck}
                     onPick={onPick}
                     upgradeRows={upgradeRows}
                     onUpgrade={onUpgrade}

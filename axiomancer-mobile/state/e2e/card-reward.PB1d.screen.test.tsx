@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import React from 'react';
 import { ScrollView } from 'react-native';
-import { getRelicById, relicLibrary, type GameState, type OwedCardReward } from '@mechanics';
+import { CARD_LANES, getRelicById, relicLibrary, type GameState, type OwedCardReward } from '@mechanics';
 
 import CardRewardScreen from '@/app/card-reward/index';
 import { OwedRewardGate } from '@/components/OwedRewardGate';
@@ -17,6 +17,7 @@ import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { createAppStore, type AppStore } from '@/state/store';
 import { createFixtureStore } from '@/test-utils/fixtureStore';
+import { LANE_STEP_DECK, laneStep } from '@/test-utils/laneDeck';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
 const mockPush = jest.fn();
@@ -123,6 +124,18 @@ describe('the /card-reward screen', () => {
         expect(gs(store).player.combatRewardCards).toContain('grey-ward');
         expect(gs(store).owedCardReward).toBeUndefined();
         expect(mockBack).toHaveBeenCalledTimes(1);
+    });
+
+    it('counts each offered card\'s lane in the deck, on its seal', () => {
+        const offers = CARD_LANES.slice(0, 3).map((lane) => lane.cardIds[1]!);
+        const store = storeOwing({ ...PICK, offers });
+        store.setState({ player: { ...gs(store).player, knownCards: [...LANE_STEP_DECK], combatRewardCards: [] } } as never);
+        reopenOwedRewardAction(store);
+        render(<GameStoreProvider store={store}><CardRewardScreen /></GameStoreProvider>);
+        for (const cardId of offers) {
+            const lane = CARD_LANES[laneStep(cardId)]!;
+            expect(within(screen.getByTestId(`combat-reward-${cardId}`)).getByTestId(`lane-count-${lane.id}`)).toHaveTextContent(String(laneStep(cardId)));
+        }
     });
 
     it('prints each card at the numbers the next fight will use, worn stats counted', () => {

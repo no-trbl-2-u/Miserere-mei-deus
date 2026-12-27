@@ -18,10 +18,10 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
-import { describe, expect, it, jest } from '@jest/globals';
+import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
-import { cardLibrary, getCardById, nextUpgradeId, upgradeLimit } from '@mechanics';
+import { BARNACLE_ID, CARD_LANES, cardLibrary, getCardById, nextUpgradeId, upgradeLimit } from '@mechanics';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
@@ -32,6 +32,7 @@ import { RARITY_LABEL, rarityFor } from '@/state/presenters/card-rarity.engine';
 import { SPOILS_SKIP_A11Y, SPOILS_TAKE_A11Y } from '@/state/presenters/combat-reward.copy';
 import { OFFER_TILE_CHROME, SPOILS_INK, VELLUM_OFFER_W, VELLUM_PANEL_PAD } from '@/components/combat/encounter/spoils-ink';
 import { centreBeadLabel, upgradeByA11yAction } from '@/test-utils/cardUpgrade';
+import { LANE_STEP_DECK, laneStep } from '@/test-utils/laneDeck';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 import { DEFAULT_THEME_ID, THEME_SPECS } from '@/theme/palette';
 
@@ -40,7 +41,7 @@ const OFFER_IDS = ['grey-strike', 'grey-ward', 'grey-word'];
 
 function renderOverlay(onPick: (cardId: string | null) => void = () => undefined) {
     const offers = rewardCardVMs(OFFER_IDS);
-    return { offers, ...render(withAllProviders(<CombatRewardsOverlay offers={offers} onPick={onPick} />).tree) };
+    return { offers, ...render(withAllProviders(<CombatRewardsOverlay offers={offers} deck={[]} onPick={onPick} />).tree) };
 }
 
 describe('CombatRewardsOverlay', () => {
@@ -58,7 +59,7 @@ describe('CombatRewardsOverlay', () => {
 
     it('an upgraded offer tells a screen reader how many times on its tile', () => {
         const up = nextUpgradeId('grey-strike')!;
-        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([up])} onPick={() => undefined} />).tree);
+        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([up])} deck={[]} onPick={() => undefined} />).tree);
         expect(screen.getByTestId(`combat-reward-${up}`).props.accessibilityLabel).toContain(', upgraded once, ');
     });
 
@@ -150,7 +151,7 @@ describe('CombatRewardsOverlay', () => {
 
     it('the preview of a marked card explains its mark', () => {
         const salve = cardLibrary.find((c) => c.name === 'Salve')!.id;
-        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([salve])} onPick={() => undefined} />).tree);
+        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([salve])} deck={[]} onPick={() => undefined} />).tree);
         fireEvent.press(screen.getByTestId(`combat-reward-${salve}`));
         fireEvent.press(screen.getByTestId(`combat-reward-${salve}`));
         expect(within(screen.getByTestId('combat-reward-preview')).getByTestId('combat-free-mark-legend')).toHaveTextContent(/^SPLIT TILE: /);
@@ -274,7 +275,7 @@ describe('CombatRewardsOverlay', () => {
     });
 
     it('renders nothing at all when the draft is empty', () => {
-        render(withAllProviders(<CombatRewardsOverlay offers={[]} onPick={() => undefined} />).tree);
+        render(withAllProviders(<CombatRewardsOverlay offers={[]} deck={[]} onPick={() => undefined} />).tree);
         expect(screen.getByTestId('combat-rewards')).toBeTruthy();
         for (const id of OFFER_IDS) expect(screen.queryByTestId(`combat-reward-${id}`)).toBeNull();
     });
@@ -341,7 +342,7 @@ describe('CombatRewardsOverlay — the elite upgrade', () => {
         const onPick = jest.fn<(cardId: string | null) => void>();
         const onUpgrade = jest.fn<(cardId: string) => void>();
         render(withAllProviders(
-            <CombatRewardsOverlay offers={rewardCardVMs(OFFER_IDS)} onPick={onPick} upgradeRows={rows} onUpgrade={onUpgrade} />,
+            <CombatRewardsOverlay offers={rewardCardVMs(OFFER_IDS)} deck={[]} onPick={onPick} upgradeRows={rows} onUpgrade={onUpgrade} />,
         ).tree);
         return { onPick, onUpgrade };
     }
@@ -418,5 +419,96 @@ describe('CombatRewardsOverlay — the elite upgrade', () => {
         fireEvent.press(screen.getByTestId('combat-reward-grey-strike'));
         expect(screen.getByText('TAKE CARD')).toHaveStyle({ color: SPOILS_INK.accent });
         expect(StyleSheet.flatten(screen.getByTestId('combat-reward-confirm').props.style).flex).toBe(1);
+    });
+});
+
+describe('CombatRewardsOverlay — how many of each lane the deck holds', () => {
+    /** One card of each lane by its place in the registry; the last is upgraded. */
+    const LANE_OFFERS = CARD_LANES.map((lane, i) => (i === CARD_LANES.length - 1 ? nextUpgradeId(lane.cardIds[1]!)! : lane.cardIds[1]!));
+    const LONGEST = [...CARD_LANES].sort((a, b) => b.name.length - a.name.length)[0]!;
+    const PHONE = { width: 360, height: 740, scale: 3, fontScale: 1 };
+    // Read off the react-native module object at call time, so overriding the export sets the screen's width.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const RN = require('react-native') as Record<string, unknown>;
+    const realUseWindowDimensions = RN.useWindowDimensions;
+    beforeAll(() => {
+        Object.defineProperty(RN, 'useWindowDimensions', { configurable: true, value: () => PHONE });
+    });
+    afterAll(() => {
+        Object.defineProperty(RN, 'useWindowDimensions', { configurable: true, value: realUseWindowDimensions });
+    });
+
+    const draft = (ids: readonly string[], deck: readonly string[], ground = true) =>
+        render(withAllProviders(<CombatRewardsOverlay ground={ground} offers={rewardCardVMs(ids)} deck={deck} onPick={() => undefined} />).tree);
+    const styleOf = (node: { props: { style?: unknown } }) => StyleSheet.flatten(node.props.style as never) as Record<string, number>;
+
+    it.each([[true], [false]])('the number beside each seal is that lane\'s cards in the deck, 0 and upgrades too (victory ground: %s)', (ground) => {
+        draft(LANE_OFFERS, LANE_STEP_DECK, ground);
+        CARD_LANES.forEach((lane, step) => {
+            const tile = screen.getByTestId(`combat-reward-${LANE_OFFERS[step]}`);
+            expect(within(tile).getByTestId(`lane-count-${lane.id}`)).toHaveTextContent(String(step));
+            expect(tile.props.accessibilityLabel).toContain(` ${step} ${lane.name} in your deck. `);
+            // The rarity word stays under the face.
+            expect(within(tile).getByTestId(`combat-reward-rarity-${LANE_OFFERS[step]}`)).toBeTruthy();
+        });
+    });
+
+    it('a card in no lane has no number and says none', () => {
+        draft([BARNACLE_ID], LANE_STEP_DECK);
+        expect(screen.queryByTestId(/^lane-(count|seal)-/)).toBeNull();
+        expect(screen.getByTestId(`combat-reward-${BARNACLE_ID}`).props.accessibilityLabel).not.toContain('in your deck');
+    });
+
+    it('holding a seal says it in words, over the tiles beside it, until the finger lifts', () => {
+        draft(LANE_OFFERS.slice(0, 3), LANE_STEP_DECK);
+        const tile = () => screen.getByTestId(`combat-reward-${LANE_OFFERS[0]}`);
+        const seal = screen.getByTestId(`lane-seal-press-${CARD_LANES[0]!.id}`);
+        expect(styleOf(tile()).zIndex).toBe(0);
+        fireEvent(seal, 'longPress');
+        expect(screen.getByTestId('lane-seal-words')).toHaveTextContent(`0 ${CARD_LANES[0]!.name} in your deck`);
+        expect(styleOf(tile()).zIndex).toBe(1);
+        expect(styleOf(screen.getByTestId(`combat-reward-${LANE_OFFERS[1]}`)).zIndex).toBe(0);
+        fireEvent(seal, 'pressOut');
+        expect(screen.queryByTestId('lane-seal-words')).toBeNull();
+        expect(styleOf(tile()).zIndex).toBe(0);
+    });
+
+    /** The tiles of a draft: how wide one is, and the gap between two. */
+    const GROUND_ROW = { tile: 100 + OFFER_TILE_CHROME, gap: 8 };
+    const VELLUM_ROW = { tile: VELLUM_OFFER_W + OFFER_TILE_CHROME, gap: 0 };
+    const PLACES = [360, 390].flatMap((width) => [true, false].flatMap((ground) =>
+        [1, 2, 3].flatMap((tiles) => Array.from({ length: tiles }, (_, index) => [width, ground, tiles, index] as const))));
+
+    it.each(PLACES)('at %i wide, victory ground %s, %i cards: card %i\'s held words stay on the screen', (width, ground, tiles, index) => {
+        PHONE.width = width;
+        const ids = LONGEST.cardIds.slice(0, tiles);
+        draft(ids, LANE_STEP_DECK, ground);
+        const tile = screen.getByTestId(`combat-reward-${ids[index]}`);
+        fireEvent(within(tile).getByTestId(`lane-seal-press-${LONGEST.id}`), 'longPress');
+        const row = ground ? GROUND_ROW : VELLUM_ROW;
+        const rowLeft = (width - tiles * row.tile - (tiles - 1) * row.gap) / 2;
+        const words = styleOf(screen.getByTestId('lane-seal-words-box'));
+        const tileRight = rowLeft + index * (row.tile + row.gap) + row.tile;
+        const sealRight = tileRight - styleOf(tile).borderWidth! - styleOf(within(tile).getByTestId(`lane-seal-${LONGEST.id}`)).right!;
+        const right = sealRight - words.right!;
+        expect(right).toBeLessThanOrEqual(width);
+        expect(right - words.width!).toBeGreaterThanOrEqual(0);
+        // The words keep their hold on the seal: it stands under them.
+        expect(right).toBeGreaterThanOrEqual(sealRight);
+    });
+
+    it.each([[true], [false]])('the number stands under the rarity word and above what follows the cards (victory ground: %s)', (ground) => {
+        const [lane] = CARD_LANES;
+        draft([LANE_OFFERS[0]!], LANE_STEP_DECK, ground);
+        const tile = styleOf(screen.getByTestId(`combat-reward-${LANE_OFFERS[0]}`));
+        const seal = styleOf(screen.getByTestId(`lane-seal-${lane!.id}`));
+        const plate = styleOf(screen.getByTestId(`lane-count-${lane!.id}`));
+        // The word's foot is the tile's padding above the frame.
+        expect(seal.bottom! + plate.bottom! + plate.height!).toBeLessThanOrEqual(tile.padding!);
+        const hang = -(seal.bottom! + plate.bottom!) - tile.borderWidth!;
+        const room = ground
+            ? (StyleSheet.flatten(screen.getByTestId('combat-rewards-scroll').props.contentContainerStyle) as { paddingBottom: number }).paddingBottom
+            : styleOf(screen.getByTestId('combat-rewards-buttons')).marginTop!;
+        expect(hang).toBeLessThanOrEqual(room);
     });
 });

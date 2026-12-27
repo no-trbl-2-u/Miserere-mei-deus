@@ -18,6 +18,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
+import { buildCombatDeck } from '@mechanics';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
@@ -266,6 +267,7 @@ export default function QuestScreen() {
             {vm.cardOffers.length > 0 && (
                 <CombatRewardsOverlay
                     offers={cardVMsFor(player, vm.cardOffers)}
+                    deck={player ? buildCombatDeck(player) : []}
                     onPick={actions.claimQuestCard}
                 />
             )}

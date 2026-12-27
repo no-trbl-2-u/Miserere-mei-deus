@@ -68,7 +68,7 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
    With enough Conviction, **press and hold** a `combat-signature-<id>` for a full second (mouse down, wait 1.2 s, up); `combat-conviction` drops by its price. Letting go early spends nothing.
 5. Press `combat-end-phase`; the enemy acts (its lunge plays and the damage floats rise), the tray re-rolls.
 6. Repeat until the foe breaks. Answer `combat-mercy-spare`/`-exploit` or `combat-mercy-spare`/`-finish` if asked. A Spare goes straight to the summary: no card reward.
-7. Pick a reward: one tap on `combat-reward-<cardId>` selects it, then `combat-reward-confirm` takes it (a second tap on the selected tile opens `combat-reward-preview` to read it in full; its `combat-reward-preview-select` keeps the pick and closes); or `combat-reward-skip`; press `combat-summary-close`. The route leaves at once and you are back on the map; no seal or carry-on panel follows.
+7. Pick a reward: one tap on `combat-reward-<cardId>` selects it, then `combat-reward-confirm` takes it (a second tap on the selected tile opens `combat-reward-preview` to read it in full; its `combat-reward-preview-select` keeps the pick and closes); or `combat-reward-skip`; press `combat-summary-close`. The number beside a tile's seal (`lane-count-<laneId>`) is how many cards of that lane the deck holds. The route leaves at once and you are back on the map; no seal or carry-on panel follows.
 
 ## 5. Looks stuck but isn't
 
