@@ -42,6 +42,8 @@ const CARD_H = 108;
 const CHAR_H = 9;
 /** The share of the burn in which the edge crosses the card; the embers use the rest. */
 const EDGE_DONE = 0.7;
+/** The share of the burn, before `EDGE_DONE`, in which the edge goes out: past it the edge would stand over the card. */
+const EDGE_FADE = 0.06;
 const EMBER_LIFE = 0.3;
 const EMBER_RISE = 28;
 
@@ -110,6 +112,7 @@ function CardLeft({ burn: { phase, progress } }: { burn: SparedBurn }) {
     const styles = useStyles();
     const run = CARD_H + CHAR_H;
     const climb = (to: number) => progress.interpolate({ inputRange: [0, EDGE_DONE], outputRange: [0, to], extrapolate: 'clamp' });
+    const glow = progress.interpolate({ inputRange: [EDGE_DONE - EDGE_FADE, EDGE_DONE], outputRange: [1, 0], extrapolate: 'clamp' });
     return (
         <View style={styles.leftCard} testID={CARD_TEST_ID[phase]} pointerEvents="none">
             <CardBack outline />
@@ -118,7 +121,7 @@ function CardLeft({ burn: { phase, progress } }: { burn: SparedBurn }) {
                     <Animated.View style={{ transform: [{ translateY: climb(run) }] }}>
                         <CardBack />
                     </Animated.View>
-                    {phase === 'burning' && <View style={styles.charred}><CharredEdge /></View>}
+                    {phase === 'burning' && <Animated.View style={[styles.charred, { opacity: glow }]} testID="spared-card-glow"><CharredEdge /></Animated.View>}
                 </Animated.View>
             )}
             {phase === 'burning' && EMBERS.map((at) => <Ember key={`${at[0]}:${at[1]}`} at={at} progress={progress} />)}

@@ -117,6 +117,14 @@ describe('the card you left', () => {
         expect(SPARED_BURN.lieMs).toBe(3000);
     });
 
+    it('the burning edge is out before the burn ends, so none of it hangs over the empty outline', () => {
+        show('gear');
+        later(SPARED_BURN.lieMs);
+        later(SPARED_BURN.burnMs - 50);
+        expect(phase()).toEqual(['burning']);
+        expect(screen.getByTestId('spared-card-glow', HIDDEN)).toHaveStyle({ opacity: 0 });
+    });
+
     it('a tap anywhere skips to the outline and shows the foe\'s line, lying or burning', () => {
         show('gear');
         touch('combat-summary-mercy-line');
