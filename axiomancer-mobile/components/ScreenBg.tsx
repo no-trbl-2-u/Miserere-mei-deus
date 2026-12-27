@@ -21,6 +21,8 @@ interface ScreenBgProps {
    * off any mapped region (the dev menu, a test).
    */
   regionPlate?: number | null;
+  /** Told how far the page is scrolled, as it scrolls. */
+  onScrollY?: (y: number) => void;
 }
 
 /**
@@ -30,7 +32,7 @@ interface ScreenBgProps {
  */
 export const SCREEN_FRAME_INSET = 28;
 
-export function ScreenBg({ children, scrollable = true, art, regionPlate }: ScreenBgProps) {
+export function ScreenBg({ children, scrollable = true, art, regionPlate, onScrollY }: ScreenBgProps) {
   const styles = useStyles();
   const plate = regionPlate ?? screenBackdropFor(art);
   return (
@@ -56,7 +58,12 @@ export function ScreenBg({ children, scrollable = true, art, regionPlate }: Scre
             against the panel chrome. Separate problems, separate knobs. */}
         {plate != null && <View style={styles.vignette} pointerEvents="none" />}
         {scrollable ? (
-          <ScrollView style={styles.scroll} showsVerticalScrollIndicator={false}>
+          <ScrollView
+            style={styles.scroll}
+            showsVerticalScrollIndicator={false}
+            onScroll={onScrollY ? (e) => onScrollY(e.nativeEvent.contentOffset.y) : undefined}
+            scrollEventThrottle={onScrollY ? 16 : undefined}
+          >
             {children}
             <View style={styles.bottomPad} />
           </ScrollView>

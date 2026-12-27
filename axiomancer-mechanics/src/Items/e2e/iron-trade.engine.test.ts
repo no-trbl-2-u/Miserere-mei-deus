@@ -10,6 +10,7 @@ import {
     IRON_WEAPON_NODES,
     applyIronTrade,
     beginBlacksmith,
+    billOf,
     blacksmithIronRefusal,
     buyVillageEquipment,
     cancelBlacksmithIron,
@@ -21,9 +22,8 @@ import {
     getEquipmentPieceById,
     honeBlacksmith,
     ironOfferFor,
-    leaveBlacksmith,
-    continueBlacksmithCard,
     pickBlacksmithIronWeapon,
+    settleBlacksmith,
     villageEquipmentShopFor,
 } from '../../index';
 import { concreteDefaultRail } from '../../Character/dieGear.reducer';
@@ -54,8 +54,8 @@ function trade(s: BlacksmithSession, weaponId: string, worn: boolean): Blacksmit
     return confirmBlacksmithIron(pickBlacksmithIronWeapon(chooseBlacksmithIron(s), weaponId, worn));
 }
 
-function claim(p: Character, s: BlacksmithSession): Character {
-    const outcome = leaveBlacksmith(continueBlacksmithCard(s)).outcome!;
+function settle(p: Character, s: BlacksmithSession): Character {
+    const outcome = settleBlacksmith(s).outcome!;
     const settled = applyIronTrade(p, outcome.ironTrade!);
     if (!settled.ok) throw new Error(settled.refusal);
     return { ...settled.player, currency: settled.player.currency - outcome.spent };
@@ -86,9 +86,15 @@ describe('the trade', () => {
     it('worn-only: hands over the grey blade and leaves wearing the iron', () => {
         const before = player(100);
         const s = trade(anvil(before), GREY_WEAPON_ID, true);
-        expect(s.card).toMatchObject({ verb: 'iron', refused: false, cost: IRON_PRICE, title: piece(HOOK).name });
+        expect(s.phase).toBe('forging');
+        expect(s).not.toHaveProperty('ironGiven');
+        expect(billOf(s)).toEqual([{
+            id: 'iron',
+            cost: IRON_PRICE,
+            ironTrade: { pieceId: HOOK, price: IRON_PRICE, given: { weaponId: GREY_WEAPON_ID, worn: true } },
+        }]);
         expect(s.budget).toBe(100 - IRON_PRICE);
-        const after = claim(before, s);
+        const after = settle(before, s);
         expect(after.equipment.weapon?.id).toBe(HOOK);
         expect(after.currency).toBe(100 - IRON_PRICE);
         expect(weaponIds(after)).toEqual([HOOK]);
@@ -98,7 +104,7 @@ describe('the trade', () => {
 
     it('a satchel weapon: the iron goes to the satchel and the worn weapon stays', () => {
         const before = player(100, [BLADE]);
-        const after = claim(before, trade(anvil(before), BLADE, false));
+        const after = settle(before, trade(anvil(before), BLADE, false));
         expect(after.equipment.weapon?.id).toBe(GREY_WEAPON_ID);
         expect(weaponIds(after)).toEqual([GREY_WEAPON_ID, HOOK]);
     });
@@ -110,28 +116,28 @@ describe('the trade', () => {
             equipment: { ...base.equipment, weapon: null },
             inventory: base.inventory.filter(i => i.id !== GREY_WEAPON_ID),
         };
-        const after = claim(before, trade(anvil(before), BLADE, false));
+        const after = settle(before, trade(anvil(before), BLADE, false));
         expect(after.equipment.weapon?.id).toBe(HOOK);
         expect(weaponIds(after)).toEqual([HOOK]);
     });
 
     it('the same id held twice: one goes, one stays, from either place', () => {
         const before = player(100, [GREY_WEAPON_ID]);
-        const fromSatchel = claim(before, trade(anvil(before), GREY_WEAPON_ID, false));
+        const fromSatchel = settle(before, trade(anvil(before), GREY_WEAPON_ID, false));
         expect(fromSatchel.equipment.weapon?.id).toBe(GREY_WEAPON_ID);
         expect(weaponIds(fromSatchel)).toEqual([GREY_WEAPON_ID, HOOK]);
-        const fromHand = claim(before, trade(anvil(before), GREY_WEAPON_ID, true));
+        const fromHand = settle(before, trade(anvil(before), GREY_WEAPON_ID, true));
         expect(fromHand.equipment.weapon?.id).toBe(HOOK);
         expect(weaponIds(fromHand)).toEqual([GREY_WEAPON_ID, HOOK]);
     });
 
     it('an iron piece can itself be handed over, and bought again from its smith', () => {
         const start = player(200);
-        const hooked = claim(start, trade(anvil(start), GREY_WEAPON_ID, true));
-        const raked = claim(hooked, trade(anvil(hooked, 'cw-18'), HOOK, true));
+        const hooked = settle(start, trade(anvil(start), GREY_WEAPON_ID, true));
+        const raked = settle(hooked, trade(anvil(hooked, 'cw-18'), HOOK, true));
         expect(raked.equipment.weapon?.id).toBe(RAKE);
         expect(weaponIds(raked)).toEqual([RAKE]);
-        const again = claim(raked, trade(anvil(raked), RAKE, true));
+        const again = settle(raked, trade(anvil(raked), RAKE, true));
         expect(weaponIds(again)).toEqual([HOOK]);
         expect(again.currency).toBe(200 - 3 * IRON_PRICE);
     });
@@ -145,7 +151,7 @@ describe('the trade', () => {
         expect(confirming.phase).toBe('iron-confirm');
         expect(confirming.budget).toBe(100);
         expect(cancelBlacksmithIron(confirming)).toEqual(start);
-        const left = leaveBlacksmith(cancelBlacksmithIron(confirming));
+        const left = settleBlacksmith(cancelBlacksmithIron(confirming));
         expect(left.outcome?.spent).toBe(0);
         expect(left.outcome).not.toHaveProperty('ironTrade');
     });
@@ -161,9 +167,9 @@ describe('the refusals', () => {
     const refused = (s: BlacksmithSession, reason: string) => {
         const after = chooseBlacksmithIron(s);
         expect(after.phase).toBe('card');
-        expect(after.card).toMatchObject({ refused: true, reason, cost: 0 });
+        expect(after.card).toMatchObject({ verb: 'iron', reason });
         expect(after.budget).toBe(s.budget);
-        expect(after.ironTrade).toBe(s.ironTrade);
+        expect(after.work).toBe(s.work);
     };
 
     it('no weapon to hand over', () => {
@@ -184,27 +190,27 @@ describe('the refusals', () => {
     });
 
     it('one iron a visit', () => {
-        refused(continueBlacksmithCard(trade(anvil(player(200)), GREY_WEAPON_ID, true)), 'one iron a visit');
+        refused(trade(anvil(player(200)), GREY_WEAPON_ID, true), 'one iron a visit');
     });
 
     it('shares the budget with the other services, both ways', () => {
-        const afterHone = continueBlacksmithCard(honeBlacksmith(anvil(player(IRON_PRICE + 1)), 'heart'));
+        const afterHone = honeBlacksmith(anvil(player(IRON_PRICE + 1)), 'heart');
         refused(afterHone, `you can't cover the ${IRON_PRICE} it costs`);
-        const afterIron = continueBlacksmithCard(trade(anvil(player(IRON_PRICE + 1)), GREY_WEAPON_ID, true));
-        expect(honeBlacksmith(afterIron, 'heart').card?.refused).toBe(true);
+        const afterIron = trade(anvil(player(IRON_PRICE + 1)), GREY_WEAPON_ID, true);
+        expect(honeBlacksmith(afterIron, 'heart').phase).toBe('card');
         expect(ANVIL_VERB_PRICING.hone).toBeGreaterThan(1);
     });
 
     it('rechecks the budget at the confirm', () => {
         const confirming = pickBlacksmithIronWeapon(chooseBlacksmithIron(anvil(player(100))), GREY_WEAPON_ID, true);
         const after = confirmBlacksmithIron({ ...confirming, budget: 0 });
-        expect(after.card?.refused).toBe(true);
-        expect(after).not.toHaveProperty('ironTrade');
+        expect(after.phase).toBe('card');
+        expect(after.work).toEqual([]);
         expect(after).not.toHaveProperty('ironGiven');
     });
 });
 
-describe('the swap at claim', () => {
+describe('the swap at the settle', () => {
     const agreed: IronTrade = { pieceId: HOOK, price: IRON_PRICE, given: { weaponId: GREY_WEAPON_ID, worn: true } };
 
     it('changes nothing when it refuses: short, already carried, or the weapon gone', () => {
@@ -230,14 +236,14 @@ describe('the swap at claim', () => {
 });
 
 describe('a session without iron', () => {
-    it('is untouched by the iron verbs and seals the same outcome as before', () => {
+    it('is untouched by the iron verbs and its outcome names no trade', () => {
         const s = beginBlacksmith(createBlacksmithSession(1, concreteDefaultRail(), 100));
         expect(s).not.toHaveProperty('iron');
         expect(chooseBlacksmithIron(s)).toBe(s);
         expect(confirmBlacksmithIron(s)).toBe(s);
         expect(cancelBlacksmithIron(s)).toBe(s);
         expect(blacksmithIronRefusal(s)).toBe('no iron is sold here');
-        expect(leaveBlacksmith(s).outcome).not.toHaveProperty('ironTrade');
+        expect(settleBlacksmith(s).outcome).not.toHaveProperty('ironTrade');
     });
 });
 
@@ -323,7 +329,7 @@ describe('a save written while only the older pieces existed', () => {
 
     it('can then trade one of those pieces away at a smith', () => {
         const loaded = load(written()).player;
-        const after = claim(loaded, trade(anvil(loaded), 'weapon-stormcaller-staff', true));
+        const after = settle(loaded, trade(anvil(loaded), 'weapon-stormcaller-staff', true));
         expect(after.equipment.weapon?.id).toBe(HOOK);
         expect(after.equipment.armor).toEqual(coat);
         expect(weaponIds(after)).toEqual(['weapon-siphoning-blade', HOOK]);

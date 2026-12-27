@@ -29,7 +29,7 @@
  *               claimed with the first offered card.
  *   rest        the free REST offer, claimed (flat heal; mends scars).
  *   loot-cache  the ITEM offer, claimed (rolled items + the node's coin).
- *   blacksmith  leave the anvil unchanged, claimed (nothing spent).
+ *   blacksmith  leave the anvil by its one way out (nothing bought, nothing spent).
  *   village / cutscene
  *               dismissed — the slice clears and the screen pops itself
  *               (each paced screen already does `router.back()` when its
@@ -78,9 +78,8 @@ import { isDevToolsEnabled } from '@/lib/buildProfile';
 import type { AppActions } from '@/state/actions';
 import {
     abandonBlacksmithAction,
-    claimBlacksmithOutcomeAction,
     continueBlacksmithCardAction,
-    leaveBlacksmithAction,
+    settleBlacksmithAction,
     startBlacksmithForgingAction,
 } from '@/state/blacksmith/store-actions';
 import {
@@ -634,19 +633,18 @@ function skipBlacksmith(store: AppStore, nodeId: string | null): SkipEventResult
         const phase = store.getState().blacksmith.session?.phase;
         if (phase === 'intro') startBlacksmithForgingAction(store);
         else if (phase === 'card') continueBlacksmithCardAction(store);
-        else if (phase === 'forging') leaveBlacksmithAction(store);
         else break;
     }
-    const claim = claimBlacksmithOutcomeAction(store);
-    if (!claim.applied) {
+    const settled = settleBlacksmithAction(store);
+    if (!settled.applied) {
         abandonBlacksmithAction(store);
         return { kind: 'blacksmith', nodeId, outcome: 'abandoned' };
     }
     return {
         kind: 'blacksmith',
         nodeId,
-        outcome: `left:spent=${claim.spent}`,
-        detail: { spent: claim.spent, honed: claim.honed, tempered: claim.tempered, swapped: claim.swapped },
+        outcome: `left:spent=${settled.spent}`,
+        detail: { spent: settled.spent, honed: settled.honed, tempered: settled.tempered, swapped: settled.swapped },
     };
 }
 

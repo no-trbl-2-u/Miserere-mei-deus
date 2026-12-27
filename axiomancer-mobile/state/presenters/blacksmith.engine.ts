@@ -12,6 +12,10 @@
  * cap authority the engine's refusal card uses (`validateDieGear`), so the
  * greyed-offer copy and the refusal-card copy always agree.
  *
+ * The bill is the engine's own (`billOf`): a line for each die worked, one for
+ * the card and one for the iron, the price of each, and what the one button
+ * under it says.
+ *
  * The card upgrade (Phase UP1e) follows the same doctrine: its offer's
  * reason is the engine's own `blacksmithCardUpgradeRefusal`, and the pick
  * step hands the shared upgrade screen the rows the rest site uses.
@@ -23,6 +27,8 @@
 import {
     ANVIL_VERB_PRICING,
     applyIronTrade,
+    billOf,
+    billTotal,
     blacksmithCardUpgradeRefusal,
     blacksmithIronRefusal,
     getEquipmentPieceById,
@@ -33,6 +39,8 @@ import {
     DIE_GEAR_COLORS,
 } from '@mechanics';
 import type {
+    BlacksmithBillLine,
+    BlacksmithBillLineId,
     BlacksmithSession,
     Character,
     DieGearColor,
@@ -47,14 +55,22 @@ import {
     blacksmithSmithLine,
     BLACKSMITH_CARD_UPGRADE_LABEL,
     blacksmithCardUpgradePriceLine,
-    blacksmithUpgradedChip,
     BLACKSMITH_IRON_CARRIED,
     BLACKSMITH_IRON_LINES,
     BLACKSMITH_IRON_WORN,
+    BLACKSMITH_LEAVE,
+    BLACKSMITH_LEAVE_A11Y,
+    blacksmithBillLineA11y,
+    blacksmithCardBillLine,
+    blacksmithDieBillLine,
+    blacksmithIronBillLine,
     blacksmithIronConfirmLine,
     blacksmithIronLandingLine,
     blacksmithIronPrice,
-    blacksmithTradedChip,
+    blacksmithPayA11y,
+    blacksmithPayLabel,
+    blacksmithUndoDieA11y,
+    blacksmithUndoLineA11y,
 } from './blacksmith.copy';
 import { cardUpgradeRowsVM, type CardUpgradeRowVM } from './card-upgrade.engine';
 
@@ -113,12 +129,6 @@ export interface BlacksmithSwapVM {
     faceSummary: string;
 }
 
-/** A card before and after the anvil's upgrade, by name. */
-export interface BlacksmithUpgradedVM {
-    fromName: string;
-    toName: string;
-}
-
 /** One weapon the player may hand the smith. */
 export interface BlacksmithIronWeaponVM {
     weaponId: string;
@@ -128,12 +138,10 @@ export interface BlacksmithIronWeaponVM {
     where: string;
 }
 
-/** The trade as picked or agreed: what is handed over and what comes back. */
+/** The trade as picked: what is handed over and what comes back. */
 export interface BlacksmithIronTradeVM {
     /** Both pieces named, and his keeping yours. */
     confirmLine: string;
-    /** "TRADED: X → Y". */
-    chip: string;
     /** Whether the iron will be worn or packed; '' when the engine would refuse. */
     landingLine: string;
 }
@@ -151,30 +159,39 @@ export interface BlacksmithIronVM {
     /** What the smith says when asked; '' for a smith with no line. */
     keeperLine: string;
     weapons: readonly BlacksmithIronWeaponVM[];
-    /** The picked or agreed trade, or null before a weapon is picked. */
+    /** The picked trade, or null before a weapon is picked. */
     trade: BlacksmithIronTradeVM | null;
 }
 
-export interface BlacksmithCardVM {
+/** A refusal, as the smith says it. */
+export interface BlacksmithRefusalVM {
     title: string;
     body: string;
-    verb: 'hone' | 'temper' | 'swap' | 'upgrade' | 'iron';
-    /** The die worked on; null for the card upgrade or the iron. */
-    color: DieGearColor | null;
-    cost: number;
-    refused: boolean;
     reason: string;
-    /** The card the anvil upgraded on this flash; null for a die verb or a refusal. */
-    upgraded: BlacksmithUpgradedVM | null;
 }
 
-export interface BlacksmithOutcomeVM {
-    spent: number;
-    honed: number;
-    tempered: number;
-    swapped: number;
-    /** Compact tally chips, e.g. "2 HONED", "−7 SHILLINGS". */
-    chips: readonly string[];
+/** One line of the bill. */
+export interface BlacksmithBillLineVM {
+    id: BlacksmithBillLineId;
+    text: string;
+    cost: number;
+    /** The die the line belongs to; null for the card and the iron. */
+    color: DieGearColor | null;
+    /** The upgraded card, whose painting the line wears; null for the rest. */
+    cardId: string | null;
+    /** The iron's piece, whose picture the line wears; null for the rest. */
+    pieceId: string | null;
+    a11yLabel: string;
+    /** What its cross takes back, read aloud. */
+    undoA11y: string;
+}
+
+/** Everything bought and not yet paid for, and the one way out. */
+export interface BlacksmithBillVM {
+    lines: readonly BlacksmithBillLineVM[];
+    total: number;
+    buttonLabel: string;
+    buttonA11y: string;
 }
 
 export interface BlacksmithVM {
@@ -184,8 +201,8 @@ export interface BlacksmithVM {
     smithLine: string;
     /** One line decoding the `1 BOON · 2 MANA · 3 MISS` read. */
     faceKey: string;
+    /** The purse, less what stands on the bill. */
     budget: number;
-    spent: number;
     dice: readonly BlacksmithDieVM[];
     swaps: readonly BlacksmithSwapVM[];
     /** The card upgrade offer (Phase UP1e): once a visit, its price, and why not. */
@@ -195,8 +212,8 @@ export interface BlacksmithVM {
     /** The anvil's price line above the upgrade screen's list. */
     upgradePriceLine: string;
     iron: BlacksmithIronVM | null;
-    card: BlacksmithCardVM | null;
-    outcome: BlacksmithOutcomeVM | null;
+    refusal: BlacksmithRefusalVM | null;
+    bill: BlacksmithBillVM;
 }
 
 const COLOR_LABELS: Record<DieGearColor, string> = Object.freeze({
@@ -237,21 +254,27 @@ const TEMPER_EFFECT = 'MANA face → BOON';
 // Composition
 // ---------------------------------------------------------------------------
 
+const EMPTY_BILL: BlacksmithBillVM = Object.freeze({
+    lines: Object.freeze([]),
+    total: 0,
+    buttonLabel: BLACKSMITH_LEAVE,
+    buttonA11y: BLACKSMITH_LEAVE_A11Y,
+});
+
 const EMPTY_VM: BlacksmithVM = Object.freeze({
     active: false,
     phase: 'none',
     smithLine: BLACKSMITH_SMITH_LINE,
     faceKey: FACE_KEY,
     budget: 0,
-    spent: 0,
     dice: Object.freeze([]),
     swaps: Object.freeze([]),
     cardUpgrade: null,
     upgradeRows: null,
     upgradePriceLine: blacksmithCardUpgradePriceLine(ANVIL_VERB_PRICING.upgrade),
     iron: null,
-    card: null,
-    outcome: null,
+    refusal: null,
+    bill: EMPTY_BILL,
 });
 
 export function selectHasActiveBlacksmith(state: Pick<AppStoreState, 'blacksmith'>): boolean {
@@ -346,13 +369,6 @@ function cardName(cardId: string): string {
     return getCardById(cardId)?.name ?? cardId;
 }
 
-function upgradedVM(
-    upgrade: { fromCardId: string; toCardId: string } | null,
-): BlacksmithUpgradedVM | null {
-    if (upgrade === null) return null;
-    return { fromName: cardName(upgrade.fromCardId), toName: cardName(upgrade.toCardId) };
-}
-
 /**
  * Build the card upgrade offer. Its reason is the engine's own refusal
  * (`blacksmithCardUpgradeRefusal`), so the greyed offer and the refusal card
@@ -376,18 +392,22 @@ function pieceName(pieceId: string): string {
     return getEquipmentPieceById(pieceId)?.name ?? pieceId;
 }
 
+/** The weapon handed over, by the name the offer lists it under. */
+function handedName(s: BlacksmithSession, given: IronTrade['given']): string {
+    return s.iron?.weapons.find(w => w.weaponId === given.weaponId && w.worn === given.worn)?.name
+        ?? pieceName(given.weaponId);
+}
+
 function ironTradeVM(s: BlacksmithSession, player: Character | null): BlacksmithIronTradeVM | null {
     const offer = s.iron;
-    const given = s.ironTrade?.given ?? s.ironGiven;
+    const given = s.ironGiven;
     if (!offer || !given) return null;
-    const givenName = offer.weapons.find(w => w.weaponId === given.weaponId && w.worn === given.worn)?.name
-        ?? pieceName(given.weaponId);
+    const givenName = handedName(s, given);
     const name = pieceName(offer.pieceId);
     const trade: IronTrade = { pieceId: offer.pieceId, price: offer.price, given };
     const result = player ? applyIronTrade(player, trade) : null;
     return {
         confirmLine: blacksmithIronConfirmLine(givenName, name, offer.price),
-        chip: blacksmithTradedChip(givenName, name),
         landingLine: result?.ok
             ? blacksmithIronLandingLine(name, result.player.equipment.weapon?.id === offer.pieceId)
             : '',
@@ -415,6 +435,58 @@ function ironVM(
             where: w.worn ? BLACKSMITH_IRON_WORN : BLACKSMITH_IRON_CARRIED,
         })),
         trade: ironTradeVM(s, player),
+    };
+}
+
+function billLineVM(s: BlacksmithSession, line: BlacksmithBillLine): BlacksmithBillLineVM {
+    const vm = (
+        text: string,
+        undoA11y: string,
+        wears: Partial<Pick<BlacksmithBillLineVM, 'color' | 'cardId' | 'pieceId'>>,
+    ): BlacksmithBillLineVM => ({
+        id: line.id,
+        text,
+        cost: line.cost,
+        color: null,
+        cardId: null,
+        pieceId: null,
+        a11yLabel: blacksmithBillLineA11y(text, line.cost),
+        undoA11y,
+        ...wears,
+    });
+    if (line.id === 'card') {
+        const { fromCardId, toCardId } = line.cardUpgrade;
+        return vm(
+            blacksmithCardBillLine(cardName(fromCardId), cardName(toCardId)),
+            blacksmithUndoLineA11y('card', line.cost),
+            { cardId: toCardId },
+        );
+    }
+    if (line.id === 'iron') {
+        const { pieceId, given } = line.ironTrade;
+        return vm(
+            blacksmithIronBillLine(pieceName(pieceId), handedName(s, given)),
+            blacksmithUndoLineA11y('iron', line.cost),
+            { pieceId },
+        );
+    }
+    return vm(
+        blacksmithDieBillLine(line.id, line),
+        blacksmithUndoDieA11y(line.id, line.last.verb, line.last.cost),
+        { color: line.id },
+    );
+}
+
+/** The bill as the engine keeps it, and the words on the button that pays it. */
+function billVM(s: BlacksmithSession): BlacksmithBillVM {
+    const lines = billOf(s);
+    if (lines.length === 0) return EMPTY_BILL;
+    const total = billTotal(s);
+    return {
+        lines: lines.map(line => billLineVM(s, line)),
+        total,
+        buttonLabel: blacksmithPayLabel(total),
+        buttonA11y: blacksmithPayA11y(total),
     };
 }
 
@@ -475,30 +547,7 @@ export function selectBlacksmithVM(
         };
     });
 
-    const card: BlacksmithCardVM | null = s.card === null ? null : {
-        title: s.card.title,
-        body: s.card.body,
-        verb: s.card.verb,
-        color: s.card.color,
-        cost: s.card.cost,
-        refused: s.card.refused,
-        reason: s.card.reason,
-        upgraded: upgradedVM(s.card.cardUpgrade),
-    };
-
     const iron = ironVM(s, state.player ?? null, state.world?.currentMap?.currentNode);
-
-    const outcome: BlacksmithOutcomeVM | null = s.outcome === null ? null : {
-        spent: s.outcome.spent,
-        honed: s.outcome.honed,
-        tempered: s.outcome.tempered,
-        swapped: s.outcome.swapped,
-        chips: composeOutcomeChips(
-            s.outcome,
-            upgradedVM(s.outcome.cardUpgrade),
-            s.outcome.ironTrade ? { chip: iron?.trade?.chip ?? '', price: s.outcome.ironTrade.price } : null,
-        ),
-    };
 
     return {
         active: true,
@@ -507,38 +556,15 @@ export function selectBlacksmithVM(
         smithLine: blacksmithSmithLine(state.world?.currentMap?.currentNode),
         faceKey: FACE_KEY,
         budget,
-        spent: s.spent,
         dice,
         swaps,
         cardUpgrade: cardUpgradeOffer(s),
         upgradeRows: s.phase === 'upgrade-pick' ? cardUpgradeRowsVM(state.player, s.upgradableCardIds, s.deckCardIds) : null,
         upgradePriceLine: blacksmithCardUpgradePriceLine(ANVIL_VERB_PRICING.upgrade),
         iron,
-        card,
-        outcome,
+        refusal: s.card === null ? null : { title: s.card.title, body: s.card.body, reason: s.card.reason },
+        bill: billVM(s),
     };
-}
-
-function composeOutcomeChips(
-    outcome: {
-        honed: number;
-        tempered: number;
-        swapped: number;
-        spent: number;
-    },
-    upgraded: BlacksmithUpgradedVM | null,
-    traded: { chip: string; price: number } | null,
-): string[] {
-    const chips: string[] = [];
-    if (outcome.honed > 0) chips.push(`${outcome.honed} HONED`);
-    if (outcome.tempered > 0) chips.push(`${outcome.tempered} TEMPERED`);
-    if (outcome.swapped > 0) chips.push(`${outcome.swapped} RE-GEARED`);
-    if (upgraded !== null) chips.push(blacksmithUpgradedChip(upgraded.fromName, upgraded.toName));
-    if (traded !== null) chips.push(traded.chip);
-    const paid = outcome.spent + (traded?.price ?? 0);
-    if (paid > 0) chips.push(`−${paid}${CURRENCY_SUFFIX}`);
-    if (chips.length === 0) chips.push('LEFT AS FOUND');
-    return chips;
 }
 
 // Re-export the cap helper the screen uses for a quick per-die legality hint
