@@ -21,7 +21,6 @@ export const COMPOSED = {
     'save-slot-1-action': 'built at runtime',
     'error-boundary-log-tail': 'built at runtime',
     'combat-enemy-action-dismiss': 'built at runtime',
-    'combat-summary-spare-reward': 'built at runtime',
     'dock-slot-relic-0': 'built at runtime',
     'pane-outline-relic-0': 'built at runtime',
     'tab-consumable': 'built at runtime',
