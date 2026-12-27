@@ -2334,7 +2334,7 @@ export function tollPayCost(state: CombatEncounterState): number {
  * `tollPayBlock` names a reason.
  */
 export function payTheToll(state: CombatEncounterState): CombatTransition {
-    if (state.phase !== 'phase-play' || state.finalOutcome) return { state, events: [] };
+    if (state.phase !== 'phase-play' || state.finalOutcome || mercyCheckOpen(state)) return { state, events: [] };
     const block = tollPayBlock(state);
     if (block) {
         const events: CombatEvent[] = [{ kind: 'effect-fizzled', cardId: TOLL_SOURCE, effectId: '', message: block }];
@@ -2368,14 +2368,15 @@ export function barnaclePayCost(state: CombatEncounterState): number {
  * Pays one Barnacle off on your turn: a SACRIFICE of `BARNACLE_SACRIFICE`
  * through the card-program path (WAIVE, the SACRIFICE Globals, worn gear and
  * TETHER all apply), and the Barnacle leaves the fight. Never refused for low
- * VITAE: it takes what is there and leaves 1. Not a card play: it never counts
+ * VITAE: it takes what is there and leaves 1. Refused while a mercy check is
+ * open (spare or finish first). Not a card play: it never counts
  * against a curfew, moves momentum or meets TANGLE. A `uid` that is no
  * Barnacle in your hand changes nothing.
  *
  * @example payOffBarnacle(state, 'bn1').state.hand // without 'bn1'
  */
 export function payOffBarnacle(state: CombatEncounterState, uid: string): CombatTransition {
-    if (state.phase !== 'phase-play' || state.finalOutcome) return { state, events: [] };
+    if (state.phase !== 'phase-play' || state.finalOutcome || mercyCheckOpen(state)) return { state, events: [] };
     if (!state.hand.some(h => h.uid === uid && h.cardId === BARNACLE_ID)) return { state, events: [] };
     const without = { ...state, hand: state.hand.filter(h => h.uid !== uid) };
     const paid = programPaySacrifice(without, BARNACLE_SACRIFICE, BARNACLE_ID, PROGRAM_KIT);

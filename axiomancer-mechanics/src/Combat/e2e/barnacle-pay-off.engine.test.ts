@@ -103,6 +103,13 @@ describe('paying one off (A1)', () => {
         expect(r.state.finalOutcome).toBe('victory');
     });
 
+    it('is refused while a mercy check is open: the Barnacle stays and nothing is paid', () => {
+        const s = holding(2, 200, plainDeck(), { mercyCheck: 'offered' });
+        const r = payOffBarnacle(s, 'bn1');
+        expect(r).toEqual({ state: s, events: [] });
+        expect(held(r.state)).toBe(2);
+    });
+
     it('changes nothing for a uid that is no Barnacle in hand, or off your turn', () => {
         const s = holding(1, 200);
         const mixed = { ...s, hand: [...s.hand, { uid: 'x', cardId: PLAIN }] };
