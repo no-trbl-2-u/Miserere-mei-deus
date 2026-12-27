@@ -17,14 +17,15 @@ const owing: GameState = { ...createNewGameState(), unpaidAnvil: BILL };
 describe('unpaidAnvil', () => {
     it('is written while the bill stands and left out of a save with none', () => {
         const written: GameState[] = [];
+        const last = (): GameState | undefined => written[written.length - 1];
         const adapter = { load: () => null, save: (s: GameState) => { written.push(s); }, clear: () => {} };
         const store = createGameStore(adapter as never);
         store.setState({ unpaidAnvil: BILL });
         store.getState().save();
-        expect(written.at(-1)?.unpaidAnvil).toEqual(BILL);
+        expect(last()?.unpaidAnvil).toEqual(BILL);
         store.setState({ unpaidAnvil: undefined });
         store.getState().save();
-        expect(written.at(-1)).not.toHaveProperty('unpaidAnvil');
+        expect(last()).not.toHaveProperty('unpaidAnvil');
     });
 
     it('does not outlive the run', () => {
