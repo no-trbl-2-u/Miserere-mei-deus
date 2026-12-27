@@ -163,3 +163,18 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 
 - The new lines are drafts, listed in the pull request for T.
 - `scrapOffer` says what a scrap would get, and the discard pays by it. With a full pool a scrap now logs +0; it logged +1 before, though the total was capped.
+
+- `laneCardCount(laneId, cardIds)` is the engine's count: every copy, an upgraded card as its base. `heldLane(cardId, deck)` in `lane-set.engine.ts` gives an offer's lane, count and words. `CombatRewardsOverlay` and `VictoryScreen` take a required `deck`, so a new screen with an offer cannot leave the number out.
+- A cache's TAKE puts the card in the deck before the screen shows it, so its number is the deck less that one copy.
+- The held words stay on the screen: the offer works out where each seal stands and moves the words right by what they would lose at the left edge. `LaneSeal` takes the move as `wordsShift`.
+- Defaults taken: the shop's card has a seal and no number, since A19 names four screens and the shop is not one. In a cache the number stands on the seal's right, off the card, because on the left it would lie over the card's rules line. The tile's spoken label keeps the lane's name and adds the count as its own sentence. A 0 is drawn a shade dimmer, as in the picture. The held words with a number use the count face.
+- The seal now has an elevation, so Android draws it and its words over the card's face. Not seen on a phone.
+
+- The row's words live in `deck.engine.ts` (`NO_DIE_HEAD`, `WITH_DIE_HEAD`), as the deck's words do today. A row grows as far as its line needs: by an estimate at 390 wide, a little over half of the lines take one or two rows and the longest (Globals) six, because no word is cut and the card text is unchanged.
+- Defaults taken: a card whose two lines are the same (low stats round some of them together) says it once, under "No die", with no die drawn. The opened card keeps both of its lines and today's labels, "◇ No die" and "◆ +Die"; the picture's "Any die" there is not built. The heads stand over every group, as the spec says, though the picture draws them once.
+- The starters' free lines print DEAL in capitals on the deck, to match the paid line beside them. The row's screen-reader sentence says both columns.
+- A21 is held in jest by the words' widths in the font file, and in the browser by case D of `scripts/fixture-e2e.mjs`, which opens the new `deck-full` fixture at 390 and 360. `test-utils/fontAdvance.ts` is the font guard's own reader, moved out so both use it.
+
+- The spec puts the field beside a saved village visit, but no village visit is saved. The bill is its own optional field, `GameState.unpaidAnvil`, with the village's node, and the reload opens the village again and then its smith.
+- A reopened visit does each saved work again through its own verb, so work the purse or the dice no longer allow is left off.
+- The save version does not move.
