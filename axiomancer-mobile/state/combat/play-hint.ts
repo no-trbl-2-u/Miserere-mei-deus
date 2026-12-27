@@ -9,7 +9,7 @@
  * keeps a hint gone and a new run shows it again. A hint is a line of text,
  * never a window or overlay.
  */
-import { PLAY_HINT_COPY } from '@/components/combat/encounter/play-hint.copy';
+import { END_TURN_BADGE_HINT, PLAY_HINT_COPY } from '@/components/combat/encounter/play-hint.copy';
 
 export type PlayHintId = keyof typeof PLAY_HINT_COPY;
 
@@ -29,6 +29,8 @@ export interface PlayHintFacts {
     priceUnpaid: boolean;
     /** The foe shows what it will do next. */
     intentShown: boolean;
+    /** The foe's sign opens a slip when tapped (a `phases` foe's does). */
+    signReads: boolean;
     /** A card in hand that may be scrapped has no die that can pay for it. */
     cannotAfford: boolean;
 }
@@ -52,5 +54,7 @@ export const playHintUnlearned = (flags: readonly string[] | undefined, id: Play
 /** The one hint to show, or null. */
 export const playHintDue = (flags: readonly string[] | undefined, facts: PlayHintFacts): PlayHint | null => {
     const due = PLAY_HINTS.find((h) => playHintUnlearned(flags, h.id) && h.holds(facts));
-    return due ? { id: due.id, line: PLAY_HINT_COPY[due.id] } : null;
+    if (!due) return null;
+    const line = due.id === 'endTurn' && !facts.signReads ? END_TURN_BADGE_HINT : PLAY_HINT_COPY[due.id];
+    return { id: due.id, line };
 };

@@ -27,7 +27,8 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-withdraw` | WITHDRAW on the reveal — flee the fight |
 | `combat-board` | The board |
 | `combat-hud` | Enemy HUD block (vitae, intent) |
-| `combat-intent` | Enemy intent icon |
+| `combat-intent` | The foe's sign (its next move, a kind); **a tap opens `combat-intent-slip`** |
+| `combat-intent-slip` / `combat-intent-slip-kind` / `combat-intent-slip-name` / `combat-intent-slip-line` / `combat-intent-slip-words` / `combat-intent-slip-holding` | What the sign means, the words the move carries, and what the foe's WARD holds now. A tap anywhere or a drag closes it |
 | `combat-dice-tray` | Your rolled dice, on their shelf (`combat-shelf-tray-<n>`; banked dice on `combat-shelf-banked`) |
 | `combat-hole-<id>` | A die that rolled MISS: it fell through the shelf and powers nothing this turn |
 | `combat-die-<id>` | One die (`components/combat/encounter/CombatDie.tsx`); tap gesture is `combat-die-tap-<id>` |

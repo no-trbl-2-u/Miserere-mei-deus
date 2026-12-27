@@ -52,7 +52,7 @@ import type {
     CombatMomentumV2VM,
 } from '@/state/presenters/combat-encounter.engine';
 import { upgradeLevel, type SecondDieOffer } from '@mechanics';
-import { cardTagText, dieCanPowerCardVM, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
+import { cardTagText, dieCanPowerCardVM, isTelegraphKind, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
 import type { ProgramPlayVM } from '@/state/presenters/card-program.engine';
 import { compactFree } from './free-value';
 export { compactFree };
@@ -71,6 +71,9 @@ import { glyphShapeFor } from '@/components/combat/glyphShapes';
 import { CombatCombatantPane, EffectChips, PlayerMedallion, COMBAT_HUD_HEIGHT, type CombatFx } from './CombatCombatantPane';
 import { CombatFooterDock, dockMinHeight } from './CombatFooterDock';
 import { SeamFog } from './SeamFog';
+import { IntentSlip } from './IntentSlip';
+import { useSignSlip } from './useSignSlip';
+import { intentSlip } from '@/state/presenters/intent-slip.engine';
 import { SACRIFICE_CALLOUT_MS } from './VitaeSacrificeCallout';
 import { HAND_CARD_COPY } from './play-hint.copy';
 import { CARD_ENTER_MS, CARD_LAYOUT_MS } from './cardMotion';
@@ -1737,6 +1740,7 @@ export const CombatBoard = React.memo(function CombatBoard({
             canStage: stagedCards.length === 0 && fan.some((c) => resolveCardDrop(c, vm.dice) !== 'stand'),
             priceUnpaid: stagedUnarmed && stagedCards.some(dieCanPay),
             intentShown: vm.enemy.intent.type !== 'unknown',
+            signReads: isTelegraphKind(vm.enemy.intent.type),
             cannotAfford: vm.diceRolled && fan.some((c) => !c.play?.unscrappable && !dieCanPay(c)),
         })
         : null;
@@ -1821,8 +1825,18 @@ export const CombatBoard = React.memo(function CombatBoard({
     const railH = Math.max(dockMinHeight(bottomInset), railMeasuredH);
     const handleDockLayout = useCallback((e: LayoutChangeEvent) => setRailMeasuredH(e.nativeEvent.layout.height), []);
 
+    // The foe's sign: a tap opens its slip, and the next touch anywhere, a lift
+    // or the turn's end closes it.
+    const sign = useSignSlip(`${vm.turnLabel}:${resolving}:${drag.active !== null}`);
+    const slip = sign.foot === null ? null : intentSlip(vm.enemy.intent, vm.enemy.holding ?? null);
+
     return (
-        <View style={styles.root} testID="combat-board" onStartShouldSetResponderCapture={onBoardTouch}>
+        <View
+            style={styles.root}
+            testID="combat-board"
+            // Watched, never taken: the touch still does its own work.
+            onStartShouldSetResponderCapture={() => { sign.watchTouch(); return onBoardTouch(); }}
+        >
             {/* layers 0–2: battlefield scene, scrims, top HUD, player medallion */}
             <CombatCombatantPane
                 enemy={vm.enemy}
@@ -1834,6 +1848,8 @@ export const CombatBoard = React.memo(function CombatBoard({
                 region={region}
                 nodeId={nodeId}
                 onPayToll={onPayToll}
+                onSign={sign.toggle}
+                signOpen={slip !== null}
             />
 
             {/* the fog over the plate's foot: under the hand and the dice,
@@ -1915,7 +1931,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                             </Text>
                         ) : null}
                         {hint && !cardDragLive && !dropReject.reason ? (
-                            <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
+                            <Text style={styles.stageHint} numberOfLines={hint.id === 'endTurn' ? 2 : 1} testID="combat-stage-hint">
                                 {hint.line}
                             </Text>
                         ) : null}
@@ -2064,6 +2080,10 @@ export const CombatBoard = React.memo(function CombatBoard({
                     onLayout={handleDockLayout}
                 />
             </View>
+
+            {slip && sign.foot !== null ? (
+                <IntentSlip slip={slip} color={vm.enemy.intent.color} boss={vm.enemy.isBoss} top={sign.foot} />
+            ) : null}
 
             {/* SCRAP — only present while a card is being dragged (no permanent
                 footprint). Kept mounted/hidden rather than unmounted so the drop

@@ -5,9 +5,12 @@
 export const PLAY_HINT_COPY = {
     stage: 'tap a card, then tap it again to play it',
     pay: 'drag a die onto your card · APPLY to commit',
-    endTurn: 'the foe shows its next move · END ends your turn',
+    endTurn: 'tap the foe\'s sign to read its next move · END ends your turn',
     scrap: 'drag a card onto SCRAP for Conviction',
 } as const;
+
+/** The end-turn hint for a foe on the older badge, which a tap does not read. */
+export const END_TURN_BADGE_HINT = 'the foe shows its next move · END ends your turn';
 
 /** What a screen reader hears of a card in the hand: its three actions and the hint. */
 export const HAND_CARD_COPY = {

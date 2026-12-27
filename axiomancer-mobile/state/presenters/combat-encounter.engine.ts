@@ -49,6 +49,7 @@ import {
     LOW_TIDE, LOW_TIDE_VULNERABLE_PCT, TIDE_MAX,
     type ProgramShortfall,
 } from '@mechanics';
+import { holdingLine, moveWordsOf } from './intent-slip.engine';
 // The Act Boss: the DEBT chip. The Beacon Crags: the Lightless Brother's NAMES chip, the Beaconward's SIGNAL chip.
 // The Charcoal Wood: the Root-Wife's BURY chip. The Lantern Deep: the Pledges played and hot WARD.
 import {
@@ -275,6 +276,9 @@ export interface CombatEffectChipVM {
      *  whether a Shutter can relight it); falls back to the generic table
      *  when absent. */
     span?: string;
+    /** A line the chip's popup prints and speaks but the board does not (an
+     *  armed UNBROKEN's clause, which the foe's sign names on its slip). */
+    note?: string;
 }
 /** The fork telegraph of a BRANCH phase: the condition
  *  plus BOTH outcomes stay visible; `taken` is stamped once the phase starts. */
@@ -292,6 +296,8 @@ export interface CombatIntentVM {
      *  yet seen, or any other foe). Its intent carries no number at all:
      *  `damage` is 0, `debuffs` false and `wallMath` zero. */
     moveName?: string | null;
+    /** The enemy words a `phases` foe's move carries, in capitals. */
+    words?: readonly string[];
     /** Total HP damage this phase's threat action deals if NOT cleared (0 if none).
      *  Raw face value — NOT run through live modifiers; see `wallMath` for that. */
     damage: number;
@@ -319,6 +325,9 @@ export interface CombatEnemyPaneVM {
     hp: number; maxHp: number; hpPct: number;
     effects: CombatEffectChipVM[];
     intent: CombatIntentVM;
+    /** What the foe's armed WARD pays if it is not broken, named and not
+     *  counted, for the sign's slip; null or absent when it holds nothing. */
+    holding?: string | null;
     /** The count of STAGE thresholds this foe has already crossed (0 for
      *  anything that does not escalate). The loud announcement is the combat
      *  log's `stage-entered` line — this is the standing "it has changed" mark. */
@@ -1247,6 +1256,8 @@ function phasesIntentVM(state: CombatEncounterState, cur: CombatThreatPhase, see
     return {
         type, icon: meta.icon, label: meta.label, color: meta.color,
         description: moveName ?? '', moveName, damage: 0, debuffs: false,
+        // An unseen DANGER keeps its words as it keeps its name.
+        words: dark || (type === 'danger' && !moveName) ? [] : moveWordsOf(state),
         branch: null, next,
         wallMath: { projectedDamage: 0, netDamage: 0, willDeny: false, guard: 0, barrier: 0, blizzardCut: 0 },
     };
@@ -1295,6 +1306,7 @@ function enemyPane(state: CombatEncounterState, seen: SeenDangerNames): CombatEn
         hpPct: e.maxHealth > 0 ? Math.max(0, e.health) / e.maxHealth : 0,
         effects: [...chips(e.effects), ...programChips(state), ...weatherChips(state, 'enemy'), ...enemyWordChips(state, 'enemy')],
         intent: intentVM(state, seen),
+        holding: (state.enemyWords?.ward ?? 0) > 0 ? holdingLine(state.enemyWords?.unbroken) : null,
         stagesEntered: (state.stagesEntered ?? []).length,
         pendingDot: lethality.pendingDot,
         roundsToKill: lethality.roundsToKill,
@@ -2213,7 +2225,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
     if (side === 'enemy') {
         return [
             ...(w.ward > 0 ? [chip('Ward', w.ward, 0, '⛨', 'statup')] : []),
-            ...(w.unbroken && w.ward > 0 ? [{ ...chip('Unbroken', 0, 0, '⛊', 'mark', unbrokenCaption(w.unbroken)), noBadge: true }] : []),
+            ...(w.unbroken && w.ward > 0 ? [{ ...chip('Unbroken', 0, 0, '⛊', 'mark'), noBadge: true, note: unbrokenNote(w.unbroken) }] : []),
             ...counters,
         ];
     }
@@ -2490,15 +2502,14 @@ export function lighthouseChips(state: CombatEncounterState, side: 'enemy' | 'pl
 }
 
 /** What an armed UNBROKEN clause pays, in the move text's own words. */
-function unbrokenCaption(clause: NonNullable<NonNullable<CombatEncounterState['enemyWords']>['unbroken']>): string {
+function unbrokenNote(clause: NonNullable<NonNullable<CombatEncounterState['enemyWords']>['unbroken']>): string {
     const hits = Math.max(1, clause.hits ?? 1);
     const parts = [
         ...((clause.damage ?? 0) > 0 ? [`DEAL ${clause.damage}${hits > 1 ? ` x${hits}` : ''}`] : []),
         ...((clause.shock ?? 0) > 0 ? [`SHOCK ${clause.shock}`] : []),
         ...((clause.barnacle ?? 0) > 0 ? [`BARNACLE ${clause.barnacle}`] : []),
     ];
-    // Short on purpose: the caption is one 9 pt line beside the WARD chip at 360 wide. The keyword
-    // gloss says when it pays (the start of your next turn).
+    // The keyword gloss above it says when it pays (the start of your next turn).
     return `${parts.join(', ')} if WARD holds`;
 }
 
@@ -2543,7 +2554,7 @@ function lampSpan(e: CombatEffectChipVM): string {
 export function effectChipA11y(e: CombatEffectChipVM): string {
     // A state chip (no badge) has no intensity to speak.
     const amount = e.noBadge ? '' : `, intensity ${e.intensity}${e.unit ?? ''}`;
-    return `${e.glyph.label}${amount}, ${effectSpan(e)}${e.caption ? `. ${e.caption}` : ''}`;
+    return `${e.glyph.label}${amount}, ${effectSpan(e)}${e.caption || e.note ? `. ${e.caption ?? e.note}` : ''}`;
 }
 
 /** The effect popup's meta line: the chip's own number and span. Null for a
