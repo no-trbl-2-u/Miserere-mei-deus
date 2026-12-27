@@ -35,14 +35,15 @@ test('every rule names only real routes', () => {
 
 test('a screen change selects its own route', () => {
     assert.deepEqual(routesForPaths(['axiomancer-mobile/app/(tabs)/memoir/index.tsx'], names).routes, ['memoir'])
-    assert.deepEqual(routesForPaths(['axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx'], names).routes, ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'victory-levelled', 'victory-plain'])
-    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/combat-encounter/index.tsx'], names).routes, ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'victory-levelled', 'victory-plain'])
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx'], names).routes, ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'spared-end', 'victory-levelled', 'victory-plain'])
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/combat-encounter/index.tsx'], names).routes, ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'spared-end', 'victory-levelled', 'victory-plain'])
     assert.deepEqual(routesForPaths(['axiomancer-mobile/app/devvictory/index.tsx'], names).routes, ['victory-levelled', 'victory-plain'])
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/devspare/index.tsx'], names).routes, ['spared-end'])
     assert.deepEqual(routesForPaths(['axiomancer-mobile/app/devlevelup/index.tsx'], names).routes, ['levelup'])
     assert.deepEqual(routesForPaths(['axiomancer-mobile/components/levelup/StatArch.tsx'], names).routes, ['character', 'levelup'])
     assert.deepEqual(
         routesForPaths(['axiomancer-mobile/components/hazard/HazardBoard.tsx'], names).routes,
-        ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes', 'hazard-road', 'hazard-roads', 'victory-levelled', 'victory-plain'],
+        ['combat-board', 'combat-boss', 'combat-elite', 'combat-encounter', 'defeat-panel', 'devpuzzle-board', 'devpuzzle-list', 'devpuzzle-outcome', 'hazard-board', 'hazard-puzzle-node', 'hazard-puzzle-stakes', 'hazard-road', 'hazard-roads', 'spared-end', 'victory-levelled', 'victory-plain'],
     )
     assert.deepEqual(
         routesForPaths(['axiomancer-mobile/app/devpuzzle/index.tsx'], names).routes,

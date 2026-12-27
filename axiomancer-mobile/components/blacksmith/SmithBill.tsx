@@ -1,13 +1,17 @@
 /**
- * SmithBill: the foot of the smith's screen. Everything bought and not yet
- * paid for, one line each, with a cross that takes it back; under it the one
- * way out, a button that pays the bill and leaves in one tap.
+ * The smith's bill. Everything bought and not yet paid for, with a cross on
+ * each line that takes back the last thing done on it, and under it the one
+ * way out: a button that pays the bill and leaves in one tap.
  *
- * Inputs: `bill` (the presenter's lines, total and button words), `onUndo`
- * (a line's cross), `onSettle` (the button). Output: the bill and its button.
- * No state and no rule here: what a cross takes back is the engine's.
+ * `SmithFoot` is the foot of the screen: the bill folded to one row (a small
+ * die for each die worked with its count and its cross, the card, the iron,
+ * and the sum), then the button. A tap on the sum opens the bill.
+ * `SmithBillLines` is the bill opened, one line for each; the screen lays it
+ * over the bench, just above the row, so opening it moves nothing.
  *
- * With nothing bought there is no bill, only the button.
+ * Inputs: `bill` (the presenter's lines, total and words), `open` and
+ * `onToggle`, `onUndo` (a cross), `onSettle` (the button). No state and no
+ * rule here: what a cross takes back is the engine's.
  */
 
 import React from 'react';
@@ -27,13 +31,22 @@ import { makeStyles, usePalette } from '@/theme/runtime';
 const TOUCH = 44;
 
 /** What the line is about, at its left end: the die, the card's painting or the iron. */
-function LineMark({ line }: { line: BlacksmithBillLineVM }) {
+function LineMark({ line, where }: { line: BlacksmithBillLineVM; where: 'line' | 'row' }) {
     const styles = useStyles();
-    if (line.color !== null) return <SmithDie color={line.color} size={17} testID={`blacksmith-bill-die-${line.color}`} />;
+    if (line.color !== null) return <SmithDie color={line.color} size={17} testID={`blacksmith-bill-${where}-die-${line.color}`} />;
     if (line.cardId !== null) {
         return <Image accessible={false} source={cardArtFor(line.cardId)} style={styles.cardArt} contentFit="cover" transition={0} />;
     }
     return <ItemGlyph category="equipment" sub="Weapon" itemId={line.pieceId ?? undefined} size={24} />;
+}
+
+function Cross({ small = false }: { small?: boolean }) {
+    const styles = useStyles();
+    return (
+        <View style={[styles.cross, small && styles.crossSmall]}>
+            <Text style={[styles.crossText, small && styles.crossTextSmall]}>✕</Text>
+        </View>
+    );
 }
 
 function BillLine({ line, onUndo }: { line: BlacksmithBillLineVM; onUndo: () => void }) {
@@ -42,7 +55,7 @@ function BillLine({ line, onUndo }: { line: BlacksmithBillLineVM; onUndo: () => 
     return (
         <View style={styles.line} testID={`blacksmith-bill-line-${line.id}`}>
             <View style={styles.what} accessible accessibilityLabel={line.a11yLabel}>
-                <View style={styles.mark}><LineMark line={line} /></View>
+                <View style={styles.mark}><LineMark line={line} where="line" /></View>
                 <Text style={styles.text}>{line.text}</Text>
                 <Text style={styles.cost} testID={`blacksmith-bill-cost-${line.id}`}>{line.cost}</Text>
                 <AxmIcon name="action-coin" size={13} color={AXM.sulfur} />
@@ -54,31 +67,80 @@ function BillLine({ line, onUndo }: { line: BlacksmithBillLineVM; onUndo: () => 
                 style={({ pressed }) => [styles.undo, pressed && styles.pressed]}
                 testID={`blacksmith-undo-${line.id}`}
             >
-                <View style={styles.cross}>
-                    <Text style={styles.crossText}>✕</Text>
-                </View>
+                <Cross />
             </Pressable>
         </View>
     );
 }
 
-export interface SmithBillProps {
+/** One line folded: its mark and its count, with the cross on its corner. The whole of it is the cross's touch. */
+function FoldedLine({ line, onUndo }: { line: BlacksmithBillLineVM; onUndo: () => void }) {
+    const styles = useStyles();
+    return (
+        <Pressable
+            accessibilityRole="button"
+            accessibilityLabel={`${line.a11yLabel}. ${line.undoA11y}`}
+            onPress={onUndo}
+            style={({ pressed }) => [styles.folded, pressed && styles.pressed]}
+            testID={`blacksmith-undo-${line.id}`}
+        >
+            <LineMark line={line} where="row" />
+            {line.count !== '' && <Text style={styles.count} testID={`blacksmith-bill-count-${line.id}`}>{line.count}</Text>}
+            <View style={styles.badge}><Cross small /></View>
+        </Pressable>
+    );
+}
+
+type OnUndo = (line: BlacksmithBillLineVM['id']) => void;
+
+/** The bill opened: one line for each thing, whole. */
+export function SmithBillLines({ bill, onUndo }: { bill: BlacksmithBillVM; onUndo: OnUndo }) {
+    const styles = useStyles();
+    return (
+        <View style={styles.bill} testID="blacksmith-bill">
+            {bill.lines.map((line) => (
+                <BillLine key={line.id} line={line} onUndo={() => onUndo(line.id)} />
+            ))}
+        </View>
+    );
+}
+
+export interface SmithFootProps {
     bill: BlacksmithBillVM;
-    onUndo: (line: BlacksmithBillLineVM['id']) => void;
+    open: boolean;
+    onToggle: () => void;
+    onUndo: OnUndo;
     onSettle: () => void;
 }
 
-export function SmithBill({ bill, onUndo, onSettle }: SmithBillProps) {
+export function SmithFoot({ bill, open, onToggle, onUndo, onSettle }: SmithFootProps) {
     const styles = useStyles();
+    const AXM = usePalette();
+    const empty = bill.lines.length === 0;
     return (
         <View testID="blacksmith-foot">
-            {bill.lines.length > 0 && (
-                <View style={styles.bill} testID="blacksmith-bill">
-                    {bill.lines.map((line) => (
-                        <BillLine key={line.id} line={line} onUndo={() => onUndo(line.id)} />
-                    ))}
-                </View>
-            )}
+            <View style={styles.row} testID="blacksmith-bill-row">
+                {!open && bill.lines.map((line) => (
+                    <FoldedLine key={line.id} line={line} onUndo={() => onUndo(line.id)} />
+                ))}
+                <Pressable
+                    accessibilityRole="button"
+                    accessibilityLabel={open ? bill.foldA11y : bill.openA11y}
+                    accessibilityState={{ expanded: open, disabled: empty }}
+                    disabled={empty}
+                    onPress={onToggle}
+                    style={styles.sum}
+                    testID="blacksmith-bill-toggle"
+                >
+                    {!empty && (
+                        <>
+                            <Text style={styles.cost} testID="blacksmith-bill-total">{bill.total}</Text>
+                            <AxmIcon name="action-coin" size={14} color={AXM.sulfur} />
+                        </>
+                    )}
+                    <Text style={styles.chevron}>{open ? '⌄' : '⌃'}</Text>
+                </Pressable>
+            </View>
             <BrassPlate
                 accessibilityLabel={bill.buttonA11y}
                 label={bill.buttonLabel}
@@ -96,8 +158,40 @@ const useStyles = makeStyles((AXM) => ({
         borderRadius: 4,
         backgroundColor: AXM.panelBg,
         paddingLeft: 10,
+    },
+    row: {
+        flexDirection: 'row',
+        alignItems: 'center',
+        height: TOUCH + 6,
+        borderWidth: 1,
+        borderColor: AXM.ash,
+        borderRadius: 4,
+        backgroundColor: AXM.panelBg,
         marginBottom: 8,
     },
+    folded: { width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' },
+    badge: { position: 'absolute', right: 1, top: 0 },
+    count: {
+        position: 'absolute',
+        right: 2,
+        bottom: 1,
+        fontFamily: TYPE_ROLES.count.fontFamily,
+        fontSize: 13,
+        lineHeight: 15,
+        color: AXM.parchment,
+    },
+    // What the crosses leave of the row: a tap there opens the bill.
+    sum: {
+        flex: 1,
+        minWidth: TOUCH,
+        height: TOUCH,
+        flexDirection: 'row',
+        alignItems: 'center',
+        justifyContent: 'flex-end',
+        gap: 4,
+        paddingRight: 8,
+    },
+    chevron: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, lineHeight: 20, color: AXM.bone },
     line: { flexDirection: 'row', alignItems: 'center', minHeight: TOUCH },
     what: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 5 },
     mark: { width: 30, alignItems: 'flex-start', justifyContent: 'center' },
@@ -121,5 +215,7 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    crossSmall: { width: 18, height: 18, borderRadius: 9, backgroundColor: AXM.bg },
+    crossTextSmall: { fontSize: 10, lineHeight: 12 },
     crossText: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, lineHeight: 16, color: AXM.blood },
 }));

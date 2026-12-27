@@ -98,6 +98,7 @@ import { ensureWebExport } from './lib/web-export.mjs'
 import {
     ACT_ROW, STRUCK_ROW, foeCellProblem, newFoeCells, takeFoeCells, waitForFoeRow, watchFoeCells,
 } from './foe-cells.mjs'
+import { SPARED_GIFTS, sparedEndProblems } from './spared-end-fit.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
@@ -897,6 +898,23 @@ async function playSeed(browser, baseUrl, seed, mode) {
     }
 }
 
+/**
+ * A spared foe's end, once for each gift, on its longest page at both phone
+ * sizes. The fights above rarely meet one, so the dev previews stand it up.
+ */
+async function checkSparedEnds(browser, baseUrl) {
+    const context = await browser.newContext({ viewport: VIEWPORT, reducedMotion: 'reduce' })
+    try {
+        const page = await context.newPage()
+        await page.addInitScript(() => { globalThis.__AXM_FORCE_DEV_TOOLS__ = true })
+        const wrong = await sparedEndProblems(page, baseUrl, { shot })
+        if (wrong.length) throw new Error(`a spared foe's end does not fit: ${wrong.join('; ')}`)
+        log(`a spared foe's end fits both phones with each of its ${SPARED_GIFTS.length} gifts`)
+    } finally {
+        await context.close().catch(() => {})
+    }
+}
+
 // ── main ─────────────────────────────────────────────────────────────────────
 
 async function main() {
@@ -910,6 +928,8 @@ async function main() {
 
     const results = []
     try {
+        // Once a sweep is enough: the boss, withdraw and level-up runs share this build.
+        if (ENCOUNTER_KIND === 'encounter' && !WITHDRAW && !LEVEL_UP) await checkSparedEnds(browser, baseUrl)
         for (const mode of MODES) {
             for (const seed of SEEDS) {
                 log(`=== ${mode} · seed ${seed} — playing up to ${MAX_ROUNDS} full rounds ===`)
