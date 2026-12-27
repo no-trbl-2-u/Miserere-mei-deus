@@ -67,6 +67,27 @@
 
 ## Pending
 
+### [ ] [finding] `CombatBoard.tsx:1360`: `stageFromHand` decides 'stand' from `cardStuck` alone, but the grey face and tag (`stuckOf`, line… (PR #2442 review, 2026-12-27)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2442 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2442#issuecomment-8109763982). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1360`: [a1:logic][control] `stageFromHand` decides 'stand' from `cardStuck` alone, but the grey face and tag (`stuckOf`, line 1665) wait for `vm.diceRolled && diceLanded`. Before the roll and during the tumble a refused card is not grey and has no tag, so a second tap returns silently and a drop stands it with no reason shown.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.S1-board.test.tsx:148`: The edit only deletes the `combat-dead-tray` assertions, so the remaining cases pass on the old… (PR #2442 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2442 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2442#issuecomment-8109763982). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.S1-board.test.tsx:148`: [tests] The edit only deletes the `combat-dead-tray` assertions, so the remaining cases pass on the old code. A21 is pinned only by a text regex in `CombatBoard.dice-shelf.test.tsx`. Not the only A21 test, so MED.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.dice-shelf.test.tsx:52`: The five-dice claim (closer together from 390, a second shelf below) is not pinned. (PR #2442 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2442 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2442#issuecomment-8109763982). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.dice-shelf.test.tsx:52`: [tests] The five-dice claim (closer together from 390, a second shelf below) is not pinned. The tests check four dice at gap 14, and five dice only for presence and width.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `CombatEncounterPanel.tsx:1469`: Drag ghost greys without the `diceLanded` gate the hand fan uses, so it can go grey mid-tumble; its… (PR #2441 review, 2026-12-27)
 - category: finding
 - impact: 5

@@ -152,3 +152,14 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 
 - The new lines are drafts, listed in the pull request for T.
 - The slip names a move only when it is a DANGER already seen. Numbers held behind a WARD stay in the chip's own popup.
+
+- The upgrade line names every stat that hides the change, with worn gear counted: "The same for now, at HEART 1 and MIND 1". When any printed number moves, the change line stays alone.
+- The victory screen's offer reads the saved player through `cardVMsFor`; the fight's copy already holds the worn stats and would count them twice.
+- 27 upgrades change only the card's name at every stat (such as `bp-e-02d`, `df-m-06b`, `mc-e-04b`): the AUDIT row on Scarred Resolve is one of a class. No stat hides them, so the picker stays silent, as it did.
+
+- The new lines are drafts, listed in the pull request for T.
+- A hold is 1000 ms in all; a press under 200 ms is a tap. The length is a guess for the phone try.
+- The play log's `ui-signature-refused` now means a hold on a refused skill.
+
+- The new lines are drafts, listed in the pull request for T.
+- `scrapOffer` says what a scrap would get, and the discard pays by it. With a full pool a scrap now logs +0; it logged +1 before, though the total was capped.
