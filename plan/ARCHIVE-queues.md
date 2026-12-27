@@ -6457,3 +6457,159 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 - Defaults: the glossary explains two hexagons before 326.3 draws them; the six "both" cards keep today's pill but box their PAID amounts; a tile's amounts sit toward the split so a fanned neighbour hides less.
 
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=- date=2026-12-23 line=18 -->
+### [x] [MED] No test ties the boss sweep's nearest-band pick to the pinned Act Boss level 67 (review of #2141, 321.10)
+- category: review-finding
+- impact: 3
+- ease: 6
+- next: `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:50` only checks the win rate falls as level rises. Add a case asserting `nearestBandLevel(bossSweep(...))` equals the Creditor's pinned level.
+- closed 2026-12-23: ticked in 9d61a447b.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=- date=2026-12-23 line=25 -->
+### [x] [MED] The deck-boss fixture's BLIZZARD-cut case could not fail on the Creditor change (review of #2137, 321.8)
+- category: review-finding
+- impact: 3
+- ease: 7
+- next: `axiomancer-mobile/state/presenters/__tests__/board-cues.engine.test.ts:103` only gained `foe: DECK_BOSS_FOE`, so it passes at the merge base; it guards the test-only foe swap in `test-utils/realFight.ts`, not the Creditor. Add a case that fails if `startRealFight`'s `foe` option is ignored (assert the staged foe's id), so the swap itself is tested.
+- closed 2026-12-23: ticked in ad981c126.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-23 line=1744 -->
+### [x] [finding] `keywords.ts:233`: The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS'… (PR #2164 review, 2026-12-23) — closed 2026-12-23: the entry now names ½ for "half" and 1× for "=" or a bare stat
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2164 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2164#issuecomment-7978224452). `axiomancer-mobile/state/combat/keywords.ts:233`: [a1:logic][control] The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS' means", but Bristling Blow's second hexagon shows `½` (from "half your THORNS"), which the entry never explains; the bare-THORNS 1x sits on the PAID side. "all" shows in no hexagon on the six cards, and the 1x on Thornwall, Mended Wrath and Cool the Burn comes from `=` or a bare BLIZZARD, not THORNS. The legend under the opened face (`FreeFaceMark.tsx:172`) reads this entry, so the weakest blind-read card (Bristling Blow, 3.0) gets the least accurate text.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-23 line=1751 -->
+### [x] [tests] `CombatBoard.iron-rules.test.tsx:176`: The new Surge popup and broken-chain cases pass on the merge base (could-not-fail); they pin 327.7… (PR #2179 review, 2026-12-23) — closed 2026-12-23: not reproduced; the Surge popup and broken-chain cases are on main and guard it
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2179 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2179#issuecomment-7986832047). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.iron-rules.test.tsx:176`: [tests] The new Surge popup and broken-chain cases pass on the merge base (could-not-fail); they pin 327.7 behaviour this PR does not change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-23 line=1774 -->
+### [x] [tests] `CombatBoard.iron-rules.test.tsx:68`: The Surge popup's any-order text (`MOMENTUM_ANY_ORDER_GLOSS`, the `momentumGloss` swap, the… (PR #2175 review, 2026-12-23) — closed 2026-12-23: fixed by #2179, the popup tests compare to MOMENTUM_ANY_ORDER_GLOSS and MOMENTUM_GLOSS
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2175 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2175#issuecomment-7985078694). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.iron-rules.test.tsx:68`: [tests] The Surge popup's any-order text (`MOMENTUM_ANY_ORDER_GLOSS`, the `momentumGloss` swap, the any-order broken a11y branch) has no test; reverting the swap leaves every test green
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-23 line=1797 -->
+### [x] [finding] `enemy.library.ts:2502`: The comment "authored at library level 8" is wrong: boss move numbers are authored at… (PR #2167 review, 2026-12-23)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2167 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2167#issuecomment-7979740935). `axiomancer-mechanics/src/Enemy/enemy.library.ts:2502`: [a1:logic] The comment "authored at library level 8" is wrong: boss move numbers are authored at `PHASES_AUTHORED_LEVEL.boss` = 2 and scaled to the foe level (`combat.threat.ts:414`); the old "the boss's level 2" was correct. Revert the comment edit.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- fixed 2026-12-23: the comment says the boss's level 2 again (`PHASES_AUTHORED_LEVEL.boss`).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-23 line=1829 -->
+### [x] [debt] `chapter2-4-enemies.engine.test.ts:74`: The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit… (PR #2162 review, 2026-12-23)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2162 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2162#issuecomment-7977103776). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:74`: [a2:seams][tests] The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit suite and showed a vitest worker onTaskUpdate timeout once, so it can flake CI; it also would not catch BOSS_PICK drifting to another locally nearest cell.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- fixed 2026-12-23: `--write` commits the full search as `chapter2-4-enemies.search.json`; the suite applies the pick rule to all 72 cells and re-measures only the picked one. The file took 60.8s before and 15.1s after on the same machine.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-23 line=1837 -->
+### [x] [finding] `FreeFaceMark.tsx:160`: `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace`… (PR #2160 review, 2026-12-23) — RESOLVED 2026-12-23 (branch loop/iterate-free-legend-both: freeMarkEntry narrows through drawnFreeFace; pinned in CombatCardFace.free-mark.test.tsx)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `axiomancer-mobile/components/combat/encounter/FreeFaceMark.tsx:160`: [a1:logic][a1:seams][control] `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace` does not draw (the face keeps the plain pill); the opened card and reward preview print a legend for hexagons that are not there.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-23 line=1876 -->
+### [x] [tests] `DeckScreen.directions.test.tsx:95`: The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so… (PR #2157 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2157 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2157#issuecomment-7973635518). `axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.directions.test.tsx:95`: [tests] The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so `queryByTestId('deck-sheet')` being null also passes if the sheet never opened or the testID is wrong.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+- 2026-12-23 · 134.7 · T's pick: "ship the Ledger layout". Defaults taken: the list opens with every row closed; Android back keeps the tab navigator's behaviour and does not close an open row; `RarityMark.tsx` had no user before this chunk and is left in place.
+
+- The DRAFT mark for names and item text is in `axiomancer-mechanics/docs/equipment.md`: `Items/` is under the comment ratchet, so the library takes no comment.
+- The once-a-turn flags and the unpaid-scrap count are cleared by one shared helper, `Combat/iron/worn.ts`, so no rule file has to.
+
+- The search never takes a lord's VITAE under half of his first number, so he stays a lord's fight.
+
+- A foe that counts spent Conviction reads the drop between two states, so a broken chain's cost is taken off it through `ironConvictionForfeited`.
+- `iron.chain` holds the colours under the live Surge chain; `momentumV2` still says whether a chain is live.
+
+- `resolveCombatPhase` resolves the threat without `endTurn`, so like the dice bank, the Harness levy is not paid on that batch path. The app and the sim's play phase call `endTurn`.
+- The levy opens no program ledger: a fight with none counts damage taken nowhere either.
+
+- The board asks `secondDieOffer(state, uid, secondDieId, firstDieId, x)` and passes the second die as the seventh argument of `playCombatCard`.
+- A gold die the Habit leaves dead is written as a rolled miss, with `deadened: true` to say why.
+
+- For 327.6: seed the Anvil with `ironOfferFor(player, nodeId)` as `createBlacksmithSession`'s sixth argument. At claim call `applyIronTrade(player, outcome.ironTrade)` before taking `outcome.spent`: the swap charges its own price, so `spent` leaves it out.
+
+- The witness adds the Hammer's second die whenever it adds a DEAL, and trades with the Hook only when the top of the discard ranks higher. The other seven policies share the same steps, so no policy plays a piece differently.
+- The Rake and the Harness need no step of their own: `endTurn` applies them.
+- To count firings, read `iron-fired` off `state.log`. `runOneEncounter` does not return the log, so a report drives `playSimPhase`, `resolveThreatPhase` and `chooseMercyCheck` itself, or the run result grows a field.
+
+- `CombatDieVM.deadened` marks the die the Habit kills; the tray draws a gold bar and DEAD under it. The long-press still opens the MISS gloss (`state/combat/keywords.ts` was closed to this chunk).
+- Under the Irons `CombatMomentumV2VM` has `next: null` and the advancing colours in `anyOf`, read from `ironSurgeReading`.
+- The gear chips are still hidden (`SHOW_COMBAT_GEAR` false), so the `iron-fired` chip light shows only once they are mounted again.
+
+- `docs/reports/measured/smiths-iron.md`: the Cradle Hammer is over its single-play limit (blood-price and defender at body); the other five are inside. T's to tune.
+- A side run with the witness never adding the second die kept both decks under the single-play limit and won no more door fights than with it: the over comes from the second landing, and the weaker win rates from the rest of the swap.
+
+- The board asks `secondDieOffer` through a `secondDie` prop the panel gives only while `vm.takesSecondDie`; `playCombatCard` gets the die as its 7th argument.
+- One second die is staged at a time across the board, since the use is once a turn.
+- END states no VITAE loss, so it does not name the Harness's turn-end levy; that readout is still only the dead-tray line.
+
+- Blind read (9 Sonnet readers, 3 rounds, HTML replica of the shipped geometry, not the component): round 1 mean 3.50 with two weak cards; the TWO HEXAGONS glossary entry was reworded, rounds 2 and 3 mean 3.94, no confident wrong reading. Weakest: Bristling Blow 3.0, Purifying Light 3.67. A real `verify:visual` screenshot read stays worth doing.
+- Defaults: hex 30 pt wide, 2 pt gap, 13 pt text (10 pt past two characters); the glossary, not the hexagons, was the one redraw.
+- Bristling Blow has one boxed PAID pill but two hexes (its second amount is the unwritten once of "your THORNS"), so the BOXED NUMBER entry's "a boxed PAID amount is one the FREE hexagon swaps" is not true for that implied amount.
+
+- Proof: backend-deploy run 51694084575 and preview-build run 51694087497, both from main at 1449efecc. T played one fight on that APK: fight row 24790 (human, build 1449efecc), run 7d47f55f2f929d87.
+- The old token gets 401 on the four GETs and five POSTs probed; the tester token gets 401 on the GETs and the ballot POST, and passes auth on the five app POSTs. The feedback and run-end POSTs were not probed live (`backend/test/tester-token.test.ts` covers them).
+
+Defaults taken: the guard step sits right after Checkout (it needs the script), before the verify gate and the build; the build's commit is matched on EAS's `gitCommitHash`, full hash only. `release:apk` was not run on v0.7.0: no EAS credentials in the cloud tick.
+
+- On a shared home colour, a set's place is its leftmost worn relic.
+- `wornSets`, `ownedSets` and `pieceSet` take optional registry arguments so tests can pass invented sets.
+
+- The sign table moved here from 336.3 (T, 2026-12-25): `components/icons/set-signs.ts`, `setSign(laneId)`; 336.3 reuses it.
+- The window's data is `selectSatchelWindow(player, previewRow)`; 336.5 previews by passing a copied player and the row to outline.
+- `no-inline-svg.IT2b` exempts `SatchelWindow.tsx`: its glass, arches and lead lines are a surface drawn in code, not an icon.
+- Pane names use the card-name face, stepping from 12 down to a floor of 8 on up to three lines.
+- The slot rows' "grants" and effect lines left the screen; a long press shows them.
+- The draft words ship (Satchel, Empty), and the header's eyebrow and PURSE label are gone.
+- The old dock, its slots and the slot banner are unmounted and stay until 336.6, which also edits `scripts/experience-kit.test.mjs`.
+
+Defaults taken under the loop:
+
+- The stray white mark on `saint-beneath.webp` is NOT cleared here. Any byte change to the portrait trips `frame-set-portraits.test.mjs` (the Saint's frame set was drawn from it) and moves the byte totals in `frames.ts` and the anim provenance. Clearing it means retiring or redrawing that set, which is T's art call. Left for a follow-up.
+- The `combat-boss` baseline screenshot is not regenerated: no browser in this run. It needs `baseline:approve` where a browser exists.
+- A2 is pinned by a layout-props test (hint in flow, after the stage, 44 pt tall); the 360x740 and 390x844 pixels are not measured.
+
+- The satchel opens on Gear; the All tab is gone and the set row's All covers gear.
+- On Phials, Sealed or Stuff the set row dims but still answers: a press goes back to the gear with that filter.
+- The satchel no longer draws the B-05 vellum tabs; `LOOKS['B-05']` and `HUE.vellumInkQuiet` are left for 336.6.
+- `act1-walk-e2e.mjs` taps the Phials tab before it drinks.
+
+- The satchel's `items` hold carried pieces only; ask `equipmentDock.slots` or `player.equipment` what is worn.
+- Until 336.5, a tapped phial or sealed thing opens the old expanded card above the grid.
+- With nothing carried the grid gives way to "nothing in the satchel.", so `inventory-scroll` is absent; aim a walk at `satchel-drop-zone`.
+- A cell stops growing at 72 points and the grid is centred on a wide window.
+- The row fields `equipped` and `wornLabel`, and ItemCard's badges, are no longer drawn in the satchel and are left for 336.6.
+
+<!-- plan-prune end -->
