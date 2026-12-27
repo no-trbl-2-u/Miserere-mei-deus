@@ -155,14 +155,13 @@ function anvilPhase(store: AppStore): string | undefined {
     return store.getState().blacksmith?.session?.phase;
 }
 
-/** Acknowledge an open result or refusal flash; true when it was a refusal. */
-function settleAnvilCard(store: AppStore, actions: AppActions): boolean {
+/** Acknowledge an open refusal; true when there was one. */
+function anvilRefused(store: AppStore, actions: AppActions): boolean {
     const session = store.getState().blacksmith?.session;
     if (session?.phase !== 'card') return false;
-    const refused = session.card?.refused === true;
     actions.continueBlacksmithCard();
-    if (anvilPhase(store) === 'card') throw new ScreenStuckError('the anvil result would not close');
-    return refused;
+    if (anvilPhase(store) === 'card') throw new ScreenStuckError('the anvil refusal would not close');
+    return true;
 }
 
 /** Throws when an anvil answer is not one the context allows. */
@@ -186,7 +185,7 @@ function checkAnvilDecision(decision: RunAnvilDecision, currency: number, upgrad
  * The village's anvil, the way a player's visit runs it through the blacksmith
  * store actions: the card upgrade first, then each colour honed and then
  * tempered until the anvil refuses (a refusal ends that step, not the run),
- * then leave and claim.
+ * then pay the bill and go.
  */
 function visitAnvil(store: AppStore, actions: AppActions, policy: RunPolicy, variants: AnvilVariants): void {
     const player = store.getState().player;
@@ -215,7 +214,7 @@ function visitAnvil(store: AppStore, actions: AppActions, policy: RunPolicy, var
     if (decision.upgradeCardId !== null) {
         actions.chooseBlacksmithCardUpgrade();
         if (anvilPhase(store) === 'upgrade-pick') actions.pickBlacksmithCardUpgrade(decision.upgradeCardId);
-        settleAnvilCard(store, actions);
+        anvilRefused(store, actions);
     }
     for (const color of decision.colors) {
         for (const verb of ['hone', 'temper'] as const) {
@@ -223,13 +222,11 @@ function visitAnvil(store: AppStore, actions: AppActions, policy: RunPolicy, var
                 if (anvilPhase(store) !== 'forging') break;
                 if (verb === 'hone') actions.honeBlacksmith(color);
                 else actions.temperBlacksmith(color);
-                if (settleAnvilCard(store, actions)) break;
+                if (anvilRefused(store, actions)) break;
             }
         }
     }
-    actions.leaveBlacksmith();
-    if (anvilPhase(store) !== 'outcome') throw new ScreenStuckError(`the anvil would not close from '${anvilPhase(store)}'`);
-    if (!actions.claimBlacksmithOutcome().applied) throw new ScreenStuckError('the anvil outcome would not commit');
+    if (!actions.settleBlacksmith().applied) throw new ScreenStuckError(`the anvil would not close from '${anvilPhase(store)}'`);
 }
 
 /** An anvil visit works a die at most this many times per verb (the caps stop it sooner). */
