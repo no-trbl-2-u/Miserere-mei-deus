@@ -205,9 +205,6 @@ T plays one fight with TANGLE in it, spends a Signature skill, scraps two cards,
 
 ## Acceptance
 
-- **A17** Closing and reopening the game in the middle of a visit gives the same bill, purse and dice, and paying then charges once. A save from before this change still opens.
-- **A19** The number beside a seal equals the cards of that lane in the deck, upgraded copies too, on the victory screen, a reopened pick, a cache and a quest's offer.
-- **A21** Every card's deck row shows both lines uncut at 390 and 360 wide.
 - **A23** Every new control has a name, and an action a screen reader can use without a hold or a drag.
 - **A24** (attended) T says the fight, the smith and the spared end feel right on a phone.
 
@@ -230,13 +227,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 5 open · 19 closed · next A25
+Measure: 2 open · 22 closed · next A25
 
-- [ ] **344.8** An unpaid bill waits when the game is closed · S · closes A17 · needs — · alias: PT1h
-  - Owns: one optional field beside the saved village visit, written after each work, and the smith's reopening. No save version change (footgun `version-bump-deletes-saves`).
-- [ ] **344.10** An offer says how many of that lane you hold · S · closes A19 · needs — · alias: PT1j
-  - Owns: the count and its hold in `CombatRewardsOverlay.tsx`, for every screen that uses it.
-- [ ] **344.12** The deck shows a card with and without a die · S · closes A21 · needs — · alias: PT1l
-  - Owns: the rows and heads in `components/deck/`, and the row's lines in `deck.engine.ts`.
-- [ ] **344.14** T tries the ten on a phone (attended) · S · closes A23, A24 · needs 344.8, 344.10, 344.12 · alias: PT1n
+- [ ] **344.14** T tries the ten on a phone (attended) · S · closes A23, A24 · needs — · alias: PT1n
   - T plays one fight, visits a smith and spares a foe on a preview build. The builder checks A23 on the same build first.

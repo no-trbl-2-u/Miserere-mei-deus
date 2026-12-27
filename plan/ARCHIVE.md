@@ -1136,3 +1136,6 @@
 - 2026-12-26 · 344.3 (alias: PT1c) · A tap reads a Signature skill, a hold spends it · 23201392..a6d088ee (#2448)
 - 2026-12-26 · 344.4 (alias: PT1d) · The Conviction box takes a scrap, the bin goes · a987b3a0..716ae351 (#2449)
 - 2026-12-27 · 99.40 · A jest guard fails any forge or glossary copy pairing a BOON with Conviction · e1dd53b4..d8c70f8b (#2452)
+- 2026-12-26 · 344.10 (alias: PT1j) · An offered card's seal counts its lane in the deck · 9dfae96c..a8a1cb40 (#2432)
+- 2026-12-26 · 344.12 (alias: PT1l) · The deck shows each card without and with a die · d8e4e1f7..54412119 (#2432)
+- 2026-12-26 · 344.8 (alias: PT1h) · An unpaid smith's bill waits when the game is closed · 5fdecea5..62d528ec (#2429)
