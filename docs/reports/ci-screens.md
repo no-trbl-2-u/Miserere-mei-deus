@@ -15,6 +15,8 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | #2446 | head 946f6cd3 | mobile | mutation over budget | over budget (724s) | - |
+| 2026-12-27 | #2446 | 52043465341 | verify-mobile | cancelled by re-stamp | a visual: re-stamp commit landed mid-run | - |
 | 2026-12-26 | #2425 | head 17b1ebab | mobile | mutation over budget | over budget (899s): 88 of 382 tested, 15 survived | - |
 | 2026-12-26 | #2425 | head 1dbd8d85 | mobile | mutation over budget | over budget (898s): 39 of 313 tested, 6 survived | - |
 | 2026-12-26 | #2439 | head 24526d4d | mobile | mutation dry run failed | failed (exit 1): 23:26:55 (3096) ERROR DryRunExecutor One or more tests failed in the initial test run: 23:26:55 (3096) ERROR Stryker There were failed tests in the initial test run.; failing: LevelUpModal: chrome render mounts the modal, LevelUpModal: chrome render renders the eyebrow + level transition in arabic, as SELF prints it, LevelUpModal: chrome render names a three-level grant once: the span and the points banked (LV1 A7) and 31 more | - |
