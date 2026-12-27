@@ -81,6 +81,20 @@
 
 ## Pending
 
+### [ ] [tests] `run-driver.test.ts:258`: `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what… (PR #2426 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `axiomancer-mobile/sim/run-driver.test.ts:258`: [tests] `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what that came to, once" case passes on the merge base too, and it is one of the two things A16 names.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:37`: A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or… (PR #2426 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `PR body:37`: [tests] A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or command in the diff runs that 48-run comparison; the single-seed case passes on the old code and the Act 1 walk is a browser script no `verify-*` gate runs.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `settings.screen.test.tsx:68`: The largest-text-size test is could-not-fail (the old lines also had no `numberOfLines`) and jest… (PR #2434 review, 2026-12-27)
 - category: tests
 - impact: 5
