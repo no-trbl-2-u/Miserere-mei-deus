@@ -30,7 +30,12 @@ export type VillageCounterResult =
     | { ok: true; spent: number }
     | { ok: false; refusal: string };
 
-const NO_VILLAGE: VillageCounterResult = Object.freeze({ ok: false, refusal: 'there is no village here' });
+/** A paid rest's result: what it cost, and the max VITAE it gave back from hazard scars. */
+export type VillageRestResult =
+    | { ok: true; spent: number; scarMended: number }
+    | { ok: false; refusal: string };
+
+const NO_VILLAGE: Extract<VillageCounterResult, { ok: false }> = Object.freeze({ ok: false, refusal: 'there is no village here' });
 
 /** The pending village event and this visit's record, or null when no village is pending. */
 function villageAt(store: AppStore) {
@@ -64,7 +69,7 @@ function persist(store: AppStore): void {
  * Rests at the village: 25% of max VITAE for the rest price, once per visit.
  * Mends a hazard's scar and clears `dying`, as a rest node's heal does.
  */
-export function restAtVillageAction(store: AppStore): VillageCounterResult {
+export function restAtVillageAction(store: AppStore): VillageRestResult {
     const at = villageAt(store);
     if (!at?.event.rest) return NO_VILLAGE;
     const result = restAtVillage(host(store), at.visit);
@@ -77,7 +82,7 @@ export function restAtVillageAction(store: AppStore): VillageCounterResult {
         ...withVisit(store, result.visit),
     } as never);
     persist(store);
-    return { ok: true, spent: result.spent };
+    return { ok: true, spent: result.spent, scarMended: result.scarMended };
 }
 
 /** Buys one of the card shop's cards; it joins the deck as a reward card does. */
