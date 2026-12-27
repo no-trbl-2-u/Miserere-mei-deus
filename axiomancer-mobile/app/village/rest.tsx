@@ -3,7 +3,8 @@
  *
  * Opened from the hub's REST button. The innkeeper stands at the foot with
  * the line; above sit the price and the VITAE the rest restores, and REST on
- * the brass plate. A refused rest (VITAE full, rested this visit, a short
+ * the brass plate. A rest that mends a hazard's scar says so under the note of
+ * what it cost. A refused rest (VITAE full, rested this visit, a short
  * purse) shows the disabled plate and names its reason under it. BACK TO THE
  * VILLAGE returns to the hub. It is a keeper screen like the Shop's, not the
  * campfire rest screen (T, 2026-11-10). Every price and refusal is the
@@ -23,6 +24,7 @@ import {
     VILLAGE_INNKEEPER_EYEBROW,
     VILLAGE_REST_BUY_LABEL,
     VILLAGE_REST_LABEL,
+    VILLAGE_SCAR_MENDED_LINE,
     villageCounterNote,
     villagePurseLine,
     villageRefusalNote,
@@ -35,6 +37,7 @@ export default function VillageRestScreen() {
     const { vm, back } = useVillageCounter();
     const actions = useGameActions();
     const [note, setNote] = useState<string | null>(null);
+    const [scarMended, setScarMended] = useState(false);
 
     if (!vm.active) {
         return (
@@ -68,6 +71,7 @@ export default function VillageRestScreen() {
                         disabled={!rest.enabled}
                         onPress={() => {
                             const result = actions.restAtVillage();
+                            setScarMended(result.ok && result.scarMended > 0);
                             setNote(result.ok ? villageCounterNote('Rested', result.spent) : villageRefusalNote(result.refusal));
                         }}
                         accessibilityLabel={
@@ -83,6 +87,7 @@ export default function VillageRestScreen() {
                         <Text style={styles.refusal} testID="village-rest-refusal">{rest.refusal}</Text>
                     )}
                     {note !== null && <Text style={styles.note} testID="village-note">{note}</Text>}
+                    {scarMended && <Text style={styles.note} testID="village-rest-mended">{VILLAGE_SCAR_MENDED_LINE}</Text>}
                 </View>
             )}
         </VillageCounterFrame>

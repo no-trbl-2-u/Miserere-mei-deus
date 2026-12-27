@@ -125,6 +125,22 @@ describe('the village paid rest (NK1c A8)', () => {
         expect(saved.flags).toEqual([]);
     });
 
+    it('says the old wound has closed, only once a rest has mended a scar', () => {
+        const scarred = makeStore(20);
+        scarred.setState({ player: { ...playerOf(scarred), maxHealth: 95 }, flags: ['hazard-scar:5'] } as never);
+        const view = renderRest(scarred);
+        expect(screen.queryByTestId('village-rest-mended')).toBeNull();
+        fireEvent.press(screen.getByTestId('village-rest'));
+        expect(screen.getByTestId('village-rest-mended').props.children).toBe('The old wound has closed.');
+        expect(screen.getByTestId('village-note').props.children).toBe('Rested for 6 shillings.');
+        view.unmount();
+
+        renderRest(makeStore(20));
+        fireEvent.press(screen.getByTestId('village-rest'));
+        expect(screen.getByTestId('village-note')).toBeTruthy();
+        expect(screen.queryByTestId('village-rest-mended')).toBeNull();
+    });
+
     it('refuses an unscarred player at full VITAE', () => {
         const store = makeStore(20);
         store.setState({ player: { ...playerOf(store), health: 100 } } as never);
