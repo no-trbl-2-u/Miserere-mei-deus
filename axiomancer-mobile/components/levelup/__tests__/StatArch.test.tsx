@@ -106,3 +106,15 @@ describe('StatArch: the plus and the minus', () => {
         expect(tree.queryByText('BODY')).not.toBeNull();
     });
 });
+
+describe('StatArch: the small arch of the Character screen', () => {
+    it('shows the glyph, the number and the name in a gold edge, and nothing to press', () => {
+        const AXM = palette();
+        const { tree } = renderArch({ small: true, controls: undefined, width: 96, height: 94, testID: 'self-base-arch-body' });
+        expect(tree.getByTestId('self-base-arch-body-glyph')).toBeTruthy();
+        expect(tree.queryByText('BODY')).not.toBeNull();
+        expect(tree.queryByText('3')).not.toBeNull();
+        expect(tree.queryByTestId('levelup-modal-inc-body')).toBeNull();
+        expect(tree.UNSAFE_getByProps({ d: archPath(96, 94, 1.5) }).props.stroke).toBe(AXM.sulfur);
+    });
+});
