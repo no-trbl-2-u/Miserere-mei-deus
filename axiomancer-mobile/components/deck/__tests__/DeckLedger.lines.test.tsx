@@ -5,7 +5,7 @@
  * Barnacle. Jest lays no text out, so "uncut" is held from both sides: nothing on
  * a row can shorten a line (no line cap, no fixed height), and no word of any line
  * is wider than its column at 390 and 360, measured in the font file itself. The
- * browser half is case D of `scripts/fixture-e2e.mjs`.
+ * browser half is case E of `scripts/fixture-e2e.mjs`.
  */
 
 import { beforeAll, describe, expect, it } from '@jest/globals';

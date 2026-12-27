@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from '@jest/globals';
-import { createCharacter, getCard, getConsumableById, relicLibrary, type Equipment, type SpareReward } from '@mechanics';
+import { createCharacter, getCard, getConsumableById, getRelicById, relicLibrary, type Equipment, type SpareReward } from '@mechanics';
 import { FloatEye } from '@mechanics/Enemy/enemy.library';
 
 import { SPARED_LEFT_A11Y, SPARED_LEFT_ELITE_A11Y, SPARED_LEFT_ELITE_LABEL, SPARED_LEFT_LABEL, spareJournalLabel } from '@/state/presenters/mercy-check.copy';
@@ -49,6 +49,15 @@ describe('spareGiftVM', () => {
         expect(rewardCardVMs(['grey-strike'], stats)[0]).not.toEqual(rewardCardVMs(['grey-strike'])[0]);
         const { giftLabel } = spareGiftVM(reward, NORMAL);
         expect(giftLabel).toBe(`Mercy gave you ${getCard('grey-strike')!.name} in place of ${getCard('grey-ward')!.name}.`);
+    });
+
+    it('counts worn gear in the new card\'s numbers', () => {
+        const baseStats = { heart: 5, body: 5, mind: 5 };
+        const worn = { weapon: null, armor: null, relics: [getRelicById('relic-crimson-circlet')!] };
+        const { picture } = spareGiftVM({ kind: 'transform', fromCardId: 'grey-ward', toCardId: 'grey-strike' }, NORMAL, { baseStats, equipment: worn });
+        // The circlet gives +5 Body.
+        expect(picture).toEqual({ kind: 'card', card: rewardCardVMs(['grey-strike'], { ...baseStats, body: 10 })[0] });
+        expect(picture).not.toEqual({ kind: 'card', card: rewardCardVMs(['grey-strike'], baseStats)[0] });
     });
 
     it('says one shilling as one', () => {

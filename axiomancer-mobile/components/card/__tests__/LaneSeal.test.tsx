@@ -163,7 +163,7 @@ describe('a card elsewhere', () => {
         expect(seals()).toHaveLength(0);
     });
 
-    it('the shop: the chosen card wears its seal', () => {
+    it('the shop: the chosen card wears its seal, with no number on it', () => {
         const store = createAppStore({ adapter: createMemoryAdapter() });
         const cardIds = ONE_OF_EACH.map(([, id]) => id);
         store.setState({
@@ -178,6 +178,7 @@ describe('a card elsewhere', () => {
         fireEvent.press(screen.getByTestId('village-shop-peek-next'));
         const [nextLane, nextCard] = ONE_OF_EACH[1]!;
         expect(within(screen.getByTestId(`village-card-${nextCard}`)).getByTestId(`lane-seal-${nextLane}`)).toBeTruthy();
+        expect(screen.queryAllByTestId(/^lane-count-/)).toHaveLength(0);
     });
 
     it('a cache: the card taken wears its seal, and its number is the deck before the take', () => {

@@ -89,6 +89,8 @@ export const ROUTES = [
     { name: 'satchel-run-start', path: '/inventory', fixture: 'satchel-run-start', expectTestIds: ['satchel-window'] },
     { name: 'satchel-full', path: '/inventory', fixture: 'satchel-full', expectTestIds: ['satchel-window', 'satchel-set-defender', 'satchel-set-blood-price'] },
     { name: 'deck', path: '/deck' },
+    // Every card and upgrade in one deck, so the shot holds real rows: `deck` boots with no cards.
+    { name: 'deck-full', path: '/deck', fixture: 'deck-full', expectTestIds: ['deck-ledger', 'deck-summary'] },
     { name: 'settings', path: '/settings' },
     { name: 'exploration', path: '/exploration' },
     // The live fight holds only a staged fight, so it is entered through

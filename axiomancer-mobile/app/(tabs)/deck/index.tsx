@@ -33,10 +33,9 @@ export default function DeckScreen() {
     //
     // The memo is keyed on the whole `player`, not just the two card arrays
     // the deck is built from, so it recomputes on any character change while
-    // this tab is mounted. Measured at 1.7ms for a 45-card / 22-distinct deck
-    // (dev, deep-freeze included) — well inside a frame, and narrowing the key
-    // would cost an exhaustive-deps suppression. If a profiler ever disagrees,
-    // that is the knob, and this is the number it has to beat.
+    // this tab is mounted, one whole card VM per different card. Narrowing the
+    // key would cost an exhaustive-deps suppression; if a profiler ever finds
+    // the build slow, that is the knob.
     const player = useGameState((s) => s.player);
     const flags = useGameState((s) => s.flags);
     const vm = useMemo(

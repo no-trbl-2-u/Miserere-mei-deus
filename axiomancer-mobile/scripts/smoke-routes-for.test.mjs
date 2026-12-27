@@ -52,8 +52,9 @@ test('a screen change selects its own route', () => {
     assert.deepEqual(routesForPaths(['axiomancer-mobile/app/devart/roads.tsx'], names).routes, ['hazard-road', 'hazard-roads'])
 })
 
-test('the Deck and Settings tabs select only their own route', () => {
-    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/(tabs)/deck/index.tsx'], names).routes, ['deck'])
+test('the Deck and Settings tabs select only their own routes', () => {
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/(tabs)/deck/index.tsx'], names).routes, ['deck', 'deck-full'])
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/components/deck/DeckLedger.tsx'], names).routes, ['deck', 'deck-full'])
     assert.deepEqual(routesForPaths(['axiomancer-mobile/app/(tabs)/settings/index.tsx'], names).routes, ['settings'])
 })
 

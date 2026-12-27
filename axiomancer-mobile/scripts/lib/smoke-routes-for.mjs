@@ -13,6 +13,7 @@ export const ALL = 'all'
 
 // The reveal and the board behind it: the same fight, two shots.
 const COMBAT = ['combat-encounter', 'combat-board', 'combat-elite', 'combat-boss', 'defeat-panel', 'spared-end', 'victory-levelled', 'victory-plain']
+const DECK = ['deck', 'deck-full']
 const SATCHEL = ['inventory', 'satchel-run-start', 'satchel-full']
 const CACHE = ['cache', 'cache-goods', 'cache-card', 'cache-sheds', 'cache-sheds-goods', 'cache-sheds-card']
 const HAZARD = ['hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'devpuzzle-list', 'devpuzzle-board', 'devpuzzle-outcome', 'hazard-roads', 'hazard-road']
@@ -50,7 +51,8 @@ export const RULES = [
     { test: /^axiomancer-mobile\/components\/levelup\//, routes: ['character', 'levelup'] },
     { test: /^axiomancer-mobile\/app\/\(tabs\)\/inventory\//, routes: SATCHEL },
     { test: /^axiomancer-mobile\/components\/inventory\//, routes: SATCHEL },
-    { test: /^axiomancer-mobile\/app\/\(tabs\)\/deck\//, routes: ['deck'] },
+    { test: /^axiomancer-mobile\/app\/\(tabs\)\/deck\//, routes: DECK },
+    { test: /^axiomancer-mobile\/components\/deck\//, routes: DECK },
     { test: /^axiomancer-mobile\/app\/\(tabs\)\/settings\//, routes: ['settings'] },
     { test: /^axiomancer-mobile\/app\/\(tabs\)\/exploration\//, routes: VIA_EXPLORATION },
     { test: /^axiomancer-mobile\/components\/exploration\//, routes: VIA_EXPLORATION },

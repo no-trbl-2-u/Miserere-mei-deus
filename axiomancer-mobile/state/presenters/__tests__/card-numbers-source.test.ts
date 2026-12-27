@@ -34,4 +34,19 @@ describe('guard: one way to ask for a card outside a fight', () => {
             .filter((f) => /\bcardVMsFor\(\s*live\b/.test(readFileSync(path.join(ROOT, f), 'utf8')));
         expect(twice).toEqual([]);
     });
+
+    it('every screen hands over the player it holds, never nothing: with nobody the numbers are the starting ones', () => {
+        const asked = ['app', 'components'].flatMap(sources)
+            // The dev previews have no player.
+            .filter((f) => !/^app[\\/]dev/.test(f))
+            .flatMap((f) => {
+                const text = readFileSync(path.join(ROOT, f), 'utf8');
+                const first = [...text.matchAll(/\b(?:cardVMsFor|cardUpgradeRowsVM)\(\s*([^,)]+)/g)].map((m) => m[1]!.trim());
+                const third = [...text.matchAll(/\bspareGiftVM\(([^()]*)\)/g)].map((m) => m[1]!.split(',')[2]?.trim() ?? 'nothing');
+                return [...first, ...third].map((who) => ({ file: path.basename(path.dirname(f)), who }));
+            });
+        expect(asked.filter(({ who }) => who !== 'player')).toEqual([]);
+        // The quest's offer, the reopened pick (cards and upgrade), and the fight's end (cards, upgrade and spare gift).
+        expect(asked.map(({ file }) => file).sort()).toEqual(['card-reward', 'card-reward', 'encounter', 'encounter', 'encounter', 'quest']);
+    });
 });
