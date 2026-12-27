@@ -7010,6 +7010,12 @@
       "kind": "coupling",
       "from": "route:devspare",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devspare",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -7035,6 +7041,12 @@
       "from": "route:devspare",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devspare",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7071,6 +7083,12 @@
       "from": "route:devspare",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devspare",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
     },
     {
       "kind": "coupling",
