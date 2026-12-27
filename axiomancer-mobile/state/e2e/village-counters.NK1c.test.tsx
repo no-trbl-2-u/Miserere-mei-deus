@@ -131,7 +131,7 @@ describe('the village paid rest (NK1c A8)', () => {
         const view = renderRest(scarred);
         expect(screen.queryByTestId('village-rest-mended')).toBeNull();
         fireEvent.press(screen.getByTestId('village-rest'));
-        expect(screen.getByTestId('village-rest-mended').props.children).toBe('You wake whole. The old wound has closed.');
+        expect(screen.getByTestId('village-rest-mended').props.children).toBe('The old wound has closed.');
         expect(screen.getByTestId('village-note').props.children).toBe('Rested for 6 shillings.');
         view.unmount();
 
