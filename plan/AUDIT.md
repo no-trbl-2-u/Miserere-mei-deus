@@ -81,6 +81,55 @@
 
 ## Pending
 
+### [ ] [tests] `altarpiece.test.ts:62`: A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover… (PR #2439 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2439 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2439#issuecomment-8107625565). `axiomancer-mobile/components/character/__tests__/altarpiece.test.ts:62`: [tests] A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover a 300-high page with one chip row and one chip row at the phone sizes. No test passes more effects than fit, and `levelup-fit-e2e.mjs` runs with no effects.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `run-driver.test.ts:258`: `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what… (PR #2426 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `axiomancer-mobile/sim/run-driver.test.ts:258`: [tests] `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what that came to, once" case passes on the merge base too, and it is one of the two things A16 names.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:37`: A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or… (PR #2426 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `PR body:37`: [tests] A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or command in the diff runs that 48-run comparison; the single-seed case passes on the old code and the Act 1 walk is a browser script no `verify-*` gate runs.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `settings.screen.test.tsx:68`: The largest-text-size test is could-not-fail (the old lines also had no `numberOfLines`) and jest… (PR #2434 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2434 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2434#issuecomment-8105522950). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:68`: [tests][control] The largest-text-size test is could-not-fail (the old lines also had no `numberOfLines`) and jest cannot measure clipping; it is the only proof of the ticked "neither line is cut" half of the acceptance line.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `settings.engine.test.ts:32`: The ticked "neither old sentence is left in the app or its docs" names a test that only asserts the… (PR #2434 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2434 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2434#issuecomment-8105522950). `axiomancer-mobile/state/presenters/__tests__/settings.engine.test.ts:32`: [tests] The ticked "neither old sentence is left in the app or its docs" names a test that only asserts the new strings; nothing searches for the old ones. True today by grep, unproven by the test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `combat-round-e2e.mjs:391`: stageByTwoTaps throws tap-no-stage when the card stays in the hand after the second tap, which also… (PR #2438 review, 2026-12-27)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2438 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2438#issuecomment-8106929130). `axiomancer-mobile/scripts/combat-round-e2e.mjs:391`: [a2:logic][control] stageByTwoTaps throws tap-no-stage when the card stays in the hand after the second tap, which also happens on the refuse verdict that the old drag path skipped quietly; a refused round-1 card fails the run as a crash
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `CombatBoard.tsx:573`: standingFanLayout clamps shown to STAND_MIN_SLIVER, so at 375 wide with 8 or more cards the parted… (PR #2438 review, 2026-12-27)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2438 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2438#issuecomment-8106929130). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:573`: [control] standingFanLayout clamps shown to STAND_MIN_SLIVER, so at 375 wide with 8 or more cards the parted fan overhangs or sits inside STAND_EDGE, and the dock no longer clips it
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `store-actions.ts:82`: `acceptQuestStepAction` writes back only `quests` and `world`, but `acceptQuestStep` now reaches… (PR #2433 review, 2026-12-26)
 - category: debt
 - impact: 5

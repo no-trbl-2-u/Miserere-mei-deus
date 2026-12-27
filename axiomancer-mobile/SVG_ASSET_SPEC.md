@@ -245,11 +245,8 @@ positions so the dot overlay remains aligned.
 
 ## 9 · XP Chain
 
-**File:** `components/XpChain.tsx`
-**Usage:** Character sheet — XP progress bar.
-**Current:** SVG ellipse chain links.
-**Target:** Could remain as-is (it's purely abstract UI) — or replace with a
-custom hand-drawn chain image if desired.
+Gone: the experience is a string of 36 beads round the Character screen's arch,
+drawn in code by `components/character/AltarpieceArch.tsx`.
 
 ---
 
