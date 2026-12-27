@@ -855,7 +855,9 @@ without a ruling from T.
   grant card upgrades (Phases UP1d, UP1e), and so does an elite win (UP1f); the upgrade law (Phase UP1b, `Cards/card-upgrades.ts`):
   rarity limits upgrades (common 1, uncommon 2, rare 3) as `<id>+`, `++`,
   `+++`; each raises payoffs (Blood Price programs through `programAt`) and
-  never a cost; `REPLACE_CARD` swaps one owned copy. Blood for Blood, a
+  never a cost; `REPLACE_CARD` swaps one owned copy. Scarred Resolve prints no
+  number to raise, so no smith, rest or reward offers it one
+  (`Card.noUpgradeOffer`). Blood for Blood, a
   rare named by hand, takes three (its FREE DEAL grows; PAID's X cap rises and the
   third is 4X: the one cost an upgrade grows, by T's ruling).
 - No gated balance baseline (D57). A balance question reads

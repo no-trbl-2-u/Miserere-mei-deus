@@ -21,7 +21,7 @@ import { Player } from '../../Character/characters.mock';
 import { FloatEye, GreenJelly, DeathBeholder, Sandbag_01 } from '../../Enemy/enemy.library';
 import { getCardById } from '../cards.library';
 import { CARD_LANES, getCardLane, laneRewardPool } from '../card.lanes';
-import { canUpgrade, UPGRADE_LIMITS, upgradeLimit } from '../card-upgrades';
+import { canUpgrade, upgradableCardIds, UPGRADE_LIMITS, upgradeLimit } from '../card-upgrades';
 import { rankToRarity } from '../types';
 import { MERCIFUL_SET } from '../library/merciful.cards';
 import { cardLinesText } from '../card-rules';
@@ -36,7 +36,7 @@ import {
 import { initProgramLedger, type ProgramLedger } from '../../Combat/combat.card-program';
 import { programFaceText } from '../../Combat/combat.cards';
 import { runOneEncounter } from '../../Combat/combat.encounter.sim';
-import { eliteRelicPool } from '../../Combat/combat.rewards';
+import { eliteRelicPool, rollEliteUpgrade } from '../../Combat/combat.rewards';
 import { programText } from '../../Combat/stat-scaling';
 import type { BaseStats } from '../../Character/types';
 import type { CombatEncounterState } from '../../Combat/combat.encounter.types';
@@ -128,6 +128,19 @@ describe('the Merciful set', () => {
             expect(getCardById(top)?.id).toBe(top);
             expect(getCardById(`${top}+`)).toBeUndefined();
         }
+    });
+
+    it('offers no upgrade for Scarred Resolve, whose upgrade changes nothing, and still plays an owned + copy', () => {
+        const id = 'mc-p-09c';
+        const plus = getCardById(`${id}+`)!;
+        expect(cardLinesText(plus)).toEqual(text(id));
+        expect(CARDS.map(c => c.id).filter(c => !upgradableCardIds([c]).includes(c))).toEqual([id]);
+        const player = { ...deepClone(Player), knownCards: [id, 'mc-p-01a'], combatRewardCards: [] };
+        for (let i = 0; i < 20; i++) {
+            expect(rollEliteUpgrade(player, () => i / 20)?.fromCardId).toBe('mc-p-01a');
+        }
+        const s = play(fight([`${id}+`], { vitae: 60 }), 't0');
+        expect(s.guard).toBe(20);
     });
 
     it('prints the numbers T chose to ship (the sims\' fixes)', () => {

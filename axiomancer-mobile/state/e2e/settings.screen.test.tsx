@@ -18,7 +18,9 @@ import { DEFAULT_THEME_ID } from '@/theme/palette';
 import { getActiveThemeId, setActiveTheme } from '@/theme/runtime';
 
 const mockSendFeedback = jest.fn<(draft: { kind: string; text: string }) => Promise<boolean>>();
+const mockCanSendFeedback = jest.fn(() => true);
 jest.mock('@/lib/feedback', () => ({
+    canSendFeedback: () => mockCanSendFeedback(),
     sendFeedback: (draft: { kind: string; text: string }) => mockSendFeedback(draft),
 }));
 
@@ -133,6 +135,21 @@ describe('rows that do nothing yet', () => {
         expect(screen.queryByTestId('settings-story-mode')).toBeNull();
         expect(screen.queryByText(/STORY/)).toBeNull();
         expect(screen.getByTestId('settings-feedback')).toBeTruthy();
+    });
+
+    it.each([
+        ['the route host', SettingsScreen],
+        ['the tab host', SettingsTabScreen],
+    ])('%s hides the feedback row and its heading in a build that cannot send it', (_name, Screen) => {
+        mockCanSendFeedback.mockReturnValue(false);
+        try {
+            mount(true, Screen);
+            expect(screen.queryByTestId('settings-feedback')).toBeNull();
+            expect(screen.queryByText(SETTINGS_COPY.sections.feedback)).toBeNull();
+            expect(screen.getByTestId('settings-reset')).toBeTruthy();
+        } finally {
+            mockCanSendFeedback.mockReturnValue(true);
+        }
     });
 });
 

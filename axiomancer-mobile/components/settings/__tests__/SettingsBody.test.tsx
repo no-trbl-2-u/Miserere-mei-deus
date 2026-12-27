@@ -21,6 +21,9 @@ jest.mock('@/lib/platform/router', () => ({
     useLocalSearchParams: () => ({}),
 }));
 
+// A build that can send feedback, so the FEEDBACK section shows.
+jest.mock('@/lib/feedback', () => ({ canSendFeedback: () => true, sendFeedback: async () => true }));
+
 jest.mock('@/components/experience/KitBackdrop', () => {
     const { Text } = jest.requireActual('react-native') as typeof import('react-native');
     const React = jest.requireActual('react') as typeof import('react');

@@ -11,7 +11,7 @@ import { createAppStore } from '@/state/store';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 const mockSendFeedback = jest.fn<() => Promise<boolean>>();
-jest.mock('@/lib/feedback', () => ({ sendFeedback: () => mockSendFeedback() }));
+jest.mock('@/lib/feedback', () => ({ canSendFeedback: () => true, sendFeedback: () => mockSendFeedback() }));
 jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({ replace: jest.fn(), push: jest.fn(), back: jest.fn(), canGoBack: () => true }),
     useLocalSearchParams: () => ({}),

@@ -13,7 +13,7 @@
  *   - HAPTICS        the pulses on drags and dice;
  *   - MUSIC / SOUND  the switch mutes the music alone; the effects have their own volume;
  *   - RULES GLOSSARY the rules a card's short lines lean on, read from the shared glossary;
- *   - FEEDBACK       shown while `FEEDBACK_ENABLED` is true.
+ *   - FEEDBACK       shown only in a build that can send it (`canSendFeedback()`).
  *
  * Functions (lowest → highest abstraction):
  *   volumeStep(value, delta)         clamp a 0–100 step
@@ -86,9 +86,6 @@ export const FEEDBACK_COPY = Object.freeze({
     sending: 'Sending\u2026',
     failed: 'Not sent. Your text is kept; try again.',
 });
-
-/** Whether SETTINGS offers the feedback row. */
-export const FEEDBACK_ENABLED: boolean = true;
 
 /** The longest feedback text the form takes. */
 export const FEEDBACK_MAX_CHARS = 1000;

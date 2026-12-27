@@ -2,7 +2,7 @@
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
-import { sendFeedback } from '@/lib/feedback';
+import { canSendFeedback, sendFeedback } from '@/lib/feedback';
 import type { PuzzleFetch } from '@/lib/puzzleAttempts';
 
 jest.mock('@/lib/buildProfile', () => ({
@@ -24,6 +24,17 @@ afterEach(() => {
 });
 
 const draft = { kind: 'bug', text: '  the map jumps ' } as const;
+
+describe('canSendFeedback', () => {
+    it('is true with the API and its token baked in, and false with either missing', () => {
+        expect(canSendFeedback()).toBe(true);
+        delete process.env.EXPO_PUBLIC_PUZZLE_API_TOKEN;
+        expect(canSendFeedback()).toBe(false);
+        process.env.EXPO_PUBLIC_PUZZLE_API_TOKEN = 'tester-token';
+        delete process.env.EXPO_PUBLIC_PUZZLE_API_URL;
+        expect(canSendFeedback()).toBe(false);
+    });
+});
 
 describe('sendFeedback', () => {
     it('posts {kind, body, appVersion, source} once to /v1/feedback with the bearer token and resolves true', async () => {
