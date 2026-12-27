@@ -605,7 +605,15 @@ export const PROGRAM_COPY = Object.freeze({
     /** End turn held while such a play is staged. */
     endHeld: (name: string, discard: number, held: number) =>
         `End turn held: ${name} discards ${discard}, you hold ${held} other card${held === 1 ? '' : 's'}. Unstage it or take its die off`,
+    /** The tag on a card whose die line discards more than is left to discard. */
+    discardTag: (held: number) => (held === 0 ? 'Nothing left to discard' : `Only ${held} left to discard`),
 });
+
+/** What the red tag on a standing or dragged card says, or null for no tag. */
+export function cardTagText(card: Pick<CombatCardVM, 'play'>): string | null {
+    const short = card.play?.paidDiscard;
+    return short ? PROGRAM_COPY.discardTag(short.held) : null;
+}
 export interface CombatSignatureVM {
     id: string; name: string; description: string; cost: number; affordable: boolean; icon: string;
     /** The refusal reason while the rune can't fire (null when castable):
