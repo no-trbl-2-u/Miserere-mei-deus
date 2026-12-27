@@ -688,7 +688,11 @@ levels under each lord; their numbers were set against a player at the lord's le
   declares no gates yet. On screen (phase MQ1c): the exploration screen carries
   a quest tracker (each active quest's name and next unmet objective with its
   count, three rows then `+n more`, a tap opens the memoir; none for an empty
-  log), a tap on a node behind a shut road shows the road's reason and the
+  log). An eye on its corner lights lamps along the way to the first errand:
+  the place its quest wants next (`questGoalNode`) and the fewest steps there
+  over roads and passages, visited or not, up to a shut road (`wayTo`, both
+  `World/quest-way.ts`). They change nothing and go out when the player arrives
+  at another place. On screen too: a tap on a node behind a shut road shows the road's reason and the
   quest holding it on the node confirm panel (no travel), and `/quest` shows
   an arrival-settled step's payout, a `carry` objective as `Bring: <item>`, and
   the nodes of any questline.

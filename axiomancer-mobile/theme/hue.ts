@@ -171,6 +171,12 @@ export const HUE = {
     hzRouteSafeFailEdge: '#7a3a3a',
     hzRouteSafeFailText: '#a85a5a',
 
+    // The lamps along the way to an errand: a flame, the halo round it, and the
+    // wider glow behind the place they lead to.
+    lampFlame: '#fff0b8',
+    lampHalo: '#ffcf5a73',
+    lampGlow: '#ffcf5a3d',
+
     // The smith's bench: its planks, a die's place on it, the grain between
     benchWood: '#2b1a10',
     benchPlace: '#1a100a',

@@ -7,6 +7,8 @@
  * empty log draws no tracker; a `carry` objective reads `Bring: <item>`.
  * A10: a tap on a node behind a shut road shows the road's reason and the
  * quest holding it on the node confirm panel, with no TRAVEL button.
+ * The eye on the card: there while the first errand has a place
+ * on this map, it lights the lamps and puts them out.
  */
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
@@ -33,6 +35,7 @@ jest.mock('@/lib/platform/router', () => {
 });
 
 import {
+    BREAKWATER_CHAPTER_QUESTLINE_ID,
     createStartingWorld,
     emptyQuestLog,
     getMapDefinition,
@@ -50,7 +53,7 @@ import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { questCounterText } from '@/state/presenters/quest.copy';
-import { selectQuestTrackerVM } from '@/state/presenters/quest-tracker.engine';
+import { selectErrandWay, selectQuestTrackerVM } from '@/state/presenters/quest-tracker.engine';
 import { selectExplorationViewModel } from '@/state/presenters/exploration.engine';
 import ExplorationScreen from '@/app/(tabs)/exploration';
 
@@ -198,6 +201,82 @@ describe('A9: the quest tracker', () => {
         expect(vm.rows).toEqual([
             { id: LONG_STEP_3, name: LONG_STEP_3, objective: `Bring: ${CASTLE_KEY.name}`, progress: '' },
         ]);
+    });
+});
+
+describe('the eye lights the way to the first errand', () => {
+    /** The windmill, its arrival played, the Breakwater's first errand given. */
+    function withErrand(): AppStore {
+        const store = newStore();
+        const state = giveQuestStep(store.getState() as unknown as GameState, BREAKWATER_CHAPTER_QUESTLINE_ID, 1);
+        store.setState({ quests: state.quests } as never);
+        return store;
+    }
+    const steps = (tree: ReturnType<typeof mount>) =>
+        tree.queryAllByTestId(/^way-step-/).map((g) => (g.props.testID as string).replace('way-step-', ''));
+
+    it('a touch lights every step to the camp, and a second puts them out', () => {
+        const tree = mount(withErrand());
+        expect(tree.queryByTestId('way-lamps')).toBeNull();
+        expect(tree.getByTestId('errand-eye').props.accessibilityState).toMatchObject({ selected: false });
+        fireEvent.press(tree.getByTestId('errand-eye'));
+        expect(steps(tree)).toEqual([
+            'bw-w1-bw-w2', 'bw-w2-bw-w3', 'bw-w3-bw-h1', 'bw-h1-bw-h2', 'bw-h2-bw-h3', 'bw-h3-bw-h4', 'bw-h4-bw-h5',
+            'bw-h5-bw-h6', 'bw-h6-bw-c0', 'bw-c0-bw-c1', 'bw-c1-bw-c2',
+        ]);
+        expect(tree.getByTestId('way-goal')).toBeTruthy();
+        expect(tree.getByTestId('errand-eye').props.accessibilityState).toMatchObject({ selected: true });
+        expect(mockPush).not.toHaveBeenCalled();
+        fireEvent.press(tree.getByTestId('errand-eye'));
+        expect(tree.queryByTestId('way-lamps')).toBeNull();
+    });
+
+    it('a touch closes the map\'s description, which hangs over the lamps', () => {
+        const tree = mount(withErrand());
+        if (tree.queryByTestId('map-description') === null) fireEvent.press(tree.getByTestId('status-card-map-name-button'));
+        expect(tree.getByTestId('map-description')).toBeTruthy();
+        fireEvent.press(tree.getByTestId('errand-eye'));
+        expect(tree.queryByTestId('map-description')).toBeNull();
+        expect(tree.getByTestId('way-lamps')).toBeTruthy();
+    });
+
+    it('the rest of the card still opens the memoir and lights nothing', () => {
+        const tree = mount(withErrand());
+        fireEvent.press(tree.getByTestId('quest-tracker'));
+        expect(mockPush).toHaveBeenCalledWith('/(tabs)/memoir');
+        expect(tree.queryByTestId('way-lamps')).toBeNull();
+    });
+
+    it('the lamps stay lit behind the travel panel, and go out on arriving at another place', () => {
+        const store = withErrand();
+        const tree = mount(store);
+        fireEvent.press(tree.getByTestId('errand-eye'));
+        act(() => { fireEvent.press(tree.getByTestId('node-bw-w2')); });
+        expect(tree.getByTestId('node-confirm-panel')).toBeTruthy();
+        expect(tree.queryByTestId('errand-eye')).toBeNull();
+        expect(tree.getByTestId('way-lamps')).toBeTruthy();
+        const { world } = store.getState() as unknown as GameState;
+        act(() => {
+            store.setState({ world: { ...world, currentMap: { ...world.currentMap, currentNode: 'bw-w2', consumedNodes: [...world.currentMap.consumedNodes, 'bw-w2'] } } } as never);
+        });
+        expect(tree.queryByTestId('way-lamps')).toBeNull();
+    });
+
+    it('draws no eye when the first errand has no place on this map, even with one behind it that has', () => {
+        const store = newStore();
+        let log: QuestLog = startQuest(emptyQuestLog(), filler(1));
+        log = giveQuestStep({ ...(store.getState() as unknown as GameState), quests: log }, BREAKWATER_CHAPTER_QUESTLINE_ID, 1).quests;
+        store.setState({ quests: log } as never);
+        const tree = mount(store);
+        expect(tree.getByTestId('quest-tracker')).toBeTruthy();
+        expect(tree.queryByTestId('errand-eye')).toBeNull();
+        expect(selectErrandWay({ ...(store.getState() as unknown as GameState), quests: null })).toBeNull();
+    });
+
+    it('prints the errand on up to two lines', () => {
+        const tree = mount(withErrand());
+        const [row] = selectQuestTrackerVM(withErrand().getState() as unknown as GameState).rows;
+        expect(tree.getByText(row!.objective).props.numberOfLines).toBe(2);
     });
 });
 

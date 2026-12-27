@@ -91,6 +91,8 @@ export const ROUTES = [
     { name: 'deck', path: '/deck' },
     { name: 'settings', path: '/settings' },
     { name: 'exploration', path: '/exploration' },
+    // The errand's eye touched (`tapTestId`): the lamps burning along the road to it.
+    { name: 'exploration-errand', path: '/exploration', fixture: 'apprentice-bw-errand', tapTestId: 'errand-eye', waitForTestId: 'way-lamps', expectTestIds: ['quest-tracker'] },
     // The live fight holds only a staged fight, so it is entered through
     // /dev's encounter trigger with the engine seed pinned.
     { name: 'combat-encounter', path: '/combat-encounter', liveFight: true },

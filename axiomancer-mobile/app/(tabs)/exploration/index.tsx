@@ -19,6 +19,7 @@ import {
     type ExplorationNode,
     type ExplorationOption,
 } from '@/state/presenters/exploration.engine';
+import { selectErrandWay, type ErrandWay } from '@/state/presenters/quest-tracker.engine';
 import { selectHasAnyActiveSession } from '@/state/presenters/navigation.engine';
 import { FAR_NODE_TIP, NO_ROAD_NODE_TIP } from '@/state/presenters/narration.copy';
 import { selectIsInCombat } from '@mechanics';
@@ -143,6 +144,28 @@ export default function ExplorationScreen() {
         }, 0);
         return () => clearTimeout(settle);
     }, [here, descriptionDue, arrivalOwed, anySession, inCombat, store]);
+
+    // The way to the first errand, and its lamps. They are lit for one errand
+    // from one place: arriving at another, or a changed errand, puts them out.
+    // The lit way is one object while they burn, so the canvas lights it once.
+    const world = useGameState((s) => s.world);
+    const quests = useGameState((s) => s.quests);
+    const errand = useMemo(() => {
+        if (vm.nodes.length === 0) return null;
+        const way = selectErrandWay({ world, quests });
+        return way !== null && vm.nodes.some((n) => n.id === way.goal) ? way : null;
+    }, [vm.nodes, world, quests]);
+    const errandKey = errand === null ? null : `${here}|${errand.goal}`;
+    const [litWay, setLitWay] = useState<{ key: string; way: ErrandWay } | null>(null);
+    if (litWay !== null && litWay.key !== errandKey) setLitWay(null);
+    const trackerEye = errand === null || errandKey === null ? null : {
+        lit: litWay !== null,
+        onPress: () => {
+            // The map's description hangs over the map: it closes so the lamps show.
+            setDescribedAt(null);
+            setLitWay((on) => (on === null ? { key: errandKey, way: errand } : null));
+        },
+    };
 
     // The node the player has tapped but not yet confirmed; resolved against
     // the current options so a stale selection (after a move) falls away.
@@ -273,7 +296,7 @@ export default function ExplorationScreen() {
     // Node Graph. The gesture line is not drawn over it: it sits in a strip
     // under the frame (MC1c), so nothing covers a node but the recentre button.
     const canvas = (
-        <MapCanvas nodes={vm.nodes} edges={vm.edges} sheet={vm.sheet} mapId={vm.mapId} insets={mapInsets} locatorRef={locator}>
+        <MapCanvas nodes={vm.nodes} edges={vm.edges} sheet={vm.sheet} mapId={vm.mapId} insets={mapInsets} locatorRef={locator} way={litWay?.way ?? null}>
             <NodeGrid
                 nodes={vm.nodes}
                 onNodePress={onNodePress}
@@ -318,6 +341,7 @@ export default function ExplorationScreen() {
         />
     ) : (
         <QuestTracker
+            eye={trackerEye}
             fallback={<NodeConfirmPanel selected={null} emptyMessage={vm.drawerCopy.emptyMessage} />}
         />
     );
