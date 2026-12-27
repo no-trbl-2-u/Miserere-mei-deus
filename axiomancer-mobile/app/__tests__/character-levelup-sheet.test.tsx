@@ -41,7 +41,7 @@ function ancestors(node: TestNode): TestNode[] {
 describe('Character: the level-up sheet covers the whole page (A9)', () => {
     it('opens outside the page scroll view, pinned to every edge of the page', () => {
         mountWithPoints(1);
-        fireEvent.press(screen.getByTestId('ascend-strip'));
+        fireEvent.press(screen.getByTestId('ascend-bar'));
         const sheet = screen.getByTestId('levelup-modal');
         expect(ancestors(sheet).some((n) => n.type === ScrollView)).toBe(false);
         // Its host is the page itself, the same box the scroll view fills.
@@ -60,7 +60,7 @@ describe('Character: COMMIT allocates what the sheet showed (A8)', () => {
     it('stays dark until the point is spent, then raises the stat shown and closes', () => {
         const store = mountWithPoints(1);
         const bodyBefore = store.getState().player.baseStats.body;
-        fireEvent.press(screen.getByTestId('ascend-strip'));
+        fireEvent.press(screen.getByTestId('ascend-bar'));
         const commit = () => screen.getByTestId('levelup-modal-commit');
         expect(commit().props.accessibilityState?.disabled).toBe(true);
         fireEvent.press(commit());
@@ -79,7 +79,7 @@ describe('Character: COMMIT allocates what the sheet showed (A8)', () => {
     it('keep deliberating after a spend asks first, and stepping back spends nothing', () => {
         const store = mountWithPoints(1);
         const before = store.getState().player.baseStats;
-        fireEvent.press(screen.getByTestId('ascend-strip'));
+        fireEvent.press(screen.getByTestId('ascend-bar'));
         fireEvent.press(screen.getByTestId('levelup-modal-inc-heart'));
         fireEvent.press(screen.getByTestId('levelup-modal-deliberate'));
         expect(screen.queryByTestId('levelup-modal-discard')).not.toBeNull();

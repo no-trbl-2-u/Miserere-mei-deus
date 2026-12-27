@@ -1,11 +1,15 @@
 #!/usr/bin/env node
 // scripts/levelup-fit-e2e.mjs
 //
-// The level-up sheet in a real browser, at 390 by 844 and 360 by 740.
+// The Character page and its level-up sheet in a real browser, at 390 by 844
+// and 360 by 740.
 //
 // Boots the exported web build on `/devlevelup?points=2` (a dev route that
-// leaves two points to spend and opens the Character tab), taps ASCEND, and
-// checks with `scripts/lib/levelup-fit.mjs`:
+// leaves two points to spend and opens the Character tab) and checks the page
+// with `scripts/lib/levelup-fit.mjs`: the arch, the level, the name, VITAE, the
+// three stats and the Ascend bar are whole and nothing scrolls, and each stat
+// icon has bright pixels in the picture. Then it taps ASCEND, lets the three
+// small arches finish growing, and checks the sheet:
 //   - COMMIT, keep deliberating and all six plus and minus buttons are whole
 //     on screen, the plus and minus at least 44 by 38;
 //   - the sheet covers the whole Character page;
@@ -27,8 +31,12 @@ import { mkdir, readFile, stat } from 'node:fs/promises'
 import { dirname, extname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { PNG } from 'pngjs'
+
 import { forceDevTools } from './fixture-injector.mjs'
-import { LEVELUP_VIEWPORTS, levelUpFitProblems, readLevelUp } from './lib/levelup-fit.mjs'
+import {
+    LEVELUP_VIEWPORTS, STAT_GLYPHS, altarpieceProblems, brightShare, levelUpFitProblems, readAltarpiece, readLevelUp,
+} from './lib/levelup-fit.mjs'
 import { waitForReady } from './lib/page-ready.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
 import { FALLBACK_CHROME } from './playtest-session.mjs'
@@ -116,12 +124,24 @@ async function checkAt(browser, baseUrl, viewport) {
         await page.goto(`${baseUrl}/devlevelup?points=2`, { waitUntil: 'networkidle', timeout: 30_000 })
         await page.waitForURL((u) => u.pathname.endsWith('/character'), { timeout: 15_000 })
         await waitForReady(page)
-        await page.getByTestId('ascend-strip').filter({ visible: true }).first().click()
-        await page.getByTestId('levelup-modal').filter({ visible: true }).first().waitFor({ state: 'visible', timeout: 10_000 })
-        await page.waitForTimeout(400)
-
         const shots = process.env.LEVELUP_E2E_SHOTS
         if (shots) await mkdir(shots, { recursive: true })
+        const glyphs = {}
+        for (const id of STAT_GLYPHS) {
+            const icon = page.getByTestId(id).filter({ visible: true }).first()
+            glyphs[id] = (await icon.count()) > 0 ? brightShare(PNG.sync.read(await icon.screenshot())) : 0
+        }
+        const altarpiece = altarpieceProblems({ ...(await readAltarpiece(page)), glyphs })
+        for (const p of altarpiece) problemsFound.push(`${at} altarpiece: ${p}`)
+        log(`${at} altarpiece: ${altarpiece.length === 0 ? 'fits' : `${altarpiece.length} problem(s)`}`
+            + `, icons ${STAT_GLYPHS.map((id) => `${Math.round(glyphs[id] * 100)}%`).join(' ')} bright`)
+        if (shots) await page.screenshot({ path: join(shots, `levelup-${at}-altarpiece.png`) })
+
+        await page.getByTestId('ascend-bar').filter({ visible: true }).first().click()
+        await page.getByTestId('levelup-modal').filter({ visible: true }).first().waitFor({ state: 'visible', timeout: 10_000 })
+        // The panels grow for half a second before they stand still.
+        await page.waitForTimeout(900)
+
         const look = async (name, before) => {
             const seen = await readLevelUp(page)
             const problems = levelUpFitProblems(seen, viewport, before)
@@ -171,7 +191,7 @@ async function main() {
         process.exitCode = 1
         return
     }
-    log('the sheet fits at both sizes, before and after spending, and nothing scrolls')
+    log('the page and the sheet fit at both sizes, before and after spending, and nothing scrolls')
 }
 
 main().catch((err) => {

@@ -18,6 +18,7 @@ import { describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, within } from '@testing-library/react-native';
 import React from 'react';
 import { ScrollView, StyleSheet } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { LevelUpModal } from '@/components/levelup/LevelUpModal';
 
@@ -295,5 +296,18 @@ describe('LevelUpModal: COMMIT always in view', () => {
             expect(tree.queryByTestId(`levelup-modal-inc-${stance}`)).not.toBeNull();
             expect(tree.queryByTestId(`levelup-modal-dec-${stance}`)).not.toBeNull();
         }
+    });
+});
+
+describe('LevelUpModal: the insets', () => {
+    it('pads by the one at the top and leaves no gap for the one at the bottom, which the dock holds', () => {
+        const tree = render(
+            <SafeAreaInsetsContext.Provider value={{ top: 47, bottom: 34, left: 0, right: 0 }}>
+                <LevelUpModal {...BASE_PROPS} />
+            </SafeAreaInsetsContext.Provider>,
+        );
+        const root = StyleSheet.flatten(tree.getByTestId('levelup-modal').props.style);
+        expect(root.paddingTop).toBe(47);
+        expect(root.paddingBottom ?? 0).toBe(0);
     });
 });
