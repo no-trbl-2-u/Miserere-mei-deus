@@ -102,7 +102,10 @@ describe('the column heads', () => {
         for (const { title } of full.groups) {
             const { unmount } = render(withAllProviders(<DeckGroupHeading title={title} count={888} />).tree);
             expect([title, measured(title) <= DECK_ROW.thumb + DECK_ROW.gap]).toEqual([title, true]);
-            const indent = styleOf(screen.getByTestId('deck-head-no-die')).paddingLeft as number;
+            const indent = styleOf(screen.getByText(NO_DIE_HEAD)).marginLeft as number;
+            // A padded column would be wider than the rows' columns under it.
+            const column = styleOf(screen.getByTestId('deck-head-no-die'));
+            expect([column.flex, column.paddingLeft, column.marginLeft]).toEqual([1, undefined, undefined]);
             expect(indent + measured(NO_DIE_HEAD)).toBeLessThanOrEqual(deckColumnWidth(width));
             expect(measured(WITH_DIE_HEAD) + measured('888')).toBeLessThanOrEqual(deckColumnWidth(width));
             unmount();
