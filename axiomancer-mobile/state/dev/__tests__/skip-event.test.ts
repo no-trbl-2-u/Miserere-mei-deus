@@ -9,7 +9,8 @@
  *   - hazard → median `complete` crossing claimed, session cleared.
  *   - rest → the free REST offer claimed (heal applied), session cleared.
  *   - loot-cache → the ITEM offer claimed, session cleared.
- *   - blacksmith → left unchanged, session cleared, wallet untouched.
+ *   - blacksmith → left unchanged, session cleared, player untouched; a
+ *     visit with work on its bill pays for it on the way out.
  *   - cutscene / village (paced) → dismissed, slice cleared.
  *   - quest screen open → dismissed as LEAVE does.
  *   - nothing active, nothing owed → `nothing-to-skip`, no seq bump.
@@ -237,11 +238,8 @@ describe('skipCurrentEvent — minigames', () => {
 
     it('blacksmith: leaves the anvil unchanged and clears the session', () => {
         const { store, actions } = freshHandle();
-        const coinBefore = player(store).currency;
+        const before = player(store);
         expect(actions.beginBlacksmith()).toBe(true);
-        // The claim writes the session rail back (the live screen does the
-        // same); untouched, it is exactly the rail the visit was seeded with.
-        const railSeeded = store.getState().blacksmith.session!.rail;
 
         const result = skipCurrentEvent(store, actions, DEV);
 
@@ -249,8 +247,25 @@ describe('skipCurrentEvent — minigames', () => {
         expect(result.outcome).toBe('left:spent=0');
         expect(result.detail).toMatchObject({ honed: 0, tempered: 0, swapped: 0 });
         expect(store.getState().blacksmith.session).toBeNull();
-        expect(player(store).currency).toBe(coinBefore);
-        expect(player(store).dieGear).toEqual(railSeeded);
+        expect(player(store)).toBe(before);
+    });
+
+    it('blacksmith: hears an open refusal out, then pays the bill it finds', () => {
+        const { store, actions } = freshHandle();
+        store.setState({ player: { ...player(store), currency: 20 } } as never);
+        expect(actions.beginBlacksmith()).toBe(true);
+        actions.honeBlacksmith('heart');
+        const honedRail = store.getState().blacksmith.session!.rail;
+        actions.temperBlacksmith('wild'); // past the wild die's cap
+        expect(store.getState().blacksmith.session!.phase).toBe('card');
+
+        const result = skipCurrentEvent(store, actions, DEV);
+
+        expect(result.outcome).toBe('left:spent=3');
+        expect(result.detail).toMatchObject({ honed: 1, tempered: 0, swapped: 0 });
+        expect(store.getState().blacksmith.session).toBeNull();
+        expect(player(store).currency).toBe(17);
+        expect(player(store).dieGear).toEqual(honedRail);
     });
 });
 

@@ -11,7 +11,7 @@
  *   - CARD TEXT      keywords on a card face as words (default) or glyphs;
  *   - REDUCED MOTION follow the OS, or force on / off;
  *   - HAPTICS        the pulses on drags and dice;
- *   - MUSIC / SOUND  the theme's volume (MU1); sound effects are still to come;
+ *   - MUSIC / SOUND  the switch mutes the music alone; the effects have their own volume;
  *   - RULES GLOSSARY the rules a card's short lines lean on, read from the shared glossary;
  *   - FEEDBACK       shown while `FEEDBACK_ENABLED` is true.
  *
@@ -49,10 +49,10 @@ export const SETTINGS_COPY = Object.freeze({
     haptics: 'HAPTICS',
     hapticsHint: 'the pulse on drags and dice',
     musicSwitch: 'MUSIC',
-    musicSwitchHint: 'the theme under the road; the volume below is kept',
+    musicSwitchHint: 'the music on the road and in fights; the volume below is kept',
     music: 'MUSIC VOLUME',
     sfx: 'SOUND EFFECTS',
-    soundNote: 'sound effects are still to come — the slider is kept for the build that brings them',
+    soundNote: 'cards, dice, blows and rewards; the music switch does not mute them',
     returnToTitle: 'SAVE & RETURN TO TITLE',
     returnToTitleHint: 'the chronicle is written before you leave',
     resetSettings: 'RESET SETTINGS',

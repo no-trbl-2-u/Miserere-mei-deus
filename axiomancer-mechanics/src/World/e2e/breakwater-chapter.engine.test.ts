@@ -29,6 +29,7 @@ import { carriedCount } from '../quest.engine';
 import { eliteRelicPool } from '../../Combat/combat.rewards';
 import { relicLibrary } from '../../Items/relic.library';
 import { createNewGameState, gameReducer } from '../../Game/game.reducer';
+import { runLogEntries } from '../../Game/run-log';
 import type { GameState } from '../../Game/types';
 import type { ResolvedEvent } from '../MapEvents/types';
 import { BRIDGE_GATE_REASON, KEEP_GATE_REASON } from '../Continents/Coastal-Village/breakwater-chapter';
@@ -53,6 +54,8 @@ const told = (s: GameState) => gameReducer(s, { type: 'SAVE_GAME' }).codex.story
 const legal = (s: GameState) => legalMovesFrom(s.world.currentMap);
 const reachable = (s: GameState) => roadReachable(s.world.currentMap);
 const here = (s: GameState) => s.world.currentMap.currentNode;
+/** The errands the run log holds, oldest first. */
+const errands = (s: GameState) => runLogEntries(s).flatMap(e => (e.kind === 'errand' ? [e.quest] : []));
 const spent = (s: GameState, id: string) =>
     s.world.currentMap.completedNodes.includes(id) || s.world.currentMap.consumedNodes.includes(id);
 /** Every relic, weapon and armor carried, in the order the chain paid them. */
@@ -151,6 +154,7 @@ describe('the chapter, windmill to far bank', () => {
         expect(camp.event.kind === 'quest' && camp.event.stage).toBe('turn-in');
         s = gameReducer(camp.state, { type: 'TURN_IN_QUEST_STEP', payload: { questline: LINE, step: 1 } });
         expect(s.quests.completed).toEqual([STEPS.fishermen]);
+        expect(errands(s)).toEqual([STEPS.fishermen]);
         expect(s.codex.storyBeats).toEqual(['bw-lamp', 'bw-sold-light', 'bw-wreck', 'bw-master']);
         expect(relicsCarried(s)).toEqual([RELIC[1]]);
         s = gameReducer(s, { type: 'ACCEPT_QUEST_STEP', payload: { questline: LINE, step: 2 } });
@@ -175,6 +179,7 @@ describe('the chapter, windmill to far bank', () => {
         const light = arrive(s, 'bw-l5');
         s = light.state;
         expect(s.quests.completed).toEqual([STEPS.fishermen, STEPS.lighthouse]);
+        expect(errands(s)).toEqual([STEPS.fishermen, STEPS.lighthouse]);
         expect(carriedCount(s.player.inventory, BREAKWATER_KEEP_KEY.id)).toBe(1);
         expect(relicsCarried(s)).toEqual([RELIC[1], RELIC[2]]);
         expect(light.event.kind === 'quest' && light.event.stage).toBe('offer');
@@ -244,6 +249,8 @@ describe('the chapter, windmill to far bank', () => {
         // weapon, relic, armor.
         expect(s.quests.active).toEqual([]);
         expect(s.quests.completed).toEqual([STEPS.fishermen, STEPS.lighthouse, STEPS.keep, STEPS.boss]);
+        // One Chronicle entry per errand, in order: turned in, on arrival, turned in, turned in.
+        expect(errands(s)).toEqual([STEPS.fishermen, STEPS.lighthouse, STEPS.keep, STEPS.boss]);
         expect(relicsCarried(s)).toEqual([RELIC[1], RELIC[2], RELIC[3], RELIC[4]]);
         expect(relicLibrary.find(r => r.id === RELIC[1])?.relicSource).toBe('quest');
         expect(s.player.experience).toBe(xp0 + 4 * 20);

@@ -1,0 +1,30 @@
+[
+  {
+    "generated_by": "derived",
+    "artist": "T (owner)",
+    "date": "2026-12-26",
+    "tool": "scripts/bake-portrait-backings.mjs (sharp)",
+    "model": "none - no image model was called and nothing was spent",
+    "post_process": "one backing per portrait: threshold 64, close 0.012 of the edge, fill holes, drop islands under 0.0005 of the picture, no grow, feather 0.6px, black, lossless WebP; this bake ran the same steps through Pillow, on a machine without sharp",
+    "source": "the portrait of the same name one level up. Holds only the silhouette: no pixel of colour survives.",
+    "license": "open source (T, 2026-10-29, D115)",
+    "license_note": "Owner-supplied external illustration. T, 2026-10-29, D115: \"The images we use for everything are open source.\"",
+    "covers": [
+      "air-elemental-lord.backing.webp",
+      "altair-man-d.backing.webp",
+      "bard.backing.webp",
+      "biwa-houshi-1.backing.webp",
+      "dwarf-lordess.backing.webp",
+      "dwarf-princess.backing.webp",
+      "elf-fighter-d.backing.webp",
+      "elf-mage-dark.backing.webp",
+      "fairy.backing.webp",
+      "gignos-cleric-a.backing.webp",
+      "gignos-male.backing.webp",
+      "haniel-e.backing.webp",
+      "kunoichi-c.backing.webp",
+      "master-thief.backing.webp",
+      "paladin-cursed-b.backing.webp"
+    ]
+  }
+]

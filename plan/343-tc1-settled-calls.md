@@ -97,12 +97,6 @@ Drafts, T's to edit [T to confirm #2]:
 - **A1** At levels 1, 7, 8 and 9 the panel for `bw-k2` warns at the first two only, with both numbers right. No other Breakwater place ever warns.
 - **A2** TRAVEL HERE still goes in on one tap with the warning showing, and a screen reader hears the warning with the place.
 - **A3** At 360 by 740 the panel with the warning, a two-line place and both buttons is whole.
-- **A4** Finishing the four Breakwater errands in a run logs four entries in order, each once: the first and third turned in, the second on arrival, the fourth at the bridge. A refused turn-in logs none.
-- **A5** The Chronicle shows four FINISHED lines, a save written mid-chapter loads unchanged, and the dry run of a win (`winQuestItems`) logs nothing.
-- **A6** Neither old sentence is left in the app or its docs, and the new ones fit their rows at the largest text size.
-- **A7** The credits sheet has no line with two licences in it. Doré's line covers the icons, and the lettering's line names its typeface and licence.
-- **A8** The theme and the fight track share one credits line with the free plan's terms, and `build-credits.mjs --check` is green.
-- **A9** 146.7 is archived, its Held line is gone, and no layout file changed.
 
 ## Open questions
 
@@ -114,13 +108,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 9 open · 0 closed · next A10
+Measure: 3 open · 6 closed · next A10
 
 - [ ] **343.1** The map warns at a boss's door · S · closes A1, A2, A3 · needs — · alias: TC1a
   - Owns: the warning in `exploration.engine.ts` and `NodeConfirmPanel.tsx`, one line of `axiomancer-mobile/docs/playtest-guides/map.md`. New words, so T merges the PR by hand.
-- [ ] **343.2** Four errands, four lines in the Chronicle · S · closes A4, A5 · needs — · alias: TC1b
-  - Owns: `settleQuestLog` and `turnInQuestStep` in `questline.ts`, `run-log.engine.test.ts` (its "logs no errand" case turns round), the run log's lines in `docs/game-model.md`.
-- [ ] **343.3** Settings says what the sounds do · S · closes A6 · needs — · alias: TC1c
-  - Owns: `musicSwitchHint`, `soundNote` and the header comment of `settings.engine.ts`, `axiomancer-mobile/docs/save-slots-and-settings.md`. New words, so T merges the PR by hand.
-- [ ] **343.4** Each licence beside its own thing · S · closes A7, A8, A9 · needs — · alias: TC1d
-  - Owns: the two icon records, the theme's record, the launch screen's name in `build-credits.mjs`, `credits.generated.ts`, the audit row, and a pending close for 146.7 (`absorb` as its spec needs, since it is the last chunk there).
