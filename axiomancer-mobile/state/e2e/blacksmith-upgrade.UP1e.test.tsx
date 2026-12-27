@@ -1,8 +1,8 @@
 /**
  * Hermetic screen test — the blacksmith's card upgrade (Phase UP1e, A8).
  *
- * Drives the real anvil screen on a real store: the player sets their dice
- * on the anvil, picks UPGRADE A CARD beside HONE, TEMPER and SWAP, turns the
+ * Drives the real anvil screen on a real store: the player opens the CARD
+ * tab beside the dice, picks UPGRADE A CARD, turns the
  * shared upgrade screen's wheel to a card (the string of beads, UP1i),
  * upgrades it (through the centre bead's accessibility action here; the rest
  * site's suite holds HOLD), and pays the bill. The deck then holds
@@ -63,15 +63,27 @@ function renderAnvil(store: AppStore) {
     return r;
 }
 
+type Screen = ReturnType<typeof renderAnvil>;
+
+/** The CARD tab, where the upgrade is offered. */
+const openCardTab = (r: Screen) => fireEvent.press(r.getByTestId('blacksmith-tab-card'));
+
+/** The purse prints a number beside a coin; the unit is read aloud. */
+function expectPurse(r: Screen, shillings: number): void {
+    expect(within(r.getByLabelText(`${shillings} shillings`)).getByTestId('blacksmith-budget'))
+        .toHaveTextContent(`${shillings}`);
+}
+
 function count(ids: readonly string[], id: string): number {
     return ids.filter((x) => x === id).length;
 }
 
 describe('blacksmith: upgrade a card (Phase UP1e)', () => {
-    it('offers the card upgrade for 5 shillings beside HONE, TEMPER and SWAP', () => {
+    it('offers the card upgrade for 5 shillings on its own tab beside HONE and TEMPER', () => {
         const r = renderAnvil(anvilStore(40));
-        expect(r.getByTestId('blacksmith-offer-hone:heart')).toBeTruthy();
-        expect(r.getByTestId('blacksmith-offer-temper:heart')).toBeTruthy();
+        expect(r.getByTestId('blacksmith-trade-hone')).toBeTruthy();
+        expect(r.getByTestId('blacksmith-trade-temper')).toBeTruthy();
+        openCardTab(r);
         expect(r.getByTestId('blacksmith-offer-upgrade')).toBeTruthy();
         expect(ANVIL_VERB_PRICING.upgrade).toBe(5);
         expect(r.getByTestId('blacksmith-offer-upgrade-price')).toHaveTextContent('5 SHILLINGS');
@@ -81,6 +93,7 @@ describe('blacksmith: upgrade a card (Phase UP1e)', () => {
         const store = anvilStore(40);
         const r = renderAnvil(store);
 
+        openCardTab(r);
         fireEvent.press(r.getByTestId('blacksmith-offer-upgrade'));
         expect(r.getByTestId('card-upgrade-sheet')).toBeTruthy();
         expect(r.getByTestId('card-upgrade-price')).toHaveTextContent(/5 shillings/);
@@ -91,10 +104,11 @@ describe('blacksmith: upgrade a card (Phase UP1e)', () => {
         upgradeByA11yAction(r);
 
         // Back at the bench, with the upgrade and its price on the bill.
+        fireEvent.press(r.getByTestId('blacksmith-bill-toggle'));
         const line = within(r.getByTestId('blacksmith-bill-line-card'));
         expect(line.getByText(`${getCardById('grey-strike')!.name} to ${getCardById('grey-strike+')!.name}`)).toBeTruthy();
         expect(r.getByTestId('blacksmith-bill-cost-card')).toHaveTextContent('5');
-        expect(r.getByTestId('blacksmith-budget')).toHaveTextContent('35 SHILLINGS');
+        expectPurse(r, 35);
 
         // Once a visit: the offer is greyed and says why.
         expect(r.getByTestId('blacksmith-offer-upgrade-reason')).toHaveTextContent(/one card a visit/);
@@ -114,6 +128,7 @@ describe('blacksmith: upgrade a card (Phase UP1e)', () => {
 
     it('the anvil hosts the shared screen: its price line, the stand-in figure, and its back row in the scroll (A16, #8)', () => {
         const r = renderAnvil(anvilStore(40));
+        openCardTab(r);
         fireEvent.press(r.getByTestId('blacksmith-offer-upgrade'));
         const scroll = r.getByTestId('blacksmith-scroll');
         const pick = within(scroll).getByTestId('blacksmith-upgrade-pick');
@@ -127,20 +142,23 @@ describe('blacksmith: upgrade a card (Phase UP1e)', () => {
     it('backing out of the picker charges nothing', () => {
         const store = anvilStore(40);
         const r = renderAnvil(store);
+        openCardTab(r);
         fireEvent.press(r.getByTestId('blacksmith-offer-upgrade'));
         fireEvent.press(r.getByTestId('blacksmith-upgrade-back'));
-        expect(r.getByTestId('blacksmith-budget')).toHaveTextContent('40 SHILLINGS');
+        expectPurse(r, 40);
         expect(r.getByTestId('blacksmith-offer-upgrade')).toBeTruthy();
     });
 
     it('is refused when the player cannot afford it', () => {
         const r = renderAnvil(anvilStore(4));
+        openCardTab(r);
         expect(r.getByTestId('blacksmith-offer-upgrade').props.accessibilityState).toMatchObject({ disabled: true });
         expect(r.getByTestId('blacksmith-offer-upgrade-reason')).toHaveTextContent(/can't cover the 5/);
     });
 
     it('is refused when nothing can take another upgrade', () => {
         const r = renderAnvil(anvilStore(40, ['grey-strike+', 'grey-ward+', 'grey-word+']));
+        openCardTab(r);
         expect(r.getByTestId('blacksmith-offer-upgrade').props.accessibilityState).toMatchObject({ disabled: true });
         expect(r.getByTestId('blacksmith-offer-upgrade-reason')).toHaveTextContent(/nothing you carry/);
     });
