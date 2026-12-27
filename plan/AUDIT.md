@@ -450,12 +450,13 @@
   - 21e7dba9f feat: a Barnacle can be paid off for 15 VITAE (339.1)
 - next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits above and add what it finds here, nothing more.
 
-### [ ] [process] `combat.engine.ts:2360`: `payOffBarnacle` guards only `phase-play` and `finalOutcome`, not `mercyCheckOpen`; the paid… (PR #2393 review, 2026-12-26)
+### [x] [process] `combat.engine.ts:2360`: `payOffBarnacle` guards only `phase-play` and `finalOutcome`, not `mercyCheckOpen`; the paid… (PR #2393 review, 2026-12-26)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2393 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2393#issuecomment-8095485801). `axiomancer-mechanics/src/Combat/combat.engine.ts:2360`: [control] `payOffBarnacle` guards only `phase-play` and `finalOutcome`, not `mercyCheckOpen`; the paid SACRIFICE can open a mercy check, and the sim, CLI and panel loops then keep paying while it is pending.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: `payOffBarnacle` and `payTheToll` now refuse while a mercy check is open; a test pins the Barnacle case.
 
 ### [ ] [process] `enemy.library.ts:1886`: The Saint's Tithe (3 to 14 per card) and Pull Under (16/24 to 32/48) get harder, but mobile cannot… (PR #2386 review, 2026-12-26)
 - category: process
