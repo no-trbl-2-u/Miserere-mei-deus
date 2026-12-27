@@ -157,7 +157,12 @@ describe('on the board', () => {
             const resolver = (drag as DragController & { resolveDrop?: Resolver }).resolveDrop!;
             await act(async () => { await resolver({ type: 'card', from: 'hand', uid: card.uid, card }, 100, 100); });
         };
-        return { cbs, drop, show: async (v: CombatViewModel) => { view.rerender(tree(v)); await land(); } };
+        return {
+            cbs, drop,
+            show: async (v: CombatViewModel) => { view.rerender(tree(v)); await land(); },
+            /** Show a new roll and stop while its dice are still in the air. */
+            throwAgain: async (v: CombatViewModel) => { await act(async () => { view.rerender(tree(v)); await Promise.resolve(); }); },
+        };
     }
     async function tap(uid: string) {
         fireGestureHandler(getByGestureTestId(`combat-card-tap-hand-${uid}`), [
@@ -219,6 +224,21 @@ describe('on the board', () => {
         expect(screen.queryByTestId('combat-card-tag')).toBeNull();
         expect(cbs.onApply).not.toHaveBeenCalled();
         expect(cbs.onStage).not.toHaveBeenCalled();
+    });
+
+    it('dropped into play while the dice are still tumbling it stands nothing, and stands once they land', async () => {
+        const { state, vm, store } = tangled();
+        const { cbs, drop, throwAgain } = await mount(vm, store);
+        await throwAgain(buildCombatViewModel({ ...state, dice: [die('mind', { id: 'd-new' })] }));
+        expect(greys()).toBe(0);
+        await drop(vm.hand[0]);
+        expect(stands('h0')).toBe(false);
+        expect(screen.queryByTestId('combat-card-tag')).toBeNull();
+        expect(cbs.onApply).not.toHaveBeenCalled();
+        expect(cbs.onStage).not.toHaveBeenCalled();
+        await act(async () => { jest.advanceTimersByTime(5000); await Promise.resolve(); await Promise.resolve(); });
+        await drop(vm.hand[0]);
+        expect(stands('h0')).toBe(true);
     });
 
     it('dropped on SCRAP it is scrapped', async () => {
