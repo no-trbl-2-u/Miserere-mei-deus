@@ -52,6 +52,9 @@ import { effectGlyph } from '@/components/combat/statusGlyphs';
 import { keywordForEffect } from '@/state/combat/keywords';
 import { IntentIcon } from './IntentIcon';
 import { RASTER_LAYER } from './rasterLayer';
+import {
+    SIGN_SIZE, TELEGRAPH_BOX_MAX, TELEGRAPH_BOX_MAX_BOSS, TELEGRAPH_BOX_SHARE, TELEGRAPH_PAD_RIGHT, TELEGRAPH_PAD_TOP,
+} from './telegraph-place';
 import { VitaeSacrificeCallout } from './VitaeSacrificeCallout';
 import { useJuiceIdleBreath, useJuiceNumberPop, useJuicePulse, useJuiceShake } from '@/lib/juice';
 
@@ -447,13 +450,18 @@ export const PlayerMedallion = React.memo(function PlayerMedallion({
 // ── The overlay ──────────────────────────────────────────────────────────────
 
 export const CombatCombatantPane = React.memo(function CombatCombatantPane({
-    enemy, player, onChip, fx, topInset = 0, onHudLayout, region, nodeId, onPayToll,
+    enemy, player, onChip, fx, topInset = 0, onHudLayout, region, nodeId, onPayToll, onSign, signOpen = false,
 }: {
     enemy: CombatEnemyPaneVM;
     player: CombatPlayerPaneVM;
     onChip?: (e: CombatEffectChipVM) => void;
     /** Pays the Toll-Keeper's toll (phase EN1l); the button shows only with it. */
     onPayToll?: () => void;
+    /** A tap on a `phases` foe's sign, with the sign's foot in the pane's own
+     *  coordinates (the board hangs the slip from it). */
+    onSign?: (signFoot: number) => void;
+    /** The sign's slip is open. */
+    signOpen?: boolean;
     fx?: CombatFx;
     /** Safe-area insets, passed by the board (the overlay is absolute-fill). */
     topInset?: number;
@@ -656,6 +664,7 @@ export const CombatCombatantPane = React.memo(function CombatCombatantPane({
     // and its float layer share it.
     const figureTop = hudBlockH > 0 ? { top: topInset + COMBAT_HUD_PAD_TOP + hudBlockH - 14 } : null;
     const arenaAlt = arenaAltTextFor(region, nodePlate);
+    const signFoot = (figureTop?.top ?? COMBAT_HUD_HEIGHT - 14) + TELEGRAPH_PAD_TOP + SIGN_SIZE;
 
     return (
         <Animated.View style={[StyleSheet.absoluteFillObject, shakeStyle]} pointerEvents="box-none" testID="combat-combatant-pane">
@@ -853,7 +862,7 @@ export const CombatCombatantPane = React.memo(function CombatCombatantPane({
                         pointerEvents="box-none"
                         testID="combat-telegraph-by-foe"
                     >
-                        <IntentIcon intent={enemy.intent} />
+                        <IntentIcon intent={enemy.intent} onPress={onSign ? () => onSign(signFoot) : undefined} open={signOpen} />
                     </View>
                 </View>
             ) : null}
@@ -940,10 +949,10 @@ const useStyles = makeStyles((AXM) => ({
     // 'center'`), so the icon rides the portrait's own box at any viewport
     // width instead of the wrap's full-bleed edge.
     telegraphByFoe: {
-        width: '78%', maxWidth: 380, height: '100%',
-        alignItems: 'flex-end', justifyContent: 'flex-start', paddingRight: 18, paddingTop: 10, zIndex: 15,
+        width: `${TELEGRAPH_BOX_SHARE * 100}%`, maxWidth: TELEGRAPH_BOX_MAX, height: '100%',
+        alignItems: 'flex-end', justifyContent: 'flex-start', paddingRight: TELEGRAPH_PAD_RIGHT, paddingTop: TELEGRAPH_PAD_TOP, zIndex: 15,
     },
-    telegraphByFoeBoss: { maxWidth: 460 },
+    telegraphByFoeBoss: { maxWidth: TELEGRAPH_BOX_MAX_BOSS },
     hudIntent: { alignItems: 'flex-start', gap: 6, flexShrink: 1 },
     // The Toll-Keeper's "Pay the toll (n)" button (phase EN1l).
     tollButton: {

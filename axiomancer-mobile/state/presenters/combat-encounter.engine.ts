@@ -20,17 +20,17 @@ import {
     // The status kill-path foresight on the enemy pane.
     projectCombatOutcome,
     // The signature bar reads the engine's own cast gate.
-    signatureCastBlock,
+    signatureCastBlock, scrapOffer, type ScrapOffer,
     // The momentum chain and the die-gear rail.
     MOMENTUM_CHAIN_ORDER, MOMENTUM_SURGE_LENGTH, activeDieGear, DEFAULT_DIE_GEAR,
     // Stat scaling: the hand prints final numbers in the family colour.
-    scaleCardForStats,
+    scaleCardForStats, statsWithWorn,
     weatherReading, yourInferno,
     spikeReading, mercyReading,
     type StatFamily,
     type CombatEncounterState, type CombatCard, type CombatManaDie, type CombatEvent,
     type CombatThreatPhase, type CombatIntentType,
-    type CombatSummary, type SignatureSkill,
+    type Character, type CombatSummary, type SignatureSkill,
     type Card, type CardCombatEffects, type CardType,
     type UpgradeableDieGear,
     type WheelStance,
@@ -49,6 +49,7 @@ import {
     LOW_TIDE, LOW_TIDE_VULNERABLE_PCT, TIDE_MAX,
     type ProgramShortfall,
 } from '@mechanics';
+import { holdingLine, moveWordsOf } from './intent-slip.engine';
 // The Act Boss: the DEBT chip. The Beacon Crags: the Lightless Brother's NAMES chip, the Beaconward's SIGNAL chip.
 // The Charcoal Wood: the Root-Wife's BURY chip. The Lantern Deep: the Pledges played and hot WARD.
 import {
@@ -275,6 +276,9 @@ export interface CombatEffectChipVM {
      *  whether a Shutter can relight it); falls back to the generic table
      *  when absent. */
     span?: string;
+    /** A line the chip's popup prints and speaks but the board does not (an
+     *  armed UNBROKEN's clause, which the foe's sign names on its slip). */
+    note?: string;
 }
 /** The fork telegraph of a BRANCH phase: the condition
  *  plus BOTH outcomes stay visible; `taken` is stamped once the phase starts. */
@@ -292,6 +296,8 @@ export interface CombatIntentVM {
      *  yet seen, or any other foe). Its intent carries no number at all:
      *  `damage` is 0, `debuffs` false and `wallMath` zero. */
     moveName?: string | null;
+    /** The enemy words a `phases` foe's move carries, in capitals. */
+    words?: readonly string[];
     /** Total HP damage this phase's threat action deals if NOT cleared (0 if none).
      *  Raw face value — NOT run through live modifiers; see `wallMath` for that. */
     damage: number;
@@ -319,6 +325,9 @@ export interface CombatEnemyPaneVM {
     hp: number; maxHp: number; hpPct: number;
     effects: CombatEffectChipVM[];
     intent: CombatIntentVM;
+    /** What the foe's armed WARD pays if it is not broken, named and not
+     *  counted, for the sign's slip; null or absent when it holds nothing. */
+    holding?: string | null;
     /** The count of STAGE thresholds this foe has already crossed (0 for
      *  anything that does not escalate). The loud announcement is the combat
      *  log's `stage-entered` line — this is the standing "it has changed" mark. */
@@ -405,13 +414,10 @@ export function selectDeadTray(vm: Pick<CombatViewModel, 'dice' | 'diceRolled' |
         && unspent.every((d) => vm.hand.every((c) => !dieCanPowerCardVM(d, c.stance)));
 }
 
-/** The dead tray's words: the tray line, the staged-card hint and END's
- *  consequence. Engine truth (`endTurn`): unusable dice are discarded (one
+/** The dead tray's words: END's consequence. Engine truth (`endTurn`): unusable dice are discarded (one
  *  unspent mana or special die banks to the Reserve when a slot is free) and
  *  the fresh tray rolls next phase; the line does not name the bank. */
 export const DEAD_TRAY_COPY = {
-    line: 'no die matches your hand — FREE plays still work · END rolls fresh dice',
-    stageHint: 'no die matches your hand — APPLY · FREE still works',
     endConsequence: 'unusable dice are discarded · fresh roll next phase',
 } as const;
 
@@ -580,10 +586,11 @@ export interface CombatGlobalVM {
     a11y: string;
 }
 
+/** The colour a player calls each die by. */
+const DIE_COLOUR_WORD: Readonly<Record<string, string>> = { heart: 'purple', body: 'red', mind: 'blue' };
 /** Board copy for program cards (no player-facing copy lives in a component). */
 export const PROGRAM_COPY = Object.freeze({
     inPlay: 'IN PLAY',
-    cantPlay: "CAN'T PLAY",
     noScrap: 'a Curse cannot be scrapped — play it to be rid of it',
     xLabel: 'SACRIFICE',
     xLess: 'Sacrifice less',
@@ -605,7 +612,22 @@ export const PROGRAM_COPY = Object.freeze({
     /** End turn held while such a play is staged. */
     endHeld: (name: string, discard: number, held: number) =>
         `End turn held: ${name} discards ${discard}, you hold ${held} other card${held === 1 ? '' : 's'}. Unstage it or take its die off`,
+    /** The tags on a grey card, one that can be played by neither line now. */
+    stuckLimit: 'No more cards this turn',
+    stuckNoDie: 'No die left. It lifts when you end your turn.',
+    stuckTangled: (stance: string) => `Tangled: needs a ${DIE_COLOUR_WORD[stance] ?? stance} die`,
+    /** The card's own cost, in the engine's words. */
+    stuckCost: (why: string) => why.charAt(0).toUpperCase() + why.slice(1),
+    /** The tag on a card whose die line discards more than is left to discard. */
+    discardTag: (held: number) => (held === 0 ? 'Nothing left to discard' : `Only ${held} left to discard`),
 });
+
+/** What the red tag on a standing or dragged card says of a shut die line, or
+ *  null for no tag. A card that is grey says why instead (`cardStuck`). */
+export function cardTagText(card: Pick<CombatCardVM, 'play'>): string | null {
+    const short = card.play?.paidDiscard;
+    return short ? PROGRAM_COPY.discardTag(short.held) : null;
+}
 export interface CombatSignatureVM {
     id: string; name: string; description: string; cost: number; affordable: boolean; icon: string;
     /** The refusal reason while the rune can't fire (null when castable):
@@ -685,6 +707,8 @@ export interface CombatViewModel {
     dice: CombatDieVM[];
     diceRolled: boolean;        // a turn pool exists
     conviction: number;
+    /** What a scrap would get now: how many still pay, and a trade pending. */
+    scrap: ScrapOffer;
     signatures: CombatSignatureVM[];
     hand: CombatCardVM[];
     /** Room left in the Reserve (drives the bank-or-burn chip). */
@@ -992,7 +1016,6 @@ export const COMBAT_CARD_DETAIL_DISMISS_A11Y = 'Dismiss card detail';
 export const COMBAT_PILGRIM_DISMISS_A11Y = 'Dismiss pilgrim details';
 /** The category badge pinned to the foot of each info plaque; the scrim's
  *  spoken label leads with the same word. */
-export const COMBAT_BADGE_SIGNATURE = 'SIGNATURE';
 export const COMBAT_BADGE_COMBO = 'COMBO';
 export const COMBAT_BADGE_GLOSSARY = 'GLOSSARY';
 
@@ -1234,6 +1257,8 @@ function phasesIntentVM(state: CombatEncounterState, cur: CombatThreatPhase, see
     return {
         type, icon: meta.icon, label: meta.label, color: meta.color,
         description: moveName ?? '', moveName, damage: 0, debuffs: false,
+        // An unseen DANGER keeps its words as it keeps its name.
+        words: dark || (type === 'danger' && !moveName) ? [] : moveWordsOf(state),
         branch: null, next,
         wallMath: { projectedDamage: 0, netDamage: 0, willDeny: false, guard: 0, barrier: 0, blizzardCut: 0 },
     };
@@ -1282,6 +1307,7 @@ function enemyPane(state: CombatEncounterState, seen: SeenDangerNames): CombatEn
         hpPct: e.maxHealth > 0 ? Math.max(0, e.health) / e.maxHealth : 0,
         effects: [...chips(e.effects), ...programChips(state), ...weatherChips(state, 'enemy'), ...enemyWordChips(state, 'enemy')],
         intent: intentVM(state, seen),
+        holding: (state.enemyWords?.ward ?? 0) > 0 ? holdingLine(state.enemyWords?.unbroken) : null,
         stagesEntered: (state.stagesEntered ?? []).length,
         pendingDot: lethality.pendingDot,
         roundsToKill: lethality.roundsToKill,
@@ -2200,7 +2226,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
     if (side === 'enemy') {
         return [
             ...(w.ward > 0 ? [chip('Ward', w.ward, 0, '⛨', 'statup')] : []),
-            ...(w.unbroken && w.ward > 0 ? [{ ...chip('Unbroken', 0, 0, '⛊', 'mark', unbrokenCaption(w.unbroken)), noBadge: true }] : []),
+            ...(w.unbroken && w.ward > 0 ? [{ ...chip('Unbroken', 0, 0, '⛊', 'mark'), noBadge: true, note: unbrokenNote(w.unbroken) }] : []),
             ...counters,
         ];
     }
@@ -2477,15 +2503,14 @@ export function lighthouseChips(state: CombatEncounterState, side: 'enemy' | 'pl
 }
 
 /** What an armed UNBROKEN clause pays, in the move text's own words. */
-function unbrokenCaption(clause: NonNullable<NonNullable<CombatEncounterState['enemyWords']>['unbroken']>): string {
+function unbrokenNote(clause: NonNullable<NonNullable<CombatEncounterState['enemyWords']>['unbroken']>): string {
     const hits = Math.max(1, clause.hits ?? 1);
     const parts = [
         ...((clause.damage ?? 0) > 0 ? [`DEAL ${clause.damage}${hits > 1 ? ` x${hits}` : ''}`] : []),
         ...((clause.shock ?? 0) > 0 ? [`SHOCK ${clause.shock}`] : []),
         ...((clause.barnacle ?? 0) > 0 ? [`BARNACLE ${clause.barnacle}`] : []),
     ];
-    // Short on purpose: the caption is one 9 pt line beside the WARD chip at 360 wide. The keyword
-    // gloss says when it pays (the start of your next turn).
+    // The keyword gloss above it says when it pays (the start of your next turn).
     return `${parts.join(', ')} if WARD holds`;
 }
 
@@ -2515,7 +2540,7 @@ const ENEMY_WORD_SPAN: Record<string, string> = {
     'enemy-counter-buried': 'until its DANGER gives them back',
     'enemy-counter-ledger': 'until its Audit clears it',
     'enemy-word-brine': 'until the end of your next turn',
-    'enemy-word-tangle': 'until that many cards are played',
+    'enemy-word-tangle': 'until that many cards are paid for, or your turn ends',
     'enemy-word-seized': 'until your next roll',
 };
 
@@ -2530,7 +2555,7 @@ function lampSpan(e: CombatEffectChipVM): string {
 export function effectChipA11y(e: CombatEffectChipVM): string {
     // A state chip (no badge) has no intensity to speak.
     const amount = e.noBadge ? '' : `, intensity ${e.intensity}${e.unit ?? ''}`;
-    return `${e.glyph.label}${amount}, ${effectSpan(e)}${e.caption ? `. ${e.caption}` : ''}`;
+    return `${e.glyph.label}${amount}, ${effectSpan(e)}${e.caption || e.note ? `. ${e.caption ?? e.note}` : ''}`;
 }
 
 /** The effect popup's meta line: the chip's own number and span. Null for a
@@ -2619,20 +2644,6 @@ function scaledCardVM(uid: string, card: CombatCard, stats: PlayerStats): Combat
         };
 }
 
-/**
- * The signature info popup's lines, in reading order. A refused rune leads
- * with its reason (the news), above the gloss; a rune short of Conviction
- * keeps the reason on the cost line, as it always has.
- */
-export function signatureInfoLines(s: CombatSignatureVM): { lead: string | null; meta: string } {
-    const refused = !s.affordable && !!s.refused;
-    const short = !s.affordable && !refused;
-    return {
-        lead: refused ? (s.reason ?? null) : null,
-        meta: `consumes ◆ ${s.cost} conviction${short ? ` — ${s.reason ?? 'you have too little'}` : ''}`,
-    };
-}
-
 const SIG_ICON: Record<SignatureSkill['kind'], string> = {
     mercy: '🕊',
     'sacrifice-heals': '🩸',
@@ -2684,6 +2695,9 @@ function signaturesVM(state: CombatEncounterState): CombatSignatureVM[] {
  *
  * There is no encounter state here (the reward is post-combat), so there is no
  * live enemy difficulty and no chosen-X clamp.
+ *
+ * A fight's own state already holds the worn stats, so its Globals row calls
+ * this. A screen outside a fight calls `cardVMsFor`.
  */
 export function rewardCardVMs(ids: readonly string[], stats?: PlayerStats): CombatCardVM[] {
     const scaledLookup = (id: string): Card | undefined => {
@@ -2698,6 +2712,22 @@ export function rewardCardVMs(ids: readonly string[], stats?: PlayerStats): Comb
         out.push(scaledCardVM(`reward-${id}`, card, stats));
     }
     return out;
+}
+
+/** The player fields a card's numbers depend on. */
+export type CardStatsPlayer = Pick<Character, 'baseStats' | 'equipment'>;
+
+/**
+ * The one way a screen outside a fight asks for card numbers: each card as the
+ * hand would print it at the start of the player's next fight, worn gear
+ * counted. What only a fight can know (the foe's VULNERABLE, a piece that adds
+ * to the first DEAL of a turn) stays out. Unknown ids drop out.
+ *
+ * Pass the saved player, never a fight's own `state.player`: that one already
+ * has the worn stats added, so they would count twice.
+ */
+export function cardVMsFor(player: CardStatsPlayer | null | undefined, ids: readonly string[]): CombatCardVM[] {
+    return rewardCardVMs(ids, player?.baseStats ? statsWithWorn(player) : undefined);
 }
 
 // ── The momentum chain chip ──────────────────────────────────────────────────
@@ -2812,6 +2842,7 @@ export function buildCombatViewModel(state: CombatEncounterState, seen: SeenDang
         resonance: { heart: 0, body: 0, mind: 0, ...(state.resonance ?? {}) },
         diceRolled: state.dice.length > 0,
         conviction: state.conviction,
+        scrap: scrapOffer(state),
         signatures: signaturesVM(state),
         hand: handVM(state),
         ledger: state.threatMarks,

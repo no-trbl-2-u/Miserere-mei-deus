@@ -8,12 +8,14 @@
  */
 
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import type { CombatSummary } from '@mechanics';
 import { PINNED_CONTINUE_BOTTOM, PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
 import { CombatSummaryModal, playsLabel } from '@/components/combat/encounter/CombatSummaryModal';
+import { SPARED_GIFTS } from '@/state/dev/spared-gifts';
+import { spareGiftVM } from '@/state/presenters/spare-reward.engine';
 import { HUE } from '@/theme/hue';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -132,7 +134,7 @@ describe('CombatSummaryModal', () => {
 
     describe('a spared foe (176 FE1b): its mercy ending, in the house look', () => {
         const MERCY: CombatSummary = { ...SUMMARY, outcome: 'mercy', headline: 'Mercy — the enemy is spared' };
-        const LINES = [{ key: 'reward', label: 'Found:', value: 'a phial' }];
+        const LINES = [{ key: 'journal', label: 'Journal:', value: 'Quay-Crab' }];
 
         it('keeps its headline, spare lines, mercy line and CONTINUE', () => {
             const onClose = jest.fn();
@@ -141,10 +143,19 @@ describe('CombatSummaryModal', () => {
             ).tree);
             expect(screen.getByText(MERCY.headline)).toBeTruthy();
             expect(screen.getByTestId('combat-summary-shillings')).toBeTruthy();
-            expect(screen.getByTestId('combat-summary-spare-reward')).toBeTruthy();
+            expect(screen.getByTestId('combat-summary-spare-journal')).toBeTruthy();
             expect(screen.getByTestId('combat-summary-mercy-line')).toHaveTextContent('It limps away.');
             fireEvent.press(screen.getByTestId('combat-summary-close'));
             expect(onClose).toHaveBeenCalledTimes(1);
+        });
+
+        it('hands the gift to its panel, and draws none for a spare that paid nothing', () => {
+            const gift = spareGiftVM(SPARED_GIFTS.gear, { difficulty: 'normal' });
+            const { unmount } = render(withAllProviders(<CombatSummaryModal summary={MERCY} spareGift={gift} onClose={() => undefined} />).tree);
+            expect(within(screen.getByTestId('combat-summary-spared-panel')).getByTestId('spared-gift-name')).toHaveTextContent(gift.name);
+            unmount();
+            renderSummary(MERCY);
+            expect(screen.queryByTestId('combat-summary-spared-panel')).toBeNull();
         });
 
         it('wears the dark ground, not the vellum: its headline is not in vellum ink', () => {
@@ -167,7 +178,7 @@ describe('the aftermath line (177 NV1y)', () => {
     });
 
     it('CONTINUE is pinned to the bottom on a spare, the same place whatever the line', () => {
-        show(MERCY, { mercyLine: 'A long line. '.repeat(40), spareLines: [{ key: 'reward', label: 'Found:', value: 'a phial' }] });
+        show(MERCY, { mercyLine: 'A long line. '.repeat(40), spareLines: [{ key: 'journal', label: 'Journal:', value: 'Quay-Crab' }] });
         const mercy = flat(screen.getByTestId('combat-summary-continue-row').props.style);
         expect(mercy).toMatchObject({ width: '100%', paddingBottom: PINNED_CONTINUE_BOTTOM });
         expect(mercy).toEqual(expect.objectContaining({ ...PINNED_CONTINUE_ROW }));

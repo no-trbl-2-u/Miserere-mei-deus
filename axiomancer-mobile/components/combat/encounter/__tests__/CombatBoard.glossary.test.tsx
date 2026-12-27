@@ -211,7 +211,7 @@ describe('A3-A7, A9 — the panel shows each gloss in the shared plaque', () => 
 
             fireEvent.press(screen.getByTestId('combat-conviction'));
             expect(screen.getByTestId('combat-gloss-title').props.children).toBe(BOARD_GLOSSARY.conviction.title);
-            expect(screen.getByTestId('combat-gloss-def-0').props.children).toBe(BOARD_GLOSSARY.conviction.def);
+            expect(screen.getByTestId('combat-gloss-def-0').props.children).toBe(`${BOARD_GLOSSARY.conviction.def} ${BOARD_GLOSSARY.conviction.more}`);
             expect(screen.getByTestId('combat-gloss-live').props.children).toMatch(/^You hold ◆ \d+\.$/);
             fireEvent.press(screen.getByTestId('combat-gloss'));
             expect(screen.queryByTestId('combat-gloss')).toBeNull();

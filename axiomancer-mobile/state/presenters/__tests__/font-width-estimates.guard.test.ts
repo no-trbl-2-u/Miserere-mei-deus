@@ -30,17 +30,11 @@ import { CAPS_EM, SERIF_EM, SPACE_EM } from '@/state/presenters/paid-line.engine
 import { GOTHIC_CAP_EM, effectGlyphEm } from '@/components/hazard/HazardCard';
 import { DIGIT_EM, PLUS_EM } from '@/components/hazard/hand/HandMarks';
 import { STRIP_MONO_EM } from '@/components/hazard/RouteSelect';
+import { advanceEm, faceFor, type Face } from '@/test-utils/fontAdvance';
 
 const UPPER = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
 const LOWER = 'abcdefghijklmnopqrstuvwxyz';
 const CAPS_DIGITS = `${UPPER}0123456789+-`;
-
-/** Faces by the `fontFamily` string the theme uses: the package and file that ship it. */
-const FACE_FILES: Readonly<Record<string, string>> = {
-    UncialAntiqua_400Regular: '@expo-google-fonts/uncial-antiqua/400Regular/UncialAntiqua_400Regular.ttf',
-    Rosarivo_400Regular: '@expo-google-fonts/rosarivo/400Regular/Rosarivo_400Regular.ttf',
-    Grenze_400Regular: '@expo-google-fonts/grenze/400Regular/Grenze_400Regular.ttf',
-};
 
 interface Site {
     /** `file: name`, the key STALE uses. */
@@ -87,69 +81,6 @@ const STALE: ReadonlySet<string> = new Set([
     'HazardCard: effectGlyphEm caps',
 ]);
 
-// ---- a minimal TrueType reader: cmap (format 4) + hmtx ----------------------
-
-interface Face { buf: Buffer; unitsPerEm: number; hmtx: number; metrics: number; cmap: number }
-
-function resolveFile(rel: string): string {
-    let dir = __dirname;
-    for (let i = 0; i < 8; i++) {
-        const p = path.join(dir, 'node_modules', rel);
-        if (fs.existsSync(p)) return p;
-        dir = path.dirname(dir);
-    }
-    throw new Error(`font file not found: ${rel}`);
-}
-
-function loadFace(rel: string): Face {
-    const buf = fs.readFileSync(resolveFile(rel));
-    const tables: Record<string, number> = {};
-    const count = buf.readUInt16BE(4);
-    for (let i = 0; i < count; i++) {
-        const at = 12 + i * 16;
-        tables[buf.toString('ascii', at, at + 4)] = buf.readUInt32BE(at + 8);
-    }
-    const cmapAt = tables.cmap;
-    let cmap = -1;
-    for (let i = 0; i < buf.readUInt16BE(cmapAt + 2); i++) {
-        const platform = buf.readUInt16BE(cmapAt + 4 + i * 8);
-        const encoding = buf.readUInt16BE(cmapAt + 6 + i * 8);
-        const at = cmapAt + buf.readUInt32BE(cmapAt + 8 + i * 8);
-        if ((platform === 3 && encoding === 1 || platform === 0) && buf.readUInt16BE(at) === 4) cmap = at;
-    }
-    if (cmap < 0) throw new Error(`no format 4 cmap in ${rel}`);
-    return {
-        buf, cmap, hmtx: tables.hmtx,
-        unitsPerEm: buf.readUInt16BE(tables.head + 18),
-        metrics: buf.readUInt16BE(tables.hhea + 34),
-    };
-}
-
-/** The advance of `ch` in em, or null when the face has no glyph for it. */
-function advanceEm(face: Face, ch: string): number | null {
-    const { buf, cmap } = face;
-    const cp = ch.codePointAt(0)!;
-    const segs = buf.readUInt16BE(cmap + 6) / 2;
-    const ends = cmap + 14;
-    const starts = ends + segs * 2 + 2;
-    const deltas = starts + segs * 2;
-    const ranges = deltas + segs * 2;
-    let glyph = 0;
-    for (let i = 0; i < segs; i++) {
-        if (cp > buf.readUInt16BE(ends + i * 2)) continue;
-        const start = buf.readUInt16BE(starts + i * 2);
-        if (cp < start) break;
-        const delta = buf.readInt16BE(deltas + i * 2);
-        const range = buf.readUInt16BE(ranges + i * 2);
-        glyph = range === 0
-            ? (cp + delta) & 0xffff
-            : ((buf.readUInt16BE(ranges + i * 2 + range + (cp - start) * 2) + delta) & 0xffff);
-        break;
-    }
-    if (glyph === 0) return null;
-    return buf.readUInt16BE(face.hmtx + Math.min(glyph, face.metrics - 1) * 4) / face.unitsPerEm;
-}
-
 /** The mean advance of the glyphs the face has, em per px. */
 function meanAdvance(face: Face, glyphs: string): number {
     const widths = [...glyphs].map(ch => advanceEm(face, ch)).filter((w): w is number => w !== null);
@@ -158,15 +89,6 @@ function meanAdvance(face: Face, glyphs: string): number {
 }
 
 const EPS = 1e-6;
-const faces = new Map<string, Face>();
-function faceFor(name: string): Face {
-    if (!faces.has(name)) {
-        const rel = FACE_FILES[name];
-        if (!rel) throw new Error(`teach FACE_FILES where ${name} lives`);
-        faces.set(name, loadFace(rel));
-    }
-    return faces.get(name)!;
-}
 
 /** What a site's estimate averages over its glyphs. */
 function estimateMean(site: Site): number {

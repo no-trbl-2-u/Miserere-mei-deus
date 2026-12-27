@@ -4,13 +4,12 @@
  * view-model. Pure: no store writes, no rolls,
  * no rule decisions.
  *
- * The forge screen's job is to render, per die, the HONE / TEMPER offers
- * with their shilling prices (`ANVIL_VERB_PRICING`), and
- * the swap offers — each carrying an `enabled` flag AND, when disabled, the
- * LOUD reason (owner-UI doctrine: an illegal or unaffordable action is
- * greyed AND named, never a silent no-op). The reason strings are the SAME
- * cap authority the engine's refusal card uses (`validateDieGear`), so the
- * greyed-offer copy and the refusal-card copy always agree.
+ * The bench lays every die open, six faces each. The engine keeps counts of
+ * faces and not their places, so the places are drawn here: the faces a player
+ * tapped (`BenchTaps`) turn over where they lie, and any work with no tap on
+ * record takes the first face that fits. Which faces stand up to be worked is
+ * the engine's say (`validateDieGear`, `ANVIL_VERB_PRICING`): a face stands
+ * when its trade would be taken, and a flat one names why not aloud.
  *
  * The bill is the engine's own (`billOf`): a line for each die worked, one for
  * the card and one for the iron, the price of each, and what the one button
@@ -44,7 +43,6 @@ import type {
     BlacksmithSession,
     Character,
     DieGearColor,
-    DieGearRail,
     IronTrade,
     UpgradeableDieGear,
 } from '@mechanics';
@@ -60,7 +58,12 @@ import {
     BLACKSMITH_IRON_WORN,
     BLACKSMITH_LEAVE,
     BLACKSMITH_LEAVE_A11Y,
+    blacksmithBillCount,
     blacksmithBillLineA11y,
+    blacksmithBillToggleA11y,
+    blacksmithFaceA11y,
+    blacksmithHolesA11y,
+    blacksmithTradeA11y,
     blacksmithCardBillLine,
     blacksmithDieBillLine,
     blacksmithIronBillLine,
@@ -80,45 +83,71 @@ import { cardUpgradeRowsVM, type CardUpgradeRowVM } from './card-upgrade.engine'
 
 /** One offered upgrade action: its price, whether it is takeable, and why not. */
 export interface BlacksmithOfferVM {
-    /** Verb + target: e.g. `hone:heart`, `swap:die-gear-heart-rich-payload`, `upgrade`. */
+    /** Verb + target: e.g. `swap:die-gear-heart-rich-payload`, `upgrade`. */
     id: string;
-    verb: 'hone' | 'temper' | 'swap' | 'upgrade';
+    verb: 'swap' | 'upgrade';
     /** The die the verb works; null for the card upgrade. */
     color: DieGearColor | null;
     label: string;
     price: number;
     enabled: boolean;
-    /**
-     * What the verb BUYS, in the screen's own face words
-     * (`MISS face → MANA`). HONE and TEMPER are the smith's vocabulary, not
-     * the game's; the offer now states its trade instead of naming it.
-     * '' on a SWAP, whose row already prints the face read it installs.
-     */
+    /** What the verb buys, in a few words; '' on a SWAP, whose row prints the faces it installs. */
     effect: string;
     /** Loud reason when `!enabled`; '' when takeable. */
     reason: string;
 }
 
-/** One face of a die in the cross net: what it pays, in the screen's face words. */
+/** What one face of a die pays, in the fight's own words. */
 export type BlacksmithFaceKind = 'BOON' | 'MANA' | 'MISS';
 
-/** A single die's current face table + its two service offers. */
+/** One face as it lies on the bench. */
+export interface BlacksmithFaceVM {
+    kind: BlacksmithFaceKind;
+    /** What a tap does; null for a face that lies flat and does nothing. */
+    work: 'hone' | 'temper' | null;
+    /** The dark face that must stay on every die. */
+    nailed: boolean;
+    a11yLabel: string;
+}
+
+/** One die open on the bench. */
 export interface BlacksmithDieVM {
     color: DieGearColor;
     label: string;
-    specialFaces: number;
-    manaFaces: number;
-    missFaces: number;
-    /** Compact face read, e.g. "1 BOON · 2 MANA · 3 MISS". */
-    faceSummary: string;
-    /**
-     * The six faces in net order: BOON faces first, then MANA, then MISS (the
-     * cross net draws the first one up, the next three across, the last two
-     * below).
-     */
-    faces: readonly BlacksmithFaceKind[];
-    hone: BlacksmithOfferVM;
-    temper: BlacksmithOfferVM;
+    /** Six, in the places they lie. The last is the nailed one. */
+    faces: readonly BlacksmithFaceVM[];
+    /** How many BOON faces the die takes, and how many it has. */
+    holes: number;
+    filled: number;
+    holesA11y: string;
+}
+
+/** One of the strip's two trades. */
+export interface BlacksmithTradeVM {
+    verb: 'hone' | 'temper';
+    price: number;
+    /** The purse can't cover it: the price turns red. */
+    short: boolean;
+    /** No die on the bench can take it any more. */
+    finished: boolean;
+    a11yLabel: string;
+}
+
+/** The faces a player tapped on each die, in order: one place for each work on it, `NO_TAP` where none is on record. */
+export type BenchTaps = Partial<Record<DieGearColor, readonly number[]>>;
+
+/** A work whose face nobody tapped here: a new fitting, or one done before the screen opened. */
+const NO_TAP = -1;
+
+/** The taps with `place` recorded for the next work on `color`, each kept beside the work it belongs to. */
+export function withBenchTap(
+    taps: BenchTaps,
+    session: BlacksmithSession,
+    color: DieGearColor,
+    place: number,
+): BenchTaps {
+    const works = session.work.filter(w => 'color' in w && w.color === color);
+    return { ...taps, [color]: [...works.map((_, i) => taps[color]?.[i] ?? NO_TAP), place] };
 }
 
 /** A swap offer (a variant gear piece for its die). */
@@ -175,6 +204,8 @@ export interface BlacksmithBillLineVM {
     id: BlacksmithBillLineId;
     text: string;
     cost: number;
+    /** Its works, on the folded bill ("x2"); '' for the card and the iron, which hold one. */
+    count: string;
     /** The die the line belongs to; null for the card and the iron. */
     color: DieGearColor | null;
     /** The upgraded card, whose painting the line wears; null for the rest. */
@@ -190,6 +221,8 @@ export interface BlacksmithBillLineVM {
 export interface BlacksmithBillVM {
     lines: readonly BlacksmithBillLineVM[];
     total: number;
+    openA11y: string;
+    foldA11y: string;
     buttonLabel: string;
     buttonA11y: string;
 }
@@ -199,8 +232,7 @@ export interface BlacksmithVM {
     phase: BlacksmithSession['phase'] | 'none';
     /** The smith's line, standing where the dropped intro step stood. */
     smithLine: string;
-    /** One line decoding the `1 BOON · 2 MANA · 3 MISS` read. */
-    faceKey: string;
+    trades: readonly BlacksmithTradeVM[];
     /** The purse, less what stands on the bill. */
     budget: number;
     dice: readonly BlacksmithDieVM[];
@@ -233,23 +265,6 @@ const COLOR_LABELS: Record<DieGearColor, string> = Object.freeze({
  */
 const CURRENCY_SUFFIX = ' SHILLINGS';
 
-/**
- * The legend for the per-die face read.
- *
- * Each die prints `1 BOON · 2 MANA · 3 MISS` and nothing said what those
- * three words are worth. Straight off the engine's face semantics
- * (`combat.upgradeable-dice.ts`): a MANA face powers one paid line of its
- * colour, a BOON powers a card AND fires the worn weapon's special, a MISS is
- * dead.
- */
-const FACE_KEY =
-    'MANA pays for a card in its colour. BOON pays for a card and fires '
-    + 'your weapon\'s special. MISS pays nothing.';
-
-/** The trade each verb makes, in the same face words. */
-const HONE_EFFECT = 'MISS face → MANA';
-const TEMPER_EFFECT = 'MANA face → BOON';
-
 // ---------------------------------------------------------------------------
 // Composition
 // ---------------------------------------------------------------------------
@@ -257,6 +272,8 @@ const TEMPER_EFFECT = 'MANA face → BOON';
 const EMPTY_BILL: BlacksmithBillVM = Object.freeze({
     lines: Object.freeze([]),
     total: 0,
+    openA11y: blacksmithBillToggleA11y(false, 0),
+    foldA11y: blacksmithBillToggleA11y(true, 0),
     buttonLabel: BLACKSMITH_LEAVE,
     buttonA11y: BLACKSMITH_LEAVE_A11Y,
 });
@@ -265,7 +282,7 @@ const EMPTY_VM: BlacksmithVM = Object.freeze({
     active: false,
     phase: 'none',
     smithLine: BLACKSMITH_SMITH_LINE,
-    faceKey: FACE_KEY,
+    trades: Object.freeze([]),
     budget: 0,
     dice: Object.freeze([]),
     swaps: Object.freeze([]),
@@ -286,13 +303,38 @@ function faceSummary(gear: UpgradeableDieGear): string {
     return `${gear.specialFaces} BOON · ${gear.manaFaces} MANA · ${miss} MISS`;
 }
 
-/** The six faces in net order (BOON, MANA, MISS). */
-function faceNet(gear: UpgradeableDieGear): BlacksmithFaceKind[] {
+/** A die's six faces with no tap on record: BOON, then MANA, then MISS. */
+function sortedFaces(gear: UpgradeableDieGear): BlacksmithFaceKind[] {
     return [
         ...Array<BlacksmithFaceKind>(gear.specialFaces).fill('BOON'),
         ...Array<BlacksmithFaceKind>(gear.manaFaces).fill('MANA'),
         ...Array<BlacksmithFaceKind>(dieGearMissFaces(gear)).fill('MISS'),
     ];
+}
+
+/** The nailed face lies last. */
+const isLastPlace = (place: number, faces: readonly unknown[]) => place === faces.length - 1;
+
+/**
+ * Where a die's faces lie: the way it came in, with each work turning over the
+ * face that was tapped for it.
+ */
+function lieOfFaces(s: BlacksmithSession, color: DieGearColor, taps: readonly number[]): BlacksmithFaceKind[] {
+    const works = s.work.flatMap(w => ('color' in w && w.color === color ? [w] : []));
+    let faces = sortedFaces(works[0]?.before ?? s.rail[color]);
+    works.forEach((work, i) => {
+        if (work.verb === 'swap') {
+            faces = sortedFaces(works[i + 1]?.before ?? s.rail[color]);
+            return;
+        }
+        const [from, to] = work.verb === 'hone' ? (['MISS', 'MANA'] as const) : (['MANA', 'BOON'] as const);
+        const tapped = taps[i];
+        const at = tapped !== undefined && !isLastPlace(tapped, faces) && faces[tapped] === from
+            ? tapped
+            : faces.indexOf(from);
+        faces = faces.map((kind, place) => (place === at ? to : kind));
+    });
+    return faces;
 }
 
 /** Combine a cap reason with the affordability reason into one loud line. */
@@ -302,67 +344,67 @@ function offerReason(capReason: string | null, affordable: boolean, price: numbe
     return '';
 }
 
-/**
- * Build the HONE offer for one die.
- *
- * @param rail - the session's current die gear, one entry per colour.
- * @param color - which die the offer is for.
- * @param budget - the visit's spendable shillings, for the afford check.
- * @returns the offer VM: price, whether it is takeable, the LOUD reason when
- *   it is not, and the trade it makes in face words.
- */
-function honeOffer(rail: DieGearRail, color: DieGearColor, budget: number): BlacksmithOfferVM {
-    const gear = rail[color];
-    const price = ANVIL_VERB_PRICING.hone;
-    const candidate: UpgradeableDieGear = { ...gear, manaFaces: gear.manaFaces + 1 };
-    const capReason = validateDieGear(candidate, color);
-    const affordable = price <= budget;
-    const reason = offerReason(capReason, affordable, price);
-    return {
-        id: `hone:${color}`,
-        verb: 'hone',
+/** Why a die can't take one more hone or temper, or null when it can. The purse is asked apart. */
+function workRefusal(gear: UpgradeableDieGear, color: DieGearColor, verb: 'hone' | 'temper'): string | null {
+    if (verb === 'hone') return validateDieGear({ ...gear, manaFaces: gear.manaFaces + 1 }, color);
+    if (gear.manaFaces < 1) return 'no mana face to upgrade';
+    return validateDieGear(
+        { ...gear, specialFaces: gear.specialFaces + 1, manaFaces: gear.manaFaces - 1 },
         color,
-        label: 'HONE',
-        price,
-        enabled: reason === '',
-        effect: HONE_EFFECT,
-        reason,
+    );
+}
+
+/** One die as it lies open on the bench. */
+function dieVM(s: BlacksmithSession, color: DieGearColor, taps: readonly number[]): BlacksmithDieVM {
+    const gear = s.rail[color];
+    const label = COLOR_LABELS[color];
+    const reasonFor = (verb: 'hone' | 'temper') => offerReason(
+        workRefusal(gear, color, verb), ANVIL_VERB_PRICING[verb] <= s.budget, ANVIL_VERB_PRICING[verb],
+    );
+    const reasons = { hone: reasonFor('hone'), temper: reasonFor('temper') };
+    const holes = dieSpecialCap(color);
+    return {
+        color,
+        label,
+        faces: lieOfFaces(s, color, taps).map((kind, place, faces) => {
+            const nailed = isLastPlace(place, faces) && kind === 'MISS';
+            const verb = kind === 'BOON' || nailed ? null : kind === 'MISS' ? 'hone' : 'temper';
+            const reason = verb ? reasons[verb] : '';
+            const work = reason === '' ? verb : null;
+            return {
+                kind,
+                work,
+                nailed,
+                a11yLabel: blacksmithFaceA11y({
+                    die: label,
+                    place: place + 1,
+                    kind,
+                    work,
+                    price: work ? ANVIL_VERB_PRICING[work] : 0,
+                    nailed,
+                    reason,
+                }),
+            };
+        }),
+        holes,
+        filled: gear.specialFaces,
+        holesA11y: blacksmithHolesA11y(gear.specialFaces, holes),
     };
 }
 
-/**
- * Build the TEMPER offer for one die.
- *
- * @param rail - the session's current die gear, one entry per colour.
- * @param color - which die the offer is for.
- * @param budget - the visit's spendable shillings, for the afford check.
- * @returns the offer VM, same contract as `honeOffer` — including the face-word
- *   trade line.
- */
-function temperOffer(rail: DieGearRail, color: DieGearColor, budget: number): BlacksmithOfferVM {
-    const gear = rail[color];
-    const price = ANVIL_VERB_PRICING.temper;
-    const affordable = price <= budget;
-    let capReason: string | null;
-    if (gear.manaFaces < 1) {
-        capReason = 'no mana face to upgrade';
-    } else {
-        capReason = validateDieGear(
-            { ...gear, specialFaces: gear.specialFaces + 1, manaFaces: gear.manaFaces - 1 },
-            color,
-        );
-    }
-    const reason = offerReason(capReason, affordable, price);
-    return {
-        id: `temper:${color}`,
-        verb: 'temper',
-        color,
-        label: 'TEMPER',
-        price,
-        enabled: reason === '',
-        effect: TEMPER_EFFECT,
-        reason,
-    };
+/** The strip: both trades, their prices, and whether the purse and the dice still allow them. */
+function tradesVM(s: BlacksmithSession): BlacksmithTradeVM[] {
+    return (['hone', 'temper'] as const).map(verb => {
+        const price = ANVIL_VERB_PRICING[verb];
+        const short = price > s.budget;
+        return {
+            verb,
+            price,
+            short,
+            finished: DIE_GEAR_COLORS.every(color => workRefusal(s.rail[color], color, verb) !== null),
+            a11yLabel: blacksmithTradeA11y(verb, price, short),
+        };
+    });
 }
 
 function cardName(cardId: string): string {
@@ -442,11 +484,12 @@ function billLineVM(s: BlacksmithSession, line: BlacksmithBillLine): BlacksmithB
     const vm = (
         text: string,
         undoA11y: string,
-        wears: Partial<Pick<BlacksmithBillLineVM, 'color' | 'cardId' | 'pieceId'>>,
+        wears: Partial<Pick<BlacksmithBillLineVM, 'color' | 'cardId' | 'pieceId' | 'count'>>,
     ): BlacksmithBillLineVM => ({
         id: line.id,
         text,
         cost: line.cost,
+        count: '',
         color: null,
         cardId: null,
         pieceId: null,
@@ -473,7 +516,7 @@ function billLineVM(s: BlacksmithSession, line: BlacksmithBillLine): BlacksmithB
     return vm(
         blacksmithDieBillLine(line.id, line),
         blacksmithUndoDieA11y(line.id, line.last.verb, line.last.cost),
-        { color: line.id },
+        { color: line.id, count: blacksmithBillCount(line.honed + line.tempered + line.swapped) },
     );
 }
 
@@ -485,6 +528,8 @@ function billVM(s: BlacksmithSession): BlacksmithBillVM {
     return {
         lines: lines.map(line => billLineVM(s, line)),
         total,
+        openA11y: blacksmithBillToggleA11y(false, total),
+        foldA11y: blacksmithBillToggleA11y(true, total),
         buttonLabel: blacksmithPayLabel(total),
         buttonA11y: blacksmithPayA11y(total),
     };
@@ -495,35 +540,24 @@ function billVM(s: BlacksmithSession): BlacksmithBillVM {
  *
  * @param state - the blacksmith slice (`session === null` means no visit), the
  *   node underfoot for the smith's lines, and the player for where his iron lands.
+ * @param taps - the faces tapped on the bench this visit, so a worked face
+ *   turns over where it lies.
  * @returns the render-ready `BlacksmithVM`, or the inactive `EMPTY_VM`. Carries
- *   the smith's line and the face-read key so
- *   no forge copy lives in the screen; every other field is unchanged.
+ *   the smith's line so no forge copy lives in the screen.
  */
 export function selectBlacksmithVM(
     state: Pick<AppStoreState, 'blacksmith'> & {
         world?: { currentMap?: { currentNode?: string } } | null;
         player?: Character | null;
     },
+    taps: BenchTaps = {},
 ): BlacksmithVM {
     const s = state.blacksmith?.session;
     if (!s) return EMPTY_VM;
 
     const budget = s.budget;
 
-    const dice: BlacksmithDieVM[] = DIE_GEAR_COLORS.map(color => {
-        const gear = s.rail[color];
-        return {
-            color,
-            label: COLOR_LABELS[color],
-            specialFaces: gear.specialFaces,
-            manaFaces: gear.manaFaces,
-            missFaces: dieGearMissFaces(gear),
-            faceSummary: faceSummary(gear),
-            faces: faceNet(gear),
-            hone: honeOffer(s.rail, color, budget),
-            temper: temperOffer(s.rail, color, budget),
-        };
-    });
+    const dice = DIE_GEAR_COLORS.map(color => dieVM(s, color, taps[color] ?? []));
 
     const swaps: BlacksmithSwapVM[] = s.variants.map(v => {
         const color = v.gear.dieColor as DieGearColor;
@@ -554,19 +588,15 @@ export function selectBlacksmithVM(
         phase: s.phase,
         // The forge's own smith, by the node the player stands on.
         smithLine: blacksmithSmithLine(state.world?.currentMap?.currentNode),
-        faceKey: FACE_KEY,
+        trades: tradesVM(s),
         budget,
         dice,
         swaps,
         cardUpgrade: cardUpgradeOffer(s),
-        upgradeRows: s.phase === 'upgrade-pick' ? cardUpgradeRowsVM(s.upgradableCardIds, s.deckCardIds) : null,
+        upgradeRows: s.phase === 'upgrade-pick' ? cardUpgradeRowsVM(state.player, s.upgradableCardIds, s.deckCardIds) : null,
         upgradePriceLine: blacksmithCardUpgradePriceLine(ANVIL_VERB_PRICING.upgrade),
         iron,
         refusal: s.card === null ? null : { title: s.card.title, body: s.card.body, reason: s.card.reason },
         bill: billVM(s),
     };
 }
-
-// Re-export the cap helper the screen uses for a quick per-die legality hint
-// (kept here so the screen imports one presenter module, not the engine).
-export { dieSpecialCap };

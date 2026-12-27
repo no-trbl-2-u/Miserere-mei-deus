@@ -5,8 +5,8 @@
  * a11y label. Short of Conviction it reads "◆n" as before; refused by
  * `signatureCastBlock` for any other reason (no GUARD to turn into THORNS,
  * a SACRIFICE already armed) it carries a distinct
- * refused mark, and a tap opens the info popup, whose lines
- * (`signatureInfoLines`) put the reason first.
+ * refused mark, and its details say the reason at their foot
+ * (`signatureFoot`). The touch itself is `CombatBoard.signature-hold`.
  *
  * The fight is the real one: the default fixture is bw-w2's Quay-Crab, with no
  * GUARD up, so Lee Shore is refused there whatever the Conviction; The Open
@@ -16,14 +16,13 @@
 
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { render, screen } from '@testing-library/react-native';
 import { describe, expect, it, jest } from '@jest/globals';
 
 import { getSignatureSkill, rollEncounterDice, type CombatEncounterState } from '@mechanics';
 import { CombatBoard, type DragController } from '@/components/combat/encounter/CombatBoard';
-import {
-    buildCombatViewModel, signatureInfoLines, type CombatSignatureVM,
-} from '@/state/presenters/combat-encounter.engine';
+import { buildCombatViewModel, type CombatSignatureVM } from '@/state/presenters/combat-encounter.engine';
+import { signatureBlocked, signatureFoot } from '@/state/presenters/signature-skill.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -36,7 +35,6 @@ const HAND = 'sig-disarming-plea';
 const WORN: CombatEncounterState['signatures'] = [HAND, RUBY, THORN];
 const NO_GUARD = 'No GUARD to turn into THORNS';
 const HAND_COST = getSignatureSkill(HAND)!.cost;
-const THORN_COST = getSignatureSkill(THORN)!.cost;
 const RUBY_COST = getSignatureSkill(RUBY)!.cost;
 
 function fight(conviction: number) {
@@ -77,29 +75,24 @@ describe('A6 — the signature VM splits short-of-Conviction from refused', () =
 describe('A6 — the column shows the three states', () => {
     function renderBoard(conviction: number) {
         const { store, combat } = fight(conviction);
-        const onSignature = jest.fn();
-        const onSignatureInfo = jest.fn();
         const { tree } = withAllProviders(
             <CombatBoard
                 vm={buildCombatViewModel(combat)} drag={noopDrag()} stagedUids={[]}
                 onApply={jest.fn()} onStage={jest.fn()} onUnstage={jest.fn()} onDiscard={jest.fn()}
-                onSignature={onSignature} onEndPhase={jest.fn()} onInspect={jest.fn()}
-                onSignatureInfo={onSignatureInfo}
+                onSignature={jest.fn()} onEndPhase={jest.fn()} onInspect={jest.fn()}
             />,
             { store },
         );
         render(tree);
-        return { combat, onSignature, onSignatureInfo };
     }
     const label = (id: string) => screen.getByTestId(`combat-signature-${id}`).props.accessibilityLabel as string;
-    const ring = (id: string) => StyleSheet.flatten(screen.getByTestId(`combat-signature-${id}`).props.style) as Record<string, unknown>;
+    const ring = (id: string) => StyleSheet.flatten(screen.getByTestId(`combat-skill-rune-${id}`).props.style) as Record<string, unknown>;
 
-    it('castable: a solid ring, no refused mark, and a tap casts', () => {
-        const { onSignature } = renderBoard(9);
+    it('castable: a solid ring and no refused mark', () => {
+        renderBoard(9);
         expect(screen.queryByTestId(`combat-signature-refused-${RUBY}`)).toBeNull();
         expect(ring(RUBY).borderStyle).toBe('solid');
-        fireEvent.press(screen.getByTestId(`combat-signature-${RUBY}`));
-        expect(onSignature).toHaveBeenCalledWith(RUBY);
+        expect(label(RUBY)).not.toMatch(/refused|Needs/);
     });
 
     it('short of Conviction: each rune prints its own "◆n" on a solid ring, no refused mark', () => {
@@ -109,43 +102,39 @@ describe('A6 — the column shows the three states', () => {
         expect(screen.getAllByText(`◆${RUBY_COST}`).length).toBe(1);
         expect(screen.getAllByText(`◆${HAND_COST}`).length).toBe(1);
         expect(screen.queryByTestId(`combat-signature-refused-${HAND}`)).toBeNull();
-        expect(label(RUBY)).toMatch(/Conviction/);
+        expect(label(RUBY)).toContain(`Needs ${RUBY_COST}. You have 0.`);
         expect(label(RUBY)).not.toMatch(/refused/);
     });
 
-    it('refused: a dashed ring and the refused mark, even short of Conviction, and a tap opens the info', () => {
-        const { onSignature, onSignatureInfo } = renderBoard(0);
+    it('refused: a dashed ring and the refused mark, even short of Conviction', () => {
+        renderBoard(0);
         expect(screen.getByTestId(`combat-signature-refused-${THORN}`)).toBeTruthy();
         expect(ring(THORN).borderStyle).toBe('dashed');
         expect(label(THORN)).toMatch(/refused: .*No GUARD/);
-        fireEvent.press(screen.getByTestId(`combat-signature-${THORN}`));
-        expect(onSignature).not.toHaveBeenCalled();
-        expect(onSignatureInfo).toHaveBeenCalledWith(expect.objectContaining({
-            id: THORN, refused: true, reason: NO_GUARD,
-        }), true); // `true`: a tap, not a long-press (LR1g logs it)
     });
 });
 
-describe('A6 — the info popup leads with the refusal', () => {
-    it('a refused rune: the reason first, the cost line plain', () => {
-        const { combat } = fight(9);
-        expect(signatureInfoLines(sig(combat, THORN))).toEqual({
-            lead: NO_GUARD,
-            meta: `consumes ◆ ${THORN_COST} conviction`,
-        });
+describe('A6 — the line at the foot of the details', () => {
+    it('a refused skill says the engine\'s reason, however much Conviction there is', () => {
+        for (const have of [0, 9]) {
+            const { combat } = fight(have);
+            expect(signatureFoot(sig(combat, THORN), have, 'rest')).toEqual({ line: NO_GUARD, tone: 'blocked' });
+        }
     });
 
-    it('a short rune: no lead, the shortfall on the cost line', () => {
-        const { combat } = fight(0);
-        const lines = signatureInfoLines(sig(combat, RUBY));
-        expect(lines.lead).toBeNull();
-        expect(lines.meta).toMatch(new RegExp(`^consumes ◆ ${RUBY_COST} conviction — .*Conviction`));
+    it('a short skill names both numbers', () => {
+        const { combat } = fight(2);
+        expect(signatureFoot(sig(combat, HAND), 2, 'rest')).toEqual({ line: `Needs ${HAND_COST}. You have 2.`, tone: 'blocked' });
+        // A blocked skill never reads as filling.
+        expect(signatureFoot(sig(combat, HAND), 2, 'holding').tone).toBe('blocked');
     });
 
-    it('a castable rune: no lead, no reason', () => {
+    it('a castable skill says what the hold is doing', () => {
         const { combat } = fight(9);
-        expect(signatureInfoLines(sig(combat, RUBY))).toEqual({
-            lead: null, meta: `consumes ◆ ${RUBY_COST} conviction`,
-        });
+        const s = sig(combat, RUBY);
+        expect(signatureBlocked(s, 9)).toBeNull();
+        expect(signatureFoot(s, 9, 'rest')).toEqual({ line: `Hold to spend ${RUBY_COST}`, tone: 'ready' });
+        expect(signatureFoot(s, 9, 'holding')).toEqual({ line: 'Keep holding', tone: 'holding' });
+        expect(signatureFoot(s, 9, 'early')).toEqual({ line: 'Let go early: nothing spent', tone: 'early' });
     });
 });
