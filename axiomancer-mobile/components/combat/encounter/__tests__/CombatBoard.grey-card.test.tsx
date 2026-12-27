@@ -179,6 +179,8 @@ describe('on the board', () => {
         const { vm, store } = tangled();
         const { cbs } = await mount(vm, store);
         expect(greys()).toBe(1);
+        // Its wrapper is wider than the card: a touch there belongs to the card beside it.
+        expect(screen.getByTestId('combat-card-grey').props.pointerEvents).toBe('none');
         expect(screen.queryByTestId('combat-card-tag')).toBeNull();
         expect(screen.getByTestId('combat-hand-h0').props.accessibilityLabel).toContain('Tangled: needs a purple die.');
         await tap('h0');
