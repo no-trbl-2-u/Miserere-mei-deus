@@ -16,12 +16,11 @@
  * at its top), `children` (the counter's wares). Output: the screen's element tree.
  */
 
-import React, { useContext } from 'react';
+import React from 'react';
 import { ScrollView, Text, View } from 'react-native';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { keeperPortrait, type KeeperRole } from '@/assets/images/keepers';
-import { pinnedFootBottom } from '@/components/combat/encounter/pinned-continue';
+import { usePinnedFoot } from '@/components/combat/encounter/pinned-continue';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { SCREEN_FRAME_INSET, ScreenBg } from '@/components/ScreenBg';
 import { Image } from '@/lib/platform/image';
@@ -59,8 +58,7 @@ export function VillageCounterFrame({
     title, purse, role, keeperEyebrow, keeperLine, backLabel, onBack, testIDPrefix, testIDBack, keeperExtra, foot, page, children,
 }: VillageCounterFrameProps) {
     const styles = useStyles();
-    // Null with no SafeAreaProvider (tests).
-    const bottomInset = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
+    const lift = usePinnedFoot(SCREEN_FRAME_INSET);
     return (
         <ScreenBg scrollable={false} art="village">
             <ScrollView
@@ -94,7 +92,7 @@ export function VillageCounterFrame({
                     </View>
                 </View>
             </ScrollView>
-            <View style={[styles.exitBar, { paddingBottom: pinnedFootBottom(bottomInset, SCREEN_FRAME_INSET) }]} testID={`${testIDPrefix}-exit-bar`}>
+            <View style={[styles.exitBar, lift]} testID={`${testIDPrefix}-exit-bar`}>
                 <View style={styles.column}>
                     {foot ?? (
                         <BrassButton
