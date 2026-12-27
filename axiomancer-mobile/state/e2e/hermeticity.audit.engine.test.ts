@@ -163,6 +163,11 @@ describe('hermeticity guard: isolation (no disk in tests)', () => {
         // `*.copy.ts` to prove none says the elite relic drop chance; a copy
         // module added later is swept with no edit to the test.
         'state/presenters/__tests__/elite-drop-chance-hidden.ER1.test.tsx',
+        // The boon-copy guard (footgun boon-copy-names-conviction) reads the
+        // committed forge sources (the engine, the copy, the keyword glossary,
+        // the screen) to prove no string literal pairs a BOON with Conviction;
+        // a source fact, unprovable by rendering.
+        'state/presenters/__tests__/blacksmith.boon-copy.test.ts',
         // The icon manifest guard (phase IT1b) reads the committed extraction
         // script, which CI cannot run (it needs the local icon archive), to
         // pin its MANIFEST against the generated geometry.
