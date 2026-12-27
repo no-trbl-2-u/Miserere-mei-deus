@@ -529,3 +529,11 @@ them; update here first.
      (in `assets:check`, so in `verify`): no module resolves a trove path,
      nothing under it is tracked by git, the ignore and build-context
      exclusions are intact, and the build-time tooling allowlist is empty.
+10. **Agent-to-agent messages are professional, and stop at done (T,
+    2026-12-27).** A message from one agent to another (a brief, a
+    report, a hand-off, a reply) carries results, evidence, blockers and
+    the next step: no creative side projects and no social chatter the
+    task did not ask for. When the task's finish condition is met, report
+    once and stop: no more running, no more messages. This governs how
+    agents talk to each other; creative work a task asks for (game
+    writing, art) is untouched.
