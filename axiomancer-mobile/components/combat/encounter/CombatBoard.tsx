@@ -1240,7 +1240,9 @@ export const CombatBoard = React.memo(function CombatBoard({
         // Neither line can be played now: a tap on the standing card does
         // nothing, and a card dropped into play stands with the reason.
         if (card && verdict === 'stand') {
-            if (by === 'tap') return;
+            // The grey face and its tag wait for the dice to land (`stuckOf`),
+            // so before then there is no reason to show: do nothing.
+            if (by === 'tap' || !(vm.diceRolled && diceLanded)) return;
             juiceHaptics.notify(Haptics.NotificationFeedbackType.Error);
             setStandingUid(uid);
             AccessibilityInfo.announceForAccessibility(cardStuck(card, vm.dice) ?? '');

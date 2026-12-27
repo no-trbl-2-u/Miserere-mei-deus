@@ -211,6 +211,16 @@ describe('on the board', () => {
         expect(cbs.onStage).not.toHaveBeenCalled();
     });
 
+    it('dropped into play before the dice are thrown it stands nothing: there is no tag to show yet', async () => {
+        const { vm, store } = tangled();
+        const { cbs, drop } = await mount({ ...vm, diceRolled: false }, store);
+        await drop(vm.hand[0]);
+        expect(stands('h0')).toBe(false);
+        expect(screen.queryByTestId('combat-card-tag')).toBeNull();
+        expect(cbs.onApply).not.toHaveBeenCalled();
+        expect(cbs.onStage).not.toHaveBeenCalled();
+    });
+
     it('dropped on SCRAP it is scrapped', async () => {
         const { vm, store } = tangled();
         const { cbs, drop } = await mount(vm, store, { trash: true });
