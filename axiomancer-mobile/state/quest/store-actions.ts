@@ -79,7 +79,7 @@ export function acceptQuestStepAction(store: AppStore): boolean {
     if (next === before) return false;
     // The node is spent: the arrival it owed is answered in the same write.
     const answered = answerUnsettledArrival(next);
-    store.setState({ quests: answered.quests, world: answered.world } as never);
+    store.setState({ quests: answered.quests, world: answered.world, runLog: answered.runLog } as never);
     saveQuietly(store);
     // The run log: the step taken on this quest node.
     recordQuestStep(store, { questId: open.questline, stepId: String(open.node) }, 'accept');

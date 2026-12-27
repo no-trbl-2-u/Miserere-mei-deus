@@ -76,6 +76,8 @@ export interface HazardRoadProps {
     walkMs?: number;
     /** What the road was short of, on a sign over him. */
     short?: readonly HazardRoadShortVM[] | null;
+    /** How much of the road's top the screen cuts off, in points; the sign stays below it. */
+    cutTop?: number;
 }
 
 const NOTHING: RoadTotals = Object.freeze({ force: 0, escape: 0 });
@@ -86,8 +88,10 @@ const PULSE_MS = 500;
 const WAY = 32;
 const WAY_AT = Array.from({ length: WAY + 1 }, (_, i) => i / WAY);
 const SIGN_WIDTH = 240;
+/** The board's own height in design points: one line of lettering, its padding and its border. */
+const BOARD_HEIGHT = 17 * 1.3 + 6 + 2;
 
-export function HazardRoad({ goal, force, escape, gain, place = null, width, height, walked = 0, walkMs = 0, short = null }: HazardRoadProps) {
+export function HazardRoad({ goal, force, escape, gain, place = null, width, height, walked = 0, walkMs = 0, short = null, cutTop = 0 }: HazardRoadProps) {
     const change = gain ?? NOTHING;
     const scale = width / ROAD_WIDTH;
     const tall = Math.min(ROAD_HEIGHT, Math.max(ROAD_MIN_HEIGHT, height / scale));
@@ -117,7 +121,7 @@ export function HazardRoad({ goal, force, escape, gain, place = null, width, hei
             </View>
             {counts.map((c) => <RoadCount key={c.key} count={c} scale={scale} />)}
             <RoadFigure line={line} scale={scale} walked={walked} ms={walkMs} />
-            {short && short.length > 0 ? <RoadSign short={short} line={line} scale={scale} walked={walked} /> : null}
+            {short && short.length > 0 ? <RoadSign short={short} line={line} scale={scale} walked={walked} cutTop={cutTop} /> : null}
         </View>
     );
 }
@@ -297,9 +301,10 @@ function RoadFigure({ line, scale, walked, ms }: { line: RoadLine; scale: number
 }
 
 /** The sign over him where the road ran out. */
-function RoadSign({ short, line, scale, walked }: { short: readonly HazardRoadShortVM[]; line: RoadLine; scale: number; walked: number }) {
+function RoadSign({ short, line, scale, walked, cutTop }: { short: readonly HazardRoadShortVM[]; line: RoadLine; scale: number; walked: number; cutTop: number }) {
     const at = roadStand(line, walked);
-    const foot = at.y * scale - figureRadius(line, scale) - 6 * scale;
+    // Where he has walked high on a road the screen cuts, the board would sit in the cut; it drops to show whole.
+    const foot = Math.max(at.y * scale - figureRadius(line, scale) - 6 * scale, cutTop + BOARD_HEIGHT * scale);
     return (
         <View style={[styles.sign, { left: at.x * scale - SIGN_WIDTH / 2 * scale, width: SIGN_WIDTH * scale, top: foot - 40 * scale, height: 40 * scale }]} pointerEvents="none" testID="hazard-road-sign">
             <View style={[styles.board, { paddingHorizontal: 9 * scale, paddingVertical: 3 * scale }]}>

@@ -142,8 +142,23 @@ describe('CombatBoard — program cards', () => {
         expect(flat('combat-x-h0').paddingBottom).toBeGreaterThan(0);
         expect(screen.getByTestId('combat-apply-h0').props.hitSlop.top).toBe(0);
         expect(flat('combat-apply-h0').marginTop).toBe(0);
-        // Both fit side by side on the narrowest staged card.
-        expect(2 * X_STEP_MIN_W + 4).toBeLessThanOrEqual(92);
+    });
+
+    it('− and + fit side by side across the narrowest staged card as it is drawn', () => {
+        const { store, s: opened } = open([X_LINE.id, X_LINE.id, X_LINE.id], 100);
+        // Three staged cards draw the compact width (the tap-to-power path needs exactly one, so none is armed here;
+        // the amount block and the APPLY ribbon both take the card's width).
+        mount(buildCombatViewModel(opened), ['h0', 'h1', 'h2'], store);
+        const ribbon = Number(StyleSheet.flatten(screen.getByTestId('combat-apply-h0').props.style).width);
+        const lone = (() => {
+            screen.unmount();
+            const { store: one, s: single } = open([X_LINE.id], 100);
+            mount(buildCombatViewModel(single), ['h0'], one);
+            return Number(StyleSheet.flatten(screen.getByTestId('combat-apply-h0').props.style).width);
+        })();
+        expect(ribbon).toBeLessThan(lone);
+        // Both buttons and the gap between them fit the narrowest drawn card.
+        expect(2 * X_STEP_MIN_W + 4).toBeLessThanOrEqual(ribbon);
     });
 
     it('lists a Global in play and opens its card', () => {

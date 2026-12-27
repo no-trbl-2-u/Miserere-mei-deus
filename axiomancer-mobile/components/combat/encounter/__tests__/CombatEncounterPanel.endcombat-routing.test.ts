@@ -12,7 +12,7 @@ import { afterEach, describe, expect, it, jest } from '@jest/globals';
 
 import {
     createCharacter, experienceForLevel, initializeCombatEncounter, type CombatEncounterState, type CombatOutcome,
-    ENEMY_REGISTRY, FIXTURE_QUEST, emptyQuestLog, fightWage, spareWage, startQuest, type Enemy,
+    ENEMY_REGISTRY, FIXTURE_ELITE_RELICS, FIXTURE_QUEST, emptyQuestLog, fightWage, spareWage, startQuest, type Enemy,
 } from '@mechanics';
 
 import { applyHazardOutcome } from '@/components/combat/encounter/CombatEncounterPanel';
@@ -62,6 +62,28 @@ describe('applyHazardOutcome: the mercy check', () => {
         expect(store.getState().player!.experience).toBe(before.experience + (enemy.xpReward ?? 0));
         expect(store.getState().combatReward?.claimed).toBe(false);
         expect(store.getState().combatReward?.spare ?? null).toBeNull();
+    });
+});
+
+describe('applyHazardOutcome: an elite relic is the whole reward', () => {
+    it('saves the shillings the fight paid with the relic that is owed', () => {
+        const { store, adapter, enemy, combat } = realFight();
+        jest.spyOn(Math, 'random').mockReturnValue(0);
+        const before = store.getState().player!.currency;
+
+        const paid = applyHazardOutcome(
+            store, 'victory' as CombatOutcome, combat, { ...enemy, difficulty: 'elite' }, FIXTURE_ELITE_RELICS,
+        );
+
+        // The relic dropped: the XP is withheld and the wage stands.
+        expect(store.getState().itemReward.queue[0]?.item.id).toBe(FIXTURE_ELITE_RELICS[0]!.id);
+        expect(paid.shillings).toBeGreaterThan(0);
+        const live = store.getState().player!;
+        expect(live.currency).toBe(before + paid.shillings);
+        // The save on disk is the one written after the wage, not the one the relic roll took.
+        const saved = adapter.load()!;
+        expect(saved.player.currency).toBe(live.currency);
+        expect(saved.player.experience).toBe(live.experience);
     });
 });
 

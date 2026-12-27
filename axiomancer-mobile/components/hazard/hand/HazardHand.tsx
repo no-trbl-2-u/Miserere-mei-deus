@@ -153,6 +153,7 @@ export function HazardHand(props: HazardHandProps) {
                     place={place}
                     width={fit.road.width}
                     height={fit.roadHeight}
+                    cutTop={fit.roadHeight - fit.road.height}
                     walked={walk?.walked}
                     walkMs={walk?.ms}
                     short={walk?.short}
