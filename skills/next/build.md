@@ -55,6 +55,12 @@ context). It names only values checked in the code:
    a spec's chunk list, `ARCHIVE.md` or `plan/pending/`; never
    push; never `--no-verify`; never leave finished work only
    in the scratchpad.
+<!-- miserere:local -->
+   **Check the brief's claims.** A claim in the brief about the code
+   (a comment is stale, a value is wrong) is checked against the code
+   that reads the value before the builder acts on it (footgun
+   `brief-claim-unverified`; `scripts/check-brief-claims.mjs`).
+<!-- /miserere:local -->
 5. **Return:** the commits (sha + subject), each A-ID with the
    file and test that meets it, the defaults it took, and any
    defect or idea it saw outside its scope.
