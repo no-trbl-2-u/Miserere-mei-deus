@@ -146,3 +146,6 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - `cardStuck(card, dice)` gives the reason or null, and `resolveCardDrop` answers `stand` for it. `refuse` is gone.
 - iOS draws no grayscale filter here, so `GreyCard` lays a dark wash there.
 - "Tangled: needs a die" was not built: a grey-stance card takes any die, so it is never tangled.
+
+- `DiceShelf` draws the board and nothing else; a picture replaces it there. `shelfRows` sets the gap and the second row.
+- `dieFallsThrough` is true for a MISS alone. `RollingDie` draws the falling cube over the real die, whose box, label and hold never change.
