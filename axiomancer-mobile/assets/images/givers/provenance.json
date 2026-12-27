@@ -1,19 +1,20 @@
 [
   {
-    "generated_by": "user-supplied",
-    "date": "2026-11-11",
-    "tool": "external-illustration (torio, Javardry free material pack), re-used from a file already in the repo",
-    "prompt": "Quest giver figure, approved by T; T may swap it. For the quest card (spec 173, QS1a): the lighthouse keeper is the Hermit, the same figure as the village host (keepers/host.webp). T may swap it in the one table (D88).",
+    "generated_by": "AI (ChatGPT built-in image generator) and compositing",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7 (the master); Python with Pillow, NumPy and SciPy (the cutout)",
+    "prompt": "Enoch Marrable, keeper of the dark lighthouse, for the quest card. The master is number 03, \"Lantern cage\", of this prompt: Six distinct closed gothic logbooks on the same Enoch portrait. A single chain passes through the book from top to bottom and ends in a toggle in 01–04. The first two are landscape, the next two portrait. The last two hang on a single bolted ring.",
     "spec_section": "173 (QS1a), A2",
     "covers": [
-      "lighthouse-keeper.webp (copy of keepers/host.webp, TOR-0424 Hermit, Hermit A.png)"
+      "lighthouse-keeper.webp"
     ],
     "used_by": [
       "assets/images/givers/index.ts (id table: lighthouse-keeper)"
     ],
-    "license": "open source (T, 2026-10-29, D115); artist's free-material grant in docs/licences/torio-javardry.md",
-    "license_note": "Art by torio (とり夫). T, 2026-10-29, D115: all game images are open source. The artist's own licence note is docs/licences/torio-javardry.md.",
-    "post_process": "None: byte copy of an already-processed WebP file (longest edge <= 640 px, WebP q44)."
+    "source": "enoch-marrable-gothic-03.webp in art-department/masters/characters/enoch-marrable (PR #2329), 448x672 on black, sha256 5ef68b07d8b0f833b6aea532cda96f6cecdc56af5b22f82f6e63a6f2a3bc201e. Picked by T, 2026-12-25.",
+    "license": "open source (T, 2026-10-29, D115)",
+    "license_note": "AI-generated project artwork. T, 2026-10-29, D115: all game images are open source. The master's record is the provenance.json beside it.",
+    "post_process": "The outside black and the gaps in the head cage keyed to alpha; coat shadows, lenses and a dark outline of about 1.5 px kept. The black patch between thumb and fingers filled with the book cover's own tracery, copied from one opening to the left. Scaled to 608 px tall and centred on a 640x640 transparent canvas, so the quest card's cover fit never crops the head. WebP q75 (30 KB): q44 blotched the parchment panes. No grade."
   },
   {
     "generated_by": "user-supplied",
