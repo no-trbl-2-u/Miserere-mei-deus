@@ -67,6 +67,20 @@
 
 ## Pending
 
+### [ ] [tests] `WayLamps.test.tsx:61`: The reduced-motion branch ("every lamp is lit at once and the camera jumps") is never asserted in… (PR #2444 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2444 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2444#issuecomment-8111345651). `axiomancer-mobile/components/exploration/__tests__/WayLamps.test.tsx:61`: [tests] The reduced-motion branch ("every lamp is lit at once and the camera jumps") is never asserted in jest. MapCanvas.way.test.tsx runs with reduced motion on but does not check lamp strength, so a regression that staggered lamps under reduced motion would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `VictoryScreen.test.tsx:47`: This file and four others (DefeatScreen.test.tsx:165, VictoryScreen.boss-win.test.tsx:44… (PR #2432 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2432 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2432#issuecomment-8111292634). `axiomancer-mobile/components/combat/encounter/__tests__/VictoryScreen.test.tsx:47`: [tests] This file and four others (DefeatScreen.test.tsx:165, VictoryScreen.boss-win.test.tsx:44, fewer-taps.TQ1.test.tsx:53, lane-set.engine.test.tsx:233) are `could-not-fail`: each diff is only a new `deck: []` prop, so none checks that the deck it is given is drawn.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `quest.screen.test.tsx:1`: No screen test mounts the quest offer, the post-fight victory offer or the elite upgrade… (PR #2430 review, 2026-12-27)
 - category: tests
 - impact: 5

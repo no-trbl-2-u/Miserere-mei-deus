@@ -179,9 +179,6 @@ These are open, and nothing here answers them. A build that reaches one leaves t
 
 ## Acceptance
 
-- **A3** Touching the eye lights lamps on every road of the way and no other, bends followed, and marks the goal. A second touch, or arriving at another place, puts them out. The card's own tap still opens the memoir.
-- **A4** The lamp layer stays inside the raster budget test at full zoom on every map, and the camera fits the whole way inside the free part of the screen.
-- **A5** At 390 by 844 and 360 by 740 the errand shows on two lines, and the eye, RECENTRE and the travel panel do not overlap.
 - **A6** The aura shows after 12 seconds without a tap on a place, not before. A tap on a place restarts the wait and a drag does not. It is steady with reduced motion.
 - **A24** (attended) T says the map, the level-up and one fight feel right on a phone.
 
@@ -200,11 +197,9 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 5 open · 19 closed · next A25
+Measure: 2 open · 22 closed · next A25
 
-- [ ] **342.2** The eye lights lamps to the errand · M · closes A3, A4, A5 · needs — · alias: PK1b
-  - Owns: the eye and the two-line errand in `QuestTracker.tsx`, the new `WayLamps.tsx`, its mount and the pull-back in `MapCanvas.tsx`, the wiring in `app/(tabs)/exploration/index.tsx`, `docs/playtest-guides/map.md`, the tracker lines of `docs/game-model.md`.
-- [ ] **342.3** The eye glows when the player waits · S · closes A6 · needs 342.2 · alias: PK1c
+- [ ] **342.3** The eye glows when the player waits · S · closes A6 · needs — · alias: PK1c
   - Owns: the wait and the aura, beside the eye. Wait time as one named constant.
 - [ ] **342.10** T tries the five on a phone (attended) · S · closes A24 · needs 342.3 · alias: PK1j
   - T opens the map, levels up once and plays one fight on a preview build.
