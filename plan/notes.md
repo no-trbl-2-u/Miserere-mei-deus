@@ -149,3 +149,6 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 
 - `DiceShelf` draws the board and nothing else; a picture replaces it there. `shelfRows` sets the gap and the second row.
 - `dieFallsThrough` is true for a MISS alone. `RollingDie` draws the falling cube over the real die, whose box, label and hold never change.
+
+- The new lines are drafts, listed in the pull request for T.
+- The slip names a move only when it is a DANGER already seen. Numbers held behind a WARD stay in the chip's own popup.
