@@ -95,6 +95,8 @@ deadline; past it, or past
 
 - **344.14** · attended: T tries the ten picked designs on a phone (PT1n) · since: 2026-12-26 · until: T's word · max_age: 60d
 
+- **341.10** · attended: T tries two hazards on a phone (HS1j) · since: 2026-12-27 · until: T's word · max_age: 60d
+
 ## Specs
 
 | # | Initiative | Spec | Status | Progress |
