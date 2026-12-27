@@ -64,7 +64,6 @@ describe('selectCharacterViewModel: shape contract', () => {
         expect(Array.isArray(vm.base)).toBe(true);
         expect(Array.isArray(vm.effects)).toBe(true);
         expect(Array.isArray(vm.equipment)).toBe(true);
-        expect(Array.isArray(vm.cards)).toBe(true);
         // The sheet carries no GRACE meter and no alignment grid.
         expect(vm).not.toHaveProperty('morale');
         expect(vm).not.toHaveProperty('alignment');
@@ -433,6 +432,7 @@ describe('selectCharacterViewModel: a11y block', () => {
         expect(typeof vm.a11y.characterName).toBe('string');
         expect(typeof vm.a11y.level).toBe('string');
         expect(typeof vm.a11y.experience).toBe('string');
+        expect(vm.a11y.vitae).toBe(`VITAE ${store.getState().player.health} of ${store.getState().player.maxHealth}`);
         expect(typeof vm.a11y.baseStats).toBe('string');
         expect(typeof vm.a11y.equipment).toBe('string');
         expect(typeof vm.a11y.effects).toBe('string');

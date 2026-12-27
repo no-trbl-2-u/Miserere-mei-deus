@@ -1124,3 +1124,5 @@
 - 2026-12-26 · 343.4 (alias: TC1d) · Each credit line names one licence beside its own thing · 2d2ea28c..2d2ea28c (#2435)
 - 2026-12-26 · 344.6 (alias: PT1f) · The smith has one bill and one button out · eed578f5..9ac06b01 (#2426)
 - 2026-12-26 · 146 · spec complete: Arena plates: twelve engravings behind the foe, a default per region, a plate per node · axiomancer-mobile/state/exploration-maps/__tests__/node-plates.test.ts · deleted in (this commit)
+- 2026-12-26 · 342.5 (alias: PK1e) · The Character screen is an altarpiece with one Ascend bar · 1056cc82..c6fe80cb (#2439)
+- 2026-12-26 · 344.5 (alias: PT1e) · The hourglass on END runs from round 45 · 07beda83..59627d0e (#2443)
