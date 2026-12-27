@@ -82,6 +82,7 @@ import DevRoadGallery from './devart/roads';
 import DevHazardPuzzles from './devpuzzle/index';
 import DevDefeatPreview from './devdefeat/index';
 import DevVictoryPreview from './devvictory/index';
+import DevSparePreview from './devspare/index';
 import DevLevelUpPreview from './devlevelup/index';
 import DevFrameHarness from './devframes/index';
 
@@ -484,6 +485,11 @@ function RootLayout() {
             <Stack.Screen
               name="devvictory/index"
               component={DevVictoryPreview}
+              options={{ headerShown: false, presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen
+              name="devspare/index"
+              component={DevSparePreview}
               options={{ headerShown: false, presentation: 'fullScreenModal' }}
             />
             <Stack.Screen

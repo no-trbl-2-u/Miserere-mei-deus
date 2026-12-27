@@ -31,7 +31,7 @@ import {
     startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll, payOffBarnacle, BARNACLE_ID,
     getFloatingDiceColors, unbrokenPayoutEvents,
     buildCombatSummary,
-    getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled,
+    getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled, statsWithWorn,
     type CombatEncounterState, type CombatOutcome, type Character, type Enemy, type CombatEvent,
     type Equipment, type GameState, type PlayLogUiEventKind,
 } from '@mechanics';
@@ -72,7 +72,7 @@ import { dismissA11y } from '@/state/presenters/a11y-labels';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { MERCY_CHECK_PROMPT } from '@/state/presenters/mercy-check.copy';
 import { defeatLineFor, victoryLineFor } from '@/state/presenters/aftermath-line.engine';
-import { spareSummaryLines } from '@/state/presenters/spare-reward.engine';
+import { spareGiftVM, spareSummaryLines } from '@/state/presenters/spare-reward.engine';
 import { offerSpareGearAction } from '@/state/item-reward/relic-sources';
 import { offerCompletedQuestExtrasAction } from '@/state/quest/store-actions';
 import { devSettingsStore } from '@/state/dev/dev-settings';
@@ -396,6 +396,10 @@ export function CombatEncounterPanel({
     const rewardUpgrade = useGameState((s) => s.combatReward?.upgrade ?? null);
     const rewardLane = useGameState((s) => s.combatReward?.laneLine ?? null);
     const spare = useGameState((s) => s.combatReward?.spare ?? null);
+    const spareGift = useMemo(
+        () => (spare ? spareGiftVM(spare.reward, enemy, player ? statsWithWorn(player) : undefined) : undefined),
+        [spare, enemy, player],
+    );
     // What the engine paid for this fight (shillings, XP, levels), for the
     // summary and the victory screen; null until the settle has run.
     const [fightPaid, setFightPaid] = useState<FightPaid | null>(null);
@@ -871,7 +875,7 @@ export function CombatEncounterPanel({
     const restartNotice = restarted && live.turn <= 1 ? RESTART_NOTICE_COPY : undefined;
     const summary = live.finalOutcome ? buildCombatSummary(live) : null;
     const mercyPromptOpen = mercyCheckOpen(live);
-    const spareLines = spare ? spareSummaryLines(spare.reward, spare.journalTitle) : undefined;
+    const spareLines = spare ? spareSummaryLines(spare.journalTitle) : undefined;
     // The one line the end screen shows (a win: by the mercy check; a loss: the foe's cause).
     const aftermathLine = summary?.outcome === 'defeat' ? undefined : victoryLineFor(enemy, live.mercyCheck, summary?.fellingDamage);
     const causeLine = summary?.outcome === 'defeat' ? defeatLineFor(enemy, summary.defeatCause) : undefined;
@@ -1443,7 +1447,7 @@ export function CombatEncounterPanel({
 
             {/* The summary: a spared foe's mercy ending. */}
             {summary && summary.outcome !== 'defeat' && mercyCheckSettled(live) && !fell && (
-                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} mercyLine={live.mercyCheck === 'spared' ? aftermathLine : undefined} onClose={handleExit} />
+                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} spareGift={spareGift} mercyLine={live.mercyCheck === 'spared' ? aftermathLine : undefined} onClose={handleExit} />
             )}
 
             {/* drag ghost — persistently mounted after the first drag; dragShown
