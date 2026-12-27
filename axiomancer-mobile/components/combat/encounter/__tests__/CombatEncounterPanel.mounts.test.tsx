@@ -1,6 +1,6 @@
 /**
  * CombatEncounterPanel — what it hands to the screens inside it: the draft's
- * lane line from the store to the victory screen's card offer, and the FREE
+ * lane line and the deck from the store to the victory screen's card offer, and the FREE
  * mark legend under an opened card. Real fights, through the board's own
  * handlers.
  */
@@ -9,12 +9,13 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { cardLibrary, type EnemyDifficulty } from '@mechanics';
+import { CARD_LANES, cardLibrary, type EnemyDifficulty } from '@mechanics';
 
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { fightRecorder } from '@/lib/fightRecorder';
 import { devSettingsStore } from '@/state/dev/dev-settings';
+import { LANE_STEP_DECK, laneStep } from '@/test-utils/laneDeck';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -68,6 +69,19 @@ describe('the panel passes on', () => {
             });
         });
         expect(screen.getByTestId('combat-reward-lane-line')).toHaveTextContent('A lane line.');
+
+        // The number beside an offer's seal is the store's own deck: the cards known and the cards won.
+        const offered = CARD_LANES.slice(-3).map((lane) => lane.cardIds[1]!);
+        act(() => {
+            store.setState({
+                player: { ...store.getState().player, knownCards: LANE_STEP_DECK.slice(0, 4), combatRewardCards: LANE_STEP_DECK.slice(4) },
+                combatReward: { ...store.getState().combatReward, offers: offered },
+            } as never);
+        });
+        for (const cardId of offered) {
+            const lane = CARD_LANES[laneStep(cardId)]!;
+            expect(screen.getByTestId(`lane-count-${lane.id}`)).toHaveTextContent(String(laneStep(cardId)));
+        }
     });
 
     it('the FREE mark legend under an opened marked card', () => {

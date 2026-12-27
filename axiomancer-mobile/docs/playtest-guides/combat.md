@@ -27,19 +27,24 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-withdraw` | WITHDRAW on the reveal — flee the fight |
 | `combat-board` | The board |
 | `combat-hud` | Enemy HUD block (vitae, intent) |
-| `combat-intent` | Enemy intent icon |
-| `combat-dice-tray` | Your rolled dice |
+| `combat-intent` | The foe's sign (its next move, a kind); **a tap opens `combat-intent-slip`** |
+| `combat-intent-slip` / `combat-intent-slip-kind` / `combat-intent-slip-name` / `combat-intent-slip-line` / `combat-intent-slip-words` / `combat-intent-slip-holding` | What the sign means, the words the move carries, and what the foe's WARD holds now. A tap anywhere or a drag closes it |
+| `combat-dice-tray` | Your rolled dice, on their shelf (`combat-shelf-tray-<n>`; banked dice on `combat-shelf-banked`) |
+| `combat-hole-<id>` | A die that rolled MISS: it fell through the shelf and powers nothing this turn |
 | `combat-die-<id>` | One die (`components/combat/encounter/CombatDie.tsx`); tap gesture is `combat-die-tap-<id>` |
 | `combat-dice-skip` | Skip the roll ritual |
 | `combat-hand` | Hand strip |
 | `combat-hand-<uid>` | One card in hand; **a tap stands it** (`aria-selected`), **a second tap stages it**, **held still (450 ms) it is read** (`combat-card-detail`), **a drag to `combat-play-area` stages it too** |
+| `combat-card-grey` | The face of a card neither line of which can be played now (TANGLE, a foe's limit on cards, its own cost). It can still be read and scrapped |
+| `combat-card-tag` | The red tag on a standing card: why it is grey, or that nothing is left to discard |
 | `combat-play-area` | Stage area |
 | `combat-staged-<uid>` | The staged card |
 | `combat-staged-die` | The die socket on the staged card |
 | `combat-apply-<uid>` | APPLY the powered card |
-| `combat-trash` | Discard target |
+| `combat-conviction` / `combat-trash` / `combat-scrap-here` / `combat-scrap-left` / `combat-scrap-paid` | The Conviction box. While a card from the hand is in the air it grows, says SCRAP HERE and how many scraps still pay ("2 left"); `combat-trash` is the drop target there (always mounted, unseen at rest). "+1" rises when a scrap paid |
 | `combat-drop-reject` | Flash when a die is dropped on a wrong-colour card |
-| `combat-signature-<id>` | Signature buttons |
+| `combat-signature-<id>` | A Signature skill; **a tap opens `combat-skill-details`**, **a hold of 1 s spends it** |
+| `combat-skill-details` / `combat-skill-details-name` / `combat-skill-details-cost` / `combat-skill-details-what` / `combat-skill-details-line` / `combat-skill-ring` | The skill's details beside it; the line at the foot says "Hold to spend 4", "Keep holding", "Let go early: nothing spent", or why it cannot be spent. A tap anywhere closes them. The ring fills with the hold |
 | `combat-end-phase` | END PHASE (the button at the right of the footer dock) — closes your turn, enemy acts, tray re-rolls |
 | `combat-end-consequence` | Consequence line shown above END on a dead tray |
 | `combat-end-rounds-left` / `combat-end-hourglass` | From round 45: the rounds left after this one, beside the running hourglass (red for the last two); ending round 60 is a defeat |
@@ -49,7 +54,7 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-pilgrim-log` / `combat-log` / `combat-pilgrim-log-back` / `combat-pilgrim-close` | Combat log, inside the pilgrim modal: LOG opens it, BACK returns to the stats |
 | `combat-card-detail` / `combat-card-detail-close` | Card detail modal (deliberate; has a dismiss) |
 | `combat-mercy` / `combat-mercy-spare` / `combat-mercy-finish` | The mercy check: now and then a normal foe, falling, asks spare or finish. `/dev` ENCOUNTERS, `debug-mercy-check-toggle`, forces it |
-| `combat-summary-spare-reward` / `combat-summary-spare-journal` | A spared foe's one table roll, and the journal entry it opened, on the summary |
+| `combat-summary-spare-reward` / `combat-summary-spare-left` / `combat-summary-spare-journal` | A spared foe's one table roll, pictured and named in the panel over CONTINUE; the card not taken beside it, face down until it burns to an outline (a tap ends it); and the journal entry the spare opened. `/devspare?gift=` previews each gift |
 | `combat-rewards` / `combat-reward-<cardId>` / `combat-reward-preview` / `combat-reward-preview-select` / `combat-reward-preview-close` / `combat-reward-confirm` / `combat-reward-skip` | SPOILS card pick. The cards scroll; TAKE NOTHING, TAKE CARD and an elite's UPGRADE INSTEAD stay at the screen's foot |
 | `combat-summary` / `combat-summary-close` | Post-fight summary; Continue ends the fight and the route leaves for the map (`app/combat-encounter/index.tsx` `onExit`; after a defeat the run resets first, keeping the character) |
 | `combat-encounter-empty` | The route opened with no staged fight (it leaves at once) |
@@ -59,10 +64,11 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 1. Wait for the URL `/combat-encounter` then `combat-reveal`, then press `combat-enter`.
 2. **Tap** a `combat-hand-<uid>`: it stands and the fan parts. Wait about 200 ms and **tap it again** → it becomes `combat-staged-<uid>` (or plays FREE at once when no die in the tray could power it). A **drag** into `combat-play-area` does the same in one move. Holding a card still opens `combat-card-detail` — close it with `combat-card-detail-close`. A tap anywhere else on the board lays a standing card down.
 3. **Drag** a `combat-die-<id>` whose colour matches the card onto `combat-staged-<uid>`; success shows `combat-staged-die`. A die whose aria-label says `MISS face` powers nothing — pick another. A wrong colour flashes `combat-drop-reject`. Use real pointer moves (down → several moves → up); `scripts/combat-round-e2e.mjs` `dragTo` is the reference.
-4. Press `combat-apply-<uid>`. Repeat 2–4 while dice remain, or discard via `combat-trash`.
+4. Press `combat-apply-<uid>`. Repeat 2–4 while dice remain, or scrap a card by dragging it onto the Conviction box at the top left (`combat-trash`).
+   With enough Conviction, **press and hold** a `combat-signature-<id>` for a full second (mouse down, wait 1.2 s, up); `combat-conviction` drops by its price. Letting go early spends nothing.
 5. Press `combat-end-phase`; the enemy acts (its lunge plays and the damage floats rise), the tray re-rolls.
 6. Repeat until the foe breaks. Answer `combat-mercy-spare`/`-exploit` or `combat-mercy-spare`/`-finish` if asked. A Spare goes straight to the summary: no card reward.
-7. Pick a reward: one tap on `combat-reward-<cardId>` selects it, then `combat-reward-confirm` takes it (a second tap on the selected tile opens `combat-reward-preview` to read it in full; its `combat-reward-preview-select` keeps the pick and closes); or `combat-reward-skip`; press `combat-summary-close`. The route leaves at once and you are back on the map; no seal or carry-on panel follows.
+7. Pick a reward: one tap on `combat-reward-<cardId>` selects it, then `combat-reward-confirm` takes it (a second tap on the selected tile opens `combat-reward-preview` to read it in full; its `combat-reward-preview-select` keeps the pick and closes); or `combat-reward-skip`; press `combat-summary-close`. The number beside a tile's seal (`lane-count-<laneId>`) is how many cards of that lane the deck holds. The route leaves at once and you are back on the map; no seal or carry-on panel follows.
 
 ## 5. Looks stuck but isn't
 
@@ -70,6 +76,7 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 - `combat-card-detail` / `combat-reward-preview` covering the board are deliberate modals — use their `-close` (or `-select`).
 - Dice do nothing right after ENTER / END PHASE: the roll ritual is animating (`state/combat/dice-roll-ritual.ts`); wait, or set `__AXM_DICE_INSTANT_SETTLE__` before boot. `combat-dice-skip` also ends it.
 - Impact/shake/number-pop pauses (`lib/juice`): set `__AXM_JUICE_INSTANT__` or wait ~1 s.
+- A grey card that will not play: neither of its lines can be played now. Tap it: the red tag (`combat-card-tag`) says what it needs. Dropped into play it goes back to the hand and stands.
 - A die that will not drop on a card: colour mismatch (`combat-drop-reject`) — try another die or card, not the same one again.
 - `setPointerCapture` console errors: artefacts of synthetic pointer events, not a bug.
 - The header VITAE bar under the seal is hidden on purpose during combat.

@@ -29,24 +29,26 @@
  * rarity-tinted frame and a printed rarity word beneath the face, and the
  * shared `CombatCardFace` says the band to a screen reader. The rarity hexes
  * live only in `card-rarity.engine.ts`.
+ *
+ * The seal on a tile carries a number: how many cards of that lane the deck
+ * holds now. Holding it says so in words, over the tiles beside it.
  */
 
-import React, { useContext, useState } from 'react';
-import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+import React, { useState } from 'react';
+import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
-import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
-import { LaneSeal } from '@/components/card/LaneSeal';
+import { LaneSeal, SEAL_WORDS_W } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { FreeMarkLegend } from '@/components/combat/encounter/FreeFaceMark';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
-import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, pinnedFootBottom } from '@/components/combat/encounter/pinned-continue';
+import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, usePinnedFoot } from '@/components/combat/encounter/pinned-continue';
 import { SpoilsButton } from '@/components/combat/encounter/SpoilsButton';
-import { OFFER_FRAME_BORDER, OFFER_FRAME_PAD, SPOILS_INK, VELLUM_OFFER_H, VELLUM_OFFER_W, VELLUM_PANEL_PAD } from '@/components/combat/encounter/spoils-ink';
+import { OFFER_FRAME_BORDER, OFFER_FRAME_PAD, OFFER_TILE_CHROME, SPOILS_INK, VELLUM_OFFER_H, VELLUM_OFFER_W, VELLUM_PANEL_PAD } from '@/components/combat/encounter/spoils-ink';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import type { CombatCardVM } from '@/state/presenters/combat-encounter.engine';
@@ -67,7 +69,7 @@ import {
 // pips both read `RARITY_COLOR`, so they cannot drift apart.
 import { upgradePhrase } from '@/state/presenters/card-upgrade.copy';
 import { rarityFor, RARITY_LABEL, RARITY_COLOR } from '@/state/presenters/card-rarity.engine';
-import { cardLane } from '@/state/presenters/lane-set.engine';
+import { cardLane, heldLane } from '@/state/presenters/lane-set.engine';
 
 /** Offer-tile face size. Smaller than the hand card (three must fit a phone
  *  width side by side) but the SAME face component at the same aspect. */
@@ -78,6 +80,11 @@ const OFFER_H = 147;
 /** The lane seal on a tile's lower right corner: clear of the rarity word and of the buttons under the row. */
 const OFFER_SEAL = 30;
 const VELLUM_OFFER_SEAL = 26;
+/** How far a seal hangs over its tile's right side, and the space between tiles. */
+const SEAL_OVERHANG = 6;
+const OFFER_GAP = 8;
+/** The least room between a seal's held words and the screen's left edge. */
+const WORDS_MARGIN = 4;
 /** Inspect-preview face size. */
 const PREVIEW_W = 208;
 const PREVIEW_H = 305;
@@ -93,8 +100,18 @@ function PlateButton({ plain, vellumStyle, children, accessibilityLabel, ...rest
     return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} {...rest} style={plain}>{children as React.ReactNode}</Pressable>;
 }
 
+/** How far right a tile's held words move, so that they start on the screen: the row is centred on it. */
+function wordsShiftFor(index: number, tiles: number, screenW: number, vellum: boolean): number {
+    const tile = (vellum ? VELLUM_OFFER_W : OFFER_W) + OFFER_TILE_CHROME;
+    const gap = vellum ? 0 : OFFER_GAP;
+    const rowLeft = (screenW - (tiles * tile + (tiles - 1) * gap)) / 2;
+    const sealRight = rowLeft + index * (tile + gap) + tile - OFFER_FRAME_BORDER + (vellum ? 0 : SEAL_OVERHANG);
+    return Math.max(0, WORDS_MARGIN + SEAL_WORDS_W - sealRight);
+}
+
 export function CombatRewardsOverlay({
     offers,
+    deck,
     onPick,
     upgradeRows = null,
     onUpgrade,
@@ -103,6 +120,8 @@ export function CombatRewardsOverlay({
     header = null,
 }: {
     offers: CombatCardVM[];
+    /** The deck's card ids before this offer (`buildCombatDeck`), which each seal counts its lane in. */
+    deck: readonly string[];
     onPick: (cardId: string | null) => void;
     /** The elite reward's upgrade, as the shared picker's rows (one card);
      *  null or empty hides the option. */
@@ -123,11 +142,12 @@ export function CombatRewardsOverlay({
     const [picked, setPicked] = useState<string | null>(null);
     const [preview, setPreview] = useState<string | null>(null);
     const [upgrading, setUpgrading] = useState(false);
+    const [heldTile, setHeldTile] = useState<string | null>(null);
+    const { width: screenW } = useWindowDimensions();
     const previewCard = preview ? offers.find((o) => o.cardId === preview) ?? null : null;
     const v = VELLUM_PANEL && !ground;
     const vb = VELLUM_BUTTONS && !ground;
-    // Null with no SafeAreaProvider (tests).
-    const bottomInset = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
+    const lift = usePinnedFoot();
     const upgradeRow = upgradeRows && upgradeRows.length > 0 && onUpgrade ? upgradeRows[0] : null;
 
     if (upgrading && upgradeRow && onUpgrade) {
@@ -169,7 +189,7 @@ export function CombatRewardsOverlay({
                 ) : null}
 
                 <View style={[styles.offerRow, v && styles.vOfferRow]}>
-                    {offers.map((card) => {
+                    {offers.map((card, index) => {
                         const on = picked === card.cardId;
                         // The rarity signals on one tile: the FRAME COLOUR (this
                         // border, unless the tile is selected — selection owns
@@ -177,6 +197,7 @@ export function CombatRewardsOverlay({
                         const band = rarityFor(card);
                         const rarityColor = RARITY_COLOR[band];
                         const lane = cardLane(card.cardId);
+                        const held = heldLane(card.cardId, deck);
                         // First tap selects; a tap on the selected tile reads it.
                         const tap = () => (on ? setPreview(card.cardId) : setPicked(card.cardId));
                         return (
@@ -186,13 +207,15 @@ export function CombatRewardsOverlay({
                                 testID={`combat-reward-${card.cardId}`}
                                 accessibilityRole="button"
                                 accessibilityState={{ selected: on }}
-                                accessibilityLabel={`${[card.name, RARITY_LABEL[band], upgradePhrase(card.cardId), lane?.name, `${card.stance} card`].filter(Boolean).join(', ')}. ${card.detail.outcomeLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''} ${SPOILS_TILE_HINT}${on ? ', selected' : ''}`}
+                                accessibilityLabel={`${[card.name, RARITY_LABEL[band], upgradePhrase(card.cardId), lane?.name, `${card.stance} card`].filter(Boolean).join(', ')}. ${card.detail.outcomeLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}${held ? ` ${held.line}.` : ''} ${SPOILS_TILE_HINT}${on ? ', selected' : ''}`}
                                 style={[
                                     styles.offerFrame,
                                     {
                                         borderColor: on ? (v ? SPOILS_INK.accent : AXM.sulfur) : rarityColor,
                                         backgroundColor: on ? (v ? 'rgba(110,26,16,0.14)' : 'rgba(212,192,38,0.16)') : 'transparent',
                                         transform: [{ translateY: on ? -6 : 0 }],
+                                        // The held words run over the tiles beside this one.
+                                        zIndex: heldTile === card.cardId ? 1 : 0,
                                     },
                                 ]}
                             >
@@ -210,7 +233,16 @@ export function CombatRewardsOverlay({
                                 >
                                     {RARITY_LABEL[band].toUpperCase()}
                                 </Text>
-                                <LaneSeal laneId={lane?.id} size={v ? VELLUM_OFFER_SEAL : OFFER_SEAL} onPress={tap} style={v ? styles.vSeal : styles.seal} />
+                                <LaneSeal
+                                    laneId={held?.laneId}
+                                    size={v ? VELLUM_OFFER_SEAL : OFFER_SEAL}
+                                    count={held?.count}
+                                    label={held?.line}
+                                    wordsShift={wordsShiftFor(index, offers.length, screenW, v)}
+                                    onHold={(h) => setHeldTile(h ? card.cardId : null)}
+                                    onPress={tap}
+                                    style={v ? styles.vSeal : styles.seal}
+                                />
                                 {on && (
                                     <View style={[styles.pickedBadge, { backgroundColor: v ? SPOILS_INK.accent : AXM.sulfur }]}>
                                         <Text style={[styles.pickedBadgeText, v && { color: AXM.parchment }]}>✓</Text>
@@ -223,7 +255,7 @@ export function CombatRewardsOverlay({
 
                 {!ground && (
                 <>
-                <View style={styles.btnRow}>
+                <View style={styles.btnRow} testID="combat-rewards-buttons">
                     <PlateButton
                         plain={[styles.btn, { borderColor: AXM.bone }]}
                         onPress={() => onPick(null)}
@@ -267,7 +299,7 @@ export function CombatRewardsOverlay({
     // The ground's foot: the column's last row, outside the scroll, so the
     // buttons are in view however long the page above them is.
     const groundFoot = (
-        <View style={[styles.groundFoot, { paddingBottom: pinnedFootBottom(bottomInset) }]} testID="combat-rewards-foot">
+        <View style={[styles.groundFoot, lift]} testID="combat-rewards-foot">
             <View style={styles.groundFootColumn}>
                 <View style={styles.groundBtnRow}>
                     <BrassButton
@@ -406,12 +438,12 @@ const useStyles = makeStyles((AXM) => ({
     title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 20, color: AXM.parchment, textAlign: 'center' },
     titleGap: { marginBottom: 14 },
     laneLine: { fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 12, lineHeight: 17, color: AXM.bone, textAlign: 'center', marginTop: 4, marginBottom: 14 },
-    offerRow: { flexDirection: 'row', gap: 8, justifyContent: 'center' },
+    offerRow: { flexDirection: 'row', gap: OFFER_GAP, justifyContent: 'center' },
     offerFrame: { borderWidth: OFFER_FRAME_BORDER, padding: OFFER_FRAME_PAD, alignItems: 'center' },
     // The rarity word under each offer face. Hue matches the frame it sits in,
     // but the WORD is the signal — the colour is never asked to carry it alone.
     offerRarity: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9, marginTop: 3 },
-    seal: { position: 'absolute', right: -6, bottom: -14 },
+    seal: { position: 'absolute', right: -SEAL_OVERHANG, bottom: -14 },
     // The vellum tiles stand edge to edge, so this seal keeps inside its own tile's side.
     vSeal: { position: 'absolute', right: 0, bottom: -18 },
     pickedBadge: { position: 'absolute', top: -9, right: -9, width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },

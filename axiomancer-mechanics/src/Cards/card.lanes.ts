@@ -17,6 +17,7 @@
  *   getCardLane(id)            one lane by id, or undefined
  *   laneRewardPool(laneIds)    the card ids of the named lanes, de-duplicated
  *   deckLaneIds(cardIds)       the lanes a deck's cards belong to
+ *   laneCardCount(id, cardIds) how many of a deck's cards are in one lane
  */
 
 import type { Card } from './types';
@@ -120,4 +121,20 @@ export function laneRewardPool(laneIds: readonly string[], lanes: readonly CardL
 export function deckLaneIds(cardIds: readonly string[], lanes: readonly CardLane[] = CARD_LANES): string[] {
     const owned = new Set(cardIds.map(baseCardId));
     return lanes.filter(lane => lane.cardIds.some(id => owned.has(id))).map(lane => lane.id);
+}
+
+/**
+ * How many of a deck's cards are in one lane: every copy counts, and an
+ * upgraded card counts as its base card. A card offer prints this beside the
+ * offered card's lane.
+ *
+ * @param laneId  - The lane to count.
+ * @param cardIds - The deck's card ids, copies and upgrades allowed.
+ * @param lanes   - The registry to read; defaults to {@link CARD_LANES}.
+ * @returns The number of cards; `0` for an id no lane carries.
+ * @example laneCardCount('grey', ['grey-strike', 'grey-strike+', 'barnacle']) // 2
+ */
+export function laneCardCount(laneId: string, cardIds: readonly string[], lanes: readonly CardLane[] = CARD_LANES): number {
+    const inLane = new Set(getCardLane(laneId, lanes)?.cardIds);
+    return cardIds.filter(id => inLane.has(baseCardId(id))).length;
 }

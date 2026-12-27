@@ -17,11 +17,12 @@ import { afterAll, afterEach, beforeAll, describe, expect, it, jest } from '@jes
 import { fireEvent, render, within } from '@testing-library/react-native';
 import React from 'react';
 
-import { buildCombatDeck, cardLibrary, getCardById, upgradeLimit } from '@mechanics';
+import { buildCombatDeck, cardLibrary, getCardById, getRelicById, upgradeLimit } from '@mechanics';
 
 import RestScreen from '@/app/rest/index';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
+import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { REST_CHOICE_TITLE, REST_UPGRADE_BACK_LABEL } from '@/state/presenters/rest.copy';
 import { beginRestAction } from '@/state/rest/store-actions';
 import { createAppStore, type AppStore } from '@/state/store';
@@ -144,6 +145,23 @@ describe('rest site: upgrade a card (Phase UP1d)', () => {
         expect(player.health).toBe(130);
         const deck = buildCombatDeck(player as never);
         expect(deck.some((id) => id.endsWith('+'))).toBe(false);
+    });
+
+    it('prints the pair at the numbers the next fight will use, worn stats counted', () => {
+        const store = restStore();
+        const { player } = store.getState();
+        // +5 Body worn over a base of 5.
+        store.setState({ player: {
+            ...player, baseStats: { heart: 5, body: 5, mind: 5 },
+            equipment: { weapon: null, armor: null, relics: [getRelicById('relic-crimson-circlet')!] },
+        } } as never);
+        const r = render(<GameStoreProvider store={store}><RestScreen /></GameStoreProvider>);
+        fireEvent.press(r.getByTestId('rest-choice-offer-upgrade'));
+        bringToCentre('grey-strike', r);
+        const line = (side: string) => within(r.getByTestId(side)).getByTestId('combat-card-face-paid-line').props.accessibilityLabel;
+        const [now, after] = rewardCardVMs(['grey-strike', 'grey-strike+'], { heart: 5, body: 10, mind: 5 });
+        expect([line('card-upgrade-now'), line('card-upgrade-after')]).toEqual([now.face.paidLine, after.face.paidLine]);
+        expect(now.face.paidLine).not.toBe(rewardCardVMs(['grey-strike'])[0].face.paidLine);
     });
 
     it('previews the upgrade on the centre bead, a full hold commits it, and the deck then holds <id>+', () => {

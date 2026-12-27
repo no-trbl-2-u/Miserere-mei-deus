@@ -22,6 +22,12 @@ export interface IronScrapResult {
     free: boolean;
 }
 
+/** True while the next scrap trades for the top of the discard instead of paying
+ *  (`scrap-recall`: the first scrap of a turn made with a card to bring back). */
+export function ironScrapTrades(state: CombatEncounterState): boolean {
+    return !!wornIron(state.iron, 'scrap-recall') && !state.iron?.turn.hookUsed && state.discard.length > 0;
+}
+
 /**
  * Called by `discardCombatCard` for a legal scrap (never a Curse), before the
  * card `uid` leaves the hand. A card a rule adds to the hand needs a uid of its
@@ -30,7 +36,7 @@ export interface IronScrapResult {
 export function ironScrap(state: CombatEncounterState, _uid: string): IronScrapResult {
     const hook = wornIron(state.iron, 'scrap-recall');
     const top = state.discard[state.discard.length - 1];
-    if (!state.iron || !hook || state.iron.turn.hookUsed || top === undefined) {
+    if (!state.iron || !hook || top === undefined || !ironScrapTrades(state)) {
         return { state, events: [], free: false };
     }
     // The top card leaves the discard before the engine puts the scrapped one there.

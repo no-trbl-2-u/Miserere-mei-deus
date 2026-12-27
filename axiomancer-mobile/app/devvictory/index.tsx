@@ -17,7 +17,7 @@
 
 import React from 'react';
 import { StyleSheet, View } from 'react-native';
-import { ENEMY_REGISTRY } from '@mechanics';
+import { ENEMY_REGISTRY, STARTING_CARD_IDS } from '@mechanics';
 
 import { ARENA_PLATES_SHOWN, arenaBackdropFor } from '@/assets/images/combat';
 import { getEncounterEnemyArt } from '@/assets/images/enemies';
@@ -25,7 +25,7 @@ import { VictoryScreen } from '@/components/combat/encounter/VictoryScreen';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { useLocalSearchParams, useRouter } from '@/lib/platform/router';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
-import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
+import { cardVMsFor } from '@/state/presenters/combat-encounter.engine';
 import { fightPaidFrom, victoryChapterName } from '@/state/presenters/fight-end.engine';
 import { HUE } from '@/theme/axm';
 
@@ -64,8 +64,9 @@ export default function DevVictoryPreview() {
                 foeArt={getEncounterEnemyArt(FOE.portraitAsset ?? FOE.id)}
                 foeName={FOE.name}
                 line={params.line === 'long' ? LONG_TEST_LINE : params.line === '1' ? TEST_LINE : undefined}
-                offers={lined && !elite ? [] : rewardCardVMs(OFFER_IDS)}
-                upgradeRows={elite ? cardUpgradeRowsVM([UPGRADE_ID], [UPGRADE_ID]) : null}
+                offers={lined && !elite ? [] : cardVMsFor(null, OFFER_IDS)}
+                deck={STARTING_CARD_IDS}
+                upgradeRows={elite ? cardUpgradeRowsVM(null, [UPGRADE_ID], [UPGRADE_ID]) : null}
                 onUpgrade={leave}
                 laneLine={elite ? TEST_LINE : null}
                 onPick={leave}

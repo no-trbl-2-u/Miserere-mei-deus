@@ -33,6 +33,7 @@ import { SessionBackGuard } from '@/components/SessionBackGuard';
 import { BlacksmithGate } from '@/components/BlacksmithGate';
 import { CacheGate } from '@/components/CacheGate';
 import { OwedRewardGate } from '@/components/OwedRewardGate';
+import { UnpaidAnvilGate } from '@/components/UnpaidAnvilGate';
 import { QuestGate } from '@/components/QuestGate';
 import { TravelGate } from '@/components/TravelGate';
 import { EventGate } from '@/components/EventGate';
@@ -82,6 +83,7 @@ import DevRoadGallery from './devart/roads';
 import DevHazardPuzzles from './devpuzzle/index';
 import DevDefeatPreview from './devdefeat/index';
 import DevVictoryPreview from './devvictory/index';
+import DevSparePreview from './devspare/index';
 import DevLevelUpPreview from './devlevelup/index';
 import DevFrameHarness from './devframes/index';
 
@@ -287,6 +289,7 @@ function RootLayout() {
           <CacheGate />
           <QuestGate />
           <OwedRewardGate />
+          <UnpaidAnvilGate />
           <TravelGate />
           <ItemRewardGate />
           <BlacksmithGate />
@@ -484,6 +487,11 @@ function RootLayout() {
             <Stack.Screen
               name="devvictory/index"
               component={DevVictoryPreview}
+              options={{ headerShown: false, presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen
+              name="devspare/index"
+              component={DevSparePreview}
               options={{ headerShown: false, presentation: 'fullScreenModal' }}
             />
             <Stack.Screen

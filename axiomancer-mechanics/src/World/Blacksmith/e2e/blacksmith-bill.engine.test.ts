@@ -26,6 +26,7 @@ import {
     billOf,
     billTotal,
     undoBlacksmith,
+    restoreBlacksmith,
     settleBlacksmith,
     ANVIL_VERB_PRICING as P,
 } from '../blacksmith.engine';
@@ -335,5 +336,34 @@ describe('blacksmith bill — paying it', () => {
         ]) {
             expect(settleBlacksmith(s)).toBe(s);
         }
+    });
+});
+
+describe('restoreBlacksmith — a saved bill on a fresh visit', () => {
+    /** The work as a save gives it back. */
+    const saved = (s: BlacksmithSession): BlacksmithWork[] => JSON.parse(JSON.stringify(s.work));
+
+    it('gives the same bill, purse and dice, whatever was bought', () => {
+        for (let seed = 1; seed <= 100; seed++) {
+            const next = stream(seed);
+            const purse = 10 + Math.floor(next() * 150);
+            let s = forging(purse);
+            for (let n = 0; n < 20; n++) s = randomPress(s, next);
+            expect(restoreBlacksmith(forging(purse), saved(s)), `seed ${seed}`).toEqual(s);
+        }
+    });
+
+    it('leaves off work the purse, the dice or the smith no longer allow, and keeps the rest', () => {
+        const s = honeBlacksmith(tradeIron(swapBlacksmith(honeBlacksmith(forging(), 'body'), VARIANTS[0]!.id), 'weapon-colliers-rake', false), 'mind');
+        const plain = beginBlacksmith(createBlacksmithSession(1, concreteDefaultRail(), 200));
+        const back = restoreBlacksmith(plain, saved(s));
+        expect(back.phase).toBe('forging');
+        expect(back.work.map(w => w.verb)).toEqual(['hone', 'hone']);
+        expect(billTotal(back)).toBe(2 * P.hone);
+
+        const poor = restoreBlacksmith(forging(P.hone), saved(s));
+        expect(poor.phase).toBe('forging');
+        expect(poor.budget).toBe(0);
+        expect(billTotal(poor)).toBe(P.hone);
     });
 });
