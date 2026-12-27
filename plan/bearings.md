@@ -497,11 +497,12 @@ here (tokens match `skills/iterate.md` §4 "Audit categories"):
 ## Hard rules
 
 Rules 1-5 are the nexus standing rules, **canonical in `AGENTS.md`
-§ "Nexus standing rules"** (which now numbers nine — including
+§ "Nexus standing rules"** (which now numbers ten — including
 `AskUserQuestion` only in `/oversight` (and `/plot`/`/messy`/`/pilot`/`/heads-down` with T
 present), **file the residue**, and **T's buildable direction goes
-through `/plot` or `/messy`**, and **`Potential Assets/` is a store,
-never a source** (D96)). Read them there; update them there
+through `/plot` or `/messy`**, **`Potential Assets/` is a store,
+never a source** (D96), and **agent-to-agent messages are
+professional and stop at done**). Read them there; update them there
 first — this file no longer carries a copy. In short: atomic
 commit+push (code to a `loop:pr` PR, plan-only to `main`); no
 trailers/emojis; foreground verify gate, no
