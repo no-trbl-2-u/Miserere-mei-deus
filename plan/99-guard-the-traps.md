@@ -6,9 +6,9 @@ its last chunk closes. Write nothing else here.
 
 ## Acceptance
 
-- **A40** `boon-copy-names-conviction` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
+- **A41** `brief-claim-unverified` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
 
 ## Chunks
-Measure: 1 open · 39 closed · next A41
+Measure: 1 open · 40 closed · next A42
 
-- [ ] **99.40** Automate footgun `boon-copy-names-conviction` (seen 2×): a test, hook or lint, then mark it guarded · S · closes A40 · needs —
+- [ ] **99.41** Automate footgun `brief-claim-unverified` (seen 2×): a test, hook or lint, then mark it guarded · S · closes A41 · needs —

@@ -22,7 +22,8 @@ fd21d04ab:plan/steps/01_build_plan.md`.
 **Asap** (built before the table, in this order, once their
 needs are done):
 
-- **99.40** · automate footgun `boon-copy-names-conviction` (seen 2×), spec 99's ladder chunk.
+- **99.41** · automate footgun `brief-claim-unverified` (seen 2×), spec 99's ladder chunk.
+
 
 
 
@@ -112,7 +113,7 @@ deadline; past it, or past
 | 341 | The hazard screen: steps, lamps, and every card in the hand | [341-hs1-hazard-screen.md](341-hs1-hazard-screen.md) | planned (T, 2026-12-25; T's merge approves) | 1 left |
 | 342 | Five picked designs: the lamps, the altarpiece, the triptych, the standing card, the dice shelf | [342-pk1-five-picks.md](342-pk1-five-picks.md) | planned (T, 2026-12-25 and 2026-12-26; T's merge approves) | 3 left |
 | 343 | Eleven settled calls: a warning at the Saint's door, and the records set straight | [343-tc1-settled-calls.md](343-tc1-settled-calls.md) | planned (settled 2026-12-24 as T asked; T's merge approves) | 1 left |
-| 344 | Ten picked designs: the fight's five, the smith's bench, true card numbers, and what mercy gave | [344-pt1-ten-picks.md](344-pt1-ten-picks.md) | planned (T, 2026-12-26; T's merge approves) | 4 left |
+| 344 | Ten picked designs: the fight's five, the smith's bench, true card numbers, and what mercy gave | [344-pt1-ten-picks.md](344-pt1-ten-picks.md) | planned (T, 2026-12-26; T's merge approves) | 1 left |
 | 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
