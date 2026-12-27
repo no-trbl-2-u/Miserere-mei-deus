@@ -205,8 +205,6 @@ T plays one fight with TANGLE in it, spends a Signature skill, scraps two cards,
 
 ## Acceptance
 
-- **A1** For each of the five kinds a tap opens the slip with its name and line, and a second tap closes it. No slip holds a digit, for every move of every foe in play. A DANGER not yet seen gives no name and no word.
-- **A2** With a clause armed on the foe's WARD, the slip shows it apart from the next move, and the line under the sign is gone.
 - **A6** A tap on a Signature skill never spends. A full hold spends once. Letting go, sliding off, a drag, or the app going away before that spends nothing. Driven through the real gesture.
 - **A7** With too little Conviction or another refusal, a hold fills nothing and the details say why.
 - **A8** Three skills with their names clear the dice and the foe's sign at 390 by 844. At 375 by 667 the names go first and every skill keeps its 44 points.
@@ -238,10 +236,8 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 13 open · 11 closed · next A25
+Measure: 11 open · 13 closed · next A25
 
-- [ ] **344.1** A tap on the foe's sign says what it means · S · closes A1, A2 · needs — · alias: PT1a
-  - Owns: the tap and the slip in `CombatCombatantPane.tsx` and `IntentIcon.tsx`, the new slip component, its words in a copy file, the end-of-turn hint.
 - [ ] **344.3** A Signature skill is spent by a hold · M · closes A6, A7, A8 · needs — · alias: PT1c
   - Owns: `SignatureColumn`, moved to its own file, the details beside it, the end of the overlay in `CombatEncounterPanel.tsx`, and the combat walk's cast.
 - [ ] **344.4** The Conviction box takes a scrap · M · closes A9, A10 · needs 344.3 · alias: PT1d
@@ -254,5 +250,5 @@ Measure: 13 open · 11 closed · next A25
   - Owns: `cardVMsFor` and its callers in the deck, village, cache, quest, card-reward and card-upgrade presenters, and the pickers' line.
 - [ ] **344.12** The deck shows a card with and without a die · S · closes A21 · needs 344.11 · alias: PT1l
   - Owns: the rows and heads in `components/deck/`, and the row's lines in `deck.engine.ts`.
-- [ ] **344.14** T tries the ten on a phone (attended) · S · closes A23, A24 · needs 344.1, 344.4, 344.8, 344.10, 344.12 · alias: PT1n
+- [ ] **344.14** T tries the ten on a phone (attended) · S · closes A23, A24 · needs 344.4, 344.8, 344.10, 344.12 · alias: PT1n
   - T plays one fight, visits a smith and spares a foe on a preview build. The builder checks A23 on the same build first.

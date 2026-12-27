@@ -1131,3 +1131,4 @@
 - 2026-12-26 · 344.7 (alias: PT1g) · All four dice lie open on one bench · 8b494177..cfbf3f90 (#2428)
 - 2026-12-26 · 344.2 (alias: PT1b) · A card you cannot play goes grey and says why · b4819e27..763054ea (#2441)
 - 2026-12-26 · 342.9 (alias: PK1i) · A die that misses drops through the shelf · 80cdfd0f..bfa0252d (#2442)
+- 2026-12-26 · 344.1 (alias: PT1a) · A tap on the foe's sign says what it means · plan only
