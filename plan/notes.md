@@ -1,73 +1,3 @@
-- 2026-12-23 · 134.7 · T's pick: "ship the Ledger layout". Defaults taken: the list opens with every row closed; Android back keeps the tab navigator's behaviour and does not close an open row; `RarityMark.tsx` had no user before this chunk and is left in place.
-
-- The DRAFT mark for names and item text is in `axiomancer-mechanics/docs/equipment.md`: `Items/` is under the comment ratchet, so the library takes no comment.
-- The once-a-turn flags and the unpaid-scrap count are cleared by one shared helper, `Combat/iron/worn.ts`, so no rule file has to.
-
-- The search never takes a lord's VITAE under half of his first number, so he stays a lord's fight.
-
-- A foe that counts spent Conviction reads the drop between two states, so a broken chain's cost is taken off it through `ironConvictionForfeited`.
-- `iron.chain` holds the colours under the live Surge chain; `momentumV2` still says whether a chain is live.
-
-- `resolveCombatPhase` resolves the threat without `endTurn`, so like the dice bank, the Harness levy is not paid on that batch path. The app and the sim's play phase call `endTurn`.
-- The levy opens no program ledger: a fight with none counts damage taken nowhere either.
-
-- The board asks `secondDieOffer(state, uid, secondDieId, firstDieId, x)` and passes the second die as the seventh argument of `playCombatCard`.
-- A gold die the Habit leaves dead is written as a rolled miss, with `deadened: true` to say why.
-
-- For 327.6: seed the Anvil with `ironOfferFor(player, nodeId)` as `createBlacksmithSession`'s sixth argument. At claim call `applyIronTrade(player, outcome.ironTrade)` before taking `outcome.spent`: the swap charges its own price, so `spent` leaves it out.
-
-- The witness adds the Hammer's second die whenever it adds a DEAL, and trades with the Hook only when the top of the discard ranks higher. The other seven policies share the same steps, so no policy plays a piece differently.
-- The Rake and the Harness need no step of their own: `endTurn` applies them.
-- To count firings, read `iron-fired` off `state.log`. `runOneEncounter` does not return the log, so a report drives `playSimPhase`, `resolveThreatPhase` and `chooseMercyCheck` itself, or the run result grows a field.
-
-- `CombatDieVM.deadened` marks the die the Habit kills; the tray draws a gold bar and DEAD under it. The long-press still opens the MISS gloss (`state/combat/keywords.ts` was closed to this chunk).
-- Under the Irons `CombatMomentumV2VM` has `next: null` and the advancing colours in `anyOf`, read from `ironSurgeReading`.
-- The gear chips are still hidden (`SHOW_COMBAT_GEAR` false), so the `iron-fired` chip light shows only once they are mounted again.
-
-- `docs/reports/measured/smiths-iron.md`: the Cradle Hammer is over its single-play limit (blood-price and defender at body); the other five are inside. T's to tune.
-- A side run with the witness never adding the second die kept both decks under the single-play limit and won no more door fights than with it: the over comes from the second landing, and the weaker win rates from the rest of the swap.
-
-- The board asks `secondDieOffer` through a `secondDie` prop the panel gives only while `vm.takesSecondDie`; `playCombatCard` gets the die as its 7th argument.
-- One second die is staged at a time across the board, since the use is once a turn.
-- END states no VITAE loss, so it does not name the Harness's turn-end levy; that readout is still only the dead-tray line.
-
-- Blind read (9 Sonnet readers, 3 rounds, HTML replica of the shipped geometry, not the component): round 1 mean 3.50 with two weak cards; the TWO HEXAGONS glossary entry was reworded, rounds 2 and 3 mean 3.94, no confident wrong reading. Weakest: Bristling Blow 3.0, Purifying Light 3.67. A real `verify:visual` screenshot read stays worth doing.
-- Defaults: hex 30 pt wide, 2 pt gap, 13 pt text (10 pt past two characters); the glossary, not the hexagons, was the one redraw.
-- Bristling Blow has one boxed PAID pill but two hexes (its second amount is the unwritten once of "your THORNS"), so the BOXED NUMBER entry's "a boxed PAID amount is one the FREE hexagon swaps" is not true for that implied amount.
-
-- Proof: backend-deploy run 51694084575 and preview-build run 51694087497, both from main at 1449efecc. T played one fight on that APK: fight row 24790 (human, build 1449efecc), run 7d47f55f2f929d87.
-- The old token gets 401 on the four GETs and five POSTs probed; the tester token gets 401 on the GETs and the ballot POST, and passes auth on the five app POSTs. The feedback and run-end POSTs were not probed live (`backend/test/tester-token.test.ts` covers them).
-
-Defaults taken: the guard step sits right after Checkout (it needs the script), before the verify gate and the build; the build's commit is matched on EAS's `gitCommitHash`, full hash only. `release:apk` was not run on v0.7.0: no EAS credentials in the cloud tick.
-
-- On a shared home colour, a set's place is its leftmost worn relic.
-- `wornSets`, `ownedSets` and `pieceSet` take optional registry arguments so tests can pass invented sets.
-
-- The sign table moved here from 336.3 (T, 2026-12-25): `components/icons/set-signs.ts`, `setSign(laneId)`; 336.3 reuses it.
-- The window's data is `selectSatchelWindow(player, previewRow)`; 336.5 previews by passing a copied player and the row to outline.
-- `no-inline-svg.IT2b` exempts `SatchelWindow.tsx`: its glass, arches and lead lines are a surface drawn in code, not an icon.
-- Pane names use the card-name face, stepping from 12 down to a floor of 8 on up to three lines.
-- The slot rows' "grants" and effect lines left the screen; a long press shows them.
-- The draft words ship (Satchel, Empty), and the header's eyebrow and PURSE label are gone.
-- The old dock, its slots and the slot banner are unmounted and stay until 336.6, which also edits `scripts/experience-kit.test.mjs`.
-
-Defaults taken under the loop:
-
-- The stray white mark on `saint-beneath.webp` is NOT cleared here. Any byte change to the portrait trips `frame-set-portraits.test.mjs` (the Saint's frame set was drawn from it) and moves the byte totals in `frames.ts` and the anim provenance. Clearing it means retiring or redrawing that set, which is T's art call. Left for a follow-up.
-- The `combat-boss` baseline screenshot is not regenerated: no browser in this run. It needs `baseline:approve` where a browser exists.
-- A2 is pinned by a layout-props test (hint in flow, after the stage, 44 pt tall); the 360x740 and 390x844 pixels are not measured.
-
-- The satchel opens on Gear; the All tab is gone and the set row's All covers gear.
-- On Phials, Sealed or Stuff the set row dims but still answers: a press goes back to the gear with that filter.
-- The satchel no longer draws the B-05 vellum tabs; `LOOKS['B-05']` and `HUE.vellumInkQuiet` are left for 336.6.
-- `act1-walk-e2e.mjs` taps the Phials tab before it drinks.
-
-- The satchel's `items` hold carried pieces only; ask `equipmentDock.slots` or `player.equipment` what is worn.
-- Until 336.5, a tapped phial or sealed thing opens the old expanded card above the grid.
-- With nothing carried the grid gives way to "nothing in the satchel.", so `inventory-scroll` is absent; aim a walk at `satchel-drop-zone`.
-- A cell stops growing at 72 points and the grid is centred on a wide window.
-- The row fields `equipped` and `wornLabel`, and ItemCard's badges, are no longer drawn in the satchel and are left for 336.6.
-
 - The panel is `SatchelPanel.tsx` over `selectSatchelPanel`; the window's preview is `selectSatchelPreview`, a `{ player, row }` handed to `selectSatchelWindow`.
 - With a relic place free, a relic fills it and nothing comes off, even with a full pane picked.
 - The button says Wear, Equip, Unequip or Drink; "In place of" names the piece it replaces.
@@ -199,3 +129,37 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - The new lines are drafts, listed in the pull request for T.
 - Holding END opens the round 60 line at any round; the number and the running glass show only from round 45.
 - `ROUND_LIMIT` is now exported by the engine, so the screen never keeps its own 60.
+
+- `struckDiscard` finds the word to strike in the paid line; `cardTagText` gives the tag. The drag ghost wears both.
+
+- The gift's caption keeps the words the "Mercy pays:" line printed ("+15 shillings", "Blow becomes Blow+"); only the label went.
+- The shillings' heap is the foot of the falling coins' painting, framed; the face-down card and its burn are drawn in code.
+- A spared elite's card says "What you left", the spec's default; T edits the new words on the PR.
+- A gifted card prints its numbers with worn gear counted, as a fight would.
+- `/devspare?gift=` stands up each gift; `combat-round-e2e` measures all six at 360 by 740 and 390 by 844 on the longest page.
+- The `spared-end` picture has no baseline until CI stamps one.
+
+- What a held face says comes from `BOARD_GLOSSARY` and `specialFaceText`, so the anvil no longer names a Conviction payload.
+- The bench's fit is computed by `benchLayout`, and the act 1 walk measures it in a browser at 390 by 844 and 360 by 740, with an empty bill and with work on each die.
+- The new words are drafts, listed in the pull request for T.
+
+- `cardStuck(card, dice)` gives the reason or null, and `resolveCardDrop` answers `stand` for it. `refuse` is gone.
+- iOS draws no grayscale filter here, so `GreyCard` lays a dark wash there.
+- "Tangled: needs a die" was not built: a grey-stance card takes any die, so it is never tangled.
+
+- `DiceShelf` draws the board and nothing else; a picture replaces it there. `shelfRows` sets the gap and the second row.
+- `dieFallsThrough` is true for a MISS alone. `RollingDie` draws the falling cube over the real die, whose box, label and hold never change.
+
+- The new lines are drafts, listed in the pull request for T.
+- The slip names a move only when it is a DANGER already seen. Numbers held behind a WARD stay in the chip's own popup.
+
+- The upgrade line names every stat that hides the change, with worn gear counted: "The same for now, at HEART 1 and MIND 1". When any printed number moves, the change line stays alone.
+- The victory screen's offer reads the saved player through `cardVMsFor`; the fight's copy already holds the worn stats and would count them twice.
+- 27 upgrades change only the card's name at every stat (such as `bp-e-02d`, `df-m-06b`, `mc-e-04b`): the AUDIT row on Scarred Resolve is one of a class. No stat hides them, so the picker stays silent, as it did.
+
+- The new lines are drafts, listed in the pull request for T.
+- A hold is 1000 ms in all; a press under 200 ms is a tap. The length is a guess for the phone try.
+- The play log's `ui-signature-refused` now means a hold on a refused skill.
+
+- The new lines are drafts, listed in the pull request for T.
+- `scrapOffer` says what a scrap would get, and the discard pays by it. With a full pool a scrap now logs +0; it logged +1 before, though the total was capped.

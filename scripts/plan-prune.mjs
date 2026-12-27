@@ -60,9 +60,11 @@ export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
  * filed by one parallel run, with no ticked row old enough to move. 3000
  * since 2026-12-26 (owner): the review rows of a day of merges took it past
  * 2800, a few hours before the first ticked rows were old enough to move.
+ * 3300 since 2026-12-27 (owner): the merges of the last 26 builds file more
+ * review rows than the prune can free until 2026-12-28.
  */
 export const BUDGETS = {
-  'plan/AUDIT.md': 3000,
+  'plan/AUDIT.md': 3300,
   'plan/CANDIDATES.md': 1900,
   'plan/CRITIQUE.md': 700,
 }

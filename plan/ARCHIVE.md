@@ -1126,3 +1126,13 @@
 - 2026-12-26 · 146 · spec complete: Arena plates: twelve engravings behind the foe, a default per region, a plate per node · axiomancer-mobile/state/exploration-maps/__tests__/node-plates.test.ts · deleted in (this commit)
 - 2026-12-26 · 342.5 (alias: PK1e) · The Character screen is an altarpiece with one Ascend bar · 1056cc82..c6fe80cb (#2439)
 - 2026-12-26 · 344.5 (alias: PT1e) · The hourglass on END runs from round 45 · 07beda83..59627d0e (#2443)
+- 2026-12-26 · 342.8 (alias: PK1h) · A card with nothing left to discard says so · be406284..af2e839c (#2440)
+- 2026-12-26 · 344.13 (alias: PT1m) · The spared end shows the gift and the card left · 6cc34874..354184f2 (#2425)
+- 2026-12-26 · 344.7 (alias: PT1g) · All four dice lie open on one bench · 8b494177..cfbf3f90 (#2428)
+- 2026-12-26 · 344.2 (alias: PT1b) · A card you cannot play goes grey and says why · b4819e27..763054ea (#2441)
+- 2026-12-26 · 342.9 (alias: PK1i) · A die that misses drops through the shelf · 80cdfd0f..bfa0252d (#2442)
+- 2026-12-26 · 344.1 (alias: PT1a) · A tap on the foe's sign says what it means · plan only
+- 2026-12-26 · 344.11 (alias: PT1k) · Every card outside a fight prints the fight's own number · d3d19dc5..5e057b2a (#2430)
+- 2026-12-26 · 344.3 (alias: PT1c) · A tap reads a Signature skill, a hold spends it · 23201392..a6d088ee (#2448)
+- 2026-12-26 · 344.4 (alias: PT1d) · The Conviction box takes a scrap, the bin goes · a987b3a0..716ae351 (#2449)
+- 2026-12-27 · 99.40 · A jest guard fails any forge or glossary copy pairing a BOON with Conviction · e1dd53b4..d8c70f8b (#2452)
