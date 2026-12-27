@@ -7,7 +7,8 @@
  *      another card takes the stand, a touch elsewhere lays the card down.
  *   2. A second tap before the card has stood does nothing.
  *   3. A tapped card and a dropped card get the same result for every verdict
- *      of `resolveCardDrop`.
+ *      of `resolveCardDrop` that plays it (a card neither line can play is
+ *      `CombatBoard.grey-card.test.tsx`).
  *   4. `standingFanLayout`: the standing card is whole, no covered card shows
  *      less than 20 points, and the card covers no die, for 1 to 7 cards.
  *   5. A screen reader stands, stages and reads a card with no gesture.
@@ -203,7 +204,6 @@ describe('a tap and a drop give the same result', () => {
         ['no die left', OPEN, false],
         ['the paid line shut', { freeBlock: null, paidBlock: 'why' }, true],
         ['the free line shut', { freeBlock: 'why', paidBlock: null }, true],
-        ['both lines shut', { freeBlock: 'why', paidBlock: 'why' }, true],
         ['a Barnacle', { ...OPEN, payOff: 15 }, false],
         ['a plain card', null, true],
     ];
@@ -226,7 +226,6 @@ describe('a tap and a drop give the same result', () => {
         const view = render(withAllProviders(<CombatBoard vm={vm} drag={drag} stagedUids={[]} {...cbs} />, { store }).tree);
         const result = () => ({
             applied: cbs.onApply.mock.calls, staged: cbs.onStage.mock.calls,
-            said: screen.queryByTestId('combat-drop-reject')?.props.children ?? null,
         });
         return { card, dice, drag, view, result };
     }
@@ -245,10 +244,8 @@ describe('a tap and a drop give the same result', () => {
         expect(JSON.stringify(tapped.result())).toBe(drop);
         // Non-vacuity: the result is the verdict's own.
         const verdict = resolveCardDrop(tapped.card, tapped.dice);
-        const { applied, staged, said } = tapped.result();
-        expect([applied.length, staged.length, said !== null]).toEqual(
-            { play: [1, 0, false], stage: [0, 1, false], refuse: [0, 0, true] }[verdict as 'play' | 'stage' | 'refuse'],
-        );
+        const { applied, staged } = tapped.result();
+        expect([applied.length, staged.length]).toEqual({ play: [1, 0], stage: [0, 1], stand: [0, 0] }[verdict]);
     });
 
     it('with no die left the second tap plays the card at once, on a live fight', async () => {

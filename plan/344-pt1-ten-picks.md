@@ -63,7 +63,7 @@ No card, foe, price, reward or rule changes. Every chunk leaves a whole, playabl
 ### A card you cannot play is grey and says why (344.2)
 
 - **Grey** means neither line can be played now: the FREE line is shut and no die in the tray fits. Cards a die fits keep their colour. The whole card greys, its corner badge too, and no icon is added.
-- **This covers TANGLE, a foe's limit on cards a turn, and a card whose own cost cannot be paid.** T picked it for TANGLE. [T to confirm #3]
+- **This covers TANGLE, a foe's limit on cards a turn, and a card whose own cost cannot be paid.** T picked it for TANGLE. Accepted at merge (default).
 - **It stands** on a tap, still grey, with a red tag that says why. A second tap does nothing. A hold still opens its details.
 - **Dragged into play** it goes back to the hand, stands by itself and shows the tag. This replaces staging a card that could not be applied, and the line that is cut off today.
 - **It can still be scrapped.** A Barnacle never greys.
@@ -228,7 +228,7 @@ Each has a default. T's merge accepts the default.
 
 1. [T to confirm #1] Whether the slip also names the words the next move carries, such as WARD. Default: yes, never a number.
 2. [T to confirm #2] Whether the end-of-turn hint says the sign can be tapped. Default: yes, in place of today's words. Or: nothing says it.
-3. [T to confirm #3] Whether grey is only for TANGLE. Default: no, for any card that cannot be played now. Or: TANGLE only.
+3. Accepted at merge (default): Whether grey is only for TANGLE. Default: no, for any card that cannot be played now. Or: TANGLE only.
 4. [T to confirm #4] How long the hold is. Default: one second.
 5. [T to confirm #5] When the hourglass starts. Default: round 45.
 6. [T to confirm #6] Whether the card's and the iron's GOOD notices go too. Default: yes, the bill says it. Or: they stay.

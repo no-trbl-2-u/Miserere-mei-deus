@@ -3518,6 +3518,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/deck",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -3597,6 +3603,12 @@
       "from": "route:(tabs)/deck",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4346,6 +4358,12 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -4443,6 +4461,12 @@
       "from": "route:blacksmith",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/blacksmith.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4580,6 +4604,12 @@
       "kind": "coupling",
       "from": "route:cache",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -4653,6 +4683,12 @@
       "from": "route:cache",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4790,6 +4826,12 @@
       "kind": "coupling",
       "from": "route:card-reward",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -4875,6 +4917,12 @@
       "from": "route:card-reward",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/store-actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -5210,6 +5258,12 @@
       "kind": "coupling",
       "from": "route:combat-encounter",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -5385,6 +5439,12 @@
       "from": "route:combat-encounter",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/aftermath-line.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6776,6 +6836,12 @@
       "kind": "coupling",
       "from": "route:devspare",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devspare",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -6867,6 +6933,12 @@
       "from": "route:devspare",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/aftermath-line.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devspare",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7016,6 +7088,12 @@
       "kind": "coupling",
       "from": "route:devvictory",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -7113,6 +7191,12 @@
       "from": "route:devvictory",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/aftermath-line.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7826,6 +7910,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -7911,6 +8001,12 @@
       "from": "route:quest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -8042,6 +8138,12 @@
       "kind": "coupling",
       "from": "route:rest",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -8115,6 +8217,12 @@
       "from": "route:rest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
@@ -8606,6 +8714,12 @@
       "kind": "coupling",
       "from": "route:village/shop",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/card-rarity.engine.ts"
     },
     {
@@ -8685,6 +8799,12 @@
       "from": "route:village/shop",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/card-program.engine.ts"
     },
     {
       "kind": "coupling",
