@@ -370,7 +370,8 @@ async function skipRoll(page) {
  * Play a hand card the way a player does it: tap, it stands and nothing is
  * played; tap it again, it leaves the hand (staged, or played at once when no
  * die could power it). Throws when either touch did not do its work, so the
- * drag that follows can never hide a dead tap.
+ * drag that follows can never hide a dead tap. A grey card is one the game
+ * will not play now: it must stand and stay, which is no crash.
  */
 async function stageByTwoTaps(page, sink, card, at) {
     const inHand = page.getByTestId(`combat-hand-${card.uid}`)
@@ -386,8 +387,9 @@ async function stageByTwoTaps(page, sink, card, at) {
     if (!(await stands())) {
         throw new CombatCrash(`${at(`tapping "${card.name}"`)} — the card did not stand`, { kind: 'tap-no-stand', message: card.name })
     }
+    const grey = await has(inHand.getByTestId('combat-card-grey'))
     await tapIt()
-    if (await has(inHand)) {
+    if (!grey && await has(inHand)) {
         throw new CombatCrash(`${at(`tapping the standing "${card.name}"`)} — the card stayed in the hand`, { kind: 'tap-no-stage', message: card.name })
     }
 }
