@@ -1,15 +1,15 @@
 /**
  * Hermetic E2E — Blacksmith encounter ("The Anvil") store flow + map
  * interception. Drives the anvil
- * through the store action layer: begin → intro → forging (hone / temper /
- * swap) → card → outcome → claim, and verifies:
+ * through the store action layer: begin → forging (hone / temper / swap /
+ * undo) → settle, and verifies:
  *   - a village's Anvil counter launches the session (the village screen's
  *     button), not a paced /event card;
  *   - HONE / TEMPER / SWAP drive the engine;
  *   - a cap OR afford refusal surfaces the reason LOUDLY and no-ops the
  *     rail + budget;
- *   - claim writes `outcome.rail` to `Character.dieGear` and deducts
- *     `outcome.spent` from the wallet.
+ *   - settling writes `outcome.rail` to `Character.dieGear` and deducts
+ *     the bill from the wallet, once; an empty bill leaves the player as is.
  *
  * Seeded; no timers, no network. The upgrade transitions are
  * deterministic, so no roll pinning is needed.
@@ -17,6 +17,8 @@
 
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import {
+    ANVIL_VERB_PRICING,
+    billTotal,
     createMapState,
     getMapDefinition,
     getNodePrimaryEventKind,
@@ -55,7 +57,7 @@ function session(store: AppStore): BlacksmithSession {
     return s;
 }
 
-/** Give the player a known wallet so affordability + claim are deterministic. */
+/** Give the player a known wallet so affordability + the bill are deterministic. */
 function setCurrency(store: AppStore, currency: number): void {
     const state = store.getState() as unknown as GameState;
     store.setState({ player: { ...state.player, currency } } as never);
@@ -123,12 +125,10 @@ describe('blacksmith forging drives the engine', () => {
 
         const before = session(store).rail.heart.manaFaces;
         actions.honeBlacksmith('heart');
-        expect(session(store).phase).toBe('card');
-        expect(session(store).card?.refused).toBe(false);
-        expect(session(store).rail.heart.manaFaces).toBe(before + 1);
-
-        actions.continueBlacksmithCard();
+        // No card to acknowledge: the bench stays open.
         expect(session(store).phase).toBe('forging');
+        expect(session(store).card).toBeNull();
+        expect(session(store).rail.heart.manaFaces).toBe(before + 1);
     });
 
     it('TEMPER trades a mana face for a special face', () => {
@@ -140,7 +140,7 @@ describe('blacksmith forging drives the engine', () => {
         const gear = session(store).rail.heart;
         expect(gear.manaFaces).toBeGreaterThanOrEqual(1); // default heart has a mana face
         actions.temperBlacksmith('heart');
-        expect(session(store).card?.refused).toBe(false);
+        expect(session(store).card).toBeNull();
         expect(session(store).rail.heart.specialFaces).toBe(gear.specialFaces + 1);
         expect(session(store).rail.heart.manaFaces).toBe(gear.manaFaces - 1);
     });
@@ -152,10 +152,26 @@ describe('blacksmith forging drives the engine', () => {
         actions.startBlacksmithForging();
 
         actions.swapBlacksmith(FIXTURE_VARIANT.id);
-        expect(session(store).card?.refused).toBe(false);
+        expect(session(store).card).toBeNull();
         expect(session(store).rail.heart.manaFaces).toBe(
             FIXTURE_VARIANT.gear.manaFaces,
         );
+    });
+
+    it('a line\'s undo takes back its last work and its shillings', () => {
+        const { store, actions } = makeStoreAndActions();
+        setCurrency(store, 100);
+        actions.beginBlacksmith();
+        const opened = session(store);
+        actions.honeBlacksmith('heart');
+        const honed = session(store);
+        actions.temperBlacksmith('heart');
+        actions.undoBlacksmith('heart');
+        expect(session(store)).toEqual(honed);
+        actions.undoBlacksmith('heart');
+        expect(session(store)).toEqual(opened);
+        actions.undoBlacksmith('heart'); // nothing left on the line
+        expect(session(store)).toEqual(opened);
     });
 });
 
@@ -171,10 +187,13 @@ describe('blacksmith refusals are loud and no-op', () => {
 
         actions.honeBlacksmith('heart');
         expect(session(store).phase).toBe('card');
-        expect(session(store).card?.refused).toBe(true);
         expect(session(store).card?.reason).not.toBe('');
         expect(session(store).budget).toBe(budgetBefore); // no charge
         expect(JSON.stringify(session(store).rail)).toBe(railBefore); // no change
+
+        actions.continueBlacksmithCard();
+        expect(session(store).phase).toBe('forging');
+        expect(session(store).card).toBeNull();
     });
 
     it('a cap-violating HONE (past the 1-miss floor) refuses loudly', () => {
@@ -186,12 +205,10 @@ describe('blacksmith refusals are loud and no-op', () => {
         // Heart default 1 special / 2 mana / 3 miss. Two hones → 4 mana / 1
         // miss (legal). The third would erase the last miss face → refused.
         actions.honeBlacksmith('heart');
-        actions.continueBlacksmithCard();
         actions.honeBlacksmith('heart');
-        actions.continueBlacksmithCard();
         const railBefore = JSON.stringify(session(store).rail);
         actions.honeBlacksmith('heart');
-        expect(session(store).card?.refused).toBe(true);
+        expect(session(store).phase).toBe('card');
         expect(session(store).card?.reason).toMatch(/miss face/i);
         expect(JSON.stringify(session(store).rail)).toBe(railBefore);
     });
@@ -209,8 +226,8 @@ describe('blacksmith refusals are loud and no-op', () => {
     });
 });
 
-describe('blacksmith claim applies the outcome to the player', () => {
-    it('writes the upgraded rail to dieGear and deducts the spend from the wallet', () => {
+describe('blacksmith settle pays the bill and closes the visit', () => {
+    it('writes the upgraded rail to dieGear and deducts the bill from the wallet in one step', () => {
         const { store, actions } = makeStoreAndActions();
         setCurrency(store, 100);
         const heartBefore = concreteDefaultRail().heart.manaFaces;
@@ -218,21 +235,74 @@ describe('blacksmith claim applies the outcome to the player', () => {
         actions.beginBlacksmith(); // budget defaults to the 100 wallet
         actions.startBlacksmithForging();
         actions.honeBlacksmith('heart');
-        const spent = session(store).spent;
-        expect(spent).toBeGreaterThan(0);
-        actions.continueBlacksmithCard();
-        actions.leaveBlacksmith();
-        expect(session(store).phase).toBe('outcome');
+        const bill = billTotal(session(store));
+        expect(bill).toBe(ANVIL_VERB_PRICING.hone);
+        // Nothing is paid before the settle.
+        expect((store.getState() as unknown as GameState).player.currency).toBe(100);
 
-        const result = actions.claimBlacksmithOutcome();
-        expect(result.applied).toBe(true);
-        expect(result.honed).toBe(1);
+        const result = actions.settleBlacksmith();
+        expect(result).toMatchObject({ applied: true, spent: bill, honed: 1, tempered: 0, swapped: 0 });
 
         const state = store.getState() as unknown as GameState;
         expect(state.player.dieGear?.heart?.manaFaces).toBe(heartBefore + 1);
-        expect(state.player.currency).toBe(100 - spent);
+        expect(state.player.currency).toBe(100 - bill);
         // Slice cleared → the gate unmounts the screen.
         expect(selectHasActiveBlacksmith(store.getState())).toBe(false);
+
+        // A second tap finds no visit and charges nothing.
+        expect(actions.settleBlacksmith().applied).toBe(false);
+        expect(store.getState().player).toBe(state.player);
+    });
+
+    it('pays for what is left on the bill, not for what was taken back', () => {
+        const { store, actions } = makeStoreAndActions();
+        setCurrency(store, 100);
+        actions.beginBlacksmith();
+        actions.honeBlacksmith('heart');
+        actions.temperBlacksmith('body');
+        actions.undoBlacksmith('heart');
+
+        expect(actions.settleBlacksmith()).toMatchObject({ spent: ANVIL_VERB_PRICING.temper, honed: 0, tempered: 1 });
+        const { player } = store.getState() as unknown as GameState;
+        expect(player.currency).toBe(100 - ANVIL_VERB_PRICING.temper);
+        expect(player.dieGear?.heart).toEqual(concreteDefaultRail().heart);
+    });
+
+    it('an empty bill leaves the very same player, whether nothing was bought or all of it went back', () => {
+        for (const undoIt of [false, true]) {
+            const { store, actions } = makeStoreAndActions();
+            setCurrency(store, 100);
+            const before = store.getState().player;
+            actions.beginBlacksmith();
+            if (undoIt) {
+                actions.honeBlacksmith('heart');
+                actions.undoBlacksmith('heart');
+            }
+            expect(actions.settleBlacksmith()).toEqual({
+                applied: true, spent: 0, honed: 0, tempered: 0, swapped: 0, upgradedToCardId: null, ironPieceId: null,
+            });
+            expect(store.getState().player).toBe(before);
+            expect(selectHasActiveBlacksmith(store.getState())).toBe(false);
+        }
+    });
+
+    it('does nothing while a card is being picked or a refusal is open: the work and the visit stay', () => {
+        const { store, actions } = makeStoreAndActions();
+        const { player } = store.getState() as unknown as GameState;
+        store.setState({ player: { ...player, currency: 100, knownCards: ['grey-strike'] } } as never);
+        const before = store.getState().player;
+        actions.beginBlacksmith();
+        actions.honeBlacksmith('heart');
+        actions.chooseBlacksmithCardUpgrade();
+        expect(session(store).phase).toBe('upgrade-pick');
+        expect(actions.settleBlacksmith().applied).toBe(false);
+        actions.cancelBlacksmithCardUpgrade();
+        actions.temperBlacksmith('wild');
+        expect(session(store).phase).toBe('card');
+        expect(actions.settleBlacksmith().applied).toBe(false);
+
+        expect(session(store).work).toHaveLength(1);
+        expect(store.getState().player).toBe(before);
     });
 
     it('abandon clears the anvil without touching the player', () => {

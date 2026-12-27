@@ -5,7 +5,7 @@
  * on the anvil, picks UPGRADE A CARD beside HONE, TEMPER and SWAP, turns the
  * shared upgrade screen's wheel to a card (the string of beads, UP1i),
  * upgrades it (through the centre bead's accessibility action here; the rest
- * site's suite holds HOLD), and pays. The deck then holds
+ * site's suite holds HOLD), and pays the bill. The deck then holds
  * `<id>+` in place of one copy, the purse is 5 shillings lighter, and a
  * second upgrade in the same visit is refused. A purse short of 5, or a deck
  * with nothing left to upgrade, greys the offer and names why.
@@ -90,16 +90,16 @@ describe('blacksmith: upgrade a card (Phase UP1e)', () => {
         expect((store.getState() as unknown as { player: { currency: number } }).player.currency).toBe(40);
         upgradeByA11yAction(r);
 
-        const after = getCardById('grey-strike+')!;
-        expect(r.getByTestId('blacksmith-card-cost')).toHaveTextContent('−5 SHILLINGS');
-        expect(String(r.getByTestId('blacksmith-card-upgraded').props.children)).toContain(after.name);
-        fireEvent.press(r.getByTestId('blacksmith-continue'));
+        // Back at the bench, with the upgrade and its price on the bill.
+        const line = within(r.getByTestId('blacksmith-bill-line-card'));
+        expect(line.getByText(`${getCardById('grey-strike')!.name} to ${getCardById('grey-strike+')!.name}`)).toBeTruthy();
+        expect(r.getByTestId('blacksmith-bill-cost-card')).toHaveTextContent('5');
+        expect(r.getByTestId('blacksmith-budget')).toHaveTextContent('35 SHILLINGS');
 
         // Once a visit: the offer is greyed and says why.
         expect(r.getByTestId('blacksmith-offer-upgrade-reason')).toHaveTextContent(/one card a visit/);
 
-        fireEvent.press(r.getByTestId('blacksmith-leave'));
-        fireEvent.press(r.getByTestId('blacksmith-claim'));
+        fireEvent.press(r.getByTestId('blacksmith-settle'));
 
         const { player } = store.getState() as unknown as {
             player: { currency: number; knownCards: string[]; combatRewardCards?: string[] };

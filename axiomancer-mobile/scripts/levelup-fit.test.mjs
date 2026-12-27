@@ -3,7 +3,9 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { LEVELUP_CONTROLS, levelUpFitProblems } from './lib/levelup-fit.mjs'
+import {
+    ALTARPIECE_PLACES, LEVELUP_CONTROLS, STAT_GLYPHS, altarpieceProblems, brightShare, levelUpFitProblems,
+} from './lib/levelup-fit.mjs'
 
 const VIEW = { width: 360, height: 740 }
 const box = (x, y, width, height) => ({ x, y, width, height })
@@ -60,4 +62,42 @@ test('names a control that moved since an earlier look', () => {
     seen.controls['levelup-modal-commit'] = { ...before['levelup-modal-commit'], y: before['levelup-modal-commit'].y + 12 }
     assert.deepEqual(levelUpFitProblems(seen, VIEW, before), ['levelup-modal-commit moved'])
     assert.deepEqual(levelUpFitProblems(fitting(), VIEW, before), [])
+})
+
+/** A Character page that fits: every place inside it, every icon drawn. */
+function altarpiece() {
+    return {
+        page: box(0, 0, 360, 664),
+        places: Object.fromEntries(ALTARPIECE_PLACES.map((id, i) => [id, box(28, 10 + i * 60, 304, 44)])),
+        glyphs: Object.fromEntries(STAT_GLYPHS.map((id) => [id, 0.3])),
+        scrollers: [],
+    }
+}
+
+test('a Character page with everything whole, drawn and still fits', () => {
+    assert.deepEqual(altarpieceProblems(altarpiece()), [])
+})
+
+test('names a place under the dock, a place not drawn and a page that scrolls', () => {
+    const seen = altarpiece()
+    seen.places['ascend-bar'] = box(28, 640, 304, 44)
+    seen.places['self-vitae'] = null
+    seen.scrollers = ['the Character page']
+    assert.deepEqual(altarpieceProblems(seen), ['self-vitae is not drawn', 'ascend-bar is cut by the page', 'the Character page scrolls'])
+    assert.deepEqual(altarpieceProblems({ ...seen, page: null }), ['the Character page is not drawn'])
+})
+
+test('names a stat icon that takes its place but is not in the picture', () => {
+    const seen = altarpiece()
+    seen.glyphs['self-base-arch-mind-glyph'] = 0.001
+    assert.deepEqual(altarpieceProblems(seen), ['self-base-arch-mind-glyph is not in the picture (0.1% bright)'])
+})
+
+test('counts the bright pixels of a picture', () => {
+    const data = new Uint8Array(4 * 4)
+    data.set([234, 226, 206, 255], 0)
+    data.set([20, 18, 16, 255], 4)
+    data.set([20, 18, 16, 255], 8)
+    data.set([234, 226, 206, 255], 12)
+    assert.equal(brightShare({ data, width: 2, height: 2 }), 0.5)
 })

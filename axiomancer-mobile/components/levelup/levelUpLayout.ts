@@ -93,9 +93,11 @@ export interface LevelUpSheetRoom {
     /** The sheet's own size (it fills the page). */
     width: number;
     height: number;
-    /** The safe-area insets the sheet pads by. */
+    /**
+     * The safe-area inset the sheet pads by at the top. There is none at the
+     * bottom: the page the sheet covers ends above the dock, which holds it.
+     */
     insetTop?: number;
-    insetBottom?: number;
     /** Whether there is a summary line to show at all. */
     hasSummary: boolean;
 }
@@ -106,7 +108,7 @@ export function levelUpSheetLayout(room: LevelUpSheetRoom): LevelUpSheetLayout {
     const width = archWidth(room.width);
     const { full, least } = archHeights(width);
     const fixed = (room.insetTop ?? 0) + r.binder + r.padTop + r.eyebrow + r.levelRow + r.title
-        + r.points + r.panelsGap + r.vitae + r.reset + FOOT_HEIGHT + (room.insetBottom ?? 0);
+        + r.points + r.panelsGap + r.vitae + r.reset + FOOT_HEIGHT;
     const summary = room.hasSummary ? r.summary : 0;
     let left = room.height - fixed;
 
@@ -118,4 +120,13 @@ export function levelUpSheetLayout(room: LevelUpSheetRoom): LevelUpSheetLayout {
 
     const archHeight = Math.max(least, Math.min(full, Math.floor(left)));
     return { showQuote, showSummary, showGlyph: archHeight >= full, archWidth: width, archHeight };
+}
+
+/** Where a panel of the triptych stands in the sheet, left to right. */
+export function triptychRects(room: LevelUpSheetRoom, layout: LevelUpSheetLayout): { x: number; y: number; width: number; height: number }[] {
+    const r = SHEET_ROWS;
+    const y = (room.insetTop ?? 0) + r.binder + r.padTop + r.eyebrow + r.levelRow
+        + (layout.showSummary ? r.summary : 0) + r.title + (layout.showQuote ? r.quote : 0) + r.points + r.panelsGap;
+    const left = (room.width - layout.archWidth * 3 - ARCH_GAP * 2) / 2;
+    return [0, 1, 2].map((i) => ({ x: left + i * (layout.archWidth + ARCH_GAP), y, width: layout.archWidth, height: layout.archHeight }));
 }

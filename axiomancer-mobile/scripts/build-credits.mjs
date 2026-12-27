@@ -45,6 +45,7 @@ const SURFACES = {
   travel: 'travel scenes',
   treasure: 'treasure scenes',
   icon: 'the app icon',
+  'splash-icon': 'the launch screen lettering in Uncial Antiqua',
   body: 'figure drawings',
   heart: 'figure drawings',
 }

@@ -13,17 +13,17 @@
 import { settleHostedPlace, type GameState, type HostedPlaceKind } from '@mechanics';
 
 /** The part of the state that settling a place can move. */
-export type SettledPlace = Pick<GameState, 'player' | 'quests' | 'world'>;
+export type SettledPlace = Pick<GameState, 'player' | 'quests' | 'world' | 'runLog'>;
 
 /**
  * `state` with the place at `arrival` finished and spent, as the patch to write
- * with the reward. With no arrival the three fields come back as they were.
+ * with the reward. With no arrival the fields come back as they were.
  */
 export function settledPlace(
     state: GameState,
     kind: HostedPlaceKind,
     arrival: string | null | undefined,
 ): SettledPlace {
-    const { player, quests, world } = arrival ? settleHostedPlace(state, arrival, kind) : state;
-    return { player, quests, world };
+    const { player, quests, world, runLog } = arrival ? settleHostedPlace(state, arrival, kind) : state;
+    return { player, quests, world, runLog };
 }

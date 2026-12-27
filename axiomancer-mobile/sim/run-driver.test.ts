@@ -255,6 +255,27 @@ describe('the headless run driver', () => {
                 expect(copies(deckAfter!)).toBe(copies(spending!.ctx.deck) + 1);
             });
 
+        it('works a die to its caps and pays exactly what that came to, once', () => {
+            const budget = 2 * ANVIL_VERB_PRICING.hone + ANVIL_VERB_PRICING.temper;
+            let visits = 0;
+            let heart: unknown = null;
+            const { result } = withAnvilLog(
+                WANDERER_POLICY,
+                4,
+                () => {
+                    visits += 1;
+                    return { budget: visits === 1 ? budget : 0, upgradeCardId: null, colors: ['heart'] };
+                },
+                (store) => {
+                    if (visits > 0) heart ??= store.getState().player.dieGear?.heart;
+                },
+            );
+            expect(visits).toBeGreaterThan(0);
+            // From 1 BOON, 2 MANA and 3 MISS: two hones reach the last MISS face, then one temper empties the budget.
+            expect(heart).toMatchObject({ specialFaces: 2, manaFaces: 3 });
+            expect(result.money.spent.anvil).toBe(budget);
+        });
+
         it('keeps back the bed\'s price when under half VITAE', () => {
             const { asks } = withAnvilLog(DEFENDER_POLICY, 4);
             const hurt = asks.filter((a) => a.ctx.bedPrice !== null && a.ctx.health < a.ctx.maxHealth * 0.5);

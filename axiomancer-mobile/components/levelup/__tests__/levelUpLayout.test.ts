@@ -24,7 +24,7 @@ function stacked(room: LevelUpSheetRoom, l: LevelUpSheetLayout): number {
     const r = SHEET_ROWS;
     return (room.insetTop ?? 0) + r.binder + r.padTop + r.eyebrow + r.levelRow
         + (l.showSummary ? r.summary : 0) + r.title + (l.showQuote ? r.quote : 0)
-        + r.points + r.panelsGap + l.archHeight + r.vitae + r.reset + FOOT_HEIGHT + (room.insetBottom ?? 0);
+        + r.points + r.panelsGap + l.archHeight + r.vitae + r.reset + FOOT_HEIGHT;
 }
 
 /** The two phones, the sheet over the page above the dock (and over all of it). */
@@ -33,7 +33,8 @@ const PHONES: LevelUpSheetRoom[] = [
     { width: 360, height: 740 - DOCK_HEIGHT, hasSummary: true },
     { width: 390, height: 844, hasSummary: true },
     { width: 360, height: 740, hasSummary: true },
-    { width: 360, height: 740 - DOCK_HEIGHT, insetTop: 24, insetBottom: 16, hasSummary: true },
+    // A notch above and a gesture bar below: the dock holds the bar, so the page ends above it.
+    { width: 360, height: 740 - DOCK_HEIGHT - 16, insetTop: 24, hasSummary: true },
 ];
 
 describe('levelUpSheetLayout at 390 by 844 and 360 by 740', () => {

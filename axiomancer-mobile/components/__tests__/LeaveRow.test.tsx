@@ -1,9 +1,10 @@
 /**
  * The "walk away" control must read as a control.
  *
- * On `/blacksmith` this exit sits under solid bordered
- * choices; bare text there reads as a caption. These guards pin the border,
- * the 44px minimum target, and that the press still fires.
+ * On `/blacksmith` this row is NOT THIS ONE, the way back from picking a card
+ * or a weapon. It sits under solid bordered choices, where bare text reads as
+ * a caption. These guards pin the border, the 44px minimum target, and that
+ * the press still fires.
  */
 
 import React from 'react';
@@ -21,41 +22,41 @@ function flatten(style: unknown): Record<string, unknown> {
 
 describe('LeaveRow', () => {
     const props = {
-        label: 'LET THE COALS DIE',
-        accessibilityLabel: 'Leave the forge',
+        label: 'NOT THIS ONE',
+        accessibilityLabel: 'Back to the anvil without upgrading a card',
         onPress: () => {},
-        testID: 'blacksmith-leave',
+        testID: 'blacksmith-upgrade-back',
     };
 
     it('renders its label', () => {
         render(<LeaveRow {...props} />);
-        expect(screen.getByText('LET THE COALS DIE')).toBeTruthy();
+        expect(screen.getByText('NOT THIS ONE')).toBeTruthy();
     });
 
     it('is a button with the given screen-reader name', () => {
         render(<LeaveRow {...props} />);
-        const row = screen.getByTestId('blacksmith-leave');
+        const row = screen.getByTestId('blacksmith-upgrade-back');
         expect(row.props.accessibilityRole).toBe('button');
-        expect(row.props.accessibilityLabel).toBe('Leave the forge');
+        expect(row.props.accessibilityLabel).toBe('Back to the anvil without upgrading a card');
     });
 
     it('carries a visible border so it does not read as a caption', () => {
         render(<LeaveRow {...props} />);
-        const style = flatten(screen.getByTestId('blacksmith-leave').props.style);
+        const style = flatten(screen.getByTestId('blacksmith-upgrade-back').props.style);
         expect(style.borderWidth).toBeGreaterThan(0);
         expect(style.borderStyle).toBe('dashed');
     });
 
     it('meets the 44px minimum touch target', () => {
         render(<LeaveRow {...props} />);
-        const style = flatten(screen.getByTestId('blacksmith-leave').props.style);
+        const style = flatten(screen.getByTestId('blacksmith-upgrade-back').props.style);
         expect(style.minHeight).toBeGreaterThanOrEqual(44);
     });
 
     it('fires onPress', () => {
         const onPress = jest.fn();
         render(<LeaveRow {...props} onPress={onPress} />);
-        fireEvent.press(screen.getByTestId('blacksmith-leave'));
+        fireEvent.press(screen.getByTestId('blacksmith-upgrade-back'));
         expect(onPress).toHaveBeenCalledTimes(1);
     });
 });
