@@ -1,13 +1,15 @@
 # Chapter 1 (the Breakwater): missing content index
 
-Checked against `origin/main` at 6d34c3328, 2026-12-22.
+Checked against `origin/main` for v2.0.0, 2026-12-26.
 
 | category | count |
 |---|---|
 | TEXT (`[content]` or placeholder words) | 0 |
-| ART (no picture of its own; section 2) | 2 |
+| ART (no picture of its own; section 2) | 0 |
 | DESIGN PICKS (section 3) | 1 |
-| **Total** | **3** |
+| **Total** | **1** |
+
+Pieces that ship and are to be replaced later are not counted: the art in 2.1 and the sound in section 4. The words the plan 342 to 344 builds added on 2026-12-26 ship as drafts (T, 2026-12-26).
 
 This covers T-owned content only: the Breakwater and the River Bridge crossing that closes Chapter 1. Card health passes (spec 323) are not content gaps and are not listed.
 
@@ -54,12 +56,7 @@ T, 2026-12-22: the 2026-12-21 swap (PR #2094) serves until Chapter 4 is finished
 
 ### 2.2 No picture of its own
 
-| item | what a player sees today | file |
-|---|---|---|
-| Grey cards Blow, Ward and Word (the opening hand of every run) | paintings borrowed from the old pool | `axiomancer-mobile/assets/images/cards/index.ts` |
-| The Barnacle curse (Chapter 1 foes put it in your hand) | the fallback `circe-placeholder.jpg` | same file |
-
-Both wait on T's one sheet (spec 325, chunk 325.2).
+Nothing is missing. The grey cards Blow, Ward and Word and the Barnacle have had their own paintings since PR #2196 (2026-12-23); `axiomancer-mobile/assets/images/cards/index.ts` maps them.
 
 ## 3. DESIGN PICKS
 
@@ -71,3 +68,10 @@ Settled since the last index:
 
 - The quest relics, Ruby Signet and Mirror Brooch: T approved the quest rewards on 2026-11-12 (`plan/ballots/narrator-chapter1.md`, W-01 to W-06).
 - The iOS App Store Connect id: T dropped the iPhone track on 2026-11-29 (chunks 129.2 and 129.4), so v2.0.0 does not need it. The placeholder stays in `axiomancer-mobile/eas.json`.
+
+## 4. SOUND
+
+None of these blocks v2.0.0.
+
+- The seven fight and hazard sounds are public-domain placeholders for Act 1 (D234; `axiomancer-mobile/assets/audio/provenance.json`).
+- The map theme and the combat track were made on Suno's free plan, which allows non-commercial use only. Both must be replaced or made again on a paid plan before the game earns money (T, 2026-12-24).

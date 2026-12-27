@@ -1,6 +1,6 @@
 {
   "name": "axiomancer-mechanics",
-  "version": "1.9.8",
+  "version": "2.0.0",
   "description": "Turn-based RPG combat mechanics with philosophical themes",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
