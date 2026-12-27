@@ -6824,6 +6824,12 @@
       "kind": "coupling",
       "from": "route:devspare",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devspare",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatSummaryModal.tsx"
     },
     {
