@@ -4,7 +4,8 @@
  * Seeded RNG only; no timers, no network, no Math.random. Covers the upgrade
  * verbs (HONE / TEMPER / gear SWAP), shilling pricing + budget gating,
  * LOUD refusals for cap violations and unaffordable spends, invalid-call
- * no-ops, and the claim-time outcome ledger.
+ * no-ops, and the outcome a settled visit hands the host. The bill and the
+ * undo have their own suite (`blacksmith-bill.engine.test.ts`).
  */
 
 import { describe, it, expect } from 'vitest';
@@ -16,8 +17,8 @@ import {
     temperBlacksmith,
     swapBlacksmith,
     continueBlacksmithCard,
-    leaveBlacksmith,
-    claimBlacksmithOutcome,
+    billTotal,
+    settleBlacksmith,
     ANVIL_VERB_PRICING as P,
 } from '../blacksmith.engine';
 import { BLACKSMITH_WITNESS_VARIANTS } from '../blacksmith.content';
@@ -51,61 +52,61 @@ describe('blacksmith — lifecycle + invalid calls', () => {
 describe('blacksmith — HONE', () => {
     it('charges the shilling price and adds a mana face', () => {
         const s = honeBlacksmith(forging(100), 'heart');
-        expect(s.phase).toBe('card');
-        expect(s.card?.refused).toBe(false);
-        expect(s.card?.cost).toBe(P.hone);
-        expect(s.spent).toBe(P.hone);
+        // A finished work opens no card: the bench stays open for the next one.
+        expect(s.phase).toBe('forging');
+        expect(s.card).toBeNull();
+        expect(billTotal(s)).toBe(P.hone);
         expect(s.budget).toBe(100 - P.hone);
         expect(s.rail.heart.manaFaces).toBe(3);
         expect(dieGearMissFaces(s.rail.heart)).toBe(2);
-        expect(s.honed).toBe(1);
+        expect(s.work.map(w => w.verb)).toEqual(['hone']);
     });
 
     it('refuses LOUDLY at the 1-miss floor, leaving rail + budget untouched', () => {
         let s = forging(100);
         // Hone wild 3× to the 1-miss floor.
         for (let i = 0; i < 3; i++) {
-            s = continueBlacksmithCard(honeBlacksmith(s, 'wild'));
+            s = honeBlacksmith(s, 'wild');
         }
         expect(dieGearMissFaces(s.rail.wild)).toBe(1);
-        const spentBefore = s.spent;
-        const budgetBefore = s.budget;
         const refused = honeBlacksmith(s, 'wild');
-        expect(refused.card?.refused).toBe(true);
+        expect(refused.phase).toBe('card');
         expect(refused.card?.reason).toMatch(/miss/i);
-        expect(refused.spent).toBe(spentBefore);
-        expect(refused.budget).toBe(budgetBefore);
+        expect(refused.work).toEqual(s.work);
+        expect(refused.budget).toBe(s.budget);
         expect(refused.rail.wild).toEqual(s.rail.wild);
+        // Hearing the smith out returns the visit exactly as it stood.
+        expect(continueBlacksmithCard(refused)).toEqual(s);
     });
 
     it('refuses LOUDLY when the budget cannot cover the price', () => {
         const s = honeBlacksmith(forging(P.hone - 1), 'heart');
-        expect(s.card?.refused).toBe(true);
+        expect(s.phase).toBe('card');
         expect(s.card?.reason).toMatch(/cost/i);
-        expect(s.spent).toBe(0);
+        expect(s.work).toEqual([]);
+        expect(s.budget).toBe(P.hone - 1);
     });
 });
 
 describe('blacksmith — TEMPER', () => {
     it('upgrades a mana face to a special face', () => {
         const s = temperBlacksmith(forging(100), 'body');
-        expect(s.card?.refused).toBe(false);
+        expect(s.phase).toBe('forging');
         expect(s.rail.body.specialFaces).toBe(2);
         expect(s.rail.body.manaFaces).toBe(1);
-        expect(s.spent).toBe(P.temper);
+        expect(billTotal(s)).toBe(P.temper);
     });
 
     it('refuses above the colored special cap', () => {
-        let s = forging(100);
-        s = continueBlacksmithCard(temperBlacksmith(s, 'mind')); // 2 special
+        const s = temperBlacksmith(forging(100), 'mind'); // 2 special
         const refused = temperBlacksmith(s, 'mind');
-        expect(refused.card?.refused).toBe(true);
+        expect(refused.phase).toBe('card');
         expect(refused.card?.reason).toMatch(/cap/i);
     });
 
     it('refuses to temper the wild die past 1 special', () => {
         const refused = temperBlacksmith(forging(100), 'wild');
-        expect(refused.card?.refused).toBe(true);
+        expect(refused.phase).toBe('card');
         expect(refused.card?.reason).toMatch(/cap/i);
     });
 });
@@ -119,29 +120,28 @@ describe('blacksmith — the shipped variant list', () => {
 describe('blacksmith — SWAP (gear change)', () => {
     it('swaps in an offered variant piece and charges swap price', () => {
         const s = swapBlacksmith(forging(100), FIXTURE_VARIANT.id);
-        expect(s.card?.refused).toBe(false);
+        expect(s.phase).toBe('forging');
         expect(s.rail.heart.manaFaces).toBe(3);
-        expect(s.spent).toBe(P.swap);
-        expect(s.swapped).toBe(1);
+        expect(billTotal(s)).toBe(P.swap);
+        expect(s.work.map(w => w.verb)).toEqual(['swap']);
     });
 });
 
-describe('blacksmith — outcome ledger', () => {
-    it('accumulates upgrades and seals the ledger at claim', () => {
+describe('blacksmith — the outcome', () => {
+    it('accumulates upgrades and hands them over in the one step that closes the visit', () => {
         let s = forging(100);
-        s = continueBlacksmithCard(honeBlacksmith(s, 'heart'));
-        s = continueBlacksmithCard(temperBlacksmith(s, 'body'));
-        s = continueBlacksmithCard(swapBlacksmith(s, FIXTURE_VARIANT.id));
-        const left = leaveBlacksmith(s);
-        expect(left.phase).toBe('outcome');
-        const o = left.outcome!;
+        s = honeBlacksmith(s, 'heart');
+        s = temperBlacksmith(s, 'body');
+        s = swapBlacksmith(s, FIXTURE_VARIANT.id);
+        expect(s.outcome).toBeNull();
+        const done = settleBlacksmith(s);
+        expect(done.phase).toBe('done');
+        const o = done.outcome!;
         expect(o.honed).toBe(1);
         expect(o.tempered).toBe(1);
         expect(o.swapped).toBe(1);
         expect(o.spent).toBe(P.hone + P.temper + P.swap);
         expect(o.rail.body.specialFaces).toBe(2);
         expect(o.rail.heart.manaFaces).toBe(3);
-        const done = claimBlacksmithOutcome(left);
-        expect(done.phase).toBe('done');
     });
 });
