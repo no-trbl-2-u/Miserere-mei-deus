@@ -41,7 +41,9 @@ export type {
 // ─── Enemy ────────────────────────────────────────────────────────────────────
 export {
     createEnemy, hasEnemyPhases,
+    ENEMY_KEYWORDS, moveKeywords,
 } from './Enemy';
+export type { UnbrokenPayout } from './Enemy/types';
 export { hasDefeatedEnemy, defeatedEnemies, enemySlugOf } from './Game/defeat-ledger';
 export { dangerKey, seenDangers, hasSeenDanger, seenDangerNames, firedDangerKeys } from './Game/seen-dangers';
 export type {
@@ -83,7 +85,7 @@ export {
     getThreatSequence, nextEnemyPhaseIndex,
     mechanicText,
     // Turn lifecycle, Conviction, Signature Skills
-    startTurn, endTurn, discardCombatCard,
+    startTurn, endTurn, discardCombatCard, scrapOffer,
     playSignatureSkill,
     getSignatureSkill, signatureCastBlock, signatureText,
     // Incoming-threat readout
@@ -132,7 +134,7 @@ export {
     DEFAULT_DIE_GEAR, activeDieGear,
 } from './Combat';
 export type { UpgradeableDieGear, EliteReward, EliteRewardUpgrade, RewardLaneSlots } from './Combat';
-export type { SecondDieOffer } from './Combat';
+export type { ScrapOffer, SecondDieOffer } from './Combat';
 // Stat scaling.
 export {
     scaleAmount, scaleFor, statFor, scaleRider, scaleCardForStats,

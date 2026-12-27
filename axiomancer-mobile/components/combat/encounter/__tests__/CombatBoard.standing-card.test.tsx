@@ -7,7 +7,8 @@
  *      another card takes the stand, a touch elsewhere lays the card down.
  *   2. A second tap before the card has stood does nothing.
  *   3. A tapped card and a dropped card get the same result for every verdict
- *      of `resolveCardDrop`.
+ *      of `resolveCardDrop` that plays it (a card neither line can play is
+ *      `CombatBoard.grey-card.test.tsx`).
  *   4. `standingFanLayout`: the standing card is whole, no covered card shows
  *      less than 20 points, and the card covers no die, for 1 to 7 cards.
  *   5. A screen reader stands, stages and reads a card with no gesture.
@@ -23,7 +24,7 @@ import { getAnimatedStyle } from 'react-native-reanimated';
 
 import {
     CombatBoard, FAN_REST_Y, HAND_CARD_H, HAND_CARD_W, HAND_FAN_PAD_BOTTOM, handFanLayout, resolveCardDrop, resolveCardTap,
-    STAND_MIN_SLIVER, STAND_MS, STAND_RISE, STAND_SCALE, standingFanLayout, useCombatBoardStyles,
+    STAND_MIN_SLIVER, STAND_MS, STAND_PILL_LEFT, STAND_RISE, STAND_SCALE, standingFanLayout, useCombatBoardStyles,
     type CombatBoardProps, type DragController,
 } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
@@ -37,7 +38,7 @@ const CARDS = ['grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-war
 beforeEach(() => {
     // `runOnJS` and the board's touch check hand over on microtasks.
     jest.useFakeTimers({ doNotFake: ['queueMicrotask', 'nextTick'] });
-    // Jest lays nothing out: the play area is the big box, the scrap bin a small one far from it.
+    // Jest lays nothing out: the play area is the big box, the Conviction box a small one far from it.
     jest.spyOn(View.prototype as unknown as { measure: (cb: (...a: number[]) => void) => void }, 'measure')
         .mockImplementation(function (this: { props?: { testID?: string } }, cb) {
             if (this.props?.testID === 'combat-trash') cb(0, 0, 40, 40, 900, 900);
@@ -203,7 +204,6 @@ describe('a tap and a drop give the same result', () => {
         ['no die left', OPEN, false],
         ['the paid line shut', { freeBlock: null, paidBlock: 'why' }, true],
         ['the free line shut', { freeBlock: 'why', paidBlock: null }, true],
-        ['both lines shut', { freeBlock: 'why', paidBlock: 'why' }, true],
         ['a Barnacle', { ...OPEN, payOff: 15 }, false],
         ['a plain card', null, true],
     ];
@@ -226,7 +226,6 @@ describe('a tap and a drop give the same result', () => {
         const view = render(withAllProviders(<CombatBoard vm={vm} drag={drag} stagedUids={[]} {...cbs} />, { store }).tree);
         const result = () => ({
             applied: cbs.onApply.mock.calls, staged: cbs.onStage.mock.calls,
-            said: screen.queryByTestId('combat-drop-reject')?.props.children ?? null,
         });
         return { card, dice, drag, view, result };
     }
@@ -245,10 +244,8 @@ describe('a tap and a drop give the same result', () => {
         expect(JSON.stringify(tapped.result())).toBe(drop);
         // Non-vacuity: the result is the verdict's own.
         const verdict = resolveCardDrop(tapped.card, tapped.dice);
-        const { applied, staged, said } = tapped.result();
-        expect([applied.length, staged.length, said !== null]).toEqual(
-            { play: [1, 0, false], stage: [0, 1, false], refuse: [0, 0, true] }[verdict as 'play' | 'stage' | 'refuse'],
-        );
+        const { applied, staged } = tapped.result();
+        expect([applied.length, staged.length]).toEqual({ play: [1, 0], stage: [0, 1], stand: [0, 0] }[verdict]);
     });
 
     it('with no die left the second tap plays the card at once, on a live fight', async () => {
@@ -265,7 +262,7 @@ describe('a tap and a drop give the same result', () => {
 
 describe('standingFanLayout', () => {
     const W = HAND_CARD_W * STAND_SCALE;
-    const PILL_LEFT = 6 * STAND_SCALE;
+    const PILL_LEFT = STAND_PILL_LEFT;
     const spans = (screenW: number, n: number, s: number) => {
         const { step } = handFanLayout(screenW, n);
         const rest = (screenW - HAND_CARD_W - (n - 1) * step) / 2;
@@ -293,6 +290,17 @@ describe('standingFanLayout', () => {
         }
     });
 
+    it.each([360, 375, 390, 430])('at %i wide a hand of 8 to 10 stays on the screen too, each card showing', (screenW) => {
+        for (let n = 8; n <= 10; n++) for (let s = 0; s < n; s++) {
+            const { left, standLeft, standRight } = spans(screenW, n, s);
+            expect(standLeft - PILL_LEFT).toBeGreaterThanOrEqual(-1e-6);
+            expect(standRight).toBeLessThanOrEqual(screenW);
+            expect(left[0]).toBeGreaterThanOrEqual(0);
+            expect(left[n - 1] + HAND_CARD_W).toBeLessThanOrEqual(screenW);
+            for (let i = 0; i + 1 < n; i++) if (i !== s && i + 1 !== s) expect(left[i + 1] - left[i]).toBeGreaterThanOrEqual(12);
+        }
+    });
+
     it('parts nothing for a card alone', () => {
         expect(standingFanLayout(390, 1, 0)[0]).toBeCloseTo(0, 6);
     });
@@ -305,6 +313,7 @@ describe('standingFanLayout', () => {
         const headroom = (sheet.dock.height as number) - HAND_FAN_PAD_BOTTOM - HAND_CARD_H;
         const underDice = (sheet.diceRow.minHeight as number) - combatDieFootprint(47).height;
         expect(pillTop - headroom).toBeLessThanOrEqual(underDice);
+        expect(-(sheet.freePill.left as number) * STAND_SCALE).toBeCloseTo(STAND_PILL_LEFT, 6);
         expect(FAN_REST_Y + STAND_RISE).toBeLessThanOrEqual(HAND_FAN_PAD_BOTTOM);
     });
 
@@ -333,7 +342,7 @@ describe('a screen reader', () => {
         mountLiveBoard();
         const [first, second] = board().vm.hand;
         expect(screen.getByTestId(`combat-hand-${first.uid}`).props.accessibilityActions.map((a: { name: string }) => a.name))
-            .toEqual(['stand', 'stage', 'read']);
+            .toEqual(['stand', 'stage', 'read', 'scrap']);
         run(first.uid, 'stand');
         expect(standing()).toBe(first.uid);
         run(second.uid, 'stage');

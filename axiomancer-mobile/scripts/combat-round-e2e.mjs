@@ -4,8 +4,8 @@
 // FULL-ROUND combat playthrough in the real UI — the crash-strict harness.
 //
 // It actually PLAYS. Every round it stages a card, powers it with
-// a legal tray die, APPLYs, spends what Conviction it can on a signature, ends
-// the phase, and rides the enemy turn — round after round until the combat
+// a legal tray die, APPLYs, scraps a card on the Conviction box, spends what
+// Conviction it can on a signature, ends the phase, and rides the enemy turn — round after round until the combat
 // resolves. That is the code path a real player is on when the game crashes,
 // and it is the path no e2e covered.
 //
@@ -141,6 +141,19 @@ function log(msg) { console.log(`combat-round-e2e: ${msg}`) }
 // The relic the run wears from the dev chip, and the rune it must draw.
 const SIGNET_RELIC = 'relic-bleeding-signet'
 const SIGNET_SIGNATURE = 'sig-bleeding-signet'
+
+/** A Signature skill is spent by a hold of 1000 ms (`SKILL_HOLD_MS`), plus room for a slow frame. */
+const SKILL_HOLD_MS = 1300
+
+/** Rounds in which one card is scrapped: enough to pay for the Signet's skill once. */
+const SCRAP_ROUNDS = 4
+
+/** The Conviction the chip shows, or null when it is not on screen. */
+async function readConviction(page) {
+    const label = await page.getByTestId('combat-conviction').getAttribute('aria-label', { timeout: 1000 }).catch(() => null)
+    const n = Number.parseInt(label ?? '', 10)
+    return Number.isNaN(n) ? null : n
+}
 
 /**
  * The signature runes on the board, by id. Counts `combat-signature-<id>`
@@ -371,7 +384,8 @@ async function skipRoll(page) {
  * Play a hand card the way a player does it: tap, it stands and nothing is
  * played; tap it again, it leaves the hand (staged, or played at once when no
  * die could power it). Throws when either touch did not do its work, so the
- * drag that follows can never hide a dead tap.
+ * drag that follows can never hide a dead tap. A grey card is one the game
+ * will not play now: it must stand and stay, which is no crash.
  */
 async function stageByTwoTaps(page, sink, card, at) {
     const inHand = page.getByTestId(`combat-hand-${card.uid}`)
@@ -387,8 +401,9 @@ async function stageByTwoTaps(page, sink, card, at) {
     if (!(await stands())) {
         throw new CombatCrash(`${at(`tapping "${card.name}"`)} — the card did not stand`, { kind: 'tap-no-stand', message: card.name })
     }
+    const grey = await has(inHand.getByTestId('combat-card-grey'))
     await tapIt()
-    if (await has(inHand)) {
+    if (!grey && await has(inHand)) {
         throw new CombatCrash(`${at(`tapping the standing "${card.name}"`)} — the card stayed in the hand`, { kind: 'tap-no-stage', message: card.name })
     }
 }
@@ -397,13 +412,13 @@ async function stageByTwoTaps(page, sink, card, at) {
 
 /**
  * Play a single round the way a player does: stage → power → APPLY (as many
- * cards as the tray can pay for), fire an affordable signature, END PHASE,
+ * cards as the tray can pay for), hold an affordable signature, END PHASE,
  * ride the enemy turn. Returns a short account of what actually happened so a
  * clean-but-inert run cannot masquerade as coverage.
  */
 async function playRound(page, sink, seed, round, foe) {
     const at = (step) => `seed ${seed}, round ${round}, ${step}`
-    const acted = { staged: 0, powered: 0, powerMissed: 0, applied: 0, signature: 0, fired: [], ledger: null }
+    const acted = { staged: 0, powered: 0, powerMissed: 0, applied: 0, scrapped: 0, signature: 0, fired: [], ledger: null }
 
     // The hand size, so a round that does nothing is legible as "the hand ran
     // dry" rather than "the harness could not grab a card". The board prints no
@@ -516,28 +531,61 @@ async function playRound(page, sink, seed, round, foe) {
         }
     }
 
+    // Scrap one card a round on the Conviction box until a signature can be paid
+    // for: the box must take the card and pay for it.
+    if (round <= SCRAP_ROUNDS && !(await terminal(page)) && !(await has(page.getByTestId('combat-mercy')))) {
+        const spare = (await readHand(page)).reverse().find((c) => c.name !== 'Barnacle')
+        const had = await readConviction(page)
+        if (spare && had !== null && had < 12) {
+            await dragTo(page, page.getByTestId(`combat-hand-${spare.uid}`), await centerOf(page.getByTestId('combat-trash')))
+            await page.waitForTimeout(300)
+            await assertAlive(page, sink, at(`scrapping "${spare.name}"`))
+            const holds = await readConviction(page)
+            if (holds !== had + 1 || (await has(page.getByTestId(`combat-hand-${spare.uid}`)))) {
+                throw new CombatCrash(
+                    `${at(`scrapping "${spare.name}"`)} — Conviction went from ${had} to ${holds}, and the card ${(await has(page.getByTestId(`combat-hand-${spare.uid}`))) ? 'is still in the hand' : 'left the hand'}`,
+                    { kind: 'scrap-missed', message: 'the Conviction box did not take and pay for a card' },
+                )
+            }
+            acted.scrapped++
+        }
+    }
+
     // Fire the first affordable signature. NOTE the two traps here:
     //   * `combat-signature-bar` is the BAR CONTAINER, not a signature — it
     //     shares the `combat-signature-` prefix and carries no aria-label, so a
     //     naive prefix match selects it and force-clicks a dead spot on the
     //     board. Filter it out by name.
-    //   * affordability lives at the END of the label as `— Need N ◆ Conviction`
-    //     (`CombatBoard.tsx`), so only a trailing "Need … Conviction" means
-    //     unaffordable; a bare em dash inside a description does not.
+    //   * a skill that cannot be spent says so at the END of its label, after an
+    //     em dash (`signatureA11y`): "Needs 4. You have 2." or "refused: ...". A
+    //     bare em dash inside a description does not.
     const sigs = await page.locator('[data-testid^="combat-signature-"]').evaluateAll((ns) => ns
         .map((n) => ({
             id: (n.getAttribute('data-testid') ?? '').replace('combat-signature-', ''),
             label: n.getAttribute('aria-label') ?? '',
         }))
         .filter((s) => s.id !== 'bar' && s.label.length > 0)
-        .map((s) => ({ ...s, affordable: !/Need\s+\d+\s*◆?\s*Conviction/i.test(s.label) })))
+        .map((s) => ({ ...s, affordable: !/— (refused: |Needs \d+\. You have \d+\.$)/.test(s.label) })))
     const sig = FIRE_SIGNATURES ? sigs.find((s) => s.affordable) : undefined
     if (sig) {
-        await page.getByTestId(`combat-signature-${sig.id}`).click({ force: true, timeout: 2000 }).catch(() => {})
+        // A hold of about a second spends it; the Conviction chip shows the price paid.
+        const before = await readConviction(page)
+        await page.getByTestId(`combat-signature-${sig.id}`).hover({ force: true, timeout: 2000 }).catch(() => {})
+        await page.mouse.down()
+        await page.waitForTimeout(SKILL_HOLD_MS)
+        await page.mouse.up()
         await page.waitForTimeout(300)
-        await assertAlive(page, sink, at(`firing signature ${sig.id}`))
-        acted.signature++
-        acted.fired.push(sig.id)
+        await assertAlive(page, sink, at(`spending signature ${sig.id}`))
+        const after = await readConviction(page)
+        if (before !== null && after !== null && after < before) {
+            acted.signature++
+            acted.fired.push(sig.id)
+        } else if (before !== null && after !== null && !(await terminal(page))) {
+            throw new CombatCrash(
+                `${at(`holding signature ${sig.id}`)} — Conviction went from ${before} to ${after}: a full hold spent nothing`,
+                { kind: 'signature-hold', message: 'a full hold on an affordable signature spent nothing' },
+            )
+        }
     }
 
     // END PHASE — the enemy acts.
@@ -763,7 +811,7 @@ async function playSeed(browser, baseUrl, seed, mode) {
             const acted = await playRound(page, sink, seed, round, foe)
             rounds.push(acted)
             log(`${tag} · round ${round} — staged ${acted.staged}, powered ${acted.powered}, `
-                + `applied ${acted.applied}, signature ${acted.signature}`
+                + `applied ${acted.applied}, scrapped ${acted.scrapped}, signature ${acted.signature}`
                 + `${acted.ledger ? ` · hand/deck: ${acted.ledger}` : ''}${acted.note ? ` (${acted.note})` : ''}`)
 
             // Silent unmount: no board, no terminal panel, no ErrorBoundary.

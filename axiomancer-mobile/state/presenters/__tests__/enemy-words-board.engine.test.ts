@@ -187,12 +187,14 @@ describe('SHOCK and UNBROKEN stand on the board', () => {
         expect(chip).toMatchObject({ intensity: 2, duration: 3 });
     });
 
-    it('an armed UNBROKEN shows on the foe beside its WARD, saying what it pays', () => {
+    it('an armed UNBROKEN shows on the foe beside its WARD, its clause a note and not a caption', () => {
         const s = fightAt('bw-h2');
         const warded = (ward: number) => buildCombatViewModel({
             ...s, enemyWords: { ...NO_WORDS, ward, unbroken: { damage: 4, hits: 2 } },
         }).enemy.effects.find((e) => e.effectId === 'enemy-word-unbroken');
-        expect(warded(6)).toMatchObject({ noBadge: true, caption: 'DEAL 4 x2 if WARD holds' });
+        expect(warded(6)).toMatchObject({ noBadge: true, note: 'DEAL 4 x2 if WARD holds' });
+        expect(warded(6)!.caption).toBeUndefined();
+        expect(effectChipA11y(warded(6)!)).toContain('DEAL 4 x2 if WARD holds');
         expect(warded(6)!.gloss).toMatch(/pays nothing/);
         expect(warded(0)).toBeUndefined();
     });
@@ -287,7 +289,7 @@ describe('the enemy-word chips carry their real kind, die and span', () => {
         const a11y = (side: 'enemy' | 'player', id: string) => effectChipA11y(vm[side].effects.find((e) => e.effectId === id)!);
         expect(a11y('enemy', 'enemy-word-ward')).toContain("until the foe's next turn");
         expect(a11y('player', 'enemy-word-brine')).toContain('until the end of your next turn');
-        expect(a11y('player', 'enemy-word-tangle')).toContain('until that many cards are played');
+        expect(a11y('player', 'enemy-word-tangle')).toContain('until that many cards are paid for, or your turn ends');
         expect(a11y('player', 'enemy-word-seized')).toContain('until your next roll');
         expect(a11y('player', 'enemy-word-leech')).toContain('2 turns left');
     });

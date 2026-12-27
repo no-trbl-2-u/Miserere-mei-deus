@@ -1,39 +1,43 @@
 /**
  * /blacksmith — the Blacksmith encounter screen ("The Anvil").
  *
- * The smith fills the screen from the top; HEART, BODY, MIND (and WILD) tabs
- * choose one die, whose six faces unfold as a cross net at his shoulder, and
- * the verbs below work that one die (168.5, ballot shot B-02b). The forge
- * opens straight onto this screen: the engine's intro step is skipped in the
- * store (`beginBlacksmithAction`), and the smith's line stands in for it.
- * Buttons wear the brass action plate.
+ * Three tabs under his picture. DICE is the bench (`SmithBench`): all four
+ * dice open, six faces each, and a tap on a standing face hones or tempers it
+ * where it lies. CARD upgrades one card a visit on the shared upgrade screen.
+ * IRON, only where the smith sells some, trades his own weapon for one the
+ * player carries: offer, pick, confirm.
  *
- * The die-gear upgrade surface: HONE (add a mana face), TEMPER (mana face →
- * special face), gear SWAP, and one card UPGRADE a visit on the shared
- * upgrade screen (Phase UP1e). Four smiths also trade their own iron for a
- * weapon the player carries: offer, pick, confirm. All rules live in `axiomancer-mechanics`
- * (World/Blacksmith); this screen renders the presenter VM and dispatches
- * store actions only.
+ * All rules live in `axiomancer-mechanics` (World/Blacksmith); this screen
+ * renders the presenter VM and dispatches store actions only. The one thing it
+ * keeps is which face was tapped, because the engine counts a die's faces and
+ * does not place them.
  *
- * Everything bought stands on one bill at the foot (`SmithBill`), below the
- * scroller so it never leaves the screen; its one button pays and leaves. The
+ * Everything bought stands on one bill at the foot (`SmithFoot`), below the
+ * bench so it never leaves the screen; its one button pays and leaves. The
  * steps that pick a card or a weapon take the whole screen and have their own
  * way back, so the foot steps aside for them.
  *
+ * The smith's line stands over his picture until the first touch. Holding a
+ * face puts what it does in the same place, until the next touch.
+ *
  * Owner-UI doctrine: a cap-violating OR unaffordable offer wears the disabled
- * plate AND names its reason out loud (never a silent no-op) — the reason is
- * the SAME cap authority the engine's refusal card uses, so they always agree.
+ * plate AND names its reason out loud (never a silent no-op); on the bench it
+ * lies flat, its trade's price turns red, and the face says why aloud.
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
+import type { DieGearColor } from '@mechanics';
 import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
-import { ScrollView, Text, View } from 'react-native';
+import { AccessibilityInfo, ScrollView, Text, useWindowDimensions, View } from 'react-native';
 import { Haptics, ImpactFeedbackStyle } from '@/lib/platform/haptics';
 
 import { LeaveRow } from '@/components/LeaveRow';
 import { BrassPlate } from '@/components/blacksmith/BrassPlate';
-import { SmithBill } from '@/components/blacksmith/SmithBill';
+import { BENCH_MAX_WIDTH, BENCH_PAD, BENCH_TABS_H, BENCH_TOP_H, benchLayout } from '@/components/blacksmith/bench-layout';
+import { SmithBench } from '@/components/blacksmith/SmithBench';
+import { SmithBillLines, SmithFoot } from '@/components/blacksmith/SmithBill';
+import { AxmIcon } from '@/components/icons/AxmIcon';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
 import { SCREEN_FRAME_INSET, ScreenBg } from '@/components/ScreenBg';
 import { Image } from '@/lib/platform/image';
@@ -42,7 +46,8 @@ import { mapBackdropFor } from '@/state/exploration-maps';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
 import {
     selectBlacksmithVM,
-    type BlacksmithDieVM,
+    withBenchTap,
+    type BenchTaps,
     type BlacksmithFaceKind,
     type BlacksmithOfferVM,
     type BlacksmithSwapVM,
@@ -54,22 +59,31 @@ import {
     BLACKSMITH_IRON_CONFIRM_TITLE,
     BLACKSMITH_IRON_PICK_HINT,
     BLACKSMITH_IRON_SECTION_LABEL,
+    BLACKSMITH_TAB_A11Y,
+    BLACKSMITH_TAB_LABELS,
 } from '@/state/presenters/blacksmith.copy';
+import { boardGlossView, type BoardGlossView, type BoardTermId } from '@/state/combat/keywords';
+import { specialFaceText } from '@/state/presenters/equipment-effect-line';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
-/**
- * Widest the forge column is allowed to get.
- *
- * Purpose: keep the smith's prose at a readable line length on a desktop
- * viewport. Input: none (a constant). Output: the cap applied to the scroll
- * content column; below it the column is simply full-width, so phone layout
- * is unaffected.
- */
-const SCENE_MAX_WIDTH = 560;
+/** The room the foot takes below the bench, in points, until the bench has measured its own. */
+const FOOT_H = 146;
 
-/** One face tile's side, in points. Three across plus gaps stay left of the smith's face at 375. */
-const FACE = 46;
+/** The smith's cut-out, in points at full size; his picture shows him from the head down. */
+const SMITH_W = 428;
+const SMITH_H = 640;
+/** His size at a picture this tall is 0.8; he shrinks and grows with it between these. */
+const SMITH_SCALE = Object.freeze({ per: 182, min: 0.42, max: 0.95 });
+
+type Tab = keyof typeof BLACKSMITH_TAB_LABELS;
+
+/** What a face does is the fight's own glossary's to say. */
+const FACE_TERMS: Readonly<Record<BlacksmithFaceKind, BoardTermId>> = Object.freeze({
+    BOON: 'boon',
+    MANA: 'mana',
+    MISS: 'miss',
+});
 
 function hapticImpact(style: ImpactFeedbackStyle): void {
     try {
@@ -81,10 +95,9 @@ function hapticImpact(style: ImpactFeedbackStyle): void {
 
 /**
  * A single service offer as a brass plate: its label over its price in
- * SHILLINGS, the trade it makes (`MISS face → MANA`) under it, and, when the
+ * SHILLINGS, what it buys under it, and, when the
  * offer is refused, the disabled plate and the LOUD reason. Reads one
- * `BlacksmithOfferVM` off the presenter; mounted for HONE, TEMPER, the card
- * upgrade and SWAP.
+ * `BlacksmithOfferVM` off the presenter; mounted for the card upgrade and SWAP.
  */
 function OfferButton({ offer, onPress }: { offer: BlacksmithOfferVM; onPress: () => void }) {
     const styles = useStyles();
@@ -109,9 +122,6 @@ function OfferButton({ offer, onPress }: { offer: BlacksmithOfferVM; onPress: ()
                 subTestID={`blacksmith-offer-${offer.id}-price`}
                 testID={`blacksmith-offer-${offer.id}`}
             />
-            {/* HONE and TEMPER are the smith's words, not the game's: each
-                offer states the trade it makes in the face vocabulary the net
-                above uses. */}
             {offer.effect.length > 0 && (
                 <Text style={styles.offerEffect} testID={`blacksmith-offer-${offer.id}-effect`}>
                     {offer.effect}
@@ -126,43 +136,22 @@ function OfferButton({ offer, onPress }: { offer: BlacksmithOfferVM; onPress: ()
     );
 }
 
-/** One face tile of the net. */
-function FaceTile({ kind, testID }: { kind: BlacksmithFaceKind; testID: string }) {
+/** What stands over his picture: his own line, or what the face held does. */
+function PictureWords({ note, smithLine }: { note: BoardGlossView | null; smithLine: string }) {
     const styles = useStyles();
     return (
-        <View
-            style={[styles.face, kind === 'BOON' && styles.faceBoon, kind === 'MISS' && styles.faceMiss]}
-            testID={testID}
-        >
-            <Text style={[styles.faceText, kind === 'BOON' && styles.faceTextBoon]}>{kind}</Text>
-        </View>
-    );
-}
-
-/**
- * The die's six faces as a cross net: one face up, three across, one below
- * the middle, then one more below (the ballot's B-02b). Faces arrive in net
- * order from the presenter.
- */
-function FaceNet({ die }: { die: BlacksmithDieVM }) {
-    const styles = useStyles();
-    const at = (i: number) => (
-        <FaceTile kind={die.faces[i]!} testID={`blacksmith-die-${die.color}-face-${i}`} />
-    );
-    return (
-        <View
-            style={styles.net}
-            testID={`blacksmith-die-${die.color}`}
-            accessible
-            accessibilityLabel={`${die.label} die: ${die.faceSummary}`}
-        >
-            <View style={styles.netRow}><View style={styles.netGap} />{at(0)}<View style={styles.netGap} /></View>
-            <View style={styles.netRow}>{at(1)}{at(2)}{at(3)}</View>
-            <View style={styles.netRow}><View style={styles.netGap} />{at(4)}<View style={styles.netGap} /></View>
-            <View style={styles.netRow}><View style={styles.netGap} />{at(5)}<View style={styles.netGap} /></View>
-            <Text style={styles.dieFaces} testID={`blacksmith-die-${die.color}-faces`}>
-                {die.faceSummary}
-            </Text>
+        <View style={styles.words} pointerEvents="none" testID={note ? 'blacksmith-face-note' : 'blacksmith-greeting'}>
+            {note === null ? (
+                <Text style={styles.greeting} testID="blacksmith-smith-line">{smithLine}</Text>
+            ) : (
+                <>
+                    <Text style={styles.noteTitle}>{note.title}</Text>
+                    {note.sections.map((section) => (
+                        <Text key={section.def} style={styles.noteText}>{section.def}</Text>
+                    ))}
+                    {note.live !== null && <Text style={styles.noteText}>{note.live}</Text>}
+                </>
+            )}
         </View>
     );
 }
@@ -180,6 +169,27 @@ function SwapRow({ swap, onSwap }: { swap: BlacksmithSwapVM; onSwap: () => void 
     );
 }
 
+/** His picture on the CARD and IRON tabs, which have the room for more of him. */
+const PICTURE_TALL_H = 260;
+
+/** The smith from the head down, as much of him as the picture has room for. */
+function SmithFigure({ height }: { height: number }) {
+    const styles = useStyles();
+    const k = Math.max(SMITH_SCALE.min, Math.min(SMITH_SCALE.max, (height / SMITH_SCALE.per) * 0.8));
+    return (
+        <View style={styles.figure} pointerEvents="none">
+            <Image
+                accessible={false}
+                importantForAccessibility="no"
+                source={keeperPortrait('smith')}
+                style={{ width: SMITH_W * k, height: SMITH_H * k }}
+                contentFit="contain"
+                testID="blacksmith-smith"
+            />
+        </View>
+    );
+}
+
 export default function BlacksmithScreen() {
     const styles = useStyles();
     const AXM = usePalette();
@@ -187,17 +197,29 @@ export default function BlacksmithScreen() {
     const regionPlate = useGameState((s) => mapBackdropFor(s.world?.currentMap?.name));
     const world = useGameState((s) => s.world);
     const player = useGameState((s) => s.player);
+    const [taps, setTaps] = useState<BenchTaps>({});
     const vm = useMemo(
-        () => selectBlacksmithVM({ blacksmith: slice, world, player }),
-        [slice, world, player],
+        () => selectBlacksmithVM({ blacksmith: slice, world, player }, taps),
+        [slice, world, player, taps],
     );
     const actions = useGameActions();
     const router = useRouter();
-    const [chosen, setChosen] = useState<BlacksmithDieVM['color']>('heart');
+    const [tab, setTab] = useState<Tab>('dice');
+    const [billOpen, setBillOpen] = useState(false);
+    const [greeting, setGreeting] = useState(true);
+    const [note, setNote] = useState<BoardGlossView | null>(null);
+    const screen = useWindowDimensions();
+    const [bench, setBench] = useState<{ width: number; height: number } | null>(null);
 
     useEffect(() => {
         if (!vm.active) leaveScreen(router);
     }, [vm.active, router]);
+
+    // A bill with nothing left on it folds, so the next work doesn't open it over the bench.
+    const billEmpty = vm.bill.lines.length === 0;
+    useEffect(() => {
+        if (billEmpty) setBillOpen(false);
+    }, [billEmpty]);
 
     // Inactive shell — visible for a frame while the router unwinds; never a
     // blank screen.
@@ -211,64 +233,108 @@ export default function BlacksmithScreen() {
         );
     }
 
-    const die = vm.dice.find((d) => d.color === chosen) ?? vm.dice[0]!;
+    const layout = benchLayout(bench?.width ?? screen.width, bench?.height ?? screen.height - FOOT_H);
+    const open = billOpen && !billEmpty;
+    const tabs: readonly Tab[] = vm.iron === null ? ['dice', 'card'] : ['dice', 'card', 'iron'];
+
+    /** Any touch puts away what stands over his picture. */
+    const touched = () => {
+        if (greeting) setGreeting(false);
+        if (note !== null) setNote(null);
+    };
+
+    const workFace = (color: DieGearColor, place: number, verb: 'hone' | 'temper') => {
+        touched();
+        hapticImpact(Haptics.ImpactFeedbackStyle.Medium);
+        const session = slice?.session;
+        if (session) setTaps((prev) => withBenchTap(prev, session, color, place));
+        if (verb === 'hone') actions.honeBlacksmith(color);
+        else actions.temperBlacksmith(color);
+    };
+
+    const explainFace = (kind: BlacksmithFaceKind) => {
+        const view = boardGlossView([FACE_TERMS[kind]], {
+            special: specialFaceText(player?.equipment.weapon?.effect?.special),
+        });
+        setGreeting(false);
+        setNote(view);
+        AccessibilityInfo.announceForAccessibility(
+            [view.title, ...view.sections.map((x) => x.def), ...(view.live ? [view.live] : [])].join('. '),
+        );
+    };
 
     return (
         <ScreenBg scrollable={false} art="blacksmith" regionPlate={regionPlate}>
+            <View
+                style={styles.scrollOuter}
+                onStartShouldSetResponderCapture={() => {
+                    touched();
+                    return false;
+                }}
+                onLayout={(e) => {
+                    const { width, height } = e.nativeEvent.layout;
+                    if (vm.phase === 'forging' && height > 0) setBench({ width, height });
+                }}
+                testID="blacksmith-room"
+            >
             {/* A new step of the trade starts at its top, not where the
                 anvil was scrolled to. */}
             <ScrollView
-                key={vm.phase.startsWith('iron') ? vm.phase : 'anvil'}
+                key={vm.phase.startsWith('iron') ? vm.phase : `anvil-${tab}`}
                 style={styles.scrollOuter}
-                contentContainerStyle={styles.scroll}
+                contentContainerStyle={[styles.scroll, vm.phase === 'forging' && styles.scrollForge]}
                 testID="blacksmith-scroll"
             >
                 {vm.phase === 'forging' && (
                     <View style={styles.forge} testID="blacksmith-forging">
                         <View style={styles.topRow}>
                             <Text style={styles.eyebrow}>THE ANVIL</Text>
-                            <Text style={styles.budgetValue} testID="blacksmith-budget">
-                                {vm.budget} SHILLINGS
-                            </Text>
+                            <View
+                                style={styles.purse}
+                                accessible
+                                accessibilityLabel={`${vm.budget} shillings`}
+                            >
+                                <Text style={styles.budgetValue} testID="blacksmith-budget">{vm.budget}</Text>
+                                <AxmIcon name="action-coin" size={16} color={AXM.sulfur} />
+                            </View>
                         </View>
                         <View style={styles.tabs}>
-                            {vm.dice.map((d) => (
+                            {tabs.map((t) => (
                                 <BrassPlate
-                                    key={d.color}
-                                    label={d.label}
-                                    selected={d.color === die.color}
-                                    onPress={() => setChosen(d.color)}
+                                    key={t}
+                                    label={BLACKSMITH_TAB_LABELS[t]}
+                                    selected={t === tab}
+                                    onPress={() => {
+                                        touched();
+                                        setTab(t);
+                                    }}
                                     style={styles.tab}
-                                    accessibilityLabel={`Work the ${d.color} die`}
-                                    testID={`blacksmith-tab-${d.color}`}
+                                    accessibilityLabel={BLACKSMITH_TAB_A11Y[t]}
+                                    testID={`blacksmith-tab-${t}`}
                                 />
                             ))}
                         </View>
-                        {/* The smith fills the stage; the net sits at his
-                            shoulder, clear of his face. */}
-                        <View style={styles.stage}>
-                            <Image
-                                accessible={false}
-                                importantForAccessibility="no"
-                                source={keeperPortrait('smith')}
-                                style={styles.smith}
-                                contentFit="contain"
-                                testID="blacksmith-smith"
-                            />
-                            <FaceNet die={die} />
-                        </View>
-                        <Text style={styles.smithLine} testID="blacksmith-smith-line">{vm.smithLine}</Text>
-                        {/* Every die prints `1 BOON · 2 MANA · 3 MISS`; this key
-                            says what those three words are worth. */}
-                        <Text style={styles.faceKey} testID="blacksmith-face-key">
-                            {vm.faceKey}
-                        </Text>
-                        <View style={styles.offerRow}>
-                            <OfferButton offer={die.hone} onPress={() => actions.honeBlacksmith(die.color)} />
-                            <OfferButton offer={die.temper} onPress={() => actions.temperBlacksmith(die.color)} />
+                        <View
+                            style={[styles.picture, tab === 'dice' ? { height: layout.picture } : styles.pictureTall]}
+                            testID="blacksmith-picture"
+                        >
+                            <View style={styles.frame}>
+                                <SmithFigure height={tab === 'dice' ? layout.picture : PICTURE_TALL_H} />
+                            </View>
+                            {(note !== null || greeting) && <PictureWords note={note} smithLine={vm.smithLine} />}
                         </View>
 
-                        {vm.cardUpgrade !== null && (
+                        {tab === 'dice' && (
+                            <SmithBench
+                                dice={vm.dice}
+                                trades={vm.trades}
+                                layout={layout}
+                                onWork={workFace}
+                                onExplain={explainFace}
+                            />
+                        )}
+
+                        {tab === 'card' && vm.cardUpgrade !== null && (
                             <View style={styles.wide} testID="blacksmith-card-upgrade">
                                 <OfferButton
                                     offer={vm.cardUpgrade}
@@ -277,7 +343,7 @@ export default function BlacksmithScreen() {
                             </View>
                         )}
 
-                        {vm.iron !== null && (
+                        {tab === 'iron' && vm.iron !== null && (
                             <View style={styles.wide} testID="blacksmith-iron">
                                 <Text style={styles.sectionLabel}>{BLACKSMITH_IRON_SECTION_LABEL}</Text>
                                 <BrassPlate
@@ -305,7 +371,7 @@ export default function BlacksmithScreen() {
                             </View>
                         )}
 
-                        {vm.swaps.length > 0 && (
+                        {tab === 'dice' && vm.swaps.length > 0 && (
                             <>
                                 <Text style={styles.sectionLabel}>ON OFFER</Text>
                                 {vm.swaps.map((swap) => (
@@ -344,7 +410,7 @@ export default function BlacksmithScreen() {
                             <Text style={styles.smithLine} testID="blacksmith-iron-line">{vm.iron.keeperLine}</Text>
                         )}
                         <Text style={styles.body}>{vm.iron.text}</Text>
-                        <Text style={styles.faceKey}>{BLACKSMITH_IRON_PICK_HINT}</Text>
+                        <Text style={styles.pickHint}>{BLACKSMITH_IRON_PICK_HINT}</Text>
                         {vm.iron.weapons.map((w) => (
                             <View style={styles.wide} key={`${w.weaponId}:${w.worn}`}>
                                 <BrassPlate
@@ -410,10 +476,20 @@ export default function BlacksmithScreen() {
                     </View>
                 )}
             </ScrollView>
+            {vm.phase === 'forging' && open && (
+                <View style={styles.billOpen} pointerEvents="box-none">
+                    <View style={styles.billColumn} testID="blacksmith-bill-column">
+                        <SmithBillLines bill={vm.bill} onUndo={actions.undoBlacksmith} />
+                    </View>
+                </View>
+            )}
+            </View>
             {vm.phase === 'forging' && (
                 <View style={styles.foot}>
-                    <SmithBill
+                    <SmithFoot
                         bill={vm.bill}
+                        open={open}
+                        onToggle={() => setBillOpen(!open)}
                         onUndo={actions.undoBlacksmith}
                         onSettle={() => {
                             hapticImpact(Haptics.ImpactFeedbackStyle.Medium);
@@ -431,50 +507,68 @@ const useStyles = makeStyles((AXM) => ({
     // Cap the column so the smith's prose keeps a readable
     // measure on a wide window instead of running edge to edge.
     scroll: {
-        padding: 14,
+        padding: BENCH_PAD,
         paddingBottom: 24,
         flexGrow: 1,
         width: '100%',
-        maxWidth: SCENE_MAX_WIDTH,
+        maxWidth: BENCH_MAX_WIDTH,
         alignSelf: 'center',
     },
+    scrollForge: { paddingBottom: 2 },
+    // The bill opened, over the bench and just above its row.
+    billOpen: { position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center' },
+    billColumn: { width: '100%', maxWidth: BENCH_MAX_WIDTH, paddingHorizontal: BENCH_PAD },
     // The foot keeps the scroller's column and clears the vignette below it.
     foot: {
         width: '100%',
-        maxWidth: SCENE_MAX_WIDTH,
+        maxWidth: BENCH_MAX_WIDTH,
         alignSelf: 'center',
-        paddingHorizontal: 14,
+        paddingHorizontal: BENCH_PAD,
         paddingTop: 8,
         paddingBottom: SCREEN_FRAME_INSET,
     },
     forge: { flexGrow: 1 },
     topRow: {
+        height: BENCH_TOP_H,
         flexDirection: 'row',
         justifyContent: 'space-between',
-        alignItems: 'baseline',
-        marginBottom: 8,
-    },
-    tabs: { flexDirection: 'row', gap: 6 },
-    tab: { flex: 1, paddingHorizontal: 8 },
-    stage: { flexGrow: 1, minHeight: 280, marginVertical: 4 },
-    smith: { position: 'absolute', right: 0, top: 0, bottom: 0, width: '64%' },
-    net: { position: 'absolute', left: 0, top: 8, width: FACE * 3 + 8 },
-    netRow: { flexDirection: 'row', gap: 4, marginBottom: 4 },
-    netGap: { width: FACE },
-    face: {
-        width: FACE,
-        height: FACE,
-        borderWidth: 2,
-        borderColor: AXM.bone,
-        backgroundColor: AXM.panelBg,
-        borderRadius: 6,
         alignItems: 'center',
-        justifyContent: 'center',
     },
-    faceBoon: { backgroundColor: AXM.sulfur, borderColor: AXM.parchment },
-    faceMiss: { backgroundColor: AXM.bg, borderColor: AXM.ash },
-    faceText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, color: AXM.parchment },
-    faceTextBoon: { color: AXM.bg },
+    purse: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+    tabs: { flexDirection: 'row', gap: 6, height: BENCH_TABS_H },
+    tab: { flex: 1, paddingHorizontal: 8 },
+    // Over the strip below it, so words longer than the picture run on past its foot.
+    picture: { marginTop: 4, zIndex: 1 },
+    frame: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, overflow: 'hidden' },
+    pictureTall: { height: PICTURE_TALL_H },
+    figure: { position: 'absolute', left: 0, right: 0, top: 4, alignItems: 'center' },
+    // Dark behind the words, so they read over his face.
+    words: {
+        position: 'absolute',
+        left: 0,
+        right: 0,
+        top: 0,
+        minHeight: '100%',
+        justifyContent: 'center',
+        paddingHorizontal: 8,
+        paddingVertical: 4,
+        backgroundColor: 'rgba(0,0,0,0.78)',
+    },
+    greeting: {
+        fontFamily: TYPE_ROLES.spoken.fontFamily,
+        fontSize: 13,
+        lineHeight: 18,
+        color: AXM.parchment,
+        textAlign: 'center',
+    },
+    noteTitle: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 16, lineHeight: 20, color: AXM.sulfur, textAlign: 'center' },
+    noteText: {
+        fontFamily: TYPE_ROLES.rules.fontFamily,
+        fontSize: 13,
+        lineHeight: 17,
+        color: AXM.parchment,
+        textAlign: 'center',
+    },
     smithLine: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
         fontSize: 18,
@@ -488,7 +582,6 @@ const useStyles = makeStyles((AXM) => ({
         fontSize: 12,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
-        marginBottom: 4,
     },
     body: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
@@ -506,9 +599,7 @@ const useStyles = makeStyles((AXM) => ({
         marginTop: 6,
         marginBottom: 6,
     },
-    // The legend for the per-die face read; chronicle voice, one
-    // step quieter than the plates it explains.
-    faceKey: {
+    pickHint: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
         fontSize: 12,
         lineHeight: 17,
@@ -529,9 +620,8 @@ const useStyles = makeStyles((AXM) => ({
     swap: { marginTop: 8 },
     swapHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 },
     wide: { marginTop: 8 },
-    offerRow: { flexDirection: 'row', gap: 8 },
     offerCol: { flex: 1 },
-    // The trade a verb makes, in the die read's own face.
+    // What the offer buys, under its plate.
     offerEffect: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
         fontSize: 11,
