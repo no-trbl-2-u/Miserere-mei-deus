@@ -179,7 +179,6 @@ These are open, and nothing here answers them. A build that reaches one leaves t
 
 ## Acceptance
 
-- **A6** The aura shows after 12 seconds without a tap on a place, not before. A tap on a place restarts the wait and a drag does not. It is steady with reduced motion.
 - **A24** (attended) T says the map, the level-up and one fight feel right on a phone.
 
 ## Open questions
@@ -197,9 +196,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 2 open · 22 closed · next A25
+Measure: 1 open · 23 closed · next A25
 
-- [ ] **342.3** The eye glows when the player waits · S · closes A6 · needs — · alias: PK1c
-  - Owns: the wait and the aura, beside the eye. Wait time as one named constant.
-- [ ] **342.10** T tries the five on a phone (attended) · S · closes A24 · needs 342.3 · alias: PK1j
+- [ ] **342.10** T tries the five on a phone (attended) · S · closes A24 · needs — · alias: PK1j
   - T opens the map, levels up once and plays one fight on a preview build.

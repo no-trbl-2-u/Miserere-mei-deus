@@ -1140,3 +1140,6 @@
 - 2026-12-26 · 344.12 (alias: PT1l) · The deck shows each card without and with a die · d8e4e1f7..54412119 (#2432)
 - 2026-12-26 · 344.8 (alias: PT1h) · An unpaid smith's bill waits when the game is closed · 5fdecea5..62d528ec (#2429)
 - 2026-12-26 · 342.2 (alias: PK1b) · An eye on the quest card lights lamps to the errand · bd5620c1..d8faaeea (#2444)
+- 2026-12-26 · 342.3 (alias: PK1c) · The errand's eye glows after 12 seconds of waiting · b093c095..4a0213b4 (#2450)
+- 2026-12-26 · 343.1 (alias: TC1a) · The map warns a low level player at a boss's door · c33be3d0..a0371bdd (#2450)
+- 2026-12-26 · 343 · spec complete: Eleven settled calls: a warning at the Saint's door, and the records set straight · axiomancer-mobile/state/e2e/boss-door-warning.screen.test.tsx, axiomancer-mobile/scripts/build-credits.test.mjs · deleted in (this commit)
