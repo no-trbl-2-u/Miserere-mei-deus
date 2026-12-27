@@ -20,6 +20,8 @@ import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
 const mockReduced = { value: true };
+/** Set, a timing never gets off the line: the lamps stay where the animation starts. */
+const mockFrozen = { value: false };
 jest.mock('react-native-reanimated', () => {
     // eslint-disable-next-line @typescript-eslint/no-require-imports
     const Reanimated = require('react-native-reanimated/mock');
@@ -28,6 +30,7 @@ jest.mock('react-native-reanimated', () => {
     return {
         ...Reanimated,
         useSharedValue: <V,>(init: V) => useRef({ value: init }).current,
+        withTiming: (to: number) => (mockFrozen.value ? 0 : to),
         useReducedMotion: () => mockReduced.value,
     };
 });
@@ -35,6 +38,7 @@ jest.mock('react-native-reanimated', () => {
 beforeEach(() => {
     clearCameraMemory();
     mockReduced.value = true;
+    mockFrozen.value = false;
 });
 
 function vmOf(mapId: string, at?: string) {
@@ -115,6 +119,20 @@ describe('A3: the lamps on the first errand', () => {
         const drawn = roadPathOf(nodes.get('a')!, nodes.get('b')!, bends);
         expect(out!.road.points).toEqual(drawn.points);
         for (const p of back!.road.points) expect(clearanceFrom(drawn, p)).toBeLessThan(0.05);
+    });
+
+    it('lights every lamp at once under reduced motion, and leaves them dark while motion is on', () => {
+        const opacityOf = (l: ReturnType<typeof lampsIn>[number]) =>
+            (StyleSheet.flatten(l.props.style) as { opacity: number }).opacity;
+        mockFrozen.value = true;
+        const still = lampsIn(mount(vm, way).r);
+        expect(still.length).toBeGreaterThan(0);
+        for (const l of still) expect(opacityOf(l)).toBe(1);
+        mockReduced.value = false;
+        clearCameraMemory();
+        const moving = lampsIn(mount(vm, way).r);
+        expect(moving.length).toBe(still.length);
+        for (const l of moving) expect(opacityOf(l)).toBe(0);
     });
 
     it('marks the goal, and draws nothing with no way', () => {
