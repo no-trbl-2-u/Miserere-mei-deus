@@ -15,6 +15,8 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-27 | #2444 | head 4bb725f5 | mobile | mutation dry run failed | failed (exit 1): 00:46:04 (4319) ERROR DryRunExecutor One or more tests failed in the initial test run: 00:46:04 (4319) ERROR Stryker There were failed tests in the initial test run.; failing: the eye lights the way to the first errand a touch lights every step to the camp, and a second puts them out, the eye lights the way to the first errand a touch closes the map's description, which hangs over the lamps, the eye lights the way to the first errand the lamps stay lit behind the travel panel, and go out on arriving at anot... | - |
+| 2026-12-27 | #2444 | 52022610839 | verify-mobile | cancelled by re-stamp | a visual: re-stamp commit landed mid-run | - |
 | 2026-12-26 | #2444 | head e213ee96 | mobile | mutation dry run failed | failed (exit 1): 23:11:33 (4223) ERROR DryRunExecutor One or more tests failed in the initial test run: 23:11:33 (4223) ERROR Stryker There were failed tests in the initial test run.; failing: the eye lights the way to the first errand a touch lights every step to the camp, and a second puts them out, the eye lights the way to the first errand the lamps stay lit behind the travel panel, and go out on arriving at anot... | - |
 | 2026-12-26 | #2425 | head 17b1ebab | mobile | mutation over budget | over budget (899s): 88 of 382 tested, 15 survived | - |
 | 2026-12-26 | #2425 | head 1dbd8d85 | mobile | mutation over budget | over budget (898s): 39 of 313 tested, 6 survived | - |
