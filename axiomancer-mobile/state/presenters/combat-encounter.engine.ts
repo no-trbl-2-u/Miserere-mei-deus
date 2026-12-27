@@ -1014,7 +1014,6 @@ export const COMBAT_CARD_DETAIL_DISMISS_A11Y = 'Dismiss card detail';
 export const COMBAT_PILGRIM_DISMISS_A11Y = 'Dismiss pilgrim details';
 /** The category badge pinned to the foot of each info plaque; the scrim's
  *  spoken label leads with the same word. */
-export const COMBAT_BADGE_SIGNATURE = 'SIGNATURE';
 export const COMBAT_BADGE_COMBO = 'COMBO';
 export const COMBAT_BADGE_GLOSSARY = 'GLOSSARY';
 
@@ -2641,20 +2640,6 @@ function scaledCardVM(uid: string, card: CombatCard, stats: PlayerStats): Combat
             detail: detailStats(card, sourceCard),
             flavor: sourceCard?.description || null,
         };
-}
-
-/**
- * The signature info popup's lines, in reading order. A refused rune leads
- * with its reason (the news), above the gloss; a rune short of Conviction
- * keeps the reason on the cost line, as it always has.
- */
-export function signatureInfoLines(s: CombatSignatureVM): { lead: string | null; meta: string } {
-    const refused = !s.affordable && !!s.refused;
-    const short = !s.affordable && !refused;
-    return {
-        lead: refused ? (s.reason ?? null) : null,
-        meta: `consumes ◆ ${s.cost} conviction${short ? ` — ${s.reason ?? 'you have too little'}` : ''}`,
-    };
 }
 
 const SIG_ICON: Record<SignatureSkill['kind'], string> = {

@@ -142,6 +142,16 @@ function log(msg) { console.log(`combat-round-e2e: ${msg}`) }
 const SIGNET_RELIC = 'relic-bleeding-signet'
 const SIGNET_SIGNATURE = 'sig-bleeding-signet'
 
+/** A Signature skill is spent by a hold of 1000 ms (`SKILL_HOLD_MS`), plus room for a slow frame. */
+const SKILL_HOLD_MS = 1300
+
+/** The Conviction the chip shows, or null when it is not on screen. */
+async function readConviction(page) {
+    const label = await page.getByTestId('combat-conviction').getAttribute('aria-label', { timeout: 1000 }).catch(() => null)
+    const n = Number.parseInt(label ?? '', 10)
+    return Number.isNaN(n) ? null : n
+}
+
 /**
  * The signature runes on the board, by id. Counts `combat-signature-<id>`
  * elements only: the `combat-signature-bar` container and the
@@ -399,7 +409,7 @@ async function stageByTwoTaps(page, sink, card, at) {
 
 /**
  * Play a single round the way a player does: stage → power → APPLY (as many
- * cards as the tray can pay for), fire an affordable signature, END PHASE,
+ * cards as the tray can pay for), hold an affordable signature, END PHASE,
  * ride the enemy turn. Returns a short account of what actually happened so a
  * clean-but-inert run cannot masquerade as coverage.
  */
@@ -523,23 +533,33 @@ async function playRound(page, sink, seed, round, foe) {
     //     shares the `combat-signature-` prefix and carries no aria-label, so a
     //     naive prefix match selects it and force-clicks a dead spot on the
     //     board. Filter it out by name.
-    //   * affordability lives at the END of the label as `— Need N ◆ Conviction`
-    //     (`CombatBoard.tsx`), so only a trailing "Need … Conviction" means
-    //     unaffordable; a bare em dash inside a description does not.
+    //   * a skill that cannot be spent says so at the END of its label, after an
+    //     em dash (`signatureA11y`): "Needs 4. You have 2." or "refused: ...". A
+    //     bare em dash inside a description does not.
     const sigs = await page.locator('[data-testid^="combat-signature-"]').evaluateAll((ns) => ns
         .map((n) => ({
             id: (n.getAttribute('data-testid') ?? '').replace('combat-signature-', ''),
             label: n.getAttribute('aria-label') ?? '',
         }))
         .filter((s) => s.id !== 'bar' && s.label.length > 0)
-        .map((s) => ({ ...s, affordable: !/Need\s+\d+\s*◆?\s*Conviction/i.test(s.label) })))
+        .map((s) => ({ ...s, affordable: !/— (refused: |Needs \d+\. You have \d+\.$)/.test(s.label) })))
     const sig = FIRE_SIGNATURES ? sigs.find((s) => s.affordable) : undefined
     if (sig) {
-        await page.getByTestId(`combat-signature-${sig.id}`).click({ force: true, timeout: 2000 }).catch(() => {})
+        // A hold of about a second spends it; the Conviction chip shows the price paid.
+        const before = await readConviction(page)
+        await page.getByTestId(`combat-signature-${sig.id}`).hover({ force: true, timeout: 2000 }).catch(() => {})
+        await page.mouse.down()
+        await page.waitForTimeout(SKILL_HOLD_MS)
+        await page.mouse.up()
         await page.waitForTimeout(300)
-        await assertAlive(page, sink, at(`firing signature ${sig.id}`))
-        acted.signature++
-        acted.fired.push(sig.id)
+        await assertAlive(page, sink, at(`spending signature ${sig.id}`))
+        const after = await readConviction(page)
+        if (before !== null && after !== null && after < before) {
+            acted.signature++
+            acted.fired.push(sig.id)
+        } else {
+            log(`${at(`holding signature ${sig.id}`)}: Conviction went from ${before} to ${after}, nothing spent`)
+        }
     }
 
     // END PHASE — the enemy acts.

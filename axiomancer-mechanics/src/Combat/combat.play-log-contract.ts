@@ -43,7 +43,7 @@ export const COMBAT_EVENT_KINDS = [
 
 /**
  * The screen events the combat panel adds to a fight's stream. The first three
- * name a card; `ui-signature-refused` (phase LR1g) is a tap on a signature the
+ * name a card; `ui-signature-refused` (phase LR1g) is a try at a signature the
  * engine would not cast, with the refusal's reason.
  */
 export const PLAY_LOG_UI_EVENT_KINDS = ['ui-staged', 'ui-unstaged', 'ui-detail-opened', 'ui-signature-refused'] as const;
