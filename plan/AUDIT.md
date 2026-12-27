@@ -67,6 +67,69 @@
 
 ## Pending
 
+### [ ] [tests] `quest.screen.test.tsx:1`: No screen test mounts the quest offer, the post-fight victory offer or the elite upgrade… (PR #2430 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2430 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2430#issuecomment-8110396343). `axiomancer-mobile/state/e2e/quest.screen.test.tsx:1`: [tests] No screen test mounts the quest offer, the post-fight victory offer or the elite upgrade (`CombatEncounterPanel.tsx`) with worn gear and checks the printed numbers. Only `card-reward.PB1d.screen.test.tsx` does. The A20 engine test and the source guard prove `cardVMsFor`, not that each call site passes the saved player.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `spare-reward.engine.test.ts:48`: The spare-gift case builds the player with default (empty) equipment, so it passes if the presenter… (PR #2430 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2430 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2430#issuecomment-8110396343). `axiomancer-mobile/state/presenters/__tests__/spare-reward.engine.test.ts:48`: [tests] The spare-gift case builds the player with default (empty) equipment, so it passes if the presenter ignored worn gear.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `DiceShelf.tsx:51`: `shelfRows` budgets the board width as if centred, but the board is offset (15 left, 31 right of… (PR #2447 review, 2026-12-27)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/components/combat/encounter/DiceShelf.tsx:51`: [a3:logic] `shelfRows` budgets the board width as if centred, but the board is offset (15 left, 31 right of the dice row); with squeezed gaps (5 dice at 390) its right edge lands on the screen edge, a 0 margin against the intended 8.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `CombatEncounterPanel.tsx:1470`: The drag ghost greys on `diceRolled && cardStuck` without waiting for `diceLanded`, so it can… (PR #2447 review, 2026-12-27)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1470`: [control] The drag ghost greys on `diceRolled && cardStuck` without waiting for `diceLanded`, so it can disagree with the hand card (`stuckOf`) during the roll.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `play-hints.engine.test.tsx:55`: Hint test only feeds hand-set facts; the `signReads` wiring at `CombatBoard.tsx:1743` is not… (PR #2447 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/state/e2e/play-hints.engine.test.tsx:55`: [tests] Hint test only feeds hand-set facts; the `signReads` wiring at `CombatBoard.tsx:1743` is not covered.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.intent-slip.test.tsx:83`: Slip label plus `announceForAccessibility` and the sign label are not asserted against double… (PR #2447 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.intent-slip.test.tsx:83`: [tests] Slip label plus `announceForAccessibility` and the sign label are not asserted against double speech; no test for the sign `accessibilityHint` or `expanded` state.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `useSkillHold.ts:92`: The 200 ms JS timer and the native Tap `maxDuration(200)` use different clocks; a tap released at… (PR #2448 review, 2026-12-27)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2448 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2448#issuecomment-8110358543). `axiomancer-mobile/components/combat/encounter/useSkillHold.ts:92`: [control] The 200 ms JS timer and the native Tap `maxDuration(200)` use different clocks; a tap released at about 150-200 ms can lose the race, flash "Let go early", then have `onTap` close the details. No test covers this order.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.signature-hold.test.tsx:131`: A6 "full hold spends once" calls the gesture handlers by hand; the real `LongPress` config… (PR #2448 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2448 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2448#issuecomment-8110358543). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.signature-hold.test.tsx:131`: [tests] A6 "full hold spends once" calls the gesture handlers by hand; the real `LongPress` config (`minDuration`, `maxDistance` / `SKILL_HOLD_DRIFT`) is never rendered or tested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.signature-hold.test.tsx:150`: The "slides off" case only calls `onFinalize`; no finger moves, so sliding off and the 22-point… (PR #2448 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2448 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2448#issuecomment-8110358543). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.signature-hold.test.tsx:150`: [tests] The "slides off" case only calls `onFinalize`; no finger moves, so sliding off and the 22-point drift are not exercised.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `CombatBoard.tsx:1360`: `stageFromHand` decides 'stand' from `cardStuck` alone, but the grey face and tag (`stuckOf`, line… (PR #2442 review, 2026-12-27)
 - category: finding
 - impact: 5
