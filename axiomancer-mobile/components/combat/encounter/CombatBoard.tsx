@@ -439,11 +439,14 @@ export const STAND_SCALE = 1.06;
 export const STAND_RISE = 10;
 /** The height a card in the middle of the resting fan lies at, and a standing one keeps. */
 export const FAN_REST_Y = 2;
-/** The least of a covered card that shows while another stands. */
+/** The least of a covered card that shows while another stands, for as many
+ *  cards as the screen has room to show that much of. */
 export const STAND_MIN_SLIVER = 20;
 /** The parted fan's edge inset: its cards lie level, so only the FREE pill's
  *  overhang needs the room. */
 export const STAND_EDGE = 8;
+/** How far a standing card's FREE pill reaches past its left edge. */
+export const STAND_PILL_LEFT = 6 * STAND_SCALE;
 
 /**
  * Part the fan round the standing card so the whole of it can be read.
@@ -452,7 +455,8 @@ export const STAND_EDGE = 8;
  * Output: how far each card moves sideways from where {@link handFanLayout}
  * lays it. Cards before the standing one show their left edge, cards after it
  * start at its right edge, and each shows the same width, never under
- * `STAND_MIN_SLIVER`. The last card has none over it, so it lies whole and
+ * `STAND_MIN_SLIVER` unless a very full hand would then leave the screen. The
+ * last card has none over it, so it lies whole and
  * the parted fan stays on the screen.
  */
 export function standingFanLayout(screenW: number, n: number, standing: number): number[] {
@@ -463,8 +467,10 @@ export function standingFanLayout(screenW: number, n: number, standing: number):
     const whole = standing === n - 1 ? standW : standW + HAND_CARD_W;
     const covered = standing === n - 1 ? n - 1 : n - 2;
     const room = screenW - STAND_EDGE * 2 - whole;
+    // A full hand may use the edge inset too, down to the FREE pill's overhang.
+    const least = Math.min(STAND_MIN_SLIVER, (screenW - STAND_PILL_LEFT * 2 - whole) / Math.max(1, covered));
     const shown = covered > 0
-        ? Math.min(HAND_CARD_W + HAND_FAN_GAP, Math.max(STAND_MIN_SLIVER, room / covered))
+        ? Math.min(HAND_CARD_W + HAND_FAN_GAP, Math.max(least, room / covered))
         : 0;
     const left = (screenW - whole - covered * shown) / 2;
     return Array.from({ length: n }, (_, i) => {

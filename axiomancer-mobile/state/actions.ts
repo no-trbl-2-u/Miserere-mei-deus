@@ -119,16 +119,16 @@ import {
     chooseBlacksmithIronAction,
     confirmBlacksmithIronAction,
     pickBlacksmithIronWeaponAction,
-    claimBlacksmithOutcomeAction,
+    settleBlacksmithAction,
     continueBlacksmithCardAction,
     honeBlacksmithAction,
-    leaveBlacksmithAction,
+    undoBlacksmithAction,
     pickBlacksmithCardUpgradeAction,
     startBlacksmithForgingAction,
     swapBlacksmithAction,
     temperBlacksmithAction,
     type BeginBlacksmithOptions,
-    type ClaimBlacksmithResult,
+    type SettleBlacksmithResult,
 } from './blacksmith/store-actions';
 import {
     buyVillageCardAction,
@@ -137,7 +137,7 @@ import {
     restAtVillageAction,
     type VillageCounterResult,
 } from './village/store-actions';
-import type { DieGearColor, MapEventPayload } from '@mechanics';
+import type { BlacksmithBillLineId, DieGearColor, MapEventPayload } from '@mechanics';
 import {
     applyPlayerTierPresetAction,
     type ApplyPlayerTierPresetResult,
@@ -586,21 +586,21 @@ export interface AppActions {
 
     // -----------------------------------------------------------------
     // Blacksmith encounter ("The Anvil" — see state/blacksmith/). Phase
-    // order: intro → forging ⇄ card → outcome → done. Seeds from the
-    // player's rail + wallet; claim writes the rail and deducts the spend.
+    // order: intro → forging → done, with each thing bought held on a bill.
+    // Seeds from the player's rail + wallet; settling pays the bill.
     // -----------------------------------------------------------------
 
     /** Start an anvil visit from the player's rail + wallet. False if one is open. */
     beginBlacksmith: (options?: BeginBlacksmithOptions) => boolean;
     /** The anvil acknowledged: intro → forging. */
     startBlacksmithForging: () => void;
-    /** HONE a die (add a mana face): forging → card (success or loud refusal). */
+    /** HONE a die (add a mana face): onto the bill, or a loud refusal. */
     honeBlacksmith: (color: DieGearColor) => void;
-    /** TEMPER a die (mana face → special face): forging → card. */
+    /** TEMPER a die (mana face → special face): onto the bill, or a loud refusal. */
     temperBlacksmith: (color: DieGearColor) => void;
-    /** SWAP an offered variant gear piece in for its die: forging → card. */
+    /** SWAP an offered variant gear piece in for its die: onto the bill, or a loud refusal. */
     swapBlacksmith: (variantId: string) => void;
-    /** Acknowledge the open result/refusal flash: card → forging. */
+    /** Acknowledge the open refusal: card → forging. */
     continueBlacksmithCard: () => void;
     /** Open the anvil's card upgrade (once a visit). forging → upgrade-pick or a refusal card. */
     chooseBlacksmithCardUpgrade: () => void;
@@ -613,10 +613,10 @@ export interface AppActions {
     pickBlacksmithIronWeapon: (weaponId: string, worn: boolean) => void;
     cancelBlacksmithIron: () => void;
     confirmBlacksmithIron: () => void;
-    /** Leave the anvil, sealing the ledger: forging → outcome. */
-    leaveBlacksmith: () => void;
-    /** Confirm the ledger; writes the rail, deducts the spend, persists. */
-    claimBlacksmithOutcome: () => ClaimBlacksmithResult;
+    /** Take back the last work on one line of the bill. */
+    undoBlacksmith: (line: BlacksmithBillLineId) => void;
+    /** Pay the bill and close the visit in one step; persists. */
+    settleBlacksmith: () => SettleBlacksmithResult;
     /** Clear the anvil without applying anything (dev / escape hatch). */
     abandonBlacksmith: () => void;
 
@@ -1027,8 +1027,8 @@ export function createAppActions(store: AppStore): AppActions {
         pickBlacksmithIronWeapon: (weaponId, worn) => pickBlacksmithIronWeaponAction(store, weaponId, worn),
         cancelBlacksmithIron: () => cancelBlacksmithIronAction(store),
         confirmBlacksmithIron: () => confirmBlacksmithIronAction(store),
-        leaveBlacksmith: () => leaveBlacksmithAction(store),
-        claimBlacksmithOutcome: () => claimBlacksmithOutcomeAction(store),
+        undoBlacksmith: (line) => undoBlacksmithAction(store, line),
+        settleBlacksmith: () => settleBlacksmithAction(store),
         abandonBlacksmith: () => abandonBlacksmithAction(store),
         restAtVillage: () => restAtVillageAction(store),
         buyVillageCard: (cardId) => buyVillageCardAction(store, cardId),
