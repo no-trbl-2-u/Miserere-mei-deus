@@ -212,3 +212,7 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - What a held face says comes from `BOARD_GLOSSARY` and `specialFaceText`, so the anvil no longer names a Conviction payload.
 - The bench's fit is computed by `benchLayout`, and the act 1 walk measures it in a browser at 390 by 844 and 360 by 740, with an empty bill and with work on each die.
 - The new words are drafts, listed in the pull request for T.
+
+- `cardStuck(card, dice)` gives the reason or null, and `resolveCardDrop` answers `stand` for it. `refuse` is gone.
+- iOS draws no grayscale filter here, so `GreyCard` lays a dark wash there.
+- "Tangled: needs a die" was not built: a grey-stance card takes any die, so it is never tangled.

@@ -1129,3 +1129,4 @@
 - 2026-12-26 · 342.8 (alias: PK1h) · A card with nothing left to discard says so · be406284..af2e839c (#2440)
 - 2026-12-26 · 344.13 (alias: PT1m) · The spared end shows the gift and the card left · 6cc34874..354184f2 (#2425)
 - 2026-12-26 · 344.7 (alias: PT1g) · All four dice lie open on one bench · 8b494177..cfbf3f90 (#2428)
+- 2026-12-26 · 344.2 (alias: PT1b) · A card you cannot play goes grey and says why · b4819e27..763054ea (#2441)
