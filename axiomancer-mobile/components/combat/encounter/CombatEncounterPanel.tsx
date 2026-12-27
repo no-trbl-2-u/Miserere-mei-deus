@@ -864,6 +864,7 @@ export function CombatEncounterPanel({
     const lastDragRef = useRef<DragPayload | null>(null);
     if (ghostDrag) lastDragRef.current = ghostDrag;
     const ghostPayload = ghostDrag ?? lastDragRef.current;
+    const ghostStuck = vm.diceRolled && ghostPayload?.type === 'card' ? cardStuck(ghostPayload.card, vm.dice) : null;
 
     if (!vm) {
         return <View style={styles.root} testID="combat-encounter-empty" />;
@@ -1428,10 +1429,10 @@ export function CombatEncounterPanel({
                     {ghostPayload.type === 'card' ? (
                         // The dragged card keeps its real face, and says why its die line is shut.
                         <>
-                            <GreyCard on={vm.diceRolled && cardStuck(ghostPayload.card, vm.dice) !== null}>
+                            <GreyCard on={ghostStuck !== null}>
                                 <CombatCardFace card={ghostPayload.card} width={HAND_CARD_W} height={HAND_CARD_H} struck={struckDiscard(ghostPayload.card)} />
                             </GreyCard>
-                            <CardTag text={cardTagText(ghostPayload.card)} />
+                            <CardTag text={ghostStuck ?? cardTagText(ghostPayload.card)} />
                         </>
                     ) : (
                         <>
