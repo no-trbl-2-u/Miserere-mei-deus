@@ -13,7 +13,7 @@
  */
 
 import React from 'react';
-import { AccessibilityInfo, View } from 'react-native';
+import { AccessibilityInfo, StyleSheet, View } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { State } from 'react-native-gesture-handler';
@@ -23,8 +23,10 @@ import { rollEncounterDice, type CombatEncounterState } from '@mechanics';
 import { CombatBoard, type CombatBoardProps, type DragController } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { PAID_RISE_MS, SCRAP_BOX_H, SCRAP_BOX_W } from '@/components/combat/encounter/ScrapBox';
+import { SCRAP_BOX_COPY } from '@/components/combat/encounter/scrap-box.copy';
 import { buildCombatViewModel, PROGRAM_COPY, type CombatCardVM } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
+import { textWidth } from '@/test-utils/fontAdvance';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 const CARDS = ['grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-ward'];
@@ -85,6 +87,21 @@ describe('the box', () => {
         renderBoard(over, lifted());
         expect(screen.getByTestId('combat-scrap-here').props.children).toBe('SCRAP HERE');
         expect(left()).toBe(says);
+    });
+
+    it('its words fit inside its border on one line each', () => {
+        renderBoard({ conviction: 12, scrapsThisTurn: 0 }, lifted());
+        const styleOf = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style);
+        const wide = (id: string, text: string) => textWidth(styleOf(id).fontFamily!, text, styleOf(id).fontSize!) + 1;
+        const { borderWidth, paddingHorizontal } = styleOf('combat-scrap-box');
+        const inner = SCRAP_BOX_W - 2 * (borderWidth as number) - 2 * (paddingHorizontal as number);
+        expect(wide('combat-scrap-here', SCRAP_BOX_COPY.here)).toBeLessThanOrEqual(inner);
+        // Both ends of the top row are set in the same type.
+        for (const says of [SCRAP_BOX_COPY.left(2), SCRAP_BOX_COPY.trades]) {
+            expect(wide('combat-scrap-left', '◆ 12') + wide('combat-scrap-left', says)).toBeLessThanOrEqual(inner);
+        }
+        expect(styleOf('combat-scrap-left').lineHeight! + styleOf('combat-scrap-here').lineHeight!)
+            .toBeLessThanOrEqual(SCRAP_BOX_H - 2 * (borderWidth as number));
     });
 
     it('stays shut for a Curse, and for a card lifted back off the board', () => {
