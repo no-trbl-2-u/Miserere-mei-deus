@@ -38,7 +38,7 @@ import {
 
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
 import { FreeMarkLegend } from '@/components/combat/encounter/FreeFaceMark';
-import { CombatBoard, CombatCardFace, OutcomeText, HAND_CARD_W, HAND_CARD_H, type DragController, type DragPayload, type Rect } from '@/components/combat/encounter/CombatBoard';
+import { CardTag, cardStuck, CombatBoard, CombatCardFace, GreyCard, OutcomeText, HAND_CARD_W, HAND_CARD_H, type DragController, type DragPayload, type Rect } from '@/components/combat/encounter/CombatBoard';
 import { useDragInterruptRecovery } from '@/components/combat/encounter/useDragInterruptRecovery';
 import { startDragSpan, type DragSpanEnd, type DragSpanKind, type DragSpanOutcome } from '@/lib/monitoring';
 import { type CombatFx } from '@/components/combat/encounter/CombatCombatantPane';
@@ -58,13 +58,14 @@ import { RevealGround } from '@/components/combat/encounter/RevealGround';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
 import { buildRevealVM } from '@/state/presenters/encounter-reveal.engine';
+import { struckDiscard } from '@/state/presenters/paid-line.engine';
 import { fightRecorder } from '@/lib/fightRecorder';
 import { getEncounterEnemyArt } from '@/assets/images/enemies';
 import {
-    buildCombatViewModel, cardVMsFor, effectTipMeta, STANCE_COLORS,
-    selectCombatLogHistory, NO_DANGERS_SEEN, signatureInfoLines, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
+    buildCombatViewModel, cardTagText, cardVMsFor, effectTipMeta, STANCE_COLORS,
+    selectCombatLogHistory, NO_DANGERS_SEEN, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
-    COMBAT_BADGE_SIGNATURE, COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, boardGlossA11yParts,
+    COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, boardGlossA11yParts,
     type CombatCardVM, type CombatEffectChipVM, type CombatSignatureVM,
 } from '@/state/presenters/combat-encounter.engine';
 import { dismissA11y } from '@/state/presenters/a11y-labels';
@@ -415,8 +416,6 @@ export function CombatEncounterPanel({
     const detailOpenedAt = useRef(0);
     const [tipEffect, setTipEffect] = useState<CombatEffectChipVM | null>(null);
     // Signature-rune info popup (long-press / unaffordable tap) + pilgrim modal.
-    const [sigInfo, setSigInfo] = useState<CombatSignatureVM | null>(null);
-    const sigLines = sigInfo ? signatureInfoLines(sigInfo) : null;
     const [pilgrimOpen, setPilgrimOpen] = useState(false);
     // Deckbuilder reward — rolled once on victory, claimed before the summary.
     // The offer lives in the STORE, not here, so navigating away mid-draft
@@ -687,11 +686,10 @@ export function CombatEncounterPanel({
         unstageUid(uid);
         if (!mercyCheckOpen(screenRef.current.live)) learn('scrap');
     }, [apply, unstageUid, learn]);
-    // A tap on a rune that cannot fire opens its info and is a refused tap in the
-    // play log (LR1g); a long-press opens the same info and is not.
-    const onSignatureInfo = useCallback((s: CombatSignatureVM, tapped?: boolean) => {
-        setSigInfo(s);
-        if (tapped && screenRef.current.persistOutcome) fightRecorder.signatureRefused(s.id, s.reason ?? 'refused');
+    // A hold on a skill that cannot be spent is logged as refused in the play log
+    // (LR1g); a tap that only reads it is not.
+    const onSignatureRefused = useCallback((s: CombatSignatureVM) => {
+        if (screenRef.current.persistOutcome) fightRecorder.signatureRefused(s.id, s.reason ?? 'refused');
     }, []);
     const onSignature = useCallback((id: string) => apply((s) => playSignatureSkill(s, id).state), [apply]);
     // The Toll-Keeper's toll (phase EN1l): a refusal fizzles into the log in the engine's words.
@@ -910,7 +908,7 @@ export function CombatEncounterPanel({
                     onInspect={onInspect}
                     onChip={setTipEffect}
                     onGloss={onGloss}
-                    onSignatureInfo={onSignatureInfo}
+                    onSignatureRefused={onSignatureRefused}
                     onPlayerInspect={onPlayerInspect}
                     onMomentumInfo={onMomentumInfo}
                     fx={fx}
@@ -1146,7 +1144,7 @@ export function CombatEncounterPanel({
                         testID="combat-effect-tip"
                         onPress={() => setTipEffect(null)}
                         accessibilityRole="button"
-                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, effectTipMeta(tipEffect))}
+                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, tipEffect.note, effectTipMeta(tipEffect))}
                     >
                         <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }]}>
                             {/* corner brackets */}
@@ -1159,6 +1157,7 @@ export function CombatEncounterPanel({
                                 {tipEffect.glyph.label.toUpperCase()}
                             </Text>
                             {tipEffect.gloss && <Text style={styles.tipGloss}>{tipEffect.gloss}</Text>}
+                            {tipEffect.note ? <Text style={styles.tipMeta} testID="combat-effect-tip-note">{tipEffect.note}</Text> : null}
                             {/* A chip with no badge (UNBROKEN, the lamp, the bait) has no stack or clock to print. */}
                             {tipEffect.noBadge ? null : (
                                 <Text style={styles.tipMeta} testID="combat-effect-tip-meta">{effectTipMeta(tipEffect)}</Text>
@@ -1182,43 +1181,6 @@ export function CombatEncounterPanel({
                     </Pressable>
                 );
             })()}
-
-            {/* signature-rune info — long-press (or unaffordable tap) on a rune */}
-            {sigInfo && (
-                <Pressable
-                    style={styles.backdrop}
-                    testID="combat-signature-info"
-                    onPress={() => setSigInfo(null)}
-                    accessibilityRole="button"
-                    accessibilityLabel={dismissA11y(COMBAT_BADGE_SIGNATURE, sigInfo.name, sigLines?.lead, sigInfo.description, sigLines?.meta)}
-                >
-                    <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
-                        <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
-                        <View style={[styles.tipCorner, styles.tipCornerTr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
-                        <View style={[styles.tipCorner, styles.tipCornerBl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
-                        <View style={[styles.tipCorner, styles.tipCornerBr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
-                        <GlyphBurst color={AXM.sulfur} glyph={sigInfo.icon} />
-                        <Text style={[styles.tipName, { color: AXM.sulfur, textShadowColor: AXM.sulfur }]}>{sigInfo.name.toUpperCase()}</Text>
-                        {/* A refused rune leads with why: the reason is the news,
-                          * the gloss is what it would have done. */}
-                        {sigLines?.lead != null && (
-                            <Text style={[styles.tipReason, { color: AXM.blood }]} testID="combat-signature-info-reason">{sigLines.lead}</Text>
-                        )}
-                        <Text style={styles.tipGloss}>{sigInfo.description}</Text>
-                        <Text style={styles.tipMeta}>{sigLines?.meta}</Text>
-                        <View style={styles.tipBadgeWrap} pointerEvents="none">
-                            <Svg width={128} height={30} viewBox="0 0 128 30">
-                                <Polygon points="14,1 114,1 127,15 114,29 14,29 1,15" fill={AXM.panelBg} stroke={AXM.sulfur} strokeWidth={1.5} />
-                            </Svg>
-                            <View style={StyleSheet.absoluteFill}>
-                                <View style={styles.tipBadgeInner}>
-                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>{COMBAT_BADGE_SIGNATURE}</Text>
-                                </View>
-                            </View>
-                        </View>
-                    </View>
-                </Pressable>
-            )}
 
             {/* momentum — how the wheel works */}
             {momentumInfoOpen && (
@@ -1463,8 +1425,13 @@ export function CombatEncounterPanel({
                     style={[styles.ghost, ghostPayload.type === 'card' ? cardGhostStyle : dieGhostStyle]}
                 >
                     {ghostPayload.type === 'card' ? (
-                        // The dragged card keeps its real face.
-                        <CombatCardFace card={ghostPayload.card} width={HAND_CARD_W} height={HAND_CARD_H} />
+                        // The dragged card keeps its real face, and says why its die line is shut.
+                        <>
+                            <GreyCard on={vm.diceRolled && cardStuck(ghostPayload.card, vm.dice) !== null}>
+                                <CombatCardFace card={ghostPayload.card} width={HAND_CARD_W} height={HAND_CARD_H} struck={struckDiscard(ghostPayload.card)} />
+                            </GreyCard>
+                            <CardTag text={cardTagText(ghostPayload.card)} />
+                        </>
                     ) : (
                         <>
                             <CombatDie die={ghostPayload.die} size={DIE_GHOST_SIZE} testID="combat-drag-ghost-die" />
@@ -1560,7 +1527,6 @@ const useStyles = makeStyles((AXM) => ({
     },
     tipGloss: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.parchmentDim, textAlign: 'center', marginTop: 8 },
     tipMeta: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 11, color: AXM.bone, marginTop: 10 },
-    tipReason: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, lineHeight: 18, letterSpacing: 0.4, textAlign: 'center', marginTop: 8 },
     tipBadgeWrap: { position: 'absolute', bottom: -15, alignSelf: 'center', width: 128, height: 30 },
     tipBadgeInner: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     tipBadgeText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12},

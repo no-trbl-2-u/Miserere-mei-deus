@@ -182,3 +182,13 @@ export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = 
     }
     return { size: PAID_LINE_FLOOR, rows: paidLineRows(line, PAID_LINE_FLOOR, room, mode) };
 }
+
+/**
+ * Where the DISCARD a card cannot pay stands in its PAID line (`DISCARD 1`),
+ * or null when the line can pay it or has none. The face strikes it through.
+ */
+export function struckDiscard(card: { face: { paidLine: string }; play?: { paidDiscard: unknown } }): { start: number; end: number } | null {
+    if (!card.play?.paidDiscard) return null;
+    const found = /\bDISCARD\b(?: \d+)?/.exec(card.face.paidLine);
+    return found ? { start: found.index, end: found.index + found[0].length } : null;
+}

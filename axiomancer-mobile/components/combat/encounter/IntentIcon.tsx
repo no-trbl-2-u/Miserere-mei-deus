@@ -5,10 +5,13 @@
  * the damage stake in an attached dark pill — reference-style icon+number
  * chrome, no text label. The label, description, damage and the next-phase
  * preview all live on the accessibility label so nothing is lost to a11y.
+ *
+ * A `phases` foe's sign is one large icon instead, and a button: its press
+ * opens the slip that says what it means (`IntentSlip`).
  */
 
 import React from 'react';
-import { Text, View } from 'react-native';
+import { Pressable, Text, View } from 'react-native';
 
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
@@ -18,6 +21,8 @@ import type { CombatIntentVM } from '@/state/presenters/combat-encounter.engine'
 import {
     INTENT_BLIZZARD_COLOR, intentBlizzardLine, isTelegraphKind, stripThreatPayload,
 } from '@/state/presenters/combat-encounter.engine';
+import { INTENT_SLIP_COPY } from '@/state/presenters/intent-slip.copy';
+import { SIGN_SIZE } from './telegraph-place';
 
 /** One a11y sentence for a fork: condition + both outcomes (+ taken). */
 function branchA11y(branch: NonNullable<CombatIntentVM['branch']>): string {
@@ -25,7 +30,13 @@ function branchA11y(branch: NonNullable<CombatIntentVM['branch']>): string {
         + (branch.taken ? ` It committed to the ${branch.taken === 'then' ? 'conditional' : 'baseline'} path.` : '');
 }
 
-export function IntentIcon({ intent, onPress }: { intent: CombatIntentVM; onPress?: () => void }) {
+export function IntentIcon({ intent, onPress, open = false }: {
+    intent: CombatIntentVM;
+    /** Opens or closes the sign's slip; only a `phases` foe's sign reads it. */
+    onPress?: () => void;
+    /** The slip is open. */
+    open?: boolean;
+}) {
     const styles = useStyles();
     // The badge's look is the place's, never hard-coded here.
     const brass = lookOf('S-03') === 'brass';
@@ -34,18 +45,19 @@ export function IntentIcon({ intent, onPress }: { intent: CombatIntentVM; onPres
     // player has not seen is not spoiled for a screen reader either.
     if (isTelegraphKind(intent.type)) {
         return (
-            <View
+            <Pressable
                 style={styles.wrap}
                 testID="combat-intent"
-                accessible
-                accessibilityRole="text"
+                accessibilityRole="button"
+                accessibilityState={{ expanded: open }}
                 accessibilityLabel={`Enemy intent: ${intent.label}.`}
-                onTouchEnd={onPress}
+                accessibilityHint={INTENT_SLIP_COPY.signHint}
+                onPress={onPress}
             >
                 <View testID="combat-intent-disc" style={[styles.bigDisc, { borderColor: intent.color, backgroundColor: `${intent.color}2e` }]}>
                     <Text style={[styles.bigIcon, { color: intent.color, textShadowColor: intent.color }]} testID="combat-intent-icon">{intent.icon}</Text>
                 </View>
-            </View>
+            </Pressable>
         );
     }
     // Wall-math: `intent.damage` is the authored face value only. The pill
@@ -79,7 +91,6 @@ export function IntentIcon({ intent, onPress }: { intent: CombatIntentVM; onPres
             accessible
             accessibilityRole="text"
             accessibilityLabel={a11y}
-            onTouchEnd={onPress}
         >
             <View
                 style={[styles.disc, brass ? styles.discBare : { borderColor: intent.color, backgroundColor: `${intent.color}2e` }]}
@@ -138,7 +149,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     // The telegraph kinds: 56 against the badge's 36, over half again.
     bigDisc: {
-        width: 56, height: 56, borderRadius: 28, borderWidth: 3,
+        width: SIGN_SIZE, height: SIGN_SIZE, borderRadius: SIGN_SIZE / 2, borderWidth: 3,
         alignItems: 'center', justifyContent: 'center',
     },
     bigIcon: { fontSize: 28, lineHeight: 32, textShadowRadius: 8, textShadowOffset: { width: 0, height: 0 } },

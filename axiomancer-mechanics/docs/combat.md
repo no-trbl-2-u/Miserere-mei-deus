@@ -80,8 +80,10 @@ Rules: [Cards](../../docs/game-model.md#cards) and
 [Dice](../../docs/game-model.md#dice).
 
 **Scrap.** `discardCombatCard(state, uid)` discards a hand card for
-Conviction, paying only up to `SCRAP_CONVICTION_CAP_PER_TURN` per turn.
-Conviction never passes `CONVICTION_CAP`.
+Conviction, paying only up to `SCRAP_CONVICTION_CAP_PER_TURN` per turn and
+never past `CONVICTION_CAP`. `scrapOffer(state)` says how many scraps still pay
+and whether the next one trades first (the Boat-Breaker's Hook); the discard
+pays by the same answer.
 
 **The signature.** `playSignatureSkill(state, id)` spends that signature's
 own `cost` in Conviction (`SignatureSkill.cost`; there is no single price).

@@ -269,7 +269,8 @@ rules.
   refills to 5 each phase. The discard reshuffles when the draw pile empties.
   EXILED cards and Globals in play are out of the cycle.
 - **Scrap:** discarding a card pays +1 Conviction, for the first
-  `SCRAP_CONVICTION_CAP_PER_TURN` = 2 each turn. A Curse cannot be scrapped.
+  `SCRAP_CONVICTION_CAP_PER_TURN` = 2 each turn, and nothing while the pool
+  is full. A Curse cannot be scrapped.
 - **Conviction** is capped at `CONVICTION_CAP` = 12. It is spent only on
   signatures, each at its own cost (`SignatureSkill.cost`,
   `Combat/combat.signature.ts`), one per worn signet relic: The Open Hand
@@ -739,7 +740,7 @@ levels under each lord; their numbers were set against a player at the lord's le
   refused when the purse is short or no card can take another upgrade. Four
   smiths also trade one weapon of their own for 40 shillings and a weapon
   handed over, one a visit (`Items/iron-trade.ts`), offered on the Anvil's
-  screen below the card upgrade.
+  screen on a tab of its own.
 - **Items** are healing potions (`Items/consumable.library.ts`): Minor 10
   VITAE (15 below half), Healing 20 (30), Greater 50 (75).
 - **Is X reachable in play?** `npm run roster-health -w axiomancer-mechanics`
