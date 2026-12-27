@@ -175,3 +175,21 @@ Defaults taken: the sheet covers the page down to the dock; the arch shows "from
 - The list and the wares each open at their top.
 - The foot clears the phone's own bottom bar by 12 points on the card pick and on the village counters. CONTINUE on the victory and defeat screens still sits 20 points up whatever the bar is; not in this chunk.
 - `/devvictory?elite=1&line=long&levelled=1` draws the longest victory page. `npm run e2e:fixture` measures all three screens at 360 by 740 and 390 by 844.
+
+- A won fight that pays an errand now logs the fight first, then the errand.
+- Finishing a chest, a rest or a hazard passes the run log through with the quests, so an errand paid there is kept.
+
+- Seventeen named places keep their plates and every other place its region's default (spec 343, accepted at merge). No layout file changed.
+
+- `resolveCardTap` decides a tap; `stageFromHand` in `CombatBoard.tsx` is the one path for a drop and a second tap. `onBoardTouch` lays the card down on a touch off the hand.
+- The standing card keeps its height and its neighbours sink `STAND_RISE`, so its FREE pill covers no die.
+- `aria-selected` marks the standing card; `accessibilityState` does not reach the web page.
+
+- Both lines are the spec's drafts; T approves them by merging.
+
+- The lettering's credit reads "the launch screen lettering in Uncial Antiqua", new words for T to confirm.
+- Two calls stay on the audit row: the fight sounds that overlap, and the Relics total that went from 0/6 to 0/10.
+
+- The bill's new words are drafts, listed in the pull request for T.
+- The iron's price is paid by the trade itself, so `SettleBlacksmithResult.spent` still leaves it out.
+- With no work on the bill, leaving writes nothing on the player.

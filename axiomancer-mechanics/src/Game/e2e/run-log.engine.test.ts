@@ -13,12 +13,14 @@ import type { GameState, RunLogEntry } from '../types';
 import type { PersistenceAdapter } from '../persistence/types';
 import { FloatEye, QuayCrab } from '../../Enemy/enemy.library';
 import { createMapState } from '../../World/map.registry';
-import { AUTHORED_QUESTLINES } from '../../World/quest.library';
+import { startQuest } from '../../World/quest.engine';
+import { winQuestItems } from '../../World/questline';
+import type { Quest } from '../../World/types';
 import { resolveMapEvent } from '../../World/MapEvents/resolve-map-event';
 import { walkRoadTo } from '../../World/world.reducer';
 import { mockSequentialRng } from '../../test-utils/rng';
 import {
-    registerQuestChainFixture, QUEST_CHAIN_DEF, MAIN_LINE, SIDE_LINE, MAIN_STEP_1, SIDE_STEP_1,
+    registerQuestChainFixture, QUEST_CHAIN_DEF, MAIN_LINE, SIDE_LINE, MAIN_STEP_1, MAIN_STEP_2, SIDE_STEP_1,
 } from '../fixtures/quest-chain.fixture';
 
 beforeAll(registerQuestChainFixture);
@@ -116,7 +118,7 @@ describe('A1: what the run log records', () => {
         expect(runLogFightsWon(store.getState())).toBe(0);
     });
 
-    it('turning in a questline\'s last step logs the errand once, after the fight that filled it', () => {
+    it('turning in a one-step questline logs the errand once, after the fight that filled it', () => {
         let s = accept(arrive(chainStart(), 'side1'), SIDE_LINE, 1);
         s = arrive(fightAt(s, 'w1'), 'side2');
         expect(errands(s)).toEqual([]);
@@ -128,20 +130,44 @@ describe('A1: what the run log records', () => {
         expect(errands(turnIn(s, SIDE_LINE, 1))).toHaveLength(1);
     });
 
-    it('turning in a step that is not the last logs no errand', () => {
+    it('every step logs its errand: one turned in, then one paid by the fight that won it', () => {
         let s = accept(chainStart(), MAIN_LINE, 1);
         s = fightAt(arrive(s, 'cave'), 'elite1');
-        s = turnIn(arrive(s, 'qA'), MAIN_LINE, 1);
-        expect(s.quests.completed).toContain(MAIN_STEP_1);
         expect(errands(s)).toEqual([]);
+        s = turnIn(arrive(s, 'qA'), MAIN_LINE, 1);
+        expect(errands(s)).toEqual([{ kind: 'errand', quest: MAIN_STEP_1 }]);
+
+        s = accept(s, MAIN_LINE, 2);
+        s = fightAt(fightAt(s, 'e2'), 'boss');
+        expect(s.quests.completed).toContain(MAIN_STEP_2);
+        // The fight that paid the step comes before the errand it finished.
+        expect(s.runLog?.slice(-2).map(e => e.kind)).toEqual(['fight', 'errand']);
+        expect(errands(s)).toEqual([
+            { kind: 'errand', quest: MAIN_STEP_1 }, { kind: 'errand', quest: MAIN_STEP_2 },
+        ]);
     });
 
-    // Only `turnInQuestStep` logs an errand: a shipped line ending any other way would log none.
-    it('every authored questline ends on a turn-in, so finishing it logs its errand', () => {
-        for (const line of AUTHORED_QUESTLINES) {
-            const last = line.steps.reduce((a, b) => (b.step > a.step ? b : a));
-            expect([line.id, last.settle]).toEqual([line.id, 'turn-in']);
-        }
+    it('a quest of no questline logs no errand when it is paid', () => {
+        const base = createNewGameState();
+        const quest: Quest = {
+            name: 'A Loose Quest', description: 'Kill one.', mapName: base.world.currentMap.name, reward: 'quest', status: 'available',
+            objectives: [{ id: 'kill', type: 'kill', target: FloatEye.name, description: 'One.', requiredCount: 1, currentCount: 0 }],
+        };
+        const store = createGameStore(textDisk(), { ...base, quests: startQuest(base.quests, quest) });
+        win(store, FloatEye);
+        expect(store.getState().quests.completed).toContain('A Loose Quest');
+        expect(store.getState().runLog?.map(e => e.kind)).toEqual(['fight']);
+    });
+
+    it('working out what a win would pay logs nothing', () => {
+        const s = accept(arrive(chainStart(), 'side1'), SIDE_LINE, 1);
+        const { state: owed, event } = resolveMapEvent({ ...s, world: walkRoadTo(s.world, 'w1') }, () => 0.5);
+        if (event.kind !== 'encounter') throw new Error(`expected a fight, got ${event.kind}`);
+        const fighting = gameReducer(owed, { type: 'START_COMBAT', payload: { target: event.encounter } });
+        const log = fighting.runLog;
+        winQuestItems(fighting);
+        expect(fighting.runLog).toBe(log);
+        expect(errands(fighting)).toEqual([]);
     });
 
     it('a death that ends the run leaves an empty log, on the disk too', () => {

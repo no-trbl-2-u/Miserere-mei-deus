@@ -4,30 +4,35 @@
  *
  * State machine:
  *
- *   intro ──beginBlacksmith──▶ forging ──hone/temper/swap──▶ card ──continueBlacksmithCard──▶ forging
- *                                 │  ▲                                                            │
- *                                 │  └────────────────────────────────────────────────────────────┘
+ *   intro ──beginBlacksmith──▶ forging ──hone/temper/swap/undo──▶ forging
  *                                 │
- *                                 ├──chooseBlacksmithCardUpgrade──▶ upgrade-pick ──pickBlacksmithCardUpgrade──▶ card
+ *                                 ├──chooseBlacksmithCardUpgrade──▶ upgrade-pick ──pickBlacksmithCardUpgrade──▶ forging
  *                                 │                                     └──cancelBlacksmithCardUpgrade──▶ forging
  *                                 │
  *                                 ├──chooseBlacksmithIron──▶ iron-pick ──pickBlacksmithIronWeapon──▶ iron-confirm
  *                                 │                             │                                        │
  *                                 │                             └──cancelBlacksmithIron──▶ forging ◀─────┤
- *                                 │                                              confirmBlacksmithIron──▶ card
+ *                                 │                                                 confirmBlacksmithIron┘
  *                                 │
- *                                 └──leaveBlacksmith──▶ outcome ──claimBlacksmithOutcome──▶ done
+ *                                 ├──(any verb it refuses)──▶ card ──continueBlacksmithCard──▶ forging
+ *                                 │
+ *                                 └──settleBlacksmith──▶ done
  *
  * The engine NEVER reads `GameState`. The host passes the authored payload —
  * the starting rail, the spendable budget, offered variant gear — and applies
- * the outcome (upgraded rail + budget spent) at claim. Cap authority is the
- * shared `validateDieGear` (the SAME check the character-side reducer uses),
- * so a cap-violating upgrade is refused identically here and in the reducer.
- * Refusals are LOUD (a refusal card) and leave the rail + budget untouched.
+ * the outcome (upgraded rail + bill paid) when the visit is settled. Cap
+ * authority is the shared `validateDieGear` (the SAME check the character-side
+ * reducer uses), so a cap-violating upgrade is refused identically here and in
+ * the reducer. Refusals are LOUD (a refusal card) and leave the rail + budget
+ * untouched.
+ *
+ * Nothing is final until the settle. Each thing bought is one entry of
+ * `session.work`; `billOf` reads the list as lines and `undoBlacksmith` takes
+ * back the last entry on one of them.
  *
  * The card upgrade (Phase UP1e) works one card a visit: the engine names the
  * copy and the id it becomes (`nextUpgradeId`), and the host's `replaceCard`
- * swaps it at claim, the same split as the rest site's upgrade.
+ * swaps it, the same split as the rest site's upgrade.
  *
  * Prices are in SHILLINGS. Access is a directly-authored `blacksmith`
  * MapEvent node (`MapEvents/types.ts`), priced by these per-verb tiers.
@@ -38,6 +43,7 @@
 import { seedRng } from './blacksmith.rng';
 import type { SeedInput } from '../seed';
 import {
+    DIE_GEAR_COLORS,
     validateDieGear,
     concreteDefaultRail,
     type DieGearColor,
@@ -48,12 +54,15 @@ import { nextUpgradeId, upgradableCardIds } from '../../Cards/card-upgrades';
 import { getEquipmentPieceById } from '../../Items/equipment.library';
 import type { IronOffer } from '../../Items/iron-trade';
 import type {
+    BlacksmithBillLine,
+    BlacksmithBillLineId,
     BlacksmithCard,
-    BlacksmithCardUpgrade,
+    BlacksmithDieVerb,
     BlacksmithOutcome,
     BlacksmithSession,
     BlacksmithVariantOffer,
     BlacksmithVerb,
+    BlacksmithWork,
 } from './blacksmith.types';
 
 // ---------------------------------------------------------------------------
@@ -81,25 +90,6 @@ export const ANVIL_VERB_PRICING = Object.freeze({
     upgrade: 5,
 });
 
-const VERB_CHROME: Readonly<Record<Exclude<BlacksmithVerb, 'iron'>, { title: string; body: string }>> = Object.freeze({
-    hone: {
-        title: 'THE EDGE TAKES',
-        body: 'The hammer finds the die\'s dead weight and draws it out true. A miss face gives way to live mana.',
-    },
-    temper: {
-        title: 'TEMPERED IN THE DARK',
-        body: 'Quenched and folded, a mana face hardens into something that pays: a new special, and the Conviction it carries.',
-    },
-    swap: {
-        title: 'RE-GEARED',
-        body: 'The old fitting comes off cold; the new one seats with a click the anvil seems to approve of.',
-    },
-    upgrade: {
-        title: 'WORKED SHARPER',
-        body: 'The smith lays the card flat on the anvil and works it until its numbers bite deeper.',
-    },
-});
-
 // ---------------------------------------------------------------------------
 // Lifecycle
 // ---------------------------------------------------------------------------
@@ -125,14 +115,10 @@ export function createBlacksmithSession(
         phase: 'intro',
         rail: cloneRail(rail),
         budget: Math.max(0, budget),
-        spent: 0,
+        work: [],
         variants: variants.map(v => ({ ...v, gear: { ...v.gear } })),
-        honed: 0,
-        tempered: 0,
-        swapped: 0,
         deckCardIds: deckCardIds.slice(),
         upgradableCardIds: upgradableCardIds(deckCardIds),
-        cardUpgrade: null,
         card: null,
         ...(iron ? { iron: { ...iron, weapons: iron.weapons.map(w => ({ ...w })) } } : {}),
         outcome: null,
@@ -162,7 +148,6 @@ export function beginBlacksmith(s: BlacksmithSession): BlacksmithSession {
 function refusalCard(
     verb: BlacksmithVerb,
     color: DieGearColor | null,
-    gear: UpgradeableDieGear | null,
     reason: string,
 ): BlacksmithCard {
     return {
@@ -170,58 +155,28 @@ function refusalCard(
         body: `The smith sets the hammer down. "${reason}."`,
         verb,
         color,
-        cost: 0,
-        gear,
-        cardUpgrade: null,
-        refused: true,
         reason,
     };
 }
 
-function successCard(
-    verb: Exclude<BlacksmithVerb, 'iron'>,
-    color: DieGearColor,
-    gear: UpgradeableDieGear,
-    cost: number,
-): BlacksmithCard {
-    const chrome = VERB_CHROME[verb];
-    return {
-        title: chrome.title,
-        body: chrome.body,
-        verb,
-        color,
-        cost,
-        gear,
-        cardUpgrade: null,
-        refused: false,
-        reason: '',
-    };
+/** Puts one finished work on the bill and holds its price from the budget. */
+function withWork(s: BlacksmithSession, work: BlacksmithWork): BlacksmithSession {
+    return { ...s, budget: s.budget - work.cost, work: [...s.work, work], phase: 'forging' };
 }
 
 /**
- * Applies a validated upgrade: charges `cost`, writes `gear` into the rail,
- * bumps the verb tally, and opens the success card. Assumes the caller has
- * already validated caps + affordability.
+ * Applies a validated upgrade: writes `gear` into the rail and puts the work
+ * on the bill. Assumes the caller has already validated caps + affordability.
  */
 function applyUpgrade(
     s: BlacksmithSession,
-    verb: Exclude<BlacksmithVerb, 'iron'>,
+    verb: BlacksmithDieVerb,
     color: DieGearColor,
     gear: UpgradeableDieGear,
     cost: number,
 ): BlacksmithSession {
     const rail: DieGearRail = { ...s.rail, [color]: gear };
-    return {
-        ...s,
-        rail,
-        budget: s.budget - cost,
-        spent: s.spent + cost,
-        honed: s.honed + (verb === 'hone' ? 1 : 0),
-        tempered: s.tempered + (verb === 'temper' ? 1 : 0),
-        swapped: s.swapped + (verb === 'swap' ? 1 : 0),
-        phase: 'card',
-        card: successCard(verb, color, gear, cost),
-    };
+    return withWork({ ...s, rail }, { verb, color, cost, before: { ...s.rail[color] } });
 }
 
 /** Guard shared by every verb: must be forging, and must afford the price. */
@@ -229,38 +184,37 @@ function refuseUnaffordable(
     s: BlacksmithSession,
     verb: BlacksmithVerb,
     color: DieGearColor,
-    gear: UpgradeableDieGear,
     price: number,
 ): BlacksmithSession | null {
     if (price > s.budget) {
         return {
             ...s,
             phase: 'card',
-            card: refusalCard(verb, color, gear, `you can't cover the ${price} it costs`),
+            card: refusalCard(verb, color, `you can't cover the ${price} it costs`),
         };
     }
     return null;
 }
 
 /**
- * forging → card. HONE a die: add a mana face (−1 miss). Refused loudly at the
+ * HONE a die on the bench: add a mana face (−1 miss). Refused loudly at the
  * 1-miss floor (whiff is never forgeable away) or when unaffordable.
  */
 export function honeBlacksmith(s: BlacksmithSession, color: DieGearColor): BlacksmithSession {
     if (s.phase !== 'forging') return s;
     const gear = s.rail[color];
     const price = ANVIL_VERB_PRICING.hone;
-    const unaffordable = refuseUnaffordable(s, 'hone', color, gear, price);
+    const unaffordable = refuseUnaffordable(s, 'hone', color, price);
     if (unaffordable) return unaffordable;
 
     const candidate: UpgradeableDieGear = { ...gear, manaFaces: gear.manaFaces + 1 };
     const reason = validateDieGear(candidate, color);
-    if (reason) return { ...s, phase: 'card', card: refusalCard('hone', color, gear, reason) };
+    if (reason) return { ...s, phase: 'card', card: refusalCard('hone', color, reason) };
     return applyUpgrade(s, 'hone', color, candidate, price);
 }
 
 /**
- * forging → card. TEMPER a die: upgrade a mana face to a special face
+ * TEMPER a die on the bench: upgrade a mana face to a special face
  * (+1 special, −1 mana). Refused loudly above the special cap, with no mana
  * face to spend, or when unaffordable.
  */
@@ -268,11 +222,11 @@ export function temperBlacksmith(s: BlacksmithSession, color: DieGearColor): Bla
     if (s.phase !== 'forging') return s;
     const gear = s.rail[color];
     const price = ANVIL_VERB_PRICING.temper;
-    const unaffordable = refuseUnaffordable(s, 'temper', color, gear, price);
+    const unaffordable = refuseUnaffordable(s, 'temper', color, price);
     if (unaffordable) return unaffordable;
 
     if (gear.manaFaces < 1) {
-        return { ...s, phase: 'card', card: refusalCard('temper', color, gear, 'no mana face to upgrade') };
+        return { ...s, phase: 'card', card: refusalCard('temper', color, 'no mana face to upgrade') };
     }
     const candidate: UpgradeableDieGear = {
         ...gear,
@@ -280,12 +234,12 @@ export function temperBlacksmith(s: BlacksmithSession, color: DieGearColor): Bla
         manaFaces: gear.manaFaces - 1,
     };
     const reason = validateDieGear(candidate, color);
-    if (reason) return { ...s, phase: 'card', card: refusalCard('temper', color, gear, reason) };
+    if (reason) return { ...s, phase: 'card', card: refusalCard('temper', color, reason) };
     return applyUpgrade(s, 'temper', color, candidate, price);
 }
 
 /**
- * forging → card. SWAP in an offered variant gear piece for its die. The
+ * SWAP in an offered variant gear piece for its die. The
  * variant's `dieColor` decides the target; refused loudly on an unknown offer,
  * an illegal table, or when unaffordable.
  */
@@ -297,11 +251,11 @@ export function swapBlacksmith(s: BlacksmithSession, variantId: string): Blacksm
     const color = offer.gear.dieColor as DieGearColor;
     const gear = { ...offer.gear };
     const price = offer.price ?? ANVIL_VERB_PRICING.swap;
-    const unaffordable = refuseUnaffordable(s, 'swap', color, gear, price);
+    const unaffordable = refuseUnaffordable(s, 'swap', color, price);
     if (unaffordable) return unaffordable;
 
     const reason = validateDieGear(gear, color);
-    if (reason) return { ...s, phase: 'card', card: refusalCard('swap', color, s.rail[color], reason) };
+    if (reason) return { ...s, phase: 'card', card: refusalCard('swap', color, reason) };
     return applyUpgrade(s, 'swap', color, gear, price);
 }
 
@@ -315,7 +269,7 @@ export function swapBlacksmith(s: BlacksmithSession, variantId: string): Blacksm
  * visit, something to upgrade, and the price covered.
  */
 export function blacksmithCardUpgradeRefusal(s: BlacksmithSession): string | null {
-    if (s.cardUpgrade !== null) return 'one card a visit, and that one is done';
+    if (s.work.some(w => w.verb === 'upgrade')) return 'one card a visit, and that one is done';
     if (s.upgradableCardIds.length === 0) return 'nothing you carry can take another upgrade';
     const price = ANVIL_VERB_PRICING.upgrade;
     if (price > s.budget) return `you can't cover the ${price} it costs`;
@@ -330,7 +284,7 @@ export function blacksmithCardUpgradeRefusal(s: BlacksmithSession): string | nul
 export function chooseBlacksmithCardUpgrade(s: BlacksmithSession): BlacksmithSession {
     if (s.phase !== 'forging') return s;
     const reason = blacksmithCardUpgradeRefusal(s);
-    if (reason) return { ...s, phase: 'card', card: refusalCard('upgrade', null, null, reason) };
+    if (reason) return { ...s, phase: 'card', card: refusalCard('upgrade', null, reason) };
     return { ...s, phase: 'upgrade-pick' };
 }
 
@@ -341,10 +295,10 @@ export function cancelBlacksmithCardUpgrade(s: BlacksmithSession): BlacksmithSes
 }
 
 /**
- * upgrade-pick → card. Only a card actually offered (`upgradableCardIds`) is
+ * upgrade-pick → forging. Only a card actually offered (`upgradableCardIds`) is
  * a valid pick; anything else is a silent no-op, the rest site's contract.
- * Charges the price and records the copy and the id it becomes; the real
- * `replaceCard` call is the host's, at claim.
+ * Puts the copy and the id it becomes on the bill; the real `replaceCard`
+ * call is the host's, at the settle.
  */
 export function pickBlacksmithCardUpgrade(s: BlacksmithSession, cardId: string): BlacksmithSession {
     if (s.phase !== 'upgrade-pick') return s;
@@ -352,29 +306,13 @@ export function pickBlacksmithCardUpgrade(s: BlacksmithSession, cardId: string):
     const toCardId = nextUpgradeId(cardId);
     if (toCardId === undefined) return s;
     const reason = blacksmithCardUpgradeRefusal(s);
-    if (reason) return { ...s, phase: 'card', card: refusalCard('upgrade', null, null, reason) };
+    if (reason) return { ...s, phase: 'card', card: refusalCard('upgrade', null, reason) };
 
-    const price = ANVIL_VERB_PRICING.upgrade;
-    const cardUpgrade: BlacksmithCardUpgrade = { fromCardId: cardId, toCardId };
-    const chrome = VERB_CHROME.upgrade;
-    return {
-        ...s,
-        budget: s.budget - price,
-        spent: s.spent + price,
-        cardUpgrade,
-        phase: 'card',
-        card: {
-            title: chrome.title,
-            body: chrome.body,
-            verb: 'upgrade',
-            color: null,
-            cost: price,
-            gear: null,
-            cardUpgrade,
-            refused: false,
-            reason: '',
-        },
-    };
+    return withWork(s, {
+        verb: 'upgrade',
+        cost: ANVIL_VERB_PRICING.upgrade,
+        cardUpgrade: { fromCardId: cardId, toCardId },
+    });
 }
 
 // ---------------------------------------------------------------------------
@@ -387,7 +325,7 @@ export function pickBlacksmithCardUpgrade(s: BlacksmithSession, cardId: string):
  */
 export function blacksmithIronRefusal(s: BlacksmithSession): string | null {
     if (!s.iron) return 'no iron is sold here';
-    if (s.ironTrade) return 'one iron a visit';
+    if (s.work.some(w => w.verb === 'iron')) return 'one iron a visit';
     if (s.iron.carried) return 'you already carry this piece';
     if (s.iron.weapons.length === 0) return 'no weapon to hand over';
     if (s.iron.price > s.budget) return `you can't cover the ${s.iron.price} it costs`;
@@ -396,7 +334,7 @@ export function blacksmithIronRefusal(s: BlacksmithSession): string | null {
 
 function refuseIron(s: BlacksmithSession, reason: string): BlacksmithSession {
     const { ironGiven: _dropped, ...rest } = s;
-    return { ...rest, phase: 'card', card: refusalCard('iron', null, null, reason) };
+    return { ...rest, phase: 'card', card: refusalCard('iron', null, reason) };
 }
 
 /**
@@ -428,63 +366,109 @@ export function cancelBlacksmithIron(s: BlacksmithSession): BlacksmithSession {
 }
 
 /**
- * iron-confirm → card. Holds the price from the visit's budget and records the
- * trade; the swap and the charge are the host's `applyIronTrade`, at claim.
+ * iron-confirm → forging. Puts the trade on the bill and holds its price; the
+ * swap and the charge are the host's `applyIronTrade`, at the settle.
  */
 export function confirmBlacksmithIron(s: BlacksmithSession): BlacksmithSession {
     if (s.phase !== 'iron-confirm' || !s.iron || !s.ironGiven) return s;
     const reason = blacksmithIronRefusal(s);
     if (reason) return refuseIron(s, reason);
     const { pieceId, price } = s.iron;
-    const piece = getEquipmentPieceById(pieceId);
-    if (!piece) return s;
+    if (!getEquipmentPieceById(pieceId)) return s;
     const { ironGiven, ...rest } = s;
+    return withWork(rest, { verb: 'iron', cost: price, ironTrade: { pieceId, price, given: ironGiven } });
+}
+
+// ---------------------------------------------------------------------------
+// The bill
+// ---------------------------------------------------------------------------
+
+/** The bill line a work stands on. */
+function lineIdOf(work: BlacksmithWork): BlacksmithBillLineId {
+    if (work.verb === 'upgrade') return 'card';
+    if (work.verb === 'iron') return 'iron';
+    return work.color;
+}
+
+/** The bill's line order: the dice in rail order, then the card, then the iron. */
+const BILL_ORDER: readonly BlacksmithBillLineId[] = Object.freeze([...DIE_GEAR_COLORS, 'card', 'iron']);
+
+/** One line's works read as one entry; null when nothing was done on it. */
+function billLine(works: readonly BlacksmithWork[]): BlacksmithBillLine | null {
+    const last = works[works.length - 1];
+    if (!last) return null;
+    const cost = works.reduce((sum, w) => sum + w.cost, 0);
+    if (last.verb === 'upgrade') return { id: 'card', cost, cardUpgrade: last.cardUpgrade };
+    if (last.verb === 'iron') return { id: 'iron', cost, ironTrade: last.ironTrade };
+    const count = (verb: BlacksmithDieVerb) => works.filter(w => w.verb === verb).length;
     return {
-        ...rest,
-        budget: s.budget - price,
-        ironTrade: { pieceId, price, given: ironGiven },
-        phase: 'card',
-        card: {
-            title: piece.name,
-            body: piece.description,
-            verb: 'iron',
-            color: null,
-            cost: price,
-            gear: null,
-            cardUpgrade: null,
-            refused: false,
-            reason: '',
-        },
+        id: last.color,
+        cost,
+        honed: count('hone'),
+        tempered: count('temper'),
+        swapped: count('swap'),
+        last: { verb: last.verb, cost: last.cost },
+    };
+}
+
+/**
+ * The unpaid bill: one line for each die worked, one for the card, one for the
+ * iron, so six at most. Empty when nothing was bought.
+ */
+export function billOf(s: BlacksmithSession): BlacksmithBillLine[] {
+    return BILL_ORDER.flatMap(id => billLine(s.work.filter(w => lineIdOf(w) === id)) ?? []);
+}
+
+/** What the bill comes to, in shillings. */
+export function billTotal(s: BlacksmithSession): number {
+    return s.work.reduce((sum, w) => sum + w.cost, 0);
+}
+
+/**
+ * Takes back the last work on one line of the bill, and its shillings. A die's
+ * line goes back one work at a time; the card's and the iron's hold one work,
+ * so they go whole. A line with nothing on it is a silent no-op.
+ */
+export function undoBlacksmith(s: BlacksmithSession, line: BlacksmithBillLineId): BlacksmithSession {
+    if (s.phase !== 'forging') return s;
+    const at = s.work.map(lineIdOf).lastIndexOf(line);
+    const undone = s.work[at];
+    if (!undone) return s;
+    return {
+        ...s,
+        budget: s.budget + undone.cost,
+        work: s.work.filter((_, i) => i !== at),
+        ...('before' in undone ? { rail: { ...s.rail, [undone.color]: { ...undone.before } } } : {}),
     };
 }
 
 // ---------------------------------------------------------------------------
-// Cards & outcome
+// The refusal and the way out
 // ---------------------------------------------------------------------------
 
-/** card → forging. Acknowledges the result flash (success or refusal). */
+/** card → forging. Acknowledges a refusal. */
 export function continueBlacksmithCard(s: BlacksmithSession): BlacksmithSession {
     if (s.phase !== 'card' || s.card === null) return s;
     return { ...s, phase: 'forging', card: null };
 }
 
-/** forging → outcome. Leaves the anvil, sealing the visit's ledger. */
-export function leaveBlacksmith(s: BlacksmithSession): BlacksmithSession {
+/**
+ * forging → done. Pays the bill and closes the visit in one step: the host
+ * writes `outcome` to the player. An empty bill settles for nothing.
+ */
+export function settleBlacksmith(s: BlacksmithSession): BlacksmithSession {
     if (s.phase !== 'forging') return s;
+    const count = (verb: BlacksmithDieVerb) => s.work.filter(w => w.verb === verb).length;
+    const upgrade = s.work.find(w => w.verb === 'upgrade');
+    const iron = s.work.find(w => w.verb === 'iron');
     const outcome: BlacksmithOutcome = {
         rail: cloneRail(s.rail),
-        spent: s.spent,
-        honed: s.honed,
-        tempered: s.tempered,
-        swapped: s.swapped,
-        cardUpgrade: s.cardUpgrade,
-        ...(s.ironTrade ? { ironTrade: s.ironTrade } : {}),
+        spent: billTotal(s) - (iron?.cost ?? 0),
+        honed: count('hone'),
+        tempered: count('temper'),
+        swapped: count('swap'),
+        cardUpgrade: upgrade?.cardUpgrade ?? null,
+        ...(iron ? { ironTrade: iron.ironTrade } : {}),
     };
-    return { ...s, phase: 'outcome', outcome };
-}
-
-/** outcome → done. The host writes the rail to the player and settles the spend. */
-export function claimBlacksmithOutcome(s: BlacksmithSession): BlacksmithSession {
-    if (s.phase !== 'outcome' || s.outcome === null) return s;
-    return { ...s, phase: 'done' };
+    return { ...s, phase: 'done', outcome };
 }
