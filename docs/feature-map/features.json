@@ -544,7 +544,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/state/e2e/blacksmith-forge.VL1e.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/state/e2e/blacksmith-bill.PT1f.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -3243,6 +3243,12 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Game",
+      "file": "axiomancer-mechanics/src/World/quest-way.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Game",
       "file": "axiomancer-mechanics/src/World/questline.ts"
     },
     {
@@ -3550,6 +3556,12 @@
       "from": "route:(tabs)/deck",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
     },
     {
       "kind": "coupling",
@@ -4353,6 +4365,12 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Character",
+      "file": "axiomancer-mobile/components/blacksmith/SmithDie.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Character",
       "file": "axiomancer-mobile/state/presenters/blacksmith.engine.ts"
     },
     {
@@ -4378,6 +4396,12 @@
       "from": "route:blacksmith",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
     },
     {
       "kind": "coupling",
@@ -4594,6 +4618,12 @@
       "from": "route:cache",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
     },
     {
       "kind": "coupling",
@@ -4816,6 +4846,12 @@
       "from": "route:card-reward",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
     },
     {
       "kind": "coupling",
@@ -5284,6 +5320,12 @@
       "from": "route:combat-encounter",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
     },
     {
       "kind": "coupling",
@@ -6711,6 +6753,12 @@
       "kind": "coupling",
       "from": "route:devvictory",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -7509,6 +7557,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -7714,6 +7768,12 @@
       "from": "route:rest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
     },
     {
       "kind": "coupling",
@@ -8290,6 +8350,12 @@
       "from": "route:village/shop",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx"
     },
     {
       "kind": "coupling",

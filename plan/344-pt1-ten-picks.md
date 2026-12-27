@@ -216,11 +216,8 @@ T plays one fight with TANGLE in it, spends a Signature skill, scraps two cards,
 - **A9** The box's number equals what the next scraps would pay, at every count from 0 to 12 Conviction, with and without the Hook.
 - **A10** A card dropped on the box is scrapped and never played, for each place in the hand. No bin shows over the hand. A Curse is refused with its reason.
 - **A11** END shows no number at round 44, 15 at 45, 2 in red at 58 and 0 at 60, and ending round 60 is the defeat. Holding END does not end the turn.
-- **A12** After any mix of works and undos, the bill's sum, the purse and the dice equal a fresh visit that did only what is left. The bill never has more than six lines.
-- **A13** One tap on the button pays exactly the bill and closes the visit. With an empty bill it changes nothing. No control on the screen throws work away without its own cross.
 - **A14** On the bench, tapping any standing face does the trade its look says, for every state a die can reach, and a flat face does nothing. Two taps within half a second hone once and temper never.
 - **A15** The bench, the bill row and the button are whole at 390 by 844 and 360 by 740 with nothing scrolling, in a browser picture, with an empty and a full bill.
-- **A16** The act 1 walk and the bots still work the smith, and spend what they spent before on the same seed.
 - **A17** Closing and reopening the game in the middle of a visit gives the same bill, purse and dice, and paying then charges once. A save from before this change still opens.
 - **A19** The number beside a seal equals the cards of that lane in the deck, upgraded copies too, on the victory screen, a reopened pick, a cache and a quest's offer.
 - **A20** For every card in play and stats from 1 to 12, with and without worn stats, the deck, the shop, both pickers and an offer print the number the fight's hand prints on turn one.
@@ -248,23 +245,21 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 23 open · 1 closed · next A25
+Measure: 20 open · 4 closed · next A25
 
-- [ ] **344.1** A tap on the foe's sign says what it means · S · closes A1, A2 · needs 342.7 · alias: PT1a
+- [ ] **344.1** A tap on the foe's sign says what it means · S · closes A1, A2 · needs — · alias: PT1a
   - Owns: the tap and the slip in `CombatCombatantPane.tsx` and `IntentIcon.tsx`, the new slip component, its words in a copy file, the end-of-turn hint.
-- [ ] **344.2** A card that cannot be played goes grey and says why · M · closes A3, A4, A5 · needs 342.7, 342.8 · alias: PT1b
+- [ ] **344.2** A card that cannot be played goes grey and says why · M · closes A3, A4, A5 · needs 342.8 · alias: PT1b
   - Owns: `cardStuck` and the new verdict in `CombatBoard.tsx`, the grey face, 342.8's tag with its new reasons, TANGLE's span text, `docs/playtest-guides/combat.md`.
-- [ ] **344.3** A Signature skill is spent by a hold · M · closes A6, A7, A8 · needs 342.7 · alias: PT1c
+- [ ] **344.3** A Signature skill is spent by a hold · M · closes A6, A7, A8 · needs — · alias: PT1c
   - Owns: `SignatureColumn`, moved to its own file, the details beside it, the end of the overlay in `CombatEncounterPanel.tsx`, and the combat walk's cast.
-- [ ] **344.4** The Conviction box takes a scrap · M · closes A9, A10 · needs 342.7, 344.3 · alias: PT1d
+- [ ] **344.4** The Conviction box takes a scrap · M · closes A9, A10 · needs 344.3 · alias: PT1d
   - Owns: the box, the drop in `resolveDrop`, the end of the bin, `scrapOffer`, the scrap hint, Conviction's help.
 - [ ] **344.5** END's hourglass runs from round 45 · S · closes A11 · needs — · alias: PT1e
   - Owns: `EndPhaseButton` in `CombatFooterDock.tsx`, `ROUND_LIMIT`, `roundsLeft`, the line a hold opens.
-- [ ] **344.6** The smith has one bill and one way out · M · closes A12, A13, A16 · needs — · alias: PT1f
-  - Owns: the session's work list, undo and settle in `World/Blacksmith/`, the store glue, the foot of `app/blacksmith/index.tsx`, the bots' anvil, the dev skip, the act 1 walk's smith step, the Anvil lines of `docs/game-model.md`.
-- [ ] **344.7** Hone and temper are one bench · M · closes A14, A15 · needs 344.6 · alias: PT1g
+- [ ] **344.7** Hone and temper are one bench · M · closes A14, A15 · needs — · alias: PT1g
   - Owns: the tabs, the bench, the strip, the folded bill and the smith's greeting in `app/blacksmith/` and a new `components/blacksmith/`. Removes the net, the two offer plates and the words only they used.
-- [ ] **344.8** An unpaid bill waits when the game is closed · S · closes A17 · needs 344.6 · alias: PT1h
+- [ ] **344.8** An unpaid bill waits when the game is closed · S · closes A17 · needs — · alias: PT1h
   - Owns: one optional field beside the saved village visit, written after each work, and the smith's reopening. No save version change (footgun `version-bump-deletes-saves`).
 - [ ] **344.10** An offer says how many of that lane you hold · S · closes A19 · needs — · alias: PT1j
   - Owns: the count and its hold in `CombatRewardsOverlay.tsx`, for every screen that uses it.

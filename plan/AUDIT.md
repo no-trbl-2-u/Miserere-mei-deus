@@ -81,6 +81,20 @@
 
 ## Pending
 
+### [ ] [debt] `store-actions.ts:82`: `acceptQuestStepAction` writes back only `quests` and `world`, but `acceptQuestStep` now reaches… (PR #2433 review, 2026-12-26)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2433 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2433#issuecomment-8105550960). `axiomancer-mobile/state/quest/store-actions.ts:82`: [a2:seams][a3:seams][control] `acceptQuestStepAction` writes back only `quests` and `world`, but `acceptQuestStep` now reaches `settleQuestLog`, which logs an errand `runLog` entry. A step that completes at accept (a carry objective already met) loses its Chronicle line; `turnInQuestStepAction` copies `runLog`, this path does not.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hosted-place.ts:26`: The new `runLog` carried by `settledPlace` and the hazard claim write… (PR #2433 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2433 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2433#issuecomment-8105550960). `axiomancer-mobile/state/hosted-place.ts:26`: [tests] The new `runLog` carried by `settledPlace` and the hazard claim write (`hazard/store-actions.ts:394`) is driven by no test in the diff; the memoir test calls `settleQuestLog` directly, so dropping `runLog` from those patches would pass every changed test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `LevelUpModal.tsx:142`: The sheet pads its bottom by `insets.bottom` and the layout subtracts `insetBottom`, but it covers… (PR #2427 review, 2026-12-26)
 - category: finding
 - impact: 5
@@ -2875,7 +2889,7 @@
 - category: content
 - impact: 6
 - ease: 4
-- next: T call on each. (1) Since #2260, a fights-only clear meets the Creditor at level 30, not 31, and half-upgraded Blood Price wins 30% (was 55%), under the boss band (335.4, #2264): accept until Chapter 4, or plot a fix. (2) The Saint's door has no player-level check (`BW_DOOR_LEVEL` is his level only): leave, warn or gate. (3) A Breakwater hazard's scenario and intro lines are written (#2256) but never shown, since the puzzle board skips the route pick: show them or cut them. (4) Many provenance records give "Open source" as the licence and the theme's gives none; the credits sheet prints them as written: T supplies the real terms, then `node scripts/build-credits.mjs`. (5) "About 70%" for the Saint was built as the whole run, a retry after a first loss counted (68%); the first fight alone is 52% (#2266): say which was meant. (6) Against the Saint a hand can fill with Barnacles that cannot be shed (164 of 296 fights reached five or more Curses, 28 of those won): keep or soften. (7) The seven fight sounds (#2259) were picked by name, length and pitch, never heard; "win" plays at 0.75 speed, "win" and "reward" overlap on the victory screen, and "hit" plays on a self-sacrifice (#2265): listen and rule. (8) The Breakwater's four quests are one questline, so the Chronicle shows one finished errand per chapter while the Completed list shows four (#2258): one line or four. (9) The chapter-complete picture's Relics total went from 0/6 to 0/10 in #2261's re-stamp, with no cause in that diff: look once. (10) The Chronicle no longer lists a level gained, a new continent or a dialogue, and a fight row no longer shows XP (#2263; the spec named fights, falls and errands only): say if any should return. (11) The credits line for the app icon reads "Public domain (icons); SIL Open Font License 1.1 (wordmark face)" under Gustave Doré's name (`assets/images/icon.provenance.json`): split the record so the font's licence sits with the font. (12) The music switch does not mute the sound effects; only the effects volume does (#2250): keep, or tie them. (13) The Settings music hint still says "the theme under the road" (`state/presenters/settings.engine.ts`), though fights and hazards now have their own track (#2254): reword or keep. ([loop-call] for T.)
+- next: eleven are settled (spec 343, and the Saint and Barnacle calls by T, 2026-12-26); two are left for T's ears and eyes. (7) The seven fight sounds (#2259) were picked by name, length and pitch, never heard; "win" plays at 0.75 speed, "win" and "reward" overlap on the victory screen, and "hit" plays on a self-sacrifice (#2265): listen and rule. (9) The chapter-complete picture's Relics total went from 0/6 to 0/10 in #2261's re-stamp, with no cause in that diff: look once. ([loop-call] for T.)
 
 ### [x] [debt] Three loose ends the Chapter 1 pilot's builders reported (session ccfe163b, 2026-12-24)
 - category: debt
