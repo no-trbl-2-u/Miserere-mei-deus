@@ -81,6 +81,13 @@
 
 ## Pending
 
+### [ ] [tests] `altarpiece.test.ts:62`: A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover… (PR #2439 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2439 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2439#issuecomment-8107625565). `axiomancer-mobile/components/character/__tests__/altarpiece.test.ts:62`: [tests] A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover a 300-high page with one chip row and one chip row at the phone sizes. No test passes more effects than fit, and `levelup-fit-e2e.mjs` runs with no effects.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `run-driver.test.ts:258`: `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what… (PR #2426 review, 2026-12-27)
 - category: tests
 - impact: 5
