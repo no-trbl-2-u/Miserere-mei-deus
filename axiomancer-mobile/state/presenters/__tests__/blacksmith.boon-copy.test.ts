@@ -5,6 +5,8 @@
  * Conviction payload. The weapon's own payload is worded by `specialFaceText`.
  */
 
+// guard-test: pins the forge copy as it already reads; it passes on the base because the footgun is not yet present, so it guards against a regression.
+
 import { describe, expect, it } from '@jest/globals';
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
