@@ -11,14 +11,20 @@
  * Two-way like the hazard / rest / loot-cache minigames: the engine NEVER
  * reads `GameState`. The host passes an authored payload in — the starting
  * rail, the spendable budget, any offered variant gear — and applies the
- * outcome (the upgraded rail written to `Character.dieGear`, the budget spent)
- * at claim time. Every transition is `(session, …) → session`; invalid calls
- * return the input unchanged; cap-violating or unaffordable upgrades are
- * refused LOUDLY (a refusal card), leaving the rail + budget untouched.
+ * outcome (the upgraded rail written to `Character.dieGear`, the bill paid)
+ * when the visit is settled. Every transition is `(session, …) → session`;
+ * invalid calls return the input unchanged; cap-violating or unaffordable
+ * upgrades are refused LOUDLY (a refusal card), leaving the rail + budget
+ * untouched.
+ *
+ * Everything bought is one entry in `work`, in the order it was done. The bill
+ * and the outcome are both read off that list, and taking an entry back
+ * restores what it changed, so the visit always equals one that did only what
+ * is left on the list.
  *
  * The anvil also works one card a visit (Phase UP1e): the host passes the
  * deck's card ids, the engine names the copy to swap and the id it becomes,
- * and the host's `replaceCard` swaps it at claim.
+ * and the host's `replaceCard` swaps it at the settle.
  */
 
 import type { SeedInput } from '../seed';
@@ -52,27 +58,51 @@ export interface BlacksmithVariantOffer {
     price?: number;
 }
 
-/** A result flash shown between forging decisions (like the loot-cache card). */
+/** A refusal: the anvil said no to a work, and why. */
 export interface BlacksmithCard {
     title: string;
     body: string;
     verb: BlacksmithVerb;
-    /** The die worked on; null for a card upgrade or the iron, which work no die. */
+    /** The die asked for; null for a card upgrade or the iron, which work no die. */
     color: DieGearColor | null;
-    /** Budget spent by this action (0 on a refusal). */
-    cost: number;
-    /** The die's gear AFTER the action (the pre-action gear on a refusal); null for a card upgrade or the iron. */
-    gear: UpgradeableDieGear | null;
-    /** The card upgraded by this action; null for a die verb or a refusal. */
-    cardUpgrade: BlacksmithCardUpgrade | null;
-    /** True when the anvil refused the upgrade (cap violation / unaffordable). */
-    refused: boolean;
-    /** Loud reason when `refused`; '' otherwise. */
+    /** Loud reason. */
     reason: string;
 }
 
+/** The verbs that work a die. */
+export type BlacksmithDieVerb = Exclude<BlacksmithVerb, 'upgrade' | 'iron'>;
+
+/** One thing done this visit and not yet paid for. */
+export type BlacksmithWork =
+    | {
+        verb: BlacksmithDieVerb;
+        color: DieGearColor;
+        cost: number;
+        /** The die's gear just before this work: what taking it back restores. */
+        before: UpgradeableDieGear;
+    }
+    | { verb: 'upgrade'; cost: number; cardUpgrade: BlacksmithCardUpgrade }
+    | { verb: 'iron'; cost: number; ironTrade: IronTrade };
+
+/** Which line of the bill: one for each die, one for the card, one for the iron. */
+export type BlacksmithBillLineId = DieGearColor | 'card' | 'iron';
+
+/** One line of the bill: what was done on it and what it comes to. */
+export type BlacksmithBillLine =
+    | {
+        id: DieGearColor;
+        cost: number;
+        honed: number;
+        tempered: number;
+        swapped: number;
+        /** The work its cross takes back. */
+        last: { verb: BlacksmithDieVerb; cost: number };
+    }
+    | { id: 'card'; cost: number; cardUpgrade: BlacksmithCardUpgrade }
+    | { id: 'iron'; cost: number; ironTrade: IronTrade };
+
 /**
- * The claim-time ledger. The host writes `rail` to `Character.dieGear` and
+ * The paid ledger. The host writes `rail` to `Character.dieGear` and
  * deducts `spent` from the player's budget.
  */
 export interface BlacksmithOutcome {
@@ -83,13 +113,13 @@ export interface BlacksmithOutcome {
     tempered: number;
     swapped: number;
     /**
-     * The card upgrade the host passes to `replaceCard` at claim, or null
-     * when the visit upgraded no card.
+     * The card upgrade the host passes to `replaceCard`, or null when the
+     * visit upgraded no card.
      */
     cardUpgrade: BlacksmithCardUpgrade | null;
     /**
-     * The weapon trade the host passes to `applyIronTrade` at claim, which
-     * charges its price with the swap. Absent when the visit bought no iron.
+     * The weapon trade the host passes to `applyIronTrade`, which charges its
+     * price with the swap. Absent when the visit bought no iron.
      */
     ironTrade?: IronTrade;
 }
@@ -100,37 +130,30 @@ export type BlacksmithPhase =
     | 'upgrade-pick' // choosing the one card to upgrade
     | 'iron-pick'    // choosing the weapon to hand the smith
     | 'iron-confirm' // both pieces named, nothing moved yet
-    | 'card'         // a result / refusal flash is open
-    | 'outcome'      // the ledger
-    | 'done';        // host claimed
+    | 'card'         // a refusal is open
+    | 'done';        // paid and closed
 
 export interface BlacksmithSession {
     phase: BlacksmithPhase;
     /** The working rail — starts from the authored payload (or default). */
     rail: DieGearRail;
-    /** Spendable resource remaining, in shillings (the mobile host maps
-     *  this to `Character.currency` by default). */
+    /** Spendable resource left after the bill, in shillings (the mobile host
+     *  maps this to `Character.currency` by default). */
     budget: number;
-    /** Total spent so far; the host settles this at claim. */
-    spent: number;
+    /** What was done this visit, in order. */
+    work: readonly BlacksmithWork[];
     /** Variant gear pieces on offer this visit (swap targets). */
     variants: readonly BlacksmithVariantOffer[];
-    honed: number;
-    tempered: number;
-    swapped: number;
     /** The deck's card ids going in (`buildCombatDeck` output). */
     deckCardIds: readonly string[];
     /** The distinct deck ids that can take one more upgrade — the picker's choices. */
     upgradableCardIds: readonly string[];
-    /** This visit's card upgrade, once taken; the anvil works one card a visit. */
-    cardUpgrade: BlacksmithCardUpgrade | null;
     card: BlacksmithCard | null;
     /** The smith's iron on offer; absent where this smith sells none. */
     iron?: IronOffer;
     /** The weapon picked for the trade, while it awaits the confirm. */
     ironGiven?: IronTrade['given'];
-    /** This visit's trade, once confirmed; one iron a visit. */
-    ironTrade?: IronTrade;
+    /** The paid ledger, once the visit is settled. */
     outcome: BlacksmithOutcome | null;
     seed: SeedInput;
     rng: BlacksmithRngState;
