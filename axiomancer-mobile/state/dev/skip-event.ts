@@ -627,7 +627,7 @@ function skipCache(store: AppStore, nodeId: string | null): SkipEventResult {
     };
 }
 
-/** Leave the anvil untouched and claim the (empty) ledger. */
+/** Buys nothing, pays whatever the bill holds, and leaves the anvil. */
 function skipBlacksmith(store: AppStore, nodeId: string | null): SkipEventResult {
     for (let guard = 0; guard < 4; guard += 1) {
         const phase = store.getState().blacksmith.session?.phase;

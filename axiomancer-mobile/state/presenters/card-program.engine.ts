@@ -189,6 +189,9 @@ export function programLinesFor(card: Card): { free: string; paid: string } {
 export interface ProgramPlayVM {
     /** Why the FREE line cannot be played now (null = it can). */
     freeBlock: string | null;
+    /** What the foe shuts it with, whatever the card's own cost: `limit`, a cap
+     *  on cards a turn, or `tangle`, its FREE line alone. Null or absent = neither. */
+    shutBy?: 'limit' | 'tangle' | null;
     /** Why the PAID line cannot be played now, die aside (null = it can). */
     paidBlock: string | null;
     /** The SACRIFICE the FREE line cannot pay (`cost`, the player's `vitae`),
@@ -236,6 +239,7 @@ export function programPlayVM(state: CombatEncounterState, uid: string, cardId: 
     const paidOwn = programLineBlock(state, uid, true);
     const paidIsOwn = playLimitBlock(state) === null;
     return {
+        shutBy: !paidIsOwn ? 'limit' : freeBlock !== null && (state.enemyWords?.tangle ?? 0) > 0 ? 'tangle' : null,
         // TANGLE refuses any card's FREE line; a program card adds its own refusals.
         freeBlock,
         // A curfew refuses the PAID line too.

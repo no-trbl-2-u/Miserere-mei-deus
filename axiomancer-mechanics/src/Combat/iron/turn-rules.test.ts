@@ -16,7 +16,7 @@ import type { Equipment } from '../../Items/types';
 import { deepClone } from '../../Utils';
 import {
     discardCombatCard, endTurn, initializeCombatEncounter, playCombatCard,
-    resolveThreatPhase, rollEncounterDice, startTurn,
+    resolveThreatPhase, rollEncounterDice, scrapOffer, startTurn,
 } from '../combat.engine';
 import { advanceMomentumV2, SURGE_DIE_PREFIX } from '../combat.upgradeable-dice';
 import type { CombatEncounterState, CombatEvent, CombatManaDie, WheelStance } from '../combat.encounter.types';
@@ -93,6 +93,48 @@ describe('with no rule piece worn', () => {
         expect(ironRipenReserve(held).reserve[0].pips).toBe(1);
         const surge = ironAdvanceSurge(state, 'heart');
         expect(surge).toEqual({ state, events: [], ...advanceMomentumV2(null, 'heart') });
+    });
+});
+
+describe('what a scrap would get (scrapOffer)', () => {
+    /** Scraps `uid` and checks the offer said what the engine then did. */
+    const keepsItsWord = (state: CombatEncounterState, uid: string): CombatEncounterState => {
+        const said = scrapOffer(state);
+        const { state: after, events } = discardCombatCard(state, uid);
+        const paid = !said.trades && said.paying > 0;
+        expect(after.conviction - state.conviction).toBe(paid ? 1 : 0);
+        expect(events.filter(e => e.kind === 'conviction-gained').map(e => e.amount)).toEqual([paid ? 1 : 0]);
+        expect(fired(events)).toEqual(said.trades ? [1] : []);
+        return after;
+    };
+
+    it('counts down 2, 1, 0 as the turn is scrapped away, and back to 2 the next turn', () => {
+        let state = { ...holding(fight(), ['it-body', 'it-mind', 'it-heart', 'grey-ward']), conviction: 0 };
+        for (const [i, paying] of [2, 1, 0, 0].entries()) {
+            expect(scrapOffer(state)).toEqual({ paying, trades: false });
+            state = keepsItsWord(state, `u${i + 1}`);
+        }
+        const next = startTurn({ ...state, dice: [], turnTakenThisPhase: false }, () => 0.5).state;
+        expect(scrapOffer(next)).toEqual({ paying: 2, trades: false });
+    });
+
+    it.each([[10, 2], [11, 1], [12, 0]])('at %i Conviction, %i more would pay', (conviction, paying) => {
+        const state = { ...holding(fight(), ['it-body', 'it-mind', 'it-heart']), conviction };
+        expect(scrapOffer(state)).toEqual({ paying, trades: false });
+        const after = keepsItsWord(keepsItsWord(keepsItsWord(state, 'u1'), 'u2'), 'u3');
+        expect(after.conviction).toBe(12);
+        // The card still goes, paid or not.
+        expect(after.hand).toEqual([]);
+    });
+
+    it('with the Hook worn, the first scrap trades and both paying scraps are still to come', () => {
+        const state = holding(fight(HOOK), ['it-body', 'it-mind', 'it-heart', 'grey-ward'], ['grey-word']);
+        expect(scrapOffer(state)).toEqual({ paying: 2, trades: true });
+        const traded = keepsItsWord(state, 'u1');
+        expect(scrapOffer(traded)).toEqual({ paying: 2, trades: false });
+        expect(scrapOffer(keepsItsWord(traded, 'u2'))).toEqual({ paying: 1, trades: false });
+        // With nothing in the discard to bring back there is no trade.
+        expect(scrapOffer(holding(fight(HOOK), ['it-body']))).toEqual({ paying: 2, trades: false });
     });
 });
 

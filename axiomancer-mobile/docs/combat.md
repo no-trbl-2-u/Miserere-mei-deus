@@ -65,8 +65,8 @@ PHASE to bank one unspent die and resolve the threat phase.**
 
 The drag-to-power interaction (`CombatBoard.tsx`):
 
-1. Drag a card UP into the play region to **stage** it (drag to the scrap
-   zone to discard instead).
+1. Drag a card UP into the play region to **stage** it (drag it onto the
+   Conviction box, which opens while a card is in the air, to scrap it instead).
 2. Drag a **die** onto the staged card to power it — this only *selects*
    the die; it isn't committed yet, and can be re-dragged to a different
    card.
@@ -86,7 +86,7 @@ scrolling panel stack:
 |---|---|
 | Battlefield + top HUD | `CombatCombatantPane` — enemy pane, player pane, intent telegraph, effect chips. |
 | Play region | Invisible drop target; dashed affordance shows only while a card drag is live. |
-| Signature rune column | Left edge — Conviction chip + circular signature runes. |
+| Signature skill column | Left edge — Conviction chip + the worn Signature skills with their names (`SignatureColumn`). A tap opens a skill's details beside it; a hold of a second spends it (`useSkillHold`). |
 | Dice row | Free-floating gem dice above the hand. |
 | Hand fan | Edge-to-edge arc of playable cards. |
 | Corner medallions | Player portrait (tap → pilgrim modal) and the END PHASE button. |
