@@ -67,6 +67,14 @@
 
 ## Pending
 
+### [x] [tests] `CombatBoard.grey-card.test.tsx:214`: The new test covers only `diceRolled: false`; the `diceLanded === false` half of the guard (a drop… (PR #2468 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2468 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2468#issuecomment-8130922117). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.grey-card.test.tsx:214`: [tests][control] The new test covers only `diceRolled: false`; the `diceLanded === false` half of the guard (a drop during the tumble) is not exercised, so reverting to `!vm.diceRolled` leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: a drop while the dice tumble now stands nothing and stands once they land; the case fails when the guard reads `!vm.diceRolled`.
+
 ### [ ] [tests] `CombatBoard.program-cards.test.tsx:1`: could-not-fail: the new case "- and + fit side by side across the narrowest staged card" passes on… (PR #2451 review, 2026-12-27)
 - category: tests
 - impact: 5
