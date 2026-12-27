@@ -7,14 +7,17 @@
  * the price. A separate CARDS / GEAR button switches the carousel between the
  * village's cards and its weapons and armor, each side with its own position;
  * a village with no gear shows no toggle. The shopkeeper stands small at the
- * foot beside REMOVE A CARD; LEAVE THE SHOP returns to the hub. Every price and
- * refusal is the engine's (`World/Village`); a refused ware dims and names its
- * reason. The village sells cards, weapons and armor, and buys nothing back.
+ * foot beside REMOVE A CARD, which opens the deck's list in the wares' place
+ * with KEEP THEM ALL pinned where LEAVE THE SHOP was; LEAVE THE SHOP returns to
+ * the hub. Every price and refusal is the engine's (`World/Village`); a refused
+ * ware dims and names its reason. The village sells cards, weapons and armor,
+ * and buys nothing back.
  */
 
 import React, { useState } from 'react';
 import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 
+import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
@@ -42,6 +45,7 @@ import {
     villageRemovePriceLine,
     villageShopPosition,
 } from '@/state/presenters/village.copy';
+import { cardLane } from '@/state/presenters/lane-set.engine';
 import type { VillageCounterResult } from '@/state/village/store-actions';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
@@ -52,6 +56,9 @@ const DESC_FONT_SIZE = 12;
 /** The gear side's glyph, large on the chosen piece and small on a neighbour. */
 const GEAR_GLYPH_MAIN = 64;
 const GEAR_GLYPH_PEEK = 36;
+
+/** The lane seal on the chosen card. */
+const CARD_SEAL = 36;
 
 type ShopSide = 'cards' | 'gear';
 
@@ -97,6 +104,9 @@ export default function VillageShopScreen() {
     const card = cards[cardAt];
     const piece = gear[gearAt];
     const removal = vm.cardShop?.removal ?? null;
+    // The removal list, while it is open: it stands where the wares do.
+    const picking = removing && removal?.enabled ? removal : null;
+    const shelf: ShopSide | null = picking ? null : side;
 
     return (
         <VillageCounterFrame
@@ -109,7 +119,17 @@ export default function VillageShopScreen() {
             onBack={back}
             testIDPrefix="village-shop"
             testIDBack="village-shop-back"
-            keeperExtra={removal && (
+            page={picking ? 'remove' : 'wares'}
+            foot={picking && (
+                <BrassButton
+                    label={VILLAGE_REMOVE_CANCEL_LABEL}
+                    align="center"
+                    accessibilityLabel="Keep every card"
+                    onPress={() => setRemoving(false)}
+                    testID="village-remove-cancel"
+                />
+            )}
+            keeperExtra={removal && !picking && (
                 <>
                     <Pressable
                         accessibilityRole="button"
@@ -118,9 +138,9 @@ export default function VillageShopScreen() {
                                 ? `Remove a card for ${removal.price} shillings`
                                 : `Card removal unavailable: ${removal.refusal}`
                         }
-                        accessibilityState={{ disabled: !removal.enabled, expanded: removing }}
+                        accessibilityState={{ disabled: !removal.enabled }}
                         disabled={!removal.enabled}
-                        onPress={() => setRemoving(r => !r)}
+                        onPress={() => setRemoving(true)}
                         style={[styles.removeButton, !removal.enabled && styles.removeButtonRefused]}
                         testID="village-remove"
                     >
@@ -143,10 +163,10 @@ export default function VillageShopScreen() {
             )}
 
             <View style={styles.sideRow}>
-                <Text style={styles.sectionLabel}>
-                    {side === 'cards' ? VILLAGE_CARD_SHOP_LABEL : VILLAGE_EQUIPMENT_LABEL}
+                <Text style={styles.sectionLabel} testID="village-shop-section">
+                    {picking ? VILLAGE_REMOVE_LABEL : side === 'cards' ? VILLAGE_CARD_SHOP_LABEL : VILLAGE_EQUIPMENT_LABEL}
                 </Text>
-                {hasCards && hasGear && (
+                {!picking && hasCards && hasGear && (
                     <Pressable
                         accessibilityRole="button"
                         accessibilityLabel={
@@ -163,7 +183,7 @@ export default function VillageShopScreen() {
                 )}
             </View>
 
-            {side === 'cards' && card && (
+            {shelf === 'cards' && card && (
                 <View testID="village-card-shop">
                     <ShopCarousel
                         count={cards.length}
@@ -172,6 +192,7 @@ export default function VillageShopScreen() {
                         renderMain={(w, h) => (
                             <View testID={`village-card-${card.cardId}`}>
                                 <CombatCardFace card={card.face} width={w} height={h} />
+                                <LaneSeal laneId={cardLane(card.cardId)?.id} size={CARD_SEAL} style={styles.cardSeal} />
                             </View>
                         )}
                         renderPeek={(i, w, h) => <CombatCardFace card={cards[i]!.face} width={w} height={h} />}
@@ -202,7 +223,7 @@ export default function VillageShopScreen() {
                 </View>
             )}
 
-            {side === 'gear' && piece && (
+            {shelf === 'gear' && piece && (
                 <View testID="village-equipment-shop">
                     <ShopCarousel
                         count={gear.length}
@@ -250,13 +271,13 @@ export default function VillageShopScreen() {
                 </View>
             )}
 
-            {removing && removal && removal.enabled && (
+            {picking && (
                 <View testID="village-remove-sheet">
                     <Text style={styles.priceHint} testID="village-remove-next">
-                        {villageRemovePriceLine(removal.price, removal.nextPrice)}
+                        {villageRemovePriceLine(picking.price, picking.nextPrice)}
                     </Text>
                     <Text style={styles.emptyNote}>{VILLAGE_REMOVE_PICK_HINT}</Text>
-                    {removal.cards.map(c => (
+                    {picking.cards.map(c => (
                         <TouchableOpacity
                             key={c.cardId}
                             accessibilityRole="button"
@@ -273,15 +294,6 @@ export default function VillageShopScreen() {
                             </Text>
                         </TouchableOpacity>
                     ))}
-                    <TouchableOpacity
-                        accessibilityRole="button"
-                        accessibilityLabel="Keep every card"
-                        onPress={() => setRemoving(false)}
-                        style={styles.removeRow}
-                        testID="village-remove-cancel"
-                    >
-                        <Text style={styles.removeName}>{VILLAGE_REMOVE_CANCEL_LABEL}</Text>
-                    </TouchableOpacity>
                 </View>
             )}
         </VillageCounterFrame>
@@ -308,6 +320,8 @@ const useStyles = makeStyles((AXM) => ({
     toggleHalf: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.bone },
     toggleOn: { color: AXM.sulfur },
     toggleSlash: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, color: AXM.ash },
+    // Half off the card's right edge and never under its foot, which the carousel clips.
+    cardSeal: { position: 'absolute', right: -CARD_SEAL / 2, bottom: 2 },
     buy: { marginTop: 4 },
     // A refused counter names its reason under it, in the inn's reason voice
     // (`/rest` `offerReason`): shown, never hidden.

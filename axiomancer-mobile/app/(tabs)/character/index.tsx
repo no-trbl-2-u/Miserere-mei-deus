@@ -1,61 +1,44 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
-import { View, Text, Pressable, useWindowDimensions } from 'react-native';
+import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
+import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
+
+import { nextPlayerPortrait, portraitIdFromFlags, PORTRAIT_FLAG_PREFIX } from '@/assets/images/portraits';
+import { usePlayerPortrait } from '@/components/art/PlayerPortraitImage';
+import { AltarpieceArch } from '@/components/character/AltarpieceArch';
+import { AscendBar } from '@/components/character/AscendBar';
+import { EffectChip } from '@/components/character/EffectChip';
+import { BEAD_RADIUS, DOCK_ROOM, ROWS, STAT_GAP, altarpieceLayout, beadsLit, type Rect } from '@/components/character/altarpiece';
+import { archPaintingFor } from '@/components/character/paintings';
+import { LevelUpModal } from '@/components/levelup/LevelUpModal';
+import { StatArch } from '@/components/levelup/StatArch';
+import { ScreenBg } from '@/components/ScreenBg';
+import { StatBar } from '@/components/StatBar';
+import { TooltipTarget } from '@/components/tooltip/TooltipTarget';
+import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
+import { characterPortraitKey } from '@/state/presenters/character-select.engine';
+import { selectCharacterViewModel } from '@/state/presenters/character.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
-import { TooltipTarget } from '@/components/tooltip/TooltipTarget';
-import { AscendStrip } from '@/components/levelup/AscendStrip';
-import { LevelReadyStrip } from '@/components/levelup/LevelReadyStrip';
-import { LevelUpModal } from '@/components/levelup/LevelUpModal';
-import { ScreenBg } from '@/components/ScreenBg';
-import { SectionLabel } from '@/components/SectionLabel';
-import { StatBar } from '@/components/StatBar';
-import { KitBackdrop, KitDivider, KitHeader } from '@/components/experience/KitBackdrop';
-import { lookOf } from '@/components/experience/looks';
-import { StanceGlyph } from '@/components/StanceGlyph';
-import { EffectGlyph } from '@/components/EffectGlyph';
-import { statTileLayout } from '@/components/self/statTileLayout';
-import { XpChain } from '@/components/XpChain';
-import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
-import { characterPortraitKey } from '@/state/presenters/character-select.engine';
-import { nextPlayerPortrait, portraitIdFromFlags, PORTRAIT_FLAG_PREFIX } from '@/assets/images/portraits';
-import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
-import { selectCharacterViewModel } from '@/state/presenters/character.engine';
-import { FitText } from '@/components/FitText';
-import { longestWord } from '@/lib/text-fit';
+
+/** Outside a safe-area provider (a test, a preview) the page has no insets. */
+const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
 
 /**
- * The SELF sheet (`/character`).
+ * The SELF sheet (`/character`): an altarpiece.
  *
- * Purpose: render the character view model — identity, POOLS, DERIVED, SAVES &
- * TESTS and effects — as the tab's scrolling sheet.
- * Inputs: none by argument; reads the `player` store slice and turns it into
- * a view model via `selectCharacterViewModel`.
- * Output: the sheet element tree.
+ * One gold arch holds the pilgrim before a painting of the place, the name and
+ * the experience at its foot, the level at its point and the experience again
+ * as beads round it. Under it stand VITAE, three small arches with the stats,
+ * the Ascend bar when there is a level to take or a point to spend, and a chip
+ * for each affliction or blessing. A phone shows all of it without scrolling
+ * (`altarpieceLayout`); it scrolls when the chips need more than one row.
+ *
+ * Inputs: none by argument; reads the `player` and `world` store slices, the
+ * first through `selectCharacterViewModel`. Output: the sheet element tree.
  */
-/** The name wraps between words, and steps down from 22 to 14 until its longest word fits. */
-const CHARACTER_NAME_SIZE = 22;
-const CHARACTER_NAME_FLOOR = 14;
-
-/** A Self section heading: on its brass plate where T kept the kit (F-05), else today's label. */
-function SelfHeading({ children, variant = 'star' }: { children: string; variant?: 'star' | 'quatrefoil' }) {
-  return lookOf('F-05') === 'brass'
-    ? <KitHeader variant={variant}>{children}</KitHeader>
-    : <SectionLabel size={13}>{children}</SectionLabel>;
-}
-
 export default function CharacterScreen() {
   const AXM = usePalette();
   const styles = useStyles();
-  const frameBrass = lookOf('F-01') === 'brass';
-  const badgeBrass = lookOf('F-02') === 'brass';
-  const tilesBrass = lookOf('F-03') === 'brass';
-  const rulesBrass = lookOf('F-05') === 'brass';
-  const poolBrass = lookOf('F-06') === 'brass';
-  const { width: windowWidth } = useWindowDimensions();
-  // The sheet header pads 12 a side; the plaques share what is left.
-  const tile = statTileLayout(windowWidth - 24);
-  const portraitW = frameBrass ? 136 : 176;
-  const portraitH = frameBrass ? 170 : 212;
   // Subscribe to stable slices to avoid getSnapshot identity churn:
   // `selectCharacterViewModel` returns a frozen new object every call,
   // which would loop `useSyncExternalStore` if used directly as a
@@ -63,8 +46,26 @@ export default function CharacterScreen() {
   // (the same pattern as the event screen).
   const player = useGameState((s) => s.player);
   const vm = useMemo(() => selectCharacterViewModel({ player } as never), [player]);
+  const mapId = useGameState((s) => s.world?.currentMap?.name);
+  const portrait = usePlayerPortrait();
   const store = useGameStore();
   const actions = useGameActions();
+
+  // The page's own size decides the layout: a guess from the window until it
+  // is laid out, then what it measured (the window above the dock).
+  const window = useWindowDimensions();
+  const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
+  const [measured, setMeasured] = useState<{ width: number; height: number } | null>(null);
+  const onPageLayout = useCallback((e: LayoutChangeEvent) => {
+    const { width, height } = e.nativeEvent.layout;
+    // A hidden tab measures 0 by 0, a size no arch can be drawn at: keep the last real one.
+    if (!(width > 0 && height > 0)) return;
+    setMeasured((prev) => (prev && prev.width === width && prev.height === height ? prev : { width, height }));
+  }, []);
+  const page = measured ?? { width: window.width, height: window.height - DOCK_ROOM - insets.bottom };
+  const layout = altarpieceLayout({ ...page, insetTop: insets.top, hasEffects: vm.showEffects });
+  const scrolled = useRef(0);
+  const onScrollY = useCallback((y: number) => { scrolled.current = y; }, []);
 
   // Acknowledge any pending level-up the moment the
   // character screen renders. The tab badge clears via
@@ -77,32 +78,30 @@ export default function CharacterScreen() {
     });
   }, [store]);
 
-  // LevelUpModal mount toggle. Strip tap opens, modal
-  // commit / keep-deliberating dismisses. Snapshot the level + base
-  // stat values at the moment the modal opens so it has the "before"
-  // figures even if the engine mutates underneath us mid-allocation.
-  const [levelUpOpen, setLevelUpOpen] = useState<boolean>(false);
-  const onOpenLevelUp = useCallback(() => setLevelUpOpen(true), []);
-  const onCloseLevelUp = useCallback(() => setLevelUpOpen(false), []);
+  // The level-up sheet: open while it holds the three small arches as they
+  // stood when Ascend was tapped, which its panels grow from.
+  const [growFrom, setGrowFrom] = useState<readonly Rect[] | null>(null);
+  const onCloseLevelUp = useCallback(() => setGrowFrom(null), []);
 
-  // Tap the bust to cycle the portrait gallery. Stored as a `portrait:<id>`
+  // Tap the picture to cycle the portrait gallery. Stored as a `portrait:<id>`
   // flag (generic string flags ride the normal save).
   // A run opened as a roster character keeps that character's portrait: the
-  // bust does not cycle.
+  // picture does not cycle.
   const portraitLocked = characterPortraitKey(player.characterId) !== null;
   const onCyclePortrait = useCallback(() => {
-    if (portraitLocked) return;
     store.setState((s) => {
       const flags = s.flags ?? [];
       const next = nextPlayerPortrait(portraitIdFromFlags(flags));
       return { flags: [...flags.filter((f) => !f.startsWith(PORTRAIT_FLAG_PREFIX)), `${PORTRAIT_FLAG_PREFIX}${next.id}`] };
     });
-  }, [portraitLocked, store]);
+  }, [store]);
 
-  const onLevelUp = useCallback(() => {
-    actions.levelUp();
-    setLevelUpOpen(true);
-  }, [actions]);
+  // A waiting point is spent before another level is taken.
+  const canAscend = vm.pendingPoints > 0 || vm.levelUpReady;
+  const onAscend = () => {
+    if (vm.pendingPoints === 0) actions.levelUp();
+    setGrowFrom(layout.stats.map((r) => ({ ...r, y: r.y - scrolled.current })));
+  };
   const onCommitAllocation = useCallback(
     (spent: { heart: number; body: number; mind: number }) => {
       // Dispatch the engine action N times — once per allocated
@@ -111,299 +110,119 @@ export default function CharacterScreen() {
       for (let i = 0; i < spent.heart; i += 1) actions.allocateStatPoint('heart');
       for (let i = 0; i < spent.body; i += 1) actions.allocateStatPoint('body');
       for (let i = 0; i < spent.mind; i += 1) actions.allocateStatPoint('mind');
-      setLevelUpOpen(false);
+      setGrowFrom(null);
     },
     [actions],
   );
 
+  const statValue = (stance: 'heart' | 'body' | 'mind') => vm.base.find((r) => r.stanceKey === stance)?.value ?? 0;
+
   return (
-    <ScreenBg>
-      {/* Sheet header — portrait + identity, in the D&D character-sheet
-          idiom: bust top-left, name + XP centre, level box
-          top-right. */}
-      <View
-        style={styles.sheetHeader}
-        accessible
-        accessibilityLabel={`${vm.a11y.characterName}. ${vm.a11y.level}. ${vm.a11y.experience}.`}
-      >
-        <View style={styles.sheetHeaderTopRow}>
-          {portraitLocked ? (
-            <View style={[styles.portraitFrame, frameBrass && styles.kitBare]} testID="self-portrait">
-              <PlayerPortraitImage width={portraitW} height={portraitH} />
-              {frameBrass && <KitBackdrop piece="character-portrait-frame" />}
+    <View style={styles.page} onLayout={onPageLayout} testID="self-page">
+      <ScreenBg onScrollY={onScrollY}>
+        <View style={styles.altarpiece} testID="self-altarpiece">
+          <AltarpieceArch
+            portrait={portrait}
+            painting={archPaintingFor(mapId)}
+            name={vm.displayName}
+            level={vm.level}
+            experience={`${vm.subtitle} · ${vm.xp} / ${vm.xpMax} ${vm.xpLabel}`}
+            lit={beadsLit(vm.xp, vm.xpMax)}
+            width={layout.archWidth}
+            height={layout.archHeight}
+            top={layout.archTop}
+            accessibilityLabel={`${vm.a11y.characterName}. ${vm.a11y.level}. ${vm.a11y.experience}.`}
+            onCycle={portraitLocked ? undefined : onCyclePortrait}
+          />
+
+          <View style={[styles.vitae, { width: layout.column }]} accessible accessibilityLabel={vm.a11y.vitae} testID="self-vitae">
+            <View style={styles.vitaeHeader} testID="self-pool-header-vitae">
+              <Text style={styles.vitaeGloss} numberOfLines={1}>
+                <Text style={styles.vitaeLabel}>VITAE</Text>  flesh holds
+              </Text>
+              <Text style={styles.vitaeValue} numberOfLines={1}>
+                {player.health}<Text style={styles.vitaeMax}> / {player.maxHealth}</Text>
+              </Text>
             </View>
-          ) : (
-            <Pressable
-              style={[styles.portraitFrame, frameBrass && styles.kitBare]}
-              onPress={onCyclePortrait}
-              accessibilityRole="button"
-              accessibilityLabel="Change portrait"
-              accessibilityHint="cycles through the portrait gallery"
-              testID="self-portrait-cycle"
-            >
-              <PlayerPortraitImage width={portraitW} height={portraitH} />
-              {frameBrass && <KitBackdrop piece="character-portrait-frame" />}
-            </Pressable>
-          )}
-          <View style={styles.identityCol}>
-            <SectionLabel size={9} color={AXM.bone}>{vm.subtitle}</SectionLabel>
-            <FitText
-              text={vm.displayName}
-              fitText={longestWord(vm.displayName)}
-              style={styles.characterName}
-              nominal={CHARACTER_NAME_SIZE}
-              floor={CHARACTER_NAME_FLOOR}
-              numberOfLines={2}
-              testID="self-character-name"
-            />
-            <View style={styles.xpRow}>
-              {/* Value first, then the caption naming what it counts TOWARD.
-                * Stacked, each fits one line of this ~130px column (side by
-                * side they wrap and interleave), and the caption cannot be
-                * read as the current level (which the medallion to the right
-                * already shows). */}
-              <Text style={styles.xpValue} numberOfLines={1}>{vm.xp} / {vm.xpMax}</Text>
-              <Text style={styles.xpLabel} numberOfLines={1}>{vm.xpLabel}</Text>
-            </View>
-            <XpChain value={vm.xp} max={vm.xpMax} />
+            <StatBar value={player.health} max={player.maxHealth} color={AXM.blood} height={8} look="brass" />
           </View>
-          <View style={[styles.levelBox, badgeBrass && styles.kitBare]}>
-            {badgeBrass && <KitBackdrop piece="level-badge-dark" />}
-            <Text style={styles.levelText}>{vm.level}</Text>
-            <Text style={styles.levelCaption}>LVL</Text>
-          </View>
-        </View>
-        <View style={styles.baseRow} accessible accessibilityLabel={vm.a11y.baseStats}>
-          {vm.base.map((r) => (
-            <TooltipTarget
-              key={r.stanceKey}
-              kind="stat"
-              id={r.stanceKey.toUpperCase()}
-              accessibilityLabel={`Explain ${r.label} stat`}
-              accessibilityHint="tap to read description"
-              testID={`self-base-${r.stanceKey}`}
-            >
-              <View
-                style={[
-                  styles.baseCard,
-                  { width: tile.width },
-                  tilesBrass && styles.kitBare,
-                  tilesBrass && { paddingTop: tile.padTop, paddingBottom: tile.padBottom, paddingHorizontal: tile.padSide },
-                ]}
-                testID={`self-base-tile-${r.stanceKey}`}
+
+          <View style={styles.stats} accessibilityLabel={vm.a11y.baseStats} testID="self-stats">
+            {vm.base.map((r) => (
+              <TooltipTarget
+                key={r.stanceKey}
+                kind="stat"
+                id={r.stanceKey.toUpperCase()}
+                accessibilityLabel={`${r.label} ${r.value}`}
+                accessibilityHint="tap to read description"
+                testID={`self-base-${r.stanceKey}`}
               >
-                {tilesBrass && <KitBackdrop piece="stat-tile" scale={tile.scale} />}
-                <StanceGlyph kind={r.stanceKey} size={28} color={AXM.parchment} />
-                <Text style={[styles.baseStatLabel, { fontSize: tile.labelSize }]} numberOfLines={1}>{r.label}</Text>
-                <Text style={[styles.baseStatValue, { fontSize: tile.valueSize, lineHeight: tile.valueSize + 2 }]} numberOfLines={1}>{r.value}</Text>
-              </View>
-            </TooltipTarget>
-          ))}
+                <StatArch
+                  small
+                  stance={r.stanceKey}
+                  current={r.value}
+                  spent={0}
+                  width={layout.statWidth}
+                  height={ROWS.stats}
+                  testID={`self-base-arch-${r.stanceKey}`}
+                />
+              </TooltipTarget>
+            ))}
+          </View>
+
+          {canAscend && (
+            <View style={styles.row}>
+              <AscendBar pendingPoints={vm.pendingPoints} readyLevel={vm.readyLevel} width={layout.column} onPress={onAscend} />
+            </View>
+          )}
+
+          {vm.showEffects && (
+            <View style={[styles.effects, { maxWidth: layout.column }]} accessibilityLabel={vm.a11y.effects} testID="self-effects">
+              {vm.effects.map((e) => <EffectChip key={e.name} effect={e} />)}
+            </View>
+          )}
         </View>
-      </View>
+      </ScreenBg>
 
-      {/* Level-up strips sit full-width beneath the header. */}
-      {vm.pendingPoints > 0 && (
-        <AscendStrip
-          pendingPoints={vm.pendingPoints}
-          level={vm.level}
-          onOpen={onOpenLevelUp}
-        />
-      )}
-      {vm.pendingPoints === 0 && vm.levelUpReady && (
-        <LevelReadyStrip
-          level={vm.level}
-          toLevel={vm.readyLevel}
-          onLevelUp={onLevelUp}
-        />
-      )}
-
-      {/* LevelUpModal overlays the SELF tab when the
-          ASCEND strip is tapped. Non-tap-out-dismissible by
-          design. Closes via COMMIT (allocates + closes)
-          or "keep deliberating" / discard-confirm step. */}
-      {levelUpOpen && (
+      {/* The level-up sheet stands beside the page, not inside its scroll
+          view, so it covers the whole page however short the page is.
+          Not dismissed by a tap outside; closes by COMMIT (allocates and
+          closes) or "keep deliberating" and its discard question. */}
+      {growFrom && (
         <LevelUpModal
           characterName={vm.displayName}
           fromLevel={vm.levelUpFrom}
           toLevel={vm.level}
           totalPoints={vm.pendingPoints}
           summary={vm.levelUpSummary}
-          current={(() => {
-            const heart = vm.base.find((r) => r.stanceKey === 'heart')?.value ?? 0;
-            const body = vm.base.find((r) => r.stanceKey === 'body')?.value ?? 0;
-            const mind = vm.base.find((r) => r.stanceKey === 'mind')?.value ?? 0;
-            return { heart, body, mind };
-          })()}
+          current={{ heart: statValue('heart'), body: statValue('body'), mind: statValue('mind') }}
+          room={page}
+          growFrom={growFrom}
           onCommit={onCommitAllocation}
           onCancel={onCloseLevelUp}
         />
       )}
-
-
-      {/* Pools — VITAE (Problem 6 design) */}
-      <View style={styles.section}>
-        {rulesBrass && <KitDivider piece="divider-ornate-brass" />}
-        <SelfHeading>✠ POOLS</SelfHeading>
-        <View style={styles.poolsCard}>
-          {[
-            { label: 'VITAE', value: player?.health ?? 0, max: player?.maxHealth ?? 1, color: AXM.blood, gloss: 'flesh holds' },
-          ].map((pool) => (
-            <View key={pool.label} style={styles.poolRow}>
-              <View style={styles.poolHeader} testID={`self-pool-header-${pool.label.toLowerCase()}`}>
-                <View style={styles.poolLabelRow}>
-                  <Text style={[styles.poolLabel, { color: pool.color }]}>{pool.label}</Text>
-                  <Text style={styles.poolGloss}>· {pool.gloss}</Text>
-                </View>
-                <Text style={styles.poolValue}>{pool.value}<Text style={styles.boneText}> / {pool.max}</Text></Text>
-              </View>
-              {poolBrass ? (
-                <StatBar value={pool.value} max={pool.max} color={pool.color} height={10} look="brass" />
-              ) : (
-                <View style={styles.poolTrack}>
-                  <View style={[styles.poolFill, { width: `${(pool.value / pool.max) * 100}%`, backgroundColor: pool.color }]} />
-                </View>
-              )}
-            </View>
-          ))}
-        </View>
-      </View>
-
-      {/* Afflictions & Blessings */}
-      {vm.showEffects && (
-        <View style={styles.section} accessible accessibilityLabel={vm.a11y.effects}>
-          <SelfHeading variant="quatrefoil">✠ AFFLICTIONS &amp; BLESSINGS</SelfHeading>
-          <View style={styles.effectsList}>
-            {vm.effects.map((e) => (
-              // Wrap the affliction/blessing row in a TooltipTarget so a
-              // tap fires the kind:'effect' content (reads engine
-              // `Effect.payload` for the stat-effect line + accent). id is the engine
-              // effectId threaded through CharacterEffectRow.
-              <TooltipTarget
-                key={e.name}
-                kind="effect"
-                id={e.effectId}
-                accessibilityLabel={`Effect ${e.name}`}
-                accessibilityHint="tap to read description"
-                testID={`self-effect-${e.effectId || e.name}`}
-              >
-                <View
-                  style={[
-                    styles.effectRow,
-                    {
-                      backgroundColor: e.tint === 'buff' ? AXM.buff : AXM.debuff,
-                      borderColor: e.tint === 'buff' ? AXM.sulfur : AXM.blood,
-                    },
-                  ]}
-                >
-                  <EffectGlyph kind={e.kind} size={20} color={e.tint === 'buff' ? AXM.sulfur : AXM.blood} />
-                  <View style={styles.flexOne}>
-                    <View style={styles.effectTopRow}>
-                      <Text style={styles.effectName}>{e.name}</Text>
-                      <Text style={styles.effectMeta}>
-                        {e.duration === null ? '∞' : `${e.duration}r`} · ×{e.intensity}
-                      </Text>
-                    </View>
-                    <Text style={styles.effectDesc}>{e.description}</Text>
-                  </View>
-                </View>
-              </TooltipTarget>
-            ))}
-          </View>
-        </View>
-      )}
-
-      {/* Equipment lives in the SATCHEL tab; the SELF sheet keeps to
-          identity + stats so it fits one screen. */}
-
-      {/* Cards */}
-      {vm.cards.length > 0 && (
-        <View style={styles.section}>
-          <SelfHeading>✠ FALLACIES &amp; PARADOXES</SelfHeading>
-          <View style={styles.cardsGrid}>
-            {vm.cards.map((s) => (
-              // Wrap each card in a TooltipTarget pointing at the
-              // kind:'card' content (engine description + cost/stance
-              // footnote). vm.cards is always [] in the presenter, so
-              // this section never renders today.
-              <TooltipTarget
-                key={s.id || s.name}
-                kind="card"
-                id={s.id}
-                accessibilityLabel={`Explain ${s.name} card`}
-                accessibilityHint="tap to read description"
-                testID={`self-card-${s.id || s.name}`}
-              >
-                <View
-                  style={[
-                    styles.cardTile,
-                    { borderColor: AXM.parchment, borderStyle: 'dashed' },
-                  ]}
-                >
-                  <StanceGlyph kind={s.stanceKey} size={16} color={AXM.bone} />
-                  <View style={styles.flexOne}>
-                    <Text style={styles.cardName}>{s.name}</Text>
-                  </View>
-                </View>
-              </TooltipTarget>
-            ))}
-          </View>
-        </View>
-      )}
-    </ScreenBg>
+    </View>
   );
 }
 
 const useStyles = makeStyles((AXM) => ({
-  // Section spacing and hero-element sizes are tight so the whole SELF
-  // tab fits a 390×844 screen without scrolling.
-  // D&D character-sheet header: portrait bust + identity + level box.
-  sheetHeader: { flexDirection: 'column', paddingHorizontal: 12, paddingTop: 4, paddingBottom: 0 },
-  sheetHeaderTopRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  portraitFrame: { width: 180, height: 216, borderWidth: 1, borderColor: AXM.ash, backgroundColor: AXM.deepBg, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
-  // A kit piece draws the edge and the ground, so today's border and fill go.
-  kitBare: { borderWidth: 0, backgroundColor: 'transparent' },
-  identityCol: { flex: 1, paddingTop: 2 },
-  characterName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: CHARACTER_NAME_SIZE, lineHeight: 24, color: AXM.parchment, marginTop: 1 },
-  levelBox: { width: 60, height: 66, borderWidth: 2, borderColor: AXM.parchment, backgroundColor: AXM.deepBg, alignItems: 'center', justifyContent: 'center' },
-  levelText: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 34, lineHeight: 36, color: AXM.sulfur },
-  levelCaption: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 8, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
-  xpRow: { flexDirection: 'column', marginBottom: 2 },
-  xpLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 10, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-  xpValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 12, color: AXM.sulfur },
-  section: { paddingTop: 4, paddingHorizontal: 12, paddingBottom: 0 },
-  baseRow: { flexDirection: 'row', flexWrap: 'nowrap', gap: 4, marginTop: 6, justifyContent: 'center' },
-  baseCard: { paddingVertical: 10, paddingHorizontal: 6, backgroundColor: AXM.panelBg, borderWidth: 1, borderColor: AXM.ash, alignItems: 'center' },
-  baseStatLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: 0, color: AXM.bone, marginTop: 3 },
-  baseStatValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 32, color: AXM.sulfur, lineHeight: 34, marginTop: 2 },
-  effectsList: { marginTop: 4, gap: 4 },
-  effectRow: { flexDirection: 'row', gap: 8, alignItems: 'center', borderWidth: 1, padding: 5, paddingHorizontal: 7 },
-  effectTopRow: { flexDirection: 'row', justifyContent: 'space-between' },
-  effectName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 13, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing},
-  effectMeta: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 9, color: AXM.bone },
-  effectDesc: { fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 10, color: AXM.bone, lineHeight: 13, marginTop: 1 },
-  equipRow: { flexDirection: 'row', gap: 10, marginTop: 4, alignItems: 'center' },
-  slotsGrid: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 3 },
-  slotCell: { width: '48%', borderWidth: 1, borderColor: AXM.ash, paddingVertical: 2, paddingHorizontal: 5, minHeight: 28, backgroundColor: AXM.panelBg },
-  slotEmpty: { backgroundColor: 'transparent', borderStyle: 'dashed' },
-  slotName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 8, letterSpacing: TYPE_ROLES.title.letterSpacing, color: AXM.bone },
-  slotItem: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 11, color: AXM.parchment, lineHeight: 14 },
-  cardsGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 3 },
-  boneText: { color: AXM.bone },
-  flexOne: { flex: 1 },
-  marginTop8: { marginTop: 5 },
-  cardTile: { width: '48%', borderWidth: 2, padding: 4, paddingHorizontal: 6, backgroundColor: AXM.bg, flexDirection: 'row', alignItems: 'center', gap: 6 },
-  cardName: { fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 12, color: AXM.parchment, lineHeight: 14 },
-  poolsCard: { marginTop: 3, backgroundColor: AXM.panelBg, borderWidth: 1, borderColor: AXM.ash, paddingVertical: 5, paddingHorizontal: 12, gap: 4 },
-  poolRow: {},
-  poolHeader: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 2 },
-  // `flexShrink` so the label row yields to the value instead of overflowing
-  // the card.
-  poolLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexShrink: 1 },
-  poolLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-  poolNewBadge: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 8, color: AXM.bg, backgroundColor: AXM.sulfur, paddingHorizontal: 4, paddingVertical: 1, overflow: 'hidden' },
-  poolGloss: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: AXM.bone },
-  poolValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.parchment },
-  poolTrack: { position: 'relative' as const, height: 10, backgroundColor: AXM.deepBg, borderWidth: 1, borderColor: AXM.ash },
-  poolFill: { position: 'absolute' as const, top: 1, bottom: 1, left: 1 },
+  page: { flex: 1, position: 'relative' },
+  // Every row under the arch has the height `altarpieceLayout` counts for it.
+  altarpiece: { alignItems: 'center', paddingTop: ROWS.padTop, paddingBottom: ROWS.padBottom },
+  vitae: { marginTop: ROWS.gap - BEAD_RADIUS, height: ROWS.vitae },
+  vitaeHeader: { height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
+  // `flexShrink` so the label yields to the value instead of overflowing the row.
+  vitaeGloss: { flexShrink: 1, fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.bone },
+  vitaeLabel: {
+    fontFamily: TYPE_ROLES.eyebrow.fontFamily,
+    fontSize: 13,
+    letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
+    color: AXM.blood,
+  },
+  vitaeValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.parchment },
+  vitaeMax: { color: AXM.bone },
+  stats: { marginTop: ROWS.gap, height: ROWS.stats, flexDirection: 'row', gap: STAT_GAP },
+  row: { marginTop: ROWS.gap },
+  effects: { marginTop: ROWS.gap, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6 },
 }));

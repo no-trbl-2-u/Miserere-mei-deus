@@ -29,7 +29,7 @@ export interface RoadWalk {
     /** How far he goes, 0 to 1. */
     walked: number;
     ms: number;
-    /** The sign over him once he has stopped; null while he walks, and on a road that was whole. */
+    /** The sign over him once he has stopped; null while he walks, on a road that was whole, and once the result says it. */
     short: readonly HazardRoadShortVM[] | null;
 }
 
@@ -60,7 +60,7 @@ export function useRoadWalk(result: HazardPuzzleResult | null): { walk: RoadWalk
         (): RoadWalk | null =>
             result === null
                 ? null
-                : { walked, ms, short: result.cleared || stage === 'playing' || stage === 'walking' ? null : selectHazardRoadShort(result.goal, result) },
+                : { walked, ms, short: result.cleared || stage !== 'standing' ? null : selectHazardRoadShort(result.goal, result) },
         [result, walked, ms, stage],
     );
     return { walk, done: over && stage === 'done', skip: useCallback(() => setStage('done'), []) };

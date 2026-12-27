@@ -9,7 +9,7 @@
  * It holds no rules and plays nothing: the caller passes the totals.
  */
 
-import React, { useEffect, useId, useMemo, useRef } from 'react';
+import React, { useEffect, useId, useMemo } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
 import Animated, { Easing, cancelAnimation, interpolate, useAnimatedStyle, useSharedValue, withRepeat, withTiming } from 'react-native-reanimated';
 import Svg, { Defs, Ellipse, LinearGradient, Path, RadialGradient, Rect, Stop } from 'react-native-svg';
@@ -82,7 +82,7 @@ const NOTHING: RoadTotals = Object.freeze({ force: 0, escape: 0 });
 /** The figure's radius at full height. */
 const FIGURE_R = 20;
 const PULSE_MS = 500;
-/** Points sampled along his way, and where each falls in the walk. */
+/** Points sampled along the whole road, and where each falls on it. */
 const WAY = 32;
 const WAY_AT = Array.from({ length: WAY + 1 }, (_, i) => i / WAY);
 const SIGN_WIDTH = 240;
@@ -265,26 +265,21 @@ const figureRadius = (line: RoadLine, scale: number): number => FIGURE_R * Math.
 
 /** Him, in a gold ring, where he stands on the road, walking up it when `walked` grows over `ms`. */
 function RoadFigure({ line, scale, walked, ms }: { line: RoadLine; scale: number; walked: number; ms: number }) {
-    const at = roadStand(line, walked);
+    const foot = roadStand(line, 0);
     const r = figureRadius(line, scale);
-    const from = useRef(walked);
-    const along = useSharedValue(1);
-    // His way there as offsets from where he will stand, so standing still is no offset.
+    // How far up the whole road he is. He is laid out at its foot and moved from there, so a new
+    // end moves nothing until he walks, and a new size leaves him as far along as he was.
+    const along = useSharedValue(walked);
     const way = useMemo(() => {
-        const start = from.current;
-        const end = roadStand(line, walked);
-        const points = Array.from({ length: WAY + 1 }, (_, i) => roadStand(line, start + ((walked - start) * i) / WAY));
-        return { x: points.map((p) => (p.x - end.x) * scale), y: points.map((p) => (p.y - end.y) * scale) };
-    }, [line, scale, walked]);
+        const points = WAY_AT.map((w) => roadStand(line, w));
+        return { x: points.map((p) => (p.x - points[0]!.x) * scale), y: points.map((p) => (p.y - points[0]!.y) * scale) };
+    }, [line, scale]);
     useEffect(() => {
-        const start = from.current;
-        from.current = walked;
-        if (start === walked || ms === 0) {
-            along.value = 1;
+        if (ms === 0) {
+            along.value = walked;
             return undefined;
         }
-        along.value = 0;
-        along.value = withTiming(1, { duration: ms, easing: Easing.inOut(Easing.quad) });
+        along.value = withTiming(walked, { duration: ms, easing: Easing.inOut(Easing.quad) });
         return () => cancelAnimation(along);
     }, [walked, ms, along]);
     const step = useAnimatedStyle(() => ({
@@ -292,7 +287,7 @@ function RoadFigure({ line, scale, walked, ms }: { line: RoadLine; scale: number
     }));
     return (
         <Animated.View
-            style={[styles.figure, { left: at.x * scale - r, top: at.y * scale - r, width: 2 * r, height: 2 * r, borderRadius: r }, step]}
+            style={[styles.figure, { left: foot.x * scale - r, top: foot.y * scale - r, width: 2 * r, height: 2 * r, borderRadius: r }, step]}
             pointerEvents="none"
             testID="hazard-road-figure"
         >

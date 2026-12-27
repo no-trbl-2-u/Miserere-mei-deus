@@ -15,7 +15,7 @@ import {
     type Item,
 } from '@mechanics';
 
-import { setSign } from '@/components/icons/set-signs';
+import { laneSign } from '@/components/icons/lane-signs';
 import { selectInventoryViewModel, type InventoryLocalUi } from '@/state/presenters/inventory.engine';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -52,7 +52,7 @@ describe('the set row (A6)', () => {
         const held = CARD_LANES.filter((l) => l.id === 'blood-price' || l.id === 'defender');
         expect(options.map((o) => o.key)).toEqual(['all', 'none', ...held.map((l) => l.id)]);
         expect(options.map((o) => o.label)).toEqual(['All', 'No set', ...held.map((l) => l.name)]);
-        expect(options.slice(2).map((o) => o.sign)).toEqual(held.map((l) => setSign(l.id)));
+        expect(options.slice(2).map((o) => o.sign)).toEqual(held.map((l) => laneSign(l.id)));
         expect(selected).toBe('all');
         expect(dimmed).toBe(false);
     });

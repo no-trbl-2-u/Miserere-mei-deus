@@ -32,7 +32,7 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-die-<id>` | One die (`components/combat/encounter/CombatDie.tsx`); tap gesture is `combat-die-tap-<id>` |
 | `combat-dice-skip` | Skip the roll ritual |
 | `combat-hand` | Hand strip |
-| `combat-hand-<uid>` | One card in hand; **tap reads it** (`combat-card-detail`), **drag to `combat-play-area` stages it** |
+| `combat-hand-<uid>` | One card in hand; **a tap stands it** (`aria-selected`), **a second tap stages it**, **held still (450 ms) it is read** (`combat-card-detail`), **a drag to `combat-play-area` stages it too** |
 | `combat-play-area` | Stage area |
 | `combat-staged-<uid>` | The staged card |
 | `combat-staged-die` | The die socket on the staged card |
@@ -42,20 +42,22 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-signature-<id>` | Signature buttons |
 | `combat-end-phase` | END PHASE (the button at the right of the footer dock) — closes your turn, enemy acts, tray re-rolls |
 | `combat-end-consequence` | Consequence line shown above END on a dead tray |
+| `combat-end-rounds-left` / `combat-end-hourglass` | From round 45: the rounds left after this one, beside the running hourglass (red for the last two); ending round 60 is a defeat |
+| `combat-end-held` | The round-limit line a hold on END opens; a hold never ends the turn |
 | `combat-rail` / `combat-rail-vitae` / `combat-rail-vitae-bar` | Footer dock: VITAE value and fill bar |
 | `combat-player-medallion` | The player avatar at the left of the footer dock; tap opens `combat-pilgrim-modal` |
 | `combat-pilgrim-log` / `combat-log` / `combat-pilgrim-log-back` / `combat-pilgrim-close` | Combat log, inside the pilgrim modal: LOG opens it, BACK returns to the stats |
 | `combat-card-detail` / `combat-card-detail-close` | Card detail modal (deliberate; has a dismiss) |
 | `combat-mercy` / `combat-mercy-spare` / `combat-mercy-finish` | The mercy check: now and then a normal foe, falling, asks spare or finish. `/dev` ENCOUNTERS, `debug-mercy-check-toggle`, forces it |
 | `combat-summary-spare-reward` / `combat-summary-spare-journal` | A spared foe's one table roll, and the journal entry it opened, on the summary |
-| `combat-rewards` / `combat-reward-<cardId>` / `combat-reward-preview` / `combat-reward-preview-select` / `combat-reward-preview-close` / `combat-reward-confirm` / `combat-reward-skip` | SPOILS card pick |
+| `combat-rewards` / `combat-reward-<cardId>` / `combat-reward-preview` / `combat-reward-preview-select` / `combat-reward-preview-close` / `combat-reward-confirm` / `combat-reward-skip` | SPOILS card pick. The cards scroll; TAKE NOTHING, TAKE CARD and an elite's UPGRADE INSTEAD stay at the screen's foot |
 | `combat-summary` / `combat-summary-close` | Post-fight summary; Continue ends the fight and the route leaves for the map (`app/combat-encounter/index.tsx` `onExit`; after a defeat the run resets first, keeping the character) |
 | `combat-encounter-empty` | The route opened with no staged fight (it leaves at once) |
 
 ## 4. A correct play, step by step
 
 1. Wait for the URL `/combat-encounter` then `combat-reveal`, then press `combat-enter`.
-2. **Drag** a `combat-hand-<uid>` into `combat-play-area` → it becomes `combat-staged-<uid>`. A plain tap only opens `combat-card-detail` — close it with `combat-card-detail-close`.
+2. **Tap** a `combat-hand-<uid>`: it stands and the fan parts. Wait about 200 ms and **tap it again** → it becomes `combat-staged-<uid>` (or plays FREE at once when no die in the tray could power it). A **drag** into `combat-play-area` does the same in one move. Holding a card still opens `combat-card-detail` — close it with `combat-card-detail-close`. A tap anywhere else on the board lays a standing card down.
 3. **Drag** a `combat-die-<id>` whose colour matches the card onto `combat-staged-<uid>`; success shows `combat-staged-die`. A die whose aria-label says `MISS face` powers nothing — pick another. A wrong colour flashes `combat-drop-reject`. Use real pointer moves (down → several moves → up); `scripts/combat-round-e2e.mjs` `dragTo` is the reference.
 4. Press `combat-apply-<uid>`. Repeat 2–4 while dice remain, or discard via `combat-trash`.
 5. Press `combat-end-phase`; the enemy acts (its lunge plays and the damage floats rise), the tray re-rolls.

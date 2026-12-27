@@ -10,7 +10,10 @@
  *                 beside the VITAE figure.
  *   END          a thumb button: hourglass + END, the dead-tray consequence
  *                 line above it, dimmed while a phase resolves. Pushed to the
- *                 right edge however wide the window is.
+ *                 right edge however wide the window is. From round 45 its
+ *                 hourglass grows and runs beside the rounds left, red for the
+ *                 last two; a hold opens the round-limit line and never ends
+ *                 the turn.
  *
  * No phase ledger and no meta line: the board prints no phase count. The dock
  * row is taller than END, so the brass dock art reads around the button.
@@ -18,16 +21,20 @@
  * The dock respects the bottom safe-area inset and grows rather than clips.
  */
 
-import React from 'react';
+import React, { useCallback, useEffect, useState } from 'react';
 import { Pressable, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 
+import { ROUND_LIMIT } from '@mechanics';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { KitBackdrop, KitImage } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import type { CombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import type { BoardGlossLive, BoardTermId } from '@/state/combat/keywords';
+import { EndHourglass } from './EndHourglass';
+import { ROUND_LIMIT_COPY } from './round-limit.copy';
 
 /**
  * The dock's row height before padding. Taller than END, so
@@ -46,6 +53,14 @@ export const END_BTN_W = 72;
 export const END_BTN_H = 48;
 /** The least a button may be: a 44pt touch target either way. */
 export const END_TOUCH_MIN = 44;
+/** The hourglass runs once this many rounds or fewer are left (round 45 of 60). */
+export const END_GLASS_FROM = 15;
+/** Rounds left at which the hourglass turns red. */
+export const END_GLASS_RED = 2;
+/** A hold on END this long reads the round limit; the dice use the same hold. */
+export const END_HOLD_MS = 450;
+/** How long the line a hold opened stays. */
+export const END_HELD_LINE_MS = 3500;
 /** Room left of the portrait, so the brass frame's end cap never cuts its ring. */
 export const DOCK_AVATAR_INSET = 6;
 /** The VITAE fill bar's height. */
@@ -105,8 +120,10 @@ export const VitaeBar = React.memo(function VitaeBar({ hp, maxHp }: { hp: number
     );
 });
 
-export const EndPhaseButton = React.memo(function EndPhaseButton({ onPress, consequence = null, disabled = false }: {
+export const EndPhaseButton = React.memo(function EndPhaseButton({ onPress, roundsLeft, consequence = null, disabled = false }: {
     onPress: () => void;
+    /** Rounds left after this one (the board view model's `roundsLeft`). */
+    roundsLeft: number;
     /** No-softlock telegraph: the honest one-line consequence of ending now
      *  (verified engine behaviour, never invented), printed above the button
      *  and folded into its a11y label. */
@@ -116,21 +133,54 @@ export const EndPhaseButton = React.memo(function EndPhaseButton({ onPress, cons
 }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const still = useReducedMotion();
+    const [heldOpen, setHeldOpen] = useState(false);
+    useEffect(() => {
+        if (!heldOpen) return undefined;
+        const t = setTimeout(() => setHeldOpen(false), END_HELD_LINE_MS);
+        return () => clearTimeout(t);
+    }, [heldOpen]);
+    const openHeld = useCallback(() => setHeldOpen(true), []);
+    const closeHeld = useCallback(() => setHeldOpen(false), []);
+    const running = roundsLeft <= END_GLASS_FROM;
+    const ink = running && roundsLeft <= END_GLASS_RED ? AXM.blood : AXM.sulfur;
+    const spoken = running ? ` ${ROUND_LIMIT_COPY.spoken(roundsLeft)} ${ROUND_LIMIT_COPY.held(ROUND_LIMIT)}` : '';
     return (
         <View style={styles.endWrap} pointerEvents="box-none" testID="combat-end-wrap">
             <Pressable
                 onPress={disabled ? undefined : onPress}
+                onPressIn={closeHeld}
+                // With a long press bound, a release after it is not a press,
+                // so a hold never ends the turn.
+                onLongPress={openHeld}
+                delayLongPress={END_HOLD_MS}
                 disabled={disabled}
                 testID="combat-end-phase"
                 accessibilityRole="button"
                 accessibilityState={{ disabled }}
-                accessibilityLabel={`End phase — the enemy acts, then the next phase begins.${consequence ? ` ${consequence}.` : ''}`}
-                style={[styles.endBtn, { borderColor: AXM.sulfur }, disabled && styles.endBtnDisabled]}
+                accessibilityLabel={`End phase — the enemy acts, then the next phase begins.${spoken}${consequence ? ` ${consequence}.` : ''}`}
+                style={[styles.endBtn, { borderColor: ink }, disabled && styles.endBtnDisabled]}
             >
-                <Text style={[styles.endGlyph, { color: AXM.sulfur }]} allowFontScaling={false}>⧗</Text>
-                <Text style={[styles.endLabel, { color: AXM.sulfur }]} allowFontScaling={false}>END</Text>
+                {running ? (
+                    <>
+                        <EndHourglass left={roundsLeft} from={END_GLASS_FROM} color={ink} still={still} />
+                        <View style={styles.endCountCol}>
+                            <Text style={[styles.endCount, { color: ink }]} allowFontScaling={false} testID="combat-end-rounds-left">{roundsLeft}</Text>
+                            <Text style={[styles.endLabel, styles.endLabelSmall, { color: ink }]} allowFontScaling={false}>END</Text>
+                        </View>
+                    </>
+                ) : (
+                    <>
+                        <Text style={[styles.endGlyph, { color: ink }]} allowFontScaling={false}>⧗</Text>
+                        <Text style={[styles.endLabel, { color: ink }]} allowFontScaling={false}>END</Text>
+                    </>
+                )}
             </Pressable>
-            {consequence ? (
+            {heldOpen ? (
+                <View style={styles.endHeldWrap} pointerEvents="none" testID="combat-end-held">
+                    <Text style={styles.endHeld} accessibilityLiveRegion="polite">{ROUND_LIMIT_COPY.held(ROUND_LIMIT)}</Text>
+                </View>
+            ) : consequence ? (
                 <View style={styles.endConsequenceWrap} pointerEvents="none" testID="combat-end-consequence-wrap">
                     <Text style={styles.endConsequence} testID="combat-end-consequence" numberOfLines={2}>
                         {consequence}
@@ -144,7 +194,7 @@ export const EndPhaseButton = React.memo(function EndPhaseButton({ onPress, cons
 export const CombatFooterDock = React.memo(function CombatFooterDock({
     vm, avatar, bottomInset, onEndPhase, endConsequence, resolving, onGloss, onLayout,
 }: {
-    vm: Pick<CombatViewModel, 'player' | 'deckCount' | 'discardCount'>;
+    vm: Pick<CombatViewModel, 'player' | 'deckCount' | 'discardCount' | 'roundsLeft'>;
     /** The player's portrait, rendered by the board (it owns the hit FX). */
     avatar: React.ReactNode;
     bottomInset: number;
@@ -207,7 +257,7 @@ export const CombatFooterDock = React.memo(function CombatFooterDock({
                 </View>
                 <VitaeBar hp={vm.player.hp} maxHp={vm.player.maxHp} />
             </View>
-            <EndPhaseButton onPress={onEndPhase} consequence={endConsequence} disabled={resolving} />
+            <EndPhaseButton onPress={onEndPhase} roundsLeft={vm.roundsLeft} consequence={endConsequence} disabled={resolving} />
         </View>
     );
 });
@@ -262,6 +312,17 @@ const useStyles = makeStyles((AXM) => ({
     endBtnDisabled: { opacity: 0.4 },
     endGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 18, lineHeight: 22 },
     endLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
+    endLabelSmall: { fontSize: 11, lineHeight: 13 },
+    endCountCol: { alignItems: 'center', justifyContent: 'center' },
+    endCount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 17, lineHeight: 20, textAlign: 'center' },
+    // The line a hold opens stands over the hand's cards, so it carries its own
+    // ground. Anchored to the right edge, like the consequence line.
+    endHeldWrap: {
+        position: 'absolute', bottom: END_BTN_H + 14, right: 0, width: 196, alignItems: 'center',
+        backgroundColor: 'rgba(7,5,9,0.94)', borderWidth: 1, borderColor: AXM.sulfur, borderRadius: 6,
+        paddingHorizontal: 8, paddingVertical: 6,
+    },
+    endHeld: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, lineHeight: 17, color: AXM.parchment, textAlign: 'center' },
     // The honest END consequence floats ABOVE the button. Anchored to the
     // button's RIGHT edge, so the 140pt line runs inward across the board
     // rather than past the screen's right edge, where the board clips.

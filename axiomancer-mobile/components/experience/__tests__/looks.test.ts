@@ -38,10 +38,10 @@ describe('the look table (A1)', () => {
         }
     });
 
-    it("matches T's picks exactly: 17 brass, 11 vellum, 16 normal", () => {
+    it("matches T's picks exactly: 13 brass, 11 vellum, 20 normal (four went with the altarpiece)", () => {
         expect(of('brass')).toEqual([
             'M-01', 'S-01', 'S-03', 'S-04', 'S-06', 'S-09',
-            'F-01', 'F-02', 'F-03', 'F-05', 'F-06',
+            'F-06',
             'O-01', 'O-03', 'O-04', 'O-05', 'O-06', 'O-07',
         ]);
         expect(of('vellum')).toEqual([
@@ -49,9 +49,9 @@ describe('the look table (A1)', () => {
             'P-01', 'P-02', 'P-03', 'P-04',
             'L-01', 'B-05',
         ]);
-        expect(of('brass')).toHaveLength(17);
+        expect(of('brass')).toHaveLength(13);
         expect(of('vellum')).toHaveLength(11);
-        expect(of('normal')).toHaveLength(16);
+        expect(of('normal')).toHaveLength(20);
     });
 });
 

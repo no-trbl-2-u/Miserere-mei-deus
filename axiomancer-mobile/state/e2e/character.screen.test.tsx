@@ -1,8 +1,7 @@
 /**
- * Hermetic component render test — Self tab, Afflictions and Blessings.
+ * Hermetic component render test: Self tab, afflictions and blessings.
  *
- * The section, heading included, is drawn only while the character carries
- * an effect. See docs/testing.md for the full standard.
+ * The row of chips is drawn only while the character carries an effect. See docs/testing.md for the full standard.
  */
 
 import React from 'react';
@@ -22,13 +21,11 @@ afterEach(() => {
     jest.restoreAllMocks();
 });
 
-const HEADING = /AFFLICTIONS & BLESSINGS/;
-
-describe('Self tab: Afflictions and Blessings', () => {
+describe('Self tab: afflictions and blessings', () => {
     it('is absent with no effect, appears with one, and leaves with the last', () => {
         const { tree, store } = withAllProviders(<CharacterScreen />);
         render(tree);
-        expect(screen.queryByText(HEADING)).toBeNull();
+        expect(screen.queryByTestId('self-effects')).toBeNull();
         expect(screen.queryByLabelText(/active effects/i)).toBeNull();
 
         const effect = [...effectsLibrary.registry.values()][0];
@@ -36,12 +33,12 @@ describe('Self tab: Afflictions and Blessings', () => {
             const player = store.getState().player;
             store.setState({ player: { ...player, effects: applyEffect([], effect, 0).activeEffects } });
         });
-        expect(screen.getByText(HEADING)).toBeTruthy();
+        expect(screen.getByTestId('self-effects')).toBeTruthy();
         expect(screen.getByTestId(`self-effect-${effect.id}`, { includeHiddenElements: true })).toBeTruthy();
 
         act(() => {
             store.setState({ player: { ...store.getState().player, effects: [] } });
         });
-        expect(screen.queryByText(HEADING)).toBeNull();
+        expect(screen.queryByTestId('self-effects')).toBeNull();
     });
 });
