@@ -1,0 +1,138 @@
+{
+  "generated_by": "scripts/devlog-shots.mjs",
+  "date": "2026-12-27",
+  "since": "c004af237",
+  "sinceDate": "2026-12-25",
+  "shots": [
+    {
+      "screen": "cache-card",
+      "before": true,
+      "ratio": 0.0854629967189209
+    },
+    {
+      "screen": "cache-goods",
+      "before": true,
+      "ratio": 0.17690788674200997
+    },
+    {
+      "screen": "cache-sheds-card",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "cache-sheds-goods",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "cache-sheds",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "cache",
+      "before": true,
+      "ratio": 0.38858002187386076
+    },
+    {
+      "screen": "character",
+      "before": true,
+      "ratio": 0.26022299185806297
+    },
+    {
+      "screen": "combat-board",
+      "before": true,
+      "ratio": 0.02377567140600316
+    },
+    {
+      "screen": "combat-boss",
+      "before": true,
+      "ratio": 0.135781990521327
+    },
+    {
+      "screen": "defeat-panel",
+      "before": true,
+      "ratio": 0.04702880058330295
+    },
+    {
+      "screen": "devpuzzle-board",
+      "before": true,
+      "ratio": 0.3216277798031352
+    },
+    {
+      "screen": "devpuzzle-outcome",
+      "before": true,
+      "ratio": 0.04503584882731802
+    },
+    {
+      "screen": "exploration-boss-door",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "exploration-errand",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "hazard-puzzle-node",
+      "before": true,
+      "ratio": 0.5758992587191639
+    },
+    {
+      "screen": "hazard-puzzle-stakes",
+      "before": true,
+      "ratio": 0.2533813343055049
+    },
+    {
+      "screen": "hazard-road",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "hazard-roads",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "inventory",
+      "before": true,
+      "ratio": 0.15312917729979342
+    },
+    {
+      "screen": "levelup",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "quest-two-lines",
+      "before": true,
+      "ratio": 0.13296876898772633
+    },
+    {
+      "screen": "satchel-full",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "satchel-run-start",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "spared-end",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "victory-levelled",
+      "before": true,
+      "ratio": 0.08583059910074128
+    },
+    {
+      "screen": "victory-plain",
+      "before": true,
+      "ratio": 0.08583059910074128
+    }
+  ]
+}
