@@ -1132,3 +1132,6 @@
 - 2026-12-26 · 344.2 (alias: PT1b) · A card you cannot play goes grey and says why · b4819e27..763054ea (#2441)
 - 2026-12-26 · 342.9 (alias: PK1i) · A die that misses drops through the shelf · 80cdfd0f..bfa0252d (#2442)
 - 2026-12-26 · 344.1 (alias: PT1a) · A tap on the foe's sign says what it means · plan only
+- 2026-12-26 · 344.11 (alias: PT1k) · Every card outside a fight prints the fight's own number · d3d19dc5..5e057b2a (#2430)
+- 2026-12-26 · 344.3 (alias: PT1c) · A tap reads a Signature skill, a hold spends it · 23201392..a6d088ee (#2448)
+- 2026-12-26 · 344.4 (alias: PT1d) · The Conviction box takes a scrap, the bin goes · a987b3a0..716ae351 (#2449)

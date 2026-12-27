@@ -205,14 +205,8 @@ T plays one fight with TANGLE in it, spends a Signature skill, scraps two cards,
 
 ## Acceptance
 
-- **A6** A tap on a Signature skill never spends. A full hold spends once. Letting go, sliding off, a drag, or the app going away before that spends nothing. Driven through the real gesture.
-- **A7** With too little Conviction or another refusal, a hold fills nothing and the details say why.
-- **A8** Three skills with their names clear the dice and the foe's sign at 390 by 844. At 375 by 667 the names go first and every skill keeps its 44 points.
-- **A9** The box's number equals what the next scraps would pay, at every count from 0 to 12 Conviction, with and without the Hook.
-- **A10** A card dropped on the box is scrapped and never played, for each place in the hand. No bin shows over the hand. A Curse is refused with its reason.
 - **A17** Closing and reopening the game in the middle of a visit gives the same bill, purse and dice, and paying then charges once. A save from before this change still opens.
 - **A19** The number beside a seal equals the cards of that lane in the deck, upgraded copies too, on the victory screen, a reopened pick, a cache and a quest's offer.
-- **A20** For every card in play and stats from 1 to 12, with and without worn stats, the deck, the shop, both pickers and an offer print the number the fight's hand prints on turn one.
 - **A21** Every card's deck row shows both lines uncut at 390 and 360 wide.
 - **A23** Every new control has a name, and an action a screen reader can use without a hold or a drag.
 - **A24** (attended) T says the fight, the smith and the spared end feel right on a phone.
@@ -236,19 +230,13 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 11 open · 13 closed · next A25
+Measure: 5 open · 19 closed · next A25
 
-- [ ] **344.3** A Signature skill is spent by a hold · M · closes A6, A7, A8 · needs — · alias: PT1c
-  - Owns: `SignatureColumn`, moved to its own file, the details beside it, the end of the overlay in `CombatEncounterPanel.tsx`, and the combat walk's cast.
-- [ ] **344.4** The Conviction box takes a scrap · M · closes A9, A10 · needs 344.3 · alias: PT1d
-  - Owns: the box, the drop in `resolveDrop`, the end of the bin, `scrapOffer`, the scrap hint, Conviction's help.
 - [ ] **344.8** An unpaid bill waits when the game is closed · S · closes A17 · needs — · alias: PT1h
   - Owns: one optional field beside the saved village visit, written after each work, and the smith's reopening. No save version change (footgun `version-bump-deletes-saves`).
 - [ ] **344.10** An offer says how many of that lane you hold · S · closes A19 · needs — · alias: PT1j
   - Owns: the count and its hold in `CombatRewardsOverlay.tsx`, for every screen that uses it.
-- [ ] **344.11** Every card prints the number the fight will use · M · closes A20 · needs — · alias: PT1k
-  - Owns: `cardVMsFor` and its callers in the deck, village, cache, quest, card-reward and card-upgrade presenters, and the pickers' line.
-- [ ] **344.12** The deck shows a card with and without a die · S · closes A21 · needs 344.11 · alias: PT1l
+- [ ] **344.12** The deck shows a card with and without a die · S · closes A21 · needs — · alias: PT1l
   - Owns: the rows and heads in `components/deck/`, and the row's lines in `deck.engine.ts`.
-- [ ] **344.14** T tries the ten on a phone (attended) · S · closes A23, A24 · needs 344.4, 344.8, 344.10, 344.12 · alias: PT1n
+- [ ] **344.14** T tries the ten on a phone (attended) · S · closes A23, A24 · needs 344.8, 344.10, 344.12 · alias: PT1n
   - T plays one fight, visits a smith and spares a foe on a preview build. The builder checks A23 on the same build first.
