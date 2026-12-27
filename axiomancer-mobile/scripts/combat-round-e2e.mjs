@@ -403,6 +403,9 @@ async function stageByTwoTaps(page, sink, card, at) {
     }
     const grey = await has(inHand.getByTestId('combat-card-grey'))
     await tapIt()
+    if (grey && !(await stands())) {
+        throw new CombatCrash(`${at(`tapping the grey "${card.name}" again`)} — the card did not keep standing`, { kind: 'tap-grey-fell', message: card.name })
+    }
     if (!grey && await has(inHand)) {
         throw new CombatCrash(`${at(`tapping the standing "${card.name}"`)} — the card stayed in the hand`, { kind: 'tap-no-stage', message: card.name })
     }

@@ -2678,13 +2678,16 @@ const FILTERS_GREY = Platform.OS !== 'ios';
 /**
  * A card face drawn grey, corner badge and gold corners too, when `on`: it
  * cannot be played now. The wrapper reaches past the face on every side, since
- * a filter clips to its own box.
+ * a filter clips to its own box; it takes no touch there, so the cards beside
+ * it keep theirs.
  */
 export function GreyCard({ on, children }: { on: boolean; children: React.ReactNode }) {
     const styles = useStyles();
     // One tree either way, so a card turning grey never remounts its face.
+    // Not `auto` when off: on the web that takes touch even inside a parent
+    // that refuses it, and the hidden drag ghost holds one of these.
     return (
-        <View style={on ? [styles.greyCard, FILTERS_GREY ? styles.greyFiltered : styles.greyDimmed] : null} testID={on ? 'combat-card-grey' : undefined}>
+        <View pointerEvents={on ? 'none' : undefined} style={on ? [styles.greyCard, FILTERS_GREY ? styles.greyFiltered : styles.greyDimmed] : null} testID={on ? 'combat-card-grey' : undefined}>
             {children}
             {on && !FILTERS_GREY ? <View style={styles.greyWash} pointerEvents="none" /> : null}
         </View>
