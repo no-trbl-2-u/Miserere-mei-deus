@@ -189,7 +189,7 @@ const Skill = React.memo(function Skill({ s, conviction, names, touch, ringed }:
     );
 });
 
-export const SignatureColumn = React.memo(function SignatureColumn({ conviction, signatures, touch, names, onConviction, top, onMeasureHeight }: {
+export const SignatureColumn = React.memo(function SignatureColumn({ conviction, signatures, touch, names, onConviction, top, onMeasureHeight, children }: {
     conviction: number;
     /** Tap the Conviction chip: opens its gloss. */
     onConviction?: () => void;
@@ -201,6 +201,8 @@ export const SignatureColumn = React.memo(function SignatureColumn({ conviction,
      *  stands in. */
     top?: number;
     onMeasureHeight?: (h: number) => void;
+    /** Drawn over the Conviction chip (the board's `ScrapBox`). */
+    children?: React.ReactNode;
 }) {
     const AXM = usePalette();
     const styles = useSignatureColumnStyles();
@@ -215,6 +217,7 @@ export const SignatureColumn = React.memo(function SignatureColumn({ conviction,
             pointerEvents="box-none"
             onLayout={(e) => onMeasureHeight?.(e.nativeEvent.layout.height)}
         >
+            <View style={styles.convictionPlace}>
             <Pressable
                 style={[styles.convictionChip, convictionBrass ? styles.convictionChipBare : null]}
                 testID="combat-conviction"
@@ -232,6 +235,8 @@ export const SignatureColumn = React.memo(function SignatureColumn({ conviction,
                   * CONVICTION rather than leaving it to the a11y label. */}
                 <Text style={styles.convictionCaption}>CONVICTION</Text>
             </Pressable>
+            {children}
+            </View>
             {signatures.map((s) => (
                 <View key={s.id} onStartShouldSetResponderCapture={touch.keepTouch}>
                     <Skill s={s} conviction={conviction} names={names} touch={touch} ringed={ringId === s.id} />
@@ -312,6 +317,8 @@ function Details({ s, foot, fill, index, names, columnTop, floor }: {
 
 export const useSignatureColumnStyles = makeStyles((AXM) => ({
     sigColumn: { position: 'absolute', left: 6, top: SIG_COLUMN_TOP_FALLBACK, alignItems: 'center', gap: SIG_COLUMN_GAP, zIndex: 30 },
+    // Over the skills below, for the box that grows from it.
+    convictionPlace: { zIndex: 1 },
     convictionChip: {
         borderWidth: 1, borderColor: AXM.sulfur, borderRadius: 6, backgroundColor: 'rgba(0,0,0,0.6)',
         paddingHorizontal: 7, paddingVertical: 3,

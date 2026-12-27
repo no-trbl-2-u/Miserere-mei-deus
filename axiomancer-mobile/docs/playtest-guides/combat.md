@@ -41,7 +41,7 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 | `combat-staged-<uid>` | The staged card |
 | `combat-staged-die` | The die socket on the staged card |
 | `combat-apply-<uid>` | APPLY the powered card |
-| `combat-trash` | Discard target |
+| `combat-conviction` / `combat-trash` / `combat-scrap-here` / `combat-scrap-left` / `combat-scrap-paid` | The Conviction box. While a card from the hand is in the air it grows, says SCRAP HERE and how many scraps still pay ("2 left"); `combat-trash` is the drop target there (always mounted, unseen at rest). "+1" rises when a scrap paid |
 | `combat-drop-reject` | Flash when a die is dropped on a wrong-colour card |
 | `combat-signature-<id>` | A Signature skill; **a tap opens `combat-skill-details`**, **a hold of 1 s spends it** |
 | `combat-skill-details` / `combat-skill-details-name` / `combat-skill-details-cost` / `combat-skill-details-what` / `combat-skill-details-line` / `combat-skill-ring` | The skill's details beside it; the line at the foot says "Hold to spend 4", "Keep holding", "Let go early: nothing spent", or why it cannot be spent. A tap anywhere closes them. The ring fills with the hold |
@@ -64,7 +64,7 @@ An encounter node resolves to a `combat-prelude` event. `<CombatGate>` (`compone
 1. Wait for the URL `/combat-encounter` then `combat-reveal`, then press `combat-enter`.
 2. **Tap** a `combat-hand-<uid>`: it stands and the fan parts. Wait about 200 ms and **tap it again** → it becomes `combat-staged-<uid>` (or plays FREE at once when no die in the tray could power it). A **drag** into `combat-play-area` does the same in one move. Holding a card still opens `combat-card-detail` — close it with `combat-card-detail-close`. A tap anywhere else on the board lays a standing card down.
 3. **Drag** a `combat-die-<id>` whose colour matches the card onto `combat-staged-<uid>`; success shows `combat-staged-die`. A die whose aria-label says `MISS face` powers nothing — pick another. A wrong colour flashes `combat-drop-reject`. Use real pointer moves (down → several moves → up); `scripts/combat-round-e2e.mjs` `dragTo` is the reference.
-4. Press `combat-apply-<uid>`. Repeat 2–4 while dice remain, or discard via `combat-trash`.
+4. Press `combat-apply-<uid>`. Repeat 2–4 while dice remain, or scrap a card by dragging it onto the Conviction box at the top left (`combat-trash`).
    With enough Conviction, **press and hold** a `combat-signature-<id>` for a full second (mouse down, wait 1.2 s, up); `combat-conviction` drops by its price. Letting go early spends nothing.
 5. Press `combat-end-phase`; the enemy acts (its lunge plays and the damage floats rise), the tray re-rolls.
 6. Repeat until the foe breaks. Answer `combat-mercy-spare`/`-exploit` or `combat-mercy-spare`/`-finish` if asked. A Spare goes straight to the summary: no card reward.

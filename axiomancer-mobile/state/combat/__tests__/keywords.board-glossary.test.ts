@@ -10,7 +10,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import {
-    cardLibrary, playCombatCard, rollEncounterDice,
+    cardLibrary, playCombatCard, rollEncounterDice, scrapOffer,
     MOMENTUM_SURGE_LENGTH, SPECIAL_CONVICTION_DEFAULT, type CombatEncounterState,
 } from '@mechanics';
 import { RESERVE_MAX, RESERVE_PIP_CAP } from '@mechanics/Combat/combat.dice';
@@ -58,6 +58,9 @@ describe('A1 — one board glossary source', () => {
     });
 
     it('states the numbers the engine constants hold', () => {
+        // "The first two scraps a turn pay 1 each": what a fresh turn's offer says.
+        expect(scrapOffer({ conviction: 0, scrapsThisTurn: 0, discard: [] } as unknown as CombatEncounterState).paying).toBe(2);
+        expect(BOARD_GLOSSARY.conviction.more).toBe('The first two scraps a turn pay 1 each.');
         // The BOON names the weapon as what sets its payload, and no figure of its own.
         expect(BOARD_GLOSSARY.boon.def).toContain('worn weapon');
         // The pip cap and the Reserve size.

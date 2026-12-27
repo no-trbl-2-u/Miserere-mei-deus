@@ -4,7 +4,8 @@
  *
  * The interaction model:
  *   1. tap a card and it STANDS, tap it again and it is STAGED (or drag it up into
- *      the play region; drag to SCRAP to discard; hold it still to read it);
+ *      the play region; drag it onto the Conviction box to scrap it; hold it
+ *      still to read it);
  *   2. drag a DIE onto the staged card to power it (the die is *selected*, not
  *      yet committed — you can re-drag a different die);
  *   3. read the card's live keyword line (the stance-read + projected hit);
@@ -31,7 +32,7 @@
 
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { AccessibilityInfo, Platform, Pressable, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
-import type { LayoutChangeEvent, StyleProp, TextStyle, ViewStyle } from 'react-native';
+import type { StyleProp, TextStyle, ViewStyle } from 'react-native';
 import { Image } from '@/lib/platform/image';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { Haptics } from '@/lib/platform/haptics';
@@ -65,12 +66,13 @@ import { useSetting, type CardTextMode } from '@/state/settings';
 // The ONE mobile source for the rarity band. The face never
 // re-bands a rank and never re-types a rarity hue; see `card-rarity.engine.ts`.
 import { rarityFor, RARITY_LABEL, RARITY_COLOR } from '@/state/presenters/card-rarity.engine';
-import { TrashGlyph } from '@/components/hazard/glyphs';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
 import { CombatCombatantPane, EffectChips, PlayerMedallion, COMBAT_HUD_HEIGHT, type CombatFx } from './CombatCombatantPane';
-import { CombatFooterDock, dockMinHeight } from './CombatFooterDock';
+import { CombatFooterDock } from './CombatFooterDock';
 import { SignatureColumn, SignatureDetails, signatureColumnTop, signatureNamesFit } from './SignatureColumn';
 import { useSkillHold } from './useSkillHold';
+import { ScrapBox, SCRAP_BOX_REACH } from './ScrapBox';
+import { SCRAP_BOX_COPY } from './scrap-box.copy';
 import { SeamFog } from './SeamFog';
 import { IntentSlip } from './IntentSlip';
 import { useSignSlip } from './useSignSlip';
@@ -1071,7 +1073,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     }, [onHudLayout]);
     const { width: screenW } = useWindowDimensions();
     const playAreaRef = useRef<View | null>(null);
-    const trashRef = useRef<View | null>(null);
+    const scrapRef = useRef<View | null>(null);
+    const setScrapRef = useCallback((node: View | null) => { scrapRef.current = node; }, []);
     // Per-staged-card measurable frames — used to drop a die onto a SPECIFIC card.
     const stagedRefs = useRef<Map<string, View>>(new Map());
 
@@ -1249,6 +1252,32 @@ export const CombatBoard = React.memo(function CombatBoard({
         if (verdict === 'play') onApply(uid, null, false);
         else onStage(uid);
     };
+    // A card scrapped out of the hand, by a drop on the Conviction box or by a
+    // screen reader. "+1" rises only when the pool has really grown.
+    const scrapDue = useRef<number | null>(null);
+    const [scrapPaid, setScrapPaid] = useState(0);
+    const scrapFromHand = useRef<(uid: string) => void>(() => undefined);
+    scrapFromHand.current = (uid: string) => {
+        // A Curse cannot be scrapped: refuse it loudly, the way an off-colour
+        // die is refused.
+        if (vm.hand.find((c) => c.uid === uid)?.play?.unscrappable) {
+            juiceHaptics.notify(Haptics.NotificationFeedbackType.Error);
+            setDropReject((prev) => ({ uid: '', reason: PROGRAM_COPY.noScrap, n: prev.n + 1 }));
+            AccessibilityInfo.announceForAccessibility(PROGRAM_COPY.noScrap);
+            return;
+        }
+        Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => undefined);
+        setStandingUid(null);
+        scrapDue.current = vm.scrap.paying > 0 && !vm.scrap.trades ? vm.conviction : null;
+        onDiscard(uid);
+    };
+    useEffect(() => {
+        const from = scrapDue.current;
+        scrapDue.current = null;
+        if (from === null || vm.conviction <= from) return;
+        setScrapPaid((n) => n + 1);
+        AccessibilityInfo.announceForAccessibility(SCRAP_BOX_COPY.paidA11y);
+    }, [vm]);
 
     const resolveDrop = useCallback(async (payload: DragPayload, x: number, y: number) => {
         if (x < 0 && y < 0) return;
@@ -1301,18 +1330,12 @@ export const CombatBoard = React.memo(function CombatBoard({
             return;
         }
         if (payload.from === 'hand') {
-            const trashRect = await measureRect(trashRef);
-            if (rectContains(trashRect, x, y, 18)) {
-                // A Curse cannot be scrapped: refuse it loudly, the way an
-                // off-colour die is refused.
-                if (vm.hand.find((c) => c.uid === payload.uid)?.play?.unscrappable) {
-                    juiceHaptics.notify(Haptics.NotificationFeedbackType.Error);
-                    setDropReject((prev) => ({ uid: '', reason: PROGRAM_COPY.noScrap, n: prev.n + 1 }));
-                    return;
-                }
-                Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Heavy).catch(() => undefined);
-                setStandingUid(null);
-                onDiscard(payload.uid); return;
+            // The box lies inside the play region, so it answers first: a drop
+            // on it is never read as a play.
+            const scrapRect = await measureRect(scrapRef);
+            if (rectContains(scrapRect, x, y, SCRAP_BOX_REACH)) {
+                scrapFromHand.current(payload.uid);
+                return;
             }
             const playRect = await measureRect(playAreaRef);
             if (rectContains(playRect, x, y)) stageFromHand.current(payload.uid, 'drop');
@@ -1328,7 +1351,7 @@ export const CombatBoard = React.memo(function CombatBoard({
         // `vm.hand` / `vm.dice`: the drop reads the tray and each card's play read at
         // release, so a closure from before a die was spent would stage a dieless card.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [onDiscard, onStage, onApply, onUnstage, onInspect, stagedKey, pendingDieByUid, pendingSecondByUid, secondDie, xByUid, vm.hand, vm.dice]);
+    }, [onStage, onApply, onUnstage, onInspect, stagedKey, pendingDieByUid, pendingSecondByUid, secondDie, xByUid, vm.hand, vm.dice]);
 
     (drag as DragController & { resolveDrop?: typeof resolveDrop }).resolveDrop = resolveDrop;
 
@@ -1374,11 +1397,12 @@ export const CombatBoard = React.memo(function CombatBoard({
         if (does === 'stand') standJS(uid);
         else if (does === 'stage') stageFromHand.current(uid, 'tap');
     }, [standJS]);
-    // A screen reader reaches each of the three without a gesture.
+    // A screen reader reaches each of the four without a gesture.
     const handActionJS = useCallback((uid: string, action: string) => {
         if (action === 'stand') standJS(uid);
         else if (action === 'stage') stageFromHand.current(uid, 'drop');
         else if (action === 'read') inspectJS(uid);
+        else if (action === 'scrap') scrapFromHand.current(uid);
     }, [standJS, inspectJS]);
     // Tap-to-power. With
     // exactly ONE card staged, a tap routes the die to it exactly as a drop
@@ -1546,6 +1570,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     const draggingDie = drag.active?.type === 'die' ? drag.active.die : null;
     const draggingCardUid = drag.active?.type === 'card' ? drag.active.uid : null;
     const cardDragLive = draggingCardUid !== null;
+    // The Conviction box opens for a card out of the hand that may be scrapped.
+    const scrapOpen = drag.active?.type === 'card' && drag.active.from === 'hand' && !drag.active.card.play?.unscrappable;
     const dieDragLive = draggingDieId !== null;
 
     // A staged card is drop-INELIGIBLE for the die in flight when it is
@@ -1692,14 +1718,6 @@ export const CombatBoard = React.memo(function CombatBoard({
     }, [vm.hand]);
     // Stable, so the memoized medallion sits out the drag re-renders.
     const handleEndPhase = useCallback(() => handleEndPhaseRef.current(), []);
-
-    // The footer dock is at least one row plus its padding and the
-    // home-indicator inset, and it GROWS rather than clips. The floating SCRAP
-    // bin keys off the MEASURED height so it always sits above the dock.
-    const [railMeasuredH, setRailMeasuredH] = useState(0);
-    const railH = Math.max(dockMinHeight(bottomInset), railMeasuredH);
-    const handleDockLayout = useCallback((e: LayoutChangeEvent) => setRailMeasuredH(e.nativeEvent.layout.height), []);
-
     // The foe's sign: a tap opens its slip, and the next touch anywhere, a lift
     // or the turn's end closes it.
     const closeKey = `${vm.turnLabel}:${resolving}:${drag.active !== null}`;
@@ -1896,7 +1914,9 @@ export const CombatBoard = React.memo(function CombatBoard({
                     conviction={vm.conviction} signatures={vm.signatures} touch={skill} names={skillNames}
                     onConviction={openConvictionGloss}
                     top={sigTop} onMeasureHeight={setSigH}
-                />
+                >
+                    <ScrapBox target={setScrapRef} open={scrapOpen} conviction={vm.conviction} offer={vm.scrap} paidKey={scrapPaid} />
+                </SignatureColumn>
                 <SignatureDetails
                     signatures={vm.signatures} conviction={vm.conviction} touch={skill}
                     names={skillNames} columnTop={sigTop} floor={trayTop}
@@ -1961,28 +1981,12 @@ export const CombatBoard = React.memo(function CombatBoard({
                     endConsequence={endConsequence}
                     resolving={resolving}
                     onGloss={openGloss}
-                    onLayout={handleDockLayout}
                 />
             </View>
 
             {slip && sign.foot !== null ? (
                 <IntentSlip slip={slip} color={vm.enemy.intent.color} boss={vm.enemy.isBoss} top={sign.foot} />
             ) : null}
-
-            {/* SCRAP — only present while a card is being dragged (no permanent
-                footprint). Kept mounted/hidden rather than unmounted so the drop
-                measurement still resolves against its ref after the drag ends. */}
-            <View
-                ref={trashRef}
-                pointerEvents={draggingCardUid ? 'auto' : 'none'}
-                style={[styles.trashBin, { bottom: railH + 108 }, draggingCardUid ? { borderColor: AXM.blood, backgroundColor: AXM.bloodSubtle, opacity: 1 } : { opacity: 0 }]}
-                testID="combat-trash"
-                accessible
-                accessibilityLabel="Scrap bin. Drag a card here to discard it."
-            >
-                <TrashGlyph size={20} color={draggingCardUid ? AXM.blood : AXM.bone} />
-                <Text style={[styles.trashLabel, draggingCardUid ? { color: AXM.blood } : null]}>SCRAP</Text>
-            </View>
         </View>
     );
 });
@@ -2563,6 +2567,7 @@ const HAND_CARD_ACTIONS = [
     { name: 'stand', label: HAND_CARD_COPY.stand },
     { name: 'stage', label: HAND_CARD_COPY.stage },
     { name: 'read', label: HAND_CARD_COPY.read },
+    { name: 'scrap', label: HAND_CARD_COPY.scrap },
 ];
 
 /**
@@ -2860,14 +2865,6 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     },
     globalChipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, letterSpacing: 0.4, color: AXM.parchment },
     globalChipTurns: { color: AXM.sulfur },
-
-    // ── SCRAP medallion (drag-time only) ──
-    trashBin: {
-        position: 'absolute', left: 10, zIndex: 40, width: 60, height: 60, borderRadius: 30,
-        borderWidth: 2, borderStyle: 'solid', borderColor: AXM.ash, backgroundColor: 'rgba(0,0,0,0.6)',
-        alignItems: 'center', justifyContent: 'center',
-    },
-    trashLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 1 },
 
     // ── player status strip (in-flow, above the dice; RIGHT-aligned so the
     //    left signature-rune column never covers it) ──

@@ -269,7 +269,8 @@ rules.
   refills to 5 each phase. The discard reshuffles when the draw pile empties.
   EXILED cards and Globals in play are out of the cycle.
 - **Scrap:** discarding a card pays +1 Conviction, for the first
-  `SCRAP_CONVICTION_CAP_PER_TURN` = 2 each turn. A Curse cannot be scrapped.
+  `SCRAP_CONVICTION_CAP_PER_TURN` = 2 each turn, and nothing while the pool
+  is full. A Curse cannot be scrapped.
 - **Conviction** is capped at `CONVICTION_CAP` = 12. It is spent only on
   signatures, each at its own cost (`SignatureSkill.cost`,
   `Combat/combat.signature.ts`), one per worn signet relic: The Open Hand
