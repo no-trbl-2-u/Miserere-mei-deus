@@ -81,6 +81,34 @@
 
 ## Pending
 
+### [ ] [tests] `CombatBoard.nothing-to-discard.test.tsx:122`: The dragged-card ghost path in `CombatEncounterPanel.tsx` is untested, though the PR body and A19… (PR #2440 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2440 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2440#issuecomment-8108226503). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:122`: [tests] The dragged-card ghost path in `CombatEncounterPanel.tsx` is untested, though the PR body and A19 claim it. The test mounts `<CardTag>` alone and never renders the ghost block, so removing `<CardTag>` or the `struck` prop from the ghost would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.nothing-to-discard.test.tsx:109`: A19's "only when" is checked on the board path only. (PR #2440 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2440 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2440#issuecomment-8108226503). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:109`: [tests] A19's "only when" is checked on the board path only. The three negative cases override `play.paidDiscard` by hand, so they prove the board hides the mark for that input, not the engine's decision. No negative case covers the ghost.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `givers.test.ts:21`: The only file check is `fs.existsSync`, so the old copy of `host.webp` would still pass. (PR #2335 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2335 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2335#issuecomment-8058044930). `axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts:21`: [tests] The only file check is `fs.existsSync`, so the old copy of `host.webp` would still pass. Nothing asserts the new `lighthouse-keeper.webp` is 640x640, has alpha, or differs from `keepers/host.webp`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `givers.test.ts:30`: The provenance check only does `covers` contains `<id>.webp`, so a stale or wrong lighthouse-keeper… (PR #2335 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2335 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2335#issuecomment-8058044930). `axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts:30`: [tests] The provenance check only does `covers` contains `<id>.webp`, so a stale or wrong lighthouse-keeper entry passes. Nothing checks the new `source` and sha256 against the file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `altarpiece.test.ts:62`: A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover… (PR #2439 review, 2026-12-27)
 - category: tests
 - impact: 5
