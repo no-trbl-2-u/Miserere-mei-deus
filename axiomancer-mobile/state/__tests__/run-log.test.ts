@@ -408,9 +408,7 @@ describe('the blacksmith', () => {
         actions.chooseBlacksmithCardUpgrade();
         const target = store.getState().blacksmith.session!.upgradableCardIds[0]!;
         actions.pickBlacksmithCardUpgrade(target);
-        actions.continueBlacksmithCard();
-        actions.leaveBlacksmith();
-        const upgraded = actions.claimBlacksmithOutcome().upgradedToCardId!;
+        const upgraded = actions.settleBlacksmith().upgradedToCardId!;
         actions.resetRun({ keepCharacter: true });
         await landed();
         expect(eventsOf('node-resolved').map((e) => e.payload.choice)).toEqual(['upgrade']);
@@ -422,8 +420,7 @@ describe('the blacksmith', () => {
         const { store, actions } = richStore();
         beginBlacksmithAction(store, { seed: 7 });
         actions.startBlacksmithForging();
-        actions.leaveBlacksmith();
-        actions.claimBlacksmithOutcome();
+        actions.settleBlacksmith();
         actions.resetRun({ keepCharacter: true });
         await landed();
         expect(eventsOf('node-resolved').map((e) => e.payload.choice)).toEqual(['leave']);

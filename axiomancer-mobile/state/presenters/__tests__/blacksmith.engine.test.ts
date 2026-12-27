@@ -2,7 +2,8 @@
  * Blacksmith presenter VM tests. The forge
  * screen renders one offer per die (HONE / TEMPER) plus swap offers; each
  * offer carries `enabled` and, when disabled, the LOUD reason. These pin
- * the enabled/disabled + reason contract off pure engine sessions.
+ * the enabled/disabled + reason contract off pure engine sessions, and the
+ * words and numbers of the bill at the foot.
  */
 
 import { describe, expect, it } from '@jest/globals';
@@ -10,11 +11,18 @@ import {
     createBlacksmithSession,
     beginBlacksmith,
     honeBlacksmith,
-    continueBlacksmithCard,
+    temperBlacksmith,
+    swapBlacksmith,
+    undoBlacksmith,
+    settleBlacksmith,
     chooseBlacksmithCardUpgrade,
     pickBlacksmithCardUpgrade,
     blacksmithCardUpgradeRefusal,
-    leaveBlacksmith,
+    chooseBlacksmithIron,
+    pickBlacksmithIronWeapon,
+    confirmBlacksmithIron,
+    getCardById,
+    getEquipmentPieceById,
     concreteDefaultRail,
     BLACKSMITH_WITNESS_VARIANTS,
     ANVIL_VERB_PRICING,
@@ -72,11 +80,7 @@ describe('forge offer VM (enabled / disabled + reason)', () => {
 
     it('disables a cap-violating HONE (at the 1-miss floor) with the engine reason', () => {
         // Two hones on heart → 4 mana / 1 miss; a third would break the floor.
-        let s = forging(100);
-        s = honeBlacksmith(s, 'heart');
-        s = continueBlacksmithCard(s);
-        s = honeBlacksmith(s, 'heart');
-        s = continueBlacksmithCard(s);
+        const s = honeBlacksmith(honeBlacksmith(forging(100), 'heart'), 'heart');
         const vm = selectBlacksmithVM({ blacksmith: { session: s } });
         const heart = vm.dice.find((d) => d.color === 'heart')!;
         expect(heart.hone.enabled).toBe(false);
@@ -185,13 +189,112 @@ describe('card upgrade VM (Phase UP1e)', () => {
         expect(poor.reason).toBe(blacksmithCardUpgradeRefusal(withDeck(1)));
     });
 
-    it('hands the picker one row per upgradable card, and the ledger names the upgrade', () => {
+    it('hands the picker one row per upgradable card, and the bill names the upgrade', () => {
         let s = chooseBlacksmithCardUpgrade(withDeck(20));
         const rows = selectBlacksmithVM({ blacksmith: { session: s } }).upgradeRows!;
         expect(rows.map((r) => [r.cardId, r.count])).toEqual([['grey-strike', 2], ['grey-ward', 1]]);
-        s = leaveBlacksmith(continueBlacksmithCard(pickBlacksmithCardUpgrade(s, 'grey-ward')));
+        s = pickBlacksmithCardUpgrade(s, 'grey-ward');
         const vm = selectBlacksmithVM({ blacksmith: { session: s } });
         expect(vm.upgradeRows).toBeNull();
-        expect(vm.outcome!.chips.some((c) => c.startsWith('UPGRADED: '))).toBe(true);
+        expect(vm.bill.lines).toEqual([{
+            id: 'card',
+            text: `${getCardById('grey-ward')!.name} to ${getCardById('grey-ward+')!.name}`,
+            cost: ANVIL_VERB_PRICING.upgrade,
+            color: null,
+            cardId: 'grey-ward+',
+            pieceId: null,
+            a11yLabel: `${getCardById('grey-ward')!.name} to ${getCardById('grey-ward+')!.name}: 5 shillings`,
+            undoA11y: 'Take back the card upgrade, 5 shillings back',
+        }]);
+    });
+});
+
+describe('the refusal VM', () => {
+    it('is null while the smith works and carries his words when he refuses', () => {
+        const worked = honeBlacksmith(forging(100), 'heart');
+        expect(selectBlacksmithVM({ blacksmith: { session: worked } }).refusal).toBeNull();
+        const refused = temperBlacksmith(worked, 'wild');
+        const vm = selectBlacksmithVM({ blacksmith: { session: refused } });
+        expect(vm.phase).toBe('card');
+        expect(vm.refusal).toEqual({
+            title: refused.card!.title,
+            body: refused.card!.body,
+            reason: refused.card!.reason,
+        });
+        // What was bought before the refusal still stands on the bill.
+        expect(vm.bill.lines.map((l) => l.id)).toEqual(['heart']);
+    });
+});
+
+describe('the bill VM', () => {
+    const HOOK = 'weapon-boat-breakers-hook';
+    const BLADE = { weaponId: 'weapon-siphoning-blade', name: 'Siphoning Blade', worn: true };
+    const billOf = (s: BlacksmithSession) => selectBlacksmithVM({ blacksmith: { session: s } }).bill;
+
+    it('is empty and says LEAVE with nothing bought, and again once all of it is taken back', () => {
+        const empty = {
+            lines: [], total: 0, buttonLabel: 'LEAVE', buttonA11y: 'Leave the anvil. Nothing bought.',
+        };
+        expect(billOf(forging(100))).toEqual(empty);
+        expect(billOf(undoBlacksmith(honeBlacksmith(forging(100), 'heart'), 'heart'))).toEqual(empty);
+        expect(selectBlacksmithVM({ blacksmith: { session: null } }).bill).toEqual(empty);
+    });
+
+    it('counts a die\'s works in words, one or many, and its cross names the last', () => {
+        let s = honeBlacksmith(forging(100, [FIXTURE_VARIANT] as never), 'heart');
+        expect(billOf(s).lines[0]).toEqual({
+            id: 'heart',
+            text: 'Heart, 1 hone',
+            cost: 3,
+            color: 'heart',
+            cardId: null,
+            pieceId: null,
+            a11yLabel: 'Heart, 1 hone: 3 shillings',
+            undoA11y: 'Take back the last hone on the heart die, 3 shillings back',
+        });
+        s = temperBlacksmith(honeBlacksmith(s, 'heart'), 'heart');
+        expect(billOf(s).lines[0]).toMatchObject({
+            text: 'Heart, 2 hones, 1 temper',
+            cost: 11,
+            undoA11y: 'Take back the last temper on the heart die, 5 shillings back',
+        });
+        s = swapBlacksmith(s, FIXTURE_VARIANT.id);
+        expect(billOf(s).lines[0]).toMatchObject({
+            text: 'Heart, 2 hones, 1 temper, 1 new fitting',
+            cost: 19,
+            undoA11y: 'Take back the last new fitting on the heart die, 8 shillings back',
+        });
+    });
+
+    it('names both weapons on the iron\'s line and wears the new one\'s picture', () => {
+        const start = beginBlacksmith(createBlacksmithSession(1, concreteDefaultRail(), 50, [], [], {
+            pieceId: HOOK, price: 40, carried: false, weapons: [BLADE],
+        }));
+        const s = confirmBlacksmithIron(
+            pickBlacksmithIronWeapon(chooseBlacksmithIron(start), BLADE.weaponId, BLADE.worn),
+        );
+        const text = `${getEquipmentPieceById(HOOK)!.name} for your ${BLADE.name}`;
+        expect(billOf(s).lines).toEqual([{
+            id: 'iron',
+            text,
+            cost: 40,
+            color: null,
+            cardId: null,
+            pieceId: HOOK,
+            a11yLabel: `${text}: 40 shillings`,
+            undoA11y: 'Take back the weapon trade, 40 shillings back',
+        }]);
+    });
+
+    it('puts the total on the button, and the purse shows what is left after it', () => {
+        const s = temperBlacksmith(honeBlacksmith(forging(100), 'mind'), 'body');
+        const vm = selectBlacksmithVM({ blacksmith: { session: s } });
+        expect(vm.bill.lines.map((l) => l.id)).toEqual(['body', 'mind']);
+        expect(vm.bill.total).toBe(8);
+        expect(vm.bill.buttonLabel).toBe('PAY 8 AND GO');
+        expect(vm.bill.buttonA11y).toBe('Pay 8 shillings and leave the anvil');
+        expect(vm.budget).toBe(92);
+        // What the button says is what the settle charges.
+        expect(settleBlacksmith(s).outcome!.spent).toBe(vm.bill.total);
     });
 });

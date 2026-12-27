@@ -45,7 +45,7 @@ taken — by driving the same store actions the screens use:
 | hazard | median crossing: `complete` tier, ceil(rounds/2) cleared, engine outcome path, first offered card claimed |
 | rest | the free REST offer, claimed |
 | loot-cache | the ITEM offer, claimed |
-| blacksmith | leave unchanged, claimed |
+| blacksmith | leave by its one button; a bill already open is paid |
 | interaction / narration / village / cutscene / gathering | dismissed (the screen pops itself) |
 | travel ("Move to X?") | YES: a crossing reports the map it reached (`crossed:<map>`), a passage the node (`passage:<node>`); a shut way is answered NO (`shut`) |
 | queued item reward | every item confirmed |

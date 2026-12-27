@@ -544,7 +544,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/state/e2e/blacksmith-forge.VL1e.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/state/e2e/blacksmith-bill.PT1f.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -4336,6 +4336,12 @@
       "from": "route:blacksmith",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/components/blacksmith/SmithDie.tsx"
     },
     {
       "kind": "coupling",

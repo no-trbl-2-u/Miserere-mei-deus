@@ -254,7 +254,7 @@ function step(store: AppStore, actions: AppActions, policy: RunPolicy, tally: Ta
     if (resolveRest(store, actions, policy)) return;
     if (resolveCache(store, actions, policy)) return;
     if (s.blacksmith?.session) {
-        actions.leaveBlacksmith();
+        actions.settleBlacksmith();
         if (store.getState().blacksmith?.session) actions.abandonBlacksmith();
         return;
     }
