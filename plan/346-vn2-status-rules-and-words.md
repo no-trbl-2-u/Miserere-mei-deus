@@ -59,7 +59,7 @@ These replace older rulings of T's on the same words (the LEECH, INFERNO, THORNS
 - **Burn Together** PAID: `DEAL 9, INFERNO 5, INFERNO 3 on you`. **Hurl Your Fire** PAID: `INFERNO 3 on you, DEAL 4 + your INFERNO + the foe's STORM`. Their FREE lines burn only the foe. These numbers are first drafts [T to confirm #1]. Every other INFERNO card keeps its number and burns only the foe.
 - **THORNS** drops by 1 each time it answers a hit, and no longer at the round's end. A move of three hits takes 3 [T to confirm #2].
 - **BRITTLE** is BRINE renamed. It drops by 1 at the end of the opponent's turn. The Brine-Widow keeps its name.
-- **GUARD and HEAL for both sides.** WARD and MEND leave the game's text; a foe gains GUARD and HEALs. GUARD stops every DEAL, VULNERABLE's extra included, on both sides. Timing does not move: the foe's GUARD ends at the start of its next turn, yours at the end of the foe's.
+- **GUARD and HEAL for both sides.** WARD and MEND leave the game's text; a foe gains GUARD and HEALs. GUARD stops every DEAL, VULNERABLE's extra included, on both sides. It fades at the start of its owner's next turn, before anything else that turn does (Globals, an UNBROKEN payout). The foe's already does; yours moves there from the end of the foe's turn, so a hit or a Global meets the same GUARD as today. T, 2026-12-28: "Apply to self, end turn, (it doesn't fade). Opponent acts, they end turn, remaining GUARD does fade." A card that keeps GUARD past the foe's turn still does.
 - **TANGLE** is unchanged: a PAID card takes 1 off, the rest ends where it does today.
 - **"The next status lasts 1 turn longer"** (Float-Eye, Coralback): for an effect with no timer, 1 is added to its number.
 
@@ -86,7 +86,7 @@ These replace older rulings of T's on the same words (the LEECH, INFERNO, THORNS
 
 | Word | Definition |
 |---|---|
-| GUARD | Prevents 1 DEAL damage per stack of GUARD. |
+| GUARD | Prevents 1 DEAL damage per stack of GUARD. Fades at the start of your next turn. |
 | HEAL | Restore VITAE equal to HEAL. |
 | SACRIFICE | Pay VITAE as a casting cost equal to SACRIFICE. |
 | WAIVE | The next SACRIFICE this turn costs no VITAE. SACRIFICE triggers still activate. |
@@ -140,7 +140,7 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 - **A1** A dated report holds the four lane bots' chapter clears before any rule here changes, with commit and seeds.
 - **A2** No card prints "=" for an amount; the 22 lines read as above, and each deals what it prints.
 - **A3** No player-facing text says WARD or MEND; a foe's move prints GUARD and HEAL, and the glossary has neither old word.
-- **A4** A foe with GUARD 15 hit for 10 with VULNERABLE 50% loses 0 VITAE, as you do.
+- **A4** A foe with GUARD 15 hit for 10 with VULNERABLE 50% loses 0 VITAE, as you do; GUARD left over is gone at the start of its owner's next turn, on both sides, before that turn's Globals add any.
 - **A5** LEECH 3 takes 3, then 2, then 1, heals the other side the same, and ends, on either side; a second LEECH adds to the number.
 - **A6** SHOCK 2 adds 2 on one foe turn, 1 on the next, then ends.
 - **A7** INFERNO 3 laid by a card burns the foe 3, 2, 1 and you nothing; Burn Together's PAID line burns you as printed; its FREE line does not.
