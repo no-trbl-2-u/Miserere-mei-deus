@@ -57,8 +57,8 @@ These replace older rulings of T's on the same words (the LEECH, INFERNO, THORNS
 - **LEECH:** one number. At the start of the bearer's turn it loses that much VITAE, the other side heals what was lost, then LEECH drops by 1. A new LEECH adds to the number. Settle Up still triggers it without the drop. Lamprey-Knot's Unravel reads "4 damage per LEECH on you, then it lets go."
 - **SHOCK:** one number. Each hit on the bearer does that much more; it drops by 1 at the end of the opponent's turn. A new SHOCK adds.
 - **INFERNO:** one stack a side. At the start of the bearer's turn it loses that much VITAE, then INFERNO drops by 1. INFERNO burns only the side it is on; a line that also burns the caster prints it. The both-sides stack is gone. It stays plain VITAE loss, which GUARD does not stop and which can kill.
-- **Burn Together** PAID: `DEAL 9, INFERNO 5, INFERNO 3 on you`. **Hurl Your Fire** PAID: `INFERNO 3 on you, DEAL 4 + your INFERNO + the foe's STORM`. Their FREE lines burn only the foe. These numbers are first drafts [T to confirm #1]. Every other INFERNO card keeps its number and burns only the foe.
-- **THORNS** drops by 1 each time it answers a hit, and no longer at the round's end. A move of three hits takes 3 [T to confirm #2].
+- **Burn Together** PAID: `DEAL 9, INFERNO 5, INFERNO 3 on you`. **Hurl Your Fire** PAID: `INFERNO 3 on you, DEAL 4 + your INFERNO + the foe's STORM`. Their FREE lines burn only the foe. Confirmed by T (2026-12-28): "Whatever you recommend", so these numbers. Every other INFERNO card keeps its number and burns only the foe.
+- **THORNS** drops by 1 each time it answers a hit, and no longer at the round's end. Confirmed by T (2026-12-28): "THORNS are triggered every hit, not every card", so a move of three hits answers three times and takes 3.
 - **BRITTLE** is BRINE renamed. It drops by 1 at the end of the opponent's turn. The Brine-Widow keeps its name.
 - **GUARD and HEAL for both sides.** WARD and MEND leave the game's text; a foe gains GUARD and HEALs. GUARD stops every DEAL, VULNERABLE's extra included, on both sides. It fades at the start of its owner's next turn, after an UNBROKEN payout has hit it and before that turn's Globals add any. An UNBROKEN hit already meets the GUARD left over (`guardLeft`, `combat.engine.ts`), and this rule makes that the plain case. The foe's already does; yours moves there from the end of the foe's turn, so a hit or a Global meets the same GUARD as today. T, 2026-12-28: "Apply to self, end turn, (it doesn't fade). Opponent acts, they end turn, remaining GUARD does fade." A card that keeps GUARD past the foe's turn still does.
 - **TANGLE** is unchanged: a PAID card takes 1 off, the rest ends where it does today.
@@ -81,7 +81,7 @@ These replace older rulings of T's on the same words (the LEECH, INFERNO, THORNS
 | Brimming, both | HEAL n, GUARD = HEAL over max VITAE | HEAL n, GUARD 1× the HEAL over max VITAE |
 | Mend the Shell, PAID | HEAL = your GUARD + your THORNS | HEAL 1× your GUARD and THORNS |
 
-**Self-Immolation**, the Elementalist's 31st card: a purple Spell. FREE `INFERNO 3`. PAID `SACRIFICE 10, INFERNO 12. EXILE`. Its rank comes from `rankForCard`. It has no picture yet, so it ships on the fallback art with a `plan/NEEDS_T.md` row for T's painting [T to confirm #4]. Hold for T: INFERNO 12 burns for 78 over a long fight and 50 in five turns, against foes of about 69 VITAE in Chapter 1. T has the number and kept it.
+**Self-Immolation**, the Elementalist's 31st card: a purple Spell. FREE `INFERNO 3`. PAID `SACRIFICE 10, INFERNO 12. EXILE`. Its rank comes from `rankForCard`. T is painting its picture now (2026-12-28). The build takes T's file, encodes it as the lane's other cards and records it in `provenance.json`; if it has not arrived, the card waits on the fallback art with a `plan/NEEDS_T.md` row [T to confirm #4]. Hold for T: INFERNO 12 burns for 78 over a long fight and 50 in five turns, against foes of about 69 VITAE in Chapter 1. T has the number and kept it.
 
 **The definitions**, T's words, final:
 
@@ -183,7 +183,7 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 ## Open questions
 
-Four, each with its default above: the two cards' numbers (#1), THORNS and several hits (#2), three wordings (#3), the missing picture (#4).
+Two, each with its default above: three wordings (#3) and T's picture (#4).
 
 ## Chunks
 
