@@ -178,3 +178,6 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - The spec puts the field beside a saved village visit, but no village visit is saved. The bill is its own optional field, `GameState.unpaidAnvil`, with the village's node, and the reload opens the village again and then its smith.
 - A reopened visit does each saved work again through its own verb, so work the purse or the dice no longer allow is left off.
 - The save version does not move.
+
+- The scroll bar over the definitions is always drawn on Android; iOS shows it while a list moves.
+- The hazard's opened card keeps the 112 point cap, as the spec says.

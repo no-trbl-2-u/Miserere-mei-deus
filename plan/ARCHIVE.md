@@ -1144,3 +1144,4 @@
 - 2026-12-26 · 343.1 (alias: TC1a) · The map warns a low level player at a boss's door · c33be3d0..a0371bdd (#2450)
 - 2026-12-26 · 343 · spec complete: Eleven settled calls: a warning at the Saint's door, and the records set straight · axiomancer-mobile/state/e2e/boss-door-warning.screen.test.tsx, axiomancer-mobile/scripts/build-credits.test.mjs · deleted in (this commit)
 - 2026-12-27 · 99.41 · A lint fails when the builder brief stops checking its claims against code · 3019f0f6..3019f0f6 (#2456)
+- 2026-12-28 · 345.1 · An opened card shows its whole mark and definitions · 8a6e81e7..5a968348 (#2473)

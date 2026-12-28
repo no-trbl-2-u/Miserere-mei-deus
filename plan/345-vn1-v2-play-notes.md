@@ -43,10 +43,6 @@ The words of any definition, the marks themselves, the small face, the reward ti
 
 ## Acceptance
 
-- **A1** No opened card and no reward preview prints a line that explains the corner mark, for any mark; Settings, RULES GLOSSARY still lists all of them.
-- **A2** In the reward preview the whole corner mark or pill is inside the scroll view, for a tile, a hexagon, a multiplier, a pill and the GLOBAL plate.
-- **A3** At 390 by 844 Kind Cut's two definitions show whole, in the preview and in the opened card, and a list that does not fit shows its scroll bar.
-- **A4** At 360 by 740 BACK and CHOOSE THIS are on screen for the card with the most definitions.
 - **A5** Kind Cut PAID prints `MERCY 3, DEAL 5, DRAW 1` at stats of 5 and DEAL 3 at Body 3, and deals what it prints; its FREE line is unchanged.
 
 ## Open questions
@@ -55,11 +51,8 @@ None. T picked each answer above.
 
 ## Chunks
 
-Measure: 5 open · 0 closed · next A6
+Measure: 1 open · 4 closed · next A6
 
-- [ ] **345.1** The opened card: no mark legend, a whole corner mark, definitions that are not cut · S · closes A1, A2, A3, A4 · needs —
-  - alias: VN1a
-  - `FreeFaceMark.tsx`, `CombatEncounterPanel.tsx`, `CombatRewardsOverlay.tsx`, `CardKeywordLedger.tsx` and their tests. No engine file and no words.
 - [ ] **345.2** Kind Cut's PAID line deals 5 · S · closes A5 · needs —
   - alias: VN1b
   - `merciful.cards.ts` and the tests, snapshot and report that quote it. A card file, so T merges the PR.
