@@ -198,6 +198,18 @@ describe('CombatRewardsOverlay', () => {
         expect(screen.getByTestId('combat-reward-preview-select')).toBeTruthy();
     });
 
+    it('BACK and CHOOSE THIS sit outside the preview scroll view, so a short phone never scrolls them away', () => {
+        renderOverlay();
+        fireEvent.press(screen.getByTestId(`combat-reward-${OFFER_IDS[2]}`));
+        fireEvent.press(screen.getByTestId(`combat-reward-${OFFER_IDS[2]}`));
+        for (const id of ['combat-reward-preview-close', 'combat-reward-preview-select']) {
+            const ids: unknown[] = [];
+            for (let p = screen.getByTestId(id).parent; p; p = p.parent) ids.push(p.props?.testID);
+            expect(ids).toContain('combat-reward-preview-panel');
+            expect(ids).not.toContain('combat-reward-preview-scroll');
+        }
+    });
+
     it('each tile says how it answers a tap', () => {
         const { offers } = renderOverlay();
         for (const offer of offers) {

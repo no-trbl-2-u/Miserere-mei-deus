@@ -34,12 +34,13 @@
 
 ## Pending
 
-### [ ] [tests] `PR body:18`: Acceptance A4 is ticked [x] but names no test or command: the claim that BACK and CHOOSE THIS sit… (PR #2473 review, 2026-12-28)
+### [x] [tests] `PR body:18`: Acceptance A4 is ticked [x] but names no test or command: the claim that BACK and CHOOSE THIS sit… (PR #2473 review, 2026-12-28)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2473 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2473#issuecomment-8138228924). `PR body:18`: [tests] Acceptance A4 is ticked [x] but names no test or command: the claim that BACK and CHOOSE THIS sit outside the preview's scroll view could be pinned by a jest check that they are not descendants of `combat-reward-preview-scroll`; the `previewPanel` paddingTop change (16 to 4) is also uncovered.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: a case in CombatRewardsOverlay.test.tsx pins BACK and CHOOSE THIS inside the preview panel and outside its scroll view; the paddingTop change stays a style value read in code.
 
 ### [x] [tests] `CombatBoard.grey-card.test.tsx:214`: The new test covers only `diceRolled: false`; the `diceLanded === false` half of the guard (a drop… (PR #2468 review, 2026-12-27)
 - category: tests
