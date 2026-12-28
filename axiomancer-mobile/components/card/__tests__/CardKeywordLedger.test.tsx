@@ -3,10 +3,11 @@
  */
 
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { render, screen } from '@testing-library/react-native';
 import { describe, expect, it } from '@jest/globals';
 
-import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
+import { CardKeywordLedger, LEDGER_MAX_HEIGHT, ledgerMaxHeight } from '@/components/card/CardKeywordLedger';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 function mount(props: React.ComponentProps<typeof CardKeywordLedger>) {
@@ -34,6 +35,23 @@ describe('CardKeywordLedger', () => {
     it('defaults every tag to KEYWORD', () => {
         mount({ keywords: [{ name: 'A', def: 'a' }] });
         expect(screen.getByTestId('card-keyword-tag').props.children).toBe('KEYWORD');
+    });
+
+    it('caps its height at the default, or at the height it is given, and shows its scroll bar', () => {
+        const cap = () => StyleSheet.flatten(screen.getByTestId('card-keyword-scroll').props.style).maxHeight;
+        mount({ keywords: [{ name: 'A', def: 'a' }] });
+        expect(cap()).toBe(LEDGER_MAX_HEIGHT);
+        expect(screen.getByTestId('card-keyword-scroll').props.showsVerticalScrollIndicator).not.toBe(false);
+        expect(screen.getByTestId('card-keyword-scroll').props.persistentScrollbar).toBe(true);
+        screen.unmount();
+        mount({ keywords: [{ name: 'A', def: 'a' }], maxHeight: 200 });
+        expect(cap()).toBe(200);
+    });
+
+    it('gives the list 26% of the window, never under the default', () => {
+        expect(ledgerMaxHeight(844)).toBe(219);
+        expect(ledgerMaxHeight(740)).toBe(192);
+        expect(ledgerMaxHeight(400)).toBe(LEDGER_MAX_HEIGHT);
     });
 
     it('renders nothing for an empty list', () => {

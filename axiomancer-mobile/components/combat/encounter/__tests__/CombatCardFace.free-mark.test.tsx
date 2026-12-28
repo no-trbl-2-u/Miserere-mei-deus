@@ -11,7 +11,7 @@ import { render, screen, within } from '@testing-library/react-native';
 import { CARD_LANES, getCardById, upgradeCard } from '@mechanics';
 
 import { CombatCardFace, HAND_CARD_H, HAND_CARD_W } from '@/components/combat/encounter/CombatBoard';
-import { FreeMarkLegend, TILE_W } from '@/components/combat/encounter/FreeFaceMark';
+import { TILE_W } from '@/components/combat/encounter/FreeFaceMark';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { freeFace } from '@/state/presenters/free-face.engine';
 import { HUE } from '@/theme/axm';
@@ -114,30 +114,6 @@ describe('the mark over every lane card', () => {
             if (face.mark === 'multiplier') expect(screen.getByTestId(`free-mark-glyph-${face.keyword}`)).toBeTruthy();
             screen.unmount();
         }
-    });
-
-    it('explains a marked card in the glossary words, and says nothing for a glyph card', () => {
-        render(<FreeMarkLegend face={vmOf(idOf('Salve')).face.freeFace} />);
-        expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/SPLIT TILE: /);
-        screen.unmount();
-        render(<FreeMarkLegend face={vmOf(idOf('Siphon')).face.freeFace} />);
-        expect(screen.queryByTestId('combat-free-mark-legend')).toBeNull();
-    });
-
-    it('prints a hexagon legend for a drawn hexagon, and the two-hexagon legend for a "both amounts" card', () => {
-        render(<FreeMarkLegend face={vmOf(idOf('Cornered')).face.freeFace} />);
-        expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/^HEXAGON n\|m: /);
-        screen.unmount();
-        render(<FreeMarkLegend face={vmOf(idOf('Transfusion')).face.freeFace} />);
-        expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/^TWO HEXAGONS: /);
-        screen.unmount();
-        render(<FreeMarkLegend face={vmOf(idOf('Bristling Blow')).face.freeFace} />);
-        expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/½ for "half"/);
-    });
-
-    it.each(['Brimming', 'Full Tally'])('prints the plain hexagon legend for %s', (name) => {
-        render(<FreeMarkLegend face={vmOf(idOf(name)).face.freeFace} />);
-        expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/^HEXAGON: /);
     });
 
     it('colours a changed amount on the mark', () => {

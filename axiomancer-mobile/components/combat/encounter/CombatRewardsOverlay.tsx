@@ -38,10 +38,10 @@ import React, { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } from 'react-native';
 import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
 
-import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
+import { CardKeywordLedger, ledgerMaxHeight } from '@/components/card/CardKeywordLedger';
 import { LaneSeal, SEAL_WORDS_W } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
-import { FreeMarkLegend } from '@/components/combat/encounter/FreeFaceMark';
+import { MARK_OVERHANG_LARGE } from '@/components/combat/encounter/FreeFaceMark';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
@@ -143,7 +143,7 @@ export function CombatRewardsOverlay({
     const [preview, setPreview] = useState<string | null>(null);
     const [upgrading, setUpgrading] = useState(false);
     const [heldTile, setHeldTile] = useState<string | null>(null);
-    const { width: screenW } = useWindowDimensions();
+    const { width: screenW, height: screenH } = useWindowDimensions();
     const previewCard = preview ? offers.find((o) => o.cardId === preview) ?? null : null;
     const v = VELLUM_PANEL && !ground;
     const vb = VELLUM_BUTTONS && !ground;
@@ -346,12 +346,12 @@ export function CombatRewardsOverlay({
                     <View style={styles.previewColumn}>
                     <CardKeywordLedger
                         keywords={previewCard.detail.keywords}
+                        maxHeight={ledgerMaxHeight(screenH)}
                         testID="combat-reward-preview-keywords"
                     />
                     <View style={[styles.previewPanel, { borderColor: previewCard.face.categoryColor }]} testID="combat-reward-preview-panel">
-                        <ScrollView contentContainerStyle={styles.previewScroll}>
+                        <ScrollView contentContainerStyle={styles.previewScroll} testID="combat-reward-preview-scroll">
                             <CombatCardFace card={previewCard} width={PREVIEW_W} height={PREVIEW_H} large />
-                            <FreeMarkLegend face={previewCard.face.freeFace} />
                             {/* The face carries only KEYWORD · value, so the preview states the two plays itself —
                                 "nothing is committed to the run unread" still has to hold. */}
                             <View style={styles.previewPlays}>
@@ -470,8 +470,9 @@ const useStyles = makeStyles((AXM) => ({
     vUpgradeOpen: { flex: 0, alignSelf: 'stretch', marginTop: 6 },
     previewOverlay: { ...StyleSheet.absoluteFillObject, zIndex: 70, backgroundColor: 'rgba(0,0,0,0.92)', alignItems: 'center', justifyContent: 'center', padding: 14 },
     previewColumn: { width: '100%', maxWidth: 400, maxHeight: '100%' },
-    previewPanel: { width: '100%', maxWidth: 400, flexShrink: 1, borderWidth: 2, backgroundColor: AXM.panelBg, paddingHorizontal: 14, paddingTop: 16, paddingBottom: 12 },
-    previewScroll: { alignItems: 'center', paddingBottom: 10 },
+    previewPanel: { width: '100%', maxWidth: 400, flexShrink: 1, borderWidth: 2, backgroundColor: AXM.panelBg, paddingHorizontal: 14, paddingTop: 4, paddingBottom: 12 },
+    // The corner mark stands above the card, and a scroll view clips what stands above its content.
+    previewScroll: { alignItems: 'center', paddingTop: MARK_OVERHANG_LARGE + 4, paddingBottom: 10 },
     previewPlays: { marginTop: 12, alignSelf: 'stretch', paddingTop: 10, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(255,255,255,0.16)' },
     previewPlayLine: { fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 13, color: AXM.parchment, lineHeight: 18, marginBottom: 4 },
     previewPlayTag: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, color: AXM.bone },
