@@ -16,13 +16,14 @@
  */
 
 import React from 'react';
-import { StyleSheet } from 'react-native';
+import { Dimensions, StyleSheet } from 'react-native';
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
 import { getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
 import { BARNACLE_ID, CARD_LANES, cardLibrary, getCardById, nextUpgradeId, upgradeLimit } from '@mechanics';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
+import { ledgerMaxHeight } from '@/components/card/CardKeywordLedger';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { UPGRADE_A11Y_ACTION } from '@/components/upgrade/CardUpgradePicker';
@@ -149,12 +150,26 @@ describe('CombatRewardsOverlay', () => {
         expect(screen.getByTestId('combat-reward-preview-flavor')).toBeTruthy();
     });
 
-    it('the preview of a marked card explains its mark', () => {
-        const salve = cardLibrary.find((c) => c.name === 'Salve')!.id;
-        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([salve])} deck={[]} onPick={() => undefined} />).tree);
-        fireEvent.press(screen.getByTestId(`combat-reward-${salve}`));
-        fireEvent.press(screen.getByTestId(`combat-reward-${salve}`));
-        expect(within(screen.getByTestId('combat-reward-preview')).getByTestId('combat-free-mark-legend')).toHaveTextContent(/^SPLIT TILE: /);
+    it.each(['Kind Cut', 'Salve', 'Brimming', 'Cornered', 'Transfusion', 'Full Tally', 'Siphon', 'Callus'])('the preview of %s explains no mark, and gives the mark its room inside the scroll view', (name) => {
+        const id = cardLibrary.find((c) => c.name === name)!.id;
+        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([id])} deck={[]} onPick={() => undefined} />).tree);
+        fireEvent.press(screen.getByTestId(`combat-reward-${id}`));
+        fireEvent.press(screen.getByTestId(`combat-reward-${id}`));
+        const preview = within(screen.getByTestId('combat-reward-preview'));
+        expect(preview.queryByText(/SPLIT TILE|HEXAGON/)).toBeNull();
+        // A scroll view clips what stands above its content, and the mark stands MARK_OVERHANG_LARGE above the card.
+        const content = StyleSheet.flatten(preview.getByTestId('combat-reward-preview-scroll').props.contentContainerStyle);
+        const mark = StyleSheet.flatten(preview.getByTestId(/^combat-card-face-(free-corner|global-plate)$/).props.style);
+        expect(content.paddingTop).toBeGreaterThanOrEqual(-mark.top);
+    });
+
+    it('the preview caps its definitions by the height of the window', () => {
+        const id = cardLibrary.find((c) => c.name === 'Kind Cut')!.id;
+        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([id])} deck={[]} onPick={() => undefined} />).tree);
+        fireEvent.press(screen.getByTestId(`combat-reward-${id}`));
+        fireEvent.press(screen.getByTestId(`combat-reward-${id}`));
+        expect(StyleSheet.flatten(within(screen.getByTestId('combat-reward-preview')).getByTestId('card-keyword-scroll').props.style).maxHeight)
+            .toBe(ledgerMaxHeight(Dimensions.get('window').height));
     });
 
     it('the preview floats the keyword ledger above and outside the card panel', () => {

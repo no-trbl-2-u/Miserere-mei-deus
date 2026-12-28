@@ -6,12 +6,13 @@
  * shared component: hairline-separated rows on the dimmed backdrop, OUTSIDE
  * the card's panel or frame and ahead of it in render order, so a player reads
  * what a keyword means before the card that uses it. The list is capped and
- * scrolls, so a many-keyword card never pushes the card or its buttons off a
- * small phone.
+ * scrolls with its bar showing, so a many-keyword card never pushes the card or
+ * its buttons off a small phone. A screen whose card can scroll under the list
+ * passes the larger `ledgerMaxHeight`, which fits nearly every card whole.
  *
  * Inputs: `keywords` - name, definition and an optional `minor` flag (a rider
  * that is minor right now); `typeTagFor(index)` - the right-aligned type tag
- * for a row (default `KEYWORD`); `testID`.
+ * for a row (default `KEYWORD`); `maxHeight` - the cap in points; `testID`.
  * Outputs: the ledger, or nothing for an empty list. Renders only; it derives
  * no card text.
  */
@@ -33,6 +34,8 @@ export interface CardKeywordLedgerProps {
     keywords: readonly CardKeywordLedgerEntry[];
     /** Type tag for the row at `index`; defaults to `KEYWORD` for every row. */
     typeTagFor?: (index: number) => string;
+    /** The list's height cap in points; defaults to {@link LEDGER_MAX_HEIGHT}. */
+    maxHeight?: number;
     testID?: string;
 }
 
@@ -50,13 +53,20 @@ export const DEFAULT_KEYWORD_TAG = 'KEYWORD';
 
 /** Height cap in points: about two rows, then the ledger scrolls. */
 export const LEDGER_MAX_HEIGHT = 112;
+/** The share of the window's height the list may take where the card scrolls under it. */
+const LEDGER_WINDOW_SHARE = 0.26;
 
-export function CardKeywordLedger({ keywords, typeTagFor, testID }: CardKeywordLedgerProps) {
+/** The cap for a window of this height, never under {@link LEDGER_MAX_HEIGHT}. */
+export function ledgerMaxHeight(windowHeight: number): number {
+    return Math.max(LEDGER_MAX_HEIGHT, Math.round(windowHeight * LEDGER_WINDOW_SHARE));
+}
+
+export function CardKeywordLedger({ keywords, typeTagFor, maxHeight = LEDGER_MAX_HEIGHT, testID }: CardKeywordLedgerProps) {
     const styles = useStyles();
     if (keywords.length === 0) return null;
     return (
         <View style={styles.ledger} testID={testID ?? 'card-keyword-ledger'}>
-            <ScrollView nestedScrollEnabled style={styles.scroll} showsVerticalScrollIndicator={false}>
+            <ScrollView nestedScrollEnabled style={{ maxHeight }} persistentScrollbar testID="card-keyword-scroll">
                 {keywords.map((k, i) => {
                     const tag = typeTagFor ? typeTagFor(i) : DEFAULT_KEYWORD_TAG;
                     return (
@@ -84,7 +94,6 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: 'rgba(0,0,0,0.65)',
         overflow: 'hidden',
     },
-    scroll: { maxHeight: LEDGER_MAX_HEIGHT },
     row: { alignSelf: 'stretch', paddingHorizontal: 10, paddingVertical: 6 },
     rowSep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(255,255,255,0.14)' },
     head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2, gap: 8 },

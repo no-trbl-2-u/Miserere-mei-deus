@@ -56,7 +56,7 @@ import { cardTagText, dieCanPowerCardVM, isTelegraphKind, DEAD_TRAY_COPY, SECOND
 import type { ProgramPlayVM } from '@/state/presenters/card-program.engine';
 import { compactFree } from './free-value';
 export { compactFree };
-import { drawnFreeFace, FreeFaceMark } from './FreeFaceMark';
+import { drawnFreeFace, FreeFaceMark, MARK_OVERHANG_LARGE } from './FreeFaceMark';
 import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, struckDiscard, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
 import type { PaidPill } from '@/state/presenters/free-face.engine';
 import type { GlyphKeyword } from '@/state/presenters/keyword-glyph.engine';
@@ -2916,7 +2916,7 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         backgroundColor: HUE.medallionBg,
         flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 3,
     },
-    freePillLarge: { top: -18, left: -8, height: 34, minWidth: 34, borderRadius: 17, gap: 4 },
+    freePillLarge: { top: -MARK_OVERHANG_LARGE, left: -8, height: 34, minWidth: 34, borderRadius: 17, gap: 4 },
     freePillValued: { paddingHorizontal: 6 },
     freePillValuedLarge: { paddingHorizontal: 9 },
     freePillGlyph: { textAlign: 'center' },
