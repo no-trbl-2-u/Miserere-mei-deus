@@ -1,10 +1,10 @@
 /**
  * CombatEncounterPanel — what it hands to the screens inside it: the draft's
- * lane line and the deck from the store to the victory screen's card offer, and the FREE
- * mark legend under an opened card. Real fights, through the board's own
+ * lane line and the deck from the store to the victory screen's card offer, and the
+ * definitions over an opened card. Real fights, through the board's own
  * handlers.
  */
-// guard-test: pins mounts that already hold (the lane line reaching the victory screen, the opened card's definitions), which review rows asked for; each case was shown to fail by removing the mount it pins.
+// guard-test: pins mounts that already hold (the lane line reaching the victory screen, the opened card's definitions), which review rows asked for; the lane line's cases were shown to fail by removing the mount they pin.
 
 import React from 'react';
 import { Dimensions, StyleSheet } from 'react-native';
