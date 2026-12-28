@@ -48,8 +48,25 @@ describe.each([360, 390])('shelfRows on a %i wide phone', (w) => {
         }
     });
 
-    it('the usual four stand on one shelf, evenly', () => {
-        expect(shelfRows([1, 2, 3, 4], w)).toEqual([{ dice: [1, 2, 3, 4], gap: 14 }]);
+    it.each([1, 2, 3, 4, 5, 6, 8])('%i dice leave the board the edge margin on both sides of the screen', (n) => {
+        const dice = Array.from({ length: n }, (_, i) => i);
+        for (const r of shelfRows(dice, w)) {
+            // The row is centred; the board reaches 15 before its first die and more past its last.
+            const row = r.dice.length * combatDieFootprint(TRAY_DIE_SIZE).width + (r.dice.length - 1) * r.gap;
+            const left = (w - row) / 2 - 15;
+            const right = (w + row) / 2 + (shelfWidth(r.dice.length, TRAY_DIE_SIZE, r.gap) - row - 15);
+            expect(left).toBeGreaterThanOrEqual(8 - 1e-9);
+            expect(w - right).toBeGreaterThanOrEqual(8 - 1e-9);
+        }
+    });
+
+    it('the usual four stand on one shelf, evenly, closer on the narrower phone to keep the board off the edge', () => {
+        const rows = shelfRows([1, 2, 3, 4], w);
+        expect(rows).toHaveLength(1);
+        expect(rows[0]!.dice).toEqual([1, 2, 3, 4]);
+        if (w === 390) expect(rows[0]!.gap).toBe(14);
+        else expect(rows[0]!.gap).toBeLessThan(14);
+        expect(rows[0]!.gap).toBeGreaterThanOrEqual(4);
     });
 
     it('the most a hand can bank fits the small shelf', () => {

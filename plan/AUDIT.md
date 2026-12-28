@@ -75,40 +75,45 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-27: fixed: a drop while the dice tumble now stands nothing and stands once they land; the case fails when the guard reads `!vm.diceRolled`.
 
-### [ ] [tests] `CombatBoard.program-cards.test.tsx:1`: could-not-fail: the new case "- and + fit side by side across the narrowest staged card" passes on… (PR #2451 review, 2026-12-27)
+### [x] [tests] `CombatBoard.program-cards.test.tsx:1`: could-not-fail: the new case "- and + fit side by side across the narrowest staged card" passes on… (PR #2451 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.program-cards.test.tsx:1`: [tests] could-not-fail: the new case "- and + fit side by side across the narrowest staged card" passes on the merge base. It comes from the stacked plan 342-344 builds, not this PR's grey-card fix.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: on main the case fails when the code it pins is broken (X_STEP_MIN_W set to 60 fails it at `Expected: <= 92, Received: 124`); it passed on #2451's merge base only because the stacked plan 342-344 builds had already landed there.
 
-### [ ] [tests] `CombatEncounterPanel.endcombat-routing.test.ts:1`: could-not-fail: the new case "saves the shillings the fight paid with the relic that is owed"… (PR #2451 review, 2026-12-27)
+### [x] [tests] `CombatEncounterPanel.endcombat-routing.test.ts:1`: could-not-fail: the new case "saves the shillings the fight paid with the relic that is owed"… (PR #2451 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.endcombat-routing.test.ts:1`: [tests] could-not-fail: the new case "saves the shillings the fight paid with the relic that is owed" passes on the merge base.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: skipping the relic-owed `save()` in `applyHazardOutcome` fails the case; it passed on #2451's merge base only because the fix it pins had already landed there.
 
-### [ ] [tests] `unfinished-place.PB1c.engine.test.ts:1`: could-not-fail: the new A8 cases (an errand the arrival completes is logged in the run log) all… (PR #2451 review, 2026-12-27)
+### [x] [tests] `unfinished-place.PB1c.engine.test.ts:1`: could-not-fail: the new A8 cases (an errand the arrival completes is logged in the run log) all… (PR #2451 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/state/persistence/e2e/unfinished-place.PB1c.engine.test.ts:1`: [tests] could-not-fail: the new A8 cases (an errand the arrival completes is logged in the run log) all pass on the merge base.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: dropping the `errand` run-log append in `questline.ts` fails all four A8 runs (`Expected {kind: 'errand', ...}, Received []`).
 
-### [ ] [tests] `combat-cards.test.ts:1`: could-not-fail: the new case "every description is the engine card description verbatim" passes on… (PR #2451 review, 2026-12-27)
+### [x] [tests] `combat-cards.test.ts:1`: could-not-fail: the new case "every description is the engine card description verbatim" passes on… (PR #2451 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/state/selectors/__tests__/combat-cards.test.ts:1`: [tests] could-not-fail: the new case "every description is the engine card description verbatim" passes on the merge base.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: lower-casing the description in `combat-cards.ts` fails the verbatim case.
 
-### [ ] [tests] `combat-round-looks.test.mjs:1`: could-not-fail: all the new cases (measureBossCard, foe watch, waitForFoeRow) pass on the merge… (PR #2451 review, 2026-12-27)
+### [x] [tests] `combat-round-looks.test.mjs:1`: could-not-fail: all the new cases (measureBossCard, foe watch, waitForFoeRow) pass on the merge… (PR #2451 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/scripts/combat-round-looks.test.mjs:1`: [tests] could-not-fail: all the new cases (measureBossCard, foe watch, waitForFoeRow) pass on the merge base.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: five mutations of `boss-card-fit.mjs` and `foe-cells.mjs` (figure selector, window height, cell opacity read, row range, take-empties) each fail a named case; a sixth (the ancestor-opacity `if`) is an equivalent mutant, since the cell read multiplies the same factor.
 
 ### [x] [tests] `WayLamps.test.tsx:61`: The reduced-motion branch ("every lamp is lit at once and the camera jumps") is never asserted in… (PR #2444 review, 2026-12-27)
 - category: tests
@@ -118,33 +123,37 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-27: fixed: `MapCanvas.way.test.tsx` now freezes timings and asserts every lamp is whole under reduced motion and dark while motion is on.
 
-### [ ] [tests] `VictoryScreen.test.tsx:47`: This file and four others (DefeatScreen.test.tsx:165, VictoryScreen.boss-win.test.tsx:44… (PR #2432 review, 2026-12-27)
+### [x] [tests] `VictoryScreen.test.tsx:47`: This file and four others (DefeatScreen.test.tsx:165, VictoryScreen.boss-win.test.tsx:44… (PR #2432 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2432 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2432#issuecomment-8111292634). `axiomancer-mobile/components/combat/encounter/__tests__/VictoryScreen.test.tsx:47`: [tests] This file and four others (DefeatScreen.test.tsx:165, VictoryScreen.boss-win.test.tsx:44, fewer-taps.TQ1.test.tsx:53, lane-set.engine.test.tsx:233) are `could-not-fail`: each diff is only a new `deck: []` prop, so none checks that the deck it is given is drawn.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: `VictoryScreen.test.tsx` now mounts a lane deck and checks each offered card's seal counts that lane in it; passing `deck={[]}` on to the overlay fails it. The other four files mount no offer (`offers={[]}` or a harness), so their `deck: []` has nothing to draw; the panel's own deck wiring is in `fight-won.FE1a.test.tsx` below.
 
-### [ ] [tests] `quest.screen.test.tsx:1`: No screen test mounts the quest offer, the post-fight victory offer or the elite upgrade… (PR #2430 review, 2026-12-27)
+### [x] [tests] `quest.screen.test.tsx:1`: No screen test mounts the quest offer, the post-fight victory offer or the elite upgrade… (PR #2430 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2430 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2430#issuecomment-8110396343). `axiomancer-mobile/state/e2e/quest.screen.test.tsx:1`: [tests] No screen test mounts the quest offer, the post-fight victory offer or the elite upgrade (`CombatEncounterPanel.tsx`) with worn gear and checks the printed numbers. Only `card-reward.PB1d.screen.test.tsx` does. The A20 engine test and the source guard prove `cardVMsFor`, not that each call site passes the saved player.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: `quest.screen.test.tsx` (the quest card-pick), `fight-won.FE1a.test.tsx` (the victory offer, normal and elite; the elite upgrade row) now wear a +5 Body relic and check the printed numbers; calling `cardVMsFor(null, ...)` / `cardUpgradeRowsVM(null, ...)` at each site fails them.
 
-### [ ] [tests] `spare-reward.engine.test.ts:48`: The spare-gift case builds the player with default (empty) equipment, so it passes if the presenter… (PR #2430 review, 2026-12-27)
+### [x] [tests] `spare-reward.engine.test.ts:48`: The spare-gift case builds the player with default (empty) equipment, so it passes if the presenter… (PR #2430 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2430 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2430#issuecomment-8110396343). `axiomancer-mobile/state/presenters/__tests__/spare-reward.engine.test.ts:48`: [tests] The spare-gift case builds the player with default (empty) equipment, so it passes if the presenter ignored worn gear.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: the spare-gift case now wears a +5 Body relic and expects the worn numbers; dropping the worn relics in `giftPicture` fails both kinds.
 
-### [ ] [finding] `DiceShelf.tsx:51`: `shelfRows` budgets the board width as if centred, but the board is offset (15 left, 31 right of… (PR #2447 review, 2026-12-27)
+### [x] [finding] `DiceShelf.tsx:51`: `shelfRows` budgets the board width as if centred, but the board is offset (15 left, 31 right of… (PR #2447 review, 2026-12-27)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/components/combat/encounter/DiceShelf.tsx:51`: [a3:logic] `shelfRows` budgets the board width as if centred, but the board is offset (15 left, 31 right of the dice row); with squeezed gaps (5 dice at 390) its right edge lands on the screen edge, a 0 margin against the intended 8.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: `shelfReach` budgets the row with the board's wider (right) overhang kept clear on both sides, so the 8-point margin holds each side; `CombatBoard.dice-shelf.test.tsx` checks both edges for 1-8 dice at 360 and 390 and fails on the old budget (4 to 8 dice). Four dice at 360 now stand closer than 14 apart to hold the margin.
 
 ### [x] [process] `CombatEncounterPanel.tsx:1470`: The drag ghost greys on `diceRolled && cardStuck` without waiting for `diceLanded`, so it can… (PR #2447 review, 2026-12-27)
 - category: process
@@ -154,19 +163,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-27: fixed: the board tells the panel when the dice land (`onDiceLanded`), and the drag ghost greys only then; a test in `CombatEncounterPanel.drag-commits.test.tsx` fails without it. The ghost tag still reads `cardStuck`, so a stuck ghost names its reason.
 
-### [ ] [tests] `play-hints.engine.test.tsx:55`: Hint test only feeds hand-set facts; the `signReads` wiring at `CombatBoard.tsx:1743` is not… (PR #2447 review, 2026-12-27)
+### [x] [tests] `play-hints.engine.test.tsx:55`: Hint test only feeds hand-set facts; the `signReads` wiring at `CombatBoard.tsx:1743` is not… (PR #2447 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/state/e2e/play-hints.engine.test.tsx:55`: [tests] Hint test only feeds hand-set facts; the `signReads` wiring at `CombatBoard.tsx:1743` is not covered.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: two board cases read the end-turn hint off a tappable sign and off the older badge; pinning `signReads` to true or false at the board fails one each.
 
-### [ ] [tests] `CombatBoard.intent-slip.test.tsx:83`: Slip label plus `announceForAccessibility` and the sign label are not asserted against double… (PR #2447 review, 2026-12-27)
+### [x] [tests] `CombatBoard.intent-slip.test.tsx:83`: Slip label plus `announceForAccessibility` and the sign label are not asserted against double… (PR #2447 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.intent-slip.test.tsx:83`: [tests] Slip label plus `announceForAccessibility` and the sign label are not asserted against double speech; no test for the sign `accessibilityHint` or `expanded` state.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: new cases assert the sign's label, `accessibilityHint` and `expanded` state, and that the slip is announced once and not repeated in the sign's label; dropping the hint or expanded state, announcing twice, or adding the slip's words to the sign label each fail.
 
 ### [ ] [process] `useSkillHold.ts:92`: The 200 ms JS timer and the native Tap `maxDuration(200)` use different clocks; a tap released at… (PR #2448 review, 2026-12-27)
 - category: process
@@ -620,6 +631,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2401 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2401#issuecomment-8089194210). `axiomancer-mobile/scripts/combat-round-looks.test.mjs:55`: [tests] The node test covers only the pure judges and a stub-page `bossCardFits`. The browser-side reads (`measureBossCard`, `watchFoeCells`, the `foe.hits/struck/ends/acted` wiring, the new `bossCards.length` fail) are untested here, and the PR says the two browser checks were never run. A wrong selector or counter would show only as a red or false-green CI run after merge.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-28: looked at and left open: `measureBossCard`, `watchFoeCells`, `takeFoeCells` and `waitForFoeRow` are now covered by stub-page cases in `combat-round-looks.test.mjs`; what stays is the wiring inside `combat-round-e2e.mjs` (`foe.hits/struck/ends/acted`) and `act1-walk-e2e.mjs` (`bossCards.length` fail), which are top-level browser scripts with no importable seam, so it needs a refactor or a browser run.
 
 ### [x] [debt] `iterate.lanes.md:467`: The lane passes the pick's area to `loop-land.mjs open --area`, but the script returns `engine`… (PR #2376 review, 2026-12-26)
 - category: debt

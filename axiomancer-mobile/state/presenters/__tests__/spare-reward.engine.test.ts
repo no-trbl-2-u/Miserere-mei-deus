@@ -5,7 +5,7 @@
  */
 
 import { describe, expect, it } from '@jest/globals';
-import { createCharacter, getCard, getConsumableById, relicLibrary, type Equipment, type SpareReward } from '@mechanics';
+import { createCharacter, getCard, getConsumableById, getRelicById, relicLibrary, type Equipment, type SpareReward } from '@mechanics';
 import { FloatEye } from '@mechanics/Enemy/enemy.library';
 
 import { SPARED_LEFT_A11Y, SPARED_LEFT_ELITE_A11Y, SPARED_LEFT_ELITE_LABEL, SPARED_LEFT_LABEL, spareJournalLabel } from '@/state/presenters/mercy-check.copy';
@@ -45,7 +45,11 @@ describe('spareGiftVM', () => {
     it.each(['upgrade', 'transform'] as const)('pictures a %s as the new card, with the numbers the stats give it', (kind) => {
         const reward: SpareReward = { kind, fromCardId: 'grey-ward', toCardId: 'grey-strike' };
         const stats = { heart: 8, body: 8, mind: 8 };
-        expect(spareGiftVM(reward, NORMAL, { baseStats: stats, equipment: createCharacter({ name: 'Pilgrim', level: 1, baseStats: stats }).equipment }).picture).toEqual({ kind: 'card', card: rewardCardVMs(['grey-strike'], stats)[0] });
+        // +5 Body worn: the card prints at the worn stats, not the base ones.
+        const equipment = { ...createCharacter({ name: 'Pilgrim', level: 1, baseStats: stats }).equipment, relics: [getRelicById('relic-crimson-circlet')!] };
+        const worn = { heart: 8, body: 13, mind: 8 };
+        expect(spareGiftVM(reward, NORMAL, { baseStats: stats, equipment }).picture).toEqual({ kind: 'card', card: rewardCardVMs(['grey-strike'], worn)[0] });
+        expect(rewardCardVMs(['grey-strike'], worn)[0]).not.toEqual(rewardCardVMs(['grey-strike'], stats)[0]);
         expect(rewardCardVMs(['grey-strike'], stats)[0]).not.toEqual(rewardCardVMs(['grey-strike'])[0]);
         const { giftLabel } = spareGiftVM(reward, NORMAL);
         expect(giftLabel).toBe(`Mercy gave you ${getCard('grey-strike')!.name} in place of ${getCard('grey-ward')!.name}.`);

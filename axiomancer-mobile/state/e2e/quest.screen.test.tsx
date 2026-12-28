@@ -9,13 +9,14 @@
  */
 
 import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen, within } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import React from 'react';
 
-import { CARD_LANES, type GameState } from '@mechanics';
+import { CARD_LANES, getRelicById, type GameState } from '@mechanics';
 
 import QuestScreen from '@/app/quest/index';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
+import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import type { AppStore } from '@/state/store';
 import { createFixtureStore } from '@/test-utils/fixtureStore';
 import { LANE_STEP_DECK, laneStep } from '@/test-utils/laneDeck';
@@ -162,6 +163,31 @@ describe('/quest - turn-in', () => {
         fireEvent.press(screen.getByTestId('combat-reward-confirm'));
         expect(gs(store).player.combatRewardCards).toEqual([offers[0]]);
         expect(screen.queryByTestId('combat-rewards')).toBeNull();
+    });
+
+    it('a card-pick prints each card at the numbers the next fight will use, worn stats counted', () => {
+        const { store, resolve, view } = open(3);
+        acceptFixtureStep(store, 2);
+        fillFixtureStep(store, 2);
+        resolve();
+        view();
+        fireEvent.press(screen.getByTestId('quest-turn-in-button'));
+        // A card whose numbers lean on Body, so the worn +5 shows.
+        const offers = ['grey-strike', 'grey-ward'];
+        // +5 Body worn over a base of 5.
+        act(() => {
+            store.setState({ quest: { ...store.getState().quest, cardOffers: offers }, player: {
+                ...gs(store).player, baseStats: { heart: 5, body: 5, mind: 5 },
+                equipment: { weapon: null, armor: null, relics: [getRelicById('relic-crimson-circlet')!] },
+            } } as never);
+        });
+        const worn = rewardCardVMs(offers, { heart: 5, body: 10, mind: 5 });
+        const bare = rewardCardVMs(offers);
+        expect(worn.some((card, i) => card.face.paidLine !== bare[i]!.face.paidLine)).toBe(true);
+        for (const card of worn) {
+            const line = within(screen.getByTestId(`combat-reward-${card.cardId}`)).getByTestId('combat-card-face-paid-line');
+            expect(line.props.accessibilityLabel).toBe(card.face.paidLine);
+        }
     });
 });
 

@@ -42,6 +42,18 @@ export function shelfWidth(n: number, size: number, gap: number): number {
 }
 
 /**
+ * The width a centred row of `n` dice takes with its board's overhang counted
+ * the same each side: the board reaches `LEFT` before the row but more past it,
+ * so the wider reach is kept clear on both sides.
+ */
+export function shelfReach(n: number, size: number, gap: number): number {
+    const k = size / TRAY_DIE_SIZE;
+    const row = n * combatDieFootprint(size).width + (n - 1) * gap;
+    const right = shelfWidth(n, size, gap) - row - LEFT * k;
+    return row + 2 * Math.max(LEFT * k, right);
+}
+
+/**
  * Lay `dice` out in shelves that fit the screen: one shelf, its dice closer
  * together when there are more than the usual four, and a second shelf only
  * when even that would run off the screen.
@@ -49,11 +61,11 @@ export function shelfWidth(n: number, size: number, gap: number): number {
 export function shelfRows<T>(dice: readonly T[], screenW: number, size = TRAY_DIE_SIZE): { dice: T[]; gap: number }[] {
     const room = screenW - SHELF_EDGE * 2;
     let per = Math.max(1, dice.length);
-    while (per > 1 && shelfWidth(per, size, DIE_GAP_MIN) > room) per -= 1;
+    while (per > 1 && shelfReach(per, size, DIE_GAP_MIN) > room) per -= 1;
     const rows: { dice: T[]; gap: number }[] = [];
     for (let i = 0; i < dice.length; i += per) {
         const row = dice.slice(i, i + per);
-        const spare = row.length > 1 ? (room - shelfWidth(row.length, size, 0)) / (row.length - 1) : DIE_GAP;
+        const spare = row.length > 1 ? (room - shelfReach(row.length, size, 0)) / (row.length - 1) : DIE_GAP;
         rows.push({ dice: row, gap: Math.min(DIE_GAP, spare) });
     }
     return rows;

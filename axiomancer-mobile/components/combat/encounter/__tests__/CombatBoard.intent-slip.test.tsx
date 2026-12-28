@@ -6,7 +6,8 @@
 
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { afterAll, beforeAll, describe, expect, it, jest } from '@jest/globals';
+import { afterAll, afterEach, beforeAll, describe, expect, it, jest } from '@jest/globals';
+import { AccessibilityInfo } from 'react-native';
 
 import { rollEncounterDice, type CombatEncounterState } from '@mechanics';
 import { CombatBoard, type DragController } from '@/components/combat/encounter/CombatBoard';
@@ -116,6 +117,37 @@ describe('A1 — the sign and its slip', () => {
         expect(sign().props.accessibilityRole).toBe('text');
         fireEvent.press(sign());
         expect(slip()).toBeNull();
+    });
+});
+
+describe('what a screen reader hears of the sign and its slip', () => {
+    const announce = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+    afterEach(() => { announce.mockClear(); });
+    afterAll(() => { announce.mockRestore(); });
+
+    it('the sign names its kind only, says a tap opens the slip, and reports expanded', () => {
+        render(board(withKind('attack')));
+        expect(sign().props.accessibilityLabel).toBe(`Enemy intent: ${INTENT_ICONS.attack.label}.`);
+        expect(sign().props.accessibilityHint).toBe(INTENT_SLIP_COPY.signHint);
+        expect(sign().props.accessibilityState).toEqual({ expanded: false });
+        fireEvent.press(sign());
+        expect(sign().props.accessibilityState).toEqual({ expanded: true });
+        fireEvent.press(sign());
+        expect(sign().props.accessibilityState).toEqual({ expanded: false });
+    });
+
+    it('the slip is spoken once, by the announcement, and the sign\'s own label never repeats it', () => {
+        render(board(withKind('attack')));
+        expect(announce).not.toHaveBeenCalled();
+        fireEvent.press(sign());
+        expect(announce).toHaveBeenCalledTimes(1);
+        const spoken = String(slip()!.props.accessibilityLabel);
+        expect(announce).toHaveBeenCalledWith(spoken);
+        // The sign reads the kind; the slip's words are not in it a second time.
+        expect(String(sign().props.accessibilityLabel)).not.toContain(String(screen.getByTestId('combat-intent-slip-line').props.children));
+        expect(spoken).not.toContain('Enemy intent');
+        fireEvent.press(sign());
+        expect(announce).toHaveBeenCalledTimes(1);
     });
 });
 
