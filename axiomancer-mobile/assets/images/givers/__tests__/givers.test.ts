@@ -35,4 +35,23 @@ describe('quest giver figures', () => {
         const covers = record.flatMap((e: { covers: string[] }) => e.covers).join('\n');
         for (const id of GIVER_IDS) expect(covers).toContain(`${id}.webp`);
     });
+
+    it('ships the lighthouse keeper as a 640x640 webp with alpha, not the old host figure', () => {
+        const file = fs.readFileSync(path.join(DIR, 'lighthouse-keeper.webp'));
+        expect(file.toString('ascii', 8, 12)).toBe('WEBP');
+        expect(file.toString('ascii', 12, 16)).toBe('VP8X');
+        expect(file[20] & 0x10).toBe(0x10);
+        expect(file.readUIntLE(24, 3) + 1).toBe(640);
+        expect(file.readUIntLE(27, 3) + 1).toBe(640);
+        const host = fs.readFileSync(path.join(DIR, '..', 'keepers', 'host.webp'));
+        expect(file.equals(host)).toBe(false);
+    });
+
+    it('names the lighthouse keeper master in its provenance entry', () => {
+        const record = JSON.parse(fs.readFileSync(path.join(DIR, 'provenance.json'), 'utf-8'));
+        const entry = record.find((e: { covers: string[] }) => e.covers.includes('lighthouse-keeper.webp'));
+        expect(entry.source).toContain('enoch-marrable-gothic-03.webp');
+        expect(entry.source).toMatch(/sha256 [0-9a-f]{64}/);
+        expect(entry.used_by.join('\n')).toContain('lighthouse-keeper');
+    });
 });
