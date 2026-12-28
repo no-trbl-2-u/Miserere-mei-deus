@@ -218,9 +218,9 @@ export function parseCombatArgv(args: string[]): CombatCliFlags {
 
 // ── Auto-policy helper (reuses combat.encounter.sim logic + extends for CLI) ─
 
-/** The hand (retreat excluded) ranked by the auto policy, best first. */
+/** The hand (retreat and Barnacles excluded: the engine refuses to play either) ranked by the auto policy, best first. */
 function rankedAutoCards(s: CombatEncounterState, policy: CombatAutoPolicyId) {
-    const cards = handCards(s).filter(c => c.card.verbClass !== 'retreat');
+    const cards = handCards(s).filter(c => c.card.verbClass !== 'retreat' && c.card.id !== BARNACLE_ID);
     const activeIds = new Set(s.enemy.effects.map(e => e.effectId));
 
     return cards.sort((a, b) => {
