@@ -29,6 +29,11 @@ function warnNotSent(reason: string): void {
     console.warn(`[feedback] not sent: ${reason}`);
 }
 
+/** Whether this build can post feedback at all: false with no API baked in (dev, web, TestFlight), where SETTINGS hides the row. */
+export function canSendFeedback(): boolean {
+    return puzzleApiConfig() !== null;
+}
+
 /** Posts one draft. Resolves true on a 2xx; a build with no API, a non-2xx or a thrown fetch resolves false. Never throws. */
 export async function sendFeedback(draft: FeedbackDraft, fetcher: PuzzleFetch = fetch): Promise<boolean> {
     const config = puzzleApiConfig();

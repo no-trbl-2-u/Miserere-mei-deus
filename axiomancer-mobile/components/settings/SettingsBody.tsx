@@ -21,7 +21,7 @@ import { Pressable, Text, View } from 'react-native';
 import { DevToolsLink } from '@/components/dev/DevToolsLink';
 import { ConfirmSheet } from '@/components/menu/ConfirmSheet';
 import { FeedbackSheet } from '@/components/menu/FeedbackSheet';
-import { sendFeedback } from '@/lib/feedback';
+import { canSendFeedback, sendFeedback } from '@/lib/feedback';
 import { MenuButton } from '@/components/menu/MenuButton';
 import { OptionRow } from '@/components/menu/OptionRow';
 import { StepperRow } from '@/components/menu/StepperRow';
@@ -38,7 +38,6 @@ import { useSaveSlots, useSaveSlotSummaries } from '@/state/SaveSlotsProvider';
 import {
     CARD_TEXT_OPTIONS,
     FEEDBACK_COPY,
-    FEEDBACK_ENABLED,
     REDUCED_MOTION_OPTIONS,
     SETTINGS_COPY,
     TEXT_SCALE_OPTIONS,
@@ -217,7 +216,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                     place="O-07"
                 />
 
-                {FEEDBACK_ENABLED ? (
+                {canSendFeedback() ? (
                     <>
                         {heading(SETTINGS_COPY.sections.feedback, 'quatrefoil', 'divider-plain-brass')}
                         <MenuButton

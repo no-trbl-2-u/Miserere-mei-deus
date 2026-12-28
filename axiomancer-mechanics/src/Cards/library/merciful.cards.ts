@@ -75,6 +75,8 @@ interface Entry {
     rank?: CardRank;
     /** A Spell's PAID payoffs one Spell-law step below T's numbers (`Card.spellLawBaseline`). */
     spellLaw?: Readonly<Record<string, number>>;
+    /** No upgrade is offered: it would change nothing (`Card.noUpgradeOffer`). */
+    noUpgradeOffer?: true;
 }
 
 /** A start-of-turn Global: one effect, FREE or PAID. */
@@ -128,8 +130,9 @@ const ENTRIES: Entry[] = [
         paid: L(`HEAL {heal:${u.m(6)}}, MERCY half all you healed this turn`, c => {
             c.heal(u.m(6)); c.mercy(Math.floor(c.q.healedThisTurn / 2), { exact: true });
         }) }) },
-    // T: PAID only is "GUARD X, where X is the VITAE you are missing".
-    { slot: 'P-09', option: 'c', name: 'Scarred Resolve', type: 'skill', color: BLUE, program: () => ({
+    // T: PAID only is "GUARD X, where X is the VITAE you are missing". Both lines print no number, so an
+    // upgrade changes nothing and none is offered (T, 2026-12-27).
+    { slot: 'P-09', option: 'c', name: 'Scarred Resolve', type: 'skill', color: BLUE, noUpgradeOffer: true, program: () => ({
         free: L('GUARD = half your missing VITAE', c => { c.guard(Math.floor(c.q.missing / 2), { exact: true }); }),
         paid: L('GUARD = your missing VITAE', c => { c.guard(c.q.missing, { exact: true }); }) }) },
     { slot: 'P-10', option: 'c', name: 'Absolve at Dawn', type: 'global', color: PURPLE, rank: 5, program: u => turnGlobal(
@@ -234,6 +237,7 @@ function toCard(e: Entry): Card {
         program: build(upgradeScale(0)),
         programAt: build,
         ...(e.spellLaw ? { spellLawBaseline: e.spellLaw } : {}),
+        ...(e.noUpgradeOffer ? { noUpgradeOffer: true as const } : {}),
         addedIn: ADDED,
         tags: ['merciful', 'trial'],
     };
