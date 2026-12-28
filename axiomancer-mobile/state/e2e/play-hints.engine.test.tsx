@@ -8,7 +8,9 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import CombatEncounterScreen from '@/app/combat-encounter';
-import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
+import { CombatBoard, type CombatBoardProps, type DragController } from '@/components/combat/encounter/CombatBoard';
+import { rollEncounterDice } from '@mechanics';
+import { buildCombatViewModel, INTENT_ICONS, type CombatIntentVM } from '@/state/presenters/combat-encounter.engine';
 import { END_TURN_BADGE_HINT, PLAY_HINT_COPY } from '@/components/combat/encounter/play-hint.copy';
 import { RESTART_NOTICE_COPY } from '@/components/combat/encounter/restart-notice.copy';
 import { PLAY_HINT_FLAGS, playHintDue, type PlayHintFacts } from '@/state/combat/play-hint';
@@ -172,5 +174,32 @@ describe('the hints on the fight', () => {
         stageFirst();
         expect(onScreen()).toEqual([]);
         expect(screen.queryByTestId('combat-restart-notice')).toBeNull();
+    });
+});
+
+describe('the end-turn hint on the board reads the foe\'s sign', () => {
+    const { store, combat } = startRealFight(REAL_FIGHT_FIXTURE, { seed: 16 });
+    const live = buildCombatViewModel(rollEncounterDice(combat).state);
+    const drag = { begin: () => undefined, end: () => undefined, active: null, x: { value: 0 }, y: { value: 0 } } as unknown as DragController;
+    const mountWith = (type: CombatIntentVM['type']) => {
+        const vm = { ...live, enemy: { ...live.enemy, intent: { ...live.enemy.intent, type, ...INTENT_ICONS[type], moveName: null, words: [] } } };
+        render(withAllProviders(
+            <CombatBoard
+                vm={vm} drag={drag} stagedUids={[]} hintFlags={[PLAY_HINT_FLAGS.stage, PLAY_HINT_FLAGS.pay]}
+                onApply={jest.fn()} onStage={jest.fn()} onUnstage={jest.fn()} onDiscard={jest.fn()}
+                onSignature={jest.fn()} onEndPhase={jest.fn()} onInspect={jest.fn()}
+            />,
+            { store },
+        ).tree);
+    };
+
+    it('a foe whose sign can be tapped says END ends the turn', () => {
+        mountWith('attack');
+        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent(PLAY_HINT_COPY.endTurn);
+    });
+
+    it('a foe on the older badge, which a tap does not read, gets the badge line', () => {
+        mountWith('damage');
+        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent(END_TURN_BADGE_HINT);
     });
 });

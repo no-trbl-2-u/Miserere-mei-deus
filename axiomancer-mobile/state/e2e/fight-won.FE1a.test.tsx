@@ -12,14 +12,16 @@
  */
 
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { experienceForLevel, fightWage, type EnemyDifficulty } from '@mechanics';
+import { experienceForLevel, fightWage, getRelicById, type EnemyDifficulty } from '@mechanics';
 
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { fightRecorder } from '@/lib/fightRecorder';
 import { devSettingsStore } from '@/state/dev/dev-settings';
+import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
+import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { fightPaidFrom, selectFightEndVM } from '@/state/presenters/fight-end.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -46,9 +48,9 @@ function board(): CombatBoardProps {
 }
 
 /** Mount a live fight against a 1-VITAE foe of `difficulty`, play a strike on the board and let it land. */
-function winTheFight(difficulty: EnemyDifficulty, eliteDraw = 0.99) {
+function winTheFight(difficulty: EnemyDifficulty, eliteDraw = 0.99, worn: object = {}) {
     const { store, enemy } = startRealFight(REAL_FIGHT_FIXTURE, {
-        player: { knownCards: CARDS, baseStats: { heart: 8, body: 8, mind: 8 }, health: 160, maxHealth: 160 },
+        player: { knownCards: CARDS, baseStats: { heart: 8, body: 8, mind: 8 }, health: 160, maxHealth: 160, ...worn },
     });
     const foe = { ...enemy, health: 1, difficulty };
     const before = store.getState().player;
@@ -122,6 +124,21 @@ describe.each(['normal', 'elite'] as const)('a won fight, the foe %s', (difficul
         expect(screen.queryByTestId('combat-victory')).toBeNull();
     });
 
+    it('prints each offered card at the numbers the next fight will use, worn gear counted', () => {
+        // +5 Body worn over a base of 8.
+        const equipment = { weapon: null, armor: null, relics: [getRelicById('relic-crimson-circlet')!] };
+        const { store } = winTheFight(difficulty, 0.99, { equipment });
+        const offers = ['grey-strike', 'grey-ward'];
+        act(() => { store.setState({ combatReward: { ...store.getState().combatReward!, offers } } as never); });
+        const worn = rewardCardVMs(offers, { heart: 8, body: 13, mind: 8 });
+        const bare = rewardCardVMs(offers, { heart: 8, body: 8, mind: 8 });
+        expect(worn.some((card, i) => card.face.paidLine !== bare[i]!.face.paidLine)).toBe(true);
+        for (const card of worn) {
+            const line = within(screen.getByTestId(`combat-reward-${card.cardId}`)).getByTestId('combat-card-face-paid-line');
+            expect(line.props.accessibilityLabel).toBe(card.face.paidLine);
+        }
+    });
+
     it('the victory screen shows the band, the headline, the paid line and the level panel', () => {
         const { store, enemy, before } = winTheFight(difficulty);
         const after = store.getState().player;
@@ -147,6 +164,23 @@ describe.each(['normal', 'elite'] as const)('a won fight, the foe %s', (difficul
         } else {
             expect(vm.levelLine).toBe(`${experienceForLevel(after.level + 1) - after.experience} XP to level ${after.level + 1}`);
         }
+    });
+});
+
+describe('a won elite\'s upgrade, worn gear counted', () => {
+    it('previews the card at the numbers the next fight will use', () => {
+        // +5 Body worn over a base of 8.
+        const equipment = { weapon: null, armor: null, relics: [getRelicById('relic-crimson-circlet')!] };
+        const { store } = winTheFight('elite', 0.99, { equipment });
+        const from = 'grey-strike';
+        act(() => { store.setState({ combatReward: { ...store.getState().combatReward!, upgrade: { fromCardId: from, toCardId: `${from}+` } } } as never); });
+        const player = store.getState().player;
+        const deck = [...player.knownCards, ...(player.combatRewardCards ?? [])];
+        const shown = screen.UNSAFE_root.findAll((n: { props: unknown }) => 'upgradeRows' in (n.props as object) && 'offers' in (n.props as object))[0]!
+            .props as { upgradeRows: ReturnType<typeof cardUpgradeRowsVM> };
+        const worn = cardUpgradeRowsVM(player, [from], deck);
+        expect(worn[0]!.preview).not.toEqual(cardUpgradeRowsVM({ ...player, equipment: { weapon: null, armor: null, relics: [] } }, [from], deck)[0]!.preview);
+        expect(shown.upgradeRows).toEqual(worn);
     });
 });
 
