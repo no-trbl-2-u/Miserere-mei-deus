@@ -10,6 +10,7 @@
  *   multiplier   the keyword's glyph with a small hexagon in the colour of the
  *                PAID line's boxed number
  *
+ * No screen explains a mark beside the card: the rules glossary in Settings does.
  * Every mark says the FREE line word for word to a screen reader. A card whose
  * mark is none of these keeps the pill `CombatCardFace` draws.
  */
@@ -20,7 +21,6 @@ import Svg, { Path, Polygon } from 'react-native-svg';
 
 import { compactFree } from './free-value';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
-import { keywordGloss, SYSTEM_GLOSSARY } from '@/state/combat/keywords';
 import type { FreeFace, FreeFaceKey } from '@/state/presenters/free-face.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 
@@ -36,6 +36,8 @@ export function drawnFreeFace(face: FreeFace | undefined): DrawnFreeFace | null 
 /** The corner mark's height, small and large face: the FREE pill's own. */
 export const MARK_H = 26;
 export const MARK_H_LARGE = 34;
+/** How far the corner mark, the pill and the GLOBAL plate stand above a large face. */
+export const MARK_OVERHANG_LARGE = 18;
 /** The tile's width on the hand card; it grows only for a longer amount. */
 export const TILE_W = 68;
 
@@ -164,31 +166,10 @@ export function FreeFaceMark({ face, ink, large, changed, changedInk }: {
     );
 }
 
-/** The rules-glossary entry that explains a mark, or null for a mark that
- *  needs none, or one this file does not draw (a legend never describes a
- *  hexagon that is not on the face). */
-export function freeMarkEntry(shown: FreeFace | undefined): { term: string; def: string } | null {
-    const face = drawnFreeFace(shown);
-    const term = face?.mark === 'tile' ? 'SPLIT TILE'
-        : face?.mark === 'multiplier' ? 'HEXAGON'
-            : face?.mark === 'hex' ? (face.form === 'one' ? 'HEXAGON' : face.form === 'either' ? 'HEXAGON n|m' : 'TWO HEXAGONS')
-                : null;
-    const def = SYSTEM_GLOSSARY.find((s) => s.term === term)?.def ?? keywordGloss(term);
-    return term && def ? { term, def } : null;
-}
-
-/** The legend line under a large face: what the corner mark says. */
-export function FreeMarkLegend({ face }: { face: FreeFace | undefined }) {
-    const entry = freeMarkEntry(face);
-    return entry ? (
-        <Text style={styles.legend} testID="combat-free-mark-legend">{`${entry.term}: ${entry.def}`}</Text>
-    ) : null;
-}
-
 const styles = StyleSheet.create({
     // The FREE pill's corner: straddles the face's top-left.
     corner: { position: 'absolute', top: -15, left: -6, zIndex: 5, flexDirection: 'row', alignItems: 'center' },
-    cornerLarge: { top: -18, left: -8 },
+    cornerLarge: { top: -MARK_OVERHANG_LARGE, left: -8 },
     tile: { borderWidth: 1.5, overflow: 'hidden', alignItems: 'stretch', backgroundColor: HUE.medallionBg },
     // Each half hugs the split, so a fanned neighbour covers as little of the
     // right half as it can.
@@ -199,8 +180,4 @@ const styles = StyleSheet.create({
     hexagon: { alignItems: 'center', justifyContent: 'center' },
     multiplier: { borderWidth: 1.5, backgroundColor: HUE.medallionBg, paddingLeft: 5, paddingRight: 2, gap: 2 },
     amount: { fontFamily: TYPE_ROLES.count.fontFamily, fontWeight: '700' },
-    legend: {
-        fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 12, color: HUE.markIvory,
-        textAlign: 'center', alignSelf: 'center', maxWidth: 320, paddingHorizontal: 8, paddingTop: 6,
-    },
 });

@@ -4,13 +4,15 @@
  * mark legend under an opened card. Real fights, through the board's own
  * handlers.
  */
-// guard-test: pins mounts that already hold (the lane line reaching the victory screen, the FREE mark legend), which three review rows asked for; each case was shown to fail by removing the mount it pins.
+// guard-test: pins mounts that already hold (the lane line reaching the victory screen, the opened card's definitions), which review rows asked for; each case was shown to fail by removing the mount it pins.
 
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { Dimensions, StyleSheet } from 'react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { CARD_LANES, cardLibrary, type EnemyDifficulty } from '@mechanics';
 
+import { ledgerMaxHeight } from '@/components/card/CardKeywordLedger';
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { fightRecorder } from '@/lib/fightRecorder';
@@ -84,9 +86,12 @@ describe('the panel passes on', () => {
         }
     });
 
-    it('the FREE mark legend under an opened marked card', () => {
+    it('an opened marked card with no line that explains its mark, and its definitions under the window\'s cap', () => {
         enter(cardLibrary.find((c) => c.name === 'Salve')!.id);
         act(() => { board().onInspect(board().vm.hand[0]); });
-        expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/^SPLIT TILE: /);
+        const detail = within(screen.getByTestId('combat-card-detail'));
+        expect(detail.queryByText(/SPLIT TILE|HEXAGON/)).toBeNull();
+        const cap = ledgerMaxHeight(Dimensions.get('window').height);
+        expect(StyleSheet.flatten(detail.getByTestId('card-keyword-scroll').props.style).maxHeight).toBe(cap);
     });
 });
