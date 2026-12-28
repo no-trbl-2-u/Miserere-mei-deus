@@ -472,12 +472,13 @@
 - detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/Enemy/enemy.library.ts:1886`: [control] The Saint's Tithe (3 to 14 per card) and Pull Under (16/24 to 32/48) get harder, but mobile cannot pay a Barnacle until 339.6, so app players get the harder Saint with no counterplay. The 69% figure comes from bots that can pay.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `combat.cli.ts:321`: `rankedAutoCards` still ranks the Barnacle, so the `--auto` paid-play loop (about line 287) can… (PR #2386 review, 2026-12-26)
+### [x] [finding] `combat.cli.ts:321`: `rankedAutoCards` still ranks the Barnacle, so the `--auto` paid-play loop (about line 287) can… (PR #2386 review, 2026-12-26)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/CLI/combat.cli.ts:321`: [a3:logic][a3:seams] `rankedAutoCards` still ranks the Barnacle, so the `--auto` paid-play loop (about line 287) can pick it. The engine refuses it, state does not change, and the loop spins until `safety` runs out. Only the wind-down drain was filtered.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: `rankedAutoCards` drops the Barnacle; `combat.cli.engine.test.ts` shows an all-Barnacle hand makes only pay-off plays (fails on the old code with refused plays).
 
 ### [ ] [process] `combat.engine.ts:2336`: `BARNACLE_PLAY_REFUSAL` tells the player to SACRIFICE 15, but the app has no control to do so until… (PR #2386 review, 2026-12-26)
 - category: process

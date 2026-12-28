@@ -30,6 +30,7 @@ import type { EnemySlug } from '../../Enemy/enemy.library';
 import { FloatEye } from '../../Enemy/enemy.library';
 import { mockSequentialRng } from '../../test-utils/rng';
 import { deepClone } from '../../Utils';
+import { BARNACLE_ID } from '../../Cards/library/enemy-curses.cards';
 
 const tmpFiles: string[] = [];
 function tmpPath(suffix: string, ext = 'jsonl'): string {
@@ -293,5 +294,27 @@ describe('Combat CLI — the mercy check at the lethal blow', () => {
         expect(result.state.finalOutcome).toBe('victory');
         expect(result.state.mercyCheck).toBe('finished');
         expect(result.state.phase).toBe('complete');
+    });
+});
+
+describe('Combat CLI — auto policy never plays a Barnacle', () => {
+    it('--auto leaves a Barnacle-heavy hand to the pay-off, never as a paid play', async () => {
+        const lines: string[] = [];
+        vi.spyOn(process.stdout, 'write')
+            .mockImplementation((chunk: unknown) => { lines.push(String(chunk)); return true; });
+        setOutputMode('json');
+        const deck = Array.from({ length: 12 }, () => BARNACLE_ID);
+
+        await runHazardCombatCliEncounter({
+            enemy: deepClone(FloatEye), presetId: 'apprentice', seed: 5, auto: true, policy: 'aggressive', maxTurns: 3, deck,
+        });
+
+        const plays = lines
+            .map(l => { try { return JSON.parse(l.trim()); } catch { return null; } })
+            .filter(e => e && e.type === 'hazardCombat:card' && e.payload.cardId === BARNACLE_ID);
+        expect(plays.length).toBeGreaterThan(0);
+        // Every Barnacle event is a real pay-off (a SACRIFICE), never a refused play.
+        const kinds = (e: { payload: { events: Array<{ kind: string }> } }) => e.payload.events.map(x => x.kind);
+        expect(plays.every(e => kinds(e).includes('vitae-sacrificed'))).toBe(true);
     });
 });
