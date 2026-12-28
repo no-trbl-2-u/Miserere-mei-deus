@@ -9,7 +9,7 @@ date: 2026-12-28
 ~~~
 ~~~ new
  left |
-| 346 | One rule for effects, the same words for both sides, and an EXILE pile | [346-vn2-status-rules-and-words.md](346-vn2-status-rules-and-words.md) | planned (T, 2026-12-28; T's merge approves) | 15 left |
+| 346 | One rule for effects, the same words for both sides, and an EXILE pile | [346-vn2-status-rules-and-words.md](346-vn2-status-rules-and-words.md) | planned (T, 2026-12-28; T's merge approves) | 16 left |
 
 ## How the loop reads this folder
 ~~~

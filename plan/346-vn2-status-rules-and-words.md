@@ -42,12 +42,13 @@ Notes 1 and 2 are spec 345.
 
 These replace older rulings of T's on the same words (the LEECH, INFERNO, THORNS and DISCARD lines in the lane ledgers). The ledgers are records and stay as written.
 
-**The four kinds of effect**
+**The five kinds of effect**
 
 | Kind | Effects | How it ends |
 |---|---|---|
 | Acts, then drops by 1 | LEECH, INFERNO, BLIZZARD, BRITTLE, SHOCK, TETHER | at 0 |
-| Used up | GUARD, THORNS, TANGLE | when spent; GUARD and TANGLE also end where they end today |
+| Spent | GUARD, THORNS | when spent; GUARD's rest fades at the start of its owner's next turn |
+| Works once | FROZEN, TANGLE, SEIZED, WAIVE, and every "next ..." effect | when used, or where it ends today |
 | Grows | STORM | never |
 | A number and a timer | MERCY (3), REFLECT (2), VULNERABLE (printed) | when the timer runs out |
 
@@ -122,8 +123,29 @@ WARD and MEND have no row.
 **Turns on cards**
 
 - A PAID line with a timer prints it: the REFLECT cards gain "for 2 turns". VULNERABLE already does.
-- The FREE corner never holds more than two glyphs. Seven cards already use both, so an hourglass has no room there. Default: a FREE timed effect always lasts 1 turn and needs no mark, which takes FREE REFLECT from 2 turns to 1 [T to confirm #5].
-- The board's badges say which kind an effect is. Default: plain for "drops by 1", an hourglass with the turns left for a timer, an up arrow for "grows", a dashed edge for "used up" [T to confirm #6].
+- The FREE corner never holds more than two glyphs. Confirmed by T (2026-12-28): an hourglass with the turns where it fits, so a card with one FREE effect wears it, and the seven cards whose corner already holds two effects do not. Those say their turns on the opened card's FREE line. FREE REFLECT stays 2 turns.
+- The board's badges say which kind an effect is. Confirmed by T (2026-12-28): one mark for each kind. Plain: the number is what is left (it drops by 1, or is spent). Hourglass with the turns left: a timer. Up arrow: grows. Dotted edge: works once.
+
+**The dotted edge means "one time use"** (T, 2026-12-28: "the dotted lines just mean 'One time use'. So 'Next <KEYWORD> is <effect>' cards should use the dotted line and if they don't appear have an icon, they should now"). GUARD and THORNS are spent over several hits, so they are plain. The effects it covers:
+
+| Effect | From | Icon today |
+|---|---|---|
+| FROZEN: the next DEAL is doubled | BLIZZARD | yes |
+| TANGLE: the next n cards cannot be FREE | foes | yes |
+| SEIZED: a die sits out the next roll | foes | yes |
+| WAIVE: the next SACRIFICE is free | Remission | none |
+| The next SACRIFICE is doubled | Raised Stakes | none |
+| More on the next DEAL | Crimson Pact | none |
+| The next SACRIFICE heals you | Debt Forgiven | none |
+| The next SACRIFICE adds LEECH | Owed in Blood | none |
+| HEAL at the start of your next turn | Transfusion, Not Yet | none |
+| The foe's next attack deals less | Stay the Hand | none |
+| The next status on the foe lasts longer | Float-Eye, Coralback | none |
+| More on the foe's next attack, or a hit waiting for its next turn | Bilge-Stalker, Gallows Crow, Crane-Hook | none |
+
+- A new icon is the glyph of the keyword it changes (the drop for SACRIFICE, the sword for DEAL, the heart for HEAL) with its amount (`2×`, `+3`, `−5`) in the badge's number place. No new glyph is drawn unless a blind read confuses two of them.
+- It stands on the side it helps or hurts, appears when the effect is armed, and leaves when it is used or lapses. A touch opens its sentence, as other badges do.
+- The build lists every armed "next" field in the engine's state and covers each, so one the table misses still gets its icon.
 
 **The Bone look:** a Curse is black ink on a bone card, its art in a dark window, at every size: hand, opened card, piles. It follows `docs/design-direction.md`'s tokens, and text on it passes contrast. The `CURSE · NO SCRAP` tag stays.
 
@@ -157,14 +179,15 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 - **A18** Every timed effect says its turns on the PAID line, no FREE corner holds more than two glyphs, and a badge's mark matches its kind.
 - **A19** A dated report sets the four lane bots after every rule here beside A1's numbers, for T.
 - **A20** T plays a run with it and says so.
+- **A21** Every armed "next ..." effect has a dotted icon on the side it touches, from the moment it is armed until it is used or lapses; GUARD and THORNS are not dotted.
 
 ## Open questions
 
-Six, each with its default above: the two cards' numbers (#1), THORNS and several hits (#2), three wordings (#3), the missing picture (#4), the FREE corner (#5), the board's marks (#6). Mockups of #5 and #6 are on T's ballot page.
+Four, each with its default above: the two cards' numbers (#1), THORNS and several hits (#2), three wordings (#3), the missing picture (#4).
 
 ## Chunks
 
-Measure: 20 open · 0 closed · next A21
+Measure: 21 open · 0 closed · next A22
 
 - [ ] **346.1** The lane bots' numbers before the change · S · closes A1 · needs 345.2
   - alias: VN2a
@@ -202,8 +225,11 @@ Measure: 20 open · 0 closed · next A21
   - alias: VN2l
 - [ ] **346.13** Turns on cards and marks on badges · M · closes A18 · needs 346.4, 346.5, 346.7
   - alias: VN2m
+- [ ] **346.16** One-time effects get a dotted icon · M · closes A21 · needs 346.13
+  - alias: VN2p
+  - Reads the armed fields of the program ledger and the foe riders; presenter and board only, no rule changes.
 - [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs 346.6, 346.9, 346.13
   - alias: VN2n
   - Before and after in one table, and what moved. No number changes here.
-- [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.12, 346.14
+- [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.12, 346.14, 346.16
   - alias: VN2o
