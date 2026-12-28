@@ -161,7 +161,14 @@ describe('CombatRewardsOverlay', () => {
         const content = StyleSheet.flatten(preview.getByTestId('combat-reward-preview-scroll').props.contentContainerStyle);
         const mark = StyleSheet.flatten(preview.getByTestId(/^combat-card-face-(free-corner|global-plate)$/).props.style);
         expect(content.paddingTop).toBeGreaterThanOrEqual(-mark.top);
-        expect(StyleSheet.flatten(preview.getByTestId('card-keyword-scroll').props.style).maxHeight)
+    });
+
+    it('the preview caps its definitions by the height of the window', () => {
+        const id = cardLibrary.find((c) => c.name === 'Kind Cut')!.id;
+        render(withAllProviders(<CombatRewardsOverlay offers={rewardCardVMs([id])} deck={[]} onPick={() => undefined} />).tree);
+        fireEvent.press(screen.getByTestId(`combat-reward-${id}`));
+        fireEvent.press(screen.getByTestId(`combat-reward-${id}`));
+        expect(StyleSheet.flatten(within(screen.getByTestId('combat-reward-preview')).getByTestId('card-keyword-scroll').props.style).maxHeight)
             .toBe(ledgerMaxHeight(Dimensions.get('window').height));
     });
 
