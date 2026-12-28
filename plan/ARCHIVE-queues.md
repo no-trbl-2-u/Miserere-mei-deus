@@ -6613,3 +6613,1041 @@ Defaults taken under the loop:
 - The row fields `equipped` and `wornLabel`, and ItemCard's badges, are no longer drawn in the satchel and are left for 336.6.
 
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=- date=2026-12-24 line=18 -->
+### [x] [MED] The "no dangers for a foe without phases" case could not fail on the Creditor change (review of #2137, 321.8)
+- category: review-finding
+- impact: 3
+- ease: 7
+- next: `axiomancer-mobile/state/presenters/__tests__/telegraph-kind.engine.test.ts:119` holds on the old code: the Death Beholder had no phases before too. Pair it with a case on a phased foe at the same node (the Creditor at ld-16) that lists its dangers once seen, so the readout is tested on both sides.
+- closed 2026-12-24: already fixed on main: the next case lists the live Quay-Crab's DANGER, unnamed and then named, so the readout is tested on both sides.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=- date=2026-12-24 line=32 -->
+### [x] [MED] The Act 1 door tests and the door report still use the Death Beholder at cw-17 (review of #2125, 321.4)
+- category: review-finding
+- impact: 5
+- ease: 8
+- next: `doorBossSlug` in `axiomancer-mechanics/src/Game/act1-progression.test.ts:11` and `doorBoss()` in `src/CLI/act1-progression.cli.ts:28` return `death-beholder` for every door not on `bw-`. The Collier now holds cw-17, and the Beaconward and the Creditor take bc-15 and ld-16. Map each door to the foe the fight ledger pins there. Closed 2026-12-24: not reproduced, `doorBoss()` already reads the ledger and the test names no Death Beholder.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=- date=2026-12-24 line=38 -->
+### [x] [MED] The Pledge's PAID face reads "utility" at non-neutral stats (review of #2115, 321.1)
+- category: review-finding
+- impact: 6
+- ease: 7
+- next: the Pledge's PAID line lives only in `paidSummary`, and `scaleCardForStats` (`Combat/stat-scaling.ts`) deletes it at non-neutral stats, so `paidText` falls back to 'utility' (`combat.cards.ts:264`). Keep the summary through scaling, or give the Pledge a paid effect. Add a test that prints the Pledge at non-neutral stats. File: `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`. Closed 2026-12-24: `scaleCardForStats` keeps `paidSummary` when the card has no mechanics or effects to scale; pinned in `stat-scaling.engine.test.ts`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=- date=2026-12-24 line=44 -->
+### [x] [MED] No test plays the Pledge under TANGLE or the curfew; the FREE test does not pin GUARD 6 / DEAL 6 (review of #2115, 321.1)
+- category: review-finding
+- impact: 5
+- ease: 8
+- next: in `axiomancer-mechanics/src/Enemy/e2e/act-boss.engine.test.ts` (around line 177), play a Pledge under TANGLE and under the curfew and assert it is refused, and assert the FREE line's exact GUARD 6 and DEAL 6.
+- closed 2026-12-24: ticked in 017529dc4.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=- date=2026-12-24 line=51 -->
+### [x] [MED] act1-elites' table-row case cannot fail (review of #2118, 321.2)
+- category: review-finding
+- impact: 3
+- ease: 7
+- next: in `axiomancer-mechanics/src/World/e2e/act1-elites.engine.test.ts:84`, the CW/BC/LD row maps fall back to Float-Eye when empty, so the case passes at the merge base. `benched-foes-home.engine.test.ts` pins the mapping, so this is redundancy. Make the rows fail on the parent, or drop them.
+- closed 2026-12-24: fixed: every ordinary fight on every map must have its own table row; the Float-Eye fallback is gone from the test.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1319 -->
+### [x] [debt] `CombatBoard.tsx:1544`: `intentShown: !!vm.enemy.intent` is always true: `CombatEncounterVM.intent` is non-optional and… (PR #2268 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2268 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2268#issuecomment-8029074154). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1544`: [a2:seams][control] `intentShown: !!vm.enemy.intent` is always true: `CombatEncounterVM.intent` is non-optional and `intentVM` always returns an object. Hint 3 ("the foe shows its next move") therefore never gates on an intent and still shows when the Lamplighter's Dark makes every intent read UNKNOWN. It needs a check such as `intent.type !== 'unknown'`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the hint reads `intent.type !== 'unknown'`; `CombatBoard.handfan.test.tsx` covers both sides.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1327 -->
+### [x] [tests] `CombatBoard.handfan.test.tsx:77`: parent-tests reports could-not-fail: the only change is passing the new `hintFlags` prop through… (PR #2268 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2268 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2268#issuecomment-8029074154). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.handfan.test.tsx:77`: [tests] parent-tests reports could-not-fail: the only change is passing the new `hintFlags` prop through the fixture. The new behaviour is covered by `play-hints.engine.test.tsx` and `CombatEncounterPanel.play-hint.test.tsx`, and no `[x]` acceptance line names this file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: no change needed: the row says it, the behaviour is covered by the two hint suites.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1335 -->
+### [x] [debt] `chapter2-4-enemies.cli.ts:606`: The report text still says each lord sits at "the level a full clear brings to his door" (also… (PR #2260 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2260 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2260#issuecomment-8028851192). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.cli.ts:606`: [a5:seams][control] The report text still says each lord sits at "the level a full clear brings to his door" (also lines 574 and 17-19), but the search sections now set the player at `foe.level` (21/27/31) while `chapterRows` and this line's data use 19/26/30. One report prints two player levels under one caption, and the committed generated report was not regenerated.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the caption says which level the doors use and which the searches use, in the generator and the committed report.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1343 -->
+### [x] [debt] `build-credits.mjs:114`: `docs/licences/*.md` feeds the generator and `assets:check`, but `verify-mobile.yml` does not… (PR #2257 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2257 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2257#issuecomment-8027491946). `axiomancer-mobile/scripts/build-credits.mjs:114`: [a1:seams] `docs/licences/*.md` feeds the generator and `assets:check`, but `verify-mobile.yml` does not trigger on that path, so a licences-only change leaves `credits.generated.ts` stale with no red check.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `docs/licences/**` triggers `verify-mobile.yml`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1367 -->
+### [x] [finding] `CombatBoard.tsx:1696`: The restart notice has no `stagedCards.length === 0` guard, unlike the play hint it replaces. (PR #2252 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2252 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2252#issuecomment-8024666196). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1696`: [a2:logic][a2:seams][control] The restart notice has no `stagedCards.length === 0` guard, unlike the play hint it replaces. On turn 1 it can stack (up to 2 lines) with the "drag a die onto your card" and second-die hints in the bottom-anchored play region, which the board clips at 375 wide. The reused `stageHint` style has no centred text or padding for a wrapped second line. The spec's "Owns" list for 334.1 also omits `CombatBoard.tsx` and says "above the board".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the notice leaves once a card is staged, and its text is centred when it wraps; `play-hints.engine.test.tsx` pins it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1375 -->
+### [x] [finding] `check-sync-test-yield.mjs:48`: Two issues. (PR #2267 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.mjs:48`: [a1:logic][a1:seams] Two issues. (1) Line 49: `slice(root.length + 1)` yields backslash paths on Windows, so the forward-slash EXEMPT list never matches and the three exempt files fail there. (2) The guard runs only in root `npm test`, and `verify-root.yml` has no `axiomancer-mechanics/src/**` path filter, so a PR that adds only a mechanics test never runs it in CI.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: paths compare with forward slashes on every platform, and `verify-mechanics.yml` runs the guard.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1383 -->
+### [x] [tests] `check-sync-test-yield.test.mjs:28`: The failure path of `run()` is untested; the only `run()` test asserts `[]` on the real tree. (PR #2267 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.test.mjs:28`: [tests] The failure path of `run()` is untested; the only `run()` test asserts `[]` on the real tree.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a scratch tree with a starving test drives `run()`'s failure path.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1391 -->
+### [x] [tests] `check-sync-test-yield.test.mjs:24`: The EXEMPT ratchet is only checked for file existence: no test pins the list size, shows an exempt… (PR #2267 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.test.mjs:24`: [tests] The EXEMPT ratchet is only checked for file existence: no test pins the list size, shows an exempt file is skipped, or catches a stale entry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the test caps the list at three, shows an exempt file skipped and fails on a stale entry.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1399 -->
+### [x] [tests] `audio.play-effect.test.ts:91`: The rewritten "silent for an id with no file" case is could-not-fail: it forces `card` to null and… (PR #2259 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2259 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2259#issuecomment-8026390755). `axiomancer-mobile/lib/platform/__tests__/audio.play-effect.test.ts:91`: [tests] The rewritten "silent for an id with no file" case is could-not-fail: it forces `card` to null and passes on the parent too. The A2 acceptance line is carried by `asset-provenance.test.mjs`, which fails on the parent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: no change needed: the case guards the silent path, and `asset-provenance.test.mjs` carries the acceptance line.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1407 -->
+### [x] [process] `store-actions.ts:126`: The app's turn-in copies only player, quests and world out of `turnInQuestStep`'s result, so the… (PR #2258 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2258 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2258#issuecomment-8025882158). `axiomancer-mobile/state/quest/store-actions.ts:126`: [control] The app's turn-in copies only player, quests and world out of `turnInQuestStep`'s result, so the errand entry appended in `questline.ts` is dropped in the app and no errand is logged there. The PR body and its plan edit state this and defer it to 329.3; the file is not in this diff.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: the turn-in copies `runLog` too.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1424 -->
+### [x] [tests] `character-select.test.ts:75`: The stated decision that "Every square is locked." stays after a tap in the all-locked state is not… (PR #2248 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2248 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2248#issuecomment-8024448356). `axiomancer-mobile/state/presenters/__tests__/character-select.test.ts:75`: [tests] The stated decision that "Every square is locked." stays after a tap in the all-locked state is not pinned: the test checks only the initial all-locked VM, and no case passes a `locked-N` pickedId with an empty roster or forceLocked.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a tapped locked square keeps the all-locked line, for an empty roster and the forced state.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1432 -->
+### [x] [tests] `elementalist.engine.test.ts:299`: The P-05 PAID case passes on the base commit (10 damage, STORM left at 5, EXILE). (PR #2240 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2240 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2240#issuecomment-8018523657). `axiomancer-mechanics/src/Cards/e2e/elementalist.engine.test.ts:299`: [tests] The P-05 PAID case passes on the base commit (10 damage, STORM left at 5, EXILE). No test sets WARD or VULNERABLE on the foe, so the stated change (WARD soaks it, VULNERABLE raises it) is unasserted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: P-05 PAID is played into WARD and into VULNERABLE.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1440 -->
+### [x] [tests] `elementalist.engine.test.ts:280`: The new FREE lines for P-05, P-08, P-09 and M-04 are checked only as printed text; no test plays… (PR #2240 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2240 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2240#issuecomment-8018523657). `axiomancer-mechanics/src/Cards/e2e/elementalist.engine.test.ts:280`: [tests] The new FREE lines for P-05, P-08, P-09 and M-04 are checked only as printed text; no test plays them and checks the resulting weather, so a FREE line whose text and program disagree would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the four FREE lines are played and their weather checked.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1448 -->
+### [x] [tests] `PR body:A1`: The A1 line says "from at least 200 runs, proven by" the two test files. (PR #2245 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2245 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2245#issuecomment-8023700172). `PR body:A1`: [tests] The A1 line says "from at least 200 runs, proven by" the two test files. They cover a 5-line fixture ledger and one real run; the 200-run count comes only from the dated report file, which no test reads.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: not actionable: a merged PR's body cannot change, and the 200-run count is a dated measurement.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1456 -->
+### [x] [debt] `ADR-0001-api-routes-auth-cors.md:21`: The route table has no `/v1/feedback` rows, and the Auth section (line 44) still lists "the six"… (PR #2244 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2244 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2244#issuecomment-8023636196). `backend/docs/adr/ADR-0001-api-routes-auth-cors.md:21`: [a1:seams] The route table has no `/v1/feedback` rows, and the Auth section (line 44) still lists "the six" tester-token POST paths without feedback. The PR adds the route with `tester: true` but leaves this ADR stale (the file is outside the diff, so no inline comment).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1463 -->
+### [x] [tests] `card-art.test.ts:77`: the facing sweep passes if `artMirrored` always returns the same answer (spec 328 residue, 2026-12-24)
+- category: tests
+- impact: 3
+- ease: 9
+- detail: the sweep compares `artMirrored(id)` with `artMirrored(base)` only, so a version that never flips a painting passes. A Stryker run on `components/combat/encounter/card-art-facing.ts` alone left 9 of 10 mutants alive. The shipped function is right; nothing holds it there.
+- next: `/iterate`: in the same test, assert that some base cards are mirrored and some are not, and pin one id of each.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1772 -->
+### [x] [debt] `measured-truth.mjs:135`: `gh issue list --search` uses the lagging text-search index (loop-issue.mjs lists by `--label` for… (PR #2236 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2236 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2236#issuecomment-8015895611). `scripts/measured-truth.mjs:135`: [a1:seams] `gh issue list --search` uses the lagging text-search index (loop-issue.mjs lists by `--label` for that reason), so a retry 2 to 16 s later can miss the issue opened on attempt 1 and file a duplicate
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the lookup lists by the `loop:opened` label.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1820 -->
+### [x] [tests] `PR body:Validation "Visual check of all nine full 8x3 generated sheets"`: Ticked line names no test or command; it is a manual judgement nothing in the diff encodes. (PR #2200 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `PR body:Validation "Visual check of all nine full 8x3 generated sheets"`: [tests] Ticked line names no test or command; it is a manual judgement nothing in the diff encodes.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: not actionable: a merged PR's body cannot change, and the check was a one-time look at the art.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1828 -->
+### [x] [finding] `UpgradeSign.tsx:240`: FoilBand gradient ids ("axmFoilArt", "axmFoilTop", "axmFoilBottom", "axmFoilLeft", "axmFoilRight")… (PR #2198 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2198 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2198#issuecomment-8015239579). `axiomancer-mobile/components/combat/encounter/UpgradeSign.tsx:240`: [a1:logic][a1:seams][a3:logic][control] FoilBand gradient ids ("axmFoilArt", "axmFoilTop", "axmFoilBottom", "axmFoilLeft", "axmFoilRight") are fixed strings, but each gradient geometry depends on that card width, height and top. On web, SVG ids are document-global, so a second foil card of a different size on screen (hand card beside the large face or a Spoils tile) resolves url(#id) to the first card's gradient and its band is mis-sized or mis-leaned. Suffix the id per instance (useId, as AxmIcon does).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1843 -->
+### [x] [process] `measured-truth.yml:145`: The commit step still fails the rebase on any `plan/AUDIT.md` conflict (`*) return 1`). (PR #2204 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `.github/workflows/measured-truth.yml:145`: [control] The commit step still fails the rebase on any `plan/AUDIT.md` conflict (`*) return 1`). The job left the `nexus-loop` group, so a loop push to `main` can land during the run, and the same AUDIT-append conflict can repeat on all four retries and lose the whole matrix run.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: the land step makes the report again when another push lands first, and `measured-land.test.mjs` drives that race.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1875 -->
+### [x] [tests] `enemy-backings.test.mjs:93`: File is `could-not-fail`: the changed cell-count assertion keys off a hardcoded `stills` set that… (PR #2196 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2196 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2196#issuecomment-8011742415). `axiomancer-mobile/scripts/enemy-backings.test.mjs:93`: [tests] File is `could-not-fail`: the changed cell-count assertion keys off a hardcoded `stills` set that matches no foe on the parent, so it passes without the change.
+- since: PR #2200 left `stills` as an empty Set, so its `? 1 : 24` branch is dead. Remove the Set and assert 24 for every foe.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the empty `stills` Set is gone and every foe must draw 24 cells.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1892 -->
+### [x] [tests] `PR body:35`: The ticked "Phone captures" acceptance line names no test or command, and the body says screenshots… (PR #2196 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2196 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2196#issuecomment-8011742415). `PR body:35`: [tests] The ticked "Phone captures" acceptance line names no test or command, and the body says screenshots were not attached.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: not actionable: a merged PR's body cannot change.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1916 -->
+### [x] [tests] `iron-report.engine.test.ts:72`: The markdown test never checks the inside/over mark on a heading, the firings columns or the limits… (PR #2178 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2178 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2178#issuecomment-7986675218). `axiomancer-mechanics/src/Combat/e2e/iron-report.engine.test.ts:72`: [tests] The markdown test never checks the inside/over mark on a heading, the firings columns or the limits section that A16 names.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a heading's inside and over, a marked figure, the firings and the limits are asserted.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1924 -->
+### [x] [tests] `iron-trade.engine.test.ts:253`: The armor-counter tests assert a bare `toBe(40)` for `shop.price` (and for `bought.spent` at line… (PR #2174 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2174 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2174#issuecomment-7983846695). `axiomancer-mechanics/src/Items/e2e/iron-trade.engine.test.ts:253`: [tests] The armor-counter tests assert a bare `toBe(40)` for `shop.price` (and for `bought.spent` at line 267) instead of `IRON_PRICE`, so the shillings price is a unit-less magic number.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: both assertions read `IRON_PRICE`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1940 -->
+### [x] [tests] `PR body:Acceptance (third [x])`: The "byte-identical to main over 180 seeded fights" line names no test ("a one-time comparison of… (PR #2168 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2168 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2168#issuecomment-7980003157). `PR body:Acceptance (third [x])`: [tests] The "byte-identical to main over 180 seeded fights" line names no test ("a one-time comparison of two trees"); it is the only guard for the combat.engine.ts refactor with no iron worn, and the A2 test asserts only that `iron` is absent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: not actionable: a one-time comparison of two trees, both now history.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1980 -->
+### [x] [tests] `run-driver.test.ts:228`: parent-tests reports the rewritten anvil test `could-not-fail` (it passes on the merge base); it… (PR #2114 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2114 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2114#issuecomment-7973525059). `axiomancer-mobile/sim/run-driver.test.ts:228`: [tests] parent-tests reports the rewritten anvil test `could-not-fail` (it passes on the merge base); it repairs a flaky cross-run comparison rather than guarding the change, and no acceptance line names it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: no change needed: the test repaired a flaky comparison and guards no change.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=1988 -->
+### [x] [process] `measured-truth.yml:49`: `timeout-minutes: 40` is unchanged while the PR adds 2 decks and 2 sampled families; the PR body… (PR #2114 review, 2026-12-23)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2114 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2114#issuecomment-7973525059). `.github/workflows/measured-truth.yml:49`: [control] `timeout-minutes: 40` is unchanged while the PR adds 2 decks and 2 sampled families; the PR body says a local run already exceeds 25 minutes. No CI wall-clock was checked, so a cancelled run would write no history line or `latest.md`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: no longer applies: the run is split over a matrix with its own limits, and the last five runs succeeded.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2060 -->
+### [x] [tests] `chapter2-4-enemies.engine.test.ts:50`: No test links `nearestBandLevel(bossSweep(...))` to the pinned Act Boss level 67; the sweep test… (PR #2141 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2141 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2141#issuecomment-7950092963). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:50`: [tests] No test links `nearestBandLevel(bossSweep(...))` to the pinned Act Boss level 67; the sweep test only checks the win rate falls as level rises.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: superseded: the level sweep is gone; the boss is set by a VITAE and digits search, and a test holds the shipped setting against the nearest one.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2068 -->
+### [x] [tests] `board-cues.engine.test.ts:103`: could-not-fail: only adds `foe: DECK_BOSS_FOE`, passes at the merge base; guards the fixture swap… (PR #2137 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2137 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2137#issuecomment-7946135708). `axiomancer-mobile/state/presenters/__tests__/board-cues.engine.test.ts:103`: [tests] could-not-fail: only adds `foe: DECK_BOSS_FOE`, passes at the merge base; guards the fixture swap, not the Creditor change
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: a case asserts the staged foe is the Death Beholder with the `foe` option and is not without it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2076 -->
+### [x] [tests] `telegraph-kind.engine.test.ts:119`: could-not-fail: the Death Beholder had no phases before the change, so the case holds on the old… (PR #2137 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2137 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2137#issuecomment-7946135708). `axiomancer-mobile/state/presenters/__tests__/telegraph-kind.engine.test.ts:119`: [tests] could-not-fail: the Death Beholder had no phases before the change, so the case holds on the old code
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main, with the #2137 row above: the Quay-Crab case is the other side.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2084 -->
+### [x] [tests] `act1-progression.test.ts:73`: File is `could-not-fail` (passes on the merge base); the ledger-lookup edit does not assert that… (PR #2129 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2129 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2129#issuecomment-7943877391). `axiomancer-mechanics/src/Game/act1-progression.test.ts:73`: [tests] File is `could-not-fail` (passes on the merge base); the ledger-lookup edit does not assert that bc-15 resolves to beaconward. Not the test A6 names.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the ledger test pins the four door foes, the Beaconward at bc-15 included.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2100 -->
+### [x] [tests] `lantern-deep.engine.test.ts:120`: The loosened portrait check is true for any registered foe and passes on the merge base… (PR #2130 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2130 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2130#issuecomment-7942225911). `axiomancer-mechanics/src/World/e2e/lantern-deep.engine.test.ts:120`: [tests] The loosened portrait check is true for any registered foe and passes on the merge base (could-not-fail); the new nodes are covered by `lantern-deep-fights.engine.test.ts`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: no change needed: `lantern-deep-fights.engine.test.ts` covers the nodes.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2108 -->
+### [x] [process] `act1-progression.test.ts:11`: `doorBossSlug` maps every non-`bw-` door to `death-beholder`, but this PR moves `cw-17` to the… (PR #2125 review, 2026-12-22)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2125 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2125#issuecomment-7928810431). `axiomancer-mechanics/src/Game/act1-progression.test.ts:11`: [control] `doorBossSlug` maps every non-`bw-` door to `death-beholder`, but this PR moves `cw-17` to the Collier; the "winnable, not free" and "still free" door tests (lines 76, 87) simulate the Death Beholder at cw-17 and never exercise the new boss. They pass while testing the wrong foe (the Collier shares the Death Beholder's door numbers, so this is a proxy, not a check).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: the door tests read the foe from the ledger.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2116 -->
+### [x] [process] `act1-progression.cli.ts:28`: `doorBoss()` hardcodes `death-beholder` for every non-`bw-` node, so the door win-rate report and… (PR #2125 review, 2026-12-22)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2125 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2125#issuecomment-7928810431). `axiomancer-mechanics/src/CLI/act1-progression.cli.ts:28`: [control] `doorBoss()` hardcodes `death-beholder` for every non-`bw-` node, so the door win-rate report and `printWalk` label cw-17 as the Death Beholder, not the Collier that `act1FightLedger` now pins there.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: `doorBoss()` reads the foe from the ledger.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2132 -->
+### [x] [tests] `act1-elites.engine.test.ts:84`: could-not-fail: the reworked "every other fight is its table row" case passes at the merge base… (PR #2118 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2118 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2118#issuecomment-7927030301). `axiomancer-mechanics/src/World/e2e/act1-elites.engine.test.ts:84`: [tests] could-not-fail: the reworked "every other fight is its table row" case passes at the merge base, because the CW/BC/LD row maps fall back to Float-Eye when empty. `benched-foes-home.engine.test.ts` does pin the node-to-foe mapping and fails on the parent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed with the other act1-elites row (review of #2118).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2140 -->
+### [x] [finding] `combat.reward-lanes.ts:159`: `lanesOfCard` credits every registered lane that lists the card, including lanes outside the… (PR #2120 review, 2026-12-21)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2120 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2120#issuecomment-7926910515). `axiomancer-mechanics/src/Combat/combat.reward-lanes.ts:159`: [a1:logic] `lanesOfCard` credits every registered lane that lists the card, including lanes outside the state's pool (`unlockedLaneIds`), so `shares` can hold a lane that `lanes` omits.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a card is credited only to lanes of the state's pool, with a test for a locked lane.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2148 -->
+### [x] [tests] `character-roster.engine.test.ts:161`: The two-lane deck-check case passes on the parent (could-not-fail). (PR #2120 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2120 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2120#issuecomment-7926910515). `axiomancer-mechanics/src/Character/e2e/character-roster.engine.test.ts:161`: [tests] The two-lane deck-check case passes on the parent (could-not-fail). It pins existing behaviour. The acceptance line is still covered by the share-crediting test, which does fail on the parent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: no change needed: it pins existing behaviour, and the share-crediting test fails on the parent.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2156 -->
+### [x] [process] `enemy-curses.cards.ts:41`: The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral… (PR #2115 review, 2026-12-21)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2115 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2115#issuecomment-7925097343). `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`: [control] The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral stats, so the PAID face falls back to "utility" instead of "Repay: his debt falls 1".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed with the other Pledge row (review of #2115): `scaleCardForStats` keeps the authored line.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2164 -->
+### [x] [tests] `act-boss.engine.test.ts:177`: No test plays a Pledge under TANGLE or the curfew, and the FREE test does not check GUARD 6 and… (PR #2115 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2115 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2115#issuecomment-7925097343). `axiomancer-mechanics/src/Enemy/e2e/act-boss.engine.test.ts:177`: [tests] No test plays a Pledge under TANGLE or the curfew, and the FREE test does not check GUARD 6 and DEAL 6.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: `act-boss.engine.test.ts` plays the Pledge under TANGLE and the curfew and pins GUARD 6 and DEAL 6.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2172 -->
+### [x] [tests] `cutscene-view.CU1a.engine.test.ts:17`: The 10 new scene ids live in three hand-typed lists (AUTHORED here, SCENES in cutscenes.test.ts… (PR #2094 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2094 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2094#issuecomment-7923147398). `axiomancer-mobile/state/e2e/cutscene-view.CU1a.engine.test.ts:17`: [tests] The 10 new scene ids live in three hand-typed lists (AUTHORED here, SCENES in cutscenes.test.ts, PICTURES in narrator-verdicts.test.mjs). No test checks that every `scene:` id in content.ts is a key of CUTSCENE_SCENES, and the mechanics test still pins only the original four. An id in content.ts and PICTURES but missing from the registry would show the fallback picture and pass every test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: every `scene:` id in content.ts must be in the bundled list `cutscenes.test.ts` checks against the registry.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2212 -->
+### [x] [tests] `state-fixture.engine.test.ts:122`: No test that an inline JSON fixture returns null with dev tools off; the only off-case uses a… (PR #2101 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `axiomancer-mobile/state/e2e/state-fixture.engine.test.ts:122`: [tests] No test that an inline JSON fixture returns null with dev tools off; the only off-case uses a registry id.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the inline fixture resolves to null with dev tools off.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2220 -->
+### [x] [tests] `DeckScreen.test.tsx:158`: Test is titled "draws the selected one in ivory" but only asserts the selected border differs from… (PR #2099 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2099 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2099#issuecomment-7921387164). `axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.test.tsx:158`: [tests] Test is titled "draws the selected one in ivory" but only asserts the selected border differs from the idle one; gold or any colour would pass, so the sulfur-to-parchment change is not pinned.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: no longer applies: that test is gone from the deck screen's suite.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2244 -->
+### [x] [finding] `2026-12-21_004320ff-cd7a-5c39-8406-77187175466f.md:15`: The diff deletes 24 rows already on main from this shard (the 06:13 to 06:22 pilot, lane-creator… (PR #2112 review, 2026-12-21)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2112 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2112#issuecomment-7921364288). `telemetry/2026-12-21_004320ff-cd7a-5c39-8406-77187175466f.md:15`: The diff deletes 24 rows already on main from this shard (the 06:13 to 06:22 pilot, lane-creator, plot and consolidate rows) and writes 12 new ones in their place, so the append-only log loses the overnight session's rows. The PR body says the shard covers the overnight run and the follow-up, but only the follow-up's rows remain. The new rows should have been appended below the existing ones.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: 27d56e064 restored the rows.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2276 -->
+### [x] [process] Content swaps must run the root `npm test`: #2088 merged green, then turned `main` red on the narrator-verdicts ledger (spec 317, 2026-12-21)
+- category: process
+- impact: 6
+- ease: 7
+- detail: `scripts/narrator-verdicts.test.mjs` pins `BW_NODE_SCENES` in content.ts to `plan/ballots/narrator-chapter1.md`, character for character. PR #2088 changed six Breakwater panels. Its checks passed and it merged, then the root lane on `main` failed. #2089 fixed it by carrying CH1-01 to 06 into the ledger. Either the PR lanes do not run that test when only content.ts changes, or they ran before the ledger mismatch existed. Find out which. Then make a content.ts change trigger the root test on the PR, and add the ledger step to the content-swap close-out.
+- next: `/iterate`: check the verify-root path filter for content.ts; fix it, or add the ledger step to `skills/next/build.md`.
+- closed 2026-12-24: fixed: `verify-mechanics.yml` runs `narrator-verdicts.test.mjs`, so a `content.ts` change meets the ledger on its own PR.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2308 -->
+### [x] [finding] Eight smaller gaps the blind read could not close: Abel Corse and the master, the Far Bank, the timeline, the Beaconward's master, the Death Beholder, Dunmore's son, the coastal dead and Ann's brother (blind read, 2026-12-21)
+- category: content
+- impact: 5
+- ease: 5
+- detail: `2026-12-20-story-beats.md` § "What I'm unsure of". (1) Abel Corse is named as the master but speaks of the master in the third person (CH1-11 meant him to cover for a living master; the reader did not get it). (2) The Far Bank's black water: homecoming, judgement or salvation? (3) How old the narrator is, and how far the Lamp's fall lies from the harbour sale thirty years ago. (4) Whether the Beaconward serves the giant, the Creditor or the Keeper. (5) Whether the Death Beholder, boss of all three inland chapters, is one creature or three men. (6) What is behind the Keep Gate grate. (7) How the coastal drowned reach the Deep. (8) How Ann's brother came home. The vault door is held for Act 2 and is not counted here.
+- next: T marks each as resolve or keep as a mystery; the resolve set goes into the chapter 2 to 4 pass, (1) into a chapter 1 swap.
+- answered: T, 2026-12-21: "write whatever keeps everything consistent". Spec 318.1 answers all eight in the canon folder; this row closes when 318.1 merges.
+- closed 2026-12-24: done: spec 318.1 merged (#2136) and the canon folder answers all eight.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2349 -->
+### [x] [process] `HazardOverlays.tsx:255`: The outcome line is still wrapped in typographic quotes, though the PR rewrote it as Narrator… (PR #2079 review, 2026-12-20)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2079 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2079#issuecomment-7881752099). `axiomancer-mobile/components/hazard/HazardOverlays.tsx:255`: [control] The outcome line is still wrapped in typographic quotes, though the PR rewrote it as Narrator narration (hazard.engine.ts) and dropped the quotes from the village keeper and host lines. The outcome screen now quotes narration.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the quotes are gone; `HazardOverlays.test.tsx` pins the bare line.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2381 -->
+### [x] [debt] `keyword-atlas.md:67`: The SACRIFICE row still says "Crimson Return" (now Debt Forgiven); the PR updated combat.md and… (PR #2072 review, 2026-12-20)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/docs/keyword-atlas.md:67`: [a1:seams][control] The SACRIFICE row still says "Crimson Return" (now Debt Forgiven); the PR updated combat.md and game-model.md but not this file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the row names Debt Forgiven and Owed in Blood.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2389 -->
+### [x] [debt] `keyword-atlas.md:48`: The LEECH row still says "the Ruby Tithe and Open Vein signatures"; they are now Owed in Blood and… (PR #2072 review, 2026-12-20)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/docs/keyword-atlas.md:48`: [a1:seams][control] The LEECH row still says "the Ruby Tithe and Open Vein signatures"; they are now Owed in Blood and Settle Up, and "Open Vein" is also a live Blood Price card, so it reads as the card.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the row names Owed in Blood and Settle Up.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2405 -->
+### [x] [finding] `hazard-stakes.engine.ts:19`: `selectCurrentNodePlace` is imported but never used; the place is still computed inline at lines… (PR #2063 review, 2026-12-20)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/hazard-stakes.engine.ts:19`: [a1:logic][a1:seams][control] `selectCurrentNodePlace` is imported but never used; the place is still computed inline at lines 100 and 139, so the stakes card and board header are not tied to one function
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: both stakes selectors read `selectCurrentNodePlace`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2413 -->
+### [x] [tests] `RouteSelect.tsx:217`: The route select subtitle has no test; dropping it would pass every test (PR #2063 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/components/hazard/RouteSelect.tsx:217`: [tests] The route select subtitle has no test; dropping it would pass every test
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the subtitle is asserted, and its absence.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2421 -->
+### [x] [tests] `tooltip.engine.test.ts:38`: Acceptance A5 (no tooltip says hp) asserts only 3 of the changed strings and has no sweep of… (PR #2063 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:38`: [tests] Acceptance A5 (no tooltip says hp) asserts only 3 of the changed strings and has no sweep of tooltip content
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a sweep over every static, effect, card and hazard-keyword tooltip finds no hp.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2437 -->
+### [x] [finding] `pr-unstick.mjs:81`: `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced… (PR #2048 review, 2026-12-19)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7872235141). `scripts/pr-unstick.mjs:81`: [a1:logic][a1:seams][control] `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced `cancelled` run, so a failure re-run green on the same head never unsticks (use `filter=latest`)
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a red run is forgiven once a newer run of its name succeeded.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2445 -->
+### [x] [finding] `pr-unstick.mjs:81`: check-runs is read with `filter=all`, but `checksGreen` forgives only a `cancelled` run replaced by… (PR #2048 review, 2026-12-19)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `scripts/pr-unstick.mjs:81`: [a1:logic][a1:seams] check-runs is read with `filter=all`, but `checksGreen` forgives only a `cancelled` run replaced by a later success. A `failure` or `timed_out` run re-run green on the same head (pr-autofix's own `rerun` job does this after a Retro fix) stays in the list, so the result is `keep` and the label never clears. Use `filter=latest` (as `pr-merge.mjs:438` does) or extend the replaced-by-later-success rule to every red conclusion.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed with the row above it: the replaced-by-later-success rule covers every red conclusion.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2453 -->
+### [x] [finding] `pr-autofix.yml:225`: The comment at line 188 says the dispatched pr-review "reuses the head's pass by digest", but… (PR #2048 review, 2026-12-19)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `.github/workflows/pr-autofix.yml:225`: [a1:logic] The comment at line 188 says the dispatched pr-review "reuses the head's pass by digest", but `reviewWanted` returns `go: true` for a dispatch before the head and digest reuse checks and before the pass cap, so every unstick starts a fresh full review and the merge job needs a new verdict on that head. Behaviour runs as written; the stated contract and the cost differ.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the comment says a dispatch runs a full review.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2461 -->
+### [x] [tests] `loop-pr.test.mjs:107`: The unstick job is pinned only by regex over the job text. (PR #2048 review, 2026-12-19)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `scripts/loop-pr.test.mjs:107`: [tests] The unstick job is pinned only by regex over the job text. Nothing checks the `case`/`read -r _ pr sha` handoff or the order remove-label, comment, dispatch, so a reordered or broken step still passes.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the test pins the early exit, the handoff and the order label, comment, dispatch.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2469 -->
+### [x] [debt] `pr-autofix.yml:197`: The `unstick` job's permissions omit `checks: read`, which the check-runs read needs… (PR #2048 review, 2026-12-19)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `.github/workflows/pr-autofix.yml:197`: [a1:seams] The `unstick` job's permissions omit `checks: read`, which the check-runs read needs; `pr-review.yml:323` declares it for the same call. It may work on a public repo, but nothing pins it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the job declares `checks: read`, and a test pins it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2477 -->
+### [x] [process] `131-sb1-set-bonuses.md:90`: Open chunk's verify gate still runs `node scripts/check-deadlines.mjs`, which this PR deletes… (PR #2056 review, 2026-12-19)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2056 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2056#issuecomment-7870990578). `plan/131-sb1-set-bonuses.md:90`: [control] Open chunk's verify gate still runs `node scripts/check-deadlines.mjs`, which this PR deletes (MODULE_NOT_FOUND for the builder).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: no longer applies: spec 131 has retired with its verify gate.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2485 -->
+### [x] [process] `119-bv1-ballot-verdicts.md:96`: Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`. (PR #2056 review, 2026-12-19)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2056 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2056#issuecomment-7870990578). `plan/119-bv1-ballot-verdicts.md:96`: [control] Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `plan/pending/audit-stale-paths.md` takes the deleted script out of the gate at settle.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2501 -->
+### [x] [finding] `check-gate-latch.mjs:15`: LATCH is any `useRef` in the file and NAV matches only the literal `router.push(` or… (PR #2010 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `scripts/check-gate-latch.mjs:15`: [a2:logic][control] LATCH is any `useRef` in the file and NAV matches only the literal `router.push(` or `router.replace(`. A gate with an unrelated ref still pushing from a `[x, router]` effect passes, and `routerRef.current.push(`, a destructured `push` or `router?.push(` drop a gate out of the lint. The footgun line claims more than the lint checks.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a latch is a ref read in an `if` and set, and `routerRef.current.push`, `router?.push` and a destructured `push` count as pushes.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2509 -->
+### [x] [debt] `check-gate-latch.mjs:32`: The guard reads `axiomancer-mobile/components` but runs only in root `npm test`, whose… (PR #2010 review, 2026-12-18)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `scripts/check-gate-latch.mjs:32`: [a2:seams] The guard reads `axiomancer-mobile/components` but runs only in root `npm test`, whose `verify-root` lane excludes `axiomancer-mobile/**`. A mobile-only PR adding an unlatched `*Gate.tsx` skips it. `check-walk-testids.mjs` gets its own step in `verify-mobile.yml:134` for this reason.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `verify-mobile.yml` runs the guard beside the walk-testid one.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2517 -->
+### [x] [tests] `CacheGate.test.tsx:35`: CacheGate's router mock is stable, so the fresh-router case the latch fixes is never exercised and… (PR #2010 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/__tests__/CacheGate.test.tsx:35`: [tests] CacheGate's router mock is stable, so the fresh-router case the latch fixes is never exercised and this suite passes without the change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `gate-latch.test.tsx` drives the cache gate with a fresh router each render, and its re-arm.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2525 -->
+### [x] [tests] `BlacksmithGate.tsx:1`: The new latch has no gate test in the diff or the tree. (PR #2010 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/BlacksmithGate.tsx:1`: [tests] The new latch has no gate test in the diff or the tree.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `gate-latch.test.tsx` covers the blacksmith gate.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2533 -->
+### [x] [tests] `ItemRewardGate.tsx:1`: The new latch has no gate test in the diff or the tree. (PR #2010 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/item-reward/ItemRewardGate.tsx:1`: [tests] The new latch has no gate test in the diff or the tree.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `gate-latch.test.tsx` covers the item-reward gate.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2541 -->
+### [x] [tests] `RestGate.test.tsx:119`: The fresh-router test covers one of four gates, and no test covers the re-arm path (slice empties… (PR #2010 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/__tests__/RestGate.test.tsx:119`: [tests][control] The fresh-router test covers one of four gates, and no test covers the re-arm path (slice empties, refills, pushes again).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `gate-latch.test.tsx` covers all four session gates and the re-arm path.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2549 -->
+### [x] [finding] `review-fix.md:76`: The text says the retro report reads the `NEEDS_T:` line from the PR's commits. (PR #2033 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2033 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2033#issuecomment-7830544951). `skills/review-fix.md:76`: The text says the retro report reads the `NEEDS_T:` line from the PR's commits. `scripts/plan/retro-report.mjs` reads only commit subjects and the PR body `Retro:` line, so nothing consumes the line.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: `needsTLines` reads the line from each PR's commit messages.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2557 -->
+### [x] [finding] `retro-text.test.mjs:117`: The assertion was loosened and now passes on the merge base (`could-not-fail`). (PR #2033 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2033 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2033#issuecomment-7830544951). `scripts/retro-text.test.mjs:117`: The assertion was loosened and now passes on the merge base (`could-not-fail`). It does not add the "commit body" check the PR body claims. `loop-pr.test.mjs` does pin the real wording.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: no change needed: `loop-pr.test.mjs` pins the real wording.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2565 -->
+### [x] [finding] `check-plan-queues.mjs:197`: A finished-row heading dated after today or not a real calendar date passes `FINISHED_HEAD` and is… (PR #2035 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2035 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2035#issuecomment-7832749607). `scripts/check-plan-queues.mjs:197`: [a1:logic][a1:seams][control] A finished-row heading dated after today or not a real calendar date passes `FINISHED_HEAD` and is skipped by `undatedFinished`, but `blockDate` returns null for it, so the prune never moves it and nothing reports it. Hand-edited headings only.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a finished heading with a future or impossible date is a finding.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2597 -->
+### [x] [tests] `PR body:A5`: The ticked "CANDIDATES.md under 1700 lines" line names `scripts/check-plan-queues.test.mjs`, but no… (PR #2027 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2027 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2027#issuecomment-7823104965). `PR body:A5`: [tests] The ticked "CANDIDATES.md under 1700 lines" line names `scripts/check-plan-queues.test.mjs`, but no test asserts the live file's line count; the 1900 budget is only checked as a constant in `scripts/plan-prune.test.mjs:141`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: not actionable: a merged PR's body cannot change; the live budget is `BUDGETS`, which `check-plan-queues` holds.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2605 -->
+### [x] [tests] `PR body:A4`: The ticked line "eleven rows are Promoted bullets naming their chunk; three pairs folded" cites… (PR #2027 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2027 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2027#issuecomment-7823104965). `PR body:A4`: [tests] The ticked line "eleven rows are Promoted bullets naming their chunk; three pairs folded" cites `node scripts/check-plan-queues.mjs`, which checks structure only; nothing checks the promotions or the folds.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: not actionable: a merged PR's body cannot change; the promotions were one-time edits.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2629 -->
+### [x] [debt] `telemetry.mjs:238`: `writeState` is a non-atomic `writeFileSync` on one file now shared by every session, and… (PR #2023 review, 2026-12-17)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2023 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2023#issuecomment-7822773155). `.claude/hooks/telemetry.mjs:238`: [a1:seams][a1:logic] `writeState` is a non-atomic `writeFileSync` on one file now shared by every session, and `saveSession` writes back a whole-file read taken earlier; a concurrent hook that reads a truncated file gets an empty state and its next save wipes the other sessions' entries. Write a temp file and rename it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the state is written to a temp file and renamed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2637 -->
+### [x] [finding] `consolidate.md:45`: The text says the prune moves `## Done` rows of CRITIQUE.md and that a ticked row moves "under… (PR #2024 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2024 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2024#issuecomment-7822756174). `skills/consolidate.md:45`: The text says the prune moves `## Done` rows of CRITIQUE.md and that a ticked row moves "under whatever heading it sits"; `scripts/plan-prune.mjs` moves only CRITIQUE pass banners (`pickCritique`) and ticked rows of AUDIT.md only (`pickAudit`). The 9 ticked CRITIQUE Done rows never move (dry run: 0 rows), and the old delete-by-hand step is gone.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the text says what the prune moves and what `state.mjs compact` drops.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2645 -->
+### [x] [finding] `loop-land.mjs:162`: `^\s*Co-Authored-By:` no longer flags a trailer behind a list or quote marker (`- `, `> `), which… (PR #2018 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-land.mjs:162`: [a1:logic][a1:seams] `^\s*Co-Authored-By:` no longer flags a trailer behind a list or quote marker (`- `, `> `), which the old unanchored test caught; the "Generated with" pattern allows such prefixes, so the two are inconsistent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a trailer behind a list or quote marker is flagged.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2653 -->
+### [x] [tests] `loop-pr.test.mjs:1732`: No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the… (PR #2018 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-pr.test.mjs:1732`: [tests] No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the `^[^\w\n]*` prefix would still pass (the emoji check returns `emoji`).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the emoji-led footer has its own assertion.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2661 -->
+### [x] [finding] `loop-land.mjs:187`: The REST fallback runs on any `gh pr create` failure, not only a GraphQL 403, so a non-GraphQL… (PR #1989 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1989 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1989#issuecomment-7822366869). `scripts/loop-land.mjs:187`: [a1:logic][a1:seams][control] The REST fallback runs on any `gh pr create` failure, not only a GraphQL 403, so a non-GraphQL failure can open a duplicate or 422. If the second labels call throws, the PR exists unlabelled and a rerun never labels or claims it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the fallback first looks for a PR the porcelain already opened, and refused labels are reported while the PR keeps its number.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2669 -->
+### [x] [finding] `loop-land.mjs:175`: The REST PR lookup reads only the first 100 open PRs; with more open, the branch's PR is missed and… (PR #1989 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1989 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1989#issuecomment-7822366869). `scripts/loop-land.mjs:175`: [a1:logic][control] The REST PR lookup reads only the first 100 open PRs; with more open, the branch's PR is missed and a second one is attempted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the REST lookup asks for the branch's own head, so the page size no longer matters.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2685 -->
+### [x] [tests] `loop-pr.test.mjs:1742`: The "printed no PR URL" rethrow and the porcelain-success path through `createPr` are not asserted… (PR #1989 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1989 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1989#issuecomment-7822366869). `scripts/loop-pr.test.mjs:1742`: [tests] The "printed no PR URL" rethrow and the porcelain-success path through `createPr` are not asserted, nor is the REST POST payload.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the missing-URL throw, the porcelain answer and the POST payload are asserted.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2701 -->
+### [x] [tests] `check-e2e-script-paths.test.mjs:13`: The pass case uses `plan-check.mjs` and `nope.mjs`, neither of which matches the `-e2e.mjs` regex… (PR #2000 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2000 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2000#issuecomment-7813229483). `scripts/check-e2e-script-paths.test.mjs:13`: [tests] The pass case uses `plan-check.mjs` and `nope.mjs`, neither of which matches the `-e2e.mjs` regex, so `!rootHas` and `appHas` are never exercised; dropping either would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: both cases now name `-e2e.mjs` files.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2709 -->
+### [x] [tests] `check-e2e-script-paths.test.mjs:22`: `run()` and `markdown()` are only tested on the clean real tree; an empty walk or an over-wide SKIP… (PR #2000 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2000 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2000#issuecomment-7813229483). `scripts/check-e2e-script-paths.test.mjs:22`: [tests] `run()` and `markdown()` are only tested on the clean real tree; an empty walk or an over-wide SKIP would still return `[]` and pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a scratch tree covers the walk, the line number and the skipped folders.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2725 -->
+### [x] [finding] `check-msys-rev-path.mjs:10`: `REV_PATH` misses `HEAD~1:`, `HEAD^:`, `HEAD@{1}:`, quoted refs and `git -C dir show ref:path`… (PR #1987 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1987 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1987#issuecomment-7800190469). `scripts/check-msys-rev-path.mjs:10`: [a1:logic][a1:seams] `REV_PATH` misses `HEAD~1:`, `HEAD^:`, `HEAD@{1}:`, quoted refs and `git -C dir show ref:path`; green today, misses future writes.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the pattern reads `~1`, `^`, `@{1}`, quoted refs and `git -C`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2733 -->
+### [x] [tests] `check-msys-rev-path.test.mjs:8`: No test pins the `git -C`, `--stat`, `~`/`^` or quoted-ref forms, which the guard misses or only… (PR #1987 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1987 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1987#issuecomment-7800190469). `scripts/check-msys-rev-path.test.mjs:8`: [tests] No test pins the `git -C`, `--stat`, `~`/`^` or quoted-ref forms, which the guard misses or only passes by accident.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: each form has a case.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2741 -->
+### [x] [tests] `check-msys-rev-path.test.mjs:21`: Fence-state toggling is not pinned (no `~~~` or nested-fence case). (PR #1987 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1987 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1987#issuecomment-7800190469). `scripts/check-msys-rev-path.test.mjs:21`: [tests] Fence-state toggling is not pinned (no `~~~` or nested-fence case).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a fence closes only on its own marker, with `~~~` and nested cases.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2757 -->
+### [x] [finding] `check-checks-registered.mjs:16`: `MARK` matches any `verify-gate` text within 8 lines, so the `# exits 1 on a body the verify-gate… (PR #1985 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1985 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1985#issuecomment-7795254600). `scripts/check-checks-registered.mjs:16`: [a1:logic] `MARK` matches any `verify-gate` text within 8 lines, so the `# exits 1 on a body the verify-gate would fail` comment near `skills/iterate.lanes.md:528` and `skills/march.lanes.md:254` satisfies it. The two unguarded `--required --watch` lines pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: only the wait itself or the lesson name counts, and the three snippets it had passed now wait for `verify-gate`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2765 -->
+### [x] [process] `review-fix.md:64`: A fix round may rewrite the body's `Retro:` token but touches no `plan/` file; from 2026-12-17… (PR #1962 review, 2026-12-16)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1962 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1962#issuecomment-7760420229). `skills/review-fix.md:64`: [control] A fix round may rewrite the body's `Retro:` token but touches no `plan/` file; from 2026-12-17 `pr-retro.mjs` fails a `footgun` body with no pending file in the PR, so a review-fix cannot file a trap and the skill does not say which token to write.
+- evidence (`/oversight`, 2026-12-23): 7 PRs since 2026-12-17 said `Retro: clean` and then had a fix round: #1989, #1990, #2032, #2077, #2080, #2129, #2130.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: the skill names the two cases and says never to write `footgun`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2782 -->
+### [x] [debt] `DebugTriggerEncounter.tsx:81`: The seeded debug village event (typed `unknown`, unchanged by this PR so no inline comment) has no… (PR #1925 review, 2026-12-16)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1925 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1925#issuecomment-7705571567). `axiomancer-mobile/components/DebugTriggerEncounter.tsx:81`: [a3:seams][control] The seeded debug village event (typed `unknown`, unchanged by this PR so no inline comment) has no `description`; `selectVillageVM` now sets `hostLine`/`body` straight from `event.description`, so the DEBUG VILLAGE button shows an undefined host line at `app/village/index.tsx:112`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the seeded village has a description; `DebugTriggerEncounter.test.tsx` pins its host line.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2822 -->
+### [x] [finding] `retro-report.mjs:59`: countPrRetros matches only a bare `^Retro:`; the gate's retroLine (scripts/pr-retro.mjs:30) also… (PR #1954 review, 2026-12-15)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1954 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1954#issuecomment-7745934722). `scripts/plan/retro-report.mjs:59`: [a1:logic][a1:seams] countPrRetros matches only a bare `^Retro:`; the gate's retroLine (scripts/pr-retro.mjs:30) also accepts bullets, bold, any case, so such PRs are counted as none
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: `countPrRetros` uses the gate's own `retroLine`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2838 -->
+### [x] [tests] `retro-report.mjs:88`: fetchPrs (gh call, parse, null fallback) is untested and no verify-* workflow covers scripts/ (PR #1954 review, 2026-12-15)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1954 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1954#issuecomment-7745934722). `scripts/plan/retro-report.mjs:88`: [tests] fetchPrs (gh call, parse, null fallback) is untested and no verify-* workflow covers scripts/
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: `fetchPrs` is tested on a stubbed `gh`, and `verify-root` owns `scripts/**`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2846 -->
+### [x] [tests] `foes.entry.screen.test.tsx:106`: `swipeEntryStep` has no direct test and the screen test never drags vertically or diagonally… (PR #1911 review, 2026-12-09)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1911 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1911#issuecomment-7559684468). `axiomancer-mobile/app/__tests__/foes.entry.screen.test.tsx:106`: [tests] `swipeEntryStep` has no direct test and the screen test never drags vertically or diagonally; removing the `dx < dy*SWIPE_DOMINANCE` guard passes every test, though that guard keeps a vertical scroll from stepping the entry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `swipeEntryStep` has direct cases for short, vertical and diagonal drags.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2854 -->
+### [x] [process] `ballot-kit.js:190`: likedAndReasons reads every `Word: ...` line including the sheet's `general: <text>` line; only… (PR #1916 review, 2026-12-09)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1916 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1916#issuecomment-7558199965). `plan/ballots/ballot-kit.js:190`: [control] likedAndReasons reads every `Word: ...` line including the sheet's `general: <text>` line; only `note:` is guarded, so a general note containing ` | liked: P-01a` or ` | reason: x` makes rowToDraft tick a phantom liked card or write a reason keyed `general`. Accept only slot-id lines.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the parse stops at the sheet's `general:` note, with a case for a note that spans lines.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2862 -->
+### [x] [process] `ballot-kit.js:493`: `rowToDraft` carries no liked or reasons and the payload sends none, so applying a newer online row… (PR #1914 review, 2026-12-09)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1914 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1914#issuecomment-7557336837). `plan/ballots/ballot-kit.js:493`: [control] `rowToDraft` carries no liked or reasons and the payload sends none, so applying a newer online row leaves `.like` ticks and reasons as they were. A card can end up with both keep and liked ticked, and a device with no local draft loses them.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: already fixed on main: `rowToDraft` carries the liked ids and the reasons, and a kept card is never also liked.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2878 -->
+### [x] [tests] `bestiary.test.ts:24`: `locked`, region `story`/`mercyStory` and cross-region `Bestiary` totals (the API 204.4 and 204.5… (PR #1907 review, 2026-12-09)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1907 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1907#issuecomment-7552561059). `axiomancer-mechanics/src/Game/bestiary.test.ts:24`: [tests] `locked`, region `story`/`mercyStory` and cross-region `Bestiary` totals (the API 204.4 and 204.5 read) are not asserted beyond region 0 with `locked: false`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `locked`, both stories and the totals across regions are asserted.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=2886 -->
+### [x] [tests] `foes-ledger.engine.test.ts:60`: No test starts a new run or round-trips a save to show `codex.foes` survives; only `seedFoesLedger`… (PR #1907 review, 2026-12-09)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1907 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1907#issuecomment-7552561059). `axiomancer-mechanics/src/Game/e2e/foes-ledger.engine.test.ts:60`: [tests] No test starts a new run or round-trips a save to show `codex.foes` survives; only `seedFoesLedger` is tested, not the three load paths that call it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the counts survive a new run with and without the character, and a save round trip.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=3028 -->
+### [x] [finding] `pr-unstick.mjs`: an orphaned `in_progress` check blocks clearing `loop:pr-stuck` for good (PR #2114, 2026-12-23)
+- category: finding
+- impact: 5
+- ease: 6
+- detail: `scripts/pr-unstick.mjs` `checksGreen` reads check runs with `filter=all` and keeps the label while any run is not `completed`, though a newer run of the same name succeeded. On #2114 head `dc027523b`, Cloudflare Pages check run 158155499558 stayed `in_progress` while 158155722979 (same name) concluded `success`. Related to the two open `pr-unstick.mjs:81` rows from the #2048 review (red re-runs); this one is an unfinished run.
+- next: treat an unfinished run as replaced when a newer run of the same name succeeded, as `checksGreen` already does for cancelled ones. A review-pipeline change: T's to merge.
+- closed 2026-12-24: fixed: an unfinished run is replaced by a newer success of its name.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=3052 -->
+### [x] [docs] The win-rate report does not say its foes have half the VITAE they have in play (session 004320ff, 2026-12-24)
+- category: docs
+- impact: 4
+- ease: 7
+- detail: `combat.measured-truth.ts` fights at the authored VITAE, while the app multiplies it by `LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER` (2), or 1.5 up to level 3. `docs/reports/measured/latest.md` says neither, so its win rates read as what a player meets.
+- next: one line in `renderLatest` (`scripts/measured-compare.mjs`) that says so. Measuring at the app's VITAE as well is T's call.
+- closed 2026-12-24: fixed: `renderLatest` says it, and a test pins the line; the next measured run prints it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=3068 -->
+### [x] [finding] `landExtraDeal`: WARD can soak VULNERABLE's extra on the Cradle Hammer's second landing (session 004320ff, 2026-12-24)
+- category: finding
+- impact: 3
+- ease: 6
+- detail: `ironSecondLanding` (`Combat/iron/play-rules.ts`) passes the capped `sent` with the uncapped `own.preVuln`, and WARD soaks up to the smaller. With a 20 DEAL, VULNERABLE 50% and a cap of 20, WARD may take all 20, though VULNERABLE's part of a hit is meant to pass it. Found by reading, not reproduced in a fight.
+- next: write the failing test, then scale `preVuln` by what the cap left of the hit.
+- closed 2026-12-24: fixed: the part WARD can soak shrinks with the cap; `iron-plays.engine.test.ts` failed on the old code (the second landing was soaked whole).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=3083 -->
+### [x] [debt] `plan/README.md` points at `plan/deadlines.md`, which does not exist (session ccfe163b, 2026-12-24)
+- category: debt
+- impact: 2
+- ease: 8
+- detail: the lanes section says a deadline's date is kept in `plan/deadlines.md`, and the Layout tree lists the file, but there is no such file on main. Found while plotting specs 329 to 335; not a blocker for them.
+- next: either add the file with its header, or take the two mentions out of `plan/README.md` (through a pending file).
+- closed 2026-12-24: fixed: `plan/pending/audit-stale-paths.md` takes both mentions out at settle.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-24 line=3112 -->
+### [x] [docs] Three texts that the Chapter 1 pilot's merges made stale (session ccfe163b, 2026-12-24)
+- category: docs
+- impact: 2
+- ease: 9
+- next: correct them. (1) `axiomancer-mobile/docs/save-slots-and-settings.md` still lists the STORY MODE row that 331.1 removed. (2) `plan/333-sn1-fights-make-sound.md` and the `plan/CANDIDATES.md` row "Sound: combat and hazards have no music" say there is no new music, but #2254 gave fights and hazards a track at T's word. (3) `docs/reports/hazard-puzzle-curve.md` calls the chapel's puzzle "a placeholder until T picks its puzzle"; T ruled to keep the stand-in (the sentence comes from the generator in `breakwater-puzzles.ts`).
+- closed 2026-12-24: fixed: the settings page, the sound candidate and the chapel sentence are current; spec 333 has since retired.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+- The panel is `SatchelPanel.tsx` over `selectSatchelPanel`; the window's preview is `selectSatchelPreview`, a `{ player, row }` handed to `selectSatchelWindow`.
+- With a relic place free, a relic fills it and nothing comes off, even with a full pane picked.
+- The button says Wear, Equip, Unequip or Drink; "In place of" names the piece it replaces.
+- A worn piece cannot be discarded until it comes off.
+- A set the swap would stop counting keeps its line at "0 of 5" in the preview.
+- Gear, Phials and Sealed are hidden while a weapon, armor or relic is open; the previewed pane cannot be dragged.
+- Below 780 points tall the panel closes up, so the swap shows without a scroll.
+- Discard takes one tap, as the picture shows it; T is asked on the PR.
+- The next tier of a set ("At 3: ...") is no longer said in the satchel; T is asked on the PR.
+- For 336.6: `ItemModal`, `EquipmentDetailModal` and the presenter's `expandedItemId` are unused now; keep `phialLines` and `selectEquipmentDetailViewModel`.
+
+Defaults taken: black means max channel 30 or less; edge softened with a Gaussian of sigma 0.8 on the alpha; WebP q80 with lossless alpha; the shadow hides in the card moment's whole picture. The `cache` visual baseline is re-stamped by CI.
+
+- State fixtures gained `character`, `player.gear` and `player.worn`; `satchel-run-start` and `satchel-full` use them.
+- The old dock, its slots, the slot banner, both pop-ups, `ItemCard` and `rarityAffordance` are deleted; `ItemCard.tsx` holds only `ItemGlyph`.
+- The inventory view model no longer carries the dock or the row fields `equipped`, `wornLabel`, `replacePreview` and `equipDelta`; ask `selectSatchelWindow` or `player.equipment` what is worn.
+- `LOOKS['B-04']` is `normal` with no pieces; B-05 stays vellum, because the Foes region tabs draw its piece.
+- `selectItemModalViewModel` is now read only by tests; its suite is the broad cover for `phialLines`.
+- A comment in `lane-set.copy.ts` still names the dock: that path is game writing, so it was left alone.
+
+- Defaults taken: losses are capped at the VITAE left; a foe hit fully stopped by GUARD or BARRIER is a loss of 0 with its blocked amount; the barrels export CombatTurnRecord and CombatTurnLoss for 337.5.
+- Seen outside scope: playCombatCard does not end the fight when the player's own card takes their last VITAE; a lethal foe hit logs its full swing, not the VITAE taken.
+
+- Defaults taken: a tab with nothing in it (Gear all worn while phials are held) also says "nothing here fits."; the asking words are set smaller (13 pt) so Wear does not move.
+
+Defaults taken: open questions 1 and 2 accepted (a far quiet walk goes on one tap; visited places only). `walkTo` also refuses an unvisited target even when a route exists. A6 is only weakly testable on the Breakwater: every place that acts again is a dead end, so no route crosses one. A visited place with no route keeps "walked already" until 338.2.
+
+Built inline by the lead. Defaults taken: "a fight or an owed screen is open" is read from `pendingArrival`, so a hold ends when the place is settled, answered or left. The saved state has no new field and `GAME_STATE_VERSION` did not move. The minigame seed fallback draws from the run's random state, not the clock, or a reload could not deal the same chest, hazard or rest. An open chest, hazard or rest still answers its arrival when it opens; 339.3 keeps it owed. `sim/run-breaks` moved from seed 2 to 3: the new stream loses that seed's run before the river bridge.
+
+Defaults taken: open question 1 accepted (a row waiting on a person gets a dated note and is skipped 30 days). The real sweep (A7) ran in this PR on six mobile rows: two fixed, four noted. Row paths come from the title and body, so a row that names a pipeline file in its detail is held even when its fix is elsewhere.
+
+Built inline by the lead. Defaults taken: a chest, a hazard or a rest counts for a `reach` quest when it is finished, not when it opens. Counting at the opening would count it again on every reload, and a marker for it would be a new save field. No live quest names such a place (both `reach` steps name other kinds). The chest's TAKE pays, spends and saves; MOVE ON only closes. A puzzle hazard is spent when CONFIRM settles it, so closing on its result does not open it again. A fatal crossing still opens its node again, as the death rule says. The dev skip spends the place with nothing paid, as before. The engine-only path (`resolveMapEvent` alone, the CLI) still spends these places as it resolves them. No new save field and `GAME_STATE_VERSION` did not move: an older save taken between the move and the screen still opens it.
+
+<!-- plan-prune end -->
