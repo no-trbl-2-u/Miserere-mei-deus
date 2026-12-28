@@ -8,7 +8,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { cardLibrary, getCardById, upgradeLimit } from '@mechanics';
+import { CARD_LANES, cardLibrary, getCardById, upgradeLimit } from '@mechanics';
 
 import { PINNED_CONTINUE_BOTTOM, PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
 import { AFTERMATH_FADE } from '@/state/presenters/aftermath-line.engine';
@@ -18,6 +18,7 @@ import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { fightPaidFrom, selectFightEndVM, victoryChapterName } from '@/state/presenters/fight-end.engine';
 import { upgradeByA11yAction } from '@/test-utils/cardUpgrade';
+import { LANE_STEP_DECK } from '@/test-utils/laneDeck';
 import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -109,6 +110,14 @@ describe('the victory screen', () => {
         expect(screen.getByTestId('card-upgrade-sheet')).toBeTruthy();
         upgradeByA11yAction();
         expect(onUpgrade).toHaveBeenCalledWith(rare);
+    });
+
+    it('draws the deck it is given: each offered card\'s seal counts that lane in it', () => {
+        const ids = CARD_LANES.map((lane) => lane.cardIds[1]!);
+        mount({ offers: rewardCardVMs(ids), deck: LANE_STEP_DECK });
+        CARD_LANES.forEach((lane, step) => {
+            expect(screen.getByTestId(`lane-count-${lane.id}`)).toHaveTextContent(String(step));
+        });
     });
 
     it('a win with no offer shows CONTINUE on the brass plate where the offer sits', () => {
