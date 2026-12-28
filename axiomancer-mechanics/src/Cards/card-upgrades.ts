@@ -344,8 +344,9 @@ export function nextUpgradeId(id: string): string | undefined {
 
 /**
  * The distinct ids in `ids` that can still take an upgrade, in first-seen
- * order. An unknown id, a Curse and a card at its limit drop out, so an
- * upgrade screen built on this lists only what one more upgrade can reach.
+ * order. An unknown id, a Curse, a card at its limit and a card marked
+ * `noUpgradeOffer` drop out, so an upgrade screen or reward built on this
+ * offers only what one more upgrade can change.
  */
 export function upgradableCardIds(ids: readonly string[]): string[] {
     const seen = new Set<string>();
@@ -353,7 +354,7 @@ export function upgradableCardIds(ids: readonly string[]): string[] {
     for (const id of ids) {
         if (seen.has(id)) continue;
         seen.add(id);
-        if (nextUpgradeId(id) !== undefined) out.push(id);
+        if (nextUpgradeId(id) !== undefined && !getCardById(id)?.noUpgradeOffer) out.push(id);
     }
     return out;
 }

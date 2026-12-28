@@ -31,8 +31,10 @@
   over thirty years (N:247), and the three inland lords were read down to
   their eyes (N:891, N:1119, N:1329).
 - **The shadows it forbids go to the sea.** They did not perish; the coast
-  calls them the Owed (N:27). The boy who went into the sea keep lost his
-  shadow the same evening (N:153). See "The Owed" in `people.md`.
+  calls them the Owed (N:27). See "The Owed" in `people.md`. One is known to
+  have gone elsewhere: the serjeant's boy lost his shadow the evening he went
+  into the sea keep, and it stayed with his father, at the foot of his bed
+  (N:153; canon, T, 2026-12-27; "Serjeant Dunmore" in `people.md`).
 - **It keeps the giant asleep.** The largest piece hangs over a giant that
   sleeps only while it burns, and it is failing (N:1147
   `lanternDeep.description`). Canon holds that the whole Lamp, hung over the
@@ -122,7 +124,9 @@ the bottom.
 7. **The Keeper afterwards.** The house kept him on to rule the tally of
    every piece and copy, and he has kept it since (N:1347). The other
    lamplighters stayed below to keep the chain of the largest piece and died
-   there one by one; he is the last (N:1319; N:1343).
+   there one by one. He did not keep it with them: he has stood under no piece
+   since the fall, which is why he casts a shadow (canon, T, 2026-12-27;
+   "The Keeper" in `people.md`). He is the last (N:1319; N:1343).
 
 Draft A is canon only once T confirms it. It leans on the shipped line that
 the Keeper's palms were scored by the chain, and it makes the Creditor's

@@ -297,6 +297,12 @@ export interface Card {
      */
     upgrade?: CardUpgrade;
     /**
+     * An upgrade changes nothing on this card, so no screen or reward offers
+     * one (`upgradableCardIds`). A `+` copy a save already holds still
+     * resolves and plays.
+     */
+    noUpgradeOffer?: true;
+    /**
      * A card whose lines read the fight, pay a SACRIFICE, handle Curses or
      * stay in play as a Global carries its lines as a program instead of
      * `free` / `specialMechanics`; `Combat/combat.card-program.ts` resolves
