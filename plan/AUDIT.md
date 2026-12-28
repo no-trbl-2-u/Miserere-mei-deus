@@ -34,6 +34,13 @@
 
 ## Pending
 
+### [ ] [tests] `CombatRewardsOverlay.test.tsx:201`: `parent-tests` reports `could-not-fail`: the new case also passes on the merge base, and acceptance… (PR #2476 review, 2026-12-28)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2476 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2476#issuecomment-8142230414). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:201`: [tests] `parent-tests` reports `could-not-fail`: the new case also passes on the merge base, and acceptance A1 names it alone. I rated this MED, not HIGH. The layout it pins (BACK and CHOOSE THIS in `combat-reward-preview-panel`, after the `combat-reward-preview-scroll` ScrollView closes, `CombatRewardsOverlay.tsx:352-393`) shipped in #2473, so this is a regression pin and passing on the base is expected. The test does discriminate. Moving the buttons into the scroll view puts `combat-reward-preview-scroll` in their ancestor chain and fails the `not.toContain`. The case passes at head under jest.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [tests] `PR body:18`: Acceptance A4 is ticked [x] but names no test or command: the claim that BACK and CHOOSE THIS sit… (PR #2473 review, 2026-12-28)
 - category: tests
 - impact: 5
