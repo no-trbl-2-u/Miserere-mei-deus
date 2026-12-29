@@ -34,6 +34,56 @@
 
 ## Pending
 
+### [ ] [HIGH] [tests] `chapter2-4-lords.engine.test.ts:53`: 346.3 (foes use GUARD and HEAL) moves the region lords' grey win rates out of the 25% to 35% band: Collier reads 36.3% and 34.5%, Beaconward reads 22.5% and 21.3%, the grey deck wins at 0.0133 and 0.0367 over the band on the worst seed. Red `verify-mechanics` on PR #2501 (run 52478908986, head 1d1dd85a9); the same file is green on main
+- detail: Reproduced on `loop/next-346.3` at 9946ea457 (`npx vitest run src/CLI/chapter2-4-lords.engine.test.ts` in `axiomancer-mechanics`: 2 failed, 8 passed); the same file passes on `main` at 940403a06. The cause is the 346.3 engine change, not the test. The fix is the 321.12 precedent (`fd92d1a62`): re-run the lord search (`src/CLI/chapter2-4-enemies.cli.ts`, `LORD_PICKS`, `GREY_BAND`, `lordChoice`), then update `enemy.library.ts`, the two lord e2e tests, and `docs/game-model.md`. That re-pick changes shipped lord numbers, which is a balance call, so fix-ci did not make it; `/iterate` or T should. Until then the lords' grey band fails on every head that carries 346.3.
+
+### [ ] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `docs/card-voice.md:165`: [a1:logic][a2:seams] The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now rejects `=` and says to print `1×`. Lines 10, 108, 110 and 137 of the same guide also still describe `=` as live wording.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mobile/state/combat/keywords.ts:234`: [a1:logic][control] The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. No card prints `=` now, so the shipped help text describes wording that no longer exists.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `card-rules.test.ts:249`: The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the… (PR #2496 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mechanics/src/Cards/card-rules.test.ts:249`: [tests] The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the grammar accepts either way. The new `=` retired-form has no negative case in the "fails one line per retired form" table, and the new `and` logic word and the `HEAL (?!1×)` headline rule have no direct case (only library-wide lint and snapshots).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `paid-line.fit.engine.test.ts:34`: Spit Fire's PAID line now takes four rows at 10px and shrinks to 9px, adding to the parked list… (PR #2496 review, 2026-12-29)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mobile/state/presenters/__tests__/paid-line.fit.engine.test.ts:34`: [control] Spit Fire's PAID line now takes four rows at 10px and shrinks to 9px, adding to the parked list that is meant only to shrink. The PR says it was not checked in a browser, so the 375 and 1280 widths and the boxed hexagon pills at 9px are unverified. The entry names spec 346 and says it awaits T.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `spikes.engine.test.ts:272`: The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds… (PR #2497 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2497 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2497#issuecomment-8179011649). `axiomancer-mechanics/src/Combat/e2e/spikes.engine.test.ts:272`: [tests] The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds term) has no test that fails if it is wrong: the only valuation assertions are `> 0` and `< 6`. The ticked A10 and A11 lines are real (both files fail on the parent and pass on the head).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [loop-call] THORNS is much stronger against a foe that rarely attacks (346.7, lane 7, 2026-12-29)
+- category: gap
+- impact: 5
+- ease: 3
+- next: T's call, a measurement and not a gate; change no number without T. THORNS now drops only when hit, so it holds through the Saint Beneath's two ordinary moves that do not attack. The plain elementalist bot went 162 to 214 clears in 300 (seed 1): its THORNS damage to that boss went from 15,153 to 35,019. BRITTLE alone clears 168, THORNS alone 215 (#2497 body). Raise it with 346.14's report.
+
+### [ ] [LOW] Comments still give BRINE's old timing, and the narrative extract still says BRINE (review of #2497, 346.7)
+- category: docs
+- impact: 2
+- ease: 8
+- next: state the real rule (BRITTLE drops by 1 at the end of the foe's turn, not counting the turn that laid it) in the header of `combat.enemy-words.resolve.ts`, in `combat.encounter.types.ts` (the threat-effect doc, EnemyWordsState, the `faded` event, which now carries 1 while the word stays up) and on `EnemyMove.brittle` in `Enemy/types.ts`; then regenerate `docs/reports/narrative/narrative-extract.json`.
+
 ### [ ] [loop-call] `pr-resolve.mjs` head age reads the PR's `updatedAt`, so any PR update restarts the 10-minute wait (lane 9B, 2026-12-29)
 - category: process
 - impact: 3
@@ -394,13 +444,14 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-29: fixed: the test also asserts `full`, `encounters` and `combat` are false.
 
-### [ ] [process] `hazard-fit.mjs:21`: The 360 by 692 viewport is unproven. (PR #2421 review, 2026-12-26)
+### [x] [process] `hazard-fit.mjs:21`: The 360 by 692 viewport is unproven. (PR #2421 review, 2026-12-26)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2421 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2421#issuecomment-8103014717). `axiomancer-mobile/scripts/lib/hazard-fit.mjs:21`: [control] The 360 by 692 viewport is unproven. The layout sums from the constants leave the story strip 87 px down to 2, and the 36 px node line (when `hazard.line` is set) could push the total about 30 px past 692, cutting off the dock and PLAY disc. This is arithmetic, not a browser run; the PR's own `hazard-e2e` run is the first real check.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-27: looked at and left open: layout arithmetic that only a browser run (hazard-e2e at 360 by 692) can prove.
+- closed 2026-12-29: fixed: measured in a browser and real: with the node line and four staged cards PLAY stood at y 715-793 of 692 (375x667: 681-759 of 667), and five staged cards put it at 745-823 with no line. The play area now scrolls, the story strip gives up room first and the line leaves while a card is staged; PLAY is at 602-680 (577-655), checked by `hazard-e2e`.
 
 ### [x] [tests] `hazard-fit.mjs:73`: `readBoard` (the DOM reader behind the "no APPLY under PLAY" check) has no test… (PR #2421 review, 2026-12-26)
 - category: tests
@@ -410,13 +461,14 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-27: fixed: two readBoard tests on a stub page in scripts/hazard-fit.test.mjs.
 
-### [ ] [tests] `HazardBoard.test.tsx:175`: The test checks only style flags (dock `flexShrink` 0, strip `flexShrink` 1). (PR #2421 review, 2026-12-26)
+### [x] [tests] `HazardBoard.test.tsx:175`: The test checks only style flags (dock `flexShrink` 0, strip `flexShrink` 1). (PR #2421 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2421 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2421#issuecomment-8103014717). `axiomancer-mobile/components/hazard/__tests__/HazardBoard.test.tsx:175`: [tests] The test checks only style flags (dock `flexShrink` 0, strip `flexShrink` 1). Nothing asserts the hint keeps its two lines, and the no-overlap claim at 360x740 and 390x844 rests on the CI-only browser check.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-27: looked at and left open: the hint has no `numberOfLines` to assert; the no-overlap claim rests on the browser check.
+- closed 2026-12-29: fixed: `HazardBoard.test.tsx` holds the hint whole inside the scrolled play area, and `hazard-e2e` boxes it against every APPLY, the bin and PLAY; measured at two lines (28 px) at 360 wide with no overlap at 360x740 and 390x844.
 
 ### [x] [tests] `PR body:14`: The ticked A1 acceptance line names no test or command ("no test: the broken-then-restored runs are… (PR #2411 review, 2026-12-26)
 - category: tests
@@ -621,13 +673,14 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-26: fixed: which River meadow halves lock is written out, and a draw or a roll must lock.
 
-### [ ] [process] `HazardOverlays.tsx:313`: The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it… (PR #2372 review, 2026-12-26)
+### [x] [process] `HazardOverlays.tsx:313`: The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it… (PR #2372 review, 2026-12-26)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2372 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2372#issuecomment-8081364735). `axiomancer-mobile/components/hazard/HazardOverlays.tsx:313`: [control] The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it was a fixed `height`), but `H` at `HazardCard.tsx:256` still counts only two effect lines. In the flex:1 centred box above `HazardStatKey`, a two-effect card (for example RE-CAST plus a die, with a draw) can exceed the box at 375x667 and clip. The PR has no 375 screenshot and no test measures it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-27: looked at and left open: whether the detail card overflows depends on real text layout, which only a browser run measures.
+- closed 2026-12-29: fixed: real: at 375x667 the PILGRIM'S BLESSING card was 745 px in a 481 px box (top at y -21, bottom at 724), and OATH, READ THE WIND, BALANCE POLE and SURE FOOTING overflowed too. The detail view now scrolls, tested in `HazardOverlays.test.tsx`.
 
 ### [ ] [tests] `audit-flow.test.mjs:158`: A14's "the digest's entry carries the AUDIT line" is not proven by a test of an entry: the test… (PR #2396 review, 2026-12-26)
 - category: tests
