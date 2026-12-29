@@ -146,7 +146,7 @@ describe('the hand never locks (A2)', () => {
             ...base,
             dice: [], reserve: [],
             momentumV2: { color: 'body', length: 1 },
-            enemyWords: { ward: 0, brine: 0, leechTurns: 0, leechPotency: 0, tangle: 8 },
+            enemyWords: { ward: 0, brittle: 0, leechTurns: 0, leechPotency: 0, tangle: 8 },
             enemyRiders: { ...base.enemyRiders, curfew: 1, played: 1 } as CombatEncounterState['enemyRiders'],
         };
         for (const { uid } of base.hand) {
