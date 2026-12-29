@@ -61,19 +61,21 @@
 - ease: 5
 - next: After main moved, the `claude[bot]` merge of main into three open `loop:pr` branches dropped code: `discard-choice.engine.test.ts` failed on #2495, content-drift on #2501, and merge `2198bfac` on #2493 removed both sides of six conflicts (the INFERNO chip's span line stayed lost, with no failing test seen for it). The named tests only caught it after the push. Make `scripts/pr-resolve.mjs`'s resolve step check the merge before pushing: run the PR's own tests, and fail on a conflict hunk where neither side's lines survive.
 
-### [ ] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
+### [x] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `docs/card-voice.md:165`: [a1:logic][a2:seams] The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now rejects `=` and says to print `1×`. Lines 10, 108, 110 and 137 of the same guide also still describe `=` as live wording.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the stale `=` wording now reads `1×` in the voice guide and the TWO HEXAGONS glossary.
 
-### [ ] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
+### [x] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mobile/state/combat/keywords.ts:234`: [a1:logic][control] The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. No card prints `=` now, so the shipped help text describes wording that no longer exists.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the stale `=` wording now reads `1×` in the voice guide and the TWO HEXAGONS glossary.
 
 ### [ ] [tests] `card-rules.test.ts:249`: The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the… (PR #2496 review, 2026-12-29)
 - category: tests
