@@ -48,6 +48,20 @@
 
 ## Pending
 
+### [ ] [debt] `CombatEncounterPanel.tsx:1176`: The tap popup hides its meta line for any `noBadge` chip, but `armed-chips.engine.ts` sets… (PR #2519 review, 2026-12-29)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2519 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2519#issuecomment-8193094375). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1176`: [a3:seams] The tap popup hides its meta line for any `noBadge` chip, but `armed-chips.engine.ts` sets `noBadge: true` and a `span` for sacrifice-heals, sacrifice-leech and guard-hold, so their popups never show the span; the a11y label does. No test pins it (`expectArmed` checks `effectTipMeta` only when `badge !== null`).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatCombatantPane.armed-chips.test.tsx:1`: The `CombatEncounterPanel.tsx` changes (plaque `GlyphBurst` icon, pilgrim-sheet `armed-` label… (PR #2519 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2519 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2519#issuecomment-8193094375). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCombatantPane.armed-chips.test.tsx:1`: [tests] The `CombatEncounterPanel.tsx` changes (plaque `GlyphBurst` icon, pilgrim-sheet `armed-` label format) have no test; the new test renders only `EffectChips`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `paid-line.engine.ts:205`: The fourth-row `cap` is only returned on the non-measured path; narrow faces (112-wide Spoils… (PR #2515 review, 2026-12-29)
 - category: process
 - impact: 5
