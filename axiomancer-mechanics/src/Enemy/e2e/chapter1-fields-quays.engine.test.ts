@@ -26,6 +26,7 @@ import { BARNACLE_ID } from '../../Cards/library/enemy-curses.cards';
 import {
     initializeCombatEncounter, projectIncomingThreat, rollEncounterDice, resolveThreatPhase, threatHits,
 } from '../../Combat/combat.engine';
+import { initProgramLedger } from '../../Combat/combat.card-program';
 import { scaleMoveNumber } from '../../Combat/combat.threat';
 import { riderAfterPlay } from '../../Combat/combat.enemy-riders';
 import type { CombatEncounterState, CombatManaDie } from '../../Combat/combat.encounter.types';
@@ -212,6 +213,16 @@ describe('the Float-Eye\'s riders', () => {
         const leeched = { ...next, program: { ...next.program!, leech: 3 } };
         const after = riderAfterPlay(next, leeched);
         expect(after.state.program!.leech).toBe(4);
+        expect(after.state.enemyRiders?.lengthenStatus).toBeUndefined();
+    });
+
+    it.each(['blizzard', 'storm'] as const)('Shut Lid: new %s gains 1 on its number, and spends the rider', (word) => {
+        const { next } = foeTurn(at(eye, 'Shut Lid'));
+        const program = next.program ?? initProgramLedger();
+        const before = { ...next, program };
+        const laid = { ...before, program: { ...program, el: { ...program.el, [word]: 3 } } };
+        const after = riderAfterPlay(before, laid);
+        expect(after.state.program!.el[word]).toBe(4);
         expect(after.state.enemyRiders?.lengthenStatus).toBeUndefined();
     });
 

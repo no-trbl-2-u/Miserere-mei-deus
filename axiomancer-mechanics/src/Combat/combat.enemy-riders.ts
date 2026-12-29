@@ -958,6 +958,13 @@ const lengthenStep: PlayStep = (before, after) => {
     if (l1 && l1.leech > l0) {
         return spent({ ...after, program: { ...l1, leech: l1.leech + turns } });
     }
+    const el0 = before.program?.el ?? initElementState();
+    const el1 = l1?.el;
+    for (const word of ['blizzard', 'storm'] as const) {
+        if (l1 && el1 && el1[word] > el0[word]) {
+            return spent({ ...after, program: { ...l1, el: { ...el1, [word]: el1[word] + turns } } });
+        }
+    }
     return { state: after, events: [] };
 };
 
