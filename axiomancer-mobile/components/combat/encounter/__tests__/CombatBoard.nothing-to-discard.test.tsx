@@ -166,12 +166,16 @@ describe('the dragged card\'s ghost, in the panel', () => {
         expect(within('combat-card-face-struck').length).toBeGreaterThan(0);
     });
 
-    it('a card whose die line can pay carries neither', () => {
+    it('a card whose die line can pay carries neither, in the ghost that just showed both', () => {
         const board = mountPanel();
         const { id, n } = DISCARDERS[0];
+        const stuck = fight([id]).vm.hand[0];
+        act(() => { board().drag.begin({ type: 'card', from: 'hand', uid: stuck.uid, card: stuck }, 100, 600); });
+        expect(within('combat-card-tag')).toHaveLength(1);
+        expect(within('combat-card-face-struck').length).toBeGreaterThan(0);
         const card = fight([id, ...Array.from({ length: n }, () => 'grey-strike')]).vm.hand[0];
         act(() => { board().drag.begin({ type: 'card', from: 'hand', uid: card.uid, card }, 100, 600); });
-        expect(ghost()).toBeTruthy();
+        expect(within('combat-card-face-paid-line').length).toBeGreaterThan(0);
         expect(within('combat-card-tag')).toHaveLength(0);
         expect(within('combat-card-face-struck')).toHaveLength(0);
     });
