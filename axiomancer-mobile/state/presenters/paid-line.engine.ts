@@ -248,16 +248,20 @@ export function paidLinePrintedRows(line: string, size: number, width: number, l
  * prints inside {@link PAID_LINE_ROWS} rows at that size keeps it. One that
  * would be cut off takes the largest size from there down, by half px, whose
  * rows all stand in the ledger; small type stands more than three (`cap`).
+ * No size goes under the face's floor: a line that stands at none keeps the
+ * plain fit.
  */
 export function paidLineFaceFit({ border, ...args }: Parameters<typeof paidLineFit>[0] & { border?: number }): { size: number; rows: number; cap?: number } {
     const fit = paidLineFit(args);
     const { width, line, mode = 'words', lead = 0 } = args;
     if (paidLinePrintedRows(line, fit.size, width, lead, mode, border).rows <= PAID_LINE_ROWS) return fit;
-    for (let size = fit.size; ; size -= 0.5) {
+    const floor = args.measured ? PAID_LINE_MEASURED_FLOOR : PAID_LINE_FLOOR;
+    for (let size = fit.size; size >= floor; size -= 0.5) {
         const { rows, whole } = paidLinePrintedRows(line, size, width, lead, mode, border);
         const cap = Math.floor(PAID_LEDGER_H / Math.round(size * PAID_LINE_LEADING));
-        if ((rows <= cap && whole) || size <= PAID_LINE_MEASURED_FLOOR) return { size, rows, cap };
+        if (rows <= cap && whole) return { size, rows, cap };
     }
+    return fit;
 }
 
 /**

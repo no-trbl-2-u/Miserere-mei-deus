@@ -121,18 +121,15 @@ describe('paidLineFaceFit on the hand card', () => {
         }
     });
 
-    // The one line a 92px face cannot hold: too long even at the floor size.
-    it.each<[number, 'words' | 'glyphs', string[]]>([
-        [92, 'words', ['Feeding Mark']], [100, 'words', []], [HAND_W, 'words', []], [HAND_W, 'glyphs', []], [140, 'words', []],
-    ])('a %ipx face in %s cuts off only %j', (width, mode, expected) => {
-        const lead = paidLineLead(paidLineCube(width < 112));
-        const cut = cardLibrary.filter((card) => {
-            const line = paidFaceLine(card, lookupEffect);
-            const { size, cap } = paidLineFaceFit({ width, line, mode, lead, measured: width < HAND_W });
-            return paidLinePrintedRows(line, size, width, lead, mode).rows > (cap ?? PAID_LINE_ROWS);
+    it.each<[number, 'words' | 'glyphs']>([[92, 'words'], [HAND_W, 'words'], [HAND_W, 'glyphs'], [140, 'words']])(
+        'a %ipx face in %s never shrinks a line under its floor to make it fit', (width, mode) => {
+            const lead = paidLineLead(paidLineCube(width < 112));
+            const floor = width < HAND_W ? PAID_LINE_MEASURED_FLOOR : PAID_LINE_FLOOR;
+            for (const card of cardLibrary) {
+                const line = paidFaceLine(card, lookupEffect);
+                expect(paidLineFaceFit({ width, line, mode, lead, measured: width < HAND_W }).size).toBeGreaterThanOrEqual(floor);
+            }
         });
-        expect(cut.map((c) => c.name)).toEqual(expected);
-    });
 });
 
 describe('programHeadline: a multiple of a board number', () => {
