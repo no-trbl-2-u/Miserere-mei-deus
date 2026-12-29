@@ -150,3 +150,6 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - The hazard's opened card keeps the 112 point cap, as the spec says.
 
 - Upgrades follow the magnitude step from 5: 7, then 10.
+
+- Defaults: seeds 1-300; "one retry" is the run's own second-death rule; baseline bcd114f9.
+- A fifth row, the elementalist with its signet, was added: the plain row barely sees that lane.

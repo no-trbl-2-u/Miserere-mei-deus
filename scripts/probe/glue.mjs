@@ -69,7 +69,7 @@ export function isProbeArgsCall(args) {
 export function claudeStarts(source) {
   const code = source.replace(COMMENT_OR_STRING, (m, string) => string ?? ' ')
   const starts = []
-  for (const m of code.matchAll(/(['"`])claude(?:\s[^'"`]*)?\1/g)) {
+  for (const m of code.matchAll(/(['"`])(?:[^'"`\s]*\/)?claude(?:\s[^'"`]*)?\1/g)) {
     const rest = code.slice(m.index + m[0].length)
     const comma = /^\s*,\s*/.exec(rest)
     starts.push({ command: m[0], args: comma ? expressionAt(rest.slice(comma[0].length)) : '' })
