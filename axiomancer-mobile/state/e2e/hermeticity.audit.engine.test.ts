@@ -120,6 +120,9 @@ describe('hermeticity guard: isolation (no disk in tests)', () => {
         'components/combat/__tests__/glyphShapes.catalog.test.ts',
         // EQ2b: the slot-word guard reads committed sources, like this one.
         'state/presenters/__tests__/slot-words.test.ts',
+        // Holds the PAID line's letter widths to the font files they were read
+        // from; jsdom lays out no text, so no render can.
+        'state/presenters/__tests__/paid-face-widths.test.ts',
         // Searches committed sources and docs for the two retired sound
         // sentences, a source fact no render can reach.
         'state/presenters/__tests__/settings.engine.test.ts',
