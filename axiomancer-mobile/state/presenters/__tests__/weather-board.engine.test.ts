@@ -20,7 +20,7 @@ import {
 } from '@mechanics';
 import type { ProgramCtx } from '@mechanics/Cards/card-program.types';
 
-import { buildCombatViewModel, selectCombatLogHistory, selectCombatLogLines, weatherChips } from '../combat-encounter.engine';
+import { buildCombatViewModel, effectChipA11y, selectCombatLogHistory, selectCombatLogLines, weatherChips } from '../combat-encounter.engine';
 import { programFreeCell, programHeadline } from '../card-program.engine';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
 import { keywordGloss, keywordsInText } from '@/state/combat/keywords';
@@ -87,11 +87,15 @@ describe('the weather on the board', () => {
             'weather-foe-inferno': 4, 'weather-blizzard': 3, 'weather-storm': 2,
         });
         expect(byId(vm.player.effects)).toMatchObject({ 'weather-your-inferno': 2 });
+        // Each chip speaks how it ends: BLIZZARD drops, STORM only grows.
+        const spoken = (id: string) => effectChipA11y(vm.enemy.effects.find((c) => c.effectId === id)!);
+        expect(spoken('weather-blizzard')).toContain('drops by 1 each turn');
+        expect(spoken('weather-storm')).toContain('lasts the combat');
         // FROZEN is not up until the BLIZZARD meets an attack.
         expect(byId(vm.enemy.effects)['weather-frozen']).toBeUndefined();
         for (const chip of [...vm.enemy.effects, ...vm.player.effects].filter((c) => c.effectId.startsWith('weather-'))) {
             expect(chip.gloss).toBeTruthy();
-            // The weather lasts the whole combat: no turn tag.
+            // Weather has no timer: no turn tag.
             expect(chip.duration).toBe(0);
         }
     });

@@ -210,6 +210,20 @@
 - ease: 8
 - next: state the real rule (BRITTLE drops by 1 at the end of the foe's turn, not counting the turn that laid it) in the header of `combat.enemy-words.resolve.ts`, in `combat.encounter.types.ts` (the threat-effect doc, EnemyWordsState, the `faded` event, which now carries 1 while the word stays up) and on `EnemyMove.brittle` in `Enemy/types.ts`; then regenerate `docs/reports/narrative/narrative-extract.json`.
 
+### [ ] [ui] Your effect chip row runs off the left edge of the board when it holds many chips (346.16, 2026-12-29)
+- category: ui
+- impact: 4
+- ease: 5
+- detail: seen at 390 wide with effects `main` already has (GUARD, INFERNO, THORNS, REFLECT, curfew, BRITTLE, TANGLE, LEECH, SEIZED): the first chips sat off screen (x = -369). Chip captions take most of the width. The armed one-time badges of 346.16 add to the row.
+- next: wrap the row, or drop captions when it is full.
+
+### [ ] [ui] Inspect lists print "0 turns" for effects with no timer (346.13, 2026-12-29)
+- category: ui
+- impact: 3
+- ease: 7
+- detail: the pilgrim inspect list in `CombatEncounterPanel.tsx` and the character inspect list print "0 turns" for effects that have no timer.
+- next: omit the turns when the duration is 0.
+
 ### [ ] [loop-call] `pr-resolve.mjs` head age reads the PR's `updatedAt`, so any PR update restarts the 10-minute wait (lane 9B, 2026-12-29)
 - category: process
 - impact: 3
