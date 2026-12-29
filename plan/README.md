@@ -95,6 +95,8 @@ deadline; past it, or past
 
 - **344.14** · attended: T tries the ten picked designs on a phone (PT1n) · since: 2026-12-26 · until: T's word · max_age: 60d
 
+- **346.15** · attended: T plays a run with the new rules on a phone (VN2o) · since: 2026-12-28 · until: T's word · max_age: 60d
+
 - **341.10** · attended: T tries two hazards on a phone (HS1j) · since: 2026-12-27 · until: T's word · max_age: 60d
 
 ## Specs
@@ -115,6 +117,7 @@ deadline; past it, or past
 | 342 | Five picked designs: the lamps, the altarpiece, the triptych, the standing card, the dice shelf | [342-pk1-five-picks.md](342-pk1-five-picks.md) | planned (T, 2026-12-25 and 2026-12-26; T's merge approves) | 1 left |
 | 344 | Ten picked designs: the fight's five, the smith's bench, true card numbers, and what mercy gave | [344-pt1-ten-picks.md](344-pt1-ten-picks.md) | planned (T, 2026-12-26; T's merge approves) | 1 left |
 | 345 | Notes from playing v2.0: the opened card and Kind Cut | [345-vn1-v2-play-notes.md](345-vn1-v2-play-notes.md) | planned (T, 2026-12-27; T asked for the merge) | 1 left |
+| 346 | One rule for effects, the same words for both sides, and an EXILE pile | [346-vn2-status-rules-and-words.md](346-vn2-status-rules-and-words.md) | planned (T, 2026-12-28; T's merge approves) | 16 left |
 
 ## How the loop reads this folder
 

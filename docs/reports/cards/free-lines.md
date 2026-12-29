@@ -194,4 +194,4 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Defender | Loose the Barbs (df-m-09a) | GUARD 4 | DEAL 5, GUARD 4. If discarded, THORNS 2 | - | DEAL |
 | Merciful | Swelling Grace (mc-e-03b) | HEAL 3, DRAW 1 | 2× each HEAL this turn. EXILE | DRAW | - |
 | Merciful | Deep Well (mc-m-05c) | RADIANCE 4 | +6 max VITAE this combat, HEAL = your missing VITAE. EXILE | RADIANCE | HEAL, max VITAE |
-| Merciful | Kind Cut (mc-m-07c) | MERCY 3, DRAW 1 | MERCY 3, DEAL 3, DRAW 1 | - | DEAL |
+| Merciful | Kind Cut (mc-m-07c) | MERCY 3, DRAW 1 | MERCY 3, DEAL 5, DRAW 1 | - | DEAL |

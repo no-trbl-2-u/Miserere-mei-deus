@@ -199,9 +199,10 @@ const ENTRIES: Entry[] = [
         `HEAL {heal:${u.m(2)}} or {heal:${u.m(5)}} below half your VITAE`, c => {
             c.heal(c.q.belowHalf ? u.m(5) : u.m(2));
         }) },
+    // T, 2026-12-27: PAID DEAL 5 (was 3), so the die buys a hit a hero of low Body can see.
     { slot: 'M-07', option: 'c', name: 'Kind Cut', type: 'attack', color: RED, rank: 3, program: u => ({
         free: L(`MERCY {mercy:${u.i(3)}}, DRAW 1`, c => { c.mercy(u.i(3)); c.draw(1); }),
-        paid: L(`MERCY {mercy:${u.i(3)}}, DEAL {deal:${u.m(3)}}, DRAW 1`, c => { c.mercy(u.i(3)); c.deal(u.m(3)); c.draw(1); }) }) },
+        paid: L(`MERCY {mercy:${u.i(3)}}, DEAL {deal:${u.m(5)}}, DRAW 1`, c => { c.mercy(u.i(3)); c.deal(u.m(5)); c.draw(1); }) }) },
     // T: "Otherwise, mercy 3/5."
     { slot: 'M-08', option: 'a', name: 'Stay the Hand', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`If the foe has MERCY, its next attack deals ${u.m(2)} less; if not, MERCY {mercy:${u.i(3)}}`, c => {
