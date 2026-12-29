@@ -23,7 +23,7 @@
  * Numbers, until T's revisions:
  *   - DEAL, GUARD, HEAL and VULNERABLE print as number tokens and scale
  *     with the stats, as live. INFERNO, BLIZZARD and STORM are unscaled.
- *   - A number a line reads off the fight ("GUARD = foe's
+ *   - A number a line reads off the fight ("GUARD 1× foe's
  *     BLIZZARD") is added unscaled, as an already-resolved number.
  *   - One upgrade, as commons: DEAL, GUARD, HEAL, VULNERABLE and their caps
  *     take the MAGNITUDE step; INFERNO, BLIZZARD, STORM, the STORM's growth
@@ -95,7 +95,7 @@ const ENTRIES: Entry[] = [
         }) }) },
     // T: no max on either line.
     { slot: 'P-03', option: 'a', name: 'Raise the Drift', type: 'skill', color: BLUE, rank: 2, program: () => ({
-        free: L("GUARD = foe's BLIZZARD", c => { c.guard(0, { plus: c.q.blizzard }); }),
+        free: L("GUARD 1× foe's BLIZZARD", c => { c.guard(0, { plus: c.q.blizzard }); }),
         paid: L("GUARD 2× foe's BLIZZARD", c => { c.guard(0, { plus: 2 * c.q.blizzard }); }) }) },
     { slot: 'P-04', option: 'a', name: 'Shatter the Frost', type: 'attack', color: RED, rank: 2, program: u => ({
         free: L(`DEAL {deal:${u.m(2)}}, BLIZZARD ${u.i(2)}`, c => { c.deal(u.m(2)); c.blizzard(u.i(2)); }),
@@ -146,7 +146,7 @@ const ENTRIES: Entry[] = [
         paid: L(`BLIZZARD ${S(u).w(6)}, DRAW 2. EXILE`, c => { c.blizzard(S(u).w(6)); c.draw(2); }, EX) }) },
     { slot: 'E-04', option: 'c', name: 'Encase in Ice', type: 'skill', color: PURPLE, rank: 2, program: u => ({
         free: L(`BLIZZARD ${u.i(3)}`, c => { c.blizzard(u.i(3)); }),
-        paid: L(`BLIZZARD ${u.i(5)}, GUARD = foe's BLIZZARD`, c => {
+        paid: L(`BLIZZARD ${u.i(5)}, GUARD 1× foe's BLIZZARD`, c => {
             const b0 = c.q.blizzard; c.blizzard(u.i(5)); c.guard(0, { plus: b0 + u.i(5) });
         }) }) },
     { slot: 'E-05', option: 'b', name: 'Gather the Storm', type: 'spell', color: PURPLE, rank: 3, spellLaw: { storm: 2, draw: 2 }, program: u => ({
@@ -158,7 +158,7 @@ const ENTRIES: Entry[] = [
         c => { c.stormGrowthMarker(u.i(1)); }, u.i(1)) },
     { slot: 'E-07', option: 'b', name: 'Scatter the Pages', type: 'skill', color: BLUE, rank: 3, program: () => ({
         free: L('DRAW 2', c => { c.draw(2); }),
-        paid: L('DRAW 2, STORM = cards in your hand', c => {
+        paid: L('DRAW 2, STORM 1× cards in your hand', c => {
             const h0 = c.q.handSize; c.draw(2);
             // Apply mode reads the hand after the draw; the witness's estimate assumes the draw landed.
             const h = c.q.handSize > h0 ? c.q.handSize : h0 + 2;
@@ -221,15 +221,15 @@ const ENTRIES: Entry[] = [
         `STORM ${u.i(1)}, DRAW 1`,
         c => { c.storm(u.i(1)); c.draw(1); }) },
     { slot: 'M-09', option: 'c', name: 'Spit Fire', type: 'skill', color: BLUE, rank: 3, program: () => ({
-        free: L('HEAL = half your INFERNO, move half your INFERNO to the foe', c => {
+        free: L('HEAL half your INFERNO, move half your INFERNO to the foe', c => {
             c.heal(0, { plus: Math.floor(c.q.yourInferno / 2) }); c.moveYourInferno('half');
         }),
-        paid: L('HEAL = your INFERNO, move 1× your INFERNO to the foe', c => {
+        paid: L('HEAL 1× your INFERNO, move 1× your INFERNO to the foe', c => {
             c.heal(0, { plus: c.q.yourInferno }); c.moveYourInferno('all');
         }) }) },
     // T's own card, written in sitting 3's general note.
     { slot: 'M-10', option: 'new', name: 'Drink the Rain', type: 'global', color: BLUE, rank: 4, program: u => turnGlobal(
-        `STORM ${u.i(1)}, HEAL = foe's STORM`,
+        `STORM ${u.i(1)}, HEAL 1× foe's STORM`,
         c => { const s0 = c.q.storm; c.storm(u.i(1)); c.heal(0, { plus: s0 + u.i(1) }); }) },
 ];
 

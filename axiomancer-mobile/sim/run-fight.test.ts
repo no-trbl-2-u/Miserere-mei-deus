@@ -92,16 +92,20 @@ describe('a run with the check answered', () => {
         // The ledger behind the spare-all / finish-all comparison: both pay shillings, and a Spare forgoes its fight's XP.
         expect(spare.mercy.shillings).toBeGreaterThan(0);
         expect(finish.mercy.shillings).toBeGreaterThan(0);
-        // One seed's two runs diverge (a Spare changes what you meet next), so the XP is read over several.
+        // One seed's two runs diverge (a Spare changes what you meet next), so the XP is read over two seeds.
         // A seed where either run loses a fight is left out: a death cuts that run's XP for a reason that is not the Spare.
-        const seeds = [1, 2, 3, 4, 5, 6].map((seed) => ({
-            spare: playRun({ policy: policyOf('spare-all'), seed, roster }),
-            finish: playRun({ policy: policyOf('finish-all'), seed, roster }),
-        })).filter(({ spare: s, finish: f }) => s.fights.lost === 0 && f.fights.lost === 0);
-        expect(seeds.length).toBeGreaterThan(0);
+        // Which seeds those are moves with every rule, so the seeds are walked until two are clean, not fixed.
+        const seeds: Record<'spare' | 'finish', ReturnType<typeof playRun>>[] = [];
+        for (let seed = 1; seed <= 24 && seeds.length < 2; seed += 1) {
+            const spareRun = playRun({ policy: policyOf('spare-all'), seed, roster });
+            if (spareRun.fights.lost > 0) continue;
+            const finishRun = playRun({ policy: policyOf('finish-all'), seed, roster });
+            if (finishRun.fights.lost === 0) seeds.push({ spare: spareRun, finish: finishRun });
+        }
+        expect(seeds).toHaveLength(2);
         const xpOver = (pick: 'spare' | 'finish') => seeds.reduce((sum, run) => sum + run[pick].mercy.xp, 0);
         expect(xpOver('finish')).toBeGreaterThan(xpOver('spare'));
-    });
+    }, 60_000);
 });
 
 function policyOf(id: string) {

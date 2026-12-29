@@ -367,7 +367,7 @@ describe('the lines T voted on 2026-12-23', () => {
         for (const ups of [0, 1, 2]) {
             expect(lines('M-01', ups)).toEqual(['HEAL 1× your INFERNO, remove your INFERNO', 'HEAL 2× your INFERNO, remove your INFERNO']);
             expect(lines('M-09', ups)).toEqual([
-                'HEAL = half your INFERNO, move half your INFERNO to the foe', 'HEAL = your INFERNO, move 1× your INFERNO to the foe',
+                'HEAL half your INFERNO, move half your INFERNO to the foe', 'HEAL 1× your INFERNO, move 1× your INFERNO to the foe',
             ]);
         }
         expect(lines('M-04')[0]).toBe('INFERNO 1, BLIZZARD 1, STORM 1');

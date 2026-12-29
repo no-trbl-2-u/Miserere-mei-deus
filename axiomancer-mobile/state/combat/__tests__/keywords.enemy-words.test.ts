@@ -17,7 +17,8 @@ const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
     ward: /VULNERABLE, LEECH and INFERNO get past it/,
     mend: /Counter it with burst/,
     scour: /Lay more statuses than it can strip/,
-    brine: /one big play/,
+    // T's definition: what happens, and how it ends.
+    brittle: /GUARD gained is reduced by BRITTLE\. Decrement BRITTLE at the end of the opponent's turn/,
     vulnerable: /GUARD still blocks the larger hit/,
     leech: /race a LEECH on you/,
     tangle: /Pay for them with dice/,
@@ -30,7 +31,7 @@ const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
 describe('the enemy words', () => {
     it('reads the engine list of eleven', () => {
         expect([...ENEMY_KEYWORDS]).toEqual([
-            'ward', 'mend', 'scour', 'brine', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
+            'ward', 'mend', 'scour', 'brittle', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
         ]);
     });
 
@@ -48,7 +49,7 @@ describe('the enemy words', () => {
     }
 
     it('a foe move line printing a word opens its gloss', () => {
-        expect(keywordsInText('Keening: 4 damage and BRINE 3.')).toEqual(['Brine']);
+        expect(keywordsInText('Keening: 4 damage and BRITTLE 3.')).toEqual(['Brittle']);
         expect(keywordsInText('Knot Up: WARD 5 and MEND 4.')).toEqual(['Ward', 'Mend']);
         expect(keywordsInText('Mend the Net: MEND 6 and it SCOURs one status off itself.')).toEqual(['Mend', 'Scour']);
         expect(keywordsInText('Net Throw: TANGLE 2 and BARNACLE.')).toEqual(['Tangle', 'Barnacle']);
