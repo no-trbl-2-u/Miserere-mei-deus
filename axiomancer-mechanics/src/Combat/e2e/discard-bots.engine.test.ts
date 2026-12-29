@@ -19,7 +19,7 @@ import type { CombatEvent } from '../combat.encounter.types';
 import { runPacingEncounter } from '../combat.pacing.sim';
 
 /** Every play a driver made: the cards it named, and what came of it. */
-const played = vi.hoisted(() => ({ plays: [] as { picks: readonly string[] | undefined; events: unknown[] }[] }));
+const played = vi.hoisted(() => ({ plays: [] as { named: string[] | undefined; hand: string[]; events: unknown[] }[] }));
 
 vi.mock('../combat.engine', async importOriginal => {
     const real = await importOriginal<typeof import('../combat.engine')>();
@@ -27,16 +27,19 @@ vi.mock('../combat.engine', async importOriginal => {
         ...real,
         playCombatCard: (...args: Parameters<typeof real.playCombatCard>) => {
             const r = real.playCombatCard(...args);
-            played.plays.push({ picks: args[7], events: r.events });
+            const [before, , , , , , , picks] = args;
+            const cardOf = (uid: string): string => before.hand.find(h => h.uid === uid)?.cardId ?? uid;
+            played.plays.push({ named: picks?.map(cardOf), hand: before.hand.map(h => h.cardId), events: r.events });
             return r;
         },
     };
 });
 
 const BASH = cardLibrary.find(c => c.name === 'Shield Bash')!.id;
-const DECK: string[] = Array(12).fill(BASH);
+const HUNKER = cardLibrary.find(c => c.name === 'Hunker Down')!.id;
+const DECK: string[] = Array.from({ length: 14 }, (_, i) => (i % 2 ? HUNKER : BASH));
 const foe = () => ({ ...deepClone(FloatEye), health: 400, maxHealth: 400 });
-const player = () => ({ ...deepClone(Player), knownCards: [BASH], deck: { cards: DECK } });
+const player = () => ({ ...deepClone(Player), knownCards: [BASH, HUNKER], deck: { cards: DECK } });
 
 beforeEach(() => { played.plays = []; });
 afterEach(() => { setOutputMode('human'); vi.restoreAllMocks(); });
@@ -55,9 +58,13 @@ describe('a bot names the card it DISCARDs', () => {
         }],
     ])('%s', async (_name, run) => {
         await run();
-        const discards = played.plays.flatMap(({ picks, events }) =>
-            (events as CombatEvent[]).flatMap(e => (e.kind === 'cards-discarded' ? [{ named: picks?.length, random: e.random }] : [])));
-        expect(discards.length).toBeGreaterThan(0);
-        expect(discards.filter(d => d.named !== 1 || d.random)).toEqual([]);
+        const discards = played.plays.flatMap(({ named, hand, events }) => (events as CombatEvent[])
+            .flatMap(e => (e.kind === 'cards-discarded' ? [{ named, went: e.cardIds, random: e.random, hand }] : [])));
+        expect(discards.filter(d => new Set(d.hand).size > 1).length, 'a hand with a real choice').toBeGreaterThan(0);
+        for (const d of discards) {
+            expect(d.named).toHaveLength(1);
+            expect(d.went).toEqual(d.named);
+            expect(d.random).toBeUndefined();
+        }
     });
 });

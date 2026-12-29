@@ -1151,3 +1151,4 @@
 - 2026-12-29 · 346.7 · THORNS drops when hit; BRINE is now BRITTLE · 9aabca37..9aabca37 (#2497)
 - 2026-12-29 · 346.2 · Card amounts print 1× after the keyword, never "=" · 1e339505..1e339505 (#2496)
 - 2026-12-29 · 346.12 · Curses show as black ink on a bone card · cff7e5f4..90a5dd11 (#2494)
+- 2026-12-29 · 346.5 · INFERNO burns only the side it is on · 1236b41f..c6596c42 (#2493)
