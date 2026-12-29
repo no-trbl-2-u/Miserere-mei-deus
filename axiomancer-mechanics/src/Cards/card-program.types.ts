@@ -114,8 +114,8 @@ export interface ProgramCtx {
      *  the foe take DEAL x, x = the VITAE that instance paid (unscaled;
      *  VULNERABLE applies). */
     tether(turns: number): void;
-    /** LEECH n, a debuff on the foe with turns and potency: each application
-     *  adds 3 turns and adds n (heart-scaled when applied) to the potency. */
+    /** LEECH n, a debuff on the foe, one number that drops by 1 each time it
+     *  drains: each application adds n (heart-scaled when applied). */
     leech(n: number): void;
     /** Your next DEAL this turn deals +n (unscaled). Stacks; the next DEAL
      *  takes all of it; what is left expires at the end of the turn. */
@@ -175,8 +175,12 @@ export interface ProgramCtx {
     thorns(n: number, opts?: { exact?: boolean }): number;
     /** REFLECT +pct%, unscaled: adds to your REFLECT and refreshes it to 2 turns. */
     reflect(pct: number): void;
-    /** "Discard n cards at random": a PAID-only cost, paid before the line's
-     *  effects (write it first). Picks from the other cards in hand with the
+    /** "DISCARD n": a PAID-only cost, paid before the line's effects (write it
+     *  first). The player chooses the cards; a play that names none has them
+     *  picked as {@link discardRandom} does. A line holding fewer other cards
+     *  than it discards is refused. Returns how many were discarded. */
+    discard(n: number): number;
+    /** "DISCARD n at random": the same cost, never chosen. Picks from the other cards in hand with the
      *  combat's seeded rng; a line holding fewer other cards than it discards
      *  is refused. Returns how many were discarded. */
     discardRandom(n: number): number;

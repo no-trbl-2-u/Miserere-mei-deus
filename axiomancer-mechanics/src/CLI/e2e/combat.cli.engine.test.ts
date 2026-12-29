@@ -24,7 +24,7 @@ import {
     runCombatCli,
     runHazardCombatCliEncounter,
 } from '../combat.cli';
-import { setOutputMode, setStateLogPath } from '../io';
+import { setIoMode, setOutputMode, setStateLogPath } from '../io';
 import { COMBAT_STAGE_PROFILES } from '../../Combat/combat.stage-profiles';
 import { ENEMY_REGISTRY } from '../../Enemy/enemy.library';
 import type { EnemySlug } from '../../Enemy/enemy.library';
@@ -32,6 +32,7 @@ import { FloatEye } from '../../Enemy/enemy.library';
 import { mockSequentialRng } from '../../test-utils/rng';
 import { deepClone } from '../../Utils';
 import { BARNACLE_ID, BARNACLE_SACRIFICE } from '../../Cards/library/enemy-curses.cards';
+import { cardLibrary } from '../../Cards/cards.library';
 
 const tmpFiles: string[] = [];
 function tmpPath(suffix: string, ext = 'jsonl'): string {
@@ -50,6 +51,7 @@ afterEach(() => {
     tmpFiles.length = 0;
     setStateLogPath(null);
     setOutputMode('human');
+    setIoMode({ kind: 'tty' });
     vi.restoreAllMocks();
 });
 
@@ -317,6 +319,32 @@ describe('Combat CLI — auto policy never plays a Barnacle', () => {
         // Every Barnacle event is a real pay-off (a SACRIFICE), never a refused play.
         const kinds = (e: { payload: { events: Array<{ kind: string }> } }) => e.payload.events.map(x => x.kind);
         expect(plays.every(e => kinds(e).includes('vitae-sacrificed'))).toBe(true);
+    });
+});
+
+describe('Combat CLI: choosing a DISCARD', () => {
+    it('asks for the card after the play is picked; backing out plays nothing, a pick discards that card', async () => {
+        const lines: string[] = [];
+        vi.spyOn(process.stdout, 'write')
+            .mockImplementation((chunk: unknown) => { lines.push(String(chunk)); return true; });
+        setOutputMode('json');
+        const bash = cardLibrary.find(c => c.name === 'Shield Bash')!.id;
+        setIoMode({ kind: 'script', answers: [
+            { action: 'bot:c1' }, { discard: '__back__' },
+            { action: 'bot:c1' }, { discard: 'c3' },
+            { action: '__resolve__' },
+        ] });
+
+        const result = await runHazardCombatCliEncounter({
+            enemy: deepClone(FloatEye), presetId: 'apprentice', seed: 5, maxTurns: 1, deck: Array.from({ length: 12 }, () => bash),
+        });
+
+        const plays = lines
+            .map(l => { try { return JSON.parse(l.trim()); } catch { return null; } })
+            .filter(e => e && e.type === 'hazardCombat:card');
+        expect(plays).toHaveLength(1);
+        expect(plays[0].payload.events).toContainEqual({ kind: 'cards-discarded', cardIds: [bash] });
+        expect(result.state.hand.map(h => h.uid)).not.toContain('c3');
     });
 });
 

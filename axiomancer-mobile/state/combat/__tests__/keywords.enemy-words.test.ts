@@ -12,7 +12,7 @@ import { glyphShapeFor } from '@/components/combat/glyphShapes';
 
 const title = (id: string): string => id.charAt(0).toUpperCase() + id.slice(1);
 
-/** What each word's gloss must say its counter is. */
+/** What each word's gloss must say: its counter, or for a plain definition, what happens. */
 const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
     guard: /Prevents 1 DEAL damage per stack of GUARD/,
     heal: /Restore VITAE equal to HEAL/,
@@ -20,11 +20,11 @@ const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
     // T's definition: what happens, and how it ends.
     brittle: /GUARD gained is reduced by BRITTLE\. Decrement BRITTLE at the end of the opponent's turn/,
     vulnerable: /GUARD still blocks the larger hit/,
-    leech: /race a LEECH on you/,
+    leech: /^Lose VITAE equal to the stack of LEECH each turn\. The opponent HEALS the amount lost and LEECH is decremented by 1\.$/,
     tangle: /Pay for them with dice/,
     seized: /banked in the Reserve/,
     barnacle: /SACRIFICE 15 to be rid of it, or spend a body die on another card/,
-    shock: /GUARD still blocks the larger hit/,
+    shock: /^When dealt damage from DEAL, take additional damage equal to SHOCK\. SHOCK is decremented by 1 each turn\.$/,
     unbroken: /left when your turn ends, the clause pays at the start of your next turn.*Break the GUARD and it pays nothing/,
 };
 
@@ -40,7 +40,7 @@ describe('the enemy words', () => {
     });
 
     for (const id of ENEMY_KEYWORDS) {
-        it(`${id.toUpperCase()} has a gloss naming its counter and a glyph`, () => {
+        it(`${id.toUpperCase()} has its gloss and a glyph`, () => {
             const gloss = keywordGloss(title(id));
             expect(gloss).not.toBeNull();
             expect(gloss).toMatch(COUNTER[id]);
