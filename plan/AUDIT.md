@@ -34,6 +34,13 @@
 
 ## Pending
 
+### [ ] [tests] `spikes.engine.test.ts:272`: The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds… (PR #2497 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2497 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2497#issuecomment-8179011649). `axiomancer-mechanics/src/Combat/e2e/spikes.engine.test.ts:272`: [tests] The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds term) has no test that fails if it is wrong: the only valuation assertions are `> 0` and `< 6`. The ticked A10 and A11 lines are real (both files fail on the parent and pass on the head).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [loop-call] THORNS is much stronger against a foe that rarely attacks (346.7, lane 7, 2026-12-29)
 - category: gap
 - impact: 5

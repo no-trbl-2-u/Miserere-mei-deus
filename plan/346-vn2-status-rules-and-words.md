@@ -167,8 +167,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 - **A7** INFERNO 3 laid by a card burns the foe 3, 2, 1 and you nothing; Burn Together's PAID line burns you as printed; its FREE line does not.
 - **A8** Douse the Flames, Spit Fire, Boil to Steam and Hurl Your Fire read only the INFERNO on you.
 - **A9** Self-Immolation is an Elementalist reward, prints and does both its lines, and is refused when its SACRIFICE cannot be paid; it wears T's picture, with no flat edge or stray sliver showing in the hand or opened.
-- **A10** THORNS 3 hit three times in one move answers 3, 2, 1 and ends; THORNS not hit does not drop.
-- **A11** No player-facing text says BRINE for the effect; BRITTLE 3 cuts GUARD gains by 3, then 2, then 1 on following turns.
 - **A12** Playing a chosen DISCARD asks for the card and discards that one; backing out restores hand and die; a line that says "at random" does not ask.
 - **A13** A Barnacle can be discarded for no VITAE and is in the discard pile after; paid off or knocked off it is in EXILE.
 - **A14** The bots choose their discards and no simulated run sticks.
@@ -186,7 +184,7 @@ One, with its default above: three wordings (#3).
 
 ## Chunks
 
-Measure: 20 open · 1 closed · next A22
+Measure: 18 open · 3 closed · next A22
 
 - [ ] **346.2** "=" becomes "1×" on 18 cards · M · closes A2 · needs —
   - alias: VN2b
@@ -203,9 +201,6 @@ Measure: 20 open · 1 closed · next A22
 - [ ] **346.6** Self-Immolation, the Elementalist's 31st card · S · closes A9 · needs 346.5
   - alias: VN2f
   - Content from T's words and T's picture; T merges.
-- [ ] **346.7** THORNS drops when hit, BRINE becomes BRITTLE · M · closes A10, A11 · needs —
-  - alias: VN2g
-  - Rules change: T merges.
 - [ ] **346.8** The engine takes a chosen DISCARD, and a Barnacle can go · L · closes A13, A14 · needs —
   - alias: VN2h
   - A play carries the chosen cards; the bots choose; two cards print "at random". Rules change: T merges.
@@ -214,12 +209,12 @@ Measure: 20 open · 1 closed · next A22
 - [ ] **346.10** The EXILE pile · M · closes A15 · needs 346.8
   - alias: VN2j
   - The selector, the button, the list, and Rummage skipping Curses.
-- [ ] **346.11** The new definitions · M · closes A16 · needs 346.3, 346.4, 346.5, 346.7, 346.8, 346.10
+- [ ] **346.11** The new definitions · M · closes A16 · needs 346.3, 346.4, 346.5, 346.8, 346.10
   - alias: VN2k
   - Last of the words, so each is true when it ships. Until then a rule chunk edits the row it makes false.
 - [ ] **346.12** The Bone look for Curses · M · closes A17 · needs —
   - alias: VN2l
-- [ ] **346.13** Turns on cards and marks on badges · M · closes A18 · needs 346.4, 346.5, 346.7
+- [ ] **346.13** Turns on cards and marks on badges · M · closes A18 · needs 346.4, 346.5
   - alias: VN2m
 - [ ] **346.16** One-time effects get a dotted icon · M · closes A21 · needs 346.13
   - alias: VN2p
