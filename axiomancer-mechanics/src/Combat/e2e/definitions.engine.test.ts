@@ -588,8 +588,8 @@ describe('SHOCK: "When dealt damage from DEAL, take additional damage equal to S
         const base = open([HIT(1)]);
         const s = {
             ...base,
-            enemy: { ...base.enemy, effects: [{ effectId: 'debuff_shock', intensity: 2, remainingDuration: -1, appliedAtRound: 1 }] },
-        } as CombatEncounterState;
+            enemy: { ...base.enemy, effects: [{ effectId: 'debuff_shock', intensity: 2, remainingDuration: -1, appliedAt: 1, tier: 1 as const }] },
+        };
         expect(dealt(cast(s, 'df-deal-8').events)).toEqual([10]);
         const f = resolveThreatPhase(cast(s, 'df-thorns-3').state, rng);
         expect(f.events.flatMap(e => (e.kind === 'spike-struck' ? [e.amount] : []))).toEqual([4]);
