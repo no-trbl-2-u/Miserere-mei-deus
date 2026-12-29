@@ -41,6 +41,7 @@ const CARDS: Card[] = [
     card('sb-thorns', (c) => { c.thorns(3, { exact: true }); }),
     card('sb-reflect', (c) => c.reflect(50)),
     card('sb-discard', (c) => { c.thorns(1, { exact: true }); }, (c) => { c.discardRandom(2); c.thorns(1, { exact: true }); }),
+    card('sb-choose', (c) => { c.thorns(1, { exact: true }); }, (c) => { c.discard(1); c.thorns(1, { exact: true }); }),
     card('sb-retrieve', (c) => c.retrieve(1)),
 ];
 
@@ -150,6 +151,14 @@ describe('the spikes in the log', () => {
         const texts = selectCombatLogHistory(s).map((l) => l.text);
         expect(texts).toContain('Your THORNS 3.');
         expect(texts).toContain(`You discard ${ids[0]} and ${ids[1]} at random.`);
+    });
+
+    it('a chosen discard logs its card and not "at random"', () => {
+        const s = encounter(['sb-choose', 'grey-ward', 'grey-strike']);
+        const r = playCombatCard(s, { uid: 'h0' }, true, 'w', undefined, undefined, undefined, ['h2']);
+        const texts = selectCombatLogHistory(r.state).map((l) => l.text);
+        expect(texts).toContain('You discard Blow.');
+        expect(texts.filter((t) => t.includes('at random'))).toEqual([]);
     });
 
     it('names the card a RETRIEVE brings back', () => {

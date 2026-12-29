@@ -197,5 +197,20 @@
     "used_by": [
       "assets/images/cards/index.ts"
     ]
+  },
+  {
+    "generated_by": "acquisition",
+    "date": "2026-12-29",
+    "tool": "scripts/ingest-art.mjs (sharp) — ungraded",
+    "post_process": "longest edge <= 640px, WebP q44",
+    "license": "T's own commission (open source, T, 2026-10-29, D115)",
+    "covers": [
+      "el-e-11n.webp"
+    ],
+    "source": "Self-Immolation, the Elementalist's 31st card: master art-department/masters/cards/elementalist/self-immolation.png (its record beside it); cropped to the painting only, box x 98-924, y 154-860 (826 x 706, the hand card window's 1.17 shape; the flat top edge of the flames is the top row, the faint sliver at y 863-869 and the inner-square edge at x 154 are outside), then encoded here. Nothing repainted.",
+    "artist": "T (ChatGPT image generation, selected by T, 2026-12-28)",
+    "used_by": [
+      "assets/images/cards/index.ts"
+    ]
   }
 ]

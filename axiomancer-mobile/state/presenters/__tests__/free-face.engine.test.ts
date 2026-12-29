@@ -64,9 +64,9 @@ describe('freeFace over every lane card', () => {
     const named = (...marks: FreeFace['mark'][]): string[] =>
         faces.filter((f) => marks.includes(f.face.mark)).map((f) => f.name);
 
-    it('splits the 103 into 27 glyph, 47 tile, 28 hex and multiplier, 1 waiting', () => {
-        expect(LANE_CARDS).toHaveLength(103);
-        expect(named('glyph')).toHaveLength(27);
+    it('splits the 104 into 28 glyph, 47 tile, 28 hex and multiplier, 1 waiting', () => {
+        expect(LANE_CARDS).toHaveLength(104);
+        expect(named('glyph')).toHaveLength(28);
         expect(named('tile')).toHaveLength(47);
         expect(named('hex', 'multiplier')).toHaveLength(28);
         expect(named('waiting').sort()).toEqual([...WAITING].sort());

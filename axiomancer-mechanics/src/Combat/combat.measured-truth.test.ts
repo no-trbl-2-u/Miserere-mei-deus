@@ -228,10 +228,10 @@ describe('the sampled deck families (EM1 A2, A3)', () => {
                 for (const c of draw) expect(pool.has(c), c).toBe(true);
             }
         }
-        expect((report.decks['elementalist~20of30'] as MeasuredTruthFamily).poolSize).toBe(30);
+        expect((report.decks['elementalist~20of30'] as MeasuredTruthFamily).poolSize).toBe(31);
         expect((report.decks['defender~20of30'] as MeasuredTruthFamily).poolSize).toBe(30);
         expect((report.decks['merciful~20of30'] as MeasuredTruthFamily).poolSize).toBe(29);
-        expect((report.decks['mixed~20of60'] as MeasuredTruthFamily).poolSize).toBe(60);
+        expect((report.decks['mixed~20of60'] as MeasuredTruthFamily).poolSize).toBe(61);
     });
 
     it('a family cell is the median of its draws, bracketed by its range', () => {
