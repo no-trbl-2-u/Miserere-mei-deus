@@ -34,7 +34,7 @@ const hourglass = (id: string) => within(chip(id)).queryByTestId('effect-mark-ho
 const arrow = (id: string) => within(chip(id)).queryByTestId('effect-mark-grows');
 
 describe('the marks on the badges', () => {
-    it.each(['weather-foe-inferno', 'weather-blizzard', 'spike-thorns', 'enemy-word-brine'])('%s is plain', (id) => {
+    it.each(['weather-foe-inferno', 'weather-blizzard', 'spike-thorns', 'enemy-word-brittle'])('%s is plain', (id) => {
         render(<EffectChips effects={chips} />);
         expect([hourglass(id), arrow(id), edge(id)]).toEqual([null, null, undefined]);
     });
