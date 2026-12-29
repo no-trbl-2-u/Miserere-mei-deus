@@ -39,10 +39,27 @@ const DEFINITIONS: Record<string, string> = {
     TEMPER: 'Turn a mana face into a BOON face. Upgrade acquired at the Blacksmith.',
 };
 
+/**
+ * Rows the engine does not keep, shipped as written and parked for T (spec 346
+ * A16 is not met). Each is proven by an `UNTRUE:` test in the mechanics file
+ * `src/Combat/e2e/definitions.engine.test.ts`.
+ */
+const UNTRUE: Readonly<Record<string, string>> = {
+    PIP: 'lane cards ignore a die\'s pips',
+    SCOUR: 'BLIZZARD and MERCY are never removed',
+    FROZEN: 'a grey card\'s DEAL neither doubles nor spends it',
+    BLIZZARD: 'no drop at the end of the round it was first laid',
+    VULNERABLE: 'on you it caps at 30%',
+    UNBROKEN: 'the clause pays at the start of your next turn',
+};
+
 const titleCase = (word: string): string => word.charAt(0) + word.slice(1).toLowerCase();
 
 describe('the glossary reads as the definitions table', () => {
-    it.each(Object.entries(DEFINITIONS))('%s', (word, definition) => {
+    const rows = Object.entries(DEFINITIONS).map(([word, definition]) =>
+        [UNTRUE[word] ? `${word} (untrue of the engine: ${UNTRUE[word]})` : word, word, definition] as const);
+
+    it.each(rows)('%s', (_name, word, definition) => {
         expect(keywordGloss(titleCase(word))).toBe(definition);
     });
 
