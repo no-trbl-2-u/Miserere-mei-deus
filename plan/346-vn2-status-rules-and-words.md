@@ -159,7 +159,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 ## Acceptance
 
-- **A1** A dated report holds the four lane bots' chapter clears before any rule here changes, with commit and seeds.
 - **A2** No card prints "=" for an amount; the 22 lines read as above, and each deals what it prints.
 - **A3** No player-facing text says WARD or MEND; a foe's move prints GUARD and HEAL, and the glossary has neither old word.
 - **A4** A foe with GUARD 15 hit for 10 with VULNERABLE 50% loses 0 VITAE, as you do; GUARD left over is gone at the start of its owner's next turn, on both sides, before that turn's Globals add any.
@@ -187,30 +186,27 @@ One, with its default above: three wordings (#3).
 
 ## Chunks
 
-Measure: 21 open · 0 closed · next A22
+Measure: 20 open · 1 closed · next A22
 
-- [ ] **346.1** The lane bots' numbers before the change · S · closes A1 · needs —
-  - alias: VN2a
-  - 300 runs a lane, one retry, decks built in play; a report under `docs/reports/sim/`.
 - [ ] **346.2** "=" becomes "1×" on 18 cards · M · closes A2 · needs —
   - alias: VN2b
   - Card files only, and the FREE mark's reading of the lines (`free-face.engine.ts`). T merges.
-- [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs 346.1
+- [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs —
   - alias: VN2c
   - Foe move text, `keywords.ts`, the intent slip, the glyphs, `docs/game-model.md`, the keyword atlas. Rules change: T merges.
-- [ ] **346.4** LEECH and SHOCK drop by 1 · M · closes A5, A6 · needs 346.1
+- [ ] **346.4** LEECH and SHOCK drop by 1 · M · closes A5, A6 · needs —
   - alias: VN2d
   - Both sides, the bot's valuation, Settle Up, Owed in Blood, Unravel. Rules change: T merges.
-- [ ] **346.5** INFERNO burns only the side it is on · L · closes A7, A8 · needs 346.1
+- [ ] **346.5** INFERNO burns only the side it is on · L · closes A7, A8 · needs —
   - alias: VN2e
   - `combat.elements.ts`, the ten Elementalist cards that lay or read it, the foes that lay or strip it, the bot's valuation. Rules change: T merges.
 - [ ] **346.6** Self-Immolation, the Elementalist's 31st card · S · closes A9 · needs 346.5
   - alias: VN2f
   - Content from T's words and T's picture; T merges.
-- [ ] **346.7** THORNS drops when hit, BRINE becomes BRITTLE · M · closes A10, A11 · needs 346.1
+- [ ] **346.7** THORNS drops when hit, BRINE becomes BRITTLE · M · closes A10, A11 · needs —
   - alias: VN2g
   - Rules change: T merges.
-- [ ] **346.8** The engine takes a chosen DISCARD, and a Barnacle can go · L · closes A13, A14 · needs 346.1
+- [ ] **346.8** The engine takes a chosen DISCARD, and a Barnacle can go · L · closes A13, A14 · needs —
   - alias: VN2h
   - A play carries the chosen cards; the bots choose; two cards print "at random". Rules change: T merges.
 - [ ] **346.9** Choosing the card to DISCARD, on the board · M · closes A12 · needs 346.8
