@@ -42,6 +42,7 @@ import {
     ironSurgeReading, weaponLibrary, armorLibrary,
     // The Barnacle prints its own price and rule.
     BARNACLE_ID,
+    exiledCards,
 } from '@mechanics';
 // The keep causeway (phase EN1l): the toll button and the TOLL and TIDE chips.
 import {
@@ -444,6 +445,41 @@ export const SECOND_DIE_COPY = {
     returnA11y: (colour: string) => `Take the ${colour} die back`,
 } as const;
 
+/** The words of the DISCARD choice, asked on the board before the line resolves. */
+export const DISCARD_PICK_COPY = Object.freeze({
+    title: (left: number) => `DISCARD ${left}: touch a card`,
+    back: 'Take it back',
+    pickA11y: (name: string) => `DISCARD ${name}`,
+    cannotA11y: (name: string) => `${name} cannot be discarded`,
+});
+
+export interface DiscardPickVM {
+    /** The card being played, whose line asks. */
+    playedName: string;
+    title: string;
+    /** Every other card in hand, in hand order. */
+    cards: { card: CombatCardVM; pickable: boolean; picked: boolean }[];
+}
+
+/**
+ * The hand as a DISCARD choice: which cards may go (`uids`, the engine's) and
+ * which are chosen so far.
+ *
+ * @example discardPickVM(vm.hand, 'c3', { count: 1, uids: ['c1'] }, []).title // 'DISCARD 1: touch a card'
+ */
+export function discardPickVM(
+    hand: readonly CombatCardVM[], playedUid: string,
+    choice: { count: number; uids: readonly string[] }, picked: readonly string[],
+): DiscardPickVM {
+    return {
+        playedName: hand.find((c) => c.uid === playedUid)?.name ?? '',
+        title: DISCARD_PICK_COPY.title(choice.count - picked.length),
+        cards: hand.filter((c) => c.uid !== playedUid).map((card) => ({
+            card, pickable: choice.uids.includes(card.uid), picked: picked.includes(card.uid),
+        })),
+    };
+}
+
 export type CombatCardKind =
     | 'dot' | 'stun' | 'guard' | 'weaken' | 'inert'
     | 'vulnerable'   // debuff_vulnerable / debuff_vulnerability_* — foe takes +N% damage
@@ -737,6 +773,8 @@ export interface CombatViewModel {
     discardCount: number;
     /** Discard-pile card ids + names, for the REPRISE songbook picker. */
     discardCards: { id: string; name: string }[];
+    /** The EXILE pile, oldest first, one face per copy; each `uid` is unique in the list. */
+    exileCards: CombatCardVM[];
     /** The momentum chain chip. */
     momentumV2: CombatMomentumV2VM;
     /** The die-gear rail. */
@@ -2884,6 +2922,8 @@ export function buildCombatViewModel(state: CombatEncounterState, seen: SeenDang
         deckCount: state.drawPile.length,
         discardCount: state.discard.length,
         discardCards: state.discard.map((id) => ({ id, name: getCardById(id)?.name ?? id })),
+        exileCards: rewardCardVMs(exiledCards(state), state.player.baseStats)
+            .map((card, i) => ({ ...card, uid: `exile-${i}` })),
         momentumV2: momentumV2VM(state),
         dieGear: dieGearRailVM(state),
         globals: globalsVM(state),

@@ -10,7 +10,8 @@
  *                 included: its LEECH first, then its INFERNO, then its
  *                 STORM, then its newest affliction (VULNERABLE and the rest).
  *   BRITTLE n       each GUARD you gain is cut by n until the end of your next
- *                 turn (it fades at the start of the foe's next turn).
+ *                 turn (it drops by 1 at the end of the foe's turn, not
+ *                 counting the turn that laid it).
  *   TANGLE n      your next n cards cannot use their FREE line: a FREE play is
  *                 refused, each landed PAID play counts one off, and what is
  *                 left fades at the start of the foe's next turn.

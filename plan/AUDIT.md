@@ -48,6 +48,40 @@
 
 ## Pending
 
+### [ ] [finding] `combat.encounter.types.ts:243`: `EnemyThreatEffect.brittle` doc still says "until the end of your next turn" with no drop-by-1… (PR #2517 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2517 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2517#issuecomment-8190172913). `axiomancer-mechanics/src/Combat/combat.encounter.types.ts:243`: [a2:logic][a2:seams][control] `EnemyThreatEffect.brittle` doc still says "until the end of your next turn" with no drop-by-1 timing, although the ticked AUDIT row names this threat-effect doc; it now disagrees with the updated `EnemyMove.brittle` doc. The comment-only edits otherwise match `enemyWordsFoeTurnEnd`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `CombatBoard.tsx:1602`: On the unstaged `play` path (verdict `play`, no die can power the card), the card being played is… (PR #2512 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2512 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2512#issuecomment-8188012582). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1602`: [a1:logic][control] On the unstaged `play` path (verdict `play`, no die can power the card), the card being played is not in `stagedSet`, so `fan` keeps it. It takes a slot in the spread (`n`) and shows as a grey "cannot be discarded" card, while the prompt names it as the card being paid for. Exclude `ask.uid` from `fan` when it is not staged.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [content] measured drift: 2 cells moved, ea6dd7296 to c28187f77
+- issue: #2513
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run of 2026-12-29 moved these past the thresholds (`docs/reports/measured/history.jsonl`, `latest.md`):
+  | fight | deck | spread | metric | before | after |
+  |---|---|---|---|---|---|
+  | bw-k2/saint-beneath | defender | even | winRate | 66% | 80% |
+  | bw-k2/saint-beneath | defender | body-mind | winRate | 67% | 78% |
+- commits: in `ea6dd7296..c28187f77`, these touched `axiomancer-mechanics/src/`:
+  - 1b135e5aa test(combat): hold every bot to handing the engine its discard (346.8)
+  - 601753db4 fix(combat): a hand card's PAID line is sized by its real letters (346.8)
+  - bb72f897d measured: the Chapter 2-4 search record under the new LEECH and SHOCK
+  - 599caec1b rules: the lengthened next status covers BLIZZARD and STORM (346.4)
+  - b9b15de5b rules: LEECH and SHOCK are one number that drops by 1 (346.4)
+  - 5c43b26eb test: choosing a DISCARD, the refusals, the Barnacle's ways out and the bots
+  - 855204122 feat: a play carries the cards chosen for its DISCARD, and a Barnacle can go
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits above and add what it finds here, nothing more.
+
 ### [ ] [content] The SHOCK definition and two comments read looser than the engine (#2505 review LOWs, 2026-12-29)
 - category: content
 - impact: 3
@@ -124,19 +158,21 @@
 - ease: 5
 - next: After main moved, the `claude[bot]` merge of main into three open `loop:pr` branches dropped code: `discard-choice.engine.test.ts` failed on #2495, content-drift on #2501, and merge `2198bfac` on #2493 removed both sides of six conflicts (the INFERNO chip's span line stayed lost, with no failing test seen for it). The named tests only caught it after the push. Make `scripts/pr-resolve.mjs`'s resolve step check the merge before pushing: run the PR's own tests, and fail on a conflict hunk where neither side's lines survive.
 
-### [ ] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
+### [x] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `docs/card-voice.md:165`: [a1:logic][a2:seams] The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now rejects `=` and says to print `1×`. Lines 10, 108, 110 and 137 of the same guide also still describe `=` as live wording.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the stale `=` wording now reads `1×` in the voice guide and the TWO HEXAGONS glossary.
 
-### [ ] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
+### [x] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mobile/state/combat/keywords.ts:234`: [a1:logic][control] The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. No card prints `=` now, so the shipped help text describes wording that no longer exists.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the stale `=` wording now reads `1×` in the voice guide and the TWO HEXAGONS glossary.
 
 ### [ ] [tests] `card-rules.test.ts:249`: The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the… (PR #2496 review, 2026-12-29)
 - category: tests
@@ -165,7 +201,7 @@
 - ease: 3
 - next: T's call, a measurement and not a gate; change no number without T. THORNS now drops only when hit, so it holds through the Saint Beneath's two ordinary moves that do not attack. The plain elementalist bot went 162 to 214 clears in 300 (seed 1): its THORNS damage to that boss went from 15,153 to 35,019. BRITTLE alone clears 168, THORNS alone 215 (#2497 body). Raise it with 346.14's report.
 
-### [ ] [LOW] Comments still give BRINE's old timing, and the narrative extract still says BRINE (review of #2497, 346.7)
+### [x] [LOW] Comments still give BRINE's old timing, and the narrative extract still says BRINE (review of #2497, 346.7)
 - category: docs
 - impact: 2
 - ease: 8
@@ -2560,10 +2596,25 @@
 - ease: 6
 - next: The Collier reads under his 25% grey floor. At 6,000 fights a seed (1 and 10001) he was at 22.8% and 21.6% before INFERNO's one-side rule and is at 21.7% and 20.6% after it, since his Smother (INFERNO 3 on both sides) now burns you for all 3; the 600-fight test read him inside the band by luck. No number moved: his test in `axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts` allows 1 point under at 600. Search his numbers again once every spec 346 rule is in, with more fights a seed, then drop the slack. ([loop-call] for T.)
 
-### [ ] [ui] The hand clips a long PAID line's last words, "INFERNO 3 on you" among them (346.5, 2026-12-29)
+### [ ] [ui] 18 hand cards still lose the end of their PAID line (346.5, 346.8, 2026-12-29)
 - category: ui
 - impact: 6
+- ease: 3
+- detail: #2495 sizes the 120 px hand face by the fonts' real letter widths, so 27 base cards that lost words now print whole at 8 to 9.5 px (Briar Surge, Shield Bash, Burn Together among them). Checked in Chromium at 375 wide, 2x: 45 of 123 base cards were cut before, 18 are now, and the same for their upgrades. The 18 need less than 8 px: Returned Twofold, Shared Wound, Uneven Trade, Pinpricks, Raised Stakes, Crimson Pact, Not Yet, Feeding Mark, Hurl Your Fire, Bind the Three, Boil to Steam, Read the Elements, Pin with Lightning, Spit Fire, Cracking Swing, Spiked Shell, Deep Well, Stay the Hand. The ones opened there read whole.
+- next: [loop-call] left at their old size for T: shorter words, a taller ledger (a fourth row), or a size under 8 px. `paidLineFit` (`axiomancer-mobile/state/presenters/paid-line.engine.ts`) is where the size is set.
+
+### [ ] [ui] The lifted DISCARD hand on a phone, on a turned screen and on a narrow one (#2512 review LOWs, 2026-12-29)
+- category: ui
+- impact: 5
+- ease: 5
+- detail: (1) the pick `Pressable` sits inside the hand card's `GestureDetector`, which stays attached while a choice is open, and the lifted cards stand outside the dock's bounds, so a native touch may not land; only the web build was run. (2) The spread is measured once when the choice opens, so a resize or rotation leaves the lifted cards off-centre until it closes. (3) `minWidth: 116` on "Take it back" (`DiscardPicker.tsx`) overlaps the staged card when the content is under about 336 px wide.
+- next: 346.15 is T's phone pass: check that one touch on a lifted card discards it. If it does not, detach the gesture while a choice is open. Then measure again on a width change.
+
+### [ ] [rules] A RETRIEVE can hand back a Barnacle you discarded (#2495 review LOW, 2026-12-29)
+- category: rules
+- impact: 3
 - ease: 7
-- next: `paidLineFit` (`axiomancer-mobile/state/presenters/paid-line.engine.ts`) sizes the 120 px hand face with narrower letter widths than the faces that print, so a line can wrap to a fourth row and lose it. Seen in the web build at 375 wide: Burn Together loses "you" and Hurl Your Fire the end of "+ the foe's STORM"; both print whole on the opened card. Shield Bash, Cracking Swing, Shatter the Frost, Encase in Ice, Double-Edged and Bloodletting go past three rows by the same measure, and did before. Asking the measured widths (`paidLineRows(..., true)`) to fit three rows too prints them whole at 8 or 9 px; those seven cards are pinned at 10 px in `paid-line.engine.test.ts`, so the size is T's call. The opened card prints the whole line. ([loop-call] for T.)
+- detail: `retrieve()` in `combat.card-program.ts` picks at random from the whole discard pile, and since 346.8 a Barnacle can be in it. Neither spec 346 nor the PR says whether RETRIEVE should skip it.
+- next: [loop-call] kept as it is, since a discarded Barnacle can be drawn again anyway. If T says skip it, filter Curses as 346.10 does for Rummage.
 
 ## Done
