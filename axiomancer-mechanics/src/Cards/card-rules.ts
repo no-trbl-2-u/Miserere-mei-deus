@@ -592,7 +592,8 @@ const RETIRED_FORMS: readonly (readonly [RegExp, string])[] = [
     [/\bat random\b/i, '"at random"'],
     [/\bon the foe\b/i, '"on the foe"'],
     [/\byou and the foe\b|\bboth sides\b/i, '"you and the foe" or "both sides"'],
-    [/\bequal to\b/i, '"equal to" (print =)'],
+    [/\bequal to\b/i, '"equal to" (print 1×)'],
+    [/=/, '"=" (print 1×)'],
     [/\bEXILE\s+this card\b/i, '"EXILE this card" (EXILE stands alone)'],
     [/\bgain\s+(\d+|X|n)\b/i, '"gain N" before a keyword (print KEYWORD N)'],
     [/\bVULNERABLE\s*\+/, '"+" before a VULNERABLE percent'],
@@ -609,7 +610,7 @@ const FACE_LOGIC_WORDS: ReadonlySet<string> = new Set([
     'or', 'at', 'if', 'has', 'half', 'for', 'each', 'twice', 'after', 'turn', 'turns',
     'when', 'start', 'of', 'spend', 'all',
     'this', 'next', 'last', 'is', 'not', 'while', 'to', 'from', 'in', 'with', 'only', 'more', 'less',
-    'over', 'below', 'max', 'go', 'its', 'deals', 'on', '+',
+    'over', 'below', 'max', 'go', 'its', 'deals', 'on', 'and', '+',
 ]);
 
 /** Content words honestly part of a card's own wording, closed like the
@@ -627,8 +628,8 @@ const FACE_CONTENT_WORDS: ReadonlySet<string> = new Set([
 /** Capitalised words that are a number or an entity, not a keyword. */
 const FACE_UPPER_NON_KEYWORDS: ReadonlySet<string> = new Set(['X', 'VITAE']);
 
-/** A number token: `6`, `75%`, `+2`, `2×`, `X`, `+X`, or the `=` that copies a value. */
-const FACE_NUMBER_RE = /^(?:\+?\d+%?|\d+×|\+?X|=)$/;
+/** A number token: `6`, `75%`, `+2`, `2×`, `X`, `+X`. */
+const FACE_NUMBER_RE = /^(?:\+?\d+%?|\d+×|\+?X)$/;
 
 /** A line's words: punctuation (`,` `;` `:` `.` and brackets) parts them. */
 const faceWords = (text: string): string[] => text.split(/[\s,;:.()]+/).filter(Boolean);
@@ -666,10 +667,10 @@ function faceLineIssues(line: FaceLine, keywords: ReadonlySet<string>): string[]
 /**
  * The face grammar (T, 2026-11-01; `docs/card-voice.md`). Every printed line
  * (`faceLines`) names only keywords in capitals, numbers (`6`, `75%`, `+2`,
- * `2×`, `X`, `=`), the entities (you, your, the, foe, foe's, hand, VITAE) and
+ * `2×`, `X`), the entities (you, your, the, foe, foe's, hand, VITAE) and
  * the closed logic words (or, at, if, has, half, for, each, twice, after,
  * turn, turns, when, start, of, spend, all, this, next, last, is, not, while,
- * to, from, in, with, only, more, less, over, below, max, go, its, deals, on, `+` between two
+ * to, from, in, with, only, more, less, over, below, max, go, its, deals, on, and, `+` between two
  * values, and `,` `;` `:` `.`), plus the closed content list (`FACE_CONTENT_WORDS`:
  * `spent` and the card nouns and verbs T approved on 2026-11-01). A line fails on any
  * retired form (`RETIRED_FORMS`, and a duration on a Global's line) and on
@@ -704,7 +705,7 @@ const VERB_KEYWORD: Readonly<Record<string, string>> = {
 const ORDER_KEYWORDS: ReadonlySet<string> = new Set(Object.values(VERB_KEYWORD));
 
 /** A word that makes the keyword after it a value read, not a step:
- *  `= your GUARD`, `the foe's BLIZZARD`, `the foe has INFERNO`, `for each BLIZZARD`. */
+ *  `1× your GUARD`, `the foe's BLIZZARD`, `the foe has INFERNO`, `for each BLIZZARD`. */
 const REFERENCE_LEAD: ReadonlySet<string> = new Set(['your', "foe's", 'has', 'each']);
 
 /** The steps a printed line takes, in text order: each keyword the program

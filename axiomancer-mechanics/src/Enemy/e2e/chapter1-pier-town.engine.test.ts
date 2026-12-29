@@ -77,7 +77,7 @@ function foeTurn(s: CombatEncounterState): { lost: number; next: CombatEncounter
 const cards = (n: number) => Array.from({ length: n }, (_u, i) => ({ uid: `h${i}`, cardId: 'qa-en1g-free' }));
 const s4 = (n: number) => scaleMoveNumber(n, 4, PHASES_AUTHORED_LEVEL.normal);
 const s5 = (n: number) => scaleMoveNumber(n, 5, PHASES_AUTHORED_LEVEL.normal);
-const noWords = { ward: 0, brine: 0, leechTurns: 0, leechPotency: 0 };
+const noWords = { ward: 0, brittle: 0, leechTurns: 0, leechPotency: 0 };
 
 /** Every foe's phases as `kind name` lines, and its DANGER. */
 function shape(foe: Enemy): { moves: string[][]; dangers: (string | undefined)[] } {
@@ -88,7 +88,7 @@ function shape(foe: Enemy): { moves: string[][]; dangers: (string | undefined)[]
 }
 
 describe('A10 — the four foes play exactly the Appendix', () => {
-    it('the Brine-Widow: Throw the Salt at 30%, Keening\'s BRINE rises to 5', () => {
+    it('the Brine-Widow: Throw the Salt at 30%, Keening\'s BRITTLE rises to 5', () => {
         expect(shape(BrineWidow)).toEqual({
             moves: [
                 ['attack Salt the Wound', 'attack Keening', 'defend Black Veil', 'status Mourning'],
@@ -96,8 +96,8 @@ describe('A10 — the four foes play exactly the Appendix', () => {
             ],
             dangers: [undefined, 'danger Throw the Salt'],
         });
-        expect(BrineWidow.phases![0].moves[1].brine).toBe(3);
-        expect(BrineWidow.phases![1].moves[1].brine).toBe(5);
+        expect(BrineWidow.phases![0].moves[1].brittle).toBe(3);
+        expect(BrineWidow.phases![1].moves[1].brittle).toBe(5);
     });
 
     it('the Lamprey-Knot: Unravel at 30%, Writhe rises to 4 hits', () => {
@@ -149,7 +149,7 @@ describe('A10 — the four foes play exactly the Appendix', () => {
             expect(foe.stages).toEqual([]);
         }
         const words = (foe: Enemy) => new Set((foe.phases ?? []).flatMap(p => [...p.moves, ...(p.danger ? [p.danger] : [])]).flatMap(moveKeywords));
-        expect([...words(BrineWidow)].sort()).toEqual(['brine', 'vulnerable', 'ward']);
+        expect([...words(BrineWidow)].sort()).toEqual(['brittle', 'vulnerable', 'ward']);
         expect([...words(LampreyKnot)].sort()).toEqual(['leech', 'mend', 'ward']);
         expect([...words(CurfewRinger)].sort()).toEqual(['tangle', 'ward']);
     });
@@ -188,11 +188,11 @@ describe('the Brine-Widow\'s riders (level 4)', () => {
         expect(threatHits(burning)).toEqual([s4(5) * 2]);
     });
 
-    it('Keening: 4 and BRINE 3, then BRINE 5 in its second phase', () => {
+    it('Keening: 4 and BRITTLE 3, then BRITTLE 5 in its second phase', () => {
         const first = foeTurn(at(widow, 'Keening'));
         expect(first.lost).toBe(s4(4));
-        expect(first.next.enemyWords?.brine).toBe(s4(3));
-        expect(foeTurn(at(widow, 'Keening', 1)).next.enemyWords?.brine).toBe(s4(5));
+        expect(first.next.enemyWords?.brittle).toBe(s4(3));
+        expect(foeTurn(at(widow, 'Keening', 1)).next.enemyWords?.brittle).toBe(s4(5));
     });
 
     it('Black Veil: WARD 6, and your HEAL is halved until its next turn', () => {
