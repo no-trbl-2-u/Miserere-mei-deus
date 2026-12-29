@@ -1344,7 +1344,7 @@ export function CombatEncounterPanel({
                                     <View key={e.effectId} style={styles.pilgrimRow}>
                                         <Text style={[styles.pilgrimRowIcon, { color: e.glyph.color }]}>{e.glyph.glyph}</Text>
                                         <View style={{ flex: 1 }}>
-                                            <Text style={[styles.pilgrimRowName, { color: e.glyph.color }]}>{e.glyph.label}  ·  ×{e.intensity} · {e.duration} turns</Text>
+                                            <Text style={[styles.pilgrimRowName, { color: e.glyph.color }]}>{e.glyph.label}  ·  ×{e.intensity}{e.duration > 0 ? ` · ${e.duration} turns` : ''}</Text>
                                             {e.gloss ? <Text style={styles.pilgrimRowDef}>{e.gloss}</Text> : null}
                                         </View>
                                     </View>

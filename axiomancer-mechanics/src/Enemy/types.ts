@@ -233,8 +233,8 @@ export interface EnemyMove {
     /** VULNERABLE on you: you take `pct`% more from its next `turns` attacks.
      *  Neither number scales with level. */
     vulnerable?: { pct: number; turns: number };
-    /** LEECH n on you, at the authored level: adds 3 turns and n to the
-     *  potency; at the start of your turn you lose the potency and it heals that much. */
+    /** LEECH n on you, at the authored level: adds n to your
+     *  LEECH; at the start of your turn you lose that much, it heals the same, and LEECH drops by 1. */
     leech?: number;
     /** TANGLE n: your next n cards cannot use their FREE line (a count, not scaled by level). */
     tangle?: number;
@@ -242,7 +242,7 @@ export interface EnemyMove {
     undertow?: 'heart' | 'body' | 'mind' | 'random' | readonly ['heart' | 'body' | 'mind', 'heart' | 'body' | 'mind'];
     /** BARNACLE n: n Barnacle Curses join your hand (a count, not scaled by level). */
     barnacle?: number;
-    /** SHOCK n: each DEAL against you deals n more, per hit, for 3 turns (a count, not scaled by level). */
+    /** SHOCK n: each DEAL against you deals n more, per hit; drops by 1 at the end of the foe's turn (a count, not scaled by level). */
     shock?: number;
     /** UNBROKEN: on a WARD move, what pays out at the start of your next turn
      *  if any of the WARD is left when your turn ends. See {@link UnbrokenPayout}. */
@@ -276,7 +276,7 @@ export interface EnemyMove {
  *   double-if-status         the hit doubles if you carry any status (an affliction, LEECH or INFERNO).
  *   veil                     until its next turn, your HEAL is halved.
  *   strip-weather-hits       strips your THORNS, REFLECT and INFERNO, then one hit of `damage` per one stripped.
- *   leech-turns-damage       one hit of `damage` per turn of LEECH left on you, then the LEECH lets go.
+ *   leech-damage             one hit of `damage` per LEECH on you, then the LEECH lets go.
  *   engulf-hold              the next `cards` you play are HELD inside it (out of your discard) until its DANGER or its death.
  *   mirror-dealt             one hit of what you dealt it last turn, up to `cap`.
  *   copy-last-status         the last status you put on it lands on you.
@@ -375,7 +375,7 @@ export type EnemyMoveRider =
     | { kind: 'double-if-status' }
     | { kind: 'veil' }
     | { kind: 'strip-weather-hits'; damage: number }
-    | { kind: 'leech-turns-damage'; damage: number }
+    | { kind: 'leech-damage'; damage: number }
     | { kind: 'engulf-hold'; cards: number }
     | { kind: 'mirror-dealt'; cap: number }
     | { kind: 'copy-last-status' }
