@@ -5,8 +5,9 @@
  * (`plan/ballots/rehearsal-elementalist.md`, "as kept, with T's notes
  * applied"), at the sims' adjusted numbers (`plan/ballots/elementalist-sims.md`:
  * DEAL and INFERNO halved, STORM trimmed, M-07's VULNERABLE per STORM doubled).
- * Three sub-lanes of ten: Payoff (P), Engine (E) and Misc (M). Ids are
- * `el-<slot><option>`; T's own M-10 is `el-m-10n`. Each card carries its action
+ * Three sub-lanes of ten: Payoff (P), Engine (E) and Misc (M), and T's own
+ * Self-Immolation (T, 2026-12-28), the 31st card. Ids are `el-<slot><option>`;
+ * T's own cards are `el-m-10n` and `el-e-11n`. Each card carries its action
  * name (phase CA3e; the names table in `plan/phases/phase_CA3_lane_card_art.md`).
  *
  * A removable trial set (plan/revamp/cards.md → "The trial set"): this file
@@ -17,7 +18,7 @@
  *
  * Colour by job (the sims' table): a hit is red (body), a wall, heal or
  * utility card blue (mind), an affliction (the main payoff an element or
- * VULNERABLE) purple (heart). 9 red, 11 blue, 10 purple.
+ * VULNERABLE) purple (heart). 9 red, 11 blue, 11 purple.
  *
  * Numbers, until T's revisions:
  *   - DEAL, GUARD, HEAL and VULNERABLE print as number tokens and scale
@@ -71,6 +72,8 @@ interface Entry {
     rank?: CardRank;
     /** A Spell's PAID payoffs before the Spell law raised them (`Card.spellLawBaseline`). */
     spellLaw?: Readonly<Record<string, number>>;
+    /** The day the card joined the set, when it was not with the first 30. */
+    added?: string;
 }
 
 /** A start-of-turn Global: one effect, FREE or PAID. */
@@ -173,6 +176,10 @@ const ENTRIES: Entry[] = [
     { slot: 'E-10', option: 'c', name: 'Trade Elements', type: 'spell', color: BLUE, rank: 3, spellLaw: { draw: 1 }, program: u => ({
         free: L(`DRAW 1, STORM ${u.i(1)}`, c => { c.draw(1); c.storm(u.i(1)); }),
         paid: L("Swap 2 of the foe's elements, DRAW 2. EXILE", c => { c.swapElements(); c.draw(2); }, EX) }) },
+    // T's own card, words and numbers as T wrote them (2026-12-28). Its 12 is past the Spell step already.
+    { slot: 'E-11', option: 'new', name: 'Self-Immolation', type: 'spell', color: PURPLE, rank: 3, added: '2026-12-29', spellLaw: { inferno: 8 }, program: u => ({
+        free: L(`INFERNO ${u.i(3)}`, c => { c.inferno(u.i(3)); }),
+        paid: L(`SACRIFICE 10, INFERNO ${u.i(12)}. EXILE`, c => { c.sacrifice(10); c.inferno(u.i(12)); }, EX) }) },
 
     // ── MISC: related utility ────────────────────────────────────────────────
     { slot: 'M-01', option: 'a', name: 'Douse the Flames', type: 'skill', color: BLUE, rank: 3, program: () => ({
@@ -226,7 +233,7 @@ const ENTRIES: Entry[] = [
         c => { const s0 = c.q.storm; c.storm(u.i(1)); c.heal(0, { plus: s0 + u.i(1) }); }) },
 ];
 
-/** The card id of a slot: `el-p-01b`; T's own M-10 is `el-m-10n`. */
+/** The card id of a slot: `el-p-01b`; T's own cards end in `n` (`el-m-10n`). */
 const idOf = (e: Entry): string => `el-${e.slot.toLowerCase()}${e.option === 'new' ? 'n' : e.option}`;
 
 function toCard(e: Entry): Card {
@@ -240,7 +247,7 @@ function toCard(e: Entry): Card {
         program: e.program(upgradeScale(0)),
         programAt: e.program,
         ...(e.spellLaw ? { spellLawBaseline: e.spellLaw } : {}),
-        addedIn: ADDED,
+        addedIn: e.added ?? ADDED,
         tags: ['elementalist', 'trial'],
     };
 }
@@ -254,7 +261,7 @@ const slotId = (slot: string): string => {
     return idOf(e);
 };
 
-/** The Elementalist lane: the 30 cards, and the 20-card test deck. */
+/** The Elementalist lane: the 31 cards, and the 20-card test deck. */
 const ELEMENTALIST_LANE: CardLane = Object.freeze({
     id: 'elementalist',
     name: 'Elementalist',

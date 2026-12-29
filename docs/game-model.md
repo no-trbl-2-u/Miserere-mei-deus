@@ -42,11 +42,11 @@ the Expo app (`axiomancer-mobile`) presents it.
   `Cards/cards.library.ts` and comes out by deleting that line and the file
   (D75); saves drop removed card ids on load (`dropUnknownCardIds`).
   The Elementalist trial set (`ELEMENTALIST_SET`,
-  `Cards/library/elementalist.cards.ts`, Phase EL1c) is 30 cards (9 body,
-  11 mind, 10 heart, ranked by their text) at the sims' adjusted
+  `Cards/library/elementalist.cards.ts`, Phase EL1c) is 31 cards (9 body,
+  11 mind, 11 heart, ranked by their text) at the sims' adjusted
   numbers, each under an action name ("Strike the Burning", CA3e): they put up and
   read the weather (INFERNO, BLIZZARD, FROZEN, STORM; `Combat/combat.elements.ts`)
-  and DRAW. Its lane `elementalist` holds all 30 and deals T's 20-card test
+  and DRAW. Its lane `elementalist` holds all 31 and deals T's 20-card test
   deck; it comes out the same way, by its file and its `TRIAL_SETS` line.
   The Defender trial set (`DEFENDER_SET`, `Cards/library/defender.cards.ts`,
   Phase DF1d) is 30 cards (10 body, 10 mind, 10 heart, ranked by their text)

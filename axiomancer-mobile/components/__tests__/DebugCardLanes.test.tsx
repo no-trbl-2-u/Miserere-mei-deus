@@ -69,7 +69,7 @@ describe('DebugLaneDeck: the Elementalist', () => {
         const lane = getCardLane('elementalist');
         expect(lane?.name).toBe('Elementalist');
         expect(lane?.testDeck).toHaveLength(20);
-        expect(lane?.cardIds).toHaveLength(30);
+        expect(lane?.cardIds).toHaveLength(31);
         for (const id of lane!.testDeck) expect(getCardById(id)).toBeDefined();
 
         const store = makeStore();
@@ -81,7 +81,7 @@ describe('DebugLaneDeck: the Elementalist', () => {
         expect(tree.getByTestId('debug-lane-deck-sub').props.children).toContain('Elementalist');
     });
 
-    it('offers all 30 Elementalist cards once its reward-pool box is checked', () => {
+    it('offers every Elementalist card once its reward-pool box is checked', () => {
         const store = makeStore();
         const tree = render(withProvider(store, <DebugRewardPool />));
         fireEvent.press(tree.getByTestId('debug-reward-pool-lane-elementalist'));

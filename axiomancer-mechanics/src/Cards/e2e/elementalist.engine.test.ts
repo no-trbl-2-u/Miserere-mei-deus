@@ -5,7 +5,7 @@
  * The set's own test (the only test that names its card ids). Pins:
  *   · the set: 30 cards (9 red / 11 blue / 10 purple), each under its action
  *     name (phase CA3e), upgrades by rank (common 1, uncommon 2, rare 3);
- *   · the lane `elementalist`: all 30 as its reward pool, and T's 20-card
+ *   · the lane `elementalist`: all 31 as its reward pool, and T's 20-card
  *     test deck (the sims' best-played, 7 red / 7 blue / 6 purple);
  *   · the sims' adjusted numbers on the faces, and printed equals applied
  *     for DEAL, GUARD, HEAL and the elements;
@@ -79,12 +79,12 @@ const play = (s: CombatEncounterState, uid: string, paid: boolean): CombatEncoun
 const weather = (s: CombatEncounterState) => weatherReading(s.program!.el);
 
 describe('the Elementalist set', () => {
-    it('holds the 30 kept cards, 9 red, 11 blue, 10 purple, each under its action name', () => {
-        expect(CARDS).toHaveLength(30);
+    it('holds the 30 kept cards and Self-Immolation, 9 red, 11 blue, 11 purple, each under its action name', () => {
+        expect(CARDS).toHaveLength(31);
         const by = (c: string) => CARDS.filter(card => card.color === c).length;
-        expect([by('body'), by('mind'), by('heart')]).toEqual([9, 11, 10]);
+        expect([by('body'), by('mind'), by('heart')]).toEqual([9, 11, 11]);
         for (const card of CARDS) {
-            expect(card.name, card.id).toMatch(/^[A-Z][A-Za-z ]+$/);
+            expect(card.name, card.id).toMatch(/^[A-Z][A-Za-z -]+$/);
             expect(card.name, card.id).not.toMatch(/^Elementalist /);
             expect(card.id, card.id).toMatch(/^el-[pem]-\d{2}[a-z]$/);
             expect(getCardById(card.id), card.id).toBe(card);
@@ -141,7 +141,7 @@ describe('the Elementalist set', () => {
 describe('the lane', () => {
     const lane = getCardLane('elementalist')!;
 
-    it('lists all 30 cards, so the reward-pool box offers all 30', () => {
+    it('lists all 31 cards, so the reward-pool box offers all 31', () => {
         expect(lane.name).toBe('Elementalist');
         expect(lane.cardIds).toEqual(CARDS.map(c => c.id));
         expect(laneRewardPool(['elementalist'])).toEqual(CARDS.map(c => c.id));
@@ -250,6 +250,43 @@ describe('the cards play the weather', () => {
     it('E-08 PAID spends your INFERNO for twice that much BLIZZARD and INFERNO on the foe', () => {
         const s = play(withWeather(fight([idOf('E-08')]), { infSelf: 3 }), 't0', true);
         expect(weather(s)).toMatchObject({ 'your-inferno': 0, blizzard: 6, 'foe-inferno': 6 });
+    });
+});
+
+describe('Self-Immolation (spec 346 A9)', () => {
+    const id = 'el-e-11n';
+
+    it('is a purple Spell in the lane\'s reward pool, outside the 20-card test deck', () => {
+        const card = getCardById(id)!;
+        expect([card.name, card.cardType, card.color]).toEqual(['Self-Immolation', 'spell', 'heart']);
+        expect(laneRewardPool(['elementalist'])).toContain(id);
+        expect(getCardLane('elementalist')!.testDeck).not.toContain(id);
+        expect([card.program!.free!.text, card.program!.paid!.text]).toEqual(['INFERNO 3', 'SACRIFICE 10, INFERNO 12. EXILE']);
+    });
+
+    it('FREE lays INFERNO 3 on the foe and costs nothing', () => {
+        const after = play(fight([id], 40), 't0', false);
+        expect([after.player.health, weather(after)['foe-inferno'], weather(after)['your-inferno']]).toEqual([40, 3, 0]);
+        expect(after.program!.exiled).not.toContain(id);
+    });
+
+    it('PAID pays 10 VITAE, lays INFERNO 12 on the foe alone, and EXILEs', () => {
+        const after = play(fight([id], 40), 't0', true);
+        expect([after.player.health, weather(after)['foe-inferno'], weather(after)['your-inferno']]).toEqual([30, 12, 0]);
+        expect(after.program!.exiled).toContain(id);
+    });
+
+    it('PAID is refused when the SACRIFICE cannot be paid, and 11 VITAE is enough', () => {
+        expect(programIllegalReason(fight([id], 10), 't0', true, PROGRAM_KIT)).not.toBeNull();
+        expect(programIllegalReason(fight([id], 10), 't0', false, PROGRAM_KIT)).toBeNull();
+        expect(play(fight([id], 11), 't0', true).player.health).toBe(1);
+    });
+
+    it('INFERNO 12 burns 50 over five foe turns', () => {
+        let s = play({ ...fight([id]), guard: 0 }, 't0', true);
+        const start = s.enemy.health;
+        for (let k = 0; k < 5; k++) s = startTurn({ ...resolveThreatPhase({ ...s, player: { ...s.player, health: 100 } }).state }).state;
+        expect(start - s.enemy.health).toBe(50);
     });
 });
 
