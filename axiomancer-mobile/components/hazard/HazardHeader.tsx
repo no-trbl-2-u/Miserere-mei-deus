@@ -1,8 +1,8 @@
 /**
  * The Hazard board's top band: title, route badge, round label and the O/X
  * ledger, then the crisis scene strip. The strip is the one part of the board
- * that gives way: on a short screen it shrinks, down to nothing, so the staged
- * cards and the dock keep their full height.
+ * that gives way first: on a short screen it shrinks, down to nothing, before the
+ * play area starts to scroll.
  */
 
 import React, { useState } from 'react';
@@ -70,7 +70,7 @@ const useStyles = makeStyles((AXM) => ({
     headerSubtitle: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, marginTop: 2 },
     routeBadge: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, color: AXM.bg, paddingHorizontal: 5, paddingVertical: 1, overflow: 'hidden' },
     roundLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-    scene: { flexBasis: SCENE_H, flexGrow: 0, flexShrink: 1, minHeight: 0, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: AXM.ash, backgroundColor: HZ.stone, alignItems: 'center', justifyContent: 'center' },
+    scene: { flexBasis: SCENE_H, flexGrow: 0, flexShrink: 1000, minHeight: 0, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: AXM.ash, backgroundColor: HZ.stone, alignItems: 'center', justifyContent: 'center' },
     sceneTitle: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 19, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing, textShadowColor: HUE.black, textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },
     sceneNote: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 12, color: AXM.bone, marginTop: 1 },
 }));

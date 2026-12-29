@@ -22,7 +22,7 @@
  * Numbers:
  *   - DEAL, GUARD and HEAL print as number tokens and scale with the stats as
  *     live; RADIANCE, MERCY and LEECH scale with Heart. A number a line
- *     reads off the fight ("DEAL = foe's MERCY", "all you healed")
+ *     reads off the fight ("DEAL 1× foe's MERCY", "all you healed")
  *     is applied unscaled, as an already-resolved number.
  *   - One upgrade, as commons: DEAL, GUARD, HEAL, max VITAE, "heals +n" and the
  *     foe's attack cut take the MAGNITUDE step; RADIANCE, MERCY and LEECH take
@@ -110,13 +110,13 @@ const ENTRIES: Entry[] = [
         free: L(`MERCY {mercy:${u.i(3)}}`, c => { c.mercy(u.i(3)); }),
         paid: L("The foe's MERCY bursts. EXILE", c => { c.burstMercy(MERCY_BURST_MULT); }, EX) }) },
     { slot: 'P-06', option: 'a', name: 'Weight of Grace', type: 'attack', color: RED, rank: 2, program: () => ({
-        free: L("DEAL = foe's MERCY", c => { c.deal(c.q.foeMercy, { exact: true }); }),
+        free: L("DEAL 1× foe's MERCY", c => { c.deal(c.q.foeMercy, { exact: true }); }),
         paid: L("DEAL 2× foe's MERCY", c => { c.deal(2 * c.q.foeMercy, { exact: true }); }) }) },
     { slot: 'P-06', option: 'c', name: 'Spread the Mantle', type: 'skill', color: BLUE, rank: 2, program: () => ({
-        free: L("GUARD = foe's MERCY", c => { c.guard(c.q.foeMercy, { exact: true }); }),
+        free: L("GUARD 1× foe's MERCY", c => { c.guard(c.q.foeMercy, { exact: true }); }),
         paid: L("GUARD 2× foe's MERCY", c => { c.guard(2 * c.q.foeMercy, { exact: true }); }) }) },
     { slot: 'P-07', option: 'b', name: 'Mended Wrath', type: 'attack', color: RED, rank: 2, program: u => ({
-        free: L(`HEAL {heal:${u.m(2)}}, DEAL = all you healed this turn`, c => {
+        free: L(`HEAL {heal:${u.m(2)}}, DEAL 1× all you healed this turn`, c => {
             c.heal(u.m(2)); c.deal(c.q.healedThisTurn, { exact: true });
         }),
         paid: L(`HEAL {heal:${u.m(4)}}, DEAL 2× all you healed this turn`, c => {
@@ -133,8 +133,8 @@ const ENTRIES: Entry[] = [
     // T: PAID only is "GUARD X, where X is the VITAE you are missing". Both lines print no number, so an
     // upgrade changes nothing and none is offered (T, 2026-12-27).
     { slot: 'P-09', option: 'c', name: 'Scarred Resolve', type: 'skill', color: BLUE, noUpgradeOffer: true, program: () => ({
-        free: L('GUARD = half your missing VITAE', c => { c.guard(Math.floor(c.q.missing / 2), { exact: true }); }),
-        paid: L('GUARD = your missing VITAE', c => { c.guard(c.q.missing, { exact: true }); }) }) },
+        free: L('GUARD half your missing VITAE', c => { c.guard(Math.floor(c.q.missing / 2), { exact: true }); }),
+        paid: L('GUARD 1× your missing VITAE', c => { c.guard(c.q.missing, { exact: true }); }) }) },
     { slot: 'P-10', option: 'c', name: 'Absolve at Dawn', type: 'global', color: PURPLE, rank: 5, program: u => turnGlobal(
         `RADIANCE {radiance:${u.i(5)}} if the foe has MERCY`, c => { if (c.q.foeHasMercy) c.radiance(u.i(5)); }) },
 
@@ -192,7 +192,7 @@ const ENTRIES: Entry[] = [
     // Sims: PAID +12 max VITAE became +6.
     { slot: 'M-05', option: 'c', name: 'Deep Well', type: 'spell', color: PURPLE, rank: 3, spellLaw: { maxVitae: 4 }, program: u => ({
         free: L(`RADIANCE {radiance:${u.i(4)}}`, c => { c.radiance(u.i(4)); }),
-        paid: L(`+${u.m(6)} max VITAE this combat, HEAL = your missing VITAE. EXILE`, c => {
+        paid: L(`+${u.m(6)} max VITAE this combat, HEAL 1× your missing VITAE. EXILE`, c => {
             c.maxVitae(u.m(6)); c.healToFull();
         }, EX) }) },
     { slot: 'M-06', option: 'c', name: 'Steady Pulse', type: 'global', color: BLUE, rank: 5, program: u => turnGlobal(

@@ -107,7 +107,7 @@ const ENTRIES: Entry[] = [
         paid: L(`LEECH 1 for each 10 VITAE missing${iPlus(u)}`, c => { c.leech(Math.floor(c.q.missing / 10) + iBonus(u)); }) }) },
     { slot: 'p-07b', name: 'Full Tally', type: 'attack', color: RED, program: u => ({
         free: L(`DEAL half the VITAE you lost this combat${mPlus(u)}`, c => { c.deal(Math.floor(c.q.lostThisCombat / 2) + u.plus, { exact: true }); }),
-        paid: L(`DEAL = the VITAE you lost this combat${mPlus(u)}. EXILE`, c => { c.deal(c.q.lostThisCombat + u.plus, { exact: true }); }, { exile: true }) }) },
+        paid: L(`DEAL 1× the VITAE you lost this combat${mPlus(u)}. EXILE`, c => { c.deal(c.q.lostThisCombat + u.plus, { exact: true }); }, { exile: true }) }) },
     { slot: 'p-08d', name: 'Binding Vow', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`SACRIFICE 2, CONVICTION ${u.i(2)}`, c => { c.sacrifice(2); c.conviction(u.i(2)); }),
         paid: L('TETHER 3, SACRIFICE 4', c => { c.tether(3); c.sacrifice(4); }) }) },
@@ -190,13 +190,13 @@ const ENTRIES: Entry[] = [
         global: { trigger: 'sac', text: `LEECH {leech:${u.i(1)}}`,
             run: c => { c.leech(u.i(1)); } } }) },
     { slot: 'm-09a', name: 'Brimming', type: 'skill', color: BLUE, rank: 2, program: u => ({
-        free: L(`HEAL {heal:${u.m(4)}}, GUARD = HEAL over max VITAE`, c => { c.heal(u.m(4), { overflowToGuard: true }); }),
-        paid: L(`HEAL {heal:${u.m(10)}}, GUARD = HEAL over max VITAE`, c => { c.heal(u.m(10), { overflowToGuard: true }); }) }) },
+        free: L(`HEAL {heal:${u.m(4)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(4), { overflowToGuard: true }); }),
+        paid: L(`HEAL {heal:${u.m(10)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(10), { overflowToGuard: true }); }) }) },
     // Uncapped (T, 2026-10-26), PAID is twice the damage taken: as a plain
     // discard card it would read the damage once (30 at the Spell law probe).
     { slot: 'm-10a', name: 'Repaid in Kind', type: 'spell', color: RED, spellLaw: { foeLoses: 30 }, program: u => ({
-        free: L(`The foe loses VITAE = the damage you took last turn${mPlus(u)}`, c => { c.foeLoses(c.q.takenLastTurn + u.plus); }),
-        paid: L(`The foe loses VITAE = 2× damage you took last turn${mPlus(u)}. EXILE`, c => { c.foeLoses(2 * c.q.takenLastTurn + u.plus); }, EX) }) },
+        free: L(`The foe loses 1× the damage you took last turn${mPlus(u)}`, c => { c.foeLoses(c.q.takenLastTurn + u.plus); }),
+        paid: L(`The foe loses 2× the damage you took last turn${mPlus(u)}. EXILE`, c => { c.foeLoses(2 * c.q.takenLastTurn + u.plus); }, EX) }) },
 ];
 
 function toCard(e: Entry): Card {

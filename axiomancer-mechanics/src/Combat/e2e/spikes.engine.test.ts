@@ -105,27 +105,36 @@ describe('THORNS', () => {
         expect(sp(twice).thorns).toBe(scaled + 4);
     });
 
-    it('deals its number back on each foe strike, as a spike-struck event per strike', () => {
-        const s = withSpikes(fight([]), { thorns: 4 });
-        const hits = threatHits(s);
-        expect(hits.length).toBeGreaterThan(0);
-        const foe = resolveThreatPhase(s);
-        expect(struck(foe.events, 'thorns')).toEqual(hits.map(() => 4));
-        expect(s.enemy.health - foe.state.enemy.health).toBe(4 * hits.length);
-        expect(foe.state.directDamageDealt - s.directDamageDealt).toBe(4 * hits.length);
+    /** The THORNS answers `hits` strikes get from `n` stacks: one stack goes with each. */
+    const answers = (n: number, hits: number) => Array.from({ length: Math.min(n, hits) }, (_, i) => n - i);
+    /** The same foe turn, striking three times. */
+    const threeHits = (s: CombatEncounterState): CombatEncounterState => ({
+        ...s,
+        threatPhases: s.threatPhases.map(p => ({
+            ...p, threatAction: { ...p.threatAction, effects: [{ damage: 2 }, { damage: 2 }, { damage: 2 }] },
+        })),
     });
 
-    it('drops by 1 at each round boundary after the round it was applied in, emitting the drop', () => {
-        let s = play(fight(['sp-thorns']), 't0', true);
-        expect(sp(s).thorns).toBe(4);
+    it('answers each hit and drops by 1 each time: three hits on 3 THORNS take 3, 2, 1 and end it', () => {
+        const s = threeHits(withSpikes(fight([]), { thorns: 3 }));
+        const foe = resolveThreatPhase(s);
+        expect(struck(foe.events, 'thorns')).toEqual([3, 2, 1]);
+        expect(s.enemy.health - foe.state.enemy.health).toBe(6);
+        expect(foe.state.directDamageDealt - s.directDamageDealt).toBe(6);
+        expect(sp(foe.state).thorns).toBe(0);
+        expect(foe.events).toContainEqual({ kind: 'spikes-changed', spike: 'thorns', from: 3, to: 2 });
+        expect(foe.events).toContainEqual({ kind: 'spikes-changed', spike: 'thorns', from: 1, to: 0 });
+    });
+
+    it('does not drop when it is not hit, round boundary or not', () => {
+        const quiet = play(fight(['sp-thorns']), 't0', true);
+        const s = {
+            ...quiet,
+            threatPhases: quiet.threatPhases.map(p => ({ ...p, threatAction: { ...p.threatAction, effects: [] } })),
+        };
         let r = nextRound(s);
+        for (let i = 0; i < 3; i++) r = nextRound(r.afterStart);
         expect(sp(r.afterStart).thorns).toBe(4);
-        r = nextRound(r.afterStart);
-        expect(sp(r.afterStart).thorns).toBe(3);
-        expect(r.events).toContainEqual({ kind: 'spikes-changed', spike: 'thorns', from: 4, to: 3 });
-        s = r.afterStart;
-        for (let i = 0; i < 3; i++) s = nextRound(s).afterStart;
-        expect(sp(s).thorns).toBe(0);
     });
 
     it('is a DEAL: VULNERABLE raises it and a FROZEN foe takes the first hit doubled, then FROZEN ends', () => {
@@ -133,14 +142,14 @@ describe('THORNS', () => {
         const hits = threatHits(base).length;
         const vuln = play(base, 't0', false);
         const vulnHits = struck(resolveThreatPhase(vuln).events, 'thorns');
-        expect(vulnHits.length).toBe(hits);
+        expect(vulnHits.length).toBe(answers(10, hits).length);
         expect(vulnHits[0]).toBeGreaterThan(10);
 
         const frozen = { ...base, program: { ...base.program!, el: { ...base.program!.el, frozen: true } } };
         const foe = resolveThreatPhase(frozen);
         const thorns = struck(foe.events, 'thorns');
         expect(thorns[0]).toBe(20);
-        expect(thorns.slice(1)).toEqual(Array(hits - 1).fill(10));
+        expect(thorns.slice(1)).toEqual(answers(10, hits).slice(1));
         expect(foe.state.program!.el.frozen).toBe(false);
         expect(foe.events).toContainEqual({ kind: 'weather-changed', element: 'frozen', from: 1, to: 0 });
     });
