@@ -34,6 +34,13 @@
 
 ## Pending
 
+### [ ] [loop-call] `pr-resolve.mjs` head age reads the PR's `updatedAt`, so any PR update restarts the 10-minute wait (lane 9B, 2026-12-29)
+- category: process
+- impact: 3
+- ease: 5
+- detail: #2491 takes the lesser of the commit age and `updatedAt` because `gh pr list` has no push time. A comment or label also moves `updatedAt`, so such a PR waits for the next scan.
+- next: T: accept by merging #2491, or ask for a push-time source.
+
 ### [ ] [tests] `character-altarpiece.test.tsx:83`: Wrap test passes on the parent (could-not-fail); it pins existing style values and never measures… (PR #2484 review, 2026-12-29)
 - category: tests
 - impact: 5
