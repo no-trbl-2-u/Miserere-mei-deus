@@ -127,19 +127,21 @@
 ### [ ] [HIGH] [tests] `chapter2-4-lords.engine.test.ts:53`: 346.3 (foes use GUARD and HEAL) moves the region lords' grey win rates out of the 25% to 35% band: Collier reads 36.3% and 34.5%, Beaconward reads 22.5% and 21.3%, the grey deck wins at 0.0133 and 0.0367 over the band on the worst seed. Red `verify-mechanics` on PR #2501 (run 52478908986, head 1d1dd85a9); the same file is green on main
 - detail: Reproduced on `loop/next-346.3` at 9946ea457 (`npx vitest run src/CLI/chapter2-4-lords.engine.test.ts` in `axiomancer-mechanics`: 2 failed, 8 passed); the same file passes on `main` at 940403a06. The cause is the 346.3 engine change, not the test. The fix is the 321.12 precedent (`fd92d1a62`): re-run the lord search (`src/CLI/chapter2-4-enemies.cli.ts`, `LORD_PICKS`, `GREY_BAND`, `lordChoice`), then update `enemy.library.ts`, the two lord e2e tests, and `docs/game-model.md`. That re-pick changes shipped lord numbers, which is a balance call, so fix-ci did not make it; `/iterate` or T should. Until then the lords' grey band fails on every head that carries 346.3.
 
-### [ ] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
+### [x] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `docs/card-voice.md:165`: [a1:logic][a2:seams] The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now rejects `=` and says to print `1×`. Lines 10, 108, 110 and 137 of the same guide also still describe `=` as live wording.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the stale `=` wording now reads `1×` in the voice guide and the TWO HEXAGONS glossary.
 
-### [ ] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
+### [x] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mobile/state/combat/keywords.ts:234`: [a1:logic][control] The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. No card prints `=` now, so the shipped help text describes wording that no longer exists.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the stale `=` wording now reads `1×` in the voice guide and the TWO HEXAGONS glossary.
 
 ### [ ] [tests] `card-rules.test.ts:249`: The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the… (PR #2496 review, 2026-12-29)
 - category: tests
