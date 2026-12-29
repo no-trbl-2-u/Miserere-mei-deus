@@ -48,6 +48,34 @@
 
 ## Pending
 
+### [ ] [tests] `combat.card-program.ts` `unexileRandom`: no test notices a wrong random pick (#2514 mutation run, 2026-12-29)
+- category: tests
+- impact: 3
+- ease: 8
+- detail: the report-only mutation job on #2514 left one mutant alive: `getRng().random() * open.length` changed to `/ open.length` passes every test.
+- next: `/iterate`: a seeded test with two or more non-Curse ids in EXILE that pins which one returns.
+
+### [ ] [ci] `mutation-pr`: the mobile leg times out in its first test run and scores nothing (#2494, #2514, 2026-12-29)
+- category: ci
+- impact: 4
+- ease: 5
+- detail: both runs ended mobile with `DryRunExecutor Initial test run timed out!` (#2494's first run failed on a test error instead). Mechanics scored on #2514. The job is report-only, so nothing turns red.
+- next: `/iterate`: narrow the tests the dry run picks, or raise its timeout.
+
+### [ ] [ui] EXILE list: a Barnacle shows `SACRIFICE 15` only, not the body-die way out (346.10, 2026-12-29)
+- category: ui
+- impact: 3
+- ease: 6
+- detail: the list draws the deck tab's opened card; the hand's opened view also prints the Curse's full rule, the list does not.
+- next: `/iterate`: verify on `main`, then show the same rule text in the list.
+
+### [ ] [ui] Dock VITAE row at 360 wide: END covers the EXILE count at extreme values (#2514, measured 2026-12-29)
+- category: ui
+- impact: 2
+- ease: 6
+- detail: bears on the `CombatFooterDock.tsx:245` MED. Web build, values typed into the DOM. At 375 wide, 230, 554 and 888 VITAE with two-digit counts keep a 10px gap to END. Overlap (14px) only at 360 wide with 999/999 VITAE, three-digit piles and EXILE 99, which normal play does not reach.
+- next: `/iterate`: let the row shrink if the MED row is worked; no fix needed at 375.
+
 ### [ ] [finding] `CombatFooterDock.tsx:245`: The EXILE chip joins a row of `flexShrink: 0` cells in a VITAE column of about 209pt at 375 wide… (PR #2514 review, 2026-12-29)
 - category: finding
 - impact: 5
