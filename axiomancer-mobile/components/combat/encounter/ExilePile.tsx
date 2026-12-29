@@ -88,5 +88,6 @@ const useStyles = makeStyles((AXM) => ({
     title: { fontFamily: TYPE_ROLES.sectionHead.fontFamily, fontSize: TYPE_ROLES.sectionHead.fontSize, color: AXM.parchment },
     close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
     closeText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 18, color: AXM.parchment },
-    list: { paddingHorizontal: 14, paddingBottom: 18, gap: 18 },
+    // The top padding keeps the first face's corner pill inside the scroll's edge.
+    list: { paddingHorizontal: 14, paddingTop: 8, paddingBottom: 18, gap: 18 },
 }));
