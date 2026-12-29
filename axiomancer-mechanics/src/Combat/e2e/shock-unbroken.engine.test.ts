@@ -325,6 +325,17 @@ describe('UNBROKEN', () => {
         expect(startTurn(stale, rng).state.guard).toBe(20);
     });
 
+    it('THORNS answering a held hit is a DEAL: the foe\'s new GUARD stops it', () => {
+        const s = yourTurn(armed([RIPOSTE, RIPOSTE]));
+        const foes = foeTurn(s).state;
+        expect(foes.enemyWords).toMatchObject({ ward: 10, unbrokenHeld: { damage: 4, hits: 2 } });
+        const program = foes.program ?? initProgramLedger();
+        const r = startTurn({ ...foes, program: { ...program, spikes: { ...initProgramLedger().spikes!, thorns: 3 } } }, rng);
+        expect(hitsOnYou(r.events)).toEqual([4, 4]);
+        expect(r.state.enemy.health).toBe(foes.enemy.health);
+        expect(r.state.enemyWords!.ward).toBeLessThan(10);
+    });
+
     it('the GUARD left over stays up through the foe\'s turn and is gone once yours starts', () => {
         const s = yourTurn(armed([RIPOSTE]));
         const foes = foeTurn({ ...s, guard: 50 });

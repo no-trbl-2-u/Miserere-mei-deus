@@ -1479,7 +1479,7 @@ function strikePlayer(
     return { player, dealt: dmg };
 }
 
-/** THORNS and REFLECT answer a strike, each a DEAL off the pre-GUARD hit. */
+/** THORNS and REFLECT answer a strike, each a DEAL off the pre-GUARD hit: the foe's own GUARD stops it like any DEAL. */
 function spikesAnswerStrike(
     stateIn: CombatEncounterState, enemyIn: Enemy, strike: number, unhurt: boolean, directDamageIn: number, events: CombatEvent[],
 ): { state: CombatEncounterState; enemy: Enemy; directDamage: number } {
@@ -1494,10 +1494,13 @@ function spikesAnswerStrike(
             state = { ...state, program: spikes.ledger };
             for (const h of spikes.hits) {
                 if (isDefeated(enemy) || h.amount <= 0) continue;
-                const hit = applyEnemyDamage(enemy, h.amount, state.round, events);
+                const warded = soakDealWithWard(state, h.amount, events);
+                state = warded.state;
+                if (warded.dealt <= 0) continue;
+                const hit = applyEnemyDamage(enemy, warded.dealt, state.round, events);
                 enemy = hit.enemy;
-                directDamage += h.amount + hit.clockDamage;
-                events.push({ kind: 'spike-struck', spike: h.spike, amount: h.amount });
+                directDamage += warded.dealt + hit.clockDamage;
+                events.push({ kind: 'spike-struck', spike: h.spike, amount: warded.dealt });
             }
             events.push(...spikeEvents(before, spikes.ledger.spikes));
         }
