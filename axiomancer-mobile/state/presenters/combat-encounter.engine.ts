@@ -606,7 +606,7 @@ export const PROGRAM_COPY = Object.freeze({
     /** The VITAE ring's label during that callout. */
     floorA11y: (vitae: number, max: number, cost: number) =>
         `VITAE ${vitae} of ${max}. SACRIFICE ${cost} would leave you below 1.`,
-    /** A refused APPLY on a PAID line whose random discard cannot be paid. */
+    /** A refused APPLY on a PAID line whose DISCARD cannot be paid. */
     discardShort: (name: string, discard: number, held: number) =>
         `${name} can't be played: it discards ${discard}, you hold ${held} other card${held === 1 ? '' : 's'}`,
     /** End turn held while such a play is staged. */
@@ -752,7 +752,7 @@ function chips(effects: { effectId: string; intensity: number; remainingDuration
         const glyph = effectGlyph(def as Parameters<typeof effectGlyph>[0]);
         const kw = keywordForEffect(ae.effectId);
         return {
-            effectId: ae.effectId, intensity: ae.intensity, duration: ae.remainingDuration,
+            effectId: ae.effectId, intensity: ae.intensity, duration: Math.max(0, ae.remainingDuration),
             // Show the keyword on the chip's label (a11y/tooltip) instead of the thematic name.
             glyph: kw ? { ...glyph, label: kw } : glyph,
             gloss: keywordGloss(kw),
@@ -1151,7 +1151,7 @@ export function selectCombatLogHistory(state: CombatEncounterState): CombatLogHi
                 push('player', GUARD_COLOR, `${getCardById(e.cardId)?.name ?? e.cardId} returns from EXILE to your draw pile.`);
                 break;
             case 'cards-discarded':
-                if (e.cardIds.length > 0) push('player', GUARD_COLOR, `You discard ${cardNames(e.cardIds)} at random.`);
+                if (e.cardIds.length > 0) push('player', GUARD_COLOR, `You discard ${cardNames(e.cardIds)}${e.random ? ' at random' : ''}.`);
                 break;
             case 'cards-retrieved':
                 if (e.cardIds.length > 0) push('player', GUARD_COLOR, `You RETRIEVE ${cardNames(e.cardIds)}.`);
@@ -2122,11 +2122,10 @@ function programChips(state: CombatEncounterState): CombatEffectChipVM[] {
     const l = state.program;
     if (!l) return [];
     const out: CombatEffectChipVM[] = [];
-    if (l.leechTurns > 0) {
-        // LEECH is a debuff with two numbers: its potency (VITAE drained each
-        // foe turn) and the foe turns it has left.
+    if (l.leech > 0) {
+        // LEECH is one number: what it drains next, which then drops by 1.
         out.push({
-            effectId: 'program-leech', intensity: l.leechPotency, duration: l.leechTurns,
+            effectId: 'program-leech', intensity: l.leech, duration: 0,
             glyph: { glyph: '∿', color: GLYPH_COLORS.dot, kind: 'dot', label: 'Leech' },
             gloss: keywordGloss('Leech'),
         });
@@ -2233,7 +2232,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
     const out: CombatEffectChipVM[] = [...counters];
     if (w.brittle > 0) out.push(chip('Brittle', w.brittle, 0, '≋', 'statdown'));
     if ((w.tangle ?? 0) > 0) out.push(chip('Tangle', w.tangle!, 0, '#', 'control'));
-    if (w.leechTurns > 0 && w.leechPotency > 0) out.push(chip('Leech', w.leechPotency, w.leechTurns, '∿', 'dot'));
+    if (w.leech > 0) out.push(chip('Leech', w.leech, 0, '∿', 'dot'));
     if (w.undertow && w.undertowAlso) {
         out.push(chip('Seized', 2, 0, '↓', 'control',
             `${undertowDieName(w.undertow)} and ${undertowDieName(w.undertowAlso)} dice lifted from your next roll`));
@@ -2569,6 +2568,7 @@ function effectSpan(e: CombatEffectChipVM): string {
     return e.effectId === 'weather-foe-inferno' || e.effectId === 'weather-your-inferno' ? 'drops by 1 each turn'
         : e.effectId.startsWith('weather-') ? 'lasts the combat'
         : e.effectId === 'spike-thorns' ? 'drops by 1 each hit it answers'
+        : e.effectId === 'debuff_shock' || e.effectId === 'program-leech' || e.effectId === 'enemy-word-leech' ? 'drops by 1 each turn'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"
         : e.effectId === 'enemy-counter-verse' ? 'until the Amen spends it'

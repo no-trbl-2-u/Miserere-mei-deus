@@ -29,12 +29,10 @@
  *   EXILE         the card leaves combat instead of going to discard
  *   TETHER n      for n turns each SACRIFICE x makes the foe take DEAL x
  *                 (x = VITAE that instance paid, unscaled; VULNERABLE applies)
- *   LEECH n       a debuff on the foe with turns and potency: each LEECH n
- *                 adds 3 turns and adds n (heart-scaled when applied) to the
- *                 potency. At the start of each foe turn the foe loses the
- *                 potency in VITAE (not a DEAL) and you HEAL what it lost;
- *                 then a turn ticks off. At 0 turns LEECH ends and the
- *                 potency resets. The potency never decays.
+ *   LEECH n       a debuff on the foe, one number: each LEECH n adds n
+ *                 (heart-scaled when applied) to it. At the start of each foe
+ *                 turn the foe loses that much VITAE (not a DEAL) and you HEAL
+ *                 what it lost; then LEECH drops by 1.
  *   next DEAL +n  the next DEAL this turn (a card's, a Global's or TETHER's)
  *                 deals n more, unscaled, before VULNERABLE; stacks, and
  *                 expires at the end of the turn
@@ -80,8 +78,10 @@ import type {
 /** A FREE Global stays in play for this many turn starts. */
 export const GLOBAL_FREE_TURNS = 3;
 
-/** Each LEECH application adds this many foe turns. */
-export const LEECH_TURNS_PER_APPLICATION = 3;
+/** The VITAE a LEECH of `n` drains over its whole life: n, then n - 1, down to 1. */
+export function leechDrain(n: number): number {
+    return (n * (n + 1)) / 2;
+}
 
 // ── State ───────────────────────────────────────────────────────────────────
 
@@ -141,10 +141,8 @@ export interface ProgramLedger {
     tetherCardId: string | null;
     /** The display name of a TETHER source that is not a card (a signature). */
     tetherSourceName: string | null;
-    /** LEECH on the foe: foe turns left (0 = no LEECH). */
-    leechTurns: number;
-    /** LEECH potency: the VITAE the foe loses each of its turns. */
-    leechPotency: number;
+    /** LEECH on the foe: the VITAE it loses at its next turn start, then 1 less each turn (0 = none). */
+    leech: number;
     leechCardId: string | null;
     /** The Elementalist's weather (`combat.elements.ts`). */
     el: ElementState;
@@ -173,7 +171,7 @@ export function initProgramLedger(): ProgramLedger {
         waives: 0, nextDouble: false, nextTwice: false, nextDealBonus: 0,
         nextSacHeals: false, nextSacLeech: false,
         drains: [], deathWardRound: null, pendingHeal: 0, curseUid: 0, globalUid: 0,
-        tetherUntil: 0, tetherCardId: null, tetherSourceName: null, leechTurns: 0, leechPotency: 0, leechCardId: null,
+        tetherUntil: 0, tetherCardId: null, tetherSourceName: null, leech: 0, leechCardId: null,
         el: initElementState(),
         spikes: initSpikeState(),
         mercy: initMercyState(),
@@ -260,6 +258,10 @@ interface Work {
     own?: OwnDeals;
     /** The X the line's SACRIFICE paid, replayed when the line lands again. */
     xPaid?: number;
+    /** The hand uids the player chose for the line's chosen DISCARD (absent: the engine picks at random). */
+    picks?: readonly string[];
+    /** Set by a cost run: the line's DISCARD is one the player chooses. */
+    choosesDiscard?: boolean;
     /** Cards the line's discard cost threw, replayed when the line lands again. */
     discarded?: number;
 }
@@ -458,14 +460,12 @@ class LineCtx implements ProgramCtx {
         if (amt <= 0) return;
         const l = this.w.l;
         if (this.mode === 'value') {
-            // The new potency over every turn left, plus three more turns of the old potency.
-            const turns = l.leechTurns + LEECH_TURNS_PER_APPLICATION;
-            this.w.value += (amt * turns + l.leechPotency * LEECH_TURNS_PER_APPLICATION) * LEECH_VALUE_PER_POINT;
+            // What this application adds to the drain still to come.
+            this.w.value += (leechDrain(l.leech + amt) - leechDrain(l.leech)) * LEECH_VALUE_PER_POINT;
             return;
         }
         if (this.mode !== 'apply') return;
-        l.leechTurns += LEECH_TURNS_PER_APPLICATION;
-        l.leechPotency += amt;
+        l.leech += amt;
         l.leechCardId = this.f.cardId;
     }
 
@@ -663,7 +663,7 @@ class LineCtx implements ProgramCtx {
             } else {
                 this.w.value -= cost * SAC_COST_VALUE;
             }
-            if (leeches && cost > 0) this.w.value += cost * LEECH_TURNS_PER_APPLICATION * LEECH_VALUE_PER_POINT;
+            if (leeches && cost > 0) this.w.value += (leechDrain(l.leech + cost) - leechDrain(l.leech)) * LEECH_VALUE_PER_POINT;
             const tethered = l.tetherUntil >= this.w.s.round;
             for (let k = 0; k < times; k++) {
                 this.fireTriggersValue('sac', perN);
@@ -689,8 +689,7 @@ class LineCtx implements ProgramCtx {
         this.fireGear('sacrifice');
         if (heals && cost > 0) this.healExact(cost, false);
         if (leeches && counted > 0 && !isDefeated(w.s.enemy)) {
-            l.leechTurns += LEECH_TURNS_PER_APPLICATION;
-            l.leechPotency += counted;
+            l.leech += counted;
             l.leechCardId = this.f.cardId;
         }
         const perPaid = Math.floor(counted / costMult);
@@ -1080,24 +1079,34 @@ class LineCtx implements ProgramCtx {
         this.w.l.spikes = addReflect(this.spikes(), pct);
     }
 
-    /** The witness's worth of the cards a random discard throws away: the mean FREE line in hand, per card. */
+    /** The witness's worth of the cards a random discard throws away: the mean of the hand, per card. */
     private discardCost(n: number): number {
         const pool = discardPool(this.w.s);
         if (n <= 0 || pool.length === 0) return 0;
         const k = Math.min(n, pool.length);
         if (discardDepth > 0) return k * DISCARD_PLAIN_CARD_VALUE;
-        discardDepth++;
-        try {
-            const st: CombatEncounterState = { ...this.w.s, program: this.w.l };
-            let sum = 0;
-            for (const h of pool) {
-                const program = cardProgram(h.cardId);
-                sum += program
-                    ? Math.max(0, programLineValue(st, h.uid, false, this.w.kit)) - riderValue(this.w, h.cardId)
-                    : DISCARD_PLAIN_CARD_VALUE;
-            }
-            return (sum / pool.length) * k;
-        } finally { discardDepth--; }
+        return (discardWorths(this.w).reduce((sum, d) => sum + d.worth, 0) / pool.length) * k;
+    }
+
+    discard(n: number): number {
+        if (n <= 0) return 0;
+        if (this.mode === 'cost') {
+            this.w.discard = (this.w.discard ?? 0) + n;
+            this.w.choosesDiscard = true;
+            return n;
+        }
+        const pool = discardPool(this.w.s);
+        if (this.mode === 'value') {
+            const k = Math.min(n, pool.length);
+            // The player throws the cheapest cards, so that is what the line costs.
+            this.w.value -= discardDepth > 0 ? k * DISCARD_PLAIN_CARD_VALUE
+                : discardWorths(this.w).slice(0, k).reduce((sum, d) => sum + d.worth, 0);
+            return k;
+        }
+        if (this.f.repeat) return this.w.discarded ?? 0;
+        const picks = this.w.picks;
+        if (!picks) return this.discardRandom(n);
+        return this.discardEntries(pool.filter(h => picks.includes(h.uid)));
     }
 
     discardRandom(n: number): number {
@@ -1110,7 +1119,7 @@ class LineCtx implements ProgramCtx {
         for (let i = 0; i < n && pool.length > 0; i++) {
             picks.push(pool.splice(Math.floor(getRng().random() * pool.length), 1)[0]!);
         }
-        return this.discardEntries(picks);
+        return this.discardEntries(picks, true);
     }
 
     discardHand(): number {
@@ -1122,7 +1131,7 @@ class LineCtx implements ProgramCtx {
     }
 
     /** Moves the picks from hand to the discard, then fires each one's "if this card is discarded". */
-    private discardEntries(picks: readonly CombatHandEntry[]): number {
+    private discardEntries(picks: readonly CombatHandEntry[], random = false): number {
         if (picks.length === 0) return 0;
         this.w.discarded = picks.length;
         const gone = new Set(picks.map(p => p.uid));
@@ -1131,7 +1140,7 @@ class LineCtx implements ProgramCtx {
             hand: this.w.s.hand.filter(h => !gone.has(h.uid)),
             discard: [...this.w.s.discard, ...picks.map(p => p.cardId)],
         };
-        this.w.events.push({ kind: 'cards-discarded', cardIds: picks.map(p => p.cardId) });
+        this.w.events.push({ kind: 'cards-discarded', cardIds: picks.map(p => p.cardId), ...(random ? { random } : {}) });
         for (const p of picks) runDiscardRider(this.w, p.cardId);
         // Paying by discarding fires the worn gear's discard trigger, once per payment.
         this.fireGear('discard-pay');
@@ -1516,9 +1525,35 @@ function probeLineCost(
     return probeLine(s, l, cardId, line, kit, x).cost;
 }
 
-/** The cards a random discard may take: the hand (the played card already out), Curses excepted (a Curse cannot be scrapped). */
+/** The cards a DISCARD may take: the hand (the played card already out), a Barnacle included, every other Curse excepted. */
 function discardPool(s: CombatEncounterState): CombatHandEntry[] {
-    return s.hand.filter(h => !isCurseCard(h.cardId));
+    return s.hand.filter(h => !isClearableCurse(h.cardId));
+}
+
+/**
+ * What each card a DISCARD may take is worth keeping, cheapest first: its FREE
+ * line less its "if discarded" line, and nothing for a Barnacle. A tie goes to
+ * a Barnacle, then to hand order.
+ */
+function discardWorths(w: Work): { entry: CombatHandEntry; worth: number }[] {
+    const st: CombatEncounterState = { ...w.s, program: w.l };
+    const dead = (h: CombatHandEntry): number => (h.cardId === BARNACLE_ID ? 0 : 1);
+    discardDepth++;
+    try {
+        return discardPool(w.s).map(entry => {
+            if (entry.cardId === BARNACLE_ID) return { entry, worth: 0 };
+            const worth = cardProgram(entry.cardId)
+                ? Math.max(0, programLineValue(st, entry.uid, false, w.kit)) - riderValue(w, entry.cardId)
+                : DISCARD_PLAIN_CARD_VALUE;
+            return { entry, worth };
+        }).sort((a, b) => a.worth - b.worth || dead(a.entry) - dead(b.entry));
+    } finally { discardDepth--; }
+}
+
+/** `cardId` put in the EXILE pile, opening the ledger that holds it when the fight has none. */
+export function withExiled(state: CombatEncounterState, cardId: string): CombatEncounterState {
+    const ledger = state.program ?? initProgramLedger();
+    return { ...state, program: { ...ledger, exiled: [...ledger.exiled, cardId] } };
 }
 
 /** Runs a discarded card's "if this card is discarded" rider (apply mode) on the work. */
@@ -1545,10 +1580,16 @@ function withoutEntry(state: CombatEncounterState, uid: string): CombatEncounter
 /** The reason a line is refused at the SACRIFICE floor. */
 export const SACRIFICE_FLOOR_REASON = 'that SACRIFICE would leave you below 1 VITAE';
 
-/** The reason a line is refused when its random discard cannot be paid. */
+/** The reason a line is refused when its DISCARD cannot be paid. */
 export const DISCARD_SHORTFALL_REASON = 'not enough other cards in hand to discard';
 
-/** A random discard the player cannot pay: the cards it discards and the other cards they hold. */
+/** The cards a line asks the player to DISCARD: how many, and the hand uids that may go. */
+export interface DiscardChoice {
+    count: number;
+    uids: string[];
+}
+
+/** A DISCARD the player cannot pay: the cards it discards and the other cards they hold. */
 export interface DiscardShortfall {
     discard: number;
     held: number;
@@ -1594,7 +1635,47 @@ export function programIllegalReason(
 }
 
 /**
- * The random discard a line cannot pay, or null. Non-null exactly when
+ * The DISCARD a line asks the player to choose, or null when it asks for
+ * nothing: no DISCARD, one "at random", the whole hand, or a line that
+ * cannot be played now.
+ */
+export function programDiscardChoice(
+    state: CombatEncounterState, uid: string, paid: boolean, kit: ProgramKit,
+): DiscardChoice | null {
+    if (programIllegalReason(state, uid, paid, kit) !== null) return null;
+    const entry = state.hand.find(h => h.uid === uid)!;
+    const program = cardProgram(entry.cardId)!;
+    const line = program.global ? undefined : lineFor(program, paid);
+    if (!line) return null;
+    const s = withoutEntry(state, uid);
+    const probe = probeLine(s, state.program ?? initProgramLedger(), entry.cardId, line, kit);
+    if (!probe.choosesDiscard) return null;
+    return { count: probe.discard ?? 0, uids: discardPool(s).map(h => h.uid) };
+}
+
+/** Why these chosen cards cannot pay the line's DISCARD (null = they can). */
+export function discardPicksBlock(choice: DiscardChoice | null, picks: readonly string[]): string | null {
+    if (!choice) return 'this line does not let you choose a card to discard';
+    const distinct = new Set(picks);
+    if (distinct.size !== picks.length || picks.length !== choice.count) {
+        return `choose ${choice.count} card${choice.count === 1 ? '' : 's'} to discard`;
+    }
+    return picks.every(p => choice.uids.includes(p)) ? null : 'that card cannot be discarded';
+}
+
+/** The cards a bot throws to a line's chosen DISCARD: the ones worth least to keep. Undefined when the line asks for none. */
+export function programCheapestDiscards(
+    state: CombatEncounterState, uid: string, paid: boolean, kit: ProgramKit,
+): string[] | undefined {
+    const choice = programDiscardChoice(state, uid, paid, kit);
+    if (!choice) return undefined;
+    const ledger = cloneLedger(state.program ?? initProgramLedger());
+    const w: Work = { s: { ...withoutEntry(state, uid), program: ledger }, l: ledger, events: [], kit, cost: 0, value: 0 };
+    return discardWorths(w).slice(0, choice.count).map(d => d.entry.uid);
+}
+
+/**
+ * The DISCARD a line cannot pay, or null. Non-null exactly when
  * `programIllegalReason` refuses the line for its discard.
  */
 export function programDiscardShortfall(
@@ -1731,11 +1812,14 @@ export interface ProgramPlayResult {
  * @param again - Given, the line lands a second time with its SACRIFICE and
  *            discard costs already paid; this event goes between the two. A
  *            first landing that ends the fight stops the second.
+ * @param picks - The hand uids chosen for the line's DISCARD
+ *            (`programDiscardChoice`). Absent, the engine picks at random.
  */
 export function playProgramCard(
     state: CombatEncounterState, uid: string, useBottom: boolean, dieId: string | undefined, kit: ProgramKit,
     x?: number,
     again?: CombatEvent,
+    picks?: readonly string[],
 ): ProgramPlayResult {
     const entry = state.hand.find(h => h.uid === uid);
     const card = entry ? getCardById(entry.cardId) : undefined;
@@ -1752,6 +1836,8 @@ export function playProgramCard(
         return fizzle(`${reason}: it discards ${short.discard}, you hold ${short.held}`);
     }
     if (reason) return fizzle(reason);
+    const badPicks = picks ? discardPicksBlock(programDiscardChoice(state, uid, useBottom, kit), picks) : null;
+    if (badPicks) return fizzle(badPicks);
 
     let s = state;
     let usedDie: CombatManaDie | null = null;
@@ -1783,7 +1869,7 @@ export function playProgramCard(
 
     const ledger = cloneLedger(ledgerIn);
     const own: OwnDeals = { sent: 0 };
-    const w: Work = { s: { ...withoutEntry(s, uid), program: ledger }, l: ledger, events, kit, cost: 0, value: 0, x, own };
+    const w: Work = { s: { ...withoutEntry(s, uid), program: ledger }, l: ledger, events, kit, cost: 0, value: 0, x, own, picks };
     const frame: Frame = { cardId: card.id, waived: false, own: true };
     let repeated = false;
 
@@ -2059,7 +2145,7 @@ export function programAbsolveConditions(state: CombatEncounterState): string[] 
         if (w.brittle > 0) out.push('brittle');
         if ((w.tangle ?? 0) > 0) out.push('tangle');
         if (w.undertow) out.push('undertow');
-        if (w.leechTurns > 0 && w.leechPotency > 0) out.push('leech');
+        if (w.leech > 0) out.push('leech');
     }
     return out;
 }
@@ -2082,7 +2168,7 @@ export function programAbsolve(state: CombatEncounterState, sourceId: string): P
         if (gone.includes('brittle')) { next.brittle = 0; strip('brittle'); }
         if (gone.includes('tangle')) { next.tangle = 0; strip('tangle'); }
         if (gone.includes('undertow')) { delete next.undertow; delete next.undertowAlso; strip('undertow'); }
-        if (gone.includes('leech')) { next.leechTurns = 0; next.leechPotency = 0; strip('leech'); }
+        if (gone.includes('leech')) { next.leech = 0; strip('leech'); }
         s = { ...s, enemyWords: next };
     }
     const healed = programSignatureHeal(s, ABSOLUTION_HEAL_EACH * gone.length, sourceId, { counts: true });
@@ -2103,13 +2189,13 @@ export function programSignatureMercy(
     return { state: { ...w.s, program: w.l }, events: w.events };
 }
 
-/** One LEECH tick: the foe loses the potency, you HEAL what it lost, and a
- *  turn ticks off only when `tick` (a foe turn), never on a trigger. */
+/** One LEECH tick: the foe loses VITAE equal to its LEECH, you HEAL what it
+ *  lost, and LEECH drops by 1 only when `tick` (a foe turn), never on a trigger. */
 function leechTick(state: CombatEncounterState, tick: boolean): ProgramPlayResult {
     const l = state.program;
-    const n = l && l.leechTurns > 0 ? l.leechPotency : 0;
+    const n = l?.leech ?? 0;
     if (!l || n <= 0 || isDefeated(state.enemy)) return { state, events: [] };
-    const turns = tick ? l.leechTurns - 1 : l.leechTurns;
+    const left = tick ? n - 1 : n;
     const lost = Math.min(n, state.enemy.health);
     const cardId = l.leechCardId ?? 'leech';
     const cardName = getCardById(cardId)?.name ?? cardId;
@@ -2129,18 +2215,16 @@ function leechTick(state: CombatEncounterState, tick: boolean): ProgramPlayResul
             ...(toGuard > 0 ? { guard: (state.guard ?? 0) + toGuard } : {}),
             directDamageDealt: state.directDamageDealt + lost,
             attribution: recordAttribution(state.attribution, cardId, cardName, null, lost, before),
-            program: turns > 0
-                ? { ...l, leechTurns: turns }
-                : { ...l, leechTurns: 0, leechPotency: 0, leechCardId: null },
+            program: { ...l, leech: left, leechCardId: left > 0 ? l.leechCardId : null },
         },
         events,
     };
 }
 
 /**
- * Trigger the foe's LEECH now (a signature): the foe loses its LEECH potency
- * and you HEAL what it lost, as at the start of its turn, but no turn ticks
- * off. With no LEECH on the foe it does nothing.
+ * Trigger the foe's LEECH now (a signature): the foe loses VITAE equal to its
+ * LEECH and you HEAL what it lost, as at the start of its turn, but LEECH does
+ * not drop. With no LEECH on the foe it does nothing.
  */
 export function programTriggerLeech(state: CombatEncounterState): ProgramPlayResult {
     return leechTick(state, false);
@@ -2229,10 +2313,9 @@ export function programSpikeSignature(state: CombatEncounterState, op: SpikeSign
 }
 
 /**
- * Start of the foe's turn (before its telegraphed action): the foe loses its
- * LEECH potency in VITAE (not a DEAL: unscaled, no VULNERABLE), the player
- * HEALs the VITAE actually lost (capped at max), then a LEECH turn ticks off.
- * At 0 turns LEECH ends and the potency resets.
+ * Start of the foe's turn (before its telegraphed action): the foe loses VITAE
+ * equal to its LEECH (not a DEAL: unscaled, no VULNERABLE), the player
+ * HEALs the VITAE actually lost (capped at max), then LEECH drops by 1.
  */
 export function programFoeTurnStart(state: CombatEncounterState): ProgramPlayResult {
     return leechTick(state, true);
@@ -2417,7 +2500,7 @@ export function programHoldsGuard(state: CombatEncounterState): boolean {
 
 /**
  * The scrap took `cardId` from your hand: its "if this card is discarded"
- * rider fires, as on a random discard. The state passed in already has the
+ * rider fires, as on a DISCARD. The state passed in already has the
  * card in the discard.
  */
 export function programOnScrap(state: CombatEncounterState, cardId: string, kit: ProgramKit): ProgramPlayResult {
