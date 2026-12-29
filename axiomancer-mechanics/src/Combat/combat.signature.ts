@@ -77,7 +77,7 @@ export const SIGNATURE_SKILLS: Record<SignatureSkillId, SignatureSkill> = {
     },
     'sig-elementalist-brooch': {
         id: 'sig-elementalist-brooch', name: 'Kindle the Gale', kind: 'foe-inferno-to-storm', cost: 4,
-        description: "Turn the foe's own INFERNO into STORM. INFERNO that burns you too stays.",
+        description: "Turn the foe's INFERNO into STORM.",
     },
     'sig-elementalist-belt': {
         id: 'sig-elementalist-belt', name: 'Thaw into Thunder', kind: 'blizzard-to-storm', cost: 3,
@@ -148,7 +148,7 @@ export function signatureCastBlock(state: CombatEncounterState, skill: Signature
         case 'clear-yours-trigger-storm':
             return programWeatherSignatureLive(state, skill.kind) ? null : 'No INFERNO on you and no STORM to trigger';
         case 'foe-inferno-to-storm':
-            return programWeatherSignatureLive(state, skill.kind) ? null : 'The foe has no INFERNO of its own to turn';
+            return programWeatherSignatureLive(state, skill.kind) ? null : 'The foe has no INFERNO to turn';
         case 'blizzard-to-storm':
             return programWeatherSignatureLive(state, skill.kind) ? null : 'No BLIZZARD to turn';
         case 'guard-to-thorns':

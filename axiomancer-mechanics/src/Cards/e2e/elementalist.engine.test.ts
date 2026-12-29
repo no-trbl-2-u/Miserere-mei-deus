@@ -33,7 +33,7 @@ import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, resolveThreatPhase, startTurn,
     handCards, PROGRAM_KIT,
 } from '../../Combat/combat.engine';
-import { programIllegalReason } from '../../Combat/combat.card-program';
+import { programIllegalReason, programLineValue } from '../../Combat/combat.card-program';
 import { runOneEncounter } from '../../Combat/combat.encounter.sim';
 import { weatherReading, type ElementState } from '../../Combat/combat.elements';
 import type { CombatEncounterState } from '../../Combat/combat.encounter.types';
@@ -110,7 +110,7 @@ describe('the Elementalist set', () => {
         const free = (slot: string) => getCardById(idOf(slot))!.program!.free!.text;
         const paid = (slot: string) => getCardById(idOf(slot))!.program!.paid!.text;
         expect(free('P-01')).toBe('DEAL {deal:3}');
-        expect(paid('P-02')).toBe('DEAL {deal:9}, INFERNO 4');
+        expect(paid('P-02')).toBe('DEAL {deal:9}, INFERNO 5, INFERNO 3 on you');
         // The Spells' PAID lines, a step up and EXILEd (the Spell law, T, 2026-10-24).
         expect(paid('E-01')).toBe('INFERNO 6, GUARD {guard:7}. EXILE');
         expect(paid('E-05')).toBe('STORM 4, DRAW 3. EXILE');
@@ -170,10 +170,50 @@ describe('the lane', () => {
 });
 
 describe('the cards play the weather', () => {
-    it('P-02 PAID: the hit, and INFERNO 4 on both sides (you burn half)', () => {
-        const s = play(fight([idOf('P-02')]), 't0', true);
-        expect(weather(s)['foe-inferno']).toBe(4);
-        expect(weather(s)['your-inferno']).toBe(2);
+    it('P-02 PAID: the hit, INFERNO 5 on the foe and 3 on you; its FREE line burns no one', () => {
+        const paid = play(fight([idOf('P-02')]), 't0', true);
+        expect(weather(paid)).toMatchObject({ 'foe-inferno': 5, 'your-inferno': 3 });
+        const free = play(fight([idOf('P-02')]), 't0', false);
+        expect(weather(free)).toMatchObject({ 'foe-inferno': 0, 'your-inferno': 0 });
+    });
+
+    it('only P-02 and P-09 put INFERNO on you, only PAID, and each prints it', () => {
+        const burnsYou: string[] = [];
+        for (const card of CARDS) {
+            if (card.program?.global) continue;
+            for (const paid of [false, true]) {
+                const s = withWeather(fight([card.id]), { blizzard: 3, storm: 2 });
+                if (programIllegalReason(s, 't0', paid, PROGRAM_KIT) !== null) continue;
+                const mine = weather(play(s, 't0', paid))['your-inferno'];
+                const printed = /INFERNO (\d+) on you/.exec((paid ? card.program?.paid : card.program?.free)?.text ?? '');
+                expect(mine, `${card.name} ${paid ? 'PAID' : 'FREE'}`).toBe(printed ? Number(printed[1]) : 0);
+                if (mine > 0) burnsYou.push(`${card.name} ${paid ? 'PAID' : 'FREE'}`);
+            }
+        }
+        expect(burnsYou.sort()).toEqual(['Burn Together PAID', 'Hurl Your Fire PAID']);
+    });
+
+    it('P-09 PAID burns you 3, then hits for it: 4, your INFERNO and the STORM, never the foe\'s INFERNO (A8)', () => {
+        const hit = (el: Parameters<typeof withWeather>[1]) => {
+            const s = withWeather(fight([idOf('P-09')]), el);
+            const after = play(s, 't0', true);
+            return [s.enemy.health - after.enemy.health, weather(after)['your-inferno']];
+        };
+        const [base] = hit({});
+        expect(hit({})).toEqual([base, 3]);
+        expect(hit({ infFoe: 9 })).toEqual([base, 3]);
+        expect(hit({ infSelf: 2, storm: 5 })).toEqual([base! + 7, 5]);
+        // The witness reads the same hit: 2 more INFERNO on you is 2 more damage.
+        const s = fight([idOf('P-09')]);
+        expect(programLineValue(s, 't0', true, PROGRAM_KIT)).toBeLessThan(programLineValue(withWeather(s, { storm: 4 }), 't0', true, PROGRAM_KIT));
+    });
+
+    it('Douse, Spit Fire and Boil to Steam do nothing with the foe\'s INFERNO (A8)', () => {
+        for (const slot of ['M-01', 'M-09', 'E-08']) {
+            const s = withWeather(fight([idOf(slot)], 60), { infFoe: 6 });
+            const after = play(s, 't0', true);
+            expect([slot, after.player.health, weather(after)['foe-inferno'], weather(after).blizzard]).toEqual([slot, 60, 6, 0]);
+        }
     });
 
     it('P-01 PAID doubles its hit on a burning foe', () => {
@@ -207,10 +247,9 @@ describe('the cards play the weather', () => {
         expect(weather(s).storm).toBe(3);
     });
 
-    it('E-08 PAID spends your INFERNO for twice that much BLIZZARD and ordinary INFERNO (T, 2026-11-01)', () => {
-        const s = play(withWeather(fight([idOf('E-08')]), { infSelf: 3, upSelf: true }), 't0', true);
-        // The 6 INFERNO is ordinary: it burns both sides by its own rule, so you carry half of it.
-        expect(weather(s)).toMatchObject({ 'your-inferno': 3, blizzard: 6, 'foe-inferno': 6 });
+    it('E-08 PAID spends your INFERNO for twice that much BLIZZARD and INFERNO on the foe', () => {
+        const s = play(withWeather(fight([idOf('E-08')]), { infSelf: 3 }), 't0', true);
+        expect(weather(s)).toMatchObject({ 'your-inferno': 0, blizzard: 6, 'foe-inferno': 6 });
     });
 });
 
@@ -267,7 +306,7 @@ describe('printed equals applied', () => {
     it('every card has a line that can be played in some state', () => {
         const never: string[] = [];
         for (const card of CARDS) {
-            const states = [fight([card.id], 100), withWeather(fight([card.id], 40), { infShared: 4, blizzard: 3, storm: 2 })];
+            const states = [fight([card.id], 100), withWeather(fight([card.id], 40), { infFoe: 4, infSelf: 2, blizzard: 3, storm: 2 })];
             const ok = states.some(s => [false, true].some(p => programIllegalReason(s, 't0', p, PROGRAM_KIT) === null));
             if (!ok) never.push(card.id);
         }
@@ -349,7 +388,7 @@ describe('the lines T voted on 2026-12-23', () => {
 describe('no caps (Phase NC1)', () => {
     it('P-06b and P-09a PAID read the whole stack (T, 2026-10-26)', () => {
         expect(getCardById('el-p-06b')?.program?.paid?.text).toBe("GUARD {guard:5} + the foe's STORM, DRAW 1");
-        expect(getCardById('el-p-09a')?.program?.paid?.text).toBe("DEAL {deal:4} + your INFERNO + the foe's STORM");
+        expect(getCardById('el-p-09a')?.program?.paid?.text).toBe("INFERNO 3 on you, DEAL {deal:4} + your INFERNO + the foe's STORM");
     });
 
     it("P-06b PAID adds the whole STORM to its GUARD, past the old 12", () => {
@@ -370,7 +409,7 @@ describe('the upgrade', () => {
 
     it('grows a hit by MAGNITUDE and an element by 1', () => {
         const up = getCardById(`${idOf('P-02')}+`)!;
-        expect(up.program!.paid!.text).toBe('DEAL {deal:13}, INFERNO 5');
+        expect(up.program!.paid!.text).toBe('DEAL {deal:13}, INFERNO 6, INFERNO 3 on you');
         expect(getCardById(`${idOf('E-06')}+`)!.program!.global!.stormGrowth).toBe(2);
     });
 

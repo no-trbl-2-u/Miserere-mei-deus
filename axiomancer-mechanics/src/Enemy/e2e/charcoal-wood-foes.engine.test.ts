@@ -173,7 +173,7 @@ describe('the Night-Seller\'s riders (level 3)', () => {
     it('Sell the Night: INFERNO 2 on both sides', () => {
         const res = foeTurn(at(seller, 'Sell the Night'));
         expect(res.lost).toBe(0);
-        expect(res.next.program?.el?.infShared).toBe(2);
+        expect(res.next.program?.el).toMatchObject({ infFoe: 2, infSelf: 2 });
         expect(foeInferno(res.next.program?.el ?? initElementState())).toBeGreaterThan(0);
     });
 

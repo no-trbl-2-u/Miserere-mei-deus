@@ -484,11 +484,8 @@ export function riderBeforeMove(
     const events: CombatEvent[] = [];
     const bare = initSpikeState();
     const el = l.el ?? initElementState();
-    // Your INFERNO goes; the foe keeps burning (its shared share folds onto it first).
-    const kept = {
-        ...el, infFoe: el.infFoe + el.infShared, infSelf: 0, infShared: 0,
-        upFoe: el.upFoe || el.upShared, upSelf: false, upShared: false,
-    };
+    // Your INFERNO goes; the foe keeps burning.
+    const kept = { ...el, infSelf: 0 };
     events.push(...spikeEvents(l.spikes, bare), ...weatherEvents(el, kept));
     const n = weatherStrippable(state);
     if (n > 0) events.push({ kind: 'enemy-rider', rider: rider.kind, amount: n });
@@ -618,11 +615,11 @@ export function applyRiderAfterMove(
             }
             break;
         case 'inferno-both': {
-            // The shared INFERNO: the foe burns in full, you by half. A fight with no
+            // The printed number lands on each side's own stack. A fight with no
             // program ledger gets one, so the weather ticks as it does for a program deck.
             const l = state.program ?? initProgramLedger();
             const el = l.el ?? initElementState();
-            const next = { ...el, infShared: el.infShared + rider.amount };
+            const next = { ...el, infFoe: el.infFoe + rider.amount, infSelf: el.infSelf + rider.amount };
             events.push(...weatherEvents(el, next));
             state = { ...state, program: { ...l, el: next } };
             events.push({ kind: 'enemy-rider', rider: rider.kind, amount: rider.amount });
@@ -824,7 +821,7 @@ function reflectStatus(state: CombatEncounterState, last: ReflectedStatus): Comb
             const l = state.program;
             if (!l) return state;
             const el = l.el ?? initElementState();
-            return { ...state, program: { ...l, el: { ...el, infSelf: el.infSelf + last.amount, upSelf: false } } };
+            return { ...state, program: { ...l, el: { ...el, infSelf: el.infSelf + last.amount } } };
         }
     }
 }
@@ -965,6 +962,10 @@ const lengthenStep: PlayStep = (before, after) => {
             return spent({ ...after, program: { ...l1, el: { ...el1, [word]: el1[word] + turns } } });
         }
     }
+    // INFERNO has no timer, so a turn longer is 1 more on its number.
+    if (l1 && foeInferno(l1.el) > foeInferno(before.program?.el ?? initElementState())) {
+        return spent({ ...after, program: { ...l1, el: { ...l1.el, infFoe: l1.el.infFoe + turns } } });
+    }
     return { state: after, events: [] };
 };
 
@@ -1102,7 +1103,7 @@ function lighthouseAfterMove(
             const l = state.program ?? initProgramLedger();
             if (rider.inferno <= 0 || lampOf(state) !== 'lit') return { state, events: [] };
             const el = l.el ?? initElementState();
-            const burnt = { ...el, infSelf: el.infSelf + rider.inferno, upSelf: false };
+            const burnt = { ...el, infSelf: el.infSelf + rider.inferno };
             return {
                 state: { ...state, program: { ...l, el: burnt } },
                 events: [...weatherEvents(el, burnt), { kind: 'enemy-rider', rider: rider.kind, amount: rider.inferno }],
