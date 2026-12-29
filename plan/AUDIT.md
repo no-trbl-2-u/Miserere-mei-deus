@@ -48,6 +48,26 @@
 
 ## Pending
 
+### [ ] [content] measured drift: 2 cells moved, ea6dd7296 to c28187f77
+- issue: #2513
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run of 2026-12-29 moved these past the thresholds (`docs/reports/measured/history.jsonl`, `latest.md`):
+  | fight | deck | spread | metric | before | after |
+  |---|---|---|---|---|---|
+  | bw-k2/saint-beneath | defender | even | winRate | 66% | 80% |
+  | bw-k2/saint-beneath | defender | body-mind | winRate | 67% | 78% |
+- commits: in `ea6dd7296..c28187f77`, these touched `axiomancer-mechanics/src/`:
+  - 1b135e5aa test(combat): hold every bot to handing the engine its discard (346.8)
+  - 601753db4 fix(combat): a hand card's PAID line is sized by its real letters (346.8)
+  - bb72f897d measured: the Chapter 2-4 search record under the new LEECH and SHOCK
+  - 599caec1b rules: the lengthened next status covers BLIZZARD and STORM (346.4)
+  - b9b15de5b rules: LEECH and SHOCK are one number that drops by 1 (346.4)
+  - 5c43b26eb test: choosing a DISCARD, the refusals, the Barnacle's ways out and the bots
+  - 855204122 feat: a play carries the cards chosen for its DISCARD, and a Barnacle can go
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits above and add what it finds here, nothing more.
+
 ### [ ] [content] The SHOCK definition and two comments read looser than the engine (#2505 review LOWs, 2026-12-29)
 - category: content
 - impact: 3
