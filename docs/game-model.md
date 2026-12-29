@@ -42,11 +42,11 @@ the Expo app (`axiomancer-mobile`) presents it.
   `Cards/cards.library.ts` and comes out by deleting that line and the file
   (D75); saves drop removed card ids on load (`dropUnknownCardIds`).
   The Elementalist trial set (`ELEMENTALIST_SET`,
-  `Cards/library/elementalist.cards.ts`, Phase EL1c) is 30 cards (9 body,
-  11 mind, 10 heart, ranked by their text) at the sims' adjusted
+  `Cards/library/elementalist.cards.ts`, Phase EL1c) is 31 cards (9 body,
+  11 mind, 11 heart, ranked by their text) at the sims' adjusted
   numbers, each under an action name ("Strike the Burning", CA3e): they put up and
   read the weather (INFERNO, BLIZZARD, FROZEN, STORM; `Combat/combat.elements.ts`)
-  and DRAW. Its lane `elementalist` holds all 30 and deals T's 20-card test
+  and DRAW. Its lane `elementalist` holds all 31 and deals T's 20-card test
   deck; it comes out the same way, by its file and its `TRIAL_SETS` line.
   The Defender trial set (`DEFENDER_SET`, `Cards/library/defender.cards.ts`,
   Phase DF1d) is 30 cards (10 body, 10 mind, 10 heart, ranked by their text)
@@ -93,11 +93,9 @@ the Expo app (`axiomancer-mobile`) presents it.
   capped at maximum VITAE; "heal the damage dealt" heals what landed,
   unscaled), **TETHER** n (for n turns each SACRIFICE x makes the foe take
   DEAL x, unscaled, VULNERABLE applies) and **LEECH** n, a debuff on the foe
-  with turns and potency: each LEECH n adds `LEECH_TURNS_PER_APPLICATION` =
-  3 turns and adds n (heart-scaled when applied) to the potency, the first
-  included; at the start of each foe turn the foe loses the potency in VITAE
-  (not a DEAL), you heal what it lost, and a turn ticks off; the potency
-  never decays and resets when the turns run out. "The foe loses n" is
+  that is one number: each LEECH n adds n (heart-scaled when applied); at the
+  start of each foe turn the foe loses VITAE equal to its LEECH (not a DEAL),
+  you heal what it lost, and LEECH drops by 1. "The foe loses n" is
   plain VITAE loss, not a DEAL. Crimson Pact's "your next DEAL this turn
   deals +n" adds n unscaled before VULNERABLE, stacks across SACRIFICES,
   goes to the next DEAL (a card's, a Global's or TETHER's) and expires at
@@ -107,7 +105,7 @@ the Expo app (`axiomancer-mobile`) presents it.
   Debt Forgiven makes it HEAL what it would have cost instead of costing it
   (it still counts: TETHER deals that amount, the 🩸 Globals fire, the count
   moves); Owed in Blood makes it also add LEECH equal to the VITAE paid,
-  unscaled, with LEECH's 3 turns.
+  unscaled.
   The Elementalist's are the weather and DRAW (`Combat/combat.elements.ts`),
   all unscaled and stacking by adding:
   **INFERNO** n burns only the side it is on, one stack a side (at the start of
@@ -354,9 +352,11 @@ rules.
     play. A DISCARD can throw it to your discard, where it can be drawn again.
     A count, not scaled with level.
   - **SHOCK n** (`debuff_shock`): every DEAL against the bearer deals n more,
-    per hit, before VULNERABLE and unscaled by the foe's clock. It lasts 3
-    turns; a new SHOCK resets the turns to 3 and adds to n. It works on either
-    side, and only foes place it so far. Counter: GUARD still blocks the larger
+    per hit, before VULNERABLE and unscaled by the foe's clock. It is one
+    number: a new SHOCK adds to it, and it drops by 1 at the end of the
+    opponent's turn (SHOCK the foe lays on you keeps its number through your
+    next turn and the foe's next one). It works on either side, and only foes
+    place it so far. Counter: GUARD still blocks the larger
     hit. A count, not scaled with level.
   - **UNBROKEN** is a clause on a WARD move (`EnemyMove.unbroken`: hits, SHOCK
     or BARNACLE). If any of the WARD is left when your turn ends (read at the
@@ -617,8 +617,8 @@ levels under each lord; their numbers were set against a player at the lord's le
   `blood-price` lane while worn: the Crimson Circlet (the elite drop's; +5 Body,
   +20 max VITAE; Debt Forgiven), the Ruby Signet (a quest's; +5 Heart; Owed in
   Blood) and the Bleeding Signet (the elite drop's; +5 Mind; Settle Up: HEAL 5,
-  then trigger the foe's LEECH, which loses its potency now and heals you
-  that, no turn ticking off). The Elementalist's three (phase LR1e), opening
+  then trigger the foe's LEECH: it loses that much VITAE now, you heal it,
+  and its LEECH does not drop. The Elementalist's three (phase LR1e), opening
   the `elementalist` lane: the Signet (the elite drop's; +5 Heart, +20 max VITAE; Eye
   of the Storm), the Brooch (the elite drop's; +5 Mind; Kindle the Gale) and the Belt
   (the elite drop's; +5 Body; Thaw into Thunder). The Defender's three (phase DF1),

@@ -18,7 +18,7 @@ import {
 import {
     SIGNATURE_SKILL_LIST, getSignatureSkill, signatureCastBlock, signatureText, OPEN_HAND_MERCY, OPEN_VEIN_HEAL,
 } from './combat.signature';
-import { LEECH_TURNS_PER_APPLICATION, initProgramLedger, programTurnStart, programHoldsGuard } from './combat.card-program';
+import { initProgramLedger, programTurnStart, programHoldsGuard } from './combat.card-program';
 import { weatherReading, foeInferno, yourInferno, type ElementState } from './combat.elements';
 import { scaleFor } from './stat-scaling';
 import type { CombatEncounterState, SignatureSkill } from './combat.encounter.types';
@@ -114,7 +114,7 @@ describe('the Blood Price and Defender signatures read as written', () => {
         [RUBY, 'Owed in Blood',
             'Your next SACRIFICE also gives the foe LEECH equal to the VITAE it pays.'],
         [VEIN, 'Settle Up',
-            "HEAL {heal:5}, then trigger the foe's LEECH: it loses its LEECH now, you HEAL what it lost, and no LEECH turn passes."],
+            "HEAL {heal:5}, then trigger the foe's LEECH: it loses VITAE equal to its LEECH now, you HEAL what it lost, and its LEECH does not drop."],
         [D_SIGNET, 'Lee Shore',
             'Gain THORNS equal to your GUARD.'],
         [D_BROOCH, 'Borrowed Light',
@@ -267,15 +267,15 @@ describe('A10 · Debt Forgiven (the Crimson Circlet)', () => {
 });
 
 describe('A10 · Owed in Blood (the Ruby Signet)', () => {
-    it('the next SACRIFICE adds LEECH equal to the VITAE paid, unscaled, with its turns', () => {
+    it('the next SACRIFICE adds LEECH equal to the VITAE paid, unscaled', () => {
         const armed = playSignatureSkill(sacFight(100, 3), RUBY).state;
         const after = strike(armed);
         expect(after.player.health).toBe(98);
-        expect([after.program!.leechTurns, after.program!.leechPotency]).toEqual([LEECH_TURNS_PER_APPLICATION, 2]);
+        expect(after.program!.leech).toBe(2);
         expect(after.program!.nextSacLeech).toBe(false);
         // Spent: the next SACRIFICE adds nothing.
         const again = strike({ ...after, hand: [{ uid: 't0', cardId: FORFEIT }], dice: [{ ...WILD }] });
-        expect(again.program!.leechPotency).toBe(2);
+        expect(again.program!.leech).toBe(2);
     });
 
     it('is refused while one is already pending', () => {
@@ -288,7 +288,7 @@ describe('A10 · Owed in Blood (the Ruby Signet)', () => {
         s = playSignatureSkill(s, RUBY).state;
         const after = strike(s);
         expect(after.player.health).toBe(82);
-        expect(after.program!.leechPotency).toBe(2);
+        expect(after.program!.leech).toBe(2);
     });
 });
 
@@ -313,13 +313,17 @@ describe('A10 · Settle Up (the Bleeding Signet)', () => {
         expect(signatureText(skill, minded.player.baseStats)).toContain(`HEAL ${applied},`);
     });
 
-    it('triggers the foe\'s LEECH: it loses its potency now, you HEAL that, and no turn ticks off', () => {
+    it('triggers the foe\'s LEECH: it loses its LEECH now, you HEAL that, and LEECH does not drop', () => {
         const base = sacFight(60, 4);
-        const s = { ...base, program: { ...(base.program ?? initProgramLedger()), leechTurns: 2, leechPotency: 6 } };
+        const s = { ...base, program: { ...(base.program ?? initProgramLedger()), leech: 6 } };
         const r = playSignatureSkill(s, VEIN);
         expect(r.state.enemy.health).toBe(494);
         expect(r.state.player.health).toBe(60 + heal + 6);
-        expect([r.state.program!.leechTurns, r.state.program!.leechPotency]).toEqual([2, 6]);
+        expect(r.state.program!.leech).toBe(6);
+        // The foe's own turn then takes the same number, and only then does it drop.
+        const foeTurn = resolveThreatPhase(r.state);
+        expect(foeTurn.events.find(e => e.kind === 'damage-dealt' && e.target === 'enemy')).toMatchObject({ amount: 6 });
+        expect(foeTurn.state.program!.leech).toBe(5);
     });
 });
 

@@ -272,7 +272,7 @@ describe('Saltwick Swarm (A8)', () => {
 
     it('Static Bloom: SHOCK 2 on you, which Many Stings then feels on every hit (5 x 3)', () => {
         const bloomed = turn(at(SaltwickSwarm, 'Static Bloom')).next;
-        expect(bloomed.player.effects.find(e => e.effectId === 'debuff_shock')).toMatchObject({ intensity: 2, remainingDuration: 3 });
+        expect(bloomed.player.effects.find(e => e.effectId === 'debuff_shock')).toMatchObject({ intensity: 2, remainingDuration: -1 });
         const stung = turn({ ...at(SaltwickSwarm, 'Many Stings'), player: bloomed.player });
         expect(stung.lost).toBe(15);
     });
