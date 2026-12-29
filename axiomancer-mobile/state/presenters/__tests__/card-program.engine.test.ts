@@ -19,7 +19,7 @@ import {
     type Card, type CombatEncounterState,
 } from '@mechanics';
 
-import { buildCombatViewModel, selectCombatLogHistory } from '../combat-encounter.engine';
+import { buildCombatViewModel, effectChipA11y, selectCombatLogHistory } from '../combat-encounter.engine';
 import { programHeadline, programFreeCell } from '../card-program.engine';
 import { realFightFixture, startRealFight } from '@/test-utils/realFight';
 
@@ -126,6 +126,11 @@ describe('the board reads the program ledger', () => {
         expect(chips.map((c) => c.glyph.label)).toContain('Leech');
         expect(chips.map((c) => c.glyph.label)).toContain('Tether');
         const one = chips.find((c) => c.glyph.label === 'Leech')!;
+        // TETHER's number is the turns it has left.
+        const tether = chips.find((c) => c.glyph.label === 'Tether')!;
+        const turns = Number(paidText(TETHER_CARD).match(/TETHER (\d+)/)![1]);
+        expect(tether.intensity).toBe(turns);
+        expect(effectChipA11y(tether)).toBe(`Tether, intensity ${turns}, drops by 1 each turn`);
         expect(one.duration).toBe(3);
         // A second LEECH stacks: 3 more turns and its potency added.
         s = paid(s, 'h2');

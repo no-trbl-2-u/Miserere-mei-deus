@@ -57,6 +57,8 @@ import {
 } from './telegraph-place';
 import { VitaeSacrificeCallout } from './VitaeSacrificeCallout';
 import { useJuiceIdleBreath, useJuiceNumberPop, useJuicePulse, useJuiceShake } from '@/lib/juice';
+import { GrowsMark, HourglassMark } from './EffectMarks';
+import { badgeMark } from '@/state/combat/effect-kinds';
 
 /** Full-bleed battlefield backdrop — region-keyed, falling back to a neutral
  *  desolation plate for a region with no rule. Sits behind the enemy figure;
@@ -237,24 +239,30 @@ export function EffectChips({ effects, onChip, align = 'flex-start', testID }: {
     if (effects.length === 0) return null;
     return (
         <View style={[styles.chipRow, { justifyContent: align }]} pointerEvents="box-none" testID={testID}>
-            {effects.map((e) => (
+            {effects.map((e) => {
+                const mark = badgeMark(e);
+                return (
                 <View key={e.effectId} style={e.caption ? styles.chipWithCaption : null} pointerEvents="box-none">
                 <Pressable
                     onPress={() => onChip?.(e)}
-                    style={[styles.chip, { borderColor: e.glyph.color }]}
+                    style={[styles.chip, { borderColor: e.glyph.color }, mark === 'once' && styles.chipOnce]}
                     testID={`combat-effect-${e.effectId}`}
                     accessibilityRole="button"
                     accessibilityLabel={effectChipA11y(e)}
                 >
                     <View style={[StyleSheet.absoluteFill, { backgroundColor: e.glyph.color, opacity: 0.16 }]} />
                     <Text style={[styles.chipGlyph, { color: e.glyph.color, textShadowColor: e.glyph.color }]}>{e.glyph.glyph}</Text>
-                    {/* The badge NUMBER is stacks (intensity); the remaining
-                        DURATION rides a distinct top-left tag so "🩸 3" is not
-                        an ambiguous bare number. Hidden for no-calendar effects
-                        (duration ≤ 0). Full breakdown lives in the chip inspect. */}
-                    {e.duration > 0 ? (
+                    {/* The badge NUMBER is stacks (intensity). The top-left tag says
+                        how it ends where the number alone does not: a timer's turns
+                        left, or an arrow for one that grows. */}
+                    {mark === 'timer' ? (
                         <View style={styles.chipDur}>
-                            <Text style={styles.chipDurText} allowFontScaling={false}>{e.duration}t</Text>
+                            <HourglassMark size={8} color={HUE.white} />
+                            <Text style={styles.chipDurText} allowFontScaling={false}>{e.duration}</Text>
+                        </View>
+                    ) : mark === 'grows' ? (
+                        <View style={styles.chipDur} testID={`combat-effect-grows-${e.effectId}`}>
+                            <GrowsMark size={9} color={HUE.white} />
                         </View>
                     ) : null}
                     {e.noBadge ? null : (
@@ -274,7 +282,8 @@ export function EffectChips({ effects, onChip, align = 'flex-start', testID }: {
                     </Text>
                 ) : null}
                 </View>
-            ))}
+                );
+            })}
         </View>
     );
 }
@@ -969,6 +978,8 @@ const useStyles = makeStyles((AXM) => ({
         width: 34, height: 34, borderRadius: 5, borderWidth: 2, backgroundColor: AXM.deepBg,
         alignItems: 'center', justifyContent: 'center', overflow: 'visible',
     },
+    // A one-use effect: the badge's edge is dotted.
+    chipOnce: { borderStyle: 'dotted' },
     chipGlyph: { fontSize: 17, lineHeight: 20, textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } },
     chipBadge: {
         position: 'absolute', right: -5, bottom: -5, minWidth: 15, height: 15, borderRadius: 8,
@@ -979,9 +990,9 @@ const useStyles = makeStyles((AXM) => ({
     chipWithCaption: { flexDirection: 'row', alignItems: 'center', gap: 4, maxWidth: '100%' },
     chipCaption: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9, letterSpacing: 0.4, flexShrink: 1 },
     chipBadgeText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9, lineHeight: 11, color: HUE.white },
-    // Remaining-duration tag (top-left), distinct from the stacks badge.
+    // The mark tag (top-left), distinct from the stacks badge.
     chipDur: {
-        position: 'absolute', left: -4, top: -6, minWidth: 14, height: 13, borderRadius: 7,
+        position: 'absolute', left: -4, top: -6, minWidth: 14, height: 13, borderRadius: 7, flexDirection: 'row', gap: 1,
         paddingHorizontal: 2, backgroundColor: 'rgba(0,0,0,0.85)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)',
         alignItems: 'center', justifyContent: 'center',
     },

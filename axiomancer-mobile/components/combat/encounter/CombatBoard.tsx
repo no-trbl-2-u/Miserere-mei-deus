@@ -57,6 +57,7 @@ import type { ProgramPlayVM } from '@/state/presenters/card-program.engine';
 import { compactFree } from './free-value';
 export { compactFree };
 import { drawnFreeFace, FreeFaceMark, MARK_OVERHANG_LARGE } from './FreeFaceMark';
+import { HourglassMark } from './EffectMarks';
 import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, struckDiscard, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
 import type { PaidPill } from '@/state/presenters/free-face.engine';
 import type { GlyphKeyword } from '@/state/presenters/keyword-glyph.engine';
@@ -2067,10 +2068,12 @@ export const NARROW_FACE_W = 112;
  * value in white, straddling the face's top-left corner. Rendered by
  * `CombatCardFace` as a sibling of the frame, never inside it.
  */
-function FreeCornerPill({ shape, glyph, value, ink, large, valueInk, line }: {
+function FreeCornerPill({ shape, glyph, value, turns, ink, large, valueInk, line }: {
     shape: ReturnType<typeof glyphShapeFor>;
     glyph: string;
     value: string;
+    /** A lone timed effect's turns, printed after an hourglass. */
+    turns?: number;
     ink: string;
     large: boolean;
     /** The value's ink when an upgrade changed it. */
@@ -2115,6 +2118,12 @@ function FreeCornerPill({ shape, glyph, value, ink, large, valueInk, line }: {
                 >
                     {value}
                 </Text>
+            ) : null}
+            {turns ? (
+                <View style={styles.freePillTurns} testID="combat-card-face-free-turns">
+                    <HourglassMark size={large ? 12 : 9} color={ink} />
+                    <Text style={[styles.freePillValue, large && styles.freePillValueLarge]} allowFontScaling={false}>{turns}</Text>
+                </View>
             ) : null}
         </View>
     );
@@ -2548,7 +2557,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
             ) : mark ? (
                 <FreeFaceMark face={mark} ink={cardInk} large={large} changed={changed?.freeAmounts} changedInk={changed?.ink} />
             ) : hasFree ? (
-                <FreeCornerPill shape={freeShape} glyph={f.freeGlyph} value={freeInner} ink={cardInk} large={large} valueInk={changed?.free ? changed.ink : undefined} line={f.freeHeroText} />
+                <FreeCornerPill shape={freeShape} glyph={f.freeGlyph} value={freeInner} turns={f.freeTurns} ink={cardInk} large={large} valueInk={changed?.free ? changed.ink : undefined} line={f.freeHeroText} />
             ) : null}
         </View>
     );
@@ -2920,6 +2929,7 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     freePillValued: { paddingHorizontal: 6 },
     freePillValuedLarge: { paddingHorizontal: 9 },
     freePillGlyph: { textAlign: 'center' },
+    freePillTurns: { flexDirection: 'row', alignItems: 'center', gap: 1 },
     freePillValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 11, lineHeight: 13, fontWeight: '700', color: HUE.white },
     freePillValueLarge: { fontSize: 15, lineHeight: 18 },
     // The named rarity tag — `large` faces only. Sits at the band's tail, after the
