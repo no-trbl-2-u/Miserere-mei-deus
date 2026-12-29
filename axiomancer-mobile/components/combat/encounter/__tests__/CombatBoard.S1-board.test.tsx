@@ -147,9 +147,11 @@ const withAllMiss = (vm: CombatViewModel): CombatViewModel => ({
 describe('a dead tray says one thing, on END, and never that FREE plays still work', () => {
     const SAID = /still work|no die matches|FREE plays/i;
 
-    it('the copy holds only END\'s consequence', () => {
-        expect(Object.keys(DEAD_TRAY_COPY)).toEqual(['endConsequence']);
-        expect(DEAD_TRAY_COPY.endConsequence).not.toMatch(SAID);
+    it('the board prints END\'s consequence as the one line, and it never says FREE plays still work', () => {
+        renderBoard(withAllMiss);
+        const shown = screen.getByTestId('combat-end-consequence').props.children;
+        expect(shown).toBe('unusable dice are discarded · fresh roll next phase');
+        expect(shown).not.toMatch(SAID);
     });
 
     it.each([['an all-MISS tray', withAllMiss], ['an off-colour tray', withDeadTray]])('%s has no tray line of its own', (_n, shape) => {
