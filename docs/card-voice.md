@@ -7,7 +7,7 @@ and three blind cold reads. Spec 137 builds them: a lint (`checkFaceGrammar`, `c
 D88); this file is how it is written, not what it says.
 
 The rule behind all of it: **shorten the nouns, never the logic.** Keywords become capitals or glyphs. The small
-words that carry the logic ("or", "for each", "twice", "after each", "=") are never cut, because every wrong
+words that carry the logic ("or", "for each", "twice", "after each", "1×") are never cut, because every wrong
 blind reading came from cutting one.
 
 ## 1. A line stands on its own
@@ -106,9 +106,9 @@ A word outside every list here is still a lint failure, and a new word is T's ca
 ## 5. Possessives
 
 - `your GUARD`, `your VITAE`, `your hand`.
-- After `=`, the foe's possessive drops its `the`: `= foe's MERCY`.
+- After `1×`, the foe's possessive drops its `the`: `1× foe's MERCY`.
 - Everywhere else it keeps it: `if the foe has INFERNO`, `Spend all the foe's BLIZZARD`.
-- Reclaim's `HEAL damage dealt` prints no `=` and no `the`: T's own wording (2026-12-23), for that card only.
+- Reclaim's `HEAL damage dealt` prints no `1×` and no `the`: T's own wording (2026-12-23), for that card only.
 
 ## 6. Globals
 
@@ -135,7 +135,7 @@ The card's corner draws the line as one mark, decided from the two printed lines
 | the PAID line with two other amounts | two small hexagons, one per amount |
 | anything else | today's pill, until the line is rewritten |
 
-On a hexagon card the PAID amounts it replaces are boxed. On a mark, `=` is printed `1×` and `half` is `½`; a
+On a hexagon card the PAID amounts it replaces are boxed. On a mark, `1×` stands for a copied value and `half` is `½`; a
 duration is left off. An upgrade that changes an amount colours it, boxed or not.
 
 ## 8. What the glossary carries
@@ -163,7 +163,7 @@ system notes under its NO DIE / +DIE rows (T, 2026-11-01), so these sit in the s
 | `then` | `,` |
 | `at random`, but in `DISCARD N at random` | `random` before the card (`1 random card`) |
 | `on the foe`, `you and the foe`, `both sides` | nothing (§4) |
-| `equal to` | `=` |
+| `equal to`, `=` | `1×` |
 | `EXILE this card` | `EXILE` |
 | `gain N Conviction` | `CONVICTION N` |
 | `+75%` on VULNERABLE | `75%` |
