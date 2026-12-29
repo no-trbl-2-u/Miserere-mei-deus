@@ -225,14 +225,14 @@ describe('the Wreck-Picker\'s riders (level 6)', () => {
 
 describe('the Smokehouse Gutter\'s riders (level 6)', () => {
     const gutter = atLevel(SmokehouseGutter, 6);
-    const burning = (s: CombatEncounterState, infFoe: number, infShared: number): CombatEncounterState => ({
-        ...s, program: { ...initProgramLedger(), el: { ...initElementState(), infFoe, infShared } },
+    const burning = (s: CombatEncounterState, infFoe: number, infSelf: number): CombatEncounterState => ({
+        ...s, program: { ...initProgramLedger(), el: { ...initElementState(), infFoe, infSelf } },
     });
 
     it('Smoke Lash: 6, plus the INFERNO on it, and it gains that much WARD', () => {
         const s = at(gutter, 'Smoke Lash');
         expect(threatHits(s)).toEqual([n6(6)]);
-        const lit = burning(s, 3, 2);
+        const lit = burning(s, 5, 2);
         expect(foeInferno(lit.program!.el)).toBe(5);
         expect(threatHits(lit)).toEqual([n6(6) + 5]);
         const res = foeTurn(lit);
@@ -269,12 +269,11 @@ describe('the Smokehouse Gutter\'s riders (level 6)', () => {
         expect(foeTurn(at(gutter, 'Choking Smoke')).next.enemyWords?.tangle).toBe(2);
     });
 
-    it('Light the Racks: INFERNO 4 on both sides (the foe burns in full, you by half)', () => {
+    it('Light the Racks: INFERNO 4 on both sides (4 on each)', () => {
         const res = foeTurn(at(gutter, 'Light the Racks', 1));
         const el = res.next.program!.el;
-        expect(el.infShared).toBe(4);
         expect(foeInferno(el)).toBe(4);
-        expect(yourInferno(el)).toBe(2);
+        expect(yourInferno(el)).toBe(4);
         expect(res.events).toContainEqual({ kind: 'enemy-rider', rider: 'inferno-both', amount: 4 });
     });
 });

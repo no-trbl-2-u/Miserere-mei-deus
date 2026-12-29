@@ -39,12 +39,13 @@ import type { Enemy } from '../Enemy/types';
 import { lookupEffect, applyEffect } from '../Effects';
 import { applyDamage, heal, isDefeated } from './health';
 import { foeInferno, initElementState, weatherEvents } from './combat.elements';
-import { LEECH_TURNS_PER_APPLICATION, programRecordDamage, withExiled } from './combat.card-program';
+import { LEECH_TURNS_PER_APPLICATION, programRecordDamage } from './combat.card-program';
 import { wordsOf } from './combat.enemy-words';
 import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
 import type {
     CombatEncounterState, CombatEvent, CombatManaDie, CombatThreatEffect, EnemyWordsState,
 } from './combat.encounter.types';
+import { withExiled } from './combat.card-program';
 
 /** The words result shape: the next state and the events it emitted. */
 export interface WordsResult {
@@ -138,7 +139,7 @@ export function enemyWordsAfterPlay(
 /**
  * SCOUR: strips up to `n` statuses off the foe, in a fixed order (its LEECH,
  * its INFERNO, its STORM, then its afflictions newest first). The last one
- * goes too. Your own INFERNO stays: a both-sides INFERNO leaves you yours.
+ * goes too. The INFERNO on you is yours, so it stays.
  */
 function scour(state: CombatEncounterState, n: number, events: CombatEvent[]): CombatEncounterState {
     let s = state;
@@ -152,11 +153,7 @@ function scour(state: CombatEncounterState, n: number, events: CombatEvent[]): C
         }
         const el = l?.el ?? initElementState();
         if (l && foeInferno(el) > 0) {
-            const kept = Math.floor(el.infShared / 2);
-            const next = {
-                ...el, infFoe: 0, infShared: 0, infSelf: el.infSelf + kept,
-                upSelf: el.infSelf > 0 ? el.upSelf : (kept > 0 && el.upShared),
-            };
+            const next = { ...el, infFoe: 0 };
             events.push(...weatherEvents(el, next));
             s = { ...s, program: { ...l, el: next } };
             stripped.push('INFERNO');
