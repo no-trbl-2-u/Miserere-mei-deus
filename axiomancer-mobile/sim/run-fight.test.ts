@@ -94,7 +94,7 @@ describe('a run with the check answered', () => {
         expect(finish.mercy.shillings).toBeGreaterThan(0);
         // One seed's two runs diverge (a Spare changes what you meet next), so the XP is read over several.
         // A seed where either run loses a fight is left out: a death cuts that run's XP for a reason that is not the Spare.
-        const seeds = [1, 2, 3, 4, 5, 6].map((seed) => ({
+        const seeds = Array.from({ length: 30 }, (_, i) => i + 1).map((seed) => ({
             spare: playRun({ policy: policyOf('spare-all'), seed, roster }),
             finish: playRun({ policy: policyOf('finish-all'), seed, roster }),
         })).filter(({ spare: s, finish: f }) => s.fights.lost === 0 && f.fights.lost === 0);
