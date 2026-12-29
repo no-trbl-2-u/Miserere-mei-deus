@@ -62,12 +62,13 @@ const HEADLINES: readonly { re: RegExp; keyword: string | null; value: (m: RegEx
     { re: /\bDEAL\b/, keyword: null, value: () => `Deal ${VARIES}` },
     { re: /\bGUARD (\d+|n)\b(?!×)/, keyword: 'GUARD', value: (m) => m[1] },
     { re: /\bloses (\d+) VITAE\b/, keyword: null, value: (m) => `Foe −${m[1]}` },
-    { re: /\bfoe loses VITAE\b/, keyword: null, value: () => `Foe − ${VARIES}` },
+    { re: /\bfoe loses (?:VITAE\b|\d+×)/, keyword: null, value: () => `Foe − ${VARIES}` },
     { re: /\bVULNERABLE \+?(\d+)%/, keyword: 'VULNERABLE', value: (m) => `+${m[1]}%` },
     { re: /\bHEAL (\d+)\b(?!×)/, keyword: 'HEAL', value: (m) => m[1] },
     // "HEAL 3× the VITAE you lost" is a multiple of a board number, so it
-    // reads "varies" and outranks the SACRIFICE that pays for it.
-    { re: /\bHEAL \d+× /, keyword: 'HEAL', value: () => VARIES },
+    // reads "varies" and outranks the SACRIFICE that pays for it. "HEAL 1×"
+    // copies a number, so it ranks with the other reads below.
+    { re: /\bHEAL (?!1×)\d+× /, keyword: 'HEAL', value: () => VARIES },
     { re: /\bLEECH (\d+)\b(?!×)/, keyword: 'LEECH', value: (m) => m[1] },
     { re: /\bLEECH\b/, keyword: 'LEECH', value: () => VARIES },
     { re: /\bRADIANCE (\d+)\b(?!×)/, keyword: 'RADIANCE', value: (m) => m[1] },
@@ -147,7 +148,7 @@ const FREE_CELL: readonly { re: RegExp; keyword: string; value: (m: RegExpMatchA
     { re: /\bGUARD n\b/, keyword: 'GUARD', value: () => 'n' },
     { re: /\+X\b.*\bnext DEAL this turn\b/, keyword: 'DEAL', value: () => '+X' },
     { re: /\bDEAL\b/, keyword: 'DEAL', value: () => 'X' },
-    { re: /\bfoe loses VITAE\b/, keyword: 'DEAL', value: () => 'X' },
+    { re: /\bfoe loses (?:VITAE\b|\d+×)/, keyword: 'DEAL', value: () => 'X' },
     { re: /\bSACRIFICE\b/, keyword: 'SACRIFICE', value: () => '×2' },
     // The weather read off the fight ("GUARD equal to the foe's BLIZZARD",
     // "Remove your INFERNO") or grown by a Global ("the foe's STORM grows +1 more").
