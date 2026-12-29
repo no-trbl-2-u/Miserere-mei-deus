@@ -186,3 +186,6 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - Defaults: the list shows one opened card per copy, oldest first; it closes by the cross or the backdrop; the only new words are EXILE and the count.
 
 - A18 is not fully met. MERCY prints no turn count (a second MERCY keeps the clock, so a count on the card would be false) and Lacquer the Plate keeps "REFLECT 15%" (the Global card rule rejects a duration).
+
+- Debt Forgiven and Owed in Blood are drops that carry the HEAL and LEECH glyphs where the number stands, after a blind read could not tell them apart by colour.
+- WAIVE uses the drop, not the padlock; the longer-status badge uses the hourglass.
