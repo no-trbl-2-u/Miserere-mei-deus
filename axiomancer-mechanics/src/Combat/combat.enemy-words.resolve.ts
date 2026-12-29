@@ -9,7 +9,7 @@
  *   SCOUR n       the foe strips n statuses off itself, the last one
  *                 included: its LEECH first, then its INFERNO, then its
  *                 STORM, then its newest affliction (VULNERABLE and the rest).
- *   BRINE n       each GUARD you gain is cut by n until the end of your next
+ *   BRITTLE n       each GUARD you gain is cut by n until the end of your next
  *                 turn (it fades at the start of the foe's next turn).
  *   TANGLE n      your next n cards cannot use their FREE line: a FREE play is
  *                 refused, each landed PAID play counts one off, and what is
@@ -56,21 +56,33 @@ function withWords(state: CombatEncounterState, words: EnemyWordsState): CombatE
     return { ...state, enemyWords: words };
 }
 
-/** Start of the foe's turn: WARD and BRINE run out. */
+/**
+ * End of the foe's turn: BRITTLE you held when it began drops by 1. What this
+ * turn laid waits, so it cuts your next turn's GUARD in full.
+ */
+export function enemyWordsFoeTurnEnd(
+    state: CombatEncounterState, before: CombatEncounterState, events: CombatEvent[],
+): CombatEncounterState {
+    const words = state.enemyWords;
+    if (!words || words.brittle <= 0 || (before.enemyWords?.brittle ?? 0) <= 0) return state;
+    events.push({ kind: 'enemy-word', word: 'brittle', op: 'faded', amount: 1 });
+    return withWords(state, { ...words, brittle: words.brittle - 1 });
+}
+
+/** Start of the foe's turn: WARD and TANGLE run out. */
 export function enemyWordsFoeTurnStart(state: CombatEncounterState): WordsResult {
     const words = state.enemyWords;
     const tangle = words?.tangle ?? 0;
-    if (!words || (words.ward <= 0 && words.brine <= 0 && tangle <= 0 && !words.unbroken)) return { state, events: [] };
+    if (!words || (words.ward <= 0 && tangle <= 0 && !words.unbroken)) return { state, events: [] };
     const events: CombatEvent[] = [];
     if (words.ward > 0) events.push({ kind: 'enemy-word', word: 'ward', op: 'faded', amount: words.ward });
-    if (words.brine > 0) events.push({ kind: 'enemy-word', word: 'brine', op: 'faded', amount: words.brine });
     if (tangle > 0) events.push({ kind: 'enemy-word', word: 'tangle', op: 'faded', amount: tangle });
     // The clause is read now, before WARD fades and whether or not the foe gets
     // to act: any WARD left holds it for the start of your next turn. It leaves
     // the armed slot either way, since this turn's move may arm another.
     const { unbroken: armed, ...rest } = words;
     const held = armed && words.ward > 0 ? armed : words.unbrokenHeld;
-    return { state: withWords(state, { ...rest, ward: 0, brine: 0, tangle: 0, ...(held ? { unbrokenHeld: held } : {}) }), events };
+    return { state: withWords(state, { ...rest, ward: 0, tangle: 0, ...(held ? { unbrokenHeld: held } : {}) }), events };
 }
 
 /**
@@ -170,7 +182,7 @@ function scour(state: CombatEncounterState, n: number, events: CombatEvent[]): C
 }
 
 /**
- * The words a fired move carries, after its hits: WARD, BRINE, VULNERABLE,
+ * The words a fired move carries, after its hits: WARD, BRITTLE, VULNERABLE,
  * LEECH and SCOUR. Run once per fired move (a hindered foe fires none).
  */
 export function applyEnemyWordEffects(
@@ -187,10 +199,10 @@ export function applyEnemyWordEffects(
             state = withWords(state, { ...words, ward: words.ward + eff.ward! });
             events.push({ kind: 'enemy-word', word: 'ward', op: 'gained', amount: eff.ward! });
         }
-        if ((eff.brine ?? 0) > 0) {
+        if ((eff.brittle ?? 0) > 0) {
             const words = wordsOf(state);
-            state = withWords(state, { ...words, brine: words.brine + eff.brine! });
-            events.push({ kind: 'enemy-word', word: 'brine', op: 'gained', amount: eff.brine! });
+            state = withWords(state, { ...words, brittle: words.brittle + eff.brittle! });
+            events.push({ kind: 'enemy-word', word: 'brittle', op: 'gained', amount: eff.brittle! });
         }
         if (eff.vulnerable && eff.vulnerable.pct > 0 && eff.vulnerable.turns > 0) {
             const def = lookupEffect('debuff_vulnerable');

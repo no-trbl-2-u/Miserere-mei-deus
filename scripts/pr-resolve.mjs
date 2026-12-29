@@ -221,7 +221,7 @@ export const UNCHECKED_AFTER_MIN = 10
  * Whether no review check ever started on a head (a PR retargeted to `main` after its base merged). Pure.
  * An unfinished check counts as started: its name is in the map with a null conclusion.
  * @param {{ baseRefName?: string, headAge?: number, headChecks: Record<string, string|null> }} pr
- * @returns {boolean} false while the PR still points at another branch, or its head is younger than UNCHECKED_AFTER_MIN.
+ * @returns {boolean} false while the PR still points at another branch, or its head age (`headAgeMinutes`) is under UNCHECKED_AFTER_MIN.
  */
 export function neverChecked({ baseRefName, headAge = 0, headChecks }) {
   return baseRefName === 'main' && headAge >= UNCHECKED_AFTER_MIN && !('judge' in headChecks) && !('verify-gate' in headChecks)
@@ -242,7 +242,7 @@ const RED_CONCLUSIONS = ['failure', 'timed_out', 'cancelled', 'startup_failure']
  *
  * @param {{ labels: string[], mergeable: string, behind: boolean, headChecks: Record<string, string|null>, mainChecks: Record<string, string|null>, baseRefName?: string, headAge?: number }} pr
  *   check maps are check name to latest conclusion (null while unfinished); `behind` is true when `origin/main` is not an ancestor of the head;
- *   `headAge` is the minutes since the head was committed.
+ *   `headAge` is `headAgeMinutes`: minutes since the head was committed or the PR was last updated, whichever is less.
  * @returns {{ refresh: boolean, reason: string, checks: string[] }} the verdict, why, and the red checks `main` has green.
  * @example decideRefresh({ labels: ['plot'], mergeable: 'MERGEABLE', behind: true, headChecks: {}, mainChecks: {} }).reason // 'plot'
  */
@@ -306,8 +306,8 @@ function mainRootConclusion() {
  * One open PR's turn in the scan's refresh path (phase CG1b, A3): decide, then (unless a dry run) merge main
  * into its head in an isolated worktree and push. Injected `deps` keep git and GitHub out of the logic.
  *
- * @param {{ number: number, headRefName: string, headRefOid: string, mergeable: string, baseRefName?: string, labels?: { name: string }[] }} pr
- * @param {{ fetch: (branch: string) => void, behind: (branch: string) => boolean, headAge: (branch: string) => number, checks: (sha: string) => Record<string, string|null>, mainChecks: () => Record<string, string|null>, update: (branch: string) => { state: string, head?: string, rest?: string[] }, dryRun: boolean, log: (line: string) => void }} deps
+ * @param {{ number: number, headRefName: string, headRefOid: string, mergeable: string, baseRefName?: string, updatedAt?: string, labels?: { name: string }[] }} pr
+ * @param {{ fetch: (branch: string) => void, behind: (branch: string) => boolean, headAge: (branch: string, updatedAt?: string) => number, checks: (sha: string) => Record<string, string|null>, mainChecks: () => Record<string, string|null>, update: (branch: string) => { state: string, head?: string, rest?: string[] }, dryRun: boolean, log: (line: string) => void }} deps
  * @returns {{ refresh: boolean, reason: string, state?: string }} what happened.
  */
 export function refreshPr(pr, deps) {
@@ -317,7 +317,7 @@ export function refreshPr(pr, deps) {
   const behind = deps.behind(branch)
   const d = decideRefresh({
     labels, mergeable: pr.mergeable, behind, baseRefName: pr.baseRefName,
-    headAge: behind ? deps.headAge(branch) : 0,
+    headAge: behind ? deps.headAge(branch, pr.updatedAt) : 0,
     headChecks: behind && labels.includes('loop:pr') ? deps.checks(pr.headRefOid) : {},
     mainChecks: deps.mainChecks(),
   })
@@ -334,12 +334,25 @@ export function refreshPr(pr, deps) {
   return { refresh: true, reason: 'refresh', state: r.state }
 }
 
-/** The `gh pr list --json` fields a resolvable PR is read with; the refresh scan needs `baseRefName` and `headRefOid`. */
-export const RESOLVE_PR_FIELDS = 'number,headRefName,headRefOid,baseRefName,mergeable,isCrossRepository,labels'
+/** The `gh pr list --json` fields a resolvable PR is read with; the refresh scan needs `baseRefName`, `headRefOid` and `updatedAt`. */
+export const RESOLVE_PR_FIELDS = 'number,headRefName,headRefOid,baseRefName,mergeable,isCrossRepository,labels,updatedAt'
 
 /** Minutes between a commit time (`git log --format=%ct`, Unix seconds) and `nowMs`. */
 export function minutesSince(commitSeconds, nowMs = Date.now()) {
   return (nowMs / 1000 - Number(commitSeconds)) / 60
+}
+
+/**
+ * How long a head has been up for review checks to start: the lesser of the commit's age and the minutes
+ * since the PR's `updatedAt` (bumped by open, push and retarget), so an old commit on a freshly opened or
+ * pushed PR still reads young. A missing or unparsable `updatedAt` leaves the commit age.
+ * @param {string|number} commitSeconds  @param {string} [updatedAt] ISO time  @param {number} [nowMs]
+ * @returns {number} minutes
+ */
+export function headAgeMinutes(commitSeconds, updatedAt, nowMs = Date.now()) {
+  const committed = minutesSince(commitSeconds, nowMs)
+  const updatedMs = Date.parse(updatedAt ?? '')
+  return Number.isNaN(updatedMs) ? committed : Math.min(committed, minutesSince(updatedMs / 1000, nowMs))
 }
 
 /** Open same-repo PRs under any RESOLVE_LABELS label (gh ANDs repeated --label). */
@@ -539,7 +552,7 @@ async function main() {
     const refreshDeps = {
       fetch: (branch) => git(['fetch', 'origin', 'main', branch]),
       behind: (branch) => spawnSync('git', ['merge-base', '--is-ancestor', 'origin/main', `origin/${branch}`], { cwd: ROOT }).status !== 0,
-      headAge: (branch) => minutesSince(git(['log', '-1', '--format=%ct', `origin/${branch}`])),
+      headAge: (branch, updatedAt) => headAgeMinutes(git(['log', '-1', '--format=%ct', `origin/${branch}`]), updatedAt),
       checks: checkConclusions,
       mainChecks: () => (mainChecks ??= mainChecksFrom(mainRootConclusion())),
       update: (branch) => updateBranchIsolated(branch),

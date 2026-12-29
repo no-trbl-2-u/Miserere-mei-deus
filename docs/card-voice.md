@@ -32,7 +32,7 @@ somewhere else ("instead of what?"), so it is never printed. `burning` is not a 
 - **Steps resolve left to right.** Text order is resolution order, always; a test compares the printed order with
   the card's program.
 - **A comma separates steps.** `then` is never printed: the comma already means "next".
-- **A full stop parts a cost or a setup from the payoff:** `DISCARD 1. GUARD 8, DEAL = your GUARD`. Use at most
+- **A full stop parts a cost or a setup from the payoff:** `DISCARD 1. GUARD 8, DEAL 1× your GUARD`. Use at most
   one mid-line full stop, and only for that.
 - **No full stop at the end of a line.**
 - **A step is `KEYWORD N`.** The number follows the keyword, never a verb before it: `CONVICTION 5`, not
@@ -49,7 +49,7 @@ somewhere else ("instead of what?"), so it is never printed. `burning` is not a 
 | `or N at …` | N replaces the first number when a threshold holds | `DEAL 6 or 14 at half your VITAE` |
 | `or N if …` | N replaces the first number when something is present | `DEAL 4 or 8 if the foe has INFERNO` |
 | `+N for each …` | adds N per unit | `DEAL 3 +2 for each spent` |
-| `=` | copies a value when the step resolves | `DEAL = foe's MERCY`, `GUARD = your THORNS` |
+| `1×` | copies a value when the step resolves (T, 2026-12-28; `=` is retired) | `DEAL 1× foe's MERCY`, `GUARD 1× your THORNS` |
 | `2×` | multiplies a value; never a repeat | `DEAL 2× foe's MERCY` |
 | `twice` · `after each` | repeats the action; `after each` hangs a rider on every repeat | `DEAL 9, twice; SACRIFICE 2 after each` |
 | `Spend all …` | uses up a stack before the step that counts it | `Spend all the foe's BLIZZARD, DEAL 3 +2 for each spent` |
@@ -57,12 +57,13 @@ somewhere else ("instead of what?"), so it is never printed. `burning` is not a 
 | `When you … :` / `Start of your turn:` | a Global's trigger (the closed trigger set) | `When you SACRIFICE X: DEAL X` |
 | `for N turns` | how long a status lasts | `VULNERABLE 25% for 1 turn` |
 | `+` between two values | adds the second value to the first | `DEAL 2 + half your THORNS` |
+| `and` | two values one multiplier covers | `HEAL 1× your GUARD and THORNS` |
 | `this` · `next` · `last` | which turn or card: now, the one after, the one before | `2× your next SACRIFICE this turn`, `Return the last MERCY card you played to your hand` |
 | `is` · `not` · `while` | a state, its negation, and a state that must still hold | `If the foe is at max VITAE, DEAL 4; if not, MERCY 2`, `your THORNS hit 2× while GUARD HOLDS` |
-| `to` · `from` · `in` · `with` | a target, a source, a place, an attachment | `Move half your INFERNO to the foe`, `Return 1 random card from EXILE to your deck`, `STORM = cards in your hand`, `Each HEAL this turn is RADIANCE with 2× DEAL` |
+| `to` · `from` · `in` · `with` | a target, a source, a place, an attachment | `Move half your INFERNO to the foe`, `Return 1 random card from EXILE to your deck`, `STORM 1× cards in your hand`, `Each HEAL this turn is RADIANCE with 2× DEAL` |
 | `only` | limits a step to one case; no library line uses it now (Boil to Steam's `(foe only)` was dropped, §4) | none |
 | `more` · `less` | a count or amount above or below another | `DEAL 3 if the foe has 2 or more elements`, `the foe's next attack is 2 less` |
-| `over` · `below` · `max` | a limit on a bar | `GUARD = HEAL over max VITAE`, `VITAE cannot go below 1 this turn`, `+4 max VITAE this combat` |
+| `over` · `below` · `max` | a limit on a bar | `GUARD 1× the HEAL over max VITAE`, `VITAE cannot go below 1 this turn`, `+4 max VITAE this combat` |
 | `go` | a floor on a bar (T, 2026-11-01) | `VITAE cannot go below 1 this turn` |
 | `its` · `deals` | the foe's own attack, and what it does (T, 2026-11-01) | `If the foe has MERCY, its next attack deals 5 less; if not, MERCY 5` |
 
@@ -79,11 +80,11 @@ returned from EXILE). T approved them on 2026-11-01 ("For now, approve them all"
 |---|---|---|
 | `spent` | the units a `Spend all` used up | `DEAL 3 +2 for each spent` |
 | `combat`, `time` | how long, how often | `DEAL half the VITAE you lost this combat`, `HEAL 2 each time the foe loses VITAE` |
-| `damage`, `dealt`, `took`, `lost`, `healed`, `missing` | an amount the board already counted | `THORNS = the damage you dealt this turn`, `DEAL = all you healed this turn`, `GUARD = your missing VITAE` |
-| `lose`, `loses` | a plain VITAE loss | `The foe loses VITAE = the damage you took last turn` |
+| `damage`, `dealt`, `took`, `lost`, `healed`, `missing` | an amount the board already counted | `THORNS 1× the damage you dealt this turn`, `DEAL 1× all you healed this turn`, `GUARD 1× your missing VITAE` |
+| `lose`, `loses` | a plain VITAE loss | `The foe loses 1× the damage you took last turn` |
 | `played`, `discarded` | a card's past action | `Return the last MERCY card you played to your hand`, `If discarded, THORNS 2` |
-| `card`, `cards`, `deck`, `return` | cards and where they go | `Return 1 random card from EXILE to your deck`, `STORM = cards in your hand` |
-| `random` | a random pick | `Return 1 random card from EXILE to your deck` |
+| `card`, `cards`, `deck`, `return` | cards and where they go | `Return 1 random card from EXILE to your deck`, `STORM 1× cards in your hand` |
+| `random` | a random pick (DISCARD is random without saying so) | `Return 1 random card from EXILE to your deck` |
 | `debuffs`, `remove` | clearing statuses | `Remove all your debuffs, RADIANCE 5`, `Remove your INFERNO` |
 | `element`, `elements`, `swap` | the foe's elemental stacks | `DRAW 1, CONVICTION 2 for each element the foe has`, `Swap 2 of the foe's elements, DRAW 2` |
 | `attack`, `attacks`, `hit` | the foe's attack and what hits | `REFLECT 50% if the foe attacks`, `your THORNS hit 2× while GUARD HOLDS` |
@@ -187,7 +188,7 @@ doubt it.
 - **An unstated target gets guessed.** `LEECH 2` with no rule in the glossary drew "on me or on the foe?" in every
   round. With the glossary's "debuffs land on the foe" the line can stay short.
 - **Cutting `then` costs nothing if the glossary says "left to right"**; without that rule a reader wondered whether
-  `GUARD = foe's BLIZZARD` read the BLIZZARD before or after the 5 landed.
+  `GUARD 1× foe's BLIZZARD` read the BLIZZARD before or after the 5 landed.
 - **A glyph must not look like another glyph or mean two things.** VULNERABLE's cracked shield was sometimes taken
   for GUARD; the heart for VITAE was taken for the heart die; the hourglass for MERCY was read as a timer (it is now
   a laurel).
@@ -199,12 +200,12 @@ doubt it.
 | Card | FREE | PAID |
 |---|---|---|
 | Burn Together | `DEAL 3` | `DEAL 9, INFERNO 4` |
-| Encase in Ice | `BLIZZARD 3` | `BLIZZARD 5, GUARD = foe's BLIZZARD` |
+| Encase in Ice | `BLIZZARD 3` | `BLIZZARD 5, GUARD 1× foe's BLIZZARD` |
 | Strike the Burning | `DEAL 3` | `DEAL 4 or 8 if the foe has INFERNO` |
 | Shatter the Frost | `DEAL 2, BLIZZARD 2` | `Spend all the foe's BLIZZARD, DEAL 3 +2 for each spent` |
-| Weight of Grace | `DEAL = foe's MERCY` | `DEAL 2× foe's MERCY` |
-| Shield Bash | `GUARD 4` | `DISCARD 1. GUARD 8, DEAL = your GUARD` |
-| Cracking Swing | `VULNERABLE 25% for 1 turn, DEAL 2` | `DISCARD 2 at random. VULNERABLE 75% for 2 turns, DEAL 8` |
+| Weight of Grace | `DEAL 1× foe's MERCY` | `DEAL 2× foe's MERCY` |
+| Shield Bash | `GUARD 4` | `DISCARD 1. GUARD 8, DEAL 1× your GUARD` |
+| Cracking Swing | `VULNERABLE 25% for 1 turn, DEAL 2` | `DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8` |
 | Open Vein | `TETHER 2, SACRIFICE 2` | `TETHER 3, SACRIFICE 4, LEECH 2` |
 | Double-Edged | `DEAL 6, SACRIFICE 2` | `DEAL 9, twice; SACRIFICE 2 after each` |
 | Bloodletting | `SACRIFICE 3, CONVICTION 2` | `SACRIFICE 6, CONVICTION 5. EXILE` |

@@ -352,12 +352,12 @@ describe('the card voice prints its worked examples as written (docs/card-voice.
     // FREE · PAID at base level; a Global prints one line after its trigger.
     const EXAMPLES: readonly (readonly [string, string, string])[] = [
         ['Burn Together', 'DEAL 3', 'DEAL 9, INFERNO 4'],
-        ['Encase in Ice', 'BLIZZARD 3', "BLIZZARD 5, GUARD = foe's BLIZZARD"],
+        ['Encase in Ice', 'BLIZZARD 3', "BLIZZARD 5, GUARD 1× foe's BLIZZARD"],
         ['Strike the Burning', 'DEAL 3', 'DEAL 4 or 8 if the foe has INFERNO'],
         ['Shatter the Frost', 'DEAL 2, BLIZZARD 2', "Spend all the foe's BLIZZARD, DEAL 3 +2 for each spent"],
-        ['Weight of Grace', "DEAL = foe's MERCY", "DEAL 2× foe's MERCY"],
-        ['Shield Bash', 'GUARD 4', 'DISCARD 1. GUARD 8, DEAL = your GUARD'],
-        ['Cracking Swing', 'VULNERABLE 25% for 1 turn, DEAL 2', 'DISCARD 2 at random. VULNERABLE 75% for 2 turns, DEAL 8'],
+        ['Weight of Grace', "DEAL 1× foe's MERCY", "DEAL 2× foe's MERCY"],
+        ['Shield Bash', 'GUARD 4', 'DISCARD 1. GUARD 8, DEAL 1× your GUARD'],
+        ['Cracking Swing', 'VULNERABLE 25% for 1 turn, DEAL 2', 'DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8'],
         ['Open Vein', 'TETHER 2, SACRIFICE 2', 'TETHER 3, SACRIFICE 4, LEECH 2'],
         ['Double-Edged', 'DEAL 6, SACRIFICE 2', 'DEAL 9, twice; SACRIFICE 2 after each'],
         ['Bloodletting', 'SACRIFICE 3, CONVICTION 2', 'SACRIFICE 6, CONVICTION 5. EXILE'],
