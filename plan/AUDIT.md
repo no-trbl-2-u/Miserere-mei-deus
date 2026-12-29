@@ -136,12 +136,13 @@
 - open for T: whether the Rummage card text should say Curses stay in EXILE.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `defender.cards.ts:218`: Same Rummage text and `unexileRandom` doc string (`Cards/card-program.types.ts:202`) drift from the… (PR #2514 review, 2026-12-29)
+### [x] [process] `defender.cards.ts:218`: Same Rummage text and `unexileRandom` doc string (`Cards/card-program.types.ts:202`) drift from the… (PR #2514 review, 2026-12-29)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2514 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2514#issuecomment-8188700941). `axiomancer-mechanics/src/Cards/library/defender.cards.ts:218`: [control] Same Rummage text and `unexileRandom` doc string (`Cards/card-program.types.ts:202`) drift from the new rule. File not in the diff, so no inline comment.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the `unexileRandom` doc now says a Curse stays in EXILE. The Rummage card text is T's call and stays on the row above.
 
 ### [x] [finding] `combat.encounter.types.ts:243`: `EnemyThreatEffect.brittle` doc still says "until the end of your next turn" with no drop-by-1… (PR #2517 review, 2026-12-29)
 - category: finding
