@@ -2,8 +2,8 @@
  * Hermetic E2E: every bot chooses its DISCARD.
  *
  * Each driver that plays PAID lines (the pacing sim, the autoplay, the CLI's
- * `--auto`) names the card it throws. One that forgot to would have the engine
- * pick for it, and the `cards-discarded` event would say `random`.
+ * `--auto`) hands the engine the card it throws. One that forgot to would have
+ * the engine pick for it, and the `cards-discarded` event would say `random`.
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
@@ -18,7 +18,8 @@ import { deepClone } from '../../Utils';
 import type { CombatEvent } from '../combat.encounter.types';
 import { runPacingEncounter } from '../combat.pacing.sim';
 
-const played = vi.hoisted(() => ({ events: [] as unknown[] }));
+/** Every play a driver made: the cards it named, and what came of it. */
+const played = vi.hoisted(() => ({ plays: [] as { picks: readonly string[] | undefined; events: unknown[] }[] }));
 
 vi.mock('../combat.engine', async importOriginal => {
     const real = await importOriginal<typeof import('../combat.engine')>();
@@ -26,7 +27,7 @@ vi.mock('../combat.engine', async importOriginal => {
         ...real,
         playCombatCard: (...args: Parameters<typeof real.playCombatCard>) => {
             const r = real.playCombatCard(...args);
-            played.events.push(...r.events);
+            played.plays.push({ picks: args[7], events: r.events });
             return r;
         },
     };
@@ -37,7 +38,7 @@ const DECK: string[] = Array(12).fill(BASH);
 const foe = () => ({ ...deepClone(FloatEye), health: 400, maxHealth: 400 });
 const player = () => ({ ...deepClone(Player), knownCards: [BASH], deck: { cards: DECK } });
 
-beforeEach(() => { played.events = []; });
+beforeEach(() => { played.plays = []; });
 afterEach(() => { setOutputMode('human'); vi.restoreAllMocks(); });
 
 describe('a bot names the card it DISCARDs', () => {
@@ -54,8 +55,9 @@ describe('a bot names the card it DISCARDs', () => {
         }],
     ])('%s', async (_name, run) => {
         await run();
-        const thrown = (played.events as CombatEvent[]).filter(e => e.kind === 'cards-discarded');
-        expect(thrown.length).toBeGreaterThan(0);
-        expect(thrown.filter(e => e.random)).toEqual([]);
+        const discards = played.plays.flatMap(({ picks, events }) =>
+            (events as CombatEvent[]).flatMap(e => (e.kind === 'cards-discarded' ? [{ named: picks?.length, random: e.random }] : [])));
+        expect(discards.length).toBeGreaterThan(0);
+        expect(discards.filter(d => d.named !== 1 || d.random)).toEqual([]);
     });
 });
