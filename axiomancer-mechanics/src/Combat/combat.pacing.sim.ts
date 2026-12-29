@@ -27,7 +27,7 @@ import type { Enemy } from '../Enemy/types';
 import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, resolveThreatPhase,
     startTurn, endTurn, playSignatureSkill, signatureCastBlock, getSignatureSkill,
-    handCards, PROGRAM_KIT,
+    handCards, PROGRAM_KIT, botDiscards,
 } from './combat.engine';
 import { programLineValue, programLineCost, programIllegalReason, isProgramCard } from './combat.card-program';
 import { OPEN_VEIN_HEAL } from './combat.signature';
@@ -146,7 +146,9 @@ function humanLikePhase(stateIn: CombatEncounterState, maxPlays: number, mercy: 
             if (v > 0 && (!best || v > best.v)) best = { uid: c.uid, v };
         }
         if (!best) continue;
-        const r = playCombatCard(s, { uid: best.uid }, true, die.id);
+        const r = playCombatCard(
+            s, { uid: best.uid }, true, die.id, undefined, undefined, undefined, botDiscards(s, best.uid, true),
+        );
         if (r.events.some(e => e.kind === 'effect-fizzled')) continue;
         s = r.state;
         plays++;

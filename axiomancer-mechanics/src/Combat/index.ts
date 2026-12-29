@@ -70,7 +70,7 @@ export {
     // Floating dice save-back
     getFloatingDiceColors,
     // Card programs: why a line cannot be played, and an X line's range
-    programLineBlock, freeLineBlock, playLimitBlock, programLineShortfall, programLineDiscardShortfall, programXChoice,
+    programLineBlock, freeLineBlock, playLimitBlock, programLineShortfall, programLineDiscardShortfall, programDiscardOptions, botDiscards, programXChoice,
 } from './combat.engine';
 // A held UNBROKEN clause's events, off the tail of a turn start (the board's fx).
 export { unbrokenPayoutEvents } from './combat.enemy-words';
@@ -91,7 +91,7 @@ export { buriedCards, carriesBury } from './combat.enemy-riders';
 export {
     isProgramCard, isCurseCard, GLOBAL_FREE_TURNS, DISCARD_SHORTFALL_REASON,
 } from './combat.card-program';
-export type { ProgramLedger, GlobalInPlay, ProgramShortfall, DiscardShortfall } from './combat.card-program';
+export type { ProgramLedger, GlobalInPlay, ProgramShortfall, DiscardShortfall, DiscardChoice } from './combat.card-program';
 // The Elementalist's weather: INFERNO, BLIZZARD, FROZEN, STORM.
 export { foeInferno, yourInferno, elementsOnFoe, weatherReading, initElementState } from './combat.elements';
 export type { ElementState } from './combat.elements';

@@ -97,7 +97,7 @@ export {
     // A held UNBROKEN clause's events (the board's fx)
     unbrokenPayoutEvents,
     // Card programs (Global, Curse, SACRIFICE): the reads the board needs
-    programLineBlock, freeLineBlock, playLimitBlock, programLineShortfall, programLineDiscardShortfall, programXChoice, isProgramCard, isCurseCard,
+    programLineBlock, freeLineBlock, playLimitBlock, programLineShortfall, programLineDiscardShortfall, programDiscardOptions, botDiscards, programXChoice, isProgramCard, isCurseCard,
     GLOBAL_FREE_TURNS, DISCARD_SHORTFALL_REASON,
     programFaceText, GLOBAL_TRIGGER_TEXT, GLOBAL_TRIGGER_FACE, paidFaceLine,
     LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER, EARLY_ENCOUNTER_ENEMY_HP_MULTIPLIER, EARLY_ENCOUNTER_MAX_LEVEL,
@@ -156,7 +156,7 @@ export type {
     // The three chain colours (momentum chain)
     WheelStance,
     // Card programs: the Global / Curse / SACRIFICE ledger
-    ProgramLedger, GlobalInPlay, ProgramShortfall, DiscardShortfall,
+    ProgramLedger, GlobalInPlay, ProgramShortfall, DiscardShortfall, DiscardChoice,
     // The Elementalist's weather
     ElementState, WeatherElement,
     // The Defender's spikes

@@ -10,6 +10,7 @@ import {
     handCards,
     firstLegalPoweringDie,
     buildCombatSummary,
+    botDiscards,
 } from '../Combat/combat.engine';
 import type { CombatCard, CombatEncounterState, CombatOutcome } from '../Combat/combat.encounter.types';
 import { chooseMercyCheck } from '../Combat/combat.mercy-check';
@@ -85,7 +86,9 @@ const playAutoPhase = (state: CombatEncounterState, policy: HazardAutoPolicyId, 
             .map(c => ({ ...c, die: firstLegalPoweringDie(current, c.card) }))
             .find(c => c.die !== null);
         if (!want || !want.die) break;
-        const res = playCombatCard(s, { uid: want.uid }, true, want.die.id);
+        const res = playCombatCard(
+            s, { uid: want.uid }, true, want.die.id, undefined, undefined, undefined, botDiscards(s, want.uid, true),
+        );
         if (res.events.some(e => e.kind === 'effect-fizzled')) {
             s = playCombatCard(s, { uid: want.uid }, false).state;
             continue;

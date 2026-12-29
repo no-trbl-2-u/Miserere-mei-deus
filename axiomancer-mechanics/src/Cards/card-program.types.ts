@@ -176,8 +176,12 @@ export interface ProgramCtx {
     thorns(n: number, opts?: { exact?: boolean }): number;
     /** REFLECT +pct%, unscaled: adds to your REFLECT and refreshes it to 2 turns. */
     reflect(pct: number): void;
-    /** "Discard n cards at random": a PAID-only cost, paid before the line's
-     *  effects (write it first). Picks from the other cards in hand with the
+    /** "DISCARD n": a PAID-only cost, paid before the line's effects (write it
+     *  first). The player chooses the cards; a play that names none has them
+     *  picked as {@link discardRandom} does. A line holding fewer other cards
+     *  than it discards is refused. Returns how many were discarded. */
+    discard(n: number): number;
+    /** "DISCARD n at random": the same cost, never chosen. Picks from the other cards in hand with the
      *  combat's seeded rng; a line holding fewer other cards than it discards
      *  is refused. Returns how many were discarded. */
     discardRandom(n: number): number;

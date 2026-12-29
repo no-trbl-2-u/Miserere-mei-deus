@@ -52,7 +52,7 @@ the Expo app (`axiomancer-mobile`) presents it.
   Phase DF1d) is 30 cards (10 body, 10 mind, 10 heart, ranked by their text)
   in T's names and colours at the numbers T chose to ship: they put up
   THORNS and REFLECT (`Combat/combat.spikes.ts`), pay for bigger payouts by
-  discarding random cards from your own hand (a PAID-only cost the engine
+  discarding cards from your own hand (a PAID-only cost the engine
   refuses when it cannot pay), and use RETRIEVE and "while GUARD holds". Its
   lane `defender` holds all 30 and deals T's 20-card test deck (every Global
   and every Spell); it comes out by its file and its `TRIAL_SETS` line.
@@ -125,8 +125,12 @@ the Expo app (`axiomancer-mobile`) presents it.
   n% sends n% of each strike's damage before GUARD back as a DEAL without
   reducing what you take (2 turns, a new REFLECT adds its % and refreshes to
   2, no cap, unscaled), and **RETRIEVE** n returns n random cards from your
-  discard to your hand. Its PAID lines may also cost discarding random cards
-  from your own hand, a cost the engine refuses when it cannot pay.
+  discard to your hand. Its PAID lines may also cost a **DISCARD** n from your
+  own hand, a cost the engine refuses when it cannot pay. You choose the cards
+  (`programDiscardOptions`, `playCombatCard`'s `discardUids`; a play that names
+  none has them picked at random) unless the line says "at random" (Cracking
+  Swing, Briar Surge) or takes the whole hand (Shed the Shell). A Barnacle can
+  be discarded, for no VITAE; no other Curse can.
 - **The starting deck is ten cards:** Blow ×5, Ward ×3, Word ×2
   (`STARTING_CARD_IDS`, `Combat/combat.rewards.ts`). The deck never drops
   below `MIN_COMBAT_DECK_SIZE` = 10.
@@ -335,11 +339,12 @@ rules.
     lost.
   - **BARNACLE** puts a Barnacle Curse in your hand (`barnacle`, outside the
     player library). It holds a slot and cannot be scrapped. Playing it is a
-    SACRIFICE 15 (`BARNACLE_SACRIFICE`, `payOffBarnacle`): it leaves the fight,
+    SACRIFICE 15 (`BARNACLE_SACRIFICE`, `payOffBarnacle`): it goes to EXILE,
     takes no die and is not a card play, so neither TANGLE nor a curfew stops
     it. Short of VITAE it takes what is there and leaves 1. A body die spent
-    on another card also knocks one off, for nothing, one per such play. A
-    count, not scaled with level.
+    on another card also knocks one off into EXILE, for nothing, one per such
+    play. A DISCARD can throw it to your discard, where it can be drawn again.
+    A count, not scaled with level.
   - **SHOCK n** (`debuff_shock`): every DEAL against the bearer deals n more,
     per hit, before VULNERABLE and unscaled by the foe's clock. It lasts 3
     turns; a new SHOCK resets the turns to 3 and adds to n. It works on either

@@ -112,7 +112,7 @@ const KEYWORD_GLOSS: Record<string, string> = {
         'Each foe strike sends that % of its damage before GUARD back to the foe, and you still take the hit. '
         + 'It lasts 2 turns, and more REFLECT adds to it and refreshes it.',
     Retrieve: 'Return that many random cards from your discard to your hand.',
-    Discard: 'Discard that many cards from your hand, always at random. It is a cost, paid before the rest of the line.',
+    Discard: 'Discard that many cards from your hand. You choose them, unless the line says at random. It is a cost, paid before the rest of the line.',
     // ── The enemy words: what a foe's move can do, each with its counter ──
     Ward:
         "The foe's GUARD: it soaks your DEALs before its VITAE and is gone at the start of its next turn. "
