@@ -1,0 +1,17 @@
+[
+  {
+    "generated_by": "AI-generated, owner-selected",
+    "date": "2026-12-28",
+    "tool": "ChatGPT image generation",
+    "covers": [
+      "elementalist/self-immolation.png"
+    ],
+    "source": "First 2-column × 3-row Self-Immolation contact sheet, top-right painting, selected by T on 2026-12-28. Visual references: axiomancer-mobile/assets/images/cards/el-e-01b.webp, el-p-09a.webp and el-m-09c.webp.",
+    "artist": "T (ChatGPT image generation, selected by T)",
+    "license": "T's own commission (open source, T, 2026-10-29, D115)",
+    "post_process": "Cropped the unmarked 512 × 512 original cell; Lanczos-resampled to 716 × 716 and centered on a 1024 × 1024 opaque pure-black canvas. No repainted content. The original pyre reaches the source cell's upper edge; retained as selected.",
+    "used_by": [
+      "Reserved for Self-Immolation, spec 346.6 (VN2f), proposed in PR #2481. Ingest as ungraded WebP with the eventual card ID, record shipped provenance and register the asset when implementing the card. This master does not ship."
+    ]
+  }
+]
