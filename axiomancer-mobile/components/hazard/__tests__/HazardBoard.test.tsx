@@ -1,6 +1,6 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
-import { render } from '@testing-library/react-native';
+import { fireEvent, render, within } from '@testing-library/react-native';
 
 import { HazardBoard } from '../HazardBoard';
 import type { HazardViewModel } from '@/state/presenters/hazard.engine';
@@ -176,13 +176,31 @@ describe('HazardBoard', () => {
         const { getByTestId } = render(<HazardBoard {...mockProps} vm={{ ...mockHazardViewModel, play: mockHazardViewModel.hand, hand: [] }} />);
         const flat = (id: string) => StyleSheet.flatten(getByTestId(id).props.style);
         expect(getByTestId('hazard-apply-hand-1')).toBeTruthy();
-        // The play area is as tall as what stands in it, and never shorter:
-        // a short one let its last APPLY run down under the PLAY disc.
-        expect(flat('hazard-play-area')).toMatchObject({ flexGrow: 1, flexShrink: 0 });
+        // The strip gives up its room first; only then does the play area
+        // shrink, and its cards scroll in it rather than run under PLAY.
+        expect(flat('hazard-play-area')).toMatchObject({ flexGrow: 1, flexShrink: 1, minHeight: 0 });
+        expect(flat('hazard-story-strip').flexShrink).toBeGreaterThan(100);
         expect(flat('hazard-play-area').flexBasis).toBeUndefined();
         expect(flat('hazard-play-area').flex).toBeUndefined();
         expect(flat('hazard-dock').flexShrink).toBe(0);
-        expect(flat('hazard-story-strip')).toMatchObject({ flexShrink: 1, minHeight: 0, overflow: 'hidden' });
+        expect(flat('hazard-story-strip')).toMatchObject({ minHeight: 0, overflow: 'hidden' });
+    });
+
+    it('scrolls the staged cards and the whole hint together, never squeezing the hint', () => {
+        const { getByTestId } = render(<HazardBoard {...mockProps} vm={{ ...mockHazardViewModel, play: mockHazardViewModel.hand, hand: [] }} />);
+        const scroll = within(getByTestId('hazard-play-scroll'));
+        expect(scroll.getByTestId('hazard-apply-hand-1')).toBeTruthy();
+        expect(scroll.getByTestId('hazard-play-hint').props.numberOfLines).toBeUndefined();
+    });
+
+    it('scrolls the play area only when what is in it does not fit', () => {
+        const { getByTestId } = render(<HazardBoard {...mockProps} />);
+        const scroll = () => getByTestId('hazard-play-scroll');
+        fireEvent(scroll(), 'layout', { nativeEvent: { layout: { height: 150 } } });
+        fireEvent(scroll(), 'contentSizeChange', 320, 150);
+        expect(scroll().props.scrollEnabled).toBe(false);
+        fireEvent(scroll(), 'contentSizeChange', 320, 300);
+        expect(scroll().props.scrollEnabled).toBe(true);
     });
 
     it('renders progress meters', () => {
