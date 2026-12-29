@@ -57,7 +57,7 @@ import {
 } from './telegraph-place';
 import { VitaeSacrificeCallout } from './VitaeSacrificeCallout';
 import { useJuiceIdleBreath, useJuiceNumberPop, useJuicePulse, useJuiceShake } from '@/lib/juice';
-import { GrowsMark, HourglassMark } from './EffectMarks';
+import { EffectIcon, GrowsMark, HourglassMark } from './EffectMarks';
 import { badgeMark } from '@/state/combat/effect-kinds';
 
 /** Full-bleed battlefield backdrop — region-keyed, falling back to a neutral
@@ -251,7 +251,7 @@ export function EffectChips({ effects, onChip, align = 'flex-start', testID }: {
                     accessibilityLabel={effectChipA11y(e)}
                 >
                     <View style={[StyleSheet.absoluteFill, { backgroundColor: e.glyph.color, opacity: 0.16 }]} />
-                    <Text style={[styles.chipGlyph, { color: e.glyph.color, textShadowColor: e.glyph.color }]}>{e.glyph.glyph}</Text>
+                    <EffectIcon effect={e} size={20} style={[styles.chipGlyph, { color: e.glyph.color, textShadowColor: e.glyph.color }]} />
                     {/* The badge NUMBER is stacks (intensity). The top-left tag says
                         how it ends where the number alone does not: a timer's turns
                         left, or an arrow for one that grows. */}
@@ -267,7 +267,7 @@ export function EffectChips({ effects, onChip, align = 'flex-start', testID }: {
                     ) : null}
                     {e.noBadge ? null : (
                         <View style={styles.chipBadge}>
-                            <Text style={styles.chipBadgeText} allowFontScaling={false}>{`${e.intensity}${e.unit ?? ''}`}</Text>
+                            <Text style={styles.chipBadgeText} allowFontScaling={false}>{e.badge ?? `${e.intensity}${e.unit ?? ''}`}</Text>
                         </View>
                     )}
                 </Pressable>

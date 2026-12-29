@@ -76,6 +76,8 @@ import {
 } from '@/state/presenters/card-program.engine';
 import { freeFace, type FreeFace } from '@/state/presenters/free-face.engine';
 import { EFFECT_KIND } from '@/state/combat/effect-kinds';
+import { armedChips } from './armed-chips.engine';
+import type { GlyphKeyword } from '@/state/presenters/keyword-glyph.engine';
 
 // ── Stance palette (Heart/Body/Mind/Wild/X/Any) ──────────────────────────────
 
@@ -267,6 +269,10 @@ export interface CombatEffectChipVM {
     unit?: string;
     /** A state, not a count (the Lamplighter's Lit or Dark): the chip prints no badge number. */
     noBadge?: boolean;
+    /** A drawn icon in place of the text mark: a keyword's glyph, or the hourglass. */
+    icon?: GlyphKeyword | 'hourglass';
+    /** What the badge prints when it is not the bare intensity (`2×`, `+3`). */
+    badge?: string;
     /** General keyword definition for the on-board status tooltip (null if unmapped). */
     gloss: string | null;
     /** A visible line beside the chip (set only on your own weather, e.g. the
@@ -1309,7 +1315,7 @@ function enemyPane(state: CombatEncounterState, seen: SeenDangerNames): CombatEn
         isBoss,
         hp: Math.max(0, e.health), maxHp: e.maxHealth,
         hpPct: e.maxHealth > 0 ? Math.max(0, e.health) / e.maxHealth : 0,
-        effects: [...chips(e.effects), ...programChips(state), ...weatherChips(state, 'enemy'), ...enemyWordChips(state, 'enemy')],
+        effects: [...chips(e.effects), ...programChips(state), ...weatherChips(state, 'enemy'), ...enemyWordChips(state, 'enemy'), ...armedChips(state, 'enemy')],
         intent: intentVM(state, seen),
         holding: (state.enemyWords?.ward ?? 0) > 0 ? holdingLine(state.enemyWords?.unbroken) : null,
         stagesEntered: (state.stagesEntered ?? []).length,
@@ -1329,7 +1335,7 @@ function playerPane(state: CombatEncounterState): CombatPlayerPaneVM {
         name: p.name ?? 'You', hp: Math.max(0, p.health), maxHp: p.maxHealth,
         hpPct: p.maxHealth > 0 ? Math.max(0, p.health) / p.maxHealth : 0,
         guard: state.guard ?? 0,
-        effects: [...chips(p.effects), ...weatherChips(state, 'player'), ...spikeChips(state), ...enemyWordChips(state, 'player')],
+        effects: [...chips(p.effects), ...weatherChips(state, 'player'), ...spikeChips(state), ...enemyWordChips(state, 'player'), ...armedChips(state, 'player')],
     };
 }
 
@@ -2573,19 +2579,21 @@ function lampSpan(e: CombatEffectChipVM): string {
  *  (drifting down on its own), so it never reads "0 turns left". */
 export function effectChipA11y(e: CombatEffectChipVM): string {
     // A state chip (no badge) has no intensity to speak.
-    const amount = e.noBadge ? '' : `, intensity ${e.intensity}${e.unit ?? ''}`;
+    const amount = e.noBadge ? '' : e.badge ? `, ${e.badge}` : `, intensity ${e.intensity}${e.unit ?? ''}`;
     return `${e.glyph.label}${amount}, ${effectSpan(e)}${e.caption || e.note ? `. ${e.caption ?? e.note}` : ''}`;
 }
 
 /** The effect popup's meta line: the chip's own number and span. Null for a
  *  state chip (UNBROKEN, the lamp, the bait), which has no count to print. */
 export function effectTipMeta(e: CombatEffectChipVM): string | null {
-    return e.noBadge ? null : `intensity ${e.intensity}${e.unit ?? ''} · ${effectSpan(e)}`;
+    if (e.noBadge) return null;
+    return `${e.badge ?? `intensity ${e.intensity}${e.unit ?? ''}`} · ${effectSpan(e)}`;
 }
 
 /** How long a status lasts, in words: the one wording the chip speaks and the popup prints. */
 function effectSpan(e: CombatEffectChipVM): string {
-    return e.effectId.startsWith('weather-') ? 'lasts the combat'
+    return e.effectId.startsWith('armed-') ? (e.span ?? 'works once')
+        : e.effectId.startsWith('weather-') ? 'lasts the combat'
         : e.effectId === 'spike-thorns' ? 'drops by 1 each round'
         : e.effectId === 'program-tether' ? 'drops by 1 each turn'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`

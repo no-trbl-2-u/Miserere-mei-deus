@@ -42,6 +42,7 @@ import { useDragInterruptRecovery } from '@/components/combat/encounter/useDragI
 import { startDragSpan, type DragSpanEnd, type DragSpanKind, type DragSpanOutcome } from '@/lib/monitoring';
 import { type CombatFx } from '@/components/combat/encounter/CombatCombatantPane';
 import { CombatDie, combatDieFootprint } from '@/components/combat/encounter/CombatDie';
+import { EffectIcon } from '@/components/combat/encounter/EffectMarks';
 import { RASTER_LAYER } from '@/components/combat/encounter/rasterLayer';
 import { CombatSummaryModal } from '@/components/combat/encounter/CombatSummaryModal';
 import { DefeatScreen } from '@/components/combat/encounter/DefeatScreen';
@@ -330,7 +331,7 @@ function effectCategory(kind: string, color: string): { label: string; color: st
 
 /** Dimmed-backdrop plaque hero: a radial burst + rayed ring around a large
  *  glowing glyph (the reference status-detail centrepiece). */
-function GlyphBurst({ color, glyph }: { color: string; glyph: string }) {
+function GlyphBurst({ color, glyph, effect }: { color: string; glyph: string; effect?: CombatEffectChipVM }) {
     const styles = useStyles();
     return (
         <View style={styles.burstWrap} pointerEvents="none">
@@ -361,7 +362,11 @@ function GlyphBurst({ color, glyph }: { color: string; glyph: string }) {
             </Svg>
             <View style={StyleSheet.absoluteFill}>
                 <View style={styles.burstGlyphBox}>
-                    <Text style={[styles.burstGlyph, { color, textShadowColor: color }]} allowFontScaling={false}>{glyph}</Text>
+                    {effect?.icon ? (
+                        <EffectIcon effect={effect} size={44} />
+                    ) : (
+                        <Text style={[styles.burstGlyph, { color, textShadowColor: color }]} allowFontScaling={false}>{glyph}</Text>
+                    )}
                 </View>
             </View>
         </View>
@@ -1154,7 +1159,7 @@ export function CombatEncounterPanel({
                             <View style={[styles.tipCorner, styles.tipCornerTr, { borderColor: tipEffect.glyph.color }]} pointerEvents="none" />
                             <View style={[styles.tipCorner, styles.tipCornerBl, { borderColor: tipEffect.glyph.color }]} pointerEvents="none" />
                             <View style={[styles.tipCorner, styles.tipCornerBr, { borderColor: tipEffect.glyph.color }]} pointerEvents="none" />
-                            <GlyphBurst color={tipEffect.glyph.color} glyph={tipEffect.glyph.glyph} />
+                            <GlyphBurst color={tipEffect.glyph.color} glyph={tipEffect.glyph.glyph} effect={tipEffect} />
                             <Text style={[styles.tipName, { color: tipEffect.glyph.color, textShadowColor: tipEffect.glyph.color }]}>
                                 {tipEffect.glyph.label.toUpperCase()}
                             </Text>
@@ -1342,9 +1347,11 @@ export function CombatEncounterPanel({
                                 {vm.player.effects.length === 0 && <Text style={styles.pilgrimEmpty}>clear — nothing afflicts or blesses you</Text>}
                                 {vm.player.effects.map((e) => (
                                     <View key={e.effectId} style={styles.pilgrimRow}>
-                                        <Text style={[styles.pilgrimRowIcon, { color: e.glyph.color }]}>{e.glyph.glyph}</Text>
+                                        <EffectIcon effect={e} size={18} style={[styles.pilgrimRowIcon, { color: e.glyph.color }]} />
                                         <View style={{ flex: 1 }}>
-                                            <Text style={[styles.pilgrimRowName, { color: e.glyph.color }]}>{e.glyph.label}  ·  ×{e.intensity} · {e.duration} turns</Text>
+                                            <Text style={[styles.pilgrimRowName, { color: e.glyph.color }]}>{e.glyph.label}{e.effectId.startsWith('armed-')
+                                                ? (e.badge ? `  ·  ${e.badge}` : '')
+                                                : `  ·  ×${e.intensity} · ${e.duration} turns`}</Text>
                                             {e.gloss ? <Text style={styles.pilgrimRowDef}>{e.gloss}</Text> : null}
                                         </View>
                                     </View>
