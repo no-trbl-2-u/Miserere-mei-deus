@@ -101,10 +101,7 @@ function tokens(line: string): Token[] {
             i += 2;
             continue;
         }
-        // "= 2× damage" and "= half your X" print the multiplier; a bare "= the damage" is once it.
-        if (word === '=' && (next === 'half' || next?.endsWith('×'))) continue;
         if (/^\d/.test(word)) out.push(amountToken(word, at));
-        else if (word === '=') out.push(amountToken('1×', at));
         else if (word === 'half') out.push(amountToken('½', at));
         else if (word === 'all' && (next === 'your' || next === 'of')) {
             // "1 of your debuffs" against "all your debuffs".

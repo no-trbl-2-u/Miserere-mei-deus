@@ -240,8 +240,8 @@ export interface CombatThreatEffect {
     scour?: number;
     /** WARD: the foe gains this much GUARD against your DEALs. */
     ward?: number;
-    /** BRINE: each GUARD you gain is cut by this much until the end of your next turn. */
-    brine?: number;
+    /** BRITTLE: each GUARD you gain is cut by this much until the end of your next turn. */
+    brittle?: number;
     /** VULNERABLE on you: `pct`% more damage from the foe's next `turns` attacks. */
     vulnerable?: { pct: number; turns: number };
     /** LEECH on you: adds this much to the number. */
@@ -260,19 +260,19 @@ export interface CombatThreatEffect {
 
 /** The enemy words with live state on the board (`combat.enemy-words.ts`). */
 export type EnemyWordId =
-    | 'ward' | 'mend' | 'scour' | 'brine' | 'vulnerable' | 'leech' | 'tangle' | 'undertow' | 'barnacle'
+    | 'ward' | 'mend' | 'scour' | 'brittle' | 'vulnerable' | 'leech' | 'tangle' | 'undertow' | 'barnacle'
     | 'shock' | 'unbroken';
 
 /**
  * The enemy words' fight state. Optional on the encounter: absent reads as
- * all zero. WARD and BRINE fade at the start of the foe's turn; LEECH ticks
+ * all zero. WARD and BRITTLE fade at the start of the foe's turn; LEECH ticks
  * at the start of yours.
  */
 export interface EnemyWordsState {
     /** WARD on the foe: soaks your DEALs before its VITAE. */
     ward: number;
-    /** BRINE on you: each GUARD you gain is cut by this much. */
-    brine: number;
+    /** BRITTLE on you: each GUARD you gain is cut by this much. */
+    brittle: number;
     /** LEECH on you: the VITAE you lose at your next turn start, then 1 less each turn (0 = none). */
     leech: number;
     /** TANGLE on you: cards left that cannot use their FREE line (absent = 0). */
@@ -639,11 +639,11 @@ export type CombatEvent =
     | { kind: 'threat-branch'; phaseIndex: number; conditionText: string; taken: 'then' | 'else' }
     // The enemy's reactive cleanse shed some of its own afflictions.
     | { kind: 'threat-cleansed'; phaseIndex: number; effectIds: string[] }
-    /** An enemy word moved: `gained` (WARD, BRINE, VULNERABLE, LEECH, TANGLE, UNDERTOW, BARNACLE or SHOCK
+    /** An enemy word moved: `gained` (WARD, BRITTLE, VULNERABLE, LEECH, TANGLE, UNDERTOW, BARNACLE or SHOCK
      *  landed, `amount` its number, or an UNBROKEN clause armed),
-     *  `soaked` (WARD took `amount` off a DEAL), `cut` (BRINE took `amount` off a GUARD gain),
+     *  `soaked` (WARD took `amount` off a DEAL), `cut` (BRITTLE took `amount` off a GUARD gain),
      *  `ticked` (LEECH took `amount` VITAE from you), `stripped` (SCOUR took `stripped` off the foe)
-     *  `faded` (WARD, BRINE or TANGLE ran out with `amount` left), `spent` (a landed PAID play counted a card off TANGLE,
+     *  `faded` (WARD, BRITTLE or TANGLE ran out with `amount` left), `spent` (a landed PAID play counted a card off TANGLE,
      *  UNDERTOW kept a die off the tray, or an UNBROKEN clause paid out) or `shed` (a BARNACLE fell off). */
     | { kind: 'enemy-word'; word: EnemyWordId;
         op: 'gained' | 'soaked' | 'cut' | 'ticked' | 'stripped' | 'faded' | 'spent' | 'shed';
@@ -944,7 +944,7 @@ export interface CombatEncounterState {
     /** The worn rule pieces (`combat/iron/`), read at fight setup. Absent when
      *  none is worn. */
     iron?: IronState;
-    /** The enemy words' state (WARD, BRINE, LEECH on you). Absent = none. */
+    /** The enemy words' state (WARD, BRITTLE, LEECH on you). Absent = none. */
     enemyWords?: EnemyWordsState;
     /** The move riders' state (`combat.enemy-riders.ts`). Absent = none. */
     enemyRiders?: EnemyRidersState;

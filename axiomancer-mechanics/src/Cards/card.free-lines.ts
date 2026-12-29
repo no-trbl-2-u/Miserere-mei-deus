@@ -244,7 +244,7 @@ export function probeState(cardId: string, kind: ProbeKind): CombatEncounterStat
     const ledger: ProgramLedger = initProgramLedger();
     if (primed) {
         ledger.el = { ...ledger.el, infFoe: 3, infSelf: 3, blizzard: 3, storm: 3, frozen: true };
-        ledger.spikes = { ...ledger.spikes, thorns: 3, upThorns: true };
+        ledger.spikes = { ...ledger.spikes, thorns: 3 };
         ledger.mercy = { total: 3, clock: 3 };
         ledger.lostThisCombat = 3;
         ledger.lostThisRound = 3;

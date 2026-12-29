@@ -119,7 +119,7 @@ the Expo app (`axiomancer-mobile`) presents it.
   went up in. The Defender's are the spikes (`Combat/combat.spikes.ts`) and
   RETRIEVE: **THORNS** n deals n back as a DEAL for each foe strike
   (heart-scaled when applied, VULNERABLE applies, a FROZEN foe takes it
-  doubled, drops by 1 at every round boundary after its round), **REFLECT**
+  doubled, drops by 1 each strike it answers), **REFLECT**
   n% sends n% of each strike's damage before GUARD back as a DEAL without
   reducing what you take (2 turns, a new REFLECT adds its % and refreshes to
   2, no cap, unscaled), and **RETRIEVE** n returns n random cards from your
@@ -308,7 +308,7 @@ rules.
   (`codex.defeatedEnemies`, written on a win, spared or finished); before that the
   DANGER icon shows with no name, and it stays unnamed when it fires.
 - **Enemy words (D116).** A foe's move may carry the enemy words (WARD,
-  MEND and SCOUR count as one, then BRINE, TANGLE, SEIZED, BARNACLE, SHOCK,
+  MEND and SCOUR count as one, then BRITTLE, TANGLE, SEIZED, BARNACLE, SHOCK,
   UNBROKEN), and may land the player's own VULNERABLE and LEECH on you. Each is a field on
   `EnemyMove` with a counter its gloss names
   (`Enemy/enemy-keywords.ts`, resolved in `Combat/combat.enemy-words.ts` and
@@ -319,7 +319,8 @@ rules.
   - **MEND n** heals the foe. Counter: burst.
   - **SCOUR n** strips n statuses off the foe, the last one too. Counter:
     lay more statuses than it can strip.
-  - **BRINE n** cuts each GUARD you gain until the end of your next turn.
+  - **BRITTLE n** cuts each GUARD you gain; it drops by 1 at the end of
+    the foe's turn, not counting the turn that laid it.
     Counter: one big GUARD play.
   - **VULNERABLE** and **LEECH** land on you: more damage from the foe's next
     attacks, and a VITAE drain at your turn start that heals the foe. Counter:
@@ -436,7 +437,7 @@ foes, the cut ones that stay for the other regions, the Charcoal Wood's own
 three (its two and its lord), the Beacon Crags' own three (its two and its lord), the Lantern Deep's own
 three (its two and its lord, the Act Boss), and the Death Beholder, placed on no map.
 Every one but the Death Beholder carries enemy words on its phase moves
-(`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
+(`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRITTLE, VULNERABLE, LEECH,
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
 reads a foe's words back). The wandering pool draws the Chapter 1 normals;
 elites and bosses are pinned per node. Past the Breakwater the pins are:
@@ -487,7 +488,7 @@ levels under each lord; their numbers were set against a player at the lord's le
   The Quay-Crab: Pincer, Shell Up (UNBROKEN: BARNACLE), Grip (SEIZED on the body
   die), Clamp Down. The Coralback: Coral Spur, Crown Down, Polyp, Coral Grows Over
   (3 damage per Curse carried, or a BARNACLE with none). The Bilge-Stalker: Quick
-  Claws, Into the Dark, Stagnant (BRINE 2), Drag Under (at most 2 cards next
+  Claws, Into the Dark, Stagnant (BRITTLE 2), Drag Under (at most 2 cards next
   turn). The town's `bw-t2` is a Bilge-Stalker and `bw-t6` a Coralback, both level 5.
 - **The Glass-Boy and the Wrecker:** level 7, elites with three HP phases
   (EN1k), drawn one per run at the lighthouse path (`bw-l4`). The
@@ -523,7 +524,7 @@ levels under each lord; their numbers were set against a player at the lord's le
 - **The Rimed Climber:** the Beacon Crags' normal at the arch bridge (`bc-11`),
   two HP phases. Ice-Axe (7, +3 if you gained no GUARD this turn; GUARD a held
   GUARD carried in does not count), Rope Up (WARD 8; UNBROKEN: SHOCK 1) and
-  Whiteout (BRINE 2); its 30% DANGER, Fall Together, hits for a quarter of the
+  Whiteout (BRITTLE 2); its 30% DANGER, Fall Together, hits for a quarter of the
   VITAE it is missing, then it loses a tenth of its own (never the last).
 - **The Lightless Brother:** the Beacon Crags' elite, drawn 50/50 against the
   Green Jelly at the ruined chapel (`bc-8`, `BC_ELITE_DRAWS`), three HP

@@ -6,8 +6,8 @@
  *                 of a DEAL before VULNERABLE meets it, so VULNERABLE's extra
  *                 always gets through; LEECH, INFERNO, STORM and every other
  *                 plain VITAE loss skip it.
- *   BRINE n       each GUARD you gain is cut by n (never below 0) until the
- *                 end of your next turn.
+ *   BRITTLE n       each GUARD you gain is cut by n (never below 0); it drops by
+ *                 1 at the end of the foe's turn.
  *
  * Pure and dependency-free (types only), so the engine and the card-program
  * runtime both call it. The words that land, tick and fade live in
@@ -22,7 +22,7 @@ export const TANGLE_FREE_REFUSAL = 'tangled, the next cards cannot use their FRE
 
 /** A fresh, empty words state. */
 export function initEnemyWords(): EnemyWordsState {
-    return { ward: 0, brine: 0, leech: 0 };
+    return { ward: 0, brittle: 0, leech: 0 };
 }
 
 /** The fight's words state, all zero when absent. */
@@ -77,16 +77,16 @@ export function veilHeal(state: Pick<CombatEncounterState, 'enemyRiders'>, amoun
     return state.enemyRiders?.veil && amount > 0 ? Math.floor(amount / 2) : amount;
 }
 
-/** BRINE meets one GUARD gain: the gain left after the cut. */
-export function brineCut(state: Pick<CombatEncounterState, 'enemyWords'>, gain: number): number {
-    const brine = state.enemyWords?.brine ?? 0;
-    if (gain <= 0 || brine <= 0) return Math.max(0, gain);
-    return Math.max(0, gain - brine);
+/** BRITTLE meets one GUARD gain: the gain left after the cut. */
+export function brittleCut(state: Pick<CombatEncounterState, 'enemyWords'>, gain: number): number {
+    const brittle = state.enemyWords?.brittle ?? 0;
+    if (gain <= 0 || brittle <= 0) return Math.max(0, gain);
+    return Math.max(0, gain - brittle);
 }
 
-/** Cuts one GUARD gain by BRINE, pushing a `cut` event when it took any. */
+/** Cuts one GUARD gain by BRITTLE, pushing a `cut` event when it took any. */
 export function cutGuardGain(state: Pick<CombatEncounterState, 'enemyWords'>, gain: number, events: CombatEvent[]): number {
-    const left = brineCut(state, gain);
-    if (left < gain) events.push({ kind: 'enemy-word', word: 'brine', op: 'cut', amount: gain - left });
+    const left = brittleCut(state, gain);
+    if (left < gain) events.push({ kind: 'enemy-word', word: 'brittle', op: 'cut', amount: gain - left });
     return left;
 }

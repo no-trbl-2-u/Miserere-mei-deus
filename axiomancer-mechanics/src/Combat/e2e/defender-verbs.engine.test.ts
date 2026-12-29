@@ -61,6 +61,8 @@ const CARDS: Card[] = [
     card('dv-rider', c => c.guard(4, { exact: true }), c => c.deal(10, { exact: true }), {
         onDiscard: { text: 'If discarded, THORNS 2', run: c => { c.thorns(2, { exact: true }); } },
     }),
+    // The rider card without its rider, so only the rider differs.
+    card('dv-rider-bare', c => c.guard(4, { exact: true }), c => c.deal(10, { exact: true })),
     card('dv-discard-one', c => c.guard(1, { exact: true }), c => { c.discardRandom(1); c.guard(5, { exact: true }); }),
     card('dv-shed', c => c.guard(4, { exact: true }), c => { const k = c.discardHand(); c.thorns(3 * k, { exact: true }); }),
     card('dv-hold', c => c.guard(4, { exact: true }), c => c.holdGuard()),
@@ -178,7 +180,7 @@ describe('"If this card is discarded" (M-09)', () => {
 
     it('the witness counts a rider against the cost of discarding it', () => {
         const withRider = programLineValue(fight(['dv-discard-one', 'dv-rider']), 't0', true, PROGRAM_KIT);
-        const plain = programLineValue(fight(['dv-discard-one', 'dv-filler']), 't0', true, PROGRAM_KIT);
+        const plain = programLineValue(fight(['dv-discard-one', 'dv-rider-bare']), 't0', true, PROGRAM_KIT);
         expect(withRider).toBeGreaterThan(plain);
     });
 });

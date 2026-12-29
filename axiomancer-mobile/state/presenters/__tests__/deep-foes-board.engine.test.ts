@@ -62,7 +62,7 @@ describe('the Lampwright pane', () => {
         expect(chip(s, 'enemy-counter-hot-ward')).toBeUndefined();
         const hot = {
             ...s,
-            enemyWords: { ward: 12, brine: 0, leech: 0 },
+            enemyWords: { ward: 12, brittle: 0, leech: 0 },
             enemyRiders: { ...s.enemyRiders, hotWard: 2 },
         };
         expect(chip(hot, 'enemy-counter-hot-ward')).toMatchObject({

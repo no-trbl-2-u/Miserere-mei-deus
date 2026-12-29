@@ -275,7 +275,7 @@ describe('the cards play the spikes', () => {
 /** A fight with `spikes` already up, `guard` held and `dealt` VITAE of DEALs done this turn. */
 function primed(hand: string[], over: { thorns?: number; guard?: number; hp?: number } = {}): CombatEncounterState {
     const s = fight(hand, over.hp ?? 60);
-    const sp = s.program!.spikes ?? { thorns: 0, upThorns: false, reflect: 0, reflectTurns: 0 };
+    const sp = s.program!.spikes ?? { thorns: 0, reflect: 0, reflectTurns: 0 };
     return { ...s, guard: over.guard ?? 0, program: { ...s.program!, spikes: { ...sp, thorns: over.thorns ?? 0 } } };
 }
 const loss = (a: CombatEncounterState, b: CombatEncounterState): number => a.enemy.health - b.enemy.health;

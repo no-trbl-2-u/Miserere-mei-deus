@@ -116,7 +116,7 @@ deadline; past it, or past
 | 341 | The hazard screen: steps, lamps, and every card in the hand | [341-hs1-hazard-screen.md](341-hs1-hazard-screen.md) | planned (T, 2026-12-25; T's merge approves) | 1 left |
 | 342 | Five picked designs: the lamps, the altarpiece, the triptych, the standing card, the dice shelf | [342-pk1-five-picks.md](342-pk1-five-picks.md) | planned (T, 2026-12-25 and 2026-12-26; T's merge approves) | 1 left |
 | 344 | Ten picked designs: the fight's five, the smith's bench, true card numbers, and what mercy gave | [344-pt1-ten-picks.md](344-pt1-ten-picks.md) | planned (T, 2026-12-26; T's merge approves) | 1 left |
-| 346 | One rule for effects, the same words for both sides, and an EXILE pile | [346-vn2-status-rules-and-words.md](346-vn2-status-rules-and-words.md) | planned (T, 2026-12-28; T's merge approves) | 15 left |
+| 346 | One rule for effects, the same words for both sides, and an EXILE pile | [346-vn2-status-rules-and-words.md](346-vn2-status-rules-and-words.md) | planned (T, 2026-12-28; T's merge approves) | 13 left |
 
 ## How the loop reads this folder
 

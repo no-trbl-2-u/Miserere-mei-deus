@@ -44,7 +44,7 @@ const BURST: GlyphShape = { d: 'M12 2 L14 8 L20 4 L16 10 L22 12 L16 14 L20 20 L1
 const RICOCHET: GlyphShape = { d: 'M2 12 L9 5 V9 H15 V5 L22 12 L15 19 V15 H9 V19 Z' };
 const RETURN: GlyphShape = { d: 'M9 3 L3 8 L9 13 V10 H15 A4 4 0 0 1 15 18 H7 V21 H15 A7 7 0 0 0 15 7 H9 Z' };
 // The enemy words: WARD a battlement, MEND a stitch cross, SCOUR a scrubbed
-// sparkle, BRINE a breaking wave.
+// sparkle, BRITTLE a breaking wave.
 const BATTLEMENT: GlyphShape = { d: 'M4 3 H7 V6 H10 V3 H14 V6 H17 V3 H20 V21 H4 Z' };
 const STITCH: GlyphShape = { d: 'M10 3 H14 V10 H21 V14 H14 V21 H10 V14 H3 V10 H10 Z' };
 const SPARKLE: GlyphShape = { d: 'M12 2 L14.5 9.5 L22 12 L14.5 14.5 L12 22 L9.5 14.5 L2 12 L9.5 9.5 Z' };
@@ -90,7 +90,7 @@ export const GLYPH_SHAPES: Record<string, GlyphShape> = {
     WARD: BATTLEMENT,
     MEND: STITCH,
     SCOUR: SPARKLE,
-    BRINE: WAVE,
+    BRITTLE: WAVE,
     TANGLE: NET,
     SEIZED: PULL,
     BARNACLE: SHELL,
