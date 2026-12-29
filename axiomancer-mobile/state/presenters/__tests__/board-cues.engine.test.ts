@@ -72,6 +72,8 @@ describe('your INFERNO reads as yours (A1)', () => {
         const mine = vm.player.effects.find((c) => c.effectId === 'weather-your-inferno')!;
         expect(effectChipA11y(mine)).toBe('Your Inferno, intensity 4, drops by 1 each turn. YOUR INFERNO −4 next turn');
         expect(effectChipA11y(mine)).not.toMatch(/turns left/);
+        const theirs = buildCombatViewModel(withWeather(encounter(), { infFoe: 4 })).enemy.effects.find((c) => c.effectId === 'weather-foe-inferno')!;
+        expect(effectChipA11y(theirs)).toBe('Inferno, intensity 4, drops by 1 each turn');
         const status = { ...mine, effectId: 'debuff_poison', duration: 3, caption: undefined };
         expect(effectChipA11y(status)).toBe('Your Inferno, intensity 4, 3 turns left');
     });
