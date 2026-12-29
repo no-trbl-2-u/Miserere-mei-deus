@@ -2550,8 +2550,8 @@ function lampSpan(e: CombatEffectChipVM): string {
     return e.caption === 'The lamp is out for good' ? 'for the rest of the fight' : 'until Lure Light or a Shutter lights it again';
 }
 
-/** A status chip's a11y line. Weather has no turn count: it lasts the combat
- *  (drifting down on its own), so it never reads "0 turns left". */
+/** A status chip's a11y line. Weather has no turn count, so it never reads
+ *  "0 turns left": INFERNO drops by 1 each turn, the rest last the combat. */
 export function effectChipA11y(e: CombatEffectChipVM): string {
     // A state chip (no badge) has no intensity to speak.
     const amount = e.noBadge ? '' : `, intensity ${e.intensity}${e.unit ?? ''}`;
@@ -2566,7 +2566,8 @@ export function effectTipMeta(e: CombatEffectChipVM): string | null {
 
 /** How long a status lasts, in words: the one wording the chip speaks and the popup prints. */
 function effectSpan(e: CombatEffectChipVM): string {
-    return e.effectId.startsWith('weather-') ? 'lasts the combat'
+    return e.effectId === 'weather-your-inferno' ? 'drops by 1 each turn'
+        : e.effectId.startsWith('weather-') ? 'lasts the combat'
         : e.effectId === 'spike-thorns' ? 'drops by 1 each hit it answers'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"
