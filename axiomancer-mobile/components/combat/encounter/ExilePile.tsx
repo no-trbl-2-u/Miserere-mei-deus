@@ -43,6 +43,8 @@ export function ExilePile({ cards }: { cards: readonly CombatCardVM[] }) {
                         onPress={close}
                         testID="combat-exile-backdrop"
                         accessible={false}
+                        accessibilityRole="button"
+                        accessibilityLabel="Close"
                     />
                     <View style={styles.panelWrap} pointerEvents="box-none">
                         <View style={styles.panel} testID="combat-exile-list">
