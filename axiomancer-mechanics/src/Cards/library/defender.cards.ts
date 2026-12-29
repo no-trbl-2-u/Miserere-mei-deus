@@ -20,7 +20,7 @@
  * Numbers:
  *   - DEAL, GUARD, HEAL, VULNERABLE and THORNS print as number tokens and
  *     scale with the stats, as live (THORNS with Heart). REFLECT is
- *     unscaled. A number a line reads off the fight ("GUARD = your THORNS")
+ *     unscaled. A number a line reads off the fight ("GUARD 1× your THORNS")
  *     is added unscaled, as an already-resolved number.
  *   - One upgrade, as commons: DEAL, GUARD, HEAL, VULNERABLE and REFLECT
  *     take the MAGNITUDE step; THORNS and Conviction take the INTENSITY step
@@ -91,7 +91,7 @@ const ENTRIES: Entry[] = [
     // T: no max on either line.
     { slot: 'P-02', option: 'b', name: 'Shield Bash', type: 'skill', color: BLUE, program: u => ({
         free: L(`GUARD {guard:${u.m(4)}}`, c => { c.guard(u.m(4)); }),
-        paid: L(`DISCARD 1. GUARD {guard:${u.m(8)}}, DEAL = your GUARD`, c => {
+        paid: L(`DISCARD 1. GUARD {guard:${u.m(8)}}, DEAL 1× your GUARD`, c => {
             c.discard(1);
             c.guard(u.m(8));
             const g = c.q.guard;
@@ -111,7 +111,7 @@ const ENTRIES: Entry[] = [
             c.discard(1); c.deal(u.m(3)); c.reflect(u.m(75));
         }) }) },
     { slot: 'P-05', option: 'c', name: 'Thornwall', type: 'skill', color: PURPLE, rank: 2, program: u => ({
-        free: L(`THORNS {thorns:${u.i(2)}}, GUARD = your THORNS`, c => {
+        free: L(`THORNS {thorns:${u.i(2)}}, GUARD 1× your THORNS`, c => {
             c.thorns(u.i(2)); c.guard(0, { plus: c.q.thorns });
         }),
         paid: L(`THORNS {thorns:${u.i(3)}}, GUARD 2× your THORNS`, c => {
@@ -121,7 +121,7 @@ const ENTRIES: Entry[] = [
         free: L('THORNS half the damage you dealt this turn', c => {
             c.thorns(Math.floor(c.q.dealtThisTurn / 2), { exact: true });
         }),
-        paid: L('THORNS = the damage you dealt this turn', c => {
+        paid: L('THORNS 1× the damage you dealt this turn', c => {
             c.thorns(c.q.dealtThisTurn, { exact: true });
         }) }) },
     // T: PAID is refused with no other card in hand, as every PAID discard line.
@@ -145,7 +145,7 @@ const ENTRIES: Entry[] = [
             c.guard(u.m(6)); c.reflectOnAttack(u.m(50));
         }) }) },
     { slot: 'P-10', option: 'b', name: 'Don the Brambles', type: 'global', color: BLUE, rank: 3, program: () => turnGlobal(
-        'GUARD = your THORNS', c => { c.guard(0, { plus: c.q.thorns }); }) },
+        'GUARD 1× your THORNS', c => { c.guard(0, { plus: c.q.thorns }); }) },
 
     // ── ENGINE: puts the shell and the spikes up, keeps the hand stocked ─────
     { slot: 'E-01', option: 'c', name: 'Studded Guard', type: 'skill', color: BLUE, rank: 2, program: u => ({
@@ -193,7 +193,7 @@ const ENTRIES: Entry[] = [
         paid: L(`DRAW 2, GUARD {guard:${u.m(8)}}`, c => { c.draw(2); c.guard(u.m(8)); }) }) },
     { slot: 'M-02', option: 'b', name: 'Mend the Shell', type: 'skill', color: BLUE, rank: 3, program: u => ({
         free: L(`THORNS {thorns:${u.i(2)}}, HEAL {heal:${u.m(2)}}`, c => { c.thorns(u.i(2)); c.heal(u.m(2)); }),
-        paid: L('HEAL = your GUARD + your THORNS', c => { c.heal(0, { plus: c.q.guard + c.q.thorns }); }) }) },
+        paid: L('HEAL 1× your GUARD and THORNS', c => { c.heal(0, { plus: c.q.guard + c.q.thorns }); }) }) },
     { slot: 'M-03', option: 'b', name: 'Crack the Armour', type: 'skill', color: RED, rank: 2, program: u => ({
         free: L(`GUARD {guard:${u.m(3)}}, VULNERABLE {vuln:${u.m(50)}}% for 1 turn`, c => {
             c.guard(u.m(3)); c.vulnerable(u.m(50), 1);

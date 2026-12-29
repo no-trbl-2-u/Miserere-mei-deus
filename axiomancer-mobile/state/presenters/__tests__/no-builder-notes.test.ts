@@ -67,9 +67,9 @@ describe('the effect popup and the chip give one span', () => {
 
     it.each([
         ['weather-inferno', 0, 'lasts the combat'],
-        ['spike-thorns', 0, 'drops by 1 each round'],
+        ['spike-thorns', 0, 'drops by 1 each hit it answers'],
         ['program-mercy', 1, 'bursts in 1 turn'],
-        ['enemy-word-brine', 0, 'until the end of your next turn'],
+        ['enemy-word-brittle', 0, "drops by 1 at the end of the foe's turn"],
         ['burn', 2, '2 turns left'],
     ])('%s', (effectId, duration, span) => {
         const e = chip({ effectId, duration });

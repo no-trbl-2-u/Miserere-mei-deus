@@ -153,3 +153,11 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 
 - Defaults: seeds 1-300; "one retry" is the run's own second-death rule; baseline bcd114f9.
 - A fifth row, the elementalist with its signet, was added: the plain row barely sees that lane.
+
+- Defaults: the whole Deck row turns bone, not only its thumbnail; a Curse's PAID glyphs and rarity word print in ink; the `CURSE · NO SCRAP` tag and the FREE pill keep their own dark grounds.
+
+- A foe's "INFERNO n on both sides" lands the printed n on each side, so you burn for all of it.
+- INFERNO 3 "on you" is a cost: an upgrade does not grow it.
+- Laying INFERNO on yourself still counts as laying INFERNO for the Flame Guard, so Burn Together PAID pays it twice.
+- INFERNO laid after the Float-Eye's Shut Lid lands with 1 more, by the spec's "no timer" rule.
+- The Collier's numbers stand; his grey-band test allows 1 point under the floor until T rules.

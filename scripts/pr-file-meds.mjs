@@ -109,7 +109,7 @@ function titleOf(f) {
 
 const ROW_HEAD = /^### \[( |x)\] (.*)$/
 
-/** The `### [ ]` and `### [x]` rows of an AUDIT text as `{ key, done, text }`: the key is the title, the text its title and `detail` line. */
+/** The `### [ ]` and `### [x]` rows of an AUDIT text as `{ key, done, text }`: the key is the title, the text its title, `category` and `detail` lines. */
 function auditRowsOf(audit) {
   const out = []
   let cur = null
@@ -117,7 +117,7 @@ function auditRowsOf(audit) {
     const h = ROW_HEAD.exec(line)
     if (h) out.push((cur = { key: h[2].trim(), done: h[1] === 'x', text: h[2] }))
     else if (/^##/.test(line)) cur = null
-    else if (cur && line.startsWith('- detail:')) cur.text += `\n${line}`
+    else if (cur && /^- (category|detail):/.test(line)) cur.text += `\n${line}`
   }
   return out
 }
@@ -126,7 +126,7 @@ function auditRowsOf(audit) {
  * The rows a merge ticked: open (`### [ ]`) in the AUDIT text before it, done (`### [x]`) after it.
  *
  * @param {string} beforeAuditText  @param {string} afterAuditText
- * @returns {string[]} each ticked row's title and detail text.
+ * @returns {string[]} each ticked row's title, category and detail text.
  */
 export function tickedRows(beforeAuditText, afterAuditText) {
   const open = new Set(auditRowsOf(beforeAuditText).filter((r) => !r.done).map((r) => r.key))
@@ -135,8 +135,17 @@ export function tickedRows(beforeAuditText, afterAuditText) {
 
 const PASSES_WITHOUT_CHANGE = /could[- ]not[- ]fail|passes? on the (merge )?base|pins existing behaviou?r/i
 
+/** Whether a ticked row's text is a tests row: a `[tests]` title or a `- category: tests` line. */
+const isTestsRow = (row) => row.startsWith('[tests]') || /^- category:[ \t]*tests[ \t]*$/m.test(row)
+
+/** Whether `text` names `name` whole, not as part of a longer file name (`a.ts` is not in `data.ts` or `a.ts.snap`). */
+function namesFile(text, name) {
+  const literal = name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+  return new RegExp(`(?<![\\w-])(?<![\\w-]\\.)${literal}(?![\\w-]|\\.[\\w-])`).test(text)
+}
+
 /**
- * Whether a MED only echoes a backfill: it is about a test file that a row the PR ticked names (the
+ * Whether a MED only echoes a backfill: it is about a test file that a tests row the PR ticked names (the
  * test, or the file it tests, by path or base name) and says the test passes without the change.
  *
  * @param {{ where: string, text: string }} med  @param {string[] | string} tickedRowsText
@@ -148,8 +157,8 @@ export function isBackfillEcho(med, tickedRowsText) {
   if (!PASSES_WITHOUT_CHANGE.test(med.text ?? '')) return false
   const tested = base.replace(/\.(engine\.|screen\.)?test(?=\.)/, '')
   const names = [file, base, path.join(path.dirname(file), tested), tested]
-  const haystack = Array.isArray(tickedRowsText) ? tickedRowsText.join('\n') : String(tickedRowsText ?? '')
-  return names.some((n) => haystack.includes(n))
+  const rows = Array.isArray(tickedRowsText) ? tickedRowsText : [String(tickedRowsText ?? '')]
+  return rows.filter(isTestsRow).some((row) => names.some((n) => namesFile(row, n)))
 }
 
 /**

@@ -120,6 +120,12 @@ describe('the lines that never ask', () => {
             expect(r.state.hand).toEqual(s.hand);
         });
 
+    it('refuses an empty choice given to a plain card: no choice is `undefined`, not an empty list', () => {
+        const s = fight(['grey-strike', HUNKER]);
+        expect(paid(s, []).events.map(e => e.kind)).toEqual(['effect-fizzled']);
+        expect(paid(s).events.map(e => e.kind)).not.toContain('effect-fizzled');
+    });
+
     it('the whole hand goes without being called random', () => {
         expect(thrown(paid(fight([SHED, HUNKER, HUNKER])))).toEqual({ kind: 'cards-discarded', cardIds: [HUNKER, HUNKER] });
     });

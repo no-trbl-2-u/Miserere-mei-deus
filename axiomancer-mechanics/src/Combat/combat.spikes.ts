@@ -6,9 +6,8 @@
  *
  *   THORNS n    each foe strike deals n back to the foe, per strike. A DEAL:
  *               VULNERABLE applies and a FROZEN foe takes it doubled. Heart-
- *               scaled (repeating, as LEECH) when applied. Drops by 1 at every
- *               round boundary after the round it was applied in (BLIZZARD's
- *               drift). Stacks by adding.
+ *               scaled (repeating, as LEECH) when applied. Drops by 1 each time
+ *               it answers a strike, and never by the clock. Stacks by adding.
  *   REFLECT n%  each foe strike sends n% of the strike's damage before GUARD
  *               back as a DEAL. It never reduces the damage you take (T: "10
  *               dmg vs. 100% reflect means both entities take 10 dmg"). Lasts
@@ -42,8 +41,6 @@ export const REFLECT_TURNS = 2;
 /** THORNS and REFLECT on the player. */
 export interface SpikeState {
     thorns: number;
-    /** THORNS was up when the current round began (so it drifts when the round ends). */
-    upThorns: boolean;
     /** REFLECT, in percent. */
     reflect: number;
     /** Rounds REFLECT has left (0 = none). */
@@ -58,7 +55,7 @@ export interface SpikeState {
 }
 
 export function initSpikeState(): SpikeState {
-    return { thorns: 0, upThorns: false, reflect: 0, reflectTurns: 0 };
+    return { thorns: 0, reflect: 0, reflectTurns: 0 };
 }
 
 /** Arms REFLECT +pct% for the foe's attack this round (several add). */
@@ -106,17 +103,12 @@ export function spikeReturns(
 }
 
 /**
- * The round boundary: THORNS that was up when the round began drops by 1,
- * then "up" is re-read for the next round; REFLECT loses a turn and is gone
- * at 0.
+ * The round boundary: REFLECT loses a turn and is gone at 0. THORNS holds.
  */
 export function driftSpikes(sp: SpikeState): SpikeState {
-    const thorns = sp.upThorns ? Math.max(0, sp.thorns - 1) : sp.thorns;
     const reflectTurns = Math.max(0, sp.reflectTurns - 1);
     return {
         ...sp,
-        thorns,
-        upThorns: thorns > 0,
         reflect: reflectTurns > 0 ? sp.reflect : 0,
         reflectTurns,
     };

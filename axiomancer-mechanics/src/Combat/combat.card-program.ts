@@ -44,7 +44,7 @@ import type {
     CardProgram, GlobalTrigger, InfernoSide, ProgramCtx, ProgramLine, ProgramQuery, SacrificeModifier,
 } from '../Cards/card-program.types';
 import {
-    anyElement, driftElements, elementsOnFoe, foeInferno, initElementState, weatherEvents, yourInferno,
+    anyElement, burnedDown, driftElements, elementsOnFoe, foeInferno, initElementState, weatherEvents, yourInferno,
     type ElementState,
 } from './combat.elements';
 import { drawCombatCards } from './combat.deck';
@@ -69,7 +69,7 @@ import { scaleFor, scaleEffectIntensity, programText } from './stat-scaling';
 
 export { programText };
 import { spendDice } from './combat.dice';
-import { brineCut, cutGuardGain, soakDealWithWard, veilHeal, wardSoak, wordsOf } from './combat.enemy-words';
+import { brittleCut, cutGuardGain, soakDealWithWard, veilHeal, wardSoak, wordsOf } from './combat.enemy-words';
 import { recordAttribution } from './combat.attribution';
 import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
 import { noteOwnLoss, SELF_LOSS_TICK } from './combat.turn-records';
@@ -545,8 +545,8 @@ class LineCtx implements ProgramCtx {
     guard(n: number, opts?: { exact?: boolean; plus?: number }): number {
         const printed = (n > 0 ? (opts?.exact ? n : scaleFor(n, this.stats(), 'mind', 'one-shot')) : 0) + Math.max(0, opts?.plus ?? 0);
         if (printed <= 0) return 0;
-        // BRINE cuts the gain; the witness sees the cut too.
-        const amt = this.mode === 'apply' ? cutGuardGain(this.w.s, printed, this.w.events) : brineCut(this.w.s, printed);
+        // BRITTLE cuts the gain; the witness sees the cut too.
+        const amt = this.mode === 'apply' ? cutGuardGain(this.w.s, printed, this.w.events) : brittleCut(this.w.s, printed);
         if (amt <= 0) return 0;
         if (this.mode === 'value') {
             const need = Math.max(0, this.incoming());
@@ -581,10 +581,10 @@ class LineCtx implements ProgramCtx {
         const p = this.w.s.player;
         const healed = Math.min(amt, Math.max(0, p.maxHealth - p.health));
         if (this.mode !== 'cost') this.heals().healed += healed;
-        // An overflow into GUARD is a GUARD gain, so BRINE cuts it.
+        // An overflow into GUARD is a GUARD gain, so BRITTLE cuts it.
         const overflow = overflowToGuard || this.w.l.brimming === true ? amt - healed : 0;
         const toGuard = overflow <= 0 ? 0
-            : this.mode === 'apply' ? cutGuardGain(this.w.s, overflow, this.w.events) : brineCut(this.w.s, overflow);
+            : this.mode === 'apply' ? cutGuardGain(this.w.s, overflow, this.w.events) : brittleCut(this.w.s, overflow);
         if (this.mode === 'value') {
             this.w.value += healed * 0.9 + toGuard * 0.5;
             return healed;
@@ -866,36 +866,26 @@ class LineCtx implements ProgramCtx {
         return this.w.s.player.health - Math.max(0, this.incoming()) - burn <= 0;
     }
 
-    inferno(n: number, side: InfernoSide = 'both'): void {
+    inferno(n: number, side: InfernoSide = 'foe'): void {
         if (n <= 0) return;
         const el = this.el();
         if (this.mode === 'value') {
-            let v = 0;
-            if (side !== 'self') {
-                const I = foeInferno(el);
-                let loss = 0;
-                for (let t = 0; t < ELEMENT_HORIZON; t++) loss += Math.max(0, I + n - t) - Math.max(0, I - t);
-                v += this.foeLossValue(loss);
+            const I = side === 'foe' ? foeInferno(el) : yourInferno(el);
+            // What the bearer loses over the horizon with n more than it has now.
+            let loss = 0;
+            for (let t = 0; t < ELEMENT_HORIZON; t++) loss += Math.max(0, I + n - t) - Math.max(0, I - t);
+            if (side === 'foe') {
+                const kills = I + n + el.storm >= this.w.s.enemy.health;
+                this.w.value += this.foeLossValue(loss) + (kills ? 15 : 0);
+            } else if (foeInferno(el) + el.storm < this.w.s.enemy.health) {
+                // A foe its own ticks end first leaves you no turn to burn on.
+                this.w.value -= loss * SELF_BURN_VALUE;
+                if (this.burnIsLethal(I + n)) this.w.value -= LETHAL_BURN_VALUE;
             }
-            const kills = foeInferno(el) + (side !== 'self' ? n : 0) + el.storm >= this.w.s.enemy.health;
-            if (kills) v += 15;
-            if (side !== 'foe' && !kills) {
-                const S = el.infShared, Y = el.infSelf;
-                let burn = 0;
-                for (let t = 0; t < ELEMENT_HORIZON; t++) {
-                    if (side === 'both') burn += Math.floor(Math.max(0, S + n - t) / 2) - Math.floor(Math.max(0, S - t) / 2);
-                    else burn += Math.max(0, Y + n - t) - Math.max(0, Y - t);
-                }
-                v -= burn * SELF_BURN_VALUE;
-                const next = side === 'both' ? Math.floor((S + n) / 2) + Y : Math.floor(S / 2) + Y + n;
-                if (this.burnIsLethal(next)) v -= LETHAL_BURN_VALUE;
-            }
-            this.w.value += v;
             return;
         }
         if (this.mode !== 'apply') return;
-        if (side === 'both') el.infShared += n;
-        else if (side === 'foe') el.infFoe += n;
+        if (side === 'foe') el.infFoe += n;
         else el.infSelf += n;
         // Laying INFERNO fires the worn gear's INFERNO trigger.
         this.fireGear('inferno');
@@ -956,31 +946,11 @@ class LineCtx implements ProgramCtx {
         return v;
     }
 
-    /** Takes `amount` off your INFERNO: first the INFERNO on you alone, then
-     *  by turning both-sides INFERNO into foe-only INFERNO, two at a time. */
-    private relieve(amount: number): void {
-        const el = this.el();
-        const fromSelf = Math.min(el.infSelf, amount);
-        el.infSelf -= fromSelf;
-        let rest = amount - fromSelf;
-        while (rest > 0 && el.infShared > 0) {
-            const before = Math.floor(el.infShared / 2);
-            const k = Math.min(el.infShared, 2);
-            el.infShared -= k;
-            el.infFoe += k;
-            el.upFoe = el.upFoe || el.upShared;
-            rest -= before - Math.floor(el.infShared / 2);
-        }
-    }
-
     removeYourInferno(): number {
         const el = this.el();
         const yours = yourInferno(el);
         if (this.mode === 'value') { this.w.value += this.relieveValue(yours); return yours; }
-        if (this.mode === 'apply') {
-            el.upFoe = el.upFoe || el.upShared;
-            el.infFoe += el.infShared; el.infShared = 0; el.infSelf = 0;
-        }
+        if (this.mode === 'apply') el.infSelf = 0;
         return yours;
     }
 
@@ -998,10 +968,7 @@ class LineCtx implements ProgramCtx {
             return h;
         }
         if (this.mode !== 'apply') return h;
-        if (share === 'all') {
-            el.upFoe = el.upFoe || el.upShared;
-            el.infFoe += el.infShared; el.infShared = 0; el.infSelf = 0;
-        } else this.relieve(h);
+        el.infSelf -= h;
         el.infFoe += h;
         return h;
     }
@@ -1046,16 +1013,11 @@ class LineCtx implements ProgramCtx {
     private bestSwap(): { next: ElementState; gain: number } | null {
         const el = this.el();
         const I = foeInferno(el);
-        const setInferno = (e: ElementState, v: number): void => {
-            if (I > 0) {
-                const shared = Math.round(v * el.infShared / I);
-                e.infShared = shared; e.infFoe = v - shared;
-            } else { e.infShared = v; e.infFoe = 0; }
-        };
-        const options: ElementState[] = [];
-        { const e = { ...el }; setInferno(e, el.blizzard); e.blizzard = I; options.push(e); }
-        { const e = { ...el }; setInferno(e, el.storm); e.storm = I; options.push(e); }
-        { const e = { ...el }; e.blizzard = el.storm; e.storm = el.blizzard; options.push(e); }
+        const options: ElementState[] = [
+            { ...el, infFoe: el.blizzard, blizzard: I },
+            { ...el, infFoe: el.storm, storm: I },
+            { ...el, blizzard: el.storm, storm: el.blizzard },
+        ];
         const base = this.weatherScore(el);
         let best: { next: ElementState; gain: number } | null = null;
         for (const e of options) {
@@ -1071,7 +1033,7 @@ class LineCtx implements ProgramCtx {
         if (this.mode === 'value') { this.w.value += best.gain; return; }
         if (this.mode === 'apply') {
             const el = this.el();
-            el.infShared = best.next.infShared; el.infFoe = best.next.infFoe;
+            el.infFoe = best.next.infFoe;
             el.blizzard = best.next.blizzard; el.storm = best.next.storm;
         }
     }
@@ -1084,14 +1046,22 @@ class LineCtx implements ProgramCtx {
     // -- the spikes (Defender) ----------------------------------------------
     private spikes(): SpikeState { return this.w.l.spikes ?? (this.w.l.spikes = initSpikeState()); }
 
-    /** The witness's worth of THORNS going up by `add`: the strikes it meets this foe turn and the next two, drifting. */
+    /** The THORNS `strikes` hits would answer with, from `t` stacks: one stack goes with each. */
+    private thornsAnswer(t: number, strikes: number): number {
+        let total = 0;
+        for (let k = 0; k < strikes && t - k > 0; k++) total += t - k;
+        return total;
+    }
+
+    /** The witness's worth of THORNS going up by `add`: the strikes it meets this foe turn and the next two. */
     private thornsValue(add: number): number {
         const strikes = Math.max(1, this.hits().length);
         const T = this.spikes().thorns;
         let v = 0;
-        [0, 0, 1].forEach((drop, t) => {
-            const gained = Math.max(0, T + add - drop) - Math.max(0, T - drop);
-            v += gained * strikes * (t === 0 ? 1 : SPIKE_LATER_TURN_WEIGHT);
+        [0, 1, 2].forEach(t => {
+            const spent = t * strikes;
+            const gained = this.thornsAnswer(T + add - spent, strikes) - this.thornsAnswer(T - spent, strikes);
+            v += gained * (t === 0 ? 1 : SPIKE_LATER_TURN_WEIGHT);
         });
         const enemy = this.w.s.enemy;
         return Math.min(v * getDamageTakenMultiplier(enemy), enemy.health + 10);
@@ -1209,7 +1179,7 @@ class LineCtx implements ProgramCtx {
         if (this.mode === 'value') {
             // Worth the THORNS that land again while no hit gets through.
             const T = this.spikes().thorns;
-            if (T > 0 && this.incoming() <= 0) this.w.value += T * Math.max(1, this.hits().length) * GUARD_HOLDS_VALUE;
+            if (T > 0 && this.incoming() <= 0) this.w.value += this.thornsAnswer(T, Math.max(1, this.hits().length)) * GUARD_HOLDS_VALUE;
             return;
         }
         if (this.mode === 'apply') this.w.l.spikes = { ...this.spikes(), thornsDoubleRound: this.w.s.round };
@@ -1980,8 +1950,8 @@ export const SPECIAL_VULNERABLE_PCT = 25;
 
 /**
  * A worn weapon's special payload, paid when a special-face die powers a
- * card: a DEAL, HEAL or GUARD of exactly `amount`, INFERNO laid on the foe
- * only, or VULNERABLE for `amount` turns. It is not a card's DEAL or GUARD and
+ * card: a DEAL, HEAL or GUARD of exactly `amount`, INFERNO laid on the foe,
+ * or VULNERABLE for `amount` turns. It is not a card's DEAL or GUARD and
  * not a Global's, so it fires no gear trigger and takes no gear DEAL bonus.
  * The program ledger is made for the call and kept only when the fight had
  * one already or the payload is INFERNO (the one that writes to it).
@@ -2041,8 +2011,7 @@ export function programTurnStart(state: CombatEncounterState, kit: ProgramKit): 
         }
         l.pendingHeal = 0;
     }
-    // INFERNO: you lose half the both-sides INFERNO (rounded down)
-    // plus any INFERNO on you alone. Plain loss; it can kill you.
+    // INFERNO: you lose the INFERNO on you, then it drops by 1. Plain loss; it can kill you.
     const burn = yourInferno(l.el ?? initElementState());
     if (burn > 0 && !isDefeated(w.s.enemy)) {
         const p = w.s.player;
@@ -2050,6 +2019,7 @@ export function programTurnStart(state: CombatEncounterState, kit: ProgramKit): 
         w.s = { ...w.s, player: { ...p, health: p.health - lost } };
         l.lostThisCombat += lost;
         l.lostThisRound += lost;
+        l.el.infSelf = burnedDown(l.el.infSelf);
         w.events.push({ kind: 'dot-tick', effectId: 'inferno', label: 'INFERNO', amount: lost, target: 'self' });
         if (w.s.player.health <= 0) return { state: { ...w.s, program: l }, events: w.events };
     }
@@ -2142,7 +2112,7 @@ export function programSignatureHeal(
     const p = state.player;
     const healed = Math.min(amt, Math.max(0, p.maxHealth - p.health));
     const events: CombatEvent[] = [];
-    // Brim Over: what the heal could not restore becomes GUARD (BRINE cuts it as any GUARD gain).
+    // Brim Over: what the heal could not restore becomes GUARD (BRITTLE cuts it as any GUARD gain).
     const toGuard = state.program?.brimming === true && amt > healed ? cutGuardGain(state, amt - healed, events) : 0;
     if (healed <= 0 && toGuard <= 0) return { state, events: [] };
     let s: CombatEncounterState = toGuard > 0 ? { ...state, guard: (state.guard ?? 0) + toGuard } : state;
@@ -2183,7 +2153,7 @@ export const ABSOLUTION_HEAL_EACH = 2;
 
 /**
  * What is on you that Absolution removes, as one entry per condition (whatever its stacks): each debuff in
- * `player.effects`, and BRINE, TANGLE, UNDERTOW and LEECH laid on you by a foe's word. A BARNACLE is a card in
+ * `player.effects`, and BRITTLE, TANGLE, UNDERTOW and LEECH laid on you by a foe's word. A BARNACLE is a card in
  * your hand, not a condition, and is not listed.
  */
 export function programAbsolveConditions(state: CombatEncounterState): string[] {
@@ -2191,7 +2161,7 @@ export function programAbsolveConditions(state: CombatEncounterState): string[] 
     for (const ae of state.player.effects) if (lookupEffect(ae.effectId)?.type === 'debuff') out.push(ae.effectId);
     const w = state.enemyWords;
     if (w) {
-        if (w.brine > 0) out.push('brine');
+        if (w.brittle > 0) out.push('brittle');
         if ((w.tangle ?? 0) > 0) out.push('tangle');
         if (w.undertow) out.push('undertow');
         if (w.leechTurns > 0 && w.leechPotency > 0) out.push('leech');
@@ -2211,10 +2181,10 @@ export function programAbsolve(state: CombatEncounterState, sourceId: string): P
     const w = state.enemyWords;
     if (w) {
         const next = { ...w };
-        const strip = (word: 'brine' | 'tangle' | 'undertow' | 'leech'): void => {
+        const strip = (word: 'brittle' | 'tangle' | 'undertow' | 'leech'): void => {
             events.push({ kind: 'enemy-word', word, op: 'stripped', amount: 1 });
         };
-        if (gone.includes('brine')) { next.brine = 0; strip('brine'); }
+        if (gone.includes('brittle')) { next.brittle = 0; strip('brittle'); }
         if (gone.includes('tangle')) { next.tangle = 0; strip('tangle'); }
         if (gone.includes('undertow')) { delete next.undertow; delete next.undertowAlso; strip('undertow'); }
         if (gone.includes('leech')) { next.leechTurns = 0; next.leechPotency = 0; strip('leech'); }
@@ -2297,11 +2267,10 @@ export function programWeatherSignatureLive(state: CombatEncounterState, op: Wea
 
 /**
  * A weather signature, outside any card line. Creates the ledger when the
- * fight has none. The Signet clears your INFERNO (the both-sides stack becomes
- * foe-only) and then triggers the STORM: the foe loses its current amount now,
- * the STORM does not grow. The Brooch turns only the foe-only INFERNO into
- * STORM (the shared stack stays, so you keep burning). The Belt turns all
- * BLIZZARD into STORM.
+ * fight has none. The Signet clears your INFERNO (the foe's stays) and then
+ * triggers the STORM: the foe loses its current amount now, the STORM does not
+ * grow. The Brooch turns the foe's INFERNO into STORM (yours stays). The Belt
+ * turns all BLIZZARD into STORM.
  */
 export function programWeatherSignature(state: CombatEncounterState, op: WeatherSignatureOp): ProgramPlayResult {
     const l = cloneLedger(state.program ?? initProgramLedger());
@@ -2310,9 +2279,6 @@ export function programWeatherSignature(state: CombatEncounterState, op: Weather
     let s = state;
     const events: CombatEvent[] = [];
     if (op === 'clear-yours-trigger-storm') {
-        el.upFoe = el.upFoe || el.upShared;
-        el.infFoe += el.infShared;
-        el.infShared = 0;
         el.infSelf = 0;
         const n = el.storm;
         if (n > 0 && !isDefeated(s.enemy)) {
@@ -2327,7 +2293,6 @@ export function programWeatherSignature(state: CombatEncounterState, op: Weather
     } else if (op === 'foe-inferno-to-storm') {
         el.storm += el.infFoe;
         el.infFoe = 0;
-        el.upFoe = false;
     } else {
         el.storm += el.blizzard;
         el.blizzard = 0;
@@ -2399,9 +2364,9 @@ export function programMercyFoeTurnStart(state: CombatEncounterState, kit: Progr
 }
 
 /**
- * Start of the foe's turn, the weather: the foe loses its INFERNO,
- * then its STORM (both plain loss), then the STORM grows by 1, plus 1 per
- * STORM-growth Global in play (E-06).
+ * Start of the foe's turn, the weather: the foe loses its INFERNO (which then
+ * drops by 1), then its STORM (both plain loss), then the STORM grows by 1,
+ * plus 1 per STORM-growth Global in play (E-06).
  */
 export function programElementFoeTurnStart(state: CombatEncounterState): ProgramPlayResult {
     const l = state.program;
@@ -2421,6 +2386,7 @@ export function programElementFoeTurnStart(state: CombatEncounterState): Program
         return lost;
     };
     lose(foeInferno(el), 'inferno', 'INFERNO');
+    el.infFoe = burnedDown(el.infFoe);
     if (el.storm > 0) {
         lose(el.storm, 'storm', 'STORM');
         const extra = l.globals.reduce((sum, g) => sum + (cardProgram(g.cardId)?.global?.stormGrowth ?? 0), 0);
@@ -2453,7 +2419,7 @@ export function programFrozenCheck(
     return { state, blizzard: el.blizzard, events: [] };
 }
 
-/** The round boundary for the weather: INFERNO and BLIZZARD drift down. */
+/** The round boundary for the weather: BLIZZARD drifts down. */
 export function programElementDrift(l: ProgramLedger): ProgramLedger {
     return { ...l, el: driftElements(l.el ?? initElementState()) };
 }
@@ -2523,6 +2489,7 @@ export function programSpikeStrike(
     const ledger = cloneLedger(l);
     const vuln = getDamageTakenMultiplier(enemy);
     const shock = getDamageTakenFlat(enemy);
+    if (returns.some(r => r.spike === 'thorns')) ledger.spikes = { ...ledger.spikes, thorns: ledger.spikes.thorns - 1 };
     const hits = returns.map(r => {
         let dmg = r.amount + ledger.nextDealBonus;
         ledger.nextDealBonus = 0;
@@ -2532,7 +2499,7 @@ export function programSpikeStrike(
     return { ledger, hits };
 }
 
-/** The round boundary for the spikes: THORNS drifts, REFLECT loses a turn. */
+/** The round boundary for the spikes: REFLECT loses a turn. */
 export function programSpikeDrift(l: ProgramLedger): ProgramLedger {
     return { ...l, spikes: driftSpikes(l.spikes ?? initSpikeState()) };
 }

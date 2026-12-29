@@ -72,7 +72,7 @@ const MECHANIC_KEYWORD: Record<string, string> = {
  * STORM, DRAW), the Defender's spikes (THORNS, REFLECT, RETRIEVE, DISCARD), the
  * healing potions (HEAL), the Merciful's RADIANCE and MERCY, a map
  * hazard, the dice system (PIP, BOON, HONE, TEMPER) and the enemy
- * words (WARD, MEND, SCOUR, BRINE, with VULNERABLE and LEECH landing on you).
+ * words (WARD, MEND, SCOUR, BRITTLE, with VULNERABLE and LEECH landing on you).
  *
  * TERSE GLOSSES: every gloss is ONE short
  * sentence in the Dawncaster register ("Cards with Lifedrain restore health
@@ -100,19 +100,18 @@ const KEYWORD_GLOSS: Record<string, string> = {
         + 'At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you.',
     // ── The weather (the Elementalist trial set) ──
     Inferno:
-        'Both sides burn: the foe loses that much VITAE at the start of its turn, and you lose half, rounded down, at the start of yours. '
-        + 'It drops by 1 each round, and yours can kill you.',
+        'Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1.',
     Blizzard: "Each of the foe's attacks deals that much less. It drops by 1 each round.",
     Frozen: "When the BLIZZARD is at least the foe's attack, the foe is FROZEN: the next DEAL it takes is doubled, then FROZEN ends.",
     Storm: 'At the start of its turn the foe loses that much VITAE, then the STORM grows by 1. It lasts the whole combat.',
     Draw: 'Draw that many cards now. An empty draw pile shuffles your discard back in.',
     // ── The spikes (the Defender trial set) ──
-    Thorns: 'Each foe strike deals that much back to the foe. It drops by 1 at the end of each round.',
+    Thorns: 'When attacked, DEAL damage equal to THORNS. THORNS is decremented by 1 each attack.',
     Reflect:
         'Each foe strike sends that % of its damage before GUARD back to the foe, and you still take the hit. '
         + 'It lasts 2 turns, and more REFLECT adds to it and refreshes it.',
     Retrieve: 'Return that many random cards from your discard to your hand.',
-    Discard: 'A cost: discard that many cards from your hand. You choose them, unless the line says at random.',
+    Discard: 'A cost, paid before the rest of the line: discard that many cards from your hand.',
     // ── The enemy words: what a foe's move can do, each with its counter ──
     Ward:
         "The foe's GUARD: it soaks your DEALs before its VITAE and is gone at the start of its next turn. "
@@ -121,9 +120,7 @@ const KEYWORD_GLOSS: Record<string, string> = {
     Scour:
         'The foe strips that many statuses off itself, the last one too: LEECH first, then INFERNO, STORM and its afflictions. '
         + 'Lay more statuses than it can strip.',
-    Brine:
-        'Each GUARD you gain is cut by that much until the end of your next turn. '
-        + 'Gain your GUARD in one big play, not many small ones.',
+    Brittle: "Each GUARD gained is reduced by BRITTLE. Decrement BRITTLE at the end of the opponent's turn.",
     Tangle: 'Your next cards cannot use their FREE line, as many as the number says. Pay for them with dice, or play fewer cards.',
     Seized:
         'One named die does not roll on your next turn. '

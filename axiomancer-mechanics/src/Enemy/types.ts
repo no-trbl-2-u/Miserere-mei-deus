@@ -227,9 +227,9 @@ export interface EnemyMove {
     /** WARD n, at the authored level: the foe's GUARD against your DEALs,
      *  gone at the start of its next turn. */
     ward?: number;
-    /** BRINE n, at the authored level: each GUARD you gain is cut by n until
+    /** BRITTLE n, at the authored level: each GUARD you gain is cut by n until
      *  the end of your next turn. */
-    brine?: number;
+    brittle?: number;
     /** VULNERABLE on you: you take `pct`% more from its next `turns` attacks.
      *  Neither number scales with level. */
     vulnerable?: { pct: number; turns: number };

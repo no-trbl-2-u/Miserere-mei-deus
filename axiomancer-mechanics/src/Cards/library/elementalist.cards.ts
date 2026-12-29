@@ -22,14 +22,15 @@
  * Numbers, until T's revisions:
  *   - DEAL, GUARD, HEAL and VULNERABLE print as number tokens and scale
  *     with the stats, as live. INFERNO, BLIZZARD and STORM are unscaled.
- *   - A number a line reads off the fight ("GUARD = foe's
+ *   - A number a line reads off the fight ("GUARD 1× foe's
  *     BLIZZARD") is added unscaled, as an already-resolved number.
  *   - One upgrade, as commons: DEAL, GUARD, HEAL, VULNERABLE and their caps
  *     take the MAGNITUDE step; INFERNO, BLIZZARD, STORM, the STORM's growth
  *     and Conviction take the INTENSITY step (+1). DRAW and the multipliers
  *     ("2×", "+2 for each BLIZZARD spent") hold, so a card whose
  *     only numbers are those upgrades to the same card (Blood Price's
- *     Pinpricks precedent); its own test names them.
+ *     Pinpricks precedent); its own test names them. INFERNO "on you" is a
+ *     cost, so it holds as a SACRIFICE does.
  *
  * A Global has one effect: played FREE it stays 3 turns, PAID the whole
  * combat (T's note on P-10 and M-08; every Global since 2026-11-01).
@@ -86,12 +87,12 @@ const ENTRIES: Entry[] = [
         }) }) },
     { slot: 'P-02', option: 'b', name: 'Burn Together', type: 'attack', color: RED, rank: 2, program: u => ({
         free: L(`DEAL {deal:${u.m(3)}}`, c => { c.deal(u.m(3)); }),
-        paid: L(`DEAL {deal:${u.m(9)}}, INFERNO ${u.i(4)}`, c => {
-            c.deal(u.m(9)); c.inferno(u.i(4), 'both');
+        paid: L(`DEAL {deal:${u.m(9)}}, INFERNO ${u.i(5)}, INFERNO 3 on you`, c => {
+            c.deal(u.m(9)); c.inferno(u.i(5)); c.inferno(3, 'self');
         }) }) },
     // T: no max on either line.
     { slot: 'P-03', option: 'a', name: 'Raise the Drift', type: 'skill', color: BLUE, rank: 2, program: () => ({
-        free: L("GUARD = foe's BLIZZARD", c => { c.guard(0, { plus: c.q.blizzard }); }),
+        free: L("GUARD 1× foe's BLIZZARD", c => { c.guard(0, { plus: c.q.blizzard }); }),
         paid: L("GUARD 2× foe's BLIZZARD", c => { c.guard(0, { plus: 2 * c.q.blizzard }); }) }) },
     { slot: 'P-04', option: 'a', name: 'Shatter the Frost', type: 'attack', color: RED, rank: 2, program: u => ({
         free: L(`DEAL {deal:${u.m(2)}}, BLIZZARD ${u.i(2)}`, c => { c.deal(u.m(2)); c.blizzard(u.i(2)); }),
@@ -109,18 +110,20 @@ const ENTRIES: Entry[] = [
             c.guard(u.m(5), { plus: c.q.storm }); c.draw(1);
         }) }) },
     { slot: 'P-07', option: 'a', name: 'Sear the Frozen', type: 'attack', color: RED, rank: 4, program: u => ({
-        free: L(`DEAL {deal:${u.m(3)}}, INFERNO ${u.i(1)}`, c => { c.deal(u.m(3)); c.inferno(u.i(1), 'both'); }),
+        free: L(`DEAL {deal:${u.m(3)}}, INFERNO ${u.i(1)}`, c => { c.deal(u.m(3)); c.inferno(u.i(1)); }),
         paid: L(`DEAL {deal:${u.m(5)}}, INFERNO ${u.i(2)} or ${2 * u.i(2)} if the foe is FROZEN`, c => {
             const frozen = c.q.frozen;
-            c.deal(u.m(5)); c.inferno(u.i(2) * (frozen ? 2 : 1), 'both');
+            c.deal(u.m(5)); c.inferno(u.i(2) * (frozen ? 2 : 1));
         }) }) },
     { slot: 'P-08', option: 'b', name: 'Stir the Thundersnow', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`BLIZZARD ${u.i(2)}, STORM ${u.i(1)}`, c => { c.blizzard(u.i(2)); c.storm(u.i(1)); }),
         paid: L("2× foe's BLIZZARD, 2× foe's STORM", c => { c.doubleBlizzardAndStorm(); }) }) },
     { slot: 'P-09', option: 'a', name: 'Hurl Your Fire', type: 'attack', color: RED, rank: 3, program: u => ({
-        free: L(`INFERNO ${u.i(2)}, STORM ${u.i(1)}`, c => { c.inferno(u.i(2), 'both'); c.storm(u.i(1)); }),
-        paid: L(`DEAL {deal:${u.m(4)}} + your INFERNO + the foe's STORM`, c => {
-            c.deal(u.m(4), { plus: c.q.yourInferno + c.q.storm });
+        free: L(`INFERNO ${u.i(2)}, STORM ${u.i(1)}`, c => { c.inferno(u.i(2)); c.storm(u.i(1)); }),
+        paid: L(`INFERNO 3 on you, DEAL {deal:${u.m(4)}} + your INFERNO + the foe's STORM`, c => {
+            // The witness's reads do not move with the line, so the 3 is added by hand.
+            const mine = c.q.yourInferno + 3; c.inferno(3, 'self');
+            c.deal(u.m(4), { plus: mine + c.q.storm });
         }) }) },
     { slot: 'P-10', option: 'b', name: 'Bind the Three', type: 'global', color: RED, rank: 5, program: u => turnGlobal(
         `DEAL {deal:${u.m(3)}} if the foe has 2 or more elements`,
@@ -128,19 +131,19 @@ const ENTRIES: Entry[] = [
 
     // ── ENGINE: puts the elements up and makes them grow ─────────────────────
     { slot: 'E-01', option: 'b', name: 'Wreathe in Flame', type: 'spell', color: PURPLE, rank: 2, spellLaw: { inferno: 4, guard: 5 }, program: u => ({
-        free: L(`INFERNO ${u.i(2)}, GUARD {guard:${u.m(2)}}`, c => { c.inferno(u.i(2), 'both'); c.guard(u.m(2)); }),
-        paid: L(`INFERNO ${S(u).w(4)}, GUARD {guard:${S(u).m(5)}}. EXILE`, c => { c.inferno(S(u).w(4), 'both'); c.guard(S(u).m(5)); }, EX) }) },
+        free: L(`INFERNO ${u.i(2)}, GUARD {guard:${u.m(2)}}`, c => { c.inferno(u.i(2)); c.guard(u.m(2)); }),
+        paid: L(`INFERNO ${S(u).w(4)}, GUARD {guard:${S(u).m(5)}}. EXILE`, c => { c.inferno(S(u).w(4)); c.guard(S(u).m(5)); }, EX) }) },
     { slot: 'E-02', option: 'c', name: 'Ignite the Wound', type: 'attack', color: RED, rank: 2, program: u => ({
         free: L(`DEAL {deal:${u.m(3)}}`, c => { c.deal(u.m(3)); }),
         paid: L(`DEAL {deal:${u.m(4)}}, INFERNO half the damage dealt`, c => {
-            const d = c.deal(u.m(4)); c.inferno(Math.floor(d / 2), 'both');
+            const d = c.deal(u.m(4)); c.inferno(Math.floor(d / 2));
         }) }) },
     { slot: 'E-03', option: 'b', name: 'Breathe Winter', type: 'spell', color: PURPLE, rank: 3, spellLaw: { blizzard: 6, draw: 1 }, program: u => ({
         free: L(`BLIZZARD ${u.i(2)}, DRAW 1`, c => { c.blizzard(u.i(2)); c.draw(1); }),
         paid: L(`BLIZZARD ${S(u).w(6)}, DRAW 2. EXILE`, c => { c.blizzard(S(u).w(6)); c.draw(2); }, EX) }) },
     { slot: 'E-04', option: 'c', name: 'Encase in Ice', type: 'skill', color: PURPLE, rank: 2, program: u => ({
         free: L(`BLIZZARD ${u.i(3)}`, c => { c.blizzard(u.i(3)); }),
-        paid: L(`BLIZZARD ${u.i(5)}, GUARD = foe's BLIZZARD`, c => {
+        paid: L(`BLIZZARD ${u.i(5)}, GUARD 1× foe's BLIZZARD`, c => {
             const b0 = c.q.blizzard; c.blizzard(u.i(5)); c.guard(0, { plus: b0 + u.i(5) });
         }) }) },
     { slot: 'E-05', option: 'b', name: 'Gather the Storm', type: 'spell', color: PURPLE, rank: 3, spellLaw: { storm: 2, draw: 2 }, program: u => ({
@@ -152,13 +155,13 @@ const ENTRIES: Entry[] = [
         c => { c.stormGrowthMarker(u.i(1)); }, u.i(1)) },
     { slot: 'E-07', option: 'b', name: 'Scatter the Pages', type: 'skill', color: BLUE, rank: 3, program: () => ({
         free: L('DRAW 2', c => { c.draw(2); }),
-        paid: L('DRAW 2, STORM = cards in your hand', c => {
+        paid: L('DRAW 2, STORM 1× cards in your hand', c => {
             const h0 = c.q.handSize; c.draw(2);
             // Apply mode reads the hand after the draw; the witness's estimate assumes the draw landed.
             const h = c.q.handSize > h0 ? c.q.handSize : h0 + 2;
             c.storm(h);
         }) }) },
-    // The Spell law (T, 2026-10-24): twice your INFERNO comes back as BLIZZARD and INFERNO. T, 2026-11-01: the INFERNO is ordinary, burning both sides by its own rule.
+    // The Spell law (T, 2026-10-24): twice your INFERNO comes back as BLIZZARD and INFERNO. The INFERNO it lays is on the foe.
     { slot: 'E-08', option: 'c', name: 'Boil to Steam', type: 'spell', color: PURPLE, rank: 3, spellLaw: { blizzard: 4, inferno: 4 }, program: u => ({
         free: L(`BLIZZARD ${u.i(2)}, INFERNO ${u.i(1)}`, c => { c.blizzard(u.i(2)); c.inferno(u.i(1)); }),
         paid: L('Spend all your INFERNO. For each: BLIZZARD 2, INFERNO 2. EXILE', c => {
@@ -189,10 +192,10 @@ const ENTRIES: Entry[] = [
         }) }) },
     { slot: 'M-04', option: 'a', name: 'Weave the Three', type: 'spell', color: PURPLE, rank: 5, spellLaw: { inferno: 3, blizzard: 3, storm: 3 }, program: u => ({
         free: L(`INFERNO ${u.i(1)}, BLIZZARD ${u.i(1)}, STORM ${u.i(1)}`, c => {
-            const k = u.i(1); c.inferno(k, 'both'); c.blizzard(k); c.storm(k);
+            const k = u.i(1); c.inferno(k); c.blizzard(k); c.storm(k);
         }),
         paid: L(`INFERNO ${S(u).w(3)}, BLIZZARD ${S(u).w(3)}, STORM ${S(u).w(3)}. EXILE`, c => {
-            const k = S(u).w(3); c.inferno(k, 'both'); c.blizzard(k); c.storm(k);
+            const k = S(u).w(3); c.inferno(k); c.blizzard(k); c.storm(k);
         }, EX) }) },
     { slot: 'M-05', option: 'c', name: 'Read the Elements', type: 'skill', color: BLUE, rank: 2, program: u => ({
         free: L(`DRAW 1, CONVICTION ${u.i(1)}`, c => { c.draw(1); c.conviction(u.i(1)); }),
@@ -211,15 +214,15 @@ const ENTRIES: Entry[] = [
         `STORM ${u.i(1)}, DRAW 1`,
         c => { c.storm(u.i(1)); c.draw(1); }) },
     { slot: 'M-09', option: 'c', name: 'Spit Fire', type: 'skill', color: BLUE, rank: 3, program: () => ({
-        free: L('HEAL = half your INFERNO, move half your INFERNO to the foe', c => {
+        free: L('HEAL half your INFERNO, move half your INFERNO to the foe', c => {
             c.heal(0, { plus: Math.floor(c.q.yourInferno / 2) }); c.moveYourInferno('half');
         }),
-        paid: L('HEAL = your INFERNO, move 1× your INFERNO to the foe', c => {
+        paid: L('HEAL 1× your INFERNO, move 1× your INFERNO to the foe', c => {
             c.heal(0, { plus: c.q.yourInferno }); c.moveYourInferno('all');
         }) }) },
     // T's own card, written in sitting 3's general note.
     { slot: 'M-10', option: 'new', name: 'Drink the Rain', type: 'global', color: BLUE, rank: 4, program: u => turnGlobal(
-        `STORM ${u.i(1)}, HEAL = foe's STORM`,
+        `STORM ${u.i(1)}, HEAL 1× foe's STORM`,
         c => { const s0 = c.q.storm; c.storm(u.i(1)); c.heal(0, { plus: s0 + u.i(1) }); }) },
 ];
 

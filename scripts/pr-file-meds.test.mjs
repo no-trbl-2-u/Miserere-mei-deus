@@ -473,6 +473,28 @@ describe('a backfill test is left alone', () => {
     assert.equal(isBackfillEcho({ severity: 'MED', where: 'scripts/telemetry.mjs:4', text: '[logic] could-not-fail on the base' }, ticked), false)
   })
 
+  it('a name matches only whole: a.ts is not inside data.ts or a.ts.snap', () => {
+    const med = T('src/a.test.ts', 'could-not-fail: passes on the base.')
+    const testsRow = (detail) => [`[tests] a row\n- category: tests\n- detail: ${detail}`]
+    for (const other of ['src/data.ts', 'src/a.ts.snap', 'src/a.tsx', 'x-a.ts', 'x.a.ts']) {
+      assert.equal(isBackfillEcho(med, testsRow(`covers ${other}`)), false, other)
+    }
+    for (const whole of ['covers a.ts.', 'on `src/a.ts`:', 'src/a.ts:12 is bare', 'see src/a.test.ts']) {
+      assert.equal(isBackfillEcho(med, testsRow(whole)), true, whole)
+    }
+  })
+
+  it('only a ticked tests row suppresses a MED', () => {
+    const med = echoes[0]
+    const ticked = (title, category) => {
+      const audit = `### [ ] ${title}\n- category: ${category}\n- detail: in telemetry.mjs\n`
+      return tickedRows(audit, audit.replace('[ ]', '[x]'))
+    }
+    assert.equal(isBackfillEcho(med, ticked('[finding] a bug', 'finding')), false)
+    assert.equal(isBackfillEcho(med, ticked('[tests] by title', 'finding')), true)
+    assert.equal(isBackfillEcho(med, ticked('by category', 'tests')), true)
+  })
+
   it('a mixed verdict files the rest and counts the echo', async () => {
     const ticked = tickedRows(open, done)
     const other = T('scripts/other.test.mjs', 'Only the happy path is driven.')

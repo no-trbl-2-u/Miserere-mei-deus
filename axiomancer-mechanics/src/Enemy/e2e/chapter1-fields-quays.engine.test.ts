@@ -28,6 +28,7 @@ import {
 } from '../../Combat/combat.engine';
 import { scaleMoveNumber } from '../../Combat/combat.threat';
 import { riderAfterPlay } from '../../Combat/combat.enemy-riders';
+import { initProgramLedger } from '../../Combat/combat.card-program';
 import type { CombatEncounterState, CombatManaDie } from '../../Combat/combat.encounter.types';
 
 const rng = (): number => 0.5;
@@ -189,6 +190,11 @@ describe('the Float-Eye\'s riders', () => {
         expect(after.state.enemyRiders?.lengthenStatus).toBeUndefined();
         // A second status is not lengthened.
         expect(riderAfterPlay(after.state, after.state).events).toEqual([]);
+        // INFERNO has no timer, so it lands with 1 more; INFERNO on you does not spend the rider.
+        const base = initProgramLedger();
+        const burn = (el: Partial<typeof base.el>) => riderAfterPlay(next, { ...next, program: { ...base, el: { ...base.el, ...el } } }).state;
+        expect([burn({ infFoe: 3 }).program!.el.infFoe, burn({ infFoe: 3 }).enemyRiders?.lengthenStatus]).toEqual([4, undefined]);
+        expect([burn({ infSelf: 3 }).program!.el.infSelf, burn({ infSelf: 3 }).enemyRiders?.lengthenStatus]).toEqual([3, 1]);
     });
 
     it('Stare: you are VULNERABLE 25%', () => {
@@ -269,7 +275,7 @@ describe('the Net-Mender\'s riders (level 3)', () => {
     it('Haul In: 6, or 11 while TANGLE is still on you at the end of your turn', () => {
         const s = at(mender, 'Haul In');
         expect(foeTurn(s).lost).toBe(s3(6));
-        const tangled = { ...s, enemyWords: { ward: 0, brine: 0, leechTurns: 0, leechPotency: 0, tangle: 1 } };
+        const tangled = { ...s, enemyWords: { ward: 0, brittle: 0, leechTurns: 0, leechPotency: 0, tangle: 1 } };
         const res = foeTurn(tangled);
         expect(res.lost).toBe(s3(11));
         expect(res.next.enemyWords?.tangle ?? 0).toBe(0);
