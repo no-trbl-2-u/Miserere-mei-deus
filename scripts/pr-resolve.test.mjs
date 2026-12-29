@@ -16,7 +16,7 @@ import { fileURLToPath } from 'node:url'
 import { lintTree, treeVerdict } from './pr-merge.mjs'
 import { mergeAudit } from './audit-merge.mjs'
 import { lintQueue } from './check-plan-queues.mjs'
-import { conclusionsFromRuns, decideRefresh, driverCommand, MERGE_DRIVERS, mainChecksFrom, mergeMain, minutesSince, neverChecked, RESOLVE_PR_FIELDS, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
+import { conclusionsFromRuns, decideRefresh, driverCommand, headAgeMinutes, MERGE_DRIVERS, mainChecksFrom, mergeMain, minutesSince, neverChecked, RESOLVE_PR_FIELDS, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
 import { reportSettle, settleMain, settleStuck } from './pr-settle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -406,11 +406,11 @@ function actionsEnv(dir) {
 }
 
 /** Run the scan CLI from `work`'s own scripts with a `gh` stub that lists `prs` for every label. */
-function runScan(dir, work, prs, env) {
+function runScan(dir, work, prs, env, args = []) {
   const bin = path.join(dir, 'bin')
   fs.mkdirSync(bin, { recursive: true })
-  fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/sh\nif [ "$1 $2" = "pr list" ]; then printf '%s' '${JSON.stringify(prs)}'; exit 0; fi\necho "gh stub: $*" >&2\nexit 1\n`, { mode: 0o755 })
-  return spawnSync(process.execPath, [path.join(work, 'scripts', 'pr-resolve.mjs'), 'scan'], {
+  fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/sh\nif [ "$1 $2" = "pr list" ]; then printf '%s' '${JSON.stringify(prs)}'; exit 0; fi\ncase "$*" in *check-runs*) printf '[{"check_runs":[]}]'; exit 0;; *verify-root.yml*) printf '{"workflow_runs":[]}'; exit 0;; esac\necho "gh stub: $*" >&2\nexit 1\n`, { mode: 0o755 })
+  return spawnSync(process.execPath, [path.join(work, 'scripts', 'pr-resolve.mjs'), 'scan', ...args], {
     cwd: work, encoding: 'utf8', env: { ...process.env, ...env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, GH_REPO: 'o/r' },
   })
 }
@@ -961,7 +961,42 @@ test('the head age is minutes since the git commit time, and the PR query asks f
   const out = git(dir.work, 'log', '-1', '--format=%ct', 'HEAD')
   const mins = minutesSince(out)
   assert.ok(mins >= 0 && mins < 60 * 24, `a fresh commit is minutes old, got ${mins}`)
-  assert.deepEqual(RESOLVE_PR_FIELDS.split(','), ['number', 'headRefName', 'headRefOid', 'baseRefName', 'mergeable', 'isCrossRepository', 'labels'])
+  assert.deepEqual(RESOLVE_PR_FIELDS.split(','), ['number', 'headRefName', 'headRefOid', 'baseRefName', 'mergeable', 'isCrossRepository', 'labels', 'updatedAt'])
+})
+
+test('headAgeMinutes: the lesser of the commit age and the minutes since updatedAt; a bad updatedAt leaves the commit age', () => {
+  const now = Date.parse('2026-01-02T00:00:00Z')
+  const hourOld = String(now / 1000 - 3600)
+  assert.equal(headAgeMinutes(hourOld, '2026-01-01T23:58:00Z', now), 2, 'a fresh PR on an old commit reads young')
+  assert.equal(headAgeMinutes(hourOld, '2026-01-01T00:00:00Z', now), 60, 'a quiet PR reads its commit age')
+  for (const bad of [undefined, '', 'soon']) assert.equal(headAgeMinutes(hourOld, bad, now), 60, String(bad))
+})
+
+test('the scan CLI: an old commit on a just-updated PR is not refreshed as never checked; once quiet it is', () => {
+  const { dir, work } = scratch((d) => {
+    fs.rmSync(path.join(d, 'plan', 'pending'), { recursive: true, force: true })
+  })
+  try {
+    const old = { ...process.env, GIT_COMMITTER_DATE: '2026-01-01T00:00:00Z' }
+    const run = (...args) => execFileSync('git', args, { cwd: work, env: old, stdio: 'pipe' })
+    run('switch', '-q', '-c', 'loop/next-a')
+    run('commit', '-q', '--allow-empty', '-m', 'old work')
+    run('push', '-q', 'origin', 'loop/next-a')
+    run('switch', '-q', 'main')
+    run('commit', '-q', '--allow-empty', '-m', 'main moves on')
+    run('push', '-q', 'origin', 'main')
+    const pr = { number: 7, headRefName: 'loop/next-a', headRefOid: 'a'.repeat(40), baseRefName: 'main', mergeable: 'MERGEABLE', isCrossRepository: false, labels: [{ name: 'loop:pr' }] }
+    const scan = (updatedAt) => runScan(dir, work, [{ ...pr, updatedAt }], actionsEnv(dir), ['--dry-run'])
+
+    const fresh = scan(new Date().toISOString())
+    assert.equal(fresh.status, 0, `${fresh.stdout}\n${fresh.stderr}`)
+    assert.doesNotMatch(fresh.stdout, /would refresh|refresh skipped/)
+
+    const quiet = scan('2026-01-01T00:00:00Z')
+    assert.match(quiet.stdout, /#7 loop\/next-a: would refresh \(no review check ever ran on this head\)/, quiet.stderr)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
 })
 
 test('refresh scan --dry-run decides but never merges or pushes', () => {
