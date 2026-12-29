@@ -1152,13 +1152,14 @@ export function CombatEncounterPanel({
                 the bottom border. */}
             {tipEffect && (() => {
                 const cat = effectCategory(tipEffect.glyph.kind, tipEffect.glyph.color);
+                const meta = effectTipMeta(tipEffect);
                 return (
                     <Pressable
                         style={styles.backdrop}
                         testID="combat-effect-tip"
                         onPress={() => setTipEffect(null)}
                         accessibilityRole="button"
-                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, tipEffect.note, effectTipMeta(tipEffect))}
+                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, tipEffect.note, meta)}
                     >
                         <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }]}>
                             {/* corner brackets */}
@@ -1172,10 +1173,7 @@ export function CombatEncounterPanel({
                             </Text>
                             {tipEffect.gloss && <Text style={styles.tipGloss}>{tipEffect.gloss}</Text>}
                             {tipEffect.note ? <Text style={styles.tipMeta} testID="combat-effect-tip-note">{tipEffect.note}</Text> : null}
-                            {/* A chip with no badge (UNBROKEN, the lamp, the bait) has no stack or clock to print. */}
-                            {tipEffect.noBadge ? null : (
-                                <Text style={styles.tipMeta} testID="combat-effect-tip-meta">{effectTipMeta(tipEffect)}</Text>
-                            )}
+                            {meta ? <Text style={styles.tipMeta} testID="combat-effect-tip-meta">{meta}</Text> : null}
                             <View style={styles.tipBadgeWrap} pointerEvents="none">
                                 <Svg width={128} height={30} viewBox="0 0 128 30">
                                     <Polygon

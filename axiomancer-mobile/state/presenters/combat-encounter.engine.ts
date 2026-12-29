@@ -2622,10 +2622,11 @@ export function effectChipA11y(e: CombatEffectChipVM): string {
     return `${e.glyph.label}${amount}, ${effectSpan(e)}${e.caption || e.note ? `. ${e.caption ?? e.note}` : ''}`;
 }
 
-/** The effect popup's meta line: the chip's own number and span. Null for a
- *  state chip (UNBROKEN, the lamp, the bait), which has no count to print. */
+/** The effect popup's meta line: the chip's own number and span. An armed
+ *  chip with no amount prints its span alone. Null for a standing state chip
+ *  (UNBROKEN, the lamp, the bait), which has no count to print. */
 export function effectTipMeta(e: CombatEffectChipVM): string | null {
-    if (e.noBadge) return null;
+    if (e.noBadge) return e.effectId.startsWith('armed-') ? (e.span ?? null) : null;
     return `${e.badge ?? `intensity ${e.intensity}${e.unit ?? ''}`} · ${effectSpan(e)}`;
 }
 
