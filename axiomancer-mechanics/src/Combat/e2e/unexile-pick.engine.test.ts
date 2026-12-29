@@ -3,6 +3,7 @@
  * pile, Curses left where they are.
  */
 
+// guard-test: the pick already works; this pins it, since a wrong roll passed every test
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 import { Player } from '../../Character/characters.mock';
