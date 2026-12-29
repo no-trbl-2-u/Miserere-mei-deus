@@ -83,6 +83,27 @@ describe('cardStuck against the engine', () => {
         if (tray !== 'all four lit' && tray !== 'the gold die only') expect(stuckSeen).toBeGreaterThan(0);
     });
 
+    it.each(Object.keys(TRAYS))('tray: %s. Under the foe\'s card limit, once it is reached every card is stuck on the limit and the engine takes none', (tray) => {
+        for (const card of IN_PLAY) {
+            const base = fight([card.id, 'grey-strike', 'grey-ward'], TRAYS[tray]).state;
+            const s = { ...base, enemyRiders: { curfew: 1, played: 1 } } as CombatEncounterState;
+            const vm = buildCombatViewModel(s);
+            expect(vm.hand[0].play?.shutBy).toBe('limit');
+            expect(cardStuck(vm.hand[0], vm.dice)).toBe(PROGRAM_COPY.stuckLimit);
+            expect(resolveCardDrop(vm.hand[0], vm.dice)).toBe('stand');
+            expect(accepts(s, false) || accepts(s, true)).toBe(false);
+        }
+    });
+
+    it('a card limit not yet reached leaves the cards as they were', () => {
+        const base = fight([IN_PLAY[0].id, 'grey-ward'], TRAYS['all four lit']).state;
+        const s = { ...base, enemyRiders: { curfew: 2, played: 1 } } as CombatEncounterState;
+        const vm = buildCombatViewModel(s);
+        expect(vm.hand[0].play?.shutBy).toBeNull();
+        expect(cardStuck(vm.hand[0], vm.dice)).toBeNull();
+        expect(accepts(s, false)).toBe(true);
+    });
+
     it('a Barnacle is never stuck', () => {
         for (const dice of Object.values(TRAYS)) {
             const { state } = fight([BARNACLE_ID, 'grey-strike'], dice);

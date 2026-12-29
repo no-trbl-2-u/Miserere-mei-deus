@@ -144,6 +144,22 @@ const withAllMiss = (vm: CombatViewModel): CombatViewModel => ({
     dice: vm.dice.map((d) => ({ ...d, face: 'miss' as const, spent: false, isX: false, draggable: false })),
 });
 
+describe('a dead tray says one thing, on END, and never that FREE plays still work', () => {
+    const SAID = /still work|no die matches|FREE plays/i;
+
+    it('the copy holds only END\'s consequence', () => {
+        expect(Object.keys(DEAD_TRAY_COPY)).toEqual(['endConsequence']);
+        expect(DEAD_TRAY_COPY.endConsequence).not.toMatch(SAID);
+    });
+
+    it.each([['an all-MISS tray', withAllMiss], ['an off-colour tray', withDeadTray]])('%s has no tray line of its own', (_n, shape) => {
+        renderBoard(shape);
+        expect(screen.getByTestId('combat-end-consequence')).toBeTruthy();
+        expect(screen.queryByTestId('combat-dead-tray')).toBeNull();
+        expect(screen.queryByText(SAID)).toBeNull();
+    });
+});
+
 describe('BC1 A6 — an all-MISS tray is a dead tray', () => {
     it('END carries its consequence', () => {
         const vm = renderBoard(withAllMiss);

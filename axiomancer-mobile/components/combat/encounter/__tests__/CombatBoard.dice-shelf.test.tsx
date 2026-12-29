@@ -78,6 +78,25 @@ it('no dice, no rows', () => {
     expect(shelfRows([], 390)).toEqual([]);
 });
 
+describe('five dice', () => {
+    const five = [1, 2, 3, 4, 5];
+
+    it('on a 360 and a 390 phone make a shelf of four and a second shelf of one below, at the usual gap', () => {
+        for (const w of [360, 390]) {
+            const rows = shelfRows(five, w);
+            expect(rows.map((r) => r.dice)).toEqual([[1, 2, 3, 4], [5]]);
+            expect(rows[1]!.gap).toBe(14);
+        }
+    });
+
+    it('stand on one shelf, closer together than the usual gap, once the phone is wide enough', () => {
+        const rows = shelfRows(five, 430);
+        expect(rows).toHaveLength(1);
+        expect(rows[0]!.gap).toBeLessThan(14);
+        expect(rows[0]!.gap).toBeGreaterThanOrEqual(4);
+    });
+});
+
 const noopDrag = (): DragController =>
     ({ begin: () => undefined, end: () => undefined, active: null, x: { value: 0 }, y: { value: 0 } } as unknown as DragController);
 
@@ -124,6 +143,15 @@ describe.each([360, 390])('a mixed tray on a %i wide phone', (w) => {
         }
         for (const id of ['hit', 'missed', 'banked', 'ghost']) expect(getByGestureTestId(`combat-die-hold-${id}`)).toBeTruthy();
         expect(screen.getByTestId('combat-hole-missed')).toBeTruthy();
+    });
+});
+
+describe('five dice on the board at 390', () => {
+    it('stand on two shelves, one die on the lower', () => {
+        phoneWidth = 390;
+        renderBoard((vm) => ({ ...vm, dice: Array.from({ length: 5 }, (_, i) => ({ ...vm.dice[0], id: `five-${i}`, spent: false, isX: false, draggable: true, face: 'mana' as const })) }));
+        expect(screen.getAllByTestId('combat-dice-shelf')).toHaveLength(2);
+        for (let i = 0; i < 5; i++) expect(screen.getByTestId(`combat-die-five-${i}`)).toBeTruthy();
     });
 });
 

@@ -8,16 +8,17 @@
  */
 
 import React from 'react';
-import { act, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
 import { cardLibrary, rollEncounterDice, type CombatEncounterState } from '@mechanics';
-import { CardTag, CombatBoard, resolveCardDrop, STAND_MS, type DragController } from '@/components/combat/encounter/CombatBoard';
+import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
+import { CardTag, CombatBoard, type CombatBoardProps, resolveCardDrop, STAND_MS, type DragController } from '@/components/combat/encounter/CombatBoard';
 import { buildCombatViewModel, cardTagText, type CombatCardVM, type CombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import { struckDiscard } from '@/state/presenters/paid-line.engine';
-import { realFightFixture, startRealFight } from '@/test-utils/realFight';
+import { REAL_FIGHT_FIXTURE, realFightFixture, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 beforeEach(() => { jest.useFakeTimers({ doNotFake: ['queueMicrotask', 'nextTick'] }); });
@@ -123,5 +124,55 @@ describe('on the board', () => {
         const { store, vm } = fight([id]);
         render(withAllProviders(<CardTag text={cardTagText(vm.hand[0])} />, { store }).tree);
         expect(screen.getByTestId('combat-card-tag')).toHaveTextContent('Nothing left to discard');
+    });
+});
+
+describe('on the board, with the engine\'s own read (no hand-set discard)', () => {
+    it.each(DISCARDERS)('$id with enough other cards: standing, it wears neither', async ({ id, n }) => {
+        const { store, vm } = fight([id, ...Array.from({ length: n }, () => 'grey-strike')]);
+        mount(vm, store);
+        await tap('h0');
+        expect(screen.queryByTestId('combat-card-tag')).toBeNull();
+        expect(screen.queryByTestId('combat-card-face-struck')).toBeNull();
+    });
+});
+
+describe('the dragged card\'s ghost, in the panel', () => {
+    function mountPanel() {
+        const { store, enemy } = startRealFight(REAL_FIGHT_FIXTURE, {
+            player: { knownCards: ['grey-strike', 'grey-ward', 'grey-word'], baseStats: { heart: 8, body: 8, mind: 8 }, health: 160, maxHealth: 160 },
+        });
+        render(withAllProviders(
+            <CombatEncounterPanel enemy={enemy} bootstrapPlayer={store.getState().player} deck={['grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-ward']} seed={7} onExit={() => undefined} />,
+            { store },
+        ).tree);
+        act(() => { fireEvent.press(screen.getByTestId('combat-enter')); });
+        act(() => { jest.advanceTimersByTime(5000); });
+        const board = (): CombatBoardProps => screen.UNSAFE_root.findAll(
+            (n: { props: unknown }) => !!(n.props as Partial<CombatBoardProps>).drag && !!(n.props as Partial<CombatBoardProps>).stagedUids,
+        )[0].props as CombatBoardProps;
+        return board;
+    }
+    const ghost = () => screen.getByTestId('combat-drag-ghost', { includeHiddenElements: true });
+    const within = (testID: string) => screen.queryAllByTestId(testID, { includeHiddenElements: true })
+        .filter((n) => { for (let p = n.parent; p; p = p.parent) if (p === ghost()) return true; return false; });
+
+    it('a card with nothing to discard carries the tag and the struck DISCARD', () => {
+        const board = mountPanel();
+        const card = fight([DISCARDERS[0].id]).vm.hand[0];
+        act(() => { board().drag.begin({ type: 'card', from: 'hand', uid: card.uid, card }, 100, 600); });
+        expect(within('combat-card-tag')).toHaveLength(1);
+        expect(within('combat-card-tag')[0]).toHaveTextContent('Nothing left to discard');
+        expect(within('combat-card-face-struck').length).toBeGreaterThan(0);
+    });
+
+    it('a card whose die line can pay carries neither', () => {
+        const board = mountPanel();
+        const { id, n } = DISCARDERS[0];
+        const card = fight([id, ...Array.from({ length: n }, () => 'grey-strike')]).vm.hand[0];
+        act(() => { board().drag.begin({ type: 'card', from: 'hand', uid: card.uid, card }, 100, 600); });
+        expect(ghost()).toBeTruthy();
+        expect(within('combat-card-tag')).toHaveLength(0);
+        expect(within('combat-card-face-struck')).toHaveLength(0);
     });
 });

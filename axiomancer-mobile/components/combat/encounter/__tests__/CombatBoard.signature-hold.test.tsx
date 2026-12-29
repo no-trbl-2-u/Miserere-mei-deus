@@ -25,8 +25,9 @@ import { CombatBoard, type DragController } from '@/components/combat/encounter/
 import {
     signatureDetailsPlace, SIG_COLUMN_GAP, SIG_CONVICTION_CHIP_H, SIG_NAME_H, SIG_RUNE_SIZE,
 } from '@/components/combat/encounter/SignatureColumn';
-import { SKILL_HOLD_MS, SKILL_TAP_MS } from '@/components/combat/encounter/useSkillHold';
+import { SKILL_HOLD_DRIFT, SKILL_HOLD_MS, SKILL_TAP_MS } from '@/components/combat/encounter/useSkillHold';
 import { buildCombatViewModel } from '@/state/presenters/combat-encounter.engine';
+import { getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import { holdSkill, skillDown, skillUp, skillWait, tapSkill } from '@/test-utils/holdSkill';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -192,6 +193,73 @@ describe('a hold', () => {
         skillUp(RUBY, true);
         skillUp(HAND, true);
         expect(onSignature.mock.calls).toEqual([[HAND]]);
+    });
+});
+
+describe('the gesture the skill really wears', () => {
+    const config = (kind: 'hold' | 'tap') => (getByGestureTestId(`combat-skill-${kind}-${HAND}`) as unknown as {
+        config: { minDurationMs?: number; maxDist?: number; maxDurationMs?: number; shouldCancelWhenOutside?: boolean };
+    }).config;
+    /** The platform ends a long press whose finger travels past `maxDist`. */
+    const slide = (points: number) => {
+        const { maxDist, shouldCancelWhenOutside } = config('hold');
+        if (points > (maxDist ?? Infinity) && shouldCancelWhenOutside !== undefined) skillUp(HAND);
+    };
+
+    it('is a long press of the hold\'s length, that gives up past the drift, beside a tap that ends at the tap\'s length', () => {
+        mount(6);
+        expect(config('hold')).toMatchObject({ minDurationMs: SKILL_HOLD_MS, maxDist: SKILL_HOLD_DRIFT });
+        expect(config('tap')).toMatchObject({ maxDurationMs: SKILL_TAP_MS });
+        expect(SKILL_HOLD_DRIFT).toBe(22);
+    });
+
+    it('a finger that drifts past the drift lets go early; one inside it holds on to the spend', () => {
+        const { onSignature } = mount(6);
+        skillDown(HAND);
+        skillWait(HAND, PART);
+        slide(SKILL_HOLD_DRIFT - 1);
+        expect(line()).toBe('Keep holding');
+        slide(SKILL_HOLD_DRIFT + 1);
+        expect(line()).toBe('Let go early: nothing spent');
+        skillWait(HAND, PART, PART);
+        expect(onSignature).not.toHaveBeenCalled();
+        holdSkill(HAND);
+        expect(onSignature).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('a tap that loses the race to the timer', () => {
+    const tapEnds = () => act(() => {
+        (getByGestureTestId(`combat-skill-tap-${HAND}`) as unknown as { handlers: Record<string, (e: unknown, ok: boolean) => void> })
+            .handlers.onEnd({}, true);
+    });
+
+    it('finalize first: the details open, not "Let go early", and the tap does not close them', () => {
+        const { onSignature } = mount(6);
+        skillDown(HAND);
+        act(() => { jest.advanceTimersByTime(SKILL_TAP_MS + 5); });
+        expect(line()).toBe('Keep holding');
+        skillUp(HAND);
+        tapEnds();
+        expect(isOpen()).toBe(true);
+        expect(line()).toBe(`Hold to spend ${HAND_COST}`);
+        expect(onSignature).not.toHaveBeenCalled();
+    });
+
+    it('tap first: the fill is dropped and the details stay open', () => {
+        mount(6);
+        skillDown(HAND);
+        act(() => { jest.advanceTimersByTime(SKILL_TAP_MS + 5); });
+        tapEnds();
+        skillUp(HAND);
+        expect(isOpen()).toBe(true);
+        expect(line()).toBe(`Hold to spend ${HAND_COST}`);
+    });
+
+    it('a press let go well after the tap window is still a let go early', () => {
+        mount(6);
+        holdSkill(HAND, SKILL_TAP_MS + 300);
+        expect(line()).toBe('Let go early: nothing spent');
     });
 });
 

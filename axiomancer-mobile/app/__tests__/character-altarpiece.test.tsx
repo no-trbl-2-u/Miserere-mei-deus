@@ -79,6 +79,21 @@ describe('what the altarpiece shows and says (A10, A12)', () => {
     });
 });
 
+describe('more effects than fit (A10)', () => {
+    it('wrap in the column\'s width inside the scrolling page, so the page scrolls rather than cuts a chip', () => {
+        const effects = [...effectsLibrary.registry.values()].slice(0, 12);
+        expect(effects.length).toBeGreaterThan(6);
+        mount({ effects: effects.reduce((all, e) => applyEffect(all, e, 0).activeEffects, [] as Player['effects']) });
+        for (const e of effects) expect(screen.getByTestId(`self-effect-${e.id}`)).toBeTruthy();
+        const chips = StyleSheet.flatten(screen.getByTestId('self-effects').props.style);
+        expect(chips.flexWrap).toBe('wrap');
+        expect(chips.maxWidth).toBeLessThanOrEqual(320);
+        const scroll = screen.UNSAFE_getByType(ScrollView);
+        expect(scroll.props.scrollEnabled).not.toBe(false);
+        expect(scroll.findAll((n: { props: { testID?: string } }) => n.props.testID === 'self-effects').length).toBeGreaterThan(0);
+    });
+});
+
 describe('Ascend (A13)', () => {
     it('is absent with no point waiting and no level ready', () => {
         mount({ level: 2, availableStatPoints: 0, experience: 0, experienceToNextLevel: 147 });
