@@ -21,25 +21,23 @@
  *                 one off (`enemyWordsAfterPlay`).
  *   VULNERABLE    `debuff_vulnerable` on you: n% more damage from the foe's
  *                 next `turns` attacks.
- *   SHOCK n       `debuff_shock` on you: each of the foe's hits deals n more
- *                 for its next 3 attacks; a new SHOCK resets that and adds to n.
+ *   SHOCK n       `debuff_shock` on you: each of the foe's hits deals n more;
+ *                 a new SHOCK adds, and it drops by 1 at the end of the foe's turn.
  *   UNBROKEN      a WARD move's clause, armed here and held at the start of
  *                 the foe's next turn if any WARD is left, whether or not the
  *                 foe gets to act; it pays at the start of your turn after that
  *                 (`payHeldClause` in the engine).
  *   LEECH n       the program ledger's foe LEECH, mirrored onto you: each
- *                 LEECH adds `LEECH_TURNS_PER_APPLICATION` turns and n to the
- *                 potency. At the start of your turn you lose the potency
- *                 (plain VITAE loss: GUARD does not stop it), the foe heals
- *                 what you lost, and a turn ticks off. At 0 turns it ends and
- *                 the potency resets.
+ *                 LEECH adds n to the number. At the start of your turn you
+ *                 lose that much (plain VITAE loss: GUARD does not stop it),
+ *                 the foe heals what you lost, and LEECH drops by 1.
  */
 
 import type { Enemy } from '../Enemy/types';
 import { lookupEffect, applyEffect } from '../Effects';
 import { applyDamage, heal, isDefeated } from './health';
 import { foeInferno, initElementState, weatherEvents } from './combat.elements';
-import { LEECH_TURNS_PER_APPLICATION, programRecordDamage } from './combat.card-program';
+import { programRecordDamage } from './combat.card-program';
 import { wordsOf } from './combat.enemy-words';
 import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
 import type {
@@ -133,8 +131,8 @@ function scour(state: CombatEncounterState, n: number, events: CombatEvent[]): C
     const stripped: string[] = [];
     for (let k = 0; k < n; k++) {
         const l = s.program;
-        if (l && l.leechTurns > 0 && l.leechPotency > 0) {
-            s = { ...s, program: { ...l, leechTurns: 0, leechPotency: 0, leechCardId: null } };
+        if (l && l.leech > 0) {
+            s = { ...s, program: { ...l, leech: 0, leechCardId: null } };
             stripped.push('LEECH');
             continue;
         }
@@ -175,7 +173,6 @@ function scour(state: CombatEncounterState, n: number, events: CombatEvent[]): C
  */
 export function applyEnemyWordEffects(
     stateIn: CombatEncounterState, effects: readonly CombatThreatEffect[], rng: () => number = () => 0,
-    timing: { atYourTurnStart?: boolean } = {},
 ): WordsResult {
     let state = stateIn;
     const events: CombatEvent[] = [];
@@ -209,13 +206,10 @@ export function applyEnemyWordEffects(
         if ((eff.shock ?? 0) > 0) {
             const def = lookupEffect('debuff_shock');
             if (def) {
-                // A new SHOCK resets the clock and adds to the number. One turn
-                // of the clock ticks off at this same round's end, so it reads
-                // 3 on your turn and lasts through the foe's next 3 attacks. A
-                // payout at the start of your turn has no such tick before it.
+                // SHOCK is one number with no timer: a new one adds to it, and
+                // it drops by 1 at the end of the foe's turn (`dropShock`).
                 const applied = applyEffect(state.player.effects, def, state.round, {
                     intensityDelta: eff.shock!, uncapped: true,
-                    durationMode: 'additive', durationDelta: def.duration + (timing.atYourTurnStart ? 0 : 1),
                     sourceId: state.enemy.id,
                 });
                 state = { ...state, player: { ...state.player, effects: applied.activeEffects } };
@@ -230,8 +224,7 @@ export function applyEnemyWordEffects(
             const words = wordsOf(state);
             state = withWords(state, {
                 ...words,
-                leechTurns: words.leechTurns + LEECH_TURNS_PER_APPLICATION,
-                leechPotency: words.leechPotency + eff.leech!,
+                leech: words.leech + eff.leech!,
             });
             events.push({ kind: 'enemy-word', word: 'leech', op: 'gained', amount: eff.leech! });
         }
@@ -264,20 +257,19 @@ export function applyEnemyWordEffects(
 }
 
 /**
- * Start of your turn, LEECH on you: you lose the potency in VITAE (plain
- * loss, so GUARD does not stop it and it can kill you), the foe heals what
- * you lost (up to its max), then a turn ticks off.
+ * Start of your turn, LEECH on you: you lose VITAE equal to it (plain loss,
+ * so GUARD does not stop it and it can kill you), the foe heals what you lost
+ * (up to its max), then LEECH drops by 1.
  */
 export function enemyWordsPlayerTurnStart(state: CombatEncounterState): WordsResult {
     const words = state.enemyWords;
-    if (!words || words.leechTurns <= 0 || words.leechPotency <= 0) return { state, events: [] };
+    if (!words || words.leech <= 0) return { state, events: [] };
     if (isDefeated(state.player) || isDefeated(state.enemy)) return { state, events: [] };
-    const lost = Math.min(words.leechPotency, state.player.health);
+    const lost = Math.min(words.leech, state.player.health);
     const player = applyDamage(state.player, lost);
     const before = state.enemy.health;
     const enemy: Enemy = heal(state.enemy, lost);
     const healed = enemy.health - before;
-    const turns = words.leechTurns - 1;
     const events: CombatEvent[] = [
         { kind: 'dot-tick', effectId: 'enemy-leech', label: 'LEECH', amount: lost, target: 'self' },
         { kind: 'enemy-word', word: 'leech', op: 'ticked', amount: lost },
@@ -287,9 +279,7 @@ export function enemyWordsPlayerTurnStart(state: CombatEncounterState): WordsRes
         state: {
             ...state, player, enemy,
             ...(state.program ? { program: programRecordDamage(state.program, lost) } : {}),
-            enemyWords: turns > 0
-                ? { ...words, leechTurns: turns }
-                : { ...words, leechTurns: 0, leechPotency: 0 },
+            enemyWords: { ...words, leech: words.leech - 1 },
         },
         events,
     };

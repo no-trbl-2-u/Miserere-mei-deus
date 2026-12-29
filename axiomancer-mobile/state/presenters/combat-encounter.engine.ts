@@ -752,7 +752,7 @@ function chips(effects: { effectId: string; intensity: number; remainingDuration
         const glyph = effectGlyph(def as Parameters<typeof effectGlyph>[0]);
         const kw = keywordForEffect(ae.effectId);
         return {
-            effectId: ae.effectId, intensity: ae.intensity, duration: ae.remainingDuration,
+            effectId: ae.effectId, intensity: ae.intensity, duration: Math.max(0, ae.remainingDuration),
             // Show the keyword on the chip's label (a11y/tooltip) instead of the thematic name.
             glyph: kw ? { ...glyph, label: kw } : glyph,
             gloss: keywordGloss(kw),
@@ -2122,11 +2122,10 @@ function programChips(state: CombatEncounterState): CombatEffectChipVM[] {
     const l = state.program;
     if (!l) return [];
     const out: CombatEffectChipVM[] = [];
-    if (l.leechTurns > 0) {
-        // LEECH is a debuff with two numbers: its potency (VITAE drained each
-        // foe turn) and the foe turns it has left.
+    if (l.leech > 0) {
+        // LEECH is one number: what it drains next, which then drops by 1.
         out.push({
-            effectId: 'program-leech', intensity: l.leechPotency, duration: l.leechTurns,
+            effectId: 'program-leech', intensity: l.leech, duration: 0,
             glyph: { glyph: '∿', color: GLYPH_COLORS.dot, kind: 'dot', label: 'Leech' },
             gloss: keywordGloss('Leech'),
         });
@@ -2233,7 +2232,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
     const out: CombatEffectChipVM[] = [...counters];
     if (w.brine > 0) out.push(chip('Brine', w.brine, 0, '≋', 'statdown'));
     if ((w.tangle ?? 0) > 0) out.push(chip('Tangle', w.tangle!, 0, '#', 'control'));
-    if (w.leechTurns > 0 && w.leechPotency > 0) out.push(chip('Leech', w.leechPotency, w.leechTurns, '∿', 'dot'));
+    if (w.leech > 0) out.push(chip('Leech', w.leech, 0, '∿', 'dot'));
     if (w.undertow && w.undertowAlso) {
         out.push(chip('Seized', 2, 0, '↓', 'control',
             `${undertowDieName(w.undertow)} and ${undertowDieName(w.undertowAlso)} dice lifted from your next roll`));
@@ -2568,6 +2567,7 @@ export function effectTipMeta(e: CombatEffectChipVM): string | null {
 function effectSpan(e: CombatEffectChipVM): string {
     return e.effectId.startsWith('weather-') ? 'lasts the combat'
         : e.effectId === 'spike-thorns' ? 'drops by 1 each round'
+        : e.effectId === 'debuff_shock' || e.effectId === 'program-leech' || e.effectId === 'enemy-word-leech' ? 'drops by 1 each turn'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"
         : e.effectId === 'enemy-counter-verse' ? 'until the Amen spends it'

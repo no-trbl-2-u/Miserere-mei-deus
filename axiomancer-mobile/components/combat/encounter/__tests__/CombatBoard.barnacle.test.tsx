@@ -25,7 +25,7 @@ import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 const CARDS = ['grey-strike', 'grey-ward', 'grey-word', 'grey-strike'];
-const TANGLED = { ward: 0, brine: 0, leechTurns: 0, leechPotency: 0, tangle: 3 };
+const TANGLED = { ward: 0, brine: 0, leech: 0, tangle: 3 };
 
 function fight(vitae = 160, extra: Partial<CombatEncounterState> = {}) {
     const { store, combat } = startRealFight(REAL_FIGHT_FIXTURE, {

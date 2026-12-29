@@ -115,8 +115,8 @@ export interface ProgramCtx {
      *  the foe take DEAL x, x = the VITAE that instance paid (unscaled;
      *  VULNERABLE applies). */
     tether(turns: number): void;
-    /** LEECH n, a debuff on the foe with turns and potency: each application
-     *  adds 3 turns and adds n (heart-scaled when applied) to the potency. */
+    /** LEECH n, a debuff on the foe, one number that drops by 1 each time it
+     *  drains: each application adds n (heart-scaled when applied). */
     leech(n: number): void;
     /** Your next DEAL this turn deals +n (unscaled). Stacks; the next DEAL
      *  takes all of it; what is left expires at the end of the turn. */

@@ -22,7 +22,7 @@ export const TANGLE_FREE_REFUSAL = 'tangled, the next cards cannot use their FRE
 
 /** A fresh, empty words state. */
 export function initEnemyWords(): EnemyWordsState {
-    return { ward: 0, brine: 0, leechTurns: 0, leechPotency: 0 };
+    return { ward: 0, brine: 0, leech: 0 };
 }
 
 /** The fight's words state, all zero when absent. */

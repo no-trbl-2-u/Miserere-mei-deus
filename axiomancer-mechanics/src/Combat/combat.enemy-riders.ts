@@ -56,7 +56,7 @@ export function scaleRider(rider: EnemyMoveRider, scale: (n: number) => number):
             return { ...rider, damage: scale(rider.damage), mend: scale(rider.mend) };
         case 'delayed-hit':
         case 'strip-weather-hits':
-        case 'leech-turns-damage':
+        case 'leech-damage':
         case 'spit-held':
         case 'toll-count':
         case 'many-plays-bonus':
@@ -193,7 +193,7 @@ export function enemyCarriesRider(enemy: Pick<Enemy, 'phases'>, kinds: readonly 
 function carriesStatus(state: CombatEncounterState): boolean {
     const w = wordsOf(state);
     return state.player.effects.some(ae => lookupEffect(ae.effectId)?.type === 'debuff')
-        || (w.leechTurns > 0 && w.leechPotency > 0)
+        || w.leech > 0
         || yourInferno(state.program?.el ?? initElementState()) > 0;
 }
 
@@ -310,9 +310,9 @@ export function planRiderTurn(state: CombatEncounterState, action: CombatThreatA
             case 'strip-weather-hits':
                 effects = withHits(effects, [rider.damage * weatherStrippable(state)]);
                 break;
-            case 'leech-turns-damage': {
+            case 'leech-damage': {
                 const w = wordsOf(state);
-                effects = withHits(effects, [w.leechPotency > 0 ? rider.damage * w.leechTurns : 0]);
+                effects = withHits(effects, [rider.damage * w.leech]);
                 break;
             }
             case 'mirror-dealt':
@@ -692,11 +692,11 @@ export function applyRiderAfterMove(
         case 'veil':
             state = { ...state, enemyRiders: { ...riders(), veil: true } };
             break;
-        case 'leech-turns-damage': {
+        case 'leech-damage': {
             const words = wordsOf(state);
-            if (words.leechTurns > 0) {
-                state = { ...state, enemyWords: { ...words, leechTurns: 0, leechPotency: 0 } };
-                events.push({ kind: 'enemy-word', word: 'leech', op: 'stripped', amount: words.leechTurns });
+            if (words.leech > 0) {
+                state = { ...state, enemyWords: { ...words, leech: 0 } };
+                events.push({ kind: 'enemy-word', word: 'leech', op: 'stripped', amount: words.leech });
             }
             break;
         }
@@ -807,8 +807,9 @@ function reflectStatus(state: CombatEncounterState, last: ReflectedStatus): Comb
             const def = lookupEffect(last.effectId);
             if (!def) return state;
             const applied = applyEffect(state.player.effects, def, state.round, {
-                intensityDelta: last.intensity, uncapped: true,
-                durationMode: 'additive', durationDelta: last.turns + 1, sourceId: state.enemy.id,
+                intensityDelta: last.intensity, uncapped: true, sourceId: state.enemy.id,
+                // An effect with no timer (turns < 0) keeps the library's own.
+                ...(last.turns < 0 ? {} : { durationMode: 'additive' as const, durationDelta: last.turns + 1 }),
             });
             return { ...state, player: { ...state.player, effects: applied.activeEffects } };
         }
@@ -816,7 +817,7 @@ function reflectStatus(state: CombatEncounterState, last: ReflectedStatus): Comb
             const w = wordsOf(state);
             return {
                 ...state,
-                enemyWords: { ...w, leechTurns: w.leechTurns + last.turns, leechPotency: w.leechPotency + last.potency },
+                enemyWords: { ...w, leech: w.leech + last.amount },
             };
         }
         case 'inferno': {
@@ -831,7 +832,8 @@ function reflectStatus(state: CombatEncounterState, last: ReflectedStatus): Comb
 /**
  * After a card play: while a `lengthen-next-status` rider holds, the first
  * status the play put on the foe (a new or lengthened affliction, or more
- * LEECH turns) lasts that many turns longer, and the rider is spent.
+ * LEECH) lasts that many turns longer, and the rider is spent. A status with
+ * no timer gains that much on its number instead.
  */
 export function riderAfterPlay(
     before: CombatEncounterState, after: CombatEncounterState,
@@ -912,11 +914,10 @@ const lastStatusStep: PlayStep = (before, after) => {
             last = { kind: 'effect', effectId: ae.effectId, intensity: ae.intensity, turns: ae.remainingDuration };
         }
     }
-    const l0 = before.program?.leechTurns ?? 0;
-    const p0 = before.program?.leechPotency ?? 0;
+    const l0 = before.program?.leech ?? 0;
     const l1 = after.program;
-    if (!last && l1 && l1.leechTurns > l0) {
-        last = { kind: 'leech', turns: l1.leechTurns - l0, potency: Math.max(1, l1.leechPotency - (l0 > 0 ? p0 : 0)) };
+    if (!last && l1 && l1.leech > l0) {
+        last = { kind: 'leech', amount: l1.leech - l0 };
     }
     const f0 = foeInferno(before.program?.el ?? initElementState());
     const f1 = foeInferno(after.program?.el ?? initElementState());
@@ -936,19 +937,26 @@ const lengthenStep: PlayStep = (before, after) => {
             events: [{ kind: 'enemy-rider', rider: 'lengthen-next-status', amount: turns }],
         };
     };
-    const old = new Map(before.enemy.effects.map(ae => [ae.effectId, ae.remainingDuration]));
-    const idx = after.enemy.effects.findIndex(ae =>
-        lookupEffect(ae.effectId)?.type === 'debuff'
-        && (!old.has(ae.effectId) || ae.remainingDuration > old.get(ae.effectId)!));
+    const old = new Map(before.enemy.effects.map(ae => [ae.effectId, ae]));
+    const idx = after.enemy.effects.findIndex(ae => {
+        if (lookupEffect(ae.effectId)?.type !== 'debuff') return false;
+        const was = old.get(ae.effectId);
+        if (!was) return true;
+        return ae.remainingDuration < 0 ? ae.intensity > was.intensity : ae.remainingDuration > was.remainingDuration;
+    });
     if (idx >= 0) {
-        const effects = after.enemy.effects.map((ae, k) =>
-            (k === idx ? { ...ae, remainingDuration: ae.remainingDuration + turns } : ae));
+        const effects = after.enemy.effects.map((ae, k) => {
+            if (k !== idx) return ae;
+            return ae.remainingDuration < 0
+                ? { ...ae, intensity: ae.intensity + turns }
+                : { ...ae, remainingDuration: ae.remainingDuration + turns };
+        });
         return spent({ ...after, enemy: { ...after.enemy, effects } });
     }
-    const l0 = before.program?.leechTurns ?? 0;
+    const l0 = before.program?.leech ?? 0;
     const l1 = after.program;
-    if (l1 && l1.leechTurns > l0) {
-        return spent({ ...after, program: { ...l1, leechTurns: l1.leechTurns + turns } });
+    if (l1 && l1.leech > l0) {
+        return spent({ ...after, program: { ...l1, leech: l1.leech + turns } });
     }
     return { state: after, events: [] };
 };
@@ -1454,7 +1462,7 @@ export function countsPledgesPlayed(enemy: Pick<Enemy, 'phases'>): boolean {
  */
 export function statusesOnFoe(state: Pick<CombatEncounterState, 'enemy' | 'program'>): number {
     const afflictions = state.enemy.effects.filter(ae => lookupEffect(ae.effectId)?.type === 'debuff').length;
-    const leech = (state.program?.leechTurns ?? 0) > 0 ? 1 : 0;
+    const leech = (state.program?.leech ?? 0) > 0 ? 1 : 0;
     return afflictions + leech + elementsOnFoe(state.program?.el ?? initElementState());
 }
 
@@ -1511,7 +1519,7 @@ export function carriesNames(enemy: Pick<Enemy, 'phases'>): boolean {
 /** A status of yours on the foe: an affliction, a LEECH, your INFERNO on it or a STORM (what SCOUR strips). */
 export function foeCarriesStatus(state: CombatEncounterState): boolean {
     const l = state.program;
-    if (l && l.leechTurns > 0 && l.leechPotency > 0) return true;
+    if (l && l.leech > 0) return true;
     const el = l?.el ?? initElementState();
     if (l && (foeInferno(el) > 0 || el.storm > 0)) return true;
     return state.enemy.effects.some(ae => lookupEffect(ae.effectId)?.type === 'debuff');

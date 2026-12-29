@@ -36,7 +36,7 @@ import { applyDamage, heal, isDefeated, erodeMaxHealth } from './health';
 import { mercyCheckOpen, offerMercyAtBlow } from './combat.mercy-check';
 import {
     processRoundStartEffects, processRoundEndEffects,
-    getDamageTakenFlat, getDamageTakenMultiplier, getPendingDotTotal,
+    dropShock, getDamageTakenFlat, getDamageTakenMultiplier, getPendingDotTotal,
     getOutgoingDamageMult,
     computeRoundsToKill,
     fireDotTrigger, growPerEnemyActionDots,
@@ -1547,7 +1547,7 @@ function payHeldClause(stateIn: CombatEncounterState, rng: () => number): { stat
         directDamage = answered.directDamage;
     }
     if (softened > 0) events.push({ kind: 'blizzard-softened', amount: softened });
-    const landed = applyEnemyWordEffects({ ...state, player, enemy }, effects, rng, { atYourTurnStart: true });
+    const landed = applyEnemyWordEffects({ ...state, player, enemy }, effects, rng);
     events.push(...landed.events);
     const taken = Math.max(0, stateIn.player.health - landed.state.player.health);
     return {
@@ -1573,7 +1573,12 @@ function payHeldClause(stateIn: CombatEncounterState, rng: () => number): { stat
 export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => number = defaultRng): CombatTransition {
     if (stateRaw.phase === 'complete' || stateRaw.finalOutcome || mercyCheckOpen(stateRaw)) return { state: stateRaw, events: [] };
     // Your turn is over: Brim Over lets go before anything on the foe's turn heals you.
-    const stateIn = programEndYourTurn(stateRaw);
+    const endedTurn = programEndYourTurn(stateRaw);
+    // Your turn is over, so SHOCK on the foe drops. SHOCK on you drops at the
+    // end of the foe's turn, and only if you carried it into that turn: one the
+    // foe lays now keeps its number for its next turn.
+    const stateIn = { ...endedTurn, enemy: dropShock(endedTurn.enemy) };
+    const carriedShock = getDamageTakenFlat(stateIn.player) > 0;
     // The move's rider reads the board as your turn left it (your hand, your
     // TANGLE, what you dealt), before anything at the foe's turn start moves it.
     const planAction = stateIn.threatPhases[Math.min(stateIn.currentPhaseIndex, stateIn.threatPhases.length - 1)].threatAction;
@@ -1921,7 +1926,7 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
     if (outcome) return endCombat(next, outcome, events, rng);
 
     // Otherwise advance to between-phases.
-    return processBetweenPhases(next, rng, events);
+    return processBetweenPhases(next, rng, events, 0, carriedShock);
 }
 
 /** Returns a terminal outcome if one is pending, else null (HP model). */
@@ -1942,6 +1947,8 @@ export function processBetweenPhases(
     rng: () => number = defaultRng,
     priorEvents: CombatEvent[] = [],
     bonusDraw: number = 0,
+    /** Whether your SHOCK is older than the foe's turn now ending, so it drops by 1. */
+    carriedShock: boolean = true,
 ): CombatTransition {
     // An open mercy check holds the fight: no tick, no draw, no new round.
     if (mercyCheckOpen(state)) return { state, events: priorEvents };
@@ -1989,6 +1996,7 @@ export function processBetweenPhases(
     const playerStart = processRoundStartEffects(state.player, state.round);
     const playerEnd = processRoundEndEffects(playerStart.target, 'player');
     let player = playerEnd.target as Character;
+    if (carriedShock) player = dropShock(player);
     // The death ward covers this round's DoT too, and the damage ledgers
     // roll over at the boundary.
     let ledger = state.program;

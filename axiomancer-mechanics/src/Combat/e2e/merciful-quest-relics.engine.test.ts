@@ -81,7 +81,7 @@ describe('A13 · Brim Over (the Brimming Locket)', () => {
     it('a signature HEAL and a LEECH you trigger on your turn count (Settle Up, armed)', () => {
         const vein = 'sig-bleeding-signet';
         let s = fight([SALVE], 100);
-        s = { ...s, program: { ...initProgramLedger(), leechTurns: 2, leechPotency: 10, leechCardId: 'x' } };
+        s = { ...s, program: { ...initProgramLedger(), leech: 10, leechCardId: 'x' } };
         s = playSignatureSkill(s, LOCKET).state;
         s = playSignatureSkill(s, vein).state;
         // Settle Up HEALs 5 (mind-scaled) and drains 10: all of it overflows at full VITAE.
@@ -91,7 +91,7 @@ describe('A13 · Brim Over (the Brimming Locket)', () => {
     it('BRINE cuts the GUARD as it cuts any GUARD gain', () => {
         const heal = mindHeal(2);
         let s = fight([SALVE], 100);
-        s = { ...s, enemyWords: { ward: 0, brine: 1, leechTurns: 0, leechPotency: 0 } };
+        s = { ...s, enemyWords: { ward: 0, brine: 1, leech: 0 } };
         const out = play(playSignatureSkill(s, LOCKET).state);
         expect(out.guard).toBe(Math.max(0, heal - 1));
     });
@@ -124,7 +124,7 @@ describe('A14 · Absolution (the Penitent\'s Brooch)', () => {
         return {
             ...s,
             player: { ...s.player, effects: [VULN] },
-            enemyWords: { ward: 0, brine: 3, leechTurns: 2, leechPotency: 4, tangle: 2, undertow: 'body' },
+            enemyWords: { ward: 0, brine: 3, leech: 4, tangle: 2, undertow: 'body' },
         };
     }
 
@@ -133,7 +133,7 @@ describe('A14 · Absolution (the Penitent\'s Brooch)', () => {
         const s = cast.state;
         expect(s.conviction).toBe(6);
         expect(s.player.effects).toEqual([]);
-        expect(s.enemyWords).toMatchObject({ brine: 0, leechTurns: 0, leechPotency: 0, tangle: 0 });
+        expect(s.enemyWords).toMatchObject({ brine: 0, leech: 0, tangle: 0 });
         expect(s.enemyWords!.undertow).toBeUndefined();
         expect(s.hand.some(h => h.cardId === BARNACLE_ID)).toBe(true);
         expect(s.player.health).toBe(50 + mindHeal(2 * 5));
@@ -144,7 +144,7 @@ describe('A14 · Absolution (the Penitent\'s Brooch)', () => {
 
     it('counts a condition once whatever its stacks, and heals for just the ones there', () => {
         const s = fight([SALVE], 50);
-        const one = playSignatureSkill({ ...s, enemyWords: { ward: 0, brine: 9, leechTurns: 0, leechPotency: 0 } }, BROOCH).state;
+        const one = playSignatureSkill({ ...s, enemyWords: { ward: 0, brine: 9, leech: 0 } }, BROOCH).state;
         expect(one.player.health).toBe(50 + mindHeal(2));
         expect(one.enemyWords!.brine).toBe(0);
     });
@@ -205,7 +205,7 @@ describe('A15 · both relics are the Merciful\'s quest relics', () => {
 
     it('neither signature touches MERCY', () => {
         let s = fight([SALVE], 80);
-        s = { ...s, enemyWords: { ward: 0, brine: 2, leechTurns: 0, leechPotency: 0 } };
+        s = { ...s, enemyWords: { ward: 0, brine: 2, leech: 0 } };
         const before = s.enemy.health;
         s = playSignatureSkill(s, LOCKET).state;
         s = playSignatureSkill(s, BROOCH).state;

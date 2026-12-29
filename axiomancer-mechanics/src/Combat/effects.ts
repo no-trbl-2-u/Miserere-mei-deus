@@ -60,6 +60,20 @@ export function getDamageTakenFlat(bearer: Combatant): number {
 }
 
 /**
+ * SHOCK drops by 1, and is gone at 0: called once the bearer's opponent has
+ * ended a turn that the bearer began already carrying it. Pure.
+ */
+export function dropShock<T extends Combatant>(bearer: T): T {
+    if (getDamageTakenFlat(bearer) <= 0) return bearer;
+    const effects = bearer.effects.flatMap(ae => {
+        if ((lookupEffect(ae.effectId)?.payload.damageTakenFlat ?? 0) === 0) return [ae];
+        const left = (ae.intensity ?? 1) - 1;
+        return left > 0 ? [{ ...ae, intensity: left }] : [];
+    });
+    return { ...bearer, effects };
+}
+
+/**
  * Outgoing-damage multiplier for the bearer, from `outgoingDamageMulPct`
  * (QUARTER −10/stack — dampens the bearer's hits):
  *   mult = 1 + Σ (outgoingDamageMulPct/100 × intensity)

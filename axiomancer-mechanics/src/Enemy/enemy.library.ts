@@ -939,8 +939,8 @@ export const LampreyKnot = createEnemy({
         {
             danger: {
                 name: 'Unravel', kind: 'danger',
-                text: '4 damage per turn of LEECH left on you, then it lets go.',
-                rider: { kind: 'leech-turns-damage', damage: 4 },
+                text: '4 damage per LEECH on you, then it lets go.',
+                rider: { kind: 'leech-damage', damage: 4 },
             },
             // Writhe rises to 4 hits.
             moves: [LATCH, writhe(4), KNOT_UP, MOUTHFUL],

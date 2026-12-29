@@ -53,7 +53,7 @@ function at(s: CombatEncounterState, move: string): CombatEncounterState {
     return { ...s, currentPhaseIndex: i };
 }
 
-const NO_WORDS = { ward: 0, brine: 0, leechTurns: 0, leechPotency: 0 };
+const NO_WORDS = { ward: 0, brine: 0, leech: 0 };
 
 describe('each fields, quays, pier and town node stages its own foe and portrait', () => {
     it.each([
@@ -156,35 +156,37 @@ describe('the enemy words stand on the board as chips', () => {
     it('BRINE, TANGLE, LEECH and SEIZED show on yours', () => {
         const s = fightAt('bw-h1');
         const vm = buildCombatViewModel({
-            ...s, enemyWords: { ward: 0, brine: 3, leechTurns: 3, leechPotency: 2, tangle: 1, undertow: 'body' },
+            ...s, enemyWords: { ward: 0, brine: 3, leech: 2, tangle: 1, undertow: 'body' },
         });
         const ids = vm.player.effects.map((e) => e.effectId);
         expect(ids).toEqual(expect.arrayContaining([
             'enemy-word-brine', 'enemy-word-tangle', 'enemy-word-leech', 'enemy-word-seized',
         ]));
-        expect(vm.player.effects.find((e) => e.effectId === 'enemy-word-leech')).toMatchObject({ intensity: 2, duration: 3 });
+        const leech = vm.player.effects.find((e) => e.effectId === 'enemy-word-leech')!;
+        expect(leech).toMatchObject({ intensity: 2, duration: 0 });
+        expect(effectChipA11y(leech)).toContain('drops by 1');
         expect(vm.enemy.effects.some((e) => e.effectId.startsWith('enemy-word-'))).toBe(false);
     });
 });
 
 describe('SHOCK and UNBROKEN stand on the board', () => {
-    const SHOCK = { effectId: 'debuff_shock', remainingDuration: 3, intensity: 2, appliedAt: 1, tier: 1 as const };
+    const SHOCK = { effectId: 'debuff_shock', remainingDuration: -1, intensity: 2, appliedAt: 1, tier: 1 as const };
 
-    it('SHOCK shows on your status row with its number, turns and gloss', () => {
+    it('SHOCK shows on your status row with its number, no timer, and its gloss', () => {
         const s = fightAt('bw-h1');
         const chip = buildCombatViewModel({ ...s, player: { ...s.player, effects: [SHOCK] } })
             .player.effects.find((e) => e.effectId === 'debuff_shock')!;
-        expect(chip).toMatchObject({ intensity: 2, duration: 3 });
+        expect(chip).toMatchObject({ intensity: 2, duration: 0 });
         expect(chip.glyph.label).toBe('Shock');
-        expect(chip.gloss).toMatch(/per hit/);
-        expect(effectChipA11y(chip)).toContain('3 turns left');
+        expect(chip.gloss).toMatch(/decremented by 1/);
+        expect(effectChipA11y(chip)).toContain('drops by 1');
     });
 
     it('SHOCK on the foe shows on its row too: the status works on either side', () => {
         const s = fightAt('bw-h1');
         const chip = buildCombatViewModel({ ...s, enemy: { ...s.enemy, effects: [SHOCK] } })
             .enemy.effects.find((e) => e.effectId === 'debuff_shock')!;
-        expect(chip).toMatchObject({ intensity: 2, duration: 3 });
+        expect(chip).toMatchObject({ intensity: 2, duration: 0 });
     });
 
     it('an armed UNBROKEN shows on the foe beside its WARD, its clause a note and not a caption', () => {
@@ -269,7 +271,7 @@ describe('the enemy-word chips carry their real kind, die and span', () => {
         buildCombatViewModel({ ...fightAt('bw-h1'), enemyWords: { ...NO_WORDS, ...words } } as CombatEncounterState);
 
     it('WARD is a boon, BRINE a cut, LEECH a drain, TANGLE and SEIZED control, each in its own colour', () => {
-        const vm = chipsOf({ ward: 4, brine: 2, leechTurns: 2, leechPotency: 1, tangle: 1, undertow: 'mind' });
+        const vm = chipsOf({ ward: 4, brine: 2, leech: 1, tangle: 1, undertow: 'mind' });
         const glyph = (side: 'enemy' | 'player', id: string) => (vm[side].effects.find((e) => e.effectId === id)!).glyph;
         expect(glyph('enemy', 'enemy-word-ward')).toMatchObject({ kind: 'statup', color: GLYPH_COLORS.statup });
         expect(glyph('player', 'enemy-word-brine')).toMatchObject({ kind: 'statdown', color: GLYPH_COLORS.statdown });
@@ -285,13 +287,13 @@ describe('the enemy-word chips carry their real kind, die and span', () => {
     });
 
     it('each chip says how long it lasts, not always "until the foe\'s next turn"', () => {
-        const vm = chipsOf({ ward: 4, brine: 2, leechTurns: 2, leechPotency: 1, tangle: 1, undertow: 'body' });
+        const vm = chipsOf({ ward: 4, brine: 2, leech: 1, tangle: 1, undertow: 'body' });
         const a11y = (side: 'enemy' | 'player', id: string) => effectChipA11y(vm[side].effects.find((e) => e.effectId === id)!);
         expect(a11y('enemy', 'enemy-word-ward')).toContain("until the foe's next turn");
         expect(a11y('player', 'enemy-word-brine')).toContain('until the end of your next turn');
         expect(a11y('player', 'enemy-word-tangle')).toContain('until that many cards are paid for, or your turn ends');
         expect(a11y('player', 'enemy-word-seized')).toContain('until your next roll');
-        expect(a11y('player', 'enemy-word-leech')).toContain('2 turns left');
+        expect(a11y('player', 'enemy-word-leech')).toContain('drops by 1 each turn');
     });
 });
 

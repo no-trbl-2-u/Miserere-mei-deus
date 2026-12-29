@@ -77,7 +77,7 @@ function foeTurn(s: CombatEncounterState): { lost: number; next: CombatEncounter
 const cards = (n: number) => Array.from({ length: n }, (_u, i) => ({ uid: `h${i}`, cardId: 'qa-en1g-free' }));
 const s4 = (n: number) => scaleMoveNumber(n, 4, PHASES_AUTHORED_LEVEL.normal);
 const s5 = (n: number) => scaleMoveNumber(n, 5, PHASES_AUTHORED_LEVEL.normal);
-const noWords = { ward: 0, brine: 0, leechTurns: 0, leechPotency: 0 };
+const noWords = { ward: 0, brine: 0, leech: 0 };
 
 /** Every foe's phases as `kind name` lines, and its DANGER. */
 function shape(foe: Enemy): { moves: string[][]; dangers: (string | undefined)[] } {
@@ -183,7 +183,7 @@ describe('the Brine-Widow\'s riders (level 4)', () => {
         // (The affliction's own tick lands on top of the doubled hit.)
         expect(foeTurn(afflicted).lost).toBeGreaterThanOrEqual(s4(5) * 2);
         // A LEECH on you is a status too; so is your own INFERNO.
-        expect(threatHits({ ...s, enemyWords: { ...noWords, leechTurns: 2, leechPotency: 2 } })).toEqual([s4(5) * 2]);
+        expect(threatHits({ ...s, enemyWords: { ...noWords, leech: 2 } })).toEqual([s4(5) * 2]);
         const burning = { ...s, program: { ...initProgramLedger(), el: { ...initElementState(), infSelf: 1 } } };
         expect(threatHits(burning)).toEqual([s4(5) * 2]);
     });
@@ -245,8 +245,7 @@ describe('the Lamprey-Knot\'s riders (level 4)', () => {
     it('Latch: 4 and LEECH 2 on you', () => {
         const res = foeTurn(at(knot, 'Latch'));
         expect(res.lost).toBe(s4(4));
-        expect(wordsOf(res.next).leechPotency).toBe(s4(2));
-        expect(wordsOf(res.next).leechTurns).toBeGreaterThan(0);
+        expect(wordsOf(res.next).leech).toBe(s4(2));
     });
 
     it('Writhe: 3 hits of 2, then 4 hits in its second phase', () => {
@@ -263,18 +262,17 @@ describe('the Lamprey-Knot\'s riders (level 4)', () => {
     });
 
     it('Mouthful: LEECH 3 on you', () => {
-        expect(wordsOf(foeTurn(at(knot, 'Mouthful')).next).leechPotency).toBe(s4(3));
+        expect(wordsOf(foeTurn(at(knot, 'Mouthful')).next).leech).toBe(s4(3));
     });
 
-    it('Unravel: 4 damage per turn of LEECH left on you, then it lets go', () => {
+    it('Unravel: 4 damage per LEECH on you, then it lets go', () => {
         const s = at(knot, 'Unravel', 1);
         expect(threatHits(s)).toEqual([]);
-        const leeched = { ...s, enemyWords: { ...noWords, leechTurns: 3, leechPotency: 2 } };
+        const leeched = { ...s, enemyWords: { ...noWords, leech: 3 } };
         expect(threatHits(leeched)).toEqual([s4(4) * 3]);
         const res = foeTurn(leeched);
         expect(res.lost).toBe(s4(4) * 3);
-        expect(wordsOf(res.next).leechTurns).toBe(0);
-        expect(wordsOf(res.next).leechPotency).toBe(0);
+        expect(wordsOf(res.next).leech).toBe(0);
     });
 });
 
@@ -354,10 +352,10 @@ describe('the Green Jelly\'s riders (level 5)', () => {
 
     it('Reflection throws back a LEECH and an INFERNO too', () => {
         const s = at(jelly, 'Reflection');
-        const leeched = { ...s, program: { ...initProgramLedger(), leechTurns: 3, leechPotency: 2 } };
+        const leeched = { ...s, program: { ...initProgramLedger(), leech: 2 } };
         const noted = riderAfterPlay(s, leeched).state;
-        expect(noted.enemyRiders?.lastStatus).toEqual({ kind: 'leech', turns: 3, potency: 2 });
-        expect(wordsOf(foeTurn(noted).next).leechPotency).toBe(2);
+        expect(noted.enemyRiders?.lastStatus).toEqual({ kind: 'leech', amount: 2 });
+        expect(wordsOf(foeTurn(noted).next).leech).toBe(2);
         const lit = { ...s, program: { ...initProgramLedger(), el: { ...initElementState(), infFoe: 3 } } };
         const burning = riderAfterPlay(s, lit).state;
         expect(foeTurn(burning).next.program?.el?.infSelf).toBe(3);

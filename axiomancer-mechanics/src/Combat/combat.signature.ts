@@ -13,8 +13,8 @@
  *   Owed in Blood (the Ruby Signet, ◆3) — your next SACRIFICE also adds LEECH
  *     to the foe equal to the VITAE paid, unscaled.
  *   Settle Up (the Bleeding Signet, ◆4) — HEAL 5, then trigger the foe's
- *     LEECH (it loses its potency now and you HEAL what it lost; no turn
- *     ticks off).
+ *     LEECH (it loses that much now and you HEAL what it lost; LEECH does
+ *     not drop).
  *
  *   Lee Shore (the Thornback Signet, ◆5) — THORNS equal to your GUARD.
  *   Borrowed Light (the Mirror Brooch, ◆3) — REFLECT 50% for 2 turns.
@@ -69,7 +69,7 @@ export const SIGNATURE_SKILLS: Record<SignatureSkillId, SignatureSkill> = {
     },
     'sig-bleeding-signet': {
         id: 'sig-bleeding-signet', name: 'Settle Up', kind: 'heal-trigger-leech', cost: 4,
-        description: `HEAL {heal:${OPEN_VEIN_HEAL}}, then trigger the foe's LEECH: it loses its LEECH now, you HEAL what it lost, and no LEECH turn passes.`,
+        description: `HEAL {heal:${OPEN_VEIN_HEAL}}, then trigger the foe's LEECH: it loses VITAE equal to its LEECH now, you HEAL what it lost, and its LEECH does not drop.`,
     },
     'sig-elementalist-signet': {
         id: 'sig-elementalist-signet', name: 'Eye of the Storm', kind: 'clear-yours-trigger-storm', cost: 6,

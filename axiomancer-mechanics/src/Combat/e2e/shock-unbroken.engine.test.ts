@@ -2,8 +2,8 @@
  * Hermetic E2E: SHOCK and UNBROKEN, the two words 162.2 adds.
  *
  *   · SHOCK n: every DEAL against the bearer deals n more, per hit, before
- *     VULNERABLE. It lasts 3 turns; a new SHOCK resets the turns and adds to n.
- *     It works on either side.
+ *     VULNERABLE. It has no timer: a new SHOCK adds to n, and it drops by 1 at
+ *     the end of the opponent's turn. It works on either side.
  *   · UNBROKEN: a clause on a WARD move. If any WARD is left when your turn
  *     ends it is held, and pays at the start of your next turn, whether or not
  *     the foe got to act; broken WARD pays nothing, a partly broken WARD in full.
@@ -104,7 +104,7 @@ const hitsOnYou = (events: readonly CombatEvent[]): number[] => events
 
 const shockOf = (s: CombatEncounterState): ActiveEffect | undefined => s.player.effects.find(e => e.effectId === 'debuff_shock');
 
-const SHOCK_2: ActiveEffect = { effectId: 'debuff_shock', remainingDuration: 3, intensity: 2, appliedAt: 1, tier: 1 };
+const SHOCK_2: ActiveEffect = { effectId: 'debuff_shock', remainingDuration: -1, intensity: 2, appliedAt: 1, tier: 1 };
 
 describe('SHOCK', () => {
     it('the move carries SHOCK as a count: its number does not scale with level', () => {
@@ -115,7 +115,7 @@ describe('SHOCK', () => {
 
     it('a foe\'s SHOCK adds to every hit of its next attack: five hits of 3 at SHOCK 2 land 5 each', () => {
         const shocked = foeTurn(open(foe([STATIC, STINGS]))).state;
-        expect(shockOf(shocked)).toMatchObject({ intensity: 2, remainingDuration: 3 });
+        expect(shockOf(shocked)).toMatchObject({ intensity: 2, remainingDuration: -1 });
         const r = foeTurn(yourTurn(shocked));
         expect(hitsOnYou(r.events)).toEqual([5, 5, 5, 5, 5]);
     });
@@ -125,29 +125,30 @@ describe('SHOCK', () => {
         expect(hitsOnYou(r.events)).toEqual([3, 3, 3, 3, 3]);
     });
 
-    it('lasts through the foe\'s next 3 attacks, reading 3, 2, 1, and is gone for the 4th', () => {
+    it('SHOCK 2 from the foe adds 2 on its next turn, 1 on the one after, then ends', () => {
         const hit: EnemyMove = { name: 'Hit', kind: 'attack', text: 'DEAL 3.', damage: 3 };
-        let s = foeTurn(open(foe([STATIC, hit, hit, hit, hit]))).state;
+        let s = foeTurn(open(foe([STATIC, hit, hit, hit]))).state;
         const seen: number[] = [];
-        const clock: (number | undefined)[] = [];
-        for (let i = 0; i < 4; i++) {
-            clock.push(shockOf(s)?.remainingDuration);
+        const held: (number | undefined)[] = [];
+        for (let i = 0; i < 3; i++) {
+            held.push(shockOf(s)?.intensity);
             const r = foeTurn(yourTurn(s));
             seen.push(...hitsOnYou(r.events));
             s = r.state;
         }
-        expect(clock).toEqual([3, 2, 1, undefined]);
-        expect(seen).toEqual([5, 5, 5, 3]);
+        expect(held).toEqual([2, 1, undefined]);
+        expect(seen).toEqual([5, 4, 3]);
     });
 
-    it('a new SHOCK resets the turns to 3 and adds to the number', () => {
+    it('a new SHOCK adds to what is left', () => {
         const again: EnemyMove = { name: 'Again', kind: 'status', text: 'SHOCK 1.', shock: 1 };
         let s = foeTurn(open(foe([STATIC, FILLER, again]))).state;
-        expect(shockOf(s)).toMatchObject({ intensity: 2, remainingDuration: 3 });
+        expect(shockOf(s)).toMatchObject({ intensity: 2, remainingDuration: -1 });
         s = foeTurn(yourTurn(s)).state;
-        expect(shockOf(s)).toMatchObject({ intensity: 2, remainingDuration: 2 });
+        expect(shockOf(s)?.intensity).toBe(1);
         s = foeTurn(yourTurn(s)).state;
-        expect(shockOf(s)).toMatchObject({ intensity: 3, remainingDuration: 3 });
+        // The 1 carried into that turn drops; the new 1 keeps its number.
+        expect(shockOf(s)?.intensity).toBe(1);
     });
 
     it('joins each hit before VULNERABLE, and GUARD still blocks the larger hit', () => {
@@ -175,6 +176,17 @@ describe('SHOCK', () => {
             const hand = yourTurn(s, [card]);
             return before - play(hand, 'h0').state.enemy.health;
         };
+
+        it('SHOCK 2 on the foe adds 2 on your turn, 1 on the next, then ends', () => {
+            let s = onFoe();
+            const seen: number[] = [];
+            for (let i = 0; i < 3; i++) {
+                seen.push(dealt(s, 'su-hit-5'));
+                s = foeTurn(yourTurn(s)).state;
+            }
+            expect(seen).toEqual([7, 6, 5]);
+            expect(s.enemy.effects.find(e => e.effectId === 'debuff_shock')).toBeUndefined();
+        });
 
         it('reads the status off whichever combatant carries it', () => {
             expect(getDamageTakenFlat(onFoe().enemy)).toBe(2);
@@ -325,16 +337,17 @@ describe('UNBROKEN', () => {
 
     it('its hits are DEALs: SHOCK adds to them', () => {
         const s = yourTurn(armed([RIPOSTE]));
-        const shocked = { ...s, player: { ...s.player, effects: [{ ...SHOCK_2, remainingDuration: 3 }] } };
-        expect(hitsOnYou(payOut(shocked).events)).toEqual([6, 6]);
+        // Carried into the foe's turn, SHOCK 2 has dropped to 1 by the payout.
+        const shocked = { ...s, player: { ...s.player, effects: [SHOCK_2] } };
+        expect(hitsOnYou(payOut(shocked).events)).toEqual([5, 5]);
     });
 
-    it('pays a status: SHOCK lands and lasts the foe\'s next 3 attacks', () => {
+    it('pays a status: SHOCK lands and is there for the foe\'s next attack', () => {
         expect(enemyPhaseKeywords(foe([DRIFT]))).toEqual(['ward', 'shock', 'unbroken']);
         const hit: EnemyMove = { name: 'Hit', kind: 'attack', text: 'DEAL 3.', damage: 3 };
         const r = payOut(yourTurn(armed([DRIFT, hit, hit, hit, hit, hit])));
         expect(r.events).toContainEqual({ kind: 'enemy-word', word: 'shock', op: 'gained', amount: 1 });
-        expect(shockOf(r.state)).toMatchObject({ intensity: 1, remainingDuration: 3 });
+        expect(shockOf(r.state)).toMatchObject({ intensity: 1, remainingDuration: -1 });
         const seen: number[] = [];
         let s = r.state;
         for (let i = 0; i < 4; i++) {
@@ -342,7 +355,7 @@ describe('UNBROKEN', () => {
             seen.push(...hitsOnYou(turn.events));
             s = startTurn(turn.state, rng).state;
         }
-        expect(seen).toEqual([4, 4, 4, 3]);
+        expect(seen).toEqual([4, 3, 3, 3]);
     });
 
     it('pays Curses: a BARNACLE joins your hand at the start of your turn', () => {
@@ -370,7 +383,7 @@ describe('UNBROKEN', () => {
         expect(shockOf(paidFirst.state)).toBeUndefined();
         expect(paidFirst.state.enemyWords?.unbroken).toEqual({ shock: 1 });
         const paidSecond = payOut({ ...paidFirst.state, guard: 0 });
-        expect(shockOf(paidSecond.state)).toMatchObject({ intensity: 1, remainingDuration: 3 });
+        expect(shockOf(paidSecond.state)).toMatchObject({ intensity: 1, remainingDuration: -1 });
         expect(hitsOnYou(paidSecond.events)).toEqual([]);
     });
 

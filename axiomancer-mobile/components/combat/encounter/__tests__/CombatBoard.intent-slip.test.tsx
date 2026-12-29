@@ -152,7 +152,7 @@ describe('what a screen reader hears of the sign and its slip', () => {
 });
 
 describe('A2 — what the foe holds now', () => {
-    const armed = vmOf({ enemyWords: { ward: 6, brine: 0, leechTurns: 0, leechPotency: 0, unbroken: { barnacle: 1 } } });
+    const armed = vmOf({ enemyWords: { ward: 6, brine: 0, leech: 0, unbroken: { barnacle: 1 } } });
 
     it('stands last on the slip, and the line under the sign is gone', () => {
         render(board(armed));

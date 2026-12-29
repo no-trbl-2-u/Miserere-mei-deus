@@ -42,7 +42,7 @@ const RUBY_SIGNET: Equipment = {
 const BLEEDING_SIGNET: Equipment = {
     id: 'relic-bleeding-signet',
     name: 'Bleeding Signet',
-    description: "+5 Mind while worn. Grants Settle Up: HEAL 5, then trigger the foe's LEECH. It loses its LEECH now, you HEAL what it lost, and no LEECH turn passes.",
+    description: "+5 Mind while worn. Grants Settle Up: HEAL 5, then trigger the foe's LEECH. It loses VITAE equal to its LEECH now, you HEAL what it lost, and its LEECH does not drop.",
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'mind', value: 5 }],

@@ -178,7 +178,7 @@ describe('A7 — the Lampwright plays his table', () => {
                 ...s.enemy,
                 effects: [{ effectId: 'debuff_vulnerable', intensity: 25, remainingDuration: 2, appliedAt: 1, sourceId: 'player' } as Enemy['effects'][number]],
             },
-            program: { ...initProgramLedger(), leechTurns: 2, leechPotency: 1, el: { ...initElementState(), infFoe: 3 } },
+            program: { ...initProgramLedger(), leech: 2, el: { ...initElementState(), infFoe: 3 } },
         };
         expect(statusesOnFoe(marked)).toBe(3);
         expect(threatHits(marked)).toEqual([sL(10) + 3 * sL(3)]);

@@ -29,12 +29,10 @@
  *   EXILE         the card leaves combat instead of going to discard
  *   TETHER n      for n turns each SACRIFICE x makes the foe take DEAL x
  *                 (x = VITAE that instance paid, unscaled; VULNERABLE applies)
- *   LEECH n       a debuff on the foe with turns and potency: each LEECH n
- *                 adds 3 turns and adds n (heart-scaled when applied) to the
- *                 potency. At the start of each foe turn the foe loses the
- *                 potency in VITAE (not a DEAL) and you HEAL what it lost;
- *                 then a turn ticks off. At 0 turns LEECH ends and the
- *                 potency resets. The potency never decays.
+ *   LEECH n       a debuff on the foe, one number: each LEECH n adds n
+ *                 (heart-scaled when applied) to it. At the start of each foe
+ *                 turn the foe loses that much VITAE (not a DEAL) and you HEAL
+ *                 what it lost; then LEECH drops by 1.
  *   next DEAL +n  the next DEAL this turn (a card's, a Global's or TETHER's)
  *                 deals n more, unscaled, before VULNERABLE; stacks, and
  *                 expires at the end of the turn
@@ -80,8 +78,10 @@ import type {
 /** A FREE Global stays in play for this many turn starts. */
 export const GLOBAL_FREE_TURNS = 3;
 
-/** Each LEECH application adds this many foe turns. */
-export const LEECH_TURNS_PER_APPLICATION = 3;
+/** The VITAE a LEECH of `n` drains over its whole life: n, then n - 1, down to 1. */
+export function leechDrain(n: number): number {
+    return (n * (n + 1)) / 2;
+}
 
 // ── State ───────────────────────────────────────────────────────────────────
 
@@ -141,10 +141,8 @@ export interface ProgramLedger {
     tetherCardId: string | null;
     /** The display name of a TETHER source that is not a card (a signature). */
     tetherSourceName: string | null;
-    /** LEECH on the foe: foe turns left (0 = no LEECH). */
-    leechTurns: number;
-    /** LEECH potency: the VITAE the foe loses each of its turns. */
-    leechPotency: number;
+    /** LEECH on the foe: the VITAE it loses at its next turn start, then 1 less each turn (0 = none). */
+    leech: number;
     leechCardId: string | null;
     /** The Elementalist's weather (`combat.elements.ts`). */
     el: ElementState;
@@ -173,7 +171,7 @@ export function initProgramLedger(): ProgramLedger {
         waives: 0, nextDouble: false, nextTwice: false, nextDealBonus: 0,
         nextSacHeals: false, nextSacLeech: false,
         drains: [], deathWardRound: null, pendingHeal: 0, curseUid: 0, globalUid: 0,
-        tetherUntil: 0, tetherCardId: null, tetherSourceName: null, leechTurns: 0, leechPotency: 0, leechCardId: null,
+        tetherUntil: 0, tetherCardId: null, tetherSourceName: null, leech: 0, leechCardId: null,
         el: initElementState(),
         spikes: initSpikeState(),
         mercy: initMercyState(),
@@ -461,14 +459,12 @@ class LineCtx implements ProgramCtx {
         if (amt <= 0) return;
         const l = this.w.l;
         if (this.mode === 'value') {
-            // The new potency over every turn left, plus three more turns of the old potency.
-            const turns = l.leechTurns + LEECH_TURNS_PER_APPLICATION;
-            this.w.value += (amt * turns + l.leechPotency * LEECH_TURNS_PER_APPLICATION) * LEECH_VALUE_PER_POINT;
+            // What this application adds to the drain still to come.
+            this.w.value += (leechDrain(l.leech + amt) - leechDrain(l.leech)) * LEECH_VALUE_PER_POINT;
             return;
         }
         if (this.mode !== 'apply') return;
-        l.leechTurns += LEECH_TURNS_PER_APPLICATION;
-        l.leechPotency += amt;
+        l.leech += amt;
         l.leechCardId = this.f.cardId;
     }
 
@@ -666,7 +662,7 @@ class LineCtx implements ProgramCtx {
             } else {
                 this.w.value -= cost * SAC_COST_VALUE;
             }
-            if (leeches && cost > 0) this.w.value += cost * LEECH_TURNS_PER_APPLICATION * LEECH_VALUE_PER_POINT;
+            if (leeches && cost > 0) this.w.value += (leechDrain(l.leech + cost) - leechDrain(l.leech)) * LEECH_VALUE_PER_POINT;
             const tethered = l.tetherUntil >= this.w.s.round;
             for (let k = 0; k < times; k++) {
                 this.fireTriggersValue('sac', perN);
@@ -692,8 +688,7 @@ class LineCtx implements ProgramCtx {
         this.fireGear('sacrifice');
         if (heals && cost > 0) this.healExact(cost, false);
         if (leeches && counted > 0 && !isDefeated(w.s.enemy)) {
-            l.leechTurns += LEECH_TURNS_PER_APPLICATION;
-            l.leechPotency += counted;
+            l.leech += counted;
             l.leechCardId = this.f.cardId;
         }
         const perPaid = Math.floor(counted / costMult);
@@ -2093,7 +2088,7 @@ export function programAbsolveConditions(state: CombatEncounterState): string[] 
         if (w.brine > 0) out.push('brine');
         if ((w.tangle ?? 0) > 0) out.push('tangle');
         if (w.undertow) out.push('undertow');
-        if (w.leechTurns > 0 && w.leechPotency > 0) out.push('leech');
+        if (w.leech > 0) out.push('leech');
     }
     return out;
 }
@@ -2116,7 +2111,7 @@ export function programAbsolve(state: CombatEncounterState, sourceId: string): P
         if (gone.includes('brine')) { next.brine = 0; strip('brine'); }
         if (gone.includes('tangle')) { next.tangle = 0; strip('tangle'); }
         if (gone.includes('undertow')) { delete next.undertow; delete next.undertowAlso; strip('undertow'); }
-        if (gone.includes('leech')) { next.leechTurns = 0; next.leechPotency = 0; strip('leech'); }
+        if (gone.includes('leech')) { next.leech = 0; strip('leech'); }
         s = { ...s, enemyWords: next };
     }
     const healed = programSignatureHeal(s, ABSOLUTION_HEAL_EACH * gone.length, sourceId, { counts: true });
@@ -2137,13 +2132,13 @@ export function programSignatureMercy(
     return { state: { ...w.s, program: w.l }, events: w.events };
 }
 
-/** One LEECH tick: the foe loses the potency, you HEAL what it lost, and a
- *  turn ticks off only when `tick` (a foe turn), never on a trigger. */
+/** One LEECH tick: the foe loses VITAE equal to its LEECH, you HEAL what it
+ *  lost, and LEECH drops by 1 only when `tick` (a foe turn), never on a trigger. */
 function leechTick(state: CombatEncounterState, tick: boolean): ProgramPlayResult {
     const l = state.program;
-    const n = l && l.leechTurns > 0 ? l.leechPotency : 0;
+    const n = l?.leech ?? 0;
     if (!l || n <= 0 || isDefeated(state.enemy)) return { state, events: [] };
-    const turns = tick ? l.leechTurns - 1 : l.leechTurns;
+    const left = tick ? n - 1 : n;
     const lost = Math.min(n, state.enemy.health);
     const cardId = l.leechCardId ?? 'leech';
     const cardName = getCardById(cardId)?.name ?? cardId;
@@ -2163,18 +2158,16 @@ function leechTick(state: CombatEncounterState, tick: boolean): ProgramPlayResul
             ...(toGuard > 0 ? { guard: (state.guard ?? 0) + toGuard } : {}),
             directDamageDealt: state.directDamageDealt + lost,
             attribution: recordAttribution(state.attribution, cardId, cardName, null, lost, before),
-            program: turns > 0
-                ? { ...l, leechTurns: turns }
-                : { ...l, leechTurns: 0, leechPotency: 0, leechCardId: null },
+            program: { ...l, leech: left, leechCardId: left > 0 ? l.leechCardId : null },
         },
         events,
     };
 }
 
 /**
- * Trigger the foe's LEECH now (a signature): the foe loses its LEECH potency
- * and you HEAL what it lost, as at the start of its turn, but no turn ticks
- * off. With no LEECH on the foe it does nothing.
+ * Trigger the foe's LEECH now (a signature): the foe loses VITAE equal to its
+ * LEECH and you HEAL what it lost, as at the start of its turn, but LEECH does
+ * not drop. With no LEECH on the foe it does nothing.
  */
 export function programTriggerLeech(state: CombatEncounterState): ProgramPlayResult {
     return leechTick(state, false);
@@ -2268,10 +2261,9 @@ export function programSpikeSignature(state: CombatEncounterState, op: SpikeSign
 }
 
 /**
- * Start of the foe's turn (before its telegraphed action): the foe loses its
- * LEECH potency in VITAE (not a DEAL: unscaled, no VULNERABLE), the player
- * HEALs the VITAE actually lost (capped at max), then a LEECH turn ticks off.
- * At 0 turns LEECH ends and the potency resets.
+ * Start of the foe's turn (before its telegraphed action): the foe loses VITAE
+ * equal to its LEECH (not a DEAL: unscaled, no VULNERABLE), the player
+ * HEALs the VITAE actually lost (capped at max), then LEECH drops by 1.
  */
 export function programFoeTurnStart(state: CombatEncounterState): ProgramPlayResult {
     return leechTick(state, true);

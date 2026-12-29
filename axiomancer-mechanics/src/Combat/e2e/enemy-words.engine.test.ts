@@ -11,9 +11,9 @@
  *   · BRINE n: each GUARD you gain is cut by n until the end of your next turn.
  *   · VULNERABLE on you: `debuff_vulnerable` from a foe's move, n% more from
  *     its next `turns` attacks; GUARD still blocks the boosted hit.
- *   · LEECH on you: the program ledger's foe LEECH mirrored (3 turns per
- *     application, potency stacks). It ticks at the start of your turn, past
- *     GUARD, and the foe heals what you lost.
+ *   · LEECH on you: the program ledger's foe LEECH mirrored (one number, a new
+ *     one adds). It ticks at the start of your turn, past GUARD, the foe heals
+ *     what you lost, and it drops by 1.
  *   · TANGLE n: your next n cards cannot use their FREE line (a FREE play is
  *     refused, each landed PAID play counts one off, the rest fades at the
  *     foe's next turn).
@@ -42,7 +42,7 @@ import {
     discardCombatCard, initializeCombatEncounter, playCombatCard, resolveThreatPhase, rollEncounterDice, startTurn,
 } from '../combat.engine';
 import { getThreatSequence, scaleMoveNumber } from '../combat.threat';
-import { initProgramLedger, LEECH_TURNS_PER_APPLICATION } from '../combat.card-program';
+import { initProgramLedger } from '../combat.card-program';
 import { initElementState } from '../combat.elements';
 import { scaleFor } from '../stat-scaling';
 import { brineCut, wardSoak } from '../combat.enemy-words';
@@ -245,7 +245,7 @@ describe('SCOUR', () => {
         return {
             ...s,
             enemy: { ...s.enemy, effects: [VULN] },
-            program: { ...ledger, leechTurns: 3, leechPotency: 4, el: { ...initElementState(), infFoe: 3, storm: 2 } },
+            program: { ...ledger, leech: 4, el: { ...initElementState(), infFoe: 3, storm: 2 } },
         };
     }
 
@@ -254,7 +254,7 @@ describe('SCOUR', () => {
         // LEECH ticks before the foe acts, so it is still there for the first SCOUR.
         let r = foeTurn(s);
         expect(words(r.events).find(e => e.op === 'stripped')?.stripped).toEqual(['LEECH']);
-        expect(r.state.program!.leechTurns).toBe(0);
+        expect(r.state.program!.leech).toBe(0);
         s = r.state;
         r = foeTurn(s);
         expect(words(r.events).find(e => e.op === 'stripped')?.stripped).toEqual(['INFERNO']);
@@ -270,7 +270,7 @@ describe('SCOUR', () => {
 
     it('a both-sides INFERNO leaves you your half', () => {
         const s = stacked();
-        const r = foeTurn({ ...s, program: { ...s.program!, leechTurns: 0, leechPotency: 0, el: { ...initElementState(), infShared: 4 } } });
+        const r = foeTurn({ ...s, program: { ...s.program!, leech: 0, el: { ...initElementState(), infShared: 4 } } });
         expect(words(r.events).find(e => e.op === 'stripped')?.stripped).toEqual(['INFERNO']);
         expect(r.state.program!.el.infShared).toBe(0);
         expect(r.state.program!.el.infSelf).toBe(2);
@@ -295,7 +295,7 @@ describe('BRINE', () => {
         expect(s.guard).toBe(0);
         s = play(s, 'h2').state;
         expect(s.guard).toBe(2);
-        expect(brineCut({ enemyWords: { ward: 0, brine: 3, leechTurns: 0, leechPotency: 0 } }, 5)).toBe(2);
+        expect(brineCut({ enemyWords: { ward: 0, brine: 3, leech: 0 } }, 5)).toBe(2);
     });
 
     it('cuts a PAID and a program GUARD gain too', () => {
@@ -346,13 +346,13 @@ describe('VULNERABLE on you', () => {
 describe('LEECH on you', () => {
     const LATCH: EnemyMove = { name: 'Latch', kind: 'attack', text: 'LEECH 2 on you.', leech: 2 };
 
-    it('adds 3 turns and the potency, like the foe LEECH', () => {
+    it('adds to one number, like the foe LEECH', () => {
         const r = foeTurn(open(foe([LATCH])));
-        expect(r.state.enemyWords).toMatchObject({ leechTurns: LEECH_TURNS_PER_APPLICATION, leechPotency: 2 });
+        expect(r.state.enemyWords).toMatchObject({ leech: 2 });
         const twice = foeTurn(open({ ...foe([LATCH]), phases: [{ moves: [LATCH] }] }));
         const again = foeTurn(yourTurn(twice.state).state);
         // One tick at your turn start, then a second LEECH 2.
-        expect(again.state.enemyWords).toMatchObject({ leechTurns: LEECH_TURNS_PER_APPLICATION * 2 - 1, leechPotency: 4 });
+        expect(again.state.enemyWords).toMatchObject({ leech: 3 });
     });
 
     it('ticks at the start of your turn past GUARD, and the foe heals what you lost', () => {
@@ -364,16 +364,27 @@ describe('LEECH on you', () => {
         expect(hp - t.state.player.health).toBe(2);
         expect(t.state.enemy.health - foeHp).toBe(2);
         expect(t.events).toContainEqual({ kind: 'enemy-word', word: 'leech', op: 'ticked', amount: 2 });
-        expect(t.state.enemyWords?.leechTurns).toBe(2);
+        expect(t.state.enemyWords?.leech).toBe(1);
     });
 
-    it('runs out after its turns and the potency resets', () => {
-        const e = { ...foe([LATCH]), phases: [{ moves: [LATCH, FILLER, FILLER, FILLER, FILLER] }] };
+    it('LEECH 3 takes 3, 2, 1, the foe heals the same, then it is gone', () => {
+        const bite: EnemyMove = { name: 'Bite', kind: 'attack', text: 'LEECH 3 on you.', leech: 3 };
+        const e = { ...foe([bite], { health: 900 }), phases: [{ moves: [bite, FILLER, FILLER, FILLER, FILLER] }] };
         let s = foeTurn(open(e)).state;
-        for (let k = 0; k < 3; k++) s = foeTurn(yourTurn(s).state).state;
-        expect(s.enemyWords).toMatchObject({ leechTurns: 0, leechPotency: 0 });
-        const quiet = yourTurn(s);
-        expect(words(quiet.events)).toEqual([]);
+        const taken: number[] = [];
+        const healed: number[] = [];
+        for (let k = 0; k < 4; k++) {
+            const hp = s.player.health;
+            const foeHp = s.enemy.health;
+            const t = yourTurn(s);
+            taken.push(hp - t.state.player.health);
+            healed.push(t.state.enemy.health - foeHp);
+            s = foeTurn(t.state).state;
+        }
+        expect(taken).toEqual([3, 2, 1, 0]);
+        expect(healed).toEqual([3, 2, 1, 0]);
+        expect(s.enemyWords).toMatchObject({ leech: 0 });
+        expect(words(yourTurn(s).events)).toEqual([]);
     });
 
     it('can kill you at the start of your turn', () => {

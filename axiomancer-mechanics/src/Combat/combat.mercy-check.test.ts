@@ -249,7 +249,7 @@ describe('the check at the foe-turn kill sites in resolveThreatPhase', () => {
         return prime({ ...fight(vitae, 'normal', chance), hand: [] });
     }
     const leech = (s: CombatEncounterState): CombatEncounterState => ({
-        ...s, program: { ...initProgramLedger(), leechTurns: 2, leechPotency: 5, leechCardId: 'leech' },
+        ...s, program: { ...initProgramLedger(), leech: 5, leechCardId: 'leech' },
     });
     const weather = (s: CombatEncounterState): CombatEncounterState => ({
         ...s, program: { ...initProgramLedger(), el: { ...initElementState(), infFoe: 5 } },

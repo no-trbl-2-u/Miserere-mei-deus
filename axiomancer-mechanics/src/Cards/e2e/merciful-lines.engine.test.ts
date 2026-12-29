@@ -61,7 +61,7 @@ const snap = (s: CombatEncounterState) => ({
     max: s.player.maxHealth,
     guard: s.guard ?? 0,
     debuffs: s.player.effects.length,
-    leech: s.program!.leechPotency,
+    leech: s.program!.leech,
     hand: s.hand.map(h => h.cardId).join(','),
     pile: s.drawPile.length,
 });
