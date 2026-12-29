@@ -199,7 +199,8 @@ export interface ProgramCtx {
     holdGuard(): void;
     /** RETRIEVE n: return n random cards from your discard to your hand. */
     retrieve(n: number): void;
-    /** Return a random EXILED card to your draw pile, at a random place. */
+    /** Return a random EXILED card to your draw pile, at a random place. A Curse
+        stays in EXILE; with only Curses there, nothing returns. */
     unexileRandom(): void;
     /** Lose n VITAE: a plain self-loss GUARD does not block; it can kill you. */
     loseVitae(n: number): void;
