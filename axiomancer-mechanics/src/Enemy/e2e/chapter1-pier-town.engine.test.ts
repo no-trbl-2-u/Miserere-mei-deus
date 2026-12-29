@@ -149,9 +149,9 @@ describe('A10 — the four foes play exactly the Appendix', () => {
             expect(foe.stages).toEqual([]);
         }
         const words = (foe: Enemy) => new Set((foe.phases ?? []).flatMap(p => [...p.moves, ...(p.danger ? [p.danger] : [])]).flatMap(moveKeywords));
-        expect([...words(BrineWidow)].sort()).toEqual(['brine', 'vulnerable', 'ward']);
-        expect([...words(LampreyKnot)].sort()).toEqual(['leech', 'mend', 'ward']);
-        expect([...words(CurfewRinger)].sort()).toEqual(['tangle', 'ward']);
+        expect([...words(BrineWidow)].sort()).toEqual(['brine', 'guard', 'vulnerable']);
+        expect([...words(LampreyKnot)].sort()).toEqual(['guard', 'heal', 'leech']);
+        expect([...words(CurfewRinger)].sort()).toEqual(['guard', 'tangle']);
     });
 
     it('the town and pier nodes bind them, every foe under level 10', () => {
@@ -195,7 +195,7 @@ describe('the Brine-Widow\'s riders (level 4)', () => {
         expect(foeTurn(at(widow, 'Keening', 1)).next.enemyWords?.brine).toBe(s4(5));
     });
 
-    it('Black Veil: WARD 6, and your HEAL is halved until its next turn', () => {
+    it('Black Veil: GUARD 6, and your HEAL is halved until its next turn', () => {
         const veiled = foeTurn(at(widow, 'Black Veil')).next;
         expect(veiled.enemyWords?.ward).toBe(s4(6));
         expect(veiled.enemyRiders?.veil).toBe(true);
@@ -254,7 +254,7 @@ describe('the Lamprey-Knot\'s riders (level 4)', () => {
         expect(threatHits(at(knot, 'Writhe', 1))).toEqual([s4(2), s4(2), s4(2), s4(2)]);
     });
 
-    it('Knot Up: WARD 5 and MEND 4', () => {
+    it('Knot Up: GUARD 5 and HEAL 4', () => {
         const s = at(knot, 'Knot Up');
         const hurt = { ...s, enemy: { ...s.enemy, health: s.enemy.maxHealth - 30 } };
         const { next } = foeTurn(hurt);
@@ -330,7 +330,7 @@ describe('the Green Jelly\'s riders (level 5)', () => {
         expect(threatHits({ ...s, enemyRiders: { dealtMark: s.directDamageDealt } })).toEqual([]);
     });
 
-    it('Settle: WARD 8, telegraphed as DEFEND', () => {
+    it('Settle: GUARD 8, telegraphed as DEFEND', () => {
         const s = at(jelly, 'Settle');
         expect(s.threatPhases[s.currentPhaseIndex].intentType).toBe('defend');
         expect(foeTurn(s).next.enemyWords?.ward).toBe(s5(8));
@@ -430,7 +430,7 @@ describe('the Curfew-Ringer\'s riders (level 5)', () => {
         expect(res.next.enemyRiders?.played).toBeUndefined();
     });
 
-    it('Bar the Door: WARD 8 and Hush: TANGLE 2', () => {
+    it('Bar the Door: GUARD 8 and Hush: TANGLE 2', () => {
         const barred = at(ringer, 'Bar the Door');
         expect(barred.threatPhases[barred.currentPhaseIndex].intentType).toBe('defend');
         expect(foeTurn(barred).next.enemyWords?.ward).toBe(s5(8));

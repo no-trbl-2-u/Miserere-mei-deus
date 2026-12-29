@@ -66,12 +66,12 @@ const LONG_LOOK: EnemyMove = {
 };
 const AFTERIMAGE: EnemyMove = {
     name: 'Afterimage', kind: 'attack',
-    text: '5 damage. If your GUARD blocks all of it, the eye copies your GUARD as its own WARD.',
+    text: '5 damage. If your GUARD blocks all of it, the eye gains GUARD equal to yours.',
     damage: 5, rider: { kind: 'guard-to-ward' },
 };
 const SHUT_LID: EnemyMove = {
     name: 'Shut Lid', kind: 'defend',
-    text: 'WARD 8. While shut it cannot see: the next status you put on it lasts 1 turn longer.',
+    text: 'GUARD 8. While shut it cannot see: the next status you put on it lasts 1 turn longer.',
     ward: 8, rider: { kind: 'lengthen-next-status', turns: 1 },
 };
 const STARE: EnemyMove = {
@@ -87,12 +87,12 @@ const PECK_THE_DEBT: EnemyMove = {
 };
 const CARRION_DIVE: EnemyMove = {
     name: 'Carrion Dive', kind: 'attack',
-    text: '8 damage. If you are under half VITAE: 12 damage, and the crow MENDs 4.',
+    text: '8 damage. If you are under half VITAE: 12 damage, and the crow HEALs 4.',
     damage: 8, rider: { kind: 'below-half-vitae', damage: 12, mend: 4 },
 };
 const TAKE_WING: EnemyMove = {
     name: 'Take Wing', kind: 'defend',
-    text: 'WARD 6. If you do not hit it this turn, its next attack gains +3.',
+    text: 'GUARD 6. If you do not hit it this turn, its next attack gains +3.',
     ward: 6, rider: { kind: 'unhit-next-attack-bonus', damage: 3 },
 };
 const SHINY_THING: EnemyMove = {
@@ -113,7 +113,7 @@ const HAUL_IN: EnemyMove = {
 };
 const MEND_THE_NET: EnemyMove = {
     name: 'Mend the Net', kind: 'defend',
-    text: 'MEND 6 and it SCOURs one status off itself.',
+    text: 'HEAL 6 and it SCOURs one status off itself.',
     enemyHeal: 6, enemyCleanse: 1,
 };
 const GILL_HOOK: EnemyMove = {
@@ -129,7 +129,7 @@ const SWING: EnemyMove = {
 };
 const LOCK_THE_BRAKE: EnemyMove = {
     name: 'Lock the Brake', kind: 'defend',
-    text: 'WARD 10.',
+    text: 'GUARD 10.',
     ward: 10,
 };
 const HOIST: EnemyMove = {
@@ -157,7 +157,7 @@ function keening(brine: number): EnemyMove {
 }
 const BLACK_VEIL: EnemyMove = {
     name: 'Black Veil', kind: 'defend',
-    text: 'WARD 6. While veiled, your HEAL is halved.',
+    text: 'GUARD 6. While veiled, your HEAL is halved.',
     ward: 6, rider: { kind: 'veil' },
 };
 const MOURNING: EnemyMove = {
@@ -177,7 +177,7 @@ function writhe(hits: number): EnemyMove {
 }
 const KNOT_UP: EnemyMove = {
     name: 'Knot Up', kind: 'defend',
-    text: 'WARD 5 and MEND 4.',
+    text: 'GUARD 5 and HEAL 4.',
     ward: 5, enemyHeal: 4,
 };
 const MOUTHFUL: EnemyMove = {
@@ -201,7 +201,7 @@ const SHOW_YOU_YOUR_FACE: EnemyMove = {
 };
 const SETTLE: EnemyMove = {
     name: 'Settle', kind: 'defend',
-    text: 'WARD 8.',
+    text: 'GUARD 8.',
     ward: 8,
 };
 const REFLECTION: EnemyMove = {
@@ -222,7 +222,7 @@ const CLAPPER: EnemyMove = {
 };
 const BAR_THE_DOOR: EnemyMove = {
     name: 'Bar the Door', kind: 'defend',
-    text: 'WARD 8.',
+    text: 'GUARD 8.',
     ward: 8,
 };
 const HUSH: EnemyMove = {
@@ -247,7 +247,7 @@ const HURL_FLOTSAM: EnemyMove = {
 };
 const HIDE_IN_THE_HOARD: EnemyMove = {
     name: 'Hide in the Hoard', kind: 'defend',
-    text: 'WARD 3 per hoarded card.',
+    text: 'GUARD 3 per hoarded card.',
     rider: { kind: 'hoard-ward', ward: 3 },
 };
 const GULL_CALL: EnemyMove = {
@@ -258,7 +258,7 @@ const GULL_CALL: EnemyMove = {
 
 const SMOKE_LASH: EnemyMove = {
     name: 'Smoke Lash', kind: 'attack',
-    text: '6 damage. Adds the INFERNO on it to the hit and gains that much WARD.',
+    text: '6 damage. Adds the INFERNO on it to the hit and gains that much GUARD.',
     damage: 6, rider: { kind: 'inferno-feed' },
 };
 const GUT_HOOK: EnemyMove = {
@@ -268,7 +268,7 @@ const GUT_HOOK: EnemyMove = {
 };
 const HANG_TO_CURE: EnemyMove = {
     name: 'Hang to Cure', kind: 'defend',
-    text: 'MEND 8, but it is VULNERABLE 25% next turn.',
+    text: 'HEAL 8, but it is VULNERABLE 25% next turn.',
     enemyHeal: 8, rider: { kind: 'self-vulnerable', pct: 25, turns: 1 },
 };
 const CHOKING_SMOKE: EnemyMove = {
@@ -303,7 +303,7 @@ function garnish(later: boolean): EnemyMove {
 }
 const LEDGER_SHIELD: EnemyMove = {
     name: 'Ledger Shield', kind: 'defend',
-    text: 'WARD equal to twice your Conviction.',
+    text: 'GUARD equal to twice your Conviction.',
     rider: { kind: 'ward-per-conviction', per: 2 },
 };
 const LIEN: EnemyMove = {
@@ -327,7 +327,7 @@ const HYMN: EnemyMove = {
 };
 const THE_PEWS: EnemyMove = {
     name: 'The Pews', kind: 'defend',
-    text: 'WARD 10.',
+    text: 'GUARD 10.',
     ward: 10,
 };
 const CRESCENDO: EnemyMove = {
@@ -356,7 +356,7 @@ const LEVY: EnemyMove = {
 };
 const STRONGBOX: EnemyMove = {
     name: 'Strongbox', kind: 'defend',
-    text: 'WARD 10.',
+    text: 'GUARD 10.',
     ward: 10,
 };
 const WRIT: EnemyMove = {
@@ -377,7 +377,7 @@ const WASH_OVER: EnemyMove = {
 };
 const SLUICE: EnemyMove = {
     name: 'Sluice', kind: 'defend',
-    text: 'WARD 3 per TIDE.',
+    text: 'GUARD 3 per TIDE.',
     rider: { kind: 'tide-ward', ward: 3 },
 };
 const GATE_UNDERTOW: EnemyMove = {
@@ -406,7 +406,7 @@ const WICK_LASH: EnemyMove = {
 };
 const SHUTTER: EnemyMove = {
     name: 'Shutter', kind: 'defend',
-    text: 'Goes Dark, WARD 12.',
+    text: 'Goes Dark, GUARD 12.',
     ward: 12, rider: { kind: 'lamp', to: 'dark' },
 };
 const GLARE: EnemyMove = {
@@ -421,7 +421,7 @@ const WICK_LASH_2: EnemyMove = {
 };
 const SHUTTER_2: EnemyMove = {
     name: 'Shutter', kind: 'defend',
-    text: 'WARD 12. Goes Dark every other time, and Lit the time between.',
+    text: 'GUARD 12. Goes Dark every other time, and Lit the time between.',
     ward: 12, rider: { kind: 'lamp', to: 'flip' },
 };
 // The last loop plays "Anything" in the dark: its moves telegraph UNKNOWN and hit +3.
@@ -432,13 +432,13 @@ const WICK_LASH_3: EnemyMove = {
 };
 const SHUTTER_3: EnemyMove = {
     name: 'Shutter', kind: 'unknown',
-    text: 'WARD 12. The lamp stays out.',
+    text: 'GUARD 12. The lamp stays out.',
     ward: 12,
 };
 
 const WRECKERS_BAIT: EnemyMove = {
     name: "Wrecker's Bait", kind: 'unknown',
-    text: 'Reads your turn end. With GUARD up it takes WARD 14. Without, 12 damage.',
+    text: 'Reads your turn end. With GUARD up it takes GUARD 14. Without, 12 damage.',
     rider: { kind: 'bait', ward: 14, damage: 12 },
 };
 const CUDGEL: EnemyMove = {
@@ -1165,7 +1165,7 @@ export const TitheCollector = createEnemy({
         {
             danger: {
                 name: 'Foreclose', kind: 'danger',
-                text: 'Takes all your Conviction, then 2 damage and WARD 2 for each point taken.',
+                text: 'Takes all your Conviction, then 2 damage and GUARD 2 for each point taken.',
                 rider: { kind: 'foreclose', damage: 2, ward: 2 },
             },
             moves: [SEIZE_GOODS, assess(true)],
@@ -1238,7 +1238,7 @@ export const CaveChoir = createEnemy({
         {
             danger: {
                 name: 'Amen', kind: 'danger',
-                text: 'Spends every VERSE: 3 damage per VERSE, and it MENDs the same.',
+                text: 'Spends every VERSE: 3 damage per VERSE, and it HEALs the same.',
                 rider: { kind: 'verse-amen', damage: 3 },
             },
             moves: [ANTIPHON, CRESCENDO],
@@ -1355,7 +1355,7 @@ const ICE_AXE: EnemyMove = {
 };
 const ROPE_UP: EnemyMove = {
     name: 'Rope Up', kind: 'defend',
-    text: 'WARD 8. UNBROKEN: SHOCK 1.',
+    text: 'GUARD 8. UNBROKEN: SHOCK 1.',
     ward: 8, unbroken: { shock: 1 },
 };
 const WHITEOUT: EnemyMove = {
@@ -1376,7 +1376,7 @@ const READ_A_NAME: EnemyMove = {
 };
 const VIGIL: EnemyMove = {
     name: 'Vigil', kind: 'defend',
-    text: 'WARD 4 per NAME.',
+    text: 'GUARD 4 per NAME.',
     rider: { kind: 'names-ward', ward: 4 },
 };
 const SNUFF: EnemyMove = {
@@ -1519,7 +1519,7 @@ const LIGHT_THE_BEACON: EnemyMove = {
 };
 const WATCH_THE_STAIR: EnemyMove = {
     name: 'Watch the Stair', kind: 'defend',
-    text: 'WARD 11. UNBROKEN: SHOCK 1.',
+    text: 'GUARD 11. UNBROKEN: SHOCK 1.',
     ward: 11, unbroken: { shock: 1 },
 };
 const HAVE_YOU_SEEN_HIM: EnemyMove = {
@@ -1685,7 +1685,7 @@ export const Lamplighter = createEnemy({
         {
             danger: {
                 name: 'Lure Light', kind: 'danger',
-                text: 'TANGLE 3, MEND 8, and it goes Lit.',
+                text: 'TANGLE 3, HEAL 8, and it goes Lit.',
                 tangle: 3, enemyHeal: 8, rider: { kind: 'lamp', to: 'lit' },
             },
             moves: [WICK_LASH_2, SHUTTER_2, GLARE],
@@ -1764,7 +1764,7 @@ export const Wrecker = createEnemy({
         {
             danger: {
                 name: 'Strip the Wreck', kind: 'danger',
-                text: 'Takes your banked dice and 4 Conviction, WARD 4 per thing taken.',
+                text: 'Takes your banked dice and 4 Conviction, GUARD 4 per thing taken.',
                 rider: { kind: 'strip-wreck', conviction: 4, ward: 4 },
             },
             moves: [CUDGEL_3, SALVAGE_HOOK_3, WRECKERS_BAIT],
@@ -1839,7 +1839,7 @@ const COMMUNION: EnemyMove = {
 /** The Faithful Gather: it heals and strips one status off itself. */
 const THE_FAITHFUL_GATHER: EnemyMove = {
     name: 'The Faithful Gather', kind: 'defend',
-    text: 'MEND 10 and it SCOURs one status off itself.',
+    text: 'HEAL 10 and it SCOURs one status off itself.',
     enemyHeal: 10, enemyCleanse: 1,
 };
 
@@ -1894,7 +1894,7 @@ export const SaintBeneath = createEnemy({
             entry: { name: 'WHAT HE BOUGHT', text: 'He bought the light to keep it safe. He will not let it go, and he takes you down with it.' },
             danger: {
                 name: 'Pull Under', kind: 'danger',
-                text: '32 damage. If you are under half VITAE: 48 damage, and it MENDs 12.',
+                text: '32 damage. If you are under half VITAE: 48 damage, and it HEALs 12.',
                 damage: 32, rider: { kind: 'below-half-vitae', damage: 48, mend: 12 },
             },
             moves: [COMMUNION, THE_FAITHFUL_GATHER, HEAR_ME],
@@ -1943,7 +1943,7 @@ const SABRE_AND_PISTOL: EnemyMove = {
 };
 const RIPOSTE: EnemyMove = {
     name: 'Riposte', kind: 'defend',
-    text: 'WARD 10. UNBROKEN: DEAL 4 twice.',
+    text: 'GUARD 10. UNBROKEN: DEAL 4 twice.',
     ward: 10, unbroken: { damage: 4, hits: 2 },
 };
 const PRESS_GANGED: EnemyMove = {
@@ -1958,7 +1958,7 @@ const RELOAD_UNDER_FIRE: EnemyMove = {
 };
 const TAKE_THE_COLOURS: EnemyMove = {
     name: 'Take the Colours', kind: 'danger',
-    text: 'Takes up to 4 Conviction, WARD 4 per Conviction taken. BARNACLE 1.',
+    text: 'Takes up to 4 Conviction, GUARD 4 per Conviction taken. BARNACLE 1.',
     barnacle: 1, rider: { kind: 'take-conviction-ward', conviction: 4, ward: 4 },
 };
 
@@ -1970,7 +1970,7 @@ const MANY_STINGS: EnemyMove = {
 };
 const DRIFT_APART: EnemyMove = {
     name: 'Drift Apart', kind: 'defend',
-    text: 'WARD 8. UNBROKEN: SHOCK 1.',
+    text: 'GUARD 8. UNBROKEN: SHOCK 1.',
     ward: 8, unbroken: { shock: 1 },
 };
 const STATIC_BLOOM: EnemyMove = {
@@ -1997,7 +1997,7 @@ const PINCER: EnemyMove = {
 };
 const SHELL_UP: EnemyMove = {
     name: 'Shell Up', kind: 'defend',
-    text: 'WARD 10. UNBROKEN: BARNACLE 1.',
+    text: 'GUARD 10. UNBROKEN: BARNACLE 1.',
     ward: 10, unbroken: { barnacle: 1 },
 };
 const GRIP: EnemyMove = {
@@ -2007,7 +2007,7 @@ const GRIP: EnemyMove = {
 };
 const CLAMP_DOWN: EnemyMove = {
     name: 'Clamp Down', kind: 'danger',
-    text: '10 damage. If you are under half VITAE: 16 damage, and it MENDs 4.',
+    text: '10 damage. If you are under half VITAE: 16 damage, and it HEALs 4.',
     damage: 10, rider: { kind: 'below-half-vitae', damage: 16, mend: 4 },
 };
 
@@ -2019,7 +2019,7 @@ const CORAL_SPUR: EnemyMove = {
 };
 const CROWN_DOWN: EnemyMove = {
     name: 'Crown Down', kind: 'defend',
-    text: 'WARD 15. The next status you put on it lasts 1 turn longer.',
+    text: 'GUARD 15. The next status you put on it lasts 1 turn longer.',
     ward: 15, rider: { kind: 'lengthen-next-status', turns: 1 },
 };
 const POLYP: EnemyMove = {
@@ -2041,7 +2041,7 @@ const QUICK_CLAWS: EnemyMove = {
 };
 const INTO_THE_DARK: EnemyMove = {
     name: 'Into the Dark', kind: 'defend',
-    text: 'WARD 8. If you do not hit it this turn, its next attack gains +3.',
+    text: 'GUARD 8. If you do not hit it this turn, its next attack gains +3.',
     ward: 8, rider: { kind: 'unhit-next-attack-bonus', damage: 3 },
 };
 const STAGNANT: EnemyMove = {
@@ -2375,7 +2375,7 @@ const ADVANCE: EnemyMove = {
 };
 const CLOSE_THE_BOOK: EnemyMove = {
     name: 'Close the Book', kind: 'defend',
-    text: 'WARD 8. UNBROKEN: BARNACLE 1.',
+    text: 'GUARD 8. UNBROKEN: BARNACLE 1.',
     ward: 8, unbroken: { barnacle: 1 },
 };
 const CALL_IT_IN: EnemyMove = {
@@ -2391,7 +2391,7 @@ const HAMMER: EnemyMove = {
 };
 const QUENCH: EnemyMove = {
     name: 'Quench', kind: 'defend',
-    text: 'WARD 12. Until his next turn, each DEAL into it costs you 2 VITAE.',
+    text: 'GUARD 12. Until his next turn, each DEAL into it costs you 2 VITAE.',
     ward: 12, rider: { kind: 'hot-ward', damage: 2 },
 };
 const STAMP: EnemyMove = {
@@ -2519,7 +2519,7 @@ const AUDIT: EnemyMove = {
 };
 const THE_BOOKS: EnemyMove = {
     name: 'The Books', kind: 'defend',
-    text: 'WARD 23, +11 per DEBT.',
+    text: 'GUARD 23, +11 per DEBT.',
     ward: 23, rider: { kind: 'debt-ward', ward: 11 },
 };
 const COMPOUND: EnemyMove = {
@@ -2539,7 +2539,7 @@ const CALL_THE_NOTE: EnemyMove = {
 };
 const FORECLOSE: EnemyMove = {
     name: 'Foreclose', kind: 'danger',
-    text: 'Takes every die you have banked. WARD 15 per die taken.',
+    text: 'Takes every die you have banked. GUARD 15 per die taken.',
     rider: { kind: 'strip-wreck', conviction: 0, ward: 15 },
 };
 const EVERY_LAMPS_DEBT: EnemyMove = {
@@ -2622,7 +2622,7 @@ const RAKE_THE_CLAMP: EnemyMove = {
 };
 const BANK: EnemyMove = {
     name: 'Bank', kind: 'defend',
-    text: 'WARD 9. UNBROKEN: BARNACLE 1.',
+    text: 'GUARD 9. UNBROKEN: BARNACLE 1.',
     ward: 9, unbroken: { barnacle: 1 },
 };
 const SELL_THE_NIGHT: EnemyMove = {
@@ -2643,7 +2643,7 @@ const GRASP: EnemyMove = {
 };
 const GRAFT: EnemyMove = {
     name: 'Graft', kind: 'defend',
-    text: 'WARD 10. UNBROKEN: BARNACLE 1.',
+    text: 'GUARD 10. UNBROKEN: BARNACLE 1.',
     ward: 10, unbroken: { barnacle: 1 },
 };
 const BURY: EnemyMove = {
@@ -2653,12 +2653,12 @@ const BURY: EnemyMove = {
 };
 const TEND: EnemyMove = {
     name: 'Tend', kind: 'attack',
-    text: 'MEND 3 per buried card.',
+    text: 'HEAL 3 per buried card.',
     rider: { kind: 'bury-mend', mend: 3 },
 };
 const HARVEST: EnemyMove = {
     name: 'Harvest', kind: 'danger',
-    text: 'MEND 5 per buried card, then the buried cards come back to your hand.',
+    text: 'HEAL 5 per buried card, then the buried cards come back to your hand.',
     rider: { kind: 'bury-mend', mend: 5, returns: true },
 };
 const FELLED_FOR_FIRE: EnemyMove = {
@@ -2789,12 +2789,12 @@ export const RootWife = createEnemy({
 
 const BANK_THE_KILN: EnemyMove = {
     name: 'Bank the Kiln', kind: 'defend',
-    text: 'WARD 15. UNBROKEN: BARNACLE 1.',
+    text: 'GUARD 15. UNBROKEN: BARNACLE 1.',
     ward: 15, unbroken: { barnacle: 1 },
 };
 const RAKE: EnemyMove = {
     name: 'Rake', kind: 'attack',
-    text: '7 damage, +4 if his WARD held through your last turn.',
+    text: '7 damage, +4 if his GUARD held through your last turn.',
     damage: 7, rider: { kind: 'ward-held-bonus', damage: 4 },
 };
 const LOOK: EnemyMove = {

@@ -217,12 +217,15 @@ describe('GUARD kept through the foe turn (M-04 PAID)', () => {
         expect(foe.guard).toBe(200 - total);
         const next = startTurn(foe).state;
         expect(next.guard).toBe(200 - total);
-        expect(resolveThreatPhase(next).state.guard).toBe(0);
+        expect(startTurn({ ...resolveThreatPhase(next).state, round: next.round + 1 }).state.guard).toBe(0);
     });
 
-    it('without it, GUARD is spent at the end of the foe turn as before', () => {
+    it('without it, GUARD stays up after the foe turn and fades as your next turn starts', () => {
         const s = { ...play(fight(['dv-hold']), 't0', false), guard: 200 };
-        expect(resolveThreatPhase(s).state.guard).toBe(0);
+        const total = threatHits(s).reduce((a, b) => a + b, 0);
+        const foe = resolveThreatPhase(s).state;
+        expect(foe.guard).toBe(200 - total);
+        expect(startTurn(foe).state.guard).toBe(0);
     });
 
     it('the witness values it by the GUARD that would be left', () => {

@@ -5,7 +5,7 @@
  * state (`enemyRiders.lamp`, absent = Lit): while Dark every intent reads
  * UNKNOWN and Glare is skipped, and after The Lamp Goes Out it stays Dark.
  * The Wrecker plays its three phases; its Bait telegraphs UNKNOWN and reads
- * your GUARD as your turn ends: GUARD up gives it WARD, none takes the hit.
+ * your GUARD as your turn ends: GUARD up gives it GUARD, none takes the hit.
  *
  * Both fight at `bw-l4`'s level 7, so every number is the Appendix's scaled
  * with `scaleMoveNumber` from the elite's authored level 3. Counts (INFERNO,
@@ -100,13 +100,13 @@ describe('A16 — the Lamplighter plays exactly the Appendix', () => {
             difficulty: 'elite', level: 7,
         });
         expect(lamplighter.maxHealth).toBe(enemyVitae(7, 'elite'));
-        expect(enemyPhaseKeywords(Lamplighter)).toEqual(['ward', 'mend', 'vulnerable', 'tangle']);
+        expect(enemyPhaseKeywords(Lamplighter)).toEqual(['guard', 'heal', 'vulnerable', 'tangle']);
     });
 
     it('crosses 60% into Lure Light and 30% into The Lamp Goes Out, one per turn', () => {
         const sixty = foeTurn(below(at(lamplighter, 'Wick-Lash'), 0.6));
         expect(sixty.events).toContainEqual({ kind: 'enemy-phase-entered', enemyId: lamplighter.id, phase: 1, danger: 'Lure Light' });
-        // Lure Light MENDs as it fires, so the hit that crosses 30% lands well below it.
+        // Lure Light HEALs as it fires, so the hit that crosses 30% lands well below it.
         const thirty = foeTurn(below(sixty.next, 0.2));
         expect(thirty.events).toContainEqual({ kind: 'enemy-phase-entered', enemyId: lamplighter.id, phase: 2, danger: 'The Lamp Goes Out' });
         expect(thirty.next.threatPhases[thirty.next.currentPhaseIndex]!.enemyMove).toMatchObject({ name: 'The Lamp Goes Out', danger: true });
@@ -134,7 +134,7 @@ describe('A16 — LIT and DARK', () => {
         expect(burnOn(fired.next)).toBe(0);
     });
 
-    it('Shutter: goes Dark with WARD 12, and from then on its intents are in the dark', () => {
+    it('Shutter: goes Dark with GUARD 12, and from then on its intents are in the dark', () => {
         const fired = foeTurn(at(lamplighter, 'Shutter'));
         expect(fired.next.enemyWords?.ward).toBe(s7(12));
         expect(lampOf(fired.next)).toBe('dark');
@@ -157,7 +157,7 @@ describe('A16 — LIT and DARK', () => {
         expect(lampOf(fired.next)).toBe('dark');
     });
 
-    it('Lure Light: TANGLE 3, MEND 8, and it goes Lit', () => {
+    it('Lure Light: TANGLE 3, HEAL 8, and it goes Lit', () => {
         const s = below(dark(at(lamplighter, 'Lure Light', 1)), 0.5);
         const fired = foeTurn(s);
         expect(fired.next.enemyWords?.tangle).toBe(3);
@@ -172,7 +172,7 @@ describe('A16 — LIT and DARK', () => {
         expect(burnOn(lit.next)).toBe(2);
     });
 
-    it('phase 2 Shutter goes Dark every other time: Lit to Dark, then Dark to Lit, WARD 12 each time', () => {
+    it('phase 2 Shutter goes Dark every other time: Lit to Dark, then Dark to Lit, GUARD 12 each time', () => {
         const first = foeTurn(at(lamplighter, 'Shutter', 1));
         expect(lampOf(first.next)).toBe('dark');
         expect(first.next.enemyWords?.ward).toBe(s7(12));
@@ -247,7 +247,7 @@ describe("A17 — Wrecker's Bait reads your turn end (UNKNOWN)", () => {
         expect(fired.next.enemyWords?.ward ?? 0).toBe(0);
     });
 
-    it('GUARD up at your turn end: it takes WARD 14 and does not hit', () => {
+    it('GUARD up at your turn end: it takes GUARD 14 and does not hit', () => {
         const s = { ...at(wrecker, "Wrecker's Bait"), guard: 1 };
         expect(threatHits(s)).toEqual([]);
         const fired = foeTurn(s);
@@ -255,7 +255,7 @@ describe("A17 — Wrecker's Bait reads your turn end (UNKNOWN)", () => {
         expect(fired.next.enemyWords?.ward).toBe(s7(14));
     });
 
-    it('a GUARD card played on your turn turns the hit into WARD', () => {
+    it('a GUARD card played on your turn turns the hit into GUARD', () => {
         const s = { ...at(wrecker, "Wrecker's Bait"), phase: 'phase-play' as const, hand: [{ uid: 'h0', cardId: 'qa-en1k-guard' }] };
         expect(threatHits(s)).toEqual([s7(12)]);
         const played = playCombatCard(s, { uid: 'h0' }, false, undefined, rng).state;
@@ -296,7 +296,7 @@ describe('the Wrecker\'s other moves', () => {
         expect(fired.next.reserve).toHaveLength(1);
     });
 
-    it('Strip the Wreck: takes your banked dice and 4 Conviction, WARD 4 per thing taken', () => {
+    it('Strip the Wreck: takes your banked dice and 4 Conviction, GUARD 4 per thing taken', () => {
         const s = { ...below(at(wrecker, 'Strip the Wreck', 2), 0.2), reserve: [die('r1'), die('r2')], conviction: 6 };
         const fired = foeTurn(s);
         expect(fired.next.reserve).toEqual([]);
@@ -304,7 +304,7 @@ describe('the Wrecker\'s other moves', () => {
         expect(fired.next.enemyWords?.ward).toBe(s7(4) * 6);
     });
 
-    it('Strip the Wreck with nothing to take leaves no WARD', () => {
+    it('Strip the Wreck with nothing to take leaves no GUARD', () => {
         const s = { ...below(at(wrecker, 'Strip the Wreck', 2), 0.2), reserve: [], conviction: 0 };
         expect(foeTurn(s).next.enemyWords?.ward ?? 0).toBe(0);
     });

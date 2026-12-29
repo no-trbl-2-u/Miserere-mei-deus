@@ -112,33 +112,33 @@ describe('the five foes play exactly the spec\'s moves, each Danger at its line 
         const text = (foe: Enemy) => Object.fromEntries(movesOf(foe).map(m => [m.name, m.text]));
         expect(text(Wreckmaster)).toEqual({
             'Sabre and Pistol': '7 damage, +4 if you played 3+ cards this turn.',
-            Riposte: 'WARD 10. UNBROKEN: DEAL 4 twice.',
+            Riposte: 'GUARD 10. UNBROKEN: DEAL 4 twice.',
             'Press-Ganged': 'Steals one banked die. With none banked: TANGLE 2.',
             'Reload Under Fire': 'TANGLE 3 and 2 BARNACLE.',
-            'Take the Colours': 'Takes up to 4 Conviction, WARD 4 per Conviction taken. BARNACLE 1.',
+            'Take the Colours': 'Takes up to 4 Conviction, GUARD 4 per Conviction taken. BARNACLE 1.',
         });
         expect(text(SaltwickSwarm)).toEqual({
             'Many Stings': '1 damage, 5 hits.',
-            'Drift Apart': 'WARD 8. UNBROKEN: SHOCK 1.',
+            'Drift Apart': 'GUARD 8. UNBROKEN: SHOCK 1.',
             'Static Bloom': 'SHOCK 2.',
             'Drown in Light': '3 damage per card in your hand, then TANGLE 2.',
             'The Whole Bloom': 'DEAL 2, once per card in your discard. No minimum.',
         });
         expect(text(QuayCrab)).toEqual({
             Pincer: '7 damage. Your GUARD counts half against it.',
-            'Shell Up': 'WARD 10. UNBROKEN: BARNACLE 1.',
+            'Shell Up': 'GUARD 10. UNBROKEN: BARNACLE 1.',
             Grip: 'SEIZED: your body die sits out your next roll.',
-            'Clamp Down': '10 damage. If you are under half VITAE: 16 damage, and it MENDs 4.',
+            'Clamp Down': '10 damage. If you are under half VITAE: 16 damage, and it HEALs 4.',
         });
         expect(text(Coralback)).toEqual({
             'Coral Spur': '6 damage. If it gets through your GUARD: BARNACLE.',
-            'Crown Down': 'WARD 15. The next status you put on it lasts 1 turn longer.',
+            'Crown Down': 'GUARD 15. The next status you put on it lasts 1 turn longer.',
             Polyp: 'A BARNACLE Curse goes into your hand.',
             'Coral Grows Over': '3 damage per Curse in your hand, deck and discard. With none, a BARNACLE Curse goes into your hand instead.',
         });
         expect(text(BilgeStalker)).toEqual({
             'Quick Claws': '3 damage, 2 hits. Each hit that gets through steals 1 Conviction.',
-            'Into the Dark': 'WARD 8. If you do not hit it this turn, its next attack gains +3.',
+            'Into the Dark': 'GUARD 8. If you do not hit it this turn, its next attack gains +3.',
             Stagnant: 'BRINE 2.',
             'Drag Under': 'Next turn you can play at most 2 cards.',
         });
@@ -154,9 +154,9 @@ describe('the five foes play exactly the spec\'s moves, each Danger at its line 
     });
 
     it('carries the words its moves place', () => {
-        expect(enemyPhaseKeywords(Wreckmaster)).toEqual(['ward', 'tangle', 'barnacle', 'unbroken']);
-        expect(enemyPhaseKeywords(SaltwickSwarm)).toEqual(['ward', 'tangle', 'shock', 'unbroken']);
-        expect(enemyPhaseKeywords(QuayCrab)).toEqual(['ward', 'seized', 'barnacle', 'unbroken']);
+        expect(enemyPhaseKeywords(Wreckmaster)).toEqual(['guard', 'tangle', 'barnacle', 'unbroken']);
+        expect(enemyPhaseKeywords(SaltwickSwarm)).toEqual(['guard', 'tangle', 'shock', 'unbroken']);
+        expect(enemyPhaseKeywords(QuayCrab)).toEqual(['guard', 'seized', 'barnacle', 'unbroken']);
     });
 });
 
@@ -189,11 +189,11 @@ describe('the other animated foes\' moves are unchanged (A7)', () => {
     });
 });
 
-describe('Take the Colours: a capped Conviction take, WARD per point, then a BARNACLE, with no dice (A6)', () => {
+describe('Take the Colours: a capped Conviction take, GUARD per point, then a BARNACLE, with no dice (A6)', () => {
     const play = (conviction: number, reserve: CombatEncounterState['reserve'] = []) =>
         turn({ ...at(Wreckmaster, 'Take the Colours', 2), conviction, reserve });
 
-    it('takes 4 of 6 Conviction and gains WARD 16', () => {
+    it('takes 4 of 6 Conviction and gains GUARD 16', () => {
         const r = play(6);
         expect(r.next.conviction).toBe(2);
         expect(r.next.enemyWords?.ward).toBe(16);
@@ -201,13 +201,13 @@ describe('Take the Colours: a capped Conviction take, WARD per point, then a BAR
         expect(r.lost).toBe(0);
     });
 
-    it('takes what there is under the cap: 2 Conviction is WARD 8', () => {
+    it('takes what there is under the cap: 2 Conviction is GUARD 8', () => {
         const r = play(2);
         expect(r.next.conviction).toBe(0);
         expect(r.next.enemyWords?.ward).toBe(8);
     });
 
-    it('with none: no WARD, and the BARNACLE still lands', () => {
+    it('with none: no GUARD, and the BARNACLE still lands', () => {
         const r = play(0);
         expect(r.next.enemyWords?.ward ?? 0).toBe(0);
         expect(barnacles(r.next)).toBe(1);
@@ -290,7 +290,7 @@ describe('Saltwick Swarm (A8)', () => {
 });
 
 describe('the normals\' Dangers and the rest (A6)', () => {
-    it('Clamp Down: 10, and 16 with a MEND of 4 when you are under half VITAE', () => {
+    it('Clamp Down: 10, and 16 with a HEAL of 4 when you are under half VITAE', () => {
         expect(turn(at(QuayCrab, 'Clamp Down', 1)).lost).toBe(10);
         const low = at(QuayCrab, 'Clamp Down', 1);
         const hurt = { ...low, player: { ...low.player, health: 200 } };

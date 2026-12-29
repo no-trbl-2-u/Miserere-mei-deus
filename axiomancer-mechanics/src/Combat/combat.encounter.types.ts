@@ -287,9 +287,8 @@ export interface EnemyWordsState {
     barnacleUid?: number;
     /** UNBROKEN: the clause the foe's last WARD move armed; read and cleared at the start of its next turn. */
     unbroken?: UnbrokenPayout;
-    /** UNBROKEN: a clause whose WARD survived your turn, waiting to pay at the start of your next one.
-     *  `guardLeft` is the GUARD the foe's turn left, which would have gone at its end and meets these hits first. */
-    unbrokenHeld?: UnbrokenPayout & { guardLeft?: number };
+    /** UNBROKEN: a clause whose GUARD survived your turn, waiting to pay at the start of your next one. */
+    unbrokenHeld?: UnbrokenPayout;
 }
 
 export interface CombatThreatAction {
@@ -790,6 +789,8 @@ export interface CombatEncounterState {
      *  absorbs the enemy's NEXT telegraphed threat, then resets each phase.
      *  Optional for back-compat with state literals (treated as 0 when absent). */
     guard?: number;
+    /** The part of `guard` left from the foe's turn that goes at the start of your next one (0 when a card keeps it). */
+    guardFading?: number;
     /** BARRIER — a STACKING, persistent damage soak (distinct from the per-phase
      *  `guard`, which resets every phase). Absorbed AFTER guard in
      *  `resolveThreatPhase`; only the absorbed amount is subtracted, the rest

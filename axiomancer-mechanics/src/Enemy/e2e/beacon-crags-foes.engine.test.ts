@@ -112,7 +112,7 @@ describe('A5 — the Crags\' two foes play exactly their tables', () => {
         expect(rope).toMatchObject({ ward: 8, unbroken: { shock: 1 } });
         expect(whiteout).toMatchObject({ brine: 2 });
         expect(RimedClimber.phases![1]!.danger!.rider).toEqual({ kind: 'missing-vitae-hit', per: 4, self: 10 });
-        expect(enemyPhaseKeywords(RimedClimber)).toEqual(['ward', 'brine', 'shock', 'unbroken']);
+        expect(enemyPhaseKeywords(RimedClimber)).toEqual(['guard', 'brine', 'shock', 'unbroken']);
         expect(carriesNames(RimedClimber)).toBe(false);
     });
 
@@ -130,7 +130,7 @@ describe('A5 — the Crags\' two foes play exactly their tables', () => {
         expect(snuff).toMatchObject({ damage: 6, rider: { kind: 'names-snuff', damage: 2, scour: 1 } });
         expect(LightlessBrother.phases![1]!.danger).toMatchObject({ tangle: 3, undertow: 'heart' });
         expect(LightlessBrother.phases![2]!.danger!.rider).toEqual({ kind: 'names-call', damage: 4 });
-        expect(enemyPhaseKeywords(LightlessBrother)).toEqual(['ward', 'scour', 'tangle', 'seized']);
+        expect(enemyPhaseKeywords(LightlessBrother)).toEqual(['guard', 'scour', 'tangle', 'seized']);
         expect(carriesNames(LightlessBrother)).toBe(true);
     });
 
@@ -165,7 +165,7 @@ describe('the Rimed Climber\'s riders (at the arch bridge\'s level)', () => {
         expect(riderTurnEnd(undefined, 3, false, 6)).toEqual({ dealtMark: 3, guardMark: 6 });
     });
 
-    it('Rope Up: WARD 8 with UNBROKEN SHOCK 1', () => {
+    it('Rope Up: GUARD 8 with UNBROKEN SHOCK 1', () => {
         const res = foeTurn(at(climber, 'Rope Up'));
         expect(res.lost).toBe(0);
         expect(res.next.enemyWords?.ward).toBe(nc(8));
@@ -207,7 +207,7 @@ describe('the Lightless Brother\'s riders (at the ruined chapel\'s level, the el
         expect(namesOf(foeTurn(withNames(s, 2)).next)).toBe(3);
     });
 
-    it('Vigil: WARD 4 per NAME, none with no NAMES', () => {
+    it('Vigil: GUARD 4 per NAME, none with no NAMES', () => {
         const s = at(brother, 'Vigil');
         expect(foeTurn(withNames(s, 3)).next.enemyWords?.ward).toBe(eb(4) * 3);
         expect(foeTurn(s).next.enemyWords?.ward ?? 0).toBe(0);

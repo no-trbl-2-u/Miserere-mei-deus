@@ -3,7 +3,7 @@
  * `playCombatCard`.
  *
  *   · the Hammer lands a PAID attack's DEAL again, held to DEAL 16 at your body,
- *     before WARD, once a turn; the line itself runs once;
+ *     before GUARD, once a turn; the line itself runs once;
  *   · a refused second die spends nothing;
  *   · the Habit lands the turn's first FREE line of an Attack or Skill twice,
  *     pays its costs once, and deadens a rolled gold die's mana face.
@@ -154,20 +154,19 @@ describe('the Cradle Hammer: the second landing and its cap', () => {
         expect(deals(paid(marked).events)).toEqual([20, 16]);
     });
 
-    it('lets WARD soak its share of each landing', () => {
+    it('lets GUARD soak its share of each landing', () => {
         const played = paid(fight({ hand: ['test-forfeit'], hammer: true, ward: 20 }));
         expect(deals(played.events)).toEqual([12]);
         expect(of(played.events, 'iron-fired')[0].amount).toBe(12);
     });
 
-    it('lets VULNERABLE\'s part of a capped landing past WARD, as it passes the first', () => {
+    it('GUARD stops VULNERABLE\'s part of both landings', () => {
         const state = fight({ hand: ['test-forfeit'], hammer: true, ward: 100 });
         const vulnerable = { ...state, enemy: { ...state.enemy, effects: [{ effectId: 'debuff_vulnerable', remainingDuration: 2, intensity: 50, appliedAt: 1, tier: 1 as const }] } };
-        // DEAL 16 lands as 24, 8 of it VULNERABLE's. Held to 16, the second landing keeps the same third.
-        expect(deals(paid(vulnerable).events)).toEqual([8, 6]);
+        expect(deals(paid(vulnerable).events)).toEqual([]);
     });
 
-    it('works on the grey Strike, once through WARD', () => {
+    it('works on the grey Strike, once through GUARD', () => {
         const played = paid(fight({ hand: ['grey-strike'], hammer: true }));
         expect(deals(played.events)).toEqual([5, 5]);
         expect(of(played.events, 'card-played')).toHaveLength(1);

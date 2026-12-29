@@ -159,7 +159,7 @@ describe('greedy object reproduces the pinned decision sequences', () => {
     it('seed 11 vs FloatEye: a status victory', () => {
         const r = runOneEncounter(loadout(MIX), FloatEye, 11, 'greedy');
         expect({ outcome: r.outcome, rounds: r.rounds, plays: r.plays, statusPlays: r.statusPlays })
-            .toEqual({ outcome: 'victory', rounds: 5, plays: 23, statusPlays: 5 });
+            .toEqual({ outcome: 'victory', rounds: 5, plays: 24, statusPlays: 5 });
         expect(r.cardUsage['grey-word']).toEqual({
             cardId: 'grey-word', plays: 6, bottomPlays: 5, topPlays: 1, statusLands: 5, discards: 0,
         });

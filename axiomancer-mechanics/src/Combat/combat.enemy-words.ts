@@ -1,11 +1,10 @@
 /**
  * ENEMY WORDS: the soak and cut helpers every damage and GUARD site shares.
  *
- *   WARD n        the foe's GUARD: it soaks your DEALs before its VITAE, and
- *                 is gone at the start of the foe's next turn. Only the part
- *                 of a DEAL before VULNERABLE meets it, so VULNERABLE's extra
- *                 always gets through; LEECH, INFERNO, STORM and every other
- *                 plain VITAE loss skip it.
+ *   GUARD n       the foe's GUARD (`ward` in state): it stops your DEALs before
+ *                 its VITAE, VULNERABLE's extra included, and is gone at the
+ *                 start of the foe's next turn. LEECH, INFERNO, STORM and
+ *                 every other plain VITAE loss skip it.
  *   BRINE n       each GUARD you gain is cut by n (never below 0) until the
  *                 end of your next turn.
  *
@@ -31,25 +30,24 @@ export function wordsOf(state: Pick<CombatEncounterState, 'enemyWords'>): EnemyW
 }
 
 /**
- * WARD meets one DEAL. `preVuln` is the hit before VULNERABLE, `dealt` after
- * it; WARD soaks at most `min(preVuln, dealt)`, so VULNERABLE's extra passes.
- * Returns the VITAE the hit still deals, what WARD soaked and the WARD left.
+ * The foe's GUARD meets one DEAL, `dealt` sized after VULNERABLE. Returns the
+ * VITAE the hit still deals, what was soaked and the GUARD left.
  */
-export function wardSoak(ward: number, preVuln: number, dealt: number): { dealt: number; soaked: number; ward: number } {
-    const soaked = Math.max(0, Math.min(ward, preVuln, dealt));
+export function wardSoak(ward: number, dealt: number): { dealt: number; soaked: number; ward: number } {
+    const soaked = Math.max(0, Math.min(ward, dealt));
     return { dealt: dealt - soaked, soaked, ward: ward - soaked };
 }
 
 /**
- * Applies WARD to one DEAL on the encounter: returns the hit left and the
- * state with the WARD spent, pushing a `soaked` event when it took any.
+ * Applies the foe's GUARD to one DEAL on the encounter: returns the hit left and the
+ * state with the GUARD spent, pushing a `soaked` event when it took any.
  */
 export function soakDealWithWard(
-    state: CombatEncounterState, preVuln: number, dealt: number, events: CombatEvent[],
+    state: CombatEncounterState, dealt: number, events: CombatEvent[],
 ): { state: CombatEncounterState; dealt: number } {
     const words = state.enemyWords;
     if (!words || words.ward <= 0 || dealt <= 0) return { state, dealt };
-    const r = wardSoak(words.ward, preVuln, dealt);
+    const r = wardSoak(words.ward, dealt);
     if (r.soaked <= 0) return { state, dealt };
     events.push({ kind: 'enemy-word', word: 'ward', op: 'soaked', amount: r.soaked });
     return { state: { ...state, enemyWords: { ...words, ward: r.ward } }, dealt: r.dealt };

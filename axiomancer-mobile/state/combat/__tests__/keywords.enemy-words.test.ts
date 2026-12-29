@@ -14,8 +14,8 @@ const title = (id: string): string => id.charAt(0).toUpperCase() + id.slice(1);
 
 /** What each word's gloss must say its counter is. */
 const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
-    ward: /VULNERABLE, LEECH and INFERNO get past it/,
-    mend: /Counter it with burst/,
+    guard: /Prevents 1 DEAL damage per stack of GUARD/,
+    heal: /Restore VITAE equal to HEAL/,
     scour: /Lay more statuses than it can strip/,
     brine: /one big play/,
     vulnerable: /GUARD still blocks the larger hit/,
@@ -24,18 +24,18 @@ const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
     seized: /banked in the Reserve/,
     barnacle: /SACRIFICE 15 to be rid of it, or spend a body die on another card/,
     shock: /GUARD still blocks the larger hit/,
-    unbroken: /left when your turn ends, the clause pays at the start of your next turn.*Break the WARD and it pays nothing/,
+    unbroken: /left when your turn ends, the clause pays at the start of your next turn.*Break the GUARD and it pays nothing/,
 };
 
 describe('the enemy words', () => {
     it('reads the engine list of eleven', () => {
         expect([...ENEMY_KEYWORDS]).toEqual([
-            'ward', 'mend', 'scour', 'brine', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
+            'guard', 'heal', 'scour', 'brine', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
         ]);
     });
 
     it('a move line printing SHOCK or UNBROKEN opens their glosses', () => {
-        expect(keywordsInText('Drift Apart: WARD 8. UNBROKEN: SHOCK 1.')).toEqual(['Ward', 'Unbroken', 'Shock']);
+        expect(keywordsInText('Drift Apart: GUARD 8. UNBROKEN: SHOCK 1.')).toEqual(['Guard', 'Unbroken', 'Shock']);
     });
 
     for (const id of ENEMY_KEYWORDS) {
@@ -49,8 +49,8 @@ describe('the enemy words', () => {
 
     it('a foe move line printing a word opens its gloss', () => {
         expect(keywordsInText('Keening: 4 damage and BRINE 3.')).toEqual(['Brine']);
-        expect(keywordsInText('Knot Up: WARD 5 and MEND 4.')).toEqual(['Ward', 'Mend']);
-        expect(keywordsInText('Mend the Net: MEND 6 and it SCOURs one status off itself.')).toEqual(['Mend', 'Scour']);
+        expect(keywordsInText('Knot Up: GUARD 5 and HEAL 4.')).toEqual(['Guard', 'Heal']);
+        expect(keywordsInText('Mend the Net: HEAL 6 and it SCOURs one status off itself.')).toEqual(['Heal', 'Scour']);
         expect(keywordsInText('Net Throw: TANGLE 2 and BARNACLE.')).toEqual(['Tangle', 'Barnacle']);
     });
 

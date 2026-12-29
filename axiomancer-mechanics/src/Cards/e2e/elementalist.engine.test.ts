@@ -305,7 +305,7 @@ describe('the lines T voted on 2026-12-23', () => {
         expect(after.program!.exiled).toContain(idOf('P-05'));
     });
 
-    it('P-05 PAID is soaked by WARD and raised by VULNERABLE, as any DEAL', () => {
+    it('P-05 PAID is soaked by GUARD and raised by VULNERABLE, as any DEAL', () => {
         const dealt = (patch: (s: CombatEncounterState) => CombatEncounterState) => {
             const s = patch(withWeather(fight([idOf('P-05')]), { storm: 5 }));
             return s.enemy.health - play(s, 't0', true).enemy.health;

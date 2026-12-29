@@ -117,7 +117,7 @@ describe('A3 — the Wood\'s two foes play exactly their tables', () => {
         expect(bank).toMatchObject({ ward: 9, unbroken: { barnacle: 1 } });
         expect(sell!.rider).toEqual({ kind: 'inferno-both', amount: 2 });
         expect(NightSeller.phases![1]!.danger!.rider).toEqual({ kind: 'round-fee', damage: 4, cap: 24 });
-        expect(enemyPhaseKeywords(NightSeller)).toEqual(['ward', 'barnacle', 'unbroken']);
+        expect(enemyPhaseKeywords(NightSeller)).toEqual(['guard', 'barnacle', 'unbroken']);
     });
 
     it('the Root-Wife: Grasp, Graft, Bury; Harvest at 60%, Felled for Fire at 30%, and Tend joins the last loop', () => {
@@ -137,7 +137,7 @@ describe('A3 — the Wood\'s two foes play exactly their tables', () => {
         expect(RootWife.phases![1]!.danger!.rider).toEqual({ kind: 'bury-mend', mend: 5, returns: true });
         expect(RootWife.phases![2]!.danger!.rider).toEqual({ kind: 'hoard-return', damage: 4 });
         expect(RootWife.phases![2]!.moves[3]!.rider).toEqual({ kind: 'bury-mend', mend: 3 });
-        expect(enemyPhaseKeywords(RootWife)).toEqual(['ward', 'mend', 'seized', 'barnacle', 'unbroken']);
+        expect(enemyPhaseKeywords(RootWife)).toEqual(['guard', 'heal', 'seized', 'barnacle', 'unbroken']);
         expect(carriesBury(RootWife)).toBe(true);
         expect(carriesBury(NightSeller)).toBe(false);
     });
@@ -163,7 +163,7 @@ describe('the Night-Seller\'s riders (level 3)', () => {
         expect(foeTurn({ ...s, round: 5 }).lost).toBe(n3(6) + n3(2) * 2);
     });
 
-    it('Bank: WARD 9 with UNBROKEN BARNACLE 1', () => {
+    it('Bank: GUARD 9 with UNBROKEN BARNACLE 1', () => {
         const res = foeTurn(at(seller, 'Bank'));
         expect(res.lost).toBe(0);
         expect(res.next.enemyWords?.ward).toBe(n3(9));
@@ -212,7 +212,7 @@ describe('the Root-Wife\'s riders (level 3, staged as the elite she is)', () => 
         expect(again.events).not.toContainEqual(SEIZED);
     });
 
-    it('Graft: WARD 10 with UNBROKEN BARNACLE 1', () => {
+    it('Graft: GUARD 10 with UNBROKEN BARNACLE 1', () => {
         const res = foeTurn(at(wife, 'Graft'));
         expect(res.next.enemyWords?.ward).toBe(e3(10));
         expect(res.next.enemyWords?.unbroken).toMatchObject({ barnacle: 1 });
@@ -230,7 +230,7 @@ describe('the Root-Wife\'s riders (level 3, staged as the elite she is)', () => 
         expect(buriedCards(empty.next)).toBe(0);
     });
 
-    it('Harvest: MEND 5 per buried card, then they come back to your hand', () => {
+    it('Harvest: HEAL 5 per buried card, then they come back to your hand', () => {
         const s = at(wife, 'Harvest', 1);
         const hurt = { ...s, enemy: { ...s.enemy, health: 10 }, enemyRiders: { hoard: [CARD, TOP] } };
         const res = foeTurn(hurt);
@@ -253,7 +253,7 @@ describe('the Root-Wife\'s riders (level 3, staged as the elite she is)', () => 
         expect(res.next.hand.filter(h => h.cardId === TOP)).toHaveLength(1);
     });
 
-    it('Tend: MEND 3 per buried card, and the buried cards stay buried', () => {
+    it('Tend: HEAL 3 per buried card, and the buried cards stay buried', () => {
         const s = at(wife, 'Tend', 2);
         const res = foeTurn({ ...s, enemy: { ...s.enemy, health: 10 }, enemyRiders: { hoard: pile(3) } });
         expect(res.lost).toBe(0);

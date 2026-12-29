@@ -144,9 +144,9 @@ describe('A11 and A12 — the three foes play exactly the Appendix', () => {
     });
 
     it('their enemy words are the words their moves carry', () => {
-        // The hoard's WARD is a rider, shown by the hoard counter, not a move word.
+        // The hoard's GUARD is a rider, shown by the hoard counter, not a move word.
         expect(enemyPhaseKeywords(WreckPicker)).toEqual(['seized']);
-        expect(enemyPhaseKeywords(SmokehouseGutter)).toEqual(['mend', 'tangle', 'barnacle']);
+        expect(enemyPhaseKeywords(SmokehouseGutter)).toEqual(['heal', 'tangle', 'barnacle']);
         expect(enemyPhaseKeywords(TitheCollector)).toEqual(['barnacle']);
     });
 
@@ -197,7 +197,7 @@ describe('the Wreck-Picker\'s riders (level 6)', () => {
         expect(foeTurn(full).lost).toBe(n6(3) * 4);
     });
 
-    it('Hide in the Hoard: WARD 3 per hoarded card', () => {
+    it('Hide in the Hoard: GUARD 3 per hoarded card', () => {
         const s = at(picker, 'Hide in the Hoard');
         expect(foeTurn(s).next.enemyWords?.ward ?? 0).toBe(0);
         const res = foeTurn({ ...s, enemyRiders: { hoard: [CARD, CARD] } });
@@ -229,7 +229,7 @@ describe('the Smokehouse Gutter\'s riders (level 6)', () => {
         ...s, program: { ...initProgramLedger(), el: { ...initElementState(), infFoe, infShared } },
     });
 
-    it('Smoke Lash: 6, plus the INFERNO on it, and it gains that much WARD', () => {
+    it('Smoke Lash: 6, plus the INFERNO on it, and it gains that much GUARD', () => {
         const s = at(gutter, 'Smoke Lash');
         expect(threatHits(s)).toEqual([n6(6)]);
         const lit = burning(s, 3, 2);
@@ -256,7 +256,7 @@ describe('the Smokehouse Gutter\'s riders (level 6)', () => {
         expect(liens(foeTurn(s).next)).toBe(1);
     });
 
-    it('Hang to Cure: MEND 8, but it is VULNERABLE 25% next turn', () => {
+    it('Hang to Cure: HEAL 8, but it is VULNERABLE 25% next turn', () => {
         const s = at(gutter, 'Hang to Cure');
         const hurt = { ...s, enemy: { ...s.enemy, health: Math.floor(s.enemy.maxHealth / 2) } };
         const res = foeTurn(hurt);
@@ -306,7 +306,7 @@ describe('the Tithe-Collector\'s riders (level 5, elite)', () => {
         expect(foeTurn(withConviction(s, 1)).next.conviction).toBe(0);
     });
 
-    it('Ledger Shield: WARD equal to twice your Conviction', () => {
+    it('Ledger Shield: GUARD equal to twice your Conviction', () => {
         const s = at(collector, 'Ledger Shield');
         expect(foeTurn(withConviction(s, 3)).next.enemyWords?.ward).toBe(6);
         expect(foeTurn(s).next.enemyWords?.ward ?? 0).toBe(0);
@@ -332,7 +332,7 @@ describe('the Tithe-Collector\'s riders (level 5, elite)', () => {
         expect(threatHits(withConviction({ ...s, hand }, 4))).toEqual([e5(6) + e5(2)]);
     });
 
-    it('Foreclose: takes all your Conviction, then 2 damage and WARD 2 for each point taken', () => {
+    it('Foreclose: takes all your Conviction, then 2 damage and GUARD 2 for each point taken', () => {
         const s = at(collector, 'Foreclose', 2);
         const rich = withConviction(s, 3);
         expect(threatHits(rich)).toEqual([e5(2) * 3]);

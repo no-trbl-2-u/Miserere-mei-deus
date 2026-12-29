@@ -46,7 +46,7 @@ import {
 } from '@/state/presenters/deck.engine';
 
 const BLOW = 'grey-strike';
-const WARD = 'grey-ward';
+const GUARD = 'grey-ward';
 const WORD = 'grey-word';
 
 /** A run state carrying exactly this deck (`knownCards` plus rewards). */
@@ -83,13 +83,13 @@ describe('selectDeckViewModel: an upgraded card', () => {
 
 describe('selectDeckViewModel: the deck it shows', () => {
     it('lists the cards the run actually carries', () => {
-        const vm = selectDeckViewModel(runWith([BLOW, WARD, WORD]));
+        const vm = selectDeckViewModel(runWith([BLOW, GUARD, WORD]));
 
         expect(vm.empty).toBe(false);
         expect(vm.distinctCards).toBe(3);
         expect(vm.totalCards).toBe(3);
         expect(vm.groups.flatMap((g) => g.cards).map((c) => c.cardId).sort()).toEqual(
-            [BLOW, WORD, WARD].sort(),
+            [BLOW, WORD, GUARD].sort(),
         );
     });
 
@@ -97,12 +97,12 @@ describe('selectDeckViewModel: the deck it shows', () => {
         // A deckbuilder's copy counts are load-bearing — `buildCombatDeck`
         // preserves them deliberately. A deck screen that collapsed them would lie
         // about the deck the next fight deals.
-        const vm = selectDeckViewModel(runWith([BLOW, BLOW, BLOW, WARD]));
+        const vm = selectDeckViewModel(runWith([BLOW, BLOW, BLOW, GUARD]));
 
         expect(vm.totalCards).toBe(4);
         expect(vm.distinctCards).toBe(2);
         expect(findCard(vm, BLOW).count).toBe(3);
-        expect(findCard(vm, WARD).count).toBe(1);
+        expect(findCard(vm, GUARD).count).toBe(1);
     });
 
     it('includes reward cards, which stack on top of the known-card base', () => {
@@ -116,7 +116,7 @@ describe('selectDeckViewModel: the deck it shows', () => {
     it('shows exactly what buildCombatDeck would deal', () => {
         // The one invariant that makes this screen trustworthy: its total is
         // the engine's deck length, not a recount of something adjacent.
-        const state = runWith([BLOW, BLOW, WARD, WORD], [WORD]);
+        const state = runWith([BLOW, BLOW, GUARD, WORD], [WORD]);
         const player = (state as unknown as { player: Character }).player;
 
         expect(selectDeckViewModel(state).totalCards).toBe(buildCombatDeck(player).length);
@@ -136,7 +136,7 @@ describe('selectDeckViewModel: the deck it shows', () => {
 
 describe('selectDeckViewModel: grouping by card type', () => {
     it('sorts a card into the group its engine card type names', () => {
-        const vm = selectDeckViewModel(runWith([BLOW, WARD, WORD]));
+        const vm = selectDeckViewModel(runWith([BLOW, GUARD, WORD]));
 
         expect(vm.groups.map((g) => g.key)).toEqual(['attack', 'skill', 'spell']);
         expect(vm.groups.map((g) => g.label)).toEqual(['ATTACKS', 'SKILLS', 'SPELLS']);
@@ -149,7 +149,7 @@ describe('selectDeckViewModel: grouping by card type', () => {
     });
 
     it('gives each group a title-case tab word, never the capitals', () => {
-        const vm = selectDeckViewModel(runWith([BLOW, WARD, WORD]));
+        const vm = selectDeckViewModel(runWith([BLOW, GUARD, WORD]));
 
         expect(vm.groups.map((g) => g.title)).toEqual(['Attacks', 'Skills', 'Spells']);
         for (const group of vm.groups) {
@@ -173,7 +173,7 @@ describe('selectDeckViewModel: grouping by card type', () => {
 
 describe('selectDeckViewModel: rarity (D4)', () => {
     it('agrees with the shared rarity module for every card in the deck', () => {
-        const ids = [BLOW, WARD, WORD];
+        const ids = [BLOW, GUARD, WORD];
         const vm = selectDeckViewModel(runWith(ids));
 
         for (const id of ids) {
@@ -183,7 +183,7 @@ describe('selectDeckViewModel: rarity (D4)', () => {
     });
 
     it('carries all three legs of the signal, so colour is never alone', () => {
-        const vm = selectDeckViewModel(runWith([BLOW, WARD, WORD]));
+        const vm = selectDeckViewModel(runWith([BLOW, GUARD, WORD]));
 
         for (const card of vm.groups.flatMap((g) => g.cards)) {
             expect(card.rarity.label.length).toBeGreaterThan(0);
@@ -196,7 +196,7 @@ describe('selectDeckViewModel: rarity (D4)', () => {
     });
 
     it('tallies rarity and accounts for every copy', () => {
-        const vm = selectDeckViewModel(runWith([BLOW, BLOW, WARD, WORD]));
+        const vm = selectDeckViewModel(runWith([BLOW, BLOW, GUARD, WORD]));
 
         expect(vm.rarityTally.map((r) => r.band)).toEqual(['common']);
         expect(vm.rarityTally.reduce((sum, r) => sum + r.count, 0)).toBe(vm.totalCards);
@@ -217,7 +217,7 @@ describe('selectDeckViewModel: rarity (D4)', () => {
 
 describe('selectDeckViewModel: printed text is shared, not forked', () => {
     it('prints exactly what the combat detail presenter prints for the same card', () => {
-        const ids = [BLOW, WARD, WORD];
+        const ids = [BLOW, GUARD, WORD];
         const vm = selectDeckViewModel(runWith(ids));
 
         for (const id of ids) {
@@ -235,7 +235,7 @@ describe('selectDeckViewModel: printed text is shared, not forked', () => {
     });
 
     it('never invents a number — every printed line is non-empty or absent', () => {
-        const vm = selectDeckViewModel(runWith([BLOW, WARD, WORD, WORD]));
+        const vm = selectDeckViewModel(runWith([BLOW, GUARD, WORD, WORD]));
 
         for (const card of vm.groups.flatMap((g) => g.cards)) {
             expect(card.freeText.length).toBeGreaterThan(0);
@@ -250,7 +250,7 @@ describe('selectDeckViewModel: printed text is shared, not forked', () => {
 
 describe('selectDeckViewModel: flavor', () => {
     it("carries the card's authored prose verbatim", () => {
-        const ids = [BLOW, WARD, WORD];
+        const ids = [BLOW, GUARD, WORD];
         const vm = selectDeckViewModel(runWith(ids));
 
         for (const id of ids) {
@@ -277,7 +277,7 @@ describe('selectDeckViewModel: flavor', () => {
 describe('selectDeckViewModel: colour tally', () => {
     it('counts every copy and orders most-carried first', () => {
         const vm = selectDeckViewModel(
-            runWith([BLOW, BLOW, WARD, WORD]),
+            runWith([BLOW, BLOW, GUARD, WORD]),
         );
         const counts = vm.stanceTally.map((s) => s.count);
 
@@ -320,13 +320,13 @@ describe('selectDeckViewModel: empty and edge states', () => {
 
 describe('selectDeckViewModel: purity', () => {
     it('returns a deep-equal VM for the same input twice', () => {
-        const state = runWith([BLOW, WARD, WORD]);
+        const state = runWith([BLOW, GUARD, WORD]);
 
         expect(selectDeckViewModel(state)).toEqual(selectDeckViewModel(state));
     });
 
     it('does not mutate the state it was handed', () => {
-        const state = runWith([BLOW, BLOW, WARD]);
+        const state = runWith([BLOW, BLOW, GUARD]);
         const snapshot = JSON.stringify(state);
 
         selectDeckViewModel(state);

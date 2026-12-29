@@ -288,7 +288,7 @@ describe('selectTooltipContentFor', () => {
         it('returns the registry gloss for a registry keyword', () => {
             const content = selectTooltipContentFor('card-keyword', 'Guard', EMPTY_STATE);
             expect(content?.title).toBe('GUARD');
-            expect(content?.body).toContain('Unused Guard is lost');
+            expect(content?.body).toContain('Fades at the start of your next turn');
         });
 
         it('returns null for an unknown or empty keyword', () => {

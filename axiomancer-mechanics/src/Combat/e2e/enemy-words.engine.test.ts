@@ -2,10 +2,10 @@
  * Hermetic E2E — enemy words, parts 1 and 2 (phases EN1d and EN1e, acceptance A7 and A8).
  *
  * Each word a `phases` foe's move can carry, and the counter its gloss names:
- *   · WARD n: the foe's GUARD. It soaks your DEALs (FREE, PAID, a program
+ *   · GUARD n: the foe's GUARD. It soaks your DEALs (FREE, PAID, a program
  *     DEAL, TETHER) before its VITAE, the part before VULNERABLE only, and is
  *     gone at the start of the foe's next turn. A plain VITAE loss skips it.
- *   · MEND n: the foe heals n, never past its max.
+ *   · HEAL n: the foe heals n, never past its max.
  *   · SCOUR n: the foe strips n statuses off itself, the last one included:
  *     its LEECH, then its INFERNO, then its STORM, then its newest affliction.
  *   · BRINE n: each GUARD you gain is cut by n until the end of your next turn.
@@ -133,16 +133,16 @@ it('the fixture player is at neutral stats, so a printed number is the number', 
 describe('the eleven words are the enemy keywords', () => {
     it('ENEMY_KEYWORDS names the six, then TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN', () => {
         expect([...ENEMY_KEYWORDS]).toEqual([
-            'ward', 'mend', 'scour', 'brine', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
+            'guard', 'heal', 'scour', 'brine', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
         ]);
     });
 
     it('a move reports the words its fields carry, and a foe the words of all its moves', () => {
         const move: EnemyMove = { name: 'Knot Up', kind: 'defend', text: 'x', ward: 5, enemyHeal: 4 };
-        expect(moveKeywords(move)).toEqual(['ward', 'mend']);
+        expect(moveKeywords(move)).toEqual(['guard', 'heal']);
         expect(moveKeywords(FILLER)).toEqual([]);
         const e = foe([move, { name: 'Latch', kind: 'attack', text: 'x', damage: 4, leech: 2 }]);
-        expect(enemyPhaseKeywords(e)).toEqual(['ward', 'mend', 'leech']);
+        expect(enemyPhaseKeywords(e)).toEqual(['guard', 'heal', 'leech']);
     });
 
     it('every word number but VULNERABLE scales with level like damage', () => {
@@ -164,10 +164,10 @@ describe('the eleven words are the enemy keywords', () => {
     });
 });
 
-describe('WARD', () => {
-    const LOCK: EnemyMove = { name: 'Lock the Brake', kind: 'defend', text: 'WARD 8.', ward: 8 };
+describe('GUARD', () => {
+    const LOCK: EnemyMove = { name: 'Lock the Brake', kind: 'defend', text: 'GUARD 8.', ward: 8 };
 
-    it('the foe gains its WARD when the move fires', () => {
+    it('the foe gains its GUARD when the move fires', () => {
         const r = foeTurn(open(foe([LOCK])));
         expect(r.state.enemyWords?.ward).toBe(8);
         expect(words(r.events)).toContainEqual({ kind: 'enemy-word', word: 'ward', op: 'gained', amount: 8 });
@@ -198,14 +198,18 @@ describe('WARD', () => {
         expect(prog.state.enemyWords?.ward).toBe(0);
     });
 
-    it('VULNERABLE skips it: only the hit before VULNERABLE meets the WARD', () => {
+    it('stops VULNERABLE\'s extra too: GUARD 15, hit for 10 at VULNERABLE 50%, loses 0', () => {
         let s = yourTurn(foeTurn(open(foe([LOCK]))).state, ['ew-hit-10']).state;
-        s = { ...s, enemy: { ...s.enemy, effects: [{ effectId: 'debuff_vulnerable', remainingDuration: 3, intensity: 50, appliedAt: 1, tier: 1 as const }] } };
+        s = {
+            ...s,
+            enemyWords: { ...s.enemyWords!, ward: 15 },
+            enemy: { ...s.enemy, effects: [{ effectId: 'debuff_vulnerable', remainingDuration: 3, intensity: 50, appliedAt: 1, tier: 1 as const }] },
+        };
         const hp = s.enemy.health;
         const r = play(s, 'h0');
-        // 10 before VULNERABLE, 15 after: WARD 8 takes 8 of the 10, the extra 5 passes.
-        expect(hp - r.state.enemy.health).toBe(7);
-        expect(wardSoak(8, 10, 15)).toEqual({ dealt: 7, soaked: 8, ward: 0 });
+        expect(r.state.enemy.health).toBe(hp);
+        expect(r.state.enemyWords?.ward).toBe(0);
+        expect(wardSoak(15, 15)).toEqual({ dealt: 0, soaked: 15, ward: 0 });
     });
 
     it('a plain VITAE loss (not a DEAL) skips it', () => {
@@ -224,9 +228,9 @@ describe('WARD', () => {
     });
 });
 
-describe('MEND', () => {
+describe('HEAL', () => {
     it('the foe heals n, never past its max', () => {
-        const mend: EnemyMove = { name: 'Mend the Net', kind: 'defend', text: 'MEND 6.', enemyHeal: 6 };
+        const mend: EnemyMove = { name: 'Mend the Net', kind: 'defend', text: 'HEAL 6.', enemyHeal: 6 };
         const hurt = foeTurn(open(foe([mend], { health: 900 })));
         expect(hurt.state.enemy.health).toBe(906);
         expect(hurt.events).toContainEqual({ kind: 'enemy-healed', enemyId: 'enemy-en1d-fixture', source: 'THREAT', amount: 6 });

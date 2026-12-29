@@ -93,7 +93,7 @@ describe('A15 — the Cave Choir plays exactly the Appendix', () => {
         expect(choir.maxHealth).toBe(enemyVitae(5, 'elite'));
         const words = new Set((CaveChoir.phases ?? []).flatMap(p => [...p.moves, ...(p.danger ? [p.danger] : [])])
             .flatMap(m => moveKeywords(m)));
-        expect([...words].sort()).toEqual(['barnacle', 'seized', 'tangle', 'ward']);
+        expect([...words].sort()).toEqual(['barnacle', 'guard', 'seized', 'tangle']);
     });
 
     it('crosses its 60% line into Toll for the Drowned and its 30% line into the Amen, one per turn', () => {
@@ -154,7 +154,7 @@ describe('the two DANGERs', () => {
         expect(next.state.enemyWords?.undertowAlso).toBeUndefined();
     });
 
-    it('the Amen spends every VERSE: 3 damage per VERSE, and it MENDs the same', () => {
+    it('the Amen spends every VERSE: 3 damage per VERSE, and it HEALs the same', () => {
         const s = withVerse(at('Amen', 2), 5);
         const hurt = { ...s, enemy: { ...s.enemy, health: Math.floor(s.enemy.maxHealth * 0.25) } };
         expect(threatHits(hurt)).toEqual([5 * s5(3)]);
@@ -181,7 +181,7 @@ describe('the Antiphon answers your last turn (UNKNOWN)', () => {
         expect(s.threatPhases[s.currentPhaseIndex]!.enemyMove).toMatchObject({ name: 'Antiphon', kind: 'unknown' });
     });
 
-    it('you attacked: it answers with The Pews (WARD 10, no hit, no VERSE)', () => {
+    it('you attacked: it answers with The Pews (GUARD 10, no hit, no VERSE)', () => {
         const s = withVerse({ ...at('Antiphon', 2), directDamageDealt: 7, enemyRiders: { dealtMark: 3 } }, 2);
         expect(antiphonAnswer(s)).toBe('pews');
         expect(threatHits(s)).toEqual([]);

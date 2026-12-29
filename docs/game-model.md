@@ -251,7 +251,7 @@ rules.
 - **Cradle Hammer** (`second-die`): your hand fills to 4
   (`SECOND_DIE_FEWER` = 1). Once a turn an Attack's PAID line with a DEAL
   takes a second die under the Color Law, and the card's DEAL lands again, at
-  most `HAMMER_SECOND_DEAL_CAP` = 16 scaled by body, before WARD. The rest of
+  most `HAMMER_SECOND_DEAL_CAP` = 16 scaled by body, before GUARD. The rest of
   the line happens once; only the first die fires its special and moves the
   chain.
 - **Wreck-Salvor's Harness** (`big-hand`): your hand fills to 6
@@ -283,7 +283,10 @@ rules.
   INFERNO; no BLIZZARD). Lee Shore is refused with no GUARD to turn into
   THORNS and Stand the Tide while your GUARD is already held; Borrowed Light
   never is.
-- **GUARD** resets to 0 after each threat phase.
+- **GUARD** prevents DEAL damage one for one, on either side, VULNERABLE's
+  extra included. What is left fades at the start of its owner's next turn:
+  yours after an UNBROKEN payout has met it and before that turn's Globals add
+  any, unless a card keeps it (`guardFading`).
 - **The program ledger** (`CombatEncounterState.program`) exists only when
   the deck holds a trial card: Globals in play with their turns left,
   EXILED cards, the turn's WAIVE and doubling, TETHER and LEECH on the foe,
@@ -305,20 +308,20 @@ rules.
   keeps the deck path above.
 - **The telegraph names a kind, not a number.** For a `phases` foe the
   intent is ATTACK, DEFEND, STATUS, DANGER or UNKNOWN, with the move's name
-  and no damage, WARD or stack number anywhere on the board. A DANGER move's
+  and no damage, GUARD or stack number anywhere on the board. A DANGER move's
   name shows only once the foe is in the defeat ledger
   (`codex.defeatedEnemies`, written on a win, spared or finished); before that the
   DANGER icon shows with no name, and it stays unnamed when it fires.
-- **Enemy words (D116).** A foe's move may carry the enemy words (WARD,
-  MEND and SCOUR count as one, then BRINE, TANGLE, SEIZED, BARNACLE, SHOCK,
+- **Enemy words (D116).** A foe's move may carry the enemy words (GUARD,
+  HEAL and SCOUR count as one, then BRINE, TANGLE, SEIZED, BARNACLE, SHOCK,
   UNBROKEN), and may land the player's own VULNERABLE and LEECH on you. Each is a field on
   `EnemyMove` with a counter its gloss names
   (`Enemy/enemy-keywords.ts`, resolved in `Combat/combat.enemy-words.ts` and
   `combat.enemy-words.resolve.ts`). They land after the move's hits.
-  - **WARD n** is the foe's GUARD: it soaks your DEALs before its VITAE and
-    is gone at the start of its next turn. Counter: VULNERABLE, LEECH and
-    INFERNO get past it.
-  - **MEND n** heals the foe. Counter: burst.
+  - **GUARD n** is the same GUARD as yours: it stops your DEALs before the
+    foe's VITAE, VULNERABLE's extra included, and is gone at the start of its
+    next turn. Counter: LEECH, INFERNO and STORM get past it.
+  - **HEAL n** restores the foe's VITAE. Counter: burst.
   - **SCOUR n** strips n statuses off the foe, the last one too. Counter:
     lay more statuses than it can strip.
   - **BRINE n** cuts each GUARD you gain until the end of your next turn.
@@ -345,14 +348,14 @@ rules.
     turns; a new SHOCK resets the turns to 3 and adds to n. It works on either
     side, and only foes place it so far. Counter: GUARD still blocks the larger
     hit. A count, not scaled with level.
-  - **UNBROKEN** is a clause on a WARD move (`EnemyMove.unbroken`: hits, SHOCK
-    or BARNACLE). If any of the WARD is left when your turn ends (read at the
-    start of the foe's turn, before WARD fades), the clause is held and pays at
+  - **UNBROKEN** is a clause on a GUARD move (`EnemyMove.unbroken`: hits, SHOCK
+    or BARNACLE). If any of the GUARD is left when your turn ends (read at the
+    start of the foe's turn, before that GUARD fades), the clause is held and pays at
     the start of your next turn, whether or not the foe got to act in between;
-    broken WARD pays nothing, and a partly broken WARD pays in full. Its hits
-    are DEALs: SHOCK adds to them, BLIZZARD cuts them, and the GUARD the foe's
-    turn left, then BARRIER, soak them. A foe dead before your turn starts pays
-    nothing. Counter: break the WARD.
+    broken GUARD pays nothing, and a partly broken GUARD pays in full. Its hits
+    are DEALs: SHOCK adds to them, BLIZZARD cuts them, and the GUARD left from the foe's
+    turn, then BARRIER, soak them. A foe dead before your turn starts pays
+    nothing. Counter: break the GUARD.
   A foe-only counter (the Tithe-Collector's LEDGER, a hoard, the Beaconward's
   SIGNAL) is fight state
   on the pane, not a word. Every foe in the library but the Death Beholder
@@ -367,7 +370,7 @@ rules.
   (`pledge`, outside the player library, not a Curse): FREE is GUARD 6 and
   DEAL 6 and DEBT +1; PAID takes any die and DEBT -1, never below 0; unplayed
   it holds its slot, and it can be scrapped. The DEBT riders
-  (`combat.enemy-riders.ts`): +damage or +WARD per DEBT, DEBT +1 per Pledge
+  (`combat.enemy-riders.ts`): +damage or +GUARD per DEBT, DEBT +1 per Pledge
   in hand, a hit per DEBT that then halves it, and a last DANGER that hits
   per DEBT or, at DEBT 0, leaves the foe VULNERABLE instead.
 - **Escalation:** enemy damage rises `THREAT_ESCALATION_PER_ROUND` = 0.22 per
@@ -436,7 +439,7 @@ foes, the cut ones that stay for the other regions, the Charcoal Wood's own
 three (its two and its lord), the Beacon Crags' own three (its two and its lord), the Lantern Deep's own
 three (its two and its lord, the Act Boss), and the Death Beholder, placed on no map.
 Every one but the Death Beholder carries enemy words on its phase moves
-(`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
+(`ENEMY_KEYWORDS` lists eleven ids: GUARD, HEAL, SCOUR, BRINE, VULNERABLE, LEECH,
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
 reads a foe's words back). The wandering pool draws the Chapter 1 normals;
 elites and bosses are pinned per node. Past the Breakwater the pins are:
@@ -472,16 +475,16 @@ levels under each lord; their numbers were set against a player at the lord's le
   cave draws the Cave Choir, the Tithe-Collector or Saltwick Swarm, a third each.
 - **Saltwick Swarm:** level 5, an elite with three HP phases (60% and 30% lines;
   MV1d), drawn at the sea cave. Many Stings (1 damage, 5 hits), Drift Apart
-  (WARD 8; UNBROKEN: SHOCK 1) and Static Bloom (SHOCK 2) make the loop: SHOCK
+  (GUARD 8; UNBROKEN: SHOCK 1) and Static Bloom (SHOCK 2) make the loop: SHOCK
   adds to every hit, so Many Stings after a Static Bloom lands 15. Its DANGERs
   are Drown in Light (3 damage per card in your hand, then TANGLE 2) and The
   Whole Bloom (a hit of 2 per card in your discard, none with an empty discard).
   It is in no wandering pool.
 - **The Wreckmaster:** level 8, the keep causeway's elite with the Tide-Gate
   (`bw-w5`), three HP phases (MV1d). Sabre and Pistol (7, +4 if you played 3+
-  cards), Riposte (WARD 10; UNBROKEN: DEAL 4 twice) and Press-Ganged (steals a
+  cards), Riposte (GUARD 10; UNBROKEN: DEAL 4 twice) and Press-Ganged (steals a
   banked die, or TANGLE 2). Reload Under Fire (TANGLE 3, 2 BARNACLE) at 60%;
-  Take the Colours (takes up to 4 Conviction, WARD 4 per point, BARNACLE 1) at 30%.
+  Take the Colours (takes up to 4 Conviction, GUARD 4 per point, BARNACLE 1) at 30%.
 - **Quay-Crab, Coralback and Bilge-Stalker:** normals with two HP phases (the
   DANGER at 30%; MV1d), each with attack, defend and status moves of its own.
   The Quay-Crab: Pincer, Shell Up (UNBROKEN: BARNACLE), Grip (SEIZED on the body
@@ -496,7 +499,7 @@ levels under each lord; their numbers were set against a player at the lord's le
   skipped. Its Shutter puts it Dark (in phase 2 every other time, relit the
   time between), its 60% DANGER Lure Light relights it, and its 30% DANGER The
   Lamp Goes Out leaves it Dark for the fight. The Wrecker's Bait telegraphs
-  UNKNOWN and reads your GUARD as your turn ends: GUARD up and it takes WARD,
+  UNKNOWN and reads your GUARD as your turn ends: GUARD up and it takes GUARD,
   none and it hits. A BAIT chip stands on its pane while the Bait is next.
 - **The Toll-Keeper and the Tide-Gate:** the Tide-Gate is a level 8 elite with three HP phases
   (EN1l), drawn 50/50 with the Wreckmaster at the keep causeway (`bw-w5`). The Toll-Keeper is
@@ -512,23 +515,23 @@ levels under each lord; their numbers were set against a player at the lord's le
 - **The Tallyman and the Lampwright:** the Lantern Deep's own (spec 321). The
   Tallyman is a two-phase normal at the mushroom forest (`ld-11`): Chalk (5,
   +2 per Pledge in your hand), Advance (a Pledge into your hand) and Close the
-  Book (WARD 8; UNBROKEN: BARNACLE 1); at 30% Call It In hits 5 per Pledge you
+  Book (GUARD 8; UNBROKEN: BARNACLE 1); at 30% Call It In hits 5 per Pledge you
   played this fight, FREE or PAID (the count stands on his pane). He keeps no
   DEBT. The Lampwright is a three-phase elite drawn per run against the Green
   Jelly at the central aqueduct (`ld-8`, `LD_ELITE_DRAWS`): Hammer (8), Quench
-  (WARD 12, hot: until his next turn each DEAL the WARD soaks costs you 2
+  (GUARD 12, hot: until his next turn each DEAL the GUARD soaks costs you 2
   VITAE, past your GUARD, and can kill you) and Stamp (SHOCK 2); Pour the
   Cradle (INFERNO 4 on both) at 60%, Number It (10, +3 per status on him: each
   affliction, his LEECH, INFERNO, BLIZZARD and STORM) at 30%.
 - **The Rimed Climber:** the Beacon Crags' normal at the arch bridge (`bc-11`),
   two HP phases. Ice-Axe (7, +3 if you gained no GUARD this turn; GUARD a held
-  GUARD carried in does not count), Rope Up (WARD 8; UNBROKEN: SHOCK 1) and
+  GUARD carried in does not count), Rope Up (GUARD 8; UNBROKEN: SHOCK 1) and
   Whiteout (BRINE 2); its 30% DANGER, Fall Together, hits for a quarter of the
   VITAE it is missing, then it loses a tenth of its own (never the last).
 - **The Lightless Brother:** the Beacon Crags' elite, drawn 50/50 against the
   Green Jelly at the ruined chapel (`bc-8`, `BC_ELITE_DRAWS`), three HP
   phases. Read a Name adds 1 to his NAMES (the Cave Choir's VERSE state, shown
-  on his pane as Names), Vigil is WARD 4 per NAME and Snuff hits 6, +2 per
+  on his pane as Names), Vigil is GUARD 4 per NAME and Snuff hits 6, +2 per
   NAME, and SCOURs 1 when you have a status on him. His 60% DANGER, Put Down
   What You Carry, is TANGLE 3 and SEIZED on your heart die; his 30% DANGER, The
   Youngest Name Last, hits 4 per NAME, then the NAMES clear.
@@ -538,7 +541,7 @@ levels under each lord; their numbers were set against a player at the lord's le
   his pane, `enemyRiders.signal`, from 0) rises 1 at the start of his turn if
   you paid 3 or more dice on your turn before it (`SIGNAL_PAID_DICE`; each
   `die-spent` of a card play counts, FREE lines count nothing). Light the
-  Beacon hits 6, +4 per SIGNAL; Watch the Stair is WARD 11, UNBROKEN: SHOCK 1;
+  Beacon hits 6, +4 per SIGNAL; Watch the Stair is GUARD 11, UNBROKEN: SHOCK 1;
   Have You Seen Him telegraphs UNKNOWN and takes your newest banked Reserve
   die, or with none banked raises SIGNAL 1. His DANGERs: The Glass Turns
   (75%, SIGNAL +2 and SHOCK 2), Fire on the Stair (50%, 8 per SIGNAL, then
@@ -546,32 +549,32 @@ levels under each lord; their numbers were set against a player at the lord's le
   his last phase loops Light the Beacon twice, then Have You Seen Him.
 - **The Night-Seller:** the Charcoal Wood's normal at the rock chapel (`cw-16`)
   and the east cave (`cw-19`), two HP phases. Rake the Clamp (6, +2 for every
-  round past the third), Bank (WARD 9; UNBROKEN: BARNACLE 1) and Sell the Night
+  round past the third), Bank (GUARD 9; UNBROKEN: BARNACLE 1) and Sell the Night
   (INFERNO 2 on both sides); its 30% DANGER, The Morning Fee, hits 4 for every
   round so far, at most 24. A long fight costs more.
 - **The Root-Wife:** the Charcoal Wood's elite, drawn 50/50 against the Green
   Jelly at the root graveyard (`cw-12`, `CW_ELITE_DRAWS`), three HP phases.
   Grasp (6; if it gets through your GUARD, SEIZED on your body die), Graft
-  (WARD 10; UNBROKEN: BARNACLE 1) and Bury (the top card of your discard is
+  (GUARD 10; UNBROKEN: BARNACLE 1) and Bury (the top card of your discard is
   buried in her: the hoard's state, shown on her pane as Buried). Her 60%
-  DANGER, Harvest, MENDs 5 per buried card and gives them back to your hand;
+  DANGER, Harvest, HEALs 5 per buried card and gives them back to your hand;
   her 30% DANGER, Felled for Fire, hits 4 per buried card and gives them back;
-  her last loop adds Tend (MEND 3 per buried card).
+  her last loop adds Tend (HEAL 3 per buried card).
 - **The Collier (Absalom Tarr):** the Charcoal Wood's lord at the Wayside Cross
   (`cw-17`, pinned at its door level), a boss with four HP phases (75%, 50% and
-  25%) and 176 VITAE at level 8. His loop is Bank the Kiln (WARD 15; UNBROKEN:
-  BARNACLE 1), Rake (7, +4 if his WARD held through your last turn) and Look (he
+  25%) and 176 VITAE at level 8. His loop is Bank the Kiln (GUARD 15; UNBROKEN:
+  BARNACLE 1), Rake (7, +4 if his GUARD held through your last turn) and Look (he
   takes VULNERABLE 50% for 1 turn; SEIZED on your mind die). His DANGERs are
   Smother (TANGLE 2, INFERNO 3 on both sides), Her Shoes on the Step (3 for each
   card in your discard; the third loop is Look, Rake, Rake) and Only the Looking
-  (17, or 25 with no GUARD up; the last loop is Rake, Look, no more WARD).
+  (17, or 25 with no GUARD up; the last loop is Rake, Look, no more GUARD).
 - **The Creditor (Obadiah Strand):** the Lantern Deep's lord and the Act Boss
   (`actBoss`) at the Ruined City (`ld-16`, pinned at its door level), four HP
   phases (75%, 50%, 25%) and 273 VITAE at level 8. DEBT opens at 0. His loop is
-  Advance (a Pledge into your hand), Audit (30, +8 per DEBT) and The Books (WARD 23,
+  Advance (a Pledge into your hand), Audit (30, +8 per DEBT) and The Books (GUARD 23,
   +11 per DEBT); the second adds Compound (DEBT +1 per Pledge in your hand). His
   DANGERs are Call the Note (15 per DEBT, then DEBT halves), Foreclose (takes every
-  banked die, WARD 15 per die; the third loop is Advance, Audit and Distrain, 23, +11
+  banked die, GUARD 15 per die; the third loop is Advance, Audit and Distrain, 23, +11
   per Pledge in your hand) and Every Lamp's Debt (60, +23 per DEBT; at DEBT 0 no
   hit, and he is VULNERABLE 50% for 2 turns; the last loop is Audit, Audit,
   Advance). The deep stair (`ld-18`) opens only once he is beaten.
@@ -587,11 +590,11 @@ levels under each lord; their numbers were set against a player at the lord's le
   320 VITAE at level 8, no deck and no stages: four HP phases with the boss
   lines (75%, 50%, 25%), and the escalation clock still runs, as for every
   boss. Attack, defend and status are Communion (`COMMUNION`: 5 damage
-  per Curse you carry, 8 at his level 8, or 3 BARNACLE with none), The Faithful Gather (MEND 10, SCOUR 1) and
+  per Curse you carry, 8 at his level 8, or 3 BARNACLE with none), The Faithful Gather (HEAL 10, SCOUR 1) and
   Hear Me (SEIZED on the Heart and Mind dice). Its DANGERs, in order: Swell
   (3 BARNACLE, then TANGLE 1 per card in hand), Tithe of the Drowned (2
   BARNACLE, then 14 damage per card in hand, 23 at his level 8; both count the
-  hand after their own BARNACLE) and Pull Under (32 damage, or 48 and MEND 12
+  hand after their own BARNACLE) and Pull Under (32 damage, or 48 and HEAL 12
   under half VITAE).
 
 ## Relics and The Open Hand

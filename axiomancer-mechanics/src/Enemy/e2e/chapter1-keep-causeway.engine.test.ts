@@ -136,7 +136,7 @@ describe('TOLL: rises 1 each foe turn', () => {
         expect(threatHits(withRiders(at(keeper, 'Levy', 2), { tollOwed: 3 }))).toEqual([s8(5) + 3 * s8(2)]);
     });
 
-    it('Strongbox: WARD 10. Writ: a BARNACLE Curse into your hand', () => {
+    it('Strongbox: GUARD 10. Writ: a BARNACLE Curse into your hand', () => {
         expect(foeTurn(at(keeper, 'Strongbox')).next.enemyWords?.ward).toBe(s8(10));
         expect(foeTurn(at(keeper, 'Writ')).next.hand.filter(h => h.cardId === BARNACLE_ID)).toHaveLength(1);
     });
@@ -301,7 +301,7 @@ describe('TIDE 0-5: rises 1 each foe turn, VULNERABLE 25% at TIDE 0-1', () => {
         expect(threatHits(withRiders(at(gate, 'Wash Over', 1), { tide: 4 }))).toEqual([s8(4) + 4 * s8(1), s8(4) + 4 * s8(1)]);
     });
 
-    it('Sluice: WARD 3 per TIDE, none at TIDE 0', () => {
+    it('Sluice: GUARD 3 per TIDE, none at TIDE 0', () => {
         expect(foeTurn(withRiders(at(gate, 'Sluice'), { tide: 2 })).next.enemyWords?.ward).toBe(2 * s8(3));
         expect(foeTurn(at(gate, 'Sluice')).next.enemyWords?.ward ?? 0).toBe(0);
     });

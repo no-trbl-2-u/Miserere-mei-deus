@@ -72,7 +72,7 @@ const MECHANIC_KEYWORD: Record<string, string> = {
  * STORM, DRAW), the Defender's spikes (THORNS, REFLECT, RETRIEVE, DISCARD), the
  * healing potions (HEAL), the Merciful's RADIANCE and MERCY, a map
  * hazard, the dice system (PIP, BOON, HONE, TEMPER) and the enemy
- * words (WARD, MEND, SCOUR, BRINE, with VULNERABLE and LEECH landing on you).
+ * words (GUARD, HEAL, SCOUR, BRINE, with VULNERABLE and LEECH landing on you).
  *
  * TERSE GLOSSES: every gloss is ONE short
  * sentence in the Dawncaster register ("Cards with Lifedrain restore health
@@ -82,10 +82,8 @@ const MECHANIC_KEYWORD: Record<string, string> = {
  */
 const KEYWORD_GLOSS: Record<string, string> = {
     // ── Utility ──
-    Guard:
-        'Blocks that much incoming attack damage during the next threat phase. '
-        + 'Unused Guard is lost.',
-    Heal: 'Restores that much VITAE, up to your maximum.',
+    Guard: 'Prevents 1 DEAL damage per stack of GUARD. Fades at the start of your next turn.',
+    Heal: 'Restore VITAE equal to HEAL.',
     // ── The cost and its handling ──
     Sacrifice: 'Lose that much VITAE as a cost. It never takes you below 1, so a line you cannot pay cannot be played.',
     Waive: 'Your next SACRIFICE this turn costs no VITAE but still counts.',
@@ -114,10 +112,6 @@ const KEYWORD_GLOSS: Record<string, string> = {
     Retrieve: 'Return that many random cards from your discard to your hand.',
     Discard: 'Discard that many cards from your hand, always at random. It is a cost, paid before the rest of the line.',
     // ── The enemy words: what a foe's move can do, each with its counter ──
-    Ward:
-        "The foe's GUARD: it soaks your DEALs before its VITAE and is gone at the start of its next turn. "
-        + 'VULNERABLE, LEECH and INFERNO get past it.',
-    Mend: 'The foe heals that much VITAE, up to its maximum. Counter it with burst: damage dealt in one turn outruns the heal.',
     Scour:
         'The foe strips that many statuses off itself, the last one too: LEECH first, then INFERNO, STORM and its afflictions. '
         + 'Lay more statuses than it can strip.',
@@ -135,8 +129,8 @@ const KEYWORD_GLOSS: Record<string, string> = {
         'Every DEAL against the bearer deals that much more, per hit, for 3 turns, and a new SHOCK resets the turns and adds to the number. '
         + 'GUARD still blocks the larger hit.',
     Unbroken:
-        "If any of this move's WARD is left when your turn ends, the clause pays at the start of your next turn, even if the foe loses its turn. "
-        + 'Break the WARD and it pays nothing.',
+        "If any of this move's GUARD is left when your turn ends, the clause pays at the start of your next turn, even if the foe loses its turn. "
+        + 'Break the GUARD and it pays nothing.',
     // ── The Merciful (the trial set) ──
     Radiance: 'HEAL that much, then DEAL the VITAE it restored to the foe. At full VITAE it deals nothing.',
     Mercy: 'Heals the foe that much and adds it to its MERCY. The third foe turn after the first MERCY, it bursts for twice the total, then clears.',

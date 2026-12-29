@@ -71,7 +71,7 @@ const FIXTURE: Enemy = {
             moves: [
                 { name: 'Advance', kind: 'status', text: 'A Pledge into your hand.', rider: { kind: 'pledge-advance', pledges: 1 } },
                 { name: 'Audit', kind: 'attack', text: '8, +2 per DEBT.', damage: 8, rider: { kind: 'debt-hit', damage: 2 } },
-                { name: 'The Books', kind: 'defend', text: 'WARD 6, +3 per DEBT.', ward: 6, rider: { kind: 'debt-ward', ward: 3 } },
+                { name: 'The Books', kind: 'defend', text: 'GUARD 6, +3 per DEBT.', ward: 6, rider: { kind: 'debt-ward', ward: 3 } },
             ],
         },
         {
@@ -237,7 +237,7 @@ describe('A1 — the DEBT riders', () => {
         expect(lost(withDebt(at('Audit'), 3))).toBe(s8(8) + 3 * s8(2));
     });
 
-    it('The Books: WARD 6, +3 per DEBT', () => {
+    it('The Books: GUARD 6, +3 per DEBT', () => {
         expect(resolveThreatPhase(at('The Books'), rng).state.enemyWords?.ward).toBe(s8(6));
         expect(resolveThreatPhase(withDebt(at('The Books'), 2), rng).state.enemyWords?.ward).toBe(s8(6) + 2 * s8(3));
     });

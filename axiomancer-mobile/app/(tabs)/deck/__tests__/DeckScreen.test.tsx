@@ -25,7 +25,7 @@ import { withAllProviders } from '@/test-utils/withAllProviders';
 const DECK = getCardLane('blood-price')!.testDeck;
 // The grey office is the whole library.
 const BLOW = 'grey-strike';
-const WARD = 'grey-ward';
+const GUARD = 'grey-ward';
 
 function mount(knownCards: readonly string[]) {
     const store = createAppStore({ adapter: createMemoryAdapter() });
@@ -51,33 +51,33 @@ describe('DeckScreen: the ledger', () => {
     });
 
     it('opens a tapped card in place in its row, and a second tap closes it', () => {
-        mount([BLOW, WARD]);
+        mount([BLOW, GUARD]);
 
-        fireEvent.press(screen.getByTestId(`deck-card-${WARD}`));
-        expect(within(row(WARD)).getByTestId(`deck-detail-${WARD}`)).toBeTruthy();
-        expect(within(row(WARD)).getByTestId('deck-detail-face')).toBeTruthy();
+        fireEvent.press(screen.getByTestId(`deck-card-${GUARD}`));
+        expect(within(row(GUARD)).getByTestId(`deck-detail-${GUARD}`)).toBeTruthy();
+        expect(within(row(GUARD)).getByTestId('deck-detail-face')).toBeTruthy();
         expect(within(row(BLOW)).queryByTestId(`deck-detail-${BLOW}`)).toBeNull();
-        expect(screen.getByTestId(`deck-card-${WARD}`).props.accessibilityState.expanded).toBe(true);
+        expect(screen.getByTestId(`deck-card-${GUARD}`).props.accessibilityState.expanded).toBe(true);
 
-        fireEvent.press(screen.getByTestId(`deck-card-${WARD}`));
-        expect(screen.queryByTestId(`deck-detail-${WARD}`)).toBeNull();
+        fireEvent.press(screen.getByTestId(`deck-card-${GUARD}`));
+        expect(screen.queryByTestId(`deck-detail-${GUARD}`)).toBeNull();
     });
 
     it('keeps one card open at a time', () => {
-        mount([BLOW, WARD]);
+        mount([BLOW, GUARD]);
 
         fireEvent.press(screen.getByTestId(`deck-card-${BLOW}`));
-        fireEvent.press(screen.getByTestId(`deck-card-${WARD}`));
+        fireEvent.press(screen.getByTestId(`deck-card-${GUARD}`));
 
         expect(screen.queryByTestId(`deck-detail-${BLOW}`)).toBeNull();
-        expect(screen.getByTestId(`deck-detail-${WARD}`)).toBeTruthy();
+        expect(screen.getByTestId(`deck-detail-${GUARD}`)).toBeTruthy();
     });
 
     it('marks the copy count only where there is more than one copy', () => {
-        mount([BLOW, BLOW, WARD]);
+        mount([BLOW, BLOW, GUARD]);
 
         expect(within(row(BLOW)).getByText('×2')).toBeTruthy();
-        expect(within(row(WARD)).queryByText(/×/)).toBeNull();
+        expect(within(row(GUARD)).queryByText(/×/)).toBeNull();
     });
 });
 
@@ -90,7 +90,7 @@ describe('DeckScreen: the count line', () => {
     });
 
     it('shows "rare" only above zero', () => {
-        const none = mount([BLOW, WARD]);
+        const none = mount([BLOW, GUARD]);
         expect(none.vm.rareCards).toBe(0);
         expect(screen.getByText('2 cards · 2 different')).toBeTruthy();
         expect(screen.queryByText(/rare/)).toBeNull();

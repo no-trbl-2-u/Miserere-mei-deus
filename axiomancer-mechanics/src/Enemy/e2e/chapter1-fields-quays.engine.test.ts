@@ -137,8 +137,8 @@ describe('A9 — the four foes play exactly the Appendix', () => {
             expect(foe.stages).toEqual([]);
         }
         const words = (foe: Enemy) => new Set((foe.phases ?? []).flatMap(p => [...p.moves, ...(p.danger ? [p.danger] : [])]).flatMap(moveKeywords));
-        expect([...words(NetMender)].sort()).toEqual(['barnacle', 'mend', 'scour', 'tangle']);
-        expect([...words(CraneHook)].sort()).toEqual(['seized', 'ward']);
+        expect([...words(NetMender)].sort()).toEqual(['barnacle', 'heal', 'scour', 'tangle']);
+        expect([...words(CraneHook)].sort()).toEqual(['guard', 'seized']);
     });
 
     it('every Breakwater node binds its foe under level 10 (the recast faces hold the cut foes\' nodes, EN3b)', () => {
@@ -164,7 +164,7 @@ describe('the Float-Eye\'s riders', () => {
         expect(threatHits({ ...at(eye, 'Long Look', 1), hand: cards(3) })).toEqual([15]);
     });
 
-    it('Afterimage: a full block copies your GUARD as its WARD; a hit that gets through copies nothing', () => {
+    it('Afterimage: a full block copies your GUARD as its GUARD; a hit that gets through copies nothing', () => {
         const blocked = foeTurn({ ...at(eye, 'Afterimage'), guard: 9 });
         expect(blocked.lost).toBe(0);
         expect(blocked.next.enemyWords?.ward).toBe(9);
@@ -174,7 +174,7 @@ describe('the Float-Eye\'s riders', () => {
         expect(through.next.enemyWords?.ward ?? 0).toBe(0);
     });
 
-    it('Shut Lid: WARD 8 and a DEFEND telegraph; the next status put on it lasts 1 turn longer, until its next turn', () => {
+    it('Shut Lid: GUARD 8 and a DEFEND telegraph; the next status put on it lasts 1 turn longer, until its next turn', () => {
         const s = at(eye, 'Shut Lid');
         expect(s.threatPhases[s.currentPhaseIndex].intentType).toBe('defend');
         const { next } = foeTurn(s);
@@ -217,7 +217,7 @@ describe('the Gallows Crow\'s riders', () => {
         expect(guarded.next.conviction).toBe(4);
     });
 
-    it('Carrion Dive: 8, or 12 and MEND 4 when you are under half VITAE', () => {
+    it('Carrion Dive: 8, or 12 and HEAL 4 when you are under half VITAE', () => {
         expect(foeTurn(at(crow, 'Carrion Dive')).lost).toBe(8);
         const low = at(crow, 'Carrion Dive');
         const hurt = { ...low, player: { ...low.player, health: 200 }, enemy: { ...low.enemy, health: low.enemy.maxHealth - 10 } };
@@ -226,7 +226,7 @@ describe('the Gallows Crow\'s riders', () => {
         expect(res.next.enemy.health).toBe(hurt.enemy.health + 4);
     });
 
-    it('Take Wing: WARD 6; left unhit, its next attack gains +3', () => {
+    it('Take Wing: GUARD 6; left unhit, its next attack gains +3', () => {
         let s = at(crow, 'Take Wing');
         s = foeTurn(s).next;
         expect(s.enemyRiders?.unhitBonus).toBe(3);
@@ -275,7 +275,7 @@ describe('the Net-Mender\'s riders (level 3)', () => {
         expect(res.next.enemyWords?.tangle ?? 0).toBe(0);
     });
 
-    it('Mend the Net: MEND 6 and it SCOURs one status off itself', () => {
+    it('Mend the Net: HEAL 6 and it SCOURs one status off itself', () => {
         const s = at(mender, 'Mend the Net');
         const hurt = {
             ...s,
@@ -331,7 +331,7 @@ describe('the Crane-Hook\'s riders (level 3)', () => {
         expect(answered.next.enemyRiders?.delayedHit).toBeUndefined();
     });
 
-    it('Lock the Brake: WARD 10, telegraphed as DEFEND', () => {
+    it('Lock the Brake: GUARD 10, telegraphed as DEFEND', () => {
         const s = at(crane, 'Lock the Brake');
         expect(s.threatPhases[s.currentPhaseIndex].intentType).toBe('defend');
         expect(foeTurn(s).next.enemyWords?.ward).toBe(s3(10));

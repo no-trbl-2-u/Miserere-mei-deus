@@ -61,7 +61,7 @@ describe.each([
         let s = fightAt(roll);
         const source = ENEMY_REGISTRY[slug];
         expect(s.enemy.id).toBe(source.id);
-        // The 30% line is crossed well below it: Lure Light MENDs as it fires.
+        // The 30% line is crossed well below it: Lure Light HEALs as it fires.
         for (const [phase, line] of [[1, 0.6], [2, 0.2]] as const) {
             const danger = dangers[phase - 1]!;
             const crossed = resolveThreatPhase({ ...s, enemy: { ...s.enemy, health: Math.floor(s.enemy.maxHealth * line) } }, rng);

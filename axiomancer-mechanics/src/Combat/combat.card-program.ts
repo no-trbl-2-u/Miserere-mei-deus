@@ -264,10 +264,9 @@ interface Work {
     discarded?: number;
 }
 
-/** What a card's own DEALs sent at the foe: `sent` before WARD, `preVuln` the part WARD can soak. */
+/** What a card's own DEALs sent at the foe, before its GUARD. */
 export interface OwnDeals {
     sent: number;
-    preVuln: number;
 }
 
 interface Frame {
@@ -397,20 +396,18 @@ class LineCtx implements ProgramCtx {
         }
         // SHOCK on the foe joins each DEAL after FROZEN's doubling, before VULNERABLE.
         dmg += getDamageTakenFlat(enemy);
-        const preVuln = dmg;
         const vuln = getDamageTakenMultiplier(enemy);
         if (vuln !== 1) dmg = Math.round(dmg * vuln);
         if (this.mode === 'apply' && this.f.own && this.w.own) {
             this.w.own.sent += dmg;
-            this.w.own.preVuln += preVuln;
         }
-        // The foe's WARD soaks the part before VULNERABLE; only a real play spends it.
+        // The foe's GUARD soaks the hit; only a real play spends it.
         if (this.mode === 'apply') {
-            const warded = soakDealWithWard(this.w.s, preVuln, dmg, this.w.events);
+            const warded = soakDealWithWard(this.w.s, dmg, this.w.events);
             this.w.s = warded.state;
             dmg = warded.dealt;
         } else {
-            dmg = wardSoak(wordsOf(this.w.s).ward, preVuln, dmg).dealt;
+            dmg = wardSoak(wordsOf(this.w.s).ward, dmg).dealt;
         }
         const landed = Math.min(dmg, enemy.health);
         if (this.mode === 'cost') return landed;
@@ -708,10 +705,9 @@ class LineCtx implements ProgramCtx {
                     l.el.frozen = false;
                 }
                 dmg += getDamageTakenFlat(w.s.enemy);
-                const preVuln = dmg;
                 dmg = Math.round(dmg * getDamageTakenMultiplier(w.s.enemy));
-                // The foe's WARD soaks TETHER's hit too: it is a DEAL.
-                const warded = soakDealWithWard(w.s, preVuln, dmg, w.events);
+                // The foe's GUARD soaks TETHER's hit too: it is a DEAL.
+                const warded = soakDealWithWard(w.s, dmg, w.events);
                 w.s = warded.state;
                 dmg = warded.dealt;
                 new LineCtx(w, 'apply', { cardId: l.tetherCardId ?? this.f.cardId, waived: false }).hitFoe(dmg, true);
@@ -1816,7 +1812,7 @@ export function playProgramCard(
     if (usedDie) events.push({ kind: 'die-spent', dieId: usedDie.id, color: usedDie.color });
 
     const ledger = cloneLedger(ledgerIn);
-    const own: OwnDeals = { sent: 0, preVuln: 0 };
+    const own: OwnDeals = { sent: 0 };
     const w: Work = { s: { ...withoutEntry(s, uid), program: ledger }, l: ledger, events, kit, cost: 0, value: 0, x, own };
     const frame: Frame = { cardId: card.id, waived: false, own: true };
     let repeated = false;
@@ -1853,17 +1849,17 @@ export function playProgramCard(
 
 /**
  * One more DEAL of a card that has already resolved: `sent` at the foe, its
- * WARD soaking at most `preVuln` of it. It is a DEAL already sized, so no
+ * GUARD soaking what it can. It is a DEAL already sized, so no
  * FROZEN, SHOCK, VULNERABLE, next-DEAL or gear bonus joins it. A fight with no
- * program ledger is given none. `dealt` is what got past WARD.
+ * program ledger is given none. `dealt` is what got past GUARD.
  *
  * @param countsDealt - The card's DEALs count toward the VITAE your DEALs took this turn.
  */
 export function landExtraDeal(
-    state: CombatEncounterState, cardId: string, sent: number, preVuln: number, countsDealt: boolean,
+    state: CombatEncounterState, cardId: string, sent: number, countsDealt: boolean,
 ): { state: CombatEncounterState; events: CombatEvent[]; dealt: number } {
     const events: CombatEvent[] = [];
-    const warded = soakDealWithWard(state, Math.min(preVuln, sent), sent, events);
+    const warded = soakDealWithWard(state, sent, events);
     const dealt = warded.dealt;
     if (dealt <= 0) return { state: warded.state, events, dealt: 0 };
     const ledger = cloneLedger(warded.state.program ?? initProgramLedger());

@@ -445,6 +445,8 @@ function rollTurn(state: CombatEncounterState, rng: () => number): CombatTransit
         events.push(...leeched.events);
         if (isDefeated(started.player)) return endCombat(started, 'defeat', events);
     }
+    const faded = fadeGuard(started);
+    started = faded.state;
     // Start-of-turn Globals, a delayed HEAL and the turn's SACRIFICE
     // modifiers. No ledger, no change.
     if (started.program) {
@@ -456,7 +458,7 @@ function rollTurn(state: CombatEncounterState, rng: () => number): CombatTransit
         if (isDefeated(started.enemy)) return endCombat(started, 'victory', events, rng);
     }
     // A held UNBROKEN clause pays last, so the board's fx can read it off the tail.
-    const paid = payHeldClause(started, rng);
+    const paid = payHeldClause(started, faded.leftover, rng);
     if (paid.events.length > 0) {
         started = noteHeldClausePaid(withLog(paid.state, paid.events));
         events.push(...paid.events);
@@ -1006,9 +1008,9 @@ function applyRiderToState(
     const cardName = lookupCard(cardId)?.name ?? cardId;
     if (r.damage) {
         // The printed number is the number, scaled by body and VULNERABLE;
-        // the foe's WARD soaks the part before VULNERABLE.
+        // the foe's GUARD soaks the hit.
         const base = scaleFor(r.damage, stats, 'body', 'one-shot') + dealBonus + getDamageTakenFlat(enemy);
-        const warded = soakDealWithWard(state, base, scalePlayerHit({
+        const warded = soakDealWithWard(state, scalePlayerHit({
             base, vulnMult: getDamageTakenMultiplier(enemy),
         }), events);
         enemyWords = warded.state.enemyWords;
@@ -1260,14 +1262,14 @@ function playBottomAction(
     };
 
     // DEAL — each hit folds the scalers through `scalePlayerHit`, then the
-    // foe's WARD soaks the part before VULNERABLE.
+    // foe's GUARD soaks it.
     let wardState: CombatEncounterState = state;
     // The worn gear's running state: a card's DEAL fires its
     // DEAL triggers and conditions (their +n joins the hit unscaled, before
     // VULNERABLE), and what they pay (HEAL, GUARD, Conviction, draw) rides
     // on `gear` into the play's result.
     let gear: CombatEncounterState = state;
-    const own: OwnDeals = { sent: 0, preVuln: 0 };
+    const own: OwnDeals = { sent: 0 };
     for (const mech of mechs) {
         if (mech.kind !== 'deal') continue;
         if (isDefeated(enemy)) break;
@@ -1281,8 +1283,7 @@ function playBottomAction(
         const base = scaleFor(mech.amount, stats, 'body', 'one-shot') + fired.bonus + pending + getDamageTakenFlat(enemy);
         const sent = scalePlayerHit({ base, vulnMult });
         own.sent += sent;
-        own.preVuln += base;
-        const warded = soakDealWithWard(wardState, base, sent, events);
+        const warded = soakDealWithWard(wardState, sent, events);
         wardState = warded.state;
         const dmg = warded.dealt;
         if (dmg <= 0) continue;
@@ -1503,13 +1504,27 @@ function spikesAnswerStrike(
 }
 
 /**
+ * Start of your turn: your GUARD left over from the foe's turn is gone, unless
+ * a card keeps it (`guardFading`). It goes before that turn's Globals add any;
+ * a held UNBROKEN clause still meets it (`GuardLeftover`).
+ */
+function fadeGuard(state: CombatEncounterState): { state: CombatEncounterState; leftover: GuardLeftover } {
+    const guard = state.guard ?? 0;
+    const fading = state.guardFading ?? 0;
+    const { guardFading: _gone, ...rest } = state;
+    return { state: { ...rest, guard: guard - fading }, leftover: { guard, fading } };
+}
+
+/** Your GUARD as your turn opened, and how much of it has just faded. */
+interface GuardLeftover { guard: number; fading: number }
+
+/**
  * Start of your turn: a held UNBROKEN clause pays. Its hits are the foe's DEALs
  * sized as ever (SHOCK and VULNERABLE included) and meet BLIZZARD, then the
- * GUARD the foe's turn left, then BARRIER. A parry and "its next attack deals
- * less" wait for the foe's swing. Whatever GUARD is left after goes, as it
- * would have at the foe's turn end, unless a card keeps it.
+ * GUARD left over, then BARRIER. A parry and "its next attack deals less" wait
+ * for the foe's swing.
  */
-function payHeldClause(stateIn: CombatEncounterState, rng: () => number): { state: CombatEncounterState; events: CombatEvent[] } {
+function payHeldClause(stateIn: CombatEncounterState, leftover: GuardLeftover, rng: () => number): { state: CombatEncounterState; events: CombatEvent[] } {
     const held = stateIn.enemyWords?.unbrokenHeld;
     if (!held || isDefeated(stateIn.player) || isDefeated(stateIn.enemy)) return { state: stateIn, events: [] };
     const { unbrokenHeld: _paid, ...words } = stateIn.enemyWords!;
@@ -1521,7 +1536,7 @@ function payHeldClause(stateIn: CombatEncounterState, rng: () => number): { stat
     events.push(...frozen.events);
     let player = state.player;
     let enemy = state.enemy;
-    let guard = (state.guard ?? 0) + (held.guardLeft ?? 0);
+    let guard = leftover.guard;
     let barrier = state.barrier ?? 0;
     let directDamage = state.directDamageDealt;
     let dealt = 0;
@@ -1553,8 +1568,8 @@ function payHeldClause(stateIn: CombatEncounterState, rng: () => number): { stat
     return {
         state: {
             ...landed.state,
-            // The GUARD the foe's turn left is spent first; only a kept GUARD outlasts the payout.
-            guard: Math.min(stateIn.guard ?? 0, guard),
+            // The part that faded is spent first; a kept GUARD loses only the rest.
+            guard: Math.max(0, (landed.state.guard ?? 0) - Math.max(0, leftover.guard - guard - leftover.fading)),
             barrier,
             directDamageDealt: directDamage,
             enemyDamageThisTurn: (stateIn.enemyDamageThisTurn ?? 0) + dealt,
@@ -1859,8 +1874,9 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
         player,
         enemy,
         directDamageDealt: directDamage,
-        // brace is spent on this phase's threat; resets each phase, unless a card keeps it this round
-        guard: programHoldsGuard(state) ? guard : 0,
+        // What is left of your GUARD stays up until your next turn starts, then fades unless a card keeps it this round.
+        guard,
+        guardFading: programHoldsGuard(state) ? 0 : guard,
         barrier,                        // persistent soak — carries the unspent remainder across phases
         // The enemy-damage ledger (rolled over between phases)
         // and the full-block verdict (persists until the NEXT threat resolves;
@@ -1876,11 +1892,6 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
         threatMarks,
         phaseResults: [...state.phaseResults, result],
     };
-    // A held UNBROKEN clause's hits still meet the GUARD this turn leaves: it goes from the board now and waits with the clause.
-    const heldClause = next.enemyWords?.unbrokenHeld;
-    if (heldClause && guard > 0 && !programHoldsGuard(state)) {
-        next = { ...next, enemyWords: { ...next.enemyWords!, unbrokenHeld: { ...heldClause, guardLeft: guard } } };
-    }
     // The Toll-Keeper's TOLL and the Tide-Gate's TIDE rise as its turn ends (phase EN1l).
     if (hasEnemyPhases(enemy)) next = causewayFoeTurnEnd(next, hindered ? undefined : rider);
 

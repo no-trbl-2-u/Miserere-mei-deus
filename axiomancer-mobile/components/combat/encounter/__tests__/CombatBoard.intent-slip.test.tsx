@@ -159,8 +159,8 @@ describe('A2 — what the foe holds now', () => {
         expect(screen.getByTestId('combat-effect-enemy-word-unbroken')).toBeTruthy();
         expect(screen.queryByTestId('combat-caption-enemy-word-unbroken')).toBeNull();
         fireEvent.press(sign());
-        expect(screen.getByTestId('combat-intent-slip-holding').props.children).toBe('Held now: a BARNACLE if its WARD holds.');
-        expect(String(slip()!.props.accessibilityLabel)).toMatch(/if its WARD holds\.$/);
+        expect(screen.getByTestId('combat-intent-slip-holding').props.children).toBe('Held now: a BARNACLE if its GUARD holds.');
+        expect(String(slip()!.props.accessibilityLabel)).toMatch(/if its GUARD holds\.$/);
     });
 });
 

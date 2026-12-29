@@ -299,7 +299,7 @@ const FIRED_MEANS: Record<string, string> = {
     'weapon-boat-breakers-hook': 'a scrap that traded places with the top of the discard',
     'weapon-colliers-rake': 'a turn end that banked dice; the amount is how many, so 1 is what the plain rule would also bank',
     'weapon-climbers-irons': 'a broken chain that took Conviction (amount 1), or a step the wheel would have refused (amount 0); a surge the wheel would allow fires nothing',
-    'weapon-cradle-hammer': 'a second landing; the amount is its DEAL after WARD',
+    'weapon-cradle-hammer': 'a second landing; the amount is its DEAL after GUARD',
     'armor-wreck-salvors-harness': 'a levy; the amount is the VITAE paid',
     'armor-dark-rule-habit': 'a FREE line that landed twice (amount 1), or a dead gold die (amount 0)',
 };

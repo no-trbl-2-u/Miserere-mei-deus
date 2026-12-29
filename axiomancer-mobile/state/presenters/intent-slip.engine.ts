@@ -3,11 +3,11 @@
  *
  * Pure functions over the engine's own data:
  *   moveWordsOf(state)          the enemy words the shown move carries
- *   holdingLine(clause)         what the foe's armed WARD pays if it is not broken
+ *   holdingLine(clause)         what the foe's armed GUARD pays if it is not broken
  *   intentSlip(intent, now)     the slip: kind, name, line, words, holding
  *
  * The slip never prints a number: the telegraph is a kind, and what the foe
- * holds now is named beside it, not counted (the WARD chip's own plaque does
+ * holds now is named beside it, not counted (the GUARD chip's own plaque does
  * that). A DANGER not yet seen and a sign gone dark give no name and no words.
  */
 
@@ -39,7 +39,7 @@ export interface IntentSlipVM {
 
 /**
  * The enemy words the current move of a `phases` foe carries: the ones its
- * fields resolve, and the ones its text names in capitals (a WARD worth your
+ * fields resolve, and the ones its text names in capitals (a GUARD worth your
  * Conviction is a rider, not a field). Empty for any other foe.
  */
 export function moveWordsOf(state: CombatEncounterState): string[] {

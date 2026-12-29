@@ -51,7 +51,7 @@ import {
 } from '@mechanics';
 import { holdingLine, moveWordsOf } from './intent-slip.engine';
 // The Act Boss: the DEBT chip. The Beacon Crags: the Lightless Brother's NAMES chip, the Beaconward's SIGNAL chip.
-// The Charcoal Wood: the Root-Wife's BURY chip. The Lantern Deep: the Pledges played and hot WARD.
+// The Charcoal Wood: the Root-Wife's BURY chip. The Lantern Deep: the Pledges played and hot GUARD.
 import {
     carriesBury, carriesDebt, carriesNames, carriesSignal, countsPledgesPlayed, debtOf, hotWardOf,
     paidDiceOf, pledgesPlayedOf, signalOf, SIGNAL_PAID_DICE,
@@ -325,7 +325,7 @@ export interface CombatEnemyPaneVM {
     hp: number; maxHp: number; hpPct: number;
     effects: CombatEffectChipVM[];
     intent: CombatIntentVM;
-    /** What the foe's armed WARD pays if it is not broken, named and not
+    /** What the foe's armed GUARD pays if it is not broken, named and not
      *  counted, for the sign's slip; null or absent when it holds nothing. */
     holding?: string | null;
     /** The count of STAGE thresholds this foe has already crossed (0 for
@@ -422,7 +422,7 @@ export const DEAD_TRAY_COPY = {
 } as const;
 
 /** The second die on a staged card: its cue, its staged number and its
- *  take-back. `adds` is the engine's capped second DEAL, before the foe's WARD. */
+ *  take-back. `adds` is the engine's capped second DEAL, before the foe's GUARD. */
 export const SECOND_DIE_COPY = {
     hint: (adds: number) => `drag a second die onto it · DEAL +${adds}`,
     label: '2nd die',
@@ -2205,7 +2205,7 @@ export function spikeChips(state: CombatEncounterState): CombatEffectChipVM[] {
 
 /**
  * The enemy words standing on the board (`state.enemyWords`), as chips: the
- * foe's WARD and an armed UNBROKEN on its side; BRINE, TANGLE, LEECH and SEIZED on yours. These
+ * foe's GUARD and an armed UNBROKEN on its side; BRINE, TANGLE, LEECH and SEIZED on yours. These
  * are live state, like GUARD, so they carry their numbers; the telegraph
  * (intent, next, wall math) never does. BARNACLE shows as the Curse in hand.
  */
@@ -2213,7 +2213,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
     const w = state.enemyWords;
     const counters = [...foeCounterChips(state, side), ...lighthouseChips(state, side)];
     if (!w) return counters;
-    // Each word carries the glyph kind its colour belongs to: WARD a boon
+    // Each word carries the glyph kind its colour belongs to: GUARD a boon
     // (statup), BRINE a cut (statdown), LEECH a drain (dot), the rest control.
     const chip = (
         word: string, intensity: number, duration: number, glyph: string, kind: StatusGlyphKind, caption?: string,
@@ -2225,7 +2225,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
     });
     if (side === 'enemy') {
         return [
-            ...(w.ward > 0 ? [chip('Ward', w.ward, 0, '⛨', 'statup')] : []),
+            ...(w.ward > 0 ? [chip('Guard', w.ward, 0, '⛨', 'statup')] : []),
             ...(w.unbroken && w.ward > 0 ? [{ ...chip('Unbroken', 0, 0, '⛊', 'mark'), noBadge: true, note: unbrokenNote(w.unbroken) }] : []),
             ...counters,
         ];
@@ -2338,7 +2338,7 @@ const DEBT_GLOSS = 'What you owe the foe. Play a Pledge free and it lends: DEBT 
 /**
  * The Lantern Deep's two counts on the foe's side: the Pledges you have played
  * this fight, from the first turn against a foe whose move reads them (0
- * included), and the Lampwright's hot WARD while it stands. Live numbers, like
+ * included), and the Lampwright's hot GUARD while it stands. Live numbers, like
  * GUARD; never on the telegraph.
  */
 function deepCounterChips(state: CombatEncounterState, side: 'enemy' | 'player'): CombatEffectChipVM[] {
@@ -2359,7 +2359,7 @@ function deepCounterChips(state: CombatEncounterState, side: 'enemy' | 'player')
             effectId: 'enemy-counter-hot-ward', intensity: hot, duration: 0,
             glyph: { glyph: '♨', color: GLYPH_COLORS.dot, kind: 'control', label: 'Hot' },
             gloss: HOT_WARD_GLOSS,
-            caption: `each DEAL into its WARD costs you ${hot} VITAE`,
+            caption: `each DEAL into its GUARD costs you ${hot} VITAE`,
         });
     }
     return out;
@@ -2369,7 +2369,7 @@ function deepCounterChips(state: CombatEncounterState, side: 'enemy' | 'player')
 const PLEDGED_GLOSS = 'The Pledges you have played this fight, FREE or PAID. Its DANGER calls them all in, a hit for each.';
 
 /** What the Hot chip says when tapped (state of the fight, not a keyword). */
-const HOT_WARD_GLOSS = 'Its WARD is hot iron until its next turn. Each DEAL the WARD soaks costs you VITAE, past your GUARD. VULNERABLE\'s extra, LEECH and INFERNO never touch the WARD.';
+const HOT_WARD_GLOSS = 'Its GUARD is hot iron until its next turn. Each DEAL its GUARD stops costs you VITAE, past your own GUARD. LEECH and INFERNO never touch it.';
 
 // ── The keep causeway (phase EN1l): TOLL, the distrained cards, TIDE ─────────
 
@@ -2450,13 +2450,13 @@ const ENEMY_COUNTER_GLOSS = {
     held: 'Cards the foe has swallowed, out of your discard. They drop back into your discard when it spits them out.',
     toll: 'Tolls the foe has rung this fight. Each new Toll hits harder for every one already rung.',
     hoard: 'Cards the foe has taken from your discard. Its moves grow with the hoard, and they come back when it dies.',
-    buried: 'Cards the foe has buried from your discard. It MENDs for each, and its DANGERs give them back to your hand.',
+    buried: 'Cards the foe has buried from your discard. It HEALs for each, and its DANGERs give them back to your hand.',
     ledger: 'The Tithe-Collector counts every card you scrap and every Conviction you spend. His Audit reads it, then it clears.',
     curfew: "A curfew: this turn only this many more cards can be played, FREE or PAID. It ends at the foe's next turn.",
-    verse: 'Verses the choir has sung. Each Hymn adds one. Crescendo hits for each. The Amen spends them all, hitting and mending for each.',
-    names: 'Names the brother has read. Each Read a Name adds one. Vigil wards and Snuff hits harder for each. The Youngest Name Last hits for each, then clears them.',
+    verse: 'Verses the choir has sung. Each Hymn adds one. Crescendo hits for each. The Amen spends them all, hitting and healing for each.',
+    names: 'Names the brother has read. Each Read a Name adds one. Vigil gains GUARD and Snuff hits harder for each. The Youngest Name Last hits for each, then clears them.',
     lamp: 'The Glass-Boy\'s lamp. While Lit its intents show and its Wick-Lash sets you alight. A Shutter puts it Dark, and while Dark every intent reads UNKNOWN and Glare is skipped. Lure Light lights it again. Once The Lamp Goes Out it stays Dark.',
-    bait: "The Wrecker's Bait reads your turn end. End your turn with GUARD up and it takes WARD instead. End it without GUARD and it hits you.",
+    bait: "The Wrecker's Bait reads your turn end. End your turn with GUARD up and it takes GUARD instead. End it without GUARD and it hits you.",
 } as const;
 
 /**
@@ -2511,7 +2511,7 @@ function unbrokenNote(clause: NonNullable<NonNullable<CombatEncounterState['enem
         ...((clause.barnacle ?? 0) > 0 ? [`BARNACLE ${clause.barnacle}`] : []),
     ];
     // The keyword gloss above it says when it pays (the start of your next turn).
-    return `${parts.join(', ')} if WARD holds`;
+    return `${parts.join(', ')} if GUARD holds`;
 }
 
 /** The die a SEIZED lifts, by the name the dice wear on the board. */
