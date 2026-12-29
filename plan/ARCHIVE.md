@@ -1155,3 +1155,4 @@
 - 2026-12-29 · 346.4 · LEECH and SHOCK are one number that drops by 1 · b9b15de5..a9b7e80e (#2505)
 - 2026-12-29 · 346.6 · Self-Immolation joins the Elementalist's rewards · 7b09e5f0..90b57704 (#2508)
 - 2026-12-29 · 346.8 · You choose what you DISCARD, and a Barnacle can go · 85520412..5c43b26e (#2495)
+- 2026-12-29 · 346.9 · The board asks which card to DISCARD · 90f2e8f3..2678da0e (#2512)

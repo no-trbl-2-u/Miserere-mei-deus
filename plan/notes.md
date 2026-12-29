@@ -177,3 +177,8 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - A bot throws the card with the cheapest FREE line; a Barnacle is worth nothing, so it goes first on a tie.
 - Rummage can return a Barnacle from EXILE until 346.10 skips Curses.
 - A hand card whose PAID line would lose its last row prints smaller, 8 px at least, when that shows it whole; the rest wait for T's layout call.
+
+- The hand's own cards rise from the fan into rows under the card being paid for; cards shrink into more rows as the hand grows, so none overlaps.
+- It opens at APPLY (or END on a staged card), with the die still on the card. Taking it back returns the card and its die.
+- Take-back during END stops END; cards already played stay played.
+- On a 375x667 screen "Take it back" stands beside the card, since there is no room above it.
