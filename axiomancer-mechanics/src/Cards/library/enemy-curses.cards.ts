@@ -15,7 +15,8 @@ export const BARNACLE_SACRIFICE = 15;
 /**
  * BARNACLE: a Curse that holds a hand slot. A SACRIFICE pays it off
  * (`payOffBarnacle`), and a body die spent on another card knocks it off for
- * nothing (`combat.engine.ts`). It cannot be scrapped.
+ * nothing (`combat.engine.ts`): both put it in EXILE. A card's DISCARD can throw
+ * it to the discard pile. It cannot be scrapped.
  */
 export const BARNACLE_CARD: Card = {
     id: BARNACLE_ID,

@@ -131,7 +131,7 @@ describe('the Defender set', () => {
         expect(free('P-01')).toBe('DEAL {deal:2} + half your THORNS');
         expect(paid('P-01')).toBe('DEAL {deal:4} + your THORNS');
         expect(free('P-03')).toBe('VULNERABLE {vuln:25}% for 1 turn, DEAL {deal:2}');
-        expect(paid('P-03')).toBe('DISCARD 2. VULNERABLE {vuln:75}% for 2 turns, DEAL {deal:8}');
+        expect(paid('P-03')).toBe('DISCARD 2 at random. VULNERABLE {vuln:75}% for 2 turns, DEAL {deal:8}');
         expect(paid('P-04')).toBe('DISCARD 1. DEAL {deal:3}, REFLECT 75%');
         expect(free('P-06')).toBe('THORNS half the damage you dealt this turn');
         expect(paid('E-01')).toBe('DISCARD 1. GUARD {guard:10}, THORNS {thorns:3}');
@@ -145,7 +145,7 @@ describe('the Defender set', () => {
         expect(getCardById(idOf('M-10'))!.program!.global!.text).toBe('REFLECT 15%');
         // The Spells' PAID lines carry T's numbers with EXILE.
         expect(paid('P-07')).toBe('DISCARD your hand. THORNS {thorns:3} for each card. EXILE');
-        expect(paid('E-05')).toBe('DISCARD 2. THORNS {thorns:8}. EXILE');
+        expect(paid('E-05')).toBe('DISCARD 2 at random. THORNS {thorns:8}. EXILE');
         expect(paid('E-06')).toBe('2× your THORNS. EXILE');
     });
 

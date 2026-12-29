@@ -24,7 +24,7 @@ import { withAllProviders } from '@/test-utils/withAllProviders';
 beforeEach(() => { jest.useFakeTimers({ doNotFake: ['queueMicrotask', 'nextTick'] }); });
 afterEach(() => { jest.useRealTimers(); });
 
-/** Every card in play whose die line opens on a random DISCARD, with its count. */
+/** Every card in play whose die line opens on a DISCARD, with its count. */
 const DISCARDERS = cardLibrary.flatMap((c) => {
     const n = /^DISCARD (\d+)/.exec(c.program?.paid?.text ?? '')?.[1];
     return n ? [{ id: c.id, n: Number(n) }] : [];
@@ -74,7 +74,7 @@ describe('the tag and the struck DISCARD, against the engine', () => {
         const card = vm.hand[0];
         expect(cardTagText(card)).toBe('Nothing left to discard');
         const span = struckDiscard(card)!;
-        expect(card.face.paidLine.slice(span.start, span.end)).toMatch(/^DISCARD \d+$/);
+        expect(card.face.paidLine.slice(span.start, span.end)).toMatch(/^DISCARD (?:1|2 at random)$/);
         expect(resolveCardDrop(card, vm.dice)).toBe('play');
     });
 

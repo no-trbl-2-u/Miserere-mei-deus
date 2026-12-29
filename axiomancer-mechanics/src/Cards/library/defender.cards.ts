@@ -32,8 +32,8 @@
  *     `spellLawBaseline`; E-06's PAID doubles a number and has no payoff for a
  *     step to raise, so it is held for T in the card-rules fixture.
  *
- * The random discard (DISCARD) is a PAID-only cost written first on its line;
- * the engine refuses a line that cannot pay it (`DISCARD_SHORTFALL_REASON`).
+ * DISCARD is a PAID-only cost written first on its line: the player chooses the
+ * card, but for the two DISCARD 2 lines, which say "at random". The engine refuses a line that cannot pay it (`DISCARD_SHORTFALL_REASON`).
  * A Global has one effect: played FREE it stays 3 turns, PAID the whole
  * combat (T's Elementalist ruling, applied to P-10, E-09, M-06 and M-10).
  *
@@ -92,7 +92,7 @@ const ENTRIES: Entry[] = [
     { slot: 'P-02', option: 'b', name: 'Shield Bash', type: 'skill', color: BLUE, program: u => ({
         free: L(`GUARD {guard:${u.m(4)}}`, c => { c.guard(u.m(4)); }),
         paid: L(`DISCARD 1. GUARD {guard:${u.m(8)}}, DEAL = your GUARD`, c => {
-            c.discardRandom(1);
+            c.discard(1);
             c.guard(u.m(8));
             const g = c.q.guard;
             if (g > 0) c.deal(g, { exact: true });
@@ -102,13 +102,13 @@ const ENTRIES: Entry[] = [
         free: L(`VULNERABLE {vuln:${u.m(25)}}% for 1 turn, DEAL {deal:${u.m(2)}}`, c => {
             c.vulnerable(u.m(25), 1); c.deal(u.m(2));
         }),
-        paid: L(`DISCARD 2. VULNERABLE {vuln:${u.m(75)}}% for 2 turns, DEAL {deal:${u.m(8)}}`, c => {
+        paid: L(`DISCARD 2 at random. VULNERABLE {vuln:${u.m(75)}}% for 2 turns, DEAL {deal:${u.m(8)}}`, c => {
             c.discardRandom(2); c.vulnerable(u.m(75), 2); c.deal(u.m(8));
         }) }) },
     { slot: 'P-04', option: 'a', name: 'Mirror Barb', type: 'attack', color: PURPLE, rank: 3, program: u => ({
         free: L(`REFLECT ${u.m(25)}%, THORNS {thorns:${u.i(2)}}`, c => { c.reflect(u.m(25)); c.thorns(u.i(2)); }),
         paid: L(`DISCARD 1. DEAL {deal:${u.m(3)}}, REFLECT ${u.m(75)}%`, c => {
-            c.discardRandom(1); c.deal(u.m(3)); c.reflect(u.m(75));
+            c.discard(1); c.deal(u.m(3)); c.reflect(u.m(75));
         }) }) },
     { slot: 'P-05', option: 'c', name: 'Thornwall', type: 'skill', color: PURPLE, rank: 2, program: u => ({
         free: L(`THORNS {thorns:${u.i(2)}}, GUARD = your THORNS`, c => {
@@ -151,7 +151,7 @@ const ENTRIES: Entry[] = [
     { slot: 'E-01', option: 'c', name: 'Studded Guard', type: 'skill', color: BLUE, rank: 2, program: u => ({
         free: L(`GUARD {guard:${u.m(4)}}, THORNS {thorns:${u.i(1)}}`, c => { c.guard(u.m(4)); c.thorns(u.i(1)); }),
         paid: L(`DISCARD 1. GUARD {guard:${u.m(10)}}, THORNS {thorns:${u.i(3)}}`, c => {
-            c.discardRandom(1); c.guard(u.m(10)); c.thorns(u.i(3));
+            c.discard(1); c.guard(u.m(10)); c.thorns(u.i(3));
         }) }) },
     { slot: 'E-02', option: 'b', name: 'Barbed Wall', type: 'skill', color: PURPLE, rank: 2, program: u => ({
         free: L(`GUARD {guard:${u.m(3)}}, THORNS {thorns:${u.i(1)}}`, c => { c.guard(u.m(3)); c.thorns(u.i(1)); }),
@@ -166,7 +166,7 @@ const ENTRIES: Entry[] = [
         }) }) },
     { slot: 'E-05', option: 'c', name: 'Briar Surge', type: 'spell', color: PURPLE, rank: 2, spellLaw: { thorns: 6 }, program: u => ({
         free: L(`THORNS {thorns:${u.i(3)}}`, c => { c.thorns(u.i(3)); }),
-        paid: L(`DISCARD 2. THORNS {thorns:${u.i(8)}}. EXILE`, c => {
+        paid: L(`DISCARD 2 at random. THORNS {thorns:${u.i(8)}}. EXILE`, c => {
             c.discardRandom(2); c.thorns(u.i(8));
         }, EX) }) },
     { slot: 'E-06', option: 'c', name: 'Overgrowth', type: 'spell', color: PURPLE, rank: 2, program: u => ({
@@ -175,7 +175,7 @@ const ENTRIES: Entry[] = [
     { slot: 'E-07', option: 'c', name: 'Thorn Lash', type: 'attack', color: RED, rank: 2, program: u => ({
         free: L(`DEAL {deal:${u.m(1)}}, THORNS {thorns:${u.i(2)}}`, c => { c.deal(u.m(1)); c.thorns(u.i(2)); }),
         paid: L(`DISCARD 1. DEAL {deal:${u.m(5)}}, THORNS {thorns:${u.i(5)}}`, c => {
-            c.discardRandom(1); c.deal(u.m(5)); c.thorns(u.i(5));
+            c.discard(1); c.deal(u.m(5)); c.thorns(u.i(5));
         }) }) },
     { slot: 'E-08', option: 'b', name: 'Polished Shell', type: 'skill', color: BLUE, rank: 2, program: u => ({
         free: L(`GUARD {guard:${u.m(3)}}, REFLECT ${u.m(25)}%`, c => { c.guard(u.m(3)); c.reflect(u.m(25)); }),
@@ -209,7 +209,7 @@ const ENTRIES: Entry[] = [
     { slot: 'M-05', option: 'c', name: 'Prickly Resolve', type: 'skill', color: RED, rank: 2, program: u => ({
         free: L(`CONVICTION ${u.i(1)}, THORNS {thorns:${u.i(1)}}`, c => { c.conviction(u.i(1)); c.thorns(u.i(1)); }),
         paid: L(`DISCARD 1. CONVICTION ${u.i(3)}, THORNS {thorns:${u.i(2)}}`, c => {
-            c.discardRandom(1); c.conviction(u.i(3)); c.thorns(u.i(2));
+            c.discard(1); c.conviction(u.i(3)); c.thorns(u.i(2));
         }) }) },
     { slot: 'M-06', option: 'b', name: 'Steady Shell', type: 'global', color: PURPLE, rank: 3, program: () => turnGlobal(
         'DRAW 1', c => { c.draw(1); }) },
@@ -221,7 +221,7 @@ const ENTRIES: Entry[] = [
         paid: L(`DEAL {deal:${u.m(2)}}, THORNS {thorns:${u.i(2)}}, DRAW 1`, c => {
             c.deal(u.m(2)); c.thorns(u.i(2)); c.draw(1);
         }) }) },
-    // T: a property of the card, printed once, fired by a random discard and by the scrap.
+    // T: a property of the card, printed once, fired by a DISCARD and by the scrap.
     { slot: 'M-09', option: 'a', name: 'Loose the Barbs', type: 'attack', color: RED, rank: 2,
         onDiscard: u => ({
             text: `If discarded, THORNS {thorns:${u.i(2)}}`,

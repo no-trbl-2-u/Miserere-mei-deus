@@ -39,7 +39,7 @@ import type { Enemy } from '../Enemy/types';
 import { lookupEffect, applyEffect } from '../Effects';
 import { applyDamage, heal, isDefeated } from './health';
 import { foeInferno, initElementState, weatherEvents } from './combat.elements';
-import { LEECH_TURNS_PER_APPLICATION, programRecordDamage } from './combat.card-program';
+import { LEECH_TURNS_PER_APPLICATION, programRecordDamage, withExiled } from './combat.card-program';
 import { wordsOf } from './combat.enemy-words';
 import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
 import type {
@@ -96,7 +96,7 @@ export function enemyWordsUndertow(
 
 /**
  * After a card play: a landed PAID play counts one card off TANGLE, and a
- * body die spent on it knocks one BARNACLE off your hand. `before` is the
+ * body die spent on it knocks one BARNACLE off your hand, into EXILE. `before` is the
  * state the play started from (its dice say which colour paid).
  */
 export function enemyWordsAfterPlay(
@@ -116,8 +116,8 @@ export function enemyWordsAfterPlay(
     if (die?.color === 'body') {
         const idx = state.hand.findIndex(h => h.cardId === BARNACLE_ID);
         if (idx >= 0) {
-            state = { ...state, hand: state.hand.filter((_, i) => i !== idx) };
-            out.push({ kind: 'enemy-word', word: 'barnacle', op: 'shed', amount: 1 });
+            state = withExiled({ ...state, hand: state.hand.filter((_, i) => i !== idx) }, BARNACLE_ID);
+            out.push({ kind: 'enemy-word', word: 'barnacle', op: 'shed', amount: 1 }, { kind: 'card-exiled', cardId: BARNACLE_ID });
         }
     }
     return { state, events: out };

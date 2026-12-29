@@ -268,6 +268,10 @@ interface Work {
     own?: OwnDeals;
     /** The X the line's SACRIFICE paid, replayed when the line lands again. */
     xPaid?: number;
+    /** The hand uids the player chose for the line's chosen DISCARD (absent: the engine picks at random). */
+    picks?: readonly string[];
+    /** Set by a cost run: the line's DISCARD is one the player chooses. */
+    choosesDiscard?: boolean;
     /** Cards the line's discard cost threw, replayed when the line lands again. */
     discarded?: number;
 }
@@ -1122,24 +1126,34 @@ class LineCtx implements ProgramCtx {
         this.w.l.spikes = addReflect(this.spikes(), pct);
     }
 
-    /** The witness's worth of the cards a random discard throws away: the mean FREE line in hand, per card. */
+    /** The witness's worth of the cards a random discard throws away: the mean of the hand, per card. */
     private discardCost(n: number): number {
         const pool = discardPool(this.w.s);
         if (n <= 0 || pool.length === 0) return 0;
         const k = Math.min(n, pool.length);
         if (discardDepth > 0) return k * DISCARD_PLAIN_CARD_VALUE;
-        discardDepth++;
-        try {
-            const st: CombatEncounterState = { ...this.w.s, program: this.w.l };
-            let sum = 0;
-            for (const h of pool) {
-                const program = cardProgram(h.cardId);
-                sum += program
-                    ? Math.max(0, programLineValue(st, h.uid, false, this.w.kit)) - riderValue(this.w, h.cardId)
-                    : DISCARD_PLAIN_CARD_VALUE;
-            }
-            return (sum / pool.length) * k;
-        } finally { discardDepth--; }
+        return (discardWorths(this.w).reduce((sum, d) => sum + d.worth, 0) / pool.length) * k;
+    }
+
+    discard(n: number): number {
+        if (n <= 0) return 0;
+        if (this.mode === 'cost') {
+            this.w.discard = (this.w.discard ?? 0) + n;
+            this.w.choosesDiscard = true;
+            return n;
+        }
+        const pool = discardPool(this.w.s);
+        if (this.mode === 'value') {
+            const k = Math.min(n, pool.length);
+            // The player throws the cheapest cards, so that is what the line costs.
+            this.w.value -= discardDepth > 0 ? k * DISCARD_PLAIN_CARD_VALUE
+                : discardWorths(this.w).slice(0, k).reduce((sum, d) => sum + d.worth, 0);
+            return k;
+        }
+        if (this.f.repeat) return this.w.discarded ?? 0;
+        const picks = this.w.picks;
+        if (!picks) return this.discardRandom(n);
+        return this.discardEntries(pool.filter(h => picks.includes(h.uid)));
     }
 
     discardRandom(n: number): number {
@@ -1152,7 +1166,7 @@ class LineCtx implements ProgramCtx {
         for (let i = 0; i < n && pool.length > 0; i++) {
             picks.push(pool.splice(Math.floor(getRng().random() * pool.length), 1)[0]!);
         }
-        return this.discardEntries(picks);
+        return this.discardEntries(picks, true);
     }
 
     discardHand(): number {
@@ -1164,7 +1178,7 @@ class LineCtx implements ProgramCtx {
     }
 
     /** Moves the picks from hand to the discard, then fires each one's "if this card is discarded". */
-    private discardEntries(picks: readonly CombatHandEntry[]): number {
+    private discardEntries(picks: readonly CombatHandEntry[], random = false): number {
         if (picks.length === 0) return 0;
         this.w.discarded = picks.length;
         const gone = new Set(picks.map(p => p.uid));
@@ -1173,7 +1187,7 @@ class LineCtx implements ProgramCtx {
             hand: this.w.s.hand.filter(h => !gone.has(h.uid)),
             discard: [...this.w.s.discard, ...picks.map(p => p.cardId)],
         };
-        this.w.events.push({ kind: 'cards-discarded', cardIds: picks.map(p => p.cardId) });
+        this.w.events.push({ kind: 'cards-discarded', cardIds: picks.map(p => p.cardId), ...(random ? { random } : {}) });
         for (const p of picks) runDiscardRider(this.w, p.cardId);
         // Paying by discarding fires the worn gear's discard trigger, once per payment.
         this.fireGear('discard-pay');
@@ -1560,9 +1574,35 @@ function probeLineCost(
     return probeLine(s, l, cardId, line, kit, x).cost;
 }
 
-/** The cards a random discard may take: the hand (the played card already out), Curses excepted (a Curse cannot be scrapped). */
+/** The cards a DISCARD may take: the hand (the played card already out), a Barnacle included, every other Curse excepted. */
 function discardPool(s: CombatEncounterState): CombatHandEntry[] {
-    return s.hand.filter(h => !isCurseCard(h.cardId));
+    return s.hand.filter(h => !isClearableCurse(h.cardId));
+}
+
+/**
+ * What each card a DISCARD may take is worth keeping, cheapest first: its FREE
+ * line less its "if discarded" line, and nothing for a Barnacle. A tie goes to
+ * a Barnacle, then to hand order.
+ */
+function discardWorths(w: Work): { entry: CombatHandEntry; worth: number }[] {
+    const st: CombatEncounterState = { ...w.s, program: w.l };
+    const dead = (h: CombatHandEntry): number => (h.cardId === BARNACLE_ID ? 0 : 1);
+    discardDepth++;
+    try {
+        return discardPool(w.s).map(entry => {
+            if (entry.cardId === BARNACLE_ID) return { entry, worth: 0 };
+            const worth = cardProgram(entry.cardId)
+                ? Math.max(0, programLineValue(st, entry.uid, false, w.kit)) - riderValue(w, entry.cardId)
+                : DISCARD_PLAIN_CARD_VALUE;
+            return { entry, worth };
+        }).sort((a, b) => a.worth - b.worth || dead(a.entry) - dead(b.entry));
+    } finally { discardDepth--; }
+}
+
+/** `cardId` put in the EXILE pile, opening the ledger that holds it when the fight has none. */
+export function withExiled(state: CombatEncounterState, cardId: string): CombatEncounterState {
+    const ledger = state.program ?? initProgramLedger();
+    return { ...state, program: { ...ledger, exiled: [...ledger.exiled, cardId] } };
 }
 
 /** Runs a discarded card's "if this card is discarded" rider (apply mode) on the work. */
@@ -1589,10 +1629,16 @@ function withoutEntry(state: CombatEncounterState, uid: string): CombatEncounter
 /** The reason a line is refused at the SACRIFICE floor. */
 export const SACRIFICE_FLOOR_REASON = 'that SACRIFICE would leave you below 1 VITAE';
 
-/** The reason a line is refused when its random discard cannot be paid. */
+/** The reason a line is refused when its DISCARD cannot be paid. */
 export const DISCARD_SHORTFALL_REASON = 'not enough other cards in hand to discard';
 
-/** A random discard the player cannot pay: the cards it discards and the other cards they hold. */
+/** The cards a line asks the player to DISCARD: how many, and the hand uids that may go. */
+export interface DiscardChoice {
+    count: number;
+    uids: string[];
+}
+
+/** A DISCARD the player cannot pay: the cards it discards and the other cards they hold. */
 export interface DiscardShortfall {
     discard: number;
     held: number;
@@ -1638,7 +1684,47 @@ export function programIllegalReason(
 }
 
 /**
- * The random discard a line cannot pay, or null. Non-null exactly when
+ * The DISCARD a line asks the player to choose, or null when it asks for
+ * nothing: no DISCARD, one "at random", the whole hand, or a line that
+ * cannot be played now.
+ */
+export function programDiscardChoice(
+    state: CombatEncounterState, uid: string, paid: boolean, kit: ProgramKit,
+): DiscardChoice | null {
+    if (programIllegalReason(state, uid, paid, kit) !== null) return null;
+    const entry = state.hand.find(h => h.uid === uid)!;
+    const program = cardProgram(entry.cardId)!;
+    const line = program.global ? undefined : lineFor(program, paid);
+    if (!line) return null;
+    const s = withoutEntry(state, uid);
+    const probe = probeLine(s, state.program ?? initProgramLedger(), entry.cardId, line, kit);
+    if (!probe.choosesDiscard) return null;
+    return { count: probe.discard ?? 0, uids: discardPool(s).map(h => h.uid) };
+}
+
+/** Why these chosen cards cannot pay the line's DISCARD (null = they can). */
+export function discardPicksBlock(choice: DiscardChoice | null, picks: readonly string[]): string | null {
+    if (!choice) return 'this line does not let you choose a card to discard';
+    const distinct = new Set(picks);
+    if (distinct.size !== picks.length || picks.length !== choice.count) {
+        return `choose ${choice.count} card${choice.count === 1 ? '' : 's'} to discard`;
+    }
+    return picks.every(p => choice.uids.includes(p)) ? null : 'that card cannot be discarded';
+}
+
+/** The cards a bot throws to a line's chosen DISCARD: the ones worth least to keep. Undefined when the line asks for none. */
+export function programCheapestDiscards(
+    state: CombatEncounterState, uid: string, paid: boolean, kit: ProgramKit,
+): string[] | undefined {
+    const choice = programDiscardChoice(state, uid, paid, kit);
+    if (!choice) return undefined;
+    const ledger = cloneLedger(state.program ?? initProgramLedger());
+    const w: Work = { s: { ...withoutEntry(state, uid), program: ledger }, l: ledger, events: [], kit, cost: 0, value: 0 };
+    return discardWorths(w).slice(0, choice.count).map(d => d.entry.uid);
+}
+
+/**
+ * The DISCARD a line cannot pay, or null. Non-null exactly when
  * `programIllegalReason` refuses the line for its discard.
  */
 export function programDiscardShortfall(
@@ -1775,11 +1861,14 @@ export interface ProgramPlayResult {
  * @param again - Given, the line lands a second time with its SACRIFICE and
  *            discard costs already paid; this event goes between the two. A
  *            first landing that ends the fight stops the second.
+ * @param picks - The hand uids chosen for the line's DISCARD
+ *            (`programDiscardChoice`). Absent, the engine picks at random.
  */
 export function playProgramCard(
     state: CombatEncounterState, uid: string, useBottom: boolean, dieId: string | undefined, kit: ProgramKit,
     x?: number,
     again?: CombatEvent,
+    picks?: readonly string[],
 ): ProgramPlayResult {
     const entry = state.hand.find(h => h.uid === uid);
     const card = entry ? getCardById(entry.cardId) : undefined;
@@ -1796,6 +1885,8 @@ export function playProgramCard(
         return fizzle(`${reason}: it discards ${short.discard}, you hold ${short.held}`);
     }
     if (reason) return fizzle(reason);
+    const badPicks = picks ? discardPicksBlock(programDiscardChoice(state, uid, useBottom, kit), picks) : null;
+    if (badPicks) return fizzle(badPicks);
 
     let s = state;
     let usedDie: CombatManaDie | null = null;
@@ -1827,7 +1918,7 @@ export function playProgramCard(
 
     const ledger = cloneLedger(ledgerIn);
     const own: OwnDeals = { sent: 0, preVuln: 0 };
-    const w: Work = { s: { ...withoutEntry(s, uid), program: ledger }, l: ledger, events, kit, cost: 0, value: 0, x, own };
+    const w: Work = { s: { ...withoutEntry(s, uid), program: ledger }, l: ledger, events, kit, cost: 0, value: 0, x, own, picks };
     const frame: Frame = { cardId: card.id, waived: false, own: true };
     let repeated = false;
 
@@ -2464,7 +2555,7 @@ export function programHoldsGuard(state: CombatEncounterState): boolean {
 
 /**
  * The scrap took `cardId` from your hand: its "if this card is discarded"
- * rider fires, as on a random discard. The state passed in already has the
+ * rider fires, as on a DISCARD. The state passed in already has the
  * card in the discard.
  */
 export function programOnScrap(state: CombatEncounterState, cardId: string, kit: ProgramKit): ProgramPlayResult {

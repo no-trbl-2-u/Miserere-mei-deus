@@ -607,7 +607,7 @@ export const PROGRAM_COPY = Object.freeze({
     /** The VITAE ring's label during that callout. */
     floorA11y: (vitae: number, max: number, cost: number) =>
         `VITAE ${vitae} of ${max}. SACRIFICE ${cost} would leave you below 1.`,
-    /** A refused APPLY on a PAID line whose random discard cannot be paid. */
+    /** A refused APPLY on a PAID line whose DISCARD cannot be paid. */
     discardShort: (name: string, discard: number, held: number) =>
         `${name} can't be played: it discards ${discard}, you hold ${held} other card${held === 1 ? '' : 's'}`,
     /** End turn held while such a play is staged. */
@@ -1154,7 +1154,7 @@ export function selectCombatLogHistory(state: CombatEncounterState): CombatLogHi
                 push('player', GUARD_COLOR, `${getCardById(e.cardId)?.name ?? e.cardId} returns from EXILE to your draw pile.`);
                 break;
             case 'cards-discarded':
-                if (e.cardIds.length > 0) push('player', GUARD_COLOR, `You discard ${cardNames(e.cardIds)} at random.`);
+                if (e.cardIds.length > 0) push('player', GUARD_COLOR, `You discard ${cardNames(e.cardIds)}${e.random ? ' at random' : ''}.`);
                 break;
             case 'cards-retrieved':
                 if (e.cardIds.length > 0) push('player', GUARD_COLOR, `You RETRIEVE ${cardNames(e.cardIds)}.`);

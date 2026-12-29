@@ -45,7 +45,7 @@ somewhere else ("instead of what?"), so it is never printed. `burning` is not a 
 | Words | Meaning | Example |
 |---|---|---|
 | `,` | the next step | `DEAL 9, INFERNO 4` |
-| `.` (mid-line) | parts a cost or setup from the payoff | `DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8` |
+| `.` (mid-line) | parts a cost or setup from the payoff | `DISCARD 2 at random. VULNERABLE 75% for 2 turns, DEAL 8` |
 | `or N at …` | N replaces the first number when a threshold holds | `DEAL 6 or 14 at half your VITAE` |
 | `or N if …` | N replaces the first number when something is present | `DEAL 4 or 8 if the foe has INFERNO` |
 | `+N for each …` | adds N per unit | `DEAL 3 +2 for each spent` |
@@ -83,7 +83,7 @@ returned from EXILE). T approved them on 2026-11-01 ("For now, approve them all"
 | `lose`, `loses` | a plain VITAE loss | `The foe loses VITAE = the damage you took last turn` |
 | `played`, `discarded` | a card's past action | `Return the last MERCY card you played to your hand`, `If discarded, THORNS 2` |
 | `card`, `cards`, `deck`, `return` | cards and where they go | `Return 1 random card from EXILE to your deck`, `STORM = cards in your hand` |
-| `random` | a random pick (DISCARD is random without saying so) | `Return 1 random card from EXILE to your deck` |
+| `random` | a random pick | `Return 1 random card from EXILE to your deck` |
 | `debuffs`, `remove` | clearing statuses | `Remove all your debuffs, RADIANCE 5`, `Remove your INFERNO` |
 | `element`, `elements`, `swap` | the foe's elemental stacks | `DRAW 1, CONVICTION 2 for each element the foe has`, `Swap 2 of the foe's elements, DRAW 2` |
 | `attack`, `attacks`, `hit` | the foe's attack and what hits | `REFLECT 50% if the foe attacks`, `your THORNS hit 2× while GUARD HOLDS` |
@@ -145,7 +145,7 @@ system notes under its NO DIE / +DIE rows (T, 2026-11-01), so these sit in the s
 - steps resolve left to right;
 - debuffs land on the foe;
 - `VULNERABLE N%` means N% more damage from every hit;
-- DISCARD is always random;
+- you choose what you DISCARD, unless the line says `at random`;
 - `at half your VITAE` means half or less;
 - GLOBAL lasts 3 turns played FREE and the whole combat PAID;
 - what the split tile, the hexagon, `n|m`, two hexagons and the boxed number mean;
@@ -159,7 +159,7 @@ system notes under its NO DIE / +DIE rows (T, 2026-11-01), so these sit in the s
 | `doubled`, `twice <value>` | `2×` for a value; `twice` only for a repeat |
 | `burning` | `the foe has INFERNO` |
 | `then` | `,` |
-| `at random` | nothing (DISCARD is random) |
+| `at random`, but in `DISCARD N at random` | `random` before the card (`1 random card`) |
 | `on the foe`, `you and the foe`, `both sides` | nothing (§4) |
 | `equal to` | `=` |
 | `EXILE this card` | `EXILE` |
@@ -204,7 +204,7 @@ doubt it.
 | Shatter the Frost | `DEAL 2, BLIZZARD 2` | `Spend all the foe's BLIZZARD, DEAL 3 +2 for each spent` |
 | Weight of Grace | `DEAL = foe's MERCY` | `DEAL 2× foe's MERCY` |
 | Shield Bash | `GUARD 4` | `DISCARD 1. GUARD 8, DEAL = your GUARD` |
-| Cracking Swing | `VULNERABLE 25% for 1 turn, DEAL 2` | `DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8` |
+| Cracking Swing | `VULNERABLE 25% for 1 turn, DEAL 2` | `DISCARD 2 at random. VULNERABLE 75% for 2 turns, DEAL 8` |
 | Open Vein | `TETHER 2, SACRIFICE 2` | `TETHER 3, SACRIFICE 4, LEECH 2` |
 | Double-Edged | `DEAL 6, SACRIFICE 2` | `DEAL 9, twice; SACRIFICE 2 after each` |
 | Bloodletting | `SACRIFICE 3, CONVICTION 2` | `SACRIFICE 6, CONVICTION 5. EXILE` |

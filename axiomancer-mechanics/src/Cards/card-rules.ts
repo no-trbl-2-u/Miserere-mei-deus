@@ -321,13 +321,13 @@ export function checkScrapFloor(cards: readonly Card[]): CardRuleViolation[] {
 }
 
 /**
- * The random discard is a PAID cost (T, 2026-10-26, the Defender): "Discard n
- * cards at random" sits only on a PAID line, and as the line's first verb so
+ * DISCARD is a PAID cost (T, 2026-10-26, the Defender): `DISCARD n`, chosen or
+ * at random, sits only on a PAID line, and as the line's first verb so
  * it is paid before the effects. A FREE line or a Global body that discards
  * breaks the rule, as does a PAID line that discards after another verb.
  * "Discard your hand" is the same cost.
  */
-const DISCARD_VERBS: ReadonlySet<string> = new Set(['discardRandom', 'discardHand']);
+const DISCARD_VERBS: ReadonlySet<string> = new Set(['discard', 'discardRandom', 'discardHand']);
 
 export function checkDiscardCost(cards: readonly Card[]): CardRuleViolation[] {
     const out: CardRuleViolation[] = [];
@@ -589,7 +589,7 @@ const RETIRED_FORMS: readonly (readonly [RegExp, string])[] = [
     [/\bdoubled\b/i, '"doubled" (print 2×)'],
     [/\bburning\b/i, '"burning" (print the foe has INFERNO)'],
     [/\bthen\b/i, '"then" (print a comma)'],
-    [/\bat random\b/i, '"at random"'],
+    [/(?<!\bDISCARD \d+ )\bat random\b/i, '"at random" outside a DISCARD'],
     [/\bon the foe\b/i, '"on the foe"'],
     [/\byou and the foe\b|\bboth sides\b/i, '"you and the foe" or "both sides"'],
     [/\bequal to\b/i, '"equal to" (print =)'],
@@ -698,7 +698,7 @@ const VERB_KEYWORD: Readonly<Record<string, string>> = {
     deal: 'DEAL', guard: 'GUARD', heal: 'HEAL', vulnerable: 'VULNERABLE', tether: 'TETHER',
     leech: 'LEECH', conviction: 'CONVICTION', sacrifice: 'SACRIFICE', sacrificeX: 'SACRIFICE',
     inferno: 'INFERNO', blizzard: 'BLIZZARD', storm: 'STORM', draw: 'DRAW', thorns: 'THORNS',
-    reflect: 'REFLECT', discardRandom: 'DISCARD', discardHand: 'DISCARD', retrieve: 'RETRIEVE',
+    reflect: 'REFLECT', discard: 'DISCARD', discardRandom: 'DISCARD', discardHand: 'DISCARD', retrieve: 'RETRIEVE',
     radiance: 'RADIANCE', mercy: 'MERCY',
 };
 const ORDER_KEYWORDS: ReadonlySet<string> = new Set(Object.values(VERB_KEYWORD));

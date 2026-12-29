@@ -605,8 +605,8 @@ export type CombatEvent =
     /** The foe's MERCY burst: a DEAL of twice the `total` (VULNERABLE and FROZEN apply) that took `amount` VITAE
      *  off the foe; the total then cleared. `onClock` false for a burst a card called early. */
     | { kind: 'mercy-burst'; total: number; amount: number; onClock: boolean }
-    /** A PAID cost discarded these cards from your hand at random. */
-    | { kind: 'cards-discarded'; cardIds: string[] }
+    /** A PAID cost discarded these cards from your hand. `random`: the engine picked them, not you. */
+    | { kind: 'cards-discarded'; cardIds: string[]; random?: boolean }
     /** RETRIEVE returned these cards from your discard to your hand. */
     | { kind: 'cards-retrieved'; cardIds: string[] }
     /** A card came back from EXILE into your draw pile. */

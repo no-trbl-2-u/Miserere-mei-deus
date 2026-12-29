@@ -109,7 +109,7 @@ export interface FreeLineReport {
 // ── The line recorder: effect verbs, and what a line reads ─────────────────
 
 /** Verbs that are costs, not effects. */
-const COST_VERBS: ReadonlySet<string> = new Set(['sacrifice', 'sacrificeX', 'discardRandom', 'discardHand']);
+const COST_VERBS: ReadonlySet<string> = new Set(['sacrifice', 'sacrificeX', 'discard', 'discardRandom', 'discardHand']);
 
 /** The keyword each effect verb prints as. A verb not listed prints in capitals. */
 const VERB_KEYWORD: Readonly<Record<string, string>> = Object.freeze({

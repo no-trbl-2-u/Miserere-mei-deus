@@ -29,7 +29,9 @@
  *                        answer the card prompt as `top:<uid>` or `bot:<uid>`;
  *                        a chosen-X card (WS7.2 `recoil_x`) takes an optional
  *                        X argument: `bot:<uid>:<X>` (engine-clamped to
- *                        [min, affordable]); `pay:<uid>` pays a Barnacle off
+ *                        [min, affordable]); `pay:<uid>` pays a Barnacle off.
+ *                        A line that lets you choose its DISCARD asks next
+ *                        (`discard`: a uid, or `__back__` to take the play back)
  *   --stdin              JSONL answers (shared io.ts layer)
  *   --json-events        machine-clean stdout event stream; --auto runs emit
  *                        the full per-play transcript (turnStart /
@@ -52,6 +54,8 @@ import {
     playCombatCard,
     payOffBarnacle,
     barnaclePayCost,
+    botDiscards,
+    programDiscardOptions,
     playSignatureSkill,
     resolveThreatPhase,
     handCards,
@@ -289,7 +293,9 @@ function autoPlayPhase(
             .find(c => c.die !== null);
         if (!pick || !pick.die) break;
 
-        const res = playCombatCard(s, { uid: pick.uid }, true, pick.die.id);
+        const res = playCombatCard(
+            s, { uid: pick.uid }, true, pick.die.id, undefined, undefined, undefined, botDiscards(s, pick.uid, true),
+        );
         if (res.events.some(e => e.kind === 'effect-fizzled')) {
             // Fizzled — drain via free top.
             const free = playCombatCard(s, { uid: pick.uid }, false);
@@ -367,6 +373,27 @@ async function promptCardChoice(state: CombatEncounterState): Promise<{ uid: str
     return { uid, useBottom: mode === 'bot', ...(mode === 'pay' ? { payOff: true } : {}) };
 }
 
+/** The cards the player throws to the line's DISCARD: undefined when it asks for none, null when they back out of the play. */
+async function promptDiscards(state: CombatEncounterState, uid: string, useBottom: boolean): Promise<string[] | undefined | null> {
+    const choice = programDiscardOptions(state, uid, useBottom);
+    if (!choice) return undefined;
+    const picked: string[] = [];
+    while (picked.length < choice.count) {
+        const { discard } = await prompt<{ discard: string }>([{
+            type: 'rawlist', name: 'discard', message: `DISCARD which card? (${picked.length + 1} of ${choice.count})`,
+            choices: [
+                ...handCards(state)
+                    .filter(h => choice.uids.includes(h.uid) && !picked.includes(h.uid))
+                    .map(h => ({ name: h.card.name, value: h.uid })),
+                { name: 'take the play back', value: '__back__' },
+            ],
+        }]);
+        if (discard === '__back__') return null;
+        picked.push(discard);
+    }
+    return picked;
+}
+
 async function promptSignatureChoice(state: CombatEncounterState): Promise<string | null> {
     const affordable = state.signatures
         .map(id => getSignatureSkill(id))
@@ -441,9 +468,13 @@ async function interactiveHazardCombatLoop(
             const dieId = cardChoice.useBottom && chosen
                 ? firstLegalPoweringDie(s, chosen.card)?.id
                 : undefined;
+            const discards = cardChoice.payOff || (cardChoice.useBottom && !dieId)
+                ? undefined
+                : await promptDiscards(s, cardChoice.uid, cardChoice.useBottom);
+            if (discards === null) continue;
             const res = cardChoice.payOff
                 ? payOffBarnacle(s, cardChoice.uid)
-                : playCombatCard(s, { uid: cardChoice.uid }, cardChoice.useBottom, dieId);
+                : playCombatCard(s, { uid: cardChoice.uid }, cardChoice.useBottom, dieId, undefined, undefined, undefined, discards);
             s = finishMercyCheck(res.state);
             logState('hazardCombat:playCard', beforeCard, s, {
                 uid: cardChoice.uid, useBottom: cardChoice.useBottom,
