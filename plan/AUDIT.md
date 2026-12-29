@@ -34,6 +34,34 @@
 
 ## Pending
 
+### [ ] [tests] `character-altarpiece.test.tsx:83`: Wrap test passes on the parent (could-not-fail); it pins existing style values and never measures… (PR #2484 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/app/__tests__/character-altarpiece.test.tsx:83`: [tests] Wrap test passes on the parent (could-not-fail); it pins existing style values and never measures overflow.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.S1-board.test.tsx:150`: Asserts the key set of a constant (`DEAD_TRAY_COPY`); passes on the parent and would not fail if… (PR #2484 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.S1-board.test.tsx:150`: [tests] Asserts the key set of a constant (`DEAD_TRAY_COPY`); passes on the parent and would not fail if the copy changed back.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.nothing-to-discard.test.tsx:140`: Ghost-in-panel cases pass on the parent; the "carries neither" negative assertion also passes if… (PR #2484 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:140`: [tests] Ghost-in-panel cases pass on the parent; the "carries neither" negative assertion also passes if the ghost never renders the tag.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.signature-hold.test.tsx:199`: `slide()` fakes the drift cancel from the config constant, so the block checks the config against… (PR #2484 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.signature-hold.test.tsx:199`: [tests] `slide()` fakes the drift cancel from the config constant, so the block checks the config against itself; the tap-race cases in the file do fail on the parent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [tests] `CombatRewardsOverlay.test.tsx:201`: `parent-tests` reports `could-not-fail`: the new case also passes on the merge base, and acceptance… (PR #2476 review, 2026-12-28)
 - category: tests
 - impact: 5
