@@ -8,7 +8,7 @@
  * `provenance.json`). The 30 Blood Price cards each have their own
  * painting (`bp-*.webp`, T's sheets), the 30 Defender cards each have their
  * own painting (`df-*.webp`, T's sheets), the 29 Merciful cards theirs
- * (`mc-*.webp`), and the 30 Elementalist cards have theirs (`el-*.webp`).
+ * (`mc-*.webp`), and the 31 Elementalist cards have theirs (`el-*.webp`).
  * Unmapped ids (sandbox and fixture cards) fall back
  * to the circe placeholder. An upgraded card (`bp-e-08n++`) shows the painting
  * of the card it came from.
@@ -163,6 +163,7 @@ const CARD_ART_BY_ID: Record<string, number> = {
     'el-e-08c': require('./el-e-08c.webp'),
     'el-e-09b': require('./el-e-09b.webp'),
     'el-e-10c': require('./el-e-10c.webp'),
+    'el-e-11n': require('./el-e-11n.webp'),
     'el-m-01a': require('./el-m-01a.webp'),
     'el-m-02a': require('./el-m-02a.webp'),
     'el-m-03a': require('./el-m-03a.webp'),

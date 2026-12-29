@@ -11,7 +11,7 @@
     "license": "T's own commission (open source, T, 2026-10-29, D115)",
     "post_process": "Cropped the unmarked 512 × 512 original cell; Lanczos-resampled to 716 × 716 and centered on a 1024 × 1024 opaque pure-black canvas. No repainted content. The original pyre reaches the source cell's upper edge; retained as selected.",
     "used_by": [
-      "Reserved for Self-Immolation, spec 346.6 (VN2f), proposed in PR #2481. Ingest as ungraded WebP with the eventual card ID, record shipped provenance and register the asset when implementing the card. This master does not ship."
+      "Cropped and encoded as axiomancer-mobile/assets/images/cards/el-e-11n.webp (spec 346.6, VN2f); its shipped record is in that directory's provenance.json. This master does not ship."
     ]
   }
 ]
