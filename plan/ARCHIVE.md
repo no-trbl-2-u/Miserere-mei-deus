@@ -1158,3 +1158,4 @@
 - 2026-12-29 · 346.9 · The board asks which card to DISCARD · 90f2e8f3..2678da0e (#2512)
 - 2026-12-29 · 346.10 · EXILE pile opens from the dock; Rummage skips Curses · 0ff61fd5..1888e67f (#2514)
 - 2026-12-29 · 346.13 · Badges mark how effects end; REFLECT prints its turns · 2f3ac701..e00b96c6 (#2515)
+- 2026-12-29 · 346.16 · Armed one-time effects wear a dotted badge · 3c2d3122..9997ea85 (#2519)
