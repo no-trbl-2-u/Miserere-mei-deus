@@ -4,9 +4,9 @@
  *   · SHOCK n: every DEAL against the bearer deals n more, per hit, before
  *     VULNERABLE. It lasts 3 turns; a new SHOCK resets the turns and adds to n.
  *     It works on either side.
- *   · UNBROKEN: a clause on a WARD move. If any WARD is left when your turn
+ *   · UNBROKEN: a clause on a GUARD move. If any GUARD is left when your turn
  *     ends it is held, and pays at the start of your next turn, whether or not
- *     the foe got to act; broken WARD pays nothing, a partly broken WARD in full.
+ *     the foe got to act; broken GUARD pays nothing, a partly broken GUARD in full.
  *
  * Fixture moves: no live foe plays either word until the recast foes land.
  * Fixed RNG; no disk / network / TTY.
@@ -52,6 +52,7 @@ const CARDS: Card[] = [
     { id: 'su-hit-30', name: 'Hit 30', color: 'any', description: 'x', tier: 1, rank: 1, cardType: 'spell', targetType: 'enemy', free: { damage: 30 } },
     program('su-deal-10', c => { c.deal(10, { exact: true }); }),
     { id: 'su-paid-deal-6', name: 'Paid 6', color: 'any', description: 'x', tier: 1, rank: 1, cardType: 'attack', targetType: 'enemy', free: { damage: 1 }, specialMechanics: [{ kind: 'deal', amount: 6 }] },
+    { id: 'su-guard-global', name: 'Guard Global', color: 'any', description: 'x', tier: 1, rank: 1, cardType: 'global', targetType: 'self', program: { global: { trigger: 'turn', text: 'TEST.', run: c => { c.guard(20, { exact: true }); } } } },
     program('su-deal-1-thrice', c => { c.deal(1, { exact: true }); c.deal(1, { exact: true }); c.deal(1, { exact: true }); }),
 ];
 
@@ -61,7 +62,7 @@ afterAll(() => clearSandboxCards());
 const FILLER: EnemyMove = { name: 'Wait', kind: 'unknown', text: 'It waits.' };
 const STATIC: EnemyMove = { name: 'Static', kind: 'status', text: 'SHOCK 2.', shock: 2 };
 const STINGS: EnemyMove = { name: 'Stings', kind: 'attack', text: 'DEAL 3 five times.', damage: 3, hits: 5 };
-const RIPOSTE: EnemyMove = { name: 'Riposte', kind: 'defend', text: 'WARD 10. UNBROKEN: DEAL 4 twice.', ward: 10, unbroken: { damage: 4, hits: 2 } };
+const RIPOSTE: EnemyMove = { name: 'Riposte', kind: 'defend', text: 'GUARD 10. UNBROKEN: DEAL 4 twice.', ward: 10, unbroken: { damage: 4, hits: 2 } };
 
 /** A normal foe at its authored level whose loop is `moves`, then a do-nothing move. */
 function foe(moves: EnemyMove[], opts: { level?: number } = {}): Enemy {
@@ -256,20 +257,20 @@ describe('SHOCK', () => {
 describe('UNBROKEN', () => {
     const armed = (moves: EnemyMove[]): CombatEncounterState => foeTurn(open(foe(moves))).state;
 
-    it('arms when the WARD move fires, damage scaled, counts not', () => {
+    it('arms when the GUARD move fires, damage scaled, counts not', () => {
         const [entry] = getThreatSequence(foe([{ ...RIPOSTE, unbroken: { damage: 4, hits: 2, shock: 1, barnacle: 1 } }], { level: 6 }));
         expect(entry.threatAction.effects).toContainEqual({
             unbroken: { damage: scaleMoveNumber(4, 6, PHASES_AUTHORED_LEVEL.normal), hits: 2, shock: 1, barnacle: 1 },
         });
         expect(armed([RIPOSTE]).enemyWords?.unbroken).toEqual({ damage: 4, hits: 2 });
-        expect(moveKeywords(RIPOSTE)).toEqual(['ward', 'unbroken']);
+        expect(moveKeywords(RIPOSTE)).toEqual(['guard', 'unbroken']);
     });
 
     /** The foe's next turn, then the start of yours: the clause is read on the first and pays on the second. */
     const SPENT = { kind: 'enemy-word', word: 'unbroken', op: 'spent', amount: 1 } as const;
     const payOut = (s: CombatEncounterState) => startTurn(foeTurn(s).state, rng);
-    const DRIFT: EnemyMove = { name: 'Drift', kind: 'defend', text: 'WARD 8. UNBROKEN: SHOCK 1.', ward: 8, unbroken: { shock: 1 } };
-    const SHELL: EnemyMove = { name: 'Shell', kind: 'defend', text: 'WARD 10. UNBROKEN: BARNACLE 1.', ward: 10, unbroken: { barnacle: 1 } };
+    const DRIFT: EnemyMove = { name: 'Drift', kind: 'defend', text: 'GUARD 8. UNBROKEN: SHOCK 1.', ward: 8, unbroken: { shock: 1 } };
+    const SHELL: EnemyMove = { name: 'Shell', kind: 'defend', text: 'GUARD 10. UNBROKEN: BARNACLE 1.', ward: 10, unbroken: { barnacle: 1 } };
 
     it('nothing fires at the start of the foe\'s turn: the clause is held', () => {
         const r = foeTurn(yourTurn(armed([RIPOSTE])));
@@ -280,21 +281,21 @@ describe('UNBROKEN', () => {
         expect(r.state.enemyWords?.unbrokenHeld).toMatchObject({ damage: 4, hits: 2 });
     });
 
-    it('WARD whole: a DEAL pays at the start of your next turn and the clause is spent', () => {
+    it('GUARD whole: a DEAL pays at the start of your next turn and the clause is spent', () => {
         const r = payOut(yourTurn(armed([RIPOSTE])));
         expect(hitsOnYou(r.events)).toEqual([4, 4]);
         expect(r.events).toContainEqual(SPENT);
         expect(r.state.enemyWords?.unbrokenHeld).toBeUndefined();
     });
 
-    it('WARD partly broken: any left pays, in full', () => {
+    it('GUARD partly broken: any left pays, in full', () => {
         const s = yourTurn(armed([RIPOSTE]), ['su-hit-5']);
         const broken = play(s, 'h0').state;
         expect(broken.enemyWords?.ward).toBe(5);
         expect(hitsOnYou(payOut(broken).events)).toEqual([4, 4]);
     });
 
-    it('WARD gone: pays nothing, at either turn, and the clause is gone', () => {
+    it('GUARD gone: pays nothing, at either turn, and the clause is gone', () => {
         const s = yourTurn(armed([RIPOSTE]), ['su-hit-30']);
         const broken = play(s, 'h0').state;
         expect(broken.enemyWords?.ward).toBe(0);
@@ -314,10 +315,20 @@ describe('UNBROKEN', () => {
         expect(r.state.enemyWords?.unbrokenHeld).toBeUndefined();
     });
 
-    it('the GUARD left over stays for the payout alone: unspent, it is gone', () => {
+    it('the payout meets the GUARD left over, never what this turn\'s Global adds', () => {
+        const s = yourTurn(armed([RIPOSTE]));
+        const program = { ...(s.program ?? initProgramLedger()), globals: [{ uid: 'g1', cardId: 'su-guard-global', paid: false, turnsLeft: null }] };
+        const r = payOut({ ...s, guard: 0, program });
+        expect(hitsOnYou(r.events)).toEqual([4, 4]);
+        expect(r.state.guard).toBe(20);
+        const stale = { ...s, turnTakenThisPhase: false, guard: 50, guardFading: 50, program };
+        expect(startTurn(stale, rng).state.guard).toBe(20);
+    });
+
+    it('the GUARD left over stays up through the foe\'s turn and is gone once yours starts', () => {
         const s = yourTurn(armed([RIPOSTE]));
         const foes = foeTurn({ ...s, guard: 50 });
-        expect(foes.state.guard ?? 0).toBe(0);
+        expect(foes.state.guard).toBe(50);
         const r = startTurn(foes.state, rng);
         expect(hitsOnYou(r.events)).toEqual([]);
         expect(r.state.guard ?? 0).toBe(0);
@@ -330,7 +341,7 @@ describe('UNBROKEN', () => {
     });
 
     it('pays a status: SHOCK lands and lasts the foe\'s next 3 attacks', () => {
-        expect(enemyPhaseKeywords(foe([DRIFT]))).toEqual(['ward', 'shock', 'unbroken']);
+        expect(enemyPhaseKeywords(foe([DRIFT]))).toEqual(['guard', 'shock', 'unbroken']);
         const hit: EnemyMove = { name: 'Hit', kind: 'attack', text: 'DEAL 3.', damage: 3 };
         const r = payOut(yourTurn(armed([DRIFT, hit, hit, hit, hit, hit])));
         expect(r.events).toContainEqual({ kind: 'enemy-word', word: 'shock', op: 'gained', amount: 1 });

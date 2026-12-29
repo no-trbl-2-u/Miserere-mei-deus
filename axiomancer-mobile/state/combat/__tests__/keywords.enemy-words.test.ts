@@ -15,12 +15,12 @@ const title = (id: string): string => id.charAt(0).toUpperCase() + id.slice(1);
 describe('the enemy words', () => {
     it('reads the engine list of eleven', () => {
         expect([...ENEMY_KEYWORDS]).toEqual([
-            'ward', 'mend', 'scour', 'brittle', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
+            'guard', 'heal', 'scour', 'brittle', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
         ]);
     });
 
     it('a move line printing SHOCK or UNBROKEN opens their glosses', () => {
-        expect(keywordsInText('Drift Apart: WARD 8. UNBROKEN: SHOCK 1.')).toEqual(['Ward', 'Unbroken', 'Shock']);
+        expect(keywordsInText('Drift Apart: GUARD 8. UNBROKEN: SHOCK 1.')).toEqual(['Guard', 'Unbroken', 'Shock']);
     });
 
     for (const id of ENEMY_KEYWORDS) {
@@ -33,8 +33,8 @@ describe('the enemy words', () => {
 
     it('a foe move line printing a word opens its gloss', () => {
         expect(keywordsInText('Keening: 4 damage and BRITTLE 3.')).toEqual(['Brittle']);
-        expect(keywordsInText('Knot Up: WARD 5 and MEND 4.')).toEqual(['Ward', 'Mend']);
-        expect(keywordsInText('Mend the Net: MEND 6 and it SCOURs one status off itself.')).toEqual(['Mend', 'Scour']);
+        expect(keywordsInText('Knot Up: GUARD 5 and HEAL 4.')).toEqual(['Guard', 'Heal']);
+        expect(keywordsInText('Mend the Net: HEAL 6 and it SCOURs one status off itself.')).toEqual(['Heal', 'Scour']);
         expect(keywordsInText('Net Throw: TANGLE 2 and BARNACLE.')).toEqual(['Tangle', 'Barnacle']);
     });
 

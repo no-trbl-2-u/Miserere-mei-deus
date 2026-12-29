@@ -95,7 +95,7 @@ describe('createAppActions: dispatch', () => {
 
     // The grey office — the authored starting deck: two
     // colourless shapes (`grey-strike` ×7, `grey-ward` ×3), every die colour
-    // powers either, so fight one teaches STRIKE, WARD, FREE-vs-PAID, and the
+    // powers either, so fight one teaches STRIKE, GUARD, FREE-vs-PAID, and the
     // die-spend loop with zero colour arithmetic. No synthetic Retreat is
     // appended (no in-combat retreat exists).
     it('seeds the grey office for a fresh level-1 player', () => {

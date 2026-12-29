@@ -226,7 +226,7 @@ describe('SACRIFICE, WAIVE, HEAL, EXILE', () => {
         expect(play({ ...low, enemy: { ...low.enemy, health: 1 } }, 't0', false).player.health).toBe(101);
     });
 
-    it('P-09b DEALs on both lines: Body raises it, WARD soaks it, and its own VULNERABLE lands after', () => {
+    it('P-09b DEALs on both lines: Body raises it, GUARD soaks it, and its own VULNERABLE lands after', () => {
         const body = (n: number) => fight(['bp-p-09b'], 100, { body: n, mind: 5, heart: 5 });
         for (const [n, free, paid] of [[5, 6, 17], [10, 12, 34]] as const) {
             expect(500 - play(body(n), 't0', false).enemy.health).toBe(free);
