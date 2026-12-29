@@ -3,7 +3,7 @@
  *
  * Pins the Elementalist's elements to T's rulings of 2026-10-24
  * (`plan/phases/phase_EL1_elementalist_trial_set.md`, Sources):
- *   · INFERNO burns only the side it is on (T, 2026-12-28; spec 346 A7): at the
+ *   · INFERNO burns only the side it is on: at the
  *     start of its bearer's turn it takes its number in VITAE, then drops by 1.
  *     Plain loss, past GUARD, and yours can kill you.
  *   · BLIZZARD takes n off each foe hit; FROZEN when the BLIZZARD is at least

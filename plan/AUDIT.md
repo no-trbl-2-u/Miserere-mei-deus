@@ -2369,4 +2369,10 @@
 - note 2026-12-25: partly fixed: (1) ruled out, with a test that every authored questline ends on a turn-in; (3) `smoke-screens` retries once on the image's chromium, with a warning, when the pinned build is missing (the 600 second limit is the session's, untouched). Still open: (2) is T's call: the #2266 link fights the Saint at level 9 but the ledger now meets bw-k2 at level 8, and it would write a deck snapshot into the playtest sheet.
 - closed 2026-12-26: fixed, held for T's merge: (2) the sheet's bw-k2 link now deals the 26 cards, stats and gear a simulated run brought to him at level 8, the level the ledger meets him at. The link carries that deck, and the sheet says so.
 
+### [ ] [balance] Two calls INFERNO's one-side rule leaves for T (346.5, 2026-12-29)
+- category: balance
+- impact: 4
+- ease: 6
+- next: (1) The Collier's Smother (INFERNO 3 on both sides) now burns you for all 3, not half, so the grey deck reads 24.3% and 25.5% against him on seeds 1 and 1001; his band's floor is 25%. No number moved: his test in `axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts` allows 1 point under. Search his numbers again once every spec 346 rule is in, then drop the slack. (2) "The next status lasts 1 turn longer" adds 1 to INFERNO; BLIZZARD and STORM, which also have no timer, still get nothing (`lengthenStep`, `combat.enemy-riders.ts`). ([loop-call] for T.)
+
 ## Done
