@@ -55,13 +55,13 @@
 - detail: MED from the `pass` verdict on #2493 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2493#issuecomment-8181031384). `axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts:62`: [tests] `BAND_SLACK` (collier 0.01) loosens the grey-win-rate floor to fit a 600-fight sample; the PR body puts the Collier near 21% at 6,000 fights, so the test no longer catches him under his band and passes on the parent. The accept-or-re-search call is already put to T in the PR body.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] The small hand face cuts the PAID line of 39 lane cards at 375 wide (spec 346, 2026-12-29)
+### [ ] [finding] The small hand face cuts the PAID line of 18 lane cards at 375 wide (spec 346, 2026-12-29)
 - category: ui
 - impact: 7
 - ease: 4
-- detail: Web export of `d8170dbd0`, hand card, words mode: 77 of 244 faces (39 base, 38 upgraded) paint less text than the line holds, the same before and after 346.2. Briar Surge(+) joins them with "DISCARD 2 at random" (#2495; lane report, not shot). Burn Together and Hurl Your Fire join them as new with #2493 (lane report, not shot here); on Burn Together the hidden word is "you" (of "INFERNO 3 on you"), so the self-burn reads unclear. 14 SACRIFICE faces are among them; only Pinpricks(+) cut a cost (the third "SACRIFICE 1", half shown). Checked by comparing painted characters with an unclipped copy; 14 faces also read by eye. Opened cards show the whole line. `paid-line.fit.engine.test.ts` passes all of them: its width estimate is lighter than the faces.
-- cards: Pinpricks, Raised Stakes, Crimson Pact, Transfusion, Not Yet, Feeding Mark, Brimming, Repaid in Kind, Returned Twofold, Shared Wound, Full Tally, Uneven Trade, Draw In, Loose the Barbs, Shield Bash, Cracking Swing, Shed the Shell, Spiked Shell, Draw the Lightning, Boil to Steam, Bring the Hail, Trade Elements, Douse the Flames, Weave the Three, Read the Elements, Pin with Lightning, Spit Fire, Drink the Rain, Shatter the Frost, Sear the Frozen, Bind the Three, Kindled Prayer, Deep Well, Steady Pulse, Stay the Hand (a semicolon only), Call Back a Kindness, Overflowing Cup, Shared Mending, Absolve at Dawn
-- choice (T's design call): A, a taller ledger (42 to 60 px, five rows at 10 px; the art loses 18 px; tried on Spit Fire, Brimming, Raised Stakes only). B, keep three rows and shrink: those three need 6.5, 8.5 and 6.5 px, under the 8 px floor.
+- detail: Web export of main `e549f221b` (after #2495), hand card, words mode: 35 of 246 faces (18 base, 17 upgraded) paint less text than the line holds. Before #2495 it was 77 of 244, the same before and after 346.2. Only Pinpricks(+) cut a SACRIFICE cost (the third "SACRIFICE 1", half shown); Hurl Your Fire(+) loses "STORM". Opened cards showed the whole line on the cards tried. `paid-line.fit.engine.test.ts` passed these faces.
+- cards: Pinpricks, Raised Stakes, Crimson Pact, Not Yet, Feeding Mark, Returned Twofold, Shared Wound, Uneven Trade, Cracking Swing, Spiked Shell, Boil to Steam, Read the Elements, Pin with Lightning, Spit Fire, Hurl Your Fire, Bind the Three, Deep Well, Stay the Hand (base only, a semicolon)
+- choice (T's design call): a taller ledger (more rows, less art), or smaller text still.
 - next: after T picks, fix the face and replace the estimate with a check that fails on a face that really cuts.
 
 ### [ ] [content] Half-upgraded Blood Price misses the Creditor's band under the new LEECH (346.4, 2026-12-29)
