@@ -37,15 +37,19 @@ describe('the hourglass on the FREE corner', () => {
     );
 
     it('no FREE corner of any card holds more than two glyphs', () => {
+        let full = 0;
         for (const id of IDS) {
             draw(id);
             if (screen.queryByTestId('combat-card-face-free-corner')) {
                 const inside = within(corner());
                 const glyphs = inside.queryAllByTestId(/^(free-mark-glyph-|combat-card-face-free-glyph$|effect-mark-)/).length;
                 expect({ id, over: glyphs > 2 }).toEqual({ id, over: false });
+                if (glyphs === 2) full += 1;
             }
             screen.unmount();
         }
+        // The count must have matched something: some corners do hold two.
+        expect(full).toBeGreaterThan(0);
     });
 });
 

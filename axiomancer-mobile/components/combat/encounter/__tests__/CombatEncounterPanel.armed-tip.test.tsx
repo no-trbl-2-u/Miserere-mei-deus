@@ -6,7 +6,7 @@
 
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it, jest } from '@jest/globals';
 import {
     cardLibrary, playSignatureSkill, rollEncounterDice,
     type CombatEncounterState, type SignatureSkill,
@@ -15,6 +15,7 @@ import {
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { buildCombatViewModel, type CombatEffectChipVM } from '@/state/presenters/combat-encounter.engine';
+import * as armed from '@/state/presenters/armed-chips.engine';
 import { REAL_FIGHT_FIXTURE, realFightFixture, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -74,5 +75,38 @@ describe('CombatEncounterPanel effect popup, chips with no badge', () => {
         });
         expect(screen.getByTestId('combat-effect-tip')).toBeTruthy();
         expect(screen.queryByTestId('combat-effect-tip-meta')).toBeNull();
+    });
+});
+
+describe('CombatEncounterPanel, an armed chip in the panel', () => {
+    it('the popup plaque draws the chip\'s own icon', () => {
+        mount();
+        open({
+            effectId: 'armed-longer-status', intensity: 1, duration: 0, icon: 'hourglass',
+            glyph: { glyph: '?', color: '#ff0', kind: 'statup', label: 'Longer' }, gloss: 'Longer.',
+        });
+        expect(screen.getAllByTestId('effect-mark-hourglass', { includeHiddenElements: true }).length).toBeGreaterThan(0);
+        expect(screen.queryByText('?')).toBeNull();
+    });
+
+    it('the pilgrim sheet prints an armed effect\'s amount, never intensity or turns', () => {
+        const spy = jest.spyOn(armed, 'armedChips').mockImplementation((_state, side) => (side === 'player' ? [{
+            effectId: 'armed-sacrifice-double', intensity: 2, duration: 0, badge: '2×',
+            glyph: { glyph: '♦', color: '#ff0', kind: 'statup', label: 'Doubled' }, gloss: 'Doubled.',
+        }, {
+            effectId: 'armed-sacrifice-heals', intensity: 0, duration: 0, noBadge: true,
+            glyph: { glyph: '♥', color: '#ff0', kind: 'statup', label: 'Mended' }, gloss: 'Mended.',
+        }] : []));
+        try {
+            mount();
+            const board = screen.UNSAFE_root.findAll(
+                (n: { props: unknown }) => !!(n.props as Partial<CombatBoardProps>).drag && !!(n.props as Partial<CombatBoardProps>).stagedUids,
+            )[0].props as CombatBoardProps;
+            act(() => { board.onPlayerInspect?.(); });
+            expect(screen.getByText('Doubled  ·  2×')).toBeTruthy();
+            expect(screen.getByText('Mended')).toBeTruthy();
+        } finally {
+            spy.mockRestore();
+        }
     });
 });
