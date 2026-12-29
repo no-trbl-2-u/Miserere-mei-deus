@@ -79,7 +79,9 @@ export default function HazardScreen() {
         else leaveScreen(router);
     }, [open, router, store, slot]);
 
-    const line = hazard?.line ?? null;
+    // The line gives up its room once a card is staged: the stakes card has
+    // already shown it, and a long one pushed PLAY off a short screen.
+    const line = vm.play.length === 0 ? (hazard?.line ?? null) : null;
     const lineView = line ? (
         <Text style={styles.line} testID="hazard-node-line">{line}</Text>
     ) : null;

@@ -1149,3 +1149,4 @@
 - 2026-12-28 · 345 · spec complete: Notes from playing v2.0: the opened card and Kind Cut · none, the rules live in merciful.cards.ts and the card and ledger tests · deleted in (this commit)
 - 2026-12-29 · 346.1 · The lane bots' numbers before VN2 are on record · f056d84a..f2e8c5c0 (#2489)
 - 2026-12-29 · 346.7 · THORNS drops when hit; BRINE is now BRITTLE · 9aabca37..9aabca37 (#2497)
+- 2026-12-29 · 346.2 · Card amounts print 1× after the keyword, never "=" · 1e339505..1e339505 (#2496)

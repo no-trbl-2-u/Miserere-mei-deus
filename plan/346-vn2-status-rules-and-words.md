@@ -72,7 +72,7 @@ These replace older rulings of T's on the same words (the LEECH, INFERNO, THORNS
 - **Rummage** never returns a Curse from EXILE.
 - **The EXILE pile** is a small button by the END button and the discard count. It shows how many cards are in it and opens a list of them to read. It is hidden at 0. The engine gives the list through a selector, so the next lane can read it.
 
-**Amounts.** `=` becomes `1×` after the keyword, by T's pick; "half" stays the word "half". Three lines read badly that way and are worded by hand [T to confirm #3]:
+**Amounts.** `=` becomes `1×` after the keyword, by T's pick; "half" stays the word "half". Three lines read badly that way and are worded by hand. Accepted at merge (default):
 
 | Card | Today | New |
 |---|---|---|
@@ -159,7 +159,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 ## Acceptance
 
-- **A2** No card prints "=" for an amount; the 22 lines read as above, and each deals what it prints.
 - **A3** No player-facing text says WARD or MEND; a foe's move prints GUARD and HEAL, and the glossary has neither old word.
 - **A4** A foe with GUARD 15 hit for 10 with VULNERABLE 50% loses 0 VITAE, as you do; GUARD left over is gone at the start of its owner's next turn, on both sides, before that turn's Globals add any.
 - **A5** LEECH 3 takes 3, then 2, then 1, heals the other side the same, and ends, on either side; a second LEECH adds to the number.
@@ -180,15 +179,12 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 ## Open questions
 
-One, with its default above: three wordings (#3).
+None. The three wordings (#3): accepted at merge (default).
 
 ## Chunks
 
-Measure: 18 open · 3 closed · next A22
+Measure: 17 open · 4 closed · next A22
 
-- [ ] **346.2** "=" becomes "1×" on 18 cards · M · closes A2 · needs —
-  - alias: VN2b
-  - Card files only, and the FREE mark's reading of the lines (`free-face.engine.ts`). T merges.
 - [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs —
   - alias: VN2c
   - Foe move text, `keywords.ts`, the intent slip, the glyphs, `docs/game-model.md`, the keyword atlas. Rules change: T merges.
