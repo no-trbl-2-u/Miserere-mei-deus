@@ -435,6 +435,41 @@ export const SECOND_DIE_COPY = {
     returnA11y: (colour: string) => `Take the ${colour} die back`,
 } as const;
 
+/** The words of the DISCARD choice, asked on the board before the line resolves. */
+export const DISCARD_PICK_COPY = Object.freeze({
+    title: (left: number) => `DISCARD ${left}: touch a card`,
+    back: 'Take it back',
+    pickA11y: (name: string) => `DISCARD ${name}`,
+    cannotA11y: (name: string) => `${name} cannot be discarded`,
+});
+
+export interface DiscardPickVM {
+    /** The card being played, whose line asks. */
+    playedName: string;
+    title: string;
+    /** Every other card in hand, in hand order. */
+    cards: { card: CombatCardVM; pickable: boolean; picked: boolean }[];
+}
+
+/**
+ * The hand as a DISCARD choice: which cards may go (`uids`, the engine's) and
+ * which are chosen so far.
+ *
+ * @example discardPickVM(vm.hand, 'c3', { count: 1, uids: ['c1'] }, []).title // 'DISCARD 1: touch a card'
+ */
+export function discardPickVM(
+    hand: readonly CombatCardVM[], playedUid: string,
+    choice: { count: number; uids: readonly string[] }, picked: readonly string[],
+): DiscardPickVM {
+    return {
+        playedName: hand.find((c) => c.uid === playedUid)?.name ?? '',
+        title: DISCARD_PICK_COPY.title(choice.count - picked.length),
+        cards: hand.filter((c) => c.uid !== playedUid).map((card) => ({
+            card, pickable: choice.uids.includes(card.uid), picked: picked.includes(card.uid),
+        })),
+    };
+}
+
 export type CombatCardKind =
     | 'dot' | 'stun' | 'guard' | 'weaken' | 'inert'
     | 'vulnerable'   // debuff_vulnerable / debuff_vulnerability_* — foe takes +N% damage
@@ -606,7 +641,7 @@ export const PROGRAM_COPY = Object.freeze({
     /** The VITAE ring's label during that callout. */
     floorA11y: (vitae: number, max: number, cost: number) =>
         `VITAE ${vitae} of ${max}. SACRIFICE ${cost} would leave you below 1.`,
-    /** A refused APPLY on a PAID line whose random discard cannot be paid. */
+    /** A refused APPLY on a PAID line whose DISCARD cannot be paid. */
     discardShort: (name: string, discard: number, held: number) =>
         `${name} can't be played: it discards ${discard}, you hold ${held} other card${held === 1 ? '' : 's'}`,
     /** End turn held while such a play is staged. */
@@ -1151,7 +1186,7 @@ export function selectCombatLogHistory(state: CombatEncounterState): CombatLogHi
                 push('player', GUARD_COLOR, `${getCardById(e.cardId)?.name ?? e.cardId} returns from EXILE to your draw pile.`);
                 break;
             case 'cards-discarded':
-                if (e.cardIds.length > 0) push('player', GUARD_COLOR, `You discard ${cardNames(e.cardIds)} at random.`);
+                if (e.cardIds.length > 0) push('player', GUARD_COLOR, `You discard ${cardNames(e.cardIds)}${e.random ? ' at random' : ''}.`);
                 break;
             case 'cards-retrieved':
                 if (e.cardIds.length > 0) push('player', GUARD_COLOR, `You RETRIEVE ${cardNames(e.cardIds)}.`);

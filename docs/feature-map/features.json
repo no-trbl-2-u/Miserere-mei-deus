@@ -3620,6 +3620,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/deck",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -4502,6 +4508,12 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -4737,6 +4749,12 @@
       "from": "route:cache",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
     },
     {
       "kind": "coupling",
@@ -4995,6 +5013,12 @@
       "from": "route:card-reward",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
     },
     {
       "kind": "coupling",
@@ -5511,6 +5535,12 @@
       "from": "route:combat-encounter",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
     },
     {
       "kind": "coupling",
@@ -7082,6 +7112,12 @@
       "kind": "coupling",
       "from": "route:devspare",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devspare",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -7383,6 +7419,12 @@
       "from": "route:devvictory",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
     },
     {
       "kind": "coupling",
@@ -8240,6 +8282,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -8481,6 +8529,12 @@
       "from": "route:rest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
     },
     {
       "kind": "coupling",
@@ -9093,6 +9147,12 @@
       "from": "route:village/shop",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/ScrapBox.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
     },
     {
       "kind": "coupling",
