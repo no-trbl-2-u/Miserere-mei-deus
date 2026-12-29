@@ -171,7 +171,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 - **A14** The bots choose their discards and no simulated run sticks.
 - **A15** The EXILE button shows the count, opens the list, and is not there at 0; Rummage never returns a Curse.
 - **A16** Every definition in the app reads as the table above, and each is true of the engine.
-- **A17** A Curse shows the Bone look in the hand, opened, and in a pile, beside a grey card that does not.
 - **A18** Every timed effect says its turns on the PAID line, no FREE corner holds more than two glyphs, and a badge's mark matches its kind.
 - **A19** A dated report sets the four lane bots after every rule here beside A1's numbers, for T.
 - **A20** T plays a run with it and says so.
@@ -183,7 +182,7 @@ None. The three wordings (#3): accepted at merge (default).
 
 ## Chunks
 
-Measure: 17 open · 4 closed · next A22
+Measure: 16 open · 5 closed · next A22
 
 - [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs —
   - alias: VN2c
@@ -208,8 +207,6 @@ Measure: 17 open · 4 closed · next A22
 - [ ] **346.11** The new definitions · M · closes A16 · needs 346.3, 346.4, 346.5, 346.8, 346.10
   - alias: VN2k
   - Last of the words, so each is true when it ships. Until then a rule chunk edits the row it makes false.
-- [ ] **346.12** The Bone look for Curses · M · closes A17 · needs —
-  - alias: VN2l
 - [ ] **346.13** Turns on cards and marks on badges · M · closes A18 · needs 346.4, 346.5
   - alias: VN2m
 - [ ] **346.16** One-time effects get a dotted icon · M · closes A21 · needs 346.13
@@ -218,5 +215,5 @@ Measure: 17 open · 4 closed · next A22
 - [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs 346.6, 346.9, 346.13
   - alias: VN2n
   - Before and after in one table, and what moved. No number changes here.
-- [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.12, 346.14, 346.16
+- [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.14, 346.16
   - alias: VN2o
