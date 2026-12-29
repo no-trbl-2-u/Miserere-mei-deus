@@ -15,6 +15,13 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [ ] [process] `pr-review.yml:381`: the merge job fails on "Base branch was modified" and nothing retries it (PR #2502, 2026-12-29)
+- category: process
+- impact: 5
+- ease: 6
+- detail: run 52478761163 (job 162349773729) on #2502 had a `pass` verdict and a green tree check, then `gh pr merge` failed with "Base branch was modified. Review and try the merge again." because another PR merged in the same minute. The PR stayed open until a session re-ran the failed job by hand.
+- next: in the merge step, retry `gh pr merge` a few times on that message only, keeping `--match-head-commit`; it is a pipeline file, so T merges that PR.
+
 ### [ ] [a11y] `HazardBoard.tsx`: scrolling the play area against a card drag is unproven on a device (PR #2499, 2026-12-29)
 - category: a11y
 - impact: 5
