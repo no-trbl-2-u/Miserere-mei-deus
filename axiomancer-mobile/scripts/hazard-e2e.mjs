@@ -194,19 +194,23 @@ async function discardCount(page) {
     return match ? Number(match[1]) : 0
 }
 
-/** Four staged cards: every APPLY can be pressed, and PLAY stands whole and clear of them, on each phone size. */
-async function checkBoardFit(page) {
+/**
+ * On each phone size PLAY and the bin stand whole. With four staged cards every
+ * APPLY and the hint are clear of them as they stand; with more (`scrolled`),
+ * every APPLY can be pressed once scrolled to.
+ */
+async function checkBoardFit(page, staged, scrolled = false) {
     const wrong = []
     for (const viewport of BOARD_VIEWPORTS) {
         await page.setViewportSize(viewport)
         await page.waitForTimeout(400)
-        const seen = await readBoard(page)
+        const seen = await readBoard(page, { scrolled })
         const size = `${viewport.width} by ${viewport.height}`
-        if (seen.applies !== 4) fail(`the board fit needs four staged cards, saw ${seen.applies}`)
+        if (seen.applies !== staged) fail(`the board fit needs ${staged} staged cards, saw ${seen.applies}`)
         const problems = [...fitProblems(seen, viewport), ...seen.covered.map((c) => `${c} is covered`)]
-        await shot(page, `board-fit-${viewport.width}x${viewport.height}`)
+        await shot(page, `board-fit-${staged}-${viewport.width}x${viewport.height}`)
         if (problems.length > 0) wrong.push(`the board at ${size}: ${problems.join('; ')}`)
-        else log(`four staged cards fit at ${size}`)
+        else log(`${staged} staged cards fit at ${size}`)
     }
     await page.setViewportSize(VIEWPORT)
     await page.waitForTimeout(400)
@@ -262,7 +266,8 @@ async function playOneRound(page, round) {
     if (staged === 0) fail(`round ${round}: nothing staged`)
     log(`round ${round}: staged ${staged} cards`)
     await shot(page, `round${round}-staged`)
-    if (round === 1) await checkBoardFit(page)
+    if (round === 1) await checkBoardFit(page, 4)
+    if (round === 2) await checkBoardFit(page, staged, staged > 4)
 
     // Drag every usable die onto each staged card until one sticks
     // (the engine rejects colour mismatches — that's part of the test).

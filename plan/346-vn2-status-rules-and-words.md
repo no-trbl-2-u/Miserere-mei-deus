@@ -72,7 +72,7 @@ These replace older rulings of T's on the same words (the LEECH, INFERNO, THORNS
 - **Rummage** never returns a Curse from EXILE.
 - **The EXILE pile** is a small button by the END button and the discard count. It shows how many cards are in it and opens a list of them to read. It is hidden at 0. The engine gives the list through a selector, so the next lane can read it.
 
-**Amounts.** `=` becomes `1×` after the keyword, by T's pick; "half" stays the word "half". Three lines read badly that way and are worded by hand [T to confirm #3]:
+**Amounts.** `=` becomes `1×` after the keyword, by T's pick; "half" stays the word "half". Three lines read badly that way and are worded by hand. Accepted at merge (default):
 
 | Card | Today | New |
 |---|---|---|
@@ -159,7 +159,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 ## Acceptance
 
-- **A2** No card prints "=" for an amount; the 22 lines read as above, and each deals what it prints.
 - **A3** No player-facing text says WARD or MEND; a foe's move prints GUARD and HEAL, and the glossary has neither old word.
 - **A4** A foe with GUARD 15 hit for 10 with VULNERABLE 50% loses 0 VITAE, as you do; GUARD left over is gone at the start of its owner's next turn, on both sides, before that turn's Globals add any.
 - **A5** LEECH 3 takes 3, then 2, then 1, heals the other side the same, and ends, on either side; a second LEECH adds to the number.
@@ -172,7 +171,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 - **A14** The bots choose their discards and no simulated run sticks.
 - **A15** The EXILE button shows the count, opens the list, and is not there at 0; Rummage never returns a Curse.
 - **A16** Every definition in the app reads as the table above, and each is true of the engine.
-- **A17** A Curse shows the Bone look in the hand, opened, and in a pile, beside a grey card that does not.
 - **A18** Every timed effect says its turns on the PAID line, no FREE corner holds more than two glyphs, and a badge's mark matches its kind.
 - **A19** A dated report sets the four lane bots after every rule here beside A1's numbers, for T.
 - **A20** T plays a run with it and says so.
@@ -180,15 +178,12 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 ## Open questions
 
-One, with its default above: three wordings (#3).
+None. The three wordings (#3): accepted at merge (default).
 
 ## Chunks
 
-Measure: 18 open · 3 closed · next A22
+Measure: 16 open · 5 closed · next A22
 
-- [ ] **346.2** "=" becomes "1×" on 18 cards · M · closes A2 · needs —
-  - alias: VN2b
-  - Card files only, and the FREE mark's reading of the lines (`free-face.engine.ts`). T merges.
 - [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs —
   - alias: VN2c
   - Foe move text, `keywords.ts`, the intent slip, the glyphs, `docs/game-model.md`, the keyword atlas. Rules change: T merges.
@@ -212,8 +207,6 @@ Measure: 18 open · 3 closed · next A22
 - [ ] **346.11** The new definitions · M · closes A16 · needs 346.3, 346.4, 346.5, 346.8, 346.10
   - alias: VN2k
   - Last of the words, so each is true when it ships. Until then a rule chunk edits the row it makes false.
-- [ ] **346.12** The Bone look for Curses · M · closes A17 · needs —
-  - alias: VN2l
 - [ ] **346.13** Turns on cards and marks on badges · M · closes A18 · needs 346.4, 346.5
   - alias: VN2m
 - [ ] **346.16** One-time effects get a dotted icon · M · closes A21 · needs 346.13
@@ -222,5 +215,5 @@ Measure: 18 open · 3 closed · next A22
 - [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs 346.6, 346.9, 346.13
   - alias: VN2n
   - Before and after in one table, and what moved. No number changes here.
-- [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.12, 346.14, 346.16
+- [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.14, 346.16
   - alias: VN2o

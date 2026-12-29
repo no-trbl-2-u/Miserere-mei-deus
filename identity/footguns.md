@@ -18,7 +18,6 @@ One line each, at most 500 bytes, never wrapped:
 
 ## Open (a rule, not yet automated)
 
-- **worktree-npm-ci-per-package** · `npm ci` run inside one workspace package, or a worktree whose `node_modules` are symlinks to such installs, misses the hoisted dev tools (vitest, jiti), so `npm run verify` fails on missing modules that have nothing to do with the change → run `npm ci` once at the worktree's root, which installs every workspace · seen 1× · last 2026-11-22 · open
 - **skillopt-wheel-no-prompts** · `pip install skillopt==0.2.0` ships no prompt files (wheel and sdist), so a training run stops at reflection with "Prompt 'analyst_success' not found" → copy `skillopt/prompts/*.md` from the v0.2.0 GitHub tag into the venv first (`scripts/skill-tune/skillopt/README.md`) · seen 1× · last 2026-11-30 · open
 - **scrim-label-eats-text** · a Pressable scrim with an `accessibilityLabel` and readable children makes iOS read only the label, so a label of "Dismiss" hides the sheet it covers → give such a scrim the words it covers then the way out (`dismissA11y`), or `accessible={false}` when the sheet holds its own close button. · seen 1× · last 2026-12-06 · open
 - **feature-map-template-href** · the feature map reads a navigation call's string literals, not a template's interpolated part, so `router.push(vm.href)` over a template href leaves the target route unreachable and a seam on it fails the drive → build the href in a function whose body holds the route's literal (`'/foes/[slug]'.replace(...)`) and push the call, not a field · seen 1× · last 2026-12-09 · open
@@ -48,6 +47,7 @@ One line each, at most 500 bytes, never wrapped:
 - **constant-keyset-could-not-fail** · a review finding that a test on a constant's key set could not fail (it passes on the base too) → fix it by rendering the component and asserting the printed text the player sees, not the constant's keys · seen 1× · last 2026-12-29 · open
 - **vote-before-db-connects** · an artifact ballot kept a vote tapped before its database connected only on the phone and never sent it, so a finished ballot read as empty → on connect, push what the device holds, and read the votes back before planning on them · seen 1× · last 2026-12-28 · open
 - **elementalist-bot-no-lane** · the elementalist lane bot's reward pool never holds its own lane (the only character opens other lanes), so a plain run barely measures Elementalist cards → measure that lane with `--start-relic relic-elementalist-signet` and show it beside the plain row · seen 1× · last 2026-12-29 · open
+- **fit-check-short-of-worst** · the hazard board's browser fit check staged four of a five-card hand and set no node line, so PLAY stood off a short phone with the check green → a fit check stages the most a hand holds and the longest authored text the screen can show · seen 1× · last 2026-12-29 · open
 ## Watch (seen once: searched before adding a line, not read before building)
 
 - **minigame-pin-masks-puzzle** · the Playwright minigame-seed injector pins `hazard.hazardId` (and `__AXM_HAZARD_ID__`) for every page, and a pinned id draws the three-round board, so a harness at a Breakwater hazard never sees the puzzle → strip both pins (see `puzzleNode` in `scripts/smoke-screens.mjs`) for a puzzle shot · seen 1× · last 2026-11-01 · watch
@@ -103,6 +103,7 @@ One line each, at most 500 bytes, never wrapped:
 - **prose-lint-per-literal** · check-prose judges each string literal alone, so a long `'a' + 'b'` description passed MB-1 piece by piece → on a Narrator field the pieces are joined and judged whole; a new Narrator field goes in `NARRATOR_FIELDS` by key or by the constant or function that holds it · seen 1× · last 2026-11-12 · watch
 - **scene-before-node-event** · a node with a scene in its slot resolves to the scene first, so a test that walks to it and expects the node's own event gets a cutscene → resolve through `test-utils/past-scene.ts` (`resolvePastScene`) · seen 1× · last 2026-11-12 · watch
 - **mobile-mutation-config-fixed-test-list** · the mobile Stryker config found its related tests once, from two fixed presenter files, so a PR mutating any other mobile file ran no test → `mutation-pr.mjs` hands the changed files to the config in `EVAL_STRYKER_MUTATE`; keep that when editing either file · seen 1× · last 2026-11-12 · watch
+- **worktree-npm-ci-per-package** · `npm ci` run inside one workspace package, or a worktree whose `node_modules` are symlinks to such installs, misses the hoisted dev tools (vitest, jiti), so `npm run verify` fails on missing modules that have nothing to do with the change → run `npm ci` once at the worktree's root, which installs every workspace · seen 1× · last 2026-11-22 · watch
 
 ## Guarded (automated: the line says by what)
 

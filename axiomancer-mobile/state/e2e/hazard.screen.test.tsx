@@ -304,6 +304,20 @@ describe('hazard screen — the node line on the three-round board', () => {
         expect(line.props.numberOfLines).toBeUndefined();
     });
 
+    it('gives up the line while a card is staged, so PLAY stays on a short screen', () => {
+        const { store, actions } = mountHazard();
+        act(() => {
+            actions.beginHazard({ seed: 7, hazardId: 'cracked-cliff', line: LINE });
+            actions.selectHazardRoute('risk');
+            actions.finishHazardRolling();
+        });
+        const uid = store.getState().hazard.session!.hand[0].uid;
+        act(() => { actions.stageHazardCard(uid); });
+        expect(screen.queryByTestId('hazard-node-line')).toBeNull();
+        act(() => { actions.unstageHazardCard(uid); });
+        expect(screen.getByTestId('hazard-node-line')).toBeTruthy();
+    });
+
     it('draws no line on a hazard opened without one', () => {
         const { actions } = mountHazard();
         act(() => {
