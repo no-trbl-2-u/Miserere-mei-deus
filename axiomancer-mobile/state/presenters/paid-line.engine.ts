@@ -183,6 +183,83 @@ export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = 
     return { size: PAID_LINE_FLOOR, rows: paidLineRows(line, PAID_LINE_FLOOR, room, mode) };
 }
 
+/** The small face's ledger height in px: what the PAID line's rows have to share. */
+export const PAID_LEDGER_H = 42;
+
+/** Glyph advances in thousandths of an em, read from the two faces the line prints
+ *  in (Uncial Antiqua, Rosarivo): advance to the characters that have it. */
+const CAPS_ADVANCES: Record<number, string> = { 209: "'", 240: ",", 258: ".", 280: ";", 283: ":", 286: "!", 322: "l", 323: "j", 327: "()", 332: "i", 388: "J", 396: "1", 405: "I", 487: "/", 525: "f", 529: "+", 548: "z", 550: "×", 554: "s", 576: "7", 591: "c", 606: "L", 607: "-", 615: "g", 616: "?", 630: "v", 631: "t", 634: "x", 635: "=", 637: "−", 643: "r", 653: "e", 668: "Fp", 669: "4", 671: "q", 685: "o", 686: "k", 688: "y", 689: "h", 690: "b", 699: "2", 700: "Z", 704: "Sa", 714: "5", 716: "T", 719: "d", 722: "u", 726: "3", 734: "Y", 735: "9", 736: "C", 737: "E", 738: "n", 753: "6", 763: "8X", 768: "R", 777: "B", 795: "A", 796: "V", 798: "0", 806: "K", 817: "N", 830: "%", 837: "Q", 838: "GP", 860: "O", 888: "H", 891: "D", 895: "U", 972: "mw", 1110: "W", 1278: "M" };
+const SERIF_ADVANCES: Record<number, string> = { 235: ",", 236: ".:", 244: ";", 280: "'", 293: "j", 299: "l", 317: "i", 332: "1", 335: "!", 339: "()", 352: "f", 353: "J", 356: "I", 360: "t", 361: "/", 380: "-", 416: "?", 423: "r", 459: "×", 463: "s", 473: "5", 476: "c", 477: "3", 489: "2", 493: "a", 496: "8v", 501: "z", 503: "7", 517: "e", 523: "4x", 535: "y", 539: "k", 559: "=", 563: "g", 564: "−", 569: "+", 576: "69", 589: "bo", 591: "0", 596: "Lp", 601: "q", 604: "d", 605: "u", 625: "h", 631: "Fn", 639: "S", 649: "E", 657: "P", 661: "%", 681: "B", 683: "T", 704: "R", 707: "K", 723: "Y", 737: "Z", 743: "X", 747: "A", 760: "C", 795: "w", 809: "V", 817: "G", 824: "D", 829: "U", 839: "H", 843: "OQ", 860: "N", 915: "m", 1015: "M", 1112: "W" };
+
+function byChar(table: Record<number, string>, space: number): Map<string, number> {
+    const map = new Map([[' ', space / 1000]]);
+    for (const [advance, chars] of Object.entries(table)) for (const c of chars) map.set(c, Number(advance) / 1000);
+    return map;
+}
+const CAPS_EXACT = byChar(CAPS_ADVANCES, 250);
+const SERIF_EXACT = byChar(SERIF_ADVANCES, 307);
+
+/** The face's border each side, in px, as a phone lays it out. A browser snaps it to 1. */
+export const PAID_FACE_BORDER = 1.5;
+/** The ledger's side padding, both sides, in px. */
+const LEDGER_PAD = 10;
+/** The ledger gap and the colon's margin between the cube and the text, in px. */
+const LEAD_CHROME = 5 + 1;
+
+/**
+ * The rows `line` takes at `size` on a small face of `width`, from each glyph's
+ * own advance, and whether every word stays whole. `lead` is as in {@link paidLineFit}.
+ */
+export function paidLinePrintedRows(line: string, size: number, width: number, lead = 0, mode: CardTextMode = 'words', border = PAID_FACE_BORDER): { rows: number; whole: boolean } {
+    const colon = (SERIF_EXACT.get(':') ?? 0) * size;
+    const room = width - 2 * border - LEDGER_PAD - (lead ? lead - LEAD_PAD + LEAD_CHROME + colon : 0);
+    const space = mode === 'glyphs' ? paidLineGap(size) : (SERIF_EXACT.get(' ') ?? 0) * size;
+    let rows = 1;
+    let used = 0;
+    let whole = true;
+    for (const word of line.split(' ').filter(Boolean)) {
+        let w = 0;
+        for (const run of paidLineRuns(word, mode)) {
+            if (run.glyph) {
+                w += GLYPH_EM * size + 2 * GLYPH_GAP;
+                continue;
+            }
+            for (const c of run.text) {
+                w += run.caps ? (CAPS_EXACT.get(c) ?? PAID_FACE_ADVANCE.caps) * size + PAID_CAPS_SPACING : (SERIF_EXACT.get(c) ?? PAID_FACE_ADVANCE.serif) * size;
+            }
+        }
+        if (used > 0 && used + space + w > room) {
+            rows += 1;
+            used = 0;
+        }
+        if (w > room) {
+            whole = false;
+            rows += Math.ceil(w / room) - 1;
+            used = w % room;
+        } else {
+            used += (used > 0 ? space : 0) + w;
+        }
+    }
+    return { rows, whole };
+}
+
+/**
+ * {@link paidLineFit}, then held to what the face really prints. A line that
+ * prints inside {@link PAID_LINE_ROWS} rows at that size keeps it. One that
+ * would be cut off takes the largest size from there down, by half px, whose
+ * rows all stand in the ledger; small type stands more than three (`cap`).
+ */
+export function paidLineFaceFit({ border, ...args }: Parameters<typeof paidLineFit>[0] & { border?: number }): { size: number; rows: number; cap?: number } {
+    const fit = paidLineFit(args);
+    const { width, line, mode = 'words', lead = 0 } = args;
+    if (paidLinePrintedRows(line, fit.size, width, lead, mode, border).rows <= PAID_LINE_ROWS) return fit;
+    for (let size = fit.size; ; size -= 0.5) {
+        const { rows, whole } = paidLinePrintedRows(line, size, width, lead, mode, border);
+        const cap = Math.floor(PAID_LEDGER_H / Math.round(size * PAID_LINE_LEADING));
+        if ((rows <= cap && whole) || size <= PAID_LINE_MEASURED_FLOOR) return { size, rows, cap };
+    }
+}
+
 /**
  * Where the DISCARD a card cannot pay stands in its PAID line (`DISCARD 1`),
  * or null when the line can pay it or has none. The face strikes it through.
