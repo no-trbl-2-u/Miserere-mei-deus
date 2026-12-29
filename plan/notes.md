@@ -153,3 +153,5 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 
 - Defaults: seeds 1-300; "one retry" is the run's own second-death rule; baseline bcd114f9.
 - A fifth row, the elementalist with its signet, was added: the plain row barely sees that lane.
+
+- Defaults: the whole Deck row turns bone, not only its thumbnail; a Curse's PAID glyphs and rarity word print in ink; the `CURSE · NO SCRAP` tag and the FREE pill keep their own dark grounds.

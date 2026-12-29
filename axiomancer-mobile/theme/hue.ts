@@ -29,6 +29,10 @@ export const HUE = {
     medallionBg: '#0c0a06',
     medallionDeep: '#070509',
 
+    // A Curse's card: black ink on bone, its painting in a dark window
+    curseBone: '#fef8e2',
+    curseInk: '#1c140c',
+
     // The card's FREE marks and the boxed amount on its PAID line
     markIvory: '#ece3cc',
     markUpgradeOnIvory: '#6e5200',
