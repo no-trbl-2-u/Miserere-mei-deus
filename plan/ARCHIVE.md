@@ -1150,3 +1150,4 @@
 - 2026-12-29 · 346.1 · The lane bots' numbers before VN2 are on record · f056d84a..f2e8c5c0 (#2489)
 - 2026-12-29 · 346.7 · THORNS drops when hit; BRINE is now BRITTLE · 9aabca37..9aabca37 (#2497)
 - 2026-12-29 · 346.2 · Card amounts print 1× after the keyword, never "=" · 1e339505..1e339505 (#2496)
+- 2026-12-29 · 346.12 · Curses show as black ink on a bone card · cff7e5f4..90a5dd11 (#2494)
