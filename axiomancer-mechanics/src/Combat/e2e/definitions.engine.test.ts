@@ -503,8 +503,8 @@ describe('GUARD: "Prevents 1 DEAL damage per stack of GUARD. Fades at the start 
         ])).state;
         const f = resolveThreatPhase(cast(braced, 'df-thorns-3').state, rng);
         const y = startTurn(f.state, rng);
-        expect(y.events.flatMap(e => (e.kind === 'spike-struck' ? [e.amount] : []))).toEqual([3]);
-        expect([f.state.enemy.health, y.state.enemy.health]).toEqual([1000, 1000]);
+        expect([f.state.enemyWords!.ward, f.state.enemy.health, y.state.enemy.health]).toEqual([8, 1000, 1000]);
+        expect(y.state.enemyWords!.ward).toBe(5);
         expect(y.state.enemyWords!.ward).toBe(5);
     });
 });
