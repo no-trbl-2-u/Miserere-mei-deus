@@ -15,6 +15,20 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [ ] [process] `pr-review.yml:381`: the merge job fails on "Base branch was modified" and nothing retries it (PR #2502, 2026-12-29)
+- category: process
+- impact: 5
+- ease: 6
+- detail: run 52478761163 (job 162349773729) on #2502 had a `pass` verdict and a green tree check, then `gh pr merge` failed with "Base branch was modified. Review and try the merge again." because another PR merged in the same minute. The PR stayed open until a session re-ran the failed job by hand.
+- next: in the merge step, retry `gh pr merge` a few times on that message only, keeping `--match-head-commit`; it is a pipeline file, so T merges that PR.
+
+### [ ] [a11y] `HazardBoard.tsx`: scrolling the play area against a card drag is unproven on a device (PR #2499, 2026-12-29)
+- category: a11y
+- impact: 5
+- ease: 4
+- detail: #2499 made the hazard play area scroll when its cards do not fit; a 5th card is reached only by scrolling. The staged-card pan (`minDistance(10)`) is not tied to that ScrollView, so a vertical swipe that starts on a card may drag it instead of scrolling. Only the web build was run. A loose drop also counts cards scrolled out of view as takers.
+- next: `/iterate`: check the swipe on a native device or a gesture-level test, then tie the pan to the scroll view if the card wins.
+
 ### [x] [MED] The draft screen's lane line has no test from the store to the screen (review of #2122, 320.2)
 - category: review-finding
 - impact: 4
@@ -68,6 +82,18 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2497 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2497#issuecomment-8179011649). `axiomancer-mechanics/src/Combat/e2e/spikes.engine.test.ts:272`: [tests] The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds term) has no test that fails if it is wrong: the only valuation assertions are `> 0` and `< 6`. The ticked A10 and A11 lines are real (both files fail on the parent and pass on the head).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [loop-call] THORNS is much stronger against a foe that rarely attacks (346.7, lane 7, 2026-12-29)
+- category: gap
+- impact: 5
+- ease: 3
+- next: T's call, a measurement and not a gate; change no number without T. THORNS now drops only when hit, so it holds through the Saint Beneath's two ordinary moves that do not attack. The plain elementalist bot went 162 to 214 clears in 300 (seed 1): its THORNS damage to that boss went from 15,153 to 35,019. BRITTLE alone clears 168, THORNS alone 215 (#2497 body). Raise it with 346.14's report.
+
+### [ ] [LOW] Comments still give BRINE's old timing, and the narrative extract still says BRINE (review of #2497, 346.7)
+- category: docs
+- impact: 2
+- ease: 8
+- next: state the real rule (BRITTLE drops by 1 at the end of the foe's turn, not counting the turn that laid it) in the header of `combat.enemy-words.resolve.ts`, in `combat.encounter.types.ts` (the threat-effect doc, EnemyWordsState, the `faded` event, which now carries 1 while the word stays up) and on `EnemyMove.brittle` in `Enemy/types.ts`; then regenerate `docs/reports/narrative/narrative-extract.json`.
 
 ### [ ] [loop-call] `pr-resolve.mjs` head age reads the PR's `updatedAt`, so any PR update restarts the 10-minute wait (lane 9B, 2026-12-29)
 - category: process
