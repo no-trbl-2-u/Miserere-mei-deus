@@ -240,7 +240,7 @@ export interface CombatThreatEffect {
     scour?: number;
     /** WARD: the foe gains this much GUARD against your DEALs. */
     ward?: number;
-    /** BRITTLE: each GUARD you gain is cut by this much until the end of your next turn. */
+    /** BRITTLE: each GUARD you gain is cut by this much; it drops by 1 at the end of the foe's turn, not counting the turn that laid it. */
     brittle?: number;
     /** VULNERABLE on you: `pct`% more damage from the foe's next `turns` attacks. */
     vulnerable?: { pct: number; turns: number };
