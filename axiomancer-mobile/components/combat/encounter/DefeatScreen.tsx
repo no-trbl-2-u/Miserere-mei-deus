@@ -92,7 +92,9 @@ function LastRow({ row }: { row: DefeatLastRowVM }) {
             {row.curses && (
                 <View style={styles.curses} testID="defeat-last-curses">
                     {row.curses.pictures.map((id, i) => (
-                        <Image key={`${id}-${i}`} source={cardArtFor(id)} style={styles.curse} contentFit="cover" testID={`defeat-last-curse-${i}`} accessible={false} />
+                        <View key={`${id}-${i}`} style={styles.curseCard} testID={`defeat-last-curse-card-${i}`}>
+                            <Image source={cardArtFor(id)} style={styles.curse} contentFit="cover" testID={`defeat-last-curse-${i}`} accessible={false} />
+                        </View>
                     ))}
                     {row.curses.more && <Text style={styles.cursesMark} testID="defeat-last-curses-more">{row.curses.more}</Text>}
                     {row.curses.each && <Text style={styles.cursesMark} testID="defeat-last-curses-each">{row.curses.each}</Text>}
@@ -189,7 +191,8 @@ const useStyles = makeStyles((AXM) => ({
     lastLeft: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 28, lineHeight: 32, color: AXM.parchment, minWidth: 40, textAlign: 'right' },
     lastLeftGone: { color: HUE.damageRed },
     curses: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
-    curse: { width: 40, height: 40, borderRadius: 4 },
+    curseCard: { padding: 3, borderRadius: 4, backgroundColor: HUE.curseBone },
+    curse: { width: 34, height: 34, backgroundColor: HUE.black },
     cursesMark: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 18, lineHeight: 22, color: AXM.parchment, marginLeft: 4 },
     lastDetail: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.bone },
 
