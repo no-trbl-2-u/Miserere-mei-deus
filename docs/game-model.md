@@ -109,16 +109,18 @@ the Expo app (`axiomancer-mobile`) presents it.
   moves); Owed in Blood makes it also add LEECH equal to the VITAE paid,
   unscaled, with LEECH's 3 turns.
   The Elementalist's are the weather and DRAW (`Combat/combat.elements.ts`),
-  all unscaled, lasting the whole combat and stacking by adding:
-  **INFERNO** n burns both sides (at the start of each foe turn the foe loses
-  its INFERNO; at the start of each of your turns you lose half of it, rounded
-  down; plain loss, and yours can kill you; a "foe only" line burns only the
-  foe), **BLIZZARD** n takes n off each foe attack, **FROZEN** comes when the
-  foe is about to attack and its every hit is at most the BLIZZARD (the next
-  DEAL it takes is doubled, then FROZEN ends), **STORM** n makes the foe lose
-  n at the start of its turn, then grows by 1, and **DRAW** n draws n now.
-  BLIZZARD and INFERNO drop by 1 at every round boundary after the round they
-  went up in. The Defender's are the spikes (`Combat/combat.spikes.ts`) and
+  all unscaled and stacking by adding:
+  **INFERNO** n burns only the side it is on, one stack a side (at the start of
+  its bearer's turn the bearer loses its INFERNO in VITAE, then the INFERNO
+  drops by 1; plain loss, so GUARD does not stop it, and it can kill). Cards lay
+  it on the foe; Burn Together and Hurl Your Fire also print INFERNO 3 "on you"
+  on their PAID lines, which an upgrade does not grow. **BLIZZARD** n takes n
+  off each foe attack, **FROZEN** comes when the foe is about to attack and
+  its every hit is at most the BLIZZARD (the next DEAL it takes is doubled,
+  then FROZEN ends), **STORM** n makes the foe lose n at the start of its
+  turn, then grows by 1, and **DRAW** n draws n now. BLIZZARD drops by 1 at
+  every round boundary after the round it went up in. The Defender's are the
+  spikes (`Combat/combat.spikes.ts`) and
   RETRIEVE: **THORNS** n deals n back as a DEAL for each foe strike
   (heart-scaled when applied, VULNERABLE applies, a FROZEN foe takes it
   doubled, drops by 1 at every round boundary after its round), **REFLECT**
@@ -279,8 +281,8 @@ rules.
   ◆3, Stand the Tide ◆4. A signature that would
   do nothing is refused with a reason the bar prints (Debt Forgiven and Owed in
   Blood while one is already armed); Settle Up never is, its HEAL always lands. The Elementalist's three are refused
-  when the weather would not change (no INFERNO on you and no STORM; no foe-only
-  INFERNO; no BLIZZARD). Lee Shore is refused with no GUARD to turn into
+  when the weather would not change (no INFERNO on you and no STORM; no INFERNO
+  on the foe; no BLIZZARD). Lee Shore is refused with no GUARD to turn into
   THORNS and Stand the Tide while your GUARD is already held; Borrowed Light
   never is.
 - **GUARD** resets to 0 after each threat phase.

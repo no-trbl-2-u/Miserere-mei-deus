@@ -351,7 +351,7 @@ describe('the Spell law (T, 2026-10-24)', () => {
 describe('the card voice prints its worked examples as written (docs/card-voice.md §11)', () => {
     // FREE · PAID at base level; a Global prints one line after its trigger.
     const EXAMPLES: readonly (readonly [string, string, string])[] = [
-        ['Burn Together', 'DEAL 3', 'DEAL 9, INFERNO 4'],
+        ['Burn Together', 'DEAL 3', 'DEAL 9, INFERNO 5, INFERNO 3 on you'],
         ['Encase in Ice', 'BLIZZARD 3', "BLIZZARD 5, GUARD = foe's BLIZZARD"],
         ['Strike the Burning', 'DEAL 3', 'DEAL 4 or 8 if the foe has INFERNO'],
         ['Shatter the Frost', 'DEAL 2, BLIZZARD 2', "Spend all the foe's BLIZZARD, DEAL 3 +2 for each spent"],

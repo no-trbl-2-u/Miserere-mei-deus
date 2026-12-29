@@ -46,8 +46,7 @@ export interface ProgramQuery {
     // ── The weather (Elementalist; `Combat/combat.elements.ts`) ──
     /** The foe's INFERNO: the number it loses at the start of its turn. */
     foeInferno: number;
-    /** Your INFERNO: what you lose at the start of your turn (half the
-     *  both-sides INFERNO, rounded down, plus any INFERNO on you alone). */
+    /** Your INFERNO: what you lose at the start of your turn. */
     yourInferno: number;
     blizzard: number;
     storm: number;
@@ -79,8 +78,8 @@ export interface ProgramQuery {
     belowHalf: boolean;
 }
 
-/** Who an INFERNO line burns: both sides (the default), the foe only, you only. */
-export type InfernoSide = 'both' | 'foe' | 'self';
+/** The one side an INFERNO line burns: the foe (the default) or you. */
+export type InfernoSide = 'foe' | 'self';
 
 /** Per-turn SACRIFICE modifiers. */
 export type SacrificeModifier =
@@ -147,7 +146,7 @@ export interface ProgramCtx {
     drain(perHit: number, turns: number): void;
 
     // ── The weather verbs (Elementalist; T's rulings 2026-10-24) ──
-    /** INFERNO n, unscaled; stacks by adding. */
+    /** INFERNO n on one side, unscaled; stacks by adding. */
     inferno(n: number, side?: InfernoSide): void;
     /** BLIZZARD n, unscaled; stacks by adding. */
     blizzard(n: number): void;
@@ -157,7 +156,7 @@ export interface ProgramCtx {
     draw(n: number): void;
     /** Remove all your INFERNO (the foe keeps burning). Returns the amount removed. */
     removeYourInferno(): number;
-    /** Move `share` of your INFERNO onto the foe (foe only). Returns the amount moved. */
+    /** Move `share` of your INFERNO onto the foe. Returns the amount moved. */
     moveYourInferno(share: 'half' | 'all'): number;
     /** Spend all the foe's BLIZZARD. Returns the amount spent. */
     spendBlizzard(): number;

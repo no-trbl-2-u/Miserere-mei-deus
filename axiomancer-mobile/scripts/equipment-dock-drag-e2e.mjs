@@ -77,7 +77,7 @@ const RING = {
 }
 const BROOCH = {
     id: 'relic-elementalist-brooch', name: "Elementalist's Brooch", category: 'equipment', slot: 'relic',
-    description: "+5 Mind while worn. Turn the foe's own INFERNO into STORM; INFERNO that burns you too stays.",
+    description: "+5 Mind while worn. Grants Kindle the Gale: turn the foe's INFERNO into STORM.",
     statModifiers: [{ stat: 'mind', value: 5 }], grantsSignature: 'sig-elementalist-brooch',
     laneId: 'elementalist', relicSource: 'elite',
 }

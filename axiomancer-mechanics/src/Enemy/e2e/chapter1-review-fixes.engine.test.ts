@@ -46,7 +46,7 @@ function at(foe: Enemy, move: string, phase = 0): CombatEncounterState {
 describe('EN1g review fixes', () => {
     it('Throw the Salt strips your INFERNO but the foe keeps burning', () => {
         const s = at(scaleEnemyToLevel(BrineWidow, 4), 'Throw the Salt', 1);
-        const el = { ...initElementState(), infShared: 4, infFoe: 1, infSelf: 2, upShared: true };
+        const el = { ...initElementState(), infFoe: 5, infSelf: 2 };
         const armed = { ...s, program: { ...initProgramLedger(), el } };
         expect(foeInferno(el)).toBe(5);
         const rider = armed.threatPhases[armed.currentPhaseIndex].threatAction.rider;

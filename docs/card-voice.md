@@ -44,7 +44,7 @@ somewhere else ("instead of what?"), so it is never printed. `burning` is not a 
 
 | Words | Meaning | Example |
 |---|---|---|
-| `,` | the next step | `DEAL 9, INFERNO 4` |
+| `,` | the next step | `DEAL 9, INFERNO 5` |
 | `.` (mid-line) | parts a cost or setup from the payoff | `DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8` |
 | `or N at …` | N replaces the first number when a threshold holds | `DEAL 6 or 14 at half your VITAE` |
 | `or N if …` | N replaces the first number when something is present | `DEAL 4 or 8 if the foe has INFERNO` |
@@ -64,6 +64,7 @@ somewhere else ("instead of what?"), so it is never printed. `burning` is not a 
 | `more` · `less` | a count or amount above or below another | `DEAL 3 if the foe has 2 or more elements`, `the foe's next attack is 2 less` |
 | `over` · `below` · `max` | a limit on a bar | `GUARD = HEAL over max VITAE`, `VITAE cannot go below 1 this turn`, `+4 max VITAE this combat` |
 | `go` | a floor on a bar (T, 2026-11-01) | `VITAE cannot go below 1 this turn` |
+| `on` | a status that lands on you, as `on you` only (T, 2026-12-28; §4) | `DEAL 9, INFERNO 5, INFERNO 3 on you` |
 | `its` · `deals` | the foe's own attack, and what it does (T, 2026-11-01) | `If the foe has MERCY, its next attack deals 5 less; if not, MERCY 5` |
 
 A word outside this list, the content list below, the keywords and the entities is a lint failure. A new logic word
@@ -97,9 +98,9 @@ A word outside every list here is still a lint failure, and a new word is T's ca
 
 - **DEAL hits the foe. GUARD, SACRIFICE and CONVICTION are yours.** The keyword says so, so the line never does.
 - **Debuffs land on the foe** (VULNERABLE, LEECH, TETHER's damage, BLIZZARD's cut). `on the foe` is never printed.
-- **An effect on you is a new keyword**, never a qualifier like `on you` or `on self`.
-- **INFERNO burns both sides by its own rule.** Never print `you and the foe` or `both sides`: the blind reader took
-  the extra words to mean you burn for the full number.
+- **An effect on you is a new keyword**, never a qualifier like `on you` or `on self`. INFERNO is the one exception:
+  it burns only the side it is on, so a line that also burns you prints that as its own step, `INFERNO 3 on you`
+  (T, 2026-12-28). Never print `you and the foe` or `both sides`.
 
 ## 5. Possessives
 
@@ -180,7 +181,7 @@ doubt it.
 - **`instead` sends the reader off the face.** Callus's `DEAL n instead` was read as "the SACRIFICE is free"; it meant
   "instead of the FREE line's GUARD", which the face never showed.
 - **Extra words that restate a keyword contradict it.** `INFERNO 4 on you and the foe` was read as you burning for 4.
-  The keyword already says you burn for half.
+  At the time the keyword said you burn for half; since 2026-12-28 INFERNO burns only the side it is on.
 - **Shorthand that can be read two ways will be.** `2×:` split between "repeat" and "double", and `+2 each` between
   "per point" and "per stack". `twice; … after each` and `+2 for each BLIZZARD spent` were never misread.
 - **Abbreviations and title case read as ordinary words.** `SAC 2`, `CONV 2`, `Discard`, `Conviction`.
@@ -198,7 +199,7 @@ doubt it.
 
 | Card | FREE | PAID |
 |---|---|---|
-| Burn Together | `DEAL 3` | `DEAL 9, INFERNO 4` |
+| Burn Together | `DEAL 3` | `DEAL 9, INFERNO 5, INFERNO 3 on you` |
 | Encase in Ice | `BLIZZARD 3` | `BLIZZARD 5, GUARD = foe's BLIZZARD` |
 | Strike the Burning | `DEAL 3` | `DEAL 4 or 8 if the foe has INFERNO` |
 | Shatter the Frost | `DEAL 2, BLIZZARD 2` | `Spend all the foe's BLIZZARD, DEAL 3 +2 for each spent` |

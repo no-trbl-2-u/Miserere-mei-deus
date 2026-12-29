@@ -177,7 +177,7 @@ export type SignatureSkillKind =
     | 'sacrifice-leech'     // the Ruby Signet: the next SACRIFICE adds LEECH equal to the VITAE paid
     | 'heal-trigger-leech'  // the Bleeding Signet: HEAL 5, then trigger the foe's LEECH
     | 'clear-yours-trigger-storm' // the Elementalist's Signet: clear your INFERNO, trigger the foe's STORM
-    | 'foe-inferno-to-storm'      // the Elementalist's Brooch: the foe-only INFERNO becomes STORM
+    | 'foe-inferno-to-storm'      // the Elementalist's Brooch: the foe's INFERNO becomes STORM
     | 'blizzard-to-storm'         // the Elementalist's Belt: all BLIZZARD becomes STORM
     | 'guard-to-thorns'           // the Thornback Signet: THORNS equal to your GUARD
     | 'reflect-half'              // the Mirror Brooch: REFLECT 50%

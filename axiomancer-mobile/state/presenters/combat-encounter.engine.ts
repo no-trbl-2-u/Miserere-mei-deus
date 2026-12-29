@@ -2171,9 +2171,9 @@ const WEATHER_MARKS: readonly WeatherMark[] = [
     { element: 'your-inferno', side: 'player', keyword: 'Inferno', glyph: { glyph: '🔥', color: HUE.damageRed, kind: 'dot', label: 'Your Inferno' } },
 ];
 
-/** Your INFERNO's caption: what it takes from you at the start of each turn. */
+/** Your INFERNO's caption: what it takes from you at the start of your next turn. */
 export function selfBurnCaption(perTurn: number): string {
-    return `YOUR INFERNO −${perTurn} each turn`;
+    return `YOUR INFERNO −${perTurn} next turn`;
 }
 
 /**
@@ -2566,7 +2566,8 @@ export function effectTipMeta(e: CombatEffectChipVM): string | null {
 
 /** How long a status lasts, in words: the one wording the chip speaks and the popup prints. */
 function effectSpan(e: CombatEffectChipVM): string {
-    return e.effectId.startsWith('weather-') ? 'lasts the combat'
+    return e.effectId === 'weather-foe-inferno' || e.effectId === 'weather-your-inferno' ? 'drops by 1 each turn'
+        : e.effectId.startsWith('weather-') ? 'lasts the combat'
         : e.effectId === 'spike-thorns' ? 'drops by 1 each round'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"

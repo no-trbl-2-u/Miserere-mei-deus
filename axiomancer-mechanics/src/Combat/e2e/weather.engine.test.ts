@@ -3,15 +3,15 @@
  *
  * Pins the Elementalist's elements to T's rulings of 2026-10-24
  * (`plan/phases/phase_EL1_elementalist_trial_set.md`, Sources):
- *   · INFERNO burns both sides: the foe its whole INFERNO at the start of its
- *     turn, you half of it (rounded down) at the start of yours; plain loss,
- *     and yours can kill you. A foe-only line burns only the foe.
+ *   · INFERNO burns only the side it is on (T, 2026-12-28; spec 346 A7): at the
+ *     start of its bearer's turn it takes its number in VITAE, then drops by 1.
+ *     Plain loss, past GUARD, and yours can kill you.
  *   · BLIZZARD takes n off each foe hit; FROZEN when the BLIZZARD is at least
  *     every hit: the next DEAL is doubled, then FROZEN ends and BLIZZARD stays.
  *   · STORM: the foe loses n at the start of its turn, then it grows by 1
  *     (a STORM-growth Global in play adds its own).
- *   · Drift: INFERNO and BLIZZARD drop by 1 each round after the round they
- *     were applied in; STORM never drifts. Stacks add.
+ *   · Drift: BLIZZARD drops by 1 each round after the round it was applied
+ *     in; STORM never drifts. Stacks add.
  *   · DRAW n draws n now, emitting `hand-drawn`.
  * And the program verbs, the reads, the events and the witness's values.
  *
@@ -48,8 +48,8 @@ function card(id: string, free: (c: ProgramCtx) => void, paid: (c: ProgramCtx) =
 }
 
 const CARDS: Card[] = [
-    card('wx-inferno', c => c.inferno(3), c => c.inferno(4, 'foe')),
-    card('wx-inferno-self', c => c.inferno(2, 'self')),
+    card('wx-inferno', c => c.inferno(3), c => c.inferno(4)),
+    card('wx-inferno-self', c => c.inferno(3, 'self'), c => { c.inferno(4); c.inferno(3, 'self'); }),
     card('wx-blizzard', c => c.blizzard(3)),
     card('wx-storm', c => c.storm(2), c => c.triggerStorm()),
     card('wx-strike', c => { c.deal(5, { exact: true }); }, c => { c.deal(0, { plus: c.q.storm }); }),
@@ -102,47 +102,61 @@ const el = (s: CombatEncounterState) => s.program!.el;
 const weatherOf = (events: readonly CombatEvent[]) => events.filter(e => e.kind === 'weather-changed');
 
 describe('INFERNO', () => {
-    it('burns the foe in full at its turn start and you by half, rounded down, at yours', () => {
-        const s = play(fight(['wx-inferno']), 't0', false);
-        expect(foeInferno(el(s))).toBe(3);
-        expect(yourInferno(el(s))).toBe(1);
-        const r = nextRound(s);
-        expect(s.enemy.health - r.afterFoe.enemy.health).toBe(3);
-        expect(r.afterFoe.player.health - r.afterStart.player.health).toBe(1);
-        expect(r.foeEvents).toContainEqual({ kind: 'dot-tick', effectId: 'inferno', label: 'INFERNO', amount: 3, target: 'enemy' });
-        expect(r.startEvents).toContainEqual({ kind: 'dot-tick', effectId: 'inferno', label: 'INFERNO', amount: 1, target: 'self' });
-    });
-
-    it('drifts down by 1 each round after the round it was applied in', () => {
+    it('INFERNO 3 burns the foe 3, 2, 1 and ends, and never burns you (A7)', () => {
         let s = play(fight(['wx-inferno']), 't0', false);
-        s = nextRound(s).afterStart;
-        expect(foeInferno(el(s))).toBe(3);
-        const r = nextRound(s);
-        expect(foeInferno(el(r.afterStart))).toBe(2);
-        expect(weatherOf(r.foeEvents)).toContainEqual({ kind: 'weather-changed', element: 'foe-inferno', from: 3, to: 2 });
+        expect([foeInferno(el(s)), yourInferno(el(s))]).toEqual([3, 0]);
+        const lost: number[] = [];
+        for (let k = 0; k < 4; k++) {
+            const r = nextRound(s);
+            lost.push(s.enemy.health - r.afterFoe.enemy.health);
+            expect(r.startEvents.filter(e => e.kind === 'dot-tick')).toEqual([]);
+            expect(r.afterStart.player.health).toBe(r.afterFoe.player.health);
+            s = r.afterStart;
+        }
+        expect(lost).toEqual([3, 2, 1, 0]);
+        expect(foeInferno(el(s))).toBe(0);
     });
 
-    it('a foe-only line burns only the foe; a self line burns only you, in full; stacks add', () => {
-        let s = fight(['wx-inferno', 'wx-inferno', 'wx-inferno-self']);
-        s = play(s, 't0', true);
-        s = play(s, 't1', true);
-        expect(el(s).infFoe).toBe(8);
-        expect(yourInferno(el(s))).toBe(0);
-        s = play(s, 't2', false);
-        expect(yourInferno(el(s))).toBe(2);
-        expect(foeInferno(el(s))).toBe(8);
+    it('INFERNO 3 on you burns you 3, 2, 1 at your turn starts, past GUARD, and never burns the foe', () => {
+        let s = play(fight(['wx-inferno-self']), 't0', false);
+        expect([foeInferno(el(s)), yourInferno(el(s))]).toEqual([0, 3]);
+        const lost: number[] = [];
+        for (let k = 0; k < 4; k++) {
+            const r = nextRound({ ...s, guard: 50 });
+            expect(r.afterFoe.enemy.health).toBe(s.enemy.health);
+            lost.push(r.afterFoe.player.health - r.afterStart.player.health);
+            s = r.afterStart;
+        }
+        expect(lost).toEqual([3, 2, 1, 0]);
+    });
+
+    it('each burn is a tick on its bearer, then the drop, in one batch of events', () => {
+        const s = play(fight(['wx-inferno-self']), 't0', true);
+        const r = nextRound(s);
+        expect(r.foeEvents).toContainEqual({ kind: 'dot-tick', effectId: 'inferno', label: 'INFERNO', amount: 4, target: 'enemy' });
+        expect(weatherOf(r.foeEvents)).toContainEqual({ kind: 'weather-changed', element: 'foe-inferno', from: 4, to: 3 });
+        expect(r.startEvents).toContainEqual({ kind: 'dot-tick', effectId: 'inferno', label: 'INFERNO', amount: 3, target: 'self' });
+        expect(weatherOf(r.startEvents)).toContainEqual({ kind: 'weather-changed', element: 'your-inferno', from: 3, to: 2 });
+    });
+
+    it('stacks add, each side its own', () => {
+        let s = fight(['wx-inferno', 'wx-inferno', 'wx-inferno-self', 'wx-inferno-self']);
+        for (const uid of ['t0', 't1']) s = play(s, uid, true);
+        expect([foeInferno(el(s)), yourInferno(el(s))]).toEqual([8, 0]);
+        for (const uid of ['t2', 't3']) s = play(s, uid, false);
+        expect([foeInferno(el(s)), yourInferno(el(s))]).toEqual([8, 6]);
     });
 
     it('your INFERNO can kill you at the start of your turn', () => {
-        const s = withWeather({ ...fight([], 3), guard: 999 }, { infShared: 10 });
+        const s = withWeather({ ...fight([], 3), guard: 999 }, { infSelf: 10 });
         const afterFoe = resolveThreatPhase(s).state;
         expect(afterFoe.player.health).toBe(3);
         const afterStart = startTurn(afterFoe).state;
         expect(afterStart.finalOutcome).toBe('defeat');
     });
 
-    it('remove and move: your INFERNO goes onto the foe', () => {
-        const s = withWeather(fight(['wx-relieve', 'wx-relieve', 'wx-move-all']), { infShared: 6, infSelf: 2 });
+    it('remove leaves the foe\'s INFERNO alone; move carries yours onto the foe', () => {
+        const s = withWeather(fight(['wx-relieve', 'wx-relieve', 'wx-move-all']), { infFoe: 6, infSelf: 5 });
         expect(yourInferno(el(s))).toBe(5);
         const removed = play(s, 't0', false);
         expect(yourInferno(el(removed))).toBe(0);
@@ -251,7 +265,7 @@ describe('swap, DRAW and the reads', () => {
     });
 
     it('a line reads the foe\'s and your INFERNO, BLIZZARD, STORM, FROZEN, elements and hand size', () => {
-        const s = withWeather(fight(['wx-read', 'wx-read', 'wx-read']), { infShared: 5, blizzard: 2, storm: 0, frozen: true });
+        const s = withWeather(fight(['wx-read', 'wx-read', 'wx-read']), { infFoe: 5, infSelf: 2, blizzard: 2, storm: 0, frozen: true });
         play(s, 't0', false);
         expect(lastQuery).toMatchObject({
             foeInferno: 5, yourInferno: 2, blizzard: 2, storm: 0, frozen: true, elementsOnFoe: 2, handSize: 2,
@@ -263,12 +277,16 @@ describe('the witness values the weather', () => {
     it('an INFERNO that would burn you to death is worth less than nothing', () => {
         const safe = fight(['wx-inferno'], 100);
         expect(programLineValue(safe, 't0', false, PROGRAM_KIT)).toBeGreaterThan(0);
-        const dying = withWeather(fight(['wx-inferno'], 2), { infShared: 2 });
-        expect(programLineValue(dying, 't0', false, PROGRAM_KIT)).toBeLessThan(0);
+        // On the foe it costs you nothing, however low you are.
+        expect(programLineValue(fight(['wx-inferno'], 2), 't0', false, PROGRAM_KIT)).toBeGreaterThan(0);
+        // A line that also burns you is worth less for it, and the least when the burn would end you.
+        const both = (vitae: number) => programLineValue(fight(['wx-inferno-self'], vitae), 't0', true, PROGRAM_KIT);
+        expect(both(100)).toBeLessThan(programLineValue(fight(['wx-inferno'], 100), 't0', true, PROGRAM_KIT));
+        expect(both(2)).toBeLessThan(0);
     });
 
     it('BLIZZARD, STORM, DRAW and relief are worth something', () => {
-        const s = withWeather(fight(['wx-blizzard', 'wx-storm', 'wx-draw', 'wx-relieve']), { infShared: 6 });
+        const s = withWeather(fight(['wx-blizzard', 'wx-storm', 'wx-draw', 'wx-relieve']), { infSelf: 3 });
         for (const uid of ['t0', 't1', 't2', 't3']) {
             expect(programLineValue(s, uid, false, PROGRAM_KIT)).toBeGreaterThan(0);
         }

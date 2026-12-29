@@ -2,9 +2,9 @@
  * The board says what it does: the presenter half (phase BC1).
  *
  * Pins, against the REAL engine, the swarm's own cases:
- *   · A1: your INFERNO's chip carries `YOUR INFERNO −n each turn`, n the
+ *   · A1: your INFERNO's chip carries `YOUR INFERNO −n next turn`, n the
  *     engine's `yourInferno`; the foe's INFERNO chip carries none; a weather
- *     chip's a11y line says it lasts the combat, never "0 turns left";
+ *     chip's a11y line says how it ends, never "0 turns left";
  *   · A2: a self INFERNO tick's log line reads `Your INFERNO burns you for n.`;
  *   · A3: `wallMath.blizzardCut` forwards the engine's cut;
  *   · A6: `selectDeadTray` counts MISS and X dice as unable to power;
@@ -48,29 +48,29 @@ const withWeather = (s: CombatEncounterState, patch: Record<string, number | boo
     ({ ...s, program: { ...s.program!, el: { ...s.program!.el, ...patch } } });
 
 describe('your INFERNO reads as yours (A1)', () => {
-    it('a your-inferno reading of 4 shows "YOUR INFERNO −4 each turn"; the foe chip has no caption', () => {
-        const s = withWeather(encounter(), { infShared: 8 });
+    it('a your-inferno reading of 4 shows "YOUR INFERNO −4 next turn"; the foe chip has no caption', () => {
+        const s = withWeather(encounter(), { infFoe: 8, infSelf: 4 });
         expect(yourInferno(s.program!.el)).toBe(4);
         const vm = buildCombatViewModel(s);
         const mine = vm.player.effects.find((c) => c.effectId === 'weather-your-inferno');
-        expect(mine?.caption).toBe('YOUR INFERNO −4 each turn');
+        expect(mine?.caption).toBe('YOUR INFERNO −4 next turn');
         expect(mine?.caption).toBe(selfBurnCaption(4));
         const theirs = vm.enemy.effects.find((c) => c.effectId === 'weather-foe-inferno');
         expect(theirs).toBeDefined();
         expect(theirs?.caption).toBeUndefined();
     });
 
-    it('names the per-turn loss, INFERNO on you alone included', () => {
-        const s = withWeather(encounter(), { infShared: 5, infSelf: 3 });
+    it('names your own loss, never the foe\'s INFERNO', () => {
+        const s = withWeather(encounter(), { infFoe: 5, infSelf: 3 });
         const mine = buildCombatViewModel(s).player.effects.find((c) => c.effectId === 'weather-your-inferno');
         expect(mine?.caption).toBe(selfBurnCaption(yourInferno(s.program!.el)));
-        expect(yourInferno(s.program!.el)).toBe(2 + 3);
+        expect(yourInferno(s.program!.el)).toBe(3);
     });
 
-    it('a weather chip lasts the combat in a11y; a status chip keeps its turns', () => {
-        const vm = buildCombatViewModel(withWeather(encounter(), { infShared: 8 }));
+    it('an INFERNO chip drops by 1 each turn in a11y; a status chip keeps its turns', () => {
+        const vm = buildCombatViewModel(withWeather(encounter(), { infSelf: 4 }));
         const mine = vm.player.effects.find((c) => c.effectId === 'weather-your-inferno')!;
-        expect(effectChipA11y(mine)).toBe('Your Inferno, intensity 4, lasts the combat. YOUR INFERNO −4 each turn');
+        expect(effectChipA11y(mine)).toBe('Your Inferno, intensity 4, drops by 1 each turn. YOUR INFERNO −4 next turn');
         expect(effectChipA11y(mine)).not.toMatch(/turns left/);
         const status = { ...mine, effectId: 'debuff_poison', duration: 3, caption: undefined };
         expect(effectChipA11y(status)).toBe('Your Inferno, intensity 4, 3 turns left');

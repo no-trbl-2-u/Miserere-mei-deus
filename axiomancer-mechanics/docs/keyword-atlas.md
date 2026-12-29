@@ -75,17 +75,17 @@ Global's or TETHER's) before VULNERABLE, and expires at the end of the turn.
 ### The weather
 
 The Elementalist's elements (Phase EL1a, `src/Combat/combat.elements.ts`).
-All three last the whole combat, stack by adding and are unscaled; an
-element at 0 is gone. BLIZZARD and INFERNO drop by 1 every round after the
-round they were applied in; STORM never drops. Three signatures (the Elementalist's relics, LR1e) move
+All three stack by adding and are unscaled; an element at 0 is gone. INFERNO
+is one stack a side and drops by 1 each time it burns its bearer; BLIZZARD
+drops by 1 every round after the round it was applied in; STORM never drops. Three signatures (the Elementalist's relics, LR1e) move
 the weather: Eye of the Storm (the Signet, ◆6) clears your INFERNO and triggers the foe's STORM (it loses
-its STORM now, no growth); Kindle the Gale (the Brooch, ◆4) turns only the foe-only INFERNO into STORM, so
-the both-sides stack stays and you keep burning; Thaw into Thunder (the Belt, ◆3) turns all BLIZZARD into
+its STORM now, no growth); Kindle the Gale (the Brooch, ◆4) turns the foe's INFERNO into STORM (the
+INFERNO on you stays); Thaw into Thunder (the Belt, ◆3) turns all BLIZZARD into
 STORM. Each is refused when it would change nothing.
 
 | keyword | reminder text | carried by |
 |---|---|---|
-| **INFERNO N** | Both sides burn. At the start of its turn the foe loses N VITAE; at the start of yours you lose half of N, rounded down. Plain loss, not a DEAL, and yours can kill you. A "foe only" INFERNO burns only the foe; removing your INFERNO leaves the foe's. | the Elementalist trial set (EL1c) |
+| **INFERNO N** | Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1. It burns only the side it is on: a card's lands on the foe unless the line prints "on you". Plain loss, not a DEAL, so GUARD does not stop it, and it can kill. | the Elementalist trial set (EL1c) |
 | **BLIZZARD N** | Each of the foe's attacks deals N less. | the Elementalist trial set (EL1c) |
 | **FROZEN** | While the BLIZZARD is at least the foe's attack, the foe is FROZEN as it attacks: the next DEAL it takes is doubled, then FROZEN ends. The BLIZZARD stays, so it can freeze again. | the Elementalist trial set (EL1c) |
 | **STORM N** | At the start of its turn the foe loses N VITAE (plain loss), then the STORM grows by 1. | the Elementalist trial set (EL1c) |
@@ -168,7 +168,7 @@ turn past GUARD, and the foe heals what you lost.
 |---|---|---|
 | **WARD N** | The foe's GUARD: it soaks your DEALs before its VITAE and is gone at the start of its next turn. VULNERABLE, LEECH and INFERNO get past it. WARD meets only the part of a DEAL before VULNERABLE (FREE, PAID, a program DEAL, TETHER, a MERCY burst); a plain VITAE loss skips it. It lands after the move's hits, so the spikes those hits drew never meet it. `EnemyMove.ward`. | the Float-Eye (Shut Lid, and its Afterimage copies your GUARD), the Gallows Crow (Take Wing), the Crane-Hook (Lock the Brake), the Brine-Widow (Black Veil), the Lamprey-Knot (Knot Up), the Green Jelly (Settle), the Curfew-Ringer (Bar the Door), the Wreck-Picker (Hide in the Hoard), the Smokehouse Gutter (Smoke Lash), the Tithe-Collector (Ledger Shield, Foreclose), the Tallyman (Close the Book), the Lampwright (Quench: hot, each DEAL it soaks costs you 2 VITAE until his next turn, a rider and not a keyword) |
 | **MEND N** | The foe heals that much VITAE, up to its maximum. Counter it with burst: damage dealt in one turn outruns the heal. The existing `enemyHeal`. `EnemyMove.enemyHeal`. | the Net-Mender (Mend the Net), the Gallows Crow (Carrion Dive under half VITAE), the Lamprey-Knot (Knot Up), the Smokehouse Gutter (Hang to Cure) |
-| **SCOUR N** | The foe strips that many statuses off itself, the last one too: LEECH first, then INFERNO, STORM and its afflictions. Lay more statuses than it can strip. Its afflictions go newest first; a both-sides INFERNO leaves you your half. MERCY is not a status it strips. `EnemyMove.enemyCleanse`. | the Net-Mender (Mend the Net) |
+| **SCOUR N** | The foe strips that many statuses off itself, the last one too: LEECH first, then INFERNO, STORM and its afflictions. Lay more statuses than it can strip. Its afflictions go newest first; the INFERNO on you stays. MERCY is not a status it strips. `EnemyMove.enemyCleanse`. | the Net-Mender (Mend the Net) |
 | **BRINE N** | Each GUARD you gain is cut by that much until the end of your next turn. Gain your GUARD in one big play, not many small ones. Each gain is cut on its own (a PAID play's pips included, a HEAL's overflow into GUARD too); it fades at the start of the foe's next turn. `EnemyMove.brine`. | the Brine-Widow (Keening) |
 | **TANGLE N** | Your next N cards cannot use their FREE line. Pay for them with dice. A FREE play is refused and costs nothing; each landed PAID play counts one card off, and what is left fades at the start of the foe's next turn. N is a count and does not scale with level. `EnemyMove.tangle`. | the Net-Mender (Cast Net, The Whole Catch), the Gallows Crow (Shiny Thing with no die banked), the Curfew-Ringer (Hush), the Smokehouse Gutter (Choking Smoke) |
 | **SEIZED** | One named die (body, mind or heart) does not roll on your next turn. A Reserve die you banked is not on the tray, so bank one to cover it. The tray's base die of that colour is dropped (an act-reward or floating die of the colour still rolls); it lasts one turn. `EnemyMove.undertow`. | the Crane-Hook (Hoist, the body die), the Wreck-Picker (Gull-call, a random die) |

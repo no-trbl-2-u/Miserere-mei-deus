@@ -44,7 +44,7 @@ import type {
     CardProgram, GlobalTrigger, InfernoSide, ProgramCtx, ProgramLine, ProgramQuery, SacrificeModifier,
 } from '../Cards/card-program.types';
 import {
-    anyElement, driftElements, elementsOnFoe, foeInferno, initElementState, weatherEvents, yourInferno,
+    anyElement, burnedDown, driftElements, elementsOnFoe, foeInferno, initElementState, weatherEvents, yourInferno,
     type ElementState,
 } from './combat.elements';
 import { drawCombatCards } from './combat.deck';
@@ -854,36 +854,26 @@ class LineCtx implements ProgramCtx {
         return this.w.s.player.health - Math.max(0, this.incoming()) - burn <= 0;
     }
 
-    inferno(n: number, side: InfernoSide = 'both'): void {
+    inferno(n: number, side: InfernoSide = 'foe'): void {
         if (n <= 0) return;
         const el = this.el();
         if (this.mode === 'value') {
-            let v = 0;
-            if (side !== 'self') {
-                const I = foeInferno(el);
-                let loss = 0;
-                for (let t = 0; t < ELEMENT_HORIZON; t++) loss += Math.max(0, I + n - t) - Math.max(0, I - t);
-                v += this.foeLossValue(loss);
+            const I = side === 'foe' ? foeInferno(el) : yourInferno(el);
+            // What the bearer loses over the horizon with n more than it has now.
+            let loss = 0;
+            for (let t = 0; t < ELEMENT_HORIZON; t++) loss += Math.max(0, I + n - t) - Math.max(0, I - t);
+            if (side === 'foe') {
+                const kills = I + n + el.storm >= this.w.s.enemy.health;
+                this.w.value += this.foeLossValue(loss) + (kills ? 15 : 0);
+            } else if (foeInferno(el) + el.storm < this.w.s.enemy.health) {
+                // A foe its own ticks end first leaves you no turn to burn on.
+                this.w.value -= loss * SELF_BURN_VALUE;
+                if (this.burnIsLethal(I + n)) this.w.value -= LETHAL_BURN_VALUE;
             }
-            const kills = foeInferno(el) + (side !== 'self' ? n : 0) + el.storm >= this.w.s.enemy.health;
-            if (kills) v += 15;
-            if (side !== 'foe' && !kills) {
-                const S = el.infShared, Y = el.infSelf;
-                let burn = 0;
-                for (let t = 0; t < ELEMENT_HORIZON; t++) {
-                    if (side === 'both') burn += Math.floor(Math.max(0, S + n - t) / 2) - Math.floor(Math.max(0, S - t) / 2);
-                    else burn += Math.max(0, Y + n - t) - Math.max(0, Y - t);
-                }
-                v -= burn * SELF_BURN_VALUE;
-                const next = side === 'both' ? Math.floor((S + n) / 2) + Y : Math.floor(S / 2) + Y + n;
-                if (this.burnIsLethal(next)) v -= LETHAL_BURN_VALUE;
-            }
-            this.w.value += v;
             return;
         }
         if (this.mode !== 'apply') return;
-        if (side === 'both') el.infShared += n;
-        else if (side === 'foe') el.infFoe += n;
+        if (side === 'foe') el.infFoe += n;
         else el.infSelf += n;
         // Laying INFERNO fires the worn gear's INFERNO trigger.
         this.fireGear('inferno');
@@ -944,31 +934,11 @@ class LineCtx implements ProgramCtx {
         return v;
     }
 
-    /** Takes `amount` off your INFERNO: first the INFERNO on you alone, then
-     *  by turning both-sides INFERNO into foe-only INFERNO, two at a time. */
-    private relieve(amount: number): void {
-        const el = this.el();
-        const fromSelf = Math.min(el.infSelf, amount);
-        el.infSelf -= fromSelf;
-        let rest = amount - fromSelf;
-        while (rest > 0 && el.infShared > 0) {
-            const before = Math.floor(el.infShared / 2);
-            const k = Math.min(el.infShared, 2);
-            el.infShared -= k;
-            el.infFoe += k;
-            el.upFoe = el.upFoe || el.upShared;
-            rest -= before - Math.floor(el.infShared / 2);
-        }
-    }
-
     removeYourInferno(): number {
         const el = this.el();
         const yours = yourInferno(el);
         if (this.mode === 'value') { this.w.value += this.relieveValue(yours); return yours; }
-        if (this.mode === 'apply') {
-            el.upFoe = el.upFoe || el.upShared;
-            el.infFoe += el.infShared; el.infShared = 0; el.infSelf = 0;
-        }
+        if (this.mode === 'apply') el.infSelf = 0;
         return yours;
     }
 
@@ -986,10 +956,7 @@ class LineCtx implements ProgramCtx {
             return h;
         }
         if (this.mode !== 'apply') return h;
-        if (share === 'all') {
-            el.upFoe = el.upFoe || el.upShared;
-            el.infFoe += el.infShared; el.infShared = 0; el.infSelf = 0;
-        } else this.relieve(h);
+        el.infSelf -= h;
         el.infFoe += h;
         return h;
     }
@@ -1034,16 +1001,11 @@ class LineCtx implements ProgramCtx {
     private bestSwap(): { next: ElementState; gain: number } | null {
         const el = this.el();
         const I = foeInferno(el);
-        const setInferno = (e: ElementState, v: number): void => {
-            if (I > 0) {
-                const shared = Math.round(v * el.infShared / I);
-                e.infShared = shared; e.infFoe = v - shared;
-            } else { e.infShared = v; e.infFoe = 0; }
-        };
-        const options: ElementState[] = [];
-        { const e = { ...el }; setInferno(e, el.blizzard); e.blizzard = I; options.push(e); }
-        { const e = { ...el }; setInferno(e, el.storm); e.storm = I; options.push(e); }
-        { const e = { ...el }; e.blizzard = el.storm; e.storm = el.blizzard; options.push(e); }
+        const options: ElementState[] = [
+            { ...el, infFoe: el.blizzard, blizzard: I },
+            { ...el, infFoe: el.storm, storm: I },
+            { ...el, blizzard: el.storm, storm: el.blizzard },
+        ];
         const base = this.weatherScore(el);
         let best: { next: ElementState; gain: number } | null = null;
         for (const e of options) {
@@ -1059,7 +1021,7 @@ class LineCtx implements ProgramCtx {
         if (this.mode === 'value') { this.w.value += best.gain; return; }
         if (this.mode === 'apply') {
             const el = this.el();
-            el.infShared = best.next.infShared; el.infFoe = best.next.infFoe;
+            el.infFoe = best.next.infFoe;
             el.blizzard = best.next.blizzard; el.storm = best.next.storm;
         }
     }
@@ -1879,8 +1841,8 @@ export const SPECIAL_VULNERABLE_PCT = 25;
 
 /**
  * A worn weapon's special payload, paid when a special-face die powers a
- * card: a DEAL, HEAL or GUARD of exactly `amount`, INFERNO laid on the foe
- * only, or VULNERABLE for `amount` turns. It is not a card's DEAL or GUARD and
+ * card: a DEAL, HEAL or GUARD of exactly `amount`, INFERNO laid on the foe,
+ * or VULNERABLE for `amount` turns. It is not a card's DEAL or GUARD and
  * not a Global's, so it fires no gear trigger and takes no gear DEAL bonus.
  * The program ledger is made for the call and kept only when the fight had
  * one already or the payload is INFERNO (the one that writes to it).
@@ -1940,8 +1902,7 @@ export function programTurnStart(state: CombatEncounterState, kit: ProgramKit): 
         }
         l.pendingHeal = 0;
     }
-    // INFERNO: you lose half the both-sides INFERNO (rounded down)
-    // plus any INFERNO on you alone. Plain loss; it can kill you.
+    // INFERNO: you lose the INFERNO on you, then it drops by 1. Plain loss; it can kill you.
     const burn = yourInferno(l.el ?? initElementState());
     if (burn > 0 && !isDefeated(w.s.enemy)) {
         const p = w.s.player;
@@ -1949,6 +1910,7 @@ export function programTurnStart(state: CombatEncounterState, kit: ProgramKit): 
         w.s = { ...w.s, player: { ...p, health: p.health - lost } };
         l.lostThisCombat += lost;
         l.lostThisRound += lost;
+        l.el.infSelf = burnedDown(l.el.infSelf);
         w.events.push({ kind: 'dot-tick', effectId: 'inferno', label: 'INFERNO', amount: lost, target: 'self' });
         if (w.s.player.health <= 0) return { state: { ...w.s, program: l }, events: w.events };
     }
@@ -2196,11 +2158,10 @@ export function programWeatherSignatureLive(state: CombatEncounterState, op: Wea
 
 /**
  * A weather signature, outside any card line. Creates the ledger when the
- * fight has none. The Signet clears your INFERNO (the both-sides stack becomes
- * foe-only) and then triggers the STORM: the foe loses its current amount now,
- * the STORM does not grow. The Brooch turns only the foe-only INFERNO into
- * STORM (the shared stack stays, so you keep burning). The Belt turns all
- * BLIZZARD into STORM.
+ * fight has none. The Signet clears your INFERNO (the foe's stays) and then
+ * triggers the STORM: the foe loses its current amount now, the STORM does not
+ * grow. The Brooch turns the foe's INFERNO into STORM (yours stays). The Belt
+ * turns all BLIZZARD into STORM.
  */
 export function programWeatherSignature(state: CombatEncounterState, op: WeatherSignatureOp): ProgramPlayResult {
     const l = cloneLedger(state.program ?? initProgramLedger());
@@ -2209,9 +2170,6 @@ export function programWeatherSignature(state: CombatEncounterState, op: Weather
     let s = state;
     const events: CombatEvent[] = [];
     if (op === 'clear-yours-trigger-storm') {
-        el.upFoe = el.upFoe || el.upShared;
-        el.infFoe += el.infShared;
-        el.infShared = 0;
         el.infSelf = 0;
         const n = el.storm;
         if (n > 0 && !isDefeated(s.enemy)) {
@@ -2226,7 +2184,6 @@ export function programWeatherSignature(state: CombatEncounterState, op: Weather
     } else if (op === 'foe-inferno-to-storm') {
         el.storm += el.infFoe;
         el.infFoe = 0;
-        el.upFoe = false;
     } else {
         el.storm += el.blizzard;
         el.blizzard = 0;
@@ -2298,9 +2255,9 @@ export function programMercyFoeTurnStart(state: CombatEncounterState, kit: Progr
 }
 
 /**
- * Start of the foe's turn, the weather: the foe loses its INFERNO,
- * then its STORM (both plain loss), then the STORM grows by 1, plus 1 per
- * STORM-growth Global in play (E-06).
+ * Start of the foe's turn, the weather: the foe loses its INFERNO (which then
+ * drops by 1), then its STORM (both plain loss), then the STORM grows by 1,
+ * plus 1 per STORM-growth Global in play (E-06).
  */
 export function programElementFoeTurnStart(state: CombatEncounterState): ProgramPlayResult {
     const l = state.program;
@@ -2320,6 +2277,7 @@ export function programElementFoeTurnStart(state: CombatEncounterState): Program
         return lost;
     };
     lose(foeInferno(el), 'inferno', 'INFERNO');
+    el.infFoe = burnedDown(el.infFoe);
     if (el.storm > 0) {
         lose(el.storm, 'storm', 'STORM');
         const extra = l.globals.reduce((sum, g) => sum + (cardProgram(g.cardId)?.global?.stormGrowth ?? 0), 0);
@@ -2352,7 +2310,7 @@ export function programFrozenCheck(
     return { state, blizzard: el.blizzard, events: [] };
 }
 
-/** The round boundary for the weather: INFERNO and BLIZZARD drift down. */
+/** The round boundary for the weather: BLIZZARD drifts down. */
 export function programElementDrift(l: ProgramLedger): ProgramLedger {
     return { ...l, el: driftElements(l.el ?? initElementState()) };
 }

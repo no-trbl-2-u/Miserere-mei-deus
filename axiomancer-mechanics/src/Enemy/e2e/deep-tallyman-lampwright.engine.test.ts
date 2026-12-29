@@ -166,7 +166,7 @@ describe('A7 — the Lampwright plays his table', () => {
 
     it('Pour the Cradle: INFERNO 4 on both sides', () => {
         const res = resolveThreatPhase(at(lamp, 'Pour the Cradle', 1), rng);
-        expect(res.state.program?.el?.infShared).toBe(4);
+        expect(res.state.program?.el).toMatchObject({ infFoe: 4, infSelf: 4 });
     });
 
     it('Number It: 10, +3 for each status on him', () => {

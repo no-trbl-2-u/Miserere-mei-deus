@@ -150,7 +150,7 @@ describe('his moves at the door', () => {
         const res = foeTurn(at('Smother', 1));
         expect(res.lost).toBe(0);
         expect(res.next.enemyWords?.tangle).toBe(2);
-        expect(res.next.program?.el?.infShared).toBe(3);
+        expect(res.next.program?.el).toMatchObject({ infFoe: 3, infSelf: 3 });
     });
 
     it('Her Shoes on the Step: 3 for each card in your discard, nothing with an empty one', () => {

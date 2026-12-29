@@ -262,7 +262,6 @@ describe.each(PATHS)('A18 — a worn weapon sets the special, on $path', ({ card
         const s = fightWithSpecial(cardId, { weapon: weapon({ kind: 'inferno', amount: 2 }) });
         const el = useSpecial(s).state.program?.el;
         expect(el?.infFoe).toBe(2);
-        expect(el?.infShared).toBe(0);
         expect(el?.infSelf).toBe(0);
     });
 

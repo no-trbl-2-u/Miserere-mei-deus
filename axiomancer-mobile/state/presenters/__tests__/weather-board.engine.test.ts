@@ -36,6 +36,7 @@ function card(id: string, run: (c: ProgramCtx) => void): Card {
 
 const CARDS: Card[] = [
     card('wb-inferno', (c) => c.inferno(4)),
+    card('wb-inferno-self', (c) => c.inferno(2, 'self')),
     card('wb-blizzard', (c) => c.blizzard(3)),
     card('wb-storm', (c) => c.storm(2)),
     card('wb-draw', (c) => c.draw(2)),
@@ -76,15 +77,15 @@ describe('the weather on the board', () => {
     });
 
     it("shows each element's number on the foe, your INFERNO on you, each with its popup", () => {
-        let s = encounter(['wb-inferno', 'wb-blizzard', 'wb-storm']);
-        s = free(s, 'h0');
-        s = free(s, 'h1');
-        s = free(s, 'h2');
+        let s = encounter(['wb-inferno', 'wb-blizzard', 'wb-storm', 'wb-inferno-self']);
+        for (const uid of ['h0', 'h1', 'h2']) s = free(s, uid);
+        // INFERNO laid on the foe puts none on you.
+        expect(weatherChips(s, 'player')).toEqual([]);
+        s = free(s, 'h3');
         const vm = buildCombatViewModel(s);
         expect(byId(vm.enemy.effects)).toMatchObject({
             'weather-foe-inferno': 4, 'weather-blizzard': 3, 'weather-storm': 2,
         });
-        // Your INFERNO is half the both-sides INFERNO, rounded down.
         expect(byId(vm.player.effects)).toMatchObject({ 'weather-your-inferno': 2 });
         // FROZEN is not up until the BLIZZARD meets an attack.
         expect(byId(vm.enemy.effects)['weather-frozen']).toBeUndefined();
@@ -100,12 +101,11 @@ describe('the weather on the board', () => {
         s = free(s, 'h0');
         s = free(s, 'h1');
         expect(byId(weatherChips(s, 'enemy'))['weather-foe-inferno']).toBe(8);
-        expect(byId(weatherChips(s, 'player'))['weather-your-inferno']).toBe(4);
         const program = s.program!;
         const frozen = { ...s, program: { ...program, el: { ...program.el, frozen: true } } };
         expect(byId(weatherChips(frozen, 'enemy'))['weather-frozen']).toBe(1);
-        // A drifted-out INFERNO leaves no chip behind.
-        const gone = { ...s, program: { ...program, el: { ...program.el, infShared: 0 } } };
+        // A burned-out INFERNO leaves no chip behind.
+        const gone = { ...s, program: { ...program, el: { ...program.el, infFoe: 0 } } };
         expect(weatherChips(gone, 'enemy')).toEqual([]);
         expect(weatherChips(gone, 'player')).toEqual([]);
     });
@@ -119,7 +119,7 @@ describe('the weather in the log', () => {
             .toMatchObject({ side: 'enemy', text: "The foe's BLIZZARD 3.", float: 'BLIZZARD 3' });
         expect(line({ kind: 'weather-changed', element: 'storm', from: 2, to: 3 }))
             .toMatchObject({ text: "The foe's STORM rises to 3.", float: 'STORM +1' });
-        // The round's drift is log-only.
+        // A drop is log-only.
         expect(line({ kind: 'weather-changed', element: 'foe-inferno', from: 4, to: 3 }))
             .toMatchObject({ text: "The foe's INFERNO falls to 3.", float: null });
         expect(line({ kind: 'weather-changed', element: 'blizzard', from: 1, to: 0 }))

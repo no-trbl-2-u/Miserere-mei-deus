@@ -27,7 +27,7 @@ const globals = cardLibrary.filter(c => c.program?.global);
 
 describe('paidFaceLine', () => {
     const SAMPLE: [string, string][] = [
-        ['Burn Together', 'DEAL 9, INFERNO 4'],
+        ['Burn Together', 'DEAL 9, INFERNO 5, INFERNO 3 on you'],
         ['Encase in Ice', "BLIZZARD 5, GUARD = foe's BLIZZARD"],
         ['Strike the Burning', 'DEAL 4 or 8 if the foe has INFERNO'],
         ['Shatter the Frost', "Spend all the foe's BLIZZARD, DEAL 3 +2 for each spent"],

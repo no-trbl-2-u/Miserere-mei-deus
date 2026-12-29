@@ -126,7 +126,7 @@ export function enemyWordsAfterPlay(
 /**
  * SCOUR: strips up to `n` statuses off the foe, in a fixed order (its LEECH,
  * its INFERNO, its STORM, then its afflictions newest first). The last one
- * goes too. Your own INFERNO stays: a both-sides INFERNO leaves you yours.
+ * goes too. The INFERNO on you is yours, so it stays.
  */
 function scour(state: CombatEncounterState, n: number, events: CombatEvent[]): CombatEncounterState {
     let s = state;
@@ -140,11 +140,7 @@ function scour(state: CombatEncounterState, n: number, events: CombatEvent[]): C
         }
         const el = l?.el ?? initElementState();
         if (l && foeInferno(el) > 0) {
-            const kept = Math.floor(el.infShared / 2);
-            const next = {
-                ...el, infFoe: 0, infShared: 0, infSelf: el.infSelf + kept,
-                upSelf: el.infSelf > 0 ? el.upSelf : (kept > 0 && el.upShared),
-            };
+            const next = { ...el, infFoe: 0 };
             events.push(...weatherEvents(el, next));
             s = { ...s, program: { ...l, el: next } };
             stripped.push('INFERNO');

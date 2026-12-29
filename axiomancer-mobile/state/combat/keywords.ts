@@ -100,8 +100,7 @@ const KEYWORD_GLOSS: Record<string, string> = {
         + 'At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you.',
     // ── The weather (the Elementalist trial set) ──
     Inferno:
-        'Both sides burn: the foe loses that much VITAE at the start of its turn, and you lose half, rounded down, at the start of yours. '
-        + 'It drops by 1 each round, and yours can kill you.',
+        'Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1.',
     Blizzard: "Each of the foe's attacks deals that much less. It drops by 1 each round.",
     Frozen: "When the BLIZZARD is at least the foe's attack, the foe is FROZEN: the next DEAL it takes is doubled, then FROZEN ends.",
     Storm: 'At the start of its turn the foe loses that much VITAE, then the STORM grows by 1. It lasts the whole combat.',

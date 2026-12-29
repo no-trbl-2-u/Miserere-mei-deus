@@ -332,11 +332,11 @@ function weatherFight(el: Partial<ElementState>, conviction = 6): CombatEncounte
 const reading = (s: CombatEncounterState) => weatherReading(s.program!.el);
 
 describe('A15 · Eye of the Storm (the Elementalist\'s Signet)', () => {
-    it('clears your INFERNO (the shared stack goes foe-only) and triggers the STORM without growth', () => {
-        const s = weatherFight({ infShared: 4, infSelf: 3, storm: 5 });
+    it('clears your INFERNO, leaves the foe\'s, and triggers the STORM without growth', () => {
+        const s = weatherFight({ infFoe: 4, infSelf: 3, storm: 5 });
         const r = playSignatureSkill(s, E_SIGNET);
         expect(r.state.conviction).toBe(0);
-        expect(r.state.program!.el).toMatchObject({ infShared: 0, infFoe: 4, infSelf: 0, storm: 5 });
+        expect(r.state.program!.el).toMatchObject({ infFoe: 4, infSelf: 0, storm: 5 });
         expect(yourInferno(r.state.program!.el)).toBe(0);
         expect(r.state.enemy.health).toBe(495);
     });
@@ -350,8 +350,8 @@ describe('A15 · Eye of the Storm (the Elementalist\'s Signet)', () => {
         expect(reading(storm).storm).toBe(3);
     });
 
-    it('is refused with no INFERNO on you and no STORM, spending nothing; a lone shared 1 burns you for 0, so it is refused too', () => {
-        for (const el of [{}, { infFoe: 4 }, { blizzard: 2 }, { infShared: 1 }] as Partial<ElementState>[]) {
+    it('is refused with no INFERNO on you and no STORM, spending nothing', () => {
+        for (const el of [{}, { infFoe: 4 }, { blizzard: 2 }] as Partial<ElementState>[]) {
             const s = weatherFight(el);
             expect(signatureCastBlock(s, getSignatureSkill(E_SIGNET)!)).toBe('No INFERNO on you and no STORM to trigger');
             const r = playSignatureSkill(s, E_SIGNET);
@@ -371,21 +371,21 @@ describe('A15 · Eye of the Storm (the Elementalist\'s Signet)', () => {
 });
 
 describe('A15 · Kindle the Gale (the Elementalist\'s Brooch)', () => {
-    it('turns only the foe-only INFERNO into STORM, added to any STORM up; you keep burning', () => {
-        const s = weatherFight({ infShared: 4, infFoe: 3, infSelf: 1, storm: 2 }, 4);
+    it('turns all the foe\'s INFERNO into STORM, added to any STORM up; yours stays', () => {
+        const s = weatherFight({ infFoe: 3, infSelf: 1, storm: 2 }, 4);
         const burnBefore = yourInferno(s.program!.el);
         const r = playSignatureSkill(s, E_BROOCH);
         expect(r.state.conviction).toBe(0);
-        expect(r.state.program!.el).toMatchObject({ infShared: 4, infFoe: 0, infSelf: 1, storm: 5 });
+        expect(r.state.program!.el).toMatchObject({ infFoe: 0, infSelf: 1, storm: 5 });
         expect(yourInferno(r.state.program!.el)).toBe(burnBefore);
-        expect(foeInferno(r.state.program!.el)).toBe(4);
+        expect(foeInferno(r.state.program!.el)).toBe(0);
         expect(r.events).toContainEqual(expect.objectContaining({ kind: 'weather-changed', element: 'storm', from: 2, to: 5 }));
     });
 
-    it('is refused with no foe-only INFERNO, even with a shared stack up', () => {
-        for (const el of [{}, { infShared: 6 }, { infSelf: 2 }, { blizzard: 3, storm: 2 }] as Partial<ElementState>[]) {
+    it('is refused with no INFERNO on the foe, even with some on you', () => {
+        for (const el of [{}, { infSelf: 2 }, { blizzard: 3, storm: 2 }] as Partial<ElementState>[]) {
             const s = weatherFight(el, 4);
-            expect(signatureCastBlock(s, getSignatureSkill(E_BROOCH)!)).toBe('The foe has no INFERNO of its own to turn');
+            expect(signatureCastBlock(s, getSignatureSkill(E_BROOCH)!)).toBe('The foe has no INFERNO to turn');
             expect(playSignatureSkill(s, E_BROOCH).state.conviction).toBe(4);
         }
     });
