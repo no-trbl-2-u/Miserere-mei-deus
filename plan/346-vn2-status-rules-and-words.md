@@ -161,9 +161,7 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 - **A3** No player-facing text says WARD or MEND; a foe's move prints GUARD and HEAL, and the glossary has neither old word.
 - **A4** A foe with GUARD 15 hit for 10 with VULNERABLE 50% loses 0 VITAE, as you do; GUARD left over is gone at the start of its owner's next turn, on both sides, before that turn's Globals add any.
-- **A15** The EXILE button shows the count, opens the list, and is not there at 0; Rummage never returns a Curse.
 - **A16** Every definition in the app reads as the table above, and each is true of the engine.
-- **A18** Every timed effect says its turns on the PAID line, no FREE corner holds more than two glyphs, and a badge's mark matches its kind.
 - **A19** A dated report sets the four lane bots after every rule here beside A1's numbers, for T.
 - **A20** T plays a run with it and says so.
 - **A21** Every armed "next ..." effect has a dotted icon on the side it touches, from the moment it is armed until it is used or lapses; GUARD and THORNS are not dotted.
@@ -174,23 +172,18 @@ None. The three wordings (#3): accepted at merge (default).
 
 ## Chunks
 
-Measure: 8 open · 13 closed · next A22
+Measure: 6 open · 15 closed · next A22
 
 - [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs —
   - alias: VN2c
   - Foe move text, `keywords.ts`, the intent slip, the glyphs, `docs/game-model.md`, the keyword atlas. Rules change: T merges.
-- [ ] **346.10** The EXILE pile · M · closes A15 · needs —
-  - alias: VN2j
-  - The selector, the button, the list, and Rummage skipping Curses.
-- [ ] **346.11** The new definitions · M · closes A16 · needs 346.3, 346.10
+- [ ] **346.11** The new definitions · M · closes A16 · needs 346.3
   - alias: VN2k
   - Last of the words, so each is true when it ships. Until then a rule chunk edits the row it makes false.
-- [ ] **346.13** Turns on cards and marks on badges · M · closes A18 · needs —
-  - alias: VN2m
-- [ ] **346.16** One-time effects get a dotted icon · M · closes A21 · needs 346.13
+- [ ] **346.16** One-time effects get a dotted icon · M · closes A21 · needs —
   - alias: VN2p
   - Reads the armed fields of the program ledger and the foe riders; presenter and board only, no rule changes.
-- [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs 346.13
+- [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs —
   - alias: VN2n
   - Before and after in one table, and what moved. No number changes here.
 - [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.14, 346.16
