@@ -20,7 +20,7 @@ import {
 } from '@mechanics';
 import type { ProgramCtx } from '@mechanics/Cards/card-program.types';
 
-import { buildCombatViewModel, effectChipA11y, selectCombatLogHistory, selectCombatLogLines, weatherChips } from '../combat-encounter.engine';
+import { buildCombatViewModel, effectChipA11y, selectCombatLogHistory, selectCombatLogLines, weatherChips, type CombatEffectChipVM } from '../combat-encounter.engine';
 import { programFreeCell, programHeadline } from '../card-program.engine';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
 import { badgeMark } from '@/state/combat/effect-kinds';
@@ -117,9 +117,9 @@ describe('the weather on the board', () => {
 });
 
 describe('how the badges say they end', () => {
-    const chip = (effectId: string, duration = 0) => ({
-        effectId, intensity: 2, duration,
-        glyph: { glyph: '∿', color: '#fff', kind: 'dot' as const, label: 'X' },
+    const chip = (effectId: string, duration = 0): CombatEffectChipVM => ({
+        effectId, intensity: 2, duration, gloss: null,
+        glyph: { glyph: '∿', color: '#fff', kind: 'dot', label: 'X' },
     });
 
     it.each(['debuff_shock', 'program-leech', 'enemy-word-leech', 'program-tether'])('%s drops by 1 each turn, with no hourglass', (id) => {
