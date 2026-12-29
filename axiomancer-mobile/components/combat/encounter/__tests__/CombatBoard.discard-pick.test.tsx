@@ -5,7 +5,8 @@
  */
 
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { BackHandler } from 'react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
@@ -103,6 +104,41 @@ describe('a chosen DISCARD', () => {
         expect(spentDice()).toBe(1);
     });
 
+    it('offers the hand\'s own cards, each drawn once, with the card being paid for and its die still staged', async () => {
+        mount(SHIELD, [SHIELD_BASH]);
+        const others = board().vm.hand.filter((c) => c.cardId !== SHIELD_BASH);
+        const { uid } = await arm(SHIELD_BASH);
+        press(`combat-apply-${uid}`);
+        const fan = within(screen.getByTestId('combat-hand'));
+        for (const card of others) {
+            expect(screen.getAllByTestId(`combat-hand-${card.uid}`)).toHaveLength(1);
+            // The control is inside the hand card itself, and the hand is where it is.
+            expect(fan.getByTestId(`combat-discard-${card.uid}`)).toBeTruthy();
+            expect(within(screen.getByTestId(`combat-hand-${card.uid}`)).getByTestId(`combat-discard-${card.uid}`)).toBeTruthy();
+        }
+        const hidden = { includeHiddenElements: true };
+        expect(screen.getByTestId(`combat-staged-${uid}`, hidden)).toBeTruthy();
+        expect(screen.getByTestId('combat-staged-die', hidden)).toBeTruthy();
+        press('combat-discard-back');
+        expect(screen.queryByTestId('combat-discard-scrim', hidden)).toBeNull();
+        expect(screen.queryByTestId(`combat-discard-${others[0]!.uid}`)).toBeNull();
+        for (const card of others) expect(screen.getAllByTestId(`combat-hand-${card.uid}`)).toHaveLength(1);
+    });
+
+    it('the hardware back button takes the play back', async () => {
+        const listen = jest.spyOn(BackHandler, 'addEventListener');
+        mount(SHIELD, [SHIELD_BASH]);
+        const { uid } = await arm(SHIELD_BASH);
+        press(`combat-apply-${uid}`);
+        const [event, handler] = listen.mock.calls.at(-1)!;
+        expect(event).toBe('hardwareBackPress');
+        act(() => { expect((handler as () => boolean)()).toBe(true); });
+        expect(picker()).toBeNull();
+        expect(board().stagedUids).toEqual([]);
+        expect(spentDice()).toBe(0);
+        listen.mockRestore();
+    });
+
     it('takes a Barnacle, never the Grey Curse', async () => {
         mount(SHIELD, [SHIELD_BASH]);
         const { uid } = await arm(SHIELD_BASH);
@@ -141,7 +177,10 @@ describe('a chosen DISCARD', () => {
         const { uid } = await arm(SHIELD_BASH);
         press(`combat-apply-${uid}`);
         const before = { hand: hand(), round: board().vm.roundLabel, conviction: board().vm.conviction };
-        press(`combat-apply-${uid}`);
+        // The board behind is out of a screen reader's reach, and its controls refuse a press.
+        const hidden = { includeHiddenElements: true };
+        expect(screen.queryByTestId('combat-end-phase')).toBeNull();
+        act(() => { fireEvent.press(screen.getByTestId(`combat-apply-${uid}`, hidden)); });
         fireGestureHandler(getByGestureTestId(`combat-card-tap-play-${uid}`), [
             { state: State.BEGAN }, { state: State.ACTIVE }, { state: State.END },
         ]);
@@ -149,7 +188,7 @@ describe('a chosen DISCARD', () => {
             fireEvent(screen.getByTestId(`combat-hand-${uidOf('grey-strike')}`), 'accessibilityAction', { nativeEvent: { actionName: 'scrap' } });
             fireEvent(screen.getByTestId(`combat-hand-${uidOf('grey-ward')}`), 'accessibilityAction', { nativeEvent: { actionName: 'stage' } });
         });
-        press('combat-end-phase');
+        act(() => { fireEvent.press(screen.getByTestId('combat-end-phase', hidden)); });
         await act(async () => { await Promise.resolve(); });
         expect(picker()).not.toBeNull();
         expect(board().stagedUids).toEqual([uid]);
@@ -217,6 +256,31 @@ describe('a chosen DISCARD', () => {
         expect(picker()).toBeNull();
         expect(hand()).not.toContain(cardId);
         expect(spentDice()).toBe(1);
+    });
+});
+
+describe('a full hand', () => {
+    it('offers all seven others out of the hand, the Grey Curse apart, and takes the one touched', () => {
+        const { store, enemy } = startRealFight(REAL_FIGHT_FIXTURE, { player: PLAYER });
+        const rolled = rollEncounterDice(initializeCombatEncounter(store.getState().player, enemy, SHIELD, 7)).state;
+        const vm = buildCombatViewModel({
+            ...rolled,
+            hand: [...SHIELD, BARNACLE_ID, BARNACLE_ID, BARNACLE_ID].map((cardId, i) => ({ uid: `f${i}`, cardId })),
+        });
+        const onApply = jest.fn();
+        const drag = { begin: () => undefined, end: () => undefined, active: null, x: { value: 0 }, y: { value: 0 } } as unknown as DragController;
+        render(withAllProviders(
+            <CombatBoard vm={vm} drag={drag} stagedUids={['f0']}
+                discardOptions={() => ({ count: 1, uids: ['f1', 'f3', 'f4', 'f5', 'f6', 'f7'] })}
+                onApply={onApply} onStage={jest.fn()} onUnstage={jest.fn()} onDiscard={jest.fn()} onSignature={jest.fn()} onEndPhase={jest.fn()} onInspect={jest.fn()} />,
+            { store },
+        ).tree);
+        press('combat-end-phase');
+        const offered = ['f1', 'f2', 'f3', 'f4', 'f5', 'f6', 'f7'];
+        for (const uid of offered) expect(within(screen.getByTestId('combat-hand')).getByTestId(`combat-discard-${uid}`)).toBeTruthy();
+        expect(screen.getByTestId('combat-discard-f2').props.accessibilityState).toMatchObject({ disabled: true });
+        press('combat-discard-f7');
+        expect(onApply).toHaveBeenCalledWith('f0', null, false, undefined, undefined, ['f7']);
     });
 });
 

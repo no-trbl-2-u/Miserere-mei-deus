@@ -52,7 +52,7 @@ import type {
     CombatMomentumV2VM,
 } from '@/state/presenters/combat-encounter.engine';
 import { upgradeLevel, type SecondDieOffer } from '@mechanics';
-import { cardTagText, dieCanPowerCardVM, isTelegraphKind, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, discardPickVM, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
+import { cardTagText, dieCanPowerCardVM, isTelegraphKind, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, discardPickVM, DISCARD_PICK_COPY, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
 import type { ProgramPlayVM } from '@/state/presenters/card-program.engine';
 import { compactFree } from './free-value';
 export { compactFree };
@@ -73,7 +73,8 @@ import { SignatureColumn, SignatureDetails, signatureColumnTop, signatureNamesFi
 import { useSkillHold } from './useSkillHold';
 import { ScrapBox, SCRAP_BOX_REACH } from './ScrapBox';
 import { SCRAP_BOX_COPY } from './scrap-box.copy';
-import { DiscardPicker } from './DiscardPicker';
+import { DiscardPrompt, DISCARD_PROMPT_H, SIDE_EDGE } from './DiscardPicker';
+import { handSpread, type SpreadArea } from './hand-spread';
 import { useDiscardPick, type DiscardOptions } from './useDiscardPick';
 import { SeamFog } from './SeamFog';
 import { IntentSlip } from './IntentSlip';
@@ -674,8 +675,11 @@ const APPLY_SLOP_UNDER_STEPPER = { top: 0, bottom: APPLY_SLOP, left: APPLY_SLOP,
 export const StagedCard = React.memo(function StagedCard({
     card, assignedDie, onApply, gesture, register, compact = false, popKey = 0, socketPulse = false,
     dropIneligible = false, rejectKey = 0, freeProminent = false, x = null, onX, onRefuse, onRefuseDiscard,
-    secondDie = null, secondAdds = null, onReturnDie,
+    secondDie = null, secondAdds = null, onReturnDie, paying = false,
 }: {
+    /** Its DISCARD is being chosen: APPLY is already pressed, so the ribbon is
+     *  not drawn (it keeps its room, and the card does not move). */
+    paying?: boolean;
     /** The second die staged on this card (a worn piece takes one). */
     secondDie?: CombatDieVM | null;
     /** The capped second DEAL: with `secondDie` what it adds, without it what
@@ -895,6 +899,7 @@ export const StagedCard = React.memo(function StagedCard({
                     !armed && freeProminent && { borderColor: AXM.sulfur, backgroundColor: 'rgba(212,192,38,0.16)' },
                     blocked ? { borderColor: AXM.blood, backgroundColor: AXM.bloodSubtle } : null,
                     compact && { paddingVertical: 3 },
+                    paying && { opacity: 0 },
                 ]}
             >
                 <Text style={[styles.applyText, { color: blocked ? AXM.blood : armed ? armedColor : freeProminent ? AXM.sulfur : AXM.parchment }, (compact || blocked) && { fontSize: 10, letterSpacing: 0.4 }]} numberOfLines={blocked ? 2 : 1} adjustsFontSizeToFit={!blocked}>
@@ -1061,6 +1066,14 @@ export interface CombatBoardProps {
     /** A line said in the play hint's place, instead of it. */
     restartNotice?: string;
 }
+
+/** The DISCARD choice's spacing: under and over the card being paid for (its
+ *  die stands above its corner), off the screen's edges, and where the prompt
+ *  goes before the board is measured. */
+const CHOICE_UNDER_STAGED = 16;
+const CHOICE_OVER_STAGED = 16;
+const CHOICE_EDGE = 6;
+const CHOICE_PROMPT_RISE = 200;
 
 export const CombatBoard = React.memo(function CombatBoard({
     vm, drag, stagedUids, hintFlags, restartNotice, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureRefused, onPlayerInspect, onMomentumInfo, fx,
@@ -1398,10 +1411,11 @@ export const CombatBoard = React.memo(function CombatBoard({
     const onInspectRef = useRef(onInspect); onInspectRef.current = onInspect;
     const onUnstageRef = useRef(onUnstage); onUnstageRef.current = onUnstage;
 
+    const askingRef = discard.asking;
     const beginCardJS = useCallback((from: 'hand' | 'play', uid: string, x: number, y: number) => {
         const card = handMapRef.current.get(uid);
-        if (card) dragBeginRef.current({ type: 'card', from, uid, card }, x, y);
-    }, []);
+        if (card && !askingRef.current) dragBeginRef.current({ type: 'card', from, uid, card }, x, y);
+    }, [askingRef]);
     const beginDieJS = useCallback((dieId: string, x: number, y: number) => {
         const die = diceMapRef.current.get(dieId);
         if (die) dragBeginRef.current({ type: 'die', dieId, die }, x, y);
@@ -1409,9 +1423,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     const endJS = useCallback((x: number, y: number) => { dragEndRef.current(x, y); }, []);
     const inspectJS = useCallback((uid: string) => {
         const card = handMapRef.current.get(uid);
-        if (card) onInspectRef.current(card);
-    }, []);
-    const askingRef = discard.asking;
+        if (card && !askingRef.current) onInspectRef.current(card);
+    }, [askingRef]);
     const unstageJS = useCallback((uid: string) => { if (!askingRef.current) onUnstageRef.current(uid); }, [askingRef]);
     const standJS = useCallback((uid: string) => {
         standSettled.current = false;
@@ -1420,10 +1433,12 @@ export const CombatBoard = React.memo(function CombatBoard({
     }, []);
     const standingRef = useRef(standingUid); standingRef.current = standingUid;
     const tapHandJS = useCallback((uid: string) => {
+        // A card the choice took is no longer there to stand.
+        if (askingRef.current || !handMapRef.current.has(uid)) return;
         const does = resolveCardTap(standingRef.current, uid, standSettled.current);
         if (does === 'stand') standJS(uid);
         else if (does === 'stage') stageFromHand.current(uid, 'tap');
-    }, [standJS]);
+    }, [standJS, askingRef]);
     // A screen reader reaches each of the four without a gesture.
     const handActionJS = useCallback((uid: string, action: string) => {
         if (action === 'stand') standJS(uid);
@@ -1495,6 +1510,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     useEffect(() => {
         if (!drag.active) liftedUid.value = null;
     }, [drag.active, liftedUid]);
+    // Read on the UI thread: no card is picked up while a choice is open.
+    const choosing = useSharedValue(false);
     const cardGestureFor = (from: 'hand' | 'play', uid: string) => {
         const key = `${from}-${uid}`;
         let g = gestureCacheRef.current.get(key);
@@ -1503,7 +1520,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                 .withTestId(`combat-card-drag-${from}-${uid}`)
                 .onStart((e) => {
                     gx.value = e.absoluteX; gy.value = e.absoluteY;
-                    if (from === 'hand') liftedUid.value = uid;
+                    if (from === 'hand' && !choosing.value) liftedUid.value = uid;
                     runOnJS(beginCardJS)(from, uid, e.absoluteX, e.absoluteY);
                 })
                 .onUpdate((e) => { gx.value = e.absoluteX; gy.value = e.absoluteY; })
@@ -1578,14 +1595,18 @@ export const CombatBoard = React.memo(function CombatBoard({
     const stagedCards = stagedUids
         .map((uid) => vm.hand.find((c) => c.uid === uid))
         .filter((c): c is CombatCardVM => Boolean(c));
-    const fan = vm.hand.filter((c) => !stagedSet.has(c.uid));
+    // Choosing a DISCARD, only the card being paid for stays staged: every other
+    // card, staged or not, is in the hand to be chosen.
+    const ask = discard.ask;
+    const staged = ask ? stagedCards.filter((c) => c.uid === ask.uid) : stagedCards;
+    const fan = vm.hand.filter((c) => !stagedSet.has(c.uid) || (ask !== null && c.uid !== ask.uid));
     const n = fan.length;
     const mid = (n - 1) / 2;
     // Width is the binding constraint. The fan prefers the
     // chrome-free band BETWEEN the corner medallions (see `handFanLayout`),
     // and falls back to the full board band for a hand too large to seat
     // there — readable cards the corners float over, never a row of slivers.
-    const { overlap } = handFanLayout(screenW, n);
+    const { step, overlap } = handFanLayout(screenW, n);
     const standing = fan.findIndex((c) => c.uid === standingUid);
     const parted = standing < 0 ? null : standingFanLayout(screenW, n, standing);
     const reducedMotion = useReducedMotion();
@@ -1629,6 +1650,63 @@ export const CombatBoard = React.memo(function CombatBoard({
         return () => { live = false; };
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [draggingDieId, badRectsSV]);
+
+    // ── the lifted hand ─────────────────────────────────────────────────────
+    // The hand's own cards rise into the room under the card being played.
+    // Where that room is gets measured once the choice has opened.
+    const contentRef = useRef<View | null>(null);
+    const dockRef = useRef<View | null>(null);
+    const [room, setRoom] = useState<(SpreadArea & {
+        dockTop: number; dockBottom: number; promptTop: number; side: { top: number; width: number } | null;
+    }) | null>(null);
+    const askUid = ask?.uid ?? null;
+    useEffect(() => {
+        choosing.value = askUid !== null;
+        if (askUid === null) { setRoom(null); return; }
+        setStandingUid(null);
+        let live = true;
+        const card = stagedRefs.current.get(askUid) ?? null;
+        void Promise.all([
+            measureRect(contentRef), measureRect(dockRef),
+            card ? measureRect({ current: card }) : Promise.resolve(null),
+        ]).then(([content, dock, paying]) => {
+            if (!live || !content || !dock) return;
+            // With nothing staged the prompt sits under the foe's HUD.
+            const under = paying ? paying.y - content.y + paying.height + CHOICE_UNDER_STAGED : hudBottom + DISCARD_PROMPT_H;
+            const over = paying ? paying.y - content.y - DISCARD_PROMPT_H - CHOICE_OVER_STAGED : hudBottom;
+            const tight = paying !== null && over < topInset + CHOICE_EDGE;
+            setRoom({
+                width: content.width,
+                top: under,
+                bottom: content.height - bottomInset - CHOICE_EDGE,
+                dockTop: dock.y - content.y,
+                dockBottom: dock.y - content.y + dock.height,
+                promptTop: tight ? topInset + CHOICE_EDGE : Math.max(topInset + CHOICE_EDGE, over),
+                side: tight ? {
+                    top: paying.y - content.y + paying.height / 2,
+                    width: paying.x - content.x - SIDE_EDGE * 2,
+                } : null,
+            });
+        });
+        return () => { live = false; };
+    }, [askUid, hudBottom, topInset, bottomInset, choosing]);
+    const pick = ask ? discardPickVM(vm.hand, ask.uid, ask, ask.picked) : null;
+    const spread = room ? handSpread(room, { width: HAND_CARD_W, height: HAND_CARD_H }, n) : null;
+    const promptTop = room ? room.promptTop - room.dockTop : -CHOICE_PROMPT_RISE;
+    const choiceFor = (uid: string, i: number): FanChoice | null => {
+        if (!pick) return null;
+        const offered = pick.cards.find((c) => c.card.uid === uid);
+        // The card's centre where the fan lays it, to lift it from there.
+        const atX = (screenW - HAND_CARD_W - (n - 1) * step) / 2 + i * step + HAND_CARD_W / 2;
+        const atY = room ? room.dockBottom - HAND_FAN_PAD_BOTTOM - HAND_CARD_H / 2 : 0;
+        const to = spread?.centres[i];
+        return {
+            pose: spread && to ? { x: to.x - atX, y: to.y - atY, scale: spread.scale } : null,
+            pickable: offered?.pickable ?? false,
+            picked: offered?.picked ?? false,
+            onPick: discard.pick,
+        };
+    };
 
     // ── the rune column must never sit on the tray ──────────────────────────
     // `sigColumn` is absolutely positioned under the foe's intent block (the
@@ -1703,6 +1781,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     // Taking the first die back leaves the other as the die that powers the card.
     const handleReturnRef = useRef<(uid: string, which: 'first' | 'second') => void>(() => undefined);
     handleReturnRef.current = (uid: string, which: 'first' | 'second') => {
+        if (discard.asking.current) return;
         const other = pendingSecondByUid[uid];
         if (which === 'first' && other) setPendingDieByUid((prev) => ({ ...prev, [uid]: other }));
         setPendingSecondByUid((prev) => { const next = { ...prev }; delete next[uid]; return next; });
@@ -1711,7 +1790,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     const handleXRef = useRef<(uid: string, delta: number) => void>(() => undefined);
     handleXRef.current = (uid: string, delta: number) => {
         const cur = xFor(uid);
-        if (cur === null) return;
+        if (cur === null || discard.asking.current) return;
         setXByUid((prev) => ({ ...prev, [uid]: cur + delta }));
     };
     const handleX = useCallback((uid: string, delta: number) => handleXRef.current(uid, delta), []);
@@ -1776,7 +1855,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                 onHudLayout={handleHudLayout}
                 region={region}
                 nodeId={nodeId}
-                onPayToll={onPayToll}
+                onPayToll={onPayToll && (() => { if (!discard.asking.current) onPayToll(); })}
                 onSign={sign.toggle}
                 signOpen={slip !== null}
             />
@@ -1786,7 +1865,7 @@ export const CombatBoard = React.memo(function CombatBoard({
             <SeamFog />
 
             {/* interactive column */}
-            <View style={styles.content} pointerEvents="box-none">
+            <View ref={contentRef} style={styles.content} pointerEvents="box-none">
                 {/* clearance under the floating top HUD — the measured height
                     once it lands, so a tall HUD (telegraphs, alt-win meters)
                     never overlaps the play region below it */}
@@ -1795,7 +1874,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                 {/* play region — an invisible drop target over the battlefield. The
                     dashed affordance appears ONLY while a card drag is live; staged
                     cards float as a centered row anchored to the region's bottom. */}
-                <View style={{ flex: 1 }} pointerEvents="box-none">
+                <View style={[{ flex: 1 }, ask && styles.choiceStaged]} pointerEvents={ask ? 'none' : 'box-none'}>
                     {/* plain View (no layout transition): a reanimated layout container
                         wrapping animated staged children was measurable drag overhead */}
                     <View
@@ -1810,7 +1889,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                             </Animated.Text>
                         )}
                         <View style={styles.stagedRow} pointerEvents="box-none">
-                            {stagedCards.map((card) => {
+                            {staged.map((card) => {
                                 const adie = assignedDieFor(card.uid);
                                 const second = assignedSecondFor(card.uid);
                                 // THE COLOR LAW + staging law during the drag: a
@@ -1839,27 +1918,28 @@ export const CombatBoard = React.memo(function CombatBoard({
                                         secondDie={second?.die ?? null}
                                         secondAdds={second ? second.adds : secondCueFor(card.uid)}
                                         onReturnDie={handleReturnDie}
+                                        paying={ask !== null}
                                     />
                                 );
                             })}
                         </View>
                         {/* LOUD rejection reason — the a11y label made visible. */}
-                        {dropReject.reason ? (
+                        {dropReject.reason && !ask ? (
                             <Animated.Text entering={REJECT_LINE_ENTERING} style={styles.rejectLine} numberOfLines={2} testID="combat-drop-reject">
                                 ✕ {dropReject.reason}
                             </Animated.Text>
                         ) : null}
-                        {restartLine && !cardDragLive && !dropReject.reason ? (
+                        {!ask && restartLine && !cardDragLive && !dropReject.reason ? (
                             <Text style={styles.stageHint} numberOfLines={2} testID="combat-restart-notice">
                                 {restartLine}
                             </Text>
                         ) : null}
-                        {secondCue !== null && !cardDragLive && !dropReject.reason ? (
+                        {!ask && secondCue !== null && !cardDragLive && !dropReject.reason ? (
                             <Text style={styles.stageHint} numberOfLines={1} testID="combat-second-hint">
                                 {SECOND_DIE_COPY.hint(secondCue)}
                             </Text>
                         ) : null}
-                        {hint && !cardDragLive && !dropReject.reason ? (
+                        {!ask && hint && !cardDragLive && !dropReject.reason ? (
                             <Text style={styles.stageHint} numberOfLines={hint.id === 'endTurn' ? 2 : 1} testID="combat-stage-hint">
                                 {hint.line}
                             </Text>
@@ -1962,7 +2042,11 @@ export const CombatBoard = React.memo(function CombatBoard({
                     above the cards for the FREE corner pill. No tap hint: the
                     fan's one-line names show their start on every covered
                     card, and a tap stands the card so it reads whole. */}
-                <View style={styles.dock}>
+                {ask ? <View style={styles.choiceScrim} testID="combat-discard-scrim" /> : null}
+                <View ref={dockRef} style={[styles.dock, ask && styles.choiceHand]} pointerEvents={ask ? 'box-none' : undefined}
+                    // The lifted hand and its prompt are all a screen reader reaches.
+                    accessibilityViewIsModal={ask !== null} role={ask ? 'dialog' : undefined} aria-modal={ask !== null}
+                >
                     {/* sulfur shelf glow behind the fan */}
                     <View style={styles.fanGlow} pointerEvents="none" {...RASTER_LAYER}>
                         <Svg width="100%" height={90} viewBox="0 0 100 30" preserveAspectRatio="none" pointerEvents="none">
@@ -1978,6 +2062,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                     <View style={styles.fan} testID="combat-hand" pointerEvents="box-none" onStartShouldSetResponderCapture={onHandTouch}>
                         {fan.map((card, i) => (
                             <FanCard
+                                choice={choiceFor(card.uid, i)}
                                 key={card.uid}
                                 card={card}
                                 gesture={handCardGesture(card)}
@@ -1993,6 +2078,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                             />
                         ))}
                     </View>
+                    {pick ? <DiscardPrompt title={pick.title} playedName={pick.playedName} top={promptTop} side={room?.side ? { top: room.side.top - room.dockTop, width: room.side.width } : null} onBack={discard.takeBack} /> : null}
                 </View>
 
                 {/* footer dock — avatar · VITAE column · END. Dice are the
@@ -2014,19 +2100,6 @@ export const CombatBoard = React.memo(function CombatBoard({
                     onGloss={openGloss}
                 />
             </View>
-
-            {discard.ask ? (
-                <DiscardPicker
-                    pick={discardPickVM(vm.hand, discard.ask.uid, discard.ask, discard.ask.picked)}
-                    cardSize={{ width: HAND_CARD_W, height: HAND_CARD_H }}
-                    renderCard={(card, width, height, pickable) => (
-                        <GreyCard on={!pickable}><CombatCardFace card={card} width={width} height={height} /></GreyCard>
-                    )}
-                    instant={reducedMotion}
-                    onPick={discard.pick}
-                    onBack={discard.takeBack}
-                />
-            ) : null}
 
             {slip && sign.foot !== null ? (
                 <IntentSlip slip={slip} color={vm.enemy.intent.color} boss={vm.enemy.isBoss} top={sign.foot} />
@@ -2614,6 +2687,15 @@ const HAND_CARD_ACTIONS = [
     { name: 'scrap', label: HAND_CARD_COPY.scrap },
 ];
 
+/** A fanned card's part in an open DISCARD choice. */
+export interface FanChoice {
+    /** Where it lifts to, from its place in the fan (null = not measured yet). */
+    pose: { x: number; y: number; scale: number } | null;
+    pickable: boolean;
+    picked: boolean;
+    onPick: (uid: string) => void;
+}
+
 /**
  * One fanned hand card with its drag/tap gesture. Memoized on primitive
  * props, and the in-flight dim is NOT a prop: it is derived on the UI thread
@@ -2625,7 +2707,7 @@ const HAND_CARD_ACTIONS = [
  * both on the commit the drag ghost waits on. (Drag-perf hypothesis 1/4.)
  */
 export const FanCard = React.memo(function FanCard({
-    card, gesture, marginLeft, tilt, zIndex, liftedUid, partedX, standing, stuck, instant, onAction,
+    card, gesture, marginLeft, tilt, zIndex, liftedUid, partedX, standing, stuck, instant, onAction, choice = null,
 }: {
     card: CombatCardVM;
     /** Cached per uid by the board — identity-stable for the card's life. */
@@ -2647,19 +2729,24 @@ export const FanCard = React.memo(function FanCard({
     instant: boolean;
     /** Stable: runs one of `HAND_CARD_ACTIONS` on this card. */
     onAction: (uid: string, action: string) => void;
+    /** A DISCARD is being chosen: the card lifts out of the fan and a touch
+     *  chooses it (null = the fan). */
+    choice?: FanChoice | null;
 }) {
+    const styles = useStyles();
     const uid = card.uid;
-    const tag = stuck ?? cardTagText(card);
+    const tag = choice ? null : stuck ?? cardTagText(card);
     // Raise above the neighbours while in flight — on the outer node, the one
     // the fan's stacking compares.
     const restZ = standing ? STANDING_CARD_Z : zIndex;
     const liftZStyle = useAnimatedStyle(() => ({ zIndex: liftedUid.value === uid ? LIFTED_CARD_Z : restZ }));
     // Fanned, a card tilts and sinks away from the middle; parted, all lie
     // level and the standing one is `STAND_RISE` above the rest.
-    const x = partedX ?? 0;
-    const y = partedX === null ? FAN_REST_Y + Math.abs(tilt) * 3 : FAN_REST_Y + (standing ? 0 : STAND_RISE);
-    const turn = partedX === null ? tilt * 3 : 0;
-    const scale = standing ? STAND_SCALE : 1;
+    const lifted = choice?.pose ?? null;
+    const x = lifted ? lifted.x : partedX ?? 0;
+    const y = lifted ? lifted.y : partedX === null ? FAN_REST_Y + Math.abs(tilt) * 3 : FAN_REST_Y + (standing ? 0 : STAND_RISE);
+    const turn = !lifted && partedX === null ? tilt * 3 : 0;
+    const scale = lifted ? lifted.scale : standing ? STAND_SCALE : 1;
     const angle = `${turn}deg`;
     const poseStyle = useAnimatedStyle(() => ({
         transform: [
@@ -2679,9 +2766,10 @@ export const FanCard = React.memo(function FanCard({
                 entering={FAN_CARD_ENTERING} layout={FAN_CARD_LAYOUT_HERE}
                 style={[{ marginLeft, zIndex }, poseStyle, liftZStyle]}
                 testID={`combat-hand-${card.uid}`}
-                accessible accessibilityRole="button"
-                aria-selected={standing}
-                accessibilityActions={HAND_CARD_ACTIONS}
+                // Choosing, the Pressable inside is the control.
+                accessible={!choice} accessibilityRole={choice ? undefined : 'button'}
+                aria-selected={choice ? undefined : standing}
+                accessibilityActions={choice ? undefined : HAND_CARD_ACTIONS}
                 onAccessibilityAction={(e) => onAction(uid, e.nativeEvent.actionName)}
                 // The fanned face has no room to PRINT the
                 // rarity word (see the face doc block above
@@ -2690,10 +2778,22 @@ export const FanCard = React.memo(function FanCard({
                 // `accessible`, which collapses the face's own
                 // track label, so the word has to be said here.
                 accessibilityLabel={`${[card.name, RARITY_LABEL[rarityFor(card)], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}${tag ? ` ${tag.replace(/\.$/, '')}.` : ''}`}
-                accessibilityHint={HAND_CARD_COPY.hint}
+                accessibilityHint={choice ? undefined : HAND_CARD_COPY.hint}
             >
                 <Animated.View style={liftDimStyle}>
-                    <HandCard card={card} standing={standing} grey={stuck !== null} tag={tag} />
+                    {choice ? (
+                        <Pressable
+                            onPress={() => choice.onPick(uid)}
+                            disabled={!choice.pickable}
+                            testID={`combat-discard-${uid}`}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !choice.pickable, selected: choice.picked }}
+                            accessibilityLabel={choice.pickable ? DISCARD_PICK_COPY.pickA11y(card.name) : DISCARD_PICK_COPY.cannotA11y(card.name)}
+                        >
+                            <HandCard card={card} standing={false} grey={!choice.pickable} tag={null} />
+                            {choice.picked ? <View style={styles.cardPicked} pointerEvents="none" /> : null}
+                        </Pressable>
+                    ) : <HandCard card={card} standing={standing} grey={stuck !== null} tag={tag} />}
                 </Animated.View>
             </Animated.View>
         </GestureDetector>
@@ -2875,6 +2975,11 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // A card that cannot be played now. The padding holds what the face draws
     // past its edges (the FREE pill, the gold corners) and the margin takes it back.
     greyCard: { margin: -GREY_REACH, padding: GREY_REACH },
+    // The DISCARD choice: the board dims, the card being paid for and the hand stay over the dim.
+    choiceScrim: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(4,3,6,0.88)', zIndex: 40 },
+    choiceStaged: { zIndex: 41 },
+    choiceHand: { zIndex: 42 },
+    cardPicked: { ...StyleSheet.absoluteFillObject, borderWidth: 3, borderColor: AXM.sulfur, borderRadius: 8 },
     greyFiltered: { filter: 'grayscale(1) brightness(0.6)' },
     greyDimmed: { opacity: 0.6 },
     greyWash: { position: 'absolute', top: GREY_REACH, left: GREY_REACH, right: GREY_REACH, bottom: GREY_REACH, backgroundColor: AXM.ash, opacity: 0.35, borderRadius: 6 },
