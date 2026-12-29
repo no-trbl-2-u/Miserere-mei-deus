@@ -126,6 +126,33 @@ describe('paidLineFit', () => {
         });
     });
 
+    describe('a narrow face holds a REFLECT line in as many rows as its ledger does', () => {
+        const barb = 'DISCARD 1. DEAL 3, REFLECT 75% for 2 turns';
+        const riposte = 'GUARD 6, REFLECT 50% for 2 turns if the foe attacks';
+        const shell = 'GUARD 6, REFLECT 50% for 2 turns';
+        const narrowFit = (line: string, width: number) => paidLineFit({ width, line, lead: paidLineLead(paidLineCube(width < 112)), measured: true });
+
+        it.each([
+            [barb, 80, { size: 6.5, rows: 5, cap: 5 }],
+            [barb, 92, { size: 6.5, rows: 4, cap: 5 }],
+            [riposte, 80, { size: 6.5, rows: 5, cap: 5 }],
+            [riposte, 92, { size: 6.5, rows: 4, cap: 5 }],
+            [riposte, 100, { size: 6.5, rows: 4, cap: 5 }],
+            [shell, 80, { size: 6.5, rows: 4, cap: 5 }],
+        ])('%s at %ipx', (line, width, fit) => {
+            expect(narrowFit(line, width)).toEqual(fit);
+        });
+
+        it.each([[barb, 100], [barb, 111], [barb, 112], [riposte, 111], [riposte, 112], [shell, 92]])(
+            '%s at %ipx already prints in three rows and takes no cap', (line, width) => {
+                expect(narrowFit(line, width).cap).toBeUndefined();
+            });
+
+        it('a line with no REFLECT turns takes no cap', () => {
+            expect(narrowFit('Start of your turn: REFLECT 15%', 80).cap).toBeUndefined();
+        });
+    });
+
     it('a line too long for three rows shrinks, floored', () => {
         const long = 'Spend all your INFERNO, BLIZZARD 2 for each INFERNO spent, INFERNO 2 for each INFERNO spent (foe only). EXILE';
         const fit = paidLineFit({ width: HAND_W, line: long });
