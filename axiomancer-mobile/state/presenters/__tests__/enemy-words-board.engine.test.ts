@@ -197,7 +197,7 @@ describe('SHOCK and UNBROKEN stand on the board', () => {
         expect(warded(6)).toMatchObject({ noBadge: true, note: 'DEAL 4 x2 if GUARD holds' });
         expect(warded(6)!.caption).toBeUndefined();
         expect(effectChipA11y(warded(6)!)).toContain('DEAL 4 x2 if GUARD holds');
-        expect(warded(6)!.gloss).toMatch(/pays nothing/);
+        expect(warded(6)!.gloss).toMatch(/If any GUARD remains after the opponent's turn/);
         expect(warded(0)).toBeUndefined();
     });
 });

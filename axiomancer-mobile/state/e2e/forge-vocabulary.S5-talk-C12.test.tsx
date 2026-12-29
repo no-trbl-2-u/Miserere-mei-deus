@@ -84,7 +84,7 @@ describe('the smith names the faces he is selling (S5-talk-C12)', () => {
     it('says what MISS, MANA and BOON each pay when the face is held', () => {
         expect(heldNote('MISS')).toHaveTextContent(/^MISS.*powers nothing/);
         expect(heldNote('MANA')).toHaveTextContent(/^MANA.*powers one paid line of a card/);
-        expect(heldNote('BOON')).toHaveTextContent(/^BOON.*powers a card of its color.*weapon.*special/);
+        expect(heldNote('BOON')).toHaveTextContent(/^BOON.*Powers a card of the die's color.*weapon.*special/);
         for (const kind of KINDS) expect(heldNote(kind)).not.toHaveTextContent(/CONVICTION/);
     });
 });

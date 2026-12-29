@@ -45,6 +45,8 @@ const CARDS: Card[] = [
     program('df-storm-2', c => { c.storm(2); }),
     program('df-mercy-3', c => { c.mercy(3, { exact: true }); }),
     program('df-leech-2', c => { c.leech(2); }),
+    program('df-leech-3', c => { c.leech(3); }),
+    program('df-heal-7', c => { c.heal(7, { exact: true }); }),
     program('df-thorns-3', c => { c.thorns(3, { exact: true }); }),
     program('df-guard-6', c => { c.guard(6, { exact: true }); }),
     program('df-vuln-75', c => { c.vulnerable(75, 2); }),
@@ -468,5 +470,129 @@ describe('BARNACLE: "Add a Barnacle to your hand. Barnacle: SACRIFICE 15 or spen
         expect(r.player.health).toBe(485);
         expect(r.program!.exiled).toEqual([BARNACLE_ID]);
         expect(r.discard).not.toContain(BARNACLE_ID);
+    });
+});
+
+describe('GUARD: "Prevents 1 DEAL damage per stack of GUARD. Fades at the start of your next turn."', () => {
+    it('GUARD 6 takes 6 off the attack: 10 lands 4, and two hits of 5 land 0 and 4', () => {
+        expect(taken(resolveThreatPhase({ ...open([HIT(10)]), guard: 6 }, rng).events)).toEqual([4]);
+        expect(taken(resolveThreatPhase({ ...open([HIT(5, 2)]), guard: 6 }, rng).events)).toEqual([4]);
+    });
+
+    it('what is left stays through the foe\'s turn and is gone when yours starts', () => {
+        const f = resolveThreatPhase({ ...open([HIT(4)]), guard: 6 }, rng);
+        expect([taken(f.events), f.state.guard]).toEqual([[], 2]);
+        expect(startTurn(f.state, rng).state.guard).toBe(0);
+    });
+
+    it('the foe\'s GUARD 8 stops a DEAL 8 whole and is gone at the start of its next turn', () => {
+        const s = round(open([word({ kind: 'defend', ward: 8 })])).state;
+        const hit = cast(s, 'df-deal-8').state;
+        expect([hit.enemy.health, hit.enemyWords!.ward]).toEqual([1000, 0]);
+        expect(round(s).state.enemyWords!.ward).toBe(0);
+    });
+
+    it('it stops VULNERABLE\'s extra too: DEAL 8 at 75% meets GUARD 8 and lands 6 of 14', () => {
+        const s = cast(round(open([word({ kind: 'defend', ward: 8 })])).state, 'df-vuln-75').state;
+        expect(cast(s, 'df-deal-8').state.enemy.health).toBe(994);
+    });
+
+    it('UNTRUE: THORNS answering a held UNBROKEN hit goes past the foe\'s GUARD 8', () => {
+        const braced = round(open([
+            word({ kind: 'defend', ward: 8, unbroken: { damage: 9 } }), word({ kind: 'defend', ward: 8 }),
+        ])).state;
+        const f = resolveThreatPhase(cast(braced, 'df-thorns-3').state, rng);
+        const y = startTurn(f.state, rng);
+        expect(y.events.flatMap(e => (e.kind === 'spike-struck' ? [e.amount] : []))).toEqual([3]);
+        expect([f.state.enemy.health, y.state.enemy.health]).toEqual([1000, 997]);
+        expect(y.state.enemyWords!.ward).toBe(8);
+    });
+});
+
+describe('HEAL: "Restore VITAE equal to HEAL."', () => {
+    const hurt = (s: CombatEncounterState, health: number) => ({ ...s, player: { ...s.player, health } });
+
+    it('HEAL 7 restores 7, and stops at your max VITAE', () => {
+        expect(cast(hurt(open([]), 100), 'df-heal-7').state.player.health).toBe(107);
+        expect(cast(hurt(open([]), 496), 'df-heal-7').state.player.health).toBe(500);
+    });
+
+    it('a foe\'s HEAL 6 restores 6, and stops at its max VITAE', () => {
+        const mend = () => open([word({ enemyHeal: 6 })]);
+        expect(resolveThreatPhase(mend(), rng).state.enemy.health).toBe(1006);
+        const full = mend();
+        expect(resolveThreatPhase({ ...full, enemy: { ...full.enemy, health: 1998 } }, rng).state.enemy.health).toBe(2000);
+    });
+
+    it('a move that prints it halves your HEAL: 7 restores 3 under the veil', () => {
+        const s = { ...hurt(open([]), 100), enemyRiders: { veil: true } };
+        expect(cast(s, 'df-heal-7').state.player.health).toBe(103);
+    });
+});
+
+describe('LEECH: "Lose VITAE equal to the stack of LEECH each turn. The opponent HEALS the amount lost and LEECH is decremented by 1."', () => {
+    it('on the foe, 3 takes 3, 2, 1 at the start of its turns and you heal the same', () => {
+        const first = open([]);
+        let s = cast({ ...first, player: { ...first.player, health: 100 } }, 'df-leech-3').state;
+        const track: number[][] = [];
+        for (let i = 0; i < 4; i++) {
+            const before = [s.enemy.health, s.player.health];
+            s = round(s).state;
+            track.push([before[0]! - s.enemy.health, s.player.health - before[1]!, s.program!.leech]);
+        }
+        expect(track).toEqual([[3, 3, 2], [2, 2, 1], [1, 1, 0], [0, 0, 0]]);
+    });
+
+    it('on you, 3 takes 3, 2, 1 at the start of your turns, past GUARD, and the foe heals the same', () => {
+        let s = resolveThreatPhase(open([word({ leech: 3 })]), rng).state;
+        const track: number[][] = [];
+        for (let i = 0; i < 4; i++) {
+            const before = [s.player.health, s.enemy.health];
+            const y = startTurn({ ...s, guard: 50 }, rng).state;
+            track.push([before[0]! - y.player.health, y.enemy.health - before[1]!, y.enemyWords!.leech]);
+            s = resolveThreatPhase(y, rng).state;
+        }
+        expect(track).toEqual([[3, 3, 2], [2, 2, 1], [1, 1, 0], [0, 0, 0]]);
+    });
+
+    it('a new LEECH adds to the number', () => {
+        expect(cast(cast(open([]), 'df-leech-3').state, 'df-leech-2').state.program!.leech).toBe(5);
+        const s = round(open([word({ leech: 3 }), word({ leech: 2 })])).state;
+        expect(round(s).state.enemyWords!.leech).toBe(3);
+    });
+});
+
+describe('SHOCK: "When dealt damage from DEAL, take additional damage equal to SHOCK. SHOCK is decremented by 1 each turn."', () => {
+    const shock = (s: CombatEncounterState) => s.player.effects.find(e => e.effectId === 'debuff_shock')?.intensity ?? 0;
+
+    it('on you, SHOCK 2 makes a hit of 5 land 7, then 6, then 5', () => {
+        let s = round(open([word({ shock: 2 }), HIT(5), HIT(5), HIT(5)])).state;
+        const hits: number[] = [];
+        const left = [shock(s)];
+        for (let i = 0; i < 3; i++) {
+            const r = round(s);
+            s = r.state;
+            hits.push(...taken(r.foeEvents));
+            left.push(shock(s));
+        }
+        expect(hits).toEqual([7, 6, 5]);
+        expect(left).toEqual([2, 1, 0, 0]);
+    });
+
+    it('it joins every hit of an attack: 5 x2 lands 7, 7', () => {
+        const s = round(open([word({ shock: 2 }), HIT(5, 2)])).state;
+        expect(taken(round(s).foeEvents)).toEqual([7, 7]);
+    });
+
+    it('on the foe, SHOCK 2 makes DEAL 8 land 10, then 9 after your turn ends; a THORNS 3 DEAL takes it too', () => {
+        const base = open([HIT(1)]);
+        const s = {
+            ...base,
+            enemy: { ...base.enemy, effects: [{ effectId: 'debuff_shock', intensity: 2, remainingDuration: -1, appliedAtRound: 1 }] },
+        };
+        expect(dealt(cast(s, 'df-deal-8').events)).toEqual([10]);
+        const f = resolveThreatPhase(cast(s, 'df-thorns-3').state, rng);
+        expect(f.events.flatMap(e => (e.kind === 'spike-struck' ? [e.amount] : []))).toEqual([4]);
+        expect(dealt(cast(startTurn(f.state, rng).state, 'df-deal-8').events)).toEqual([9]);
     });
 });
