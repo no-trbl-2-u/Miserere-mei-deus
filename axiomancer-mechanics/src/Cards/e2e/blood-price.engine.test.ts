@@ -236,7 +236,7 @@ describe('SACRIFICE, WAIVE, HEAL, EXILE', () => {
             expect(s.program!.exiled).toContain('bp-p-09b');
         }
         const warded = body(5);
-        const s = play({ ...warded, enemyWords: { ward: 4, brine: 0, leechTurns: 0, leechPotency: 0 } }, 't0', false);
+        const s = play({ ...warded, enemyWords: { ward: 4, brittle: 0, leechTurns: 0, leechPotency: 0 } }, 't0', false);
         expect([500 - s.enemy.health, s.player.health]).toEqual([2, 96]);
     });
 
