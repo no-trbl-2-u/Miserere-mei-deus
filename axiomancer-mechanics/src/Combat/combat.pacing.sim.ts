@@ -60,7 +60,7 @@ export interface PacingRun {
     vitaeLeft: number;
     /** SACRIFICES made, as counted. */
     sacrifices: number;
-    /** The highest LEECH potency the foe carried. */
+    /** The highest LEECH the foe carried. */
     leechPeak: number;
     /** The highest HP phase (0-based) a `phases` foe entered; 0 for a foe with none. */
     phaseReached: number;
@@ -82,7 +82,7 @@ function castSignatures(s: CombatEncounterState, mercy: boolean): CombatEncounte
             if (!sacInHand) continue;
         }
         if (sig.kind === 'heal-trigger-leech') {
-            const leech = (state.program?.leechTurns ?? 0) > 0 && (state.program?.leechPotency ?? 0) > 0;
+            const leech = (state.program?.leech ?? 0) > 0;
             const missing = state.player.maxHealth - state.player.health;
             if (!leech && missing < OPEN_VEIN_HEAL) continue;
         }
@@ -184,7 +184,7 @@ export function runPacingEncounter(
     let leechPeak = 0;
     let phaseReached = 0;
     const sample = (): void => {
-        leechPeak = Math.max(leechPeak, s.program?.leechPotency ?? 0);
+        leechPeak = Math.max(leechPeak, s.program?.leech ?? 0);
         phaseReached = Math.max(phaseReached, s.threatPhases[s.currentPhaseIndex]?.enemyMove?.phase ?? 0);
     };
     for (let guard = 0; guard < 200 && s.phase !== 'complete' && !s.finalOutcome; guard++) {

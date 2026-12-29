@@ -2,7 +2,7 @@
  * Hermetic E2E: the review fixes carried into phase EN1h from the EN1g PR's
  * not-pass verdict. Each case fails on the code before its fix:
  *   - the Brine-Widow's strip leaves the foe's own INFERNO burning,
- *   - Reflection throws back only the LEECH potency the last play added,
+ *   - Reflection throws back only the LEECH the last play added,
  *   - a hindered foe turn does not reset the curfew's play count,
  *   - a Green Jelly staged as an elite hits exactly as the normal does.
  */
@@ -57,9 +57,9 @@ describe('EN1g review fixes', () => {
 
     it('Reflection copies the LEECH the last play added, not the whole stack', () => {
         const s = at(scaleEnemyToLevel(GreenJelly, 5), 'Reflection');
-        const had = { ...s, program: { ...initProgramLedger(), leechTurns: 2, leechPotency: 3 } };
-        const more = { ...s, program: { ...initProgramLedger(), leechTurns: 4, leechPotency: 5 } };
-        expect(riderAfterPlay(had, more).state.enemyRiders?.lastStatus).toEqual({ kind: 'leech', turns: 2, potency: 2 });
+        const had = { ...s, program: { ...initProgramLedger(), leech: 3 } };
+        const more = { ...s, program: { ...initProgramLedger(), leech: 5 } };
+        expect(riderAfterPlay(had, more).state.enemyRiders?.lastStatus).toEqual({ kind: 'leech', amount: 2 });
     });
 
     it('a hindered foe turn keeps the curfew\'s play count; a real turn resets it', () => {
