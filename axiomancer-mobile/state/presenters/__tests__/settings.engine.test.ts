@@ -2,6 +2,9 @@
  * Hermetic — the settings presenter (`settings.engine.ts`).
  */
 
+import { readdirSync, readFileSync } from 'node:fs';
+import { join, resolve } from 'node:path';
+
 import { describe, expect, it, jest } from '@jest/globals';
 
 import { allRegistryKeywords, keywordGloss, SYSTEM_GLOSSARY } from '@/state/combat/keywords';
@@ -33,6 +36,18 @@ describe('the sound lines', () => {
     it('say what plays, and that the music switch leaves the effects alone', () => {
         expect(SETTINGS_COPY.musicSwitchHint).toBe('the music on the road and in fights; the volume below is kept');
         expect(SETTINGS_COPY.soundNote).toBe('cards, dice, blows and rewards; the music switch does not mute them');
+    });
+
+    it('neither retired sentence is left in the app or its docs', () => {
+        const root = resolve(__dirname, '../../..');
+        const files = ['app', 'components', 'state', 'docs'].flatMap((dir) =>
+            (readdirSync(join(root, dir), { recursive: true }) as string[])
+                .filter((f) => /\.(tsx?|md)$/.test(f) && !/__tests__|\.test\./.test(f))
+                .map((f) => join(root, dir, f)),
+        );
+        expect(files).toContain(join(root, 'state/presenters/settings.engine.ts'));
+        const stale = files.filter((f) => /the theme under the road|sound effects are still to come/i.test(readFileSync(f, 'utf8')));
+        expect(stale).toEqual([]);
     });
 
     it('turning the music off leaves the effects volume where it was', () => {
