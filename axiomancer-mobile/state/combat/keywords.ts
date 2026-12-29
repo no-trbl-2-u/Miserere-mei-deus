@@ -66,18 +66,8 @@ const MECHANIC_KEYWORD: Record<string, string> = {
  * Keyword → a short, general definition (the glossary rule). The card's own
  * numbers live on the face/preview; this explains the keyword.
  *
-<<<<<<< HEAD
  * The table holds only words something live prints: cards, items, a map
  * hazard, the dice system and the foes' moves.
-=======
- * The table holds only words something live prints: the grey office
- * (GUARD/VULNERABLE), the Blood Price trial cards (SACRIFICE, WAIVE, EXILE,
- * HEAL, TETHER, LEECH), the Elementalist's weather (INFERNO, BLIZZARD, FROZEN,
- * STORM, DRAW), the Defender's spikes (THORNS, REFLECT, RETRIEVE, DISCARD), the
- * healing potions (HEAL), the Merciful's RADIANCE and MERCY, a map
- * hazard, the dice system (PIP, BOON, HONE, TEMPER) and the enemy
- * words (WARD, MEND, SCOUR, BRITTLE, with VULNERABLE and LEECH landing on you).
->>>>>>> origin/main
  *
  * Every definition is T's own wording (spec 346): it says only what happens,
  * and reads the same whichever side bears the effect.
@@ -95,7 +85,6 @@ const KEYWORD_GLOSS: Record<string, string> = {
     Discard: 'Remove a card from the hand.',
     Retrieve: 'Add a random card from the discard pile to your hand.',
     // ── Affliction ──
-<<<<<<< HEAD
     Vulnerable: 'Take extra damage equal to the percentage of VULNERABLE.',
     Shock: 'When dealt damage from DEAL, take additional damage equal to SHOCK. SHOCK is decremented by 1 each turn.',
     Leech: 'Lose VITAE equal to the stack of LEECH each turn. The opponent HEALS the amount lost and LEECH is decremented by 1.',
@@ -121,43 +110,6 @@ const KEYWORD_GLOSS: Record<string, string> = {
         'The next cards you play cannot be FREE, equal to TANGLE. Each PAID card removes 1. '
         + "The rest ends with the opponent's turn.",
     Seized: 'The named die does not roll next turn.',
-=======
-    Vulnerable:
-        'VULNERABLE 25% means 25% more damage from every hit, and more stacks it and refreshes the turns. '
-        + 'On you, GUARD still blocks the larger hit.',
-    Tether: 'For that many turns, each SACRIFICE makes the foe take damage equal to the VITAE it paid.',
-    Leech:
-        'Each LEECH adds 3 turns and its number to the potency. '
-        + 'At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you.',
-    // ── The weather (the Elementalist trial set) ──
-    Inferno:
-        'Both sides burn: the foe loses that much VITAE at the start of its turn, and you lose half, rounded down, at the start of yours. '
-        + 'It drops by 1 each round, and yours can kill you.',
-    Blizzard: "Each of the foe's attacks deals that much less. It drops by 1 each round.",
-    Frozen: "When the BLIZZARD is at least the foe's attack, the foe is FROZEN: the next DEAL it takes is doubled, then FROZEN ends.",
-    Storm: 'At the start of its turn the foe loses that much VITAE, then the STORM grows by 1. It lasts the whole combat.',
-    Draw: 'Draw that many cards now. An empty draw pile shuffles your discard back in.',
-    // ── The spikes (the Defender trial set) ──
-    Thorns: 'When attacked, DEAL damage equal to THORNS. THORNS is decremented by 1 each attack.',
-    Reflect:
-        'Each foe strike sends that % of its damage before GUARD back to the foe, and you still take the hit. '
-        + 'It lasts 2 turns, and more REFLECT adds to it and refreshes it.',
-    Retrieve: 'Return that many random cards from your discard to your hand.',
-    Discard: 'Discard that many cards from your hand, always at random. It is a cost, paid before the rest of the line.',
-    // ── The enemy words: what a foe's move can do, each with its counter ──
-    Ward:
-        "The foe's GUARD: it soaks your DEALs before its VITAE and is gone at the start of its next turn. "
-        + 'VULNERABLE, LEECH and INFERNO get past it.',
-    Mend: 'The foe heals that much VITAE, up to its maximum. Counter it with burst: damage dealt in one turn outruns the heal.',
-    Scour:
-        'The foe strips that many statuses off itself, the last one too: LEECH first, then INFERNO, STORM and its afflictions. '
-        + 'Lay more statuses than it can strip.',
-    Brittle: "Each GUARD gained is reduced by BRITTLE. Decrement BRITTLE at the end of the opponent's turn.",
-    Tangle: 'Your next cards cannot use their FREE line, as many as the number says. Pay for them with dice, or play fewer cards.',
-    Seized:
-        'One named die does not roll on your next turn. '
-        + 'A die banked in the Reserve is not on the tray, so bank one to cover it.',
->>>>>>> origin/main
     Barnacle:
         'Add a Barnacle to your hand. '
         + `Barnacle: SACRIFICE ${BARNACLE_SACRIFICE} or spend a body die on any card to EXILE this card.`,
@@ -249,7 +201,7 @@ export const SYSTEM_GLOSSARY: readonly { term: string; def: string }[] = [
     { term: 'SPLIT TILE', def: "A card's corner is its FREE play, with no die. A corner split in two does both halves, the left one first." },
     { term: 'HEXAGON', def: "A corner hexagon: your FREE play is the PAID line, but with the hexagon's number where PAID has its boxed one." },
     { term: 'HEXAGON n|m', def: "Two numbers in one hexagon are one or the other, never both. They take the two boxed places of the PAID line, left to right." },
-    { term: 'TWO HEXAGONS', def: 'Two corner hexagons replace two amounts of the PAID line, in print order. An amount is a number, "all", ½ for "half", or 1× for "=" or a bare stat.' },
+    { term: 'TWO HEXAGONS', def: 'Two corner hexagons replace two amounts of the PAID line, in print order. An amount is a number, "all", ½ for "half", or 1× for a bare stat.' },
     { term: 'BOXED NUMBER', def: "A boxed PAID amount is one the FREE hexagon swaps. EXILE and DISCARD on a PAID line are the PAID play's alone." },
     { term: 'CURSE', def: 'A dead card that holds a hand slot until played. It cannot be scrapped.' },
     { term: 'HOLDS', def: 'GUARD holds: you have taken no damage this turn. A card that works "while GUARD holds" stops the moment a hit gets through.' },

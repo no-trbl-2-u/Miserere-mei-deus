@@ -12,25 +12,6 @@ import { glyphShapeFor } from '@/components/combat/glyphShapes';
 
 const title = (id: string): string => id.charAt(0).toUpperCase() + id.slice(1);
 
-<<<<<<< HEAD
-=======
-/** What each word's gloss must say its counter is. */
-const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
-    ward: /VULNERABLE, LEECH and INFERNO get past it/,
-    mend: /Counter it with burst/,
-    scour: /Lay more statuses than it can strip/,
-    // T's definition: what happens, and how it ends.
-    brittle: /GUARD gained is reduced by BRITTLE\. Decrement BRITTLE at the end of the opponent's turn/,
-    vulnerable: /GUARD still blocks the larger hit/,
-    leech: /race a LEECH on you/,
-    tangle: /Pay for them with dice/,
-    seized: /banked in the Reserve/,
-    barnacle: /SACRIFICE 15 to be rid of it, or spend a body die on another card/,
-    shock: /GUARD still blocks the larger hit/,
-    unbroken: /left when your turn ends, the clause pays at the start of your next turn.*Break the WARD and it pays nothing/,
-};
-
->>>>>>> origin/main
 describe('the enemy words', () => {
     it('reads the engine list of eleven', () => {
         expect([...ENEMY_KEYWORDS]).toEqual([
