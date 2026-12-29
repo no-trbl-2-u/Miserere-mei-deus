@@ -2375,4 +2375,10 @@
 - ease: 6
 - next: (1) The Collier's Smother (INFERNO 3 on both sides) now burns you for all 3, not half, so the grey deck reads 24.3% and 25.5% against him on seeds 1 and 1001; his band's floor is 25%. No number moved: his test in `axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts` allows 1 point under. Search his numbers again once every spec 346 rule is in, then drop the slack. (2) "The next status lasts 1 turn longer" adds 1 to INFERNO; BLIZZARD and STORM, which also have no timer, still get nothing (`lengthenStep`, `combat.enemy-riders.ts`). ([loop-call] for T.)
 
+### [ ] [ui] The hand clips a long PAID line's last words, "INFERNO 3 on you" among them (346.5, 2026-12-29)
+- category: ui
+- impact: 6
+- ease: 7
+- next: `paidLineFit` (`axiomancer-mobile/state/presenters/paid-line.engine.ts`) sizes the 120 px hand face with narrower letter widths than the faces that print, so a line can wrap to a fourth row and lose it. Seen in the web build: Burn Together reads "DEAL 14, INFERNO 5, INFERNO 3 o". Shield Bash, Cracking Swing, Shatter the Frost, Encase in Ice, Double-Edged and Bloodletting go past three rows by the same measure, and did before. Asking the measured widths (`paidLineRows(..., true)`) to fit three rows too prints them whole at 8 or 9 px; those seven cards are pinned at 10 px in `paid-line.engine.test.ts`, so the size is T's call. The opened card prints the whole line. ([loop-call] for T.)
+
 ## Done
