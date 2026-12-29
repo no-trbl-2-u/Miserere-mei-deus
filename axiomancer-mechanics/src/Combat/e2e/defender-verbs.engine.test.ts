@@ -35,7 +35,9 @@ import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, resolveThreatPhase, startTurn, threatHits,
     discardCombatCard, programLineBlock, PROGRAM_KIT,
 } from '../combat.engine';
-import { DISCARD_SHORTFALL_REASON, programLineValue } from '../combat.card-program';
+import { DISCARD_SHORTFALL_REASON, exiledCards, initProgramLedger, programLineValue } from '../combat.card-program';
+import { BARNACLE_ID } from '../../Cards/library/enemy-curses.cards';
+import { getRng, setSeed } from '../../Utils/rng';
 import { scaleFor } from '../stat-scaling';
 import type { SpikeState } from '../combat.spikes';
 import type { CombatEncounterState, CombatEvent } from '../combat.encounter.types';
@@ -54,7 +56,10 @@ function card(id: string, free: (c: ProgramCtx) => void, paid: (c: ProgramCtx) =
 let seen: Partial<ProgramQuery> = {};
 const read = (c: ProgramCtx) => { seen = { ...c.q }; };
 
+const GREY_CURSE = 'dv-curse';
+
 const CARDS: Card[] = [
+    { ...card(GREY_CURSE, c => c.guard(1, { exact: true })), cardType: 'curse' },
     card('dv-retrieve', c => c.retrieve(1), c => c.retrieve(2)),
     card('dv-unexile', c => c.guard(1, { exact: true }), c => c.unexileRandom()),
     card('dv-exile', c => c.guard(1, { exact: true }), c => c.guard(1, { exact: true }), { paid: { text: 'TEST.', run: () => {}, exile: true } }),
@@ -147,6 +152,43 @@ describe('a random EXILED card back to the draw pile (M-07 PAID)', () => {
         expect(programLineValue(s, 't0', true, PROGRAM_KIT)).toBe(0);
         const after = play(s, 't0', true);
         expect(after.drawPile).toEqual(s.drawPile);
+    });
+
+    const withExiled = (ids: string[]): CombatEncounterState => {
+        const s = fight(['dv-unexile']);
+        return { ...s, program: { ...(s.program ?? initProgramLedger()), exiled: ids } };
+    };
+
+    it('never returns a Curse: the other card comes back, on any roll', () => {
+        for (let seed = 1; seed <= 20; seed++) {
+            const s = withExiled([BARNACLE_ID, 'dv-deal', GREY_CURSE]);
+            setSeed(seed);
+            const r = playT(s, 't0', true);
+            expect(exiledCards(r.state)).toEqual([BARNACLE_ID, GREY_CURSE]);
+            expect(r.events).toContainEqual({ kind: 'card-unexiled', cardId: 'dv-deal' });
+        }
+    });
+
+    it('does nothing, is worth nothing and rolls nothing with only Curses in EXILE', () => {
+        const s = withExiled([BARNACLE_ID, GREY_CURSE]);
+        expect(programLineValue(s, 't0', true, PROGRAM_KIT)).toBe(0);
+        setSeed(7);
+        const next = getRng().random();
+        setSeed(7);
+        const r = playT(s, 't0', true);
+        expect(getRng().random()).toBe(next);
+        expect(exiledCards(r.state)).toEqual([BARNACLE_ID, GREY_CURSE]);
+        expect(r.state.drawPile).toEqual(s.drawPile);
+        expect(r.events.some(e => e.kind === 'card-unexiled')).toBe(false);
+    });
+});
+
+describe('the EXILE pile read', () => {
+    it('is empty with no ledger, and lists every exiled id in order, Curses included', () => {
+        const s = fight(['dv-deal']);
+        expect(exiledCards({ ...s, program: undefined })).toEqual([]);
+        const ids = [BARNACLE_ID, 'dv-deal', 'dv-deal'];
+        expect(exiledCards({ ...s, program: { ...initProgramLedger(), exiled: ids } })).toEqual(ids);
     });
 });
 

@@ -1,0 +1,92 @@
+/**
+ * The EXILE pile: a small button beside the deck and discard counts, and the
+ * list it opens. The list draws each card as the DECK tab opens it, so it can
+ * be read, and its keywords open their gloss over the list.
+ *
+ * The dock mounts it only while the pile holds a card.
+ */
+
+import React, { useState } from 'react';
+import { Modal, Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
+
+import { DeckCardDetail } from '@/components/deck/DeckCardDetail';
+import { TooltipProvider } from '@/components/tooltip/TooltipProvider';
+import type { CombatCardVM } from '@/state/presenters/combat-encounter.engine';
+import { openedCardVM } from '@/state/presenters/deck.engine';
+import { TYPE_ROLES } from '@/theme/axm';
+import { makeStyles } from '@/theme/runtime';
+
+export function ExilePile({ cards }: { cards: readonly CombatCardVM[] }) {
+    const styles = useStyles();
+    const [open, setOpen] = useState(false);
+    const close = () => setOpen(false);
+    const spoken = `EXILE, ${cards.length} ${cards.length === 1 ? 'card' : 'cards'}`;
+    return (
+        <>
+            <Pressable
+                style={styles.button}
+                testID="combat-exile"
+                onPress={() => setOpen(true)}
+                accessibilityRole="button"
+                accessibilityLabel={spoken}
+                // The chip is as short as the VITAE row; the slop makes it a thumb target.
+                hitSlop={{ top: 14, bottom: 14, left: 4, right: 8 }}
+            >
+                <Text style={styles.label} allowFontScaling={false}>EXILE</Text>
+                <Text style={styles.count} allowFontScaling={false} testID="combat-exile-count">{cards.length}</Text>
+            </Pressable>
+            <Modal visible={open} transparent animationType="fade" onRequestClose={close}>
+                {/* A modal draws over the app's tooltip layer, so the list carries its own. */}
+                <TooltipProvider>
+                    <Pressable
+                        style={styles.backdrop}
+                        onPress={close}
+                        testID="combat-exile-backdrop"
+                        accessible={false}
+                    />
+                    <View style={styles.panelWrap} pointerEvents="box-none">
+                        <View style={styles.panel} testID="combat-exile-list">
+                            <View style={styles.head}>
+                                <Text style={styles.title} accessibilityRole="header">EXILE {cards.length}</Text>
+                                <Pressable
+                                    style={styles.close}
+                                    onPress={close}
+                                    testID="combat-exile-close"
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Close"
+                                >
+                                    <Text style={styles.closeText}>✕</Text>
+                                </Pressable>
+                            </View>
+                            <ScrollView contentContainerStyle={styles.list}>
+                                {cards.map((card) => (
+                                    <DeckCardDetail key={card.uid} card={openedCardVM(card)} />
+                                ))}
+                            </ScrollView>
+                        </View>
+                    </View>
+                </TooltipProvider>
+            </Modal>
+        </>
+    );
+}
+
+const useStyles = makeStyles((AXM) => ({
+    button: {
+        flexDirection: 'row', alignItems: 'center', gap: 3, flexShrink: 0, height: 20,
+        paddingHorizontal: 4, borderRadius: 3, borderWidth: 1, borderColor: AXM.ash,
+    },
+    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, lineHeight: 15, color: AXM.bone },
+    count: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, lineHeight: 16, color: AXM.parchment },
+    backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: AXM.bg, opacity: 0.85 },
+    panelWrap: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 48 },
+    panel: {
+        width: '100%', maxWidth: 400, maxHeight: '100%',
+        backgroundColor: AXM.panelBg, borderWidth: 1, borderColor: AXM.ash,
+    },
+    head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 14 },
+    title: { fontFamily: TYPE_ROLES.sectionHead.fontFamily, fontSize: TYPE_ROLES.sectionHead.fontSize, color: AXM.parchment },
+    close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+    closeText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 18, color: AXM.parchment },
+    list: { paddingHorizontal: 14, paddingBottom: 18, gap: 18 },
+}));

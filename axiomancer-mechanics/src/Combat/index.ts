@@ -89,7 +89,7 @@ export { signalOf, signalDue, paidDiceOf, carriesSignal, SIGNAL_PAID_DICE } from
 export { buriedCards, carriesBury } from './combat.enemy-riders';
 // Card programs: the Global / Curse / SACRIFICE ledger and its reads.
 export {
-    isProgramCard, isCurseCard, GLOBAL_FREE_TURNS, DISCARD_SHORTFALL_REASON,
+    isProgramCard, isCurseCard, exiledCards, GLOBAL_FREE_TURNS, DISCARD_SHORTFALL_REASON,
 } from './combat.card-program';
 export type { ProgramLedger, GlobalInPlay, ProgramShortfall, DiscardShortfall } from './combat.card-program';
 // The Elementalist's weather: INFERNO, BLIZZARD, FROZEN, STORM.

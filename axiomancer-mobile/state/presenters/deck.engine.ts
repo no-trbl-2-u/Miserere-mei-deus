@@ -380,6 +380,16 @@ function deckCardVM(face: CombatCardVM, count: number): DeckCardVM {
     };
 }
 
+/**
+ * One card as `DeckCardDetail` opens it, built from a face another screen
+ * already holds (the fight's EXILE list).
+ *
+ * @example openedCardVM(vm.exileCards[0]).lines // the free line, then the paid one
+ */
+export function openedCardVM(face: CombatCardVM): DeckCardVM {
+    return deckCardVM(face, 1);
+}
+
 // ---------------------------------------------------------------------------
 // Selector
 // ---------------------------------------------------------------------------

@@ -42,6 +42,7 @@ import {
     ironSurgeReading, weaponLibrary, armorLibrary,
     // The Barnacle prints its own price and rule.
     BARNACLE_ID,
+    exiledCards,
 } from '@mechanics';
 // The keep causeway (phase EN1l): the toll button and the TOLL and TIDE chips.
 import {
@@ -725,6 +726,8 @@ export interface CombatViewModel {
     discardCount: number;
     /** Discard-pile card ids + names, for the REPRISE songbook picker. */
     discardCards: { id: string; name: string }[];
+    /** The EXILE pile, oldest first, one face per copy; each `uid` is unique in the list. */
+    exileCards: CombatCardVM[];
     /** The momentum chain chip. */
     momentumV2: CombatMomentumV2VM;
     /** The die-gear rail. */
@@ -2853,6 +2856,8 @@ export function buildCombatViewModel(state: CombatEncounterState, seen: SeenDang
         deckCount: state.drawPile.length,
         discardCount: state.discard.length,
         discardCards: state.discard.map((id) => ({ id, name: getCardById(id)?.name ?? id })),
+        exileCards: rewardCardVMs(exiledCards(state), state.player.baseStats)
+            .map((card, i) => ({ ...card, uid: `exile-${i}` })),
         momentumV2: momentumV2VM(state),
         dieGear: dieGearRailVM(state),
         globals: globalsVM(state),

@@ -268,6 +268,11 @@ rules.
 - **The hand** is `COMBAT_HAND_SIZE` = 5. Unplayed cards stay; the hand
   refills to 5 each phase. The discard reshuffles when the draw pile empties.
   EXILED cards and Globals in play are out of the cycle.
+- **The EXILE pile** shows on the board as an `EXILE` button beside the deck
+  and discard counts, with how many cards it holds, and opens a list of them;
+  it is hidden while the pile is empty. The read is `exiledCards`. Rummage's
+  PAID line never returns a Curse from it: with only Curses there it does
+  nothing.
 - **Scrap:** discarding a card pays +1 Conviction, for the first
   `SCRAP_CONVICTION_CAP_PER_TURN` = 2 each turn, and nothing while the pool
   is full. A Curse cannot be scrapped.

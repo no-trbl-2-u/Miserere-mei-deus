@@ -5,6 +5,7 @@
  *                 The board passes it in as a slot, so the portrait's own
  *                 resolution FX stay in `PlayerMedallion`.
  *   VITAE column  ♥ value / max with the deck and discard piles at its right,
+ *                 then the EXILE pile when it holds a card (`ExilePile`),
  *                 and a fill bar under it (blood below a quarter). Capped at
  *                 `DOCK_VITAE_MAX_WIDTH`, so a wide window keeps the piles
  *                 beside the VITAE figure.
@@ -34,6 +35,7 @@ import { makeStyles, usePalette } from '@/theme/runtime';
 import type { CombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import type { BoardGlossLive, BoardTermId } from '@/state/combat/keywords';
 import { EndHourglass } from './EndHourglass';
+import { ExilePile } from './ExilePile';
 import { ROUND_LIMIT_COPY } from './round-limit.copy';
 
 /**
@@ -194,7 +196,7 @@ export const EndPhaseButton = React.memo(function EndPhaseButton({ onPress, roun
 export const CombatFooterDock = React.memo(function CombatFooterDock({
     vm, avatar, bottomInset, onEndPhase, endConsequence, resolving, onGloss, onLayout,
 }: {
-    vm: Pick<CombatViewModel, 'player' | 'deckCount' | 'discardCount' | 'roundsLeft'>;
+    vm: Pick<CombatViewModel, 'player' | 'deckCount' | 'discardCount' | 'exileCards' | 'roundsLeft'>;
     /** The player's portrait, rendered by the board (it owns the hit FX). */
     avatar: React.ReactNode;
     bottomInset: number;
@@ -240,20 +242,23 @@ export const CombatFooterDock = React.memo(function CombatFooterDock({
                     >
                         ♥ {vm.player.hp}<Text style={styles.vitaeMax}> / {vm.player.maxHp}</Text>
                     </Text>
-                    <Pressable
-                        style={styles.piles}
-                        testID="combat-piles"
-                        onPress={() => onGloss?.(['piles'], { deck: vm.deckCount, discard: vm.discardCount })}
-                        accessibilityRole="button"
-                        accessibilityLabel={`Deck ${vm.deckCount} cards, discard ${vm.discardCount}`}
-                        accessibilityHint="Tap to read what the piles are"
-                        hitSlop={6}
-                    >
-                        <View style={styles.pileGlyph}><Text style={styles.pileGlyphText} allowFontScaling={false}>▮</Text></View>
-                        <Text style={styles.pileCount} allowFontScaling={false} testID="combat-pile-deck-count">{vm.deckCount}</Text>
-                        <View style={[styles.pileGlyph, { transform: [{ rotate: '8deg' }] }]}><Text style={styles.pileGlyphText} allowFontScaling={false}>▯</Text></View>
-                        <Text style={styles.pileCount} allowFontScaling={false} testID="combat-pile-discard-count">{vm.discardCount}</Text>
-                    </Pressable>
+                    <View style={styles.pileRow}>
+                        <Pressable
+                            style={styles.piles}
+                            testID="combat-piles"
+                            onPress={() => onGloss?.(['piles'], { deck: vm.deckCount, discard: vm.discardCount })}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Deck ${vm.deckCount} cards, discard ${vm.discardCount}`}
+                            accessibilityHint="Tap to read what the piles are"
+                            hitSlop={6}
+                        >
+                            <View style={styles.pileGlyph}><Text style={styles.pileGlyphText} allowFontScaling={false}>▮</Text></View>
+                            <Text style={styles.pileCount} allowFontScaling={false} testID="combat-pile-deck-count">{vm.deckCount}</Text>
+                            <View style={[styles.pileGlyph, { transform: [{ rotate: '8deg' }] }]}><Text style={styles.pileGlyphText} allowFontScaling={false}>▯</Text></View>
+                            <Text style={styles.pileCount} allowFontScaling={false} testID="combat-pile-discard-count">{vm.discardCount}</Text>
+                        </Pressable>
+                        {vm.exileCards.length > 0 ? <ExilePile cards={vm.exileCards} /> : null}
+                    </View>
                 </View>
                 <VitaeBar hp={vm.player.hp} maxHp={vm.player.maxHp} />
             </View>
@@ -294,6 +299,7 @@ const useStyles = makeStyles((AXM) => ({
         borderBottomColor: 'transparent', borderLeftColor: 'transparent',
     },
     barFill: { height: '100%' },
+    pileRow: { flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 0 },
     piles: { flexDirection: 'row', alignItems: 'center', gap: 3, flexShrink: 0 },
     pileGlyph: { width: 13, height: 17, borderRadius: 2, borderWidth: 1, borderColor: AXM.ash, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center' },
     pileGlyphText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 7, color: AXM.ash, lineHeight: 9 },

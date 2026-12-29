@@ -215,6 +215,14 @@ function isClearableCurse(cardId: string): boolean {
     return cardId !== BARNACLE_ID && isCurseCard(cardId);
 }
 
+/** The EXILE pile: the ids of the cards out of the cycle, oldest first, one entry per copy.
+ *  Empty when the fight holds no ledger.
+ *
+ *  @example exiledCards(state).length // what the EXILE button counts */
+export function exiledCards(state: CombatEncounterState): readonly string[] {
+    return state.program?.exiled ?? [];
+}
+
 /** True when a deck holds any program card (the fight then carries a ledger). */
 export function deckHasProgramCards(deck: readonly string[]): boolean {
     return deck.some(isProgramCard);
@@ -1222,10 +1230,12 @@ class LineCtx implements ProgramCtx {
 
     unexileRandom(): void {
         const ex = this.w.l.exiled;
-        if (ex.length === 0) return;
+        // A Curse stays in EXILE. With none there, the roll below is over the whole pile.
+        const open = ex.flatMap((id, i) => (isCurseCard(id) ? [] : [i]));
+        if (open.length === 0) return;
         if (this.mode === 'value') { this.w.value += UNEXILE_VALUE; return; }
         if (this.mode !== 'apply') return;
-        const [cardId] = ex.splice(Math.floor(getRng().random() * ex.length), 1);
+        const [cardId] = ex.splice(open[Math.floor(getRng().random() * open.length)]!, 1);
         const pile = this.w.s.drawPile.slice();
         pile.splice(Math.floor(getRng().random() * (pile.length + 1)), 0, cardId!);
         this.w.s = { ...this.w.s, drawPile: pile };
