@@ -48,6 +48,13 @@
 
 ## Pending
 
+### [ ] [tests] `chapter2-4-lords.engine.test.ts:62`: `BAND_SLACK` (collier 0.01) loosens the grey-win-rate floor to fit a 600-fight sample; the PR body… (PR #2493 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2493 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2493#issuecomment-8181031384). `axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts:62`: [tests] `BAND_SLACK` (collier 0.01) loosens the grey-win-rate floor to fit a 600-fight sample; the PR body puts the Collier near 21% at 6,000 fights, so the test no longer catches him under his band and passes on the parent. The accept-or-re-search call is already put to T in the PR body.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [ci] `pr-resolve`'s agent merge can drop a PR's own hunks (#2493, #2495, #2501, 2026-12-29)
 - category: ci
 - impact: 8
@@ -2472,5 +2479,17 @@
 - next: fix or rule out each. (1) The run log writes a finished errand inside `turnInQuestStep`, so a questline whose last step pays on victory or on arrival would log none (none shipped does; reported by #2258's builder, not checked again). (2) The `/combat-playtest` sheet's link for bw-k2 deals the ten opening cards, which win about 1% against the Saint since #2266, so a verdict from that row misleads: give the row a drafted deck at level 9, as the "Fight the Saint Beneath at level 9" link in #2266's body does. (3) In a cloud session `verify:visual` cannot start (the image lacks `chromium_headless_shell-1228`: the `playtest-chrome-mismatch` trap at a second entry point), and the mobile verify runs past the 600 second foreground limit, so the builders ran its legs one at a time, jest in three shards, and left the pictures to CI.
 - note 2026-12-25: partly fixed: (1) ruled out, with a test that every authored questline ends on a turn-in; (3) `smoke-screens` retries once on the image's chromium, with a warning, when the pinned build is missing (the 600 second limit is the session's, untouched). Still open: (2) is T's call: the #2266 link fights the Saint at level 9 but the ledger now meets bw-k2 at level 8, and it would write a deck snapshot into the playtest sheet.
 - closed 2026-12-26: fixed, held for T's merge: (2) the sheet's bw-k2 link now deals the 26 cards, stats and gear a simulated run brought to him at level 8, the level the ledger meets him at. The link carries that deck, and the sheet says so.
+
+### [ ] [balance] The Collier reads under his grey floor (346.5, 2026-12-29)
+- category: balance
+- impact: 4
+- ease: 6
+- next: The Collier reads under his 25% grey floor. At 6,000 fights a seed (1 and 10001) he was at 22.8% and 21.6% before INFERNO's one-side rule and is at 21.7% and 20.6% after it, since his Smother (INFERNO 3 on both sides) now burns you for all 3; the 600-fight test read him inside the band by luck. No number moved: his test in `axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts` allows 1 point under at 600. Search his numbers again once every spec 346 rule is in, with more fights a seed, then drop the slack. ([loop-call] for T.)
+
+### [ ] [ui] The hand clips a long PAID line's last words, "INFERNO 3 on you" among them (346.5, 2026-12-29)
+- category: ui
+- impact: 6
+- ease: 7
+- next: `paidLineFit` (`axiomancer-mobile/state/presenters/paid-line.engine.ts`) sizes the 120 px hand face with narrower letter widths than the faces that print, so a line can wrap to a fourth row and lose it. Seen in the web build: Burn Together reads "DEAL 14, INFERNO 5, INFERNO 3 o". Shield Bash, Cracking Swing, Shatter the Frost, Encase in Ice, Double-Edged and Bloodletting go past three rows by the same measure, and did before. Asking the measured widths (`paidLineRows(..., true)`) to fit three rows too prints them whole at 8 or 9 px; those seven cards are pinned at 10 px in `paid-line.engine.test.ts`, so the size is T's call. The opened card prints the whole line. ([loop-call] for T.)
 
 ## Done
