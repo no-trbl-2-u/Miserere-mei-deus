@@ -24,10 +24,10 @@ function digitsOf(move: EnemyMove): number[] {
 }
 
 /**
- * How far under or over the band a shipped pick may read. The Collier's Smother
- * lays INFERNO 3 on each side, and since INFERNO burns only the side it is on
- * you take all of yours, so the grey deck reads 24.3% on seed 1 against a floor
- * of 25%. That is inside one standard error at 600 runs (1.8 points); its
+ * How far under or over the band a shipped pick may read at 600 runs a seed.
+ * The Collier's Smother lays INFERNO 3 on each side and you take all of yours,
+ * so the grey deck reads 24.3% on seed 1 against a floor of 25%. At 6,000 runs
+ * he reads about 21%, so this slack fits the sample and not his true rate; his
  * numbers stay as they were picked until they are searched again.
  */
 const BAND_SLACK: Readonly<Record<'collier' | 'beaconward', number>> = { collier: 0.01, beaconward: 0 };
