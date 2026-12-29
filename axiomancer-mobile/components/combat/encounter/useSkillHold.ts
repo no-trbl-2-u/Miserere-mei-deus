@@ -28,6 +28,11 @@ export const SKILL_TAP_MS = 200;
 export const SKILL_HOLD_MS = 1000;
 /** How far a holding finger may drift, in points, before it has slid off. */
 export const SKILL_HOLD_DRIFT = 22;
+/**
+ * A press let go this soon after the fill began is read as a tap that lost the
+ * race to the timer: the native tap and the JS timer keep different clocks.
+ */
+const TAP_RACE_MS = 80;
 const DRAIN_MS = 160;
 
 export interface SkillTouch {
@@ -60,6 +65,8 @@ export function useSkillHold({ signatures, conviction, closeKey, onSpend, onRefu
     // The hold in hand; `filling` once it has outlasted a tap. A full hold is
     // dropped before it spends, so one hold can never spend twice.
     const hold = useRef<{ id: string; at: number; timer: ReturnType<typeof setTimeout>; filling: boolean } | null>(null);
+    // The press the timer won against the tap: its tap, when it lands, is spent.
+    const raced = useRef<{ id: string; at: number } | null>(null);
     const live = useRef({ signatures, conviction, onSpend, onRefused });
     live.current = { signatures, conviction, onSpend, onRefused };
 
@@ -110,15 +117,33 @@ export function useSkillHold({ signatures, conviction, closeKey, onSpend, onRefu
     }, [drop]);
 
     const letGo = useCallback(() => {
-        const id = hold.current?.id;
-        if (drop() && id !== undefined) setOpen({ id, hold: 'early' });
+        const h = hold.current;
+        const id = h?.id;
+        const late = h ? Date.now() - h.at - SKILL_TAP_MS : Infinity;
+        if (drop() && id !== undefined) {
+            if (late <= TAP_RACE_MS) {
+                raced.current = { id, at: Date.now() };
+                setOpen({ id, hold: 'rest' });
+            } else setOpen({ id, hold: 'early' });
+        }
     }, [drop]);
     const onHoldEnd = useCallback((id: string) => { if (hold.current?.id === id) letGo(); }, [letGo]);
 
     const onTap = useCallback((id: string) => {
-        if (hold.current?.filling) return;
+        const h = hold.current;
+        if (h?.filling) {
+            // The tap landed first: the timer's fill was a hair early.
+            if (Date.now() - h.at - SKILL_TAP_MS > TAP_RACE_MS) return;
+            drop();
+            raced.current = { id, at: Date.now() };
+            setOpen({ id, hold: 'rest' });
+            return;
+        }
+        const r = raced.current;
+        raced.current = null;
+        if (r && r.id === id && Date.now() - r.at <= TAP_RACE_MS) return;
         setOpen((prev) => (prev?.id === id ? null : { id, hold: 'rest' }));
-    }, []);
+    }, [drop]);
 
     const onAction = useCallback((id: string, action: string) => {
         const s = skillOf(live.current.signatures, id);
