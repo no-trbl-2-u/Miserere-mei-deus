@@ -22,7 +22,7 @@ const weather = state({
         spikes: { thorns: 3, reflect: 50, reflectTurns: 2 },
     },
 });
-const words = state({ enemyWords: { ward: 0, brine: 2, tangle: 1, leechTurns: 0, leechPotency: 0, undertow: 'body' } });
+const words = state({ enemyWords: { ward: 0, brittle: 2, tangle: 1, leechTurns: 0, leechPotency: 0, undertow: 'body' } });
 
 const chips: CombatEffectChipVM[] = [
     ...weatherChips(weather, 'enemy'), ...spikeChips(weather), ...enemyWordChips(words, 'player'),
