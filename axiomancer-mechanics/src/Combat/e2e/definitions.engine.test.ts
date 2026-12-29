@@ -171,7 +171,7 @@ describe('SCOUR: "Remove statuses from yourself equal to SCOUR."', () => {
     it('SCOUR 1 removes the only status, LEECH', () => {
         const r = lay(['df-leech-2'], 1);
         expect(stripped(r.events)).toEqual(['LEECH']);
-        expect(r.state.program!.leechPotency).toBe(0);
+        expect(r.state.program!.leech).toBe(0);
     });
 
     it('SCOUR 2 removes two: INFERNO and STORM', () => {
