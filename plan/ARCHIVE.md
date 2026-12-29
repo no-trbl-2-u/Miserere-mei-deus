@@ -1152,3 +1152,6 @@
 - 2026-12-29 · 346.2 · Card amounts print 1× after the keyword, never "=" · 1e339505..1e339505 (#2496)
 - 2026-12-29 · 346.12 · Curses show as black ink on a bone card · cff7e5f4..90a5dd11 (#2494)
 - 2026-12-29 · 346.5 · INFERNO burns only the side it is on · 1236b41f..c6596c42 (#2493)
+- 2026-12-29 · 346.4 · LEECH and SHOCK are one number that drops by 1 · b9b15de5..a9b7e80e (#2505)
+- 2026-12-29 · 346.6 · Self-Immolation joins the Elementalist's rewards · 7b09e5f0..90b57704 (#2508)
+- 2026-12-29 · 346.8 · You choose what you DISCARD, and a Barnacle can go · 85520412..5c43b26e (#2495)

@@ -65,9 +65,14 @@ describe('a PAID line with a timer prints it', () => {
     });
 });
 
-describe('the hand card holds a PAID line with a timer whole', () => {
-    it.each(['Mirror Barb', 'Riposte'])('%s prints smaller than the full size', (name) => {
-        draw(idOf(name));
-        expect(paid()).toHaveStyle({ fontSize: 8.5 });
+describe('the hand card holds a REFLECT line with its turns', () => {
+    it('Riposte stands a fourth row instead of cutting its last words', () => {
+        draw(idOf('Riposte'));
+        expect(paid()).toHaveProp('numberOfLines', 4);
+    });
+
+    it('a line with no REFLECT timer keeps three rows', () => {
+        draw(idOf('Cracking Swing'));
+        expect(paid()).toHaveProp('numberOfLines', 3);
     });
 });

@@ -10,7 +10,7 @@ import { cardLibrary, cardLinesText, lookupEffect, paidFaceLine } from '@mechani
 import {
     GLYPH_CATEGORY, GLYPH_KEYWORDS, glyphKeywordFor, glyphLabel,
 } from '@/state/presenters/keyword-glyph.engine';
-import { paidLineCube, paidLineFit, paidLineLead, paidLineRuns, PAID_LINE_ROWS, PAID_LINE_SIZE } from '@/state/presenters/paid-line.engine';
+import { paidLineCube, paidLineFit, paidLineLead, paidLinePrintedRoom, paidLinePrintedRows, paidLineRuns, PAID_LINE_FLOOR, PAID_LINE_ROWS, PAID_LINE_SIZE } from '@/state/presenters/paid-line.engine';
 
 /** Capital words that are a stat or a system word, not a keyword: they print as they are. */
 const STAYS_A_WORD = new Set(['VITAE', 'CONVICTION', 'HOLDS']);
@@ -83,12 +83,15 @@ describe('the small face in glyph mode', () => {
         expect(fit.rows).toBeLessThanOrEqual(PAID_LINE_ROWS);
     });
 
-    it('fits every card in the library at 10pt in three rows or fewer, or shrinks no further than in words', () => {
+    it('shrinks a line no further than words that print whole do, and never under the floor', () => {
+        const lead = paidLineLead(paidLineCube(false));
         for (const card of cardLibrary) {
             const line = paidFaceLine(card, lookupEffect);
-            const words = paidLineFit({ width: 120, line, lead: paidLineLead(paidLineCube(false)) });
-            const glyphs = paidLineFit({ width: 120, line, mode: 'glyphs', lead: paidLineLead(paidLineCube(false)) });
-            expect(glyphs.size).toBeGreaterThanOrEqual(words.size - 1);
+            const words = paidLineFit({ width: 120, line, lead });
+            const glyphs = paidLineFit({ width: 120, line, mode: 'glyphs', lead });
+            // Words too long at any size keep theirs and are cut, so they are no measure of the glyph line.
+            const whole = paidLinePrintedRows(line, words.size, paidLinePrintedRoom(120, lead, words.size)) <= PAID_LINE_ROWS;
+            expect(glyphs.size).toBeGreaterThanOrEqual(whole ? words.size - 1 : PAID_LINE_FLOOR);
         }
     });
 });

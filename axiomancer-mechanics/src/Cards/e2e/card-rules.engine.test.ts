@@ -302,7 +302,7 @@ describe('the Spell law (T, 2026-10-24)', () => {
     const held = new Set(EXEMPTIONS.filter(e => e.rule === 'spell-law').map(e => e.id));
 
     it('reads every Spell: the grey Word and the four trial lanes; Word, one Defender Spell and three Merciful Spells are held, for T', () => {
-        expect(spells.length).toBe(26);
+        expect(spells.length).toBe(27);
         expect(held.size).toBe(5);
         expect(held.has('grey-word')).toBe(true);
         const lanesOf = (tag: string): number =>
@@ -357,7 +357,7 @@ describe('the card voice prints its worked examples as written (docs/card-voice.
         ['Shatter the Frost', 'DEAL 2, BLIZZARD 2', "Spend all the foe's BLIZZARD, DEAL 3 +2 for each spent"],
         ['Weight of Grace', "DEAL 1× foe's MERCY", "DEAL 2× foe's MERCY"],
         ['Shield Bash', 'GUARD 4', 'DISCARD 1. GUARD 8, DEAL 1× your GUARD'],
-        ['Cracking Swing', 'VULNERABLE 25% for 1 turn, DEAL 2', 'DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8'],
+        ['Cracking Swing', 'VULNERABLE 25% for 1 turn, DEAL 2', 'DISCARD 2 at random. VULNERABLE 75% for 2 turns, DEAL 8'],
         ['Open Vein', 'TETHER 2, SACRIFICE 2', 'TETHER 3, SACRIFICE 4, LEECH 2'],
         ['Double-Edged', 'DEAL 6, SACRIFICE 2', 'DEAL 9, twice; SACRIFICE 2 after each'],
         ['Bloodletting', 'SACRIFICE 3, CONVICTION 2', 'SACRIFICE 6, CONVICTION 5. EXILE'],
