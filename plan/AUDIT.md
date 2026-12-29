@@ -34,6 +34,13 @@
 
 ## Pending
 
+### [ ] [loop-call] `pr-resolve.mjs` head age reads the PR's `updatedAt`, so any PR update restarts the 10-minute wait (lane 9B, 2026-12-29)
+- category: process
+- impact: 3
+- ease: 5
+- detail: #2491 takes the lesser of the commit age and `updatedAt` because `gh pr list` has no push time. A comment or label also moves `updatedAt`, so such a PR waits for the next scan.
+- next: T: accept by merging #2491, or ask for a push-time source.
+
 ### [ ] [tests] `character-altarpiece.test.tsx:83`: Wrap test passes on the parent (could-not-fail); it pins existing style values and never measures… (PR #2484 review, 2026-12-29)
 - category: tests
 - impact: 5
@@ -49,19 +56,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-29: fixed: the case renders the board with an all-MISS tray and pins the printed END line to its literal text, so the old copy or a FREE-plays line fails it.
 
-### [ ] [tests] `CombatBoard.nothing-to-discard.test.tsx:140`: Ghost-in-panel cases pass on the parent; the "carries neither" negative assertion also passes if… (PR #2484 review, 2026-12-29)
+### [x] [tests] `CombatBoard.nothing-to-discard.test.tsx:140`: Ghost-in-panel cases pass on the parent; the "carries neither" negative assertion also passes if… (PR #2484 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:140`: [tests] Ghost-in-panel cases pass on the parent; the "carries neither" negative assertion also passes if the ghost never renders the tag.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the no-tag ghost case now first drags the stuck card (tag and struck DISCARD present) and then the payable one in the same ghost, so it fails when the ghost never renders the tag (seen with `CardTag` removed). Both cases pin behaviour that already held, so passing on the merge base is expected.
 
-### [ ] [tests] `CombatBoard.signature-hold.test.tsx:199`: `slide()` fakes the drift cancel from the config constant, so the block checks the config against… (PR #2484 review, 2026-12-29)
+### [x] [tests] `CombatBoard.signature-hold.test.tsx:199`: `slide()` fakes the drift cancel from the config constant, so the block checks the config against… (PR #2484 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.signature-hold.test.tsx:199`: [tests] `slide()` fakes the drift cancel from the config constant, so the block checks the config against itself; the tap-race cases in the file do fail on the parent.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the faked `slide()` is gone (jest has no pointer to drift); the gesture's config is pinned to literal values, 22 points and cancel outside, which fails when `SignatureColumn` widens the distance or keeps the press outside the skill. Let go early is already pinned by the hold cases.
 
 ### [x] [tests] `CombatRewardsOverlay.test.tsx:201`: `parent-tests` reports `could-not-fail`: the new case also passes on the merge base, and acceptance… (PR #2476 review, 2026-12-28)
 - category: tests
@@ -303,12 +312,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-29: not reproducible as a gap: the PR changed the driver path with no change in behaviour, so no test can fail on the merge base; the test fails when temper is removed in run-screens.ts (manaFaces 4 against 3).
 
-### [ ] [tests] `PR body:37`: A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or… (PR #2426 review, 2026-12-27)
+### [x] [tests] `PR body:37`: A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or… (PR #2426 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `PR body:37`: [tests] A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or command in the diff runs that 48-run comparison; the single-seed case passes on the old code and the Act 1 walk is a browser script no `verify-*` gate runs.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: not reproducible as a gap: a before and after comparison of two code versions cannot be a test at head. The #2426 body says the 48-run comparison was done by hand and is not kept as a test; the kept guard is `sim/run-driver.test.ts`, which fails when `temper` is removed.
 
 ### [ ] [tests] `settings.screen.test.tsx:68`: The largest-text-size test is could-not-fail (the old lines also had no `numberOfLines`) and jest… (PR #2434 review, 2026-12-27)
 - category: tests
@@ -325,19 +335,21 @@
 - detail: MED from the `pass` verdict on #2434 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2434#issuecomment-8105522950). `axiomancer-mobile/state/presenters/__tests__/settings.engine.test.ts:32`: [tests] The ticked "neither old sentence is left in the app or its docs" names a test that only asserts the new strings; nothing searches for the old ones. True today by grep, unproven by the test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `combat-round-e2e.mjs:391`: stageByTwoTaps throws tap-no-stage when the card stays in the hand after the second tap, which also… (PR #2438 review, 2026-12-27)
+### [x] [finding] `combat-round-e2e.mjs:391`: stageByTwoTaps throws tap-no-stage when the card stays in the hand after the second tap, which also… (PR #2438 review, 2026-12-27)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2438 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2438#issuecomment-8106929130). `axiomancer-mobile/scripts/combat-round-e2e.mjs:391`: [a2:logic][control] stageByTwoTaps throws tap-no-stage when the card stays in the hand after the second tap, which also happens on the refuse verdict that the old drag path skipped quietly; a refused round-1 card fails the run as a crash
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: already fixed (a4cc573): `stageByTwoTaps` reads `combat-card-grey`, drawn from the same `cardStuck` that gives the refuse (`stand`) verdict, and expects such a card to stay (`tap-grey-fell` if it does not). `tap-no-stage` is raised only for a card that is not grey.
 
-### [ ] [process] `CombatBoard.tsx:573`: standingFanLayout clamps shown to STAND_MIN_SLIVER, so at 375 wide with 8 or more cards the parted… (PR #2438 review, 2026-12-27)
+### [x] [process] `CombatBoard.tsx:573`: standingFanLayout clamps shown to STAND_MIN_SLIVER, so at 375 wide with 8 or more cards the parted… (PR #2438 review, 2026-12-27)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2438 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2438#issuecomment-8106929130). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:573`: [control] standingFanLayout clamps shown to STAND_MIN_SLIVER, so at 375 wide with 8 or more cards the parted fan overhangs or sits inside STAND_EDGE, and the dock no longer clips it
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: already fixed (a4cc573): `standingFanLayout` lowers the sliver floor when a full hand has no room. `CombatBoard.standing-card.test.tsx` "a hand of 8 to 10 stays on the screen too" passes, and fails at 360, 375 and 390 wide with the floor forced back to `STAND_MIN_SLIVER`. Using the edge inset down to the FREE pill's overhang is the documented intent.
 
 ### [x] [debt] `store-actions.ts:82`: `acceptQuestStepAction` writes back only `quests` and `world`, but `acceptQuestStep` now reaches… (PR #2433 review, 2026-12-26)
 - category: debt
@@ -371,12 +383,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-27: fixed: the road keeps the whole "N short" sign below the cut the screen makes, tested in HazardRoad.test.tsx.
 
-### [ ] [tests] `ci-e2e-scope.test.mjs:8`: could-not-fail: asserts only `hazard === true`, which main already gives via the full fallback… (PR #2422 review, 2026-12-26)
+### [x] [tests] `ci-e2e-scope.test.mjs:8`: could-not-fail: asserts only `hazard === true`, which main already gives via the full fallback… (PR #2422 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2422 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2422#issuecomment-8103367058). `scripts/ci-e2e-scope.test.mjs:8`: [tests] could-not-fail: asserts only `hazard === true`, which main already gives via the full fallback; never asserts `full`, `encounters` or `combat` false
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the test also asserts `full`, `encounters` and `combat` are false.
 
 ### [ ] [process] `hazard-fit.mjs:21`: The 360 by 692 viewport is unproven. (PR #2421 review, 2026-12-26)
 - category: process
@@ -402,26 +415,29 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-27: looked at and left open: the hint has no `numberOfLines` to assert; the no-overlap claim rests on the browser check.
 
-### [ ] [tests] `PR body:14`: The ticked A1 acceptance line names no test or command ("no test: the broken-then-restored runs are… (PR #2411 review, 2026-12-26)
+### [x] [tests] `PR body:14`: The ticked A1 acceptance line names no test or command ("no test: the broken-then-restored runs are… (PR #2411 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2411 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2411#issuecomment-8095644370). `PR body:14`: [tests] The ticked A1 acceptance line names no test or command ("no test: the broken-then-restored runs are the proof"); the break-and-restore runs leave nothing a reviewer can re-run.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no change: the tests A1 covers are in the repo and run in root `npm test`; the break-and-restore runs were one-off, and a merged PR body is a record.
 
-### [ ] [tests] `audit-sweep-due.test.mjs:134`: Nothing asserts that `pick()` returns `landArea`, or `landArea: null` for an empty pick; the test… (PR #2411 review, 2026-12-26)
+### [x] [tests] `audit-sweep-due.test.mjs:134`: Nothing asserts that `pick()` returns `landArea`, or `landArea: null` for an empty pick; the test… (PR #2411 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2411 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2411#issuecomment-8095644370). `scripts/lanes/audit-sweep-due.test.mjs:134`: [tests] Nothing asserts that `pick()` returns `landArea`, or `landArea: null` for an empty pick; the test checks only the `LAND_AREA` map against `AREAS` and greps lane prose.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: `scripts/audit-sweep.test.mjs` asserts `landArea` per area and `landArea: null` for an empty pick.
 
-### [ ] [tests] `pr-resolve.test.mjs:965`: `RESOLVE_PR_FIELDS` is compared with a literal copy of itself; no test drives `listResolvable` to… (PR #2411 review, 2026-12-26)
+### [x] [tests] `pr-resolve.test.mjs:965`: `RESOLVE_PR_FIELDS` is compared with a literal copy of itself; no test drives `listResolvable` to… (PR #2411 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2411 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2411#issuecomment-8095644370). `scripts/pr-resolve.test.mjs:965`: [tests] `RESOLVE_PR_FIELDS` is compared with a literal copy of itself; no test drives `listResolvable` to check its `gh pr list --json` call passes the constant.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a scan CLI test reads the argv the `gh` stub received and checks `--json` is `RESOLVE_PR_FIELDS`.
 
 ### [x] [tests] `hazard-puzzle-node.screen.test.tsx:118`: A18 names the three new lines, but only line 1's text is asserted; lines 2 and 3 are checked only… (PR #2404 review, 2026-12-26)
 - category: tests
@@ -506,12 +522,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-27: fixed: `payOffBarnacle` and `payTheToll` now refuse while a mercy check is open; a test pins the Barnacle case.
 
-### [ ] [process] `enemy.library.ts:1886`: The Saint's Tithe (3 to 14 per card) and Pull Under (16/24 to 32/48) get harder, but mobile cannot… (PR #2386 review, 2026-12-26)
+### [x] [process] `enemy.library.ts:1886`: The Saint's Tithe (3 to 14 per card) and Pull Under (16/24 to 32/48) get harder, but mobile cannot… (PR #2386 review, 2026-12-26)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/Enemy/enemy.library.ts:1886`: [control] The Saint's Tithe (3 to 14 per card) and Pull Under (16/24 to 32/48) get harder, but mobile cannot pay a Barnacle until 339.6, so app players get the harder Saint with no counterplay. The 69% figure comes from bots that can pay.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no longer true: the app pays a Barnacle since 339.6 (c0e2b912, #2393): `CombatEncounterPanel.tsx` dispatches `payOffBarnacle`, the card shows `SACRIFICE <cost>`, and `CombatBoard.barnacle.test.tsx` "applied with no die it leaves the hand and takes the VITAE shown beside it" passes, so app players have the counterplay. No number changed.
 
 ### [x] [finding] `combat.cli.ts:321`: `rankedAutoCards` still ranks the Barnacle, so the `--auto` paid-play loop (about line 287) can… (PR #2386 review, 2026-12-26)
 - category: finding
@@ -521,26 +538,29 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-28: fixed: `rankedAutoCards` drops the Barnacle; `combat.cli.engine.test.ts` shows an all-Barnacle hand makes only pay-off plays (fails on the old code with refused plays).
 
-### [ ] [process] `combat.engine.ts:2336`: `BARNACLE_PLAY_REFUSAL` tells the player to SACRIFICE 15, but the app has no control to do so until… (PR #2386 review, 2026-12-26)
+### [x] [process] `combat.engine.ts:2336`: `BARNACLE_PLAY_REFUSAL` tells the player to SACRIFICE 15, but the app has no control to do so until… (PR #2386 review, 2026-12-26)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/Combat/combat.engine.ts:2336`: [control] `BARNACLE_PLAY_REFUSAL` tells the player to SACRIFICE 15, but the app has no control to do so until 339.6.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no longer true: the app pays a Barnacle since 339.6 (c0e2b912, #2393): `CombatEncounterPanel.tsx` dispatches `payOffBarnacle`, the card shows `SACRIFICE <cost>`, and `CombatBoard.barnacle.test.tsx` "applied with no die it leaves the hand and takes the VITAE shown beside it" passes, so the refusal's SACRIFICE 15 has a control.
 
-### [ ] [debt] `index.ts:105`: `payOffBarnacle` and `barnaclePayCost` have no mobile consumer, so only the CLI and sim can pay a… (PR #2386 review, 2026-12-26)
+### [x] [debt] `index.ts:105`: `payOffBarnacle` and `barnaclePayCost` have no mobile consumer, so only the CLI and sim can pay a… (PR #2386 review, 2026-12-26)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/index.ts:105`: [a1:seams] `payOffBarnacle` and `barnaclePayCost` have no mobile consumer, so only the CLI and sim can pay a Barnacle.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no longer true: `CombatEncounterPanel.tsx` consumes `payOffBarnacle` and `card-program.engine.ts` consumes `barnaclePayCost` (339.6, c0e2b912, #2393).
 
-### [ ] [tests] `combat.cli.ts:310`: No test covers the CLI `pay:<uid>` branch, the `payOff` dispatch, the `--auto` pay-off loop or the… (PR #2386 review, 2026-12-26)
+### [x] [tests] `combat.cli.ts:310`: No test covers the CLI `pay:<uid>` branch, the `payOff` dispatch, the `--auto` pay-off loop or the… (PR #2386 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/CLI/combat.cli.ts:310`: [tests] No test covers the CLI `pay:<uid>` branch, the `payOff` dispatch, the `--auto` pay-off loop or the wind-down filter.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a new `combat.cli.engine.test.ts` case picks the `pay:<uid>` row at the card prompt and pins the SACRIFICE and the card leaving the hand (fails with the `payOff` dispatch or the `[pay]` row removed). The `--auto` pay-off loop and the wind-down filter were already pinned by "--auto leaves a Barnacle-heavy hand to the pay-off", which fails with either removed.
 
 ### [x] [tests] `combat-cards.test.ts:23`: `parent-tests` reports could-not-fail: the edit only drops the description-length assertion, so the… (PR #2383 review, 2026-12-26)
 - category: tests
@@ -550,12 +570,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-27: fixed: a test pins each card's description to the engine's, red when the mapper blanks it.
 
-### [ ] [finding] `pr-resolve.mjs:534`: `headAge` is the head commit's committer time, not push or PR-open time, so a fresh PR whose commit… (PR #2407 review, 2026-12-26)
+### [x] [finding] `pr-resolve.mjs:534`: `headAge` is the head commit's committer time, not push or PR-open time, so a fresh PR whose commit… (PR #2407 review, 2026-12-26)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2407 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2407#issuecomment-8089580479). `scripts/pr-resolve.mjs:534`: [a1:logic][a1:seams][control] `headAge` is the head commit's committer time, not push or PR-open time, so a fresh PR whose commit predates a long local verify passes the ten-minute guard and gets a premature merge-of-main that restarts its checks.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the head age is the lesser of the commit's age and the minutes since the PR's `updatedAt`.
 
 ### [x] [tests] `pr-resolve.test.mjs:947`: The scan test stubs `headAge` as a constant, so the real `git log %ct` minutes conversion and the… (PR #2407 review, 2026-12-26)
 - category: tests
@@ -629,12 +650,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-26: fixed: `audit-sweep-due.test.mjs` pins the lane's branch template and UTC-date wording against `sweepBranch`.
 
-### [ ] [finding] `pr-file-meds.mjs:152`: The echo match is a bare substring of the test path, base name and tested file name against all… (PR #2375 review, 2026-12-26)
+### [x] [finding] `pr-file-meds.mjs:152`: The echo match is a bare substring of the test path, base name and tested file name against all… (PR #2375 review, 2026-12-26)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2375 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2375#issuecomment-8084776626). `scripts/pr-file-meds.mjs:152`: [a1:logic][a1:seams][control] The echo match is a bare substring of the test path, base name and tested file name against all ticked-row text, with no tie to a backfill and no word boundary. A genuine "could-not-fail" MED on a new test is dropped whenever the PR ticks any row naming the tested file, and a `pass` verdict is final. `a.ts` matches inside `data.ts`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a name matches only whole, and only a ticked tests row counts as a backfill.
 
 ### [x] [tests] `pr-file-meds.test.mjs:455`: The git-reading `ticked()` is imported by no test; `run` tests inject a fake. (PR #2375 review, 2026-12-26)
 - category: tests
@@ -652,13 +674,14 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-27: fixed: the endcombat-routing test saves a relic-only hazard win and reads the saved state.
 
-### [ ] [tests] `combat-round-looks.test.mjs:55`: The node test covers only the pure judges and a stub-page `bossCardFits`. (PR #2401 review, 2026-12-26)
+### [x] [tests] `combat-round-looks.test.mjs:55`: The node test covers only the pure judges and a stub-page `bossCardFits`. (PR #2401 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2401 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2401#issuecomment-8089194210). `axiomancer-mobile/scripts/combat-round-looks.test.mjs:55`: [tests] The node test covers only the pure judges and a stub-page `bossCardFits`. The browser-side reads (`measureBossCard`, `watchFoeCells`, the `foe.hits/struck/ends/acted` wiring, the new `bossCards.length` fail) are untested here, and the PR says the two browser checks were never run. A wrong selector or counter would show only as a red or false-green CI run after merge.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-28: looked at and left open: `measureBossCard`, `watchFoeCells`, `takeFoeCells` and `waitForFoeRow` are now covered by stub-page cases in `combat-round-looks.test.mjs`; what stays is the wiring inside `combat-round-e2e.mjs` (`foe.hits/struck/ends/acted`) and `act1-walk-e2e.mjs` (`bossCards.length` fail), which are top-level browser scripts with no importable seam, so it needs a refactor or a browser run.
+- closed 2026-12-29: settled by a browser run on main: `e2e:combat-round` seeds 16, 8, 3 passed and each foe printed rest cells, "flinched when hit" and "acted when the turn ended"; `e2e:act1-walk` passed and measured the boss title card. Both scripts also run in `verify-mobile`.
 
 ### [x] [debt] `iterate.lanes.md:467`: The lane passes the pick's area to `loop-land.mjs open --area`, but the script returns `engine`… (PR #2376 review, 2026-12-26)
 - category: debt
@@ -824,6 +847,7 @@
 - detail: MED from the `pass` verdict on #2334 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2334#issuecomment-8056140939). `PR body:15`: [tests] A7 is ticked `[x]` as "attaches its APK" but the named test never runs `main()`, and the PR body says the v0.7.0 run did not happen.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-25: partly fixed: `main()` in `scripts/release-apk.mjs` runs under test now (refusal, upload, failed download, usage). Still open: The merged PR body cannot be edited into truth (not actionable), and the real v0.7.0 run needs EXPO_TOKEN and the network: not run; nothing records that it ever was.
+- note 2026-12-29: looked at and left open: release v0.7.0 has no asset; the run needs T's EXPO_TOKEN (NEEDS_T `release-apk-run`).
 
 ### [x] [finding] `FeedbackSheet.tsx:57`: An in-flight send is not cancelled when the sheet closes: it resolves after the close reset and… (PR #2332 review, 2026-12-25)
 - category: finding
@@ -2054,6 +2078,7 @@
 - detail: MED from the `pass` verdict on #2042 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2042#issuecomment-7846803073). `scripts/pr-resolve.test.mjs:466`: [tests] new case passes at the merge base (`could-not-fail`): it pins settle's existing hold behaviour but cannot fail if a worker omits `absorb:`, so "guarded by" overstates it
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-25: looked at and left open: The test file cannot see a worker omitting absorb: in a parallel branch. A real guard is a new plan-check rule requiring absorb: on every non-last close (an owner call on process), and the other option edits identity/footguns.md, which is forbidden.
+- note 2026-12-29: looked at and left open: still true; a guard for a missing `absorb:` is a new plan-check rule, a process call for T.
 
 ### [x] [tests] `plan-marked-scripts.test.mjs:28`: `parent-tests` reports could-not-fail: all three cases pass on the merge base. (PR #2036 review, 2026-12-18)
 - category: tests
@@ -2071,13 +2096,14 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: fixed: The only.length guard moved into finishRun() in report.mjs, used by run.mjs; both branches are tested and run.mjs is pinned to it.
 
-### [ ] [finding] `glue.mjs:41`: `claudeStarts` pin is weaker than claimed: `([^\n]*)` swallows a second same-line `claude` start… (PR #2028 review, 2026-12-17)
+### [x] [finding] `glue.mjs:41`: `claudeStarts` pin is weaker than claimed: `([^\n]*)` swallows a second same-line `claude` start… (PR #2028 review, 2026-12-17)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2028 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2028#issuecomment-7823108052). `scripts/probe/glue.mjs:41`: [a1:logic][tests] `claudeStarts` pin is weaker than claimed: `([^\n]*)` swallows a second same-line `claude` start into the first start's args (confirmed by running it), `args` is only checked with `startsWith('probeArgs(')` so `probeArgs(...).concat([...])` passes, non-literal `claude` forms are not found, and a `claude` string in a block comment counts as a start.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-25: partly fixed: Block and trailing comments are blanked (strings kept), every quoted claude literal counts including two on a line, and args must be exactly one probeArgs(...) call. Still open: A command built without a `claude...` literal (string concatenation, a full path such as /usr/bin/claude) is still not found; a source-text pin cannot cover that. A literal held in a variable does now fail the pin.
+- closed 2026-12-29: fixed: a `claude` given by a path now counts as a start; a command built by splitting the word itself is out of reach of a source-text pin.
 
 ### [x] [process] `state.mjs:117`: A ticked AUDIT row with no ISO date in its text is now skipped by `compact` and never moved by the… (PR #2021 review, 2026-12-17)
 - category: process
