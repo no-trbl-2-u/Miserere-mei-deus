@@ -81,7 +81,7 @@ These replace older rulings of T's on the same words (the LEECH, INFERNO, THORNS
 | Brimming, both | HEAL n, GUARD = HEAL over max VITAE | HEAL n, GUARD 1× the HEAL over max VITAE |
 | Mend the Shell, PAID | HEAL = your GUARD + your THORNS | HEAL 1× your GUARD and THORNS |
 
-**Self-Immolation**, the Elementalist's 31st card: a purple Spell. FREE `INFERNO 3`. PAID `SACRIFICE 10, INFERNO 12. EXILE`. Its rank comes from `rankForCard`. T is painting its picture now (2026-12-28). The build takes T's file, encodes it as the lane's other cards and records it in `provenance.json`; if it has not arrived, the card waits on the fallback art with a `plan/NEEDS_T.md` row [T to confirm #4]. Hold for T: INFERNO 12 burns for 78 over a long fight and 50 in five turns, against foes of about 69 VITAE in Chapter 1. T has the number and kept it.
+**Self-Immolation**, the Elementalist's 31st card: a purple Spell. FREE `INFERNO 3`. PAID `SACRIFICE 10, INFERNO 12. EXILE`. Its rank comes from `rankForCard`. T's picture is on `main` (#2483): `art-department/masters/cards/elementalist/self-immolation.png`, with its provenance beside it. The build encodes it as the lane's other cards, registers it in `assets/images/cards/index.ts` and records it in that directory's `provenance.json`. The painting sits in the middle of a larger black square and its flames stop at a flat edge about 153 px from the top, so the build crops to the painting and lets that edge meet the top of the art window; it also leaves out the faint sliver near 867 px. Nothing is repainted. Hold for T: INFERNO 12 burns for 78 over a long fight and 50 in five turns, against foes of about 69 VITAE in Chapter 1. T has the number and kept it.
 
 **The definitions**, T's words, final:
 
@@ -167,7 +167,7 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 - **A6** SHOCK 2 adds 2 on one foe turn, 1 on the next, then ends.
 - **A7** INFERNO 3 laid by a card burns the foe 3, 2, 1 and you nothing; Burn Together's PAID line burns you as printed; its FREE line does not.
 - **A8** Douse the Flames, Spit Fire, Boil to Steam and Hurl Your Fire read only the INFERNO on you.
-- **A9** Self-Immolation is an Elementalist reward, prints and does both its lines, and is refused when its SACRIFICE cannot be paid.
+- **A9** Self-Immolation is an Elementalist reward, prints and does both its lines, and is refused when its SACRIFICE cannot be paid; it wears T's picture, with no flat edge or stray sliver showing in the hand or opened.
 - **A10** THORNS 3 hit three times in one move answers 3, 2, 1 and ends; THORNS not hit does not drop.
 - **A11** No player-facing text says BRINE for the effect; BRITTLE 3 cuts GUARD gains by 3, then 2, then 1 on following turns.
 - **A12** Playing a chosen DISCARD asks for the card and discards that one; backing out restores hand and die; a line that says "at random" does not ask.
@@ -183,7 +183,7 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 ## Open questions
 
-Two, each with its default above: three wordings (#3) and T's picture (#4).
+One, with its default above: three wordings (#3).
 
 ## Chunks
 
@@ -206,7 +206,7 @@ Measure: 21 open · 0 closed · next A22
   - `combat.elements.ts`, the ten Elementalist cards that lay or read it, the foes that lay or strip it, the bot's valuation. Rules change: T merges.
 - [ ] **346.6** Self-Immolation, the Elementalist's 31st card · S · closes A9 · needs 346.5
   - alias: VN2f
-  - Content from T's words; T merges. A `NEEDS_T` row for its picture.
+  - Content from T's words and T's picture; T merges.
 - [ ] **346.7** THORNS drops when hit, BRINE becomes BRITTLE · M · closes A10, A11 · needs 346.1
   - alias: VN2g
   - Rules change: T merges.
