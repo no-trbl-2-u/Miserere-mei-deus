@@ -1351,7 +1351,7 @@ export function CombatEncounterPanel({
                                         <View style={{ flex: 1 }}>
                                             <Text style={[styles.pilgrimRowName, { color: e.glyph.color }]}>{e.glyph.label}{e.effectId.startsWith('armed-')
                                                 ? (e.badge ? `  ·  ${e.badge}` : '')
-                                                : `  ·  ×${e.intensity} · ${e.duration} turns`}</Text>
+                                                : `  ·  ×${e.intensity}${e.duration > 0 ? ` · ${e.duration} turns` : ''}`}</Text>
                                             {e.gloss ? <Text style={styles.pilgrimRowDef}>{e.gloss}</Text> : null}
                                         </View>
                                     </View>

@@ -119,7 +119,7 @@ describe('the board reads the program ledger', () => {
         expect(free.globals[0].turnsLabel).toBe('⏳3');
     });
 
-    it('shows LEECH (potency and turns) and TETHER on the foe', () => {
+    it('shows LEECH (one number, no timer) and TETHER on the foe', () => {
         let s = paid(encounter([LEECH_CARD.id, TETHER_CARD.id, LEECH_CARD.id]), 'h0');
         s = paid(s, 'h1');
         const chips = buildCombatViewModel(s).enemy.effects;
@@ -131,11 +131,12 @@ describe('the board reads the program ledger', () => {
         const turns = Number(paidText(TETHER_CARD).match(/TETHER (\d+)/)![1]);
         expect(tether.intensity).toBe(turns);
         expect(effectChipA11y(tether)).toBe(`Tether, intensity ${turns}, drops by 1 each turn`);
-        expect(one.duration).toBe(3);
-        // A second LEECH stacks: 3 more turns and its potency added.
+        expect(one.intensity).toBeGreaterThan(0);
+        expect(one.duration).toBe(0);
+        // A second LEECH adds to the number.
         s = paid(s, 'h2');
         const two = buildCombatViewModel(s).enemy.effects.find((c) => c.glyph.label === 'Leech')!;
-        expect(two.duration).toBe(6);
+        expect(two.duration).toBe(0);
         expect(two.intensity).toBe(one.intensity * 2);
     });
 

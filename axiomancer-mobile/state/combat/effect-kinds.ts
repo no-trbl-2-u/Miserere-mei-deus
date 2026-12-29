@@ -16,11 +16,9 @@ export type EffectKind = 'drops' | 'spent' | 'timed' | 'grows' | 'once';
 export type BadgeMark = 'plain' | 'timer' | 'grows' | 'once';
 
 export const EFFECT_KIND: Readonly<Record<string, EffectKind>> = Object.freeze({
-    // LEECH runs a turn count beside its potency.
-    'program-leech': 'timed',
-    'enemy-word-leech': 'timed',
-    // SHOCK lasts 3 turns, refreshed by a new one.
-    debuff_shock: 'timed',
+    'program-leech': 'drops',
+    'enemy-word-leech': 'drops',
+    debuff_shock: 'drops',
     debuff_vulnerable: 'timed',
     'program-mercy': 'timed',
     'spike-reflect': 'timed',

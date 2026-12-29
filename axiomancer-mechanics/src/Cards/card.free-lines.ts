@@ -298,7 +298,7 @@ function snapshot(s: CombatEncounterState): Record<string, number> {
         frozen: l.el.frozen ? 1 : 0,
         mercy: l.mercy.total,
         mercyClock: l.mercy.clock,
-        leech: l.leechPotency,
+        leech: l.leech,
         tether: l.tetherUntil > 0 ? 1 : 0,
         nextDeal: l.nextDealBonus,
         pendingHeal: l.pendingHeal,

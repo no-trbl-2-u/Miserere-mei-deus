@@ -197,6 +197,40 @@ describe('the Float-Eye\'s riders', () => {
         expect([burn({ infSelf: 3 }).program!.el.infSelf, burn({ infSelf: 3 }).enemyRiders?.lengthenStatus]).toEqual([3, 1]);
     });
 
+    it('Shut Lid: a status with no timer gains 1 on its number instead', () => {
+        const { next } = foeTurn(at(eye, 'Shut Lid'));
+        const shock = (intensity: number) => ({ effectId: 'debuff_shock', remainingDuration: -1, intensity, appliedAt: next.round, tier: 1 as const });
+        const fresh = riderAfterPlay(next, { ...next, enemy: { ...next.enemy, effects: [shock(2)] } });
+        expect(fresh.state.enemy.effects[0]).toMatchObject({ intensity: 3, remainingDuration: -1 });
+        expect(fresh.state.enemyRiders?.lengthenStatus).toBeUndefined();
+        // Adding to one already there counts too.
+        const had = { ...next, enemy: { ...next.enemy, effects: [shock(2)] } };
+        const more = riderAfterPlay(had, { ...had, enemy: { ...had.enemy, effects: [shock(4)] } });
+        expect(more.state.enemy.effects[0]!.intensity).toBe(5);
+        // A play that adds nothing leaves the rider armed.
+        const idle = riderAfterPlay(had, had);
+        expect(idle.state.enemy.effects[0]!.intensity).toBe(2);
+        expect(idle.state.enemyRiders?.lengthenStatus).toBe(1);
+    });
+
+    it('Shut Lid: new LEECH gains 1 on its number', () => {
+        const { next } = foeTurn(at(eye, 'Shut Lid'));
+        const leeched = { ...next, program: { ...next.program!, leech: 3 } };
+        const after = riderAfterPlay(next, leeched);
+        expect(after.state.program!.leech).toBe(4);
+        expect(after.state.enemyRiders?.lengthenStatus).toBeUndefined();
+    });
+
+    it.each(['blizzard', 'storm'] as const)('Shut Lid: new %s gains 1 on its number, and spends the rider', (word) => {
+        const { next } = foeTurn(at(eye, 'Shut Lid'));
+        const program = next.program ?? initProgramLedger();
+        const before = { ...next, program };
+        const laid = { ...before, program: { ...program, el: { ...program.el, [word]: 3 } } };
+        const after = riderAfterPlay(before, laid);
+        expect(after.state.program!.el[word]).toBe(4);
+        expect(after.state.enemyRiders?.lengthenStatus).toBeUndefined();
+    });
+
     it('Stare: you are VULNERABLE 25%', () => {
         const { next } = foeTurn(at(eye, 'Stare'));
         expect(next.player.effects.find(e => e.effectId === 'debuff_vulnerable')?.intensity).toBe(25);
@@ -275,7 +309,7 @@ describe('the Net-Mender\'s riders (level 3)', () => {
     it('Haul In: 6, or 11 while TANGLE is still on you at the end of your turn', () => {
         const s = at(mender, 'Haul In');
         expect(foeTurn(s).lost).toBe(s3(6));
-        const tangled = { ...s, enemyWords: { ward: 0, brittle: 0, leechTurns: 0, leechPotency: 0, tangle: 1 } };
+        const tangled = { ...s, enemyWords: { ward: 0, brittle: 0, leech: 0, tangle: 1 } };
         const res = foeTurn(tangled);
         expect(res.lost).toBe(s3(11));
         expect(res.next.enemyWords?.tangle ?? 0).toBe(0);
