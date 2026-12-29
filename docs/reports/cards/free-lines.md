@@ -48,8 +48,8 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Not Yet (bp-m-06c) | skill | HEAL 2 | nothing | HEAL 2 | NOTHING (empty state) |
 | Feeding Mark (bp-m-07a) | spell | VULNERABLE 10% for 1 turn, DEAL 3 | DEAL 3, VULNERABLE 10% for 1 turn | DEAL 7, VULNERABLE 10% for 1 turn | - |
 | Nothing Wasted (bp-m-08d) | global | 🩸 When you SACRIFICE X: LEECH 1. In play 3 turns. | LEECH +1 | LEECH +1 | - |
-| Brimming (bp-m-09a) | skill | HEAL 4, GUARD = HEAL over max VITAE | GUARD 4 | HEAL 4 | - |
-| Repaid in Kind (bp-m-10a) | spell | The foe loses VITAE = the damage you took last turn | nothing | DEAL 3 | NOTHING (empty state) |
+| Brimming (bp-m-09a) | skill | HEAL 4, GUARD 1× the HEAL over max VITAE | GUARD 4 | HEAL 4 | - |
+| Repaid in Kind (bp-m-10a) | spell | The foe loses 1× the damage you took last turn | nothing | DEAL 3 | NOTHING (empty state) |
 
 ## Elementalist
 
@@ -57,7 +57,7 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 |---|---|---|---|---|---|
 | Strike the Burning (el-p-01b) | attack | DEAL 3 | DEAL 3 | DEAL 6 | - |
 | Burn Together (el-p-02b) | attack | DEAL 3 | DEAL 3 | DEAL 6 | - |
-| Raise the Drift (el-p-03a) | skill | GUARD = foe's BLIZZARD | nothing | GUARD 3 | NOTHING (empty state) |
+| Raise the Drift (el-p-03a) | skill | GUARD 1× foe's BLIZZARD | nothing | GUARD 3 | NOTHING (empty state) |
 | Shatter the Frost (el-p-04a) | attack | DEAL 2, BLIZZARD 2 | DEAL 2, BLIZZARD +2 | DEAL 4, BLIZZARD +2 | - |
 | Call Lightning Twice (el-p-05b) | spell | STORM 2 | STORM +2 | STORM +2 | - |
 | Ride the Gale (el-p-06b) | skill | GUARD 3, DRAW 1 | GUARD 3, DRAW 1 | GUARD 3, DRAW 1 | - |
@@ -83,8 +83,8 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Brace in Rime (el-m-06a) | skill | GUARD 4 or 8 if the foe is FROZEN | GUARD 4 | GUARD 8 | - |
 | Pin with Lightning (el-m-07b) | spell | STORM 1 | STORM +1 | STORM +1 | - |
 | Turn with the Wind (el-m-08c) | global | ⟳ Start of your turn: STORM 1, DRAW 1. In play 3 turns. | STORM +1, DRAW 1 | STORM +1, DRAW 1 | - |
-| Spit Fire (el-m-09c) | skill | HEAL = half your INFERNO, move half your INFERNO to the foe | nothing | HEAL 1, INFERNO on the foe +1, INFERNO on you -1 | NOTHING (empty state) |
-| Drink the Rain (el-m-10n) | global | ⟳ Start of your turn: STORM 1, HEAL = foe's STORM. In play 3 turns. | STORM +1 | HEAL 4, STORM +1 | - |
+| Spit Fire (el-m-09c) | skill | HEAL half your INFERNO, move half your INFERNO to the foe | nothing | HEAL 1, INFERNO on the foe +1, INFERNO on you -1 | NOTHING (empty state) |
+| Drink the Rain (el-m-10n) | global | ⟳ Start of your turn: STORM 1, HEAL 1× foe's STORM. In play 3 turns. | STORM +1 | HEAL 4, STORM +1 | - |
 
 ## Defender
 
@@ -94,12 +94,12 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Shield Bash (df-p-02b) | skill | GUARD 4 | GUARD 4 | GUARD 4 | - |
 | Cracking Swing (df-p-03c) | attack | VULNERABLE 25% for 1 turn, DEAL 2 | DEAL 3, VULNERABLE 25% for 1 turn | DEAL 5, VULNERABLE 25% for 1 turn | - |
 | Mirror Barb (df-p-04a) | attack | REFLECT 25%, THORNS 2 | THORNS +2, REFLECT % +25 | THORNS +2, REFLECT % +25 | - |
-| Thornwall (df-p-05c) | skill | THORNS 2, GUARD = your THORNS | GUARD 2, THORNS +2 | GUARD 5, THORNS +2 | - |
+| Thornwall (df-p-05c) | skill | THORNS 2, GUARD 1× your THORNS | GUARD 2, THORNS +2 | GUARD 5, THORNS +2 | - |
 | Spite Growth (df-p-06c) | skill | THORNS half the damage you dealt this turn | nothing | THORNS +1 | NOTHING (empty state) |
 | Shed the Shell (df-p-07c) | spell | GUARD 4 | GUARD 4 | GUARD 4 | - |
 | Spiked Shell (df-p-08b) | skill | GUARD 4, your THORNS hit 2× while GUARD HOLDS | GUARD 4, THORNS hit twice while GUARD holds | GUARD 4, THORNS hit twice while GUARD holds | - |
 | Riposte (df-p-09b) | skill | GUARD 3, REFLECT 25% | GUARD 3, REFLECT % +25 | GUARD 3, REFLECT % +25 | - |
-| Don the Brambles (df-p-10b) | global | ⟳ Start of your turn: GUARD = your THORNS. In play 3 turns. | nothing | GUARD 3 | NOTHING (empty state) |
+| Don the Brambles (df-p-10b) | global | ⟳ Start of your turn: GUARD 1× your THORNS. In play 3 turns. | nothing | GUARD 3 | NOTHING (empty state) |
 | Studded Guard (df-e-01c) | skill | GUARD 4, THORNS 1 | GUARD 4, THORNS +1 | GUARD 4, THORNS +1 | - |
 | Barbed Wall (df-e-02b) | skill | GUARD 3, THORNS 1 | GUARD 3, THORNS +1 | GUARD 3, THORNS +1 | - |
 | Turn the Blow (df-e-03b) | skill | REFLECT 50% | REFLECT % +50 | REFLECT % +50 | - |
@@ -130,11 +130,11 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Grace Called Due (mc-p-03b) | spell | MERCY 5 | MERCY +5 | foe heals 5, MERCY +5 | - |
 | What Grace Owes (mc-p-04a) | attack | DEAL 3 or 6 if the foe has MERCY | DEAL 3 | DEAL 12 | - |
 | Hastened Reckoning (mc-p-05a) | spell | MERCY 3 | MERCY +3 | foe heals 3, MERCY +3 | - |
-| Weight of Grace (mc-p-06a) | attack | DEAL = foe's MERCY | nothing | DEAL 6 | NOTHING (empty state) |
-| Spread the Mantle (mc-p-06c) | skill | GUARD = foe's MERCY | nothing | GUARD 3 | NOTHING (empty state) |
-| Mended Wrath (mc-p-07b) | attack | HEAL 2, DEAL = all you healed this turn | nothing | DEAL 10, HEAL 2 | NOTHING (empty state) |
+| Weight of Grace (mc-p-06a) | attack | DEAL 1× foe's MERCY | nothing | DEAL 6 | NOTHING (empty state) |
+| Spread the Mantle (mc-p-06c) | skill | GUARD 1× foe's MERCY | nothing | GUARD 3 | NOTHING (empty state) |
+| Mended Wrath (mc-p-07b) | attack | HEAL 2, DEAL 1× all you healed this turn | nothing | DEAL 10, HEAL 2 | NOTHING (empty state) |
 | Shared Mending (mc-p-08b) | skill | HEAL 3, MERCY half all you healed this turn | nothing | foe heals 3, HEAL 3, MERCY +3 | NOTHING (empty state) |
-| Scarred Resolve (mc-p-09c) | skill | GUARD = half your missing VITAE | nothing | GUARD 42 | NOTHING (empty state) |
+| Scarred Resolve (mc-p-09c) | skill | GUARD half your missing VITAE | nothing | GUARD 42 | NOTHING (empty state) |
 | Absolve at Dawn (mc-p-10c) | global | ⟳ Start of your turn: RADIANCE 5 if the foe has MERCY. In play 3 turns. | nothing | DEAL 10, HEAL 5 | NOTHING (empty state) |
 | Salve (mc-e-01b) | skill | HEAL 2, DRAW 1 | DRAW 1 | HEAL 2, DRAW 1 | - |
 | Gentle Debt (mc-e-02c) | skill | MERCY 2, DRAW 1 | MERCY +2, DRAW 1 | foe heals 2, MERCY +2, DRAW 1 | - |
@@ -178,20 +178,20 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Elementalist | Stir the Thundersnow (el-p-08b) | BLIZZARD 2, STORM 1 | 2× foe's BLIZZARD, 2× foe's STORM | BLIZZARD, STORM | BLIZZARD and STORM |
 | Elementalist | Hurl Your Fire (el-p-09a) | INFERNO 2, STORM 1 | INFERNO 3 on you, DEAL 4 + your INFERNO + the foe's STORM | STORM | DEAL |
 | Elementalist | Ignite the Wound (el-e-02c) | DEAL 3 | DEAL 4, INFERNO half the damage dealt | - | INFERNO |
-| Elementalist | Encase in Ice (el-e-04c) | BLIZZARD 3 | BLIZZARD 5, GUARD = foe's BLIZZARD | - | GUARD |
-| Elementalist | Scatter the Pages (el-e-07b) | DRAW 2 | DRAW 2, STORM = cards in your hand | - | STORM |
+| Elementalist | Encase in Ice (el-e-04c) | BLIZZARD 3 | BLIZZARD 5, GUARD 1× foe's BLIZZARD | - | GUARD |
+| Elementalist | Scatter the Pages (el-e-07b) | DRAW 2 | DRAW 2, STORM 1× cards in your hand | - | STORM |
 | Elementalist | Trade Elements (el-e-10c) | DRAW 1, STORM 1 | Swap 2 of the foe's elements, DRAW 2. EXILE | STORM | swap elements |
 | Elementalist | Study in Frost (el-m-03a) | DRAW 2 | DRAW 2, BLIZZARD 2, GUARD 2 | - | BLIZZARD, GUARD |
 | Elementalist | Pin with Lightning (el-m-07b) | STORM 1 | VULNERABLE 14% for 2 turns, for each STORM the foe has. EXILE | STORM | VULNERABLE |
-| Defender | Shield Bash (df-p-02b) | GUARD 4 | DISCARD 1. GUARD 8, DEAL = your GUARD | - | DEAL |
+| Defender | Shield Bash (df-p-02b) | GUARD 4 | DISCARD 1. GUARD 8, DEAL 1× your GUARD | - | DEAL |
 | Defender | Mirror Barb (df-p-04a) | REFLECT 25%, THORNS 2 | DISCARD 1. DEAL 3, REFLECT 75% | THORNS | DEAL |
 | Defender | Shed the Shell (df-p-07c) | GUARD 4 | DISCARD your hand. THORNS 3 for each card. EXILE | GUARD | - |
 | Defender | Hedge Strike (df-e-04a) | GUARD 2, THORNS 2 | DEAL 3, GUARD 4, THORNS 2 | - | DEAL |
-| Defender | Mend the Shell (df-m-02b) | THORNS 2, HEAL 2 | HEAL = your GUARD + your THORNS | THORNS | - |
+| Defender | Mend the Shell (df-m-02b) | THORNS 2, HEAL 2 | HEAL 1× your GUARD and THORNS | THORNS | - |
 | Defender | Draw In (df-m-04b) | GUARD 4 | GUARD 4, keep your GUARD after the foe's turn | - | GUARD holds |
 | Defender | Rummage (df-m-07c) | RETRIEVE 1 | Return 1 random card from EXILE to your deck | RETRIEVE | unEXILE |
 | Defender | Nettle Poke (df-m-08c) | DEAL 1, THORNS 2 | DEAL 2, THORNS 2, DRAW 1 | - | DRAW |
 | Defender | Loose the Barbs (df-m-09a) | GUARD 4 | DEAL 5, GUARD 4. If discarded, THORNS 2 | - | DEAL |
 | Merciful | Swelling Grace (mc-e-03b) | HEAL 3, DRAW 1 | 2× each HEAL this turn. EXILE | DRAW | - |
-| Merciful | Deep Well (mc-m-05c) | RADIANCE 4 | +6 max VITAE this combat, HEAL = your missing VITAE. EXILE | RADIANCE | HEAL, max VITAE |
+| Merciful | Deep Well (mc-m-05c) | RADIANCE 4 | +6 max VITAE this combat, HEAL 1× your missing VITAE. EXILE | RADIANCE | HEAL, max VITAE |
 | Merciful | Kind Cut (mc-m-07c) | MERCY 3, DRAW 1 | MERCY 3, DEAL 5, DRAW 1 | - | DEAL |
