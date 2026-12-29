@@ -78,9 +78,8 @@
       "description": "Every nerve stands open. Each blow that finds them lands harder for it.",
       "type": "debuff",
       "category": "stat",
-      "duration": 3,
+      "duration": -1,
       "stacking": "intensity",
-      "refreshOnStack": true,
       "payload": {
         "damageTakenFlat": 1
       },

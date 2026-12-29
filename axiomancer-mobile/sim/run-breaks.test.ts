@@ -103,17 +103,24 @@ describe('the end-of-run checks fire', () => {
             questline: BREAKWATER_CHAPTER_QUESTLINE_ID, step: 1,
             objectives: [{ id: 'o', type: 'reach', target: 'bw-nowhere', description: '', requiredCount: 1, currentCount: 0 }],
         } as unknown as Quest;
-        const result = playRun({
-            policy: WANDERER_POLICY,
-            seed: 3,
-            onStep: (store) => {
-                const here = store.getState().world.currentMap.currentNode;
-                if (planted || (here !== 'bw-b1' && here !== 'bw-b2')) return;
-                planted = true;
-                const quests = store.getState().quests;
-                store.setState({ quests: { ...quests, active: [...quests.active, stranded] } } as never);
-            },
-        });
+        // Whether a seed clears the chapter moves with the rules, so seeds are walked until one does.
+        const attempt = (seed: number) => {
+            planted = false;
+            return playRun({
+                policy: WANDERER_POLICY,
+                seed,
+                onStep: (store) => {
+                    const here = store.getState().world.currentMap.currentNode;
+                    if (planted || (here !== 'bw-b1' && here !== 'bw-b2')) return;
+                    planted = true;
+                    const quests = store.getState().quests;
+                    store.setState({ quests: { ...quests, active: [...quests.active, stranded] } } as never);
+                },
+            });
+        };
+        let seed = 1;
+        let result = attempt(seed);
+        while (result.outcome !== 'chapter-clear' && seed < 24) result = attempt(++seed);
         expect(planted).toBe(true);
         expect(result.outcome).toBe('chapter-clear');
         const found = result.findings.filter((f) => f.kind === 'quest-unfinishable');
@@ -121,7 +128,7 @@ describe('the end-of-run checks fire', () => {
         expect(found[0]!.message).toMatch(/stranded.*bw-nowhere/);
         const lines = breaksOf([result], null);
         expect(lines.map((b) => b.kind)).toContain('quest-unfinishable');
-        expect(lines.find((b) => b.kind === 'quest-unfinishable')).toMatchObject({ persona: 'wanderer', seed: 3, build: null });
+        expect(lines.find((b) => b.kind === 'quest-unfinishable')).toMatchObject({ persona: 'wanderer', seed, build: null });
     });
 });
 
