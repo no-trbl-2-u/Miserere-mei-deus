@@ -163,6 +163,8 @@ describe('exact numbers on the lines that read the fight', () => {
         expect(delta('mc-e-02c', true, A).mercy).toBe(4);
         expect(delta('mc-m-07c', false, A).mercy).toBe(3);
         expect(delta('mc-m-07c', true, A).mercy).toBe(3);
+        // The die buys the DEAL and nothing else.
+        expect(delta('mc-m-07c', true, A).foe).toBe(delta('mc-m-07c', false, A).foe - 5);
         expect(delta('mc-p-05a', false, A).mercy).toBe(3);
         expect(delta('mc-m-02b', false, A).mercy).toBe(3);
         expect(delta('mc-m-08a', false, A).mercy).toBe(3);

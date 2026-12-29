@@ -1547,7 +1547,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": null,
-      "value": "Deal 3",
+      "value": "Deal 5",
     },
   },
   "mc-m-08a": {
