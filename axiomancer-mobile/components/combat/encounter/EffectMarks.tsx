@@ -5,7 +5,11 @@
  */
 
 import React from 'react';
+import { Text, type StyleProp, type TextStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
+
+import { KeywordGlyph } from '@/components/keyword-glyphs';
+import type { CombatEffectChipVM } from '@/state/presenters/combat-encounter.engine';
 
 export function HourglassMark({ size, color }: { size: number; color: string }) {
     return (
@@ -22,4 +26,15 @@ export function GrowsMark({ size, color }: { size: number; color: string }) {
             <Path d="M5 0.5 L9 5 H6.5 V9.5 H3.5 V5 H1 Z" fill={color} />
         </Svg>
     );
+}
+
+/** A chip's own icon: its drawn glyph when it has one, else its text mark. */
+export function EffectIcon({ effect, size, style }: {
+    effect: Pick<CombatEffectChipVM, 'glyph' | 'icon'>;
+    size: number;
+    style?: StyleProp<TextStyle>;
+}) {
+    if (effect.icon === 'hourglass') return <HourglassMark size={size} color={effect.glyph.color} />;
+    if (effect.icon) return <KeywordGlyph keyword={effect.icon} size={size} color={effect.glyph.color} />;
+    return <Text style={style}>{effect.glyph.glyph}</Text>;
 }
