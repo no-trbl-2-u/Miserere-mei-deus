@@ -1,3 +1,5 @@
+// guard-test: pins that no bot driver drops its DISCARD choice; the drivers already name it on the parent, so this passes there by design.
+
 /**
  * Hermetic E2E: every bot chooses its DISCARD.
  *
