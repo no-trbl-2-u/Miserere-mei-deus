@@ -271,7 +271,7 @@ describe('the Beaconward\'s moves (at the Stone Gate\'s level)', () => {
     it('He Lights It From His Piece: INFERNO 4 on both', () => {
         const res = foeTurn(at('He Lights It From His Piece', 3));
         expect(res.events).toContainEqual({ kind: 'enemy-rider', rider: 'inferno-both', amount: 4 });
-        expect(res.next.program?.el?.infShared).toBe(4);
+        expect(res.next.program?.el).toMatchObject({ infFoe: 4, infSelf: 4 });
     });
 });
 

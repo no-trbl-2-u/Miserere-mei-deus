@@ -23,7 +23,7 @@
  * dealt or taken, empty discard and EXILE, the played card alone in hand.
  * The PRIMED state: the foe holds 3 of every status a line reads (INFERNO,
  * BLIZZARD, STORM, FROZEN, MERCY) at three quarters of its VITAE; you hold half
- * your VITAE, 3 GUARD, 3 THORNS, 3 INFERNO on you alone, 3 VITAE lost, taken,
+ * your VITAE, 3 GUARD, 3 THORNS, 3 INFERNO on you, 3 VITAE lost, taken,
  * dealt and healed this turn, a Curse and three more cards in hand, and cards
  * in discard and EXILE for the lines that move them.
  */
@@ -291,7 +291,7 @@ function snapshot(s: CombatEncounterState): Record<string, number> {
         reflectOnAttack: l.spikes.reflectOnAttack ?? 0,
         thornsDouble: l.spikes.thornsDoubleRound ?? 0,
         guardHold: l.spikes.guardHoldRound ?? 0,
-        infFoe: l.el.infShared + l.el.infFoe,
+        infFoe: l.el.infFoe,
         infSelf: l.el.infSelf,
         blizzard: l.el.blizzard,
         storm: l.el.storm,
@@ -578,7 +578,7 @@ export function renderFreeLinesReport(report: FreeLineReport): string {
         '',
         '- The fighter is level 1 with heart, body and mind at 5 and nothing worn; the foe is a 200 VITAE practice dummy. Every number below is what the engine did at those stats.',
         '- **Empty state:** turn 1, full VITAE, no statuses on either side, nothing dealt or taken, empty discard and EXILE, the played card alone in hand.',
-        '- **Primed state:** the foe holds 3 INFERNO, 3 BLIZZARD, 3 STORM, FROZEN and 3 MERCY at three quarters of its VITAE; you hold half your VITAE, 3 GUARD, 3 THORNS and 3 INFERNO on you alone, have lost, taken, dealt and healed 3 VITAE this turn, and hold a Curse and three more cards in hand with cards in discard and EXILE.',
+        '- **Primed state:** the foe holds 3 INFERNO, 3 BLIZZARD, 3 STORM, FROZEN and 3 MERCY at three quarters of its VITAE; you hold half your VITAE, 3 GUARD, 3 THORNS and 3 INFERNO on you, have lost, taken, dealt and healed 3 VITAE this turn, and hold a Curse and three more cards in hand with cards in discard and EXILE.',
         `- **Grey yardstick** (best of Blow, Ward and A Plain Word at the same fighter): DEAL ${g.deal}, GUARD ${g.guard}, VULNERABLE ${g.vulnerablePct}% for ${g.vulnerableTurns} turn${g.vulnerableTurns === 1 ? '' : 's'}.`,
         '- A Global\'s FREE line puts it in play; its row shows what its trigger does once (a turn start, or a SACRIFICE of 3), and a Curse trigger is not probed.',
         '- **NOTHING (empty state):** the line did nothing in the empty state (a refusal counts). **NOTHING (empty and primed):** it did nothing in either state.',

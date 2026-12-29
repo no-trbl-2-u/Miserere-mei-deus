@@ -29,6 +29,7 @@ import {
 import { initProgramLedger } from '../../Combat/combat.card-program';
 import { scaleMoveNumber } from '../../Combat/combat.threat';
 import { riderAfterPlay } from '../../Combat/combat.enemy-riders';
+import { initProgramLedger } from '../../Combat/combat.card-program';
 import type { CombatEncounterState, CombatManaDie } from '../../Combat/combat.encounter.types';
 
 const rng = (): number => 0.5;
@@ -190,6 +191,11 @@ describe('the Float-Eye\'s riders', () => {
         expect(after.state.enemyRiders?.lengthenStatus).toBeUndefined();
         // A second status is not lengthened.
         expect(riderAfterPlay(after.state, after.state).events).toEqual([]);
+        // INFERNO has no timer, so it lands with 1 more; INFERNO on you does not spend the rider.
+        const base = initProgramLedger();
+        const burn = (el: Partial<typeof base.el>) => riderAfterPlay(next, { ...next, program: { ...base, el: { ...base.el, ...el } } }).state;
+        expect([burn({ infFoe: 3 }).program!.el.infFoe, burn({ infFoe: 3 }).enemyRiders?.lengthenStatus]).toEqual([4, undefined]);
+        expect([burn({ infSelf: 3 }).program!.el.infSelf, burn({ infSelf: 3 }).enemyRiders?.lengthenStatus]).toEqual([3, 1]);
     });
 
     it('Shut Lid: a status with no timer gains 1 on its number instead', () => {
