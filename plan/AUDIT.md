@@ -162,47 +162,53 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-28: fixed: new cases assert the sign's label, `accessibilityHint` and `expanded` state, and that the slip is announced once and not repeated in the sign's label; dropping the hint or expanded state, announcing twice, or adding the slip's words to the sign label each fail.
 
-### [ ] [process] `useSkillHold.ts:92`: The 200 ms JS timer and the native Tap `maxDuration(200)` use different clocks; a tap released at… (PR #2448 review, 2026-12-27)
+### [x] [process] `useSkillHold.ts:92`: The 200 ms JS timer and the native Tap `maxDuration(200)` use different clocks; a tap released at… (PR #2448 review, 2026-12-27)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2448 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2448#issuecomment-8110358543). `axiomancer-mobile/components/combat/encounter/useSkillHold.ts:92`: [control] The 200 ms JS timer and the native Tap `maxDuration(200)` use different clocks; a tap released at about 150-200 ms can lose the race, flash "Let go early", then have `onTap` close the details. No test covers this order.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a press let go within 80 ms of the 200 ms timer now counts as a tap that lost the race and opens the details; three tests in CombatBoard.signature-hold.test.tsx fail without it.
 
-### [ ] [tests] `CombatBoard.signature-hold.test.tsx:131`: A6 "full hold spends once" calls the gesture handlers by hand; the real `LongPress` config… (PR #2448 review, 2026-12-27)
+### [x] [tests] `CombatBoard.signature-hold.test.tsx:131`: A6 "full hold spends once" calls the gesture handlers by hand; the real `LongPress` config… (PR #2448 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2448 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2448#issuecomment-8110358543). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.signature-hold.test.tsx:131`: [tests] A6 "full hold spends once" calls the gesture handlers by hand; the real `LongPress` config (`minDuration`, `maxDistance` / `SKILL_HOLD_DRIFT`) is never rendered or tested.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a test reads the real LongPress config (minDuration, maxDistance, tap maxDuration) and fails if SKILL_HOLD_DRIFT changes.
 
-### [ ] [tests] `CombatBoard.signature-hold.test.tsx:150`: The "slides off" case only calls `onFinalize`; no finger moves, so sliding off and the 22-point… (PR #2448 review, 2026-12-27)
+### [x] [tests] `CombatBoard.signature-hold.test.tsx:150`: The "slides off" case only calls `onFinalize`; no finger moves, so sliding off and the 22-point… (PR #2448 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2448 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2448#issuecomment-8110358543). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.signature-hold.test.tsx:150`: [tests] The "slides off" case only calls `onFinalize`; no finger moves, so sliding off and the 22-point drift are not exercised.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a test applies the config's maxDist to a 21 and a 23 point slide; it fails if maxDistance changes. Jest does no real pointer tracking, so the platform's own drift detection stays unexercised.
 
-### [ ] [finding] `CombatBoard.tsx:1360`: `stageFromHand` decides 'stand' from `cardStuck` alone, but the grey face and tag (`stuckOf`, line… (PR #2442 review, 2026-12-27)
+### [x] [finding] `CombatBoard.tsx:1360`: `stageFromHand` decides 'stand' from `cardStuck` alone, but the grey face and tag (`stuckOf`, line… (PR #2442 review, 2026-12-27)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2442 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2442#issuecomment-8109763982). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1360`: [a1:logic][control] `stageFromHand` decides 'stand' from `cardStuck` alone, but the grey face and tag (`stuckOf`, line 1665) wait for `vm.diceRolled && diceLanded`. Before the roll and during the tumble a refused card is not grey and has no tag, so a second tap returns silently and a drop stands it with no reason shown.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed on main already: stageFromHand returns early unless vm.diceRolled && diceLanded (commit 5fe641057); the test 'dropped into play while the dice are still tumbling' in CombatBoard.grey-card.test.tsx pins it.
 
-### [ ] [tests] `CombatBoard.S1-board.test.tsx:148`: The edit only deletes the `combat-dead-tray` assertions, so the remaining cases pass on the old… (PR #2442 review, 2026-12-27)
+### [x] [tests] `CombatBoard.S1-board.test.tsx:148`: The edit only deletes the `combat-dead-tray` assertions, so the remaining cases pass on the old… (PR #2442 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2442 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2442#issuecomment-8109763982). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.S1-board.test.tsx:148`: [tests] The edit only deletes the `combat-dead-tray` assertions, so the remaining cases pass on the old code. A21 is pinned only by a text regex in `CombatBoard.dice-shelf.test.tsx`. Not the only A21 test, so MED.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: new tests pin the dead tray copy keys and that neither tray renders combat-dead-tray; they fail with a stray combat-dead-tray added.
 
-### [ ] [tests] `CombatBoard.dice-shelf.test.tsx:52`: The five-dice claim (closer together from 390, a second shelf below) is not pinned. (PR #2442 review, 2026-12-27)
+### [x] [tests] `CombatBoard.dice-shelf.test.tsx:52`: The five-dice claim (closer together from 390, a second shelf below) is not pinned. (PR #2442 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2442 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2442#issuecomment-8109763982). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.dice-shelf.test.tsx:52`: [tests] The five-dice claim (closer together from 390, a second shelf below) is not pinned. The tests check four dice at gap 14, and five dice only for presence and width.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: five-dice tests pin the second shelf and the board render; the 'closer together from 390' wording was wrong (it is from about 430), the tests pin the real behaviour.
 
 ### [x] [finding] `CombatEncounterPanel.tsx:1469`: Drag ghost greys without the `diceLanded` gate the hand fan uses, so it can go grey mid-tumble; its… (PR #2441 review, 2026-12-27)
 - category: finding
@@ -212,26 +218,29 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-27: fixed: the board tells the panel when the dice land (`onDiceLanded`), and the drag ghost greys only then; a test in `CombatEncounterPanel.drag-commits.test.tsx` fails without it. The ghost tag still reads `cardStuck`, so a stuck ghost names its reason.
 
-### [ ] [tests] `CombatBoard.grey-card.test.tsx:72`: The engine sweep never sets a foe card-limit; the `shutBy: 'limit'` branch and its tag are checked… (PR #2441 review, 2026-12-27)
+### [x] [tests] `CombatBoard.grey-card.test.tsx:72`: The engine sweep never sets a foe card-limit; the `shutBy: 'limit'` branch and its tag are checked… (PR #2441 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2441 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2441#issuecomment-8109713461). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.grey-card.test.tsx:72`: [tests] The engine sweep never sets a foe card-limit; the `shutBy: 'limit'` branch and its tag are checked only on a hand-built `play` object.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: tests set a foe card-limit (enemyRiders curfew) across all trays and pin shutBy 'limit', its tag and the stand verdict; they fail with the limit branch off.
 
-### [ ] [tests] `CombatBoard.nothing-to-discard.test.tsx:122`: The dragged-card ghost path in `CombatEncounterPanel.tsx` is untested, though the PR body and A19… (PR #2440 review, 2026-12-27)
+### [x] [tests] `CombatBoard.nothing-to-discard.test.tsx:122`: The dragged-card ghost path in `CombatEncounterPanel.tsx` is untested, though the PR body and A19… (PR #2440 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2440 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2440#issuecomment-8108226503). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:122`: [tests] The dragged-card ghost path in `CombatEncounterPanel.tsx` is untested, though the PR body and A19 claim it. The test mounts `<CardTag>` alone and never renders the ghost block, so removing `<CardTag>` or the `struck` prop from the ghost would still pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a test mounts CombatEncounterPanel, drags a card and checks the ghost carries the tag and the struck DISCARD; it fails without either.
 
-### [ ] [tests] `CombatBoard.nothing-to-discard.test.tsx:109`: A19's "only when" is checked on the board path only. (PR #2440 review, 2026-12-27)
+### [x] [tests] `CombatBoard.nothing-to-discard.test.tsx:109`: A19's "only when" is checked on the board path only. (PR #2440 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2440 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2440#issuecomment-8108226503). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:109`: [tests] A19's "only when" is checked on the board path only. The three negative cases override `play.paidDiscard` by hand, so they prove the board hides the mark for that input, not the engine's decision. No negative case covers the ghost.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: board and ghost cases now use the engine's own paidDiscard, plus a ghost negative; they fail when paidDiscard is forced.
 
 ### [x] [tests] `givers.test.ts:21`: The only file check is `fs.existsSync`, so the old copy of `host.webp` would still pass. (PR #2335 review, 2026-12-27)
 - category: tests
@@ -249,19 +258,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-28: fixed: givers.test.ts now checks lighthouse-keeper.webp is a 640x640 VP8X webp with alpha, differs from keepers/host.webp, and that its provenance entry names the master and a sha256.
 
-### [ ] [tests] `altarpiece.test.ts:62`: A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover… (PR #2439 review, 2026-12-27)
+### [x] [tests] `altarpiece.test.ts:62`: A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover… (PR #2439 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2439 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2439#issuecomment-8107625565). `axiomancer-mobile/components/character/__tests__/altarpiece.test.ts:62`: [tests] A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover a 300-high page with one chip row and one chip row at the phone sizes. No test passes more effects than fit, and `levelup-fit-e2e.mjs` runs with no effects.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: character-altarpiece.test.tsx mounts 12 effects and checks the chips wrap inside a ScrollView that is not disabled; it fails without flexWrap. Real overflow height still needs a browser.
 
-### [ ] [tests] `run-driver.test.ts:258`: `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what… (PR #2426 review, 2026-12-27)
+### [x] [tests] `run-driver.test.ts:258`: `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what… (PR #2426 review, 2026-12-27)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `axiomancer-mobile/sim/run-driver.test.ts:258`: [tests] `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what that came to, once" case passes on the merge base too, and it is one of the two things A16 names.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: not reproducible as a gap: the PR changed the driver path with no change in behaviour, so no test can fail on the merge base; the test fails when temper is removed in run-screens.ts (manaFaces 4 against 3).
 
 ### [ ] [tests] `PR body:37`: A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or… (PR #2426 review, 2026-12-27)
 - category: tests
@@ -276,6 +287,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2434 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2434#issuecomment-8105522950). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:68`: [tests][control] The largest-text-size test is could-not-fail (the old lines also had no `numberOfLines`) and jest cannot measure clipping; it is the only proof of the ticked "neither line is cut" half of the acceptance line.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-29: looked at and left open: jest cannot measure text clipping; needs a rendered check in a browser at the largest text size.
 
 ### [ ] [tests] `settings.engine.test.ts:32`: The ticked "neither old sentence is left in the app or its docs" names a test that only asserts the… (PR #2434 review, 2026-12-27)
 - category: tests
