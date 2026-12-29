@@ -2,7 +2,7 @@
  * The board says what it does: the pane half (phase BC1).
  *
  *   · A1: your INFERNO's chip shows its caption (`combat-self-burn`) and its
- *     a11y line says it lasts the combat;
+ *     a11y line says it drops by 1 each turn;
  *   · A2: a self tick floats with its cause, `INFERNO −4`;
  *   · A8: the enemy float layer sits on the foe's figure, not under the crest;
  *   · A10: two ticks in one batch float as two labelled numbers in two
@@ -63,9 +63,9 @@ describe('your INFERNO chip (A1)', () => {
     it('renders the caption and an a11y line with no "0 turns left"', () => {
         const { tree } = withAllProviders(<EffectChips effects={[chip]} />);
         render(tree);
-        expect(screen.getByTestId('combat-self-burn').props.children).toBe('YOUR INFERNO −4 each turn');
+        expect(screen.getByTestId('combat-self-burn').props.children).toBe('YOUR INFERNO −4 next turn');
         const a11y: string = screen.getByTestId('combat-effect-weather-your-inferno').props.accessibilityLabel;
-        expect(a11y).toMatch(/lasts the combat/);
+        expect(a11y).toMatch(/drops by 1 each turn/);
         expect(a11y).not.toMatch(/0 turns left/);
     });
 
