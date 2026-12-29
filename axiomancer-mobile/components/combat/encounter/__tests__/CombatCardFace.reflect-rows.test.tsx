@@ -8,6 +8,7 @@ import React from 'react';
 import { describe, expect, it } from '@jest/globals';
 import { render, screen } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
+import { cardLibrary } from '@mechanics';
 
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
@@ -15,16 +16,16 @@ import {
     PAID_LINE_LEADING, PAID_LINE_MEASURED_FLOOR, paidLineCube, paidLineLead, paidLinePrintedRoom, paidLinePrintedRows,
 } from '@/state/presenters/paid-line.engine';
 
-const REFLECT_CARDS = [
-    'df-p-04a', 'df-p-04a+', 'df-p-04a++', 'df-p-09b', 'df-p-09b+', 'df-p-09b++', 'df-e-03b', 'df-e-03b+', 'df-e-08b', 'df-e-08b+',
-];
+const idOf = (name: string) => cardLibrary.find((c) => c.name === name)!.id;
+const REFLECT_CARDS = ([['Mirror Barb', 3], ['Riposte', 3], ['Turn the Blow', 2], ['Polished Shell', 2]] as const)
+    .flatMap(([name, levels]) => ['', '+', '++'].slice(0, levels).map((up) => [`${name}${up}`, `${idOf(name)}${up}`]));
 const FACES: [number, number][] = [[80, 118], [92, 135], [100, 147], [111, 163], [112, 165], [120, 176]];
 /** The small face's ledger height, in px. */
 const LEDGER_H = 42;
 
 describe.each(FACES)('a %ix%i face', (width, height) => {
-    it.each(REFLECT_CARDS)('%s prints its whole REFLECT line', (id) => {
-        const [card] = rewardCardVMs([id]);
+    it.each(REFLECT_CARDS)('%s prints its whole REFLECT line', (_name, id) => {
+        const [card] = rewardCardVMs([id!]);
         render(withAllProviders(<CombatCardFace card={card!} width={width} height={height} />).tree);
         const line = screen.getByTestId('combat-card-face-paid-line');
         const size = StyleSheet.flatten(line.props.style).fontSize as number;
