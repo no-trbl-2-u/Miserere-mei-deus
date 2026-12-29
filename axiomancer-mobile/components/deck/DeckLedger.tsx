@@ -15,7 +15,7 @@ import { DeckCardDetail } from '@/components/deck/DeckCardDetail';
 import { DeckGroupHeading, DeckSummaryHeader } from '@/components/deck/DeckSummaryHeader';
 import { DeckThumb } from '@/components/deck/DeckThumb';
 import type { DeckCardVM, DeckViewModel } from '@/state/presenters/deck.engine';
-import { TYPE_ROLES } from '@/theme/axm';
+import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
 /** The two columns' type. */
@@ -46,10 +46,11 @@ export function DeckLedger({ vm }: { vm: DeckViewModel }) {
 
 function Row({ card, open, onPress }: { card: DeckCardVM; open: boolean; onPress: () => void }) {
     const styles = useStyles();
+    const bone = card.cardType === 'curse';
     return (
         <View style={styles.wrap} testID={`deck-row-${card.cardId}`}>
             <Pressable
-                style={styles.row}
+                style={[styles.row, bone && styles.boneRow]}
                 onPress={onPress}
                 accessibilityRole="button"
                 accessibilityLabel={card.a11yLabel}
@@ -61,19 +62,19 @@ function Row({ card, open, onPress }: { card: DeckCardVM; open: boolean; onPress
                 <DeckThumb card={card} style={styles.thumb} />
                 <View style={styles.words}>
                     <View style={styles.nameRow}>
-                        <Text style={styles.name}>{card.name}</Text>
-                        {card.count > 1 && <Text style={styles.count}>×{card.count}</Text>}
+                        <Text style={[styles.name, bone && styles.boneText]}>{card.name}</Text>
+                        {card.count > 1 && <Text style={[styles.count, bone && styles.boneText]}>×{card.count}</Text>}
                     </View>
                     <View style={styles.columns}>
                         <View style={styles.column}>
-                            <Text style={styles.noDie} testID={`deck-no-die-${card.cardId}`}>{card.freeText}</Text>
+                            <Text style={[styles.noDie, bone && styles.boneText]} testID={`deck-no-die-${card.cardId}`}>{card.freeText}</Text>
                         </View>
                         <View style={styles.die}>
                             {card.paidText !== null && <StanceCube color={card.stanceColor} size={DECK_ROW.die} />}
                         </View>
                         <View style={styles.column}>
                             {card.paidText !== null && (
-                                <Text style={styles.withDie} testID={`deck-with-die-${card.cardId}`}>{card.paidText}</Text>
+                                <Text style={[styles.withDie, bone && styles.boneText]} testID={`deck-with-die-${card.cardId}`}>{card.paidText}</Text>
                             )}
                         </View>
                     </View>
@@ -111,4 +112,7 @@ const useStyles = makeStyles((AXM) => ({
     noDie: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: LINE_SIZE, lineHeight: LINE_H, color: AXM.bone },
     withDie: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: LINE_SIZE, lineHeight: LINE_H, color: AXM.parchment },
     detail: { paddingHorizontal: DECK_ROW.side, paddingTop: 4, paddingBottom: 14 },
+    // A Curse's row is a bone card, its words in ink.
+    boneRow: { backgroundColor: HUE.curseBone },
+    boneText: { color: HUE.curseInk },
 }));

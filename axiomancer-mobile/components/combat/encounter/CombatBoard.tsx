@@ -58,7 +58,7 @@ import { compactFree } from './free-value';
 export { compactFree };
 import { drawnFreeFace, FreeFaceMark, MARK_OVERHANG_LARGE } from './FreeFaceMark';
 import { HourglassMark } from './EffectMarks';
-import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, struckDiscard, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
+import { largePaidLineSize, paidLineCube, paidLineFaceFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, struckDiscard, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_LEDGER_H, PAID_FACE_BORDER, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
 import type { PaidPill } from '@/state/presenters/free-face.engine';
 import type { GlyphKeyword } from '@/state/presenters/keyword-glyph.engine';
 import { KeywordGlyph } from '@/components/keyword-glyphs';
@@ -2275,10 +2275,6 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
     );
 }
 
-/** The small face's ledger height: three rows of the PAID line and its padding.
- *  Fixed, so every card's art is the same size however long its line. */
-const SMALL_LEDGER_H = 42;
-
 /** The die cube's edge on the large face. */
 const LARGE_CUBE = 20;
 /** The free pill's glyph size, small and large face. */
@@ -2388,6 +2384,8 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     // A two-keyword or "PAID with other numbers" FREE line wears its own mark in the pill's place.
     const mark = drawnFreeFace(f.freeFace);
     const paidPills = f.freeFace && 'pills' in f.freeFace ? f.freeFace.pills : undefined;
+    // A Curse wears the Bone look: ink on bone, the painting in a dark window.
+    const bone = card.cardType === 'curse';
     // The card's own colour: the pill's ring and glyph match the frame.
     const cardInk = f.inert ? AXM.ash : (accent ?? band);
     // The ledger ink: the armed read tint, else parchment. The one armed
@@ -2395,14 +2393,15 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     // `AXM.bone` are both greys that read near-illegible as the PAID line's
     // body text (plain "DEAL 5" at 10px); neither may reach the words.
     const legibleAccent = accent && accent !== AXM.bone && accent !== HUE.stoneGrey ? accent : undefined;
-    const ledgerInk = legibleAccent ?? AXM.parchment;
+    const ledgerInk = bone ? HUE.curseInk : legibleAccent ?? AXM.parchment;
+    const glyphInk = bone ? HUE.curseInk : legibleAccent;
     // Every face prints the whole PAID line. The small face wraps it to three rows
-    // at 10pt (`paidLineFit` shrinks a line too long for that); the large face
-    // prints it bigger and lets it wrap.
+    // at 10pt (`paidLineFaceFit` shrinks a line too long for that, and lets the
+    // smaller type take the rows the ledger then holds); the large face prints it
+    // bigger and lets it wrap.
     const ledgerCube = large ? LARGE_CUBE : paidLineCube(width < NARROW_FACE_W);
-    const paidSize = large
-        ? largePaidLineSize(width)
-        : paidLineFit({ width, line: f.paidLine, mode: cardText, lead: paidLineLead(ledgerCube), measured: width < HAND_CARD_W }).size;
+    const smallFit = large ? null : paidLineFaceFit({ width, line: f.paidLine, mode: cardText, lead: paidLineLead(ledgerCube), measured: width < HAND_CARD_W, border: Platform.OS === 'web' ? 1 : PAID_FACE_BORDER });
+    const paidSize = smallFit?.size ?? largePaidLineSize(width);
     const paidRowH = Math.round(paidSize * PAID_LINE_LEADING);
     // A face too narrow for the hand card's name column (the Spoils tiles) trims the band's
     // side chrome and the name's size so the longest Act 1 name still fits one line.
@@ -2412,7 +2411,8 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     // every card of a size and pill state.
     const hasPill = hasFree || !!f.isGlobal;
     const bandH = nameBandHeight(large, narrow, hasPill);
-    const ledgerH = large ? 60 : SMALL_LEDGER_H;
+    // Fixed, so every small card's art is the same size however long its line.
+    const ledgerH = large ? 60 : PAID_LEDGER_H;
     // A Global wears a GLOBAL plate where the FREE pill sits.
     // The drop shadow is STANCE-coloured. It is
     // applied inline on `faceOuter` rather than in the static style, because
@@ -2430,8 +2430,8 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     // The name draws on one line; a name too long for its column steps its font down to fit.
     const nameSize = plateNameSize(card.name, width, large, narrow, large ? rarLabel : '');
     return (
-        <View style={[styles.faceOuter, { width, height, shadowColor: accent ?? band }]}>
-            <View style={[styles.faceCard, { borderColor: accent ?? band }]}>
+        <View style={[styles.faceOuter, bone && styles.boneGround, { width, height, shadowColor: accent ?? band }]}>
+            <View style={[styles.faceCard, bone && styles.boneGround, { borderColor: accent ?? (bone ? HUE.curseInk : band) }]} testID={bone ? 'combat-card-face-bone' : undefined}>
                 {/* ① NAME BAND — horizontal blackletter on solid ink, one line, shrunk to fit.
                     A fanned card's name runs on under its right-hand neighbour;
                     the tap reads it whole. When the free pill sits over the
@@ -2440,6 +2440,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                 <View
                     style={[
                         styles.plateBand,
+                        bone && styles.boneGround,
                         narrow && styles.plateBandNarrow,
                         { height: bandH },
                         hasPill ? { paddingTop: large ? FREE_PILL_BAND_PAD_LARGE : FREE_PILL_BAND_PAD } : null,
@@ -2461,7 +2462,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         testID="combat-card-face-rarity-a11y"
                     />
                     <Text
-                        style={[styles.plateName, large && styles.plateNameLarge, narrow && styles.plateNameNarrow, { fontSize: nameSize }]}
+                        style={[styles.plateName, large && styles.plateNameLarge, narrow && styles.plateNameNarrow, bone && styles.boneText, { fontSize: nameSize }]}
                         numberOfLines={1}
                         allowFontScaling={false}
                         testID="combat-card-face-name"
@@ -2474,7 +2475,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         column on "UNCOMMON" would clip the name. */}
                     {large ? (
                         <Text
-                            style={[styles.plateRarityLabel, { color: rarColor }]}
+                            style={[styles.plateRarityLabel, { color: bone ? HUE.curseInk : rarColor }]}
                             numberOfLines={1}
                             allowFontScaling={false}
                             testID="combat-card-face-rarity"
@@ -2485,7 +2486,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                 </View>
                 {/* ② ART PLATE — seamless: no mat, no frame, no rules; no wash,
                     no scrim. Inert cards grey the plate. */}
-                <View style={styles.plateArtWrap} pointerEvents="none" testID="combat-card-face-art">
+                <View style={[styles.plateArtWrap, bone && styles.boneWindow]} pointerEvents="none" testID="combat-card-face-art">
                     <View style={styles.plateArtFrame} testID="combat-card-face-art-frame">
                         <Image
                             accessible={false}
@@ -2511,7 +2512,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                     needs. A Global's duration is not on the face. */}
                 {large ? (
                     <View
-                        style={[styles.plateLedger, styles.plateLedgerLarge, { minHeight: ledgerH }]}
+                        style={[styles.plateLedger, styles.plateLedgerLarge, bone && styles.boneGround, { minHeight: ledgerH }]}
                         pointerEvents="none"
                         testID="combat-card-face-ledger"
                     >
@@ -2523,13 +2524,13 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                                 </View>
                             )}
                             <View style={styles.paidColumn}>
-                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
+                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={glyphInk} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
                             </View>
                         </View>
                     </View>
                 ) : (
                     <View
-                        style={[styles.plateLedger, styles.plateLedgerSmall, { height: ledgerH }]}
+                        style={[styles.plateLedger, styles.plateLedgerSmall, bone && styles.boneGround, { height: ledgerH }]}
                         pointerEvents="none"
                         testID="combat-card-face-ledger"
                     >
@@ -2542,7 +2543,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                                 </Text>
                             </View>
                         )}
-                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
+                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={glyphInk} rows={smallFit?.cap ?? PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
                     </View>
                 )}
                 {children}
@@ -2849,7 +2850,7 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     greyDimmed: { opacity: 0.6 },
     greyWash: { position: 'absolute', top: GREY_REACH, left: GREY_REACH, right: GREY_REACH, bottom: GREY_REACH, backgroundColor: AXM.ash, opacity: 0.35, borderRadius: 6 },
     // The tag sits on the picture, just over the die line it is about, the card's own width.
-    cardTag: { position: 'absolute', left: 0, right: 0, bottom: SMALL_LEDGER_H + 2, backgroundColor: AXM.blood, paddingVertical: 3, paddingHorizontal: 4 },
+    cardTag: { position: 'absolute', left: 0, right: 0, bottom: PAID_LEDGER_H + 2, backgroundColor: AXM.blood, paddingVertical: 3, paddingHorizontal: 4 },
     cardTagText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 12, lineHeight: 15, color: HUE.black, textAlign: 'center' },
     typeTag: {
         position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center',
@@ -2953,6 +2954,10 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // Isolated, so the foil blends with the painting and nothing behind the card.
     plateArtFrame: { flex: 1, overflow: 'hidden', isolation: 'isolate' },
     plateInertWash: { ...StyleSheet.absoluteFillObject, backgroundColor: AXM.backdrop },
+    // The Bone look: the bone ground, its ink, and the dark window's margin.
+    boneGround: { backgroundColor: HUE.curseBone },
+    boneText: { color: HUE.curseInk },
+    boneWindow: { paddingHorizontal: 5, backgroundColor: HUE.curseBone },
     // ③ The PAID line — die cube then one line of text, solid ground, no rule.
     plateLedger: {
         flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6, gap: 5,

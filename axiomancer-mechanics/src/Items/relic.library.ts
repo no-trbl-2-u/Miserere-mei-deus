@@ -66,7 +66,7 @@ const ELEMENTALIST_SIGNET: Equipment = {
 const ELEMENTALIST_BROOCH: Equipment = {
     id: 'relic-elementalist-brooch',
     name: "Elementalist's Brooch",
-    description: "+5 Mind while worn. Grants Kindle the Gale: turn the foe's own INFERNO into STORM. INFERNO that burns you too stays.",
+    description: "+5 Mind while worn. Grants Kindle the Gale: turn the foe's INFERNO into STORM.",
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'mind', value: 5 }],

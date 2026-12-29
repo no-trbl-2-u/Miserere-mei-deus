@@ -9,7 +9,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { cardLibrary, lookupEffect, paidFaceLine } from '@mechanics';
 import {
-    PAID_CAPS_SPACING, PAID_FACE_ADVANCE, PAID_LINE_FLOOR, PAID_LINE_MEASURED_FLOOR, PAID_LINE_ROWS, PAID_LINE_SIZE, paidLineCube, paidLineFit, paidLineLead, paidLineRoom, paidLineRows, paidLineRuns,
+    PAID_CAPS_SPACING, PAID_FACE_ADVANCE, PAID_LINE_FLOOR, PAID_LINE_MEASURED_FLOOR, PAID_LINE_ROWS, PAID_LINE_SIZE, PAID_LEDGER_H, PAID_LINE_LEADING, paidLineCube, paidLineFaceFit, paidLineFit, paidLineLead, paidLinePrintedRows, paidLineRoom, paidLineRows, paidLineRuns,
 } from '@/state/presenters/paid-line.engine';
 import { programHeadline } from '@/state/presenters/card-program.engine';
 
@@ -97,6 +97,39 @@ describe('paidLineFit', () => {
         expect(paidLineRows('DEAL 5', 10, 107)).toBe(1);
         expect(paidLineRows('SUPERCALIFRAGILISTICEXPIALIDOCIOUSLYLONGWORD', 10, 40)).toBeGreaterThan(1);
     });
+});
+
+describe('paidLineFaceFit on the hand card', () => {
+    const lineOf = (name: string) => paidFaceLine(cardLibrary.find((c) => c.name === name)!, lookupEffect);
+    const fit = (line: string) => paidLineFaceFit({ width: HAND_W, line, lead: LEAD });
+
+    it.each([['Mirror Barb'], ['Riposte']])('%s is cut off at the full size, so it shrinks until every row stands in the ledger', (name) => {
+        const line = lineOf(name);
+        expect(paidLinePrintedRows(line, PAID_LINE_SIZE, HAND_W, LEAD).rows).toBeGreaterThan(PAID_LINE_ROWS);
+        const { size, cap } = fit(line);
+        expect(size).toBe(8.5);
+        const { rows } = paidLinePrintedRows(line, size, HAND_W, LEAD);
+        expect(rows).toBeLessThanOrEqual(cap!);
+        expect(rows * Math.round(size * PAID_LINE_LEADING)).toBeLessThanOrEqual(PAID_LEDGER_H);
+    });
+
+    it('a line that already prints in three rows keeps the size it had', () => {
+        for (const card of cardLibrary) {
+            const line = paidFaceLine(card, lookupEffect);
+            const plain = paidLineFit({ width: HAND_W, line, lead: LEAD });
+            if (paidLinePrintedRows(line, plain.size, HAND_W, LEAD).rows <= PAID_LINE_ROWS) expect(fit(line)).toEqual(plain);
+        }
+    });
+
+    it.each<[number, 'words' | 'glyphs']>([[92, 'words'], [HAND_W, 'words'], [HAND_W, 'glyphs'], [140, 'words']])(
+        'a %ipx face in %s never shrinks a line under its floor to make it fit', (width, mode) => {
+            const lead = paidLineLead(paidLineCube(width < 112));
+            const floor = width < HAND_W ? PAID_LINE_MEASURED_FLOOR : PAID_LINE_FLOOR;
+            for (const card of cardLibrary) {
+                const line = paidFaceLine(card, lookupEffect);
+                expect(paidLineFaceFit({ width, line, mode, lead, measured: width < HAND_W }).size).toBeGreaterThanOrEqual(floor);
+            }
+        });
 });
 
 describe('programHeadline: a multiple of a board number', () => {

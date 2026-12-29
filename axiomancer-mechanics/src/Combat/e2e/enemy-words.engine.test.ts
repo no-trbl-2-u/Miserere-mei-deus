@@ -268,11 +268,11 @@ describe('SCOUR', () => {
         expect(r.state.enemy.effects).toEqual([]);
     });
 
-    it('a both-sides INFERNO leaves you your half', () => {
+    it('it strips the INFERNO on it and leaves the INFERNO on you', () => {
         const s = stacked();
-        const r = foeTurn({ ...s, program: { ...s.program!, leechTurns: 0, leechPotency: 0, el: { ...initElementState(), infShared: 4 } } });
+        const r = foeTurn({ ...s, program: { ...s.program!, leechTurns: 0, leechPotency: 0, el: { ...initElementState(), infFoe: 4, infSelf: 2 } } });
         expect(words(r.events).find(e => e.op === 'stripped')?.stripped).toEqual(['INFERNO']);
-        expect(r.state.program!.el.infShared).toBe(0);
+        expect(r.state.program!.el.infFoe).toBe(0);
         expect(r.state.program!.el.infSelf).toBe(2);
     });
 
