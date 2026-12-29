@@ -64,6 +64,13 @@
 - choice (T's design call): A, a taller ledger (42 to 60 px, five rows at 10 px; the art loses 18 px; tried on Spit Fire, Brimming, Raised Stakes only). B, keep three rows and shrink: those three need 6.5, 8.5 and 6.5 px, under the 8 px floor.
 - next: after T picks, fix the face and replace the estimate with a check that fails on a face that really cuts.
 
+### [ ] [content] Half-upgraded Blood Price misses the Creditor's band under the new LEECH (346.4, 2026-12-29)
+- category: content
+- impact: 3
+- ease: 4
+- detail: shipped setting, 6000 fights, seeds 1 and 10001. Plain went 26.6% and 26.6% to 21.5% and 21.0% (band: 25% or less); half-upgraded 53.4% and 53.6% to 48.9% and 48.7% (band: over 50%). No test holds the band strictly; no number changed.
+- next: T's call, at 321.13, where T tunes the Creditor.
+
 ### [ ] [ci] `pr-resolve`'s agent merge can drop a PR's own hunks (#2493, #2495, #2501, 2026-12-29)
 - category: ci
 - impact: 8
