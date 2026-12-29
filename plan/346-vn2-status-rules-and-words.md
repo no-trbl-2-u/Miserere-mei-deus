@@ -189,7 +189,7 @@ One, with its default above: three wordings (#3).
 
 Measure: 21 open · 0 closed · next A22
 
-- [ ] **346.1** The lane bots' numbers before the change · S · closes A1 · needs 345.2
+- [ ] **346.1** The lane bots' numbers before the change · S · closes A1 · needs —
   - alias: VN2a
   - 300 runs a lane, one retry, decks built in play; a report under `docs/reports/sim/`.
 - [ ] **346.2** "=" becomes "1×" on 18 cards · M · closes A2 · needs —
