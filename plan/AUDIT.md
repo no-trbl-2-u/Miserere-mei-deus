@@ -48,6 +48,89 @@
 
 ## Pending
 
+### [ ] [finding] `CombatBoard.tsx:1602`: On the unstaged `play` path (verdict `play`, no die can power the card), the card being played is… (PR #2512 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2512 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2512#issuecomment-8188012582). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1602`: [a1:logic][control] On the unstaged `play` path (verdict `play`, no die can power the card), the card being played is not in `stagedSet`, so `fan` keeps it. It takes a slot in the spread (`n`) and shows as a grey "cannot be discarded" card, while the prompt names it as the card being paid for. Exclude `ask.uid` from `fan` when it is not staged.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [content] measured drift: 2 cells moved, ea6dd7296 to c28187f77
+- issue: #2513
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run of 2026-12-29 moved these past the thresholds (`docs/reports/measured/history.jsonl`, `latest.md`):
+  | fight | deck | spread | metric | before | after |
+  |---|---|---|---|---|---|
+  | bw-k2/saint-beneath | defender | even | winRate | 66% | 80% |
+  | bw-k2/saint-beneath | defender | body-mind | winRate | 67% | 78% |
+- commits: in `ea6dd7296..c28187f77`, these touched `axiomancer-mechanics/src/`:
+  - 1b135e5aa test(combat): hold every bot to handing the engine its discard (346.8)
+  - 601753db4 fix(combat): a hand card's PAID line is sized by its real letters (346.8)
+  - bb72f897d measured: the Chapter 2-4 search record under the new LEECH and SHOCK
+  - 599caec1b rules: the lengthened next status covers BLIZZARD and STORM (346.4)
+  - b9b15de5b rules: LEECH and SHOCK are one number that drops by 1 (346.4)
+  - 5c43b26eb test: choosing a DISCARD, the refusals, the Barnacle's ways out and the bots
+  - 855204122 feat: a play carries the cards chosen for its DISCARD, and a Barnacle can go
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits above and add what it finds here, nothing more.
+
+### [ ] [content] The SHOCK definition and two comments read looser than the engine (#2505 review LOWs, 2026-12-29)
+- category: content
+- impact: 3
+- ease: 7
+- detail: the glossary row in `axiomancer-mobile/state/combat/keywords.ts` is T's words, "SHOCK is decremented by 1 each turn"; the engine drops it only at the end of the opponent's turn, and on you only if you carried it into that turn. `combat.encounter.types.ts` still says SHOCK lasts "for 3 turns", and `Enemy/types.ts` says `lengthen-next-status` only lengthens turns, though it also adds to LEECH, SHOCK, BLIZZARD and STORM.
+- next: [loop-call] the definition stays as T wrote it until T says otherwise (346's A16 asks that each be true of the engine); fix the two comments with the next change to those files.
+
+### [ ] [tests] `cave-choir-board.engine.test.ts:17`: Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about… (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/cave-choir-board.engine.test.ts:17`: [tests] Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about the new LEECH shape in the presenter
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `deep-foes-board.engine.test.ts:65`: Fixture-shape rename only; no new assertion the change controls (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/deep-foes-board.engine.test.ts:65`: [tests] Fixture-shape rename only; no new assertion the change controls
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `intent-slip.engine.test.ts:20`: `NO_WORDS` fixture rename only; passes without the change (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/intent-slip.engine.test.ts:20`: [tests] `NO_WORDS` fixture rename only; passes without the change
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.intent-slip.test.tsx:155`: Fixture rename only (same in `CombatBoard.barnacle.test.tsx:28`); the changed LEECH display is not… (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.intent-slip.test.tsx:155`: [tests] Fixture rename only (same in `CombatBoard.barnacle.test.tsx:28`); the changed LEECH display is not asserted at the board
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `barnacle-pay-off.engine.test.ts:147`: Fixture rename only (same at `Enemy/e2e/chapter1-keep-causeway.engine.test.ts:250`); would not… (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mechanics/src/Combat/e2e/barnacle-pay-off.engine.test.ts:147`: [tests] Fixture rename only (same at `Enemy/e2e/chapter1-keep-causeway.engine.test.ts:250`); would not catch a wrong LEECH change
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A14 acceptance line`: The line says `discard-choice.engine.test.ts` holds "the lane sims". (PR #2495 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2495 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2495#issuecomment-8182935275). `PR body:A14 acceptance line`: [tests] The line says `discard-choice.engine.test.ts` holds "the lane sims". Its only sim test runs the greedy policy on four Barnacle foes with a hand-built deck. The lane runs behind "stuck 0" are manual `sim:run` numbers, and only `discard-bots.engine.test.ts` covers "no simulated run sticks".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `discard-choice.engine.test.ts:184`: The case passes on the base: `expect(e.random).toBeUndefined()` is true there because the base has… (PR #2495 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2495 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2495#issuecomment-8182935275). `axiomancer-mechanics/src/Combat/e2e/discard-choice.engine.test.ts:184`: [tests] The case passes on the base: `expect(e.random).toBeUndefined()` is true there because the base has no `random` field, so the bots-never-get-a-random-pick half asserts nothing the change controls.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `chapter2-4-lords.engine.test.ts:62`: `BAND_SLACK` (collier 0.01) loosens the grey-win-rate floor to fit a 600-fight sample; the PR body… (PR #2493 review, 2026-12-29)
 - category: tests
 - impact: 5
@@ -2502,10 +2585,25 @@
 - ease: 6
 - next: The Collier reads under his 25% grey floor. At 6,000 fights a seed (1 and 10001) he was at 22.8% and 21.6% before INFERNO's one-side rule and is at 21.7% and 20.6% after it, since his Smother (INFERNO 3 on both sides) now burns you for all 3; the 600-fight test read him inside the band by luck. No number moved: his test in `axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts` allows 1 point under at 600. Search his numbers again once every spec 346 rule is in, with more fights a seed, then drop the slack. ([loop-call] for T.)
 
-### [ ] [ui] The hand clips a long PAID line's last words, "INFERNO 3 on you" among them (346.5, 2026-12-29)
+### [ ] [ui] 18 hand cards still lose the end of their PAID line (346.5, 346.8, 2026-12-29)
 - category: ui
 - impact: 6
+- ease: 3
+- detail: #2495 sizes the 120 px hand face by the fonts' real letter widths, so 27 base cards that lost words now print whole at 8 to 9.5 px (Briar Surge, Shield Bash, Burn Together among them). Checked in Chromium at 375 wide, 2x: 45 of 123 base cards were cut before, 18 are now, and the same for their upgrades. The 18 need less than 8 px: Returned Twofold, Shared Wound, Uneven Trade, Pinpricks, Raised Stakes, Crimson Pact, Not Yet, Feeding Mark, Hurl Your Fire, Bind the Three, Boil to Steam, Read the Elements, Pin with Lightning, Spit Fire, Cracking Swing, Spiked Shell, Deep Well, Stay the Hand. The ones opened there read whole.
+- next: [loop-call] left at their old size for T: shorter words, a taller ledger (a fourth row), or a size under 8 px. `paidLineFit` (`axiomancer-mobile/state/presenters/paid-line.engine.ts`) is where the size is set.
+
+### [ ] [ui] The lifted DISCARD hand on a phone, on a turned screen and on a narrow one (#2512 review LOWs, 2026-12-29)
+- category: ui
+- impact: 5
+- ease: 5
+- detail: (1) the pick `Pressable` sits inside the hand card's `GestureDetector`, which stays attached while a choice is open, and the lifted cards stand outside the dock's bounds, so a native touch may not land; only the web build was run. (2) The spread is measured once when the choice opens, so a resize or rotation leaves the lifted cards off-centre until it closes. (3) `minWidth: 116` on "Take it back" (`DiscardPicker.tsx`) overlaps the staged card when the content is under about 336 px wide.
+- next: 346.15 is T's phone pass: check that one touch on a lifted card discards it. If it does not, detach the gesture while a choice is open. Then measure again on a width change.
+
+### [ ] [rules] A RETRIEVE can hand back a Barnacle you discarded (#2495 review LOW, 2026-12-29)
+- category: rules
+- impact: 3
 - ease: 7
-- next: `paidLineFit` (`axiomancer-mobile/state/presenters/paid-line.engine.ts`) sizes the 120 px hand face with narrower letter widths than the faces that print, so a line can wrap to a fourth row and lose it. Seen in the web build: Burn Together reads "DEAL 14, INFERNO 5, INFERNO 3 o". Shield Bash, Cracking Swing, Shatter the Frost, Encase in Ice, Double-Edged and Bloodletting go past three rows by the same measure, and did before. Asking the measured widths (`paidLineRows(..., true)`) to fit three rows too prints them whole at 8 or 9 px; those seven cards are pinned at 10 px in `paid-line.engine.test.ts`, so the size is T's call. The opened card prints the whole line. ([loop-call] for T.)
+- detail: `retrieve()` in `combat.card-program.ts` picks at random from the whole discard pile, and since 346.8 a Barnacle can be in it. Neither spec 346 nor the PR says whether RETRIEVE should skip it.
+- next: [loop-call] kept as it is, since a discarded Barnacle can be drawn again anyway. If T says skip it, filter Curses as 346.10 does for Rummage.
 
 ## Done

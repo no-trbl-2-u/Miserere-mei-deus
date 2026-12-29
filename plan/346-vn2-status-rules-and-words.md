@@ -161,12 +161,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 - **A3** No player-facing text says WARD or MEND; a foe's move prints GUARD and HEAL, and the glossary has neither old word.
 - **A4** A foe with GUARD 15 hit for 10 with VULNERABLE 50% loses 0 VITAE, as you do; GUARD left over is gone at the start of its owner's next turn, on both sides, before that turn's Globals add any.
-- **A5** LEECH 3 takes 3, then 2, then 1, heals the other side the same, and ends, on either side; a second LEECH adds to the number.
-- **A6** SHOCK 2 adds 2 on one foe turn, 1 on the next, then ends.
-- **A9** Self-Immolation is an Elementalist reward, prints and does both its lines, and is refused when its SACRIFICE cannot be paid; it wears T's picture, with no flat edge or stray sliver showing in the hand or opened.
-- **A12** Playing a chosen DISCARD asks for the card and discards that one; backing out restores hand and die; a line that says "at random" does not ask.
-- **A13** A Barnacle can be discarded for no VITAE and is in the discard pile after; paid off or knocked off it is in EXILE.
-- **A14** The bots choose their discards and no simulated run sticks.
 - **A15** The EXILE button shows the count, opens the list, and is not there at 0; Rummage never returns a Curse.
 - **A16** Every definition in the app reads as the table above, and each is true of the engine.
 - **A18** Every timed effect says its turns on the PAID line, no FREE corner holds more than two glyphs, and a badge's mark matches its kind.
@@ -180,34 +174,23 @@ None. The three wordings (#3): accepted at merge (default).
 
 ## Chunks
 
-Measure: 14 open · 7 closed · next A22
+Measure: 8 open · 13 closed · next A22
 
 - [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs —
   - alias: VN2c
   - Foe move text, `keywords.ts`, the intent slip, the glyphs, `docs/game-model.md`, the keyword atlas. Rules change: T merges.
-- [ ] **346.4** LEECH and SHOCK drop by 1 · M · closes A5, A6 · needs —
-  - alias: VN2d
-  - Both sides, the bot's valuation, Settle Up, Owed in Blood, Unravel. Rules change: T merges.
-- [ ] **346.6** Self-Immolation, the Elementalist's 31st card · S · closes A9 · needs —
-  - alias: VN2f
-  - Content from T's words and T's picture; T merges.
-- [ ] **346.8** The engine takes a chosen DISCARD, and a Barnacle can go · L · closes A13, A14 · needs —
-  - alias: VN2h
-  - A play carries the chosen cards; the bots choose; two cards print "at random". Rules change: T merges.
-- [ ] **346.9** Choosing the card to DISCARD, on the board · M · closes A12 · needs 346.8
-  - alias: VN2i
-- [ ] **346.10** The EXILE pile · M · closes A15 · needs 346.8
+- [ ] **346.10** The EXILE pile · M · closes A15 · needs —
   - alias: VN2j
   - The selector, the button, the list, and Rummage skipping Curses.
-- [ ] **346.11** The new definitions · M · closes A16 · needs 346.3, 346.4, 346.8, 346.10
+- [ ] **346.11** The new definitions · M · closes A16 · needs 346.3, 346.10
   - alias: VN2k
   - Last of the words, so each is true when it ships. Until then a rule chunk edits the row it makes false.
-- [ ] **346.13** Turns on cards and marks on badges · M · closes A18 · needs 346.4
+- [ ] **346.13** Turns on cards and marks on badges · M · closes A18 · needs —
   - alias: VN2m
 - [ ] **346.16** One-time effects get a dotted icon · M · closes A21 · needs 346.13
   - alias: VN2p
   - Reads the armed fields of the program ledger and the foe riders; presenter and board only, no rule changes.
-- [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs 346.6, 346.9, 346.13
+- [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs 346.13
   - alias: VN2n
   - Before and after in one table, and what moved. No number changes here.
 - [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.14, 346.16

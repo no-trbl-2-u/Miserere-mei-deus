@@ -135,7 +135,7 @@ The card's corner draws the line as one mark, decided from the two printed lines
 | the PAID line with two other amounts | two small hexagons, one per amount |
 | anything else | today's pill, until the line is rewritten |
 
-On a hexagon card the PAID amounts it replaces are boxed. On a mark, `1×` is printed as on the line and `half` is `½`; a
+On a hexagon card the PAID amounts it replaces are boxed. On a mark, `1×` stands for a copied value and `half` is `½`; a
 duration is left off. An upgrade that changes an amount colours it, boxed or not.
 
 ## 8. What the glossary carries
