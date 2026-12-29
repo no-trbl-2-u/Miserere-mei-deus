@@ -123,7 +123,7 @@ describe('paidLineFaceFit on the hand card', () => {
 
     // The one line a 92px face cannot hold: too long even at the floor size.
     it.each<[number, 'words' | 'glyphs', string[]]>([
-        [92, 'words', ['bp-m-07a']], [100, 'words', []], [HAND_W, 'words', []], [HAND_W, 'glyphs', []], [140, 'words', []],
+        [92, 'words', ['Feeding Mark']], [100, 'words', []], [HAND_W, 'words', []], [HAND_W, 'glyphs', []], [140, 'words', []],
     ])('a %ipx face in %s cuts off only %j', (width, mode, expected) => {
         const lead = paidLineLead(paidLineCube(width < 112));
         const cut = cardLibrary.filter((card) => {
@@ -131,7 +131,7 @@ describe('paidLineFaceFit on the hand card', () => {
             const { size, cap } = paidLineFaceFit({ width, line, mode, lead, measured: width < HAND_W });
             return paidLinePrintedRows(line, size, width, lead, mode).rows > (cap ?? PAID_LINE_ROWS);
         });
-        expect(cut.map((c) => c.id)).toEqual(expected);
+        expect(cut.map((c) => c.name)).toEqual(expected);
     });
 });
 
