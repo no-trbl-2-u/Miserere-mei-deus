@@ -48,20 +48,29 @@
 
 ## Pending
 
+### [ ] [finding] The small hand face cuts the PAID line of 39 lane cards at 375 wide (spec 346, 2026-12-29)
+- category: ui
+- impact: 7
+- ease: 4
+- detail: Web export of `d8170dbd0`, hand card, words mode: 77 of 244 faces (39 base, 38 upgraded) paint less text than the line holds, the same before and after 346.2. Briar Surge(+) joins them with "DISCARD 2 at random" (#2495; lane report, not shot). 14 SACRIFICE faces are among them; only Pinpricks(+) cut a cost (the third "SACRIFICE 1", half shown). Checked by comparing painted characters with an unclipped copy; 14 faces also read by eye. Opened cards show the whole line. `paid-line.fit.engine.test.ts` passes all of them: its width estimate is lighter than the faces.
+- cards: Pinpricks, Raised Stakes, Crimson Pact, Transfusion, Not Yet, Feeding Mark, Brimming, Repaid in Kind, Returned Twofold, Shared Wound, Full Tally, Uneven Trade, Draw In, Loose the Barbs, Shield Bash, Cracking Swing, Shed the Shell, Spiked Shell, Draw the Lightning, Boil to Steam, Bring the Hail, Trade Elements, Douse the Flames, Weave the Three, Read the Elements, Pin with Lightning, Spit Fire, Drink the Rain, Shatter the Frost, Sear the Frozen, Bind the Three, Kindled Prayer, Deep Well, Steady Pulse, Stay the Hand (a semicolon only), Call Back a Kindness, Overflowing Cup, Shared Mending, Absolve at Dawn
+- choice (T's design call): A, a taller ledger (42 to 60 px, five rows at 10 px; the art loses 18 px; tried on Spit Fire, Brimming, Raised Stakes only). B, keep three rows and shrink: those three need 6.5, 8.5 and 6.5 px, under the 8 px floor.
+- next: after T picks, fix the face and replace the estimate with a check that fails on a face that really cuts.
+
 ### [ ] [ci] `pr-resolve`'s agent merge can drop a PR's own hunks (#2493, #2495, #2501, 2026-12-29)
 - category: ci
 - impact: 8
 - ease: 5
 - next: After main moved, the `claude[bot]` merge of main into three open `loop:pr` branches dropped code: `discard-choice.engine.test.ts` failed on #2495, content-drift on #2501, and merge `2198bfac` on #2493 removed both sides of six conflicts (the INFERNO chip's span line stayed lost, with no failing test seen for it). The named tests only caught it after the push. Make `scripts/pr-resolve.mjs`'s resolve step check the merge before pushing: run the PR's own tests, and fail on a conflict hunk where neither side's lines survive.
 
-### [ ] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
+### [x] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `docs/card-voice.md:165`: [a1:logic][a2:seams] The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now rejects `=` and says to print `1×`. Lines 10, 108, 110 and 137 of the same guide also still describe `=` as live wording.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
+### [x] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
