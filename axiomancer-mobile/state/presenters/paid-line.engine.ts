@@ -25,6 +25,8 @@ export const PAID_LINE_FLOOR = 8;
 export const PAID_LINE_ROWS = 3;
 /** The row pitch per px of font size. */
 export const PAID_LINE_LEADING = 1.2;
+/** The height the small face's ledger holds for the line's rows. */
+export const PAID_LEDGER_H = 42;
 /** Letter spacing of the capital run, in px (it is not scaled with the size). */
 export const PAID_CAPS_SPACING = 0.4;
 
@@ -198,7 +200,7 @@ export function paidLinePrintedRoom(width: number, lead: number, size: number): 
  * real letters would still cut goes smaller when that prints it whole. `lead`
  * is the die-and-colon width the line sits beside ({@link paidLineLead}).
  */
-export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = false }: { width: number; line: string; mode?: CardTextMode; lead?: number; measured?: boolean }): { size: number; rows: number } {
+export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = false }: { width: number; line: string; mode?: CardTextMode; lead?: number; measured?: boolean }): { size: number; rows: number; cap?: number } {
     const room = paidLineRoom(width, lead);
     if (measured) {
         // A narrow face: the faces' real advances, half-px steps down to the measured floor, no word wider than the room.
@@ -220,13 +222,21 @@ export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = 
 /**
  * The estimate can pass a line whose real letters print a fourth row, which the
  * face cuts. Such a line drops to the largest half px size, down to
- * {@link PAID_LINE_FLOOR}, that prints whole; one that never does keeps `fit`.
+ * {@link PAID_LINE_FLOOR}, that prints whole. A REFLECT line carries its turns,
+ * so one still cut in three rows may stand a fourth where the ledger holds it.
+ * Any other that never prints whole keeps `fit`.
  */
-function unclipped(fit: { size: number; rows: number }, line: string, width: number, lead: number, mode: CardTextMode): { size: number; rows: number } {
+function unclipped(fit: { size: number; rows: number }, line: string, width: number, lead: number, mode: CardTextMode): { size: number; rows: number; cap?: number } {
     if (paidLinePrintedRows(line, fit.size, paidLinePrintedRoom(width, lead, fit.size), mode) <= PAID_LINE_ROWS) return fit;
     for (let size = fit.size - 0.5; size >= PAID_LINE_FLOOR; size -= 0.5) {
         const rows = paidLinePrintedRows(line, size, paidLinePrintedRoom(width, lead, size), mode);
         if (rows <= PAID_LINE_ROWS) return { size, rows };
+    }
+    if (!/REFLECT \d+% for \d+ turns/.test(line)) return fit;
+    const cap = PAID_LINE_ROWS + 1;
+    for (let size = fit.size; size >= PAID_LINE_FLOOR; size -= 0.5) {
+        const rows = paidLinePrintedRows(line, size, paidLinePrintedRoom(width, lead, size), mode);
+        if (rows <= cap && cap * Math.round(size * PAID_LINE_LEADING) <= PAID_LEDGER_H) return { size, rows, cap };
     }
     return fit;
 }

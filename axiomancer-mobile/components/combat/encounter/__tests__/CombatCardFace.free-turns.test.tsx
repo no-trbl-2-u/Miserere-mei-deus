@@ -64,3 +64,15 @@ describe('a PAID line with a timer prints it', () => {
         expect(bare).toEqual([]);
     });
 });
+
+describe('the hand card holds a REFLECT line with its turns', () => {
+    it('Riposte stands a fourth row instead of cutting its last words', () => {
+        draw(idOf('Riposte'));
+        expect(paid()).toHaveProp('numberOfLines', 4);
+    });
+
+    it('a line with no REFLECT timer keeps three rows', () => {
+        draw(idOf('Cracking Swing'));
+        expect(paid()).toHaveProp('numberOfLines', 3);
+    });
+});

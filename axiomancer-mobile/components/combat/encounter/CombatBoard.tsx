@@ -2403,9 +2403,8 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     // at 10pt (`paidLineFit` shrinks a line too long for that); the large face
     // prints it bigger and lets it wrap.
     const ledgerCube = large ? LARGE_CUBE : paidLineCube(width < NARROW_FACE_W);
-    const paidSize = large
-        ? largePaidLineSize(width)
-        : paidLineFit({ width, line: f.paidLine, mode: cardText, lead: paidLineLead(ledgerCube), measured: width < HAND_CARD_W }).size;
+    const smallFit = large ? null : paidLineFit({ width, line: f.paidLine, mode: cardText, lead: paidLineLead(ledgerCube), measured: width < HAND_CARD_W });
+    const paidSize = smallFit?.size ?? largePaidLineSize(width);
     const paidRowH = Math.round(paidSize * PAID_LINE_LEADING);
     // A face too narrow for the hand card's name column (the Spoils tiles) trims the band's
     // side chrome and the name's size so the longest Act 1 name still fits one line.
@@ -2546,7 +2545,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                                 </Text>
                             </View>
                         )}
-                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={glyphInk} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
+                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={glyphInk} rows={smallFit?.cap ?? PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
                     </View>
                 )}
                 {children}
