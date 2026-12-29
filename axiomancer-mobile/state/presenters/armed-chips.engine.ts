@@ -26,6 +26,8 @@ interface Armed {
     amount: number;
     /** What the badge prints; null = the effect has no amount. */
     badge: string | null;
+    /** A keyword glyph in the badge's place, for an effect with no amount. */
+    badgeIcon?: GlyphKeyword;
     gloss: string;
     span: string;
 }
@@ -40,6 +42,7 @@ function chip(a: Armed): CombatEffectChipVM {
         glyph: { glyph: a.mark ?? '', color: a.color, kind, label: a.label },
         ...(a.icon ? { icon: a.icon } : {}),
         ...(a.badge === null ? { noBadge: true } : { badge: a.badge }),
+        ...(a.badgeIcon ? { badgeIcon: a.badgeIcon } : {}),
         gloss: a.gloss,
         span: a.span,
     };
@@ -75,14 +78,14 @@ function yourArms(state: CombatEncounterState): Armed[] {
     if (l?.nextSacHeals) {
         out.push({
             id: 'sacrifice-heals', label: 'Sacrifice heals', icon: 'SACRIFICE', color: HUE.boonGreen, boon: true,
-            amount: 0, badge: null, span: 'until your next SACRIFICE',
+            amount: 0, badge: null, badgeIcon: 'HEAL', span: 'until your next SACRIFICE',
             gloss: 'Your next SACRIFICE costs no VITAE. It heals you by the VITAE it would have cost.',
         });
     }
     if (l?.nextSacLeech) {
         out.push({
             id: 'sacrifice-leech', label: 'Sacrifice leeches', icon: 'SACRIFICE', color: HUE.glyphHex, boon: true,
-            amount: 0, badge: null, span: 'until your next SACRIFICE',
+            amount: 0, badge: null, badgeIcon: 'LEECH', span: 'until your next SACRIFICE',
             gloss: 'Your next SACRIFICE also gives the foe LEECH equal to the VITAE it pays.',
         });
     }

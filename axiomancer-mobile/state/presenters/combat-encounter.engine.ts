@@ -273,6 +273,8 @@ export interface CombatEffectChipVM {
     icon?: GlyphKeyword | 'hourglass';
     /** What the badge prints when it is not the bare intensity (`2×`, `+3`). */
     badge?: string;
+    /** A keyword's glyph drawn where the badge's number goes (a chip with no amount). */
+    badgeIcon?: GlyphKeyword;
     /** General keyword definition for the on-board status tooltip (null if unmapped). */
     gloss: string | null;
     /** A visible line beside the chip (set only on your own weather, e.g. the
