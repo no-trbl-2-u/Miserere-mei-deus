@@ -22,7 +22,7 @@ import {
     resolveThreatPhase, startTurn, endTurn,
     playSignatureSkill, handCards, getSignatureSkill,
     signatureCastBlock, PROGRAM_KIT, discardCombatCard, secondDieOffer,
-    barnaclePayCost, payOffBarnacle, projectIncomingThreat,
+    barnaclePayCost, botDiscards, payOffBarnacle, projectIncomingThreat,
 } from './combat.engine';
 import { COMBAT_HAND_SIZE } from './combat.deck';
 import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
@@ -293,10 +293,11 @@ function hookScrap(
 /** `second-die`: the least wanted die that adds a second landing to this card. */
 function secondDie(
     s: CombatEncounterState, uid: string, firstDieId: string, sources: readonly Source[],
+    discards: readonly string[] | undefined,
 ): string | undefined {
     if (!wornIron(s.iron, 'second-die') || s.iron?.turn.hammerUsed) return undefined;
     return [...sources].reverse().find(d => {
-        const offer = d.dieId !== firstDieId && secondDieOffer(s, uid, d.dieId, firstDieId);
+        const offer = d.dieId !== firstDieId && secondDieOffer(s, uid, d.dieId, firstDieId, undefined, discards);
         return offer && offer.ok && offer.adds > 0;
     })?.dieId;
 }
@@ -562,8 +563,9 @@ function playUpgradeablePhase(
             // Decision width, sampled where the driver actually chose.
             decisionPoints++;
             liveOptions += countLiveOptions(working, fizzledUids, src.color);
-            const second = secondDie(working, card.uid, src.dieId, sources);
-            const res = playCombatCard(working, { uid: card.uid }, true, src.dieId, undefined, undefined, second);
+            const discards = botDiscards(working, card.uid, true);
+            const second = secondDie(working, card.uid, src.dieId, sources, discards);
+            const res = playCombatCard(working, { uid: card.uid }, true, src.dieId, undefined, undefined, second, discards);
             if (res.events.some(e => e.kind === 'effect-fizzled')) {
                 lineRow(lines, card.card.id).fizzles++;
                 fizzledUids.add(card.uid);

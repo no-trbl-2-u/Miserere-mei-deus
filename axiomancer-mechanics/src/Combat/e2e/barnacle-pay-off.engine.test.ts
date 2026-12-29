@@ -71,7 +71,9 @@ describe('paying one off (A1)', () => {
         expect(r.state.drawPile).toEqual(s.drawPile);
         expect(r.events).toContainEqual({ kind: 'enemy-word', word: 'barnacle', op: 'shed', amount: 1 });
         expect(r.events).toContainEqual({ kind: 'vitae-sacrificed', cardId: BARNACLE_ID, amount: 15, counted: 15 });
-        expect(r.state.log.slice(-2)).toEqual(r.events);
+        expect(r.events).toContainEqual({ kind: 'card-exiled', cardId: BARNACLE_ID });
+        expect(r.state.program?.exiled).toEqual([BARNACLE_ID]);
+        expect(r.state.log.slice(-3)).toEqual(r.events);
     });
 
     it.each([[16, 15], [15, 14], [7, 6], [1, 0]])('at %i VITAE it takes %i, leaves 1 and the fight goes on', (vitae, cost) => {

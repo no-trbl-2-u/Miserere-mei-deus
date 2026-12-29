@@ -64,10 +64,3 @@ describe('a PAID line with a timer prints it', () => {
         expect(bare).toEqual([]);
     });
 });
-
-describe('the hand card holds a PAID line with a timer whole', () => {
-    it.each(['Mirror Barb', 'Riposte'])('%s prints smaller than the full size', (name) => {
-        draw(idOf(name));
-        expect(paid()).toHaveStyle({ fontSize: 8.5 });
-    });
-});
