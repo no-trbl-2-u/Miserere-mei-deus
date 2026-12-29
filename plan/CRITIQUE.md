@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-29 at commit 9079ba2d2
-> Pass count: 143
+> Last pass: 2026-12-29 at commit cbfcda2a6
+> Pass count: 144
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
@@ -96,6 +96,15 @@
 > village fixture (placeholder content, D88).
 
 ## Pending
+
+### [LOW] /settings — the TEXT SIZE row wraps and leaves LARGER alone on a second line
+- pass: 144 (commit cbfcda2a6)
+- viewport: mobile
+- category: visual
+- observation: at 375 wide the four text-size chips (SMALL, DEFAULT, LARGE, LARGER) do not fit one row, so LARGER sits by itself under SMALL, which reads as a stray control rather than the fourth step of a scale
+- evidence: mobile/16-settings.png, TEXT SIZE panel
+- suggested fix: give the chips equal flex width so the four share one row, or lay them out two by two
+- source: critique:drive
 
 ### [LOW] /exploration — the region blurb's first line runs to the parchment border
 - pass: 137 (commit 4c37afb9d)
