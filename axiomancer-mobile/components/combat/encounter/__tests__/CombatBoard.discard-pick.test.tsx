@@ -11,7 +11,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
-import { BARNACLE_ID, initializeCombatEncounter, rollEncounterDice } from '@mechanics';
+import { BARNACLE_ID, cardLibrary, initializeCombatEncounter, rollEncounterDice } from '@mechanics';
 import { CombatBoard, type CombatBoardProps, type DragController } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { buildCombatViewModel, dieCanPowerCardVM } from '@/state/presenters/combat-encounter.engine';
@@ -21,10 +21,11 @@ import { withAllProviders } from '@/test-utils/withAllProviders';
 beforeEach(() => { jest.useFakeTimers({ doNotFake: ['queueMicrotask', 'nextTick'] }); });
 afterEach(() => { jest.useRealTimers(); });
 
-const CURSE_ID = 'bp-curse';
-const SHIELD_BASH = 'df-p-02b';
-const CRACKING_SWING = 'df-p-03c';
-const BRIAR_SURGE = 'df-e-05c';
+const named = (name: string): string => cardLibrary.find((c) => c.name === name)!.id;
+const CURSE_ID = named('Grey Curse');
+const SHIELD_BASH = named('Shield Bash');
+const CRACKING_SWING = named('Cracking Swing');
+const BRIAR_SURGE = named('Briar Surge');
 const PLAYER = { knownCards: ['grey-strike'], baseStats: { heart: 8, body: 8, mind: 8 }, health: 160, maxHealth: 160 };
 
 const board = (): CombatBoardProps => screen.UNSAFE_root.findAll(
