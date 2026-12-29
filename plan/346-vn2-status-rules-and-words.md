@@ -161,7 +161,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 - **A3** No player-facing text says WARD or MEND; a foe's move prints GUARD and HEAL, and the glossary has neither old word.
 - **A4** A foe with GUARD 15 hit for 10 with VULNERABLE 50% loses 0 VITAE, as you do; GUARD left over is gone at the start of its owner's next turn, on both sides, before that turn's Globals add any.
-- **A12** Playing a chosen DISCARD asks for the card and discards that one; backing out restores hand and die; a line that says "at random" does not ask.
 - **A15** The EXILE button shows the count, opens the list, and is not there at 0; Rummage never returns a Curse.
 - **A16** Every definition in the app reads as the table above, and each is true of the engine.
 - **A18** Every timed effect says its turns on the PAID line, no FREE corner holds more than two glyphs, and a badge's mark matches its kind.
@@ -175,13 +174,11 @@ None. The three wordings (#3): accepted at merge (default).
 
 ## Chunks
 
-Measure: 9 open · 12 closed · next A22
+Measure: 8 open · 13 closed · next A22
 
 - [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs —
   - alias: VN2c
   - Foe move text, `keywords.ts`, the intent slip, the glyphs, `docs/game-model.md`, the keyword atlas. Rules change: T merges.
-- [ ] **346.9** Choosing the card to DISCARD, on the board · M · closes A12 · needs —
-  - alias: VN2i
 - [ ] **346.10** The EXILE pile · M · closes A15 · needs —
   - alias: VN2j
   - The selector, the button, the list, and Rummage skipping Curses.
@@ -193,7 +190,7 @@ Measure: 9 open · 12 closed · next A22
 - [ ] **346.16** One-time effects get a dotted icon · M · closes A21 · needs 346.13
   - alias: VN2p
   - Reads the armed fields of the program ledger and the foe riders; presenter and board only, no rule changes.
-- [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs 346.9, 346.13
+- [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs 346.13
   - alias: VN2n
   - Before and after in one table, and what moved. No number changes here.
 - [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.14, 346.16
