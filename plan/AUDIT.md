@@ -48,6 +48,41 @@
 
 ## Pending
 
+### [ ] [tests] `cave-choir-board.engine.test.ts:17`: Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about… (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/cave-choir-board.engine.test.ts:17`: [tests] Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about the new LEECH shape in the presenter
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `deep-foes-board.engine.test.ts:65`: Fixture-shape rename only; no new assertion the change controls (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/deep-foes-board.engine.test.ts:65`: [tests] Fixture-shape rename only; no new assertion the change controls
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `intent-slip.engine.test.ts:20`: `NO_WORDS` fixture rename only; passes without the change (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/intent-slip.engine.test.ts:20`: [tests] `NO_WORDS` fixture rename only; passes without the change
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.intent-slip.test.tsx:155`: Fixture rename only (same in `CombatBoard.barnacle.test.tsx:28`); the changed LEECH display is not… (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.intent-slip.test.tsx:155`: [tests] Fixture rename only (same in `CombatBoard.barnacle.test.tsx:28`); the changed LEECH display is not asserted at the board
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `barnacle-pay-off.engine.test.ts:147`: Fixture rename only (same at `Enemy/e2e/chapter1-keep-causeway.engine.test.ts:250`); would not… (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mechanics/src/Combat/e2e/barnacle-pay-off.engine.test.ts:147`: [tests] Fixture rename only (same at `Enemy/e2e/chapter1-keep-causeway.engine.test.ts:250`); would not catch a wrong LEECH change
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `PR body:A14 acceptance line`: The line says `discard-choice.engine.test.ts` holds "the lane sims". (PR #2495 review, 2026-12-29)
 - category: tests
 - impact: 5
