@@ -27,7 +27,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } fr
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Line, Polygon, RadialGradient, Stop } from 'react-native-svg';
 import {
-    initializeCombatEncounter, rollEncounterDice, playCombatCard, secondDieOffer, resolveThreatPhase,
+    initializeCombatEncounter, rollEncounterDice, playCombatCard, programDiscardOptions, secondDieOffer, resolveThreatPhase,
     startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll, payOffBarnacle, BARNACLE_ID,
     getFloatingDiceColors, unbrokenPayoutEvents,
     buildCombatDeck, buildCombatSummary,
@@ -652,7 +652,7 @@ export function CombatEncounterPanel({
     // APPLY one staged card (hazard model — the die is OPTIONAL). `power` true →
     // the dragged die powers the card (bottom action); `power` false → the FREE
     // base action (top action, no die). One commit; the card leaves staging.
-    const onApply = useCallback((uid: string, dieId: string | null, power: boolean, x?: number, secondDieId?: string) => {
+    const onApply = useCallback((uid: string, dieId: string | null, power: boolean, x?: number, secondDieId?: string, discardUids?: string[]) => {
         if (resolvingRef.current) return; // a drag must not land mid-resolution
         if (mercyCheckOpen(screenRef.current.live)) return; // the prompt is the only input
         apply((s) => {
@@ -665,12 +665,14 @@ export function CombatEncounterPanel({
             // A Barnacle is paid off, not played: a SACRIFICE with no die.
             const t = s.hand.some((h) => h.uid === uid && h.cardId === BARNACLE_ID)
                 ? payOffBarnacle(s, uid)
-                : playCombatCard(s, { uid }, power, dieId ?? undefined, undefined, x, secondDieId);
+                : playCombatCard(s, { uid }, power, dieId ?? undefined, undefined, x, secondDieId, discardUids);
             fxRef.current = t.events;
             return t.state;
         });
         setFxSeq((n) => n + 1);
         unstageUid(uid);
+        // A staged card that was thrown to the DISCARD is no longer staged.
+        discardUids?.forEach(unstageUid);
         // A card no die can power is played straight from the hand, unstaged.
         learn('stage');
         if (power && dieId) learn('pay');
@@ -680,6 +682,9 @@ export function CombatEncounterPanel({
         ? (uid: string, secondDieId: string, firstDieId: string, x?: number) =>
             secondDieOffer(live, uid, secondDieId, firstDieId, x)
         : undefined), [vm.takesSecondDie, live]);
+    const discardOptions = useCallback(
+        (uid: string, paid: boolean) => programDiscardOptions(screenRef.current.live, uid, paid), [],
+    );
     const onDiscard = useCallback((uid: string) => {
         apply((s) => discardCombatCard(s, uid).state);
         unstageUid(uid);
@@ -903,6 +908,8 @@ export function CombatEncounterPanel({
                     onStage={onStage}
                     onUnstage={onUnstage}
                     secondDie={secondDie}
+                    discardOptions={discardOptions}
+                    halted={mercyCheckOpen(live) || !!live.finalOutcome}
                     onDiscard={onDiscard}
                     onSignature={onSignature}
                     onEndPhase={onEndPhase}
