@@ -104,9 +104,9 @@ A word outside every list here is still a lint failure, and a new word is T's ca
 ## 5. Possessives
 
 - `your GUARD`, `your VITAE`, `your hand`.
-- After `=`, the foe's possessive drops its `the`: `= foe's MERCY`.
+- After `1×`, the foe's possessive drops its `the`: `1× foe's MERCY`.
 - Everywhere else it keeps it: `if the foe has INFERNO`, `Spend all the foe's BLIZZARD`.
-- Reclaim's `HEAL damage dealt` prints no `=` and no `the`: T's own wording (2026-12-23), for that card only.
+- Reclaim's `HEAL damage dealt` prints no `1×` and no `the`: T's own wording (2026-12-23), for that card only.
 
 ## 6. Globals
 
