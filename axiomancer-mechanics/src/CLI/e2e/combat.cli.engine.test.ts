@@ -13,6 +13,7 @@
  */
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
+import inquirer from 'inquirer';
 import fs from 'fs';
 import os from 'os';
 import path from 'path';
@@ -30,7 +31,7 @@ import type { EnemySlug } from '../../Enemy/enemy.library';
 import { FloatEye } from '../../Enemy/enemy.library';
 import { mockSequentialRng } from '../../test-utils/rng';
 import { deepClone } from '../../Utils';
-import { BARNACLE_ID } from '../../Cards/library/enemy-curses.cards';
+import { BARNACLE_ID, BARNACLE_SACRIFICE } from '../../Cards/library/enemy-curses.cards';
 
 const tmpFiles: string[] = [];
 function tmpPath(suffix: string, ext = 'jsonl'): string {
@@ -316,5 +317,30 @@ describe('Combat CLI — auto policy never plays a Barnacle', () => {
         // Every Barnacle event is a real pay-off (a SACRIFICE), never a refused play.
         const kinds = (e: { payload: { events: Array<{ kind: string }> } }) => e.payload.events.map(x => x.kind);
         expect(plays.every(e => kinds(e).includes('vitae-sacrificed'))).toBe(true);
+    });
+});
+
+describe('Combat CLI — a Barnacle is paid off at the card prompt', () => {
+    it('offers `pay:<uid>`, and choosing it SACRIFICEs for the card and takes it from the hand', async () => {
+        const offered: string[] = [];
+        let paid = '';
+        vi.spyOn(inquirer, 'prompt').mockImplementation(((questions: Array<{ choices: Array<{ value: string }> }>) => {
+            const values = questions[0]!.choices.map(c => c.value);
+            offered.push(...values);
+            const pay = paid ? undefined : values.find(v => v.startsWith('pay:'));
+            if (pay) paid = pay.slice('pay:'.length);
+            return Promise.resolve({ action: pay ?? '__end__', choice: '__skip__' });
+        }) as unknown as typeof inquirer.prompt);
+
+        const { state } = await runHazardCombatCliEncounter({
+            enemy: deepClone(FloatEye), presetId: 'apprentice', seed: 5, maxTurns: 1,
+            deck: Array.from({ length: 12 }, () => BARNACLE_ID),
+        });
+
+        expect(paid).not.toBe('');
+        expect(offered.filter(v => v.startsWith('top:') || v.startsWith('bot:'))).toEqual([]);
+        const sacrificed = state.log.filter(e => e.kind === 'vitae-sacrificed');
+        expect(sacrificed).toEqual([expect.objectContaining({ amount: BARNACLE_SACRIFICE })]);
+        expect(state.hand.map(h => h.uid)).not.toContain(paid);
     });
 });
