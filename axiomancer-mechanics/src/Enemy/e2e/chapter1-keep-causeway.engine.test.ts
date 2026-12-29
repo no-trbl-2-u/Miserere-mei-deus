@@ -247,7 +247,7 @@ describe('A18 — paying the toll, through the SACRIFICE path', () => {
     });
 
     it('is not a card play: TANGLE does not stop it', () => {
-        const s = owing(2, { enemyWords: { ward: 0, brine: 0, leech: 0, tangle: 2 } });
+        const s = owing(2, { enemyWords: { ward: 0, brittle: 0, leech: 0, tangle: 2 } });
         expect(tollOwed(payTheToll(s).state)).toBe(0);
         // A card's FREE line is still refused under the same TANGLE.
         const card = playCombatCard({ ...s, hand: [{ uid: 'h1', cardId: 'qa-en1l-free' }] }, { uid: 'h1' }, false);

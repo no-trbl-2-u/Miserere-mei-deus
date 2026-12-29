@@ -1,5 +1,6 @@
 import React from 'react';
-import { render } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
+import { fireEvent, render, within } from '@testing-library/react-native';
 
 import { 
     DiceRollOverlay, 
@@ -214,6 +215,16 @@ describe('CardDetailOverlay', () => {
         const order = renderOrder(getByTestId('hazard-card-detail'));
         expect(order.indexOf('hazard-card-detail-keywords')).toBeGreaterThanOrEqual(0);
         expect(order.indexOf('hazard-card-detail-keywords')).toBeLessThan(order.indexOf('hazard-card-detail-card'));
+    });
+
+    it('scrolls a card too tall for the screen, and a tap on it still closes', () => {
+        const onClose = jest.fn();
+        const { getByTestId } = render(<CardDetailOverlay card={mockCard} onClose={onClose} />);
+        const scroll = within(getByTestId('hazard-card-detail-scroll'));
+        const card = scroll.getByTestId('hazard-card-detail-card');
+        expect(StyleSheet.flatten(card.props.style).flex).toBeUndefined();
+        fireEvent.press(card);
+        expect(onClose).toHaveBeenCalled();
     });
 
     it('renders utility card details', () => {

@@ -98,9 +98,9 @@ Storm (`sig-elementalist-signet`, ◆6), Kindle the Gale (`sig-elementalist-broo
 (`sig-defender-signet`, ◆5), Borrowed Light (`sig-defender-brooch`, ◆3) and Stand the Tide
 (`sig-defender-belt`, ◆4), and the Merciful's two quest relics: Brim Over
 (`sig-merciful-locket`, ◆3: this turn every VITAE heal you make turns what it
-could not restore into GUARD, BRINE cutting it; it ends when the foe's turn
+could not restore into GUARD, BRITTLE cutting it; it ends when the foe's turn
 begins; cast armed it is refused, "You are already brimming") and Absolution
-(`sig-merciful-brooch`, ◆3: removes the debuffs in `player.effects` and BRINE,
+(`sig-merciful-brooch`, ◆3: removes the debuffs in `player.effects` and BRITTLE,
 TANGLE, UNDERTOW and LEECH on you, one count each, leaves BARNACLE, then HEALs 2
 per condition, mind-scaled in one heal and counted in "all you healed this
 turn"; with nothing to remove it is refused, "Nothing on you to absolve").

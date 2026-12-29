@@ -17,7 +17,7 @@ import { INTENT_SLIP_COPY } from '../intent-slip.copy';
 
 const { combat } = startRealFight(REAL_FIGHT_FIXTURE, { seed: 16 });
 const BASE = rollEncounterDice(combat).state;
-const NO_WORDS = { ward: 0, brine: 0, leech: 0 };
+const NO_WORDS = { ward: 0, brittle: 0, leech: 0 };
 
 function asFoe(slug: keyof typeof ENEMY_REGISTRY): CombatEncounterState {
     const enemy = { ...ENEMY_REGISTRY[slug] };

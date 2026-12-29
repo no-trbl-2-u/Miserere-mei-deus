@@ -3,7 +3,7 @@
  *
  * The words a `phases` foe's moves may carry, each with a live counter its
  * gloss names: WARD (the foe's own GUARD), MEND (it heals), SCOUR (it strips
- * a status off itself), BRINE (your GUARD gains are cut), the player's own
+ * a status off itself), BRITTLE (your GUARD gains are cut), the player's own
  * VULNERABLE and LEECH landing on the player, and TANGLE (your FREE lines shut),
  * SEIZED (a die does not roll), BARNACLE (a Curse holds a hand slot), SHOCK (each DEAL
  * against you gains its number) and UNBROKEN (a WARD move's clause that pays if WARD holds). Each word is a field on
@@ -15,7 +15,7 @@
 import type { EnemyMove } from './types';
 
 /** Every enemy keyword, in gloss order. */
-export const ENEMY_KEYWORDS = ['ward', 'mend', 'scour', 'brine', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken'] as const;
+export const ENEMY_KEYWORDS = ['ward', 'mend', 'scour', 'brittle', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken'] as const;
 
 /** A keyword carried by an enemy move. */
 export type EnemyKeyword = (typeof ENEMY_KEYWORDS)[number];
@@ -26,7 +26,7 @@ export function moveKeywords(move: EnemyMove): EnemyKeyword[] {
         ward: (move.ward ?? 0) > 0 || move.rider?.kind === 'names-ward',
         mend: (move.enemyHeal ?? 0) > 0 || move.rider?.kind === 'bury-mend',
         scour: (move.enemyCleanse ?? 0) > 0 || (move.rider?.kind === 'names-snuff' && move.rider.scour > 0),
-        brine: (move.brine ?? 0) > 0,
+        brittle: (move.brittle ?? 0) > 0,
         vulnerable: (move.vulnerable?.pct ?? 0) > 0 && (move.vulnerable?.turns ?? 0) > 0,
         leech: (move.leech ?? 0) > 0,
         tangle: (move.tangle ?? 0) > 0 || move.rider?.kind === 'hand-size-tangle',

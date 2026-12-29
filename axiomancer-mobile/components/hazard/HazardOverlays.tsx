@@ -7,7 +7,7 @@
  */
 
 import React, { useEffect } from 'react';
-import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, ScrollView, StyleSheet, Text, View } from 'react-native';
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
 import { Haptics } from '@/lib/platform/haptics';
 import Animated, {
@@ -291,30 +291,36 @@ export function CardDetailOverlay({ card, onClose }: { card: HazardCardVM; onClo
             accessibilityRole="button"
             accessibilityLabel={dismissA11y(card.name, ...card.keywords.map((kw) => `${kw.name}: ${kw.desc}`))}
         >
-            <View style={{ paddingTop: 14, paddingHorizontal: 14 }}>
-                {/* Wrapped in its own Pressable so a tap landing on the ledger's
-                    rows still closes the overlay, matching CombatEncounterPanel's
-                    identical card-detail-over-backdrop case. */}
-                <Pressable
-                    onPress={onClose}
-                    testID="hazard-card-detail-keywords-tap"
-                    accessible={false}
-                    accessibilityRole="button"
-                    accessibilityLabel={dismissA11y(card.name)}
-                >
-                    <CardKeywordLedger
-                        keywords={card.keywords.map((kw) => ({ name: kw.name, def: kw.desc }))}
-                        testID="hazard-card-detail-keywords"
-                    />
+            {/* A card whose words outgrow a short screen scrolls instead of
+                being cut; a tap on it still closes. */}
+            <ScrollView style={{ flex: 1 }} contentContainerStyle={{ flexGrow: 1 }} testID="hazard-card-detail-scroll">
+                <Pressable onPress={onClose} accessible={false} accessibilityRole="button" accessibilityLabel={dismissA11y(card.name)} style={{ flexGrow: 1 }}>
+                    <View style={{ paddingTop: 14, paddingHorizontal: 14 }}>
+                        {/* Wrapped in its own Pressable so a tap landing on the ledger's
+                            rows still closes the overlay, matching CombatEncounterPanel's
+                            identical card-detail-over-backdrop case. */}
+                        <Pressable
+                            onPress={onClose}
+                            testID="hazard-card-detail-keywords-tap"
+                            accessible={false}
+                            accessibilityRole="button"
+                            accessibilityLabel={dismissA11y(card.name)}
+                        >
+                            <CardKeywordLedger
+                                keywords={card.keywords.map((kw) => ({ name: kw.name, def: kw.desc }))}
+                                testID="hazard-card-detail-keywords"
+                            />
+                        </Pressable>
+                    </View>
+                    <View style={{ flexGrow: 1, alignItems: 'center', justifyContent: 'center' }} testID="hazard-card-detail-card">
+                        <Animated.View entering={FadeIn.duration(180)}>
+                            <HazardCard card={card} mode="detail" />
+                        </Animated.View>
+                        {/* Key the card's two unnamed marks. */}
+                        <HazardStatKey />
+                    </View>
                 </Pressable>
-            </View>
-            <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center' }} testID="hazard-card-detail-card">
-                <Animated.View entering={FadeIn.duration(180)}>
-                    <HazardCard card={card} mode="detail" />
-                </Animated.View>
-                {/* Key the card's two unnamed marks. */}
-                <HazardStatKey />
-            </View>
+            </ScrollView>
             <Text style={[styles.tapToContinue, { paddingBottom: 12 }]}>TAP ANYWHERE TO CLOSE</Text>
         </Pressable>
     );

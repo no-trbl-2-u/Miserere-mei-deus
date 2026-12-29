@@ -151,9 +151,9 @@ const SALT_THE_WOUND: EnemyMove = {
     text: '5 damage, doubled if you carry any status.',
     damage: 5, rider: { kind: 'double-if-status' },
 };
-/** Keening's BRINE: 3, and 5 in its second phase. */
-function keening(brine: number): EnemyMove {
-    return { name: 'Keening', kind: 'attack', text: `4 damage and BRINE ${brine}.`, damage: 4, brine };
+/** Keening's BRITTLE: 3, and 5 in its second phase. */
+function keening(brittle: number): EnemyMove {
+    return { name: 'Keening', kind: 'attack', text: `4 damage and BRITTLE ${brittle}.`, damage: 4, brittle };
 }
 const BLACK_VEIL: EnemyMove = {
     name: 'Black Veil', kind: 'defend',
@@ -879,7 +879,7 @@ export const BrineWidow = createEnemy({
                 text: 'Strips your THORNS, REFLECT and INFERNO, then 3 damage for each one stripped.',
                 rider: { kind: 'strip-weather-hits', damage: 3 },
             },
-            // Keening's BRINE rises to 5.
+            // Keening's BRITTLE rises to 5.
             moves: [SALT_THE_WOUND, keening(5), BLACK_VEIL, MOURNING],
         },
     ],
@@ -1360,8 +1360,8 @@ const ROPE_UP: EnemyMove = {
 };
 const WHITEOUT: EnemyMove = {
     name: 'Whiteout', kind: 'status',
-    text: 'BRINE 2.',
-    brine: 2,
+    text: 'BRITTLE 2.',
+    brittle: 2,
 };
 const FALL_TOGETHER: EnemyMove = {
     name: 'Fall Together', kind: 'danger',
@@ -2046,8 +2046,8 @@ const INTO_THE_DARK: EnemyMove = {
 };
 const STAGNANT: EnemyMove = {
     name: 'Stagnant', kind: 'status',
-    text: 'BRINE 2.',
-    brine: 2,
+    text: 'BRITTLE 2.',
+    brittle: 2,
 };
 const DRAG_UNDER: EnemyMove = {
     name: 'Drag Under', kind: 'danger',

@@ -8,7 +8,7 @@
  *   · MEND n: the foe heals n, never past its max.
  *   · SCOUR n: the foe strips n statuses off itself, the last one included:
  *     its LEECH, then its INFERNO, then its STORM, then its newest affliction.
- *   · BRINE n: each GUARD you gain is cut by n until the end of your next turn.
+ *   · BRITTLE n: each GUARD you gain is cut by n; it drops by 1 at the end of the foe's turn.
  *   · VULNERABLE on you: `debuff_vulnerable` from a foe's move, n% more from
  *     its next `turns` attacks; GUARD still blocks the boosted hit.
  *   · LEECH on you: the program ledger's foe LEECH mirrored (one number, a new
@@ -45,7 +45,7 @@ import { getThreatSequence, scaleMoveNumber } from '../combat.threat';
 import { initProgramLedger } from '../combat.card-program';
 import { initElementState } from '../combat.elements';
 import { scaleFor } from '../stat-scaling';
-import { brineCut, wardSoak } from '../combat.enemy-words';
+import { brittleCut, wardSoak } from '../combat.enemy-words';
 import { BARNACLE_ID } from '../../Cards/library/enemy-curses.cards';
 import { getCardById } from '../../Cards/cards.library';
 import type { CombatEncounterState, CombatEvent } from '../combat.encounter.types';
@@ -133,7 +133,7 @@ it('the fixture player is at neutral stats, so a printed number is the number', 
 describe('the eleven words are the enemy keywords', () => {
     it('ENEMY_KEYWORDS names the six, then TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN', () => {
         expect([...ENEMY_KEYWORDS]).toEqual([
-            'ward', 'mend', 'scour', 'brine', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
+            'ward', 'mend', 'scour', 'brittle', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
         ]);
     });
 
@@ -148,14 +148,14 @@ describe('the eleven words are the enemy keywords', () => {
     it('every word number but VULNERABLE scales with level like damage', () => {
         const move: EnemyMove = {
             name: 'All', kind: 'status', text: 'x',
-            ward: 8, brine: 3, leech: 2, enemyHeal: 6, enemyCleanse: 1, vulnerable: { pct: 25, turns: 1 },
+            ward: 8, brittle: 3, leech: 2, enemyHeal: 6, enemyCleanse: 1, vulnerable: { pct: 25, turns: 1 },
         };
         const level = 6;
         const [entry] = getThreatSequence(foe([move], { level }));
         const effects = entry.threatAction.effects;
         const at = (n: number) => scaleMoveNumber(n, level, PHASES_AUTHORED_LEVEL.normal);
         expect(effects).toContainEqual({ ward: at(8) });
-        expect(effects).toContainEqual({ brine: at(3) });
+        expect(effects).toContainEqual({ brittle: at(3) });
         expect(effects).toContainEqual({ leech: at(2) });
         expect(effects).toContainEqual({ enemyHeal: at(6) });
         expect(effects).toContainEqual({ scour: 1 });
@@ -282,20 +282,20 @@ describe('SCOUR', () => {
     });
 });
 
-describe('BRINE', () => {
-    const KEEN: EnemyMove = { name: 'Keening', kind: 'attack', text: '4 damage and BRINE 3.', damage: 4, brine: 3 };
+describe('BRITTLE', () => {
+    const KEEN: EnemyMove = { name: 'Keening', kind: 'attack', text: '4 damage and BRITTLE 3.', damage: 4, brittle: 3 };
 
     it('each GUARD you gain is cut by n, so one big GUARD keeps more than two small ones', () => {
         let s = yourTurn(foeTurn(open(foe([KEEN]))).state, ['ew-guard-2', 'ew-guard-2', 'ew-guard-5']).state;
-        expect(s.enemyWords?.brine).toBe(3);
+        expect(s.enemyWords?.brittle).toBe(3);
         const a = play(s, 'h0');
         expect(a.state.guard).toBe(0);
-        expect(words(a.events)).toEqual([{ kind: 'enemy-word', word: 'brine', op: 'cut', amount: 2 }]);
+        expect(words(a.events)).toEqual([{ kind: 'enemy-word', word: 'brittle', op: 'cut', amount: 2 }]);
         s = play(a.state, 'h1').state;
         expect(s.guard).toBe(0);
         s = play(s, 'h2').state;
         expect(s.guard).toBe(2);
-        expect(brineCut({ enemyWords: { ward: 0, brine: 3, leech: 0 } }, 5)).toBe(2);
+        expect(brittleCut({ enemyWords: { ward: 0, brittle: 3, leech: 0 } }, 5)).toBe(2);
     });
 
     it('cuts a PAID and a program GUARD gain too', () => {
@@ -306,11 +306,30 @@ describe('BRINE', () => {
         expect(prog.state.guard).toBe(2 + 6 - 3);
     });
 
-    it('lasts through your next turn and fades at the start of the foe next turn', () => {
+    it('drops by 1 at the end of each foe turn after the one that laid it: 3, then 2, then 1, then none', () => {
+        const laid = foeTurn(open(foe([KEEN])));
+        expect(laid.state.enemyWords?.brittle).toBe(3);
+        let s = yourTurn(laid.state).state;
+        for (const left of [2, 1, 0]) {
+            // The foe lays no more: only the drop moves the number.
+            const quiet = {
+                ...s,
+                threatPhases: s.threatPhases.map(p => ({ ...p, threatAction: { ...p.threatAction, effects: [] } })),
+            };
+            const r = foeTurn(quiet);
+            expect(r.state.enemyWords?.brittle).toBe(left);
+            expect(words(r.events)).toContainEqual({ kind: 'enemy-word', word: 'brittle', op: 'faded', amount: 1 });
+            s = yourTurn(r.state).state;
+        }
+    });
+
+    it('a new BRITTLE adds to what is left after the drop', () => {
         const s = yourTurn(foeTurn(open(foe([KEEN]))).state).state;
-        const r = foeTurn(s);
-        expect(r.state.enemyWords?.brine).toBe(0);
-        expect(words(r.events)).toContainEqual({ kind: 'enemy-word', word: 'brine', op: 'faded', amount: 3 });
+        const again = {
+            ...s,
+            threatPhases: s.threatPhases.map(p => ({ ...p, threatAction: { ...p.threatAction, effects: [{ brittle: 3 }] } })),
+        };
+        expect(foeTurn(again).state.enemyWords?.brittle).toBe(3 - 1 + 3);
     });
 });
 

@@ -1,6 +1,6 @@
 /**
  * Chapter 1's foes on the board (phases EN1f and EN1g): the live `phases` foes.
- * Their enemy words stand as chips (the foe's WARD on its side; BRINE,
+ * Their enemy words stand as chips (the foe's WARD on its side; BRITTLE,
  * TANGLE, LEECH and SEIZED on yours), TANGLE refuses every card's FREE
  * line on the board as the engine does, and a WARD-only move telegraphs
  * DEFEND with no number.
@@ -53,7 +53,7 @@ function at(s: CombatEncounterState, move: string): CombatEncounterState {
     return { ...s, currentPhaseIndex: i };
 }
 
-const NO_WORDS = { ward: 0, brine: 0, leech: 0 };
+const NO_WORDS = { ward: 0, brittle: 0, leech: 0 };
 
 describe('each fields, quays, pier and town node stages its own foe and portrait', () => {
     it.each([
@@ -153,14 +153,14 @@ describe('the enemy words stand on the board as chips', () => {
         expect(warded.find((e) => e.effectId === 'enemy-word-ward')!.gloss).toMatch(/GUARD/);
     });
 
-    it('BRINE, TANGLE, LEECH and SEIZED show on yours', () => {
+    it('BRITTLE, TANGLE, LEECH and SEIZED show on yours', () => {
         const s = fightAt('bw-h1');
         const vm = buildCombatViewModel({
-            ...s, enemyWords: { ward: 0, brine: 3, leech: 2, tangle: 1, undertow: 'body' },
+            ...s, enemyWords: { ward: 0, brittle: 3, leech: 2, tangle: 1, undertow: 'body' },
         });
         const ids = vm.player.effects.map((e) => e.effectId);
         expect(ids).toEqual(expect.arrayContaining([
-            'enemy-word-brine', 'enemy-word-tangle', 'enemy-word-leech', 'enemy-word-seized',
+            'enemy-word-brittle', 'enemy-word-tangle', 'enemy-word-leech', 'enemy-word-seized',
         ]));
         const leech = vm.player.effects.find((e) => e.effectId === 'enemy-word-leech')!;
         expect(leech).toMatchObject({ intensity: 2, duration: 0 });
@@ -270,11 +270,11 @@ describe('the enemy-word chips carry their real kind, die and span', () => {
     const chipsOf = (words: Record<string, unknown>) =>
         buildCombatViewModel({ ...fightAt('bw-h1'), enemyWords: { ...NO_WORDS, ...words } } as CombatEncounterState);
 
-    it('WARD is a boon, BRINE a cut, LEECH a drain, TANGLE and SEIZED control, each in its own colour', () => {
-        const vm = chipsOf({ ward: 4, brine: 2, leech: 1, tangle: 1, undertow: 'mind' });
+    it('WARD is a boon, BRITTLE a cut, LEECH a drain, TANGLE and SEIZED control, each in its own colour', () => {
+        const vm = chipsOf({ ward: 4, brittle: 2, leech: 1, tangle: 1, undertow: 'mind' });
         const glyph = (side: 'enemy' | 'player', id: string) => (vm[side].effects.find((e) => e.effectId === id)!).glyph;
         expect(glyph('enemy', 'enemy-word-ward')).toMatchObject({ kind: 'statup', color: GLYPH_COLORS.statup });
-        expect(glyph('player', 'enemy-word-brine')).toMatchObject({ kind: 'statdown', color: GLYPH_COLORS.statdown });
+        expect(glyph('player', 'enemy-word-brittle')).toMatchObject({ kind: 'statdown', color: GLYPH_COLORS.statdown });
         expect(glyph('player', 'enemy-word-leech')).toMatchObject({ kind: 'dot', color: GLYPH_COLORS.dot });
         expect(glyph('player', 'enemy-word-tangle')).toMatchObject({ kind: 'control', color: GLYPH_COLORS.control });
         expect(glyph('player', 'enemy-word-seized')).toMatchObject({ kind: 'control', color: GLYPH_COLORS.control });
@@ -287,10 +287,10 @@ describe('the enemy-word chips carry their real kind, die and span', () => {
     });
 
     it('each chip says how long it lasts, not always "until the foe\'s next turn"', () => {
-        const vm = chipsOf({ ward: 4, brine: 2, leech: 1, tangle: 1, undertow: 'body' });
+        const vm = chipsOf({ ward: 4, brittle: 2, leech: 1, tangle: 1, undertow: 'body' });
         const a11y = (side: 'enemy' | 'player', id: string) => effectChipA11y(vm[side].effects.find((e) => e.effectId === id)!);
         expect(a11y('enemy', 'enemy-word-ward')).toContain("until the foe's next turn");
-        expect(a11y('player', 'enemy-word-brine')).toContain('until the end of your next turn');
+        expect(a11y('player', 'enemy-word-brittle')).toContain("drops by 1 at the end of the foe's turn");
         expect(a11y('player', 'enemy-word-tangle')).toContain('until that many cards are paid for, or your turn ends');
         expect(a11y('player', 'enemy-word-seized')).toContain('until your next roll');
         expect(a11y('player', 'enemy-word-leech')).toContain('drops by 1 each turn');

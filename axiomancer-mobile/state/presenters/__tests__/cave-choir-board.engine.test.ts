@@ -14,7 +14,7 @@ import { GLYPH_COLORS } from '@/components/combat/statusGlyphs';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 
 const DECK = ['grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-ward'];
-const NO_WORDS = { ward: 0, brine: 0, leech: 0 };
+const NO_WORDS = { ward: 0, brittle: 0, leech: 0 };
 
 /**
  * The live fight at the sea cave, as the app stages it. The cave draws the

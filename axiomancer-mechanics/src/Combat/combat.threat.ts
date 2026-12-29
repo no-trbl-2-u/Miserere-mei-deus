@@ -373,13 +373,13 @@ function moveThreatAction(move: EnemyMove, level: number, authoredLevel: number)
     }
     const heal = scaleMoveNumber(move.enemyHeal ?? 0, level, authoredLevel);
     if (heal > 0) effects.push({ enemyHeal: heal });
-    // The enemy words (`combat.enemy-words.resolve.ts`): WARD, BRINE and LEECH
+    // The enemy words (`combat.enemy-words.resolve.ts`): WARD, BRITTLE and LEECH
     // scale like damage; VULNERABLE's % and turns and SCOUR's count do not.
     if ((move.enemyCleanse ?? 0) > 0) effects.push({ scour: move.enemyCleanse });
     const ward = scaleMoveNumber(move.ward ?? 0, level, authoredLevel);
     if (ward > 0) effects.push({ ward });
-    const brine = scaleMoveNumber(move.brine ?? 0, level, authoredLevel);
-    if (brine > 0) effects.push({ brine });
+    const brittle = scaleMoveNumber(move.brittle ?? 0, level, authoredLevel);
+    if (brittle > 0) effects.push({ brittle });
     if (move.vulnerable && move.vulnerable.pct > 0 && move.vulnerable.turns > 0) {
         effects.push({ vulnerable: { pct: move.vulnerable.pct, turns: move.vulnerable.turns } });
     }
