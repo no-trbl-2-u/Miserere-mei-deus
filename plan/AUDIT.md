@@ -2473,4 +2473,16 @@
 - note 2026-12-25: partly fixed: (1) ruled out, with a test that every authored questline ends on a turn-in; (3) `smoke-screens` retries once on the image's chromium, with a warning, when the pinned build is missing (the 600 second limit is the session's, untouched). Still open: (2) is T's call: the #2266 link fights the Saint at level 9 but the ledger now meets bw-k2 at level 8, and it would write a deck snapshot into the playtest sheet.
 - closed 2026-12-26: fixed, held for T's merge: (2) the sheet's bw-k2 link now deals the 26 cards, stats and gear a simulated run brought to him at level 8, the level the ledger meets him at. The link carries that deck, and the sheet says so.
 
+### [ ] [balance] The Collier reads under his grey floor (346.5, 2026-12-29)
+- category: balance
+- impact: 4
+- ease: 6
+- next: The Collier reads under his 25% grey floor. At 6,000 fights a seed (1 and 10001) he was at 22.8% and 21.6% before INFERNO's one-side rule and is at 21.7% and 20.6% after it, since his Smother (INFERNO 3 on both sides) now burns you for all 3; the 600-fight test read him inside the band by luck. No number moved: his test in `axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts` allows 1 point under at 600. Search his numbers again once every spec 346 rule is in, with more fights a seed, then drop the slack. ([loop-call] for T.)
+
+### [ ] [ui] The hand clips a long PAID line's last words, "INFERNO 3 on you" among them (346.5, 2026-12-29)
+- category: ui
+- impact: 6
+- ease: 7
+- next: `paidLineFit` (`axiomancer-mobile/state/presenters/paid-line.engine.ts`) sizes the 120 px hand face with narrower letter widths than the faces that print, so a line can wrap to a fourth row and lose it. Seen in the web build: Burn Together reads "DEAL 14, INFERNO 5, INFERNO 3 o". Shield Bash, Cracking Swing, Shatter the Frost, Encase in Ice, Double-Edged and Bloodletting go past three rows by the same measure, and did before. Asking the measured widths (`paidLineRows(..., true)`) to fit three rows too prints them whole at 8 or 9 px; those seven cards are pinned at 10 px in `paid-line.engine.test.ts`, so the size is T's call. The opened card prints the whole line. ([loop-call] for T.)
+
 ## Done

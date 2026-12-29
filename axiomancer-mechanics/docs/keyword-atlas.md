@@ -75,17 +75,17 @@ Global's or TETHER's) before VULNERABLE, and expires at the end of the turn.
 ### The weather
 
 The Elementalist's elements (Phase EL1a, `src/Combat/combat.elements.ts`).
-All three last the whole combat, stack by adding and are unscaled; an
-element at 0 is gone. BLIZZARD and INFERNO drop by 1 every round after the
-round they were applied in; STORM never drops. Three signatures (the Elementalist's relics, LR1e) move
+All three stack by adding and are unscaled; an element at 0 is gone. INFERNO
+is one stack a side and drops by 1 each time it burns its bearer; BLIZZARD
+drops by 1 every round after the round it was applied in; STORM never drops. Three signatures (the Elementalist's relics, LR1e) move
 the weather: Eye of the Storm (the Signet, ◆6) clears your INFERNO and triggers the foe's STORM (it loses
-its STORM now, no growth); Kindle the Gale (the Brooch, ◆4) turns only the foe-only INFERNO into STORM, so
-the both-sides stack stays and you keep burning; Thaw into Thunder (the Belt, ◆3) turns all BLIZZARD into
+its STORM now, no growth); Kindle the Gale (the Brooch, ◆4) turns the foe's INFERNO into STORM (the
+INFERNO on you stays); Thaw into Thunder (the Belt, ◆3) turns all BLIZZARD into
 STORM. Each is refused when it would change nothing.
 
 | keyword | reminder text | carried by |
 |---|---|---|
-| **INFERNO N** | Both sides burn. At the start of its turn the foe loses N VITAE; at the start of yours you lose half of N, rounded down. Plain loss, not a DEAL, and yours can kill you. A "foe only" INFERNO burns only the foe; removing your INFERNO leaves the foe's. | the Elementalist trial set (EL1c) |
+| **INFERNO N** | Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1. It burns only the side it is on: a card's lands on the foe unless the line prints "on you". Plain loss, not a DEAL, so GUARD does not stop it, and it can kill. | the Elementalist trial set (EL1c) |
 | **BLIZZARD N** | Each of the foe's attacks deals N less. | the Elementalist trial set (EL1c) |
 | **FROZEN** | While the BLIZZARD is at least the foe's attack, the foe is FROZEN as it attacks: the next DEAL it takes is doubled, then FROZEN ends. The BLIZZARD stays, so it can freeze again. | the Elementalist trial set (EL1c) |
 | **STORM N** | At the start of its turn the foe loses N VITAE (plain loss), then the STORM grows by 1. | the Elementalist trial set (EL1c) |
@@ -166,7 +166,7 @@ turn past GUARD, and the foe heals what you lost.
 
 | keyword | reminder text | carried by |
 |---|---|---|
-| **SCOUR N** | The foe strips that many statuses off itself, the last one too: LEECH first, then INFERNO, STORM and its afflictions. Lay more statuses than it can strip. Its afflictions go newest first; a both-sides INFERNO leaves you your half. MERCY is not a status it strips. `EnemyMove.enemyCleanse`. | the Net-Mender (Mend the Net) |
+| **SCOUR N** | The foe strips that many statuses off itself, the last one too: LEECH first, then INFERNO, STORM and its afflictions. Lay more statuses than it can strip. Its afflictions go newest first; the INFERNO on you stays. MERCY is not a status it strips. `EnemyMove.enemyCleanse`. | the Net-Mender (Mend the Net) |
 | **BRITTLE N** | Each GUARD you gain is cut by that much. It drops by 1 at the end of the foe's turn (the turn that laid it does not count); a new BRITTLE adds. Gain your GUARD in one big play, not many small ones. Each gain is cut on its own (a PAID play's pips included, a HEAL's overflow into GUARD too). `EnemyMove.brittle`. | the Brine-Widow (Keening), the Bilge-Stalker (Stagnant), the Rimed Climber (Whiteout) |
 | **TANGLE N** | Your next N cards cannot use their FREE line. Pay for them with dice. A FREE play is refused and costs nothing; each landed PAID play counts one card off, and what is left fades at the start of the foe's next turn. N is a count and does not scale with level. `EnemyMove.tangle`. | the Net-Mender (Cast Net, The Whole Catch), the Gallows Crow (Shiny Thing with no die banked), the Curfew-Ringer (Hush), the Smokehouse Gutter (Choking Smoke) |
 | **SEIZED** | One named die (body, mind or heart) does not roll on your next turn. A Reserve die you banked is not on the tray, so bank one to cover it. The tray's base die of that colour is dropped (an act-reward or floating die of the colour still rolls); it lasts one turn. `EnemyMove.undertow`. | the Crane-Hook (Hoist, the body die), the Wreck-Picker (Gull-call, a random die) |
