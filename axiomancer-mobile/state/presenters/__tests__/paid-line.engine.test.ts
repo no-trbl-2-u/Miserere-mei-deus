@@ -84,7 +84,13 @@ describe('paidLineFit', () => {
             for (const card of cardLibrary) {
                 const line = paidFaceLine(card, lookupEffect);
                 const estimate = [10, 9, 8].find((z) => paidLineRows(line, z, paidLineRoom(HAND_W, LEAD)) <= PAID_LINE_ROWS) ?? PAID_LINE_FLOOR;
-                const { size } = handFit(line);
+                const { size, cap } = handFit(line);
+                if (cap) {
+                    // The fourth row, a REFLECT line's alone.
+                    expect(line).toMatch(/REFLECT \d+% for \d+ turns/);
+                    expect(printed(line, size)).toBeLessThanOrEqual(cap);
+                    continue;
+                }
                 if (size === estimate) continue;
                 shrunk += 1;
                 expect(size).toBeLessThan(estimate);

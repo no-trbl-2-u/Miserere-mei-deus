@@ -76,6 +76,7 @@ import {
     type ProgramPlayVM,
 } from '@/state/presenters/card-program.engine';
 import { freeFace, type FreeFace } from '@/state/presenters/free-face.engine';
+import { EFFECT_KIND } from '@/state/combat/effect-kinds';
 
 // ── Stance palette (Heart/Body/Mind/Wild/X/Any) ──────────────────────────────
 
@@ -518,6 +519,9 @@ export interface CombatCardFaceVM {
     /** A program card's FREE mark (`freeFace`), read off the scaled card the
      *  face draws. Absent on a card with no program. */
     freeFace?: FreeFace;
+    /** The turns the corner's hourglass prints: set only when the FREE line is
+     *  one effect with a timer, so the corner never holds a third glyph. */
+    freeTurns?: number;
     /** Split rail — the FREE column's
      *  KEYWORD · value projection of the authored free rider (e.g. TICK · 1).
      *  null keyword = no free effect; the overlay's freePill keeps the full
@@ -1731,6 +1735,20 @@ function buildDetailKeywords(card: CombatCard, c: CardCalc, sourceCard?: Card): 
     return out;
 }
 
+/** The mark a program card's FREE corner wears, and the turns of a lone timed effect. */
+function programCorner(face: FreeFace): { freeFace: FreeFace; freeTurns?: number } {
+    const turns = face.mark === 'glyph' ? face.freeLine.match(/\bfor (\d+) turns?\b/)?.[1] : undefined;
+    return { freeFace: face, ...(turns ? { freeTurns: Number(turns) } : {}) };
+}
+
+/** The same for a card with no program: one rider, and it is a timed status. */
+function riderTurns(sourceCard?: Card): { freeTurns?: number } {
+    const r = sourceCard?.free;
+    const ae = r?.applyEffect;
+    if (!r || !ae?.duration || riderPairs(r).length !== 1 || EFFECT_KIND[ae.effectId] !== 'timed') return {};
+    return { freeTurns: ae.duration };
+}
+
 /** A program card's FACE: the headline of its PAID line (the FREE line's when
  *  the PAID line has none), and the FREE line's silhouette keyword in the
  *  FREE cell. */
@@ -1751,7 +1769,7 @@ function programFaceStats(card: CombatCard, sourceCard: Card): Omit<CombatCardFa
         heroSub: null,
         freeHeroText: lines.free,
         freeHeroSub: null,
-        freeFace: freeFace(sourceCard),
+        ...programCorner(freeFace(sourceCard)),
         freeKeyword: freeCell?.keyword ?? null,
         freeValue: freeCell?.value ?? null,
         typeStrip: typeStripText(card),
@@ -1859,6 +1877,7 @@ function faceCore(card: CombatCard, sourceCard?: Card): FaceCore {
         glyph: c.glyph, categoryColor: c.categoryColor, stanceColor,
         statusBase: null,
         ...freeRail(sourceCard), freeGlyph: freeGlyph.glyph, freeGlyphKey: freeGlyph.key,
+        ...riderTurns(sourceCard),
         typeStrip: typeStripText(card),
     };
     switch (c.kind) {
@@ -2171,7 +2190,7 @@ function programChips(state: CombatEncounterState): CombatEffectChipVM[] {
     const tetherLeft = l.tetherUntil - state.round + 1;
     if (tetherLeft > 0) {
         out.push({
-            effectId: 'program-tether', intensity: 1, duration: tetherLeft,
+            effectId: 'program-tether', intensity: tetherLeft, duration: 0,
             glyph: { glyph: '⊸', color: GLYPH_COLORS.control, kind: 'control', label: 'Tether' },
             gloss: keywordGloss('Tether'),
         });
@@ -2603,9 +2622,10 @@ export function effectTipMeta(e: CombatEffectChipVM): string | null {
 
 /** How long a status lasts, in words: the one wording the chip speaks and the popup prints. */
 function effectSpan(e: CombatEffectChipVM): string {
-    return e.effectId === 'weather-foe-inferno' || e.effectId === 'weather-your-inferno' ? 'drops by 1 each turn'
+    return e.effectId === 'weather-foe-inferno' || e.effectId === 'weather-your-inferno' || e.effectId === 'weather-blizzard' ? 'drops by 1 each turn'
         : e.effectId.startsWith('weather-') ? 'lasts the combat'
         : e.effectId === 'spike-thorns' ? 'drops by 1 each hit it answers'
+        : e.effectId === 'program-tether' ? 'drops by 1 each turn'
         : e.effectId === 'debuff_shock' || e.effectId === 'program-leech' || e.effectId === 'enemy-word-leech' ? 'drops by 1 each turn'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"
