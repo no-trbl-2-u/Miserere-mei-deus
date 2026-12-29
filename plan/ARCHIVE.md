@@ -1147,3 +1147,4 @@
 - 2026-12-28 · 345.1 · An opened card shows its whole mark and definitions · 8a6e81e7..5a968348 (#2473)
 - 2026-12-28 · 345.2 · Kind Cut's PAID line deals 5 · 10e4cca6..10e4cca6 (#2474)
 - 2026-12-28 · 345 · spec complete: Notes from playing v2.0: the opened card and Kind Cut · none, the rules live in merciful.cards.ts and the card and ledger tests · deleted in (this commit)
+- 2026-12-29 · 346.1 · The lane bots' numbers before VN2 are on record · f056d84a..f2e8c5c0 (#2489)
