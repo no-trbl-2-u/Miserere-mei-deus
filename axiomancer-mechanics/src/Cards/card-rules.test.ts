@@ -236,9 +236,9 @@ describe('checkFaceGrammar', () => {
 
     it("passes every example line in the voice guide", () => {
         const lines = [
-            'DEAL 9, INFERNO 4', 'BLIZZARD 5, GUARD = foe\'s BLIZZARD', 'DEAL 4 or 8 if the foe has INFERNO',
+            'DEAL 9, INFERNO 4', 'BLIZZARD 5, GUARD 1× foe\'s BLIZZARD', 'DEAL 4 or 8 if the foe has INFERNO',
             'Spend all the foe\'s BLIZZARD, DEAL 3 +2 for each spent', 'DEAL 2× foe\'s MERCY',
-            'DISCARD 1. GUARD 8, DEAL = your GUARD', 'DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8',
+            'DISCARD 1. GUARD 8, DEAL 1× your GUARD', 'DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8',
             'VULNERABLE 25% for 1 turn, DEAL 2', 'TETHER 3, SACRIFICE 4, LEECH 2',
             'DEAL 9, twice; SACRIFICE 2 after each', 'SACRIFICE 6, CONVICTION 5. EXILE',
             'DEAL 6 or 14 at half your VITAE', 'When you SACRIFICE X: DEAL X', 'DEAL {deal:3}',
@@ -304,7 +304,7 @@ describe('checkTextOrder', () => {
         ({ ...base, program: { paid: { text, run } } });
 
     it('passes a line printed in the order it resolves', () => {
-        expect(checkTextOrder([card('DISCARD 1. GUARD 8, DEAL = your GUARD', c => { c.discardRandom(1); c.guard(8); c.deal(8, { exact: true }); })])).toEqual([]);
+        expect(checkTextOrder([card('DISCARD 1. GUARD 8, DEAL 1× your GUARD', c => { c.discardRandom(1); c.guard(8); c.deal(8, { exact: true }); })])).toEqual([]);
         expect(checkTextOrder([card('DEAL 9, twice; SACRIFICE 2 after each', c => { c.deal(9); c.sacrifice(2); c.deal(9); c.sacrifice(2); })])).toEqual([]);
     });
 
@@ -314,7 +314,7 @@ describe('checkTextOrder', () => {
     });
 
     it('reads a keyword after =, a possessive, has or each as a value, not a step', () => {
-        expect(checkTextOrder([card('BLIZZARD 5, GUARD = foe\'s BLIZZARD', c => { c.blizzard(5); c.guard(5, { exact: true }); })])).toEqual([]);
+        expect(checkTextOrder([card('BLIZZARD 5, GUARD 1× foe\'s BLIZZARD', c => { c.blizzard(5); c.guard(5, { exact: true }); })])).toEqual([]);
         expect(checkTextOrder([card('DEAL 4 or 8 if the foe has INFERNO', c => { c.deal(c.q.foeInferno ? 8 : 4); })])).toEqual([]);
     });
 

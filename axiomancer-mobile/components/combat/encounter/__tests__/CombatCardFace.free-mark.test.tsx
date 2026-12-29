@@ -70,7 +70,7 @@ describe.each(SIZES)('the FREE mark at the $name size', ({ width, height, large 
         draw('Full Tally');
         expect(within(corner()).getByTestId('free-mark-glyph-DEAL')).toBeTruthy();
         expect(within(corner()).getByTestId('free-mark-hexagon')).toHaveTextContent('½');
-        expect(boxed()).toEqual(['=']);
+        expect(boxed()).toEqual(['1×']);
     });
 
     it.each([
