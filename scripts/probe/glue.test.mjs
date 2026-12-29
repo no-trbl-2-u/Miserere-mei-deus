@@ -101,6 +101,15 @@ test('the pin sees a second start on one line and anything added to the probeArg
   assert.ok(allBuiltByProbeArgs("spawn('claude', probeArgs(f(a), ')'), {})"), 'control: nested parens')
 })
 
+test('the pin finds claude given by a path, and no .claude directory', () => {
+  for (const command of ["'/usr/bin/claude'", '`${bin}/claude`', "'./claude'", '"/opt/x/claude -p hi"']) {
+    assert.deepEqual(claudeStarts(`spawn(${command}, ['-p'])`), [{ command, args: "['-p']" }], command)
+  }
+  for (const dir of ["'.claude'", "'x/.claude'", "'/home/u/.claude'", "'.claude/settings.json'", "'x/claude/y'", "'x/notclaude'"]) {
+    assert.deepEqual(claudeStarts(`join(${dir}, 'a')`), [], dir)
+  }
+})
+
 test('the pin ignores comments, and a comment opener inside a string hides nothing', () => {
   assert.equal(claudeStarts("/* 'claude' */ x() // spawn('claude')\n/*\n 'claude'\n*/").length, 0)
   const hidden = "const a = 'src/**'; spawn('claude', ['-p']); const b = '**/x'"
