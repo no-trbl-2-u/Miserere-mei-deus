@@ -219,7 +219,7 @@ describe('the Lightless Brother\'s riders (at the ruined chapel\'s level, the el
         expect(threatHits(withNames(s, 3))).toEqual([eb(6) + eb(2) * 3]);
         const bare = foeTurn(s);
         expect(bare.events.some(e => e.kind === 'enemy-word' && e.word === 'scour')).toBe(false);
-        const leeched = { ...s, program: { ...initProgramLedger(), leechTurns: 2, leechPotency: 3 } };
+        const leeched = { ...s, program: { ...initProgramLedger(), leech: 3 } };
         expect(foeCarriesStatus(leeched)).toBe(true);
         expect(foeCarriesStatus(s)).toBe(false);
         const res = foeTurn(leeched);
@@ -227,7 +227,7 @@ describe('the Lightless Brother\'s riders (at the ruined chapel\'s level, the el
         const scoured = res.events.find((e): e is Extract<CombatEvent, { kind: 'enemy-word' }> =>
             e.kind === 'enemy-word' && e.word === 'scour');
         expect(scoured).toMatchObject({ op: 'stripped', amount: 1, stripped: ['LEECH'] });
-        expect(res.next.program?.leechTurns).toBe(0);
+        expect(res.next.program?.leech).toBe(0);
     });
 
     it('Put Down What You Carry: TANGLE 3 and SEIZED heart', () => {

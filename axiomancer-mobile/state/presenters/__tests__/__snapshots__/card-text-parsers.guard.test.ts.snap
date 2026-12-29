@@ -1031,6 +1031,21 @@ exports[`face-text parsers guard every library card parses to the keywords, head
       "value": "2",
     },
   },
+  "el-e-11n": {
+    "free": {
+      "keyword": "INFERNO",
+      "value": "3",
+    },
+    "keywords": [
+      "EXILE",
+      "INFERNO",
+      "SACRIFICE",
+    ],
+    "paid": {
+      "keyword": "INFERNO",
+      "value": "12",
+    },
+  },
   "el-m-01a": {
     "free": {
       "keyword": "HEAL",

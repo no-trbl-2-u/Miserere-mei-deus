@@ -244,7 +244,7 @@ export interface CombatThreatEffect {
     brittle?: number;
     /** VULNERABLE on you: `pct`% more damage from the foe's next `turns` attacks. */
     vulnerable?: { pct: number; turns: number };
-    /** LEECH on you: adds 3 turns and this much potency. */
+    /** LEECH on you: adds this much to the number. */
     leech?: number;
     /** TANGLE: your next this-many cards cannot use their FREE line. */
     tangle?: number;
@@ -273,10 +273,8 @@ export interface EnemyWordsState {
     ward: number;
     /** BRITTLE on you: each GUARD you gain is cut by this much. */
     brittle: number;
-    /** LEECH on you: your turns left (0 = none). */
-    leechTurns: number;
-    /** LEECH on you: the VITAE you lose at the start of each of your turns. */
-    leechPotency: number;
+    /** LEECH on you: the VITAE you lose at your next turn start, then 1 less each turn (0 = none). */
+    leech: number;
     /** TANGLE on you: cards left that cannot use their FREE line (absent = 0). */
     tangle?: number;
     /** UNDERTOW on you: the die colour that will not roll next turn (absent = none). */
@@ -370,7 +368,7 @@ export interface EnemyRidersState {
 /** A status a `copy-last-status` rider can throw back at you. */
 export type ReflectedStatus =
     | { kind: 'effect'; effectId: string; intensity: number; turns: number }
-    | { kind: 'leech'; turns: number; potency: number }
+    | { kind: 'leech'; amount: number }
     | { kind: 'inferno'; amount: number };
 
 /**
@@ -605,8 +603,8 @@ export type CombatEvent =
     /** The foe's MERCY burst: a DEAL of twice the `total` (VULNERABLE and FROZEN apply) that took `amount` VITAE
      *  off the foe; the total then cleared. `onClock` false for a burst a card called early. */
     | { kind: 'mercy-burst'; total: number; amount: number; onClock: boolean }
-    /** A PAID cost discarded these cards from your hand at random. */
-    | { kind: 'cards-discarded'; cardIds: string[] }
+    /** A PAID cost discarded these cards from your hand. `random`: the engine picked them, not you. */
+    | { kind: 'cards-discarded'; cardIds: string[]; random?: boolean }
     /** RETRIEVE returned these cards from your discard to your hand. */
     | { kind: 'cards-retrieved'; cardIds: string[] }
     /** A card came back from EXILE into your draw pile. */

@@ -45,7 +45,7 @@ Global's trigger is a condition. `COMPLEXITY_BUDGET` in
 | keyword | reminder text | carried by |
 |---|---|---|
 | **VULNERABLE +N% dM** | The bearer takes that much more damage from every hit, and more stacks it and refreshes the turns. On you, GUARD still blocks the larger hit. Heart scales N on a card; a foe's VULNERABLE on you does not scale. | grey-word; Blood Price P-05b, P-09b, M-07a; a foe move's `vulnerable` (Enemy keywords, below) |
-| **LEECH N** | Each LEECH adds 3 turns and its number to the potency. At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you. On the foe, a debuff with two numbers: each application, the first included, adds 3 turns (`LEECH_TURNS_PER_APPLICATION`) and adds N, heart-scaled when applied, to the potency. Each foe turn the foe loses the potency (unscaled, not a DEAL), you heal what it lost, and a turn ticks off. The potency never decays; at 0 turns LEECH ends and the potency resets. | Blood Price P-06d, E-03d, E-05n, M-01d, M-03d, M-08d; the Owed in Blood and Settle Up signatures (Ruby Signet, Bleeding Signet); a foe move's `leech`, on you (Enemy keywords, below) |
+| **LEECH N** | Lose VITAE equal to the stack of LEECH each turn. The opponent HEALS the amount lost and LEECH is decremented by 1. One number on either side: each application adds N (heart-scaled when applied on the foe), the bearer loses that much at the start of its turn (unscaled, not a DEAL), the other side heals it, then it drops by 1. Settle Up triggers it without the drop. | Blood Price P-06d, E-03d, E-05n, M-01d, M-03d, M-08d; the Owed in Blood and Settle Up signatures (Ruby Signet, Bleeding Signet); a foe move's `leech`, on you (Enemy keywords, below) |
 | **TETHER N** | For that many turns, each SACRIFICE makes the foe take damage equal to the VITAE it paid (a DEAL: unscaled, VULNERABLE applies; a WAIVED SACRIFICE deals 0). | Blood Price P-08d, E-02d, E-05n, E-10d |
 
 ### Walls
@@ -135,7 +135,7 @@ effect (ballot §9). The budget does not count them.
 | keyword | reminder text | carried by |
 |---|---|---|
 | **EXILE** | The card leaves combat instead of going to your discard. | Every trial-lane Spell's PAID line (the Spell law: Blood Price P-04c, P-05b, P-09b, E-01n, E-04c, E-07b, E-10d, M-07a, M-10a; Elementalist P-05, E-01, E-03, E-05, E-08, E-10, M-04, M-07), Blood Price P-07b and M-06c, and the grey Curse (PAID lines) |
-| **DISCARD N** | Discard N cards from your hand to your discard, at random (DISCARD is always random, so a line never says so). A PAID-only cost, written first and parted from the payoff by a full stop; a line you cannot pay cannot be played. | the Defender trial set (P-02, P-03, P-04, P-07, E-01, E-05, E-07, M-05) |
+| **DISCARD N** | Discard N cards from your hand to your discard. You choose them unless the line says `at random` (P-03, E-05) or `your hand` (P-07). A Barnacle can go, for no VITAE; no other Curse can. A PAID-only cost, written first and parted from the payoff by a full stop; a line you cannot pay cannot be played. | the Defender trial set (P-02, P-03, P-04, P-07, E-01, E-05, E-07, M-05) |
 | **GLOBAL** | A card type: stays in play and fires on its trigger (⟳ start of your turn, 🩸 when you SACRIFICE X, 📜 when you play a Curse). It has one effect: 3 turns played FREE, the whole combat played PAID, and nothing else differs. Copies stack as independent instances, each firing and expiring on its own (experimental, T 2026-10-14). | Blood Price P-10c, E-03d, E-09n, M-08d |
 
 ### The dice and the Anvil
@@ -161,8 +161,8 @@ way its damage does (`scaleMoveNumber`), SHOCK excepted, which is a count too; S
 the player from a foe's move (the `vulnerable` and `leech` fields); their
 rows are above, and their glosses read for either side. VULNERABLE on you is
 `debuff_vulnerable` for the foe's next `turns` attacks; LEECH on you mirrors
-the foe LEECH (3 turns per application, the potency stacks), ticks at the start of your
-turn past GUARD, and the foe heals what you lost.
+the foe LEECH (one number that stacks), ticks at the start of your
+turn past GUARD, the foe heals what you lost, and it drops by 1.
 
 | keyword | reminder text | carried by |
 |---|---|---|
@@ -172,9 +172,9 @@ turn past GUARD, and the foe heals what you lost.
 | **BRITTLE N** | Each GUARD you gain is cut by that much. It drops by 1 at the end of the foe's turn (the turn that laid it does not count); a new BRITTLE adds. Gain your GUARD in one big play, not many small ones. Each gain is cut on its own (a PAID play's pips included, a HEAL's overflow into GUARD too). `EnemyMove.brittle`. | the Brine-Widow (Keening), the Bilge-Stalker (Stagnant), the Rimed Climber (Whiteout) |
 | **TANGLE N** | Your next N cards cannot use their FREE line. Pay for them with dice. A FREE play is refused and costs nothing; each landed PAID play counts one card off, and what is left fades at the start of the foe's next turn. N is a count and does not scale with level. `EnemyMove.tangle`. | the Net-Mender (Cast Net, The Whole Catch), the Gallows Crow (Shiny Thing with no die banked), the Curfew-Ringer (Hush), the Smokehouse Gutter (Choking Smoke) |
 | **SEIZED** | One named die (body, mind or heart) does not roll on your next turn. A Reserve die you banked is not on the tray, so bank one to cover it. The tray's base die of that colour is dropped (an act-reward or floating die of the colour still rolls); it lasts one turn. `EnemyMove.undertow`. | the Crane-Hook (Hoist, the body die), the Wreck-Picker (Gull-call, a random die) |
-| **SHOCK N** | Every DEAL against the bearer deals N more, per hit, before VULNERABLE and unscaled by the foe's clock. It lasts 3 turns; a new SHOCK resets the turns to 3 and adds to N. GUARD still blocks the larger hit. N is a count and does not scale with level. It works on either side (`debuff_shock`); only foes place it so far. `EnemyMove.shock`. | none yet (162.4 gives it to Saltwick Swarm) |
+| **SHOCK N** | Every DEAL against the bearer deals N more, per hit, before VULNERABLE and unscaled by the foe's clock. One number with no timer: a new SHOCK adds to N, and it drops by 1 at the end of the opponent's turn. GUARD still blocks the larger hit. N is a count and does not scale with level. It works on either side (`debuff_shock`); only foes place it so far. `EnemyMove.shock`. | none yet (162.4 gives it to Saltwick Swarm) |
 | **UNBROKEN** | A clause on a WARD move: at the start of the foe's next turn, if any of that WARD is left, it pays out, before the foe's move. Break the WARD and it pays nothing; a partly broken WARD pays in full; a foe denied its turn pays nothing. `EnemyMove.unbroken` holds what it pays (hits, SHOCK or BARNACLE). | none yet (162.4 gives it to the Wreckmaster, Saltwick Swarm and the Quay-Crab) |
-| **BARNACLE** | A Barnacle Curse joins your hand. It holds a slot and cannot be scrapped. Playing it is a SACRIFICE 15 (`payOffBarnacle`) that takes no die and is not a card play; short of VITAE it takes what is there and leaves 1. A body die spent on another card knocks one off for nothing. It is the engine's `barnacle` card, outside the player library; no program line can play or exile it. The count does not scale with level. `EnemyMove.barnacle`. | the Net-Mender (Gill-hook), the Smokehouse Gutter (Gut Hook), the Tithe-Collector (Lien) |
+| **BARNACLE** | A Barnacle Curse joins your hand. It holds a slot and cannot be scrapped. Playing it is a SACRIFICE 15 (`payOffBarnacle`) that takes no die and is not a card play; short of VITAE it takes what is there and leaves 1. A body die spent on another card knocks one off for nothing. Either way it goes to EXILE. A DISCARD throws it to your discard instead, and it can be drawn again. It is the engine's `barnacle` card, outside the player library; no program line can play or exile it. The count does not scale with level. `EnemyMove.barnacle`. | the Net-Mender (Gill-hook), the Smokehouse Gutter (Gut Hook), the Tithe-Collector (Lien) |
 
 ---
 

@@ -96,8 +96,7 @@ const KEYWORD_GLOSS: Record<string, string> = {
         + 'On you, GUARD still blocks the larger hit.',
     Tether: 'For that many turns, each SACRIFICE makes the foe take damage equal to the VITAE it paid.',
     Leech:
-        'Each LEECH adds 3 turns and its number to the potency. '
-        + 'At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you.',
+        'Lose VITAE equal to the stack of LEECH each turn. The opponent HEALS the amount lost and LEECH is decremented by 1.',
     // ── The weather (the Elementalist trial set) ──
     Inferno:
         'Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1.',
@@ -111,7 +110,7 @@ const KEYWORD_GLOSS: Record<string, string> = {
         'Each foe strike sends that % of its damage before GUARD back to the foe, and you still take the hit. '
         + 'It lasts 2 turns, and more REFLECT adds to it and refreshes it.',
     Retrieve: 'Return that many random cards from your discard to your hand.',
-    Discard: 'Discard that many cards from your hand, always at random. It is a cost, paid before the rest of the line.',
+    Discard: 'A cost, paid before the rest of the line: discard that many cards from your hand.',
     // ── The enemy words: what a foe's move can do, each with its counter ──
     Ward:
         "The foe's GUARD: it soaks your DEALs before its VITAE and is gone at the start of its next turn. "
@@ -129,8 +128,7 @@ const KEYWORD_GLOSS: Record<string, string> = {
         'A Barnacle Curse joins your hand, and it cannot be scrapped. '
         + `SACRIFICE ${BARNACLE_SACRIFICE} to be rid of it, or spend a body die on another card.`,
     Shock:
-        'Every DEAL against the bearer deals that much more, per hit, for 3 turns, and a new SHOCK resets the turns and adds to the number. '
-        + 'GUARD still blocks the larger hit.',
+        'When dealt damage from DEAL, take additional damage equal to SHOCK. SHOCK is decremented by 1 each turn.',
     Unbroken:
         "If any of this move's WARD is left when your turn ends, the clause pays at the start of your next turn, even if the foe loses its turn. "
         + 'Break the WARD and it pays nothing.',

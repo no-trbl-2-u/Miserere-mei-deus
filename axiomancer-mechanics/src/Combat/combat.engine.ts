@@ -36,7 +36,7 @@ import { applyDamage, heal, isDefeated, erodeMaxHealth } from './health';
 import { mercyCheckOpen, offerMercyAtBlow } from './combat.mercy-check';
 import {
     processRoundStartEffects, processRoundEndEffects,
-    getDamageTakenFlat, getDamageTakenMultiplier, getPendingDotTotal,
+    dropShock, getDamageTakenFlat, getDamageTakenMultiplier, getPendingDotTotal,
     getOutgoingDamageMult,
     computeRoundsToKill,
     fireDotTrigger, growPerEnemyActionDots,
@@ -69,7 +69,7 @@ import { getSignatureSkill, applySignatureSkill, signatureCastBlock, playerArche
 import { getSignaturesForLoadout } from '../Items/relic.library';
 import { statsWithWorn } from '../Character/equipment.reducer';
 import {
-    type ProgramKit, deckHasProgramCards, initProgramLedger, isProgramCard, isCurseCard,
+    type DiscardChoice, type ProgramKit, deckHasProgramCards, initProgramLedger, isProgramCard, isCurseCard,
     playProgramCard, programTurnStart, programFoeTurnStart, programClampDamage,
     programRecordDamage, programRollRound, programDrawFallback,
     programIllegalReason, programShortfall, programXRange, type ProgramShortfall,
@@ -77,6 +77,7 @@ import {
     programSpikeStrike, programSpikeDrift, programDiscardShortfall, type DiscardShortfall,
     programSpikeAttackStart, programHoldsGuard, programOnScrap, programMercyFoeTurnStart, playSpecialPayload, programEndYourTurn,
     type OwnDeals,
+    discardPicksBlock, programCheapestDiscards, programDiscardChoice, withExiled,
 } from './combat.card-program';
 import {
     programPaySacrifice, programSacrificeCost, programSacrificeShortfall, SACRIFICE_FLOOR_REASON,
@@ -537,6 +538,11 @@ function withLog(state: CombatEncounterState, events: CombatEvent[]): CombatEnco
  * `secondDieId` is a second die on a PAID attack, for a worn rule that takes
  * one (`secondDieOffer`). A play that cannot take it is refused and spends
  * nothing.
+ *
+ * `discardUids` are the hand cards the player chose for the line's DISCARD
+ * (`programDiscardOptions` says how many and which may go). A choice the line
+ * cannot take is refused and spends nothing. Left out, the engine picks at
+ * random, as for a line that says so, and the `cards-discarded` event is `random`.
  */
 export function playCombatCard(
     state: CombatEncounterState,
@@ -546,6 +552,7 @@ export function playCombatCard(
     rng: () => number = defaultRng,
     x?: number,
     secondDieId?: string,
+    discardUids?: readonly string[],
 ): CombatTransition {
     if (state.phase !== 'phase-play') return { state, events: [] };
     const held = cardRef.uid
@@ -566,11 +573,11 @@ export function playCombatCard(
     }
     if (held && secondDieId !== undefined) {
         const offer = useBottom
-            ? secondDieOffer(state, held.uid, secondDieId, dieId, x)
+            ? secondDieOffer(state, held.uid, secondDieId, dieId, x, discardUids)
             : { ok: false as const, reason: 'only a PAID line takes a second die' };
         if (!offer.ok) return refuse(offer.reason);
     }
-    const core = playCombatCardCore(state, cardRef, useBottom, dieId, rng, x, secondDieId);
+    const core = playCombatCardCore(state, cardRef, useBottom, dieId, rng, x, secondDieId, discardUids);
     // A Pledge moves the Act Boss's DEBT: FREE lends (+1), PAID repays (-1).
     // The Beaconward counts the dice you pay for his SIGNAL.
     const debtState = signalPaidAfterPlay(pledgeDebtAfterPlay(core.state, core.events), core.events);
@@ -600,6 +607,7 @@ function playCombatCardCore(
     rng: () => number = defaultRng,
     x?: number,
     secondDieId?: string,
+    discardUids?: readonly string[],
 ): CombatTransition {
 
     const entry = cardRef.uid
@@ -609,6 +617,12 @@ function playCombatCardCore(
 
     const card = getCard(entry.cardId);
     if (!card) return { state, events: [] };
+    if (discardUids && !isProgramCard(card.id)) {
+        const events: CombatEvent[] = [{
+            kind: 'effect-fizzled', cardId: card.id, effectId: '', message: discardPicksBlock(null, discardUids)!,
+        }];
+        return { state: withLog(state, events), events };
+    }
 
     // A program card resolves in combat.card-program.ts; BOON and momentum
     // still run for its PAID play.
@@ -617,7 +631,7 @@ function playCombatCardCore(
     const line: LinePlay = useBottom && !isProgramCard(card.id)
         ? playBottomAction(state, entry.uid, card, dieId)
         : isProgramCard(card.id)
-            ? playProgramLine(state, entry.uid, useBottom, dieId, x, again)
+            ? playProgramLine(state, entry.uid, useBottom, dieId, x, again, discardUids)
             : playTopAction(state, entry.uid, card, again);
     if (line.events.length === 0) return { state, events: [] };
     if (line.refused) return { state: withLog(state, line.events), events: line.events };
@@ -648,10 +662,10 @@ interface LinePlay {
 /** A program card's line. `x` is the amount chosen for a "SACRIFICE any amount" line. */
 function playProgramLine(
     state: CombatEncounterState, uid: string, useBottom: boolean, dieId: string | undefined,
-    x: number | undefined, again: CombatEvent | undefined,
+    x: number | undefined, again: CombatEvent | undefined, discardUids?: readonly string[],
 ): LinePlay {
     const withLedger = state.program ? state : { ...state, program: initProgramLedger() };
-    const pp = playProgramCard(withLedger, uid, useBottom, dieId, PROGRAM_KIT, x, again);
+    const pp = playProgramCard(withLedger, uid, useBottom, dieId, PROGRAM_KIT, x, again, discardUids);
     return { ...pp, refused: pp.events.length === 1 && pp.events[0].kind === 'effect-fizzled' };
 }
 
@@ -666,10 +680,12 @@ const PROBE_DIE: CombatManaDie = { id: 'second-die-probe', color: 'wild', face: 
  *
  * @param firstDieId - The die already staged on the card, if any.
  * @param x - The amount chosen for a "SACRIFICE any amount" line.
+ * @param discardUids - The cards chosen for the line's DISCARD.
  * @example secondDieOffer(state, 'c3', 't2-u-body', 't2-u-wild') // { ok: true, adds: 25, cap: 25 }
  */
 export function secondDieOffer(
     state: CombatEncounterState, uid: string, secondDieId: string, firstDieId?: string, x?: number,
+    discardUids?: readonly string[],
 ): SecondDieOffer {
     const entry = state.hand.find(h => h.uid === uid);
     const card = entry ? getCard(entry.cardId) : null;
@@ -683,7 +699,7 @@ export function secondDieOffer(
     const seed = rng.getState();
     const probe = { ...state, dice: [...state.dice, PROBE_DIE] };
     const line = isProgramCard(card.id)
-        ? playProgramLine(probe, uid, true, PROBE_DIE.id, x, undefined)
+        ? playProgramLine(probe, uid, true, PROBE_DIE.id, x, undefined, discardUids)
         : playBottomAction(probe, uid, card, PROBE_DIE.id);
     rng.setState(seed);
     if (line.refused || !line.own) {
@@ -844,7 +860,7 @@ export function discardCombatCard(state: CombatEncounterState, uid: string): Com
         ...rule.events,
         { kind: 'conviction-gained', amount: pays ? 1 : 0, total: conviction, reason: 'scrap', cardId: entry.cardId },
     ];
-    // "If this card is discarded" fires on the scrap as on a random discard.
+    // "If this card is discarded" fires on the scrap as on a DISCARD.
     if (isProgramCard(entry.cardId)) {
         const rider = programOnScrap(next, entry.cardId, PROGRAM_KIT);
         next = rider.state;
@@ -874,12 +890,7 @@ function discardEntry(state: CombatEncounterState, uid: string): CombatEncounter
 function exileEntry(state: CombatEncounterState, uid: string): CombatEncounterState {
     const entry = state.hand.find(h => h.uid === uid);
     if (!entry) return state;
-    const ledger = state.program ?? initProgramLedger();
-    return {
-        ...state,
-        hand: state.hand.filter(h => h.uid !== uid),
-        program: { ...ledger, exiled: [...ledger.exiled, entry.cardId] },
-    };
+    return withExiled({ ...state, hand: state.hand.filter(h => h.uid !== uid) }, entry.cardId);
 }
 
 // ── Shared rider/state helpers ───────────────────────────────────────────────
@@ -1549,7 +1560,7 @@ function payHeldClause(stateIn: CombatEncounterState, rng: () => number): { stat
         directDamage = answered.directDamage;
     }
     if (softened > 0) events.push({ kind: 'blizzard-softened', amount: softened });
-    const landed = applyEnemyWordEffects({ ...state, player, enemy }, effects, rng, { atYourTurnStart: true });
+    const landed = applyEnemyWordEffects({ ...state, player, enemy }, effects, rng);
     events.push(...landed.events);
     const taken = Math.max(0, stateIn.player.health - landed.state.player.health);
     return {
@@ -1575,7 +1586,12 @@ function payHeldClause(stateIn: CombatEncounterState, rng: () => number): { stat
 export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => number = defaultRng): CombatTransition {
     if (stateRaw.phase === 'complete' || stateRaw.finalOutcome || mercyCheckOpen(stateRaw)) return { state: stateRaw, events: [] };
     // Your turn is over: Brim Over lets go before anything on the foe's turn heals you.
-    const stateIn = programEndYourTurn(stateRaw);
+    const endedTurn = programEndYourTurn(stateRaw);
+    // Your turn is over, so SHOCK on the foe drops. SHOCK on you drops at the
+    // end of the foe's turn, and only if you carried it into that turn: one the
+    // foe lays now keeps its number for its next turn.
+    const stateIn = { ...endedTurn, enemy: dropShock(endedTurn.enemy) };
+    const carriedShock = getDamageTakenFlat(stateIn.player) > 0;
     // The move's rider reads the board as your turn left it (your hand, your
     // TANGLE, what you dealt), before anything at the foe's turn start moves it.
     const planAction = stateIn.threatPhases[Math.min(stateIn.currentPhaseIndex, stateIn.threatPhases.length - 1)].threatAction;
@@ -1924,7 +1940,7 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
     if (outcome) return endCombat(next, outcome, events, rng);
 
     // Otherwise advance to between-phases.
-    return processBetweenPhases(next, rng, events);
+    return processBetweenPhases(next, rng, events, 0, carriedShock);
 }
 
 /** Returns a terminal outcome if one is pending, else null (HP model). */
@@ -1945,6 +1961,8 @@ export function processBetweenPhases(
     rng: () => number = defaultRng,
     priorEvents: CombatEvent[] = [],
     bonusDraw: number = 0,
+    /** Whether your SHOCK is older than the foe's turn now ending, so it drops by 1. */
+    carriedShock: boolean = true,
 ): CombatTransition {
     // An open mercy check holds the fight: no tick, no draw, no new round.
     if (mercyCheckOpen(state)) return { state, events: priorEvents };
@@ -1992,6 +2010,7 @@ export function processBetweenPhases(
     const playerStart = processRoundStartEffects(state.player, state.round);
     const playerEnd = processRoundEndEffects(playerStart.target, 'player');
     let player = playerEnd.target as Character;
+    if (carriedShock) player = dropShock(player);
     // The death ward covers this round's DoT too, and the damage ledgers
     // roll over at the boundary.
     let ledger = state.program;
@@ -2370,7 +2389,7 @@ export function barnaclePayCost(state: CombatEncounterState): number {
 /**
  * Pays one Barnacle off on your turn: a SACRIFICE of `BARNACLE_SACRIFICE`
  * through the card-program path (WAIVE, the SACRIFICE Globals, worn gear and
- * TETHER all apply), and the Barnacle leaves the fight. Never refused for low
+ * TETHER all apply), and the Barnacle goes to EXILE. Never refused for low
  * VITAE: it takes what is there and leaves 1. Refused while a mercy check is
  * open (spare or finish first). Not a card play: it never counts
  * against a curfew, moves momentum or meets TANGLE. A `uid` that is no
@@ -2386,8 +2405,9 @@ export function payOffBarnacle(state: CombatEncounterState, uid: string): Combat
     const events: CombatEvent[] = [
         { kind: 'enemy-word', word: 'barnacle', op: 'shed', amount: 1 },
         ...paid.events,
+        { kind: 'card-exiled', cardId: BARNACLE_ID },
     ];
-    return checkImmediateOutcome(withLog(paid.state, events), events);
+    return checkImmediateOutcome(withLog(withExiled(paid.state, BARNACLE_ID), events), events);
 }
 
 /** The baseline signature kit (for the presenter / UI bar). */
@@ -2627,7 +2647,29 @@ export function programLineShortfall(
 }
 
 /**
- * The random discard a program card's FREE (`paid` false) or PAID line
+ * The cards a hand card's FREE (`paid` false) or PAID line asks the player to
+ * DISCARD: `{ count, uids }`, or null when the play asks for nothing. Hand
+ * `count` of those `uids` to `playCombatCard` as `discardUids`.
+ *
+ * @example programDiscardOptions(state, 'c3', true) // { count: 1, uids: ['c1', 'bn2'] }
+ */
+export function programDiscardOptions(state: CombatEncounterState, uid: string, paid: boolean): DiscardChoice | null {
+    return programDiscardChoice(state, uid, paid, PROGRAM_KIT);
+}
+
+/**
+ * The cards a bot gives a line's DISCARD (the ones worth least to keep, a
+ * Barnacle first on a tie), or undefined when the line asks for none. Uses no
+ * randomness.
+ *
+ * @example playCombatCard(state, { uid }, true, dieId, undefined, undefined, undefined, botDiscards(state, uid, true))
+ */
+export function botDiscards(state: CombatEncounterState, uid: string, paid: boolean): string[] | undefined {
+    return programCheapestDiscards(state, uid, paid, PROGRAM_KIT);
+}
+
+/**
+ * The DISCARD a program card's FREE (`paid` false) or PAID line
  * cannot pay right now: `{ discard, held }`, non-null exactly when
  * `programLineBlock` refuses the line for its discard. Null for a card
  * without a program.

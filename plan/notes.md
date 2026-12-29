@@ -161,3 +161,19 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - Laying INFERNO on yourself still counts as laying INFERNO for the Flame Guard, so Burn Together PAID pays it twice.
 - INFERNO laid after the Float-Eye's Shut Lid lands with 1 more, by the spec's "no timer" rule.
 - The Collier's numbers stand; his grey-band test allows 1 point under the floor until T rules.
+
+- Defaults: SHOCK on you drops at the end of the foe's turn only if you carried it into that turn, so SHOCK 2 adds 2 then 1.
+- "The next status lasts 1 turn longer" adds 1 to LEECH, SHOCK, BLIZZARD or STORM (the last two added at the lead's word).
+- No load-time cleanup: a save holds no fight, so neither old shape is ever stored.
+- A foe's Unravel rider kind is now leech-damage: 4 damage per LEECH on you.
+
+- Its id is `el-e-11n`; its rank is 3 (Uncommon), from `rankForCard`, so it takes two upgrades.
+- Each upgrade adds 1 to the INFERNO on both lines (12, 13, 14); the SACRIFICE stays 10.
+- The Spell law's baseline is recorded as INFERNO 8; T's 12 is past its floor of 11.
+- It is not in T's 20-card test deck.
+
+- A play that names no card has one picked at random, as before; the app runs on this until 346.9.
+- "DISCARD your hand" (Shed the Shell) takes a Barnacle too, and counts it.
+- A bot throws the card with the cheapest FREE line; a Barnacle is worth nothing, so it goes first on a tie.
+- Rummage can return a Barnacle from EXILE until 346.10 skips Curses.
+- A hand card whose PAID line would lose its last row prints smaller, 8 px at least, when that shows it whole; the rest wait for T's layout call.
