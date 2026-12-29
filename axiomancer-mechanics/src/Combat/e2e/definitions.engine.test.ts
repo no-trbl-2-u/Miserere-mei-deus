@@ -52,6 +52,8 @@ const CARDS: Card[] = [
     program('df-vuln-75', c => { c.vulnerable(75, 2); }),
     program('df-deal-8', c => { c.deal(8, { exact: true }); }),
     program('df-status', c => { c.inferno(3); c.thorns(3, { exact: true }); c.guard(6, { exact: true }); }),
+    program('df-play-curse', c => { c.playCurseFromHandWaived(); }),
+    { id: 'df-plain-exile', name: 'Plain Exile', color: 'any', description: 'x', tier: 1, rank: 1, cardType: 'skill', targetType: 'self', paidExile: true, specialMechanics: [{ kind: 'guard', amount: 5 }] },
     { id: 'df-plain-guard', name: 'Plain Guard', color: 'any', description: 'x', tier: 1, rank: 1, cardType: 'skill', targetType: 'self', specialMechanics: [{ kind: 'guard', amount: 5 }] },
 ];
 
@@ -77,7 +79,7 @@ function makePlayer(): Character {
     const p = deepClone(Player);
     p.baseStats = { heart: 5, body: 5, mind: 5 };
     p.health = 500; p.maxHealth = 500; p.effects = [];
-    p.knownCards = ['grey-strike', 'grey-ward', 'grey-word', 'df-plain-guard'];
+    p.knownCards = ['grey-strike', 'grey-ward', 'grey-word', 'df-plain-guard', 'df-plain-exile'];
     return p;
 }
 
@@ -436,6 +438,49 @@ describe('DISCARD: "Remove a card from the hand."', () => {
         const s = hold(open([]), [swing(), 'grey-strike', 'grey-ward', 'grey-word']);
         const r = playCombatCard(s, { uid: 'h0' }, true, 'w', rng);
         expect(r.state.hand).toHaveLength(1);
+    });
+});
+
+describe('EXILE: "Send the card to the EXILE pile instead of the discard."', () => {
+    // Every library card whose PAID line prints EXILE as its last word.
+    const spells = cardLibrary.filter(c => /\bEXILE$/.test(c.program?.paid?.text ?? ''));
+    const play = (cardId: string, die: CombatManaDie | null) => {
+        const s = hold(open([]), [cardId, 'grey-strike', 'grey-ward', 'grey-word'], [{ ...WILD }]);
+        return playCombatCard(s, { uid: 'h0' }, die !== null, die?.id, rng);
+    };
+    const piles = (s: CombatEncounterState) => ({ exile: s.program?.exiled ?? [], discard: s.discard });
+
+    it('the library prints EXILE on PAID lines, and on no FREE line', () => {
+        expect(spells.length).toBeGreaterThanOrEqual(20);
+        expect(cardLibrary.filter(c => /\bEXILE$/.test(c.program?.free?.text ?? ''))).toEqual([]);
+    });
+
+    it.each(spells.map(c => [c.name, c.id] as const))('%s PAID goes to EXILE, not the discard', (_name, id) => {
+        const r = play(id, WILD);
+        expect(r.events).toContainEqual({ kind: 'card-exiled', cardId: id });
+        expect(piles(r.state).exile).toEqual([id]);
+        expect(piles(r.state).discard).not.toContain(id);
+        expect(r.state.hand.map(h => h.cardId)).not.toContain(id);
+    });
+
+    it.each(spells.map(c => [c.name, c.id] as const))('%s FREE goes to the discard, not EXILE', (_name, id) => {
+        const r = play(id, null);
+        expect(piles(r.state).exile).toEqual([]);
+        expect(piles(r.state).discard).toContain(id);
+    });
+
+    it('a plain card\'s PAID EXILE does the same', () => {
+        const r = play('df-plain-exile', WILD);
+        expect(piles(r.state).exile).toEqual(['df-plain-exile']);
+        expect(piles(r.state).discard).not.toContain('df-plain-exile');
+    });
+
+    it('a Curse another card plays goes to EXILE too', () => {
+        const curse = named('Grey Curse');
+        const s = hold(open([]), ['df-play-curse', curse]);
+        const r = playCombatCard(s, { uid: 'h0' }, true, 'w', rng);
+        expect(piles(r.state).exile).toEqual([curse]);
+        expect(piles(r.state).discard).not.toContain(curse);
     });
 });
 
