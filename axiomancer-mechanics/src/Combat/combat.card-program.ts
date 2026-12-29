@@ -69,7 +69,7 @@ import { scaleFor, scaleEffectIntensity, programText } from './stat-scaling';
 
 export { programText };
 import { spendDice } from './combat.dice';
-import { brineCut, cutGuardGain, soakDealWithWard, veilHeal, wardSoak, wordsOf } from './combat.enemy-words';
+import { brittleCut, cutGuardGain, soakDealWithWard, veilHeal, wardSoak, wordsOf } from './combat.enemy-words';
 import { recordAttribution } from './combat.attribution';
 import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
 import { noteOwnLoss, SELF_LOSS_TICK } from './combat.turn-records';
@@ -537,8 +537,8 @@ class LineCtx implements ProgramCtx {
     guard(n: number, opts?: { exact?: boolean; plus?: number }): number {
         const printed = (n > 0 ? (opts?.exact ? n : scaleFor(n, this.stats(), 'mind', 'one-shot')) : 0) + Math.max(0, opts?.plus ?? 0);
         if (printed <= 0) return 0;
-        // BRINE cuts the gain; the witness sees the cut too.
-        const amt = this.mode === 'apply' ? cutGuardGain(this.w.s, printed, this.w.events) : brineCut(this.w.s, printed);
+        // BRITTLE cuts the gain; the witness sees the cut too.
+        const amt = this.mode === 'apply' ? cutGuardGain(this.w.s, printed, this.w.events) : brittleCut(this.w.s, printed);
         if (amt <= 0) return 0;
         if (this.mode === 'value') {
             const need = Math.max(0, this.incoming());
@@ -573,10 +573,10 @@ class LineCtx implements ProgramCtx {
         const p = this.w.s.player;
         const healed = Math.min(amt, Math.max(0, p.maxHealth - p.health));
         if (this.mode !== 'cost') this.heals().healed += healed;
-        // An overflow into GUARD is a GUARD gain, so BRINE cuts it.
+        // An overflow into GUARD is a GUARD gain, so BRITTLE cuts it.
         const overflow = overflowToGuard || this.w.l.brimming === true ? amt - healed : 0;
         const toGuard = overflow <= 0 ? 0
-            : this.mode === 'apply' ? cutGuardGain(this.w.s, overflow, this.w.events) : brineCut(this.w.s, overflow);
+            : this.mode === 'apply' ? cutGuardGain(this.w.s, overflow, this.w.events) : brittleCut(this.w.s, overflow);
         if (this.mode === 'value') {
             this.w.value += healed * 0.9 + toGuard * 0.5;
             return healed;
@@ -1076,14 +1076,22 @@ class LineCtx implements ProgramCtx {
     // -- the spikes (Defender) ----------------------------------------------
     private spikes(): SpikeState { return this.w.l.spikes ?? (this.w.l.spikes = initSpikeState()); }
 
-    /** The witness's worth of THORNS going up by `add`: the strikes it meets this foe turn and the next two, drifting. */
+    /** The THORNS `strikes` hits would answer with, from `t` stacks: one stack goes with each. */
+    private thornsAnswer(t: number, strikes: number): number {
+        let total = 0;
+        for (let k = 0; k < strikes && t - k > 0; k++) total += t - k;
+        return total;
+    }
+
+    /** The witness's worth of THORNS going up by `add`: the strikes it meets this foe turn and the next two. */
     private thornsValue(add: number): number {
         const strikes = Math.max(1, this.hits().length);
         const T = this.spikes().thorns;
         let v = 0;
-        [0, 0, 1].forEach((drop, t) => {
-            const gained = Math.max(0, T + add - drop) - Math.max(0, T - drop);
-            v += gained * strikes * (t === 0 ? 1 : SPIKE_LATER_TURN_WEIGHT);
+        [0, 1, 2].forEach(t => {
+            const spent = t * strikes;
+            const gained = this.thornsAnswer(T + add - spent, strikes) - this.thornsAnswer(T - spent, strikes);
+            v += gained * (t === 0 ? 1 : SPIKE_LATER_TURN_WEIGHT);
         });
         const enemy = this.w.s.enemy;
         return Math.min(v * getDamageTakenMultiplier(enemy), enemy.health + 10);
@@ -1201,7 +1209,7 @@ class LineCtx implements ProgramCtx {
         if (this.mode === 'value') {
             // Worth the THORNS that land again while no hit gets through.
             const T = this.spikes().thorns;
-            if (T > 0 && this.incoming() <= 0) this.w.value += T * Math.max(1, this.hits().length) * GUARD_HOLDS_VALUE;
+            if (T > 0 && this.incoming() <= 0) this.w.value += this.thornsAnswer(T, Math.max(1, this.hits().length)) * GUARD_HOLDS_VALUE;
             return;
         }
         if (this.mode === 'apply') this.w.l.spikes = { ...this.spikes(), thornsDoubleRound: this.w.s.round };
@@ -2132,7 +2140,7 @@ export function programSignatureHeal(
     const p = state.player;
     const healed = Math.min(amt, Math.max(0, p.maxHealth - p.health));
     const events: CombatEvent[] = [];
-    // Brim Over: what the heal could not restore becomes GUARD (BRINE cuts it as any GUARD gain).
+    // Brim Over: what the heal could not restore becomes GUARD (BRITTLE cuts it as any GUARD gain).
     const toGuard = state.program?.brimming === true && amt > healed ? cutGuardGain(state, amt - healed, events) : 0;
     if (healed <= 0 && toGuard <= 0) return { state, events: [] };
     let s: CombatEncounterState = toGuard > 0 ? { ...state, guard: (state.guard ?? 0) + toGuard } : state;
@@ -2173,7 +2181,7 @@ export const ABSOLUTION_HEAL_EACH = 2;
 
 /**
  * What is on you that Absolution removes, as one entry per condition (whatever its stacks): each debuff in
- * `player.effects`, and BRINE, TANGLE, UNDERTOW and LEECH laid on you by a foe's word. A BARNACLE is a card in
+ * `player.effects`, and BRITTLE, TANGLE, UNDERTOW and LEECH laid on you by a foe's word. A BARNACLE is a card in
  * your hand, not a condition, and is not listed.
  */
 export function programAbsolveConditions(state: CombatEncounterState): string[] {
@@ -2181,7 +2189,7 @@ export function programAbsolveConditions(state: CombatEncounterState): string[] 
     for (const ae of state.player.effects) if (lookupEffect(ae.effectId)?.type === 'debuff') out.push(ae.effectId);
     const w = state.enemyWords;
     if (w) {
-        if (w.brine > 0) out.push('brine');
+        if (w.brittle > 0) out.push('brittle');
         if ((w.tangle ?? 0) > 0) out.push('tangle');
         if (w.undertow) out.push('undertow');
         if (w.leechTurns > 0 && w.leechPotency > 0) out.push('leech');
@@ -2201,10 +2209,10 @@ export function programAbsolve(state: CombatEncounterState, sourceId: string): P
     const w = state.enemyWords;
     if (w) {
         const next = { ...w };
-        const strip = (word: 'brine' | 'tangle' | 'undertow' | 'leech'): void => {
+        const strip = (word: 'brittle' | 'tangle' | 'undertow' | 'leech'): void => {
             events.push({ kind: 'enemy-word', word, op: 'stripped', amount: 1 });
         };
-        if (gone.includes('brine')) { next.brine = 0; strip('brine'); }
+        if (gone.includes('brittle')) { next.brittle = 0; strip('brittle'); }
         if (gone.includes('tangle')) { next.tangle = 0; strip('tangle'); }
         if (gone.includes('undertow')) { delete next.undertow; delete next.undertowAlso; strip('undertow'); }
         if (gone.includes('leech')) { next.leechTurns = 0; next.leechPotency = 0; strip('leech'); }
@@ -2513,6 +2521,7 @@ export function programSpikeStrike(
     const ledger = cloneLedger(l);
     const vuln = getDamageTakenMultiplier(enemy);
     const shock = getDamageTakenFlat(enemy);
+    if (returns.some(r => r.spike === 'thorns')) ledger.spikes = { ...ledger.spikes, thorns: ledger.spikes.thorns - 1 };
     const hits = returns.map(r => {
         let dmg = r.amount + ledger.nextDealBonus;
         ledger.nextDealBonus = 0;
@@ -2522,7 +2531,7 @@ export function programSpikeStrike(
     return { ledger, hits };
 }
 
-/** The round boundary for the spikes: THORNS drifts, REFLECT loses a turn. */
+/** The round boundary for the spikes: REFLECT loses a turn. */
 export function programSpikeDrift(l: ProgramLedger): ProgramLedger {
     return { ...l, spikes: driftSpikes(l.spikes ?? initSpikeState()) };
 }
