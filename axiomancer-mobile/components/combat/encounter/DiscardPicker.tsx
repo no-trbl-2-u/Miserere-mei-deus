@@ -63,11 +63,12 @@ export function DiscardPicker({ pick, cardSize, renderCard, instant, onPick, onB
 }
 
 const useStyles = makeStyles((AXM) => ({
-    scrim: { flex: 1, backgroundColor: 'rgba(4,3,6,0.93)', alignItems: 'center', justifyContent: 'center', paddingHorizontal: SIDE - 3, paddingVertical: 24 },
+    scrim: { flex: 1, backgroundColor: 'rgba(4,3,6,0.96)', alignItems: 'center', justifyContent: 'center', paddingHorizontal: SIDE - 3, paddingVertical: 24 },
     played: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 14, color: AXM.bone },
     title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 18, color: AXM.parchment, textAlign: 'center', marginTop: 4, marginBottom: 16 },
     scroll: { flexGrow: 0, alignSelf: 'stretch' },
-    cards: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: GAP - 6, paddingVertical: 6 },
+    // Room above each row for the badge that stands over a card's corner.
+    cards: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: GAP - 6, rowGap: 14, paddingTop: 14, paddingBottom: 6 },
     // The border is always there, so choosing a card moves nothing.
     card: { borderWidth: 3, borderRadius: 8, borderColor: 'transparent' },
     picked: { borderColor: AXM.sulfur },
