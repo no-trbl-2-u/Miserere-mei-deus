@@ -106,8 +106,8 @@ const ENTRIES: Entry[] = [
             c.discardRandom(2); c.vulnerable(u.m(75), 2); c.deal(u.m(8));
         }) }) },
     { slot: 'P-04', option: 'a', name: 'Mirror Barb', type: 'attack', color: PURPLE, rank: 3, program: u => ({
-        free: L(`REFLECT ${u.m(25)}%, THORNS {thorns:${u.i(2)}}`, c => { c.reflect(u.m(25)); c.thorns(u.i(2)); }),
-        paid: L(`DISCARD 1. DEAL {deal:${u.m(3)}}, REFLECT ${u.m(75)}%`, c => {
+        free: L(`REFLECT ${u.m(25)}% for 2 turns, THORNS {thorns:${u.i(2)}}`, c => { c.reflect(u.m(25)); c.thorns(u.i(2)); }),
+        paid: L(`DISCARD 1. DEAL {deal:${u.m(3)}}, REFLECT ${u.m(75)}% for 2 turns`, c => {
             c.discardRandom(1); c.deal(u.m(3)); c.reflect(u.m(75));
         }) }) },
     { slot: 'P-05', option: 'c', name: 'Thornwall', type: 'skill', color: PURPLE, rank: 2, program: u => ({
@@ -140,8 +140,8 @@ const ENTRIES: Entry[] = [
         }) }) },
     // T: REFLECT is up before the foe's first strike lands, so it reflects that strike too.
     { slot: 'P-09', option: 'b', name: 'Riposte', type: 'skill', color: BLUE, rank: 3, program: u => ({
-        free: L(`GUARD {guard:${u.m(3)}}, REFLECT ${u.m(25)}%`, c => { c.guard(u.m(3)); c.reflect(u.m(25)); }),
-        paid: L(`GUARD {guard:${u.m(6)}}, REFLECT ${u.m(50)}% if the foe attacks`, c => {
+        free: L(`GUARD {guard:${u.m(3)}}, REFLECT ${u.m(25)}% for 2 turns`, c => { c.guard(u.m(3)); c.reflect(u.m(25)); }),
+        paid: L(`GUARD {guard:${u.m(6)}}, REFLECT ${u.m(50)}% for 2 turns if the foe attacks`, c => {
             c.guard(u.m(6)); c.reflectOnAttack(u.m(50));
         }) }) },
     { slot: 'P-10', option: 'b', name: 'Don the Brambles', type: 'global', color: BLUE, rank: 3, program: () => turnGlobal(
@@ -157,8 +157,8 @@ const ENTRIES: Entry[] = [
         free: L(`GUARD {guard:${u.m(3)}}, THORNS {thorns:${u.i(1)}}`, c => { c.guard(u.m(3)); c.thorns(u.i(1)); }),
         paid: L(`GUARD {guard:${u.m(5)}}, THORNS {thorns:${u.i(3)}}`, c => { c.guard(u.m(5)); c.thorns(u.i(3)); }) }) },
     { slot: 'E-03', option: 'b', name: 'Turn the Blow', type: 'skill', color: BLUE, rank: 2, program: u => ({
-        free: L(`REFLECT ${u.m(50)}%`, c => { c.reflect(u.m(50)); }),
-        paid: L(`REFLECT ${u.m(100)}%`, c => { c.reflect(u.m(100)); }) }) },
+        free: L(`REFLECT ${u.m(50)}% for 2 turns`, c => { c.reflect(u.m(50)); }),
+        paid: L(`REFLECT ${u.m(100)}% for 2 turns`, c => { c.reflect(u.m(100)); }) }) },
     { slot: 'E-04', option: 'a', name: 'Hedge Strike', type: 'attack', color: RED, rank: 2, program: u => ({
         free: L(`GUARD {guard:${u.m(2)}}, THORNS {thorns:${u.i(2)}}`, c => { c.guard(u.m(2)); c.thorns(u.i(2)); }),
         paid: L(`DEAL {deal:${u.m(3)}}, GUARD {guard:${u.m(4)}}, THORNS {thorns:${u.i(2)}}`, c => {
@@ -178,8 +178,8 @@ const ENTRIES: Entry[] = [
             c.discardRandom(1); c.deal(u.m(5)); c.thorns(u.i(5));
         }) }) },
     { slot: 'E-08', option: 'b', name: 'Polished Shell', type: 'skill', color: BLUE, rank: 2, program: u => ({
-        free: L(`GUARD {guard:${u.m(3)}}, REFLECT ${u.m(25)}%`, c => { c.guard(u.m(3)); c.reflect(u.m(25)); }),
-        paid: L(`GUARD {guard:${u.m(6)}}, REFLECT ${u.m(50)}%`, c => { c.guard(u.m(6)); c.reflect(u.m(50)); }) }) },
+        free: L(`GUARD {guard:${u.m(3)}}, REFLECT ${u.m(25)}% for 2 turns`, c => { c.guard(u.m(3)); c.reflect(u.m(25)); }),
+        paid: L(`GUARD {guard:${u.m(6)}}, REFLECT ${u.m(50)}% for 2 turns`, c => { c.guard(u.m(6)); c.reflect(u.m(50)); }) }) },
     // T: "Can't wrap yourself in roses and expect not to get pricked."
     { slot: 'E-09', option: 'c', name: 'Rose Wrap', type: 'global', color: PURPLE, rank: 3, program: u => turnGlobal(
         `lose 3 VITAE, THORNS {thorns:${u.i(3)}}`, c => { c.loseVitae(3); c.thorns(u.i(3)); }) },

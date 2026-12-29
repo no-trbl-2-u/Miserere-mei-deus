@@ -132,7 +132,7 @@ describe('the Defender set', () => {
         expect(paid('P-01')).toBe('DEAL {deal:4} + your THORNS');
         expect(free('P-03')).toBe('VULNERABLE {vuln:25}% for 1 turn, DEAL {deal:2}');
         expect(paid('P-03')).toBe('DISCARD 2. VULNERABLE {vuln:75}% for 2 turns, DEAL {deal:8}');
-        expect(paid('P-04')).toBe('DISCARD 1. DEAL {deal:3}, REFLECT 75%');
+        expect(paid('P-04')).toBe('DISCARD 1. DEAL {deal:3}, REFLECT 75% for 2 turns');
         expect(free('P-06')).toBe('THORNS half the damage you dealt this turn');
         expect(paid('E-01')).toBe('DISCARD 1. GUARD {guard:10}, THORNS {thorns:3}');
         expect(paid('E-04')).toBe('DEAL {deal:3}, GUARD {guard:4}, THORNS {thorns:2}');
@@ -418,7 +418,7 @@ describe('a PAID discard that cannot pay is refused; the FREE line plays', () =>
 });
 
 /** A face made only of DEAL / GUARD / THORNS / REFLECT numbers. */
-const PLAIN = /^(?:(?:DEAL \d+|GUARD \d+|THORNS \d+|REFLECT \d+%)[,.;]?\s*)+$/;
+const PLAIN = /^(?:(?:DEAL \d+|GUARD \d+|THORNS \d+|REFLECT \d+% for 2 turns)[,.;]?\s*)+$/;
 
 function printedEqualsApplied(stats: BaseStats): { checked: number; mismatches: string[] } {
     const mismatches: string[] = [];
