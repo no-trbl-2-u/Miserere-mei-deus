@@ -192,6 +192,36 @@ export function paidLinePrintedRoom(width: number, lead: number, size: number): 
     return paidLineRoom(width, lead) + (lead > 0 ? COLON_PAD - SERIF_WIDTHS[':']! * size : 0);
 }
 
+/** A narrow face: the faces' mean advances, half-px steps down to the measured floor, no word wider than the room. */
+function measuredFit(line: string, room: number, mode: CardTextMode): { size: number; rows: number } {
+    for (let size = PAID_LINE_SIZE; size >= PAID_LINE_MEASURED_FLOOR; size -= 0.5) {
+        const rows = paidLineRows(line, size, room, mode, true);
+        // No word may be wider than the room: a face cannot break one, it clips it.
+        const widest = Math.max(0, ...line.split(' ').filter(Boolean).map((word) => wordWidth(word, size, mode, true)));
+        if (rows <= PAID_LINE_ROWS && widest <= room) return { size, rows };
+    }
+    return { size: PAID_LINE_MEASURED_FLOOR, rows: paidLineRows(line, PAID_LINE_MEASURED_FLOOR, room, mode, true) };
+}
+
+/** A line that carries its REFLECT turns, the one kind allowed past {@link PAID_LINE_ROWS}. */
+const REFLECT_TURNS = /REFLECT \d+% for \d+ turns/;
+
+/**
+ * A narrow face's REFLECT line that its real letters print past three rows takes
+ * as many rows as the ledger holds (`cap`), at the largest half px size from
+ * `fit` down to {@link PAID_LINE_MEASURED_FLOOR} that then prints it whole.
+ */
+function uncutNarrow(fit: { size: number; rows: number }, line: string, width: number, lead: number, mode: CardTextMode): { size: number; rows: number; cap?: number } {
+    if (!REFLECT_TURNS.test(line)) return fit;
+    for (let size = fit.size; size >= PAID_LINE_MEASURED_FLOOR; size -= 0.5) {
+        const rows = paidLinePrintedRows(line, size, paidLinePrintedRoom(width, lead, size), mode);
+        if (size === fit.size && rows <= PAID_LINE_ROWS) return fit;
+        const cap = Math.floor(PAID_LEDGER_H / Math.round(size * PAID_LINE_LEADING));
+        if (rows <= cap) return { size, rows, cap };
+    }
+    return fit;
+}
+
 /**
  * The size a small face prints `line` at: {@link PAID_LINE_SIZE} when it fits
  * {@link PAID_LINE_ROWS} rows, else the largest whole size down to
@@ -202,16 +232,7 @@ export function paidLinePrintedRoom(width: number, lead: number, size: number): 
  */
 export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = false }: { width: number; line: string; mode?: CardTextMode; lead?: number; measured?: boolean }): { size: number; rows: number; cap?: number } {
     const room = paidLineRoom(width, lead);
-    if (measured) {
-        // A narrow face: the faces' real advances, half-px steps down to the measured floor, no word wider than the room.
-        for (let size = PAID_LINE_SIZE; size >= PAID_LINE_MEASURED_FLOOR; size -= 0.5) {
-            const rows = paidLineRows(line, size, room, mode, true);
-            // No word may be wider than the room: a face cannot break one, it clips it.
-            const widest = Math.max(0, ...line.split(' ').filter(Boolean).map((word) => wordWidth(word, size, mode, true)));
-            if (rows <= PAID_LINE_ROWS && widest <= room) return { size, rows };
-        }
-        return { size: PAID_LINE_MEASURED_FLOOR, rows: paidLineRows(line, PAID_LINE_MEASURED_FLOOR, room, mode, true) };
-    }
+    if (measured) return uncutNarrow(measuredFit(line, room, mode), line, width, lead, mode);
     for (let size = PAID_LINE_SIZE; size >= PAID_LINE_FLOOR; size -= 1) {
         const rows = paidLineRows(line, size, room, mode);
         if (rows <= PAID_LINE_ROWS) return unclipped({ size, rows }, line, width, lead, mode);
@@ -232,7 +253,7 @@ function unclipped(fit: { size: number; rows: number }, line: string, width: num
         const rows = paidLinePrintedRows(line, size, paidLinePrintedRoom(width, lead, size), mode);
         if (rows <= PAID_LINE_ROWS) return { size, rows };
     }
-    if (!/REFLECT \d+% for \d+ turns/.test(line)) return fit;
+    if (!REFLECT_TURNS.test(line)) return fit;
     const cap = PAID_LINE_ROWS + 1;
     for (let size = fit.size; size >= PAID_LINE_FLOOR; size -= 0.5) {
         const rows = paidLinePrintedRows(line, size, paidLinePrintedRoom(width, lead, size), mode);

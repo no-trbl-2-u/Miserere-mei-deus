@@ -164,7 +164,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 - **A16** Every definition in the app reads as the table above, and each is true of the engine.
 - **A19** A dated report sets the four lane bots after every rule here beside A1's numbers, for T.
 - **A20** T plays a run with it and says so.
-- **A21** Every armed "next ..." effect has a dotted icon on the side it touches, from the moment it is armed until it is used or lapses; GUARD and THORNS are not dotted.
 
 ## Open questions
 
@@ -172,7 +171,7 @@ None. The three wordings (#3): accepted at merge (default).
 
 ## Chunks
 
-Measure: 6 open · 15 closed · next A22
+Measure: 5 open · 16 closed · next A22
 
 - [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs —
   - alias: VN2c
@@ -180,11 +179,8 @@ Measure: 6 open · 15 closed · next A22
 - [ ] **346.11** The new definitions · M · closes A16 · needs 346.3
   - alias: VN2k
   - Last of the words, so each is true when it ships. Until then a rule chunk edits the row it makes false.
-- [ ] **346.16** One-time effects get a dotted icon · M · closes A21 · needs —
-  - alias: VN2p
-  - Reads the armed fields of the program ledger and the foe riders; presenter and board only, no rule changes.
 - [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs —
   - alias: VN2n
   - Before and after in one table, and what moved. No number changes here.
-- [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.14, 346.16
+- [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11, 346.14
   - alias: VN2o
