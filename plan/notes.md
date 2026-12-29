@@ -148,3 +148,5 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 
 - The scroll bar over the definitions is always drawn on Android; iOS shows it while a list moves.
 - The hazard's opened card keeps the 112 point cap, as the spec says.
+
+- Upgrades follow the magnitude step from 5: 7, then 10.
