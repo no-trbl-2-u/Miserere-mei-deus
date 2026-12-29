@@ -23,6 +23,7 @@ import type { ProgramCtx } from '@mechanics/Cards/card-program.types';
 import { buildCombatViewModel, effectChipA11y, selectCombatLogHistory, selectCombatLogLines, weatherChips } from '../combat-encounter.engine';
 import { programFreeCell, programHeadline } from '../card-program.engine';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
+import { badgeMark } from '@/state/combat/effect-kinds';
 import { keywordGloss, keywordsInText } from '@/state/combat/keywords';
 import { realFightFixture, startRealFight } from '@/test-utils/realFight';
 
@@ -112,6 +113,24 @@ describe('the weather on the board', () => {
         const gone = { ...s, program: { ...program, el: { ...program.el, infFoe: 0 } } };
         expect(weatherChips(gone, 'enemy')).toEqual([]);
         expect(weatherChips(gone, 'player')).toEqual([]);
+    });
+});
+
+describe('how the badges say they end', () => {
+    const chip = (effectId: string, duration = 0) => ({
+        effectId, intensity: 2, duration,
+        glyph: { glyph: '∿', color: '#fff', kind: 'dot' as const, label: 'X' },
+    });
+
+    it.each(['debuff_shock', 'program-leech', 'enemy-word-leech', 'program-tether'])('%s drops by 1 each turn, with no hourglass', (id) => {
+        expect(effectChipA11y(chip(id))).toBe('X, intensity 2, drops by 1 each turn');
+        // A leftover timer must not turn a dropping number into a countdown.
+        expect(badgeMark(chip(id, 2))).toBe('plain');
+    });
+
+    it.each(['debuff_vulnerable', 'program-mercy', 'spike-reflect'])('%s is timed: an hourglass while turns are left', (id) => {
+        expect(badgeMark(chip(id, 2))).toBe('timer');
+        expect(badgeMark(chip(id, 0))).toBe('plain');
     });
 });
 
