@@ -1,0 +1,52 @@
+/**
+ * The glossary reads as T's definitions table (spec 346), word for word. The
+ * table is copied here: the spec file is removed once its work is done.
+ */
+
+import { describe, expect, it } from '@jest/globals';
+import { allRegistryKeywords, keywordGloss } from '@/state/combat/keywords';
+
+const DEFINITIONS: Record<string, string> = {
+    GUARD: 'Prevents 1 DEAL damage per stack of GUARD. Fades at the start of your next turn.',
+    HEAL: 'Restore VITAE equal to HEAL.',
+    SACRIFICE: 'Pay VITAE as a casting cost equal to SACRIFICE.',
+    WAIVE: 'The next SACRIFICE this turn costs no VITAE. SACRIFICE triggers still activate.',
+    EXILE: 'Send the card to the EXILE pile instead of the discard.',
+    DRAW: 'DRAW cards from the top of your deck equal to DRAW.',
+    DISCARD: 'Remove a card from the hand.',
+    RETRIEVE: 'Add a random card from the discard pile to your hand.',
+    VULNERABLE: 'Take extra damage equal to the percentage of VULNERABLE.',
+    SHOCK: 'When dealt damage from DEAL, take additional damage equal to SHOCK. SHOCK is decremented by 1 each turn.',
+    LEECH: 'Lose VITAE equal to the stack of LEECH each turn. The opponent HEALS the amount lost and LEECH is decremented by 1.',
+    STORM: 'Lose VITAE equal to STORM each turn. STORM is then incremented by 1.',
+    INFERNO: 'Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1.',
+    BLIZZARD: 'Each attack deals less damage equal to BLIZZARD. BLIZZARD is decremented by 1 each turn.',
+    FROZEN: 'Take double damage from the next DEAL. Triggers when BLIZZARD blocks the whole attack.',
+    TETHER: 'Each SACRIFICE also damages the opponent equal to the VITAE paid. TETHER is decremented by 1 each turn.',
+    THORNS: 'When attacked, DEAL damage equal to THORNS. THORNS is decremented by 1 each attack.',
+    REFLECT: "When attacked, DEAL damage equal to the percentage of REFLECT applied to the attack's value before GUARD. Damage is not prevented.",
+    RADIANCE: 'Restore VITAE equal to RADIANCE, then DEAL the amount restored.',
+    MERCY: 'The opponent HEALS equal to MERCY then increase the MERCY stack. Set a timer for 3 turns. Each turn decrement the counter. When the timer ends, DEAL damage equal to 2× the MERCY stack.',
+    SCOUR: 'Remove statuses from yourself equal to SCOUR.',
+    BRITTLE: "Each GUARD gained is reduced by BRITTLE. Decrement BRITTLE at the end of the opponent's turn.",
+    TANGLE: "The next cards you play cannot be FREE, equal to TANGLE. Each PAID card removes 1. The rest ends with the opponent's turn.",
+    SEIZED: 'The named die does not roll next turn.',
+    BARNACLE: 'Add a Barnacle to your hand. Barnacle: SACRIFICE 15 or spend a body die on any card to EXILE this card.',
+    UNBROKEN: "If any GUARD remains after the opponent's turn, trigger the effect that follows.",
+    PIP: 'Adds 2 intensity, or 5 GUARD, per PIP. A Reserve die gains 1 PIP each turn, up to 2.',
+    BOON: "Powers a card of the die's color and triggers your weapon.",
+    HONE: 'Add a mana face to a die. Upgrade acquired at the Blacksmith.',
+    TEMPER: 'Turn a mana face into a BOON face. Upgrade acquired at the Blacksmith.',
+};
+
+const titleCase = (word: string): string => word.charAt(0) + word.slice(1).toLowerCase();
+
+describe('the glossary reads as the definitions table', () => {
+    it.each(Object.entries(DEFINITIONS))('%s', (word, definition) => {
+        expect(keywordGloss(titleCase(word))).toBe(definition);
+    });
+
+    it('has a row for every registered keyword and no other (no WARD, no MEND)', () => {
+        expect([...allRegistryKeywords()].sort()).toEqual(Object.keys(DEFINITIONS).map(titleCase).sort());
+    });
+});

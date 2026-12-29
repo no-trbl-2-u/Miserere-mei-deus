@@ -96,23 +96,11 @@ describe('keyword registry — KW-3 (no dead references)', () => {
     });
 });
 
-describe('keyword registry — terse glosses (owner directive 2026-07-12)', () => {
-    // The Dawncaster register: ONE short sentence per gloss ("Cards with
-    // Lifedrain restore health equal to the damage they deal."), with a second
-    // short one only where a rule genuinely needs it. This lint pins the cut —
-    // a third sentence or a prose wall is a regression, not a style choice.
+// The keyword glosses are T's own wording, pinned word for word by
+// `state/__tests__/keywords.definitions.test.ts` (spec 346), so only the
+// systems glossary keeps the length cap.
+describe('systems glossary — terse defs', () => {
     const sentenceCount = (s: string) => s.split(/[.!?](?:\s+|$)/).filter(t => t.trim().length > 0).length;
-
-    it('every keyword gloss is at most two short sentences', () => {
-        const offenders: string[] = [];
-        for (const kw of allRegistryKeywords()) {
-            const gloss = keywordGloss(kw) ?? '';
-            if (sentenceCount(gloss) > 2 || gloss.length > 190) {
-                offenders.push(`${kw}: ${sentenceCount(gloss)} sentences / ${gloss.length} chars`);
-            }
-        }
-        expect(offenders).toEqual([]);
-    });
 
     it('every systems-glossary def is at most two short sentences', () => {
         const offenders: string[] = [];

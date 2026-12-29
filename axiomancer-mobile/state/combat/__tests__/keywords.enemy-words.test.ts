@@ -1,6 +1,6 @@
 /**
  * The enemy words (phase EN1d): every word a foe's move can carry has a
- * gloss that names its counter and a glyph silhouette, read from the engine's
+ * gloss and a glyph silhouette, read from the engine's
  * own list so a new word fails here until it is glossed and drawn.
  */
 import { describe, expect, it } from '@jest/globals';
@@ -11,21 +11,6 @@ import { keywordGloss, keywordsInText } from '@/state/combat/keywords';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
 
 const title = (id: string): string => id.charAt(0).toUpperCase() + id.slice(1);
-
-/** What each word's gloss must say its counter is. */
-const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
-    ward: /VULNERABLE, LEECH and INFERNO get past it/,
-    mend: /Counter it with burst/,
-    scour: /Lay more statuses than it can strip/,
-    brine: /one big play/,
-    vulnerable: /GUARD still blocks the larger hit/,
-    leech: /race a LEECH on you/,
-    tangle: /Pay for them with dice/,
-    seized: /banked in the Reserve/,
-    barnacle: /SACRIFICE 15 to be rid of it, or spend a body die on another card/,
-    shock: /GUARD still blocks the larger hit/,
-    unbroken: /left when your turn ends, the clause pays at the start of your next turn.*Break the WARD and it pays nothing/,
-};
 
 describe('the enemy words', () => {
     it('reads the engine list of eleven', () => {
@@ -39,10 +24,9 @@ describe('the enemy words', () => {
     });
 
     for (const id of ENEMY_KEYWORDS) {
-        it(`${id.toUpperCase()} has a gloss naming its counter and a glyph`, () => {
+        it(`${id.toUpperCase()} has a gloss and a glyph`, () => {
             const gloss = keywordGloss(title(id));
             expect(gloss).not.toBeNull();
-            expect(gloss).toMatch(COUNTER[id]);
             expect(glyphShapeFor(id)).not.toBeNull();
         });
     }

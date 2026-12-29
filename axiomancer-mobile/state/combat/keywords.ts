@@ -66,89 +66,59 @@ const MECHANIC_KEYWORD: Record<string, string> = {
  * Keyword → a short, general definition (the glossary rule). The card's own
  * numbers live on the face/preview; this explains the keyword.
  *
- * The table holds only words something live prints: the grey office
- * (GUARD/VULNERABLE), the Blood Price trial cards (SACRIFICE, WAIVE, EXILE,
- * HEAL, TETHER, LEECH), the Elementalist's weather (INFERNO, BLIZZARD, FROZEN,
- * STORM, DRAW), the Defender's spikes (THORNS, REFLECT, RETRIEVE, DISCARD), the
- * healing potions (HEAL), the Merciful's RADIANCE and MERCY, a map
- * hazard, the dice system (PIP, BOON, HONE, TEMPER) and the enemy
- * words (WARD, MEND, SCOUR, BRINE, with VULNERABLE and LEECH landing on you).
+ * The table holds only words something live prints: cards, items, a map
+ * hazard, the dice system and the foes' moves.
  *
- * TERSE GLOSSES: every gloss is ONE short
- * sentence in the Dawncaster register ("Cards with Lifedrain restore health
- * equal to the damage they deal."), with a second short sentence only where
- * a rule genuinely needs it. Load-bearing numbers stay; edge-case prose,
- * parentheticals, and cross-references go. Shorter must never become wrong.
+ * Every definition is T's own wording (spec 346): it says only what happens,
+ * and reads the same whichever side bears the effect.
  */
 const KEYWORD_GLOSS: Record<string, string> = {
     // ── Utility ──
-    Guard:
-        'Blocks that much incoming attack damage during the next threat phase. '
-        + 'Unused Guard is lost.',
-    Heal: 'Restores that much VITAE, up to your maximum.',
+    Guard: 'Prevents 1 DEAL damage per stack of GUARD. Fades at the start of your next turn.',
+    Heal: 'Restore VITAE equal to HEAL.',
     // ── The cost and its handling ──
-    Sacrifice: 'Lose that much VITAE as a cost. It never takes you below 1, so a line you cannot pay cannot be played.',
-    Waive: 'Your next SACRIFICE this turn costs no VITAE but still counts.',
-    Exile: 'The card leaves combat instead of going to your discard.',
+    Sacrifice: 'Pay VITAE as a casting cost equal to SACRIFICE.',
+    Waive: 'The next SACRIFICE this turn costs no VITAE. SACRIFICE triggers still activate.',
+    Exile: 'Send the card to the EXILE pile instead of the discard.',
+    // ── Cards ──
+    Draw: 'DRAW cards from the top of your deck equal to DRAW.',
+    Discard: 'Remove a card from the hand.',
+    Retrieve: 'Add a random card from the discard pile to your hand.',
     // ── Affliction ──
-    Vulnerable:
-        'VULNERABLE 25% means 25% more damage from every hit, and more stacks it and refreshes the turns. '
-        + 'On you, GUARD still blocks the larger hit.',
-    Tether: 'For that many turns, each SACRIFICE makes the foe take damage equal to the VITAE it paid.',
-    Leech:
-        'Each LEECH adds 3 turns and its number to the potency. '
-        + 'At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you.',
-    // ── The weather (the Elementalist trial set) ──
-    Inferno:
-        'Both sides burn: the foe loses that much VITAE at the start of its turn, and you lose half, rounded down, at the start of yours. '
-        + 'It drops by 1 each round, and yours can kill you.',
-    Blizzard: "Each of the foe's attacks deals that much less. It drops by 1 each round.",
-    Frozen: "When the BLIZZARD is at least the foe's attack, the foe is FROZEN: the next DEAL it takes is doubled, then FROZEN ends.",
-    Storm: 'At the start of its turn the foe loses that much VITAE, then the STORM grows by 1. It lasts the whole combat.',
-    Draw: 'Draw that many cards now. An empty draw pile shuffles your discard back in.',
-    // ── The spikes (the Defender trial set) ──
-    Thorns: 'Each foe strike deals that much back to the foe. It drops by 1 at the end of each round.',
+    Vulnerable: 'Take extra damage equal to the percentage of VULNERABLE.',
+    Shock: 'When dealt damage from DEAL, take additional damage equal to SHOCK. SHOCK is decremented by 1 each turn.',
+    Leech: 'Lose VITAE equal to the stack of LEECH each turn. The opponent HEALS the amount lost and LEECH is decremented by 1.',
+    Storm: 'Lose VITAE equal to STORM each turn. STORM is then incremented by 1.',
+    Inferno: 'Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1.',
+    Blizzard: 'Each attack deals less damage equal to BLIZZARD. BLIZZARD is decremented by 1 each turn.',
+    Frozen: 'Take double damage from the next DEAL. Triggers when BLIZZARD blocks the whole attack.',
+    Tether: 'Each SACRIFICE also damages the opponent equal to the VITAE paid. TETHER is decremented by 1 each turn.',
+    // ── Answers ──
+    Thorns: 'When attacked, DEAL damage equal to THORNS. THORNS is decremented by 1 each attack.',
     Reflect:
-        'Each foe strike sends that % of its damage before GUARD back to the foe, and you still take the hit. '
-        + 'It lasts 2 turns, and more REFLECT adds to it and refreshes it.',
-    Retrieve: 'Return that many random cards from your discard to your hand.',
-    Discard: 'Discard that many cards from your hand, always at random. It is a cost, paid before the rest of the line.',
-    // ── The enemy words: what a foe's move can do, each with its counter ──
-    Ward:
-        "The foe's GUARD: it soaks your DEALs before its VITAE and is gone at the start of its next turn. "
-        + 'VULNERABLE, LEECH and INFERNO get past it.',
-    Mend: 'The foe heals that much VITAE, up to its maximum. Counter it with burst: damage dealt in one turn outruns the heal.',
-    Scour:
-        'The foe strips that many statuses off itself, the last one too: LEECH first, then INFERNO, STORM and its afflictions. '
-        + 'Lay more statuses than it can strip.',
-    Brine:
-        'Each GUARD you gain is cut by that much until the end of your next turn. '
-        + 'Gain your GUARD in one big play, not many small ones.',
-    Tangle: 'Your next cards cannot use their FREE line, as many as the number says. Pay for them with dice, or play fewer cards.',
-    Seized:
-        'One named die does not roll on your next turn. '
-        + 'A die banked in the Reserve is not on the tray, so bank one to cover it.',
+        "When attacked, DEAL damage equal to the percentage of REFLECT applied to the attack's value before GUARD. "
+        + 'Damage is not prevented.',
+    // ── The Merciful ──
+    Radiance: 'Restore VITAE equal to RADIANCE, then DEAL the amount restored.',
+    Mercy:
+        'The opponent HEALS equal to MERCY then increase the MERCY stack. Set a timer for 3 turns. '
+        + 'Each turn decrement the counter. When the timer ends, DEAL damage equal to 2× the MERCY stack.',
+    // ── Foe moves ──
+    Scour: 'Remove statuses from yourself equal to SCOUR.',
+    Brittle: "Each GUARD gained is reduced by BRITTLE. Decrement BRITTLE at the end of the opponent's turn.",
+    Tangle:
+        'The next cards you play cannot be FREE, equal to TANGLE. Each PAID card removes 1. '
+        + "The rest ends with the opponent's turn.",
+    Seized: 'The named die does not roll next turn.',
     Barnacle:
-        'A Barnacle Curse joins your hand, and it cannot be scrapped. '
-        + `SACRIFICE ${BARNACLE_SACRIFICE} to be rid of it, or spend a body die on another card.`,
-    Shock:
-        'Every DEAL against the bearer deals that much more, per hit, for 3 turns, and a new SHOCK resets the turns and adds to the number. '
-        + 'GUARD still blocks the larger hit.',
-    Unbroken:
-        "If any of this move's WARD is left when your turn ends, the clause pays at the start of your next turn, even if the foe loses its turn. "
-        + 'Break the WARD and it pays nothing.',
-    // ── The Merciful (the trial set) ──
-    Radiance: 'HEAL that much, then DEAL the VITAE it restored to the foe. At full VITAE it deals nothing.',
-    Mercy: 'Heals the foe that much and adds it to its MERCY. The third foe turn after the first MERCY, it bursts for twice the total, then clears.',
+        'Add a Barnacle to your hand. '
+        + `Barnacle: SACRIFICE ${BARNACLE_SACRIFICE} or spend a body die on any card to EXILE this card.`,
+    Unbroken: "If any GUARD remains after the opponent's turn, trigger the effect that follows.",
     // ── Dice ──
-    Pip:
-        'Each threat phase a Reserve die survives, it gains one pip, capped at 2. '
-        + 'Each pip spent adds +2 intensity, or +5 Guard on a defend card.',
-    // ── Die gear — BOON is the face payload; HONE/TEMPER are the blacksmith
-    // upgrade verbs. ──
-    Boon: "A die's BOON face powers a card of its color. Your worn weapon sets what its special also does.",
-    Hone: "A blacksmith upgrade: adds a mana face to a die's gear, so more of its rolls power a card.",
-    Temper: "A blacksmith upgrade: turns a mana face into a BOON face. A colored die caps at 2 boon and 1 miss, gold at 1.",
+    Pip: `Adds 2 intensity, or 5 GUARD, per PIP. A Reserve die gains 1 PIP each turn, up to ${RESERVE_PIP_CAP}.`,
+    Boon: "Powers a card of the die's color and triggers your weapon.",
+    Hone: 'Add a mana face to a die. Upgrade acquired at the Blacksmith.',
+    Temper: 'Turn a mana face into a BOON face. Upgrade acquired at the Blacksmith.',
 };
 
 /**

@@ -62,11 +62,11 @@ describe('A1 — one board glossary source', () => {
         expect(scrapOffer({ conviction: 0, scrapsThisTurn: 0, discard: [] } as unknown as CombatEncounterState).paying).toBe(2);
         expect(BOARD_GLOSSARY.conviction.more).toBe('The first two scraps a turn pay 1 each.');
         // The BOON names the weapon as what sets its payload, and no figure of its own.
-        expect(BOARD_GLOSSARY.boon.def).toContain('worn weapon');
+        expect(BOARD_GLOSSARY.boon.def).toContain('your weapon');
         // The pip cap and the Reserve size.
         expect(BOARD_GLOSSARY.banked.more).toContain(`up to ${RESERVE_PIP_CAP}`);
         expect(BOARD_GLOSSARY.banked.more).toContain(`holds ${RESERVE_MAX}`);
-        expect(keywordGloss('Pip')).toContain(`capped at ${RESERVE_PIP_CAP}`);
+        expect(keywordGloss('Pip')).toContain(`up to ${RESERVE_PIP_CAP}`);
         expect(systemDef('RESERVE & PIPS')).toContain(`Up to ${RESERVE_MAX} dice`);
         // Every figure a board definition prints is one of those constants.
         // 1 is the ripening step (`ripenReserve` adds one pip per phase survived).
