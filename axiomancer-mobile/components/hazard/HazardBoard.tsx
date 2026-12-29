@@ -14,8 +14,8 @@
  * reports gestures up through the `drag` controller.
  */
 
-import React, { useCallback, useRef } from 'react';
-import { StyleSheet, Text, View } from 'react-native';
+import React, { useCallback, useRef, useState } from 'react';
+import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import { playEffect } from '@/lib/platform/audio';
 import { Haptics } from '@/lib/platform/haptics';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
@@ -84,6 +84,10 @@ export const HazardBoard = React.memo(function HazardBoard({
     const playAreaRef = useRef<View | null>(null);
     const trashRef = useRef<View | null>(null);
     const stagedRefs = useRef(new Map<string, View | null>());
+    // The play area scrolls only when its cards do not fit, so a short screen
+    // keeps PLAY on screen and a tall one keeps the drags free of a scroller.
+    const [playBox, setPlayBox] = useState(0);
+    const [playContent, setPlayContent] = useState(0);
 
     // Win or fall as the hazard ends.
     useVerdictSound(vm.outcome ? vm.outcome.tier !== 'failure' : null);
@@ -121,8 +125,11 @@ export const HazardBoard = React.memo(function HazardBoard({
                 // 1) Direct hit anywhere on a staged card frame (generous pad)
                 //    that isn't already applied and can take this die.
                 let onCard: string | null = null;
+                const area = await measureRect(playAreaRef);
+                // A card scrolled out of the play area is not there to hit.
+                const onArea = rectContains(area, x, y, 14);
                 for (const [uid, node] of stagedRefs.current) {
-                    if (!node) continue;
+                    if (!node || !onArea) continue;
                     const rect = await measureRect({ current: node });
                     if (rectContains(rect, x, y, 14)) {
                         onCard = uid;
@@ -132,8 +139,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                 // 2) Forgiveness: a die dropped loosely in the play area, when
                 //    exactly one staged card can still take it, lands there.
                 if (onCard === null) {
-                    const playRect = await measureRect(playAreaRef);
-                    if (rectContains(playRect, x, y)) {
+                    if (rectContains(area, x, y)) {
                         const takers = vm.play.filter(
                             (p) => !p.applied && dieFits(payload.die.kind, p),
                         );
@@ -218,8 +224,9 @@ export const HazardBoard = React.memo(function HazardBoard({
 
             <HazardTray vm={vm} drag={drag} />
 
-            {/* play area: as tall as its staged cards and their APPLY buttons ask,
-                never shorter; the story strip in the header gives up the room */}
+            {/* play area: as tall as its staged cards and their APPLY buttons ask.
+                The story strip in the header gives up room first; past that the
+                cards scroll, so the dock never leaves the screen */}
             <View
                 ref={playAreaRef}
                 style={[styles.playArea, { borderColor: vm.play.length ? `${HZ.acid}88` : AXM.ash }]}
@@ -233,40 +240,49 @@ export const HazardBoard = React.memo(function HazardBoard({
                         DECK {vm.deckCount} · DISCARD {vm.discardCount}
                     </Text>
                 </View>
-                {vm.play.length === 0 ? (
-                    <View style={styles.playEmpty}>
-                        <Text style={styles.playEmptyText}>drag cards up from your hand</Text>
-                    </View>
-                ) : (
-                    <View style={styles.playCards}>
-                        {vm.play.map((card) => (
-                            <View key={card.uid} style={styles.stagedCol}>
-                                <GestureDetector gesture={stagedCardGesture(card)}>
-                                    <Animated.View
-                                        ref={(node) => {
-                                            stagedRefs.current.set(card.uid, node as unknown as View | null);
-                                        }}
-                                        entering={FadeInDown.duration(200)}
-                                        layout={LinearTransition.duration(180)}
-                                        style={{
-                                            opacity:
-                                                drag.active?.type === 'card' && drag.active.uid === card.uid ? 0.3 : 1,
-                                        }}
-                                        testID={`hazard-staged-${card.uid}`}
-                                        accessible
-                                        accessibilityRole="button"
-                                        accessibilityLabel={hazardStagedCardSpokenLabel(card)}
-                                        accessibilityHint={card.applied ? 'Locked in' : 'Tap to return to hand, or drag a die onto the card to power it, then Apply'}
-                                    >
-                                        <HazardCard card={card} mode="play" />
-                                    </Animated.View>
-                                </GestureDetector>
-                                <ApplyButton card={card} onApply={onApply} />
-                            </View>
-                        ))}
-                    </View>
-                )}
-                <Text style={styles.playHint}>{HAZARD_RESOLVE_HINT}</Text>
+                <ScrollView
+                    style={styles.playScroll}
+                    contentContainerStyle={styles.playScrollContent}
+                    scrollEnabled={playContent > playBox + 1}
+                    onLayout={(e) => setPlayBox(e.nativeEvent.layout.height)}
+                    onContentSizeChange={(_, height) => setPlayContent(height)}
+                    testID="hazard-play-scroll"
+                >
+                    {vm.play.length === 0 ? (
+                        <View style={styles.playEmpty}>
+                            <Text style={styles.playEmptyText}>drag cards up from your hand</Text>
+                        </View>
+                    ) : (
+                        <View style={styles.playCards}>
+                            {vm.play.map((card) => (
+                                <View key={card.uid} style={styles.stagedCol}>
+                                    <GestureDetector gesture={stagedCardGesture(card)}>
+                                        <Animated.View
+                                            ref={(node) => {
+                                                stagedRefs.current.set(card.uid, node as unknown as View | null);
+                                            }}
+                                            entering={FadeInDown.duration(200)}
+                                            layout={LinearTransition.duration(180)}
+                                            style={{
+                                                opacity:
+                                                    drag.active?.type === 'card' && drag.active.uid === card.uid ? 0.3 : 1,
+                                            }}
+                                            testID={`hazard-staged-${card.uid}`}
+                                            accessible
+                                            accessibilityRole="button"
+                                            accessibilityLabel={hazardStagedCardSpokenLabel(card)}
+                                            accessibilityHint={card.applied ? 'Locked in' : 'Tap to return to hand, or drag a die onto the card to power it, then Apply'}
+                                        >
+                                            <HazardCard card={card} mode="play" />
+                                        </Animated.View>
+                                    </GestureDetector>
+                                    <ApplyButton card={card} onApply={onApply} />
+                                </View>
+                            ))}
+                        </View>
+                    )}
+                    <Text style={styles.playHint} testID="hazard-play-hint">{HAZARD_RESOLVE_HINT}</Text>
+                </ScrollView>
             </View>
 
             {/* hand dock + trash bin + PLAY button */}
@@ -312,10 +328,12 @@ export const HazardBoard = React.memo(function HazardBoard({
 
 const useStyles = makeStyles((AXM) => ({
     root: { flex: 1, backgroundColor: HUE.inkBg },
-    playArea: { flexGrow: 1, flexShrink: 0, marginHorizontal: 10, marginVertical: 8, borderWidth: 1.5, borderStyle: 'dashed', backgroundColor: 'rgba(134,168,33,0.04)', paddingHorizontal: 8, paddingVertical: 7 },
+    playArea: { flexGrow: 1, flexShrink: 1, minHeight: 0, marginHorizontal: 10, marginVertical: 8, borderWidth: 1.5, borderStyle: 'dashed', backgroundColor: 'rgba(134,168,33,0.04)', paddingHorizontal: 8, paddingVertical: 7 },
     playHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 },
     playLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.button.letterSpacing},
     deckCounts: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 10, color: AXM.bone},
+    playScroll: { flexGrow: 1, flexShrink: 1 },
+    playScrollContent: { flexGrow: 1 },
     playEmpty: { flex: 1, alignItems: 'center', justifyContent: 'center' },
     playEmptyText: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 14, color: AXM.ash },
     playCards: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, justifyContent: 'center', alignContent: 'flex-start' },

@@ -14,10 +14,11 @@ const title = (id: string): string => id.charAt(0).toUpperCase() + id.slice(1);
 
 /** What each word's gloss must say its counter is. */
 const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
-    guard: /Prevents 1 DEAL damage per stack of GUARD/,
-    heal: /Restore VITAE equal to HEAL/,
+    ward: /Prevents 1 DEAL damage per stack of GUARD/,
+    mend: /Restore VITAE equal to HEAL/,
     scour: /Lay more statuses than it can strip/,
-    brine: /one big play/,
+    // T's definition: what happens, and how it ends.
+    brittle: /GUARD gained is reduced by BRITTLE\. Decrement BRITTLE at the end of the opponent's turn/,
     vulnerable: /GUARD still blocks the larger hit/,
     leech: /race a LEECH on you/,
     tangle: /Pay for them with dice/,
@@ -30,7 +31,7 @@ const COUNTER: Record<(typeof ENEMY_KEYWORDS)[number], RegExp> = {
 describe('the enemy words', () => {
     it('reads the engine list of eleven', () => {
         expect([...ENEMY_KEYWORDS]).toEqual([
-            'guard', 'heal', 'scour', 'brine', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
+            'ward', 'mend', 'scour', 'brittle', 'vulnerable', 'leech', 'tangle', 'seized', 'barnacle', 'shock', 'unbroken',
         ]);
     });
 
@@ -48,9 +49,9 @@ describe('the enemy words', () => {
     }
 
     it('a foe move line printing a word opens its gloss', () => {
-        expect(keywordsInText('Keening: 4 damage and BRINE 3.')).toEqual(['Brine']);
-        expect(keywordsInText('Knot Up: GUARD 5 and HEAL 4.')).toEqual(['Guard', 'Heal']);
-        expect(keywordsInText('Mend the Net: HEAL 6 and it SCOURs one status off itself.')).toEqual(['Heal', 'Scour']);
+        expect(keywordsInText('Keening: 4 damage and BRITTLE 3.')).toEqual(['Brittle']);
+        expect(keywordsInText('Knot Up: WARD 5 and MEND 4.')).toEqual(['Ward', 'Mend']);
+        expect(keywordsInText('Mend the Net: MEND 6 and it SCOURs one status off itself.')).toEqual(['Mend', 'Scour']);
         expect(keywordsInText('Net Throw: TANGLE 2 and BARNACLE.')).toEqual(['Tangle', 'Barnacle']);
     });
 

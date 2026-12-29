@@ -94,7 +94,7 @@ import { spikeEvents } from './combat.spikes';
 import { closeTurnRecord, noteFoeMove, noteFullBlocks, noteHeldClausePaid, openTurnRecord } from './combat.turn-records';
 import { TANGLE_FREE_REFUSAL, cutGuardGain, soakDealWithWard, unbrokenPayout } from './combat.enemy-words';
 import {
-    applyEnemyWordEffects, enemyWordsAfterPlay, enemyWordsFoeTurnStart, enemyWordsPlayerTurnStart,
+    applyEnemyWordEffects, enemyWordsAfterPlay, enemyWordsFoeTurnStart, enemyWordsFoeTurnEnd, enemyWordsPlayerTurnStart,
     enemyWordsUndertow,
 } from './combat.enemy-words.resolve';
 import {
@@ -980,7 +980,7 @@ function applyRiderToState(
     // or mind (on you). See `stat-scaling.ts`.
     const stats = state.player.baseStats;
 
-    // BRINE cuts the GUARD gain. A card's GUARD fires the worn gear's
+    // BRITTLE cuts the GUARD gain. A card's GUARD fires the worn gear's
     // first-GUARD trigger.
     if (r.guard) {
         const gain = cutGuardGain(state, scaleFor(r.guard, stats, 'mind', 'one-shot'), events);
@@ -1367,7 +1367,7 @@ function playBottomAction(
         events.push({ kind: 'pips-cashed', cardId: card.id, pips: poweringPips, bonus: 'guard', amount: pipGuard });
     }
     const guardBase = guardMech ? scaleFor(Math.max(1, Math.round(guardMech.amount)), stats, 'mind', 'one-shot') : 0;
-    // BRINE cuts the play's GUARD gain once, pips included.
+    // BRITTLE cuts the play's GUARD gain once, pips included.
     const guardGain = cutGuardGain(state, guardBase + pipGuard, events);
 
     let next: CombatEncounterState = {
@@ -1490,6 +1490,7 @@ function spikesAnswerStrike(
         const spikes = programSpikeStrike(state.program, enemy, strike, { round: state.round, unhurt });
         if (spikes.hits.length > 0) {
             events.push(...weatherEvents(state.program.el, spikes.ledger.el));
+            const before = state.program.spikes;
             state = { ...state, program: spikes.ledger };
             for (const h of spikes.hits) {
                 if (isDefeated(enemy) || h.amount <= 0) continue;
@@ -1498,6 +1499,7 @@ function spikesAnswerStrike(
                 directDamage += h.amount + hit.clockDamage;
                 events.push({ kind: 'spike-struck', spike: h.spike, amount: h.amount });
             }
+            events.push(...spikeEvents(before, spikes.ledger.spikes));
         }
     }
     return { state, enemy, directDamage };
@@ -1595,7 +1597,7 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
     const plan = planRiderTurn(stateIn, planAction);
     const rider = planAction.rider;
     const moveEffects = plan.effects;
-    // WARD and BRINE run out at the start of the foe's turn, before anything
+    // WARD and TANGLE run out at the start of the foe's turn, before anything
     // else, so nothing at its turn start meets the old WARD.
     const faded = enemyWordsFoeTurnStart(stateIn);
     let state = faded.state;
@@ -1892,6 +1894,12 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
         threatMarks,
         phaseResults: [...state.phaseResults, result],
     };
+    next = enemyWordsFoeTurnEnd(next, stateIn, events);
+    // A held UNBROKEN clause's hits still meet the GUARD this turn leaves: it goes from the board now and waits with the clause.
+    const heldClause = next.enemyWords?.unbrokenHeld;
+    if (heldClause && guard > 0 && !programHoldsGuard(state)) {
+        next = { ...next, enemyWords: { ...next.enemyWords!, unbrokenHeld: { ...heldClause, guardLeft: guard } } };
+    }
     // The Toll-Keeper's TOLL and the Tide-Gate's TIDE rise as its turn ends (phase EN1l).
     if (hasEnemyPhases(enemy)) next = causewayFoeTurnEnd(next, hindered ? undefined : rider);
 

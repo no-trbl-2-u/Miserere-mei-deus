@@ -138,8 +138,8 @@ describe('the five foes play exactly the spec\'s moves, each Danger at its line 
         });
         expect(text(BilgeStalker)).toEqual({
             'Quick Claws': '3 damage, 2 hits. Each hit that gets through steals 1 Conviction.',
-            'Into the Dark': 'GUARD 8. If you do not hit it this turn, its next attack gains +3.',
-            Stagnant: 'BRINE 2.',
+            'Into the Dark': 'WARD 8. If you do not hit it this turn, its next attack gains +3.',
+            Stagnant: 'BRITTLE 2.',
             'Drag Under': 'Next turn you can play at most 2 cards.',
         });
     });
@@ -154,9 +154,9 @@ describe('the five foes play exactly the spec\'s moves, each Danger at its line 
     });
 
     it('carries the words its moves place', () => {
-        expect(enemyPhaseKeywords(Wreckmaster)).toEqual(['guard', 'tangle', 'barnacle', 'unbroken']);
-        expect(enemyPhaseKeywords(SaltwickSwarm)).toEqual(['guard', 'tangle', 'shock', 'unbroken']);
-        expect(enemyPhaseKeywords(QuayCrab)).toEqual(['guard', 'seized', 'barnacle', 'unbroken']);
+        expect(enemyPhaseKeywords(Wreckmaster)).toEqual(['ward', 'tangle', 'barnacle', 'unbroken']);
+        expect(enemyPhaseKeywords(SaltwickSwarm)).toEqual(['ward', 'tangle', 'shock', 'unbroken']);
+        expect(enemyPhaseKeywords(QuayCrab)).toEqual(['ward', 'seized', 'barnacle', 'unbroken']);
     });
 });
 
@@ -326,8 +326,8 @@ describe('the normals\' Dangers and the rest (A6)', () => {
         expect(r.next.conviction).toBe(3);
     });
 
-    it('Stagnant: BRINE 2', () => {
-        expect(turn(at(BilgeStalker, 'Stagnant')).next.enemyWords?.brine).toBe(2);
+    it('Stagnant: BRITTLE 2', () => {
+        expect(turn(at(BilgeStalker, 'Stagnant')).next.enemyWords?.brittle).toBe(2);
     });
 
     it('Drag Under: you may play at most 2 cards next turn', () => {
