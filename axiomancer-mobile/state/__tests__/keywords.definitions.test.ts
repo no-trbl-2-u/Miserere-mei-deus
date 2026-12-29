@@ -49,7 +49,6 @@ const UNTRUE: Readonly<Record<string, string>> = {
     BLIZZARD: 'no drop at the end of the round it was first laid',
     VULNERABLE: 'on you it caps at 30%',
     UNBROKEN: 'the clause pays at the start of your next turn',
-    GUARD: 'a THORNS or REFLECT DEAL answering a held UNBROKEN hit goes past the foe\'s GUARD',
 };
 
 const titleCase = (word: string): string => word.charAt(0) + word.slice(1).toLowerCase();

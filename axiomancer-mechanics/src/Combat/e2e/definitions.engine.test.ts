@@ -497,15 +497,15 @@ describe('GUARD: "Prevents 1 DEAL damage per stack of GUARD. Fades at the start 
         expect(cast(s, 'df-deal-8').state.enemy.health).toBe(994);
     });
 
-    it('UNTRUE: THORNS answering a held UNBROKEN hit goes past the foe\'s GUARD 8', () => {
+    it('it stops your THORNS answering a held UNBROKEN hit: 3 comes off GUARD 8, none off VITAE', () => {
         const braced = round(open([
             word({ kind: 'defend', ward: 8, unbroken: { damage: 9 } }), word({ kind: 'defend', ward: 8 }),
         ])).state;
         const f = resolveThreatPhase(cast(braced, 'df-thorns-3').state, rng);
         const y = startTurn(f.state, rng);
         expect(y.events.flatMap(e => (e.kind === 'spike-struck' ? [e.amount] : []))).toEqual([3]);
-        expect([f.state.enemy.health, y.state.enemy.health]).toEqual([1000, 997]);
-        expect(y.state.enemyWords!.ward).toBe(8);
+        expect([f.state.enemy.health, y.state.enemy.health]).toEqual([1000, 1000]);
+        expect(y.state.enemyWords!.ward).toBe(5);
     });
 });
 
