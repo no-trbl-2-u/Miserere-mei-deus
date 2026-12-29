@@ -67,11 +67,13 @@ export function fitProblems({ blocks, names, list = null }, viewport, scroll = '
 
 /**
  * Reads the dealt board (`HazardBoard`) for `fitProblems`: each staged card's
- * APPLY, the PLAY disc and the bin. `covered` names an APPLY that a finger on
- * its middle would miss.
+ * APPLY, the play area's hint, the PLAY disc and the bin. `covered` names an
+ * APPLY that a finger on its middle would miss. With `scrolled`, for more
+ * cards than the play area holds, each APPLY is scrolled to before the touch
+ * and only the PLAY disc and the bin are boxed.
  */
-export function readBoard(page) {
-    return page.evaluate(() => {
+export function readBoard(page, { scrolled = false } = {}) {
+    return page.evaluate((scrolled) => {
         const rect = (el) => {
             const { x, y, width, height } = el.getBoundingClientRect()
             return { x, y, width, height }
@@ -80,16 +82,17 @@ export function readBoard(page) {
         const id = (el) => el.getAttribute('data-testid')
         const applies = all('[data-testid^="hazard-apply-"]')
         const hit = (el) => {
+            if (scrolled) el.scrollIntoView({ block: 'nearest' })
             const { x, y, width, height } = rect(el)
             return el.contains(document.elementFromPoint(x + width / 2, y + height / 2))
         }
-        return {
-            blocks: [...applies, ...all('[data-testid="hazard-play-button"], [data-testid="hazard-trash"]')].map((el) => ({ id: id(el), box: rect(el) })),
-            names: [],
-            applies: applies.length,
-            covered: applies.filter((el) => !hit(el)).map(id),
-        }
-    })
+        const inPlay = scrolled ? [] : [...applies, ...all('[data-testid="hazard-play-hint"]')]
+        const boxed = [...inPlay, ...all('[data-testid="hazard-play-button"], [data-testid="hazard-trash"]')]
+        const blocks = boxed.map((el) => ({ id: id(el), box: rect(el) }))
+        const covered = applies.filter((el) => !hit(el)).map(id)
+        if (scrolled) all('[data-testid="hazard-play-scroll"]').forEach((el) => { el.scrollTop = 0 })
+        return { blocks, names: [], applies: applies.length, covered }
+    }, scrolled)
 }
 
 /** Reads the boxes `fitProblems` checks, in the page. */
