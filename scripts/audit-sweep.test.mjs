@@ -111,6 +111,15 @@ test('A4: a tie in count goes to the area holding the oldest row', () => {
   assert.equal(pick(text, { today: TODAY }).area, 'loop')
 })
 
+test('the pick names the area it lands under, and none when nothing is pickable', () => {
+  const landArea = (file) => pick(med(1, '2026-12-10', file, 'one'), { today: TODAY }).landArea
+  assert.equal(landArea('axiomancer-mechanics/src/Combat/a.ts'), 'combat')
+  assert.equal(landArea('axiomancer-mobile/app/a.tsx'), 'ui')
+  assert.equal(landArea('scripts/a.mjs'), 'loop')
+  assert.equal(landArea('docs/a.md'), 'loop')
+  assert.deepEqual(pick('# Audit\n', { today: TODAY }), { area: null, landArea: null, rows: [] })
+})
+
 test('A5: the same fixture picked twice gives the same rows in the same order', () => {
   const a = pick(FIXTURE, { today: TODAY, openTicked: OPEN_TICKED })
   const b = pick(FIXTURE, { today: TODAY, openTicked: [...OPEN_TICKED] })

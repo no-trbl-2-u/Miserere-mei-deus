@@ -409,7 +409,7 @@ function actionsEnv(dir) {
 function runScan(dir, work, prs, env) {
   const bin = path.join(dir, 'bin')
   fs.mkdirSync(bin, { recursive: true })
-  fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/sh\nif [ "$1 $2" = "pr list" ]; then printf '%s' '${JSON.stringify(prs)}'; exit 0; fi\necho "gh stub: $*" >&2\nexit 1\n`, { mode: 0o755 })
+  fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/sh\n[ -n "$GH_ARGV_LOG" ] && printf '%s\\n' "$@" --end-- >> "$GH_ARGV_LOG"\nif [ "$1 $2" = "pr list" ]; then printf '%s' '${JSON.stringify(prs)}'; exit 0; fi\necho "gh stub: $*" >&2\nexit 1\n`, { mode: 0o755 })
   return spawnSync(process.execPath, [path.join(work, 'scripts', 'pr-resolve.mjs'), 'scan'], {
     cwd: work, encoding: 'utf8', env: { ...process.env, ...env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, GH_REPO: 'o/r' },
   })
@@ -494,6 +494,22 @@ test('the scan CLI: a stuck settle sets settle_stuck and stays red; the merge sc
     assert.match(out, /^claude=\[\]$/m, 'the scan ran to its end and wrote its own output')
     git(work, 'fetch', '-q', 'origin')
     assert.equal(git(work, 'rev-parse', 'origin/main').trim(), before, 'nothing was pushed to main')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('the scan CLI: every `pr list` asks for exactly the resolvable fields', () => {
+  const { dir, work } = scratch((d) => {
+    fs.rmSync(path.join(d, 'plan', 'pending'), { recursive: true, force: true })
+  })
+  try {
+    const argvLog = path.join(dir, 'gh-argv.txt')
+    const r = runScan(dir, work, [], { ...actionsEnv(dir), GH_ARGV_LOG: argvLog })
+    assert.equal(r.status, 0, `${r.stdout}\n${r.stderr}`)
+    const lists = read(dir, 'gh-argv.txt').split('--end--\n').map((c) => c.split('\n').filter(Boolean)).filter((a) => a[0] === 'pr' && a[1] === 'list')
+    assert.ok(lists.length > 0, 'the scan listed PRs')
+    for (const args of lists) assert.equal(args[args.indexOf('--json') + 1], RESOLVE_PR_FIELDS, args.join(' '))
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }

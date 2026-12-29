@@ -23,6 +23,7 @@
 
 ## Open
 
+- **release-apk-run** · run `npm run release:apk -- v0.7.0` with `EXPO_TOKEN` set and `gh` signed in · blocks: the tester APK is not attached to release v0.7.0 (spec 163 A7 never run) · workaround: none · seen 1× · last 2026-12-29
 - **content-label-description** · run `gh label edit content --description "On a PR: generated game writing, T merges. On an issue: triage category."` · blocks: nothing, the hold works without it; the label's list entry just doesn't say so · workaround: none needed · seen 1× · last 2026-11-08
 - **foil-android-check** · on an Android phone, open a fight with several cards upgraded three times in hand and say whether the foil runs smoothly · blocks: nothing; #2198 shipped on web numbers only (48 fps with six foil cards at 4x CPU throttle, 60 with none) · workaround: none needed · seen 1× · last 2026-12-24
 - **ruleset-bypass-for-t** · put T on the bypass list of ruleset 25469169 with the `gh api -X PUT .../rulesets/25469169` call in `.github/workflows/README.md` ("The `verify-gate` ruleset") · blocks: every direct push to `main` on T's token (plan-only ticks, telemetry, `fix-ci`, the `measured-truth` report commit) · workaround: open a PR from a throwaway branch instead of pushing `main`, and let `verify-gate` pass it · seen 14× · last 2026-10-31
