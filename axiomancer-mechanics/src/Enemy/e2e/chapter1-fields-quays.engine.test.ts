@@ -269,7 +269,7 @@ describe('the Net-Mender\'s riders (level 3)', () => {
     it('Haul In: 6, or 11 while TANGLE is still on you at the end of your turn', () => {
         const s = at(mender, 'Haul In');
         expect(foeTurn(s).lost).toBe(s3(6));
-        const tangled = { ...s, enemyWords: { ward: 0, brine: 0, leechTurns: 0, leechPotency: 0, tangle: 1 } };
+        const tangled = { ...s, enemyWords: { ward: 0, brittle: 0, leechTurns: 0, leechPotency: 0, tangle: 1 } };
         const res = foeTurn(tangled);
         expect(res.lost).toBe(s3(11));
         expect(res.next.enemyWords?.tangle ?? 0).toBe(0);
