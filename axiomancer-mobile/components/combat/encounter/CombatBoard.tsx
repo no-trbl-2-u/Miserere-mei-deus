@@ -52,7 +52,7 @@ import type {
     CombatMomentumV2VM,
 } from '@/state/presenters/combat-encounter.engine';
 import { upgradeLevel, type SecondDieOffer } from '@mechanics';
-import { cardTagText, dieCanPowerCardVM, isTelegraphKind, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
+import { cardTagText, dieCanPowerCardVM, isTelegraphKind, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, discardPickVM, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
 import type { ProgramPlayVM } from '@/state/presenters/card-program.engine';
 import { compactFree } from './free-value';
 export { compactFree };
@@ -73,6 +73,8 @@ import { SignatureColumn, SignatureDetails, signatureColumnTop, signatureNamesFi
 import { useSkillHold } from './useSkillHold';
 import { ScrapBox, SCRAP_BOX_REACH } from './ScrapBox';
 import { SCRAP_BOX_COPY } from './scrap-box.copy';
+import { DiscardPicker } from './DiscardPicker';
+import { useDiscardPick, type DiscardOptions } from './useDiscardPick';
 import { SeamFog } from './SeamFog';
 import { IntentSlip } from './IntentSlip';
 import { useSignSlip } from './useSignSlip';
@@ -1005,7 +1007,13 @@ export interface CombatBoardProps {
      *  (hazard model — the die is optional). */
     /** `x` is the amount chosen for a "SACRIFICE any amount" line;
      *  `secondDieId` the second die on a PAID attack. */
-    onApply: (uid: string, dieId: string | null, power: boolean, x?: number, secondDieId?: string) => void;
+    onApply: (uid: string, dieId: string | null, power: boolean, x?: number, secondDieId?: string, discardUids?: string[]) => void;
+    /** The engine's `programDiscardOptions` on the live fight: a play that has
+     *  a DISCARD to choose is held until the cards are touched. */
+    discardOptions?: DiscardOptions;
+    /** The fight takes no more plays (the mercy check, or it is over): an open
+     *  choice closes. */
+    halted?: boolean;
     /** The engine's `secondDieOffer` on the live fight. Given only while a
      *  worn piece takes a second die (`vm.takesSecondDie`). */
     secondDie?: (uid: string, secondDieId: string, firstDieId: string, x?: number) => SecondDieOffer;
@@ -1056,7 +1064,7 @@ export interface CombatBoardProps {
 
 export const CombatBoard = React.memo(function CombatBoard({
     vm, drag, stagedUids, hintFlags, restartNotice, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureRefused, onPlayerInspect, onMomentumInfo, fx,
-    onHudLayout, region, nodeId, onPayToll, secondDie, onDiceLanded,
+    onHudLayout, region, nodeId, onPayToll, secondDie, onDiceLanded, discardOptions, halted = false,
 }: CombatBoardProps) {
     const AXM = usePalette();
     const styles = useStyles();
@@ -1230,11 +1238,23 @@ export const CombatBoard = React.memo(function CombatBoard({
         setDropPop((prev) => ({ uid, n: prev.n + 1 }));   // confirm the drop landed HERE
     };
 
+    // A DISCARD the player chooses: the play waits here until the cards are
+    // touched, and nothing else on the board acts meanwhile.
+    const handleApplyRef = useRef<(uid: string) => boolean>(() => true);
+    const discard = useDiscardPick({
+        hand: vm.hand, turnKey: vm.turnLabel, halted, options: discardOptions,
+        applyStaged: (uid) => handleApplyRef.current(uid),
+        onEndPhase,
+        // Taking the play back: a staged card goes to the hand, its dice to the tray.
+        onTakeBack: (uid) => { if (stagedUids.includes(uid)) onUnstage(uid); },
+    });
+
     // A card played out of the hand, by a drop on the play area or by the second
     // tap: `resolveCardDrop` decides for both. Latest-closure ref, because the
     // cached gestures and the drop read the tray at release.
     const stageFromHand = useRef<(uid: string, by: 'tap' | 'drop') => void>(() => undefined);
     stageFromHand.current = (uid, by) => {
+        if (discard.asking.current) return;
         const card = vm.hand.find((c) => c.uid === uid);
         const verdict = card ? resolveCardDrop(card, vm.dice) : 'stage';
         // Neither line can be played now: a tap on the standing card does
@@ -1254,7 +1274,7 @@ export const CombatBoard = React.memo(function CombatBoard({
         // No die in the tray could power it: staging would only park the
         // card on the enemy until END TURN. Play it now, the way APPLY
         // plays a card with no die (FREE, so no X amount, as APPLY).
-        if (verdict === 'play') onApply(uid, null, false);
+        if (verdict === 'play') discard.request(uid, false, (picks) => { if (picks) onApply(uid, null, false, undefined, undefined, picks); else onApply(uid, null, false); });
         else onStage(uid);
     };
     // A card scrapped out of the hand, by a drop on the Conviction box or by a
@@ -1263,6 +1283,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     const [scrapPaid, setScrapPaid] = useState(0);
     const scrapFromHand = useRef<(uid: string) => void>(() => undefined);
     scrapFromHand.current = (uid: string) => {
+        if (discard.asking.current) return;
         // A Curse cannot be scrapped: refuse it loudly, the way an off-colour
         // die is refused.
         if (vm.hand.find((c) => c.uid === uid)?.play?.unscrappable) {
@@ -1285,7 +1306,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     }, [vm]);
 
     const resolveDrop = useCallback(async (payload: DragPayload, x: number, y: number) => {
-        if (x < 0 && y < 0) return;
+        if ((x < 0 && y < 0) || discard.asking.current) return;
         if (payload.type === 'die') {
             // Per-card targeting: drop a die onto a SPECIFIC staged card to power it.
             // All staged rects are measured in ONE parallel round-trip — awaiting
@@ -1390,7 +1411,8 @@ export const CombatBoard = React.memo(function CombatBoard({
         const card = handMapRef.current.get(uid);
         if (card) onInspectRef.current(card);
     }, []);
-    const unstageJS = useCallback((uid: string) => { onUnstageRef.current(uid); }, []);
+    const askingRef = discard.asking;
+    const unstageJS = useCallback((uid: string) => { if (!askingRef.current) onUnstageRef.current(uid); }, [askingRef]);
     const standJS = useCallback((uid: string) => {
         standSettled.current = false;
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Light).catch(() => undefined);
@@ -1417,7 +1439,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     // player must say WHICH card. Latest-closure ref, stable JS bridge.
     const dieTapRef = useRef<(dieId: string) => void>(() => undefined);
     dieTapRef.current = (dieId: string) => {
-        if (stagedUids.length !== 1) return;
+        if (stagedUids.length !== 1 || discard.asking.current) return;
         const die = diceMapRef.current.get(dieId);
         if (!die || !die.draggable) return;
         const target = resolveDieDropTarget(
@@ -1656,8 +1678,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     // mirrors display.
     // Latest-closure ref + a stable dispatcher so memoized StagedCards never
     // re-render just because the board did.
-    const handleApplyRef = useRef<(uid: string) => void>(() => undefined);
     handleApplyRef.current = (uid: string) => {
+        if (discard.asking.current) return false;
         // THE COLOR LAW at commit (engine: playCombatCard's gate): an
         // off-color die must never be routed at a card — the engine would
         // fizzle the play. `assignedDieFor` applies the same gate the display
@@ -1667,13 +1689,17 @@ export const CombatBoard = React.memo(function CombatBoard({
         const power = armedDie !== null;
         const x = power ? xFor(uid) : null;
         const second = power ? assignedSecondFor(uid) : null;
-        if (second) onApply(uid, dieId, power, x ?? undefined, second.die.id);
-        else if (x !== null) onApply(uid, dieId, power, x);
-        else onApply(uid, dieId, power);
-        setPendingDieByUid((prev) => { const next = { ...prev }; delete next[uid]; return next; });
-        setPendingSecondByUid((prev) => { const next = { ...prev }; delete next[uid]; return next; });
+        // The dice stay on the card while a DISCARD is being chosen.
+        return discard.request(uid, power, (picks) => {
+            if (picks) onApply(uid, dieId, power, x ?? undefined, second?.die.id, picks);
+            else if (second) onApply(uid, dieId, power, x ?? undefined, second.die.id);
+            else if (x !== null) onApply(uid, dieId, power, x);
+            else onApply(uid, dieId, power);
+            setPendingDieByUid((prev) => { const next = { ...prev }; delete next[uid]; return next; });
+            setPendingSecondByUid((prev) => { const next = { ...prev }; delete next[uid]; return next; });
+        });
     };
-    const handleApply = useCallback((uid: string) => handleApplyRef.current(uid), []);
+    const handleApply = useCallback((uid: string) => { handleApplyRef.current(uid); }, []);
     // Taking the first die back leaves the other as the die that powers the card.
     const handleReturnRef = useRef<(uid: string, which: 'first' | 'second') => void>(() => undefined);
     handleReturnRef.current = (uid: string, which: 'first' | 'second') => {
@@ -1696,7 +1722,8 @@ export const CombatBoard = React.memo(function CombatBoard({
 
     // A staged card is a committed intent — END PHASE must never silently drop it.
     // Auto-APPLY every still-staged card first (each exactly as its own APPLY button
-    // would: honoring a dropped die, else FREE), THEN resolve the phase. The
+    // would: honoring a dropped die, else FREE, and asking for any DISCARD), THEN
+    // resolve the phase. The
     // applies and the resolve all compose through the panel's functional setState, so
     // cards land before the enemy acts.
     // One exception: a staged card holding a die on a PAID line whose random
@@ -1704,15 +1731,14 @@ export const CombatBoard = React.memo(function CombatBoard({
     // reason shows) until the player unstages it or takes the die off.
     const handleEndPhaseRef = useRef<() => void>(() => undefined);
     handleEndPhaseRef.current = () => {
-        if (resolving) return; // a phase is already resolving; ignore the tap
+        if (resolving || discard.asking.current) return; // a phase is already resolving; ignore the tap
         const held = unpayableDiscardStaged(stagedUids, vm.hand, (uid) => assignedDieFor(uid) !== null);
         if (held) {
             juiceHaptics.notify(Haptics.NotificationFeedbackType.Error);
             setDropReject((prev) => ({ uid: held.uid, reason: PROGRAM_COPY.endHeld(held.name, held.discard, held.held), n: prev.n + 1 }));
             return;
         }
-        for (const uid of stagedUids) handleApplyRef.current(uid);
-        onEndPhase();
+        discard.endTurn(stagedUids);
     };
     // A refused APPLY on an unpayable PAID discard: shake the card, name why.
     const handleRefuseDiscard = useCallback((uid: string) => {
@@ -1730,7 +1756,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     const slip = sign.foot === null ? null : intentSlip(vm.enemy.intent, vm.enemy.holding ?? null);
     // A Signature skill: a tap opens its details, a hold spends it.
     const skill = useSkillHold({
-        signatures: vm.signatures, conviction: vm.conviction, closeKey, onSpend: onSignature, onRefused: onSignatureRefused,
+        signatures: vm.signatures, conviction: vm.conviction, closeKey, onSpend: (id) => { if (!discard.asking.current) onSignature(id); }, onRefused: onSignatureRefused,
     });
 
     return (
@@ -1988,6 +2014,19 @@ export const CombatBoard = React.memo(function CombatBoard({
                     onGloss={openGloss}
                 />
             </View>
+
+            {discard.ask ? (
+                <DiscardPicker
+                    pick={discardPickVM(vm.hand, discard.ask.uid, discard.ask, discard.ask.picked)}
+                    cardSize={{ width: HAND_CARD_W, height: HAND_CARD_H }}
+                    renderCard={(card, width, height, pickable) => (
+                        <GreyCard on={!pickable}><CombatCardFace card={card} width={width} height={height} /></GreyCard>
+                    )}
+                    instant={reducedMotion}
+                    onPick={discard.pick}
+                    onBack={discard.takeBack}
+                />
+            ) : null}
 
             {slip && sign.foot !== null ? (
                 <IntentSlip slip={slip} color={vm.enemy.intent.color} boss={vm.enemy.isBoss} top={sign.foot} />
