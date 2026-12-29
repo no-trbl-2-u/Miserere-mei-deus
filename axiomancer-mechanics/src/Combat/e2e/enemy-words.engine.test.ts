@@ -515,6 +515,8 @@ describe('BARNACLE', () => {
         const r = playCombatCard(s, { uid: 'x0' }, true, BODY.id, rng);
         expect(r.state.hand.some(h => h.cardId === BARNACLE_ID)).toBe(false);
         expect(words(r.events)).toContainEqual({ kind: 'enemy-word', word: 'barnacle', op: 'shed', amount: 1 });
+        expect(r.state.program?.exiled).toEqual([BARNACLE_ID]);
+        expect(r.state.discard).not.toContain(BARNACLE_ID);
     });
 
     it('two Barnacles fall one at a time', () => {

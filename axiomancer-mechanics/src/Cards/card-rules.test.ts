@@ -238,7 +238,7 @@ describe('checkFaceGrammar', () => {
         const lines = [
             'DEAL 9, INFERNO 4', 'BLIZZARD 5, GUARD = foe\'s BLIZZARD', 'DEAL 4 or 8 if the foe has INFERNO',
             'Spend all the foe\'s BLIZZARD, DEAL 3 +2 for each spent', 'DEAL 2× foe\'s MERCY',
-            'DISCARD 1. GUARD 8, DEAL = your GUARD', 'DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8',
+            'DISCARD 1. GUARD 8, DEAL = your GUARD', 'DISCARD 2 at random. VULNERABLE 75% for 2 turns, DEAL 8',
             'VULNERABLE 25% for 1 turn, DEAL 2', 'TETHER 3, SACRIFICE 4, LEECH 2',
             'DEAL 9, twice; SACRIFICE 2 after each', 'SACRIFICE 6, CONVICTION 5. EXILE',
             'DEAL 6 or 14 at half your VITAE', 'When you SACRIFICE X: DEAL X', 'DEAL {deal:3}',
@@ -252,7 +252,7 @@ describe('checkFaceGrammar', () => {
             ['DEAL 4, doubled if the foe has INFERNO', /"doubled"/],
             ['DEAL 4 or 8 if the foe is burning', /"burning"/],
             ['DEAL 6, then SACRIFICE 2', /"then"/],
-            ['DISCARD 1 at random. GUARD 8', /"at random"/],
+            ['DEAL 6 at random', /"at random"/],
             ['LEECH 2 on the foe', /"on the foe"/],
             ['DEAL 9, INFERNO 4 on you and the foe', /"you and the foe"/],
             ['INFERNO 4 to both sides', /"both sides"/],

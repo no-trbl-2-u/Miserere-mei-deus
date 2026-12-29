@@ -33,7 +33,7 @@ describe('paidFaceLine', () => {
         ['Shatter the Frost', "Spend all the foe's BLIZZARD, DEAL 3 +2 for each spent"],
         ['Weight of Grace', "DEAL 2× foe's MERCY"],
         ['Shield Bash', 'DISCARD 1. GUARD 8, DEAL = your GUARD'],
-        ['Cracking Swing', 'DISCARD 2. VULNERABLE 75% for 2 turns, DEAL 8'],
+        ['Cracking Swing', 'DISCARD 2 at random. VULNERABLE 75% for 2 turns, DEAL 8'],
         ['Open Vein', 'TETHER 3, SACRIFICE 4, LEECH 2'],
         ['Double-Edged', 'DEAL 9, twice; SACRIFICE 2 after each'],
         ['Bloodletting', 'SACRIFICE 6, CONVICTION 5. EXILE'],
