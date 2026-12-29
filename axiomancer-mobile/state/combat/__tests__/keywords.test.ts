@@ -97,7 +97,7 @@ describe('keyword registry — KW-3 (no dead references)', () => {
 });
 
 // The keyword glosses are T's own wording, pinned word for word by
-// `state/__tests__/keywords.definitions.test.ts` (spec 346), so only the
+// `state/__tests__/keywords.definitions.test.ts`, so only the
 // systems glossary keeps the length cap.
 describe('systems glossary — terse defs', () => {
     const sentenceCount = (s: string) => s.split(/[.!?](?:\s+|$)/).filter(t => t.trim().length > 0).length;

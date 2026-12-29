@@ -69,7 +69,7 @@ const MECHANIC_KEYWORD: Record<string, string> = {
  * The table holds only words something live prints: cards, items, a map
  * hazard, the dice system and the foes' moves.
  *
- * Every definition is T's own wording (spec 346): it says only what happens,
+ * Every definition is T's own wording: it says only what happens,
  * and reads the same whichever side bears the effect.
  */
 const KEYWORD_GLOSS: Record<string, string> = {

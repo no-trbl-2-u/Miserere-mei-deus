@@ -1,5 +1,5 @@
 /**
- * Hermetic E2E: spec 346's definitions table, checked against the engine.
+ * Hermetic E2E: the glossary's definitions, checked against the engine.
  * A test named "UNTRUE:" pins what the engine does where a definition is not so.
  */
 

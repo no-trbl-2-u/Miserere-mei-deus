@@ -1,6 +1,5 @@
 /**
- * The glossary reads as T's definitions table (spec 346), word for word. The
- * table is copied here: the spec file is removed once its work is done.
+ * The glossary reads as T's definitions table, word for word.
  */
 
 import { describe, expect, it } from '@jest/globals';
@@ -40,8 +39,7 @@ const DEFINITIONS: Record<string, string> = {
 };
 
 /**
- * Rows the engine does not keep, shipped as written and parked for T (spec 346
- * A16 is not met). Each is proven by an `UNTRUE:` test in the mechanics file
+ * Rows the engine does not keep, shipped as written and parked for T. Each is proven by an `UNTRUE:` test in the mechanics file
  * `src/Combat/e2e/definitions.engine.test.ts`.
  */
 const UNTRUE: Readonly<Record<string, string>> = {
