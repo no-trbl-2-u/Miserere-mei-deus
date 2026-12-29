@@ -182,3 +182,7 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - It opens at APPLY (or END on a staged card), with the die still on the card. Taking it back returns the card and its die.
 - Take-back during END stops END; cards already played stay played.
 - On a 375x667 screen "Take it back" stands beside the card, since there is no room above it.
+
+- Defaults: the list shows one opened card per copy, oldest first; it closes by the cross or the backdrop; the only new words are EXILE and the count.
+
+- A18 is not fully met. MERCY prints no turn count (a second MERCY keeps the clock, so a count on the card would be false) and Lacquer the Plate keeps "REFLECT 15%" (the Global card rule rejects a duration).
