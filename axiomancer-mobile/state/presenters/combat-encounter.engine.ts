@@ -2177,8 +2177,8 @@ export function selfBurnCaption(perTurn: number): string {
 }
 
 /**
- * The spikes' badges on you: THORNS (its number; it drops by 1 each round, so
- * no turn tag) and REFLECT (its %, with the turns it has left). Each number is
+ * The spikes' badges on you: THORNS (its number; it drops by 1 each hit it
+ * answers, so no turn tag) and REFLECT (its %, with the turns it has left). Each number is
  * the engine's reading now, so the badge moves as the spikes rise and drift.
  */
 export function spikeChips(state: CombatEncounterState): CombatEffectChipVM[] {
@@ -2205,7 +2205,7 @@ export function spikeChips(state: CombatEncounterState): CombatEffectChipVM[] {
 
 /**
  * The enemy words standing on the board (`state.enemyWords`), as chips: the
- * foe's GUARD and an armed UNBROKEN on its side; BRINE, TANGLE, LEECH and SEIZED on yours. These
+ * foe's GUARD and an armed UNBROKEN on its side; BRITTLE, TANGLE, LEECH and SEIZED on yours. These
  * are live state, like GUARD, so they carry their numbers; the telegraph
  * (intent, next, wall math) never does. BARNACLE shows as the Curse in hand.
  */
@@ -2214,7 +2214,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
     const counters = [...foeCounterChips(state, side), ...lighthouseChips(state, side)];
     if (!w) return counters;
     // Each word carries the glyph kind its colour belongs to: GUARD a boon
-    // (statup), BRINE a cut (statdown), LEECH a drain (dot), the rest control.
+    // (statup), BRITTLE a cut (statdown), LEECH a drain (dot), the rest control.
     const chip = (
         word: string, intensity: number, duration: number, glyph: string, kind: StatusGlyphKind, caption?: string,
     ): CombatEffectChipVM => ({
@@ -2231,7 +2231,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
         ];
     }
     const out: CombatEffectChipVM[] = [...counters];
-    if (w.brine > 0) out.push(chip('Brine', w.brine, 0, '≋', 'statdown'));
+    if (w.brittle > 0) out.push(chip('Brittle', w.brittle, 0, '≋', 'statdown'));
     if ((w.tangle ?? 0) > 0) out.push(chip('Tangle', w.tangle!, 0, '#', 'control'));
     if (w.leechTurns > 0 && w.leechPotency > 0) out.push(chip('Leech', w.leechPotency, w.leechTurns, '∿', 'dot'));
     if (w.undertow && w.undertowAlso) {
@@ -2539,7 +2539,7 @@ const ENEMY_WORD_SPAN: Record<string, string> = {
     'enemy-counter-hoard': 'until the foe dies',
     'enemy-counter-buried': 'until its DANGER gives them back',
     'enemy-counter-ledger': 'until its Audit clears it',
-    'enemy-word-brine': 'until the end of your next turn',
+    'enemy-word-brittle': "drops by 1 at the end of the foe's turn",
     'enemy-word-tangle': 'until that many cards are paid for, or your turn ends',
     'enemy-word-seized': 'until your next roll',
 };
@@ -2567,7 +2567,7 @@ export function effectTipMeta(e: CombatEffectChipVM): string | null {
 /** How long a status lasts, in words: the one wording the chip speaks and the popup prints. */
 function effectSpan(e: CombatEffectChipVM): string {
     return e.effectId.startsWith('weather-') ? 'lasts the combat'
-        : e.effectId === 'spike-thorns' ? 'drops by 1 each round'
+        : e.effectId === 'spike-thorns' ? 'drops by 1 each hit it answers'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"
         : e.effectId === 'enemy-counter-verse' ? 'until the Amen spends it'

@@ -99,7 +99,7 @@ double on that foe turn.
 
 | keyword | reminder text | carried by |
 |---|---|---|
-| **THORNS N** | Each foe strike deals N back to the foe. THORNS drops by 1 at the end of each round after the one it was gained in. | the Defender trial set |
+| **THORNS N** | Each foe strike deals N back to the foe. THORNS drops by 1 each strike it answers; unhit, it holds. | the Defender trial set |
 | **REFLECT N%** | Each foe strike sends N% of its damage before GUARD back to the foe. You still take the hit. Lasts 2 turns; a new REFLECT adds its % and refreshes to 2 turns. No cap. | the Defender trial set |
 
 ### The Merciful
@@ -167,7 +167,7 @@ turn past GUARD, and the foe heals what you lost.
 | keyword | reminder text | carried by |
 |---|---|---|
 | **SCOUR N** | The foe strips that many statuses off itself, the last one too: LEECH first, then INFERNO, STORM and its afflictions. Lay more statuses than it can strip. Its afflictions go newest first; a both-sides INFERNO leaves you your half. MERCY is not a status it strips. `EnemyMove.enemyCleanse`. | the Net-Mender (Mend the Net) |
-| **BRINE N** | Each GUARD you gain is cut by that much until the end of your next turn. Gain your GUARD in one big play, not many small ones. Each gain is cut on its own (a PAID play's pips included, a HEAL's overflow into GUARD too); it fades at the start of the foe's next turn. `EnemyMove.brine`. | the Brine-Widow (Keening) |
+| **BRITTLE N** | Each GUARD you gain is cut by that much. It drops by 1 at the end of the foe's turn (the turn that laid it does not count); a new BRITTLE adds. Gain your GUARD in one big play, not many small ones. Each gain is cut on its own (a PAID play's pips included, a HEAL's overflow into GUARD too). `EnemyMove.brittle`. | the Brine-Widow (Keening), the Bilge-Stalker (Stagnant), the Rimed Climber (Whiteout) |
 | **TANGLE N** | Your next N cards cannot use their FREE line. Pay for them with dice. A FREE play is refused and costs nothing; each landed PAID play counts one card off, and what is left fades at the start of the foe's next turn. N is a count and does not scale with level. `EnemyMove.tangle`. | the Net-Mender (Cast Net, The Whole Catch), the Gallows Crow (Shiny Thing with no die banked), the Curfew-Ringer (Hush), the Smokehouse Gutter (Choking Smoke) |
 | **SEIZED** | One named die (body, mind or heart) does not roll on your next turn. A Reserve die you banked is not on the tray, so bank one to cover it. The tray's base die of that colour is dropped (an act-reward or floating die of the colour still rolls); it lasts one turn. `EnemyMove.undertow`. | the Crane-Hook (Hoist, the body die), the Wreck-Picker (Gull-call, a random die) |
 | **SHOCK N** | Every DEAL against the bearer deals N more, per hit, before VULNERABLE and unscaled by the foe's clock. It lasts 3 turns; a new SHOCK resets the turns to 3 and adds to N. GUARD still blocks the larger hit. N is a count and does not scale with level. It works on either side (`debuff_shock`); only foes place it so far. `EnemyMove.shock`. | none yet (162.4 gives it to Saltwick Swarm) |
