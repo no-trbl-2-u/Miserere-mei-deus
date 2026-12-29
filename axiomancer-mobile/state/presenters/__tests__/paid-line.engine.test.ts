@@ -1,6 +1,6 @@
 /**
  * The small face's PAID line: its typeface runs and its fit. The twelve sample
- * cards must each take at most three rows at the full 10pt on the 120pt hand
+ * cards must each print whole, in at most three rows, on the 120pt hand
  * card (the measured widths behind the constants are in `paid-line.engine.ts`;
  * the browser run of the real face is the other half of this check).
  */
@@ -9,7 +9,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { cardLibrary, lookupEffect, paidFaceLine } from '@mechanics';
 import {
-    PAID_CAPS_SPACING, PAID_FACE_ADVANCE, PAID_LINE_FLOOR, PAID_LINE_MEASURED_FLOOR, PAID_LINE_ROWS, PAID_LINE_SIZE, paidLineCube, paidLineFit, paidLineLead, paidLineRoom, paidLineRows, paidLineRuns,
+    PAID_CAPS_SPACING, PAID_FACE_ADVANCE, PAID_LINE_FLOOR, PAID_LINE_MEASURED_FLOOR, PAID_LINE_ROWS, PAID_LINE_SIZE, paidLineCube, paidLineFit, paidLineLead, paidLinePrintedRoom, paidLinePrintedRows, paidLineRoom, paidLineRows, paidLineRuns,
 } from '@/state/presenters/paid-line.engine';
 import { programHeadline } from '@/state/presenters/card-program.engine';
 
@@ -53,12 +53,47 @@ describe('paidLineFit', () => {
     });
 
 
-    it.each(SAMPLE)('%s prints its whole PAID line beside the die in at most three rows', (name) => {
-        const card = cardLibrary.find((c) => c.name === name)!;
-        const line = paidFaceLine(card, lookupEffect);
-        const fit = paidLineFit({ width: HAND_W, line, lead: LEAD });
-        expect(fit.size).toBe(PAID_LINE_SIZE);
+    /** A library card's PAID line, and the rows its real letters print on the hand card at a size. */
+    const lineOf = (name: string) => paidFaceLine(cardLibrary.find((c) => c.name === name)!, lookupEffect);
+    const printed = (line: string, size: number) => paidLinePrintedRows(line, size, paidLinePrintedRoom(HAND_W, LEAD, size));
+    const handFit = (line: string) => paidLineFit({ width: HAND_W, line, lead: LEAD });
+
+    it.each(SAMPLE)('%s has a size within the floor beside the die', (name) => {
+        const fit = handFit(lineOf(name));
+        expect(fit.size).toBeGreaterThanOrEqual(PAID_LINE_FLOOR);
         expect(fit.rows).toBeLessThanOrEqual(PAID_LINE_ROWS);
+    });
+
+    describe('the hand card, by its real letters', () => {
+        it.each([['Briar Surge', 9], ['Shield Bash', 9], ['Shatter the Frost', 8.5]])(
+            '%s would lose its last row at the full size, and prints whole at %d', (name, size) => {
+                const line = lineOf(name);
+                expect(paidLineRows(line, PAID_LINE_SIZE, paidLineRoom(HAND_W, LEAD))).toBeLessThanOrEqual(PAID_LINE_ROWS);
+                expect(printed(line, PAID_LINE_SIZE)).toBeGreaterThan(PAID_LINE_ROWS);
+                expect(handFit(line)).toEqual({ size, rows: 3 });
+                expect(printed(line, size)).toBe(PAID_LINE_ROWS);
+            });
+
+        it('a line that no size down to the floor prints whole keeps its size', () => {
+            expect(printed(lineOf('Cracking Swing'), PAID_LINE_FLOOR)).toBeGreaterThan(PAID_LINE_ROWS);
+            expect(handFit(lineOf('Cracking Swing')).size).toBe(PAID_LINE_SIZE);
+        });
+
+        it('only a line that would be cut goes smaller, and it is then whole at the largest size that is', () => {
+            let shrunk = 0;
+            for (const card of cardLibrary) {
+                const line = paidFaceLine(card, lookupEffect);
+                const estimate = [10, 9, 8].find((z) => paidLineRows(line, z, paidLineRoom(HAND_W, LEAD)) <= PAID_LINE_ROWS) ?? PAID_LINE_FLOOR;
+                const { size } = handFit(line);
+                if (size === estimate) continue;
+                shrunk += 1;
+                expect(size).toBeLessThan(estimate);
+                expect(printed(line, estimate)).toBeGreaterThan(PAID_LINE_ROWS);
+                expect(printed(line, size)).toBeLessThanOrEqual(PAID_LINE_ROWS);
+                expect(printed(line, size + 0.5)).toBeGreaterThan(PAID_LINE_ROWS);
+            }
+            expect(shrunk).toBeGreaterThan(0);
+        });
     });
 
     describe('VULNERABLE 25% for 2 turns by face width', () => {

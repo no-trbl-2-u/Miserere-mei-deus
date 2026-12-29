@@ -15,6 +15,7 @@
 
 import type { CardTextMode } from '../settings';
 import { glyphKeywordFor, type GlyphKeyword } from './keyword-glyph.engine';
+import { CAPS_WIDTHS, SERIF_WIDTHS } from './paid-face-widths';
 
 /** The PAID line's size on a small face. */
 export const PAID_LINE_SIZE = 10;
@@ -111,16 +112,11 @@ function wordWidth(word: string, size: number, mode: CardTextMode, measured = fa
     return w;
 }
 
-/**
- * How many rows `line` takes at `size` in `room` px, wrapping at spaces. A
- * word wider than the room counts the rows it would break across.
- */
-export function paidLineRows(line: string, size: number, room: number, mode: CardTextMode = 'words', measured = false): number {
-    const space = (measured ? PAID_FACE_ADVANCE.space : SPACE_EM) * size;
+/** The rows words of these widths wrap into; a word wider than the room counts the rows it breaks across. */
+function wrapRows(widths: readonly number[], space: number, room: number): number {
     let rows = 1;
     let used = 0;
-    for (const word of line.split(' ').filter(Boolean)) {
-        const w = wordWidth(word, size, mode, measured);
+    for (const w of widths) {
         if (used > 0 && used + space + w > room) {
             rows += 1;
             used = 0;
@@ -135,6 +131,36 @@ export function paidLineRows(line: string, size: number, room: number, mode: Car
     return rows;
 }
 
+/**
+ * How many rows `line` takes at `size` in `room` px, wrapping at spaces. A
+ * word wider than the room counts the rows it would break across.
+ */
+export function paidLineRows(line: string, size: number, room: number, mode: CardTextMode = 'words', measured = false): number {
+    const space = (measured ? PAID_FACE_ADVANCE.space : SPACE_EM) * size;
+    return wrapRows(line.split(' ').filter(Boolean).map((word) => wordWidth(word, size, mode, measured)), space, room);
+}
+
+/** One word's printed width at `size`, letter by letter. */
+function letterWidth(word: string, size: number, mode: CardTextMode): number {
+    let w = 0;
+    for (const run of paidLineRuns(word, mode)) {
+        if (run.glyph) {
+            w += Math.round(GLYPH_EM * size) + 2 * GLYPH_GAP;
+            continue;
+        }
+        for (const ch of run.text) {
+            w += run.caps ? (CAPS_WIDTHS[ch] ?? PAID_FACE_ADVANCE.caps) * size + PAID_CAPS_SPACING : (SERIF_WIDTHS[ch] ?? PAID_FACE_ADVANCE.serif) * size;
+        }
+    }
+    return w;
+}
+
+/** The rows `line` prints in at `size` in `room` px, by its real letters ({@link CAPS_WIDTHS}); {@link paidLineRows} estimates. */
+export function paidLinePrintedRows(line: string, size: number, room: number, mode: CardTextMode = 'words'): number {
+    const space = mode === 'glyphs' ? paidLineGap(size) : SERIF_WIDTHS[' ']! * size;
+    return wrapRows(line.split(' ').filter(Boolean).map((word) => letterWidth(word, size, mode)), space, room);
+}
+
 /** The text room of a small face: its width less the border (1.5 each side),
  *  the ledger padding (5 each side) and the lead (`paidLineLead`). */
 export function paidLineRoom(width: number, lead = 0): number {
@@ -146,8 +172,10 @@ export function paidLineCube(narrow: boolean): number {
     return narrow ? 12 : 14;
 }
 
+/** The colon's width as {@link LEAD_PAD} counts it, in px. */
+const COLON_PAD = 4;
 /** What the lead adds after its cube: the colon (1 + about 4) and the ledger gap (5). */
-const LEAD_PAD = 10;
+const LEAD_PAD = 1 + COLON_PAD + 5;
 
 /**
  * The width of the line's lead on a small face: the stance die and its colon,
@@ -157,11 +185,17 @@ export function paidLineLead(cube: number): number {
     return cube + LEAD_PAD;
 }
 
+/** {@link paidLineRoom} with the lead's colon at its printed width: it is type too, so it narrows with `size`. */
+export function paidLinePrintedRoom(width: number, lead: number, size: number): number {
+    return paidLineRoom(width, lead) + (lead > 0 ? COLON_PAD - SERIF_WIDTHS[':']! * size : 0);
+}
+
 /**
  * The size a small face prints `line` at: {@link PAID_LINE_SIZE} when it fits
  * {@link PAID_LINE_ROWS} rows, else the largest whole size down to
  * {@link PAID_LINE_FLOOR} that does (the floor when none does; the third row
- * then ends in an ellipsis and the large face prints the whole line). `lead`
+ * then ends in an ellipsis and the large face prints the whole line). A line its
+ * real letters would still cut goes smaller when that prints it whole. `lead`
  * is the die-and-colon width the line sits beside ({@link paidLineLead}).
  */
 export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = false }: { width: number; line: string; mode?: CardTextMode; lead?: number; measured?: boolean }): { size: number; rows: number } {
@@ -178,9 +212,23 @@ export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = 
     }
     for (let size = PAID_LINE_SIZE; size >= PAID_LINE_FLOOR; size -= 1) {
         const rows = paidLineRows(line, size, room, mode);
-        if (rows <= PAID_LINE_ROWS) return { size, rows };
+        if (rows <= PAID_LINE_ROWS) return unclipped({ size, rows }, line, width, lead, mode);
     }
     return { size: PAID_LINE_FLOOR, rows: paidLineRows(line, PAID_LINE_FLOOR, room, mode) };
+}
+
+/**
+ * The estimate can pass a line whose real letters print a fourth row, which the
+ * face cuts. Such a line drops to the largest half px size, down to
+ * {@link PAID_LINE_FLOOR}, that prints whole; one that never does keeps `fit`.
+ */
+function unclipped(fit: { size: number; rows: number }, line: string, width: number, lead: number, mode: CardTextMode): { size: number; rows: number } {
+    if (paidLinePrintedRows(line, fit.size, paidLinePrintedRoom(width, lead, fit.size), mode) <= PAID_LINE_ROWS) return fit;
+    for (let size = fit.size - 0.5; size >= PAID_LINE_FLOOR; size -= 0.5) {
+        const rows = paidLinePrintedRows(line, size, paidLinePrintedRoom(width, lead, size), mode);
+        if (rows <= PAID_LINE_ROWS) return { size, rows };
+    }
+    return fit;
 }
 
 /**
