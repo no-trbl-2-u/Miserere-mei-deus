@@ -21,7 +21,7 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | card | type | FREE line | empty state | primed state | flag |
 |---|---|---|---|---|---|
 | Forfeit Strike (bp-p-01a) | attack | SACRIFICE 2, DEAL 7 | DEAL 7, SACRIFICE 2 | DEAL 14, SACRIFICE 2 | - |
-| Scar Tissue (bp-p-02a) | skill | SACRIFICE 2, GUARD 7 | SACRIFICE 2, GUARD 7 | SACRIFICE 2, GUARD 7 | - |
+| Scar Tissue (bp-p-02a) | skill | SACRIFICE 2, GUARD 10 | SACRIFICE 2, GUARD 10 | SACRIFICE 2, GUARD 10 | - |
 | Cornered (bp-p-03a) | attack | DEAL 3 or 6 at half your VITAE | DEAL 3 | DEAL 12 | - |
 | Returned Twofold (bp-p-04c) | spell | HEAL 10 | nothing | HEAL 10 | NOTHING (empty state) |
 | Shared Wound (bp-p-05b) | spell | SACRIFICE 3, VULNERABLE 20% for 1 turn | SACRIFICE 3, VULNERABLE 20% for 1 turn | SACRIFICE 3, VULNERABLE 20% for 1 turn | - |
@@ -48,7 +48,7 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Not Yet (bp-m-06c) | skill | HEAL 2 | nothing | HEAL 2 | NOTHING (empty state) |
 | Feeding Mark (bp-m-07a) | spell | VULNERABLE 10% for 1 turn, DEAL 3 | DEAL 3, VULNERABLE 10% for 1 turn | DEAL 7, VULNERABLE 10% for 1 turn | - |
 | Nothing Wasted (bp-m-08d) | global | 🩸 When you SACRIFICE X: LEECH 1. In play 3 turns. | LEECH +1 | LEECH +1 | - |
-| Brimming (bp-m-09a) | skill | HEAL 4, GUARD 1× the HEAL over max VITAE | GUARD 4 | HEAL 4 | - |
+| Brimming (bp-m-09a) | skill | HEAL 6, GUARD 1× the HEAL over max VITAE | GUARD 6 | HEAL 6 | - |
 | Repaid in Kind (bp-m-10a) | spell | The foe loses 1× the damage you took last turn | nothing | DEAL 3 | NOTHING (empty state) |
 
 ## Elementalist
@@ -94,21 +94,21 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Bristling Blow (df-p-01a) | attack | DEAL 2 + half your THORNS | DEAL 2 | DEAL 6 | - |
 | Shield Bash (df-p-02b) | skill | GUARD 4 | GUARD 4 | GUARD 4 | - |
 | Cracking Swing (df-p-03c) | attack | VULNERABLE 25% for 1 turn, DEAL 2 | DEAL 3, VULNERABLE 25% for 1 turn | DEAL 5, VULNERABLE 25% for 1 turn | - |
-| Mirror Barb (df-p-04a) | attack | REFLECT 25%, THORNS 2 | THORNS +2, REFLECT % +25 | THORNS +2, REFLECT % +25 | - |
+| Mirror Barb (df-p-04a) | attack | REFLECT 25% for 2 turns, THORNS 2 | THORNS +2, REFLECT % +25 | THORNS +2, REFLECT % +25 | - |
 | Thornwall (df-p-05c) | skill | THORNS 2, GUARD 1× your THORNS | GUARD 2, THORNS +2 | GUARD 5, THORNS +2 | - |
 | Spite Growth (df-p-06c) | skill | THORNS half the damage you dealt this turn | nothing | THORNS +1 | NOTHING (empty state) |
 | Shed the Shell (df-p-07c) | spell | GUARD 4 | GUARD 4 | GUARD 4 | - |
 | Spiked Shell (df-p-08b) | skill | GUARD 4, your THORNS hit 2× while GUARD HOLDS | GUARD 4, THORNS hit twice while GUARD holds | GUARD 4, THORNS hit twice while GUARD holds | - |
-| Riposte (df-p-09b) | skill | GUARD 3, REFLECT 25% | GUARD 3, REFLECT % +25 | GUARD 3, REFLECT % +25 | - |
+| Riposte (df-p-09b) | skill | GUARD 3, REFLECT 25% for 2 turns | GUARD 3, REFLECT % +25 | GUARD 3, REFLECT % +25 | - |
 | Don the Brambles (df-p-10b) | global | ⟳ Start of your turn: GUARD 1× your THORNS. In play 3 turns. | nothing | GUARD 3 | NOTHING (empty state) |
 | Studded Guard (df-e-01c) | skill | GUARD 4, THORNS 1 | GUARD 4, THORNS +1 | GUARD 4, THORNS +1 | - |
 | Barbed Wall (df-e-02b) | skill | GUARD 3, THORNS 1 | GUARD 3, THORNS +1 | GUARD 3, THORNS +1 | - |
-| Turn the Blow (df-e-03b) | skill | REFLECT 50% | REFLECT % +50 | REFLECT % +50 | - |
+| Turn the Blow (df-e-03b) | skill | REFLECT 50% for 2 turns | REFLECT % +50 | REFLECT % +50 | - |
 | Hedge Strike (df-e-04a) | attack | GUARD 2, THORNS 2 | GUARD 2, THORNS +2 | GUARD 2, THORNS +2 | - |
 | Briar Surge (df-e-05c) | spell | THORNS 3 | THORNS +3 | THORNS +3 | - |
 | Overgrowth (df-e-06c) | spell | THORNS 3 | THORNS +3 | THORNS +3 | - |
 | Thorn Lash (df-e-07c) | attack | DEAL 1, THORNS 2 | DEAL 1, THORNS +2 | DEAL 2, THORNS +2 | - |
-| Polished Shell (df-e-08b) | skill | GUARD 3, REFLECT 25% | GUARD 3, REFLECT % +25 | GUARD 3, REFLECT % +25 | - |
+| Polished Shell (df-e-08b) | skill | GUARD 3, REFLECT 25% for 2 turns | GUARD 3, REFLECT % +25 | GUARD 3, REFLECT % +25 | - |
 | Rose Wrap (df-e-09c) | global | ⟳ Start of your turn: lose 3 VITAE, THORNS 3. In play 3 turns. | lose 3 VITAE, THORNS +3 | lose 3 VITAE, THORNS +3 | - |
 | Gather Thistles (df-e-10c) | skill | DRAW 1, THORNS 1 | THORNS +1, DRAW 1 | THORNS +1, DRAW 1 | - |
 | Hunker Down (df-m-01b) | skill | DRAW 1, GUARD 4 | GUARD 4, DRAW 1 | GUARD 4, DRAW 1 | - |
@@ -126,7 +126,7 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 
 | card | type | FREE line | empty state | primed state | flag |
 |---|---|---|---|---|---|
-| Searing Mend (mc-p-01a) | attack | RADIANCE 3 | nothing | DEAL 6, HEAL 3 | NOTHING (empty state) |
+| Searing Mend (mc-p-01a) | attack | RADIANCE 2 | nothing | DEAL 4, HEAL 2 | NOTHING (empty state) |
 | Dawn Bulwark (mc-p-02b) | skill | RADIANCE 4, GUARD 2 | GUARD 2 | DEAL 8, HEAL 4, GUARD 2 | - |
 | Grace Called Due (mc-p-03b) | spell | MERCY 5 | MERCY +5 | foe heals 5, MERCY +5 | - |
 | What Grace Owes (mc-p-04a) | attack | DEAL 3 or 6 if the foe has MERCY | DEAL 3 | DEAL 12 | - |
@@ -136,25 +136,25 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Mended Wrath (mc-p-07b) | attack | HEAL 2, DEAL 1× all you healed this turn | nothing | DEAL 10, HEAL 2 | NOTHING (empty state) |
 | Shared Mending (mc-p-08b) | skill | HEAL 3, MERCY half all you healed this turn | nothing | foe heals 3, HEAL 3, MERCY +3 | NOTHING (empty state) |
 | Scarred Resolve (mc-p-09c) | skill | GUARD half your missing VITAE | nothing | GUARD 42 | NOTHING (empty state) |
-| Absolve at Dawn (mc-p-10c) | global | ⟳ Start of your turn: RADIANCE 5 if the foe has MERCY. In play 3 turns. | nothing | DEAL 10, HEAL 5 | NOTHING (empty state) |
+| Absolve at Dawn (mc-p-10c) | global | ⟳ Start of your turn: RADIANCE 2 if the foe has MERCY. In play 3 turns. | nothing | DEAL 4, HEAL 2 | NOTHING (empty state) |
 | Salve (mc-e-01b) | skill | HEAL 2, DRAW 1 | DRAW 1 | HEAL 2, DRAW 1 | - |
 | Gentle Debt (mc-e-02c) | skill | MERCY 2, DRAW 1 | MERCY +2, DRAW 1 | foe heals 2, MERCY +2, DRAW 1 | - |
 | Swelling Grace (mc-e-03b) | spell | HEAL 3, DRAW 1 | DRAW 1 | HEAL 3, DRAW 1 | - |
 | Open the Wound (mc-e-04b) | skill | SACRIFICE 3, DRAW 2 | SACRIFICE 3, DRAW 2 | SACRIFICE 3, DRAW 2 | - |
 | Kindled Prayer (mc-e-06a) | spell | Each HEAL this turn is RADIANCE | every HEAL is RADIANCE | every HEAL is RADIANCE | - |
-| Draw the Fever (mc-e-07b) | attack | DEAL 2, LEECH 1 | DEAL 2, LEECH +1 | DEAL 4, LEECH +1 | - |
+| Draw the Fever (mc-e-07b) | attack | DEAL 1, LEECH 1 | DEAL 1, LEECH +1 | DEAL 2, LEECH +1 | - |
 | Twin Mending (mc-e-08b) | skill | MERCY 2, RADIANCE 3 | MERCY +2 | DEAL 4, HEAL 3, MERCY +2 | - |
 | Vigil (mc-e-09b) | global | ⟳ Start of your turn: MERCY 1, HEAL 1. In play 3 turns. | MERCY +1 | foe heals 1, HEAL 1, MERCY +1 | - |
 | Quiet Breath (mc-e-10b) | skill | DRAW 1, HEAL 2 | DRAW 1 | HEAL 2, DRAW 1 | - |
 | Sanctuary (mc-m-01b) | skill | GUARD 3 or 5 if the foe has MERCY | GUARD 3 | GUARD 5 | - |
-| Offer of Peace (mc-m-02b) | skill | MERCY 3 | MERCY +3 | foe heals 3, MERCY +3 | - |
+| Offer of Peace (mc-m-02b) | skill | MERCY 2 | MERCY +2 | foe heals 2, MERCY +2 | - |
 | Purifying Light (mc-m-04b) | skill | Remove 1 of your debuffs, RADIANCE 2 | nothing | DEAL 4, HEAL 2 | NOTHING (empty state) |
 | Deep Well (mc-m-05c) | spell | RADIANCE 4 | nothing | DEAL 8, HEAL 4 | NOTHING (empty state) |
-| Steady Pulse (mc-m-06c) | global | ⟳ Start of your turn: HEAL 2 or 5 below half your VITAE. In play 3 turns. | nothing | HEAL 5 | NOTHING (empty state) |
+| Steady Pulse (mc-m-06c) | global | ⟳ Start of your turn: HEAL 2 or 3 below half your VITAE. In play 3 turns. | nothing | HEAL 3 | NOTHING (empty state) |
 | Kind Cut (mc-m-07c) | attack | MERCY 3, DRAW 1 | MERCY +3, DRAW 1 | foe heals 3, MERCY +3, DRAW 1 | - |
 | Stay the Hand (mc-m-08a) | skill | If the foe has MERCY, its next attack deals 2 less; if not, MERCY 3 | MERCY +3 | foe next attack less +2 | - |
 | Call Back a Kindness (mc-m-09c) | skill | Return the last MERCY card you played to your hand | nothing | RETRIEVE 1 | NOTHING (empty state) |
-| Overflowing Cup (mc-m-10c) | attack | If the foe is at max VITAE, DEAL 4; if not, MERCY 2 | DEAL 4 | foe heals 2, MERCY +2 | - |
+| Overflowing Cup (mc-m-10c) | attack | If the foe is at max VITAE, DEAL 3; if not, MERCY 1 | DEAL 3 | foe heals 1, MERCY +1 | - |
 
 ## FREE line does a different effect from the PAID line
 
@@ -167,9 +167,9 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Blood Price | Uneven Trade (bp-p-09b) | SACRIFICE 4, DEAL 6 | SACRIFICE 8, DEAL 17, VULNERABLE 35% for 1 turn. EXILE | - | VULNERABLE |
 | Blood Price | Pinpricks (bp-e-02d) | SACRIFICE 1, SACRIFICE 1 | TETHER 2, SACRIFICE 1, SACRIFICE 1, SACRIFICE 1 | - | TETHER |
 | Blood Price | Remission (bp-e-04c) | GUARD 3 | WAIVE, CONVICTION 2. EXILE | GUARD | CONVICTION, WAIVE |
-| Blood Price | Open Vein (bp-e-05n) | TETHER 2, SACRIFICE 2 | TETHER 3, SACRIFICE 4, LEECH 2 | - | LEECH |
+| Blood Price | Open Vein (bp-e-05n) | TETHER 2, SACRIFICE 2 | TETHER 3, SACRIFICE 4, LEECH 3 | - | LEECH |
 | Blood Price | Raised Stakes (bp-e-07b) | 2× your next SACRIFICE this turn | 2× your next SACRIFICE this turn, CONVICTION 3. EXILE | - | CONVICTION |
-| Blood Price | Siphon (bp-m-01d) | HEAL 3 | LEECH 4 | HEAL | LEECH |
+| Blood Price | Siphon (bp-m-01d) | HEAL 3 | LEECH 5 | HEAL | LEECH |
 | Blood Price | Gorge (bp-m-03d) | GUARD 3 | LEECH 3 or 6 at half your VITAE | GUARD | LEECH |
 | Blood Price | Grim Resolve (bp-m-05b) | GUARD 3, CONVICTION 1 | CONVICTION 2 or 4 at half your VITAE | GUARD | - |
 | Blood Price | Not Yet (bp-m-06c) | HEAL 2 | VITAE cannot go below 1 this turn, HEAL 5 next turn. EXILE | - | death ward |
@@ -185,7 +185,7 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Elementalist | Study in Frost (el-m-03a) | DRAW 2 | DRAW 2, BLIZZARD 2, GUARD 2 | - | BLIZZARD, GUARD |
 | Elementalist | Pin with Lightning (el-m-07b) | STORM 1 | VULNERABLE 14% for 2 turns, for each STORM the foe has. EXILE | STORM | VULNERABLE |
 | Defender | Shield Bash (df-p-02b) | GUARD 4 | DISCARD 1. GUARD 8, DEAL 1× your GUARD | - | DEAL |
-| Defender | Mirror Barb (df-p-04a) | REFLECT 25%, THORNS 2 | DISCARD 1. DEAL 3, REFLECT 75% | THORNS | DEAL |
+| Defender | Mirror Barb (df-p-04a) | REFLECT 25% for 2 turns, THORNS 2 | DISCARD 1. DEAL 3, REFLECT 75% for 2 turns | THORNS | DEAL |
 | Defender | Shed the Shell (df-p-07c) | GUARD 4 | DISCARD your hand. THORNS 3 for each card. EXILE | GUARD | - |
 | Defender | Hedge Strike (df-e-04a) | GUARD 2, THORNS 2 | DEAL 3, GUARD 4, THORNS 2 | - | DEAL |
 | Defender | Mend the Shell (df-m-02b) | THORNS 2, HEAL 2 | HEAL 1× your GUARD and THORNS | THORNS | - |

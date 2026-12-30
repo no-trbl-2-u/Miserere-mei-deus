@@ -58,8 +58,8 @@ describe.each(SIZES)('the FREE mark at the $name size', ({ width, height, large 
     it('draws one hexagon for one amount and for either, and boxes what it replaces', () => {
         draw('Brimming');
         expect(within(corner()).getByTestId('free-mark-hexagon')).toBeTruthy();
-        expect(screen.getByTestId('combat-card-face-free-value')).toHaveTextContent('4');
-        expect(boxed()).toEqual(['10']);
+        expect(screen.getByTestId('combat-card-face-free-value')).toHaveTextContent('6');
+        expect(boxed()).toEqual(['14']);
         screen.unmount();
         draw('Cornered');
         expect(screen.getByTestId('combat-card-face-free-value')).toHaveTextContent('3|6');

@@ -134,9 +134,9 @@ describe('exact numbers on the lines that read the fight', () => {
         expect(delta('mc-p-04a', false, B).foe).toBe(-6);
         expect(delta('mc-p-04a', true, B).foe).toBe(-12);
         const r = delta('mc-p-01a', false, B);
-        expect([r.hp, r.foe]).toEqual([3, -3]);
+        expect([r.hp, r.foe]).toEqual([2, -2]);
         const p = delta('mc-p-01a', true, A);
-        expect([p.hp, p.foe]).toEqual([7, -7]);
+        expect([p.hp, p.foe]).toEqual([4, -4]);
     });
 
     it('P-07 deals what you healed, P-08 gives half of it as MERCY, P-09 guards by the VITAE missing', () => {
@@ -152,10 +152,10 @@ describe('exact numbers on the lines that read the fight', () => {
         expect(delta('mc-m-01b', false, A).guard).toBe(3);
         expect(delta('mc-m-01b', false, B).guard).toBe(5);
         expect(delta('mc-m-01b', true, B).guard).toBe(11);
-        expect(delta('mc-m-10c', false, A).foe).toBe(-4);
-        expect(delta('mc-m-10c', true, A).foe).toBe(-9);
-        expect(delta('mc-m-10c', false, B).mercy).toBe(2);
-        expect(delta('mc-m-10c', true, B).mercy).toBe(5);
+        expect(delta('mc-m-10c', false, A).foe).toBe(-3);
+        expect(delta('mc-m-10c', true, A).foe).toBe(-7);
+        expect(delta('mc-m-10c', false, B).mercy).toBe(1);
+        expect(delta('mc-m-10c', true, B).mercy).toBe(4);
     });
 
     it('MERCY adds: P-03, E-02 and M-07 and M-02; M-08 cuts the attack or adds MERCY', () => {
@@ -166,7 +166,7 @@ describe('exact numbers on the lines that read the fight', () => {
         // The die buys the DEAL and nothing else.
         expect(delta('mc-m-07c', true, A).foe).toBe(delta('mc-m-07c', false, A).foe - 5);
         expect(delta('mc-p-05a', false, A).mercy).toBe(3);
-        expect(delta('mc-m-02b', false, A).mercy).toBe(3);
+        expect(delta('mc-m-02b', false, A).mercy).toBe(2);
         expect(delta('mc-m-08a', false, A).mercy).toBe(3);
         expect(delta('mc-m-08a', false, B).atkLess).toBe(2);
         expect(delta('mc-m-08a', true, B).atkLess).toBe(5);
@@ -176,7 +176,7 @@ describe('exact numbers on the lines that read the fight', () => {
     it('P-02 RADIANCE and GUARD; E-07 DEAL; E-10 and E-01 and M-04 heal', () => {
         const d = delta('mc-p-02b', true, A);
         expect([d.hp, d.foe, d.guard]).toEqual([9, -9, 5]);
-        expect(delta('mc-e-07b', true, A).foe).toBe(-4);
+        expect(delta('mc-e-07b', true, A).foe).toBe(-2);
         expect(delta('mc-e-10b', true, A).hp).toBe(4);
         expect(delta('mc-e-01b', true, A).hp).toBe(5);
         const m = delta('mc-m-04b', false, B);
@@ -193,9 +193,9 @@ describe('exact numbers on the lines that read the fight', () => {
         expect(delta('mc-m-05c', true, A).hp).toBe(66);
     });
 
-    it('M-02 is MERCY 3 or 7; M-04 clears the debuff; E-04 pays SACRIFICE and draws; E-07 LEECHes', () => {
+    it('M-02 is MERCY 2 or 4; M-04 clears the debuff; E-04 pays SACRIFICE and draws; E-07 LEECHes', () => {
         for (const paid of [false, true]) {
-            expect(run('mc-m-02b', paid, A).mid.mercy.total).toBe(paid ? 7 : 3);
+            expect(run('mc-m-02b', paid, A).mid.mercy.total).toBe(paid ? 4 : 2);
             expect(run('mc-m-04b', paid, B).mid.debuffs).toBe(0);
         }
         expect(run(null, false, B).mid.debuffs).toBe(1);
@@ -205,7 +205,7 @@ describe('exact numbers on the lines that read the fight', () => {
         const pile = (paid: boolean) => run(null, paid, A).mid.pile - run('mc-e-04b', paid, A).mid.pile;
         expect([pile(false), pile(true)]).toEqual([2, 3]);
         for (const paid of [false, true]) {
-            expect(run('mc-e-07b', paid, A).mid.leech).toBe(paid ? 2 : 1);
+            expect(run('mc-e-07b', paid, A).mid.leech).toBe(1);
         }
     });
 
@@ -218,9 +218,9 @@ describe('exact numbers on the lines that read the fight', () => {
         const vigil = next('mc-e-09b', B);
         expect(vigil.mercy).toBe(1);
         expect(vigil.hp).toBeGreaterThan(0);
-        expect(next('mc-m-06c', A).hp).toBe(5);
+        expect(next('mc-m-06c', A).hp).toBe(3);
         expect(next('mc-m-06c', B).hp).toBe(2);
-        expect(next('mc-p-10c', B).foe).toBe(-5);
+        expect(next('mc-p-10c', B).foe).toBe(-2);
         expect(next('mc-p-10c', A).foe).toBe(0);
     });
 });
