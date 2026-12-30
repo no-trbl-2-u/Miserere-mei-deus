@@ -386,8 +386,19 @@ const RESOLVERS = {
         await expectPath(page, '/rest', nodeId)
         await waitFor(page, 'rest-choice-offer-rest', `${nodeId} rest`)
         await page.getByTestId('rest-choice-offer-rest').first().click({ force: true })
-        await waitFor(page, 'rest-claim', `${nodeId} rest outcome`)
-        await tap(page, 'rest-claim')
+        await page.getByTestId('rest-claim').or(page.getByTestId('visit-panel')).first()
+            .waitFor({ state: 'visible', timeout: 15000 })
+            .catch(() => fail(`${nodeId} rest outcome: neither \`rest-claim\` nor a night visit appeared`))
+        // Someone may come in the night: rest on. A night that starts a fight has no rest to claim.
+        if (await page.getByTestId('visit-panel').count()) {
+            await waitFor(page, 'visit-answer-rest', `${nodeId} night visit`)
+            await tap(page, 'visit-answer-rest')
+            await waitFor(page, 'visit-continue', `${nodeId} night visit answered`)
+            await tap(page, 'visit-continue')
+            // A night that starts a fight: the dev skip seam wins it, as for any other.
+            const fight = await page.getByTestId('combat-reveal').first().waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)
+            if (fight) await skipEvent(page, `${nodeId} night fight`)
+        } else await tap(page, 'rest-claim')
         return 'screen'
     },
     // A village: the hub opens, the Anvil counter opens /blacksmith, leaving

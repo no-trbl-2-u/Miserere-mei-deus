@@ -319,12 +319,32 @@ async function lootCache(page) {
     log('bw-m3 cache: took a card, back on the map')
 }
 
+/** Answer a night visit by resting on, and close it. */
+async function sitOutVisit(page) {
+    log('bw-w4 rest: someone came in the night')
+    await waitFor(page, 'visit-answer-rest', 'bw-w4 night visit')
+    await tap(page, 'visit-answer-rest')
+    await waitFor(page, 'visit-continue', 'bw-w4 night visit answered')
+    await tap(page, 'visit-continue')
+    // A night that starts a fight: the dev skip seam wins it, as for any other.
+    const fight = await page.getByTestId('combat-reveal').first().waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)
+    if (!fight) return
+    await page.waitForFunction(() => typeof globalThis.__AXM_SKIP_EVENT__ === 'function', null, { timeout: 15000 })
+        .catch(() => fail('bw-w4 night fight: the dev skip seam is not installed'))
+    await page.evaluate(() => { globalThis.__AXM_SKIP_EVENT__() })
+    log('bw-w4 night fight: won by the skip seam')
+}
+
 async function rest(page) {
     await travelTo(page, 'bw-w4')
     await waitFor(page, 'rest-choice-offer-rest', 'bw-w4 rest')
     await page.getByTestId('rest-choice-offer-rest').first().click({ force: true })
-    await waitFor(page, 'rest-claim', 'bw-w4 rest outcome')
-    await tap(page, 'rest-claim')
+    await page.getByTestId('rest-claim').or(page.getByTestId('visit-panel')).first()
+        .waitFor({ state: 'visible', timeout: 15000 })
+        .catch(() => fail(`bw-w4 rest outcome: neither \`rest-claim\` nor a night visit appeared (at ${new URL(page.url()).pathname})`))
+    // Someone may come in the night (rolled from the run's id). A night that starts a fight has no rest to claim.
+    if (await page.getByTestId('visit-panel').count()) await sitOutVisit(page)
+    else await tap(page, 'rest-claim')
     await settleOnMap(page, 'bw-w4')
     await expectHere(page, 'bw-w4')
     log('bw-w4 rest: rested, back on the map')
