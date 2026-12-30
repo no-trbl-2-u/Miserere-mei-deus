@@ -11,6 +11,7 @@ export type {
     VisitAnswerId,
     VisitAsk,
     VisitChip,
+    VisitFight,
     VisitHost,
     VisitNextFightEffect,
     VisitNight,
@@ -31,4 +32,5 @@ export {
     type VisitResultHandlers,
     type VisitResultStep,
 } from './restvisit.results';
+export { NIGHT_FIGHT_PLACES, clearVisitFight, openVisitFight, settleVisitFight } from './results-fight';
 export { openRestVisit, answerRestVisit, pickInRestVisit, closeRestVisit } from './restvisit.engine';
