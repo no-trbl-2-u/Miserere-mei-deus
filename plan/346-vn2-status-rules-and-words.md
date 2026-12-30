@@ -173,5 +173,6 @@ Measure: 2 open · 19 closed · next A22
 - [ ] **346.11** The new definitions · M · closes A16 · needs —
   - alias: VN2k
   - Last of the words, so each is true when it ships. Until then a rule chunk edits the row it makes false.
+  - The table is in the app. Open only for A16: six definitions are untrue of the engine and wait for T (plan/AUDIT.md). Do not build.
 - [ ] **346.15** T tries it on a phone (attended) · S · closes A20 · needs 346.11
   - alias: VN2o

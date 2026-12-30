@@ -152,7 +152,7 @@ describe('MERCY on card faces and in the glossary', () => {
     it('glosses RADIANCE and MERCY, and finds them in printed text', () => {
         for (const kw of ['Radiance', 'Mercy']) expect(keywordGloss(kw)).toBeTruthy();
         expect(keywordsInText('RADIANCE 4. MERCY 5.')).toEqual(['Radiance', 'Mercy']);
-        expect(keywordGloss('Mercy')).toMatch(/bursts/);
+        expect(keywordGloss('Mercy')).toMatch(/When the timer ends, DEAL damage/);
         expect(keywordGloss('Mercy')).not.toMatch(/trigger/i);
     });
 

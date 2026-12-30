@@ -57,6 +57,13 @@
 - detail: `docs/reports/sim/2026-12-30-vn2-after.md`, 300 runs, seeds 1-300, at e64fdadb6: with `relic-elementalist-signet` 209/300 clears, without it 218/300; before VN2, 220 against 162. The signet deck holds about 17 Elementalist cards, the plain one under one. Bot valuations changed in the same range, so rules and bot are not separated.
 - next: T's call on whether the lane needs tuning; nothing for `/iterate` to change.
 
+### [ ] [finding] Six definitions are untrue of the engine, so A16 is not met (spec 346, 2026-12-30)
+- category: design
+- impact: 6
+- ease: 4
+- detail: Each is pinned by an `UNTRUE:` test in `axiomancer-mechanics/src/Combat/e2e/definitions.engine.test.ts`. PIP: lane cards ignore pips. SCOUR: never removes the foe's BLIZZARD or MERCY. FROZEN: a grey card's DEAL neither doubles nor spends it. BLIZZARD: no drop the round it is laid. VULNERABLE: on you it caps at 30%. UNBROKEN: pays at the start of your next turn. Also: the CURSE glossary entry says "until played", and a Barnacle can be discarded; Rummage skips Curses and its line does not say so.
+- next: T rules per word: change the word or change the rule. The words are T's; do not edit them without T.
+
 ### [ ] [debt] `OptionRow.tsx:141`: `flexGrow: 1` stretches every kit segment to fill its line and the settings body has no `maxWidth`… (PR #2529 review, 2026-12-30)
 - category: debt
 - impact: 5
@@ -85,12 +92,13 @@
 - detail: MED from the `pass` verdict on #2501 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2501#issuecomment-8206093102). `axiomancer-mobile/state/combat/keywords.ts:85`: [a3:seams][a3:logic][control] The shared Guard gloss misstates the owner for foe GUARD surfaces (chip and move-line keyword popups); same defect as the chip row above, read from the gloss side.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `intent-slip.engine.ts:48`: `moveWordsOf` matches any all-caps word in move text against `ENEMY_KEYWORDS`; with `guard`/`heal`… (PR #2501 review, 2026-12-30)
+### [x] [finding] `intent-slip.engine.ts:48`: `moveWordsOf` matches any all-caps word in move text against `ENEMY_KEYWORDS`; with `guard`/`heal`… (PR #2501 review, 2026-12-30)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2501 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2501#issuecomment-8206093102). `axiomancer-mobile/state/presenters/intent-slip.engine.ts:48`: [a3:logic] `moveWordsOf` matches any all-caps word in move text against `ENEMY_KEYWORDS`; with `guard`/`heal` now in the list, attack text that only says "your GUARD" gets a GUARD chip on the slip.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed with 346.11: `moveWordsOf` skips a word the move text calls yours (intent-slip.engine.test.ts).
 
 ### [ ] [tests] `enemy-words.engine.test.ts:201`: Only the free bottom-line DEAL is tested under GUARD+VULNERABLE; program DEAL, TETHER and the rider… (PR #2501 review, 2026-12-30)
 - category: tests
@@ -331,6 +339,15 @@
 - detail: MED from the `pass` verdict on #2493 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2493#issuecomment-8181031384). `axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts:62`: [tests] `BAND_SLACK` (collier 0.01) loosens the grey-win-rate floor to fit a 600-fight sample; the PR body puts the Collier near 21% at 6,000 fights, so the test no longer catches him under his band and passes on the parent. The accept-or-re-search call is already put to T in the PR body.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
+### [ ] [finding] The small hand face cuts the PAID line of 18 lane cards at 375 wide (spec 346, 2026-12-29)
+- category: ui
+- impact: 7
+- ease: 4
+- detail: Web export of main `e549f221b` (after #2495), hand card, words mode: 35 of 246 faces (18 base, 17 upgraded) paint less text than the line holds. Before #2495 it was 77 of 244, the same before and after 346.2. Only Pinpricks(+) cut a SACRIFICE cost (the third "SACRIFICE 1", half shown); Hurl Your Fire(+) loses "STORM". Opened cards showed the whole line on the cards tried. `paid-line.fit.engine.test.ts` passed these faces.
+- cards: Pinpricks, Raised Stakes, Crimson Pact, Not Yet, Feeding Mark, Returned Twofold, Shared Wound, Uneven Trade, Cracking Swing, Spiked Shell, Boil to Steam, Read the Elements, Pin with Lightning, Spit Fire, Hurl Your Fire, Bind the Three, Deep Well, Stay the Hand (base only, a semicolon)
+- choice (T's design call): a taller ledger (more rows, less art), or smaller text still.
+- next: after T picks, fix the face and replace the estimate with a check that fails on a face that really cuts.
+
 ### [ ] [content] Half-upgraded Blood Price misses the Creditor's band under the new LEECH (346.4, 2026-12-29)
 - category: content
 - impact: 3
@@ -354,7 +371,6 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `docs/card-voice.md:165`: [a1:logic][a2:seams] The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now rejects `=` and says to print `1×`. Lines 10, 108, 110 and 137 of the same guide also still describe `=` as live wording.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-- closed 2026-12-29: fixed: the stale `=` wording now reads `1×` in the voice guide and the TWO HEXAGONS glossary.
 
 ### [x] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
 - category: finding
@@ -362,7 +378,6 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mobile/state/combat/keywords.ts:234`: [a1:logic][control] The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. No card prints `=` now, so the shipped help text describes wording that no longer exists.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-- closed 2026-12-29: fixed: the stale `=` wording now reads `1×` in the voice guide and the TWO HEXAGONS glossary.
 
 ### [x] [tests] `card-rules.test.ts:249`: The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the… (PR #2496 review, 2026-12-29)
 - category: tests
