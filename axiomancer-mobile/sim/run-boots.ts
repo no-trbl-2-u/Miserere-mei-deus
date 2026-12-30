@@ -1,0 +1,93 @@
+/**
+ * The boots in the run driver (tuning flag `--boots`): the run wears one pair
+ * from the start and keeps it, and uses it at the first chance each time it
+ * can. A pair with no choice to make (Pass, Quiet, Lamplighter's) acts through
+ * the store by itself. The Shepherd's price is not played: the bots read every
+ * intent.
+ */
+
+import {
+    BOOTS_PAIR_IDS,
+    canWalkPast,
+    carrierCounters,
+    getRng,
+    wardenBootsCanRest,
+    type BootsId,
+    type GameState,
+    type RunPolicy,
+} from '@mechanics';
+
+import type { AppActions } from '@/state/actions';
+import type { AppStore } from '@/state/store';
+
+/** What the pair did over a run. */
+export interface BootsLog {
+    walked: Set<string>;
+    bothCaches: number;
+    campBuys: number;
+    /** Camp sessions whose counters were already visited. */
+    shopped: WeakSet<object>;
+}
+
+export function emptyBootsLog(): BootsLog {
+    return { walked: new Set(), bothCaches: 0, campBuys: 0, shopped: new WeakSet() };
+}
+
+const gameOf = (store: AppStore): GameState => store.getState() as unknown as GameState;
+
+/** `value` as a pair id or `own`; throws for anything else. */
+export function bootsIdOf(value: string): BootsId {
+    if (value === 'own' || (BOOTS_PAIR_IDS as readonly string[]).includes(value)) return value as BootsId;
+    throw new Error(`--boots must be own or one of ${BOOTS_PAIR_IDS.join(', ')}, not '${value}'`);
+}
+
+/** Puts the run's pair on, and back on if a visitor handed over another. */
+export function keepBoots(store: AppStore, pair: BootsId): void {
+    const boots = gameOf(store).boots;
+    if ((boots?.worn ?? 'own') === pair) return;
+    store.setState({ boots: { left: {}, used: [], ...boots, worn: pair } } as never);
+}
+
+/** The pair's own move before the step's screens. True when it made one. */
+export function useBoots(store: AppStore, actions: AppActions, policy: RunPolicy, log: BootsLog): boolean {
+    const state = gameOf(store);
+    const s = store.getState();
+    if (s.event?.pending?.event.kind === 'encounter' && canWalkPast(state)) {
+        log.walked.add(state.world.currentMap.currentNode);
+        store.getState().walkPast();
+        actions.dismissEvent();
+        return true;
+    }
+    if (s.cache?.session?.phase === 'offer' && s.cache.session.bothFee != null) {
+        actions.takeBothLootCacheOffers();
+        log.bothCaches++;
+        return true;
+    }
+    const camp = s.rest?.session;
+    if (camp?.phase === 'offer' && !log.shopped.has(camp)) {
+        log.shopped.add(camp);
+        const counters = carrierCounters(state);
+        if (counters?.cardShop) {
+            const price = counters.cardShop.price;
+            const decision = policy.visitVillage({
+                health: state.player.health,
+                maxHealth: state.player.maxHealth,
+                currency: state.player.currency,
+                rest: null,
+                shop: counters.cardShop.cardIds.map((cardId) => ({ cardId, price, enabled: state.player.currency >= price })),
+                removal: null,
+                hasAnvil: false,
+                deck: camp.deckCardIds,
+                rng: () => getRng().random(),
+            });
+            for (const cardId of decision.buy) {
+                const bought = actions.buyVillageCard(cardId);
+                if (bought.ok) log.campBuys++;
+            }
+        }
+    }
+    if (wardenBootsCanRest(state) && !s.event?.pending && !s.rest?.session && actions.restByWardenBoots()) {
+        return true;
+    }
+    return false;
+}

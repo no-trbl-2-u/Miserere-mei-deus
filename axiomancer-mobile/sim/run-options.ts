@@ -25,6 +25,7 @@ import { guardWhenHit } from '@mechanics/Game/run-sim/run-policy.fight';
 
 import type { AppStore } from '@/state/store';
 
+import { bootsIdOf, keepBoots } from './run-boots';
 import { noStatRelics, noVisitors, setNoStatRelics, setNoVisitors } from './run-wraps';
 
 /** The tuning flags of one batch; every field is off when absent. */
@@ -47,6 +48,8 @@ export interface RunTuning {
     readonly noVisitors?: boolean;
     /** Every rest node is slept at and every village bed paid for, whatever the VITAE. */
     readonly alwaysSleep?: boolean;
+    /** The pair worn from the start to the end of the run (`own`: the penitent's own). */
+    readonly boots?: string;
 }
 
 /** The four lane bots and the Wanderer, what `--policy lanes` plays. */
@@ -59,6 +62,7 @@ export function isTuned(tuning: RunTuning | undefined): tuning is RunTuning {
         || (tuning.startRelics?.length ?? 0) > 0 || tuning.noRelicStats === true
         || tuning.fight !== undefined || tuning.noAnvil === true || tuning.noGuard === true
         || tuning.noVisitors === true || tuning.alwaysSleep === true
+        || tuning.boots !== undefined
     );
 }
 
@@ -89,6 +93,7 @@ export function expandPolicies(spec: string): RunPolicy[] {
  * @throws Error naming the flag.
  */
 export function checkTuning(tuning: RunTuning): void {
+    if (tuning.boots !== undefined) bootsIdOf(tuning.boots);
     if (tuning.shillings !== undefined && !(Number.isFinite(tuning.shillings) && tuning.shillings > 0)) {
         throw new Error(`--shillings must be a positive number, not '${tuning.shillings}'`);
     }
@@ -210,6 +215,7 @@ export function startTuning(store: AppStore, tuning: RunTuning | undefined): () 
         const quietBefore = noVisitors();
         setNoVisitors(tuning.noVisitors === true);
         undo.push(() => setNoVisitors(quietBefore));
+        if (tuning.boots !== undefined) keepBoots(store, bootsIdOf(tuning.boots));
         if (tuning.startRelics?.length) wearRelics(store, tuning.startRelics);
         if (tuning.shillings !== undefined) undo.push(multiplyShillings(store, tuning.shillings));
         if (tuning.bossLevel !== undefined) undo.push(setBossLevel(store, tuning.bossLevel));

@@ -41,6 +41,7 @@ import { fightRecorder } from '@/lib/fightRecorder';
 import type { AppActions } from '@/state/actions';
 import {
     claimCombatRewardAction,
+    rethrowCombatRewardAction,
     claimCombatUpgradeAction,
     resetCombatRewardAction,
     rollCombatRewardAction,
@@ -77,6 +78,8 @@ export function emptyMercyLedger(): MercyLedger {
 export interface BossLedger {
     /** The share (0 to 100, one decimal) of the boss's VITAE gone when its last fight ended; null before one. */
     damagePct: number | null;
+    /** The player's level at the first fight with the boss, or undefined if never met. */
+    level?: number;
 }
 
 /** A ledger for a run that has not met the boss. */
@@ -165,7 +168,9 @@ function playToVictory(store: AppStore, enemy: Enemy, witness: CombatSimPolicy):
 
 /** Claim the victory draft through the panel's reward actions, as the policy picks. */
 function claimDraft(store: AppStore, enemy: Enemy, policy: RunPolicy): void {
-    const offers = rollCombatRewardAction(store, enemy);
+    let offers = rollCombatRewardAction(store, enemy);
+    // The Gambler's Boots: thrown back at the first draft they can be.
+    if (rethrowCombatRewardAction(store)) offers = store.getState().combatReward?.offers ?? offers;
     const upgrade = store.getState().combatReward?.upgrade ?? null;
     if (offers.length === 0 && upgrade === null) return;
     const decision = policy.pickReward({
@@ -216,7 +221,10 @@ export function playFight(
     const final = playToOutcome(store, enemy, policy, ctx);
     const outcome = final.finalOutcome as CombatOutcome;
     // A fight with no way out is the boss's: the last one is the one that counts.
-    if (boss && ctx.isBoss) boss.damagePct = damagePctOf(final.enemy);
+    if (boss && ctx.isBoss) {
+        boss.damagePct = damagePctOf(final.enemy);
+        boss.level ??= store.getState().player.level;
+    }
     const spared = outcome === 'victory' && final.mercyCheck === 'spared';
     // The ledger reads what `endCombat` paid off its own report: the panel's write-back drops it.
     let report: CombatEndReport | null = null;
