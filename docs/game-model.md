@@ -670,6 +670,12 @@ levels under each lord; their numbers were set against a player at the lord's le
   waypoints). The Breakwater has no cutscene node of its own: its 22 scenes
   play from node slots (`BW_NODE_SCENES`, `World/MapEvents/content.ts`). Act 1 has no
   NPCs; that plumbing is kept and tested with fixtures.
+- **Dead men's boots** (`World/boots.ts`, `World/boots-trades.ts`): one pair
+  worn, no stats; no pair is laid yet, so a run wears its own. Gambler's: once
+  a map, a normal fight's three cards are thrown back for two new ones.
+  Lamplighter's: a cache names both offers and pays half its shillings, rounded
+  down. Carrier's: at a camp, the last village's card shop and equipment
+  counter, each price 2 shillings more; no rest, Anvil or removal.
 - **The Breakwater questline** (`World/breakwater-chapter.questline.ts`, phases
   BW1a, BW1e): one questline of four steps, each paying 20 XP (`STEP_XP`) and one reward.
   Step 1 (given by the windmill's cutscene) is to find the fishermen, turned in
