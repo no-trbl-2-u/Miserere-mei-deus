@@ -51,26 +51,43 @@
 
 ## Pending
 
-### [ ] [finding] `restvisit.content.ts:43`: Camp CONTINUE RESTING answers (also :67, :91) are two evenly rolled outcomes with an empty invented… (PR #2553 review, 2026-12-30)
+### [ ] [finding] `RestVisit` lines and stale `line`: four LOWs from the night visitors (PR #2553 review, 2026-12-30)
+- category: finding
+- impact: 3
+- ease: 6
+- detail: `restvisit.engine.ts`: a second result's `line` is copied even when that second also cannot run, so a line can show with no chip. `restvisit.content.ts`: Door-Taker `swings` says something breaks but its -5 shillings fallback has no `line`; Door-Taker `props` second line replaces the outcome line for a THORNS result that still applied; Offering-Bearer `gives-up` says the lord marks her short while VULNERABLE lands on the player. Line edits are game writing, so T merges them.
+- next: `/iterate`: fix the engine's copy; offer the three line edits in a content PR.
+
+### [ ] [loop-call] Night visitors: second results the spec does not name, chosen by the build (348.5, 2026-12-30)
+- category: loop-call
+- impact: 2
+- ease: 8
+- detail: When a result cannot happen: lose a card pays 10 shillings; remove or upgrade a card gains 10; Door-Taker's remove loses 5, hone gains 5, random upgrade gives THORNS 2; a curse moves to the other die; equipment gains 2 (Pedlar) or 4 (Lookout). The full table is in PR #2553.
+- next: T: keep or change.
+
+### [x] [finding] `restvisit.content.ts:43`: Camp CONTINUE RESTING answers (also :67, :91) are two evenly rolled outcomes with an empty invented… (PR #2553 review, 2026-12-30)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2553 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2553#issuecomment-8217042295). `axiomancer-mechanics/src/World/RestVisit/restvisit.content.ts:43`: [a1:logic][control] Camp CONTINUE RESTING answers (also :67, :91) are two evenly rolled outcomes with an empty invented partner, stacked on the engine's own `campRestShare` gate: the visitor's own result lands about 25% of nights, not the spec's 50%, and when the gate fails `outcomeId` still names the outcome whose line narrates a result that never ran.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed: c8b2af365 (348.5 follow-up, carried by 348.6).
 
-### [ ] [tests] `restvisit.chapter1.test.ts:104`: The engine's copy of `second.line` to `AnsweredVisit.line` has no test; removing it leaves every… (PR #2553 review, 2026-12-30)
+### [x] [tests] `restvisit.chapter1.test.ts:104`: The engine's copy of `second.line` to `AnsweredVisit.line` has no test; removing it leaves every… (PR #2553 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2553 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2553#issuecomment-8217042295). `axiomancer-mechanics/src/World/RestVisit/e2e/restvisit.chapter1.test.ts:104`: [tests] The engine's copy of `second.line` to `AnsweredVisit.line` has no test; removing it leaves every test green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed: c8b2af365 (348.5 follow-up, carried by 348.6).
 
-### [ ] [tests] `restvisit.chapter1.test.ts:86`: Acceptance A17 is ticked but the named test runs no seeds; it only checks the two outcomes differ… (PR #2553 review, 2026-12-30)
+### [x] [tests] `restvisit.chapter1.test.ts:86`: Acceptance A17 is ticked but the named test runs no seeds; it only checks the two outcomes differ… (PR #2553 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2553 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2553#issuecomment-8217042295). `axiomancer-mechanics/src/World/RestVisit/e2e/restvisit.chapter1.test.ts:86`: [tests] Acceptance A17 is ticked but the named test runs no seeds; it only checks the two outcomes differ in the data.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed: c8b2af365 (348.5 follow-up, carried by 348.6).
 
 ### [ ] [finding] `CombatEncounterPanel.tsx:1042`: The walk-past ask sits in the full-screen backdrop with no width cap; `BootsAskPanel` is… (PR #2551 review, 2026-12-30)
 - category: finding
@@ -152,21 +169,21 @@
 - detail: taken without T: the thrown cards never come back in the new offer; the Lamplighter's halving is in `resolveLootCache`, so CLI and sims pay it too; a camp's purchases are not saved across a reload; the terminal client has no camp counter; `THROW THEM BACK`, `Holds:` and the camp `SHOP` line are working copy.
 - next: stands until T says otherwise.
 
-### [ ] [process] `store.ts:435`: The Warden's wage forfeit zeroes `shillings`, but a spared win still pays `rollSpareReward(...… (PR #2547 review, 2026-12-30)
+### [x] [process] `store.ts:435`: The Warden's wage forfeit zeroes `shillings`, but a spared win still pays `rollSpareReward(...… (PR #2547 review, 2026-12-30)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). `axiomancer-mechanics/src/Game/store.ts:435`: [control] The Warden's wage forfeit zeroes `shillings`, but a spared win still pays `rollSpareReward(..., encounterWage(encounter))` (line 464), so the forfeit does not reach the spare shillings result the PR says it covers.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `combat-encounter.engine.ts:1371`: `unread` blanks the intent VM, but `holding` (`holdingLine(unbroken)`) and `armedChips` are not… (PR #2547 review, 2026-12-30)
+### [x] [debt] `combat-encounter.engine.ts:1371`: `unread` blanks the intent VM, but `holding` (`holdingLine(unbroken)`) and `armedChips` are not… (PR #2547 review, 2026-12-30)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). `axiomancer-mobile/state/presenters/combat-encounter.engine.ts:1371`: [a5:seams] `unread` blanks the intent VM, but `holding` (`holdingLine(unbroken)`) and `armedChips` are not gated, so Shepherd's Boots can still name the foe's armed move on an UNKNOWN sign.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `RewardsOverlay.test.tsx:82`: could-not-fail: the only change is a `sparedNote: null` fixture field; nothing renders the Pass… (PR #2547 review, 2026-12-30)
+### [x] [tests] `RewardsOverlay.test.tsx:82`: could-not-fail: the only change is a `sparedNote: null` fixture field; nothing renders the Pass… (PR #2547 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
@@ -223,6 +240,13 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2546 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2546#issuecomment-8214547805). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.discard-pick.test.tsx:319`: [tests] `besideCard` is tested directly, but nothing renders CombatBoard to check the call that feeds it into `DiscardPrompt`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] state fixtures carry no boots, so no deep link shows a screen in a pair (347.3 residue, 2026-12-30)
+- category: debt
+- impact: 4
+- ease: 6
+- detail: `StateFixture` has no `boots` field. Checking the cache fee and the hazard ledger in the browser took a temporary source edit to the fixture boot.
+- next: `/iterate`: add an optional `boots` (the `BootsState` shape) to the fixture, validated and applied by the builder.
 
 ### [x] [debt] `DiscardPicker.tsx:45`: `minWidth: 0` drops the 116 floor and `side.width` is never clamped in CombatBoard, so a staged… (PR #2537 review, 2026-12-30)
 - category: debt
@@ -3092,5 +3116,12 @@
 - detail: `retrieve()` in `combat.card-program.ts` picks at random from the whole discard pile, and since 346.8 a Barnacle can be in it. Neither spec 346 nor the PR says whether RETRIEVE should skip it.
 - next: [loop-call] kept as it is, since a discarded Barnacle can be drawn again anyway. If T says skip it, filter Curses as 346.10 does for Rummage.
 - note 2026-12-30: looked at and left open: waits on T's word whether RETRIEVE skips Curses; kept as is by the loop-call
+
+### [ ] [loop-call] Sea and Shepherd's Boots: calls made where spec 347 is silent (347.2, 2026-12-30)
+- category: design
+- impact: 3
+- ease: 8
+- detail: the reveal hides the foe's name (it reads UNKNOWN) and still shows portrait, level and VITAE; armed "next ..." chips stay as the foe's counters; any rest pays off the Sea Boots' price, whichever pair is worn by then; a node whose pool can also open a hazard, rest or cache cannot be walked past; the camp's refusal reads "no upgrade tonight: the price of the Sea Boots".
+- next: T's call; change only what T names.
 
 ## Done

@@ -7,6 +7,7 @@
  */
 
 import {
+    hazardPaysXp,
     getHazardDef,
     getHazardPuzzleCandidate,
     getMapDefinition,
@@ -98,7 +99,7 @@ function opensLine(opens: string[]): HazardStakesLine[] {
  * route choice. Null when no puzzle is open.
  */
 export function selectHazardPuzzleStakes(
-    state: Pick<AppStoreState, 'hazard' | 'world'>,
+    state: Pick<AppStoreState, 'hazard' | 'world' | 'boots'>,
 ): HazardStakesVM | null {
     const play = state.hazard?.puzzle ?? null;
     if (!play) return null;
@@ -122,7 +123,7 @@ export function selectHazardPuzzleStakes(
         {
             key: 'clear',
             label: HAZARD_PUZZLE_STAKES_CLEAR_LABEL,
-            values: [hazardPuzzleStakesClear(HAZARD_PUZZLE_REWARDS.purse[route])],
+            values: [hazardPuzzleStakesClear(HAZARD_PUZZLE_REWARDS.purse[route], hazardPaysXp(state))],
         },
         ...opensLine(opens),
     ];

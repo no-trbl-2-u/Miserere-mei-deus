@@ -110,7 +110,7 @@ Each map asks one question and answers it.
 | 3 | `bw-h1` Quay end | 1 | Plant | The harbour at work in the dark. Men coil line by feel. No boat carries a lamp. Everything is done quietly. | Nothing | The Keeper only |
 | 4 | `bw-h3` Harbour light pier | 3 | Plant | The harbour light's tower with an empty cradle. The council sold the lamp by vote, and every house that voted took a share. | Nothing | The Keeper only |
 | 5 | `bw-h4` The wreck | 1 | Dread | The town's own boat, broken on the rocks the town has lived on. Her men are not in her. | Windmill | The Keeper only |
-| 6 | `bw-h5` Moored ship | 4 | Character | The hulk where the town keeps its tally. Shares by household, and the custom that no swimmer is pulled out until the cargo is in. Children get first pick of the boots. | The wreck (forced) | The Keeper only |
+| 6 | `bw-h5` Moored ship | 4 | Character | The hulk where the town keeps its tally. Shares by household, and the custom that no swimmer is pulled out until the cargo is in. Children get first pick of the boots. A drowned man's sea boots, chalked with a child's name, may be taken. | The wreck (forced) | The Keeper only |
 | 7 | `bw-c0` Cave face | 1 | Relief | The cove under the cliff. Still water, a cold glow in the weed that is nobody's light. The first quiet place. | The wreck (forced) | The Keeper only |
 | 8 | `bw-c2` Fishermen's camp | 5 | Payoff | Abel Corse put her on the rocks himself. He saw a light on the tower and after thirty years he believed it. His grandson was at the bow. He keeps the boy's line coiled. | The wreck (forced) | Abel Corse |
 | 9 | `bw-t2` Bridge approach | 1 | Plant | The bridge shut with a chain. Smoke stands over the far bank, in a country with no fire to make it. | Nothing | The Keeper only |
@@ -124,7 +124,7 @@ Each map asks one question and answers it.
 | 17 | `bw-k2` Sea keep | 1 | Payoff | A room with no windows and the harbour's light burning in it. Nothing in the room casts a shadow, and neither does he. | The key (forced) | The Keeper only |
 | 18 | `bw-d5` Old watchtower | 2 | Dread | The watchtower kept its watch for a relief that never came. The last entries in the log are the weather. | Nothing | The Keeper only |
 | 19 | `bw-b1` River bridge | 1 | Character | Tolliver Pease, cheerful, will not lift the chain while the keep stands. The far bank pays the keep and he takes his part. | Nothing | Tolliver Pease |
-| 20 | `bw-p3` High pass | 3 | Plant | The high pass. Those who tried to leave the coast were turned back for want of the toll, by men who kept the fee and the boots. | Nothing | The Keeper only |
+| 20 | `bw-p3` High pass | 3 | Plant | The high pass. Those who tried to leave the coast were turned back for want of the toll, by men who kept the fee and the boots. A pair off the toll men's pile may be taken. | Nothing | The Keeper only |
 | 21 | `bw-m5` Walled manor | 1 | Relief | The walled manor. Candles, bought dear. A host who asks nothing. | Nothing | Ann Greave |
 | 22 | `bw-b2` Far bank | 4 | Payoff | From the far bank the lighthouse is still dark. By nightfall the town has built a fire on the cliff with its own hands and stands at the rail to wait. Inland, on a mountain, a beacon is lit. | The sea keep (forced) | The Keeper only |
 
@@ -136,6 +136,8 @@ gates. Four scenes lean on earlier ones and the graph forces each order: the
 moored ship, the cave face and the fishermen's camp follow the wreck; the sea
 keep needs the key; the far bank needs the keep beaten. The mandatory road is
 27 nodes and carries 17 of the 22 scenes.
+
+At the riverbank (`bw-m3`), which has no scene, lie felt-soled boots made for a house with a sick child (spec 347).
 
 ## The cast of Chapter 1
 
@@ -207,21 +209,21 @@ under (`cw-1`, `cw-7`, `cw-9`), and still says nothing of what he did.
 | # | Node | Kind | Stop | Job | What the line tells | Who speaks |
 |---|---|---|---|---|---|---|
 | 1 | `cw-1` River Bridge | arrival | 1 | Plant | Over the bridge, the smoke that stood over the far bank has a source: rings of clamps smoking under sod. The Keeper gives the bridge's span in paces and says, for the first time, that he once stood under the Lamp. | The Keeper only |
-| 2 | `cw-2` Ruined Tower | cache | 2 | Dread | A watch tower with an empty cradle at the top. One winter its warden sat by the cradle with nothing to burn and the cold took him there. The burners have since pulled its beams for the kilns. | The Keeper only |
+| 2 | `cw-2` Ruined Tower | cache | 2 | Dread | A watch tower with an empty cradle at the top. One winter its warden sat by the cradle with nothing to burn and the cold took him there. The burners have since pulled its beams for the kilns. The warden's boots may be taken off him. | The Keeper only |
 | 3 | `cw-3` Ruined Shrine | hazard | 1 | Plant | A wayside shrine to the Lamp, its niche empty. The offering bowls hold charcoal: here even prayer is paid in fire. The floor is thin over old kiln pits. | The Keeper only |
 | 4 | `cw-4` Watermill | waypoint | 3 | Plant | The mill still turns. The burners pay its miller to grind what they dig out of the root ground, and the meal seals their kilns. | The Keeper only |
 | 5 | `cw-5` Gibbet | fight | 1 | Dread | A gibbet at the wood's edge, the cage empty and swinging. A float-eye keeps the place, looking for a light to be seen by. | The Keeper only |
-| 6 | `cw-6` West Cave | cache | 4 | Character | The burners rent the cave by the night to travellers who cannot buy fire. Whoever could not pay the morning fee is still there. The walls are tallied by night and by head. T's two action lines stay as written. | The Keeper only |
+| 6 | `cw-6` West Cave | cache | 4 | Character | The burners rent the cave by the night to travellers who cannot buy fire. Whoever could not pay the morning fee is still there. The walls are tallied by night and by head. T's two action lines stay as written. The boots of a man who could not pay may be taken. | The Keeper only |
 | 7 | `cw-7` Stone Circle | fight | 1 | Plant | Stones older than the Lamp, and the one ground the burners will not cut. The Keeper says that under the Lamp these stones cast no shadow, and he saw them so. | The Keeper only |
 | 8 | `cw-8` Great Tree | waypoint | 5 | Payoff | The one tree the burners never cut. Their own children are under it. A child's death named, never shown. | The Keeper only |
 | 9 | `cw-9` Hunting Lodge | rest | 1 | Relief | The lodge is shut and you sleep on its porch. The Keeper says that under the Lamp no one hunted, for nothing could hide. | The Keeper only |
 | 10 | `cw-10` Footbridge | fight | 2 | Dread | A footbridge gone soft in the thaw. A burner's cart went through it with the load still roped on. | The Keeper only |
 | 11 | `cw-11` Stilt Cottage | rest | 1 | Relief | A cottage on stilts above the ground the river floods. Whoever built it left the ladder down. You sleep above the water. | The Keeper only |
 | 12 | `cw-12` Root Graveyard | elite | 3 | Payoff | The burying ground the wood grows from. The burners cut the trees that root in the graves and sell them back as fire by the night. The green jelly keeps what the roots have not yet taken. | The Keeper only |
-| 13 | `cw-13` Hermit's Hut | cache | 1 | Plant | A hermit lived here without fire, by choice, and kept a hearth laid that he never lit. He is gone. The first person to refuse a light. | The Keeper only |
+| 13 | `cw-13` Hermit's Hut | cache | 1 | Plant | A hermit lived here without fire, by choice, and kept a hearth laid that he never lit. He is gone. The first person to refuse a light. A carrier's boots stand in the hut and may be taken. | The Keeper only |
 | 14 | `cw-14` Charcoal Clearing | waypoint | 4 | Character | The burners' clearing. Each night's fire is chalked on a board by household, and a house that cannot pay sits outside the ring. | The Keeper only |
 | 15 | `cw-15` Woodcutters' Camp | rest | 1 | Character | Caleb Sowerby sells you a place at the burners' fire for the night's price and tells you the price of the next night too. | Caleb Sowerby |
-| 16 | `cw-16` Rock Chapel | fight | 5 | Character | A chapel cut in the rock. The Collier's daughter is buried here. He sold the fire that would have kept her that winter. Her shoes are still on the step. | The Keeper only |
+| 16 | `cw-16` Rock Chapel | fight | 5 | Character | A chapel cut in the rock. The Collier's daughter is buried here. He sold the fire that would have kept her that winter. Her shoes are still on the step. You may stoop to the shoes. They are too small and you put them back. | The Keeper only |
 | 17 | `cw-18` The Well | village | 1 | Relief | A village round a well, the only water in the wood that is not bought by the bucket from the burners. Its four keepers. | Hester Coyle, Japheth Rook, Dorcas Fell, Amos Wray |
 | 18 | `cw-19` East Cave | fight | 2 | Dread | The southern caves, where many have gone in to wait out the cold and come out less than they went in. | The Keeper only |
 | 19 | `cw-17` Wayside Cross | door fight | 5 | Payoff | The oldest kiln under the wayside cross, banked over the Collier's piece. He has looked at it until only the looking is left. You take the piece out of the ash. | The Keeper only |
@@ -272,7 +274,7 @@ brothers offer the penitent the only other road; the road goes on past it
 | 1 | `bc-1` Top Pass | arrival | 1 | Plant | The stair comes up onto the crag road. The beacon seen from the Breakwater is close now and it burns facing away from the valley. | The Keeper only |
 | 2 | `bc-2` Summit Beacon | fight | 2 | Payoff | The beacon on the summit, its glass turned down into a shaft, snow drifted against its windward side. It was lit the night you carried the harbour's piece over the bridge, for you. | The Keeper only |
 | 3 | `bc-3` Hanging Lake | hazard | 1 | Plant | A lake held in a cirque above a drop. The beacon's spill lies on the ice, and not one light shows in the valley below. | The Keeper only |
-| 4 | `bc-4` Shepherds' Village | rest | 3 | Character | The shepherds pay the beacon in tallow. The Beaconward takes it by the head of the flock, and in a thin year the lambs as well. | The Keeper only |
+| 4 | `bc-4` Shepherds' Village | rest | 3 | Character | The shepherds pay the beacon in tallow. The Beaconward takes it by the head of the flock, and in a thin year the lambs as well. A shepherd's boots may be taken in the fold. | The Keeper only |
 | 5 | `bc-5` Crag Castle | cache | 1 | Plant | A castle whose lord sold his lamp to the city below to pay what he owed and then left. Nothing in it but what he could not carry. | The Keeper only |
 | 6 | `bc-6` Cliff Monastery | rest | 4 | Character | The brothers keep the dark by rule and read each night the names of those who froze rather than buy fire, the youngest name last. Brother Aldous offers you their road: put down what you carry and stay. | Brother Aldous |
 | 7 | `bc-7` Mine Entrance | waypoint | 1 | Character | The Keeper tells you how the galleries run down, and what hangs at the bottom, before you have seen the mouth of the mine. | The Keeper only |
