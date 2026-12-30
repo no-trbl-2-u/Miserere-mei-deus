@@ -8,7 +8,7 @@ export const BOOTS_MARK_SIZE = 20;
 
 /**
  * A pair of boots on the map: the winged foot on a small disc at the node's
- * lower right. `worn` rings it in sulfur beside the figure; a pair standing on
+ * foot. `worn` rings it in sulfur beside the figure; a pair standing on
  * a node is ringed in bone.
  */
 export function BootsMark({ worn, testID }: { worn: boolean; testID: string }) {
@@ -19,7 +19,8 @@ export function BootsMark({ worn, testID }: { worn: boolean; testID: string }) {
             pointerEvents="none"
             style={{
                 position: 'absolute',
-                right: -4,
+                // Opposite corners: the node underfoot can carry both.
+                ...(worn ? { right: -4 } : { left: -4 }),
                 bottom: -4,
                 width: BOOTS_MARK_SIZE,
                 height: BOOTS_MARK_SIZE,

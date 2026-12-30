@@ -884,7 +884,7 @@ come by in play. The rules of eight are built (`World/boots-stops.ts`,
 - **Sea Boots:** once a map, `walkPast` answers a normal fight's arrival
   without a retreat (never an elite, a lord or a node that holds its road). It
   pays nothing and can be fought by walking back in; the next camp offers no
-  upgrade. No screen offers it yet.
+  upgrade. The fight reveal offers it, asked first.
 - **Shepherd's Boots:** the map shows every stop's kind, the fight reveal names
   the foe UNKNOWN, and every intent reads UNKNOWN. The fight's own board names
   the foe.
@@ -896,7 +896,7 @@ come by in play. The rules of eight are built (`World/boots-stops.ts`,
   (`GameState.lastVillage`), each price 2 shillings more. No rest, Anvil or
   card removal; nothing with no village entered this run.
 
-No other pair's benefit or price is read by any rule.
+The Quiet Boots' benefit and price are read by no rule yet.
 
 ## What the game does not have
 

@@ -3,8 +3,9 @@
  * view-model. Pure: no store writes, no rolls, no rules.
  */
 
-import { BOOTS_FINDINGS, BOOTS_PAIRS, buildCombatDeck, equipmentLibrary, getCardById, getConsumableById, openRestVisit, visitorsFor } from '@mechanics';
+import { BOOTS_FINDINGS, buildCombatDeck, equipmentLibrary, getCardById, getConsumableById, openRestVisit, visitorsFor } from '@mechanics';
 import type {
+    BootsId,
     BootsPairId,
     Character,
     DieGearColor,
@@ -15,7 +16,7 @@ import type {
 } from '@mechanics';
 
 import { cardUpgradeRowsVM, type CardUpgradeRowVM } from './card-upgrade.engine';
-import { BOOTS_OWN_NAME } from './boots.copy';
+import { bootsName } from './boots.engine';
 import * as copy from './visit.copy';
 
 export type VisitAskVM =
@@ -53,8 +54,6 @@ export function selectHasOpenVisit(state: object): boolean {
 }
 
 const cardName = (id: string): string => getCardById(id)?.name ?? id;
-const bootsName = (id: string): string =>
-    id === 'own' ? BOOTS_OWN_NAME : BOOTS_PAIRS[id as BootsPairId]?.name ?? id;
 const itemName = (id: string): string =>
     equipmentLibrary.find((e) => e.id === id)?.name ?? getConsumableById(id)?.name ?? id;
 const dieName = (die: DieGearColor): string => die.toUpperCase();
@@ -79,8 +78,9 @@ export function visitChipLine(chip: VisitChip): string {
         case 'fight': return copy.VISIT_FIGHT_CHIP;
         case 'equipment': return chip.gained ? copy.visitGainedChip(item) : copy.visitLostChip(item);
         case 'boots': {
-            const name = bootsName(chip.itemId ?? '');
-            return chip.gained ? copy.visitGainedChip(name) : copy.visitBootsLeftChip(name);
+            const name = bootsName(chip.itemId as BootsId);
+            if (chip.gained) return copy.visitGainedChip(name);
+            return copy.visitBootsLeftChip(chip.itemId === 'own' ? name.toLowerCase() : name);
         }
     }
 }
@@ -92,8 +92,8 @@ function askVM(state: VisitSelectorState, visit: NonNullable<ReturnType<typeof o
     const cardIds = ask.cardIds ?? [];
     const deck = buildCombatDeck(player);
     if (ask.price !== undefined) {
-        const named = ask.kind === 'boots' ? bootsName : itemName;
-        const name = ask.itemId ? named(ask.itemId) : ask.kind;
+        let name: string = ask.kind;
+        if (ask.itemId) name = ask.kind === 'boots' ? bootsName(ask.itemId as BootsId) : itemName(ask.itemId);
         return { kind: 'sale', name, price: ask.price };
     }
     if (ask.dice) return { kind: 'die', dice: ask.dice.map((die) => ({ die, label: dieName(die) })) };

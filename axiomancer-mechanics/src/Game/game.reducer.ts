@@ -614,6 +614,7 @@ function reduceGame(state: GameState, action: GameAction): GameState {
 
         case 'WARDEN_BOOTS_REST':
             return restByWardenBoots(state);
+
         case 'WALK_PAST':
             return walkPast(state);
 

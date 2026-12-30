@@ -10,12 +10,16 @@
  */
 
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { getHazardPuzzleCandidate, type HazardPuzzleSession } from '@mechanics';
 
+import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
+import { bootsAsk, puzzleBootsCanSpare } from '@/state/presenters/boots.engine';
+import { BOOTS_ASK_KEEP_COST } from '@/state/presenters/boots.copy';
 import { StakesCard } from '@/components/hazard/StakesCard';
 import type { HazardPuzzleNodePlay } from '@/state/hazard/puzzle-node-actions';
-import { useGameActions, useGameState } from '@/state/GameStoreProvider';
+import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
 import { selectCurrentNodePlace } from '@/state/presenters/hazard.engine';
 import { selectHazardPuzzleOutcomeVM } from '@/state/presenters/hazard-puzzle.engine';
 import { selectHazardPuzzleStakes } from '@/state/presenters/hazard-stakes.engine';
@@ -30,6 +34,9 @@ export interface HazardPuzzleNodeBoardProps {
 
 export function HazardPuzzleNodeBoard({ play, clockPaused }: HazardPuzzleNodeBoardProps) {
     const actions = useGameActions();
+    const store = useGameStore();
+    // A failure the Pass Boots could spare is asked before it is claimed; the clock waits.
+    const [asking, setAsking] = useState<{ late: boolean } | null>(null);
     const world = useGameState((s) => s.world);
     const hazard = useGameState((s) => s.hazard);
     const stakes = useMemo(() => selectHazardPuzzleStakes({ hazard, world }), [hazard, world]);
@@ -46,7 +53,16 @@ export function HazardPuzzleNodeBoard({ play, clockPaused }: HazardPuzzleNodeBoa
     const onMove = useCallback((next: HazardPuzzleSession) => actions.moveHazardPuzzleNode(() => next), [actions]);
 
     if (!faced && stakes !== null) return <StakesCard stakes={stakes} onFace={() => setFaced(true)} />;
+    const onConfirm = (late: boolean) => {
+        if (puzzleBootsCanSpare(store.getState(), layout.region, session)) setAsking({ late });
+        else actions.confirmHazardPuzzleNode({ timedOut: late });
+    };
+    const answer = (spare: boolean) => {
+        setAsking(null);
+        actions.confirmHazardPuzzleNode({ timedOut: asking?.late === true, spare });
+    };
     return (
+        <>
         <HazardPuzzleBoard
             key={`${play.nodeId}:${play.candidateId}`}
             layout={layout}
@@ -55,11 +71,26 @@ export function HazardPuzzleNodeBoard({ play, clockPaused }: HazardPuzzleNodeBoa
             nodeId={play.nodeId}
             place={selectCurrentNodePlace({ world })}
             outcome={outcome}
-            clockPaused={clockPaused}
+            clockPaused={clockPaused || asking !== null}
             onMove={onMove}
-            onConfirm={(late) => actions.confirmHazardPuzzleNode({ timedOut: late })}
+            onConfirm={onConfirm}
             onDone={() => actions.leaveHazardPuzzleNode()}
             testID="hazard-puzzle-node"
         />
+        {asking !== null && session.phase === 'playing' && (
+            <View style={styles.ask}>
+                <BootsAskPanel
+                    ask={bootsAsk('pass')}
+                    backLabel={BOOTS_ASK_KEEP_COST}
+                    onUse={() => answer(true)}
+                    onBack={() => answer(false)}
+                />
+            </View>
+        )}
+        </>
     );
 }
+
+const styles = StyleSheet.create({
+    ask: { ...StyleSheet.absoluteFillObject, zIndex: 80, justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.85)' },
+});

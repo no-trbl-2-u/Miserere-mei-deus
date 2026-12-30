@@ -144,6 +144,8 @@ export interface HazardRewardsVM {
     offerSubLabel: string;
     canSkip: boolean;
     /** Set when the worn boots took a failed crossing's cost. */
+    /** True while the Pass Boots' use on this failure is still to be asked. */
+    asksBoots?: boolean;
     sparedNote: string | null;
     /** e.g. "+2 VITAE — unspent dice" (REC#3); null when zero. */
     reserveNote: string | null;
@@ -806,7 +808,7 @@ export function selectHazardViewModel(state: Pick<AppStoreState, 'hazard'> & Par
             : null;
 
     // What the claim will take: the worn boots can spare a failed crossing its cost.
-    const booted = outcome && state.world
+    const booted = outcome && state.world && state.hazard?.bootsSpare !== false
         ? hazardOutcomeInBoots({ boots: state.boots, world: state.world }, outcome)
         : null;
     const cost = booted?.outcome ?? outcome;
@@ -828,6 +830,7 @@ export function selectHazardViewModel(state: Pick<AppStoreState, 'hazard'> & Par
                         : 'CHOOSE ONE OF THREE',
               canSkip: outcome.canSkip,
               sparedNote: booted?.spared ? HAZARD_SPARED_NOTE : null,
+              asksBoots: booted?.spared === true && state.hazard?.bootsSpare === undefined,
               reserveNote:
                   outcome.reserveBonus > 0
                       ? `+${outcome.reserveBonus} VITAE — unspent dice held in reserve`

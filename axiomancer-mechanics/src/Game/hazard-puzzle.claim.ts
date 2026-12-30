@@ -37,8 +37,9 @@ export interface HazardPuzzleClaim {
     lethal: boolean;
 }
 
-export function claimHazardPuzzleOutcome(state: GameState, resolved: HazardPuzzleOutcome): HazardPuzzleClaim {
-    const { outcome, spared } = hazardPuzzleOutcomeInBoots(state, resolved);
+/** `spare: false` keeps a failure the Pass Boots could have spared. */
+export function claimHazardPuzzleOutcome(state: GameState, resolved: HazardPuzzleOutcome, spare = true): HazardPuzzleClaim {
+    const { outcome, spared } = hazardPuzzleOutcomeInBoots(state, resolved, spare);
     const booted = spared ? spendBootsUse(state, 'pass') : state;
     let next = gameReducer(booted, { type: 'GRANT_XP', payload: { amount: outcome.xp } });
 

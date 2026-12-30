@@ -1162,3 +1162,7 @@
 - 2026-12-29 · 346.3 · Foes use GUARD and HEAL under one GUARD rule · 5b59808f..2b5de2ad (#2501)
 - 2026-12-30 · 346.14 · The lane bots' numbers after VN2 are on record · e2579c71..61657806 (#2531)
 - 2026-12-30 · 347.1 · A run tracks one worn pair of boots · 555e965c..44a8df8b (#2541)
+- 2026-12-30 · 348.1 · The engine rolls who visits a night, and saves it · 0bbf6431..3bfb7ea4 (#2542)
+- 2026-12-30 · 347.2 · Sea Boots walk past; Shepherd's Boots see far · d9d79583..3785b9b5 (#2547)
+- 2026-12-30 · 347.3 · Pass, Warden's and Patron's Boots act on the rules · 1776c672..c1e6c253 (#2547)
+- 2026-12-30 · 347.9 · Gambler's, Lamplighter's and Carrier's Boots work · 0ed48766..2c3dca64 (#2547)

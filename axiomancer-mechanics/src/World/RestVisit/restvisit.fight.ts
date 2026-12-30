@@ -35,6 +35,8 @@ export function settleVisitFight<S extends VisitHost>(
                 ...visit,
                 answered: {
                     answer: fight.answer, outcomeId: fight.outcomeId, healed: 0, chips: [], waiting: [fight.prize],
+                    // The fight is over: the line that led into it is not said again.
+                    line: '',
                 },
             },
         },

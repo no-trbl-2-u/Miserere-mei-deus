@@ -16,6 +16,7 @@ import {
     buyVillageCard,
     buyVillageEquipment,
     carrierCounters,
+    isWearingBoots,
     removeVillageCard,
     restAtVillage,
     rollRestVisit,
@@ -27,6 +28,7 @@ import {
 import { deckEventPoster, deckEventRunId, deckEventWhere, runDeck, type DeckEventState } from '@/lib/deckEvents';
 
 import type { AppStore } from '../store';
+import { closeUnopenableVisitAction } from '../visit/store-actions';
 
 /** What a counter did: `ok` with what it cost, or the reason it was refused. */
 export type VillageCounterResult =
@@ -97,6 +99,7 @@ export function restAtVillageAction(store: AppStore): VillageRestResult {
     if (!at?.event.rest) return NO_VILLAGE;
     const result = restAtVillage(host(store), at.visit);
     if (!result.ok) return { ok: false, refusal: result.refusal };
+    closeUnopenableVisitAction(store);
     const state = store.getState() as unknown as GameState;
     const map = state.world.currentMap;
     const night = rollRestVisit(state, {
@@ -105,6 +108,7 @@ export function restAtVillageAction(store: AppStore): VillageRestResult {
         roster: visitorsFor(map.name),
         healAmount: result.state.player.health - state.player.health,
         price: result.spent,
+        quiet: isWearingBoots(state, 'quiet'),
     });
     store.setState({
         ...(night.visit

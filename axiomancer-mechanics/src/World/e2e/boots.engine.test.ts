@@ -162,7 +162,7 @@ describe('the seven pairs on the road', () => {
         expect(bootsAt(fresh(), map, nodeId)).toBe(pair);
     });
 
-    it('lays no other pair but the two the visitors hand over: the Quiet Boots wait', () => {
+    it('lays no other pair but the two the visitors hand over', () => {
         const laid = BOOTS_PAIR_IDS.filter((id) => BOOTS_PAIRS[id].laid);
         expect([...laid].sort()).toEqual([...road.map(([pair]) => pair), 'gambler', 'lamplighter'].sort());
     });

@@ -281,6 +281,13 @@ export interface AppActions {
      */
     beginHazardEncounter: () => Enemy | null;
     /**
+     * Stage the fight a night visitor started (`visitors.fight`), once the
+     * night is claimed and its visit closed. The night is saved first; the
+     * fight stays owed until it ends, so a reload stages it again. Returns the
+     * staged foe, or null when there is nothing to stage.
+     */
+    beginVisitFight: () => Enemy | null;
+    /**
      * Engine `endCombat` bridge. The live hazard encounter applies its
      * own spoils; this store-level action forwards an outcome to the
      * engine's `endCombat` method (which requires an explicit outcome)
@@ -460,6 +467,8 @@ export interface AppActions {
      * boss encounters never surface it.
      */
     fleeEncounter: () => void;
+    /** The Sea Boots walk past the fight underfoot (engine `walkPast`). */
+    walkPast: () => void;
     /** Clear the pending event without dispatching any engine call. */
     dismissEvent: () => void;
     /**
@@ -516,7 +525,7 @@ export interface AppActions {
     /** A puzzle hazard node (HP6c): one board move while its round is open. */
     moveHazardPuzzleNode: (move: (session: HazardPuzzleSession) => HazardPuzzleSession) => void;
     /** A puzzle hazard node: CONFIRM (or the clock out) resolves and claims the round. */
-    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number }) => ClaimHazardPuzzleResult | null;
+    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number; spare?: boolean }) => ClaimHazardPuzzleResult | null;
     /** A puzzle hazard node: the outcome panel's DONE closes the board. */
     leaveHazardPuzzleNode: () => void;
     /** A puzzle hazard node: the `noisy-greedy` bot plays the round and claims it (run driver, dev skip). */
@@ -546,13 +555,6 @@ export interface AppActions {
     cancelRestChoiceUpgrade: () => void;
     /** Confirm the settled ledger; applies heal/upgrade and persists. */
     claimRestOutcome: () => ClaimRestChoiceResult;
-    /**
-     * Stage the fight a night visitor started (`visitors.fight`), once the
-     * night is claimed and its visit closed. The night is saved first; the
-     * fight stays owed until it ends, so a reload stages it again. Returns the
-     * staged foe, or null when there is nothing to stage.
-     */
-    beginVisitFight: () => Enemy | null;
     /** Night visit (engine: World/RestVisit): answer, decide what a result asks, leave. */
     answerVisit: (answer: VisitAnswerId) => void;
     pickInVisit: (pick: VisitPick) => void;
@@ -1000,6 +1002,10 @@ export function createAppActions(store: AppStore): AppActions {
             resolveCurrentMapEventAction(store, sourceNodeType, staged),
         pickEventChoice: (choiceId) => pickEventChoiceAction(store, choiceId),
         fleeEncounter: () => fleeEncounterAction(store),
+        walkPast: () => {
+            (store.getState() as unknown as { walkPast: () => void }).walkPast();
+            clearEventSlice(store);
+        },
         dismissEvent: () => dismissEventAction(store),
         continueToNode: () => continueToNodeAction(store),
         beginHazard: (options) => beginHazardAction(store, options),
@@ -1887,6 +1893,8 @@ function fleeEncounterAction(store: AppStore): void {
  *, so the way past the fight stays shut.
  */
 function answerArrivalAction(store: AppStore): void {
+    // A night visitor's fight owes no arrival: withdrawing sends the player nowhere.
+    if ((store.getState() as unknown as GameState).visitors?.fight) return;
     const answered = retreatFromArrival(store.getState() as unknown as GameState);
     store.setState({ world: answered.world });
 }

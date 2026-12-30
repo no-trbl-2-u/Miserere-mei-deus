@@ -321,14 +321,15 @@ function logGameEventSanitized(event: GameEvent): void {
  * `labyrinth` is the Aporia's durable progress, and with it an open
  * visit's way back; it is absent until the player first
  * enters, so saves from before then are unchanged. `runLog` is left out the
-  * same way while the state has none, and so are `owedCardReward`, `unpaidAnvil`,
-  * `visitors`, `boots` and `lastVillage`.
+ * same way while the state has none, and so are `owedCardReward`, `unpaidAnvil`,
+ * `visitors` and `boots`.
  */
 function durableSlice(next: GameState): GameState {
     const {
         version, runId, player, world, quests, flags,
-        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, visitors, boots, lastVillage,
+        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, visitors, boots,
     } = next;
+    const { lastVillage } = next;
     return {
         version, runId, player, world, quests, flags,
         rngState: savedRngState(next), codex,
@@ -566,6 +567,7 @@ export function createGameStore(
             restByWardenBoots() {
                 dispatch({ type: 'WARDEN_BOOTS_REST' });
             },
+
             walkPast() {
                 dispatch({ type: 'WALK_PAST' });
             },

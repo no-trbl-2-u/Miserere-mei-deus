@@ -34,6 +34,7 @@ import { runEndRoute } from '@/state/run-end';
 import { useActiveSlot } from '@/state/SaveSlotsProvider';
 import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
 import { selectExplorationViewModel } from '@/state/presenters/exploration.engine';
+import { walkPastAsk } from '@/state/presenters/boots.engine';
 import { selectResumableFight } from '@/state/presenters/navigation.engine';
 import type { AppStoreState } from '@/state/store';
 import { makeStyles } from '@/theme/runtime';
@@ -71,6 +72,7 @@ export default function CombatEncounterScreen() {
     const [region] = useState(() => regionOf(store.getState()));
     const [nodeId] = useState(() => nodeOf(store.getState()));
     const [seed] = useState(readDevSeed);
+    const [walkAsk] = useState(() => walkPastAsk(store.getState()));
 
     const leave = useCallback(() => {
         leaveScreen(router);
@@ -132,6 +134,15 @@ export default function CombatEncounterScreen() {
         leave();
     }, [actions, exitCombat, leave]);
 
+    // The Sea Boots' WALK PAST, from the reveal. The engine answers the arrival
+    // first: ending the fight before it would answer it as a flee.
+    const onWalkPast = useCallback(() => {
+        actions.walkPast();
+        actions.endCombat('flee');
+        exitCombat();
+        leave();
+    }, [actions, exitCombat, leave]);
+
     // Dev-only SKIP EVENT settles the fight in the store and bumps this
     // counter; the panel's local fight has no other way to hear it.
     const devSkipSeq = useGameState((s) => s._devSkipSeq ?? 0);
@@ -156,6 +167,7 @@ export default function CombatEncounterScreen() {
                 seed={seed}
                 persistOutcome
                 onWithdraw={fight.fleeAllowed ? onWithdraw : undefined}
+                walkPast={walkAsk === null ? undefined : { ask: walkAsk, onUse: onWalkPast }}
                 onExit={onExit}
                 region={region}
                 nodeId={nodeId}
