@@ -159,8 +159,6 @@ Any card, foe or number not named here; MERCY's rule; STORM; the hazards; the di
 
 ## Acceptance
 
-- **A3** No player-facing text says WARD or MEND; a foe's move prints GUARD and HEAL, and the glossary has neither old word.
-- **A4** A foe with GUARD 15 hit for 10 with VULNERABLE 50% loses 0 VITAE, as you do; GUARD left over is gone at the start of its owner's next turn, on both sides, before that turn's Globals add any.
 - **A16** Every definition in the app reads as the table above, and each is true of the engine.
 - **A19** A dated report sets the four lane bots after every rule here beside A1's numbers, for T.
 - **A20** T plays a run with it and says so.
@@ -171,12 +169,9 @@ None. The three wordings (#3): accepted at merge (default).
 
 ## Chunks
 
-Measure: 5 open · 16 closed · next A22
+Measure: 3 open · 18 closed · next A22
 
-- [ ] **346.3** Foes use GUARD and HEAL, one GUARD rule · M · closes A3, A4 · needs —
-  - alias: VN2c
-  - Foe move text, `keywords.ts`, the intent slip, the glyphs, `docs/game-model.md`, the keyword atlas. Rules change: T merges.
-- [ ] **346.11** The new definitions · M · closes A16 · needs 346.3
+- [ ] **346.11** The new definitions · M · closes A16 · needs —
   - alias: VN2k
   - Last of the words, so each is true when it ships. Until then a rule chunk edits the row it makes false.
 - [ ] **346.14** The lane bots' numbers after · S · closes A19 · needs —
