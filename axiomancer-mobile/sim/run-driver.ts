@@ -53,6 +53,8 @@ import {
     resolveTravel,
     resolveVillage,
 } from './run-screens';
+import { emptyBootsLog, useBoots, type BootsLog } from './run-boots';
+import { resolveVisit, type VisitRecord } from './run-visit';
 import { detailOf, questFindings, tapRunEvents, type EventTap, type RunFinding } from './run-breaks';
 import { RunCrashError, RunStuckError, stuck, stuckStateOf } from './run-stuck';
 
@@ -81,6 +83,17 @@ export interface RunResult {
     /** The XP into the level at the end, and the shillings held then. */
     readonly experience: number;
     readonly currency: number;
+    /** How often the worn pair acted: its once-a-map uses, both-offer caches and camp purchases. */
+    readonly bootsActs: number;
+    /** Sea Boots walks, and what they paid (purse, level and XP together). */
+    readonly walks: number;
+    readonly walkPay: number;
+    /** The level at the first fight with the boss; null if never met. */
+    readonly levelAtLord: number | null;
+    /** Nights slept where someone could come. */
+    readonly nightsSlept: number;
+    /** Every night someone came. */
+    readonly visits: readonly VisitRecord[];
     /** Node arrivals the run resolved. */
     readonly nodesResolved: number;
     readonly steps: number;
@@ -124,6 +137,9 @@ interface Tally {
     fled: Map<string, number>;
     /** What the won fights paid and what the mercy checks did. */
     mercy: MercyLedger;
+    /** The nights someone came. */
+    visits: VisitRecord[];
+    boots: BootsLog;
     /** How the last fight with the boss went. */
     boss: BossLedger;
     /** The last state seen alive, for a run-over's summary. */
@@ -199,7 +215,10 @@ function takeRoad(store: AppStore, actions: AppActions, policy: RunPolicy, step:
     checkOwed(store, tally, tap, step);
     const state = store.getState();
     const game = state as unknown as GameState;
-    const options = runRoadOptions(game);
+    let options = runRoadOptions(game);
+    // A fight the Sea Boots walked past is not tried again from the spot.
+    const onward = options.filter((o) => !(o.via === 'retry' && tally.boots.walked.has(o.nodeId)));
+    if (onward.length > 0) options = onward;
     if (options.length === 0) throw stuck('no legal move from here', state, step);
     const here = game.world.currentMap.currentNode;
     const choice = policy.chooseRoad({
@@ -246,11 +265,28 @@ function takeRoad(store: AppStore, actions: AppActions, policy: RunPolicy, step:
  * One step: answer whatever is open, else spend a point, resolve an owed
  * arrival or walk a road.
  */
-function step(store: AppStore, actions: AppActions, policy: RunPolicy, tally: Tally, tap: EventTap, n: number): void {
+function step(
+    store: AppStore,
+    actions: AppActions,
+    policy: RunPolicy,
+    tally: Tally,
+    tap: EventTap,
+    n: number,
+    walkedIsDone: boolean,
+): void {
     const s = store.getState();
     if (resolveItemReward(store, policy)) return;
     if ((s.quest?.cardOffers.length ?? 0) > 0 && resolveQuest(store, actions, policy)) return;
     if (resolveHazard(store, actions, policy, tally.hazard)) return;
+    if (useBoots(store, actions, policy, tally.boots, walkedIsDone)) return;
+    // The visit panel stands in front of the rest and the village; its fight comes before the road.
+    if (resolveVisit(store, actions, policy, tally.visits)) return;
+    if ((s as unknown as GameState).visitors?.fight && !s.currentEncounter && actions.beginVisitFight()) {
+        const result = playFight(store, actions, policy, tally.fled, tally.mercy, tally.boss);
+        if (result === null) throw stuck('a visitor\'s fight was owed but would not stage', s, n);
+        tally.fights[result]++;
+        return;
+    }
     if (resolveRest(store, actions, policy)) return;
     if (resolveCache(store, actions, policy)) return;
     if (s.blacksmith?.session) {
@@ -268,7 +304,7 @@ function step(store: AppStore, actions: AppActions, policy: RunPolicy, tally: Ta
         tally.fights[result]++;
         return;
     }
-    if (resolveVillage(store, actions, policy, tally.money)) return;
+    if (resolveVillage(store, actions, policy, tally.money, tally.visits)) return;
     if (resolvePacedEvent(store, actions)) return;
     if (resolveStatPoints(store, actions, policy)) return;
     const vm = selectExplorationViewModel(s);
@@ -311,6 +347,12 @@ function summarize(
         mercy: { ...tally.mercy, table: { ...tally.mercy.table } },
         experience: game.player.experience,
         currency: game.player.currency,
+        nightsSlept: (end as unknown as GameState).visitors?.nights ?? 0,
+        visits: [...tally.visits],
+        bootsActs: ((end as unknown as GameState).boots?.used.length ?? 0) + tally.boots.bothCaches + tally.boots.campBuys,
+        walks: tally.boots.walks,
+        walkPay: tally.boots.walkPay,
+        levelAtLord: tally.boss.level ?? null,
         nodesResolved: tally.nodesResolved,
         steps,
         deckByLane: deckByLane(end),
@@ -363,6 +405,8 @@ function playOn(store: AppStore, tap: EventTap, options: PlayRunOptions, maxStep
             fled: new Map(),
             mercy: emptyMercyLedger(),
             boss: emptyBossLedger(),
+            visits: [],
+            boots: emptyBootsLog(),
             alive: store.getState(),
             owed: null,
             findings: [],
@@ -392,7 +436,7 @@ function playOn(store: AppStore, tap: EventTap, options: PlayRunOptions, maxStep
             const purseBefore = s.player?.currency ?? 0;
             const bookedBefore = spentTotal(tally.money);
             try {
-                step(store, actions, policy, tally, tap, n);
+                step(store, actions, policy, tally, tap, n, options.tuning?.walkedIsDone === true);
                 // A death's step is not a spend: the run's purse ends with it.
                 const after = store.getState();
                 if (after.runOver !== true) bookStep(tally.money, purseBefore, after.player?.currency ?? 0, bookedBefore);

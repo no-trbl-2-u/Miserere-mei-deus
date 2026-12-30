@@ -24,6 +24,7 @@
 
 import { greedyAnvil, highestStat } from './run-policy.anvil';
 import { PERSONA_FIGHT } from './run-policy.fight';
+import { alwaysAnswer, pickByTaste } from './run-policy.visit';
 import { nearestRoad } from './run-policy.wanderer';
 import type {
     RunFightContext,
@@ -91,6 +92,8 @@ function persona(spec: PersonaSpec): RunPolicy {
             if (upgrade && card !== undefined) return { offer: 'upgrade', cardId: card };
             return { offer: 'rest' };
         },
+        answerVisit: alwaysAnswer('rest'),
+        pickInVisit: pickByTaste(),
         chooseCacheOffer: () => 'card',
         visitAnvil: (ctx) => greedyAnvil(ctx, { firstColor: highestStat(ctx.baseStats) }),
         visitVillage: (ctx) => ({

@@ -59,6 +59,34 @@
 
 ## Pending
 
+### [ ] [process] `game-model.md:870`: The boots section still says "None is `laid` yet" (870) and "The Quiet Boots' benefit and price are… (PR #2558 review, 2026-12-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2558 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2558#issuecomment-8221510618). `docs/game-model.md:870`: [control] The boots section still says "None is `laid` yet" (870) and "The Quiet Boots' benefit and price are read by no rule yet" (900), but this PR lays the Quiet, Gambler's and Lamplighter's pairs and `rollRestVisit` now reads `isWearingBoots(host, 'quiet')`. The page says the code wins.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `night-visit.NV1f.test.tsx:254`: The sale UI is never exercised: no mobile test calls `pickInVisit` or presses a buy or decline… (PR #2558 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2558 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2558#issuecomment-8221510618). `axiomancer-mobile/state/e2e/night-visit.NV1f.test.tsx:254`: [tests] The sale UI is never exercised: no mobile test calls `pickInVisit` or presses a buy or decline control, so a wrong price label or an unwired BUY button would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `boots-quiet.engine.test.ts:36`: A19 says a quiet rest heals, but the test only checks `rolled.state` is unchanged; no assertion… (PR #2558 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2558 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2558#issuecomment-8221510618). `axiomancer-mechanics/src/World/e2e/boots-quiet.engine.test.ts:36`: [tests] A19 says a quiet rest heals, but the test only checks `rolled.state` is unchanged; no assertion that HP rose.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `boots-map.BT1e.test.tsx:113`: The test pins the saved `boots.used` and `pendingArrival` but not that `walkPastAction` logs the… (PR #2558 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2558 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2558#issuecomment-8221510618). `axiomancer-mobile/state/e2e/boots-map.BT1e.test.tsx:113`: [tests] The test pins the saved `boots.used` and `pendingArrival` but not that `walkPastAction` logs the node; removing the log call would not fail it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `combat-encounter.engine.ts:1372`: Shepherd's Boots hide the `holding` line, but the "Unbroken" chip note in `effects` still prints… (PR #2556 review, 2026-12-30)
 - category: debt
 - impact: 5

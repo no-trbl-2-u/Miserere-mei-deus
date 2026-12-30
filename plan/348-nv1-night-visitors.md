@@ -143,7 +143,6 @@ Each visitor needs an arriving line and a line for each result: about sixty, dra
 
 ## Acceptance
 
-- **A13** The simulated players answer visits, no run sticks, and a dated report gives visits a run, how often each visitor came, and clears with and without them.
 - **A14** T plays until someone comes, and says so.
 
 ## Open questions
@@ -152,10 +151,7 @@ None. The chances of the seven nights are accepted at merge (#12).
 
 ## Chunks
 
-Measure: 2 open · 15 closed · next A18
+Measure: 1 open · 16 closed · next A18
 
-- [ ] **348.8** The simulated players answer, and the numbers · M · closes A13 · needs —
-  - alias: NV1h
-  - Four personas, each with its own way of answering; a report under `docs/reports/sim/`. No number changes here.
-- [ ] **348.9** T tries it on a phone (attended) · S · closes A14 · needs 348.8
+- [ ] **348.9** T tries it on a phone (attended) · S · closes A14 · needs —
   - alias: NV1i

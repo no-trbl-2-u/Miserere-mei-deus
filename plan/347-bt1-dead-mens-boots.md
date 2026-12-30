@@ -69,7 +69,6 @@ Nine findings, nine last lines and the chapel step: nineteen lines, drafted with
 
 ## Acceptance
 
-- **A14** A dated report sets simulated runs in each pair beside runs in none: clears, level at each lord, shillings.
 - **A15** T plays a run with them and says so.
 
 ## Open questions
@@ -78,10 +77,7 @@ None. T answered them on 2026-12-30.
 
 ## Chunks
 
-Measure: 2 open · 17 closed · next A20
+Measure: 1 open · 18 closed · next A20
 
-- [ ] **347.7** Simulated runs in each pair · M · closes A14 · needs —
-  - alias: BT1g
-  - The personas take and use each pair; a report under `docs/reports/sim/`. No number changes here.
-- [ ] **347.8** T tries it on a phone (attended) · S · closes A15 · needs 347.7
+- [ ] **347.8** T tries it on a phone (attended) · S · closes A15 · needs —
   - alias: BT1h
