@@ -143,14 +143,11 @@ Each visitor needs an arriving line and a line for each result: about sixty, dra
 
 ## Acceptance
 
-- **A9** The six camp and common visitors and all their results are in the game as T approved them, and only the three common visitors give equipment.
-- **A10** Every visitor line and canon entry is T's, by T's merge.
 - **A11** On the rest screen and in both villages the visit shows the visitor's line, three answers and no word of what they may do, then what happened with a chip for each change.
 - **A12** The visit fits a 375 wide phone with the longest line, works with a screen reader, and the Android back button cannot skip it.
 - **A13** The simulated players answer visits, no run sticks, and a dated report gives visits a run, how often each visitor came, and clears with and without them.
 - **A14** T plays until someone comes, and says so.
 - **A16** A village's own visitor gives a different night each time in an order the run shuffles, no result comes twice in a run, it stops coming once its boots are taken, and its lines are T's by T's merge.
-- **A17** Over many seeds every answer to a camp or common visitor gives more than one result, and nothing on the screen or read aloud says which.
 
 ## Open questions
 
@@ -158,12 +155,9 @@ None. The chances of the seven nights are accepted at merge (#12).
 
 ## Chunks
 
-Measure: 8 open · 9 closed · next A18
+Measure: 5 open · 12 closed · next A18
 
-- [ ] **348.5** Six visitors of Chapter 1 · M · closes A9, A10, A17 · needs —
-  - alias: NV1e
-  - The camp and common tables as data, their lines, the canon entries. A village whose own visitor is not built yet draws a common one. Content: T merges.
-- [ ] **348.6** The visit on the rest screen · M · closes A12 · needs 348.5
+- [ ] **348.6** The visit on the rest screen · M · closes A12 · needs —
   - alias: NV1f
   - Between the heal and the dawn. Card and die picks use the screens that exist. Turns visits on at rest nodes.
 - [ ] **348.7** The visit in the villages · S · closes A11 · needs 348.6
