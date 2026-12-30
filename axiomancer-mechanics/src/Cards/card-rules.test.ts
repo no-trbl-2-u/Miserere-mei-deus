@@ -253,6 +253,7 @@ describe('checkFaceGrammar', () => {
             ['DEAL 4 or 8 if the foe is burning', /"burning"/],
             ['DEAL 6, then SACRIFICE 2', /"then"/],
             ['DEAL 6 at random', /"at random"/],
+            ['GUARD = your GUARD', /"=" \(print 1×\)/],
             ['LEECH 2 on the foe', /"on the foe"/],
             ['DEAL 9, INFERNO 4 on you and the foe', /"you and the foe"/],
             ['INFERNO 4 to both sides', /"both sides"/],
@@ -266,6 +267,10 @@ describe('checkFaceGrammar', () => {
             ['SACRIFICE 2, Conviction 2', /not in capitals \(Conviction\)/],
         ];
         for (const [text, re] of cases) expect(fails(text)).toMatch(re);
+    });
+
+    it('passes "and" as a logic word between two steps', () => {
+        expect(checkFaceGrammar([paid('DEAL 2 and GUARD 2')], VOICE_KWS)).toEqual([]);
     });
 
     it('fails a word outside the keywords, numbers, entities and logic words', () => {

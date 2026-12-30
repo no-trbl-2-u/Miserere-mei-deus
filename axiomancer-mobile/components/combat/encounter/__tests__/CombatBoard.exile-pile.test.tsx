@@ -9,7 +9,7 @@ import React from 'react';
 import { fireEvent, render, screen, within } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
-import { BARNACLE_ID, rollEncounterDice } from '@mechanics';
+import { BARNACLE_ID, BARNACLE_SACRIFICE, rollEncounterDice } from '@mechanics';
 import { initProgramLedger } from '@mechanics/Combat/combat.card-program';
 import { CombatBoard, type DragController } from '@/components/combat/encounter/CombatBoard';
 import { buildCombatViewModel } from '@/state/presenters/combat-encounter.engine';
@@ -62,6 +62,13 @@ describe('A15 — the EXILE pile', () => {
 
         fireEvent.press(screen.getByTestId('combat-exile-close'));
         expect(screen.queryByTestId('combat-exile-list')).toBeNull();
+    });
+
+    it('prints a Curse\'s whole rule, the body die way out with it', () => {
+        renderWith([BARNACLE_ID]);
+        fireEvent.press(screen.getByTestId('combat-exile'));
+        const list = screen.getByTestId('combat-exile-list');
+        expect(within(list).getByText(new RegExp(`SACRIFICE ${BARNACLE_SACRIFICE} to be rid of it, or spend a body die`))).toBeTruthy();
     });
 
     it('lists a deck card beside a Curse, and the backdrop closes it', () => {

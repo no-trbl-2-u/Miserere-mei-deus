@@ -25,6 +25,8 @@ export const PAID_LINE_FLOOR = 8;
 export const PAID_LINE_ROWS = 3;
 /** The row pitch per px of font size. */
 export const PAID_LINE_LEADING = 1.2;
+/** The height the small face's ledger holds for the line's rows. */
+export const PAID_LEDGER_H = 42;
 /** Letter spacing of the capital run, in px (it is not scaled with the size). */
 export const PAID_CAPS_SPACING = 0.4;
 
@@ -190,6 +192,36 @@ export function paidLinePrintedRoom(width: number, lead: number, size: number): 
     return paidLineRoom(width, lead) + (lead > 0 ? COLON_PAD - SERIF_WIDTHS[':']! * size : 0);
 }
 
+/** A narrow face: the faces' mean advances, half-px steps down to the measured floor, no word wider than the room. */
+function measuredFit(line: string, room: number, mode: CardTextMode): { size: number; rows: number } {
+    for (let size = PAID_LINE_SIZE; size >= PAID_LINE_MEASURED_FLOOR; size -= 0.5) {
+        const rows = paidLineRows(line, size, room, mode, true);
+        // No word may be wider than the room: a face cannot break one, it clips it.
+        const widest = Math.max(0, ...line.split(' ').filter(Boolean).map((word) => wordWidth(word, size, mode, true)));
+        if (rows <= PAID_LINE_ROWS && widest <= room) return { size, rows };
+    }
+    return { size: PAID_LINE_MEASURED_FLOOR, rows: paidLineRows(line, PAID_LINE_MEASURED_FLOOR, room, mode, true) };
+}
+
+/** A line that carries its REFLECT turns, the one kind allowed past {@link PAID_LINE_ROWS}. */
+const REFLECT_TURNS = /REFLECT \d+% for \d+ turns/;
+
+/**
+ * A narrow face's REFLECT line that its real letters print past three rows takes
+ * as many rows as the ledger holds (`cap`), at the largest half px size from
+ * `fit` down to {@link PAID_LINE_MEASURED_FLOOR} that then prints it whole.
+ */
+function uncutNarrow(fit: { size: number; rows: number }, line: string, width: number, lead: number, mode: CardTextMode): { size: number; rows: number; cap?: number } {
+    if (!REFLECT_TURNS.test(line)) return fit;
+    for (let size = fit.size; size >= PAID_LINE_MEASURED_FLOOR; size -= 0.5) {
+        const rows = paidLinePrintedRows(line, size, paidLinePrintedRoom(width, lead, size), mode);
+        if (size === fit.size && rows <= PAID_LINE_ROWS) return fit;
+        const cap = Math.floor(PAID_LEDGER_H / Math.round(size * PAID_LINE_LEADING));
+        if (rows <= cap) return { size, rows, cap };
+    }
+    return fit;
+}
+
 /**
  * The size a small face prints `line` at: {@link PAID_LINE_SIZE} when it fits
  * {@link PAID_LINE_ROWS} rows, else the largest whole size down to
@@ -198,18 +230,9 @@ export function paidLinePrintedRoom(width: number, lead: number, size: number): 
  * real letters would still cut goes smaller when that prints it whole. `lead`
  * is the die-and-colon width the line sits beside ({@link paidLineLead}).
  */
-export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = false }: { width: number; line: string; mode?: CardTextMode; lead?: number; measured?: boolean }): { size: number; rows: number } {
+export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = false }: { width: number; line: string; mode?: CardTextMode; lead?: number; measured?: boolean }): { size: number; rows: number; cap?: number } {
     const room = paidLineRoom(width, lead);
-    if (measured) {
-        // A narrow face: the faces' real advances, half-px steps down to the measured floor, no word wider than the room.
-        for (let size = PAID_LINE_SIZE; size >= PAID_LINE_MEASURED_FLOOR; size -= 0.5) {
-            const rows = paidLineRows(line, size, room, mode, true);
-            // No word may be wider than the room: a face cannot break one, it clips it.
-            const widest = Math.max(0, ...line.split(' ').filter(Boolean).map((word) => wordWidth(word, size, mode, true)));
-            if (rows <= PAID_LINE_ROWS && widest <= room) return { size, rows };
-        }
-        return { size: PAID_LINE_MEASURED_FLOOR, rows: paidLineRows(line, PAID_LINE_MEASURED_FLOOR, room, mode, true) };
-    }
+    if (measured) return uncutNarrow(measuredFit(line, room, mode), line, width, lead, mode);
     for (let size = PAID_LINE_SIZE; size >= PAID_LINE_FLOOR; size -= 1) {
         const rows = paidLineRows(line, size, room, mode);
         if (rows <= PAID_LINE_ROWS) return unclipped({ size, rows }, line, width, lead, mode);
@@ -220,13 +243,21 @@ export function paidLineFit({ width, line, mode = 'words', lead = 0, measured = 
 /**
  * The estimate can pass a line whose real letters print a fourth row, which the
  * face cuts. Such a line drops to the largest half px size, down to
- * {@link PAID_LINE_FLOOR}, that prints whole; one that never does keeps `fit`.
+ * {@link PAID_LINE_FLOOR}, that prints whole. A REFLECT line carries its turns,
+ * so one still cut in three rows may stand a fourth where the ledger holds it.
+ * Any other that never prints whole keeps `fit`.
  */
-function unclipped(fit: { size: number; rows: number }, line: string, width: number, lead: number, mode: CardTextMode): { size: number; rows: number } {
+function unclipped(fit: { size: number; rows: number }, line: string, width: number, lead: number, mode: CardTextMode): { size: number; rows: number; cap?: number } {
     if (paidLinePrintedRows(line, fit.size, paidLinePrintedRoom(width, lead, fit.size), mode) <= PAID_LINE_ROWS) return fit;
     for (let size = fit.size - 0.5; size >= PAID_LINE_FLOOR; size -= 0.5) {
         const rows = paidLinePrintedRows(line, size, paidLinePrintedRoom(width, lead, size), mode);
         if (rows <= PAID_LINE_ROWS) return { size, rows };
+    }
+    if (!REFLECT_TURNS.test(line)) return fit;
+    const cap = PAID_LINE_ROWS + 1;
+    for (let size = fit.size; size >= PAID_LINE_FLOOR; size -= 0.5) {
+        const rows = paidLinePrintedRows(line, size, paidLinePrintedRoom(width, lead, size), mode);
+        if (rows <= cap && cap * Math.round(size * PAID_LINE_LEADING) <= PAID_LEDGER_H) return { size, rows, cap };
     }
     return fit;
 }

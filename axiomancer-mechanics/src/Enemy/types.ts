@@ -228,7 +228,8 @@ export interface EnemyMove {
      *  gone at the start of its next turn. */
     ward?: number;
     /** BRITTLE n, at the authored level: each GUARD you gain is cut by n until
-     *  the end of your next turn. */
+     *  the end of your next turn; it drops by 1 at the end of the foe's turn, not
+     *  counting the turn that laid it. */
     brittle?: number;
     /** VULNERABLE on you: you take `pct`% more from its next `turns` attacks.
      *  Neither number scales with level. */

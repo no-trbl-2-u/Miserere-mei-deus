@@ -81,10 +81,18 @@ describe('paidLineFit', () => {
 
         it('only a line that would be cut goes smaller, and it is then whole at the largest size that is', () => {
             let shrunk = 0;
+            let capped = 0;
             for (const card of cardLibrary) {
                 const line = paidFaceLine(card, lookupEffect);
                 const estimate = [10, 9, 8].find((z) => paidLineRows(line, z, paidLineRoom(HAND_W, LEAD)) <= PAID_LINE_ROWS) ?? PAID_LINE_FLOOR;
-                const { size } = handFit(line);
+                const { size, cap } = handFit(line);
+                if (cap) {
+                    capped += 1;
+                    // The fourth row, a REFLECT line's alone.
+                    expect(line).toMatch(/REFLECT \d+% for \d+ turns/);
+                    expect(printed(line, size)).toBeLessThanOrEqual(cap);
+                    continue;
+                }
                 if (size === estimate) continue;
                 shrunk += 1;
                 expect(size).toBeLessThan(estimate);
@@ -93,6 +101,11 @@ describe('paidLineFit', () => {
                 expect(printed(line, size + 0.5)).toBeGreaterThan(PAID_LINE_ROWS);
             }
             expect(shrunk).toBeGreaterThan(0);
+            expect(capped).toBeGreaterThan(0);
+        });
+
+        it('a REFLECT line still cut in three rows stands a fourth', () => {
+            expect(handFit(lineOf('Riposte'))).toEqual({ size: 8.5, rows: 4, cap: 4 });
         });
     });
 
@@ -117,6 +130,33 @@ describe('paidLineFit', () => {
 
         it('the 120px hand face keeps the unmeasured estimate at the full size', () => {
             expect(fit(120, false)).toEqual({ size: 10, rows: 2 });
+        });
+    });
+
+    describe('a narrow face holds a REFLECT line in as many rows as its ledger does', () => {
+        const barb = 'DISCARD 1. DEAL 3, REFLECT 75% for 2 turns';
+        const riposte = 'GUARD 6, REFLECT 50% for 2 turns if the foe attacks';
+        const shell = 'GUARD 6, REFLECT 50% for 2 turns';
+        const narrowFit = (line: string, width: number) => paidLineFit({ width, line, lead: paidLineLead(paidLineCube(width < 112)), measured: true });
+
+        it.each([
+            [barb, 80, { size: 6.5, rows: 5, cap: 5 }],
+            [barb, 92, { size: 6.5, rows: 4, cap: 5 }],
+            [riposte, 80, { size: 6.5, rows: 5, cap: 5 }],
+            [riposte, 92, { size: 6.5, rows: 4, cap: 5 }],
+            [riposte, 100, { size: 6.5, rows: 4, cap: 5 }],
+            [shell, 80, { size: 6.5, rows: 4, cap: 5 }],
+        ])('%s at %ipx', (line, width, fit) => {
+            expect(narrowFit(line, width)).toEqual(fit);
+        });
+
+        it.each([[barb, 100], [barb, 111], [barb, 112], [riposte, 111], [riposte, 112], [shell, 92]])(
+            '%s at %ipx already prints in three rows and takes no cap', (line, width) => {
+                expect(narrowFit(line, width).cap).toBeUndefined();
+            });
+
+        it('a line with no REFLECT turns takes no cap', () => {
+            expect(narrowFit('Start of your turn: REFLECT 15%', 80).cap).toBeUndefined();
         });
     });
 

@@ -20,9 +20,10 @@ import {
 } from '@mechanics';
 import type { ProgramCtx } from '@mechanics/Cards/card-program.types';
 
-import { buildCombatViewModel, selectCombatLogHistory, selectCombatLogLines, weatherChips } from '../combat-encounter.engine';
+import { buildCombatViewModel, effectChipA11y, selectCombatLogHistory, selectCombatLogLines, weatherChips, type CombatEffectChipVM } from '../combat-encounter.engine';
 import { programFreeCell, programHeadline } from '../card-program.engine';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
+import { badgeMark } from '@/state/combat/effect-kinds';
 import { keywordGloss, keywordsInText } from '@/state/combat/keywords';
 import { realFightFixture, startRealFight } from '@/test-utils/realFight';
 
@@ -87,11 +88,15 @@ describe('the weather on the board', () => {
             'weather-foe-inferno': 4, 'weather-blizzard': 3, 'weather-storm': 2,
         });
         expect(byId(vm.player.effects)).toMatchObject({ 'weather-your-inferno': 2 });
+        // Each chip speaks how it ends: BLIZZARD drops, STORM only grows.
+        const spoken = (id: string) => effectChipA11y(vm.enemy.effects.find((c) => c.effectId === id)!);
+        expect(spoken('weather-blizzard')).toContain('drops by 1 each turn');
+        expect(spoken('weather-storm')).toContain('lasts the combat');
         // FROZEN is not up until the BLIZZARD meets an attack.
         expect(byId(vm.enemy.effects)['weather-frozen']).toBeUndefined();
         for (const chip of [...vm.enemy.effects, ...vm.player.effects].filter((c) => c.effectId.startsWith('weather-'))) {
             expect(chip.gloss).toBeTruthy();
-            // The weather lasts the whole combat: no turn tag.
+            // Weather has no timer: no turn tag.
             expect(chip.duration).toBe(0);
         }
     });
@@ -108,6 +113,24 @@ describe('the weather on the board', () => {
         const gone = { ...s, program: { ...program, el: { ...program.el, infFoe: 0 } } };
         expect(weatherChips(gone, 'enemy')).toEqual([]);
         expect(weatherChips(gone, 'player')).toEqual([]);
+    });
+});
+
+describe('how the badges say they end', () => {
+    const chip = (effectId: string, duration = 0): CombatEffectChipVM => ({
+        effectId, intensity: 2, duration, gloss: null,
+        glyph: { glyph: '∿', color: '#fff', kind: 'dot', label: 'X' },
+    });
+
+    it.each(['debuff_shock', 'program-leech', 'enemy-word-leech', 'program-tether'])('%s drops by 1 each turn, with no hourglass', (id) => {
+        expect(effectChipA11y(chip(id))).toBe('X, intensity 2, drops by 1 each turn');
+        // A leftover timer must not turn a dropping number into a countdown.
+        expect(badgeMark(chip(id, 2))).toBe('plain');
+    });
+
+    it.each(['debuff_vulnerable', 'program-mercy', 'spike-reflect'])('%s is timed: an hourglass while turns are left', (id) => {
+        expect(badgeMark(chip(id, 2))).toBe('timer');
+        expect(badgeMark(chip(id, 0))).toBe('plain');
     });
 });
 

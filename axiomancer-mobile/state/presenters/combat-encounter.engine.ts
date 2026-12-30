@@ -76,6 +76,9 @@ import {
     type ProgramPlayVM,
 } from '@/state/presenters/card-program.engine';
 import { freeFace, type FreeFace } from '@/state/presenters/free-face.engine';
+import { EFFECT_KIND } from '@/state/combat/effect-kinds';
+import { armedChips } from './armed-chips.engine';
+import type { GlyphKeyword } from '@/state/presenters/keyword-glyph.engine';
 
 // ── Stance palette (Heart/Body/Mind/Wild/X/Any) ──────────────────────────────
 
@@ -267,6 +270,12 @@ export interface CombatEffectChipVM {
     unit?: string;
     /** A state, not a count (the Lamplighter's Lit or Dark): the chip prints no badge number. */
     noBadge?: boolean;
+    /** A drawn icon in place of the text mark: a keyword's glyph, or the hourglass. */
+    icon?: GlyphKeyword | 'hourglass';
+    /** What the badge prints when it is not the bare intensity (`2×`, `+3`). */
+    badge?: string;
+    /** A keyword's glyph drawn where the badge's number goes (a chip with no amount). */
+    badgeIcon?: GlyphKeyword;
     /** General keyword definition for the on-board status tooltip (null if unmapped). */
     gloss: string | null;
     /** A visible line beside the chip (set only on your own weather, e.g. the
@@ -518,6 +527,9 @@ export interface CombatCardFaceVM {
     /** A program card's FREE mark (`freeFace`), read off the scaled card the
      *  face draws. Absent on a card with no program. */
     freeFace?: FreeFace;
+    /** The turns the corner's hourglass prints: set only when the FREE line is
+     *  one effect with a timer, so the corner never holds a third glyph. */
+    freeTurns?: number;
     /** Split rail — the FREE column's
      *  KEYWORD · value projection of the authored free rider (e.g. TICK · 1).
      *  null keyword = no free effect; the overlay's freePill keeps the full
@@ -1343,7 +1355,7 @@ function enemyPane(state: CombatEncounterState, seen: SeenDangerNames): CombatEn
         isBoss,
         hp: Math.max(0, e.health), maxHp: e.maxHealth,
         hpPct: e.maxHealth > 0 ? Math.max(0, e.health) / e.maxHealth : 0,
-        effects: [...chips(e.effects), ...programChips(state), ...weatherChips(state, 'enemy'), ...enemyWordChips(state, 'enemy')],
+        effects: [...chips(e.effects), ...programChips(state), ...weatherChips(state, 'enemy'), ...enemyWordChips(state, 'enemy'), ...armedChips(state, 'enemy')],
         intent: intentVM(state, seen),
         holding: (state.enemyWords?.ward ?? 0) > 0 ? holdingLine(state.enemyWords?.unbroken) : null,
         stagesEntered: (state.stagesEntered ?? []).length,
@@ -1363,7 +1375,7 @@ function playerPane(state: CombatEncounterState): CombatPlayerPaneVM {
         name: p.name ?? 'You', hp: Math.max(0, p.health), maxHp: p.maxHealth,
         hpPct: p.maxHealth > 0 ? Math.max(0, p.health) / p.maxHealth : 0,
         guard: state.guard ?? 0,
-        effects: [...chips(p.effects), ...weatherChips(state, 'player'), ...spikeChips(state), ...enemyWordChips(state, 'player')],
+        effects: [...chips(p.effects), ...weatherChips(state, 'player'), ...spikeChips(state), ...enemyWordChips(state, 'player'), ...armedChips(state, 'player')],
     };
 }
 
@@ -1731,6 +1743,20 @@ function buildDetailKeywords(card: CombatCard, c: CardCalc, sourceCard?: Card): 
     return out;
 }
 
+/** The mark a program card's FREE corner wears, and the turns of a lone timed effect. */
+function programCorner(face: FreeFace): { freeFace: FreeFace; freeTurns?: number } {
+    const turns = face.mark === 'glyph' ? face.freeLine.match(/\bfor (\d+) turns?\b/)?.[1] : undefined;
+    return { freeFace: face, ...(turns ? { freeTurns: Number(turns) } : {}) };
+}
+
+/** The same for a card with no program: one rider, and it is a timed status. */
+function riderTurns(sourceCard?: Card): { freeTurns?: number } {
+    const r = sourceCard?.free;
+    const ae = r?.applyEffect;
+    if (!r || !ae?.duration || riderPairs(r).length !== 1 || EFFECT_KIND[ae.effectId] !== 'timed') return {};
+    return { freeTurns: ae.duration };
+}
+
 /** A program card's FACE: the headline of its PAID line (the FREE line's when
  *  the PAID line has none), and the FREE line's silhouette keyword in the
  *  FREE cell. */
@@ -1751,7 +1777,7 @@ function programFaceStats(card: CombatCard, sourceCard: Card): Omit<CombatCardFa
         heroSub: null,
         freeHeroText: lines.free,
         freeHeroSub: null,
-        freeFace: freeFace(sourceCard),
+        ...programCorner(freeFace(sourceCard)),
         freeKeyword: freeCell?.keyword ?? null,
         freeValue: freeCell?.value ?? null,
         typeStrip: typeStripText(card),
@@ -1859,6 +1885,7 @@ function faceCore(card: CombatCard, sourceCard?: Card): FaceCore {
         glyph: c.glyph, categoryColor: c.categoryColor, stanceColor,
         statusBase: null,
         ...freeRail(sourceCard), freeGlyph: freeGlyph.glyph, freeGlyphKey: freeGlyph.key,
+        ...riderTurns(sourceCard),
         typeStrip: typeStripText(card),
     };
     switch (c.kind) {
@@ -2171,7 +2198,7 @@ function programChips(state: CombatEncounterState): CombatEffectChipVM[] {
     const tetherLeft = l.tetherUntil - state.round + 1;
     if (tetherLeft > 0) {
         out.push({
-            effectId: 'program-tether', intensity: 1, duration: tetherLeft,
+            effectId: 'program-tether', intensity: tetherLeft, duration: 0,
             glyph: { glyph: '⊸', color: GLYPH_COLORS.control, kind: 'control', label: 'Tether' },
             gloss: keywordGloss('Tether'),
         });
@@ -2591,21 +2618,25 @@ function lampSpan(e: CombatEffectChipVM): string {
  *  "0 turns left": INFERNO drops by 1 each turn, the rest last the combat. */
 export function effectChipA11y(e: CombatEffectChipVM): string {
     // A state chip (no badge) has no intensity to speak.
-    const amount = e.noBadge ? '' : `, intensity ${e.intensity}${e.unit ?? ''}`;
+    const amount = e.noBadge ? '' : e.badge ? `, ${e.badge}` : `, intensity ${e.intensity}${e.unit ?? ''}`;
     return `${e.glyph.label}${amount}, ${effectSpan(e)}${e.caption || e.note ? `. ${e.caption ?? e.note}` : ''}`;
 }
 
-/** The effect popup's meta line: the chip's own number and span. Null for a
- *  state chip (UNBROKEN, the lamp, the bait), which has no count to print. */
+/** The effect popup's meta line: the chip's own number and span. An armed
+ *  chip with no amount prints its span alone. Null for a standing state chip
+ *  (UNBROKEN, the lamp, the bait), which has no count to print. */
 export function effectTipMeta(e: CombatEffectChipVM): string | null {
-    return e.noBadge ? null : `intensity ${e.intensity}${e.unit ?? ''} · ${effectSpan(e)}`;
+    if (e.noBadge) return e.effectId.startsWith('armed-') ? (e.span ?? null) : null;
+    return `${e.badge ?? `intensity ${e.intensity}${e.unit ?? ''}`} · ${effectSpan(e)}`;
 }
 
 /** How long a status lasts, in words: the one wording the chip speaks and the popup prints. */
 function effectSpan(e: CombatEffectChipVM): string {
-    return e.effectId === 'weather-foe-inferno' || e.effectId === 'weather-your-inferno' ? 'drops by 1 each turn'
+    return e.effectId.startsWith('armed-') ? (e.span ?? 'works once')
+        : e.effectId === 'weather-foe-inferno' || e.effectId === 'weather-your-inferno' || e.effectId === 'weather-blizzard' ? 'drops by 1 each turn'
         : e.effectId.startsWith('weather-') ? 'lasts the combat'
         : e.effectId === 'spike-thorns' ? 'drops by 1 each hit it answers'
+        : e.effectId === 'program-tether' ? 'drops by 1 each turn'
         : e.effectId === 'debuff_shock' || e.effectId === 'program-leech' || e.effectId === 'enemy-word-leech' ? 'drops by 1 each turn'
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"

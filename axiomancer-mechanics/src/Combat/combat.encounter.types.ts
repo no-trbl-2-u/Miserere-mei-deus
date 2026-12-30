@@ -240,7 +240,7 @@ export interface CombatThreatEffect {
     scour?: number;
     /** WARD: the foe gains this much GUARD against your DEALs. */
     ward?: number;
-    /** BRITTLE: each GUARD you gain is cut by this much until the end of your next turn. */
+    /** BRITTLE: each GUARD you gain is cut by this much; it drops by 1 at the end of the foe's turn, not counting the turn that laid it. */
     brittle?: number;
     /** VULNERABLE on you: `pct`% more damage from the foe's next `turns` attacks. */
     vulnerable?: { pct: number; turns: number };
@@ -265,7 +265,7 @@ export type EnemyWordId =
 
 /**
  * The enemy words' fight state. Optional on the encounter: absent reads as
- * all zero. WARD and BRITTLE fade at the start of the foe's turn; LEECH ticks
+ * all zero. WARD fades at the start of the foe's turn; BRITTLE drops by 1 at the end of the foe's turn, not counting the turn that laid it; LEECH ticks
  * at the start of yours.
  */
 export interface EnemyWordsState {
@@ -642,7 +642,7 @@ export type CombatEvent =
      *  landed, `amount` its number, or an UNBROKEN clause armed),
      *  `soaked` (WARD took `amount` off a DEAL), `cut` (BRITTLE took `amount` off a GUARD gain),
      *  `ticked` (LEECH took `amount` VITAE from you), `stripped` (SCOUR took `stripped` off the foe)
-     *  `faded` (WARD, BRITTLE or TANGLE ran out with `amount` left), `spent` (a landed PAID play counted a card off TANGLE,
+     *  `faded` (WARD, BRITTLE or TANGLE ran out with `amount` left; BRITTLE carries 1 while the word stays up), `spent` (a landed PAID play counted a card off TANGLE,
      *  UNDERTOW kept a die off the tray, or an UNBROKEN clause paid out) or `shed` (a BARNACLE fell off). */
     | { kind: 'enemy-word'; word: EnemyWordId;
         op: 'gained' | 'soaked' | 'cut' | 'ticked' | 'stripped' | 'faded' | 'spent' | 'shed';

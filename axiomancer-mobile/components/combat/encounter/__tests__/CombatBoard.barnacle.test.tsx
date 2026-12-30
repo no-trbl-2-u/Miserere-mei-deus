@@ -15,6 +15,7 @@ import {
     BARNACLE_ID, BARNACLE_SACRIFICE, cardLibrary, getCard, getCardById, playCombatCard, rollEncounterDice,
     type CombatEncounterState,
 } from '@mechanics';
+import { initProgramLedger } from '@mechanics/Combat/combat.card-program';
 import {
     CombatBoard, resolveCardDrop, resolveDieDropTarget, type CombatBoardProps, type DragController,
 } from '@/components/combat/encounter/CombatBoard';
@@ -100,6 +101,24 @@ describe('where it lands', () => {
         expect(screen.getByTestId('combat-staged-bn1').props.accessibilityLabel).toMatch(/SACRIFICE 15/);
         fireEvent.press(apply);
         expect(onApply).toHaveBeenCalledWith('bn1', null, false);
+    });
+});
+
+describe('LEECH on the board', () => {
+    it('both LEECH badges speak one number that drops, and no turns left', () => {
+        const { store, s } = fight(160, { enemyWords: { ward: 0, brittle: 0, leech: 2 } });
+        const vm = buildCombatViewModel({ ...s, program: { ...initProgramLedger(), leech: 3 } });
+        const drag = { begin: () => undefined, end: () => undefined, active: null, x: { value: 0 }, y: { value: 0 } } as unknown as DragController;
+        const { tree } = withAllProviders(
+            <CombatBoard vm={vm} drag={drag} stagedUids={[]} onApply={jest.fn()} onStage={jest.fn()} onUnstage={jest.fn()} onDiscard={jest.fn()} onSignature={jest.fn()} onEndPhase={jest.fn()} onInspect={jest.fn()} />,
+            { store },
+        );
+        render(tree);
+        for (const [id, n] of [['enemy-word-leech', 2], ['program-leech', 3]] as const) {
+            const said = screen.getByTestId(`combat-effect-${id}`).props.accessibilityLabel;
+            expect(said).toContain(`Leech, intensity ${n}, drops by 1 each turn`);
+            expect(said).not.toMatch(/turns? left/);
+        }
     });
 });
 

@@ -2,7 +2,7 @@
 // pinned clock.
 import assert from 'node:assert/strict'
 import { execFileSync } from 'node:child_process'
-import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdirSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 import { after, test } from 'node:test'
@@ -158,6 +158,34 @@ test('A14: the digest puts the line first in Needs you, and Needs you first in t
   const { sections } = parseEntry(`# 2026-12-26 — A day\n\n> The day.\n\n## Needs you\n\n${line}\n\n## [ui] A change\n\n**What:** x\n`)
   assert.equal(sections[0].title, 'Needs you')
   assert.equal(sections[0].bodyLines.find((l) => l.trim()), line)
+})
+
+/** What is wrong with where one digest entry carries the AUDIT line, or null. */
+function auditLineFault(md) {
+  const { sections } = parseEntry(md)
+  const needs = sections.findIndex((s) => s.title === 'Needs you')
+  if (needs < 0) return 'no Needs you section'
+  const first = (sections[needs].bodyLines.find((l) => l.trim()) ?? '').trim().replace(/^- /, '')
+  if (!/^AUDIT: \d+ open\. (Last (\d+ )?days?: \d+ filed, \d+ closed|Filed and closed in the last \d+ days: not measured)/.test(first)) return 'Needs you does not start with the AUDIT line'
+  if (first.endsWith('not draining') && needs !== 0) return 'not draining, but Needs you is not the first section'
+  return null
+}
+
+test('A14: every digest entry since the line shipped carries it where the skill says', () => {
+  const entry = (...titles) => `# d\n\n> d.\n\n${titles.map(([t, body]) => `## ${t}\n\n${body}\n`).join('\n')}`
+  const card = ['[ui] A change', '**What:** x']
+  const bad = flowLine(report(61, 71, 70))
+  const good = flowLine(report(31, 62, 70))
+  assert.equal(auditLineFault(entry(card, ['Needs you', `- ${good}`])), null)
+  assert.equal(auditLineFault(entry(['Needs you', bad], card)), null)
+  assert.match(auditLineFault(entry(card, ['Needs you', bad])), /not the first section/)
+  assert.match(auditLineFault(entry(card, ['Needs you', `- look at this\n- ${good}`])), /does not start/)
+  assert.match(auditLineFault(entry(card)), /no Needs you/)
+
+  const dir = new URL('../devlog/entries/', import.meta.url)
+  for (const name of readdirSync(dir).filter((n) => /^DIGEST_\d{4}-\d\d-\d\d\.md$/.test(n) && n > 'DIGEST_2026-12-26.md')) {
+    assert.equal(auditLineFault(readFileSync(new URL(name, dir), 'utf8')), null, name)
+  }
 })
 
 test('the root script runs it, and an unknown argument is refused', () => {

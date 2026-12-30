@@ -19,7 +19,7 @@ import {
     type Card, type CombatEncounterState,
 } from '@mechanics';
 
-import { buildCombatViewModel, selectCombatLogHistory } from '../combat-encounter.engine';
+import { buildCombatViewModel, effectChipA11y, selectCombatLogHistory } from '../combat-encounter.engine';
 import { programHeadline, programFreeCell } from '../card-program.engine';
 import { realFightFixture, startRealFight } from '@/test-utils/realFight';
 
@@ -69,6 +69,11 @@ describe('program faces', () => {
         // A FREE line always wears a pill, so a damage-only line reads DEAL.
         expect(programFreeCell('DEAL 3')).toEqual({ keyword: 'DEAL', value: '3' });
         expect(programFreeCell('DEAL half the VITAE you lost this combat (max 10).')).toEqual({ keyword: 'DEAL', value: 'X' });
+    });
+
+    it('a HEAL multiple outranks the SACRIFICE that pays for it; a HEAL 1× copy does not', () => {
+        expect(programHeadline('SACRIFICE 4, HEAL 3× the VITAE you lost')).toEqual({ keyword: 'HEAL', value: 'varies' });
+        expect(programHeadline('SACRIFICE 4, HEAL 1× your INFERNO')).toEqual({ keyword: 'SACRIFICE', value: '4' });
     });
 
     it('a Global and a Curse wear their type tag; the hand card carries its play state', () => {
@@ -126,6 +131,11 @@ describe('the board reads the program ledger', () => {
         expect(chips.map((c) => c.glyph.label)).toContain('Leech');
         expect(chips.map((c) => c.glyph.label)).toContain('Tether');
         const one = chips.find((c) => c.glyph.label === 'Leech')!;
+        // TETHER's number is the turns it has left.
+        const tether = chips.find((c) => c.glyph.label === 'Tether')!;
+        const turns = Number(paidText(TETHER_CARD).match(/TETHER (\d+)/)![1]);
+        expect(tether.intensity).toBe(turns);
+        expect(effectChipA11y(tether)).toBe(`Tether, intensity ${turns}, drops by 1 each turn`);
         expect(one.intensity).toBeGreaterThan(0);
         expect(one.duration).toBe(0);
         // A second LEECH adds to the number.
