@@ -5,7 +5,6 @@
  */
 
 import React from 'react';
-import * as RN from 'react-native';
 import { BackHandler, StyleSheet, View } from 'react-native';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
@@ -318,6 +317,9 @@ describe('the way out beside the card', () => {
 });
 
 describe('a screen turned while the choice is open', () => {
+    // The module itself, as the sibling suites pin it: `import *` is a copy the board never reads.
+    // eslint-disable-next-line @typescript-eslint/no-require-imports
+    const RN = require('react-native') as Record<string, unknown>;
     const real = RN.useWindowDimensions;
     const screenIs = (width: number, height: number) => Object.defineProperty(RN, 'useWindowDimensions', {
         configurable: true, value: () => ({ width, height, scale: 2, fontScale: 1 }),
