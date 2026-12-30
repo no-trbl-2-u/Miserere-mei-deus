@@ -2918,4 +2918,11 @@
 - next: [loop-call] kept as it is, since a discarded Barnacle can be drawn again anyway. If T says skip it, filter Curses as 346.10 does for Rummage.
 - note 2026-12-30: looked at and left open: waits on T's word whether RETRIEVE skips Curses; kept as is by the loop-call
 
+### [ ] [loop-call] Sea and Shepherd's Boots: calls made where spec 347 is silent (347.2, 2026-12-30)
+- category: design
+- impact: 3
+- ease: 8
+- detail: the reveal hides the foe's name (it reads UNKNOWN) and still shows portrait, level and VITAE; armed "next ..." chips stay as the foe's counters; any rest pays off the Sea Boots' price, whichever pair is worn by then; a node whose pool can also open a hazard, rest or cache cannot be walked past; the camp's refusal reads "no upgrade tonight: the price of the Sea Boots".
+- next: T's call; change only what T names.
+
 ## Done
