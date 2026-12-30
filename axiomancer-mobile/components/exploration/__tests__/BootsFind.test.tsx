@@ -11,7 +11,7 @@ import { BOOTS_FINDINGS, BOOTS_PAIRS, wornBoots, type GameState } from '@mechani
 
 import { BootsFind } from '@/components/exploration/BootsFind';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
-import { BOOTS_OWN_NAME, bootsStripLabel } from '@/state/presenters/boots.copy';
+import { OWN_BOOTS_NAME, bootsStripLabel } from '@/state/presenters/boots.copy';
 import { createFixtureStore } from '@/test-utils/fixtureStore';
 
 function mountAt(node: string) {
@@ -49,6 +49,6 @@ describe('<BootsFind>', () => {
         fireEvent.press(screen.getByTestId('boots-strip'));
         fireEvent.press(screen.getByTestId('boots-take'));
         expect(wornBoots(state(handle))).toBe('sea');
-        expect(screen.getByText(bootsStripLabel(BOOTS_OWN_NAME))).toBeTruthy();
+        expect(screen.getByText(bootsStripLabel(OWN_BOOTS_NAME))).toBeTruthy();
     });
 });

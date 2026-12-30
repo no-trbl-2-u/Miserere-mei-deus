@@ -47,17 +47,20 @@ export interface CreateRestChoiceOptions {
     description?: string | null;
     /** The node's dream line for the night screen (ET1c). `null`/absent shows none. */
     dream?: string | null;
+    /** The Sea Boots' price: this camp offers no upgrade. */
+    upgradeBarred?: boolean;
 }
 
-function buildOffers(upgradableCount: number): RestChoiceOffer[] {
+function buildOffers(upgradableCount: number, barred: boolean): RestChoiceOffer[] {
+    const reason = barred
+        ? 'no upgrade tonight: the price of the Sea Boots'
+        : upgradableCount === 0 ? 'no card in the deck can take another upgrade' : null;
     return [
         { id: 'rest', cost: 0 },
         {
             id: 'upgrade',
             cost: 0,
-            ...(upgradableCount === 0
-                ? { disabledReason: 'no card in the deck can take another upgrade' }
-                : {}),
+            ...(reason ? { disabledReason: reason } : {}),
         },
     ];
 }
@@ -73,7 +76,7 @@ export function createRestChoiceSession(seed: SeedInput, opts: CreateRestChoiceO
         currency: opts.currency,
         deckCardIds: opts.deckCardIds.slice(),
         upgradableCardIds: upgradable,
-        offers: buildOffers(upgradable.length),
+        offers: buildOffers(upgradable.length, opts.upgradeBarred === true),
         description: opts.description?.trim() || null,
         dream: opts.dream?.trim() || null,
         outcome: null,

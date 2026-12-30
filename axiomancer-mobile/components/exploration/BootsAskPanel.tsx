@@ -1,0 +1,59 @@
+import React from 'react';
+import { Pressable, Text, View } from 'react-native';
+import { KitBackdrop } from '@/components/experience/KitBackdrop';
+import { INK_SOFT, VELLUM_INK, VELLUM_OXBLOOD } from '@/components/exploration/wildsInk';
+import { TYPE_ROLES } from '@/theme/axm';
+import { makeStyles } from '@/theme/runtime';
+import {
+    BOOTS_ASK_BACK, BOOTS_ASK_HEAD, BOOTS_ASK_USE, BOOTS_MISSED_HEAD, BOOTS_PRICE_HEAD,
+} from '@/state/presenters/boots.copy';
+import type { BootsAsk } from '@/state/presenters/boots.engine';
+
+interface BootsAskPanelProps {
+    ask: BootsAsk;
+    onUse: () => void;
+    onBack: () => void;
+}
+
+/** Asked before a pair is used: what it does, what it costs, what is missed. */
+export function BootsAskPanel({ ask, onUse, onBack }: BootsAskPanelProps) {
+    const styles = useStyles();
+    return (
+        <View style={styles.panel} testID="boots-ask">
+            <KitBackdrop piece="menu-panel-vellum" />
+            <Text style={styles.head}>{BOOTS_ASK_HEAD}</Text>
+            <Text style={styles.name}>{ask.name}</Text>
+            <Text style={styles.body}>{ask.benefit}</Text>
+            <Text style={styles.head}>{BOOTS_PRICE_HEAD}</Text>
+            <Text style={styles.cost} testID="boots-ask-price">{ask.price}</Text>
+            {ask.missed.length > 0 && (
+                <View testID="boots-ask-missed">
+                    <Text style={styles.head}>{BOOTS_MISSED_HEAD}</Text>
+                    {ask.missed.map((line) => <Text key={line} style={styles.cost}>{line}</Text>)}
+                </View>
+            )}
+            <View style={styles.actions}>
+                <Pressable onPress={onBack} accessibilityRole="button" testID="boots-ask-back" style={styles.button}>
+                    <KitBackdrop piece="action-button-vellum" />
+                    <Text style={styles.back}>{BOOTS_ASK_BACK}</Text>
+                </Pressable>
+                <Pressable onPress={onUse} accessibilityRole="button" testID="boots-ask-use" style={styles.button}>
+                    <KitBackdrop piece="action-button-vellum" />
+                    <Text style={styles.use}>{BOOTS_ASK_USE}</Text>
+                </Pressable>
+            </View>
+        </View>
+    );
+}
+
+const useStyles = makeStyles(() => ({
+    panel: { alignSelf: 'stretch', marginHorizontal: 8, marginBottom: 8, paddingHorizontal: 30, paddingVertical: 20 },
+    head: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: VELLUM_OXBLOOD, marginTop: 6 },
+    name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 16, color: VELLUM_INK },
+    body: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: INK_SOFT, marginTop: 2 },
+    cost: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 13, color: VELLUM_INK, marginTop: 2 },
+    actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 10 },
+    button: { minHeight: 36, minWidth: 92, paddingHorizontal: 24, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
+    back: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: 1, color: VELLUM_INK },
+    use: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: 1, color: VELLUM_OXBLOOD },
+}));

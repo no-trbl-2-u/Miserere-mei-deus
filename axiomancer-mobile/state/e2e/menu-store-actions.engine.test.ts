@@ -53,6 +53,13 @@ describe('hydrateStoreWithGameState', () => {
         expect(typeof state.save).toBe('function');
     });
 
+    it("does not carry the last run's boots into a save without any", () => {
+        const store = makeStore();
+        store.setState({ boots: { worn: 'sea', left: {}, used: [] } });
+        hydrateStoreWithGameState(store, savedState('Barefoot'));
+        expect(store.getState().boots).toBeUndefined();
+    });
+
     it('restores the engine RNG from the loaded state', () => {
         const store = makeStore();
         hydrateStoreWithGameState(store, savedState('Seeded', 1, 123456));

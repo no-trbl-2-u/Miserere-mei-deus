@@ -9,15 +9,16 @@
  * (Q5=B) — the screen renders locked nodes desaturated to convey state.
  */
 
-import type { GameState, GameStore, MapEventKind } from '@mechanics';
+import type { BootsId, GameState, GameStore, MapEventKind } from '@mechanics';
 import type { AppStore } from '../store';
-import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode, ENEMY_REGISTRY } from '@mechanics';
+import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode, ENEMY_REGISTRY, mapShowsEveryStop } from '@mechanics';
 
 import { readCurrentNodeId } from '../actions';
 import { getMapLayout, roadBends } from '@/state/exploration-maps';
 import type { MapSheet } from '@/state/exploration-maps';
 import { FALLBACK_SHEET, LEGACY_SHEET_SIZE } from '@/state/exploration-maps/sheet';
 import { freezeViewModel } from './freeze';
+import { bootsActsAt, bootsMarks } from './boots.engine';
 import { questHoldingRoad } from './quest-tracker.engine';
 import { anvilShortLine, bossDoorLine, nodePurseLine } from './node-confirm.copy';
 
@@ -97,6 +98,12 @@ export interface ExplorationNode {
      * included. Absent when the tap does something or names a blocked road.
      */
     outOfReach?: 'far' | 'no-road';
+    /** The pair worn, on the node underfoot only; absent in the penitent's own. */
+    wornBoots?: BootsId;
+    /** The pair left standing on this node. */
+    leftBoots?: BootsId;
+    /** True when the worn pair can act on this stop: the node glows. */
+    bootsActs?: boolean;
 }
 
 export interface ExplorationEdge {
@@ -701,6 +708,7 @@ const FALLBACK_VM: ExplorationViewModel = {
 // log's reference are part of the key.
 let _expWorldRef: unknown;
 let _expQuestsRef: unknown;
+let _expBootsRef: unknown;
 let _expCurrency: number | undefined;
 let _expLevel: number | undefined;
 let _expVm: ExplorationViewModel | null = null;
@@ -716,10 +724,11 @@ function readLevel(state: GameStore): number {
 export function selectExplorationViewModel(state: GameStore): ExplorationViewModel {
     const currency = readCurrency(state);
     const level = readLevel(state);
-    if (state.world === _expWorldRef && state.quests === _expQuestsRef && currency === _expCurrency && level === _expLevel && _expVm !== null) return _expVm;
+    if (state.world === _expWorldRef && state.quests === _expQuestsRef && state.boots === _expBootsRef && currency === _expCurrency && level === _expLevel && _expVm !== null) return _expVm;
     const vm = computeExplorationViewModel(state);
     _expWorldRef = state.world;
     _expQuestsRef = state.quests;
+    _expBootsRef = state.boots;
     _expCurrency = currency;
     _expLevel = level;
     _expVm = vm;
@@ -842,6 +851,9 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
         neighboursOf,
     );
 
+    const boots = bootsMarks(state, mapName);
+    const everyKind = mapShowsEveryStop(state);
+
     const nodes: ExplorationNode[] = def.nodes.map((eng) => {
         const meta = metaById.get(eng.id)!;
         const nodeKind = classifyNode(eng.id, currentNodeId, spent, reachable);
@@ -865,7 +877,10 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             walkable: legal.includes(eng.id),
             actsAgain: actsAgain.has(eng.id),
             blockedBy: heldBy,
-            showKind: kindShown.has(eng.id),
+            showKind: everyKind || kindShown.has(eng.id),
+            ...(eng.id === currentNodeId && boots.worn !== null ? { wornBoots: boots.worn } : {}),
+            ...(boots.left.has(eng.id) ? { leftBoots: boots.left.get(eng.id) } : {}),
+            ...(boots.worn !== null && !spent.has(eng.id) && bootsActsAt(state, eng.id) ? { bootsActs: true } : {}),
             ...(farWalk.has(eng.id) && nodeKind === 'completed' ? { farWalk: farWalk.get(eng.id) } : {}),
             ...(walkedOff ? { outOfReach: 'no-road' as const } : {}),
             ...(unreached ? { outOfReach: walkReach.has(eng.id) ? 'far' as const : 'no-road' as const } : {}),

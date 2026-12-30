@@ -116,6 +116,8 @@ export interface BootsState {
     left: Partial<Record<string, BootsId>>;
     /** Once-a-map uses spent, keyed `<pair>:<map>`. A swap never refills one. */
     used: readonly string[];
+    /** The Sea Boots' price is still owed: the next camp offers no upgrade. */
+    campOwed?: boolean;
 }
 
 /** A pair standing on a node. */
@@ -171,9 +173,9 @@ export function hasComeByBoots(state: Pick<GameState, 'boots'>, pair: BootsPairI
 
 /** Puts `boots` on at the player's node and stands the pair taken off there. */
 function changeAt<S extends Pick<GameState, 'boots' | 'world'>>(state: S, boots: BootsId): S {
-    const { worn, left, used } = bootsOf(state);
+    const { worn, left, ...rest } = bootsOf(state);
     const { name, currentNode } = state.world.currentMap;
-    return { ...state, boots: { worn: boots, left: { ...left, [nodeKey(name, currentNode)]: worn }, used } };
+    return { ...state, boots: { worn: boots, left: { ...left, [nodeKey(name, currentNode)]: worn }, ...rest } };
 }
 
 /** Swaps the worn pair for the one standing on the player's node. Same reference when none stands there. */

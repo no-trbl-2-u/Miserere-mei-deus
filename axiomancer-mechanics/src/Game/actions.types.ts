@@ -93,4 +93,6 @@ export type GameAction =
     /** A pair handed over by a visitor (`wearBoots`). */
     | { type: 'WEAR_BOOTS';      payload: { pair: BootsPairId } }
     /** Spends this map's use of the worn pair (`spendBootsUse`). */
-    | { type: 'SPEND_BOOTS_USE'; payload: { pair: BootsPairId } };
+    | { type: 'SPEND_BOOTS_USE'; payload: { pair: BootsPairId } }
+    /** The Sea Boots walk past the fight underfoot (`walkPast`). */
+    | { type: 'WALK_PAST' };

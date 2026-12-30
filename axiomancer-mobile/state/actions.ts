@@ -454,6 +454,8 @@ export interface AppActions {
      * boss encounters never surface it.
      */
     fleeEncounter: () => void;
+    /** The Sea Boots walk past the fight underfoot (engine `walkPast`). */
+    walkPast: () => void;
     /** Clear the pending event without dispatching any engine call. */
     dismissEvent: () => void;
     /**
@@ -962,6 +964,10 @@ export function createAppActions(store: AppStore): AppActions {
             resolveCurrentMapEventAction(store, sourceNodeType, staged),
         pickEventChoice: (choiceId) => pickEventChoiceAction(store, choiceId),
         fleeEncounter: () => fleeEncounterAction(store),
+        walkPast: () => {
+            (store.getState() as unknown as { walkPast: () => void }).walkPast();
+            clearEventSlice(store);
+        },
         dismissEvent: () => dismissEventAction(store),
         continueToNode: () => continueToNodeAction(store),
         beginHazard: (options) => beginHazardAction(store, options),
