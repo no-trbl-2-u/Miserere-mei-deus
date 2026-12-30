@@ -7,7 +7,7 @@
 import {
     BOOTS_FINDINGS, BOOTS_PAIRS, ENEMY_REGISTRY, bootsAt, canWalkPast, carrierCounters, gamblerCanRethrow,
     lamplighterSees, passBootsCanSpare, patronBootsFee, wardenBootsCanRest,
-    leftBoots, walkPastTerms, wornBoots,
+    hasComeByBoots, leftBoots, walkPastTerms, wornBoots,
     confirmHazardPuzzle, hazardPuzzleOutcome, hazardPuzzleOutcomeInBoots,
     type BootsId, type BootsPairId, type GameState, type HazardPuzzleLayout, type HazardPuzzleSession, type MapName,
 } from '@mechanics';
@@ -25,12 +25,26 @@ export interface BootsMarks {
     left: ReadonlyMap<string, BootsId>;
 }
 
-export function bootsMarks(state: Pick<GameState, 'boots'>, map: MapName): BootsMarks {
+/**
+ * `visited` names the stops the player has reached on `map`: a laid pair still
+ * standing where it was first found is marked there too, and never on a stop
+ * not yet reached (the finding is made on arrival).
+ */
+export function bootsMarks(
+    state: Pick<GameState, 'boots'>,
+    map: MapName,
+    visited: ReadonlySet<string> = new Set(),
+): BootsMarks {
     const worn = wornBoots(state);
-    return {
-        worn: worn === 'own' ? null : worn,
-        left: new Map(leftBoots(state).filter((b) => b.map === map).map((b) => [b.nodeId, b.boots])),
-    };
+    const left = new Map<string, BootsId>();
+    for (const pair of Object.values(BOOTS_PAIRS)) {
+        const { source } = pair;
+        if (!pair.laid || source.kind !== 'node' || source.map !== map) continue;
+        if (!visited.has(source.nodeId) || hasComeByBoots(state, pair.id)) continue;
+        left.set(source.nodeId, pair.id);
+    }
+    for (const b of leftBoots(state)) if (b.map === map) left.set(b.nodeId, b.boots);
+    return { worn: worn === 'own' ? null : worn, left };
 }
 
 /** A stop as the map knows it: its kind, and whether the player has spent it. */

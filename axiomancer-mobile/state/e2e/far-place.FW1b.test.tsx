@@ -154,12 +154,14 @@ describe('A9: every place\'s spoken label agrees with its tap', () => {
     it.each(cases)('%s', (_name, from, walked) => {
         const store = storeAt(from, walked);
         const tree = mountExploration(store);
-        const quietBack = (id: string) => /, a road back$/.test(tree.getByTestId(`node-${id}`).props.accessibilityLabel as string);
+        // A pair left standing on a stop adds ', <pair> left here' after the road words.
+        const bare = (label: string) => label.replace(/, [^,]+ left here$/, '');
+        const quietBack = (id: string) => /, a road back$/.test(bare(tree.getByTestId(`node-${id}`).props.accessibilityLabel as string));
         const moves = ALL_IDS.filter(quietBack);
         // Every tap that only answers, or only opens its panel, on one map.
         for (const id of ALL_IDS.filter((n) => !moves.includes(n))) {
             const said = tap(tree, id);
-            const { label } = said;
+            const label = bare(said.label);
             expect({ id, at: at(store) }).toEqual({ id, at: from });
             expect({ id, far: said.far }).toEqual({ id, far: /, too far$/.test(label) });
             expect({ id, noRoad: said.noRoad }).toEqual({ id, noRoad: /, no road$/.test(label) });
