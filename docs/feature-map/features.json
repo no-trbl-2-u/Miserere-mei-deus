@@ -3290,6 +3290,12 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Game",
+      "file": "axiomancer-mechanics/src/World/boots.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Game",
       "file": "axiomancer-mechanics/src/World/dialogue.runtime.ts"
     },
     {

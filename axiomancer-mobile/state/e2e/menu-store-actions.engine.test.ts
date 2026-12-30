@@ -53,6 +53,13 @@ describe('hydrateStoreWithGameState', () => {
         expect(typeof state.save).toBe('function');
     });
 
+    it("does not carry the last run's boots into a save without any", () => {
+        const store = makeStore();
+        store.setState({ boots: { worn: 'sea', left: {}, used: [] } });
+        hydrateStoreWithGameState(store, savedState('Barefoot'));
+        expect(store.getState().boots).toBeUndefined();
+    });
+
     it('does not carry an open night visit into a run that has none', () => {
         const store = makeStore();
         store.setState({ visitors: { met: ['bearer'], nights: 1, villageNights: {}, boots: [] } });
