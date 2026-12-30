@@ -30,7 +30,7 @@ import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, programDiscardOptions, secondDieOffer, resolveThreatPhase,
     startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll, payOffBarnacle, BARNACLE_ID,
     getFloatingDiceColors, unbrokenPayoutEvents,
-    buildCombatDeck, buildCombatSummary,
+    buildCombatDeck, buildCombatSummary, emptyNextFight,
     getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled,
     type CombatEncounterState, type CombatOutcome, type Character, type Enemy, type CombatEvent,
     type Equipment, type GameState, type PlayLogUiEventKind,
@@ -472,6 +472,15 @@ export function CombatEncounterPanel({
         // eslint-disable-next-line react-hooks/exhaustive-deps
         [],
     );
+    // The fight has taken what waited for it: empty the save's field, so the
+    // fight after this one has none of it.
+    useEffect(() => {
+        if (!persistOutcome) return;
+        store.setState((s) => {
+            const held = (s as unknown as GameState).player;
+            return held?.nextFight ? { player: emptyNextFight(held) } : {};
+        });
+    }, [persistOutcome, store]);
 
     const live = state ?? initial;
     // The foe's DANGER names show only once the player has seen them fire: the
