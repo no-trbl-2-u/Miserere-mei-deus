@@ -161,12 +161,16 @@ settle by union. This run uses **Read and Edit only** (no shell):
 
 1. For each file `git` reported conflicted (the workflow lists them in
    the prompt), read it and resolve every `<<<<<<<` / `=======` /
-   `>>>>>>>` block so both sides' intent survives. Where both sides
-   changed the same logic and one must lose, keep `main`'s side and
-   say which hunk in your final message.
-2. Leave no marker behind. Do not edit any file the prompt did not
-   list. The workflow commits and pushes after you exit, and fails
-   if a marker remains.
+   `>>>>>>>` block so both sides' intent survives. The upper half is
+   this PR's work: never drop it to keep `main`'s half. When both
+   sides edited one line, write one line that carries both edits.
+   When they truly cannot both hold, leave that block's markers in
+   place and say which one in your final message: a person settles it.
+2. Do not edit any file the prompt did not list. The workflow commits
+   and pushes after you exit. It pushes nothing, and says why on the
+   PR, when a marker remains, when the PR's side of a conflict is gone
+   from the file (`scripts/merge-losses.mjs`), or when a test the PR
+   adds or edits fails on the merged tree.
 
 ## 4. Hard rules
 

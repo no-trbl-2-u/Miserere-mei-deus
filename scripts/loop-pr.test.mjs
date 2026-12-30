@@ -354,10 +354,10 @@ test('the one gh pr merge is --auto, in the merge job, gated on the scripted dec
   const merging = steps.filter((s) => /gh pr merge/.test(code(s)))
   assert.equal(merging.length, 1, 'exactly one merging step')
   const [s] = merging
-  assert.match(code(s), /gh pr merge "\$PR" --repo "\$GH_REPO" --auto --merge --match-head-commit "\$HEAD_SHA"/, 'auto, merge commit, pinned to the reviewed head')
+  assert.match(code(s), /\n\s+auto=--auto\n[^\n]*\n\s+until [^\n]*gh pr merge "\$PR" --repo "\$GH_REPO" \$auto --merge --match-head-commit "\$HEAD_SHA"/, 'auto first, merge commit, pinned to the reviewed head')
   assert.match(s, /\n\s+if: steps\.decide\.outputs\.go == 'true'/, 'gated on the decision')
-  assert.equal((code(s).match(/gh pr merge [^\n]*--match-head-commit "\$HEAD_SHA"/g) ?? []).length, 2, 'the plain retry is pinned to the same head')
-  assert.match(code(s), /gh pr merge[^\n]*\n\s+fi\n[^\n]*gh pr comment "\$PR"[^\n]*pr-merge\.mjs audit/, 'the audit comment follows the merge call, never precedes it')
+  assert.equal((code(s).match(/gh pr merge/g) ?? []).length, 1, 'one call, so every retry is pinned to the same head')
+  assert.match(code(s), /\n\s+done\n[^\n]*gh pr comment "\$PR"[^\n]*pr-merge\.mjs audit/, 'the audit comment follows the merge call, never precedes it')
   const mj = job(review, 'merge')
   assert.ok(mj, 'merge job present')
   assert.match(mj, /- uses: actions\/checkout@v4\n\s+with:\n\s+ref: main\n\s+sparse-checkout: scripts/, 'the merge job runs main\'s scripts, never the PR\'s')
@@ -383,10 +383,10 @@ test('a refused --auto merges plainly only when the checks have already ended, a
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'merge-step-'))
   const calls = path.join(dir, 'calls')
   // A `gh` that logs its call and refuses `--auto` with the words in $REFUSAL.
-  fs.writeFileSync(path.join(dir, 'gh'), '#!/bin/bash\necho "$*" >> "$CALLS"\nif [[ "$*" == *--auto* && -n "$REFUSAL" ]]; then echo "$REFUSAL" >&2; exit 1; fi\nif [[ "$*" == *"pr merge"* && "$*" != *--auto* && -n "$PLAIN_FAILS" ]]; then echo "plain merge refused" >&2; exit 1; fi\n', { mode: 0o755 })
-  const run = (refusal, plainFails = '') => {
+  fs.writeFileSync(path.join(dir, 'gh'), '#!/bin/bash\necho "$*" >> "$CALLS"\nif [[ "$*" == *"pr merge"* && "$(grep -c "pr merge" "$CALLS")" -le "$BUSY" ]]; then echo "GraphQL: Base branch was modified. Review and try the merge again. (mergePullRequest)" >&2; exit 1; fi\nif [[ "$*" == *--auto* && -n "$REFUSAL" ]]; then echo "$REFUSAL" >&2; exit 1; fi\nif [[ "$*" == *"pr merge"* && "$*" != *--auto* && -n "$PLAIN_FAILS" ]]; then echo "plain merge refused" >&2; exit 1; fi\n', { mode: 0o755 })
+  const run = (refusal, plainFails = '', busy = '0') => {
     fs.writeFileSync(calls, '')
-    const r = spawnSync('bash', ['-e', '-c', script], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, CALLS: calls, REFUSAL: refusal, PLAIN_FAILS: plainFails, PR: '7', GH_REPO: 'o/r', HEAD_SHA: 'a'.repeat(40), GITHUB_RUN_ID: '1' } })
+    const r = spawnSync('bash', ['-e', '-c', script], { cwd: ROOT, encoding: 'utf8', env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, CALLS: calls, REFUSAL: refusal, PLAIN_FAILS: plainFails, BUSY: busy, MERGE_RETRY_SECONDS: '0', PR: '7', GH_REPO: 'o/r', HEAD_SHA: 'a'.repeat(40), GITHUB_RUN_ID: '1' } })
     const merges = fs.readFileSync(calls, 'utf8').split('\n').filter((l) => l.startsWith('pr merge'))
     return { status: r.status, auto: merges.map((l) => l.includes('--auto')), commented: fs.readFileSync(calls, 'utf8').includes('pr comment') }
   }
@@ -395,6 +395,10 @@ test('a refused --auto merges plainly only when the checks have already ended, a
   assert.deepEqual(run('GraphQL: Pull request Pull request is in clean status (enablePullRequestAutoMerge)'), { status: 0, auto: [true, false], commented: true })
   assert.deepEqual(run('GraphQL: Pull request Pull request is in unstable status', '1'), { status: 1, auto: [true, false], commented: false }, 'a failing plain retry fails the step')
   assert.deepEqual(run('GraphQL: Head branch was modified. Review and try the merge again.'), { status: 1, auto: [true], commented: false })
+  // Another PR merged in the same moment (#2502): asked again on the same head, three times at most.
+  assert.deepEqual(run('', '', '2'), { status: 0, auto: [true, true, true], commented: true })
+  assert.deepEqual(run('', '', '9'), { status: 1, auto: [true, true, true, true], commented: false }, 'a base that never settles fails the step')
+  assert.deepEqual(run('GraphQL: Pull request is in clean status', '', '1'), { status: 0, auto: [true, true, false], commented: true }, 'a retry can still find the checks ended')
 })
 
 test('the merge job checks the merged tree after the decision and before the merge, with main\'s scripts only (MD1c)', () => {
@@ -413,7 +417,7 @@ test('the merge job checks the merged tree after the decision and before the mer
   assert.match(checkout, /ref: main\n\s+path: tree\n\s+fetch-depth: 0/, 'a full checkout of main, beside the sparse one')
   assert.match(mj, /id: tree\n\s+if: steps\.decide\.outputs\.go == 'true'/, 'a hold never reaches the tree check')
   assert.match(mj, /run: node tree\/scripts\/pr-merge\.mjs tree --pr "\$PR" --head "\$HEAD_SHA"/, 'main\'s script, on the tree check')
-  assert.match(mj, /if: steps\.decide\.outputs\.go == 'true' && steps\.tree\.outputs\.go == 'true'\n\s+run: \|\n(\s+#[^\n]*\n)*\s+if ! out="\$\(gh pr merge/, 'the merge needs both')
+  assert.match(mj, /if: steps\.decide\.outputs\.go == 'true' && steps\.tree\.outputs\.go == 'true'\n\s+run: \|\n(\s+#[^\n]*\n)*\s+auto=--auto\n\s+tries=0\n\s+until out="\$\(gh pr merge/, 'the merge needs both')
   // The merged tree's plan/ is data for main's lints; no step runs the PR's own lints or tests.
   assert.doesNotMatch(code(mj), /npm (ci|test|run)|node --test|scripts\/check-/, 'no step runs the PR\'s lints')
   const decideOnly = code(read('scripts/pr-merge.mjs')).match(/export function mergeWanted[\s\S]*?\n}\n/)[0]
