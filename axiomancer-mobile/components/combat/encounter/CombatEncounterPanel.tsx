@@ -30,10 +30,11 @@ import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, programDiscardOptions, secondDieOffer, resolveThreatPhase,
     startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll, payOffBarnacle, BARNACLE_ID,
     getFloatingDiceColors, unbrokenPayoutEvents,
-    buildCombatDeck, buildCombatSummary, emptyNextFight,
+    buildCombatDeck, buildCombatSummary,
     getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled,
     type CombatEncounterState, type CombatOutcome, type Character, type Enemy, type CombatEvent,
     type Equipment, type GameState, type PlayLogUiEventKind,
+    emptyNextFight,
 } from '@mechanics';
 
 import { CardKeywordLedger, ledgerMaxHeight } from '@/components/card/CardKeywordLedger';
