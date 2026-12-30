@@ -72,6 +72,8 @@ export default function VillageRestScreen() {
                         onPress={() => {
                             const result = actions.restAtVillage();
                             setScarMended(result.ok && result.scarMended > 0);
+                            // Someone came: the panel says what the night did.
+                            if (result.ok && result.visited) return setNote(null);
                             setNote(result.ok ? villageCounterNote('Rested', result.spent) : villageRefusalNote(result.refusal));
                         }}
                         accessibilityLabel={

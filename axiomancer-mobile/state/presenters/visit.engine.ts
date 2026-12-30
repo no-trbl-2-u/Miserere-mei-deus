@@ -1,0 +1,118 @@
+/**
+ * Night visit presenter: the open visit (`World/RestVisit`) as a render-ready
+ * view-model. Pure: no store writes, no rolls, no rules.
+ */
+
+import { buildCombatDeck, equipmentLibrary, getCardById, openRestVisit, visitorsFor } from '@mechanics';
+import type {
+    Character,
+    DieGearColor,
+    VisitAnswerId,
+    VisitChip,
+    VisitorState,
+    WorldState,
+} from '@mechanics';
+
+import { cardUpgradeRowsVM, type CardUpgradeRowVM } from './card-upgrade.engine';
+import * as copy from './visit.copy';
+
+export type VisitAskVM =
+    /** The reward draft: one card of the offer, or none. */
+    | { kind: 'free-card'; cardIds: readonly string[] }
+    | { kind: 'remove-card'; cards: readonly { cardId: string; name: string; count: number }[] }
+    | { kind: 'upgrade'; rows: readonly CardUpgradeRowVM[] }
+    | { kind: 'die'; dice: readonly { die: DieGearColor; label: string }[] }
+    | { kind: 'sale'; name: string; price: number };
+
+export interface VisitVM {
+    name: string;
+    arriving: string;
+    /** Null until answered. */
+    answered: { line: string; chips: readonly string[] } | null;
+    answers: readonly { id: VisitAnswerId; label: string }[];
+    ask: VisitAskVM | null;
+}
+
+export interface VisitSelectorState {
+    visitors?: VisitorState;
+    world?: WorldState | null;
+    player?: Character | null;
+}
+
+function openVisit(state: VisitSelectorState) {
+    const map = state.world?.currentMap?.name;
+    return map ? openRestVisit({ visitors: state.visitors }, visitorsFor(map)) : null;
+}
+
+/** True while someone is at the bedside and the visit has not been closed. */
+export function selectHasOpenVisit(state: object): boolean {
+    return openVisit(state as VisitSelectorState) !== null;
+}
+
+const cardName = (id: string): string => getCardById(id)?.name ?? id;
+const itemName = (id: string): string => equipmentLibrary.find((e) => e.id === id)?.name ?? id;
+const dieName = (die: DieGearColor): string => die.toUpperCase();
+
+export function visitChipLine(chip: VisitChip): string {
+    const card = chip.cardId ? cardName(chip.cardId) : '';
+    const item = chip.itemId ? itemName(chip.itemId) : '';
+    const amount = chip.amount ?? 0;
+    switch (chip.kind) {
+        case 'heal': return copy.visitHealChip(amount);
+        case 'free-card': return copy.visitGainedChip(card);
+        case 'remove-card': return copy.visitRemovedChip(card);
+        case 'lose-card': return copy.visitLostChip(card);
+        case 'upgrade': return copy.visitUpgradedChip(card);
+        case 'lose-upgrade': return copy.visitDowngradedChip(card);
+        case 'curse-die': return copy.visitCursedChip(dieName(chip.die!));
+        case 'hone-die': return copy.visitHonedChip(dieName(chip.die!));
+        case 'next-fight': return copy.visitNextFightChip(chip.effect!, amount);
+        case 'shillings': return copy.visitShillingsChip(amount, chip.gained);
+        case 'flask': return copy.visitFlaskChip(amount || 1);
+        case 'fight': return copy.VISIT_FIGHT_CHIP;
+        case 'equipment':
+        case 'boots': return chip.gained ? copy.visitGainedChip(item) : copy.visitLostChip(item);
+    }
+}
+
+function askVM(state: VisitSelectorState, visit: NonNullable<ReturnType<typeof openVisit>>): VisitAskVM | null {
+    const ask = visit.visit.answered?.ask;
+    const player = state.player;
+    if (!ask || !player) return null;
+    const cardIds = ask.cardIds ?? [];
+    const deck = buildCombatDeck(player);
+    if (ask.price !== undefined) {
+        const name = ask.itemId ? itemName(ask.itemId) : copy.visitFlaskName(1);
+        return { kind: 'sale', name, price: ask.price };
+    }
+    if (ask.dice) return { kind: 'die', dice: ask.dice.map((die) => ({ die, label: dieName(die) })) };
+    if (ask.kind === 'free-card') return { kind: 'free-card', cardIds };
+    if (ask.kind === 'remove-card') {
+        return {
+            kind: 'remove-card',
+            cards: cardIds.map((cardId) => ({
+                cardId,
+                name: cardName(cardId),
+                count: deck.filter((id) => id === cardId).length,
+            })),
+        };
+    }
+    return { kind: 'upgrade', rows: cardUpgradeRowsVM(player, cardIds, deck) };
+}
+
+export function selectVisitVM(state: VisitSelectorState): VisitVM | null {
+    const open = openVisit(state);
+    if (!open) return null;
+    const { visit, visitor, night } = open;
+    const answered = visit.answered;
+    const outcome = answered
+        ? [night.answers[answered.answer]].flat().find((o) => o.id === answered.outcomeId)
+        : undefined;
+    return {
+        name: visitor.name,
+        arriving: night.arriving,
+        answered: answered ? { line: outcome?.line ?? '', chips: answered.chips.map(visitChipLine) } : null,
+        answers: copy.VISIT_ANSWER_ORDER.map((id) => ({ id, label: copy.VISIT_ANSWER_LABEL[id] })),
+        ask: askVM(state, open),
+    };
+}

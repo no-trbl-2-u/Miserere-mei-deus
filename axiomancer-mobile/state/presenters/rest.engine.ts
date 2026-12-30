@@ -151,15 +151,20 @@ export function selectRestVM(
 
     const upgrade = s.phase !== 'upgrade-pick' ? null : cardUpgradeRowsVM(state.player, s.upgradableCardIds, s.deckCardIds);
 
+    // A visited night is already written: the player is the truth, and the
+    // panel has shown what the night changed.
+    const night = state.rest?.night;
+    const live = night ? state.player : null;
+
     const outcome: RestChoiceOutcomeVM | null = s.outcome === null ? null : {
         chosen: s.outcome.chosen,
         label: REST_CHOICE_OFFER_LABEL[s.outcome.chosen],
-        healed: s.outcome.healed,
+        healed: night ? 0 : s.outcome.healed,
         upgraded: s.outcome.upgradedCardId === null || s.outcome.upgradedToCardId === null ? null : {
             fromName: cardName(s.outcome.upgradedCardId),
             toName: cardName(s.outcome.upgradedToCardId),
         },
-        eliteReturns: eliteReturnLines(state.world),
+        eliteReturns: night ? night.eliteReturns : eliteReturnLines(state.world),
     };
 
     return {
@@ -167,9 +172,9 @@ export function selectRestVM(
         phase: s.phase,
         // The readout follows the settled ledger, not the
         // pre-choice snapshot.
-        health: restDisplayHealth(s.health, s.maxHealth, s.outcome),
-        maxHealth: s.maxHealth,
-        currency: s.currency,
+        health: live ? live.health : restDisplayHealth(s.health, s.maxHealth, s.outcome),
+        maxHealth: live?.maxHealth ?? s.maxHealth,
+        currency: live?.currency ?? s.currency,
         offers,
         upgrade,
         outcome,
