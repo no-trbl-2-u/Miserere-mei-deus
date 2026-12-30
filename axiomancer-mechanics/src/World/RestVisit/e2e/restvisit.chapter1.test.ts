@@ -6,7 +6,11 @@
 import { describe, expect, it } from 'vitest';
 
 import { createNewGameState } from '../../../Game/game.reducer';
-import { answerRestVisit, pickInRestVisit, rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost, type VisitorState } from '..';
+import {
+    answerRestVisit, pickInRestVisit, rollRestVisit, visitorsFor, VISIT_RESULT_HANDLERS,
+    type VisitAnswerId, type VisitOutcome, type VisitResult, type VisitResultHandlers, type VisitResultKind,
+    type Visitor, type VisitHost, type VisitorState,
+} from '..';
 
 const ROSTER = visitorsFor('breakwater');
 
@@ -131,6 +135,52 @@ describe('Chapter 1 night visitors', () => {
             }
         }
         expect(stuck).toEqual([]);
+    });
+
+    /** Every handler succeeds and records its kind. */
+    function recording(ran: string[], cannot?: VisitResultKind): VisitResultHandlers {
+        return Object.fromEntries(Object.keys(VISIT_RESULT_HANDLERS).map(kind => [kind, (state: VisitHost) => {
+            if (kind === cannot) return { status: 'cannot' };
+            ran.push(kind);
+            return { status: 'done', state, chips: [] };
+        }])) as VisitResultHandlers;
+    }
+
+    function answered(v: Visitor, answer: VisitAnswerId, seed: number, handlers: VisitResultHandlers) {
+        const nodeId = v.kind === 'common' ? 'bw-t4' : v.nodeId;
+        const open = { visitorId: v.id, nodeId, night: 0, seed, healAmount: 5, price: 0 };
+        const visitors: VisitorState = { met: [], nights: 1, villageNights: {}, boots: [], open };
+        const state = answerRestVisit({ ...createNewGameState(), visitors }, ROSTER, answer, handlers,
+            () => ({ healShare: 1, results: [], own: true }));
+        return state.visitors!.open!.answered!;
+    }
+
+    it('runs each of an answer\'s two outcomes about half the time, with exactly its own results', () => {
+        const SEEDS = 600;
+        for (const v of ROSTER) {
+            for (const answer of ['rest', 'attack', 'greet'] as const) {
+                const both = v.nights[0]!.answers[answer] as readonly VisitOutcome[];
+                const count = new Map<string, number>();
+                for (let seed = 0; seed < SEEDS; seed++) {
+                    const ran: string[] = [];
+                    const { outcomeId } = answered(v, answer, seed, recording(ran));
+                    count.set(outcomeId, (count.get(outcomeId) ?? 0) + 1);
+                    expect(ran).toEqual(both.find(o => o.id === outcomeId)!.results.map(r => r.kind));
+                }
+                expect(count.size).toBe(2);
+                for (const n of count.values()) expect(Math.abs(n / SEEDS - 0.5)).toBeLessThan(0.08);
+            }
+        }
+    });
+
+    it('shows a second result\'s own line in place of the outcome\'s', () => {
+        const offering = ROSTER[0]!;
+        const lines = new Set<string | undefined>();
+        for (let seed = 0; seed < 20; seed++) {
+            const result = answered(offering, 'rest', seed, recording([], 'lose-card'));
+            if (result.outcomeId === 'takes') lines.add(result.line);
+        }
+        expect([...lines]).toEqual([expect.stringContaining('She takes coin from your purse instead')]);
     });
 
     it('draws a common visitor in a village whose own visitor is not written', () => {
