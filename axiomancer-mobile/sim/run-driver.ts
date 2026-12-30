@@ -85,6 +85,9 @@ export interface RunResult {
     readonly currency: number;
     /** How often the worn pair acted: its once-a-map uses, both-offer caches and camp purchases. */
     readonly bootsActs: number;
+    /** Sea Boots walks, and what they paid (purse, level and XP together). */
+    readonly walks: number;
+    readonly walkPay: number;
     /** The level at the first fight with the boss; null if never met. */
     readonly levelAtLord: number | null;
     /** Nights slept where someone could come. */
@@ -262,12 +265,20 @@ function takeRoad(store: AppStore, actions: AppActions, policy: RunPolicy, step:
  * One step: answer whatever is open, else spend a point, resolve an owed
  * arrival or walk a road.
  */
-function step(store: AppStore, actions: AppActions, policy: RunPolicy, tally: Tally, tap: EventTap, n: number): void {
+function step(
+    store: AppStore,
+    actions: AppActions,
+    policy: RunPolicy,
+    tally: Tally,
+    tap: EventTap,
+    n: number,
+    walkedIsDone: boolean,
+): void {
     const s = store.getState();
     if (resolveItemReward(store, policy)) return;
     if ((s.quest?.cardOffers.length ?? 0) > 0 && resolveQuest(store, actions, policy)) return;
     if (resolveHazard(store, actions, policy, tally.hazard)) return;
-    if (useBoots(store, actions, policy, tally.boots)) return;
+    if (useBoots(store, actions, policy, tally.boots, walkedIsDone)) return;
     // The visit panel stands in front of the rest and the village; its fight comes before the road.
     if (resolveVisit(store, actions, policy, tally.visits)) return;
     if ((s as unknown as GameState).visitors?.fight && !s.currentEncounter && actions.beginVisitFight()) {
@@ -339,6 +350,8 @@ function summarize(
         nightsSlept: (end as unknown as GameState).visitors?.nights ?? 0,
         visits: [...tally.visits],
         bootsActs: ((end as unknown as GameState).boots?.used.length ?? 0) + tally.boots.bothCaches + tally.boots.campBuys,
+        walks: tally.boots.walks,
+        walkPay: tally.boots.walkPay,
         levelAtLord: tally.boss.level ?? null,
         nodesResolved: tally.nodesResolved,
         steps,
@@ -423,7 +436,7 @@ function playOn(store: AppStore, tap: EventTap, options: PlayRunOptions, maxStep
             const purseBefore = s.player?.currency ?? 0;
             const bookedBefore = spentTotal(tally.money);
             try {
-                step(store, actions, policy, tally, tap, n);
+                step(store, actions, policy, tally, tap, n, options.tuning?.walkedIsDone === true);
                 // A death's step is not a spend: the run's purse ends with it.
                 const after = store.getState();
                 if (after.runOver !== true) bookStep(tally.money, purseBefore, after.player?.currency ?? 0, bookedBefore);

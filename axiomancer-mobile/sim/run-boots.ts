@@ -11,6 +11,7 @@ import {
     canWalkPast,
     carrierCounters,
     getRng,
+    markNodeConsumed,
     wardenBootsCanRest,
     type BootsId,
     type GameState,
@@ -23,6 +24,9 @@ import type { AppStore } from '@/state/store';
 /** What the pair did over a run. */
 export interface BootsLog {
     walked: Set<string>;
+    /** Walks past, and what the purse, the level and the XP moved by across them (0 unless a walk pays). */
+    walks: number;
+    walkPay: number;
     bothCaches: number;
     campBuys: number;
     /** Camp sessions whose counters were already visited. */
@@ -30,7 +34,7 @@ export interface BootsLog {
 }
 
 export function emptyBootsLog(): BootsLog {
-    return { walked: new Set(), bothCaches: 0, campBuys: 0, shopped: new WeakSet() };
+    return { walked: new Set(), walks: 0, walkPay: 0, bothCaches: 0, campBuys: 0, shopped: new WeakSet() };
 }
 
 const gameOf = (store: AppStore): GameState => store.getState() as unknown as GameState;
@@ -58,13 +62,32 @@ export function holdBoots(store: AppStore, pair: BootsId): () => void {
 }
 
 /** The pair's own move before the step's screens. True when it made one. */
-export function useBoots(store: AppStore, actions: AppActions, policy: RunPolicy, log: BootsLog): boolean {
+export function useBoots(
+    store: AppStore,
+    actions: AppActions,
+    policy: RunPolicy,
+    log: BootsLog,
+    walkedIsDone = false,
+): boolean {
     const state = gameOf(store);
     const s = store.getState();
     if (s.event?.pending?.event.kind === 'encounter' && canWalkPast(state)) {
         log.walked.add(state.world.currentMap.currentNode);
+        const paid = (): number => {
+            const p = gameOf(store).player;
+            return p.currency + p.level + p.experience;
+        };
+        const before = paid();
         store.getState().walkPast();
         actions.dismissEvent();
+        log.walks++;
+        log.walkPay += paid() - before;
+        // The control run: the walked node counts as done, so the roads are chosen as if it was fought.
+        if (walkedIsDone) {
+            const world = gameOf(store).world;
+            const currentMap = markNodeConsumed(world.currentMap, world.currentMap.currentNode);
+            store.setState({ world: { ...world, currentMap } } as never);
+        }
         return true;
     }
     if (s.cache?.session?.phase === 'offer' && s.cache.session.bothFee != null) {

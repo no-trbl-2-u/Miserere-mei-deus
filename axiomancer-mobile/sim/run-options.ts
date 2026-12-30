@@ -50,6 +50,8 @@ export interface RunTuning {
     readonly alwaysSleep?: boolean;
     /** The pair worn from the start to the end of the run (`own`: the penitent's own). */
     readonly boots?: string;
+    /** A node the Sea Boots walked past counts as done: the fight is skipped for good and the route is unchanged. */
+    readonly walkedIsDone?: boolean;
 }
 
 /** The four lane bots and the Wanderer, what `--policy lanes` plays. */
@@ -62,7 +64,7 @@ export function isTuned(tuning: RunTuning | undefined): tuning is RunTuning {
         || (tuning.startRelics?.length ?? 0) > 0 || tuning.noRelicStats === true
         || tuning.fight !== undefined || tuning.noAnvil === true || tuning.noGuard === true
         || tuning.noVisitors === true || tuning.alwaysSleep === true
-        || tuning.boots !== undefined
+        || tuning.boots !== undefined || tuning.walkedIsDone === true
     );
 }
 

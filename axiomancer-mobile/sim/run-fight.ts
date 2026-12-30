@@ -21,6 +21,7 @@ import {
     buildCombatDeck,
     chooseMercyCheck,
     getRng,
+    emptyNextFight,
     initializeCombatEncounter,
     isEliteEnemy,
     resolveThreatPhase,
@@ -144,6 +145,8 @@ function playToVictory(store: AppStore, enemy: Enemy, witness: CombatSimPolicy):
     const rng = (): number => getRng().random();
     // The player fights as they stand: a new run wears the grey pair, so the sim plays a fresh run as it is.
     let live = initializeCombatEncounter(state.player, enemy, undefined, seed);
+    // The encounter has what waited for this fight; the fight after has none (the panel empties it too).
+    if (state.player.nextFight) store.setState({ player: emptyNextFight(state.player) } as never);
     live = rollEncounterDice(live).state;
     // The panel hands every state it renders to the fight recorder; so does the driver.
     fightRecorder.observe(live);
