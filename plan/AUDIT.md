@@ -51,6 +51,27 @@
 
 ## Pending
 
+### [ ] [finding] `CombatEncounterPanel.tsx:1042`: The walk-past ask sits in the full-screen backdrop with no width cap; `BootsAskPanel` is… (PR #2551 review, 2026-12-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2551 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2551#issuecomment-8216708546). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1042`: [a6] The walk-past ask sits in the full-screen backdrop with no width cap; `BootsAskPanel` is `alignSelf: 'stretch'`, so at 1280 it spans about 1220px.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `boots-map.BT1e.test.tsx:98`: The walk-past test calls the action directly and never renders the combat panel, so the new ask… (PR #2551 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2551 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2551#issuecomment-8216708546). `axiomancer-mobile/state/e2e/boots-map.BT1e.test.tsx:98`: [tests] The walk-past test calls the action directly and never renders the combat panel, so the new ask, button and `walkAsking` state are untested; the hazard boards are covered only through `claimHazardPuzzleOutcome`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A11`: A11 ("asks first ... (PR #2551 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2551 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2551#issuecomment-8216708546). `PR body:A11`: [tests] A11 ("asks first ... on both boards") names a test that never renders `app/hazard/index.tsx` or `HazardPuzzleNodeBoard`, so a board that skips the ask or passes `spare` the wrong way would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `store-actions.ts:174`: The claim guard blocks only an unanswered visit, but `closeRestVisit` also keeps a visit open while… (PR #2548 review, 2026-12-30)
 - category: process
 - impact: 5
@@ -92,6 +113,13 @@
 - ease: 7
 - detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). No test renders or presses the Gambler's `combat-reward-rethrow` button, or presses the Patron's TAKE BOTH button.
 - next: one mounted press for each, in `state/e2e/`.
+
+### [ ] [loop-call] The boots map's calls (347.5, PR #2551, 2026-12-30)
+- category: process
+- impact: 3
+- ease: 8
+- detail: taken without T: the Patron's priced TAKE BOTH button on the cache screen counts as the ask, with no second confirm (A11); only pairs left standing are marked, never an unfound one; a stop glows even when no road reaches it; the dev puzzle board and the run driver still spare with the Pass Boots unasked; `TAKE THE COST`, `WALK PAST` and the panel's heads are working copy.
+- next: stands until T says otherwise.
 
 ### [ ] [loop-call] Gambler's, Lamplighter's and Carrier's calls (347.9, PR #2547, 2026-12-30)
 - category: process
