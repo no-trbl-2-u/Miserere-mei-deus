@@ -40,6 +40,7 @@ import {
     moveToNode,
     openHostedPlace,
     retreatFromArrival,
+    openVisitFight,
     revealAdjacent,
     STARTING_CARD_IDS,
     legalMovesFrom,
@@ -545,6 +546,13 @@ export interface AppActions {
     cancelRestChoiceUpgrade: () => void;
     /** Confirm the settled ledger; applies heal/upgrade and persists. */
     claimRestOutcome: () => ClaimRestChoiceResult;
+    /**
+     * Stage the fight a night visitor started (`visitors.fight`), once the
+     * night is claimed and its visit closed. The night is saved first; the
+     * fight stays owed until it ends, so a reload stages it again. Returns the
+     * staged foe, or null when there is nothing to stage.
+     */
+    beginVisitFight: () => Enemy | null;
     /** Night visit (engine: World/RestVisit): answer, decide what a result asks, leave. */
     answerVisit: (answer: VisitAnswerId) => void;
     pickInVisit: (pick: VisitPick) => void;

@@ -329,7 +329,6 @@ function durableSlice(next: GameState): GameState {
         version, runId, player, world, quests, flags,
         codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, visitors, boots, lastVillage,
     } = next;
-    const { lastVillage } = next;
     return {
         version, runId, player, world, quests, flags,
         rngState: savedRngState(next), codex,
