@@ -46,6 +46,7 @@ import { TREASURE_FALLING_COINS } from '@/assets/images/treasure';
 import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { BootsFind } from '@/components/exploration/BootsFind';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import { ScreenBg } from '@/components/ScreenBg';
 import { Image } from '@/lib/platform/image';
@@ -256,7 +257,12 @@ export default function CacheScreen() {
                 </View>
 
                 {/* The choice is never a scroll: the scene gives way instead. */}
-                {choosing && <View style={styles.offersWrap}>{offers}</View>}
+                {choosing && (
+                    <View style={styles.offersWrap}>
+                        <BootsFind />
+                        {offers}
+                    </View>
+                )}
 
                 {!choosing && (
                 <ScrollView style={styles.scrollOuter} contentContainerStyle={styles.scroll}>

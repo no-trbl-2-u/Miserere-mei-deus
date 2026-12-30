@@ -416,6 +416,8 @@ export interface AppActions {
      * Labyrinth cleanup. The combat route calls it for a lost fight on the map.
      */
     playerDied: (cause: 'fight' | 'hazard') => 'revived' | 'run-over';
+    /** Engine `swapBoots`: put on the pair standing on this node and leave the worn one; saved at once. */
+    swapBoots: () => void;
     save: () => void;
     /**
      * Run `resolveMapEvent(state)` on the current node, cache the
@@ -931,6 +933,15 @@ export function createAppActions(store: AppStore): AppActions {
                 // Persistence failures must not strand the player on the fight.
             }
             return outcome;
+        },
+        swapBoots: () => {
+            (store.getState() as unknown as { swapBoots?: () => void }).swapBoots?.();
+            // Mobile owns save timing: a reload must not put the old pair back on.
+            try {
+                store.getState().save();
+            } catch {
+                // Persistence failures must not strand the player at the stop.
+            }
         },
         levelUp: () => {
             // Engine `levelUp` action. Same

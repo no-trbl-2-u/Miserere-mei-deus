@@ -317,6 +317,7 @@ export {
     wornBoots, isWearingBoots, bootsAt, leftBoots, hasComeByBoots,
     swapBoots, wearBoots, bootsUseLeft, spendBootsUse,
 } from './World/boots';
+export { BOOTS_FINDINGS, BOOTS_LAST_LINES, BOOTS_CHAPEL_LINE } from './World/MapEvents/content';
 export type {
     BootsPairId, BootsId, BootsPair, BootsSource, BootsVisitor, BootsState, StandingBoots,
 } from './World/boots';
