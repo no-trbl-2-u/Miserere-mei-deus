@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, View, type TextStyle } from 'react-native';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { describe, expect, it, jest } from '@jest/globals';
 
@@ -14,6 +14,8 @@ import { FeedbackSheet } from '@/components/menu/FeedbackSheet';
 import { MenuButton } from '@/components/menu/MenuButton';
 import { OptionRow } from '@/components/menu/OptionRow';
 import { StepperRow } from '@/components/menu/StepperRow';
+import { TEXT_SCALE_OPTIONS } from '@/state/presenters/settings.engine';
+import { textWidth } from '@/test-utils/fontAdvance';
 
 jest.mock('@/components/experience/KitBackdrop', () => {
     const { Text } = jest.requireActual('react-native') as typeof import('react-native');
@@ -59,9 +61,28 @@ describe('OptionRow', () => {
         expect(screen.getByTestId('piece-segment-button-selected')).toBeTruthy();
         expect(screen.getByTestId('piece-segment-button-idle')).toBeTruthy();
     });
+    it('keeps a line of kit segments to a phone\'s width, so a wide screen does not stretch them into bars', () => {
+        render(<OptionRow label="L" options={SEG} value="a" onChange={noop} testID="o" />);
+        expect(StyleSheet.flatten(screen.getByTestId('o-choices').props.style).maxWidth).toBe(420);
+        expect(StyleSheet.flatten(screen.getByTestId('o-a').props.style)).toMatchObject({ flexGrow: 1, minWidth: 0 });
+    });
+    it('the four TEXT SIZE choices share one line at 375 wide', () => {
+        render(<OptionRow label="L" options={TEXT_SCALE_OPTIONS} value={1} onChange={noop} testID="o" />);
+        const flat = (style: unknown) => StyleSheet.flatten(style as TextStyle);
+        const row = flat(screen.getByTestId('o').props.style);
+        const line = flat(screen.getByTestId('o-choices').props.style);
+        const needs = TEXT_SCALE_OPTIONS.map(({ value, label }) => {
+            const chip = flat(screen.getByTestId(`o-${String(value)}`).props.style);
+            const type = flat(screen.getByText(label).props.style);
+            return textWidth(type.fontFamily!, label, type.fontSize!) + label.length * type.letterSpacing! + 2 * (chip.paddingHorizontal as number);
+        }).reduce((a, b) => a + b, (TEXT_SCALE_OPTIONS.length - 1) * (line.gap as number));
+        // The Settings body's side padding is 12.
+        expect(needs).toBeLessThanOrEqual(375 - 2 * 12 - 2 * ((row.paddingHorizontal as number) + row.borderWidth!));
+    });
     it('opts out of the kit with `plain`', () => {
         render(<OptionRow label="L" options={SEG} value="a" onChange={noop} testID="o" plain />);
         expect(screen.queryByTestId('piece-segment-button-selected')).toBeNull();
+        expect(StyleSheet.flatten(screen.getByTestId('o-choices').props.style).maxWidth).toBeUndefined();
     });
     it('draws radio rings when asked', () => {
         render(<OptionRow label="L" options={SEG} value="a" onChange={noop} testID="o" radio />);
