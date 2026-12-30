@@ -47,6 +47,7 @@ import { readFile, stat } from 'node:fs/promises'
 import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { ensureWebExport } from './lib/web-export.mjs'
+import { settleRestVisit } from './lib/rest-visit.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
@@ -323,8 +324,7 @@ async function rest(page) {
     await travelTo(page, 'bw-w4')
     await waitFor(page, 'rest-choice-offer-rest', 'bw-w4 rest')
     await page.getByTestId('rest-choice-offer-rest').first().click({ force: true })
-    await waitFor(page, 'rest-claim', 'bw-w4 rest outcome')
-    await tap(page, 'rest-claim')
+    if (await settleRestVisit(page, { what: 'bw-w4 rest', log, fail }) === 'claim') await tap(page, 'rest-claim')
     await settleOnMap(page, 'bw-w4')
     await expectHere(page, 'bw-w4')
     log('bw-w4 rest: rested, back on the map')
