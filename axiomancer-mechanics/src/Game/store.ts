@@ -89,6 +89,7 @@ const DURABLE_ACTIONS: ReadonlySet<GameAction['type']> = new Set<GameAction['typ
     'SWAP_BOOTS', // A reload must not put the old pair back on.
     'WEAR_BOOTS',
     'SPEND_BOOTS_USE', // A spent use stays spent across a reload.
+    'WALK_PAST', // So does a fight walked past.
 ]);
 
 /**
@@ -208,6 +209,8 @@ export interface GameActions {
     wearBoots: (pair: BootsPairId) => void;
     /** Spends this map's once-a-map use of the worn pair. */
     spendBootsUse: (pair: BootsPairId) => void;
+    /** The Sea Boots walk past the fight underfoot (`World/boots-road.ts`). */
+    walkPast: () => void;
     // ── Codex ────────────────────────────────────────────────────────────────
     /**
      * Append a codex entry id to `state.codex.unlockedEntries`
@@ -313,13 +316,13 @@ function logGameEventSanitized(event: GameEvent): void {
  * `labyrinth` is the Aporia's durable progress, and with it an open
  * visit's way back; it is absent until the player first
  * enters, so saves from before then are unchanged. `runLog` is left out the
- * same way while the state has none, and so are `owedCardReward`, `unpaidAnvil`
- * and `boots`.
+ * same way while the state has none, and so are `owedCardReward`, `unpaidAnvil`,
+ * `boots` and `lastVillage`.
  */
 function durableSlice(next: GameState): GameState {
     const {
         version, runId, player, world, quests, flags,
-        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, boots,
+        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, boots, lastVillage,
     } = next;
     return {
         version, runId, player, world, quests, flags,
@@ -331,6 +334,7 @@ function durableSlice(next: GameState): GameState {
         ...(owedCardReward ? { owedCardReward } : {}),
         ...(unpaidAnvil ? { unpaidAnvil } : {}),
         ...(boots ? { boots } : {}),
+        ...(lastVillage ? { lastVillage } : {}),
     };
 }
 
@@ -548,6 +552,10 @@ export function createGameStore(
 
             spendBootsUse(pair) {
                 dispatch({ type: 'SPEND_BOOTS_USE', payload: { pair } });
+            },
+
+            walkPast() {
+                dispatch({ type: 'WALK_PAST' });
             },
 
             // ── Codex ────────────────────────────────────────────────────────

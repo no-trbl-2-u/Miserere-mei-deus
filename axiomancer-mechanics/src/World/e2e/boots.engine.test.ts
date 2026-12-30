@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import {
     createGameStore, createNewGameState, migrate, GAME_STATE_VERSION, nullAdapter,
     BOOTS_PAIRS, BOOTS_PAIR_IDS, bootsAt, bootsUseLeft, hasComeByBoots, leftBoots, wornBoots,
-    swapBoots, wearBoots,
+    swapBoots, wearBoots, BOOTS_FINDINGS, BOOTS_LAST_LINES, BOOTS_CHAPEL_LINE,
     equipmentLibrary, relicLibrary, consumableLibrary,
     type GameState, type PersistenceAdapter,
 } from '../..';
@@ -45,9 +45,11 @@ describe('one pair worn, the old pair left behind', () => {
 
     it('takes a pair, leaves the worn one there, and swaps back on return', () => {
         const store = createGameStore(nullAdapter, atSeaBoots());
+        const carried = store.getState().player.inventory;
         store.getState().swapBoots();
         expect(wornBoots(store.getState())).toBe('sea');
         expect(bootsAt(store.getState(), 'breakwater', 'bw-h5')).toBe('own');
+        expect(store.getState().player.inventory).toEqual(carried);
         store.getState().swapBoots();
         expect(wornBoots(store.getState())).toBe('own');
         expect(bootsAt(store.getState(), 'breakwater', 'bw-h5')).toBe('sea');
@@ -67,13 +69,12 @@ describe('one pair worn, the old pair left behind', () => {
     });
 
     it('a pair not laid stands nowhere; a laid one stands on its source node until taken', () => {
-        expect(bootsAt(fresh(), 'breakwater', 'bw-h5')).toBeNull();
-        const laid = { ...BOOTS_PAIRS, sea: { ...BOOTS_PAIRS.sea, laid: true } };
+        expect(bootsAt(fresh(), 'breakwater', 'bw-m3')).toBeNull();
         const state = standingOn(fresh(), 'bw-h5');
-        expect(bootsAt(state, 'breakwater', 'bw-h5', laid)).toBe('sea');
-        const taken = swapBoots(state, laid);
+        expect(bootsAt(state, 'breakwater', 'bw-h5')).toBe('sea');
+        const taken = swapBoots(state);
         expect(wornBoots(taken)).toBe('sea');
-        expect(bootsAt(taken, 'breakwater', 'bw-h5', laid)).toBe('own');
+        expect(bootsAt(taken, 'breakwater', 'bw-h5')).toBe('own');
     });
 
     it('works once a map for each pair, and swapping does not refill it', () => {
@@ -145,5 +146,29 @@ describe('a fight in any pair', () => {
         expect(booted.report).toEqual(own.report);
         expect(booted.player).toEqual(own.player);
         expect(booted.worn).toBe('shepherd');
+    });
+});
+
+describe('the six pairs on the road', () => {
+    const road = [
+        ['sea', 'breakwater', 'bw-h5'], ['pass', 'breakwater', 'bw-p3'],
+        ['warden', 'charcoal-wood', 'cw-2'], ['patron', 'charcoal-wood', 'cw-6'],
+        ['carrier', 'charcoal-wood', 'cw-13'], ['shepherd', 'beacon-crags', 'bc-4'],
+    ] as const;
+
+    it.each(road)('%s stands on %s %s of a new run', (pair, map, nodeId) => {
+        expect(bootsAt(fresh(), map, nodeId)).toBe(pair);
+    });
+
+    it('lays no other pair: the Quiet Boots and the two visitor pairs wait', () => {
+        const laid = BOOTS_PAIR_IDS.filter((id) => BOOTS_PAIRS[id].laid);
+        expect([...laid].sort()).toEqual(road.map(([pair]) => pair).sort());
+    });
+
+    it('has a finding for every pair that stands somewhere, and a last line for all nine', () => {
+        const onANode = BOOTS_PAIR_IDS.filter((id) => BOOTS_PAIRS[id].source.kind === 'node');
+        expect(Object.keys(BOOTS_FINDINGS).sort()).toEqual([...onANode].sort());
+        expect(Object.keys(BOOTS_LAST_LINES).sort()).toEqual([...BOOTS_PAIR_IDS].sort());
+        expect(BOOTS_CHAPEL_LINE.length).toBeGreaterThan(0);
     });
 });

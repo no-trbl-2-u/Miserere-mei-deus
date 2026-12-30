@@ -9,7 +9,8 @@ import { fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 
 import { NodeConfirmPanel } from '@/components/exploration/NodeConfirmPanel';
-import { CHAPEL_SHOES_LINE, CHAPEL_STOOP_LABEL } from '@/state/presenters/defeat-screen.copy';
+import { BOOTS_CHAPEL_LINE } from '@mechanics';
+import { CHAPEL_STOOP_LABEL } from '@/state/presenters/defeat-screen.copy';
 
 const option = (nodeId: string) => ({
     nodeId, label: 'The Rock Chapel', type: 'encounter', description: 'A chapel cut into the rock.', warning: null, purse: null,
@@ -23,7 +24,7 @@ describe('the rock chapel step', () => {
         );
         expect(screen.queryByTestId('node-confirm-chapel-line')).toBeNull();
         fireEvent.press(screen.getByTestId('node-confirm-chapel-stoop'));
-        expect(screen.getByTestId('node-confirm-chapel-line').props.children).toBe(CHAPEL_SHOES_LINE);
+        expect(screen.getByTestId('node-confirm-chapel-line').props.children).toBe(BOOTS_CHAPEL_LINE);
         expect(onConfirm).not.toHaveBeenCalled();
         expect(screen.getByLabelText(CHAPEL_STOOP_LABEL)).toBeTruthy();
     });

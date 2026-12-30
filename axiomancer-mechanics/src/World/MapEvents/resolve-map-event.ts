@@ -46,6 +46,7 @@
  * Pure when `rng` is deterministic.
  */
 
+import { rememberVillage } from '../boots-trades';
 import type { GameState } from '../../Game/types';
 import {
     revealAdjacent, markNodeConsumed, unlockAdjacent, isHoldingRoads, syncMoveLists, isNodeSpent, completeNode,
@@ -651,5 +652,6 @@ export function resolveMapEvent(
         world: { ...stateAfterCollect.world, currentMap: consumed },
     };
 
-    return { state: nextState, event: result.event };
+    // The Carrier's Boots bring the last village's counters to a camp.
+    return { state: rememberVillage(nextState, nodeId, result.event), event: result.event };
 }

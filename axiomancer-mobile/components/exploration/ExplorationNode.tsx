@@ -9,6 +9,9 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useTooltip } from '@/hooks/useTooltip';
 import { MapCameraContext, MapSheetContext } from './mapSheetContext';
 import { KindToken } from './KindToken';
+import { BootsMark } from './BootsMark';
+import { BOOTS_ACTS_LABEL, bootsLeftLabel, bootsWornLabel } from '@/state/presenters/boots.copy';
+import { bootsName } from '@/state/presenters/boots.engine';
 import {
     NODE_KIND_LABEL,
     type ExplorationNode as ExplorationNodeType,
@@ -120,6 +123,11 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
     // other mark; every other node keeps its `<NodeMark>` glyph.
     const here = n.kind === 'current';
     const size = here ? CURRENT_NODE_SIZE : NODE_SIZE;
+    const bootsSaid = [
+        n.wornBoots && bootsWornLabel(bootsName(n.wornBoots)),
+        n.leftBoots && bootsLeftLabel(bootsName(n.leftBoots)),
+        n.bootsActs && BOOTS_ACTS_LABEL,
+    ].filter(Boolean).map((line) => `, ${line}`).join('');
 
     return (
         <AnimatedTouchable
@@ -133,7 +141,7 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
                             : `walked, ${outOfReach}`)
                         : n.kind === 'current' ? 'here'
                             : `open, ${NODE_KIND_LABEL[n.type].toLowerCase()}`
-            }`}
+            }${bootsSaid}`}
             accessibilityHint="hold to read node type description"
             // A node behind a blocked road (a questline's lock) also reads its
             // reason, as the tap toast does.
@@ -169,6 +177,9 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
                     n.kind === 'available' && pulseStyle,
                 ]}
             >
+                {n.bootsActs === true && (
+                    <View testID={`node-${n.id}-boots-glow`} pointerEvents="none" style={styles.bootsGlow} />
+                )}
                 {here ? (
                     <View
                         testID={`node-${n.id}-portrait`}
@@ -185,6 +196,8 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
                 {n.showKind === true && !here && (
                     <KindToken type={n.type} state={n.kind} size={NODE_SIZE} testID={`node-${n.id}-kind`} />
                 )}
+                {n.wornBoots !== undefined && <BootsMark worn testID={`node-${n.id}-boots-worn`} />}
+                {n.leftBoots !== undefined && <BootsMark worn={false} testID={`node-${n.id}-boots-left`} />}
             </Animated.View>
             {isSelected && (
                 <View style={[styles.nodeLabel, { backgroundColor: AXM.nodeBg }]}>
@@ -214,6 +227,18 @@ const useStyles = makeStyles((AXM) => ({
     // beside it can never cut the player's own face.
     hereWrap: {
         zIndex: 5,
+    },
+    // A stop where the worn pair can act: a lit halo just outside the mark.
+    bootsGlow: {
+        position: 'absolute',
+        top: -5,
+        right: -5,
+        bottom: -5,
+        left: -5,
+        borderRadius: CURRENT_NODE_SIZE,
+        borderWidth: 3,
+        borderColor: AXM.sulfur,
+        backgroundColor: AXM.sulfurSubtle,
     },
     hereClip: {
         overflow: 'hidden',

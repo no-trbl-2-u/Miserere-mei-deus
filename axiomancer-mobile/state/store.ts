@@ -108,6 +108,8 @@ export interface MobileRestSlice {
     session: RestChoiceSession | null;
     /** The map node whose arrival opened it, unspent until the claim (`state/hosted-place.ts`). */
     arrival?: string | null;
+    /** What was bought from the counters the Carrier's Boots brought to this camp; absent until something is. */
+    campVisit?: VillageVisit;
 }
 
 /**
@@ -232,6 +234,8 @@ export interface MobileCombatRewardSlice {
      * owned can be upgraded, so the overlay hides the option.
      */
     upgrade: EliteRewardUpgrade | null;
+    /** An elite's reward: the Gambler's Boots cannot throw it back. */
+    elite?: true;
     /** The draft's lane set line; absent or null when no set fills a slot. */
     laneLine?: string | null;
     /**

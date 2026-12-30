@@ -55,13 +55,13 @@ export const BOOTS_PAIRS: Readonly<Record<BootsPairId, BootsPair>> = {
         id: 'sea', name: 'Sea Boots', owner: 'a drowned man',
         benefit: 'Once a map, walk past a normal fight.',
         price: 'Your next camp offers no upgrade.',
-        onceAMap: true, source: node('breakwater', 'bw-h5'), laid: false,
+        onceAMap: true, source: node('breakwater', 'bw-h5'), laid: true,
     },
     pass: {
         id: 'pass', name: 'Pass Boots', owner: 'a traveller the toll men stripped',
         benefit: 'Once a map, a hazard you fail costs nothing.',
         price: 'Hazards pay no XP while you wear them.',
-        onceAMap: true, source: node('breakwater', 'bw-p3'), laid: false,
+        onceAMap: true, source: node('breakwater', 'bw-p3'), laid: true,
     },
     quiet: {
         id: 'quiet', name: 'Quiet Boots', owner: 'a parent with a sick child in the house',
@@ -73,25 +73,25 @@ export const BOOTS_PAIRS: Readonly<Record<BootsPairId, BootsPair>> = {
         id: 'warden', name: "Warden's Boots", owner: 'a warden who sat down by a cradle',
         benefit: 'Once a map, rest again at a camp already used.',
         price: 'Your next won fight pays no wage.',
-        onceAMap: true, source: node('charcoal-wood', 'cw-2'), laid: false,
+        onceAMap: true, source: node('charcoal-wood', 'cw-2'), laid: true,
     },
     patron: {
         id: 'patron', name: "Patron's Boots", owner: 'a man who could not pay the morning fee',
         benefit: 'A cache gives both its offers.',
         price: `${PATRON_BOOTS_FEE} shillings a cache.`,
-        onceAMap: false, source: node('charcoal-wood', 'cw-6'), laid: false,
+        onceAMap: false, source: node('charcoal-wood', 'cw-6'), laid: true,
     },
     carrier: {
         id: 'carrier', name: "Carrier's Boots", owner: 'a carrier who knew every door on the coast road',
         benefit: "At a camp, the last village's shop comes to you.",
         price: `Everything there costs ${CARRIER_BOOTS_MARKUP} shillings more.`,
-        onceAMap: false, source: node('charcoal-wood', 'cw-13'), laid: false,
+        onceAMap: false, source: node('charcoal-wood', 'cw-13'), laid: true,
     },
     shepherd: {
         id: 'shepherd', name: "Shepherd's Boots", owner: 'a shepherd',
         benefit: 'The map shows what every stop is.',
         price: "A fight does not say who is in it, and the foe's intent is hidden.",
-        onceAMap: false, source: node('beacon-crags', 'bc-4'), laid: false,
+        onceAMap: false, source: node('beacon-crags', 'bc-4'), laid: true,
     },
     gambler: {
         id: 'gambler', name: "Gambler's Boots", owner: 'a man who staked them',
@@ -116,6 +116,8 @@ export interface BootsState {
     left: Partial<Record<string, BootsId>>;
     /** Once-a-map uses spent, keyed `<pair>:<map>`. A swap never refills one. */
     used: readonly string[];
+    /** The Sea Boots' price is still owed: the next camp offers no upgrade. */
+    campOwed?: boolean;
 }
 
 /** A pair standing on a node. */
@@ -171,9 +173,9 @@ export function hasComeByBoots(state: Pick<GameState, 'boots'>, pair: BootsPairI
 
 /** Puts `boots` on at the player's node and stands the pair taken off there. */
 function changeAt<S extends Pick<GameState, 'boots' | 'world'>>(state: S, boots: BootsId): S {
-    const { worn, left, used } = bootsOf(state);
+    const { worn, left, ...rest } = bootsOf(state);
     const { name, currentNode } = state.world.currentMap;
-    return { ...state, boots: { worn: boots, left: { ...left, [nodeKey(name, currentNode)]: worn }, used } };
+    return { ...state, boots: { worn: boots, left: { ...left, [nodeKey(name, currentNode)]: worn }, ...rest } };
 }
 
 /** Swaps the worn pair for the one standing on the player's node. Same reference when none stands there. */

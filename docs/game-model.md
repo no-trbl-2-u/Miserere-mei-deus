@@ -850,6 +850,35 @@ levels under each lord; their numbers were set against a player at the lord's le
   applies the outcome. Every other Act 1 hazard (Charcoal Wood, Beacon Crags,
   Lantern Deep) still runs the three-round board.
 
+## Boots
+
+A run tracks one worn pair (`GameState.boots`, `World/boots.ts`); it starts in
+the penitent's own, which do nothing. Boots are not equipment: they are never
+carried or dropped, count toward no lane set and change no fight. Taking the
+pair standing on the current node leaves the worn pair there (`swapBoots`), so
+going back changes again. A once-a-map use is spent per pair and map, and
+swapping does not refill it. Every new run drops the record; a save without it
+wears its own boots.
+
+The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
+come by in play. Five pairs' rules are built (`World/boots-road.ts`,
+`World/boots-trades.ts`):
+
+- **Sea Boots:** once a map, `walkPast` answers a normal fight's arrival
+  without a retreat (never an elite, a lord or a node that holds its road). It
+  pays nothing and can be fought by walking back in; the next camp offers no
+  upgrade. The fight reveal offers it, asked first.
+- **Shepherd's Boots:** the map shows every stop's kind, the fight reveal names
+  the foe UNKNOWN, and every intent reads UNKNOWN. The fight's own board names
+  the foe.
+- **Gambler's:** once a map, a normal fight's three cards are thrown back for
+  two new ones. The use and the new offer are saved together.
+- **Lamplighter's:** a cache names both its offers before the choice and pays
+  half its shillings, rounded down.
+- **Carrier's:** at a camp, the last village's card shop and equipment counter
+  (`GameState.lastVillage`), each price 2 shillings more. No rest, Anvil or
+  card removal; nothing with no village entered this run.
+
 ## What the game does not have
 
 These were deleted in the revamp. They are not parked and do not come back

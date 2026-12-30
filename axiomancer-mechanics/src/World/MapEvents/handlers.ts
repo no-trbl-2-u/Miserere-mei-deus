@@ -33,6 +33,7 @@ import { sourceAtTier } from '../encounter-tier';
 import { paidAtMapShare } from '../map-experience';
 import { validateDieGear, type DieGearColor } from '../../Character/dieGear.reducer';
 import { REST_PASSIVE_HEAL_FRACTION, restShelterOf } from './rest-shelter';
+import { cacheShillings } from '../boots-trades';
 import { villageCardShopFor, villageEquipmentShopFor, villageRestCounter } from '../Village/village.engine';
 import type {
     EncounterPayload, RestPayload,
@@ -118,6 +119,10 @@ export function resolveVillage(
     // The equipment counter stands beside the card shop, and only while the
     // player lacks a lane piece to buy.
     const equipmentShop = payload.cardShop ? villageEquipmentShopFor(state, shopNode) : null;
+    const counters = {
+        ...(payload.cardShop ? { cardShop: villageCardShopFor(state, shopNode) } : {}),
+        ...(equipmentShop && equipmentShop.pieceIds.length > 0 ? { equipmentShop } : {}),
+    };
     return {
         state,
         event: {
@@ -125,8 +130,7 @@ export function resolveVillage(
             villageName: payload.villageName,
             merchants,
             ...(payload.rest ? { rest: villageRestCounter() } : {}),
-            ...(payload.cardShop ? { cardShop: villageCardShopFor(state, shopNode) } : {}),
-            ...(equipmentShop && equipmentShop.pieceIds.length > 0 ? { equipmentShop } : {}),
+            ...counters,
             anvil: payload.anvil,
             description: payload.description,
         },
@@ -196,7 +200,7 @@ export function resolveLootCache(
     payload: LootCachePayload,
 ): ResolveMapEventResult {
     const items = (payload.items ?? []).map(deepClone) as Item[];
-    const currency = payload.currency ?? 0;
+    const currency = cacheShillings(state, payload.currency ?? 0);
     const player: Character = {
         ...state.player,
         inventory: items.reduce(addItemStacking, state.player.inventory),

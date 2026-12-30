@@ -316,9 +316,18 @@ export {
     wornBoots, isWearingBoots, bootsAt, leftBoots, hasComeByBoots,
     swapBoots, wearBoots, bootsUseLeft, spendBootsUse,
 } from './World/boots';
+export { BOOTS_FINDINGS, BOOTS_LAST_LINES, BOOTS_CHAPEL_LINE } from './World/MapEvents/content';
+export {
+    walkPastTerms, canWalkPast, walkPast, campUpgradeBarred, payCampPrice,
+    mapShowsEveryStop, foeUnread,
+} from './World/boots-road';
+export type { WalkPastTerms } from './World/boots-road';
 export type {
     BootsPairId, BootsId, BootsPair, BootsSource, BootsVisitor, BootsState, StandingBoots,
 } from './World/boots';
+
+export { gamblerCanRethrow, gamblerRethrow, lamplighterSees, cacheShillings, carrierCounters } from './World/boots-trades';
+export type { LastVillage } from './World/boots-trades';
 
 // ─── Game (state, store, persistence, constants) ──────────────────────────────
 export {

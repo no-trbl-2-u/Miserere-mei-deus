@@ -22,7 +22,7 @@ route in World routes, from `axiomancer-mobile/app/rest/index.tsx`.
 
 Opens from any screen.
 
-No player-flow edge leads out of it.
+- [[Features/Village Shop|Village Shop]]
 
 ## Uses
 

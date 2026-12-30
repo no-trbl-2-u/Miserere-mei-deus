@@ -16,6 +16,7 @@
  */
 
 import {
+    carrierCounters,
     ANVIL_VERB_PRICING,
     IRON_ARMOR_NODES,
     FRESH_VILLAGE_VISIT,
@@ -123,6 +124,8 @@ export interface VillageAnvilVM {
 
 export interface VillageVM {
     active: boolean;
+    /** The counters are a camp's, brought by the Carrier's Boots. */
+    camp: boolean;
     villageName: string;
     body: string;
     /** The host's line on the hub (V-02b): the village's own description. */
@@ -168,6 +171,7 @@ export function villageHubCounters(vm: Pick<VillageVM, 'rest' | 'cardShop' | 'eq
 
 const EMPTY_VM: VillageVM = Object.freeze({
     active: false,
+    camp: false,
     villageName: '',
     body: '',
     hostLine: '',
@@ -211,13 +215,16 @@ export function selectVillageVM(
     state: Pick<AppStoreState, 'event' | 'player'> & {
         flags?: readonly string[];
         world?: { currentMap?: { currentNode?: string } } | null;
-    },
+    } & Partial<Pick<AppStoreState, 'rest' | 'boots' | 'lastVillage'>>,
 ): VillageVM {
-    const pending = state.event?.pending;
-    if (!pending || pending.event.kind !== 'village') return EMPTY_VM;
-    const event = pending.event;
-    const nodeId = state.world?.currentMap?.currentNode ?? pending.state?.world?.currentMap?.currentNode;
-    const visit: VillageVisit = state.event?.villageVisit ?? FRESH_VILLAGE_VISIT;
+    const pending = state.event?.pending?.event.kind === 'village' ? state.event.pending : null;
+    const camp = !pending && state.rest?.session ? carrierCounters(state) : null;
+    const event = pending?.event.kind === 'village'
+        ? pending.event
+        : camp && { ...camp, description: '', merchants: [], rest: undefined, anvil: undefined };
+    if (!event) return EMPTY_VM;
+    const nodeId = camp?.nodeId ?? state.world?.currentMap?.currentNode ?? pending?.state?.world?.currentMap?.currentNode;
+    const visit: VillageVisit = (camp ? state.rest?.campVisit : state.event?.villageVisit) ?? FRESH_VILLAGE_VISIT;
     const player = state.player;
     const currency = player?.currency ?? 0;
 
@@ -297,6 +304,7 @@ export function selectVillageVM(
 
     return {
         active: true,
+        camp: camp !== null,
         villageName: event.villageName,
         hostLine: event.description,
         keepers: villageKeeperLines(nodeId),

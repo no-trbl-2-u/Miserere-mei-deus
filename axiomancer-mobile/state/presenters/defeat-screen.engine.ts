@@ -12,10 +12,9 @@
  * Pure: the screen works nothing out.
  */
 
-import { getCardById, wornBoots, type BootsId, type CombatTurnLoss, type CombatTurnRecord, type DefeatCause, type GameState } from '@mechanics';
+import { BOOTS_LAST_LINES, getCardById, wornBoots, type BootsId, type CombatTurnLoss, type CombatTurnRecord, type DefeatCause, type GameState } from '@mechanics';
 
 import {
-    DEFEAT_BOOTS_LINES,
     DEFEAT_CURSES_PLURAL,
     DEFEAT_DETAIL_SEPARATOR,
     DEFEAT_LAST_TURNS_HEAD,
@@ -204,7 +203,7 @@ function lastRowOf(r: CombatTurnRecord, cause: DefeatCause | undefined, max: num
 
 /** The line for the worn pair; the penitent's own boots and any unknown id read as none. */
 function bootsLineOf(worn: BootsId): string | null {
-    return worn in DEFEAT_BOOTS_LINES ? DEFEAT_BOOTS_LINES[worn as keyof typeof DEFEAT_BOOTS_LINES] : null;
+    return worn in BOOTS_LAST_LINES ? BOOTS_LAST_LINES[worn as keyof typeof BOOTS_LAST_LINES] : null;
 }
 
 /** The defeat screen's rows, read off the lost fight's turn records. */

@@ -5,7 +5,8 @@ import { makeStyles, usePalette } from '@/theme/runtime';
 import { ActionIcon } from '@/components/ActionIcon';
 import { ACTION_ICON_BY_TYPE, NODE_KIND_LABEL, nodePurseLines, nodeWarningLine, type ExplorationNode, type ExplorationOption } from '@/state/presenters/exploration.engine';
 import { SHUT_ROAD_HEAD, shutRoadQuestLine } from '@/state/presenters/quest.copy';
-import { CHAPEL_SHOES_LINE, CHAPEL_STOOP_LABEL } from '@/state/presenters/defeat-screen.copy';
+import { CHAPEL_STOOP_LABEL } from '@/state/presenters/defeat-screen.copy';
+import { BOOTS_CHAPEL_LINE } from '@mechanics';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { VELLUM_INK, INK_SOFT, VELLUM_OXBLOOD, overlay } from '@/components/exploration/wildsInk';
@@ -115,7 +116,7 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
                         <Text style={styles.blurb} numberOfLines={2}>{selected.description}</Text>
                     )}
                     {stooped && (
-                        <Text style={styles.blurb} testID="node-confirm-chapel-line">{CHAPEL_SHOES_LINE}</Text>
+                        <Text style={styles.blurb} testID="node-confirm-chapel-line">{BOOTS_CHAPEL_LINE}</Text>
                     )}
                     {warning !== null && (
                         <Text style={styles.warning} testID="node-confirm-warning">{warning}</Text>

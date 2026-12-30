@@ -6,10 +6,10 @@
  */
 
 import { describe, expect, it } from '@jest/globals';
-import type { CombatTurnRecord } from '@mechanics';
+import { BOOTS_LAST_LINES, type CombatTurnRecord } from '@mechanics';
 
 import {
-    DEFEAT_BOOTS_LINES, DEFEAT_NO_MOVE, DEFEAT_NOTHING_BLOCKED, DEFEAT_TURNS_RAN_OUT,
+    DEFEAT_NO_MOVE, DEFEAT_NOTHING_BLOCKED, DEFEAT_TURNS_RAN_OUT,
 } from '@/state/presenters/defeat-screen.copy';
 import { DEFEAT_EARLIER_TURNS, DEFEAT_CURSE_PICTURES, selectDefeatVM, type DefeatInput } from '@/state/presenters/defeat-screen.engine';
 
@@ -225,8 +225,8 @@ describe('the defeat screen names the boots the run died in (347 A12)', () => {
     const boots = (worn: string) => ({ worn, left: {}, used: [] }) as unknown as DefeatInput['boots'];
 
     it('reads the worn pair\'s line, the same words as the copy', () => {
-        expect(selectDefeatVM(input(SAINT, { boots: boots('sea') })).bootsLine).toBe(DEFEAT_BOOTS_LINES.sea);
-        expect(DEFEAT_BOOTS_LINES.sea.startsWith('You fell in a drowned man')).toBe(true);
+        expect(selectDefeatVM(input(SAINT, { boots: boots('sea') })).bootsLine).toBe(BOOTS_LAST_LINES.sea);
+        expect(BOOTS_LAST_LINES.sea.startsWith('You fell in a drowned man')).toBe(true);
     });
 
     it('says nothing in the penitent\'s own boots, or with no boots saved', () => {
@@ -235,7 +235,7 @@ describe('the defeat screen names the boots the run died in (347 A12)', () => {
     });
 
     it('has one line for each of the nine pairs', () => {
-        expect(Object.keys(DEFEAT_BOOTS_LINES).sort()).toEqual(
+        expect(Object.keys(BOOTS_LAST_LINES).sort()).toEqual(
             ['carrier', 'gambler', 'lamplighter', 'pass', 'patron', 'quiet', 'sea', 'shepherd', 'warden'],
         );
     });

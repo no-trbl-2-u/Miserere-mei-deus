@@ -26,6 +26,7 @@ import { FAR_NODE_TIP, NO_ROAD_NODE_TIP } from '@/state/presenters/narration.cop
 import { selectIsInCombat } from '@mechanics';
 import { lookOf } from '@/components/experience/looks';
 import { BAND_BLACK } from '@/components/exploration/wildsInk';
+import { BootsFind } from '@/components/exploration/BootsFind';
 import { useDevSetting } from '@/state/dev/dev-settings';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
@@ -398,6 +399,7 @@ export default function ExplorationScreen() {
                         testID="wilds-foot"
                         onLayout={(e) => setFootHeight(e.nativeEvent.layout.height)}
                     >
+                        {selectedOption === null && shutNode === null && <BootsFind />}
                         {foot}
                     </View>
                 </View>
