@@ -850,6 +850,19 @@ levels under each lord; their numbers were set against a player at the lord's le
   applies the outcome. Every other Act 1 hazard (Charcoal Wood, Beacon Crags,
   Lantern Deep) still runs the three-round board.
 
+## Boots
+
+A run tracks one worn pair (`GameState.boots`, `World/boots.ts`); it starts in
+the penitent's own, which do nothing. Boots are not equipment: they are never
+carried or dropped, count toward no lane set and change no fight. Taking the
+pair standing on the current node leaves the worn pair there (`swapBoots`), so
+going back changes again. A once-a-map use is spent per pair and map, and
+swapping does not refill it. Every new run drops the record; a save without it
+wears its own boots.
+
+The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
+come by in play and no benefit or price is read by any rule.
+
 ## What the game does not have
 
 These were deleted in the revamp. They are not parked and do not come back

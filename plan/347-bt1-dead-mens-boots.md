@@ -69,9 +69,6 @@ Nine findings, nine last lines and the chapel step: nineteen lines, drafted with
 
 ## Acceptance
 
-- **A1** A run starts in its own boots; taking a pair leaves the worn pair at that node, and going back swaps them again.
-- **A2** Boots survive a save and load, an older save loads in its own boots, and a new run starts over.
-- **A3** Boots appear in no drop, no lane set and no satchel pane, and a fight resolves the same in any pair.
 - **A4** Sea Boots pass a normal fight once a map leave it unfought, make the next camp offer no upgrade, and are refused at an elite, a lord and a node that holds its road.
 - **A5** Shepherd's Boots show every stop's kind on the map, hide the foe's name before a fight, and show UNKNOWN for every intent in it; the fight's outcome from one seed and the same plays is unchanged.
 - **A6** Pass Boots make one failed hazard a map cost nothing, on both hazard boards, and no hazard pays XP while they are worn.
@@ -95,18 +92,15 @@ None. T answered them on 2026-12-30.
 
 ## Chunks
 
-Measure: 19 open · 0 closed · next A20
+Measure: 16 open · 3 closed · next A20
 
-- [ ] **347.1** Boots: one pair worn, the old pair left behind · M · closes A1, A2, A3 · needs —
-  - alias: BT1a
-  - The run's worn pair, the pairs left on nodes and the once-a-map uses, all optional save fields; the swap; the nine pairs as data; the mobile gate.
-- [ ] **347.2** Sea Boots walk past, Shepherd's Boots see far · M · closes A4, A5 · needs 347.1
+- [ ] **347.2** Sea Boots walk past, Shepherd's Boots see far · M · closes A4, A5 · needs —
   - alias: BT1b
   - The arrival rule and `World/roads.ts`, tested on the Breakwater's held roads; the map's kinds; the prelude and the intent slip. Rules change: T merges.
-- [ ] **347.3** Pass, Warden's and Patron's Boots · M · closes A6, A7, A8 · needs 347.1
+- [ ] **347.3** Pass, Warden's and Patron's Boots · M · closes A6, A7, A8 · needs —
   - alias: BT1c
   - The hazard, rest and cache engines, and the wage. Both hazard boards. Rules change: T merges.
-- [ ] **347.9** Gambler's, Lamplighter's and Carrier's Boots · M · closes A16, A17, A18 · needs 347.1
+- [ ] **347.9** Gambler's, Lamplighter's and Carrier's Boots · M · closes A16, A17, A18 · needs —
   - alias: BT1i
   - The card offer after a win (`owedCardReward` keeps the swap), the cache screen, the village counters at a camp. Rules change: T merges.
 - [ ] **347.5** The map shows the boots, and asks before using them · M · closes A10, A11 · needs 347.2, 347.3, 347.9

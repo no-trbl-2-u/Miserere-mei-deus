@@ -15,6 +15,7 @@ import type { SpareReward } from '../Combat/combat.spare-reward';
 import { Enemy } from '../Enemy/types';
 import { Encounter } from '../World/types';
 import type { QuestlineId } from '../World/questline';
+import type { BootsPairId } from '../World/boots';
 import { Character } from '../Character/types';
 import { Equipment, EquipmentSlot, Item } from '../Items/types';
 import { DialogueTree, DialogueChoice } from '../NPCs/types';
@@ -86,4 +87,10 @@ export type GameAction =
     | { type: 'PLAYER_DIED';    payload: { cause: 'fight' | 'hazard' } }
     | { type: 'UNLOCK_CODEX_ENTRY'; payload: { entryId: string } }
     /** The Story page was opened: every told beat counts as read. */
-    | { type: 'MARK_STORY_READ' };
+    | { type: 'MARK_STORY_READ' }
+    /** Swaps the worn boots for the pair on the current node (`swapBoots`). */
+    | { type: 'SWAP_BOOTS';      payload?: undefined }
+    /** A pair handed over by a visitor (`wearBoots`). */
+    | { type: 'WEAR_BOOTS';      payload: { pair: BootsPairId } }
+    /** Spends this map's use of the worn pair (`spendBootsUse`). */
+    | { type: 'SPEND_BOOTS_USE'; payload: { pair: BootsPairId } };

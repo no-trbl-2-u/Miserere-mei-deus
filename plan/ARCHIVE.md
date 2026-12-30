@@ -1161,3 +1161,4 @@
 - 2026-12-29 · 346.16 · Armed one-time effects wear a dotted badge · 3c2d3122..9997ea85 (#2519)
 - 2026-12-29 · 346.3 · Foes use GUARD and HEAL under one GUARD rule · 5b59808f..2b5de2ad (#2501)
 - 2026-12-30 · 346.14 · The lane bots' numbers after VN2 are on record · e2579c71..61657806 (#2531)
+- 2026-12-30 · 347.1 · A run tracks one worn pair of boots · 555e965c..44a8df8b (#2541)

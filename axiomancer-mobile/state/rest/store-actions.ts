@@ -13,19 +13,19 @@
 import type { GameState } from '@mechanics';
 
 import {
+    closeRestVisit,
+    openRestVisit,
+    visitorsFor,
     buildCombatDeck,
     cancelRestChoiceUpgrade as engineCancelUpgrade,
     chooseRestChoiceOffer as engineChooseOffer,
     claimRestChoiceOutcome as engineClaim,
-    closeRestVisit,
     createRestChoiceSession,
     DEFAULT_REST_SHELTER,
     mendHazardScar,
-    openRestVisit,
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
-    visitorsFor,
 } from '@mechanics';
 import type {
     Character,
@@ -204,9 +204,10 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
         flags,
         // Only the heal choice mends dying; an explicit undefined, because
         // the store's set() merges.
-        ...(outcome.chosen === 'rest' && !visited ? { dying: undefined } : {}),
-        ...(visited ? { visitors: closeRestVisit(state, roster).visitors } : {}),
+        ...(outcome.chosen === 'rest' ? { dying: undefined } : {}),
         rest: EMPTY_REST_SLICE,
+        // A visited night closes its visit here, and `dying` stays as the answer left it.
+        ...(visited ? { visitors: closeRestVisit(state, roster).visitors, dying: state.dying } : {}),
     } as never);
 
     try {
