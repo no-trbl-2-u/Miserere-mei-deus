@@ -42,11 +42,14 @@ export type VisitResult = {
     | { kind: 'next-fight'; effect: VisitNextFightEffect; amount: number; turns?: number }
     /** Gained, or lost (negative) down to 0. */
     | { kind: 'shillings'; amount: number }
+    /** VITAE lost, a percent of the maximum; never the last point. */
+    | { kind: 'lose-vitae'; percent: number }
     /**
      * A fight. No `foe` means a normal foe of the place. `prize` is paid at the
      * win, on top of the usual rewards, `prizeChance` of the time (absent: always).
+     * `hurtPercent` of the maximum VITAE is missing as it starts.
      */
-    | { kind: 'fight'; foe?: EnemySlug; prize?: VisitResult; prizeChance?: number }
+    | { kind: 'fight'; foe?: EnemySlug; prize?: VisitResult; prizeChance?: number; hurtPercent?: number }
     /** Small flasks; a `price` sells them. */
     | { kind: 'flask'; count: number; price?: number }
     /** A piece from the ordinary table the player does not carry; a `price` sells it. */
@@ -64,8 +67,6 @@ export interface VisitOutcome {
     /** What happened, one or two lines. */
     line: string;
     results: readonly VisitResult[];
-    /** CONTINUE RESTING heals for certain, whatever the heal roll said. */
-    healCertain?: true;
 }
 
 /** An answer: one outcome, or two rolled evenly. */
@@ -141,13 +142,11 @@ export interface AnsweredVisit {
 export interface OpenVisit {
     visitorId: string;
     nodeId: string;
-    /** Which of the visitor's nights this is, from 0. */
+    /** Index of the night played, in the visitor's `nights`. */
     night: number;
     /** Every roll after this one derives from it. */
     seed: number;
-    /** Whether CONTINUE RESTING heals tonight. */
-    healRoll: boolean;
-    /** The VITAE a heal gives and the shillings it costs, fixed when the night began. */
+    /** The VITAE a whole night's heal gives and the shillings it costs, fixed when the night began. */
     healAmount: number;
     price: number;
     answered?: AnsweredVisit;
