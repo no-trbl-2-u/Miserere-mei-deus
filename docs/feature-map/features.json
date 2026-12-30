@@ -3272,7 +3272,7 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Game",
-      "file": "axiomancer-mechanics/src/World/boots-road.ts"
+      "file": "axiomancer-mechanics/src/World/boots-stops.ts"
     },
     {
       "kind": "coupling",

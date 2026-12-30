@@ -861,7 +861,7 @@ swapping does not refill it. Every new run drops the record; a save without it
 wears its own boots.
 
 The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
-come by in play. Three are read by the rules (`World/boots-road.ts`):
+come by in play. Three are read by the rules (`World/boots-stops.ts`):
 
 - **Pass Boots.** Once a map a failed hazard costs nothing: on the three-round
   board a `failure` loses its route penalty and consequences (VITAE, scar,

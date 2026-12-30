@@ -19,7 +19,7 @@ import { HAZARD_SCAR_FLAG_PREFIX } from '../World/Hazard/hazard-scar';
 import { grantItem } from '../Items/item-grant';
 import { gameReducer } from './game.reducer';
 import { spendBootsUse } from '../World/boots';
-import { hazardPuzzleOutcomeInBoots } from '../World/boots-road';
+import { hazardPuzzleOutcomeInBoots } from '../World/boots-stops';
 import type { GameState } from './types';
 
 /** Max VITAE a scar never pushes below (the live hazard claim's floor). */

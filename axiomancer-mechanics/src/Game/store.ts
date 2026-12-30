@@ -43,7 +43,7 @@ import { DialogueTree, DialogueChoice } from '../NPCs/types';
 import { GameState } from './types';
 import { GameAction } from './actions.types';
 import type { BootsPairId } from '../World/boots';
-import { wageForfeit } from '../World/boots-road';
+import { wageForfeit } from '../World/boots-stops';
 import { gameReducer, createNewGameState } from './game.reducer';
 import { GameEventEmitter, GameEvent, GameEventType } from './events';
 import { PersistenceAdapter } from './persistence/types';

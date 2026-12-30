@@ -11,7 +11,7 @@ import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { settledBreakwater } from '@/test-utils/settledBreakwater';
 
 const originalRng = getRng();
-beforeEach(() => setSeed('boots-road'));
+beforeEach(() => setSeed('boots-stops'));
 afterEach(() => setRng(originalRng));
 
 function boot(worn: BootsId, currency = 50, nodeId?: string) {

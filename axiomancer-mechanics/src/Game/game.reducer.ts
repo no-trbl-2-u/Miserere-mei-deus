@@ -55,7 +55,7 @@ import { enemySlugOf } from './defeat-ledger';
 import { bumpFoe, seedFoes } from './foes-ledger';
 import { appendRunLog } from './run-log';
 import { spendBootsUse, swapBoots, wearBoots } from '../World/boots';
-import { payWageForfeit, restByWardenBoots, wageForfeit } from '../World/boots-road';
+import { payWageForfeit, restByWardenBoots, wageForfeit } from '../World/boots-stops';
 import { advanceStoryBeats } from '../Story/story-so-far';
 import { resolveDeath, freshRunKeepingCharacter, runOverState, createShellPlayer } from './death';
 
