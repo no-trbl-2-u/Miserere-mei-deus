@@ -3,7 +3,7 @@
  * view-model. Pure: no store writes, no rolls, no rules.
  */
 
-import { buildCombatDeck, equipmentLibrary, getCardById, openRestVisit, visitorsFor } from '@mechanics';
+import { buildCombatDeck, equipmentLibrary, getCardById, getConsumableById, openRestVisit, visitorsFor } from '@mechanics';
 import type {
     Character,
     DieGearColor,
@@ -50,7 +50,8 @@ export function selectHasOpenVisit(state: object): boolean {
 }
 
 const cardName = (id: string): string => getCardById(id)?.name ?? id;
-const itemName = (id: string): string => equipmentLibrary.find((e) => e.id === id)?.name ?? id;
+const itemName = (id: string): string =>
+    equipmentLibrary.find((e) => e.id === id)?.name ?? getConsumableById(id)?.name ?? id;
 const dieName = (die: DieGearColor): string => die.toUpperCase();
 
 export function visitChipLine(chip: VisitChip): string {
@@ -82,7 +83,7 @@ function askVM(state: VisitSelectorState, visit: NonNullable<ReturnType<typeof o
     const cardIds = ask.cardIds ?? [];
     const deck = buildCombatDeck(player);
     if (ask.price !== undefined) {
-        const name = ask.itemId ? itemName(ask.itemId) : copy.visitFlaskName(1);
+        const name = ask.itemId ? itemName(ask.itemId) : ask.kind;
         return { kind: 'sale', name, price: ask.price };
     }
     if (ask.dice) return { kind: 'die', dice: ask.dice.map((die) => ({ die, label: dieName(die) })) };
@@ -100,6 +101,15 @@ function askVM(state: VisitSelectorState, visit: NonNullable<ReturnType<typeof o
     return { kind: 'upgrade', rows: cardUpgradeRowsVM(player, cardIds, deck) };
 }
 
+/**
+ * True when a visitor's fight waits to be staged: the visit is closed and the
+ * player is alive (a fall is settled by the death rule, which drops it).
+ */
+export function selectVisitFightOwed(state: object): boolean {
+    const { visitors, player } = state as VisitSelectorState;
+    return !!visitors?.fight && !visitors.open && (player?.health ?? 0) > 0;
+}
+
 export function selectVisitVM(state: VisitSelectorState): VisitVM | null {
     const open = openVisit(state);
     if (!open) return null;
@@ -111,7 +121,7 @@ export function selectVisitVM(state: VisitSelectorState): VisitVM | null {
     return {
         name: visitor.name,
         arriving: night.arriving,
-        answered: answered ? { line: outcome?.line ?? '', chips: answered.chips.map(visitChipLine) } : null,
+        answered: answered ? { line: answered.line ?? outcome?.line ?? '', chips: answered.chips.map(visitChipLine) } : null,
         answers: copy.VISIT_ANSWER_ORDER.map((id) => ({ id, label: copy.VISIT_ANSWER_LABEL[id] })),
         ask: askVM(state, open),
     };

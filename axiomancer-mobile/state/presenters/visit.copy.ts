@@ -16,7 +16,6 @@ export const VISIT_ANSWER_LABEL: Record<VisitAnswerId, string> = Object.freeze({
 export const VISIT_ANSWER_ORDER: readonly VisitAnswerId[] = Object.freeze(['rest', 'attack', 'greet']);
 
 export const VISIT_EYEBROW = 'SOMEONE COMES';
-export const VISIT_HEAL_NOTE = 'Only resting can heal.';
 export const VISIT_CONTINUE_LABEL = 'GO ON';
 export const VISIT_REMOVE_LABEL = 'REMOVE A CARD';
 export const VISIT_REMOVE_STOP_LABEL = 'KEEP THE REST';
@@ -27,7 +26,6 @@ export const VISIT_DECLINE_LABEL = 'NOT TODAY';
 export const visitDieA11y = (die: string): string => `Pick the ${die} die`;
 export const visitBuyA11y = (name: string, price: number): string => `Buy ${name} for ${price} shillings`;
 export const visitSaleLine = (name: string, price: number): string => `${name}, ${price} shillings`;
-export const visitFlaskName = (count: number): string => (count === 1 ? 'A small flask' : `${count} small flasks`);
 
 export const visitHealChip = (amount: number): string => `+${amount} VITAE`;
 export const visitGainedChip = (name: string): string => `Gained ${name}`;

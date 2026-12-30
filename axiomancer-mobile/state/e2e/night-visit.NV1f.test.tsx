@@ -8,7 +8,7 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { act, fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 import {
-    VISIT_RESULT_HANDLERS,
+    STARTING_CARD_IDS,
     getRng,
     setRng,
     setSeed,
@@ -21,11 +21,11 @@ import { createAppActions } from '@/state/actions';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { selectHasAnyActiveSession, selectOpenSessionRoute } from '@/state/presenters/navigation.engine';
 import { selectRestVM } from '@/state/presenters/rest.engine';
-import { selectVisitVM } from '@/state/presenters/visit.engine';
+import { selectVisitFightOwed, selectVisitVM } from '@/state/presenters/visit.engine';
 import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter, type MemoryAdapter } from '@/test-utils/memoryAdapter';
 import { settledBreakwater } from '@/test-utils/settledBreakwater';
-import { TEST_CAMP_LINE, TEST_COMMON_LINE, TEST_HANDLERS } from '@/test-utils/visitors';
+import { TEST_CAMP_LINE, TEST_COMMON_LINE } from '@/test-utils/visitors';
 
 jest.mock('../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content', () => ({
     RESTVISIT_TUNING: { campChance: 1, villageChance: 1, ownShare: 0, healChance: 1 },
@@ -38,17 +38,11 @@ jest.mock('@/lib/platform/router', () => {
 });
 
 const originalRng = getRng();
-beforeEach(() => {
-    setSeed('night-visit');
-    Object.assign(VISIT_RESULT_HANDLERS, TEST_HANDLERS);
-});
-afterEach(() => {
-    setRng(originalRng);
-    for (const kind of Object.keys(TEST_HANDLERS)) delete (VISIT_RESULT_HANDLERS as Record<string, unknown>)[kind];
-});
+beforeEach(() => setSeed('night-visit'));
+afterEach(() => setRng(originalRng));
 
-/** Three cards a removal can list. */
-const DECK = ['sin-eater', 'rank-breath', 'offering'];
+/** Above the removal floor, so a removal can take one. */
+const DECK = [...STARTING_CARD_IDS, 'sin-eater', 'rank-breath'];
 
 const gs = (store: AppStore) => store.getState() as unknown as GameState;
 
@@ -60,7 +54,7 @@ function boot(world: WorldState, saved: GameState | null = null) {
 }
 
 function hurt(store: AppStore) {
-    store.setState({ player: { ...gs(store).player, health: 100, maxHealth: 200, currency: 40, combatRewardCards: DECK } } as never);
+    store.setState({ player: { ...gs(store).player, health: 100, maxHealth: 200, currency: 40, knownCards: DECK, combatRewardCards: [] } } as never);
 }
 
 /** Walks onto the west cliff road's rest. */
@@ -91,7 +85,8 @@ describe('a visitor at a camp', () => {
         act(() => actions.chooseRestChoiceOffer('rest'));
 
         expect(ui.getByTestId('visit-line').props.children).toBe(TEST_CAMP_LINE);
-        expect(ui.getByTestId('visit-heal-note')).toBeTruthy();
+        // Nothing on the screen says what an answer may do.
+        expect(ui.queryByText(/heal|VITAE|rest can/i)).toBeNull();
         for (const name of ['CONTINUE RESTING', 'SURPRISE ATTACK', 'WAKE AND GREET']) {
             expect(ui.getByLabelText(name)).toBeTruthy();
         }
@@ -141,10 +136,9 @@ describe('a visitor at a camp', () => {
         act(() => actions.closeVisit());
         expect(ui.getByTestId('visit-remove')).toBeTruthy();
 
-        const deck = gs(store).player.combatRewardCards!;
-        expect(deck).toEqual(DECK);
-        press(ui, `visit-remove-card-${deck[0]}`);
-        expect(gs(store).player.combatRewardCards).toHaveLength(deck.length - 1);
+        press(ui, 'visit-remove-card-sin-eater');
+        expect(gs(store).player.knownCards).not.toContain('sin-eater');
+        expect(ui.getByText(/^Removed /)).toBeTruthy();
         expect(ui.getByTestId('visit-continue')).toBeTruthy();
     });
 
@@ -180,6 +174,45 @@ describe('a visitor in a village', () => {
         expect(run.store.getState().event.pending?.event.kind).toBe('village');
         return run;
     }
+
+    /** Answers with the fight and leaves the bedside. */
+    function intoTheFight() {
+        const run = atVillage();
+        run.actions.restAtVillage();
+        run.actions.answerVisit('greet');
+        expect(selectVisitFightOwed(run.store.getState())).toBe(false);
+        run.actions.closeVisit();
+        expect(selectVisitFightOwed(run.store.getState())).toBe(true);
+        expect(run.actions.beginVisitFight()).not.toBeNull();
+        return run;
+    }
+
+    it('a fight is staged after the visit, and walking away sends the player nowhere', () => {
+        const { store, actions } = intoTheFight();
+        actions.fleeEncounter();
+        actions.endCombat('flee');
+        expect(gs(store).world.currentMap.currentNode).toBe('bw-t4');
+        expect(gs(store).visitors?.fight).toBeUndefined();
+        expect(gs(store).player.currency).toBe(40);
+    });
+
+    it('a win pays the visitor\'s prize', () => {
+        const { store, actions } = intoTheFight();
+        actions.endCombat('victory');
+        expect(gs(store).player.currency).toBeGreaterThanOrEqual(70);
+        expect(gs(store).visitors?.fight).toBeUndefined();
+    });
+
+    it('an owed fight survives closing the game', () => {
+        const first = atVillage();
+        first.actions.restAtVillage();
+        first.actions.answerVisit('greet');
+        first.actions.closeVisit();
+        const saved = JSON.parse(JSON.stringify(first.adapter.load())) as GameState;
+        const again = boot(settledBreakwater(), saved);
+        expect(selectVisitFightOwed(again.store.getState())).toBe(true);
+        expect(again.actions.beginVisitFight()).not.toBeNull();
+    });
 
     it('takes nothing until the answer, and the village rest is used', () => {
         const { store, actions } = atVillage();

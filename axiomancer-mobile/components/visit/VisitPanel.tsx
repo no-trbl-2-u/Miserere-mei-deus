@@ -1,5 +1,6 @@
 /**
- * The night visit: the visitor's line, three answers that show no result, then
+ * The night visit: the visitor's line, three answers with no word of what they
+ * may do, then
  * what happened and a chip for each change. A result that asks the player
  * opens the screen the game already has for that pick (the reward draft, the
  * removal list, the upgrade beads). There is no way out but answering. Hosted
@@ -64,8 +65,7 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
                     <Text style={styles.line} testID="visit-line">{answered ? answered.line : vm.arriving}</Text>
 
                     {!answered && (
-                        <View>
-                            <Text style={styles.note} testID="visit-heal-note">{copy.VISIT_HEAL_NOTE}</Text>
+                        <View style={styles.answers}>
                             {vm.answers.map((a) => (
                                 <BrassButton
                                     key={a.id}
@@ -176,8 +176,8 @@ const useStyles = makeStyles((AXM) => ({
     eyebrow: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
     name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 24, lineHeight: 28, color: AXM.parchment, marginTop: 4 },
     line: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 15, lineHeight: 21, color: AXM.parchment, marginTop: 12 },
-    note: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.sulfur, marginTop: 16 },
     section: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 16, marginBottom: 6 },
+    answers: { marginTop: 8 },
     button: { marginTop: 10 },
     chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 12 },
     chip: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, color: AXM.parchment, borderWidth: 1, borderColor: AXM.ash, paddingHorizontal: 5, paddingVertical: 2 },

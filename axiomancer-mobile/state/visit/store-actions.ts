@@ -14,7 +14,7 @@ import {
     type Visitor,
 } from '@mechanics';
 
-import type { AppStore } from '../store';
+import { EMPTY_REST_SLICE, type AppStore } from '../store';
 
 type Step = (host: GameState, roster: readonly Visitor[]) => GameState;
 
@@ -46,4 +46,9 @@ export function pickInVisitAction(store: AppStore, pick: VisitPick): void {
 
 export function closeVisitAction(store: AppStore): void {
     apply(store, (host, roster) => closeRestVisit(host, roster));
+    // A fight the night started replaces the dawn; `<CombatGate>` stages it.
+    const state = store.getState() as unknown as GameState;
+    if (!state.visitors?.open && state.visitors?.fight && store.getState().rest.session) {
+        store.setState({ rest: EMPTY_REST_SLICE });
+    }
 }
