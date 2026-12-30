@@ -378,11 +378,20 @@ jobs:
         run: |
           # `--auto` is refused once every check has ended ("Pull request is in unstable status", #2262):
           # nothing is left to wait for, so the same merge is asked for at once. Any other refusal fails the step.
-          if ! out="$(gh pr merge "$PR" --repo "$GH_REPO" --auto --merge --match-head-commit "$HEAD_SHA" 2>&1)"; then
+          # "Base branch was modified" means another PR merged in the same moment (#2502): the same call is
+          # made again, three times at most. The head stays pinned, so a changed PR is still refused.
+          auto=--auto
+          tries=0
+          until out="$(gh pr merge "$PR" --repo "$GH_REPO" $auto --merge --match-head-commit "$HEAD_SHA" 2>&1)"; do
             echo "$out"
-            grep -qiE 'is in (unstable|clean) status' <<<"$out" || exit 1
-            gh pr merge "$PR" --repo "$GH_REPO" --merge --match-head-commit "$HEAD_SHA"
-          fi
+            if [ -n "$auto" ] && grep -qiE 'is in (unstable|clean) status' <<<"$out"; then
+              auto=
+              continue
+            fi
+            tries=$((tries + 1))
+            grep -qi 'base branch was modified' <<<"$out" && [ "$tries" -lt 4 ] || exit 1
+            sleep "${MERGE_RETRY_SECONDS:-15}"
+          done
           gh pr comment "$PR" --repo "$GH_REPO" --body "$(node scripts/pr-merge.mjs audit --pr "$PR" --head "$HEAD_SHA" --run "$GITHUB_RUN_ID")" || echo "::warning::merge requested; the audit comment failed"
       - name: Hold
         if: steps.decide.outputs.go != 'true' || steps.tree.outputs.go != 'true'
