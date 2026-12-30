@@ -23,4 +23,6 @@ export function bootsMissedFight(foes: readonly string[]): string {
     return foes.length > 0 ? `The fight with ${foes.join(' or ')}.` : 'This fight.';
 }
 
+export const BOOTS_MISSED_OFFER = 'The cards on offer now.';
+
 export const BOOTS_ACTS_LABEL = 'your boots can act here';
