@@ -15,6 +15,7 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-30 | #2556 | head 11506fd4 | mobile | mutation over budget | over budget (764s): 17 of 166 tested, 14 survived | - |
 | 2026-12-27 | #2442 | head cdefd843 | mobile | mutation dry run failed | failed (exit 1): 01:39:14 (2567) ERROR DryRunExecutor One or more tests failed in the initial test run: 01:39:14 (2567) ERROR Stryker There were failed tests in the initial test run.; failing: the touch table, on a live fight a tap stands the card and plays nothing, the touch table, on a live fight a tap on the standing card stages it, the touch table, on a live fight a second tap before the card has stood does nothing and 272 more | - |
 | 2026-12-26 | #2425 | head 17b1ebab | mobile | mutation over budget | over budget (899s): 88 of 382 tested, 15 survived | - |
 | 2026-12-26 | #2425 | head 1dbd8d85 | mobile | mutation over budget | over budget (898s): 39 of 313 tested, 6 survived | - |
