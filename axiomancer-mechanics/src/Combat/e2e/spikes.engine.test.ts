@@ -47,6 +47,7 @@ function card(id: string, free: (c: ProgramCtx) => void, paid: (c: ProgramCtx) =
 }
 
 const CARDS: Card[] = [
+    card('sp-shell', c => c.thornsDoubleWhileGuardHolds()),
     card('sp-thorns', c => { c.thorns(3); }, c => { c.thorns(4, { exact: true }); }),
     card('sp-reflect', c => c.reflect(25), c => c.reflect(50)),
     card('sp-vuln', c => c.vulnerable(50, 3)),
@@ -273,5 +274,36 @@ describe('the witness values the spikes', () => {
         expect(programLineValue(s, 't1', true, PROGRAM_KIT)).toBeGreaterThan(programLineValue(s, 't1', false, PROGRAM_KIT));
         const withCost = programLineValue(s, 't2', true, PROGRAM_KIT);
         expect(withCost).toBeLessThan(6);
+    });
+});
+
+describe('what the witness counts THORNS as', () => {
+    const striking = (s: CombatEncounterState, ...damage: number[]): CombatEncounterState => ({
+        ...s,
+        threatPhases: s.threatPhases.map(p => ({
+            ...p, threatAction: { ...p.threatAction, effects: damage.map(d => ({ damage: d })) },
+        })),
+    });
+    /** `sp-thorns` PAID: THORNS 4 as written. */
+    const worth = (s: CombatEncounterState) => programLineValue(s, 't0', true, PROGRAM_KIT);
+
+    it('one stack goes with each strike, and the later turns count for less', () => {
+        const base = fight(['sp-thorns']);
+        // One strike a turn: 4 now, then 3 and 2 at 0.7.
+        expect(worth(striking(base, 2))).toBeCloseTo(4 + 0.7 * (3 + 2));
+        // Three strikes a turn: 4 + 3 + 2 now, the last stack at 0.7.
+        expect(worth(striking(base, 2, 2, 2))).toBeCloseTo(9 + 0.7 * 1);
+    });
+
+    it('counts only what the new stacks add to those already up', () => {
+        const s = striking(withSpikes(fight(['sp-thorns']), { thorns: 2 }), 2, 2, 2);
+        // Now: 6+5+4 less 2+1. Next turn: 3+2+1.
+        expect(worth(s)).toBeCloseTo(12 + 0.7 * 6);
+    });
+
+    it('doubling while GUARD holds is worth the strikes landing again, and nothing once a hit gets through', () => {
+        const s = striking(withSpikes(fight(['sp-shell']), { thorns: 3 }), 2, 2, 2);
+        expect(programLineValue({ ...s, guard: 99 }, 't0', false, PROGRAM_KIT)).toBeCloseTo((3 + 2 + 1) * 0.8);
+        expect(programLineValue(s, 't0', false, PROGRAM_KIT)).toBe(0);
     });
 });

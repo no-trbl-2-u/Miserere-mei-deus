@@ -85,19 +85,21 @@
 - detail: MED from the `pass` verdict on #2515 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2515#issuecomment-8189369900). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCardFace.free-turns.test.tsx:41`: [tests] The two-glyph corner test passes on base and has no count showing it matched anything.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `weather-board.engine.test.ts:90`: LEECH and SHOCK "drops by 1 each turn" and the `timed` entries are not asserted. (PR #2515 review, 2026-12-29)
+### [x] [tests] `weather-board.engine.test.ts:90`: LEECH and SHOCK "drops by 1 each turn" and the `timed` entries are not asserted. (PR #2515 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2515 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2515#issuecomment-8189369900). `axiomancer-mobile/state/presenters/__tests__/weather-board.engine.test.ts:90`: [tests] LEECH and SHOCK "drops by 1 each turn" and the `timed` entries are not asserted.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: added "how the badges say they end" to that file: LEECH, SHOCK and TETHER chips speak "drops by 1 each turn" with no hourglass, and the `timed` entries wear one. Fails on a broken span line, on `debuff_vulnerable` as drops and on `program-tether` as timed.
 
-### [ ] [tests] `combat.card-program.ts` `unexileRandom`: no test notices a wrong random pick (#2514 mutation run, 2026-12-29)
+### [x] [tests] `combat.card-program.ts` `unexileRandom`: no test notices a wrong random pick (#2514 mutation run, 2026-12-29)
 - category: tests
 - impact: 3
 - ease: 8
 - detail: the report-only mutation job on #2514 left one mutant alive: `getRng().random() * open.length` changed to `/ open.length` passes every test.
 - next: `/iterate`: a seeded test with two or more non-Curse ids in EXILE that pins which one returns.
+- closed 2026-12-29: added `Combat/e2e/unexile-pick.engine.test.ts` (every non-Curse card can return; seed 1 is pinned). Fails on `/ open.length`.
 
 ### [ ] [ci] `mutation-pr`: the mobile leg times out in its first test run and scores nothing (#2494, #2514, 2026-12-29)
 - category: ci
@@ -105,6 +107,7 @@
 - ease: 5
 - detail: both runs ended mobile with `DryRunExecutor Initial test run timed out!` (#2494's first run failed on a test error instead). Mechanics scored on #2514. The job is report-only, so nothing turns red.
 - next: `/iterate`: narrow the tests the dry run picks, or raise its timeout.
+- note 2026-12-29: measured on #2514's diff (`860d03b4...e2fdf2dc`, 900 s budget): mechanics scored in 233 s (10 of 11 killed; the survivor is the `unexileRandom` mutant now covered). Mobile (131 lines, 4 files, `combat-encounter.engine.ts` among them) hit `Initial test run timed out` at 310 s, as on #2198. Left open with the `mutation-pr.mjs` row: it needs a budget or test-set choice.
 
 ### [ ] [ui] EXILE list: a Barnacle shows `SACRIFICE 15` only, not the body-die way out (346.10, 2026-12-29)
 - category: ui
@@ -186,54 +189,61 @@
 - detail: the glossary row in `axiomancer-mobile/state/combat/keywords.ts` is T's words, "SHOCK is decremented by 1 each turn"; the engine drops it only at the end of the opponent's turn, and on you only if you carried it into that turn. `combat.encounter.types.ts` still says SHOCK lasts "for 3 turns", and `Enemy/types.ts` says `lengthen-next-status` only lengthens turns, though it also adds to LEECH, SHOCK, BLIZZARD and STORM.
 - next: [loop-call] the definition stays as T wrote it until T says otherwise (346's A16 asks that each be true of the engine); fix the two comments with the next change to those files.
 
-### [ ] [tests] `cave-choir-board.engine.test.ts:17`: Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about… (PR #2505 review, 2026-12-29)
+### [x] [tests] `cave-choir-board.engine.test.ts:17`: Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about… (PR #2505 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/cave-choir-board.engine.test.ts:17`: [tests] Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about the new LEECH shape in the presenter
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no new assertion needed there: that fight lays no LEECH. The presenter shape is proven by `enemy-words-board.engine.test.ts` ("BRITTLE, TANGLE, LEECH and SEIZED show on yours", "each chip says how long it lasts"), which fails when the "drops by 1 each turn" line is removed.
 
-### [ ] [tests] `deep-foes-board.engine.test.ts:65`: Fixture-shape rename only; no new assertion the change controls (PR #2505 review, 2026-12-29)
+### [x] [tests] `deep-foes-board.engine.test.ts:65`: Fixture-shape rename only; no new assertion the change controls (PR #2505 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/deep-foes-board.engine.test.ts:65`: [tests] Fixture-shape rename only; no new assertion the change controls
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no new assertion needed there: that fight lays no LEECH. The presenter shape is proven by `enemy-words-board.engine.test.ts` ("BRITTLE, TANGLE, LEECH and SEIZED show on yours", "each chip says how long it lasts"), which fails when the "drops by 1 each turn" line is removed.
 
-### [ ] [tests] `intent-slip.engine.test.ts:20`: `NO_WORDS` fixture rename only; passes without the change (PR #2505 review, 2026-12-29)
+### [x] [tests] `intent-slip.engine.test.ts:20`: `NO_WORDS` fixture rename only; passes without the change (PR #2505 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/intent-slip.engine.test.ts:20`: [tests] `NO_WORDS` fixture rename only; passes without the change
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no new assertion needed there: the slip reads no LEECH. The presenter shape is proven by `enemy-words-board.engine.test.ts` ("BRITTLE, TANGLE, LEECH and SEIZED show on yours", "each chip says how long it lasts"), which fails when the "drops by 1 each turn" line is removed.
 
-### [ ] [tests] `CombatBoard.intent-slip.test.tsx:155`: Fixture rename only (same in `CombatBoard.barnacle.test.tsx:28`); the changed LEECH display is not… (PR #2505 review, 2026-12-29)
+### [x] [tests] `CombatBoard.intent-slip.test.tsx:155`: Fixture rename only (same in `CombatBoard.barnacle.test.tsx:28`); the changed LEECH display is not… (PR #2505 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.intent-slip.test.tsx:155`: [tests] Fixture rename only (same in `CombatBoard.barnacle.test.tsx:28`); the changed LEECH display is not asserted at the board
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: added "LEECH on the board" to `CombatBoard.barnacle.test.tsx`: both LEECH badges on the rendered board speak one number that drops and no turns left. Fails when the span line is removed.
 
-### [ ] [tests] `barnacle-pay-off.engine.test.ts:147`: Fixture rename only (same at `Enemy/e2e/chapter1-keep-causeway.engine.test.ts:250`); would not… (PR #2505 review, 2026-12-29)
+### [x] [tests] `barnacle-pay-off.engine.test.ts:147`: Fixture rename only (same at `Enemy/e2e/chapter1-keep-causeway.engine.test.ts:250`); would not… (PR #2505 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mechanics/src/Combat/e2e/barnacle-pay-off.engine.test.ts:147`: [tests] Fixture rename only (same at `Enemy/e2e/chapter1-keep-causeway.engine.test.ts:250`); would not catch a wrong LEECH change
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: the engine rule is proven by `enemy-words.engine.test.ts` "LEECH on you" (three cases), which fails when LEECH stops dropping.
 
-### [ ] [tests] `PR body:A14 acceptance line`: The line says `discard-choice.engine.test.ts` holds "the lane sims". (PR #2495 review, 2026-12-29)
+### [x] [tests] `PR body:A14 acceptance line`: The line says `discard-choice.engine.test.ts` holds "the lane sims". (PR #2495 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2495 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2495#issuecomment-8182935275). `PR body:A14 acceptance line`: [tests] The line says `discard-choice.engine.test.ts` holds "the lane sims". Its only sim test runs the greedy policy on four Barnacle foes with a hand-built deck. The lane runs behind "stuck 0" are manual `sim:run` numbers, and only `discard-bots.engine.test.ts` covers "no simulated run sticks".
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: nothing in the tree is wrong and a merged body cannot be edited. "No simulated run sticks" also has a case in `discard-choice.engine.test.ts` ("every fight against a Barnacle foe ends"); `discard-bots.engine.test.ts` covers who picks.
 
-### [ ] [tests] `discard-choice.engine.test.ts:184`: The case passes on the base: `expect(e.random).toBeUndefined()` is true there because the base has… (PR #2495 review, 2026-12-29)
+### [x] [tests] `discard-choice.engine.test.ts:184`: The case passes on the base: `expect(e.random).toBeUndefined()` is true there because the base has… (PR #2495 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2495 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2495#issuecomment-8182935275). `axiomancer-mechanics/src/Combat/e2e/discard-choice.engine.test.ts:184`: [tests] The case passes on the base: `expect(e.random).toBeUndefined()` is true there because the base has no `random` field, so the bots-never-get-a-random-pick half asserts nothing the change controls.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: not reproduced: with `botDiscards` dropped from `combat.encounter.sim.ts` that case fails on the head (and so does "the witness pacing sim" in `discard-bots.engine.test.ts`), so the `random` check is controlled.
 
 ### [ ] [tests] `chapter2-4-lords.engine.test.ts:62`: `BAND_SLACK` (collier 0.01) loosens the grey-win-rate floor to fit a 600-fight sample; the PR body… (PR #2493 review, 2026-12-29)
 - category: tests
@@ -271,12 +281,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-29: fixed: the stale `=` wording now reads `1×` in the voice guide and the TWO HEXAGONS glossary.
 
-### [ ] [tests] `card-rules.test.ts:249`: The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the… (PR #2496 review, 2026-12-29)
+### [x] [tests] `card-rules.test.ts:249`: The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the… (PR #2496 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mechanics/src/Cards/card-rules.test.ts:249`: [tests] The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the grammar accepts either way. The new `=` retired-form has no negative case in the "fails one line per retired form" table, and the new `and` logic word and the `HEAL (?!1×)` headline rule have no direct case (only library-wide lint and snapshots).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: added the `=` retired-form case and an `and` case in `card-rules.test.ts`, and a `HEAL 3×` against `HEAL 1×` headline case in `card-program.engine.test.ts`. Each fails when its rule is removed.
 
 ### [ ] [process] `paid-line.fit.engine.test.ts:34`: Spit Fire's PAID line now takes four rows at 10px and shrinks to 9px, adding to the parked list… (PR #2496 review, 2026-12-29)
 - category: process
@@ -284,13 +295,15 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mobile/state/presenters/__tests__/paid-line.fit.engine.test.ts:34`: [control] Spit Fire's PAID line now takes four rows at 10px and shrinks to 9px, adding to the parked list that is meant only to shrink. The PR says it was not checked in a browser, so the 375 and 1280 widths and the boxed hexagon pills at 9px are unverified. The entry names spec 346 and says it awaits T.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-29: not stale, left open. On main the 120-wide words face fits Spit Fire at 9px by the estimate but its letter widths (`paidLinePrintedRows`) give 4 rows where 3 are allowed; glyph mode gives 3 at 10px. Not checked in a browser. A fix is a wording or layout choice.
 
-### [ ] [tests] `spikes.engine.test.ts:272`: The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds… (PR #2497 review, 2026-12-29)
+### [x] [tests] `spikes.engine.test.ts:272`: The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds… (PR #2497 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2497 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2497#issuecomment-8179011649). `axiomancer-mechanics/src/Combat/e2e/spikes.engine.test.ts:272`: [tests] The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds term) has no test that fails if it is wrong: the only valuation assertions are `> 0` and `< 6`. The ticked A10 and A11 lines are real (both files fail on the parent and pass on the head).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: added "what the witness counts THORNS as" with exact values. Fails on a wrong one-stack-per-hit sum, a missing subtraction of the stacks already up, and a GUARD-holds term that ignores incoming hits.
 
 ### [ ] [loop-call] THORNS is much stronger against a foe that rarely attacks (346.7, lane 7, 2026-12-29)
 - category: gap
@@ -916,21 +929,23 @@
 - note 2026-12-27: looked at and left open: whether the detail card overflows depends on real text layout, which only a browser run measures.
 - closed 2026-12-29: fixed: real: at 375x667 the PILGRIM'S BLESSING card was 745 px in a 481 px box (top at y -21, bottom at 724), and OATH, READ THE WIND, BALANCE POLE and SURE FOOTING overflowed too. The detail view now scrolls, tested in `HazardOverlays.test.tsx`.
 
-### [ ] [tests] `audit-flow.test.mjs:158`: A14's "the digest's entry carries the AUDIT line" is not proven by a test of an entry: the test… (PR #2396 review, 2026-12-26)
+### [x] [tests] `audit-flow.test.mjs:158`: A14's "the digest's entry carries the AUDIT line" is not proven by a test of an entry: the test… (PR #2396 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2396 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2396#issuecomment-8088367996). `scripts/audit-flow.test.mjs:158`: [tests] A14's "the digest's entry carries the AUDIT line" is not proven by a test of an entry: the test builds the entry from `flowLine()` itself and parses it, so it checks the parser and its own template.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-26: looked at and left open: no code writes a digest entry (the digest agent writes it from `skills/digest.md`), so a test of a real entry has nothing to run; the parser test is the closest proof.
+- closed 2026-12-29: added a check of every digest entry dated after 2026-12-26: `Needs you` starts with the AUDIT line, and is the first section when it ends "not draining". No such entry is on main yet; the one on #2460 passes.
 
-### [ ] [tests] `audit-flow.test.mjs:155`: The skill-text regexes pin exact prose in `skills/digest.md`; they prove the wording exists, not… (PR #2396 review, 2026-12-26)
+### [x] [tests] `audit-flow.test.mjs:155`: The skill-text regexes pin exact prose in `skills/digest.md`; they prove the wording exists, not… (PR #2396 review, 2026-12-26)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2396 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2396#issuecomment-8088367996). `scripts/audit-flow.test.mjs:155`: [tests] The skill-text regexes pin exact prose in `skills/digest.md`; they prove the wording exists, not that the line is first in `Needs you` of a real entry.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-26: looked at and left open: same as the :158 row, the entry is agent prose; the wording pin is the only check that can run.
+- closed 2026-12-29: the skill text is the instruction, so its wording stays pinned; where the line lands in a real entry is now checked by the entry test in the same file.
 
 ### [x] [tests] `iterate.lanes.md:463`: The Sweep-mode branch-date edit (UTC day) is a prose change on a path no `verify-*` workflow… (PR #2396 review, 2026-12-26)
 - category: tests
@@ -1683,6 +1698,7 @@
 - next: `/iterate`: print the failing test's name in the report, then narrow the related set for the board or mutate file by file, so one heavy file does not cost the others their score.
 - note 2026-12-25: partly fixed: A run with no report now names the tests that failed the initial test run (first three, then a count), via failureOutcome/failedTestNames. Output shape taken from the installed Stryker's dry-run executor. Still open: Mutating mobile file by file (or narrowing the board's set) is not done: it needs a per-file budget choice and a real run to confirm. The 'Initial test run timed out' case on CombatBoard.tsx therefore still gives no score.
 - note 2026-12-29: looked at and left open: reproduced on a real run (12 changed lines in CombatBoard.tsx): 61 suites after narrowing, "Initial test run timed out" at 310 s. Those 61 suites take 298 s in band without instrumentation, so a longer dry-run limit still leaves no budget for mutants. A score needs a choice of which smaller set of tests scores the board (the score would then understate) or a much larger budget.
+- note 2026-12-29: a second diff without `CombatBoard.tsx` (#2514) times out the same way at 310 s; see the `mutation-pr` row. The budget choice is still open.
 
 ### [ ] [tests] `smoke-screens.mjs`: no baseline shot shows a card upgraded two or three times, or the foil (spec 328 residue, 2026-12-24)
 - category: tests

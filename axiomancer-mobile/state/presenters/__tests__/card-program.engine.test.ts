@@ -71,6 +71,11 @@ describe('program faces', () => {
         expect(programFreeCell('DEAL half the VITAE you lost this combat (max 10).')).toEqual({ keyword: 'DEAL', value: 'X' });
     });
 
+    it('a HEAL multiple outranks the SACRIFICE that pays for it; a HEAL 1× copy does not', () => {
+        expect(programHeadline('SACRIFICE 4, HEAL 3× the VITAE you lost')).toEqual({ keyword: 'HEAL', value: 'varies' });
+        expect(programHeadline('SACRIFICE 4, HEAL 1× your INFERNO')).toEqual({ keyword: 'SACRIFICE', value: '4' });
+    });
+
     it('a Global and a Curse wear their type tag; the hand card carries its play state', () => {
         const vm = buildCombatViewModel(encounter([TURN_GLOBAL.id, CURSE.id]));
         const [global, curse] = vm.hand;
