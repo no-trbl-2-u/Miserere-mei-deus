@@ -1,4 +1,4 @@
-/** The two who come back, and their boots (spec 348 A16). */
+/** The two who come back: a different night each time, and their boots. */
 import { describe, expect, it } from 'vitest';
 import {
     answerRestVisit, closeRestVisit, createNewGameState, leftBoots, openRestVisit, pickInRestVisit,
