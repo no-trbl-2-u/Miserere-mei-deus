@@ -487,15 +487,15 @@ levels under each lord; their numbers were set against a player at the lord's le
   the map's seeded pool roll draws one on arrival, with equal odds. The sea
   cave draws the Cave Choir, the Tithe-Collector or Saltwick Swarm, a third each.
 - **Saltwick Swarm:** level 5, an elite with three HP phases (60% and 30% lines;
-  MV1d), drawn at the sea cave. Many Stings (1 damage, 5 hits), Drift Apart
+  MV1d), drawn at the sea cave. Many Stings (5 damage, 5 hits), Drift Apart
   (GUARD 8; UNBROKEN: SHOCK 1) and Static Bloom (SHOCK 2) make the loop: SHOCK
-  adds to every hit, so Many Stings after a Static Bloom lands 15. Its DANGERs
-  are Drown in Light (3 damage per card in your hand, then TANGLE 2) and The
-  Whole Bloom (a hit of 2 per card in your discard, none with an empty discard).
+  adds to every hit, so Many Stings after a Static Bloom lands 35. Its DANGERs
+  are Drown in Light (8 damage per card in your hand, then TANGLE 2) and The
+  Whole Bloom (a hit of 4 per card in your discard, none with an empty discard).
   It is in no wandering pool.
 - **The Wreckmaster:** level 8, the keep causeway's elite with the Tide-Gate
-  (`bw-w5`), three HP phases (MV1d). Sabre and Pistol (7, +4 if you played 3+
-  cards), Riposte (GUARD 10; UNBROKEN: DEAL 4 twice) and Press-Ganged (steals a
+  (`bw-w5`), three HP phases (MV1d). Sabre and Pistol (38, +6 if you played 3+
+  cards), Riposte (GUARD 10; UNBROKEN: DEAL 14 twice) and Press-Ganged (steals a
   banked die, or TANGLE 2). Reload Under Fire (TANGLE 3, 2 BARNACLE) at 60%;
   Take the Colours (takes up to 4 Conviction, GUARD 4 per point, BARNACLE 1) at 30%.
 - **Quay-Crab, Coralback and Bilge-Stalker:** normals with two HP phases (the

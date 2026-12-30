@@ -228,8 +228,9 @@ export function playBreakwaterRun(): BreakwaterRun {
     // Step 3: the key to the keep gate, past the causeway elite; then step 4 taken there.
     s = arrive(s, 'bw-w4').state;
     s = fightAt(s, 'bw-w5');
-    // The causeway's elite leaves the run hurt, so it pays for a bed in the harbour town before the boss, as a player would.
+    // The causeway's elite leaves the run hurt, so it pays for two nights in the harbour town before the boss, as a player would.
     s = sleepAt(s, 'bw-t4');
+    s = sleepAt(arrive(s, 'bw-t3').state, 'bw-t4');
     s = accept(turnIn(quest(s, 'bw-k1'), 3), 4);
 
     // The chapter boss.

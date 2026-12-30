@@ -26,7 +26,7 @@ function hexRow(face: FreeFace): string | null {
 }
 
 const HEXES: Record<string, string> = {
-    Brimming: 'one 6 -> 14',
+    Brimming: 'one 9 -> 20',
     Reclaim: 'one 2 -> 6',
     'Spiked Shell': 'one 4 -> 9',
     'Shared Mending': 'one 3 -> 6',
@@ -48,7 +48,7 @@ const HEXES: Record<string, string> = {
     'Scarred Resolve': 'GUARD ½ -> 1×',
     'Weight of Grace': 'DEAL 1× -> 2×',
     'Spread the Mantle': 'GUARD 1× -> 2×',
-    Transfusion: 'both 3 6 -> 5 12',
+    Transfusion: 'both 3 10 -> 5 20',
     // A PAID "+ your X" prints no multiplier, so only the printed amount is pilled.
     'Bristling Blow': 'both 2 ½ -> 4',
     Thornwall: 'both 2 1× -> 3 2×',

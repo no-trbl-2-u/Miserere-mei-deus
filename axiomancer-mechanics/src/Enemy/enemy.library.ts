@@ -1933,7 +1933,8 @@ export const SaintBeneath = createEnemy({
 // ─── Five recast foes play moves of their own (MV1d) ──────────────────────────
 //
 // Each foe below used to copy a benched foe's moves. These are theirs alone and
-// share no name with any other foe's. Numbers are T's picks; no retune.
+// share no name with any other foe's. An elite's hit is sized to cost a built
+// Chapter 1 deck about a quarter of its VITAE over the fight.
 
 // The Wreckmaster (elite, authored at level 3).
 const SABRE_AND_PISTOL: EnemyMove = {

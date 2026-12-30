@@ -231,7 +231,7 @@ describe('the headless run driver', () => {
                 let deckAfter: string[] | null = null;
                 const { asks, result } = withAnvilLog(
                     base,
-                    4,
+                    1,
                     (ctx) => {
                         const decision = base.visitAnvil(ctx);
                         asked ||= decision.budget > 0;

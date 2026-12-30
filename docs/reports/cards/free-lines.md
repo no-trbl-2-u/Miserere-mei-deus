@@ -32,7 +32,7 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Callus (bp-p-10c) | global | 🩸 When you SACRIFICE X: DEAL X. In play 3 turns. | DEAL 3 | DEAL 6 | - |
 | Bloodletting (bp-e-01n) | spell | SACRIFICE 3, CONVICTION 2 | SACRIFICE 3, CONVICTION 2 | SACRIFICE 3, CONVICTION 2 | - |
 | Pinpricks (bp-e-02d) | skill | SACRIFICE 1, SACRIFICE 1 | SACRIFICE 2 | SACRIFICE 2 | - |
-| Slow Drip (bp-e-03d) | global | ⟳ Start of your turn: SACRIFICE 2, LEECH 1. In play 3 turns. | SACRIFICE 2, LEECH +1 | SACRIFICE 2, LEECH +1 | - |
+| Slow Drip (bp-e-03d) | global | ⟳ Start of your turn: SACRIFICE 2, LEECH 2. In play 3 turns. | SACRIFICE 2, LEECH +2 | SACRIFICE 2, LEECH +2 | - |
 | Remission (bp-e-04c) | spell | GUARD 3 | GUARD 3 | GUARD 3 | - |
 | Open Vein (bp-e-05n) | skill | TETHER 2, SACRIFICE 2 | DEAL 2, SACRIFICE 2, TETHER on | DEAL 4, SACRIFICE 2, TETHER on | - |
 | Double-Edged (bp-e-06b) | attack | DEAL 6, SACRIFICE 2 | DEAL 6, SACRIFICE 2 | DEAL 12, SACRIFICE 2 | - |
@@ -43,12 +43,12 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Siphon (bp-m-01d) | skill | HEAL 3 | nothing | HEAL 3 | NOTHING (empty state) |
 | Reclaim (bp-m-02b) | attack | DEAL 2, HEAL damage dealt | DEAL 2 | DEAL 4, HEAL 4 | AT OR UNDER GREY |
 | Gorge (bp-m-03d) | skill | GUARD 3 | GUARD 3 | GUARD 3 | - |
-| Transfusion (bp-m-04n) | skill | SACRIFICE 3, HEAL 6 at the start of your next turn | SACRIFICE 3, HEAL next turn +6 | SACRIFICE 3, HEAL next turn +6 | - |
+| Transfusion (bp-m-04n) | skill | SACRIFICE 3, HEAL 10 at the start of your next turn | SACRIFICE 3, HEAL next turn +10 | SACRIFICE 3, HEAL next turn +10 | - |
 | Grim Resolve (bp-m-05b) | skill | GUARD 3, CONVICTION 1 | GUARD 3, CONVICTION 1 | GUARD 3, CONVICTION 1 | - |
 | Not Yet (bp-m-06c) | skill | HEAL 2 | nothing | HEAL 2 | NOTHING (empty state) |
 | Feeding Mark (bp-m-07a) | spell | VULNERABLE 10% for 1 turn, DEAL 3 | DEAL 3, VULNERABLE 10% for 1 turn | DEAL 7, VULNERABLE 10% for 1 turn | - |
 | Nothing Wasted (bp-m-08d) | global | 🩸 When you SACRIFICE X: LEECH 1. In play 3 turns. | LEECH +1 | LEECH +1 | - |
-| Brimming (bp-m-09a) | skill | HEAL 6, GUARD 1× the HEAL over max VITAE | GUARD 6 | HEAL 6 | - |
+| Brimming (bp-m-09a) | skill | HEAL 9, GUARD 1× the HEAL over max VITAE | GUARD 9 | HEAL 9 | - |
 | Repaid in Kind (bp-m-10a) | spell | The foe loses 1× the damage you took last turn | nothing | DEAL 3 | NOTHING (empty state) |
 
 ## Elementalist
@@ -167,10 +167,10 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Blood Price | Uneven Trade (bp-p-09b) | SACRIFICE 4, DEAL 6 | SACRIFICE 8, DEAL 17, VULNERABLE 35% for 1 turn. EXILE | - | VULNERABLE |
 | Blood Price | Pinpricks (bp-e-02d) | SACRIFICE 1, SACRIFICE 1 | TETHER 2, SACRIFICE 1, SACRIFICE 1, SACRIFICE 1 | - | TETHER |
 | Blood Price | Remission (bp-e-04c) | GUARD 3 | WAIVE, CONVICTION 2. EXILE | GUARD | CONVICTION, WAIVE |
-| Blood Price | Open Vein (bp-e-05n) | TETHER 2, SACRIFICE 2 | TETHER 3, SACRIFICE 4, LEECH 3 | - | LEECH |
+| Blood Price | Open Vein (bp-e-05n) | TETHER 2, SACRIFICE 2 | TETHER 3, SACRIFICE 4, LEECH 5 | - | LEECH |
 | Blood Price | Raised Stakes (bp-e-07b) | 2× your next SACRIFICE this turn | 2× your next SACRIFICE this turn, CONVICTION 3. EXILE | - | CONVICTION |
 | Blood Price | Siphon (bp-m-01d) | HEAL 3 | LEECH 5 | HEAL | LEECH |
-| Blood Price | Gorge (bp-m-03d) | GUARD 3 | LEECH 3 or 6 at half your VITAE | GUARD | LEECH |
+| Blood Price | Gorge (bp-m-03d) | GUARD 3 | LEECH 5 or 9 at half your VITAE | GUARD | LEECH |
 | Blood Price | Grim Resolve (bp-m-05b) | GUARD 3, CONVICTION 1 | CONVICTION 2 or 4 at half your VITAE | GUARD | - |
 | Blood Price | Not Yet (bp-m-06c) | HEAL 2 | VITAE cannot go below 1 this turn, HEAL 5 next turn. EXILE | - | death ward |
 | Blood Price | Feeding Mark (bp-m-07a) | VULNERABLE 10% for 1 turn, DEAL 3 | VULNERABLE 35% for 2 turns, HEAL 4 each time the foe loses VITAE for 2 turns. EXILE | DEAL | HEAL on hit |
