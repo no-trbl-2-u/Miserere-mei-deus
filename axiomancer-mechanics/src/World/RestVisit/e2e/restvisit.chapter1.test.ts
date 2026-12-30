@@ -7,7 +7,8 @@ import { describe, expect, it } from 'vitest';
 
 import { rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost } from '..';
 
-const ROSTER = visitorsFor('breakwater');
+/** The camp and common visitors; the two village ones are `restvisit-villages`' subject. */
+const ROSTER = visitorsFor('breakwater').filter(v => v.kind !== 'village');
 
 /** A result as one short word, with its second after a slash. */
 function word(r: VisitResult): string {

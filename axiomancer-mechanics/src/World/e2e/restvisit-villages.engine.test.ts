@@ -24,7 +24,7 @@ const own = (id: string): Visitor & { kind: 'village' } => {
 const inert = (<S>(state: S) => ({ status: 'done' as const, state, chips: [] })) as never;
 const HANDLERS: VisitResultHandlers = {
     shillings: inert, flask: inert, upgrade: inert, 'hone-die': inert, 'remove-card': inert,
-    'free-card': inert, 'next-fight': inert, fight: inert,
+    'free-card': inert, 'next-fight': inert, fight: inert, 'lose-vitae': inert,
     boots: bootsResult,
 };
 
@@ -70,22 +70,41 @@ const resultsOf = (visitor: Visitor, night: number, how: VisitAnswerId): readonl
 const boots = (result: VisitResult) =>
     result.kind === 'boots' ? result : result.kind === 'fight' && result.prize?.kind === 'boots' ? result.prize : null;
 
+/** An answer tonight that neither gives the boots nor offers them. */
+const quietAnswer = (state: GameState): VisitAnswerId => {
+    const { visitorId, night } = state.visitors!.open!;
+    return ANSWERS.find(a => resultsOf(own(visitorId), night, a).every(r => !boots(r)))!;
+};
+
+const wayTonight = (state: GameState, how: 'sale' | 'given'): VisitAnswerId | undefined => {
+    const { visitorId, night } = state.visitors!.open!;
+    return ANSWERS.find(a => resultsOf(own(visitorId), night, a).some(r => boots(r)?.how === how));
+};
+
+/** Sleeps through this visitor's calls until the night that offers `how`. */
+function callThatOffers(start: GameState, id: string, nodeId: string, how: 'sale' | 'given'): GameState {
+    let state = start;
+    for (;;) {
+        const called = nextCall(state, id, nodeId)!;
+        if (wayTonight(called, how)) return called;
+        state = decline(answer(called, quietAnswer(called)));
+    }
+}
+
 describe.each(VILLAGES)('$id', ({ id, nodeId, boots: pair }) => {
     it('has a different night each time and does not come after the third', () => {
         let state: GameState = sleeper(nodeId);
         const arrivals: string[] = [];
-        for (let night = 0; night < 3; night++) {
+        for (let call = 0; call < 3; call++) {
             const called = nextCall(state, id, nodeId)!;
-            expect(called.visitors!.open!.night).toBe(night);
             arrivals.push(openRestVisit(called, ROSTER)!.night.arriving);
-            const how = ANSWERS.find(a => resultsOf(own(id), night, a).every(r => !boots(r)))!;
-            state = decline(answer(called, how));
+            state = decline(answer(called, quietAnswer(called)));
         }
         expect(new Set(arrivals).size).toBe(3);
         expect(nextCall(state, id, nodeId)).toBeNull();
     });
 
-    it('offers the boots once a night, by a different way each time, and repeats no result', () => {
+    it('offers the boots once on each night, by a different way each time, and repeats no result', () => {
         const visitor = own(id);
         const ways = visitor.nights.map((_, night) => {
             const offered = ANSWERS.flatMap(a => resultsOf(visitor, night, a)).map(boots).filter(Boolean);
@@ -102,21 +121,15 @@ describe.each(VILLAGES)('$id', ({ id, nodeId, boots: pair }) => {
     });
 
     it('sells them for 25 shillings, and the sale can be declined', () => {
-        const night = own(id).nights.findIndex((_, i) => ANSWERS.some(a => resultsOf(own(id), i, a).some(r => boots(r)?.how === 'sale')));
-        const how = ANSWERS.find(a => resultsOf(own(id), night, a).some(r => boots(r)?.how === 'sale'))!;
-        let state: GameState = sleeper(nodeId);
-        for (let i = 0; i < night; i++) {
-            const quiet = ANSWERS.find(a => resultsOf(own(id), i, a).every(r => !boots(r)))!;
-            state = decline(answer(nextCall(state, id, nodeId)!, quiet));
-        }
-        const offered = answer(nextCall(state, id, nodeId)!, how);
+        const called = callThatOffers(sleeper(nodeId), id, nodeId, 'sale');
+        const offered = answer(called, wayTonight(called, 'sale')!);
         expect(offered.visitors!.open!.answered!.ask).toEqual({ kind: 'boots', itemId: pair, price: 25 });
 
         const declined = decline(offered);
         expect(declined.player.currency).toBe(offered.player.currency);
         expect(wornBoots(declined)).toBe('own');
         expect(declined.visitors!.boots).toEqual([]);
-        if (night < 2) expect(nextCall(declined, id, nodeId)).not.toBeNull();
+        if (declined.visitors!.villageNights[id]! < 3) expect(nextCall(declined, id, nodeId)).not.toBeNull();
 
         const poor = { ...offered, player: { ...offered.player, currency: 24 } };
         expect(pickInRestVisit(poor, ROSTER, { buy: true }, HANDLERS).visitors!.open!.answered!.ask).toBeDefined();
@@ -128,15 +141,12 @@ describe.each(VILLAGES)('$id', ({ id, nodeId, boots: pair }) => {
         expect(nextCall(closeRestVisit(bought, ROSTER), id, nodeId)).toBeNull();
     });
 
-    it('leaves them by the bed on the third night, and then stops coming', () => {
-        let state: GameState = sleeper(nodeId);
-        for (let i = 0; i < 2; i++) {
-            const quiet = ANSWERS.find(a => resultsOf(own(id), i, a).every(r => !boots(r)))!;
-            state = decline(answer(nextCall(state, id, nodeId)!, quiet));
-        }
-        const given = answer(nextCall(state, id, nodeId)!, 'rest');
+    it('leaves them by the bed for one who sleeps on, and then stops coming', () => {
+        const called = callThatOffers(sleeper(nodeId), id, nodeId, 'given');
+        const given = answer(called, 'rest');
         expect(wornBoots(given)).toBe(pair);
         expect(given.visitors!.boots).toEqual([id]);
+        expect(nextCall(closeRestVisit(given, ROSTER), id, nodeId)).toBeNull();
     });
 
     it('gives them at a win, the prize of the fight', () => {
@@ -148,6 +158,21 @@ describe.each(VILLAGES)('$id', ({ id, nodeId, boots: pair }) => {
         expect(wornBoots(prize.state)).toBe(pair);
         expect(nextCall(closeRestVisit(prize.state, []), id, nodeId)).toBeNull();
     });
+});
+
+it('keeps every line within the rest cap', () => {
+    for (const { id } of VILLAGES) {
+        for (const { arriving, answers } of own(id).nights) {
+            const lines = [arriving, ...ANSWERS.flatMap(a => {
+                const { line, results } = answers[a] as { line: string; results: readonly VisitResult[] };
+                return [line, ...results.flatMap(r => (r.second?.line ? [r.second.line] : []))];
+            })];
+            for (const line of lines) {
+                expect(line.split(' ').length).toBeLessThanOrEqual(45);
+                expect(line).not.toMatch(/["!;]/);
+            }
+        }
+    }
 });
 
 it('the boots handler is registered', () => {

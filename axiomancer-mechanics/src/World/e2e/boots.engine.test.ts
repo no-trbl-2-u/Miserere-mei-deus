@@ -160,14 +160,13 @@ describe('the six pairs on the road', () => {
         expect(bootsAt(fresh(), map, nodeId)).toBe(pair);
     });
 
-    it('lays no other pair: the Quiet Boots and the two visitor pairs wait', () => {
+    it('lays no other pair but the two the visitors hand over: the Quiet Boots wait', () => {
         const laid = BOOTS_PAIR_IDS.filter((id) => BOOTS_PAIRS[id].laid);
-        expect([...laid].sort()).toEqual(road.map(([pair]) => pair).sort());
+        expect([...laid].sort()).toEqual([...road.map(([pair]) => pair), 'gambler', 'lamplighter'].sort());
     });
 
-    it('has a finding for every pair that stands somewhere, and a last line for all nine', () => {
-        const onANode = BOOTS_PAIR_IDS.filter((id) => BOOTS_PAIRS[id].source.kind === 'node');
-        expect(Object.keys(BOOTS_FINDINGS).sort()).toEqual([...onANode].sort());
+    it('has a finding and a last line for all nine pairs', () => {
+        expect(Object.keys(BOOTS_FINDINGS).sort()).toEqual([...BOOTS_PAIR_IDS].sort());
         expect(Object.keys(BOOTS_LAST_LINES).sort()).toEqual([...BOOTS_PAIR_IDS].sort());
         expect(BOOTS_CHAPEL_LINE.length).toBeGreaterThan(0);
     });
