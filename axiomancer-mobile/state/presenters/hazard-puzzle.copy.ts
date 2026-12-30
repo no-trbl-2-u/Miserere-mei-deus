@@ -67,9 +67,9 @@ export function hazardPuzzleRouteBadge(band: string, seconds: number): string {
     return `${band} · ${seconds} S`;
 }
 
-/** The route panel's REWARD chip: what a full clear pays on top of XP. */
-export function hazardPuzzleRouteReward(shillings: number): string {
-    return `XP and a find; clear it for +${shillings} shillings`;
+/** The route panel's REWARD chip: what clearing and a full clear pay. No XP is named where none is paid. */
+export function hazardPuzzleRouteReward(shillings: number, paysXp: boolean): string {
+    return `${paysXp ? 'XP and a find' : 'A find'}; clear it for +${shillings} shillings`;
 }
 
 /** The route panel's FAIL chip: the most VITAE a short resolve costs. */
@@ -118,8 +118,8 @@ export function hazardPuzzleStakesFail(vitae: number, scar: number): string[] {
     return [`Up to −${vitae} VITAE, by how far short`, `Under half the goal: −${scar} max VITAE`];
 }
 
-export function hazardPuzzleStakesClear(shillings: number): string {
-    return `XP and a find; a full clear adds +${shillings} shillings`;
+export function hazardPuzzleStakesClear(shillings: number, paysXp: boolean): string {
+    return `${paysXp ? 'XP and a find' : 'A find'}; a full clear adds +${shillings} shillings`;
 }
 
 export function hazardPuzzleRouteCta(routeName: string): string {

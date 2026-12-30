@@ -135,6 +135,13 @@ describe('the route pick on the live RouteSelect (A19)', () => {
         expect(vm.routeChoices[0].name).toBe('THE SLOW WADE');
     });
 
+    it('names no XP on either route when none is paid (the Pass Boots)', () => {
+        expect(selectHazardPuzzleRouteSelectVM(HARD, [], false).routeChoices.map((r) => r.rewardLabel)).toEqual([
+            'A find; clear it for +12 shillings',
+            'A find; clear it for +32 shillings',
+        ]);
+    });
+
     it('previews the opening hand with the stat unlocks granted', () => {
         const unlocks: HazardPuzzleUnlock[] = [{ stat: 'mind', min: 3, kind: 'extraCard', cardId: 'scram' }];
         expect(selectHazardPuzzleRouteSelectVM(HARD, []).hand.map((c) => c.cardId)).toEqual(['footing', 'haul', 'scram']);

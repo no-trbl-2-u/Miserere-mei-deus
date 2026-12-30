@@ -14,6 +14,7 @@
  * registered automatically when they touch the world barrel.
  */
 
+import type { BootsPairId } from '../boots';
 import {
     registerMapEventPool,
     registerNodeScene,
@@ -1436,3 +1437,35 @@ export function registerMapEventContent(): void {
 }
 
 registerMapEventContent();
+
+// ─── Dead men's boots ───
+//
+// Each finding belongs to the node the pair first stands on; the two visitor
+// pairs have none here. The last lines are for a run's end.
+
+/** What is seen where a pair first stands. */
+export const BOOTS_FINDINGS: Readonly<Partial<Record<BootsPairId, string>>> = {
+    sea: 'The sea boots are tall and black and stiff with salt. They came off a drowned man, and a child has chalked a name on them to claim them, as the children may.',
+    warden: 'The warden sits yet beside the empty cradle with his coat about him and his chin upon his chest. There was nothing left to burn. He will not rise, and his boots are whole.',
+    quiet: 'On the bank lies a pair of boots soled with felt, such as are sewn for a house where a child is sick, that no board should speak. The river goes by them.',
+    pass: 'The toll men have made a heap of boots at the head of the pass. Those who came short of the fee lost what coin they had and their boots besides, and were sent down the road unshod.',
+    shepherd: 'Under the wall of the fold stands a pair of shepherd\'s boots, patched with hide and shaped to long walking. Whoever wore them could tell a ewe from a stone across the whole of a valley.',
+    patron: 'The man by the wall could not pay at dawn, and the burners chalk him yet for every night he lies there. They leave his boots on him where each new lodger must step over them. The fee comes in early.',
+    carrier: 'Inside the hermit\'s door stands a pair of carrier\'s boots, heeled and heeled again until little is left of the first leather. Whoever wore them knew every door on the coast road, and this door among them.',
+};
+
+/** Said when a run ends in the pair. */
+export const BOOTS_LAST_LINES: Readonly<Record<BootsPairId, string>> = {
+    sea: 'You fell in a drowned man\'s boots. A child chose them at the water and chalked a name on them, that no grown man should take them. They were to be grown into.',
+    gambler: 'You fell in boots that were put up on a wager and lost. Another held the stake, and after him you. The road does not ask whose they were.',
+    warden: 'You fell in the boots of a warden who sat down by an empty cradle one winter and did not get up. The cold has no memory of him, nor will it of you.',
+    carrier: 'You fell in a carrier\'s boots. Every door on the coast road has known them on its step. Not one of those doors will open to ask where you are.',
+    pass: 'You fell in boots the toll men took from someone who came a coin short. They put them on the heap and never asked how that one fared on the road with bare feet.',
+    quiet: 'You fell in soles of felt, made so that a sick child might sleep. They made no sound on the road. They make none now.',
+    shepherd: 'You fell in a shepherd\'s boots. His people pay the beacon by the head of the flock, and in a thin year with the lambs, and they drive the lambs up with their own dogs.',
+    lamplighter: 'You fell in a lamplighter\'s boots, soled for long stairs and creased at the toe with much stooping. They have come to the bottom of one more.',
+    patron: 'You fell in the boots of a man who came up short at dawn and sat down to think how he might pay. He is thinking yet. You took them off him, and he is charged for tonight.',
+};
+
+/** The shoes on the step: stooped to, too small, put back. */
+export const BOOTS_CHAPEL_LINE = 'The shoes are on the step where they were left, side by side. You stoop and try them. They are too small. You set them back as they stood, and the chapel says nothing.';
