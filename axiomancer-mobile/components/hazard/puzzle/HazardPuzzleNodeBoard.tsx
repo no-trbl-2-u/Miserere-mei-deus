@@ -39,7 +39,8 @@ export function HazardPuzzleNodeBoard({ play, clockPaused }: HazardPuzzleNodeBoa
     const [asking, setAsking] = useState<{ late: boolean } | null>(null);
     const world = useGameState((s) => s.world);
     const hazard = useGameState((s) => s.hazard);
-    const stakes = useMemo(() => selectHazardPuzzleStakes({ hazard, world }), [hazard, world]);
+    const boots = useGameState((s) => s.boots);
+    const stakes = useMemo(() => selectHazardPuzzleStakes({ hazard, world, boots }), [hazard, world, boots]);
     const layout = useMemo(() => getHazardPuzzleCandidate(play.candidateId), [play.candidateId]);
     // The stakes card shows once, before the board; another node starts over on its own.
     const [faced, setFaced] = useState(false);
