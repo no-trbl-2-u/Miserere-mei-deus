@@ -80,6 +80,15 @@ export function honeDieGear(character: Character, color: DieGearColor): DieGearO
     return accept(withDieGear(character, color, candidate));
 }
 
+/** A curse: one mana face becomes a miss. HONE mends it. */
+export function curseDieGear(character: Character, color: DieGearColor): DieGearOutcome {
+    const gear = characterDieGear(character, color);
+    const candidate: UpgradeableDieGear = { ...gear, manaFaces: gear.manaFaces - 1 };
+    const reason = validateDieGear(candidate, color);
+    if (reason) return refuse(character, `CURSE refused: ${reason}`);
+    return accept(withDieGear(character, color, candidate));
+}
+
 export function temperDieGear(character: Character, color: DieGearColor): DieGearOutcome {
     const gear = characterDieGear(character, color);
     if (gear.manaFaces < 1) {
