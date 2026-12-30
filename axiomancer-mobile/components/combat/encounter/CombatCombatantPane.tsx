@@ -978,7 +978,8 @@ const useStyles = makeStyles((AXM) => ({
     tollReason: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10, color: AXM.blood, marginTop: 2, maxWidth: 200 },
 
     // Status tiles.
-    chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 5 },
+    // Held to its strip's width, so a full row wraps instead of running off it.
+    chipRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, maxWidth: '100%' },
     chip: {
         width: 34, height: 34, borderRadius: 5, borderWidth: 2, backgroundColor: AXM.deepBg,
         alignItems: 'center', justifyContent: 'center', overflow: 'visible',
