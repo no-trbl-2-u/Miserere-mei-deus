@@ -58,7 +58,7 @@ function sleeping(): GameState {
             met: ['test-caller'], nights: 1, villageNights: {}, boots: [],
             open: {
                 visitorId: 'test-caller', nodeId: NODE, night: 0, seed: 7,
-                healRoll: true, healAmount: 20, price: 0,
+                healAmount: 20, price: 0,
             },
         },
     };
