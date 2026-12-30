@@ -521,9 +521,10 @@ export {
 export {
     RESTVISIT_TUNING, visitorsFor, FRESH_VISITOR_STATE, rollRestVisit, visitRng,
     VISIT_RESULT_HANDLERS, openRestVisit, answerRestVisit, pickInRestVisit, closeRestVisit,
+    NIGHT_FIGHT_PLACES, openVisitFight, settleVisitFight, clearVisitFight,
 } from './World/RestVisit';
 export type {
-    AnsweredVisit, OpenVisit, VisitAnswer, VisitAnswerId, VisitAsk, VisitChip, VisitHost,
+    AnsweredVisit, OpenVisit, VisitAnswer, VisitAnswerId, VisitAsk, VisitChip, VisitFight, VisitHost,
     VisitNextFightEffect, VisitNight, VisitOutcome, VisitPick, VisitPlace, VisitResult,
     VisitResultKind, Visitor, VisitorState, RestNight, VisitResultContext, VisitResultHandler,
     VisitResultHandlers, VisitResultStep,
