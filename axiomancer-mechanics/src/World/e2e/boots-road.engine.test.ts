@@ -1,4 +1,4 @@
-/** The Sea Boots walk past, the Shepherd's Boots see far (spec 347 A4, A5). */
+/** The Sea Boots walk past, the Shepherd's Boots see far. */
 import { describe, expect, it } from 'vitest';
 import {
     createGameStore, createNewGameState, nullAdapter, getMapDefinition, getNodeEventPool,

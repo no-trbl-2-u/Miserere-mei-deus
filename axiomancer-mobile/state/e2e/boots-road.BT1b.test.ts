@@ -1,6 +1,6 @@
 /**
  * Hermetic E2E — the Sea Boots' price at a camp, and what the Shepherd's Boots
- * show and hide (spec 347 A4, A5).
+ * show and hide.
  */
 import { describe, expect, it } from '@jest/globals';
 import { resolveThreatPhase, rollEncounterDice, startTurn, type BootsState, type CombatEncounterState } from '@mechanics';

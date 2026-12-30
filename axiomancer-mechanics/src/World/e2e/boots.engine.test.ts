@@ -1,4 +1,4 @@
-/** Dead men's boots: one pair worn, the old pair left behind (spec 347 A1-A3). */
+/** Dead men's boots: one pair worn, the old pair left behind. */
 import { describe, expect, it } from 'vitest';
 import {
     createGameStore, createNewGameState, migrate, GAME_STATE_VERSION, nullAdapter,
