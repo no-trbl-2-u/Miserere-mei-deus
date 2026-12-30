@@ -38,6 +38,7 @@ describe('<BootsFind>', () => {
 
     it('opens on the finding, the gift and the price, and leaving changes nothing', () => {
         const handle = mountAt('bw-h5');
+        expect(screen.getByTestId('boots-strip-picture').props.source).toEqual([BOOTS_PICTURE_FILES.sea]);
         fireEvent.press(screen.getByTestId('boots-strip'));
         expect(screen.getByTestId('boots-finding').props.children).toBe(BOOTS_FINDINGS.sea);
         expect(screen.getByTestId('boots-picture').props.source).toEqual([BOOTS_PICTURE_FILES.sea]);

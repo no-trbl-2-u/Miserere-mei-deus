@@ -1445,7 +1445,7 @@ registerMapEventContent();
 
 /** What is seen where a pair first stands, or is first handed over. */
 export const BOOTS_FINDINGS: Readonly<Partial<Record<BootsPairId, string>>> = {
-    sea: 'The sea boots are tall and black and stiff with salt. They came off a drowned man, and a child has chalked a name on them to claim them, as the children may.',
+    sea: 'The sea boots are tall and green and stiff with salt. They came off a drowned man, and a child has chalked a name on them to claim them, as the children may.',
     warden: 'The warden sits yet beside the empty cradle with his coat about him and his chin upon his chest. There was nothing left to burn. He will not rise, and his boots are whole.',
     quiet: 'On the bank lies a pair of boots soled with felt, such as are sewn for a house where a child is sick, that no board should speak. The river goes by them.',
     pass: 'The toll men have made a heap of boots at the head of the pass. Those who came short of the fee lost what coin they had and their boots besides, and were sent down the road unshod.',

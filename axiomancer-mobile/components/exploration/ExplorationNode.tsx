@@ -196,8 +196,8 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
                 {n.showKind === true && !here && (
                     <KindToken type={n.type} state={n.kind} size={NODE_SIZE} testID={`node-${n.id}-kind`} />
                 )}
-                {n.wornBoots !== undefined && <BootsMark boots={n.wornBoots} worn testID={`node-${n.id}-boots-worn`} />}
-                {n.leftBoots !== undefined && <BootsMark boots={n.leftBoots} worn={false} testID={`node-${n.id}-boots-left`} />}
+                {n.wornBoots !== undefined && <BootsMark boots={n.wornBoots} worn here={here} testID={`node-${n.id}-boots-worn`} />}
+                {n.leftBoots !== undefined && <BootsMark boots={n.leftBoots} worn={false} here={here} testID={`node-${n.id}-boots-left`} />}
             </Animated.View>
             {isSelected && (
                 <View style={[styles.nodeLabel, { backgroundColor: AXM.nodeBg }]}>
