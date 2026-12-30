@@ -40,7 +40,8 @@ export interface IntentSlipVM {
 /**
  * The enemy words the current move of a `phases` foe carries: the ones its
  * fields resolve, and the ones its text names in capitals (a GUARD worth your
- * Conviction is a rider, not a field). Empty for any other foe.
+ * Conviction is a rider, not a field). A word the text calls yours ("your
+ * GUARD") is not one the move carries. Empty for any other foe.
  */
 export function moveWordsOf(state: CombatEncounterState): string[] {
     const at = state.threatPhases[state.currentPhaseIndex]?.enemyMove;
@@ -48,7 +49,8 @@ export function moveWordsOf(state: CombatEncounterState): string[] {
     const move = at?.danger ? phase?.danger : at ? phase?.moves[at.step] : undefined;
     if (!move) return [];
     const carried = new Set<string>(moveKeywords(move));
-    const named = new Set((move.text.match(/[A-Z]{3,}/g) ?? []).map((w) => w.toLowerCase()));
+    const theirs = move.text.replace(/\b[Yy]our [A-Z]{3,}/g, '');
+    const named = new Set((theirs.match(/[A-Z]{3,}/g) ?? []).map((w) => w.toLowerCase()));
     return ENEMY_KEYWORDS.filter((k) => carried.has(k) || named.has(k)).map((k) => k.toUpperCase());
 }
 

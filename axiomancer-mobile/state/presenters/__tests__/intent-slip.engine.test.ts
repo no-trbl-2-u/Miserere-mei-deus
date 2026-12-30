@@ -75,6 +75,19 @@ describe('A1 — every move of every foe with phases', () => {
         for (const w of ['GUARD', 'HEAL', 'TANGLE', 'BARNACLE', 'SEIZED', 'VULNERABLE']) expect([...words]).toContain(w);
     });
 
+    it.each([
+        ['Swing', []],
+        ['Afterimage', ['GUARD']],
+        ['Black Veil', ['GUARD']],
+        ['Gut Hook', ['BARNACLE']],
+        ['Grasp', ['SEIZED']],
+    ])('%s: a word its text calls yours is not one it carries', (name, words) => {
+        const slug = PHASED.find((id) => asFoe(id).threatPhases.some((p) => p.enemyMove!.name === name))!;
+        const s = asFoe(slug);
+        const i = s.threatPhases.findIndex((p) => p.enemyMove!.name === name);
+        expect(slipOf({ ...s, currentPhaseIndex: i }, new Set([name])).words).toEqual(words);
+    });
+
     it('names a seen DANGER, and only a DANGER', () => {
         const s = asFoe('quay-crab');
         const i = s.threatPhases.findIndex((p) => p.enemyMove!.danger);
