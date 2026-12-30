@@ -1600,7 +1600,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     // card, staged or not, is in the hand to be chosen.
     const ask = discard.ask;
     const staged = ask ? stagedCards.filter((c) => c.uid === ask.uid) : stagedCards;
-    const fan = vm.hand.filter((c) => !stagedSet.has(c.uid) || (ask !== null && c.uid !== ask.uid));
+    const fan = vm.hand.filter((c) => (ask ? c.uid !== ask.uid : !stagedSet.has(c.uid)));
     const n = fan.length;
     const mid = (n - 1) / 2;
     // Width is the binding constraint. The fan prefers the

@@ -119,6 +119,8 @@ export interface DeckCardVM {
     paidText: string | null;
     /** 'Stacks by intensity.' and friends; null when the card does not stack. */
     stacksText: string | null;
+    /** A card's written rule, where its lines do not say it all (a Curse). */
+    rule: string | null;
     /** Keyword ledger — FIRST in the detail, per finding 5. */
     keywords: { name: string; def: string; minor: boolean }[];
     /**
@@ -374,6 +376,7 @@ function deckCardVM(face: CombatCardVM, count: number): DeckCardVM {
         freeText: free,
         paidText,
         stacksText: detail.stacksText,
+        rule: detail.rule ?? null,
         keywords: detail.keywords.map((k) => ({ ...k })),
         flavor: face.flavor,
         a11yLabel: `${[name, rarity.label, upgradePhrase(cardId), cardLane(cardId)?.name, stanceLabel].filter(Boolean).join(', ')} ${cardType}${copies}. ${NO_DIE_HEAD}: ${free}.${paidText === null ? '' : ` ${WITH_DIE_HEAD}: ${paidText}.`}`,

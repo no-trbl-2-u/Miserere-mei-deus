@@ -56,12 +56,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-29: fixed: armed chips with a span now print it in the popup; standing state chips still print no meta line (CombatEncounterPanel.armed-tip.test.tsx).
 
-### [ ] [tests] `CombatCombatantPane.armed-chips.test.tsx:1`: The `CombatEncounterPanel.tsx` changes (plaque `GlyphBurst` icon, pilgrim-sheet `armed-` label… (PR #2519 review, 2026-12-29)
+### [x] [tests] `CombatCombatantPane.armed-chips.test.tsx:1`: The `CombatEncounterPanel.tsx` changes (plaque `GlyphBurst` icon, pilgrim-sheet `armed-` label… (PR #2519 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2519 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2519#issuecomment-8193094375). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCombatantPane.armed-chips.test.tsx:1`: [tests] The `CombatEncounterPanel.tsx` changes (plaque `GlyphBurst` icon, pilgrim-sheet `armed-` label format) have no test; the new test renders only `EffectChips`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: CombatEncounterPanel.armed-tip.test.tsx pins the plaque icon and the pilgrim sheet's armed label; both failed with that code broken.
 
 ### [x] [process] `paid-line.engine.ts:205`: The fourth-row `cap` is only returned on the non-measured path; narrow faces (112-wide Spoils… (PR #2515 review, 2026-12-29)
 - category: process
@@ -71,19 +72,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-29: fixed: narrow faces give a REFLECT line as many rows as the ledger holds; CombatCardFace.reflect-rows.test.tsx (already fixed by #2519).
 
-### [ ] [tests] `paid-line.engine.test.ts:87`: could-not-fail: the new `cap` branch is never entered on the parent, so the file passes without the… (PR #2515 review, 2026-12-29)
+### [x] [tests] `paid-line.engine.test.ts:87`: could-not-fail: the new `cap` branch is never entered on the parent, so the file passes without the… (PR #2515 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2515 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2515#issuecomment-8189369900). `axiomancer-mobile/state/presenters/__tests__/paid-line.engine.test.ts:87`: [tests] could-not-fail: the new `cap` branch is never entered on the parent, so the file passes without the change.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the loop now counts the cap branch and a Riposte case pins the fourth row; both fail with the unmeasured cap turned off.
 
-### [ ] [tests] `CombatCardFace.free-turns.test.tsx:41`: The two-glyph corner test passes on base and has no count showing it matched anything. (PR #2515 review, 2026-12-29)
+### [x] [tests] `CombatCardFace.free-turns.test.tsx:41`: The two-glyph corner test passes on base and has no count showing it matched anything. (PR #2515 review, 2026-12-29)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2515 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2515#issuecomment-8189369900). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCardFace.free-turns.test.tsx:41`: [tests] The two-glyph corner test passes on base and has no count showing it matched anything.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the test counts two-glyph corners and needs at least one; it failed (0) with the corner testID broken.
 
 ### [x] [tests] `weather-board.engine.test.ts:90`: LEECH and SHOCK "drops by 1 each turn" and the `timed` entries are not asserted. (PR #2515 review, 2026-12-29)
 - category: tests
@@ -109,27 +112,30 @@
 - next: `/iterate`: narrow the tests the dry run picks, or raise its timeout.
 - note 2026-12-29: measured on #2514's diff (`860d03b4...e2fdf2dc`, 900 s budget): mechanics scored in 233 s (10 of 11 killed; the survivor is the `unexileRandom` mutant now covered). Mobile (131 lines, 4 files, `combat-encounter.engine.ts` among them) hit `Initial test run timed out` at 310 s, as on #2198. Left open with the `mutation-pr.mjs` row: it needs a budget or test-set choice.
 
-### [ ] [ui] EXILE list: a Barnacle shows `SACRIFICE 15` only, not the body-die way out (346.10, 2026-12-29)
+### [x] [ui] EXILE list: a Barnacle shows `SACRIFICE 15` only, not the body-die way out (346.10, 2026-12-29)
 - category: ui
 - impact: 3
 - ease: 6
 - detail: the list draws the deck tab's opened card; the hand's opened view also prints the Curse's full rule, the list does not.
 - next: `/iterate`: verify on `main`, then show the same rule text in the list.
+- closed 2026-12-29: fixed: the opened card prints the Curse's written rule, existing words (CombatBoard.exile-pile.test.tsx).
 
-### [ ] [ui] Dock VITAE row at 360 wide: END covers the EXILE count at extreme values (#2514, measured 2026-12-29)
+### [x] [ui] Dock VITAE row at 360 wide: END covers the EXILE count at extreme values (#2514, measured 2026-12-29)
 - category: ui
 - impact: 2
 - ease: 6
 - detail: bears on the `CombatFooterDock.tsx:245` MED. Web build, values typed into the DOM. At 375 wide, 230, 554 and 888 VITAE with two-digit counts keep a 10px gap to END. Overlap (14px) only at 360 wide with 999/999 VITAE, three-digit piles and EXILE 99, which normal play does not reach.
 - next: `/iterate`: let the row shrink if the MED row is worked; no fix needed at 375.
+- closed 2026-12-29: not fixed, closed on the measurement above: overlap needs 999/999 VITAE, three-digit piles and EXILE 99, which normal play does not reach; a shrink would clip those numbers.
 
-### [ ] [finding] `CombatFooterDock.tsx:245`: The EXILE chip joins a row of `flexShrink: 0` cells in a VITAE column of about 209pt at 375 wide… (PR #2514 review, 2026-12-29)
+### [x] [finding] `CombatFooterDock.tsx:245`: The EXILE chip joins a row of `flexShrink: 0` cells in a VITAE column of about 209pt at 375 wide… (PR #2514 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2514 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2514#issuecomment-8188700941). `axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx:245`: [a2:logic][a2:seams][control] The EXILE chip joins a row of `flexShrink: 0` cells in a VITAE column of about 209pt at 375 wide; estimated row width is 207-230pt, so it can overhang toward END at 3-digit VITAE or pile counts. The control reader rated this HIGH on the same estimate; the widths are not measured and I kept it at MED. No test renders a non-empty pile at 375.
 - measured: fits at 375 wide (230, 554 and 888 VITAE, two-digit counts: 10px gap to END; piles taps hit the piles). Web build, values typed into the DOM; native tap areas not measured.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: not reproduced at 375: the measurement above shows a 10px gap to END up to 888 VITAE.
 
 ### [ ] [finding] `combat.card-program.ts:1213`: `unexileRandom` now skips Curses, but Rummage's PAID text still reads "Return 1 random card from… (PR #2514 review, 2026-12-29)
 - category: finding
@@ -155,12 +161,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-29: fixed: the `EnemyThreatEffect.brittle` doc now says it drops by 1 at the end of the foe's turn, as `EnemyMove.brittle` does.
 
-### [ ] [finding] `CombatBoard.tsx:1602`: On the unstaged `play` path (verdict `play`, no die can power the card), the card being played is… (PR #2512 review, 2026-12-29)
+### [x] [finding] `CombatBoard.tsx:1602`: On the unstaged `play` path (verdict `play`, no die can power the card), the card being played is… (PR #2512 review, 2026-12-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2512 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2512#issuecomment-8188012582). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1602`: [a1:logic][control] On the unstaged `play` path (verdict `play`, no die can power the card), the card being played is not in `stagedSet`, so `fan` keeps it. It takes a slot in the spread (`n`) and shows as a grey "cannot be discarded" card, while the prompt names it as the card being paid for. Exclude `ask.uid` from `fan` when it is not staged.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the card being paid for is left out of the lifted hand, staged or not (CombatBoard.discard-pick.test.tsx).
 
 ### [ ] [content] measured drift: 2 cells moved, ea6dd7296 to c28187f77
 - issue: #2513
@@ -317,19 +324,21 @@
 - ease: 8
 - next: state the real rule (BRITTLE drops by 1 at the end of the foe's turn, not counting the turn that laid it) in the header of `combat.enemy-words.resolve.ts`, in `combat.encounter.types.ts` (the threat-effect doc, EnemyWordsState, the `faded` event, which now carries 1 while the word stays up) and on `EnemyMove.brittle` in `Enemy/types.ts`; then regenerate `docs/reports/narrative/narrative-extract.json`.
 
-### [ ] [ui] Your effect chip row runs off the left edge of the board when it holds many chips (346.16, 2026-12-29)
+### [x] [ui] Your effect chip row runs off the left edge of the board when it holds many chips (346.16, 2026-12-29)
 - category: ui
 - impact: 4
 - ease: 5
 - detail: seen at 390 wide with effects `main` already has (GUARD, INFERNO, THORNS, REFLECT, curfew, BRITTLE, TANGLE, LEECH, SEIZED): the first chips sat off screen (x = -369). Chip captions take most of the width. The armed one-time badges of 346.16 add to the row.
 - next: wrap the row, or drop captions when it is full.
+- closed 2026-12-29: fixed: the chip row is held to its strip's width and wraps. Browser at 375 with 11 chips: before one row from x=-431, after three rows inside 27-363.
 
-### [ ] [ui] Inspect lists print "0 turns" for effects with no timer (346.13, 2026-12-29)
+### [x] [ui] Inspect lists print "0 turns" for effects with no timer (346.13, 2026-12-29)
 - category: ui
 - impact: 3
 - ease: 7
 - detail: the pilgrim inspect list in `CombatEncounterPanel.tsx` and the character inspect list print "0 turns" for effects that have no timer.
 - next: omit the turns when the duration is 0.
+- closed 2026-12-29: fixed: the pilgrim list already omits it (b9b15de5); the Character screen chip now omits turns of 0 or less (EffectChip.test.tsx).
 
 ### [ ] [loop-call] `pr-resolve.mjs` head age reads the PR's `updatedAt`, so any PR update restarts the 10-minute wait (lane 9B, 2026-12-29)
 - category: process

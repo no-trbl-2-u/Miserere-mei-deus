@@ -285,6 +285,29 @@ describe('a full hand', () => {
     });
 });
 
+describe('a card played with no die that asks for a DISCARD', () => {
+    it('is not in the lifted hand beside the cards it can take', () => {
+        const { store, enemy } = startRealFight(REAL_FIGHT_FIXTURE, { player: PLAYER });
+        const rolled = buildCombatViewModel(rollEncounterDice(initializeCombatEncounter(store.getState().player, enemy, SHIELD, 7)).state);
+        // No die in the tray: a tap plays the card at once, unstaged.
+        const vm = { ...rolled, dice: [] };
+        const played = vm.hand.find((c) => c.cardId === 'grey-strike')!;
+        const others = vm.hand.filter((c) => c.uid !== played.uid).map((c) => c.uid);
+        const drag = { begin: () => undefined, end: () => undefined, active: null, x: { value: 0 }, y: { value: 0 } } as unknown as DragController;
+        render(withAllProviders(
+            <CombatBoard vm={vm} drag={drag} stagedUids={[]} discardOptions={() => ({ count: 1, uids: others })}
+                onApply={jest.fn()} onStage={jest.fn()} onUnstage={jest.fn()} onDiscard={jest.fn()} onSignature={jest.fn()} onEndPhase={jest.fn()} onInspect={jest.fn()} />,
+            { store },
+        ).tree);
+        // A screen reader's "stage" is the drop into play.
+        act(() => { fireEvent(screen.getByTestId(`combat-hand-${played.uid}`), 'accessibilityAction', { nativeEvent: { actionName: 'stage' } }); });
+        expect(picker()).toBeTruthy();
+        const fan = within(screen.getByTestId('combat-hand'));
+        expect(fan.queryByTestId(`combat-hand-${played.uid}`)).toBeNull();
+        for (const uid of others) expect(fan.getByTestId(`combat-hand-${uid}`)).toBeTruthy();
+    });
+});
+
 describe('a choice the fight outruns', () => {
     it('closes when the board takes no more plays, and for two cards asks until both are touched', () => {
         const { store, enemy } = startRealFight(REAL_FIGHT_FIXTURE, { player: PLAYER });

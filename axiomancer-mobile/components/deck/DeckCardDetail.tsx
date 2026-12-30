@@ -32,6 +32,7 @@ export function DeckCardDetail({ card }: { card: DeckCardVM }) {
                     <DeckPlayLine key={`${line.label}-${i}`} line={line} index={i} />
                 ))}
                 {card.stacksText !== null && <Text style={styles.footnote}>{card.stacksText}</Text>}
+                {card.rule !== null && <Text style={styles.footnote}>{card.rule}</Text>}
             </View>
         </View>
     );
