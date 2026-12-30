@@ -431,8 +431,9 @@ export function createGameStore(
                     shillings = encounterWage(encounter);
                 }
 
-                // The Warden's price.
-                if (wageForfeit(pre)) shillings = 0;
+                // The Warden's price: no wage, and no shillings the Spare table counts from one.
+                const unpaid = wageForfeit(pre);
+                if (unpaid) shillings = 0;
 
                 // An elite's relic takes the XP's place; the wage still stands.
                 if (options?.withholdSpoils) {
@@ -461,7 +462,8 @@ export function createGameStore(
                 // The roll reads the player as the fight left them (a quest the
                 // kill completed may have paid a relic it must not offer again).
                 if (spared) {
-                    const reward = rollSpareReward(get().player, () => getRng().random(), encounterWage(encounter), foe.difficulty);
+                    const wage = unpaid ? 0 : encounterWage(encounter);
+                    const reward = rollSpareReward(get().player, () => getRng().random(), wage, foe.difficulty);
                     report.spareReward = reward;
                     dispatch({ type: 'APPLY_SPARE_REWARD', payload: { reward } });
                 }

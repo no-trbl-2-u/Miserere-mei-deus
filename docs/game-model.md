@@ -871,7 +871,8 @@ come by in play. The rules of eight are built (`World/boots-stops.ts`,
   quest a hazard completes still pays.
 - **Warden's Boots.** Once a map a used camp opens again as a whole rest
   (`restByWardenBoots`). Each use costs one won fight its wage, spared or
-  felled, even after the boots come off (`boots.unpaidWins`).
+  felled, even after the boots come off (`boots.unpaidWins`); a spared foe's
+  Spare roll then pays no shillings either.
 - **Patron's Boots.** With `PATRON_BOOTS_FEE` in the purse a cache offers both
   its sides for that fee beside the usual two; short of it, one.
 - **Sea Boots:** once a map, `walkPast` answers a normal fight's arrival
