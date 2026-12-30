@@ -79,6 +79,19 @@ describe("the Shepherd's Boots in a fight", () => {
         expect((dangers ?? []).every((d) => d.name === null)).toBe(true);
     });
 
+    it('name nothing the foe\'s GUARD would pay, and keep its counters', () => {
+        const state: CombatEncounterState = {
+            ...fight(),
+            enemyWords: { ward: 6, unbroken: { shock: 1 } } as CombatEncounterState['enemyWords'],
+            enemyRiders: { nextAttackBonus: 4 } as CombatEncounterState['enemyRiders'],
+        };
+        const read = buildCombatViewModel(state).enemy;
+        const unread = buildCombatViewModel(state, new Set(), true).enemy;
+        expect(read.holding).toContain('SHOCK');
+        expect(unread.holding).toBeNull();
+        expect(unread.effects).toEqual(read.effects);
+    });
+
     it('leave the fight itself as it was: the same seed and plays end the same', () => {
         const turn = (unread: boolean) => {
             const rolled = rollEncounterDice(fight(), () => 0.5).state;
