@@ -20,7 +20,11 @@ export type VisitNextFightEffect = 'vulnerable' | 'brittle' | 'thorns';
  * One thing an answer does. `second` is what happens instead when this cannot
  * (a deck at its floor, no upgraded card, no mana face).
  */
-export type VisitResult = { second?: VisitResult } & (
+export type VisitResult = {
+    second?: VisitResult;
+    /** On a second result: the line shown in place of the outcome's. */
+    line?: string;
+} & (
     /** One of three from the reward pool; `upgraded` offers them upgraded once. */
     | { kind: 'free-card'; upgraded?: boolean }
     /** The player picks up to `count` cards to remove, free. */
@@ -126,6 +130,8 @@ export interface AnsweredVisit {
     answer: VisitAnswerId;
     outcomeId: string;
     healed: number;
+    /** Set when a second result ran and names its own line. */
+    line?: string;
     chips: readonly VisitChip[];
     /** Results not yet applied; the first is the one being asked about. */
     waiting: readonly VisitResult[];
@@ -146,6 +152,16 @@ export interface OpenVisit {
     answered?: AnsweredVisit;
 }
 
+/** A fight a visit started and the player has not fought out yet. */
+export interface VisitFight {
+    foe: EnemySlug;
+    level: number;
+    /** The night it came from. */
+    visit: OpenVisit;
+    /** The visitor's own reward, paid at the win on top of the usual ones. */
+    prize?: VisitResult;
+}
+
 /** The run's record of visits. Absent from a save means no paid night has been visited or counted. */
 export interface VisitorState {
     /** Camp visitors who have come this run. */
@@ -159,6 +175,7 @@ export interface VisitorState {
     /** The last common visitor, who never comes twice running. */
     lastCommon?: string;
     open?: OpenVisit;
+    fight?: VisitFight;
 }
 
 /** The slice of the game a visit reads and writes. */
