@@ -135,8 +135,9 @@ const useStyles = makeStyles((AXM) => ({
     // The segment art is the frame; its corners need clear padding.
     segmentKit: {
         paddingVertical: 10,
-        paddingHorizontal: 14,
-        minWidth: 72,
+        paddingHorizontal: 8,
+        minWidth: 0,
+        flexGrow: 1,
         borderWidth: 0,
         borderBottomWidth: 0,
         backgroundColor: 'transparent',
