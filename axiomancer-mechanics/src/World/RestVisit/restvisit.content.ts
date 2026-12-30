@@ -75,11 +75,11 @@ const SALVAGE_PEDLAR: Visitor = {
             ],
             attack: [
                 { id: 'drops', line: 'He runs with the goods clattering on him and drops coin in the road.', results: [{ kind: 'shillings', amount: 2 }] },
-                { id: 'pack', line: 'He gives up the pack at once, for he has been stopped before and knows the toll. He unbuckles it with practised hands and says which dead man each thing came off, so that you may enjoy it.', results: [{ kind: 'flask', count: 1, second: { kind: 'shillings', amount: 2, line: 'There is nothing in his goods you have room to carry. The sea took much this year and gave back little. He leaves a little coin for the trouble and goes.' } }] },
+                { id: 'pack', line: 'He gives up the pack at once, for he has been stopped before and knows the toll. He unbuckles it with practised hands and says which dead man each thing came off, so that you may enjoy it.', results: [{ kind: 'flask', count: 1 }] },
             ],
             greet: [
                 { id: 'gear', line: 'He unrolls a sacking on the floor and names his price for one piece, which is what the village asks.', results: [{ kind: 'equipment', price: 40, second: { kind: 'shillings', amount: 2, line: 'There is nothing in his goods you have room to carry. The sea took much this year and gave back little. He leaves a little coin for the trouble and goes.' } }] },
-                { id: 'flask', line: 'He has one small flask and asks little for it. It was his brother\'s. He says nothing of how he came by it and turns it over in his hands until you pay.', results: [{ kind: 'flask', count: 1, price: 3, second: { kind: 'shillings', amount: 2, line: 'There is nothing in his goods you have room to carry. The sea took much this year and gave back little. He leaves a little coin for the trouble and goes.' } }] },
+                { id: 'flask', line: 'He has one small flask and asks little for it. It was his brother\'s. He says nothing of how he came by it and turns it over in his hands until you pay.', results: [{ kind: 'flask', count: 1, price: 3 }] },
             ],
         },
     }],
@@ -101,7 +101,7 @@ const LODGER: Visitor = {
                 { id: 'knife', line: 'He had a knife under the bolster. It is a good knife and much used, and the nicks in its haft are a count he has kept of strangers who slept in your bed.', results: [{ kind: 'fight' }] },
             ],
             greet: [
-                { id: 'flask', line: 'He shares what he has, which is a small flask, and drinks first so that you will know it.', results: [{ kind: 'flask', count: 1, second: { kind: 'shillings', amount: 3, line: 'He would share with you but you can carry no more. He counts a little coin into your hand instead and lies down at last with his face to the wall.' } }] },
+                { id: 'flask', line: 'He shares what he has, which is a small flask, and drinks first so that you will know it.', results: [{ kind: 'flask', count: 1 }] },
                 { id: 'road', line: 'He tells you the road, where the thorn is thick and how to stand in it. He walked it once with his daughter. He tells you the road out very carefully and nothing of the road back.', results: [{ kind: 'next-fight', effect: 'thorns', amount: 1 }] },
             ],
         },

@@ -65,13 +65,13 @@ describe('Chapter 1 night visitors', () => {
             ],
             'salvage-pedlar': [
                 ' | shillings -4',
-                'shillings 2 | flask 1 / shillings 2',
-                'equipment @40 / shillings 2 | flask 1 @3 / shillings 2',
+                'shillings 2 | flask 1',
+                'equipment @40 / shillings 2 | flask 1 @3',
             ],
             lodger: [
                 ' | shillings 3',
                 'shillings -3 | fight',
-                'flask 1 / shillings 3 | next-fight thorns 1',
+                'flask 1 | next-fight thorns 1',
             ],
             'wreckers-lookout': [
                 ' | next-fight brittle 1',

@@ -61,7 +61,6 @@ merging the content PR. Stops follow the rotation of the skill's section 6
 | lodger.attack.knife | 4 | He had a knife under the bolster. It is a good knife and much used, and the nicks in its haft are a count he has kept of strangers who slept in your bed. |
 | lodger.greet.flask | 1 | He shares what he has, which is a small flask, and drinks first so that you will know it. |
 | lodger.greet.road | 5 | He tells you the road, where the thorn is thick and how to stand in it. He walked it once with his daughter. He tells you the road out very carefully and nothing of the road back. |
-| lodger.second | 2 | He would share with you but you can carry no more. He counts a little coin into your hand instead and lies down at last with his face to the wall. |
 
 ## The Wreckers' Lookout (common)
 
