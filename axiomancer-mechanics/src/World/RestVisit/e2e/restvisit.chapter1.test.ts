@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost } from '..';
+import { rollRestVisit, visitorsFor, VISIT_RESULT_HANDLERS, type VisitResult, type Visitor, type VisitHost } from '..';
 
 const ROSTER = visitorsFor('breakwater');
 
@@ -17,6 +17,7 @@ function word(r: VisitResult): string {
     if (r.kind === 'curse-die' || r.kind === 'hone-die') parts.push(r.die);
     if (r.kind === 'remove-card' || r.kind === 'flask') parts.push(r.count);
     if (r.kind === 'upgrade') parts.push(r.choose);
+    if (r.kind === 'vitae-loss') parts.push(r.percent);
     if (r.kind === 'free-card' && r.upgraded) parts.push('upgraded');
     if (r.kind === 'equipment') parts.push(r.slot);
     if (r.kind === 'flask' || r.kind === 'equipment') parts.push(r.price === undefined ? undefined : `@${r.price}`);
@@ -35,6 +36,15 @@ function table(v: Visitor): string[] {
 }
 
 describe('Chapter 1 night visitors', () => {
+    it('takes a share of VITAE and never the last point', () => {
+        const hurt = (health: number) => {
+            const host = { player: { health, maxHealth: 50 } } as unknown as VisitHost;
+            const step = VISIT_RESULT_HANDLERS['vitae-loss']!(host, { kind: 'vitae-loss', percent: 10 }, {} as never);
+            return step.status === 'done' ? step.state.player.health : step.status;
+        };
+        expect([hurt(30), hurt(3), hurt(1)]).toEqual([25, 1, 'cannot']);
+    });
+
     it('has the three camp visitors at their rests and the three common ones', () => {
         expect(ROSTER.map(v => [v.id, v.kind, v.kind === 'common' ? null : v.nodeId])).toEqual([
             ['offering-bearer', 'camp', 'bw-w4'],
@@ -49,19 +59,19 @@ describe('Chapter 1 night visitors', () => {
     it('does what the tables say', () => {
         expect(Object.fromEntries(ROSTER.map(v => [v.id, table(v)]))).toEqual({
             'offering-bearer': [
-                'lose-card / shillings -10',
-                'shillings 25, next-fight vulnerable 25 2',
-                'remove-card 2 / shillings 10',
+                'lose-card / shillings -10 | ',
+                'shillings 25, next-fight vulnerable 25 2 | fight prize(upgrade pick / shillings 10)',
+                'remove-card 2 / shillings 10 | lose-card / shillings -10, upgrade pick / shillings 10',
             ],
             swimmer: [
-                'shillings -20, curse-die heart / curse-die body',
-                'lose-upgrade / curse-die body',
-                'free-card upgraded',
+                'shillings -20, curse-die heart / curse-die body | ',
+                'lose-upgrade / curse-die body | fight prize(shillings 25)',
+                'free-card upgraded | shillings 25, curse-die body / curse-die heart',
             ],
             'door-taker': [
-                'next-fight brittle 3',
-                'upgrade pick / shillings 10',
-                'next-fight thorns 5, hone-die / shillings 5',
+                'next-fight brittle 3 | ',
+                'upgrade pick / shillings 10 | vitae-loss 10, remove-card 1 / shillings -5',
+                'next-fight thorns 5, hone-die / shillings 5 | shillings -8, upgrade random / next-fight thorns 2',
             ],
             'salvage-pedlar': [
                 ' | shillings -4',
@@ -79,6 +89,15 @@ describe('Chapter 1 night visitors', () => {
                 'shillings 4 | equipment armor @40 / shillings 4',
             ],
         });
+    });
+
+    it('gives every answer more than one result', () => {
+        for (const v of ROSTER) {
+            for (const answer of Object.values(v.nights[0]!.answers)) {
+                const outcomes = 'results' in answer ? [answer] : answer;
+                expect(new Set(outcomes.map(o => o.results.map(word).join())).size).toBe(2);
+            }
+        }
     });
 
     it('lets only the common visitors give equipment', () => {

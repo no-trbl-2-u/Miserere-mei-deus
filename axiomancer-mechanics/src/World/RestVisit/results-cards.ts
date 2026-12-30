@@ -111,6 +111,14 @@ const shillings: VisitResultHandler<'shillings'> = (state, result) => {
     ]);
 };
 
+const vitaeLoss: VisitResultHandler<'vitae-loss'> = (state, result) => {
+    const lost = Math.min(Math.round(state.player.maxHealth * result.percent / 100), state.player.health - 1);
+    if (lost <= 0) return { status: 'cannot' };
+    return done(state, { ...state.player, health: state.player.health - lost }, [
+        { kind: 'vitae-loss', gained: false, amount: lost },
+    ]);
+};
+
 /** A sale's price, taken from the purse, with its chip. A gift costs nothing. */
 function pay(player: Character, price: number | undefined): { player: Character; chips: VisitChip[] } {
     if (price === undefined) return { player, chips: [] };
@@ -161,6 +169,7 @@ export const CARD_RESULT_HANDLERS = {
     upgrade,
     'lose-upgrade': loseUpgrade,
     shillings,
+    'vitae-loss': vitaeLoss,
     flask,
     equipment,
 } satisfies VisitResultHandlers;
