@@ -71,6 +71,7 @@ export type {
 // ─── Hazard-pattern combat ────────────────────────────────────────────────────
 // Card-and-dice combat: emptying the foe's VITAE (`isDefeated`) wins, and the
 // lethal blow on a normal or elite foe may ask spare or finish instead.
+export { emptyNextFight, type NextFightEffect } from './Combat/combat.next-fight';
 export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
     // The Cradle Hammer: may this PAID attack take a second die, and what would it add
