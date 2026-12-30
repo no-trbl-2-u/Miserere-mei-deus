@@ -50,6 +50,34 @@
 
 ## Pending
 
+### [ ] [finding] `combat-encounter.engine.ts:2292`: The foe's GUARD chip now reads the player's Guard gloss ("Fades at the start of your next turn")… (PR #2501 review, 2026-12-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2501 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2501#issuecomment-8206093102). `axiomancer-mobile/state/presenters/combat-encounter.engine.ts:2292`: [a5:logic][a5:seams] The foe's GUARD chip now reads the player's Guard gloss ("Fades at the start of your next turn"), but the foe's ward clears at the foe's turn start; the old foe gloss on what gets past it is lost.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `keywords.ts:85`: The shared Guard gloss misstates the owner for foe GUARD surfaces (chip and move-line keyword… (PR #2501 review, 2026-12-30)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2501 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2501#issuecomment-8206093102). `axiomancer-mobile/state/combat/keywords.ts:85`: [a3:seams][a3:logic][control] The shared Guard gloss misstates the owner for foe GUARD surfaces (chip and move-line keyword popups); same defect as the chip row above, read from the gloss side.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `intent-slip.engine.ts:48`: `moveWordsOf` matches any all-caps word in move text against `ENEMY_KEYWORDS`; with `guard`/`heal`… (PR #2501 review, 2026-12-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2501 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2501#issuecomment-8206093102). `axiomancer-mobile/state/presenters/intent-slip.engine.ts:48`: [a3:logic] `moveWordsOf` matches any all-caps word in move text against `ENEMY_KEYWORDS`; with `guard`/`heal` now in the list, attack text that only says "your GUARD" gets a GUARD chip on the slip.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `enemy-words.engine.test.ts:201`: Only the free bottom-line DEAL is tested under GUARD+VULNERABLE; program DEAL, TETHER and the rider… (PR #2501 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2501 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2501#issuecomment-8206093102). `axiomancer-mechanics/src/Combat/e2e/enemy-words.engine.test.ts:201`: [tests] Only the free bottom-line DEAL is tested under GUARD+VULNERABLE; program DEAL, TETHER and the rider path changed too and are untested together.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `CombatCombatantPane.armed-chips.test.tsx:48`: The chipRow test reads the `maxWidth: '100%'` style off the row and never lays it out, so nothing… (PR #2526 review, 2026-12-30)
 - category: tests
 - impact: 5
