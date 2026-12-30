@@ -67,7 +67,7 @@ export const BOOTS_PAIRS: Readonly<Record<BootsPairId, BootsPair>> = {
         id: 'quiet', name: 'Quiet Boots', owner: 'a parent with a sick child in the house',
         benefit: 'No one comes in the night, and a rest always heals.',
         price: 'No visitors at all, good or bad.',
-        onceAMap: false, source: node('breakwater', 'bw-m3'), laid: false,
+        onceAMap: false, source: node('breakwater', 'bw-m3'), laid: true,
     },
     warden: {
         id: 'warden', name: "Warden's Boots", owner: 'a warden who sat down by a cradle',

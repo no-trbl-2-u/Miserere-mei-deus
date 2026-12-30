@@ -97,7 +97,7 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
     return true;
 }
 
-
+/**
  * The Warden's Boots: opens the used camp underfoot again, spending this map's
  * rest and owing the next won fight's wage, and saves. The caller resolves the
  * node to bring up the rest screen. False when the boots cannot here.
