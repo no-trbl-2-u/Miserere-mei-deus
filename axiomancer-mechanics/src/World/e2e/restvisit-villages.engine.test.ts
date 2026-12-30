@@ -97,7 +97,7 @@ describe.each(VILLAGES)('$id', ({ id, nodeId, boots: pair }) => {
         const outcomes = visitor.nights.flatMap(n => ANSWERS.map(a => n.answers[a])).flat();
         expect(new Set(outcomes.map(o => (o as { id: string }).id)).size).toBe(9);
         expect(new Set(outcomes.map(o => (o as { line: string }).line)).size).toBe(9);
-        const results = outcomes.flatMap(o => (o as { results: VisitResult[] }).results);
+        const results = outcomes.flatMap(o => (o as { results: readonly VisitResult[] }).results);
         expect(new Set(results.map(r => JSON.stringify(r))).size).toBe(results.length);
     });
 
