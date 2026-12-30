@@ -1002,10 +1002,7 @@ export function createAppActions(store: AppStore): AppActions {
             resolveCurrentMapEventAction(store, sourceNodeType, staged),
         pickEventChoice: (choiceId) => pickEventChoiceAction(store, choiceId),
         fleeEncounter: () => fleeEncounterAction(store),
-        walkPast: () => {
-            (store.getState() as unknown as { walkPast: () => void }).walkPast();
-            clearEventSlice(store);
-        },
+        walkPast: () => walkPastAction(store),
         dismissEvent: () => dismissEventAction(store),
         continueToNode: () => continueToNodeAction(store),
         beginHazard: (options) => beginHazardAction(store, options),
@@ -1882,6 +1879,20 @@ function fleeEncounterAction(store: AppStore): void {
     // A night visitor's fight can stand over a village still open: it stays.
     if (!(store.getState() as unknown as GameState).visitors?.fight) clearEventSlice(store);
     answerArrivalAction(store);
+}
+
+/**
+ * The Sea Boots walk past the fight underfoot. The engine drops the fight, so
+ * the `endCombat('flee')` that follows finds none to log: the node is logged
+ * and the spent use is saved here.
+ */
+function walkPastAction(store: AppStore): void {
+    const before = (store.getState() as unknown as GameState).boots;
+    (store.getState() as unknown as { walkPast: () => void }).walkPast();
+    clearEventSlice(store);
+    if ((store.getState() as unknown as GameState).boots === before) return;
+    recordNodeResolved(store, 'flee');
+    try { store.getState().save(); } catch { /* persistence must not block the road */ }
 }
 
 /**
