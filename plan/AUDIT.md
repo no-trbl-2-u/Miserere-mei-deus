@@ -2966,6 +2966,13 @@
 - next: T call, the pipeline is T's. (1) On #2262 `gh pr merge --auto` failed "Pull request is in unstable status" because the PR's checks had already finished; one re-run merged it; a retry or a plain merge on that refusal would close it. (2) A PR stacked on a branch in review (`skills/next/land.md` §4) gets no verify check and no review when GitHub retargets it to `main` (that fires `edited` only); #2260, #2261, #2263 to #2266 and #2268 each needed a merge of `main` and a push. ([loop-call] for T: a pipeline change.)
 - closed 2026-12-26: fixed, held for T's merge: (1) a refused `--auto` whose checks have ended asks for the same merge at once, pinned to the reviewed head; (2) `pr-resolve`'s scan merges `main` once into a PR no review check ever ran on, so its checks start.
 
+### [ ] [design] Night visitors: three calls on declines and empty purses (348.2, 2026-12-30)
+- category: design
+- impact: 2
+- ease: 7
+- detail: `axiomancer-mechanics/src/World/RestVisit/results-cards.ts`. (1) A sale the purse cannot pay still shows; buying is refused and the player declines. (2) Declining "remove up to two" ends both picks, and one removal stopped at the 10-card floor gets no second result. (3) A shilling loss on an empty purse counts as "cannot", so the named second result runs.
+- next: [loop-call] kept as built. T rules if any should differ; 348.6 shows the offers.
+
 ### [ ] [content] Thirteen calls for T from the Chapter 1 pilot (session ccfe163b, 2026-12-24)
 - category: content
 - impact: 6
