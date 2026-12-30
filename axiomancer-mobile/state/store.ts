@@ -94,6 +94,8 @@ export interface MobileHazardSlice {
     line?: string | null;
     /** The map node whose arrival opened it, unspent until the claim (`state/hosted-place.ts`); none for a dev or labyrinth one. */
     arrival?: string | null;
+    /** The Pass Boots' answer on a failed crossing (`MobileHazardSlice.bootsSpare`). */
+    bootsSpare?: boolean;
 }
 
 /**
@@ -115,6 +117,8 @@ export interface MobileRestSlice {
      * only closes the screen. The lines are the elites the claim brought back.
      */
     night?: { eliteReturns: readonly string[] };
+    /** What was bought from the counters the Carrier's Boots brought to this camp; absent until something is. */
+    campVisit?: VillageVisit;
 }
 
 /**
@@ -239,6 +243,8 @@ export interface MobileCombatRewardSlice {
      * owned can be upgraded, so the overlay hides the option.
      */
     upgrade: EliteRewardUpgrade | null;
+    /** An elite's reward: the Gambler's Boots cannot throw it back. */
+    elite?: true;
     /** The draft's lane set line; absent or null when no set fills a slot. */
     laneLine?: string | null;
     /**
