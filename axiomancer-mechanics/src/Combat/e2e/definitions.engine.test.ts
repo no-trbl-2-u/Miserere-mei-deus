@@ -1,3 +1,4 @@
+// guard-test: pins what the engine already does under each glossary definition, so a rule change that makes a word false (or an untrue one true) is seen.
 /**
  * Hermetic E2E: the glossary's definitions, checked against the engine.
  * A test named "UNTRUE:" pins what the engine does where a definition is not so.
