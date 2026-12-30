@@ -51,6 +51,7 @@
 
 - So most runs would never be offered either pair of visitor boots. **[T to confirm #9]** Default: T's rule as written. Recommended instead: camp visitors come only at their own camp, and a village draws only repeatable ones, half of them its own. Six village nights then bring its own visitor 68% of the time, and #4 cannot happen.
 - "Met" lasts the run, and so does which nights of its own a village's visitor has had. The roll is seeded by the run, the place and the count of nights, so closing the game does not roll again.
+- In the Quiet Boots (spec 347) no one ever comes.
 - A chapter with no visitors never rolls. Only Chapter 1 has them; Chapters 2 to 4 wait for T's brief.
 
 ### The night
@@ -111,7 +112,7 @@ Each has three nights, in order. Each night, one answer gives the boots. The oth
 | Third night. The candle is down to its end | Heal roll. **He leaves the boots by your feet** | He gives up his stock. Two small flasks | He sits in the dark with you. Free card, one of three |
 
 - Confirmed by T (2026-12-30): the way to the boots differs each time, sale, combat drop or left by your feet; then the visitor stops coming (#7).
-- A boots sale can be declined. Which pair each one carries is T's pick (spec 347).
+- A boots sale can be declined. The Stakeholder carries the Gambler's Boots and the Night-Seller the Lamplighter's (spec 347).
 - After a third night without the boots, the visitor does not come again that run. **[T to confirm #10]**
 
 **The three common visitors: the smallest rewards.** They are shared by both villages. Each answer rolls one of its two results, evenly.
