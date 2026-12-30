@@ -30,6 +30,7 @@ const MODES: readonly CardTextMode[] = ['words', 'glyphs'];
  */
 const PARKED_FOR_T: Readonly<Record<string, string>> = {
     'Boil to Steam': 'over three rows in words; T picked this wording (2026-11-01) and allows it',
+    Rummage: 'four rows at 10px; on the 375 hand it prints whole at 8px; the added Curse sentence awaits T',
     'Feeding Mark': 'over three rows; waits on the keyword T is designing for the foe-loses-VITAE heal',
     'Spit Fire': 'four rows at 10px (three at 9px); T\'s "=" becomes "1×" wording (spec 346); awaits T',
     'Stay the Hand': 'four rows at 10px (three at 9px); T picked this wording (2026-11-01) and allows it',

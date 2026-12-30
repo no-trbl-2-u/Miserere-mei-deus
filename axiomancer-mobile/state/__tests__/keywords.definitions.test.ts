@@ -3,7 +3,7 @@
  */
 
 import { describe, expect, it } from '@jest/globals';
-import { allRegistryKeywords, keywordGloss } from '@/state/combat/keywords';
+import { allRegistryKeywords, FOE_GUARD_GLOSS, keywordGloss, SYSTEM_GLOSSARY } from '@/state/combat/keywords';
 
 const DEFINITIONS: Record<string, string> = {
     GUARD: 'Prevents 1 DEAL damage per stack of GUARD. Fades at the start of your next turn.',
@@ -14,26 +14,26 @@ const DEFINITIONS: Record<string, string> = {
     DRAW: 'DRAW cards from the top of your deck equal to DRAW.',
     DISCARD: 'Remove a card from the hand.',
     RETRIEVE: 'Add a random card from the discard pile to your hand.',
-    VULNERABLE: 'Take extra damage equal to the percentage of VULNERABLE.',
+    VULNERABLE: 'Take extra damage equal to the percentage of VULNERABLE. On you, at most 30%.',
     SHOCK: 'When dealt damage from DEAL, take additional damage equal to SHOCK. SHOCK is decremented by 1 each turn.',
     LEECH: 'Lose VITAE equal to the stack of LEECH each turn. The opponent HEALS the amount lost and LEECH is decremented by 1.',
     STORM: 'Lose VITAE equal to STORM each turn. STORM is then incremented by 1.',
     INFERNO: 'Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1.',
-    BLIZZARD: 'Each attack deals less damage equal to BLIZZARD. BLIZZARD is decremented by 1 each turn.',
-    FROZEN: 'Take double damage from the next DEAL. Triggers when BLIZZARD blocks the whole attack.',
+    BLIZZARD: 'Each attack deals less damage equal to BLIZZARD. BLIZZARD is decremented by 1 each turn after its first.',
+    FROZEN: 'Take double damage from the next DEAL of a card that is not grey. Triggers when BLIZZARD blocks the whole attack.',
     TETHER: 'Each SACRIFICE also damages the opponent equal to the VITAE paid. TETHER is decremented by 1 each turn.',
     THORNS: 'When attacked, DEAL damage equal to THORNS. THORNS is decremented by 1 each attack.',
     REFLECT: "When attacked, DEAL damage equal to the percentage of REFLECT applied to the attack's value before GUARD. Damage is not prevented.",
     RADIANCE: 'Restore VITAE equal to RADIANCE, then DEAL the amount restored.',
-    MERCY: 'The opponent HEALS equal to MERCY then increase the MERCY stack. Set a timer for 3 turns. Each turn decrement the counter. When the timer ends, DEAL damage equal to 2× the MERCY stack.',
-    SCOUR: 'Remove statuses from yourself equal to SCOUR.',
+    MERCY: 'The opponent HEALS equal to MERCY then increase the MERCY stack. The first MERCY sets a timer for 3 turns. Each turn decrement the counter. When the timer ends, DEAL damage equal to 2× the MERCY stack.',
+    SCOUR: 'Remove statuses from the user equal to SCOUR. BLIZZARD and MERCY stay.',
     BRITTLE: "Each GUARD gained is reduced by BRITTLE. Decrement BRITTLE at the end of the opponent's turn.",
     TANGLE: "The next cards you play cannot be FREE, equal to TANGLE. Each PAID card removes 1. The rest ends with the opponent's turn.",
     SEIZED: 'The named die does not roll next turn.',
     BARNACLE: 'Add a Barnacle to your hand. Barnacle: SACRIFICE 15 or spend a body die on any card to EXILE this card.',
-    UNBROKEN: "If any GUARD remains after the opponent's turn, trigger the effect that follows.",
-    PIP: 'Adds 2 intensity, or 5 GUARD, per PIP. A Reserve die gains 1 PIP each turn, up to 2.',
-    BOON: "Powers a card of the die's color and triggers your weapon.",
+    UNBROKEN: "If any GUARD remains after the opponent's turn, trigger the effect that follows at the start of your next turn.",
+    PIP: 'Adds 2 intensity, or 5 GUARD, per PIP, on grey cards only. A Reserve die gains 1 PIP each turn, up to 2.',
+    BOON: "Powers a card of the die's color and triggers your weapon special, if you wear one.",
     HONE: 'Add a mana face to a die. Upgrade acquired at the Blacksmith.',
     TEMPER: 'Turn a mana face into a BOON face. Upgrade acquired at the Blacksmith.',
 };
@@ -43,12 +43,8 @@ const DEFINITIONS: Record<string, string> = {
  * `src/Combat/e2e/definitions.engine.test.ts`.
  */
 const UNTRUE: Readonly<Record<string, string>> = {
-    PIP: 'lane cards ignore a die\'s pips',
-    SCOUR: 'BLIZZARD and MERCY are never removed',
-    FROZEN: 'a grey card\'s DEAL neither doubles nor spends it',
-    BLIZZARD: 'no drop at the end of the round it was first laid',
-    VULNERABLE: 'on you it caps at 30%',
-    UNBROKEN: 'the clause pays at the start of your next turn',
+    SCOUR: 'FROZEN is never removed either',
+    FROZEN: 'a THORNS answer is no card\'s DEAL, yet it is doubled and spends it',
 };
 
 const titleCase = (word: string): string => word.charAt(0) + word.slice(1).toLowerCase();
@@ -59,6 +55,15 @@ describe('the glossary reads as the definitions table', () => {
 
     it.each(rows)('%s', (_name, word, definition) => {
         expect(keywordGloss(titleCase(word))).toBe(definition);
+    });
+
+    it("the foe's GUARD fades on the foe's turn", () => {
+        expect(FOE_GUARD_GLOSS).toBe('Prevents 1 DEAL damage per stack of GUARD. Fades at the start of the foe\'s next turn.');
+    });
+
+    it('CURSE', () => {
+        expect(SYSTEM_GLOSSARY.find((s) => s.term === 'CURSE')?.def)
+            .toBe('A dead card that holds a hand slot until it leaves your hand. It cannot be scrapped.');
     });
 
     it('has a row for every registered keyword and no other (no WARD, no MEND)', () => {

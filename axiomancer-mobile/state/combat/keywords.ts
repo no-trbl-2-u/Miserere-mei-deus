@@ -62,6 +62,11 @@ const MECHANIC_KEYWORD: Record<string, string> = {
     // paid line. Both are listed in KINDS_WITHOUT_MECHANIC_KEYWORD.
 };
 
+const GUARD_RULE = 'Prevents 1 DEAL damage per stack of GUARD.';
+
+/** The foe's GUARD chip and its popup: the same rule, fading on the foe's turn. */
+export const FOE_GUARD_GLOSS = `${GUARD_RULE} Fades at the start of the foe's next turn.`;
+
 /**
  * Keyword → a short, general definition (the glossary rule). The card's own
  * numbers live on the face/preview; this explains the keyword.
@@ -74,7 +79,7 @@ const MECHANIC_KEYWORD: Record<string, string> = {
  */
 const KEYWORD_GLOSS: Record<string, string> = {
     // ── Utility ──
-    Guard: 'Prevents 1 DEAL damage per stack of GUARD. Fades at the start of your next turn.',
+    Guard: `${GUARD_RULE} Fades at the start of your next turn.`,
     Heal: 'Restore VITAE equal to HEAL.',
     // ── The cost and its handling ──
     Sacrifice: 'Pay VITAE as a casting cost equal to SACRIFICE.',
@@ -85,13 +90,13 @@ const KEYWORD_GLOSS: Record<string, string> = {
     Discard: 'Remove a card from the hand.',
     Retrieve: 'Add a random card from the discard pile to your hand.',
     // ── Affliction ──
-    Vulnerable: 'Take extra damage equal to the percentage of VULNERABLE.',
+    Vulnerable: 'Take extra damage equal to the percentage of VULNERABLE. On you, at most 30%.',
     Shock: 'When dealt damage from DEAL, take additional damage equal to SHOCK. SHOCK is decremented by 1 each turn.',
     Leech: 'Lose VITAE equal to the stack of LEECH each turn. The opponent HEALS the amount lost and LEECH is decremented by 1.',
     Storm: 'Lose VITAE equal to STORM each turn. STORM is then incremented by 1.',
     Inferno: 'Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1.',
-    Blizzard: 'Each attack deals less damage equal to BLIZZARD. BLIZZARD is decremented by 1 each turn.',
-    Frozen: 'Take double damage from the next DEAL. Triggers when BLIZZARD blocks the whole attack.',
+    Blizzard: 'Each attack deals less damage equal to BLIZZARD. BLIZZARD is decremented by 1 each turn after its first.',
+    Frozen: 'Take double damage from the next DEAL of a card that is not grey. Triggers when BLIZZARD blocks the whole attack.',
     Tether: 'Each SACRIFICE also damages the opponent equal to the VITAE paid. TETHER is decremented by 1 each turn.',
     // ── Answers ──
     Thorns: 'When attacked, DEAL damage equal to THORNS. THORNS is decremented by 1 each attack.',
@@ -101,10 +106,10 @@ const KEYWORD_GLOSS: Record<string, string> = {
     // ── The Merciful ──
     Radiance: 'Restore VITAE equal to RADIANCE, then DEAL the amount restored.',
     Mercy:
-        'The opponent HEALS equal to MERCY then increase the MERCY stack. Set a timer for 3 turns. '
+        'The opponent HEALS equal to MERCY then increase the MERCY stack. The first MERCY sets a timer for 3 turns. '
         + 'Each turn decrement the counter. When the timer ends, DEAL damage equal to 2× the MERCY stack.',
     // ── Foe moves ──
-    Scour: 'Remove statuses from yourself equal to SCOUR.',
+    Scour: 'Remove statuses from the user equal to SCOUR. BLIZZARD and MERCY stay.',
     Brittle: "Each GUARD gained is reduced by BRITTLE. Decrement BRITTLE at the end of the opponent's turn.",
     Tangle:
         'The next cards you play cannot be FREE, equal to TANGLE. Each PAID card removes 1. '
@@ -113,10 +118,12 @@ const KEYWORD_GLOSS: Record<string, string> = {
     Barnacle:
         'Add a Barnacle to your hand. '
         + `Barnacle: SACRIFICE ${BARNACLE_SACRIFICE} or spend a body die on any card to EXILE this card.`,
-    Unbroken: "If any GUARD remains after the opponent's turn, trigger the effect that follows.",
+    Unbroken:
+        "If any GUARD remains after the opponent's turn, trigger the effect that follows "
+        + 'at the start of your next turn.',
     // ── Dice ──
-    Pip: `Adds 2 intensity, or 5 GUARD, per PIP. A Reserve die gains 1 PIP each turn, up to ${RESERVE_PIP_CAP}.`,
-    Boon: "Powers a card of the die's color and triggers your weapon.",
+    Pip: `Adds 2 intensity, or 5 GUARD, per PIP, on grey cards only. A Reserve die gains 1 PIP each turn, up to ${RESERVE_PIP_CAP}.`,
+    Boon: "Powers a card of the die's color and triggers your weapon special, if you wear one.",
     Hone: 'Add a mana face to a die. Upgrade acquired at the Blacksmith.',
     Temper: 'Turn a mana face into a BOON face. Upgrade acquired at the Blacksmith.',
 };
@@ -203,7 +210,7 @@ export const SYSTEM_GLOSSARY: readonly { term: string; def: string }[] = [
     { term: 'HEXAGON n|m', def: "Two numbers in one hexagon are one or the other, never both. They take the two boxed places of the PAID line, left to right." },
     { term: 'TWO HEXAGONS', def: 'Two corner hexagons replace two amounts of the PAID line, in print order. An amount is a number, "all", ½ for "half", or 1× for a bare stat.' },
     { term: 'BOXED NUMBER', def: "A boxed PAID amount is one the FREE hexagon swaps. EXILE and DISCARD on a PAID line are the PAID play's alone." },
-    { term: 'CURSE', def: 'A dead card that holds a hand slot until played. It cannot be scrapped.' },
+    { term: 'CURSE', def: 'A dead card that holds a hand slot until it leaves your hand. It cannot be scrapped.' },
     { term: 'HOLDS', def: 'GUARD holds: you have taken no damage this turn. A card that works "while GUARD holds" stops the moment a hit gets through.' },
 ];
 

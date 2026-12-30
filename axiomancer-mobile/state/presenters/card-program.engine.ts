@@ -89,7 +89,8 @@ const HEADLINES: readonly { re: RegExp; keyword: string | null; value: (m: RegEx
     { re: /\bSACRIFICE (\d+)\b(?!×)/, keyword: 'SACRIFICE', value: (m) => m[1] },
     { re: /\bSACRIFICE X\b/, keyword: 'SACRIFICE', value: () => VARIES },
     { re: /\bSACRIFICE\b/, keyword: 'SACRIFICE', value: () => '×2' },
-    { re: /\bCurses?\b/, keyword: null, value: () => 'Curse' },
+    // "Curses stay in EXILE" names what a line leaves alone, so it is no headline.
+    { re: /\bCurses?\b(?! stay\b)/, keyword: null, value: () => 'Curse' },
     // A line that only reads the weather ("GUARD equal to the foe's
     // BLIZZARD", "Remove your INFERNO") headlines its verb, or the element.
     { re: /\bGUARD\b/, keyword: 'GUARD', value: () => VARIES },

@@ -50,26 +50,29 @@
 
 ## Pending
 
-### [ ] [process] `keywords.ts:119`: BOON reads "triggers your weapon", but the board plaque appends `specialFaceText` ("No weapon… (PR #2533 review, 2026-12-30)
+### [x] [process] `keywords.ts:119`: BOON reads "triggers your weapon", but the board plaque appends `specialFaceText` ("No weapon… (PR #2533 review, 2026-12-30)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2533 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2533#issuecomment-8210635530). `axiomancer-mobile/state/combat/keywords.ts:119`: [control] BOON reads "triggers your weapon", but the board plaque appends `specialFaceText` ("No weapon special worn: this face only powers its card.") when no special is worn, so the two lines contradict. BOON is not in the PR's listed wording rows and has no engine proof.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: BOON now reads "triggers your weapon special, if you wear one" (definitions.engine.test.ts, BOON).
 
-### [ ] [process] `keywords.ts:104`: MERCY reads "Set a timer for 3 turns" for every MERCY; `addMercy` starts the clock only when it is… (PR #2533 review, 2026-12-30)
+### [x] [process] `keywords.ts:104`: MERCY reads "Set a timer for 3 turns" for every MERCY; `addMercy` starts the clock only when it is… (PR #2533 review, 2026-12-30)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2533 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2533#issuecomment-8210635530). `axiomancer-mobile/state/combat/keywords.ts:104`: [control] MERCY reads "Set a timer for 3 turns" for every MERCY; `addMercy` starts the clock only when it is 0 (combat.mercy.ts:51), so a later MERCY adds to the total and does not reset it. Not in the PR's listed rows.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: MERCY now reads "The first MERCY sets a timer for 3 turns" (definitions.engine.test.ts, MERCY).
 
-### [ ] [process] `keywords.ts:107`: SCOUR reads "Remove statuses from yourself" but the glossary shows it on the foe's chip and slip… (PR #2533 review, 2026-12-30)
+### [x] [process] `keywords.ts:107`: SCOUR reads "Remove statuses from yourself" but the glossary shows it on the foe's chip and slip… (PR #2533 review, 2026-12-30)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2533 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2533#issuecomment-8210635530). `axiomancer-mobile/state/combat/keywords.ts:107`: [control] SCOUR reads "Remove statuses from yourself" but the glossary shows it on the foe's chip and slip, where "yourself" reads as the player. Same side confusion as the listed foe GUARD row; the listed SCOUR row covers only BLIZZARD and MERCY staying.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: SCOUR now reads "from the user", not "from yourself" (definitions.engine.test.ts, SCOUR).
 
 ### [ ] [tests] `definitions.engine.test.ts:1`: `parent-tests` reports could-not-fail: the file passes on the base because the PR changes no engine… (PR #2533 review, 2026-12-30)
 - category: tests
@@ -91,6 +94,7 @@
 - ease: 4
 - detail: Each is pinned by an `UNTRUE:` test in `axiomancer-mechanics/src/Combat/e2e/definitions.engine.test.ts`. PIP: lane cards ignore pips. SCOUR: never removes the foe's BLIZZARD or MERCY. FROZEN: a grey card's DEAL neither doubles nor spends it. BLIZZARD: no drop the round it is laid. VULNERABLE: on you it caps at 30%. UNBROKEN: pays at the start of your next turn. Also: the CURSE glossary entry says "until played", and a Barnacle can be discarded; Rummage skips Curses and its line does not say so.
 - next: T rules per word: change the word or change the rule. The words are T's; do not edit them without T.
+- words proposed (2026-12-30), for T to approve by merging: all nine wording rows of PR #2533. PIP, BLIZZARD, VULNERABLE and UNBROKEN, the CURSE entry and Rummage's line then read true. Still untrue, each pinned by an `UNTRUE:` test: SCOUR also leaves FROZEN on the foe (suggested: "BLIZZARD, FROZEN and MERCY stay."); FROZEN is doubled on, and spent by, a THORNS answer, which is no card's DEAL (suggested: "from the next DEAL that is not a grey card's."). Rummage's longer line takes four rows at 10px (parked in paid-line.fit.engine.test.ts); on the 375 hand it prints whole at 8px.
 
 ### [ ] [debt] `OptionRow.tsx:141`: `flexGrow: 1` stretches every kit segment to fill its line and the settings body has no `maxWidth`… (PR #2529 review, 2026-12-30)
 - category: debt
@@ -106,19 +110,21 @@
 - detail: `spikesAnswerStrike` in `combat.engine.ts` routes THORNS and REFLECT answers through `soakDealWithWard`. Mutants at `combat.engine.ts:1510-1513` survive. Same file area: the stale comment at `iron/play-rules.ts:95` still says WARD and that VULNERABLE's part passes GUARD.
 - next: add a REFLECT-against-GUARD case that asserts the VITAE lost; rewrite the comment to the one GUARD rule.
 
-### [ ] [finding] `combat-encounter.engine.ts:2292`: The foe's GUARD chip now reads the player's Guard gloss ("Fades at the start of your next turn")… (PR #2501 review, 2026-12-30)
+### [x] [finding] `combat-encounter.engine.ts:2292`: The foe's GUARD chip now reads the player's Guard gloss ("Fades at the start of your next turn")… (PR #2501 review, 2026-12-30)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2501 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2501#issuecomment-8206093102). `axiomancer-mobile/state/presenters/combat-encounter.engine.ts:2292`: [a5:logic][a5:seams] The foe's GUARD chip now reads the player's Guard gloss ("Fades at the start of your next turn"), but the foe's ward clears at the foe's turn start; the old foe gloss on what gets past it is lost.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: the foe's GUARD chip and popup read "Fades at the start of the foe's next turn"; nothing gets past a GUARD under the one rule (enemy-words-board.engine.test.ts).
 
-### [ ] [debt] `keywords.ts:85`: The shared Guard gloss misstates the owner for foe GUARD surfaces (chip and move-line keyword… (PR #2501 review, 2026-12-30)
+### [x] [debt] `keywords.ts:85`: The shared Guard gloss misstates the owner for foe GUARD surfaces (chip and move-line keyword… (PR #2501 review, 2026-12-30)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2501 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2501#issuecomment-8206093102). `axiomancer-mobile/state/combat/keywords.ts:85`: [a3:seams][a3:logic][control] The shared Guard gloss misstates the owner for foe GUARD surfaces (chip and move-line keyword popups); same defect as the chip row above, read from the gloss side.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: same fix as the chip row: foe surfaces use FOE_GUARD_GLOSS. The intent slip names GUARD and opens no definition.
 
 ### [x] [finding] `intent-slip.engine.ts:48`: `moveWordsOf` matches any all-caps word in move text against `ENEMY_KEYWORDS`; with `guard`/`heal`… (PR #2501 review, 2026-12-30)
 - category: finding
