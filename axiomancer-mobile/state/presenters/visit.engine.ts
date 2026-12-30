@@ -80,7 +80,8 @@ export function visitChipLine(chip: VisitChip): string {
         case 'equipment': return chip.gained ? copy.visitGainedChip(item) : copy.visitLostChip(item);
         case 'boots': {
             const name = bootsName(chip.itemId ?? '');
-            return chip.gained ? copy.visitGainedChip(name) : copy.visitBootsLeftChip(name);
+            if (chip.gained) return copy.visitGainedChip(name);
+            return copy.visitBootsLeftChip(chip.itemId === 'own' ? name.toLowerCase() : name);
         }
     }
 }
