@@ -190,6 +190,15 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         arrive: true,
     },
     {
+        id: 'apprentice-bw-rest-foil',
+        description: 'The same rest node with a deck of one rare card at two upgrades. The upgrade screen then draws its third upgrade: three gold corners and the foil.',
+        seed: 'fixture-apprentice-bw-rest-foil',
+        preset: 'apprentice',
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w4' },
+        player: { health: 20, deck: ['bp-e-08n++'] },
+        arrive: true,
+    },
+    {
         id: 'apprentice-bw-cache',
         description: 'Apprentice on the Breakwater\'s riverbank loot cache (bw-m3); `arrive` starts the cache session → /cache.',
         seed: 'fixture-apprentice-bw-cache',

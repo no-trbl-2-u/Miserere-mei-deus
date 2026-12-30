@@ -19,8 +19,10 @@
 //       the union files, leave conflict markers in the rest and write their
 //       paths to .git/pr-resolve-files.txt for the prompt to name.
 //   node scripts/pr-resolve.mjs finish --branch <b>
-//       Post-run: fail if any listed file still has a marker; else stage,
-//       commit the merge and push <b>.
+//       Post-run: fail if any listed file still has a marker, or if the resolved
+//       files lost the PR's side of a conflict (scripts/merge-losses.mjs); else
+//       stage, commit the merge and push <b>. A refusal pushes nothing and says
+//       why in one comment on the PR, edited in place.
 //   node scripts/pr-resolve.mjs update --branch <b>
 //       The update the merge job's tree check makes (phase MD1c): `mergeMain`
 //       plus the push, run in a throwaway worktree with this checkout's scripts
@@ -47,6 +49,8 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { mergeAudit } from './audit-merge.mjs'
+import { mergeLosses } from './merge-losses.mjs'
+import { TRUSTED_AUTHORS } from './pr-policy.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const FILES_LIST = path.join(ROOT, '.git', 'pr-resolve-files.txt')
@@ -242,7 +246,7 @@ const RED_CONCLUSIONS = ['failure', 'timed_out', 'cancelled', 'startup_failure']
  *
  * @param {{ labels: string[], mergeable: string, behind: boolean, headChecks: Record<string, string|null>, mainChecks: Record<string, string|null>, baseRefName?: string, headAge?: number }} pr
  *   check maps are check name to latest conclusion (null while unfinished); `behind` is true when `origin/main` is not an ancestor of the head;
- *   `headAge` is `headAgeMinutes`: minutes since the head was committed or the PR was last updated, whichever is less.
+ *   `headAge` is `headAgeMinutes`: minutes since the head was committed, its branch pushed or the PR opened, whichever is latest.
  * @returns {{ refresh: boolean, reason: string, checks: string[] }} the verdict, why, and the red checks `main` has green.
  * @example decideRefresh({ labels: ['plot'], mergeable: 'MERGEABLE', behind: true, headChecks: {}, mainChecks: {} }).reason // 'plot'
  */
@@ -306,8 +310,8 @@ function mainRootConclusion() {
  * One open PR's turn in the scan's refresh path (phase CG1b, A3): decide, then (unless a dry run) merge main
  * into its head in an isolated worktree and push. Injected `deps` keep git and GitHub out of the logic.
  *
- * @param {{ number: number, headRefName: string, headRefOid: string, mergeable: string, baseRefName?: string, updatedAt?: string, labels?: { name: string }[] }} pr
- * @param {{ fetch: (branch: string) => void, behind: (branch: string) => boolean, headAge: (branch: string, updatedAt?: string) => number, checks: (sha: string) => Record<string, string|null>, mainChecks: () => Record<string, string|null>, update: (branch: string) => { state: string, head?: string, rest?: string[] }, dryRun: boolean, log: (line: string) => void }} deps
+ * @param {{ number: number, headRefName: string, headRefOid: string, mergeable: string, baseRefName?: string, createdAt?: string, labels?: { name: string }[] }} pr
+ * @param {{ fetch: (branch: string) => void, behind: (branch: string) => boolean, headAge: (branch: string, createdAt?: string) => number, checks: (sha: string) => Record<string, string|null>, mainChecks: () => Record<string, string|null>, update: (branch: string) => { state: string, head?: string, rest?: string[] }, dryRun: boolean, log: (line: string) => void }} deps
  * @returns {{ refresh: boolean, reason: string, state?: string }} what happened.
  */
 export function refreshPr(pr, deps) {
@@ -317,7 +321,7 @@ export function refreshPr(pr, deps) {
   const behind = deps.behind(branch)
   const d = decideRefresh({
     labels, mergeable: pr.mergeable, behind, baseRefName: pr.baseRefName,
-    headAge: behind ? deps.headAge(branch, pr.updatedAt) : 0,
+    headAge: behind ? deps.headAge(branch, pr.createdAt) : 0,
     headChecks: behind && labels.includes('loop:pr') ? deps.checks(pr.headRefOid) : {},
     mainChecks: deps.mainChecks(),
   })
@@ -334,25 +338,37 @@ export function refreshPr(pr, deps) {
   return { refresh: true, reason: 'refresh', state: r.state }
 }
 
-/** The `gh pr list --json` fields a resolvable PR is read with; the refresh scan needs `baseRefName`, `headRefOid` and `updatedAt`. */
-export const RESOLVE_PR_FIELDS = 'number,headRefName,headRefOid,baseRefName,mergeable,isCrossRepository,labels,updatedAt'
+/** The `gh pr list --json` fields a resolvable PR is read with; the refresh scan needs `baseRefName`, `headRefOid` and `createdAt`. */
+export const RESOLVE_PR_FIELDS = 'number,headRefName,headRefOid,baseRefName,mergeable,isCrossRepository,labels,createdAt'
 
-/** Minutes between a commit time (`git log --format=%ct`, Unix seconds) and `nowMs`. */
-export function minutesSince(commitSeconds, nowMs = Date.now()) {
-  return (nowMs / 1000 - Number(commitSeconds)) / 60
+/**
+ * How long a head has been up for review checks to start: the minutes since the newest of its commit time, its
+ * branch's last push and the PR's opening. So an old commit just pushed, or a PR just opened on an old branch,
+ * reads young, and a comment or a label (which move the PR's `updatedAt`) changes nothing. A missing or
+ * unparsable time is left out.
+ * @param {{ committed: string|number, pushedAt?: string|null, createdAt?: string }} times `committed` in Unix seconds (`git log --format=%ct`), the others ISO.
+ * @param {number} [nowMs]
+ * @returns {number} minutes
+ * @example headAgeMinutes({ committed: 0, pushedAt: '1970-01-01T00:50:00Z' }, 3600_000) // 10
+ */
+export function headAgeMinutes({ committed, pushedAt, createdAt }, nowMs = Date.now()) {
+  const times = [Number(committed) * 1000, Date.parse(pushedAt ?? ''), Date.parse(createdAt ?? '')].filter((t) => !Number.isNaN(t))
+  return (nowMs - Math.max(...times)) / 60_000
 }
 
 /**
- * How long a head has been up for review checks to start: the lesser of the commit's age and the minutes
- * since the PR's `updatedAt` (bumped by open, push and retarget), so an old commit on a freshly opened or
- * pushed PR still reads young. A missing or unparsable `updatedAt` leaves the commit age.
- * @param {string|number} commitSeconds  @param {string} [updatedAt] ISO time  @param {number} [nowMs]
- * @returns {number} minutes
+ * When `branch` was last pushed, from GitHub's repository activity log (`gh pr list` has no push time).
+ * @param {string} branch
+ * @returns {string|null} ISO time, or null when the log has no entry or cannot be read; the commit time then stands alone.
  */
-export function headAgeMinutes(commitSeconds, updatedAt, nowMs = Date.now()) {
-  const committed = minutesSince(commitSeconds, nowMs)
-  const updatedMs = Date.parse(updatedAt ?? '')
-  return Number.isNaN(updatedMs) ? committed : Math.min(committed, minutesSince(updatedMs / 1000, nowMs))
+function lastPushAt(branch) {
+  try {
+    const ref = encodeURIComponent(`refs/heads/${branch}`)
+    return JSON.parse(gh(['api', `repos/${process.env.GH_REPO}/activity?ref=${ref}&per_page=1`]))[0]?.timestamp ?? null
+  } catch (err) {
+    console.log(`${branch}: no push time (${err.message.split('\n')[0]}), using the commit's`)
+    return null
+  }
 }
 
 /** Open same-repo PRs under any RESOLVE_LABELS label (gh ANDs repeated --label). */
@@ -521,6 +537,70 @@ export function updateBranchIsolated(branch, beforePush, root = ROOT) {
   }
 }
 
+/** A path or branch name as the bot may print it: a PR picks both, so anything that could open markup or a mention becomes `?`. */
+const shown = (name) => name.replace(/[^\w./()[\]+-]/g, '?')
+
+/**
+ * What is wrong with one file the agent resolved, read against the merge stages still in the index
+ * (so before `git add`). Main's side going missing is a warning and not a problem: it shows in the PR's diff
+ * against main, where the review reads it. The PR's own side going missing shows nowhere.
+ * @param {string} file repo-relative path  @param {string} [cwd] the repository mid-merge
+ * @returns {{ problems: string[], warnings: string[] }}
+ */
+function fileProblems(file, cwd = ROOT) {
+  const stages = new Set(git(['ls-files', '-u', '--', file], { cwd }).split('\n').filter(Boolean).map((l) => Number(l.split(/\s+/)[2])))
+  if (!stages.has(2) || !stages.has(3)) {
+    return { problems: [`- \`${shown(file)}\`: ${stages.has(3) ? 'this PR' : 'main'} deleted it and the other side changed it, which this step cannot settle`], warnings: [] }
+  }
+  if (!fs.existsSync(path.join(cwd, file))) return { problems: [`- \`${shown(file)}\`: the resolve deleted it, and both sides still have it`], warnings: [] }
+  const resolved = fs.readFileSync(path.join(cwd, file), 'utf8')
+  if (hasMarker(resolved)) return { problems: [`- \`${shown(file)}\`: a conflict marker is left`], warnings: [] }
+  const say = (l) => `- \`${shown(file)}\`, conflict ${l.hunk}: ${l.side === 'ours' ? 'this PR' : 'main'}'s side is gone\n${l.lines.slice(0, 3).map((t) => `      ${t.slice(0, 160)}`).join('\n')}`
+  const lost = mergeLosses({ base: stage(1, file, cwd), ours: stage(2, file, cwd), theirs: stage(3, file, cwd), resolved })
+  return { problems: lost.filter((l) => l.side === 'ours').map(say), warnings: lost.filter((l) => l.side === 'theirs').map(say) }
+}
+
+/**
+ * Why the resolved merge must not be pushed. Stages the files when none has a problem. The PR's own tests are
+ * not run here: a test can read the job's tokens off the disk. The push starts the PR's checks, which run them.
+ * @param {string[]} files
+ * @returns {string[]} empty when the merge can go.
+ */
+function resolveProblems(files) {
+  const checked = files.map((f) => fileProblems(f))
+  for (const w of checked.flatMap((c) => c.warnings)) console.log(`::warning::${w.replace(/\n\s*/g, ' | ')}`)
+  const problems = checked.flatMap((c) => c.problems)
+  if (problems.length > 0) return problems
+  for (const file of files) git(['add', '--', file])
+  return []
+}
+
+/** The marker of the one comment a refused merge keeps on its PR. */
+export const REFUSED_MARKER = '<!-- pr-resolve:refused -->'
+
+/** The refusal comment's body: each problem's first line. The lost lines under it are the PR's own text, which a bot comment must not repeat (a mention in one starts a Claude run), so they stay in the run's log. Pure. @param {string} branch  @param {string[]} problems  @param {string} runUrl */
+export function refusalBody(branch, problems, runUrl) {
+  return [REFUSED_MARKER, `## The merge bot did not push its merge of \`main\` into \`${shown(branch)}\``, '', ...problems.map((p) => p.split('\n')[0]), '',
+    `Nothing on the branch changed. Merge \`main\` into it by hand and keep both sides, or let the next push to \`main\` try again.${runUrl ? ` The lost lines are in the log: ${runUrl}` : ''}`].join('\n')
+}
+
+/** Write the refusal on the branch's open PR, one comment edited in place. A failure here is only logged. */
+function reportRefusal(branch, problems) {
+  const repo = process.env.GH_REPO
+  const { GITHUB_SERVER_URL: server, GITHUB_REPOSITORY: here, GITHUB_RUN_ID: run } = process.env
+  const body = refusalBody(branch, problems, run ? `${server}/${here}/actions/runs/${run}` : '')
+  try {
+    const pr = JSON.parse(gh(['pr', 'list', '--repo', repo, '--state', 'open', '--head', branch, '--json', 'number']))[0]?.number
+    if (!pr) return
+    const had = JSON.parse(gh(['api', '--paginate', '--slurp', `repos/${repo}/issues/${pr}/comments?per_page=100`])).flat()
+      .find((c) => c.body?.startsWith(REFUSED_MARKER) && TRUSTED_AUTHORS.includes(c.user?.login))
+    if (had) gh(['api', '-X', 'PATCH', `repos/${repo}/issues/comments/${had.id}`, '--raw-field', `body=${body}`])
+    else gh(['api', '-X', 'POST', `repos/${repo}/issues/${pr}/comments`, '--raw-field', `body=${body}`])
+  } catch (err) {
+    console.log(`::warning::the refusal comment failed: ${err.message.split('\n')[0]}`)
+  }
+}
+
 function commitAndPush(branch) {
   git(['commit', '--no-edit'])
   git(['push', 'origin', `HEAD:${branch}`])
@@ -552,7 +632,7 @@ async function main() {
     const refreshDeps = {
       fetch: (branch) => git(['fetch', 'origin', 'main', branch]),
       behind: (branch) => spawnSync('git', ['merge-base', '--is-ancestor', 'origin/main', `origin/${branch}`], { cwd: ROOT }).status !== 0,
-      headAge: (branch, updatedAt) => headAgeMinutes(git(['log', '-1', '--format=%ct', `origin/${branch}`]), updatedAt),
+      headAge: (branch, createdAt) => headAgeMinutes({ committed: git(['log', '-1', '--format=%ct', `origin/${branch}`]), pushedAt: lastPushAt(branch), createdAt }),
       checks: checkConclusions,
       mainChecks: () => (mainChecks ??= mainChecksFrom(mainRootConclusion())),
       update: (branch) => updateBranchIsolated(branch),
@@ -605,12 +685,11 @@ async function main() {
     const files = fs.existsSync(FILES_LIST)
       ? fs.readFileSync(FILES_LIST, 'utf8').split('\n').filter(Boolean)
       : []
-    for (const file of files) {
-      if (hasMarker(fs.readFileSync(path.join(ROOT, file), 'utf8'))) {
-        console.error(`pr-resolve: conflict marker left in ${file}`)
-        process.exit(1)
-      }
-      git(['add', '--', file])
+    const problems = resolveProblems(files)
+    if (problems.length > 0) {
+      console.error(`pr-resolve: the merge of main into ${branch} is not pushed:\n${problems.join('\n')}`)
+      reportRefusal(branch, problems)
+      process.exit(1)
     }
     const midMerge = fs.existsSync(path.join(ROOT, '.git', 'MERGE_HEAD'))
     if (midMerge) commitAndPush(branch)
