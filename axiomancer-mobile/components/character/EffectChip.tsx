@@ -18,7 +18,8 @@ export function EffectChip({ effect }: { effect: CharacterEffectRow }) {
     const styles = useStyles();
     const AXM = usePalette();
     const edge = effect.tint === 'buff' ? AXM.sulfur : AXM.blood;
-    const turns = effect.duration === null ? '∞' : `${effect.duration}r`;
+    // No timer (0 or less): the chip prints its stacks alone.
+    const turns = effect.duration === null ? '∞ ' : effect.duration > 0 ? `${effect.duration}r ` : '';
     return (
         <TooltipTarget
             kind="effect"
@@ -30,7 +31,7 @@ export function EffectChip({ effect }: { effect: CharacterEffectRow }) {
             <View style={[styles.chip, { borderColor: edge, backgroundColor: effect.tint === 'buff' ? AXM.buff : AXM.debuff }]}>
                 <EffectGlyph kind={effect.kind} size={16} color={edge} />
                 <Text style={styles.name} numberOfLines={1}>{effect.name}</Text>
-                <Text style={styles.meta} numberOfLines={1}>{turns} ×{effect.intensity}</Text>
+                <Text style={styles.meta} numberOfLines={1}>{turns}×{effect.intensity}</Text>
             </View>
         </TooltipTarget>
     );

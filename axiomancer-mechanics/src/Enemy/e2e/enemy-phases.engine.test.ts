@@ -159,7 +159,7 @@ describe('A1 — phase lines per tier', () => {
         expect(before - t.player.health).toBe(9);
     });
 
-    it('a MEND back above a line does not revert the phase', () => {
+    it('a HEAL back above a line does not revert the phase', () => {
         let s = open(phasedFoe('normal'));
         s = boundary(s, 300);
         expect(moveName(s)).toBe('danger-1');

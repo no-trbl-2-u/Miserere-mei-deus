@@ -45,6 +45,11 @@ describe('the armed badges', () => {
         expect(within(chip('longer-status')).getByText('+1')).toBeTruthy();
     });
 
+    it('a full row of badges is held to the width it sits in, so it wraps', () => {
+        render(<EffectChips effects={armedChips(armed, 'player')} testID="row" />);
+        expect(StyleSheet.flatten(screen.getByTestId('row').props.style)).toMatchObject({ flexWrap: 'wrap', maxWidth: '100%' });
+    });
+
     it('nothing armed, no badge', () => {
         expect(armedChips(state({ program: {} }), 'player')).toEqual([]);
     });

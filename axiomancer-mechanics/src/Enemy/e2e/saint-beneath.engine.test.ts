@@ -91,12 +91,12 @@ describe('the Saint Beneath has no deck, no stages and no copied page (A4)', () 
         const opening = Object.fromEntries(saint[0]!.moves.map(m => [m.name, m.text]));
         expect(opening).toEqual({
             Communion: '5 damage per Curse in your hand, deck and discard. With none, 3 BARNACLE Curses go into your hand instead.',
-            'The Faithful Gather': 'MEND 10 and it SCOURs one status off itself.',
+            'The Faithful Gather': 'HEAL 10 and it SCOURs one status off itself.',
             'Hear Me': 'SEIZED: your heart and mind dice sit out your next roll.',
         });
         expect(saint[1]!.danger!.text).toBe('3 BARNACLE, then TANGLE 1 per card in your hand.');
         expect(saint[2]!.danger!.text).toBe('2 BARNACLE, then 14 damage per card in your hand.');
-        expect(saint[3]!.danger!.text).toBe('32 damage. If you are under half VITAE: 48 damage, and it MENDs 12.');
+        expect(saint[3]!.danger!.text).toBe('32 damage. If you are under half VITAE: 48 damage, and it HEALs 12.');
     });
 
     it('is the boss tier at 320 VITAE, with no enemy deck, stages or Beholder text', () => {
@@ -110,7 +110,7 @@ describe('the Saint Beneath has no deck, no stages and no copied page (A4)', () 
     });
 
     it('its words include the TANGLE and BARNACLE its riders place', () => {
-        expect(enemyPhaseKeywords(SaintBeneath)).toEqual(['mend', 'scour', 'tangle', 'seized', 'barnacle']);
+        expect(enemyPhaseKeywords(SaintBeneath)).toEqual(['heal', 'scour', 'tangle', 'seized', 'barnacle']);
     });
 
     it('keeps the boss clock: phases do not switch escalation off for a boss', () => {
@@ -197,7 +197,7 @@ describe('Communion counts the Curses you carry', () => {
 });
 
 describe('The Faithful Gather and Hear Me', () => {
-    it('MEND 10 and SCOUR one status, the last one included', () => {
+    it('HEAL 10 and SCOUR one status, the last one included', () => {
         const s = at('The Faithful Gather');
         const applied = applyEffect(s.enemy.effects, lookupEffect('debuff_vulnerable')!, s.round, {
             intensityDelta: 25, uncapped: true, durationMode: 'additive', durationDelta: 3, sourceId: 'x',
@@ -252,7 +252,7 @@ describe('Pull Under, the renamed Drowning Mercy', () => {
         expect(fired.next.enemy.health).toBe(100);
     });
 
-    it('under half VITAE: 48 damage, and it MENDs 12', () => {
+    it('under half VITAE: 48 damage, and it HEALs 12', () => {
         const s = at('Pull Under', 3);
         const low = { ...s, player: { ...s.player, health: 200 }, enemy: { ...s.enemy, health: 100 } };
         const fired = foeTurn(low);

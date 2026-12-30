@@ -67,12 +67,12 @@ describe('A1 — every move of every foe with phases', () => {
     it('names the words a move carries, in capitals', () => {
         const quay = asFoe('quay-crab');
         const shell = quay.threatPhases.findIndex((p) => p.enemyMove!.name === 'Shell Up');
-        expect(slipOf({ ...quay, currentPhaseIndex: shell }).words).toContain('WARD');
+        expect(slipOf({ ...quay, currentPhaseIndex: shell }).words).toContain('GUARD');
         const words = new Set(PHASED.flatMap((slug) => {
             const s = asFoe(slug);
             return s.threatPhases.flatMap((_p, i) => slipOf({ ...s, currentPhaseIndex: i }).words);
         }));
-        for (const w of ['WARD', 'MEND', 'TANGLE', 'BARNACLE', 'SEIZED', 'VULNERABLE']) expect([...words]).toContain(w);
+        for (const w of ['GUARD', 'HEAL', 'TANGLE', 'BARNACLE', 'SEIZED', 'VULNERABLE']) expect([...words]).toContain(w);
     });
 
     it('names a seen DANGER, and only a DANGER', () => {
@@ -97,19 +97,19 @@ describe('A2 — what the foe holds now', () => {
     it('an armed clause shows apart from the next move, unnumbered', () => {
         const s = { ...asFoe('quay-crab'), enemyWords: { ...NO_WORDS, ward: 6, unbroken: { barnacle: 1 } } };
         const slip = slipOf(s);
-        expect(slip.holding).toBe('Held now: a BARNACLE if its WARD holds.');
+        expect(slip.holding).toBe('Held now: a BARNACLE if its GUARD holds.');
         expect(slip.line).not.toContain('BARNACLE');
     });
 
-    it('nothing once the WARD is broken, or with no clause', () => {
+    it('nothing once the GUARD is broken, or with no clause', () => {
         const s = asFoe('quay-crab');
         expect(slipOf({ ...s, enemyWords: { ...NO_WORDS, ward: 0, unbroken: { barnacle: 1 } } }).holding).toBeNull();
         expect(slipOf({ ...s, enemyWords: { ...NO_WORDS, ward: 6 } }).holding).toBeNull();
     });
 
     it('names each thing a clause can pay', () => {
-        expect(holdingLine({ damage: 4, hits: 2 })).toBe('Held now: a hit if its WARD holds.');
-        expect(holdingLine({ shock: 1, barnacle: 1 })).toBe('Held now: SHOCK and a BARNACLE if its WARD holds.');
+        expect(holdingLine({ damage: 4, hits: 2 })).toBe('Held now: a hit if its GUARD holds.');
+        expect(holdingLine({ shock: 1, barnacle: 1 })).toBe('Held now: SHOCK and a BARNACLE if its GUARD holds.');
         expect(holdingLine({})).toBeNull();
     });
 });

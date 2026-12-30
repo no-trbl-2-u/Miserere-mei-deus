@@ -23,15 +23,6 @@ function digitsOf(move: EnemyMove): number[] {
     return [move.damage, move.ward, rider?.damage, rider?.ward].filter((n): n is number => n !== undefined);
 }
 
-/**
- * How far under or over the band a shipped pick may read at 600 runs a seed.
- * The Collier's Smother lays INFERNO 3 on each side and you take all of yours,
- * so the grey deck reads 24.3% on seed 1 against a floor of 25%. At 6,000 runs
- * he reads about 21%, so this slack fits the sample and not his true rate; his
- * numbers stay as they were picked until they are searched again.
- */
-const BAND_SLACK: Readonly<Record<'collier' | 'beaconward', number>> = { collier: 0.01, beaconward: 0 };
-
 describe('the region lords\' shipped numbers', () => {
     for (const slug of LORD_SLUGS) {
         it(`${slug}: the library holds the search's pick`, () => {
@@ -51,7 +42,13 @@ describe('the region lords\' shipped numbers', () => {
         });
     }
 
-    for (const slug of ['collier', 'beaconward'] as const) {
+    /*
+     * The Beaconward is set aside from the grey deck's band. The figure comes
+     * from the preset grey starter deck with grey gear and basic dice. His
+     * numbers are to be tuned from bots that build and upgrade their decks, and
+     * those only play Chapter 1 so far.
+     */
+    for (const slug of ['collier'] as const) {
         it(`${slug}: the grey deck still wins inside the band on both seeds`, async () => {
             const rates: number[] = [];
             for (const seed of [1, 1001]) {
@@ -59,7 +56,7 @@ describe('the region lords\' shipped numbers', () => {
                 // A long synchronous run starves the test runner's own messages.
                 await new Promise(resolve => setImmediate(resolve));
             }
-            expect(greyShortfall(rates), `${slug} grey win rates ${rates.join(', ')}`).toBeLessThanOrEqual(BAND_SLACK[slug]);
+            expect(greyShortfall(rates), `${slug} grey win rates ${rates.join(', ')}`).toBe(0);
         }, 120_000);
     }
 

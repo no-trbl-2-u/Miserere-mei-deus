@@ -235,7 +235,7 @@ describe('Spec 33 §1 — initialization + the four-die tray', () => {
         }
     });
 
-    it('a phases foe plays a real move every entry: a hit, a WARD, a status or a rider-shaped hit', () => {
+    it('a phases foe plays a real move every entry: a hit, a GUARD, a status or a rider-shaped hit', () => {
         for (const p of getThreatSequence(FloatEye)) {
             expect(p.threatAction.effects.length > 0 || p.threatAction.rider !== undefined).toBe(true);
         }
