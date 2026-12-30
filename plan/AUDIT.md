@@ -15,6 +15,13 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [ ] [bug] `breakwater-run.ts:170`: a simulated run keeps `Character.nextFight` after the fight that used it (348.3, 2026-12-30)
+- category: bug
+- impact: 3
+- ease: 8
+- detail: `initializeCombatEncounter` takes the field off the encounter's copy only; a host that keeps its own player must call `emptyNextFight` at fight start. The fight panel does; this walk writes `...staged.player` back. Nothing sets the field there today, so it bites when simulated players answer visits.
+- next: in 348.8, call `emptyNextFight` on every simulated host's kept player when a fight opens.
+
 ### [ ] [process] `pr-review.yml:381`: the merge job fails on "Base branch was modified" and nothing retries it (PR #2502, 2026-12-29)
 - category: process
 - impact: 5
