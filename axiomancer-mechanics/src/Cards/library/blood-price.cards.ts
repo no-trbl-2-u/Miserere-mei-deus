@@ -127,14 +127,14 @@ const ENTRIES: Entry[] = [
         free: L('SACRIFICE 1, SACRIFICE 1', c => { c.sacrifice(1); c.sacrifice(1); }),
         paid: L('TETHER 2, SACRIFICE 1, SACRIFICE 1, SACRIFICE 1', c => { c.tether(2); for (let i = 0; i < 3; i++) c.sacrifice(1); }) }) },
     { slot: 'e-03d', name: 'Slow Drip', type: 'global', color: PURPLE, rank: 4, program: u => ({
-        global: { trigger: 'turn', text: `SACRIFICE 2, LEECH {leech:${u.i(1)}}`,
-            run: c => { c.sacrifice(2); c.leech(u.i(1)); } } }) },
+        global: { trigger: 'turn', text: `SACRIFICE 2, LEECH {leech:${u.i(2)}}`,
+            run: c => { c.sacrifice(2); c.leech(u.i(2)); } } }) },
     { slot: 'e-04c', name: 'Remission', type: 'spell', color: BLUE, rank: 2, spellLaw: { conviction: 1 }, program: u => ({
         free: L(`GUARD {guard:${u.m(3)}}`, c => { c.guard(u.m(3)); }),
         paid: L(`WAIVE, CONVICTION ${S(u).i(1)}. EXILE`, c => { c.sacModifier({ kind: 'next-free', count: 1 }); c.conviction(S(u).i(1)); }, EX) }) },
     { slot: 'e-05n', name: 'Open Vein', type: 'skill', color: PURPLE, rank: 5, program: u => ({
         free: L('TETHER 2, SACRIFICE 2', c => { c.tether(2); c.sacrifice(2); }),
-        paid: L(`TETHER 3, SACRIFICE 4, LEECH {leech:${u.i(3)}}`, c => { c.tether(3); c.sacrifice(4); c.leech(u.i(3)); }) }) },
+        paid: L(`TETHER 3, SACRIFICE 4, LEECH {leech:${u.i(5)}}`, c => { c.tether(3); c.sacrifice(4); c.leech(u.i(5)); }) }) },
     { slot: 'e-06b', name: 'Double-Edged', type: 'attack', color: RED, rank: 2, program: u => ({
         free: L(`DEAL {deal:${u.m(6)}}, SACRIFICE 2`, c => { c.deal(u.m(6)); c.sacrifice(2); }),
         paid: L(`DEAL {deal:${u.m(9)}}, twice; SACRIFICE 2 after each`, c => { c.deal(u.m(9)); c.sacrifice(2); c.deal(u.m(9)); c.sacrifice(2); }) }) },
@@ -173,10 +173,10 @@ const ENTRIES: Entry[] = [
         paid: L(`DEAL {deal:${u.m(6)}}, HEAL damage dealt`, c => { const d = c.deal(u.m(6)); c.heal(d, { exact: true }); }) }) },
     { slot: 'm-03d', name: 'Gorge', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`GUARD {guard:${u.m(3)}}`, c => { c.guard(u.m(3)); }),
-        paid: L(`LEECH {leech:${u.i(3)}} or {leech:${u.i(6)}} at half your VITAE`, c => { c.leech(c.q.atHalf ? u.i(6) : u.i(3)); }) }) },
+        paid: L(`LEECH {leech:${u.i(5)}} or {leech:${u.i(9)}} at half your VITAE`, c => { c.leech(c.q.atHalf ? u.i(9) : u.i(5)); }) }) },
     { slot: 'm-04n', name: 'Transfusion', type: 'skill', color: BLUE, rank: 3, program: u => ({
-        free: L(`SACRIFICE 3, HEAL {heal:${u.m(6)}} at the start of your next turn`, c => { c.sacrifice(3); c.healNextTurn(u.m(6)); }),
-        paid: L(`SACRIFICE 5, HEAL {heal:${u.m(12)}} at the start of your next turn`, c => { c.sacrifice(5); c.healNextTurn(u.m(12)); }) }) },
+        free: L(`SACRIFICE 3, HEAL {heal:${u.m(10)}} at the start of your next turn`, c => { c.sacrifice(3); c.healNextTurn(u.m(10)); }),
+        paid: L(`SACRIFICE 5, HEAL {heal:${u.m(20)}} at the start of your next turn`, c => { c.sacrifice(5); c.healNextTurn(u.m(20)); }) }) },
     { slot: 'm-05b', name: 'Grim Resolve', type: 'skill', color: BLUE, rank: 3, program: u => ({
         free: L(`GUARD {guard:${u.m(3)}}, CONVICTION ${u.i(1)}`, c => { c.guard(u.m(3)); c.conviction(u.i(1)); }),
         paid: L(`CONVICTION ${u.i(2)} or ${u.i(4)} at half your VITAE`, c => { c.conviction(c.q.atHalf ? u.i(4) : u.i(2)); }) }) },
@@ -190,8 +190,8 @@ const ENTRIES: Entry[] = [
         global: { trigger: 'sac', text: `LEECH {leech:${u.i(1)}}`,
             run: c => { c.leech(u.i(1)); } } }) },
     { slot: 'm-09a', name: 'Brimming', type: 'skill', color: BLUE, rank: 2, program: u => ({
-        free: L(`HEAL {heal:${u.m(6)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(6), { overflowToGuard: true }); }),
-        paid: L(`HEAL {heal:${u.m(14)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(14), { overflowToGuard: true }); }) }) },
+        free: L(`HEAL {heal:${u.m(9)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(9), { overflowToGuard: true }); }),
+        paid: L(`HEAL {heal:${u.m(20)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(20), { overflowToGuard: true }); }) }) },
     // Uncapped (T, 2026-10-26), PAID is twice the damage taken: as a plain
     // discard card it would read the damage once (30 at the Spell law probe).
     { slot: 'm-10a', name: 'Repaid in Kind', type: 'spell', color: RED, spellLaw: { foeLoses: 30 }, program: u => ({

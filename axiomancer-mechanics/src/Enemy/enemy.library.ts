@@ -283,22 +283,22 @@ function assess(later: boolean): EnemyMove {
     return later
         ? {
             name: 'Assess', kind: 'attack',
-            text: '6 damage, +4 for each card you scrapped this turn and +2 for each Lien in your hand.',
-            damage: 6, rider: { kind: 'assess', perScrap: 4, perLien: 2 },
+            text: '21 damage, +4 for each card you scrapped this turn and +2 for each Lien in your hand.',
+            damage: 21, rider: { kind: 'assess', perScrap: 4, perLien: 2 },
         }
         : {
             name: 'Assess', kind: 'attack',
-            text: '6 damage, +3 for each card you scrapped this turn.',
-            damage: 6, rider: { kind: 'assess', perScrap: 3 },
+            text: '21 damage, +3 for each card you scrapped this turn.',
+            damage: 21, rider: { kind: 'assess', perScrap: 3 },
         };
 }
 /** Garnish: 6, takes 2 Conviction (+4 with none to take); from the second phase +2 per Lien. */
 function garnish(later: boolean): EnemyMove {
     return {
         name: 'Garnish', kind: 'attack',
-        text: `6 damage and takes 2 Conviction. With none to take: +4 damage.${later ? ' +2 for each Lien in your hand.' : ''}`,
-        damage: 6,
-        rider: later ? { kind: 'garnish', take: 2, bonus: 4, perLien: 2 } : { kind: 'garnish', take: 2, bonus: 4 },
+        text: `21 damage and takes 2 Conviction. With none to take: +10 damage.${later ? ' +2 for each Lien in your hand.' : ''}`,
+        damage: 21,
+        rider: later ? { kind: 'garnish', take: 2, bonus: 10, perLien: 2 } : { kind: 'garnish', take: 2, bonus: 10 },
     };
 }
 const LEDGER_SHIELD: EnemyMove = {
@@ -313,8 +313,8 @@ const LIEN: EnemyMove = {
 };
 const SEIZE_GOODS: EnemyMove = {
     name: 'Seize Goods', kind: 'attack',
-    text: '5 damage. Takes the top card of your discard until he dies.',
-    damage: 5, rider: { kind: 'hoard-pick', cards: 1, from: 'top' },
+    text: '18 damage. Takes the top card of your discard until he dies.',
+    damage: 18, rider: { kind: 'hoard-pick', cards: 1, from: 'top' },
 };
 
 // The Cave Choir (phase EN1j), the sea cave's second elite: numbers authored
@@ -322,8 +322,8 @@ const SEIZE_GOODS: EnemyMove = {
 
 const HYMN: EnemyMove = {
     name: 'Hymn', kind: 'attack',
-    text: '3 damage, 2 hits. +1 VERSE.',
-    damage: 3, hits: 2, rider: { kind: 'verse-gain', verse: 1 },
+    text: '12 damage, 2 hits. +1 VERSE.',
+    damage: 12, hits: 2, rider: { kind: 'verse-gain', verse: 1 },
 };
 const THE_PEWS: EnemyMove = {
     name: 'The Pews', kind: 'defend',
@@ -332,8 +332,8 @@ const THE_PEWS: EnemyMove = {
 };
 const CRESCENDO: EnemyMove = {
     name: 'Crescendo', kind: 'attack',
-    text: 'One hit of 2 damage per VERSE.',
-    rider: { kind: 'verse-hit', damage: 2 },
+    text: 'One hit of 7 damage per VERSE.',
+    rider: { kind: 'verse-hit', damage: 7 },
 };
 const SEA_WATER_PSALM: EnemyMove = {
     name: 'Sea-Water Psalm', kind: 'status',
@@ -343,7 +343,7 @@ const SEA_WATER_PSALM: EnemyMove = {
 const ANTIPHON: EnemyMove = {
     name: 'Antiphon', kind: 'unknown',
     text: 'Answers your last turn. If you attacked, The Pews. If you guarded, a Hymn worth +2 VERSE.',
-    rider: { kind: 'antiphon', ward: 10, damage: 3, hits: 2, verse: 2 },
+    rider: { kind: 'antiphon', ward: 10, damage: 12, hits: 2, verse: 2 },
 };
 
 // The Toll-Keeper (a normal, authored at level 2) and the Tide-Gate (the keep
@@ -372,8 +372,8 @@ const DISTRAIN: EnemyMove = {
 
 const WASH_OVER: EnemyMove = {
     name: 'Wash Over', kind: 'attack',
-    text: '4 damage + TIDE.',
-    damage: 4, rider: { kind: 'tide-wash', damage: 1 },
+    text: '24 damage + TIDE.',
+    damage: 24, rider: { kind: 'tide-wash', damage: 1 },
 };
 const SLUICE: EnemyMove = {
     name: 'Sluice', kind: 'defend',
@@ -387,13 +387,13 @@ const GATE_UNDERTOW: EnemyMove = {
 };
 const WASH_OVER_HIGH: EnemyMove = {
     name: 'Wash Over', kind: 'attack',
-    text: '4 damage + TIDE. Hits twice at TIDE 4+.',
-    damage: 4, rider: { kind: 'tide-wash', damage: 1, twiceAt: 4 },
+    text: '24 damage + TIDE. Hits twice at TIDE 4+.',
+    damage: 24, rider: { kind: 'tide-wash', damage: 1, twiceAt: 4 },
 };
 const WASH_OVER_FLOOD: EnemyMove = {
     name: 'Wash Over', kind: 'attack',
-    text: '4 damage + TIDE. Hits twice at TIDE 4+. TIDE now rises 2 a turn.',
-    damage: 4, rider: { kind: 'tide-wash', damage: 1, twiceAt: 4, rise: 2 },
+    text: '24 damage + TIDE. Hits twice at TIDE 4+. TIDE now rises 2 a turn.',
+    damage: 24, rider: { kind: 'tide-wash', damage: 1, twiceAt: 4, rise: 2 },
 };
 
 // The lighthouse path's elites (phase EN1k): numbers authored at level 3
@@ -401,8 +401,8 @@ const WASH_OVER_FLOOD: EnemyMove = {
 
 const WICK_LASH: EnemyMove = {
     name: 'Wick-Lash', kind: 'attack',
-    text: '6 damage. If Lit, INFERNO 2 on you.',
-    damage: 6, rider: { kind: 'wick-lash', inferno: 2, dark: 0 },
+    text: '36 damage. If Lit, INFERNO 2 on you.',
+    damage: 36, rider: { kind: 'wick-lash', inferno: 2, dark: 0 },
 };
 const SHUTTER: EnemyMove = {
     name: 'Shutter', kind: 'defend',
@@ -416,8 +416,8 @@ const GLARE: EnemyMove = {
 };
 const WICK_LASH_2: EnemyMove = {
     name: 'Wick-Lash', kind: 'attack',
-    text: '6 damage, +3 while Dark. If Lit, INFERNO 2 on you.',
-    damage: 6, rider: { kind: 'wick-lash', inferno: 2, dark: 3 },
+    text: '36 damage, +3 while Dark. If Lit, INFERNO 2 on you.',
+    damage: 36, rider: { kind: 'wick-lash', inferno: 2, dark: 3 },
 };
 const SHUTTER_2: EnemyMove = {
     name: 'Shutter', kind: 'defend',
@@ -427,8 +427,8 @@ const SHUTTER_2: EnemyMove = {
 // The last loop plays "Anything" in the dark: its moves telegraph UNKNOWN and hit +3.
 const WICK_LASH_3: EnemyMove = {
     name: 'Wick-Lash', kind: 'unknown',
-    text: '9 damage, +3 while Dark.',
-    damage: 9, rider: { kind: 'wick-lash', inferno: 0, dark: 3 },
+    text: '32 damage, +3 while Dark.',
+    damage: 32, rider: { kind: 'wick-lash', inferno: 0, dark: 3 },
 };
 const SHUTTER_3: EnemyMove = {
     name: 'Shutter', kind: 'unknown',
@@ -438,13 +438,13 @@ const SHUTTER_3: EnemyMove = {
 
 const WRECKERS_BAIT: EnemyMove = {
     name: "Wrecker's Bait", kind: 'unknown',
-    text: 'Reads your turn end. With GUARD up it takes GUARD 14. Without, 12 damage.',
-    rider: { kind: 'bait', ward: 14, damage: 12 },
+    text: 'Reads your turn end. With GUARD up it takes GUARD 14. Without, 36 damage.',
+    rider: { kind: 'bait', ward: 14, damage: 36 },
 };
 const CUDGEL: EnemyMove = {
     name: 'Cudgel', kind: 'attack',
-    text: '7 damage. If it gets through your GUARD, BARNACLE.',
-    damage: 7, rider: { kind: 'barnacle-if-through', barnacle: 1 },
+    text: '36 damage. If it gets through your GUARD, BARNACLE.',
+    damage: 36, rider: { kind: 'barnacle-if-through', barnacle: 1 },
 };
 const ROPE: EnemyMove = {
     name: 'Rope', kind: 'status',
@@ -453,18 +453,18 @@ const ROPE: EnemyMove = {
 };
 const SALVAGE_HOOK: EnemyMove = {
     name: 'Salvage Hook', kind: 'attack',
-    text: '6 damage and steals a banked die.',
-    damage: 6, rider: { kind: 'steal-banked-die', tangle: 0 },
+    text: '32 damage and steals a banked die.',
+    damage: 32, rider: { kind: 'steal-banked-die', tangle: 0 },
 };
 const CUDGEL_3: EnemyMove = {
     name: 'Cudgel', kind: 'attack',
-    text: '10 damage. If it gets through your GUARD, BARNACLE.',
-    damage: 10, rider: { kind: 'barnacle-if-through', barnacle: 1 },
+    text: '38 damage. If it gets through your GUARD, BARNACLE.',
+    damage: 38, rider: { kind: 'barnacle-if-through', barnacle: 1 },
 };
 const SALVAGE_HOOK_3: EnemyMove = {
     name: 'Salvage Hook', kind: 'attack',
-    text: '9 damage and steals a banked die.',
-    damage: 9, rider: { kind: 'steal-banked-die', tangle: 0 },
+    text: '34 damage and steals a banked die.',
+    damage: 34, rider: { kind: 'steal-banked-die', tangle: 0 },
 };
 
 // ─── The roster ───────────────────────────────────────────────────────────────
@@ -1157,16 +1157,16 @@ export const TitheCollector = createEnemy({
         {
             danger: {
                 name: 'Audit', kind: 'danger',
-                text: '3 damage per LEDGER, then the LEDGER clears.',
-                rider: { kind: 'audit', damage: 3 },
+                text: '6 damage per LEDGER, then the LEDGER clears.',
+                rider: { kind: 'audit', damage: 6 },
             },
             moves: [LIEN, assess(true), garnish(true)],
         },
         {
             danger: {
                 name: 'Foreclose', kind: 'danger',
-                text: 'Takes all your Conviction, then 2 damage and GUARD 2 for each point taken.',
-                rider: { kind: 'foreclose', damage: 2, ward: 2 },
+                text: 'Takes all your Conviction, then 3 damage and GUARD 2 for each point taken.',
+                rider: { kind: 'foreclose', damage: 3, ward: 2 },
             },
             moves: [SEIZE_GOODS, assess(true)],
         },
@@ -1229,17 +1229,17 @@ export const CaveChoir = createEnemy({
         {
             danger: {
                 name: 'Toll for the Drowned', kind: 'danger',
-                text: 'SEIZED on 2 dice, then 8 damage.',
+                text: 'SEIZED on 2 dice, then 24 damage.',
                 // Heart and Mind: the Body die stays, to shake off the Psalm's Barnacles.
-                undertow: ['heart', 'mind'], damage: 8,
+                undertow: ['heart', 'mind'], damage: 24,
             },
             moves: [CRESCENDO, HYMN, SEA_WATER_PSALM],
         },
         {
             danger: {
                 name: 'Amen', kind: 'danger',
-                text: 'Spends every VERSE: 3 damage per VERSE, and it HEALs the same.',
-                rider: { kind: 'verse-amen', damage: 3 },
+                text: 'Spends every VERSE: 7 damage per VERSE, and it HEALs the same.',
+                rider: { kind: 'verse-amen', damage: 7 },
             },
             moves: [ANTIPHON, CRESCENDO],
         },
@@ -1614,16 +1614,16 @@ export const TideGate = createEnemy({
         {
             danger: {
                 name: 'Spring Tide', kind: 'danger',
-                text: 'TIDE jumps to 5, then 3 damage per TIDE.',
-                rider: { kind: 'tide-surge', damage: 3, to: 5 },
+                text: 'TIDE jumps to 5, then 10 damage per TIDE.',
+                rider: { kind: 'tide-surge', damage: 10, to: 5 },
             },
             moves: [WASH_OVER_HIGH, SLUICE],
         },
         {
             danger: {
                 name: 'The Gate Opens', kind: 'danger',
-                text: 'TIDE to 0 and 18 damage, then it is VULNERABLE 50% for 2 turns.',
-                damage: 18, rider: { kind: 'tide-ebb', to: 0, pct: 50, turns: 2 },
+                text: 'TIDE to 0 and 44 damage, then it is VULNERABLE 50% for 2 turns.',
+                damage: 44, rider: { kind: 'tide-ebb', to: 0, pct: 50, turns: 2 },
             },
             moves: [WASH_OVER_FLOOD],
         },
@@ -1756,8 +1756,8 @@ export const Wrecker = createEnemy({
         {
             danger: {
                 name: 'Onto the Rocks', kind: 'danger',
-                text: '4 damage per card in your hand.',
-                rider: { kind: 'hand-size-damage', damage: 4 },
+                text: '7 damage per card in your hand.',
+                rider: { kind: 'hand-size-damage', damage: 7 },
             },
             moves: [WRECKERS_BAIT, SALVAGE_HOOK, WRECKERS_BAIT],
         },
@@ -1938,13 +1938,13 @@ export const SaintBeneath = createEnemy({
 // The Wreckmaster (elite, authored at level 3).
 const SABRE_AND_PISTOL: EnemyMove = {
     name: 'Sabre and Pistol', kind: 'attack',
-    text: '7 damage, +4 if you played 3+ cards this turn.',
-    damage: 7, rider: { kind: 'many-plays-bonus', damage: 4, cards: 3 },
+    text: '38 damage, +6 if you played 3+ cards this turn.',
+    damage: 38, rider: { kind: 'many-plays-bonus', damage: 6, cards: 3 },
 };
 const RIPOSTE: EnemyMove = {
     name: 'Riposte', kind: 'defend',
-    text: 'GUARD 10. UNBROKEN: DEAL 4 twice.',
-    ward: 10, unbroken: { damage: 4, hits: 2 },
+    text: 'GUARD 10. UNBROKEN: DEAL 14 twice.',
+    ward: 10, unbroken: { damage: 14, hits: 2 },
 };
 const PRESS_GANGED: EnemyMove = {
     name: 'Press-Ganged', kind: 'status',
@@ -1965,8 +1965,8 @@ const TAKE_THE_COLOURS: EnemyMove = {
 // Saltwick Swarm (elite, authored at level 3).
 const MANY_STINGS: EnemyMove = {
     name: 'Many Stings', kind: 'attack',
-    text: '1 damage, 5 hits.',
-    damage: 1, hits: 5,
+    text: '5 damage, 5 hits.',
+    damage: 5, hits: 5,
 };
 const DRIFT_APART: EnemyMove = {
     name: 'Drift Apart', kind: 'defend',
@@ -1980,13 +1980,13 @@ const STATIC_BLOOM: EnemyMove = {
 };
 const DROWN_IN_LIGHT: EnemyMove = {
     name: 'Drown in Light', kind: 'danger',
-    text: '3 damage per card in your hand, then TANGLE 2.',
-    tangle: 2, rider: { kind: 'hand-size-damage', damage: 3 },
+    text: '8 damage per card in your hand, then TANGLE 2.',
+    tangle: 2, rider: { kind: 'hand-size-damage', damage: 8 },
 };
 const THE_WHOLE_BLOOM: EnemyMove = {
     name: 'The Whole Bloom', kind: 'danger',
-    text: 'DEAL 2, once per card in your discard. No minimum.',
-    damage: 2, rider: { kind: 'hits-per-discard', per: 1, min: 0 },
+    text: 'DEAL 4, once per card in your discard. No minimum.',
+    damage: 4, rider: { kind: 'hits-per-discard', per: 1, min: 0 },
 };
 
 // Quay-Crab (normal, authored at level 2).

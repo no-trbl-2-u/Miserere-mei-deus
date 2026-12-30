@@ -282,26 +282,26 @@ describe('the Tithe-Collector\'s riders (level 5, elite)', () => {
     const collector = atLevel(TitheCollector, 5);
     const withConviction = (s: CombatEncounterState, conviction: number): CombatEncounterState => ({ ...s, conviction });
 
-    it('Assess: 6, +3 for each card you scrapped this turn', () => {
+    it('Assess: 21, +3 for each card you scrapped this turn', () => {
         const s = at(collector, 'Assess');
-        expect(threatHits(s)).toEqual([e5(6)]);
-        expect(threatHits({ ...s, scrapsThisTurn: 2 })).toEqual([e5(6) + e5(3) * 2]);
+        expect(threatHits(s)).toEqual([e5(21)]);
+        expect(threatHits({ ...s, scrapsThisTurn: 2 })).toEqual([e5(21) + e5(3) * 2]);
     });
 
     it('Assess from the second phase: +4 per scrap and +2 per Lien in your hand', () => {
         const s = at(collector, 'Assess', 1);
         const hand = [...cards(1), { uid: 'l1', cardId: BARNACLE_ID }, { uid: 'l2', cardId: BARNACLE_ID }];
-        expect(threatHits({ ...s, scrapsThisTurn: 1, hand })).toEqual([e5(6) + e5(4) + e5(2) * 2]);
+        expect(threatHits({ ...s, scrapsThisTurn: 1, hand })).toEqual([e5(21) + e5(4) + e5(2) * 2]);
     });
 
-    it('Garnish: 6 and takes 2 Conviction; with none to take, +4', () => {
+    it('Garnish: 21 and takes 2 Conviction; with none to take, +10', () => {
         const s = at(collector, 'Garnish');
         const rich = withConviction(s, 5);
-        expect(threatHits(rich)).toEqual([e5(6)]);
+        expect(threatHits(rich)).toEqual([e5(21)]);
         const res = foeTurn(rich);
         expect(res.next.conviction).toBe(3);
         expect(res.events).toContainEqual({ kind: 'enemy-rider', rider: 'garnish', amount: 2 });
-        expect(threatHits(s)).toEqual([e5(6) + e5(4)]);
+        expect(threatHits(s)).toEqual([e5(21) + e5(10)]);
         expect(foeTurn(withConviction(s, 1)).next.conviction).toBe(0);
     });
 
@@ -311,13 +311,13 @@ describe('the Tithe-Collector\'s riders (level 5, elite)', () => {
         expect(foeTurn(s).next.enemyWords?.ward ?? 0).toBe(0);
     });
 
-    it('Audit: 3 damage per LEDGER, then the LEDGER clears', () => {
+    it('Audit: 6 damage per LEDGER, then the LEDGER clears', () => {
         const s = at(collector, 'Audit', 1);
         expect(threatHits(s)).toEqual([]);
         const owed = { ...s, enemyRiders: { ledger: 4 } };
-        expect(threatHits(owed)).toEqual([e5(3) * 4]);
+        expect(threatHits(owed)).toEqual([e5(6) * 4]);
         const res = foeTurn(owed);
-        expect(res.lost).toBe(e5(3) * 4);
+        expect(res.lost).toBe(e5(6) * 4);
         expect(res.next.enemyRiders?.ledger).toBeUndefined();
     });
 
@@ -328,25 +328,25 @@ describe('the Tithe-Collector\'s riders (level 5, elite)', () => {
     it('Garnish from the second phase adds +2 per Lien in your hand', () => {
         const s = at(collector, 'Garnish', 1);
         const hand = [{ uid: 'l1', cardId: BARNACLE_ID }];
-        expect(threatHits(withConviction({ ...s, hand }, 4))).toEqual([e5(6) + e5(2)]);
+        expect(threatHits(withConviction({ ...s, hand }, 4))).toEqual([e5(21) + e5(2)]);
     });
 
-    it('Foreclose: takes all your Conviction, then 2 damage and GUARD 2 for each point taken', () => {
+    it('Foreclose: takes all your Conviction, then 3 damage and GUARD 2 for each point taken', () => {
         const s = at(collector, 'Foreclose', 2);
         const rich = withConviction(s, 3);
-        expect(threatHits(rich)).toEqual([e5(2) * 3]);
+        expect(threatHits(rich)).toEqual([e5(3) * 3]);
         const res = foeTurn(rich);
-        expect(res.lost).toBe(e5(2) * 3);
+        expect(res.lost).toBe(e5(3) * 3);
         expect(res.next.conviction).toBe(0);
         expect(res.next.enemyWords?.ward).toBe(e5(2) * 3);
         // With none to take there is nothing to read.
         expect(threatHits(s)).toEqual([]);
     });
 
-    it('Seize Goods: 5, and the top card of your discard goes into its hoard', () => {
+    it('Seize Goods: 18, and the top card of your discard goes into its hoard', () => {
         const s = { ...at(collector, 'Seize Goods', 2), discard: ['first', 'second', 'top'] };
         const res = foeTurn(s);
-        expect(res.lost).toBe(e5(5));
+        expect(res.lost).toBe(e5(18));
         expect(res.next.enemyRiders?.hoard).toEqual(['top']);
         expect(res.next.hand.some(h => h.cardId === 'top')).toBe(false);
     });
