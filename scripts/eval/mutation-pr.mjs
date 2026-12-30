@@ -12,7 +12,7 @@
 //   node scripts/eval/mutation-pr.mjs scope --base <sha> [--head <sha>]
 //   node scripts/eval/mutation-pr.mjs run --base <sha> [--head <sha>] [--budget <seconds>] [--out <file>]
 //
-// `scope` prints the line ranges and writes `count=<workspaces>` to
+// `scope` prints the line ranges and writes `count=<runs>` to
 // `$GITHUB_OUTPUT`, so the job installs dependencies only when there is
 // something to mutate. A very large app file runs on its own, after the rest
 // (`splitHeavy`), so its slow suites cost no other file its score. A run

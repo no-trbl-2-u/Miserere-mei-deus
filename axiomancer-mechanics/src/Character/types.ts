@@ -1,3 +1,4 @@
+import type { NextFightEffect } from '../Combat/combat.next-fight';
 import { Item, Equipment } from '../Items/types';
 import { ActiveEffect } from '../Effects/types';
 import type { UpgradeableDieGear } from '../Combat/combat.encounter.types';
@@ -45,6 +46,7 @@ export interface Character {
     bonusTurnDice?: number;
     dieUpgradeLevel?: number;
     cardRemovals?: number;
+    nextFight?: readonly NextFightEffect[];
 }
 
 export interface PreviewAllocation {

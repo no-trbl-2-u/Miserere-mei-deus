@@ -68,7 +68,7 @@
 | A whole night | 20% | The whole heal |
 | A whole night, and something left | 10% | The whole heal, and a small flask |
 
-- So a visited night heals 45% of a quiet one on average, and pays nothing 40% of the time. A loss never takes the last point of VITAE. The range is T's; the chances and the 20% and 10% are drafts. **[T to confirm #12]**
+- So a visited night heals 45% of a quiet one on average, and pays nothing 40% of the time. A loss never takes the last point of VITAE. The range is T's; the chances and the 20% and 10% are drafts. Accepted at merge (default) (#12).
 - **Nothing can be learned by heart.** No answer has one fixed result. The screen never says what an answer may do, not even that resting may heal, and no line hints at it. The same visitor and the same answer differ between runs.
 - SURPRISE ATTACK and WAKE AND GREET give no heal. With no heal, `dying` stays, and a village keeps its 6 shillings. The scar still mends and the elites still come back, since the night still passes.
 - The visitor's line plays before the dream. Three buttons: CONTINUE RESTING, SURPRISE ATTACK, WAKE AND GREET, and nothing else.
@@ -143,45 +143,24 @@ Each visitor needs an arriving line and a line for each result: about sixty, dra
 
 ## Acceptance
 
-- **A1** Over many seeds a heal at a rest used once brings its visitor half the time, a village's paid rest 35%, and an upgrade never.
-- **A2** A village's visits are half its own visitor and half a common one, never the same common one twice running, and never a camp's visitor.
-- **A3** A camp visitor comes once a run; a new run can meet them all again; a chapter with none never rolls.
-- **A4** Closing the game on an open visit brings back the same visitor, and closing it before the roll does not change the roll. Older saves load.
-- **A5** Each card and shilling result does what the table says, and its named second result when it cannot.
-- **A6** A cursed die has one mana face fewer in the next fight, and one HONE mends it.
-- **A7** A next-fight effect is there when the next fight opens, runs by its own rules, and is gone from the fight after.
-- **A8** A visitor's fight opens after the night is saved, pays as any fight plus the visitor's own reward, and a fall in it does not open the rest again.
 - **A9** The six camp and common visitors and all their results are in the game as T approved them, and only the three common visitors give equipment.
 - **A10** Every visitor line and canon entry is T's, by T's merge.
 - **A11** On the rest screen and in both villages the visit shows the visitor's line, three answers and no word of what they may do, then what happened with a chip for each change.
 - **A12** The visit fits a 375 wide phone with the longest line, works with a screen reader, and the Android back button cannot skip it.
 - **A13** The simulated players answer visits, no run sticks, and a dated report gives visits a run, how often each visitor came, and clears with and without them.
 - **A14** T plays until someone comes, and says so.
-- **A15** Over many seeds CONTINUE RESTING gives each of the seven nights at its chance, with its heal, loss, fight or flask; the other two answers never heal and leave `dying` as it was.
 - **A16** A village's own visitor gives a different night each time in an order the run shuffles, no result comes twice in a run, it stops coming once its boots are taken, and its lines are T's by T's merge.
 - **A17** Over many seeds every answer to a camp or common visitor gives more than one result, and nothing on the screen or read aloud says which.
 
 ## Open questions
 
-One, with its default above: the chances of the seven nights (#12).
+None. The chances of the seven nights are accepted at merge (#12).
 
 ## Chunks
 
-Measure: 17 open · 0 closed · next A18
+Measure: 8 open · 9 closed · next A18
 
-- [ ] **348.1** Who comes, and when · M · closes A1, A2, A3, A4 · needs —
-  - alias: NV1a
-  - A pure visit engine beside `World/RestChoice/`, with test visitors; the run's met list, night count and open visit as optional save fields. Nothing shows in the app yet.
-- [ ] **348.2** What an answer does to cards and shillings · M · closes A5 · needs 348.1
-  - alias: NV1b
-  - One result type with its second result. Reuse removal, offers and upgrades; losing an upgrade is new.
-- [ ] **348.3** Cursed dice, and effects that wait for the next fight · M · closes A6, A7 · needs 348.1
-  - alias: NV1c
-  - `Character.dieGear` through its reducer; one optional save field the fight's start reads and empties. Rules change: T merges.
-- [ ] **348.4** A fight that starts from a rest · M · closes A8, A15 · needs 348.2
-  - alias: NV1d
-  - The seven nights of CONTINUE RESTING, one of which is a fight begun hurt. The claim, then the staged fight, the extra reward at the win, and the death rule. The extra reward survives closing the game.
-- [ ] **348.5** Six visitors of Chapter 1 · M · closes A9, A10, A17 · needs 348.2, 348.3, 348.4
+- [ ] **348.5** Six visitors of Chapter 1 · M · closes A9, A10, A17 · needs —
   - alias: NV1e
   - The camp and common tables as data, their lines, the canon entries. A village whose own visitor is not built yet draws a common one. Content: T merges.
 - [ ] **348.6** The visit on the rest screen · M · closes A12 · needs 348.5
