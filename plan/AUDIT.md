@@ -51,6 +51,20 @@
 
 ## Pending
 
+### [ ] [finding] `RestVisit` lines and stale `line`: four LOWs from the night visitors (PR #2553 review, 2026-12-30)
+- category: finding
+- impact: 3
+- ease: 6
+- detail: `restvisit.engine.ts`: a second result's `line` is copied even when that second also cannot run, so a line can show with no chip. `restvisit.content.ts`: Door-Taker `swings` says something breaks but its -5 shillings fallback has no `line`; Door-Taker `props` second line replaces the outcome line for a THORNS result that still applied; Offering-Bearer `gives-up` says the lord marks her short while VULNERABLE lands on the player. Line edits are game writing, so T merges them.
+- next: `/iterate`: fix the engine's copy; offer the three line edits in a content PR.
+
+### [ ] [loop-call] Night visitors: second results the spec does not name, chosen by the build (348.5, 2026-12-30)
+- category: loop-call
+- impact: 2
+- ease: 8
+- detail: When a result cannot happen: lose a card pays 10 shillings; remove or upgrade a card gains 10; Door-Taker's remove loses 5, hone gains 5, random upgrade gives THORNS 2; a curse moves to the other die; equipment gains 2 (Pedlar) or 4 (Lookout). The full table is in PR #2553.
+- next: T: keep or change.
+
 ### [ ] [finding] `restvisit.content.ts:43`: Camp CONTINUE RESTING answers (also :67, :91) are two evenly rolled outcomes with an empty invented… (PR #2553 review, 2026-12-30)
 - category: finding
 - impact: 5

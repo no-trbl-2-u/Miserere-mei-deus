@@ -12,7 +12,7 @@ export interface NightRoll {
     healShare: number;
     /** What the night itself does, applied before the visitor's own results. */
     results: readonly VisitResult[];
-    /** Whether the night leaves room for the visitor's own result; a camp's half share is the engine's. */
+    /** Whether the night leaves room for the visitor's own result. */
     own: boolean;
 }
 
