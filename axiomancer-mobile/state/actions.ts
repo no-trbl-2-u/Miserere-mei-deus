@@ -56,8 +56,11 @@ import {
     type Item,
     type MapName,
     type MapState,
+    openVisitFight,
     type ResolveMapEventResult,
     type WorldState,
+    VisitAnswerId,
+    VisitPick,
 } from '@mechanics';
 
 
@@ -104,6 +107,7 @@ import {
     type BeginRestOptions,
     type ClaimRestChoiceResult,
 } from './rest/store-actions';
+import { answerVisitAction, closeVisitAction, pickInVisitAction } from './visit/store-actions';
 import {
     beginLootCacheChoiceAction,
     chooseLootCacheChoiceOfferAction,
@@ -275,6 +279,8 @@ export interface AppActions {
      * there's no pending encounter.
      */
     beginHazardEncounter: () => Enemy | null;
+    /** Stages the fight a night visitor left owed (`visitors.fight`), or returns null. */
+    beginVisitFight: () => Enemy | null;
     /**
      * Stage the fight a night visitor started (`visitors.fight`), once the
      * night is claimed and its visit closed. The night is saved first; the
@@ -546,6 +552,10 @@ export interface AppActions {
     cancelRestChoiceUpgrade: () => void;
     /** Confirm the settled ledger; applies heal/upgrade and persists. */
     claimRestOutcome: () => ClaimRestChoiceResult;
+    /** Night visit (engine: World/RestVisit): answer, decide what a result asks, leave. */
+    answerVisit: (answer: VisitAnswerId) => void;
+    pickInVisit: (pick: VisitPick) => void;
+    closeVisit: () => void;
 
     // -----------------------------------------------------------------
     // The quest screen (see state/quest/). ACCEPT starts the step the open
@@ -1034,6 +1044,9 @@ export function createAppActions(store: AppStore): AppActions {
         pickRestChoiceUpgrade: (cardId) => pickRestChoiceUpgradeAction(store, cardId),
         cancelRestChoiceUpgrade: () => cancelRestChoiceUpgradeAction(store),
         claimRestOutcome: () => claimRestChoiceOutcomeAction(store),
+        answerVisit: (answer) => answerVisitAction(store, answer),
+        pickInVisit: (pick) => pickInVisitAction(store, pick),
+        closeVisit: () => closeVisitAction(store),
         acceptQuestStep: () => acceptQuestStepAction(store),
         turnInQuestStep: () => turnInQuestStepAction(store),
         closeQuest: () => closeQuestAction(store),
@@ -1840,13 +1853,16 @@ function announceFlee(store: AppStore): void {
  * one, and the arrival is answered with the node left unspent. The modal teardown is the caller's (the overlay's) concern.
  */
 function fleeEncounterAction(store: AppStore): void {
+    // A night visitor's fight is fought on a node already claimed: walking
+    // away sends the player nowhere.
+    const atNight = (store.getState() as unknown as GameState).visitors?.fight !== undefined;
     try {
         announceFlee(store);
     } catch (error) {
         console.error('Failed to process flee action:', error);
     }
     clearEventSlice(store);
-    answerArrivalAction(store);
+    if (!atNight) answerArrivalAction(store);
 }
 
 /**

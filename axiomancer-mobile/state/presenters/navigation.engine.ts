@@ -15,6 +15,7 @@ import { selectHasActiveCache } from './cache.engine';
 import { selectHasActiveHazard } from './hazard.engine';
 import { selectHasActiveQuest } from './quest.engine';
 import { selectHasActiveTravel } from './travel.engine';
+import { selectHasOpenVisit } from './visit.engine';
 import { selectHasActiveRest } from './rest.engine';
 import { freezeViewModel } from './freeze';
 
@@ -174,6 +175,7 @@ const SESSION_ROUTES: readonly { open: (state: AppStoreState) => boolean; route:
     { open: selectHasActiveHazard, route: '/hazard' },
     { open: selectHasActiveCache, route: '/cache' },
     { open: selectHasActiveRest, route: '/rest' },
+    { open: selectHasOpenVisit, route: '/rest' },
     { open: selectHasActiveQuest, route: '/quest' },
     { open: (s) => selectHasActiveTravel(s) && s.travel?.chapterComplete === true, route: '/chapter-complete' },
     { open: selectHasActiveTravel, route: '/travel' },

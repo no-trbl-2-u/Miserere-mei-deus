@@ -4,6 +4,7 @@ import { useRouter } from '@/lib/platform/router';
 import { useCombatMode } from '@/state/combat-mode';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
 import { selectEventViewModel, selectHasActiveEvent } from '@/state/presenters/event.engine';
+import { selectVisitFightOwed } from '@/state/presenters/visit.engine';
 import type { AppStoreState } from '@/state/store';
 import { selectIsInCombat } from '@mechanics';
 
@@ -17,6 +18,9 @@ function selectPreludeReady(state: AppStoreState): boolean {
  *
  * Two jobs, both side effects, mounted once in the root layout beside
  * `<HazardGate>`:
+ *
+ * A fight a night visitor left owed (World/RestVisit) is staged the same way,
+ * after the visit closes or on a reopened game.
  *
  * 1. **Engage.** A `combat-prelude` event (a map or labyrinth encounter) is
  *    engaged at once: `beginHazardEncounter` stages the foe as the store's
@@ -48,6 +52,12 @@ export function CombatGate() {
         const enemy = actionsRef.current.beginHazardEncounter();
         if (enemy) enterCombat();
     }, [preludeReady, staged, enterCombat]);
+
+    const nightFight = useGameState(selectVisitFightOwed);
+    useEffect(() => {
+        if (!nightFight || staged) return;
+        if (actionsRef.current.beginVisitFight()) enterCombat();
+    }, [nightFight, staged, enterCombat]);
 
     const pushed = useRef(false);
     useEffect(() => {
