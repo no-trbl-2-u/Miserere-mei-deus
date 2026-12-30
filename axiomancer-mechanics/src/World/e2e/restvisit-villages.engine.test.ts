@@ -183,6 +183,7 @@ it.each(VILLAGES)('$id: a won fight opens the visit again to name both pairs', (
         { kind: 'boots', gained: false, itemId: 'own' },
     ]);
     expect(wornBoots(settled)).toBe(pair);
+    expect(settled.visitors!.open!.answered!.line).toBe('');
     expect(closeRestVisit(settled, ROSTER).visitors!.open).toBeUndefined();
 });
 

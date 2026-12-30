@@ -62,7 +62,9 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
                 <View style={styles.column} testID="visit-panel">
                     <Text style={styles.eyebrow}>{copy.VISIT_EYEBROW}</Text>
                     <Text style={styles.name} accessibilityRole="header">{vm.name}</Text>
-                    <Text style={styles.line} testID="visit-line">{answered ? answered.line : vm.arriving}</Text>
+                    {(!answered || answered.line !== '') && (
+                        <Text style={styles.line} testID="visit-line">{answered ? answered.line : vm.arriving}</Text>
+                    )}
 
                     {answered?.finding && (
                         <Text style={styles.line} testID="visit-finding">{answered.finding}</Text>
