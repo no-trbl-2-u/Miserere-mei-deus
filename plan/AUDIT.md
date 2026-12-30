@@ -87,6 +87,20 @@
 
 ## Pending
 
+### [ ] [content] measured drift: 1 cell moved, 3393b82fd to 121dc1fcf
+- issue: #2567
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run of 2026-12-30 moved these past the thresholds (`docs/reports/measured/history.jsonl`, `latest.md`):
+  | fight | deck | spread | metric | before | after |
+  |---|---|---|---|---|---|
+  | bw-k2/saint-beneath | merciful | body-mind | winRate | 44% | 33% |
+- commits: in `3393b82fd..121dc1fcf`, these touched `axiomancer-mechanics/src/`:
+  - c901a0399 docs: the card balance measured, and the Chapter 2 to 4 table rerun with it
+  - a7aa1040a feat: Chapter 1 card balance, ten cards' numbers (proposal for T)
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits above and add what it finds here, nothing more.
+
 ### [ ] [process] `2026-12-30-card-balance.md:80`: Says Searing Mend RADIANCE 3 and 7 are pinned by the test "prints the numbers T chose to ship", but… (PR #2562 review, 2026-12-30)
 - category: process
 - impact: 5
