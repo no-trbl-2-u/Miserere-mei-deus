@@ -13,15 +13,16 @@
 import type { GameState } from '@mechanics';
 
 import {
+    closeRestVisit,
+    openRestVisit,
+    visitorsFor,
     buildCombatDeck,
     cancelRestChoiceUpgrade as engineCancelUpgrade,
     chooseRestChoiceOffer as engineChooseOffer,
     claimRestChoiceOutcome as engineClaim,
-    closeRestVisit,
     createRestChoiceSession,
     DEFAULT_REST_SHELTER,
     mendHazardScar,
-    openRestVisit,
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
