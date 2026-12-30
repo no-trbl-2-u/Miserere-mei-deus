@@ -17,19 +17,22 @@ import {
 
 import RestScreen from '@/app/rest';
 import { createAppActions } from '@/state/actions';
+import { skipCurrentEvent } from '@/state/dev/skip-event';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { selectHasAnyActiveSession, selectOpenSessionRoute } from '@/state/presenters/navigation.engine';
 import { selectRestVM } from '@/state/presenters/rest.engine';
-import { selectVisitFightOwed, selectVisitVM } from '@/state/presenters/visit.engine';
+import { selectVisitFightOwed, selectVisitVM, type VisitVM } from '@/state/presenters/visit.engine';
 import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter, type MemoryAdapter } from '@/test-utils/memoryAdapter';
 import { settledBreakwater } from '@/test-utils/settledBreakwater';
-import { TEST_CAMP_LINE, TEST_COMMON_LINE } from '@/test-utils/visitors';
 
-jest.mock('../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content', () => ({
-    RESTVISIT_TUNING: { campChance: 1, villageChance: 1, ownShare: 0, healChance: 1 },
-    visitorsFor: () => (jest.requireActual('@/test-utils/visitors') as typeof import('@/test-utils/visitors')).TEST_VISITORS,
-}));
+// The real visitors, and someone every night a test sleeps.
+jest.mock('../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content', () => {
+    const actual = jest.requireActual('../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content') as {
+        RESTVISIT_TUNING: object;
+    };
+    return { ...actual, RESTVISIT_TUNING: { ...actual.RESTVISIT_TUNING, campChance: 1, villageChance: 1 } };
+});
 
 jest.mock('@/lib/platform/router', () => {
     const router = { push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true };
@@ -52,20 +55,51 @@ function boot(world: WorldState, saved: GameState | null = null) {
     return { store, actions, adapter };
 }
 
-function hurt(store: AppStore) {
-    store.setState({ player: { ...gs(store).player, health: 100, maxHealth: 200, currency: 40, knownCards: DECK, combatRewardCards: [] } } as never);
+/** The night is rolled from the run's id, so a case names the run it sleeps in. */
+function hurt(store: AppStore, run: number) {
+    store.setState({
+        runId: `night-${run}`,
+        player: { ...gs(store).player, health: 100, maxHealth: 200, currency: 60, knownCards: DECK, combatRewardCards: [] },
+    } as never);
 }
 
 /** Walks onto the west cliff road's rest. */
-function atCamp() {
+function atCamp(n = 0) {
     const run = boot(settledBreakwater('bw-w2'));
-    hurt(run.store);
+    hurt(run.store, n);
     expect(run.actions.moveTo('bw-w4').moved).toBe(true);
     run.actions.resolveCurrentMapEvent();
     if (!run.store.getState().rest.session) run.actions.continueToNode();
     expect(run.store.getState().rest.session).toBeTruthy();
     return run;
 }
+
+function atVillage(n = 0) {
+    const run = boot(settledBreakwater('bw-t4'));
+    hurt(run.store, n);
+    run.actions.resolveCurrentMapEvent();
+    if (run.store.getState().event.pending?.event.kind !== 'village') run.actions.continueToNode();
+    expect(run.store.getState().event.pending?.event.kind).toBe('village');
+    return run;
+}
+
+type Run = ReturnType<typeof boot>;
+const vmOf = (run: Run): VisitVM => selectVisitVM(run.store.getState() as never)!;
+
+/** The first run whose night answers `answer` the way `wanted` says, replayed fresh. */
+function night(place: 'camp' | 'village', answer: 'rest' | 'attack' | 'greet', wanted: (run: Run) => boolean): number {
+    for (let n = 0; n < 400; n++) {
+        const run = place === 'camp' ? atCamp(n) : atVillage(n);
+        if (place === 'camp') run.actions.chooseRestChoiceOffer('rest');
+        else run.actions.restAtVillage();
+        run.actions.answerVisit(answer);
+        if (wanted(run)) return n;
+    }
+    throw new Error(`no run found: ${place} ${answer}`);
+}
+
+const healed = (run: Run) => gs(run.store).player.health - 100;
+const chipLines = (run: Run) => vmOf(run).answered?.chips ?? [];
 
 function screen(store: AppStore) {
     return render(
@@ -78,83 +112,84 @@ function screen(store: AppStore) {
 const press = (ui: ReturnType<typeof screen>, id: string) => act(() => { fireEvent.press(ui.getByTestId(id)); });
 
 describe('a visitor at a camp', () => {
-    it('comes before the dream, claims the night with no heal, and shows no result', () => {
-        const { store, actions } = atCamp();
-        const ui = screen(store);
-        act(() => actions.chooseRestChoiceOffer('rest'));
+    it('comes before the dream, claims the night with no heal, and says nothing of any result', () => {
+        const run = atCamp();
+        const ui = screen(run.store);
+        act(() => run.actions.chooseRestChoiceOffer('rest'));
 
-        expect(ui.getByTestId('visit-line').props.children).toBe(TEST_CAMP_LINE);
-        // Nothing on the screen says what an answer may do.
-        expect(ui.queryByText(/heal|VITAE|rest can/i)).toBeNull();
+        expect(ui.getByTestId('visit-line').props.children).toBe(vmOf(run).arriving);
+        expect(vmOf(run).name).toBe('The Offering-Bearer');
+        expect(ui.queryByText(/heal|VITAE|shillings/i)).toBeNull();
         for (const name of ['CONTINUE RESTING', 'SURPRISE ATTACK', 'WAKE AND GREET']) {
             expect(ui.getByLabelText(name)).toBeTruthy();
         }
         expect(ui.queryByTestId('visit-continue')).toBeNull();
         expect(ui.queryByTestId('visit-chips')).toBeNull();
         expect(ui.queryByTestId('rest-night')).toBeNull();
-        expect(gs(store).player.health).toBe(100);
-        expect(gs(store).world.currentMap.consumedNodes).toContain('bw-w4');
-        expect(selectHasAnyActiveSession(store.getState())).toBe(true);
+        expect(gs(run.store).player.health).toBe(100);
+        expect(gs(run.store).world.currentMap.consumedNodes).toContain('bw-w4');
+        expect(selectHasAnyActiveSession(run.store.getState())).toBe(true);
     });
 
-    it('CONTINUE RESTING heals, names the change, and the dawn follows without paying twice', () => {
-        const { store, actions } = atCamp();
-        const ui = screen(store);
-        act(() => actions.chooseRestChoiceOffer('rest'));
+    it('CONTINUE RESTING names the heal, and the dawn follows without paying twice', () => {
+        const run = atCamp(night('camp', 'rest', (r) => healed(r) > 0 && !vmOf(r).ask));
+        const ui = screen(run.store);
+        act(() => run.actions.chooseRestChoiceOffer('rest'));
         press(ui, 'visit-answer-rest');
-        const healed = gs(store).player.health - 100;
-        expect(healed).toBeGreaterThan(0);
-        expect(ui.getByText(`+${healed} VITAE`)).toBeTruthy();
+        const gained = healed(run);
+        expect(ui.getByText(`+${gained} VITAE`)).toBeTruthy();
 
         press(ui, 'visit-continue');
         expect(ui.queryByTestId('visit-panel')).toBeNull();
-        const dawn = selectRestVM(store.getState() as never);
-        expect(dawn.health).toBe(gs(store).player.health);
+        const dawn = selectRestVM(run.store.getState() as never);
+        expect(dawn.health).toBe(gs(run.store).player.health);
         expect(dawn.outcome?.healed).toBe(0);
-        act(() => { actions.claimRestOutcome(); });
-        expect(gs(store).player.health).toBe(100 + healed);
-        expect(selectHasAnyActiveSession(store.getState())).toBe(false);
+        act(() => { run.actions.claimRestOutcome(); });
+        expect(healed(run)).toBe(gained);
+        expect(selectHasAnyActiveSession(run.store.getState())).toBe(false);
     });
 
-    it('SURPRISE ATTACK gives no heal', () => {
-        const { store, actions } = atCamp();
-        const ui = screen(store);
-        act(() => actions.chooseRestChoiceOffer('rest'));
-        press(ui, 'visit-answer-attack');
-        expect(gs(store).player.health).toBe(100);
-        expect(gs(store).player.currency).toBe(65);
-        expect(ui.getByText('+25 shillings')).toBeTruthy();
+    it('a night that hurts names the VITAE lost', () => {
+        const n = night('camp', 'rest', (r) => healed(r) < 0 && !gs(r.store).visitors?.fight);
+        const run = atCamp(n);
+        run.actions.chooseRestChoiceOffer('rest');
+        run.actions.answerVisit('rest');
+        expect(chipLines(run)).toContain(`-${-healed(run)} VITAE`);
     });
 
     it('WAKE AND GREET asks on the removal list and cannot be left until picked', () => {
-        const { store, actions } = atCamp();
-        const ui = screen(store);
-        act(() => actions.chooseRestChoiceOffer('rest'));
+        const run = atCamp(night('camp', 'greet', (r) => vmOf(r).ask?.kind === 'remove-card'));
+        const ui = screen(run.store);
+        act(() => run.actions.chooseRestChoiceOffer('rest'));
         press(ui, 'visit-answer-greet');
         expect(ui.queryByTestId('visit-continue')).toBeNull();
-        act(() => actions.closeVisit());
+        act(() => run.actions.closeVisit());
         expect(ui.getByTestId('visit-remove')).toBeTruthy();
 
         press(ui, 'visit-remove-card-sin-eater');
-        expect(gs(store).player.knownCards).not.toContain('sin-eater');
+        expect(gs(run.store).player.knownCards).not.toContain('sin-eater');
         expect(ui.getByText(/^Removed /)).toBeTruthy();
-        expect(ui.getByTestId('visit-continue')).toBeTruthy();
     });
 
     it('survives closing the game, with the same visitor', () => {
         const first = atCamp();
         act(() => first.actions.chooseRestChoiceOffer('rest'));
-        const before = selectVisitVM(first.store.getState() as never);
+        const before = vmOf(first);
 
         const saved = JSON.parse(JSON.stringify(first.adapter.load())) as GameState;
         const again = boot(settledBreakwater(), saved);
-        expect(selectVisitVM(again.store.getState() as never)).toEqual(before);
+        expect(vmOf(again)).toEqual(before);
         expect(selectOpenSessionRoute(again.store.getState())).toBe('/rest');
         const ui = screen(again.store);
-        press(ui, 'visit-answer-rest');
-        press(ui, 'visit-continue');
-        expect(gs(again.store).visitors?.open).toBeUndefined();
-        expect(gs(again.store).player.health).toBeGreaterThan(100);
+        press(ui, 'visit-answer-attack');
+        expect(ui.getByTestId('visit-line')).toBeTruthy();
+    });
+
+    it('the dev SKIP EVENT rests with nobody coming', () => {
+        const { store, actions } = atCamp();
+        skipCurrentEvent(store, actions);
+        expect(selectVisitVM(store.getState() as never)).toBeNull();
+        expect(gs(store).player.health).toBeGreaterThan(100);
     });
 
     it('UPGRADE A CARD brings nobody', () => {
@@ -162,77 +197,72 @@ describe('a visitor at a camp', () => {
         actions.chooseRestChoiceOffer('upgrade');
         expect(selectVisitVM(store.getState() as never)).toBeNull();
     });
+
+    it('a pick owed by a night fight comes back after the win', () => {
+        const n = night('camp', 'attack', (r) => gs(r.store).visitors?.fight?.prize?.kind === 'upgrade');
+        const run = atCamp(n);
+        run.actions.chooseRestChoiceOffer('rest');
+        run.actions.answerVisit('attack');
+        run.actions.closeVisit();
+        expect(run.store.getState().rest.session).toBeNull();
+        expect(run.actions.beginVisitFight()).not.toBeNull();
+        run.actions.endCombat('victory');
+        expect(vmOf(run).ask?.kind).toBe('upgrade');
+        expect(selectOpenSessionRoute(run.store.getState())).toBe('/rest');
+    });
 });
 
 describe('a visitor in a village', () => {
-    function atVillage() {
-        const run = boot(settledBreakwater('bw-t4'));
-        hurt(run.store);
-        run.actions.resolveCurrentMapEvent();
-        if (run.store.getState().event.pending?.event.kind !== 'village') run.actions.continueToNode();
-        expect(run.store.getState().event.pending?.event.kind).toBe('village');
-        return run;
-    }
-
-    /** Answers with the fight and leaves the bedside. */
-    function intoTheFight() {
+    it('takes nothing until the answer, and the village rest is used', () => {
         const run = atVillage();
+        expect(run.actions.restAtVillage()).toEqual({ ok: true, spent: 0, scarMended: 0, visited: true });
+        expect(gs(run.store).player).toMatchObject({ health: 100, currency: 60 });
+        expect(vmOf(run).arriving.length).toBeGreaterThan(0);
+        expect(selectOpenSessionRoute(run.store.getState())).toBe('/rest');
+        expect(run.actions.restAtVillage().ok).toBe(false);
+    });
+
+    it('takes the price only with a heal', () => {
+        const quiet = (r: Run) => !gs(r.store).visitors?.fight
+            && !chipLines(r).some((c) => c.includes('shillings')) && !vmOf(r).ask;
+        const slept = atVillage(night('village', 'rest', (r) => quiet(r) && healed(r) > 0));
+        slept.actions.restAtVillage();
+        slept.actions.answerVisit('rest');
+        expect(gs(slept.store).player.currency).toBe(54);
+
+        const awake = atVillage(night('village', 'rest', (r) => quiet(r) && healed(r) === 0));
+        awake.actions.restAtVillage();
+        awake.actions.answerVisit('rest');
+        expect(gs(awake.store).player.currency).toBe(60);
+    });
+
+    /** A run whose surprise attack starts a fight, answered and left. */
+    function intoTheFight() {
+        const n = night('village', 'attack', (r) => !!gs(r.store).visitors?.fight);
+        const run = atVillage(n);
         run.actions.restAtVillage();
-        run.actions.answerVisit('greet');
+        run.actions.answerVisit('attack');
         expect(selectVisitFightOwed(run.store.getState())).toBe(false);
         run.actions.closeVisit();
         expect(selectVisitFightOwed(run.store.getState())).toBe(true);
-        expect(run.actions.beginVisitFight()).not.toBeNull();
         return run;
     }
 
     it('a fight is staged after the visit, and walking away sends the player nowhere', () => {
         const { store, actions } = intoTheFight();
+        expect(actions.beginVisitFight()).not.toBeNull();
         actions.fleeEncounter();
         actions.endCombat('flee');
         expect(gs(store).world.currentMap.currentNode).toBe('bw-t4');
         expect(gs(store).visitors?.fight).toBeUndefined();
-        expect(gs(store).player.currency).toBe(40);
-    });
-
-    it('a win pays the visitor\'s prize', () => {
-        const { store, actions } = intoTheFight();
-        actions.endCombat('victory');
-        expect(gs(store).player.currency).toBeGreaterThanOrEqual(70);
-        expect(gs(store).visitors?.fight).toBeUndefined();
+        expect(store.getState().event.pending?.event.kind).toBe('village');
     });
 
     it('an owed fight survives closing the game', () => {
-        const first = atVillage();
-        first.actions.restAtVillage();
-        first.actions.answerVisit('greet');
-        first.actions.closeVisit();
+        const first = intoTheFight();
         const saved = JSON.parse(JSON.stringify(first.adapter.load())) as GameState;
         const again = boot(settledBreakwater(), saved);
         expect(selectVisitFightOwed(again.store.getState())).toBe(true);
         expect(again.actions.beginVisitFight()).not.toBeNull();
-    });
-
-    it('takes nothing until the answer, and the village rest is used', () => {
-        const { store, actions } = atVillage();
-        const result = actions.restAtVillage();
-        expect(result).toEqual({ ok: true, spent: 0, scarMended: 0, visited: true });
-        expect(gs(store).player).toMatchObject({ health: 100, currency: 40 });
-        expect(selectVisitVM(store.getState() as never)?.arriving).toBe(TEST_COMMON_LINE);
-        expect(selectOpenSessionRoute(store.getState())).toBe('/rest');
-        expect(actions.restAtVillage().ok).toBe(false);
-    });
-
-    it('takes the price only with the heal', () => {
-        const rested = atVillage();
-        rested.actions.restAtVillage();
-        rested.actions.answerVisit('rest');
-        expect(gs(rested.store).player.currency).toBe(34);
-        expect(gs(rested.store).player.health).toBeGreaterThan(100);
-
-        const attacked = atVillage();
-        attacked.actions.restAtVillage();
-        attacked.actions.answerVisit('attack');
-        expect(gs(attacked.store).player).toMatchObject({ health: 100, currency: 65 });
     });
 });

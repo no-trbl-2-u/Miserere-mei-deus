@@ -35,7 +35,7 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
     const player = useGameState((s) => s.player);
     const { answered, ask } = vm;
 
-    const spoken = answered ? [answered.line, ...answered.chips].join('. ') : null;
+    const spoken = answered ? [answered.line, answered.finding, ...answered.chips].filter(Boolean).join('. ') : null;
     useEffect(() => {
         if (spoken) AccessibilityInfo.announceForAccessibility(spoken);
     }, [spoken]);
@@ -63,6 +63,10 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
                     <Text style={styles.eyebrow}>{copy.VISIT_EYEBROW}</Text>
                     <Text style={styles.name} accessibilityRole="header">{vm.name}</Text>
                     <Text style={styles.line} testID="visit-line">{answered ? answered.line : vm.arriving}</Text>
+
+                    {answered?.finding && (
+                        <Text style={styles.line} testID="visit-finding">{answered.finding}</Text>
+                    )}
 
                     {!answered && (
                         <View style={styles.answers}>

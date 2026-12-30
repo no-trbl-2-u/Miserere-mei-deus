@@ -2,7 +2,7 @@
 import { describe, expect, it } from 'vitest';
 import {
     answerRestVisit, closeRestVisit, createNewGameState, leftBoots, openRestVisit, pickInRestVisit,
-    rollRestVisit, visitorsFor, wornBoots, VISIT_RESULT_HANDLERS,
+    rollRestVisit, settleVisitFight, visitorsFor, wornBoots, VISIT_RESULT_HANDLERS,
     type GameState, type VisitAnswerId, type VisitResult, type VisitResultHandlers, type Visitor,
 } from '../..';
 import { bootsResult } from '../RestVisit/results-boots';
@@ -144,6 +144,10 @@ describe.each(VILLAGES)('$id', ({ id, nodeId, boots: pair }) => {
     it('leaves them by the bed for one who sleeps on, and then stops coming', () => {
         const called = callThatOffers(sleeper(nodeId), id, nodeId, 'given');
         const given = answer(called, 'rest');
+        expect(given.visitors!.open!.answered!.chips).toEqual(expect.arrayContaining([
+            { kind: 'boots', gained: true, itemId: pair },
+            { kind: 'boots', gained: false, itemId: 'own' },
+        ]));
         expect(wornBoots(given)).toBe(pair);
         expect(given.visitors!.boots).toEqual([id]);
         expect(nextCall(closeRestVisit(given, ROSTER), id, nodeId)).toBeNull();
@@ -158,6 +162,28 @@ describe.each(VILLAGES)('$id', ({ id, nodeId, boots: pair }) => {
         expect(wornBoots(prize.state)).toBe(pair);
         expect(nextCall(closeRestVisit(prize.state, []), id, nodeId)).toBeNull();
     });
+});
+
+it.each(VILLAGES)('$id: a won fight opens the visit again to name both pairs', ({ id, nodeId, boots: pair }) => {
+    const called = nextCall(sleeper(nodeId), id, nodeId)!;
+    const { open, ...visitors } = called.visitors!;
+    const owed: GameState = {
+        ...called,
+        visitors: {
+            ...visitors,
+            fight: {
+                foe: 'wreck-picker', level: 5, visit: open!, answer: 'attack', outcomeId: 'won',
+                prize: { kind: 'boots', how: 'won' },
+            },
+        },
+    };
+    const settled = settleVisitFight(owed);
+    expect(settled.visitors!.open!.answered!.chips).toEqual([
+        { kind: 'boots', gained: true, itemId: pair },
+        { kind: 'boots', gained: false, itemId: 'own' },
+    ]);
+    expect(wornBoots(settled)).toBe(pair);
+    expect(closeRestVisit(settled, ROSTER).visitors!.open).toBeUndefined();
 });
 
 it('keeps every line within the rest cap', () => {

@@ -27,8 +27,10 @@ export const visitDieA11y = (die: string): string => `Pick the ${die} die`;
 export const visitBuyA11y = (name: string, price: number): string => `Buy ${name} for ${price} shillings`;
 export const visitSaleLine = (name: string, price: number): string => `${name}, ${price} shillings`;
 
+export const visitVitaeLostChip = (amount: number): string => `-${amount} VITAE`;
 export const visitHealChip = (amount: number): string => `+${amount} VITAE`;
 export const visitGainedChip = (name: string): string => `Gained ${name}`;
+export const visitBootsLeftChip = (name: string): string => `Left ${name} behind`;
 export const visitLostChip = (name: string): string => `Lost ${name}`;
 export const visitRemovedChip = (name: string): string => `Removed ${name}`;
 export const visitUpgradedChip = (name: string): string => `${name} upgraded`;

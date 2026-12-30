@@ -12,7 +12,7 @@
  *   A8  an errand the arrival completes is logged in the run log, with the place's reward
  */
 
-import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it } from '@jest/globals';
 import {
     createStartingWorld,
     getRng,
@@ -31,12 +31,6 @@ import { selectHasAnyActiveSession } from '@/state/presenters/navigation.engine'
 import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter, type MemoryAdapter } from '@/test-utils/memoryAdapter';
 import { settledBreakwater } from '@/test-utils/settledBreakwater';
-
-// These cases are about the place itself: nobody comes in the night .
-jest.mock('../../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content', () => ({
-    ...(jest.requireActual('../../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content') as object),
-    visitorsFor: () => [],
-}));
 
 const originalRng = getRng();
 

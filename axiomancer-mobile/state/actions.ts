@@ -55,7 +55,6 @@ import {
     type Item,
     type MapName,
     type MapState,
-    openVisitFight,
     type ResolveMapEventResult,
     type WorldState,
     VisitAnswerId,
@@ -280,8 +279,6 @@ export interface AppActions {
      * there's no pending encounter.
      */
     beginHazardEncounter: () => Enemy | null;
-    /** Stages the fight a night visitor left owed (`visitors.fight`), or returns null. */
-    beginVisitFight: () => Enemy | null;
     /**
      * Engine `endCombat` bridge. The live hazard encounter applies its
      * own spoils; this store-level action forwards an outcome to the
@@ -864,15 +861,20 @@ export function createAppActions(store: AppStore): AppActions {
         },
         beginVisitFight: () => {
             const state = store.getState() as unknown as GameState;
+            if (state.currentEncounter || state.visitors?.open) return null;
             const enemy = openVisitFight(state);
-            if (!enemy || state.currentEncounter) return null;
+            if (!enemy) return null;
+            try {
+                store.getState().save();
+            } catch {
+                /* persistence must not block the fight */
+            }
             ensureStarterCards(store);
-            // A normal foe: it takes the same live-fight VITAE as a map's.
             const hpMultiplier = encounterEnemyHpMultiplier(store.getState().player.level);
-            const scaled = withScaledEnemyHp(enemy, hpMultiplier);
-            store.getState().startCombat(scaled);
-            recordFightStart(store, scaled, hpMultiplier);
-            return scaled;
+            const scaledEnemy = withScaledEnemyHp(enemy, hpMultiplier);
+            store.getState().startCombat(scaledEnemy);
+            recordFightStart(store, scaledEnemy, hpMultiplier);
+            return scaledEnemy;
         },
         endCombat: (outcome) => {
             // Cross-combat resource carry is engine-owned (the reducer's
@@ -1858,16 +1860,14 @@ function announceFlee(store: AppStore): void {
  * one, and the arrival is answered with the node left unspent. The modal teardown is the caller's (the overlay's) concern.
  */
 function fleeEncounterAction(store: AppStore): void {
-    // A night visitor's fight is fought on a node already claimed: walking
-    // away sends the player nowhere.
-    const atNight = (store.getState() as unknown as GameState).visitors?.fight !== undefined;
     try {
         announceFlee(store);
     } catch (error) {
         console.error('Failed to process flee action:', error);
     }
-    clearEventSlice(store);
-    if (!atNight) answerArrivalAction(store);
+    // A night visitor's fight can stand over a village still open: it stays.
+    if (!(store.getState() as unknown as GameState).visitors?.fight) clearEventSlice(store);
+    answerArrivalAction(store);
 }
 
 /**

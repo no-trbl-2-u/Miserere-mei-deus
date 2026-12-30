@@ -3,8 +3,9 @@
  * view-model. Pure: no store writes, no rolls, no rules.
  */
 
-import { buildCombatDeck, equipmentLibrary, getCardById, getConsumableById, openRestVisit, visitorsFor } from '@mechanics';
+import { BOOTS_FINDINGS, BOOTS_PAIRS, buildCombatDeck, equipmentLibrary, getCardById, getConsumableById, openRestVisit, visitorsFor } from '@mechanics';
 import type {
+    BootsPairId,
     Character,
     DieGearColor,
     VisitAnswerId,
@@ -14,6 +15,7 @@ import type {
 } from '@mechanics';
 
 import { cardUpgradeRowsVM, type CardUpgradeRowVM } from './card-upgrade.engine';
+import { BOOTS_OWN_NAME } from './boots.copy';
 import * as copy from './visit.copy';
 
 export type VisitAskVM =
@@ -28,7 +30,8 @@ export interface VisitVM {
     name: string;
     arriving: string;
     /** Null until answered. */
-    answered: { line: string; chips: readonly string[] } | null;
+    /** `finding` is what is seen on boots that have just changed hands. */
+    answered: { line: string; finding: string | null; chips: readonly string[] } | null;
     answers: readonly { id: VisitAnswerId; label: string }[];
     ask: VisitAskVM | null;
 }
@@ -50,6 +53,8 @@ export function selectHasOpenVisit(state: object): boolean {
 }
 
 const cardName = (id: string): string => getCardById(id)?.name ?? id;
+const bootsName = (id: string): string =>
+    id === 'own' ? BOOTS_OWN_NAME : BOOTS_PAIRS[id as BootsPairId]?.name ?? id;
 const itemName = (id: string): string =>
     equipmentLibrary.find((e) => e.id === id)?.name ?? getConsumableById(id)?.name ?? id;
 const dieName = (die: DieGearColor): string => die.toUpperCase();
@@ -60,6 +65,7 @@ export function visitChipLine(chip: VisitChip): string {
     const amount = chip.amount ?? 0;
     switch (chip.kind) {
         case 'heal': return copy.visitHealChip(amount);
+        case 'lose-vitae': return copy.visitVitaeLostChip(amount);
         case 'free-card': return copy.visitGainedChip(card);
         case 'remove-card': return copy.visitRemovedChip(card);
         case 'lose-card': return copy.visitLostChip(card);
@@ -71,8 +77,11 @@ export function visitChipLine(chip: VisitChip): string {
         case 'shillings': return copy.visitShillingsChip(amount, chip.gained);
         case 'flask': return copy.visitFlaskChip(amount || 1);
         case 'fight': return copy.VISIT_FIGHT_CHIP;
-        case 'equipment':
-        case 'boots': return chip.gained ? copy.visitGainedChip(item) : copy.visitLostChip(item);
+        case 'equipment': return chip.gained ? copy.visitGainedChip(item) : copy.visitLostChip(item);
+        case 'boots': {
+            const name = bootsName(chip.itemId ?? '');
+            return chip.gained ? copy.visitGainedChip(name) : copy.visitBootsLeftChip(name);
+        }
     }
 }
 
@@ -83,7 +92,8 @@ function askVM(state: VisitSelectorState, visit: NonNullable<ReturnType<typeof o
     const cardIds = ask.cardIds ?? [];
     const deck = buildCombatDeck(player);
     if (ask.price !== undefined) {
-        const name = ask.itemId ? itemName(ask.itemId) : ask.kind;
+        const named = ask.kind === 'boots' ? bootsName : itemName;
+        const name = ask.itemId ? named(ask.itemId) : ask.kind;
         return { kind: 'sale', name, price: ask.price };
     }
     if (ask.dice) return { kind: 'die', dice: ask.dice.map((die) => ({ die, label: dieName(die) })) };
@@ -118,10 +128,17 @@ export function selectVisitVM(state: VisitSelectorState): VisitVM | null {
     const outcome = answered
         ? [night.answers[answered.answer]].flat().find((o) => o.id === answered.outcomeId)
         : undefined;
+    const gained = answered?.chips.find((c) => c.kind === 'boots' && c.gained)?.itemId;
     return {
         name: visitor.name,
         arriving: night.arriving,
-        answered: answered ? { line: answered.line ?? outcome?.line ?? '', chips: answered.chips.map(visitChipLine) } : null,
+        answered: answered
+            ? {
+                line: answered.line ?? outcome?.line ?? '',
+                finding: gained ? BOOTS_FINDINGS[gained as BootsPairId] ?? null : null,
+                chips: answered.chips.map(visitChipLine),
+            }
+            : null,
         answers: copy.VISIT_ANSWER_ORDER.map((id) => ({ id, label: copy.VISIT_ANSWER_LABEL[id] })),
         ask: askVM(state, open),
     };
