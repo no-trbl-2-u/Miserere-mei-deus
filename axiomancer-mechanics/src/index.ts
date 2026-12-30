@@ -519,13 +519,13 @@ export {
 // Night visitors — someone comes while the player sleeps.
 export {
     RESTVISIT_TUNING, visitorsFor, FRESH_VISITOR_STATE, rollRestVisit, visitRng,
-    VISIT_RESULT_HANDLERS, openRestVisit, answerRestVisit, pickInRestVisit, closeRestVisit,
+    VISIT_RESULT_HANDLERS, openRestVisit, answerRestVisit, pickInRestVisit, closeRestVisit, rollNight,
 } from './World/RestVisit';
 export type {
     AnsweredVisit, OpenVisit, VisitAnswer, VisitAnswerId, VisitAsk, VisitChip, VisitHost,
     VisitNextFightEffect, VisitNight, VisitOutcome, VisitPick, VisitPlace, VisitResult,
     VisitResultKind, Visitor, VisitorState, RestNight, VisitResultContext, VisitResultHandler,
-    VisitResultHandlers, VisitResultStep,
+    VisitResultHandlers, VisitResultStep, NightRoll, NightRoller,
 } from './World/RestVisit';
 // Village counters — the paid rest and the card shop (buy a card, or pay to
 // remove one), beside the Anvil.

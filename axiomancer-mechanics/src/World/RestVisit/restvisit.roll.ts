@@ -49,6 +49,17 @@ function ownVisitor(roster: readonly Visitor[], nodeId: string, seen: VisitorSta
         && !seen.boots.includes(v.id) && (seen.villageNights[v.id] ?? 0) < v.nights.length);
 }
 
+/** The order this run plays a village visitor's nights in, so no visit tells which one it is. */
+function nightOrder(runId: string, visitor: Visitor): number[] {
+    const rng = visitRng(`night-order:${runId}:${visitor.id}`);
+    const order = visitor.nights.map((_, i) => i);
+    for (let i = order.length - 1; i > 0; i--) {
+        const j = Math.floor(rng() * (i + 1));
+        [order[i], order[j]] = [order[j]!, order[i]!];
+    }
+    return order;
+}
+
 function pickVisitor(night: RestNight, seen: VisitorState, rng: () => number): Visitor | undefined {
     if (night.place === 'camp') {
         const camp = night.roster.find(v => v.kind === 'camp' && v.nodeId === night.nodeId && !seen.met.includes(v.id));
@@ -83,9 +94,8 @@ export function rollRestVisit<S extends VisitHost>(host: S, night: RestNight): {
     const visit: OpenVisit = {
         visitorId: visitor.id,
         nodeId: night.nodeId,
-        night: had,
+        night: visitor.kind === 'village' ? nightOrder(host.runId, visitor)[had]! : 0,
         seed,
-        healRoll: rng() < T.healChance,
         healAmount: night.healAmount,
         price: night.price,
     };

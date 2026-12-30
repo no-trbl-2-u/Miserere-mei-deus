@@ -25,6 +25,7 @@ import type {
     VisitOutcome,
     VisitResultHandlers,
     Visitor,
+    NightRoller,
 } from '../../../index';
 
 const outcome = (id: string, extra: Partial<VisitOutcome> = {}): VisitOutcome => ({ id, line: id, results: [], ...extra });
@@ -66,14 +67,16 @@ function sleep(state: VisitHost, rest: RestNight): { state: VisitHost; who: stri
     return { state: closeRestVisit(answerRestVisit(rolled.state, rest.roster, 'greet'), rest.roster), who };
 }
 
-/** The first run whose night brings a visit matching `want`. */
-function visited(rest: RestNight, want: (heal: boolean) => boolean = () => true, over: Partial<VisitHost> = {}): VisitHost {
+/** The first run whose night brings a visit. */
+function visited(rest: RestNight, over: Partial<VisitHost> = {}): VisitHost {
     for (const seed of SEEDS) {
         const rolled = rollRestVisit(host(seed, over), rest);
-        if (rolled.visit && want(rolled.visit.healRoll)) return rolled.state;
+        if (rolled.visit) return rolled.state;
     }
     throw new Error('no seed brought a visit');
 }
+
+const slept = (healShare: number): NightRoller => () => ({ healShare, results: [], own: true });
 
 describe('night visitors — how often', () => {
     it('brings a camp its own visitor half the time', () => {
@@ -117,19 +120,24 @@ describe('night visitors — who', () => {
         expect(commons.filter((id, i) => id === commons[i - 1])).toEqual([]);
     });
 
-    it('gives a village visitor three nights in order, then gives its half to the common ones', () => {
-        let state = host();
-        const nights: number[] = [];
-        for (let i = 0; i < 200; i++) {
-            const rolled = rollRestVisit(state, atVillage());
-            if (rolled.visit?.visitorId === 'stakeholder') {
-                nights.push(rolled.visit.night);
-                expect(openRestVisit(rolled.state, ROSTER)!.night.arriving).toBe(`stakeholder-${rolled.visit.night + 1}`);
+    it('gives a village visitor each night once, in an order the run shuffles, then its half to the common ones', () => {
+        const orders = new Set<string>();
+        for (const runId of SEEDS.slice(0, 20)) {
+            let state = host(runId);
+            const nights: number[] = [];
+            for (let i = 0; i < 80; i++) {
+                const rolled = rollRestVisit(state, atVillage());
+                if (rolled.visit?.visitorId === 'stakeholder') {
+                    nights.push(rolled.visit.night);
+                    expect(openRestVisit(rolled.state, ROSTER)!.night.arriving).toBe(`stakeholder-${rolled.visit.night + 1}`);
+                }
+                state = closeRestVisit(answerRestVisit(rolled.state, ROSTER, 'greet'), ROSTER);
             }
-            state = closeRestVisit(answerRestVisit(rolled.state, ROSTER, 'greet'), ROSTER);
+            expect([...nights].sort()).toEqual([0, 1, 2]);
+            expect(state.visitors!.villageNights).toEqual({ stakeholder: 3 });
+            orders.add(nights.join());
         }
-        expect(nights).toEqual([0, 1, 2]);
-        expect(state.visitors!.villageNights).toEqual({ stakeholder: 3 });
+        expect(orders.size).toBeGreaterThan(3);
     });
 
     it('stops a village visitor once its boots are taken', () => {
@@ -199,31 +207,37 @@ describe('night visitors — closing the game', () => {
 });
 
 describe('night visitors — the heal', () => {
-    it('heals on CONTINUE RESTING 75% of visited nights', () => {
-        const visits = SEEDS.map(s => rollRestVisit(host(s), atCamp()).visit).filter(v => v !== null);
-        expect(Math.abs(visits.filter(v => v.healRoll).length / visits.length - 0.75)).toBeLessThan(0.03);
+    const rest = (share: number, over: Partial<VisitHost> = {}) =>
+        answerRestVisit(visited(atVillage(), { dying: true, ...over }), ROSTER, 'rest', {}, slept(share));
+
+    it('heals the share its night rolls, takes the price and clears dying', () => {
+        const half = rest(0.5);
+        expect([half.player.health, half.player.currency, half.dying]).toEqual([53, 44, undefined]);
+        expect(half.visitors!.open!.answered!.chips).toEqual([{ kind: 'heal', gained: true, amount: 13 }]);
     });
 
-    it('takes the price, heals and clears dying only when resting heals', () => {
-        const healing = answerRestVisit(visited(atVillage(), h => h, { dying: true }), ROSTER, 'rest');
-        expect([healing.player.health, healing.player.currency, healing.dying]).toEqual([65, 44, undefined]);
-        expect(healing.visitors!.open!.answered!.chips).toEqual([{ kind: 'heal', gained: true, amount: 25 }]);
-
-        const restless = answerRestVisit(visited(atVillage(), h => !h, { dying: true }), ROSTER, 'rest');
-        expect([restless.player.health, restless.player.currency, restless.dying]).toEqual([40, 50, true]);
+    it('takes no price and leaves dying on a night with no heal', () => {
+        const none = rest(0);
+        expect([none.player.health, none.player.currency, none.dying]).toEqual([40, 50, true]);
     });
 
     it.each(['attack', 'greet'] as const)('gives %s no heal, though the scar still mends', (answer) => {
-        const state = visited(atVillage(), h => h, { dying: true, flags: [`${HAZARD_SCAR_FLAG_PREFIX}10`] });
+        const state = visited(atVillage(), { dying: true, flags: [`${HAZARD_SCAR_FLAG_PREFIX}10`] });
         const after = answerRestVisit(state, ROSTER, answer);
         expect([after.player.health, after.player.currency, after.dying]).toEqual([40, 50, true]);
         expect([after.player.maxHealth, after.flags]).toEqual([110, []]);
     });
 
-    it('heals for certain when the outcome says so', () => {
-        const roster = [{ ...camp('bearer', 'bw-w4'), nights: [night('n', { rest: outcome('sure', { healCertain: true }) })] }] as Visitor[];
-        const state = visited(atCamp('bw-w4', { roster }), h => !h);
-        expect(answerRestVisit(state, roster, 'rest').player.health).toBe(65);
+    it('runs what the night does, and drops the visitor\'s own result when it says so', () => {
+        const roster = [{ ...camp('bearer', 'bw-w4'), nights: [night('n', { rest: outcome('r', { results: [{ kind: 'lose-card' }] }) })] }] as Visitor[];
+        const seen: string[] = [];
+        const handlers: VisitResultHandlers = {
+            'lose-vitae': (state) => { seen.push('lose-vitae'); return { status: 'done', state, chips: [] }; },
+            'lose-card': (state) => { seen.push('lose-card'); return { status: 'done', state, chips: [] }; },
+        };
+        const open = visited(atCamp('bw-w4', { roster }));
+        answerRestVisit(open, roster, 'rest', handlers, () => ({ healShare: 0, results: [{ kind: 'lose-vitae', percent: 10 }], own: false }));
+        expect(seen).toEqual(['lose-vitae']);
     });
 });
 
