@@ -168,6 +168,6 @@ Measure: 5 open · 12 closed · next A18
   - Four personas, each with its own way of answering; a report under `docs/reports/sim/`. No number changes here.
 - [ ] **348.9** T tries it on a phone (attended) · S · closes A14 · needs 348.8, 348.10
   - alias: NV1i
-- [ ] **348.10** The two who come back, and their boots · M · closes A16 · needs 347.4, 348.7
+- [ ] **348.10** The two who come back, and their boots · M · closes A16 · needs 348.7
   - alias: NV1j
   - The Stakeholder's and the Night-Seller's three nights each, their lines, the boots sold, won or left. Content: T merges.
