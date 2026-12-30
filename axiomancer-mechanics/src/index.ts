@@ -71,6 +71,7 @@ export type {
 // ─── Hazard-pattern combat ────────────────────────────────────────────────────
 // Card-and-dice combat: emptying the foe's VITAE (`isDefeated`) wins, and the
 // lethal blow on a normal or elite foe may ask spare or finish instead.
+export { emptyNextFight, type NextFightEffect } from './Combat/combat.next-fight';
 export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
     // The Cradle Hammer: may this PAID attack take a second die, and what would it add
@@ -542,9 +543,10 @@ export {
 export {
     RESTVISIT_TUNING, visitorsFor, FRESH_VISITOR_STATE, rollRestVisit, visitRng,
     VISIT_RESULT_HANDLERS, openRestVisit, answerRestVisit, pickInRestVisit, closeRestVisit, rollNight,
+    NIGHT_FIGHT_PLACES, openVisitFight, settleVisitFight, clearVisitFight,
 } from './World/RestVisit';
 export type {
-    AnsweredVisit, OpenVisit, VisitAnswer, VisitAnswerId, VisitAsk, VisitChip, VisitHost,
+    AnsweredVisit, OpenVisit, VisitAnswer, VisitAnswerId, VisitAsk, VisitChip, VisitFight, VisitHost,
     VisitNextFightEffect, VisitNight, VisitOutcome, VisitPick, VisitPlace, VisitResult,
     VisitResultKind, Visitor, VisitorState, RestNight, VisitResultContext, VisitResultHandler,
     VisitResultHandlers, VisitResultStep, NightRoll, NightRoller,

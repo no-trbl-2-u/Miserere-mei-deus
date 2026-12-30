@@ -246,7 +246,8 @@ describe('night visitors — the heal', () => {
         let runs = 0;
         const handlers: VisitResultHandlers = { 'lose-card': (state) => { runs += 1; return { status: 'done', state, chips: [] }; } };
         const opens = SEEDS.map(s => rollRestVisit(host(s), atCamp('bw-w4', { roster })).state).filter(s => s.visitors!.open);
-        opens.forEach(open => answerRestVisit(open, roster, 'rest', handlers));
+        // A night with nothing of its own, so only the visitor's result is counted.
+        opens.forEach(open => answerRestVisit(open, roster, 'rest', handlers, () => ({ healShare: 1, results: [], own: true })));
         expect(Math.abs(runs / opens.length - 0.5)).toBeLessThan(0.04);
         runs = 0;
         opens.forEach(open => answerRestVisit(open, roster, 'greet', handlers));

@@ -146,6 +146,18 @@ export interface OpenVisit {
     answered?: AnsweredVisit;
 }
 
+/** A fight a visit started and the player has not fought out yet. */
+export interface VisitFight {
+    foe: EnemySlug;
+    level: number;
+    /** The night it came from, and the answer that started it. */
+    visit: OpenVisit;
+    answer: VisitAnswerId;
+    outcomeId: string;
+    /** The visitor's own reward, paid at the win on top of the usual ones. */
+    prize?: VisitResult;
+}
+
 /** The run's record of visits. Absent from a save means no paid night has been visited or counted. */
 export interface VisitorState {
     /** Camp visitors who have come this run. */
@@ -159,6 +171,7 @@ export interface VisitorState {
     /** The last common visitor, who never comes twice running. */
     lastCommon?: string;
     open?: OpenVisit;
+    fight?: VisitFight;
 }
 
 /** The slice of the game a visit reads and writes. */
