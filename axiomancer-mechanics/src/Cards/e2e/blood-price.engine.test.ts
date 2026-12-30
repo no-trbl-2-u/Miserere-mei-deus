@@ -468,6 +468,13 @@ describe('the revision 2 cards', () => {
         expect(strong.enemy.health).toBe(470);
     });
 
+    it('Scar Tissue and Siphon print the balanced numbers (2026-12-30)', () => {
+        const scar = getCardById('bp-p-02a')!.program!;
+        expect(scar.free!.text).toBe('SACRIFICE 2, GUARD {guard:10}');
+        expect(scar.paid!.text).toBe('SACRIFICE 4, GUARD {guard:22}');
+        expect(getCardById('bp-m-01d')!.program!.paid!.text).toBe('LEECH {leech:5}');
+    });
+
     it('Blood for Blood is the first rare (UP1 A5): Skull, bigger than its Ash numbers, three upgrades and no fourth', () => {
         const card = getCardById('bp-e-08n')!;
         expect(card.rank).toBe(5);

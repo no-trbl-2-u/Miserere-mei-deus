@@ -1,10 +1,12 @@
-# Chapter 1 card balance: proposed values, before and after
+# Chapter 1 card balance: the ten values, before and after
+
+All ten merged on 2026-12-30 (PR #2562).
 
 > measured at e80c313da (before) and the same commit plus the ten changes below (after), 2026-12-30. 4,000 runs a deck on each side, seeds 10001-12000 and 14001-16000, none used to search or tune. A measurement, not a gate (D57).
 
 Decks are built and upgraded in play by the lane bots from the real opening deck: no preset deck, no tuning flag. A clear counts one retry against the Saint Beneath. ± is the 95% margin.
 
-## The proposed values
+## The values
 
 | card | line | old | new |
 | --- | --- | --- | --- |
@@ -77,7 +79,7 @@ Neither is tuned here.
 ## Numbers T picked before
 
 - **Offer of Peace is T's own number** (2026-11-03: "bigger MERCY"), and this set lowers it. The other nine changes work without it.
-- Searing Mend's RADIANCE 3 and 7 are in the test "prints the numbers T chose to ship".
+- Searing Mend's RADIANCE 3 and 7 were numbers T chose to ship on 2026-10-30. The test "prints the numbers T chose to ship" (`merciful.engine.test.ts`) now expects 2 and 4.
 - A set that leaves Offer of Peace and Overflowing Cup alone and cuts Dawn Bulwark (RADIANCE 4 and 9 to 2 and 5) and Twin Mending (MERCY 2, RADIANCE 3 and MERCY 4, RADIANCE 6 to 1, 2 and 3, 3) was tried after the freeze and reaches the same Merciful rate (84.5%, seeds 14001-16000). It fails `act1-progression.test.ts`: the scripted run's deck, never upgraded, beats the Saint in 10.4% of first fights (15.9% today, 11.2% with this set, 1,500 fights each), and the test's own 100 fights give 7% where it wants over 10%.
 
 ## Reproduce
