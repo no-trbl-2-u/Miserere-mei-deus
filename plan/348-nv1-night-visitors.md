@@ -143,11 +143,8 @@ Each visitor needs an arriving line and a line for each result: about sixty, dra
 
 ## Acceptance
 
-- **A11** On the rest screen and in both villages the visit shows the visitor's line, three answers and no word of what they may do, then what happened with a chip for each change.
-- **A12** The visit fits a 375 wide phone with the longest line, works with a screen reader, and the Android back button cannot skip it.
 - **A13** The simulated players answer visits, no run sticks, and a dated report gives visits a run, how often each visitor came, and clears with and without them.
 - **A14** T plays until someone comes, and says so.
-- **A16** A village's own visitor gives a different night each time in an order the run shuffles, no result comes twice in a run, it stops coming once its boots are taken, and its lines are T's by T's merge.
 
 ## Open questions
 
@@ -155,19 +152,10 @@ None. The chances of the seven nights are accepted at merge (#12).
 
 ## Chunks
 
-Measure: 5 open · 12 closed · next A18
+Measure: 2 open · 15 closed · next A18
 
-- [ ] **348.6** The visit on the rest screen · M · closes A12 · needs —
-  - alias: NV1f
-  - Between the heal and the dawn. Card and die picks use the screens that exist. Turns visits on at rest nodes.
-- [ ] **348.7** The visit in the villages · S · closes A11 · needs 348.6
-  - alias: NV1g
-  - The same panel after a paid rest. Turns visits on in both villages.
-- [ ] **348.8** The simulated players answer, and the numbers · M · closes A13 · needs 348.7
+- [ ] **348.8** The simulated players answer, and the numbers · M · closes A13 · needs —
   - alias: NV1h
   - Four personas, each with its own way of answering; a report under `docs/reports/sim/`. No number changes here.
-- [ ] **348.9** T tries it on a phone (attended) · S · closes A14 · needs 348.8, 348.10
+- [ ] **348.9** T tries it on a phone (attended) · S · closes A14 · needs 348.8
   - alias: NV1i
-- [ ] **348.10** The two who come back, and their boots · M · closes A16 · needs 348.7
-  - alias: NV1j
-  - The Stakeholder's and the Night-Seller's three nights each, their lines, the boots sold, won or left. Content: T merges.
