@@ -415,6 +415,12 @@
 			"fromEnd": "arrow"
 		},
 		{
+			"id": "flow:route:rest->route:village/shop",
+			"fromNode": "route:rest",
+			"toNode": "route:village/shop",
+			"color": "5"
+		},
+		{
 			"id": "flow:route:settings->elsewhere:route:dev",
 			"fromNode": "route:settings",
 			"toNode": "elsewhere:route:dev",

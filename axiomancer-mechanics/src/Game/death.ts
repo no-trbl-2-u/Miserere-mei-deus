@@ -78,6 +78,7 @@ export function runOverState(
         unpaidAnvil: undefined,
         visitors: undefined,
         boots: undefined,
+        lastVillage: undefined,
     };
 }
 
@@ -113,6 +114,7 @@ export function freshRunKeepingCharacter(
         unpaidAnvil: undefined,
         visitors: undefined,
         boots: undefined,
+        lastVillage: undefined,
     };
 }
 

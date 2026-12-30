@@ -29,7 +29,7 @@ import Svg, { Circle, Defs, Line, Polygon, RadialGradient, Stop } from 'react-na
 import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, programDiscardOptions, secondDieOffer, resolveThreatPhase,
     startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll, payOffBarnacle, BARNACLE_ID,
-    getFloatingDiceColors, unbrokenPayoutEvents,
+    getFloatingDiceColors, unbrokenPayoutEvents, foeUnread,
     buildCombatDeck, buildCombatSummary,
     getLogger, enemySlugOf, firedDangerKeys, chooseMercyCheck, mercyCheckOpen, mercyCheckSettled,
     type CombatEncounterState, type CombatOutcome, type Character, type Enemy, type CombatEvent,
@@ -89,6 +89,7 @@ import {
     claimCombatRewardAction, claimCombatUpgradeAction, resetCombatRewardAction, rollCombatRewardAction,
     settleEliteEquipmentAction, settleEliteRelicAction, settleSpareAction,
 } from '@/state/combat/store-actions';
+import { useGamblerRethrow } from '@/components/combat/encounter/useGamblerRethrow';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
@@ -486,7 +487,9 @@ export function CombatEncounterPanel({
             .filter((k) => k.startsWith(prefix)).map((k) => k.slice(prefix.length));
         return names.length > 0 ? new Set(names) : NO_DANGERS_SEEN;
     }, [enemySlug, savedSeen, firedKeys]);
-    const vm = useMemo(() => buildCombatViewModel(live, seen), [live, seen]);
+    // The Shepherd's Boots: no name before the fight, no intent in it.
+    const unread = useGameState((s) => foeUnread(s));
+    const vm = useMemo(() => buildCombatViewModel(live, seen, unread), [live, seen, unread]);
 
     // ── momentum chain — `vm.momentumV2` is read
     // straight off engine state; the panel owns only the how-it-works popup. ──
@@ -827,6 +830,7 @@ export function CombatEncounterPanel({
         claimCombatUpgradeAction(store, cardId);
         handleExit();
     }, [store, handleExit]);
+    const onRewardRethrow = useGamblerRethrow();
     // The elite reward's upgrade as the shared picker's one row (null hides it).
     const rewardUpgradeRows = useMemo(
         () => (rewardUpgrade && player
@@ -893,7 +897,7 @@ export function CombatEncounterPanel({
     // The commit pair's look is the place's. The reveal's own column, portrait
     // and threat list are not kit places and keep today's code.
     const revealBrass = lookOf('S-01') === 'brass';
-    const revealVM = buildRevealVM(nodeId, { name: vm.enemy.name, level: vm.enemy.level ?? 1, hp: vm.enemy.hp });
+    const revealVM = buildRevealVM(nodeId, { name: vm.enemy.name, level: vm.enemy.level ?? 1, hp: vm.enemy.hp }, unread);
     // The log toggle/sheet never shows over the
     // reveal (nothing has happened yet) or once the fight is over (the
     // summary owns that screen).
@@ -979,7 +983,7 @@ export function CombatEncounterPanel({
                                 style={styles.revealFigure}
                                 contentFit="contain"
                                 transition={0}
-                                accessibilityLabel={vm.enemy.name}
+                                accessibilityLabel={revealVM.name}
                             />
                         </Animated.View>
                         <Pressable
@@ -1397,6 +1401,7 @@ export function CombatEncounterPanel({
                     upgradeRows={rewardUpgradeRows}
                     laneLine={rewardLane}
                     onUpgrade={onRewardUpgrade}
+                    onRethrow={onRewardRethrow}
                     onContinue={handleExit}
                 />
             )}
