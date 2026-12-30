@@ -1,12 +1,10 @@
-import React, { useEffect, useState } from 'react';
+import React from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { ActionIcon } from '@/components/ActionIcon';
 import { ACTION_ICON_BY_TYPE, NODE_KIND_LABEL, nodePurseLines, nodeWarningLine, type ExplorationNode, type ExplorationOption } from '@/state/presenters/exploration.engine';
 import { SHUT_ROAD_HEAD, shutRoadQuestLine } from '@/state/presenters/quest.copy';
-import { CHAPEL_STOOP_LABEL } from '@/state/presenters/defeat-screen.copy';
-import { BOOTS_CHAPEL_LINE } from '@mechanics';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { VELLUM_INK, INK_SOFT, VELLUM_OXBLOOD, overlay } from '@/components/exploration/wildsInk';
@@ -49,10 +47,6 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
     const btn = buttonVellum ? { box: buttonBox, cancelText, confirmText } : null;
     const iconInk = panelVellum ? VELLUM_INK : AXM.parchment;
     const iconInkShut = panelVellum ? VELLUM_OXBLOOD : AXM.bone;
-    // The rock chapel's step: shown on the panel only; nothing is written.
-    const [stooped, setStooped] = useState(false);
-    const selectedId = selected?.nodeId ?? null;
-    useEffect(() => setStooped(false), [selectedId]);
 
     if (shut !== null) {
         return (
@@ -115,9 +109,6 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
                     {selected.description.length > 0 && (
                         <Text style={styles.blurb} numberOfLines={2}>{selected.description}</Text>
                     )}
-                    {stooped && (
-                        <Text style={styles.blurb} testID="node-confirm-chapel-line">{BOOTS_CHAPEL_LINE}</Text>
-                    )}
                     {warning !== null && (
                         <Text style={styles.warning} testID="node-confirm-warning">{warning}</Text>
                     )}
@@ -142,18 +133,6 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
                     {buttonVellum && <KitBackdrop piece="action-button-vellum" />}
                     <Text style={[styles.cancelText, btn?.cancelText]}>BACK</Text>
                 </Pressable>
-                {selected.nodeId === CHAPEL_NODE_ID && (
-                    <Pressable
-                        onPress={() => setStooped(true)}
-                        accessibilityRole="button"
-                        accessibilityLabel={CHAPEL_STOOP_LABEL}
-                        testID="node-confirm-chapel-stoop"
-                        style={[styles.cancel, btn?.box]}
-                    >
-                        {buttonVellum && <KitBackdrop piece="action-button-vellum" />}
-                        <Text style={[styles.cancelText, btn?.cancelText]}>{CHAPEL_STOOP_LABEL}</Text>
-                    </Pressable>
-                )}
                 <Pressable
                     onPress={onConfirm}
                     accessibilityRole="button"
@@ -169,9 +148,6 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
         </View>
     );
 }
-
-/** The rock chapel's node: its step holds the shoes. */
-const CHAPEL_NODE_ID = 'cw-16';
 
 /**
  * The vellum looks, laid over today's styles only where a look is worn. The

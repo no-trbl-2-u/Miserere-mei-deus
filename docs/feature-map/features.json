@@ -3938,7 +3938,7 @@
       "kind": "coupling",
       "from": "route:(tabs)/exploration",
       "to": "area:World",
-      "file": "axiomancer-mobile/components/exploration/NodeConfirmPanel.tsx"
+      "file": "axiomancer-mobile/components/exploration/ChapelStoop.tsx"
     },
     {
       "kind": "coupling",

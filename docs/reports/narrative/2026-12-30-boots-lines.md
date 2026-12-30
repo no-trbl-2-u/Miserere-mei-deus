@@ -1,6 +1,6 @@
 # The Narrator: Dead Men's Boots (spec 347, chunk 347.4)
 
-> Drafts. T approves them by merging the `content` PR that carries them. Drafted
+> T approves these lines by merging the `content` PR that carries them. Drafted
 > with `/narrate`; no stop was asked, so the pieces take the rotation (section
 > 6), 1, 2, 1, 3, 1, 4, 1, 5, in the order numbered here. No pair touches the
 > Lamp. No child's death is shown.
