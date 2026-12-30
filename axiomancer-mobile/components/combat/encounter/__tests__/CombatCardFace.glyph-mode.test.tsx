@@ -122,7 +122,7 @@ describe('the small face', () => {
 describe('the open card prints the same line as the hand', () => {
     it.each(OPEN_WIDTHS)('Draw the Fever at %ipx prints the whole line, every step of it', (w) => {
         const card = namedCard('Draw the Fever');
-        expect(card.face.paidLine).toMatch(/^DEAL \d+, LEECH 2$/);
+        expect(card.face.paidLine).toMatch(/^DEAL \d+, LEECH 1$/);
         renderFace(card, 'words', true, w);
         expect(printedLine()).toBe(card.face.paidLine);
         expect(screen.getByTestId('combat-card-face-paid-line').props.accessibilityLabel).toBe(card.face.paidLine);

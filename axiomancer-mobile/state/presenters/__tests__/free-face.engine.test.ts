@@ -26,7 +26,7 @@ function hexRow(face: FreeFace): string | null {
 }
 
 const HEXES: Record<string, string> = {
-    Brimming: 'one 4 -> 10',
+    Brimming: 'one 6 -> 14',
     Reclaim: 'one 2 -> 6',
     'Spiked Shell': 'one 4 -> 9',
     'Shared Mending': 'one 3 -> 6',
@@ -41,7 +41,7 @@ const HEXES: Record<string, string> = {
     'What Grace Owes': 'either 3 6 -> 6 12',
     Sanctuary: 'either 3 5 -> 7 11',
     'Stay the Hand': 'either 2 3 -> 5 5',
-    'Overflowing Cup': 'either 4 2 -> 9 5',
+    'Overflowing Cup': 'either 3 1 -> 7 4',
     'Full Tally': 'DEAL ½ -> 1×',
     'Raise the Drift': 'GUARD 1× -> 2×',
     'Spite Growth': 'THORNS ½ -> 1×',

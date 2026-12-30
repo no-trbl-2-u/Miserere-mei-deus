@@ -204,7 +204,7 @@ describe('SACRIFICE, WAIVE, HEAL, EXILE', () => {
         expect(play(fight(['bp-m-01d'], max - 1), 't0', false).player.health).toBe(max);
         const s = play(fight(['bp-m-09a'], max - 1), 't0', false);
         expect(s.player.health).toBe(max);
-        expect(s.guard).toBe(3);
+        expect(s.guard).toBe(5);
     });
 
     it('"HEAL all the damage dealt" heals the actual amount, unscaled', () => {
@@ -446,7 +446,7 @@ describe('the revision 2 cards', () => {
         expect(paid.program!.exiled).toContain('bp-e-01n');
     });
 
-    it('Open Vein: TETHER comes first, so its own SACRIFICE lands on the foe; PAID adds LEECH 2', () => {
+    it('Open Vein: TETHER comes first, so its own SACRIFICE lands on the foe; PAID adds LEECH 3', () => {
         const free = play(fight(['bp-e-05n']), 't0', false);
         expect(free.player.health).toBe(98);
         expect(free.enemy.health).toBe(498);
@@ -455,7 +455,7 @@ describe('the revision 2 cards', () => {
         expect(paid.player.health).toBe(96);
         expect(paid.enemy.health).toBe(496);
         expect(paid.program!.tetherUntil).toBe(paid.round + 2);
-        expect(paid.program!.leech).toBe(2);
+        expect(paid.program!.leech).toBe(3);
     });
 
     it('Blood for Blood: FREE SACRIFICE 3, DEAL 9; PAID SACRIFICE X (max 12), DEAL 3X body-scaled', () => {
@@ -582,16 +582,16 @@ describe('TETHER, LEECH and the wards', () => {
 
     it('LEECH: each application adds n to the number, the first included', () => {
         let s = play(fight(['bp-m-01d', 'bp-m-01d']), 't0', true);
-        expect(s.program!.leech).toBe(4);
+        expect(s.program!.leech).toBe(5);
         s = play(s, 't1', true);
-        expect(s.program!.leech).toBe(8);
+        expect(s.program!.leech).toBe(10);
     });
 
     it('LEECH: each foe turn the foe loses its LEECH, you heal what it lost, then it drops by 1; at 0 it is gone', () => {
         let s = play(fight(['bp-m-01d'], 90), 't0', true);
         const vitae0 = s.player.health;
         let foe = s.enemy.health;
-        for (const amount of [4, 3, 2, 1]) {
+        for (const amount of [5, 4, 3, 2, 1]) {
             const r = resolveThreatPhase(s);
             const leeched = r.events.find(e => e.kind === 'damage-dealt' && e.target === 'enemy');
             expect(leeched && leeched.kind === 'damage-dealt' ? leeched.amount : 0).toBe(amount);
@@ -624,12 +624,12 @@ describe('TETHER, LEECH and the wards', () => {
         expect(s.program!.leech).toBe(0);
 
         const stacked = play({ ...base, program: { ...base.program!, leech: 3 } }, 't0', true);
-        expect(stacked.program!.leech).toBe(7);
+        expect(stacked.program!.leech).toBe(8);
     });
 
     it('LEECH is heart-scaled when applied', () => {
         const s = play(fight(['bp-m-01d'], 100, { body: 5, mind: 5, heart: 10 }), 't0', true);
-        expect(s.program!.leech).toBe(6);
+        expect(s.program!.leech).toBe(7);
     });
 
     it('the death ward keeps VITAE at 1 this turn; the delayed HEAL lands next turn', () => {
