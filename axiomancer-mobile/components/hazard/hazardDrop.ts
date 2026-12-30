@@ -42,6 +42,11 @@ export function rectContains(rect: Rect | null, x: number, y: number, pad = 0): 
     );
 }
 
+/** Whether any part of `a` is inside `b`. */
+export function rectsMeet(a: Rect, b: Rect): boolean {
+    return a.x < b.x + b.width && b.x < a.x + a.width && a.y < b.y + b.height && b.y < a.y + a.height;
+}
+
 /** A die of colour `dieKind` can power `card` when the die is the wild gold
  *  die or matches the card's colour. Mirrors `dieCanPowerCard` in the engine. */
 export function dieFits(dieKind: HazardDieVM['kind'], card: HazardCardVM): boolean {
