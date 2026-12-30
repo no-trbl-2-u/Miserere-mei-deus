@@ -5,7 +5,8 @@
  */
 
 import React from 'react';
-import { BackHandler } from 'react-native';
+import * as RN from 'react-native';
+import { BackHandler, StyleSheet, View } from 'react-native';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { State } from 'react-native-gesture-handler';
@@ -13,6 +14,7 @@ import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-han
 
 import { BARNACLE_ID, cardLibrary, initializeCombatEncounter, rollEncounterDice } from '@mechanics';
 import { CombatBoard, type CombatBoardProps, type DragController } from '@/components/combat/encounter/CombatBoard';
+import { DiscardPrompt, SIDE_EDGE } from '@/components/combat/encounter/DiscardPicker';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { buildCombatViewModel, dieCanPowerCardVM } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
@@ -305,6 +307,53 @@ describe('a card played with no die that asks for a DISCARD', () => {
         const fan = within(screen.getByTestId('combat-hand'));
         expect(fan.queryByTestId(`combat-hand-${played.uid}`)).toBeNull();
         for (const uid of others) expect(fan.getByTestId(`combat-hand-${uid}`)).toBeTruthy();
+    });
+});
+
+describe('the way out beside the card', () => {
+    it.each([40, 200])('is as wide as its place (%i), so it never lies over the card being paid for', (width) => {
+        render(<DiscardPrompt title="DISCARD 1" playedName="Shield Bash" top={0} side={{ top: 20, width }} onBack={() => undefined} />);
+        expect(StyleSheet.flatten(screen.getByTestId('combat-discard-back').props.style)).toMatchObject({ left: SIDE_EDGE, width, minWidth: 0 });
+    });
+});
+
+describe('a screen turned while the choice is open', () => {
+    const real = RN.useWindowDimensions;
+    const screenIs = (width: number, height: number) => Object.defineProperty(RN, 'useWindowDimensions', {
+        configurable: true, value: () => ({ width, height, scale: 2, fontScale: 1 }),
+    });
+    afterEach(() => { Object.defineProperty(RN, 'useWindowDimensions', { configurable: true, value: real }); jest.restoreAllMocks(); });
+
+    it('measures the room again, so the lifted cards move to the new middle', async () => {
+        let width = 375;
+        screenIs(375, 812);
+        const measure = jest.spyOn(View.prototype as unknown as { measure: (cb: (...a: number[]) => void) => void }, 'measure')
+            .mockImplementation((cb) => { cb(0, 0, width, 600, 0, 0); });
+        const { store, enemy } = startRealFight(REAL_FIGHT_FIXTURE, { player: PLAYER });
+        const vm = buildCombatViewModel(rollEncounterDice(initializeCombatEncounter(store.getState().player, enemy, SHIELD, 7)).state);
+        const [a, ...others] = vm.hand.map((h) => h.uid);
+        const drag = { begin: () => undefined, end: () => undefined, active: null, x: { value: 0 }, y: { value: 0 } } as unknown as DragController;
+        // A new array each time, so the board renders on it.
+        const view = () => withAllProviders(
+            <CombatBoard vm={vm} drag={drag} stagedUids={[a!]} discardOptions={() => ({ count: 1, uids: others })}
+                onApply={jest.fn()} onStage={jest.fn()} onUnstage={jest.fn()} onDiscard={jest.fn()} onSignature={jest.fn()} onEndPhase={jest.fn()} onInspect={jest.fn()} />,
+            { store },
+        ).tree;
+        const settle = () => act(async () => { for (let i = 0; i < 6; i++) await Promise.resolve(); });
+        const { rerender } = render(view());
+        press('combat-end-phase');
+        await settle();
+        const opened = measure.mock.calls.length;
+        expect(opened).toBeGreaterThan(0);
+        rerender(view());
+        await settle();
+        expect(measure.mock.calls.length).toBe(opened);
+        width = 812;
+        screenIs(812, 375);
+        rerender(view());
+        await settle();
+        expect(measure.mock.calls.length).toBeGreaterThan(opened);
+        expect(picker()).not.toBeNull();
     });
 });
 
