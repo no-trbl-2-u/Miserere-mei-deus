@@ -51,6 +51,27 @@
 
 ## Pending
 
+### [ ] [finding] `restvisit.content.ts:43`: Camp CONTINUE RESTING answers (also :67, :91) are two evenly rolled outcomes with an empty invented… (PR #2553 review, 2026-12-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2553 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2553#issuecomment-8217042295). `axiomancer-mechanics/src/World/RestVisit/restvisit.content.ts:43`: [a1:logic][control] Camp CONTINUE RESTING answers (also :67, :91) are two evenly rolled outcomes with an empty invented partner, stacked on the engine's own `campRestShare` gate: the visitor's own result lands about 25% of nights, not the spec's 50%, and when the gate fails `outcomeId` still names the outcome whose line narrates a result that never ran.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `restvisit.chapter1.test.ts:104`: The engine's copy of `second.line` to `AnsweredVisit.line` has no test; removing it leaves every… (PR #2553 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2553 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2553#issuecomment-8217042295). `axiomancer-mechanics/src/World/RestVisit/e2e/restvisit.chapter1.test.ts:104`: [tests] The engine's copy of `second.line` to `AnsweredVisit.line` has no test; removing it leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `restvisit.chapter1.test.ts:86`: Acceptance A17 is ticked but the named test runs no seeds; it only checks the two outcomes differ… (PR #2553 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2553 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2553#issuecomment-8217042295). `axiomancer-mechanics/src/World/RestVisit/e2e/restvisit.chapter1.test.ts:86`: [tests] Acceptance A17 is ticked but the named test runs no seeds; it only checks the two outcomes differ in the data.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `CombatEncounterPanel.tsx:1042`: The walk-past ask sits in the full-screen backdrop with no width cap; `BootsAskPanel` is… (PR #2551 review, 2026-12-30)
 - category: finding
 - impact: 5
