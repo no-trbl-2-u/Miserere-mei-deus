@@ -50,6 +50,13 @@
 
 ## Pending
 
+### [ ] [content] The Elementalist signet deck clears less than the plain Elementalist row after VN2 (346.14, 2026-12-30)
+- category: content
+- impact: 3
+- ease: 4
+- detail: `docs/reports/sim/2026-12-30-vn2-after.md`, 300 runs, seeds 1-300, at e64fdadb6: with `relic-elementalist-signet` 209/300 clears, without it 218/300; before VN2, 220 against 162. The signet deck holds about 17 Elementalist cards, the plain one under one. Bot valuations changed in the same range, so rules and bot are not separated.
+- next: T's call on whether the lane needs tuning; nothing for `/iterate` to change.
+
 ### [ ] [debt] `OptionRow.tsx:141`: `flexGrow: 1` stretches every kit segment to fill its line and the settings body has no `maxWidth`… (PR #2529 review, 2026-12-30)
 - category: debt
 - impact: 5
