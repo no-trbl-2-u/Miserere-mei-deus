@@ -79,6 +79,7 @@ import {
     type OwnDeals,
     discardPicksBlock, programCheapestDiscards, programDiscardChoice, withExiled,
 } from './combat.card-program';
+import { openNextFightEffects } from './combat.next-fight';
 import {
     programPaySacrifice, programSacrificeCost, programSacrificeShortfall, SACRIFICE_FLOOR_REASON,
 } from './combat.card-program';
@@ -270,7 +271,7 @@ export function initializeCombatEncounter(
     const equipmentEffects = initEquipmentEffects(clonedPlayer.equipment, CONVICTION_CAP);
     const equipmentDice = initEquipmentDice(clonedPlayer.equipment);
 
-    return {
+    return openNextFightEffects({
         phase: 'reveal',
         // The Tide-Gate opens at low tide (phase EN1l).
         enemy: causewayFightStart(clonedEnemy, 1),
@@ -333,7 +334,7 @@ export function initializeCombatEncounter(
         ...(equipmentDice ? { equipmentDice } : {}),
         // The worn rule pieces: absent with none worn.
         ...(iron ? { iron } : {}),
-    };
+    });
 }
 
 /**
