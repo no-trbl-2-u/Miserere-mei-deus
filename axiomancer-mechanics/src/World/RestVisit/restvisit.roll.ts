@@ -3,6 +3,7 @@
  * of nights, so closing the game before it does not roll again.
  */
 
+import type { RestChoiceOfferId } from '../RestChoice/restchoice.types';
 import { seedInputToUint32 } from '../seed';
 import { RESTVISIT_TUNING } from './restvisit.content';
 import type { OpenVisit, VisitHost, VisitPlace, Visitor, VisitorState } from './restvisit.types';
@@ -31,6 +32,8 @@ export function visitRng(seed: number | string): () => number {
 export interface RestNight {
     nodeId: string;
     place: VisitPlace;
+    /** At a camp, what the player chose; an upgrade is not slept and brings no one. */
+    choice?: RestChoiceOfferId;
     /** The chapter's visitors (`visitorsFor`). */
     roster: readonly Visitor[];
     /** What a heal tonight gives, and what it costs (0 at a camp). */
@@ -63,12 +66,12 @@ function pickVisitor(night: RestNight, seen: VisitorState, rng: () => number): V
  * heal and price wait for the answer; without one the host settles the night
  * as it always has. A visit already open is returned as it is.
  *
- * Call it only for a heal or a paid rest, never for an upgrade.
+ * Call it for a camp's heal or a village's paid rest.
  */
 export function rollRestVisit<S extends VisitHost>(host: S, night: RestNight): { state: S; visit: OpenVisit | null } {
     const seen = host.visitors ?? FRESH_VISITOR_STATE;
     if (seen.open !== undefined) return { state: host, visit: seen.open };
-    if (night.quiet === true || night.roster.length === 0) return { state: host, visit: null };
+    if (night.choice === 'upgrade' || night.quiet === true || night.roster.length === 0) return { state: host, visit: null };
 
     const seed = seedInputToUint32(`rest-visit:${host.runId}:${night.nodeId}:${seen.nights}`);
     const rng = visitRng(seed);
