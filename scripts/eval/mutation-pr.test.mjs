@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-import { NARROW_OVER, PR_MARKER, failedTestNames, failureOutcome, mutatedFiles, narrowRelated, ownTests, parseChangedLines, prOutcome, rangeConfigSource, renderPrReport, scopeChangedLines, sourceReadingTests } from './mutation-lib.mjs'
+import { NARROW_OVER, PR_MARKER, failedTestNames, failureOutcome, mutatedFiles, narrowRelated, ownTests, parseChangedLines, prOutcome, rangeConfigSource, renderPrReport, scopeChangedLines, sourceReadingTests, splitHeavy, HEAVY_BYTES } from './mutation-lib.mjs'
 
 test('rangeConfigSource hands the changed files to the base config through EVAL_STRYKER_MUTATE, then replaces mutate', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'range-config-'))
@@ -179,6 +179,27 @@ test('scopeChangedLines: workspace-relative ranges, tests and non-source left ou
 })
 
 const tally = (killed, survived) => ({ total: killed + survived, killed, timeout: 0, survived, noCoverage: 0, invalid: 0, score: Math.round((killed / (killed + survived)) * 1000) / 10 })
+
+test('splitHeavy: a very large app file runs alone and last; the engine and a light app scope stay whole', () => {
+  const scopes = scopeChangedLines(new Map([
+    ['axiomancer-mechanics/src/Combat/combat.engine.ts', [[1, 2]]],
+    ['axiomancer-mobile/components/Big.tsx', [[5, 9], [20, 20]]],
+    ['axiomancer-mobile/state/a.ts', [[3, 4]]],
+    ['axiomancer-mobile/state/huge.ts', [[7, 7]]],
+  ]))
+  const size = (path) => (/Big|huge|combat\.engine/.test(path) ? HEAVY_BYTES + 1 : HEAVY_BYTES)
+  const runs = splitHeavy(scopes, size)
+  assert.deepEqual(runs.map((r) => [r.key, r.name, r.mutate, r.files, r.lines]), [
+    ['mechanics', 'mechanics', ['src/Combat/combat.engine.ts:1-2'], 1, 2],
+    ['mobile', 'mobile', ['state/a.ts:3-4'], 1, 2],
+    ['mobile-heavy-1', 'mobile: Big.tsx', ['components/Big.tsx:5-9', 'components/Big.tsx:20-20'], 1, 6],
+    ['mobile-heavy-2', 'mobile: huge.ts', ['state/huge.ts:7-7'], 1, 1],
+  ])
+  assert.ok(runs.every((r) => r.cwd && r.config), 'each run keeps its workspace and base config')
+  assert.deepEqual(splitHeavy(scopes, () => 10), scopes)
+  const alone = scopeChangedLines(new Map([['axiomancer-mobile/state/huge.ts', [[7, 7]]]]))
+  assert.deepEqual(splitHeavy(alone, size), alone, 'one heavy file is already a run of its own')
+})
 
 test('renderPrReport: score and each survivor with its file and line, behind the comment marker', () => {
   const md = renderPrReport({
