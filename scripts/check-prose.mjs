@@ -212,6 +212,7 @@ export const NARRATOR_FIELDS = [
     CW_CAMP_NODES: 'line', CW_HAZARD_NODES: 'line', CW_WELL_LINE: 'line',
     LD_CAMP_NODES: 'line', LD_FORGE_LINE: 'line',
     BC_CAMP_NODES: 'line', BC_FALLS_LINE: 'line',
+    BOOTS_FINDINGS: 'line', BOOTS_LAST_LINES: 'screen', BOOTS_CHAPEL_LINE: 'line',
   } },
   { file: 'axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts', fields: {
     BREAKWATER_ARRIVAL_LINES: 'arrival-line',
