@@ -3,10 +3,10 @@
  * the Lampwright play exactly their table's moves.
  *
  *   The Tallyman (normal, `ld-11`): A Chalk 5, +2 per Pledge in your hand ·
- *   S Advance: a Pledge into your hand · D Close the Book WARD 8, UNBROKEN:
+ *   S Advance: a Pledge into your hand · D Close the Book GUARD 8, UNBROKEN:
  *   BARNACLE 1 · X (30%) Call It In: 5 per Pledge you played this fight.
  *
- *   The Lampwright (elite, `ld-8`): A Hammer 8 · D Quench WARD 12; each DEAL
+ *   The Lampwright (elite, `ld-8`): A Hammer 8 · D Quench GUARD 12; each DEAL
  *   into it returns 2 to you · S Stamp: SHOCK 2 on you · X (60%) Pour the
  *   Cradle: INFERNO 4 on both · X (30%) Number It: 10, +3 per status on him.
  *
@@ -116,7 +116,7 @@ describe('A7 — the Tallyman plays his table', () => {
         expect(countsPledgesPlayed(Tallyman)).toBe(true);
     });
 
-    it('Close the Book: WARD 8, and UNBROKEN: BARNACLE 1 armed', () => {
+    it('Close the Book: GUARD 8, and UNBROKEN: BARNACLE 1 armed', () => {
         const next = resolveThreatPhase(at(tally, 'Close the Book'), rng).state;
         expect(next.enemyWords?.ward).toBe(sT(8));
         expect(next.enemyWords?.unbroken).toEqual({ barnacle: 1 });
@@ -185,20 +185,20 @@ describe('A7 — the Lampwright plays his table', () => {
     });
 });
 
-describe('A7 — hot WARD: each DEAL into the Lampwright\'s Quench returns 2', () => {
-    /** Quench has fired: his WARD is up and hot, and it is your turn. */
+describe('A7 — hot GUARD: each DEAL into the Lampwright\'s Quench returns 2', () => {
+    /** Quench has fired: his GUARD is up and hot, and it is your turn. */
     function quenched(): CombatEncounterState {
         const res = resolveThreatPhase(at(lamp, 'Quench'), rng).state;
         return { ...res, phase: 'phase-play', hand: [strike('c1'), strike('c2')] };
     }
 
-    it('Quench: WARD 12, and the iron is hot until his next turn', () => {
+    it('Quench: GUARD 12, and the iron is hot until his next turn', () => {
         const s = quenched();
         expect(s.enemyWords?.ward).toBe(sL(12));
         expect(hotWardOf(s)).toBe(sL(2));
     });
 
-    it('each DEAL the WARD soaks costs you its VITAE, past your GUARD', () => {
+    it('each DEAL the GUARD soaks costs you its VITAE, past your GUARD', () => {
         const s = { ...quenched(), guard: 50 };
         const one = playCombatCard(s, { uid: 'c1' }, false, undefined, rng);
         expect(one.state.enemyWords!.ward).toBeLessThan(sL(12));
@@ -209,14 +209,14 @@ describe('A7 — hot WARD: each DEAL into the Lampwright\'s Quench returns 2', (
         expect(two.state.player.health).toBe(s.player.health - 2 * sL(2));
     });
 
-    it('a play that deals nothing into the WARD costs nothing', () => {
+    it('a play that deals nothing into the GUARD costs nothing', () => {
         const s = { ...quenched(), hand: [{ uid: 'g1', cardId: 'qa-deep-guard' }] };
         const res = playCombatCard(s, { uid: 'g1' }, false, undefined, rng);
         expect(res.state.player.health).toBe(s.player.health);
         expect(ironEvents(res.events)).toEqual([]);
     });
 
-    it('once the WARD is gone the iron touches nothing', () => {
+    it('once the GUARD is gone the iron touches nothing', () => {
         const s = { ...quenched(), enemyWords: { ...quenched().enemyWords!, ward: 0 } };
         expect(hotWardOf(s)).toBe(0);
         const res = playCombatCard(s, { uid: 'c1' }, false, undefined, rng);
@@ -229,7 +229,7 @@ describe('A7 — hot WARD: each DEAL into the Lampwright\'s Quench returns 2', (
         expect(after.enemyRiders?.hotWard).toBeUndefined();
     });
 
-    it('a WARD that is not hot burns nobody (the Tallyman\'s Close the Book)', () => {
+    it('a GUARD that is not hot burns nobody (the Tallyman\'s Close the Book)', () => {
         const res = resolveThreatPhase(at(tally, 'Close the Book'), rng).state;
         const s = { ...res, phase: 'phase-play' as const, hand: [strike('c1')] };
         const played = playCombatCard(s, { uid: 'c1' }, false, undefined, rng);

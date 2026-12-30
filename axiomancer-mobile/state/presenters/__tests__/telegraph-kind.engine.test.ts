@@ -32,7 +32,7 @@ function phasesFight(): CombatEncounterState {
             {
                 moves: [
                     { name: 'Peck', kind: 'attack', text: 'It pecks for 7.', damage: 7 },
-                    { name: 'Preen', kind: 'defend', text: 'It gains WARD 5.' },
+                    { name: 'Preen', kind: 'defend', text: 'It gains GUARD 5.' },
                     { name: 'Croak', kind: 'status', text: 'Applies BLEED 3.', effectId: 'dot_bleed', intensity: 3, duration: 2 },
                     { name: 'Watch', kind: 'unknown', text: 'It watches.' },
                 ],

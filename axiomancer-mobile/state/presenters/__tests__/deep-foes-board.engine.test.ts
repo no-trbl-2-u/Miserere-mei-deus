@@ -1,7 +1,7 @@
 /**
  * The Lantern Deep's own foes on the board: the Tallyman's pane counts the
  * Pledges you have played this fight from the first turn (0 included) and
- * shows no DEBT, and the Lampwright's pane shows his hot WARD while it stands.
+ * shows no DEBT, and the Lampwright's pane shows his hot GUARD while it stands.
  * Neither has a portrait yet, so neither borrows another foe's face. The
  * Creditor, the Act Boss at the Ruined City, shows his DEBT from the first
  * turn, 0 included, and follows the Pledges you borrow on and repay.
@@ -57,7 +57,7 @@ describe('the Tallyman pane', () => {
 describe('the Lampwright pane', () => {
     const lamp = ENEMY_REGISTRY.lampwright as Enemy;
 
-    it('shows HOT with what each DEAL into the WARD costs, only while the hot WARD stands', () => {
+    it('shows HOT with what each DEAL into the GUARD costs, only while the hot GUARD stands', () => {
         const s = fightWith(lamp);
         expect(chip(s, 'enemy-counter-hot-ward')).toBeUndefined();
         const hot = {
@@ -66,7 +66,7 @@ describe('the Lampwright pane', () => {
             enemyRiders: { ...s.enemyRiders, hotWard: 2 },
         };
         expect(chip(hot, 'enemy-counter-hot-ward')).toMatchObject({
-            intensity: 2, glyph: { label: 'Hot' }, caption: 'each DEAL into its WARD costs you 2 VITAE',
+            intensity: 2, glyph: { label: 'Hot' }, caption: 'each DEAL into its GUARD costs you 2 VITAE',
         });
         const broken = { ...hot, enemyWords: { ...hot.enemyWords, ward: 0 } };
         expect(chip(broken, 'enemy-counter-hot-ward')).toBeUndefined();
