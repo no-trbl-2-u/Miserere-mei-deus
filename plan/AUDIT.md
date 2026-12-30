@@ -87,12 +87,13 @@
 - detail: MED from the `pass` verdict on #2574 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2574#issuecomment-8232226483). `axiomancer-mobile/scripts/node-here-label.test.mjs:24`: [tests] The ban regex matches only two spellings of the old bug (`/here/i.test`, `/\bhere\b/` or `/here$/` would pass), and `src.includes(HERE.source)` passes if the pattern appears anywhere, even in a comment.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `scripts/measured-land.test.mjs`: "the report lands beside rows and a report that reached main during the run" fails on a clean main (iterate, 2026-12-30)
+### [x] [tests] `scripts/measured-land.test.mjs`: "the report lands beside rows and a report that reached main during the run" fails on a clean main (iterate, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: Root `npm test` shows one failure on `main` at 4de51b7b1 with no local change; found while gating the walk-regex fix.
 - next: `/iterate`: run `node --test scripts/measured-land.test.mjs`, find why it fails, fix it.
+- closed 2026-12-30: fixed: the test reads the bare origin with `--git-dir`; a runner with `safe.bareRepository=explicit` refused the `cwd` form
 
 ### [x] [process] `act1-walk-e2e.mjs:291`: The new ", <pair> left here" label suffix matches the unanchored `/here/` in `walkBack` (and… (PR #2568 review, 2026-12-30)
 - category: process

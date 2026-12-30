@@ -23,6 +23,7 @@ const ENV = {
 test('the report lands beside rows and a report that reached main during the run', { skip: process.platform === 'win32' }, () => {
   const dir = mkdtempSync(join(tmpdir(), 'measured-land-'))
   const git = (cwd, ...args) => execFileSync('git', args, { cwd, env: ENV, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+  const bare = (...args) => git(dir, '--git-dir', join(dir, 'origin.git'), ...args)
   const write = (repo, file, text) => {
     mkdirSync(join(repo, file, '..'), { recursive: true })
     writeFileSync(join(repo, file), text)
@@ -83,13 +84,13 @@ require('node:child_process').execFileSync('git', ['push', '-q', 'origin', 'main
     assert.ok(argv.includes(`--commit=${sha}`), argv.join(' '))
   }
 
-  const landed = (file) => git(join(dir, 'origin.git'), 'show', `main:${file}`)
+  const landed = (file) => bare('show', `main:${file}`)
   assert.equal(landed(AUDIT), audit(['drift', 'review 2', 'review 1', 'old']))
   assert.equal(landed(HISTORY), '1\n2\n3\n')
   assert.equal(landed(LATEST), 'three\n')
   assert.equal(readFileSync(output, 'utf8'), 'drifts=1\ndrifts=1\n', 'the report was made twice, once on each main')
-  assert.match(git(join(dir, 'origin.git'), 'log', '-1', '--format=%s', 'main'), /^measured: truth run .* 1 drift\(s\)$/m)
-  assert.equal(git(join(dir, 'origin.git'), 'rev-list', '--merges', '--count', 'main').trim(), '0')
+  assert.match(bare('log', '-1', '--format=%s', 'main'), /^measured: truth run .* 1 drift\(s\)$/m)
+  assert.equal(bare('rev-list', '--merges', '--count', 'main').trim(), '0')
 })
 
 test('the workflow measures the ledger in four quarters and joins every one of them', () => {
