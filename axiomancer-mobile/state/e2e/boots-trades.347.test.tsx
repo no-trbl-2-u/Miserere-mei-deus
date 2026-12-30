@@ -22,6 +22,7 @@ import {
 } from '@/state/combat/store-actions';
 import { beginRestAction } from '@/state/rest/store-actions';
 import { createAppStore, type AppStore } from '@/state/store';
+import { selectCacheVM } from '@/state/presenters/cache.engine';
 import { buyVillageCardAction, removeVillageCardAction } from '@/state/village/store-actions';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
@@ -86,6 +87,12 @@ describe("the Lamplighter's Boots at a cache", () => {
         const goods = view.getByTestId('cache-choice-holds-item').props.children as string;
         expect(goods).toContain(session.itemCandidates[0]!.name);
         expect(goods).toContain('7 shillings');
+    });
+
+    it('offer one side only: no TAKE BOTH, which is the Patron pair alone', () => {
+        const { store } = open('lamplighter');
+        expect(store.getState().cache.session!.bothFee ?? null).toBeNull();
+        expect(selectCacheVM(store.getState()).takeBoth).toBeNull();
     });
 
     it('name nothing in another pair', () => {
