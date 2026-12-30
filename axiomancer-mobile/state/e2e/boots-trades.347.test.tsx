@@ -1,5 +1,5 @@
 /**
- * Hermetic store and screen tests, spec 347 A16-A18: the Gambler's Boots on a
+ * Hermetic store and screen tests: the Gambler's Boots on a
  * won fight's draft, the Lamplighter's Boots at a cache and the Carrier's
  * Boots at a camp.
  */

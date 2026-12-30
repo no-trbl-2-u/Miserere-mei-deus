@@ -95,7 +95,6 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 - Foes [Slug] (`route:foes/[slug]`)
 - Reward (`route:item-reward`)
 - Quest (`route:quest`)
-- Rest (`route:rest`)
 - Story (`route:story`)
 - Travel (`route:travel`)
 - Village Rest (`route:village/rest`)

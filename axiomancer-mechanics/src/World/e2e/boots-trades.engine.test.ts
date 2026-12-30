@@ -1,4 +1,4 @@
-/** Gambler's, Lamplighter's and Carrier's Boots (spec 347 A16-A18). */
+/** Gambler's, Lamplighter's and Carrier's Boots. */
 import { describe, expect, it } from 'vitest';
 import {
     createGameStore, createNewGameState, nullAdapter,
