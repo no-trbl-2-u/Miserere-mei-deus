@@ -13,20 +13,24 @@
 import type { GameState } from '@mechanics';
 
 import {
+    closeRestVisit,
+    openRestVisit,
+    visitorsFor,
     buildCombatDeck,
+    campUpgradeBarred,
     cancelRestChoiceUpgrade as engineCancelUpgrade,
     chooseRestChoiceOffer as engineChooseOffer,
     claimRestChoiceOutcome as engineClaim,
-    closeRestVisit,
     createRestChoiceSession,
     DEFAULT_REST_SHELTER,
     mendHazardScar,
-    openRestVisit,
+    payCampPrice,
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
     rollRestVisit,
-    visitorsFor,
+    restByWardenBoots,
+    isWearingBoots,
 } from '@mechanics';
 import type {
     Character,
@@ -42,6 +46,7 @@ import { resolveMinigameSeed } from '../minigame-seeds';
 import { eliteReturnLines } from '../presenters/elite-returns';
 import { offerCompletedQuestExtrasAction } from '../quest/store-actions';
 import { recordDeckUpgrade, recordNodeResolved } from '../run-log';
+import { closeUnopenableVisitAction } from '../visit/store-actions';
 import { EMPTY_REST_SLICE, type AppStore, type MobileRestSlice } from '../store';
 
 /**
@@ -93,8 +98,27 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
         deckCardIds: buildCombatDeck(player),
         description: options.description,
         dream: options.dream,
+        upgradeBarred: campUpgradeBarred(state),
     });
     store.setState({ rest: { session, arrival: options.arrival ?? null } });
+    return true;
+}
+
+/**
+ * The Warden's Boots: opens the used camp underfoot again, spending this map's
+ * rest and owing the next won fight's wage, and saves. The caller resolves the
+ * node to bring up the rest screen. False when the boots cannot here.
+ */
+export function openWardenCampAction(store: AppStore): boolean {
+    const state = store.getState() as unknown as GameState;
+    const next = restByWardenBoots(state);
+    if (next === state) return false;
+    store.setState({ boots: next.boots, world: next.world } as never);
+    try {
+        store.getState().save();
+    } catch {
+        // Persistence failures must not strand the player at the camp.
+    }
     return true;
 }
 
@@ -117,6 +141,10 @@ export function chooseRestChoiceOfferAction(
     const s = slice.session;
     if (!s) return;
     const session = engineChooseOffer(s, offer);
+    // An answered visit is left for the claim, which closes it and pays no
+    // second heal.
+    const unanswered = (store.getState() as unknown as GameState).visitors?.open?.answered === undefined;
+    if (session.outcome?.chosen === 'rest' && unanswered) closeUnopenableVisitAction(store);
     const open = (store.getState() as unknown as GameState).visitors?.open;
     // A visit already open is the claim's to settle, not a new night.
     if (open || undisturbed || session.phase !== 'outcome' || session.outcome?.chosen !== 'rest') {
@@ -131,6 +159,7 @@ export function chooseRestChoiceOfferAction(
         roster: visitorsFor(map.name),
         healAmount: session.outcome.healed,
         price: 0,
+        quiet: isWearingBoots(state, 'quiet'),
     });
     if (night.visit === null) {
         store.setState({ rest: { ...slice, session, visitors: night.state.visitors } });
@@ -247,9 +276,12 @@ function settleNight(
         // Only a heal mends dying; an explicit undefined, because the store's
         // set() merges.
         ...(heals ? { dying: undefined } : {}),
+        // A camp taken is the Sea Boots' price paid, whichever offer it was.
+        ...(campUpgradeBarred(state) ? { boots: payCampPrice(state).boots } : {}),
         ...(night.visitors ? { visitors: night.visitors } : {}),
         ...(already ? { visitors: closeRestVisit(state, roster).visitors } : {}),
-        rest: visitor ? { session: s, night: { eliteReturns } } : EMPTY_REST_SLICE,
+        // A visited night keeps its session, and what was bought at it, for the dawn.
+        rest: visitor ? { ...slice, visitors: undefined, night: { eliteReturns } } : EMPTY_REST_SLICE,
     } as never);
 
     try {

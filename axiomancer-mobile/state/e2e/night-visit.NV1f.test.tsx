@@ -212,7 +212,69 @@ describe('a visitor at a camp', () => {
     });
 });
 
+describe('a rest with boots on', () => {
+    const wear = (run: Run, worn: 'warden' | 'quiet') =>
+        run.store.setState({ boots: { worn, left: {}, used: [] } } as never);
+
+    /** Works the camp through without sleeping, then opens it again with the Warden's Boots. */
+    function wardensRest() {
+        const run = atCamp();
+        wear(run, 'warden');
+        run.actions.chooseRestChoiceOffer('upgrade');
+        run.actions.pickRestChoiceUpgrade(run.store.getState().rest.session!.upgradableCardIds[0]!);
+        expect(run.actions.claimRestOutcome().applied).toBe(true);
+        expect(selectVisitVM(run.store.getState() as never)).toBeNull();
+        expect(run.actions.restByWardenBoots()).toBe(true);
+        expect(run.store.getState().rest.session).toBeTruthy();
+        return run;
+    }
+
+    it('brings a visitor to a camp rest taken with the Warden\'s Boots', () => {
+        const run = wardensRest();
+        const ui = screen(run.store);
+        act(() => run.actions.chooseRestChoiceOffer('rest'));
+        expect(vmOf(run).name).toBe('The Offering-Bearer');
+        press(ui, 'visit-answer-attack');
+        expect(ui.getByTestId('visit-line')).toBeTruthy();
+    });
+
+    it('brings nobody to the Quiet Boots, at a camp or in a village', () => {
+        const camp = atCamp();
+        wear(camp, 'quiet');
+        camp.actions.chooseRestChoiceOffer('rest');
+        expect(selectVisitVM(camp.store.getState() as never)).toBeNull();
+
+        const village = atVillage();
+        wear(village, 'quiet');
+        expect(village.actions.restAtVillage()).toMatchObject({ ok: true, spent: 6 });
+        expect(selectVisitVM(village.store.getState() as never)).toBeNull();
+    });
+});
+
 describe('a visitor in a village', () => {
+    it('refuses a short purse before anyone is rolled', () => {
+        const run = atVillage();
+        run.store.setState({ player: { ...gs(run.store).player, currency: 5 } } as never);
+        expect(run.actions.restAtVillage().ok).toBe(false);
+        expect(gs(run.store).visitors).toBeUndefined();
+    });
+
+    it('drops a visit that cannot be opened before it rolls the next, at a camp and in a village', () => {
+        const dead = {
+            met: [], nights: 1, villageNights: {}, boots: [],
+            open: { visitorId: 'gone', nodeId: 'bw-w4', night: 0, seed: 1, healAmount: 20, price: 0 },
+        };
+        const camp = atCamp();
+        camp.store.setState({ visitors: dead } as never);
+        camp.actions.chooseRestChoiceOffer('rest');
+        expect(vmOf(camp).name).toBe('The Offering-Bearer');
+
+        const village = atVillage();
+        village.store.setState({ visitors: dead } as never);
+        expect(village.actions.restAtVillage()).toMatchObject({ visited: true });
+        expect(gs(village.store).visitors?.open?.visitorId).not.toBe('gone');
+    });
+
     it('takes nothing until the answer, and the village rest is used', () => {
         const run = atVillage();
         expect(run.actions.restAtVillage()).toEqual({ ok: true, spent: 0, scarMended: 0, visited: true });

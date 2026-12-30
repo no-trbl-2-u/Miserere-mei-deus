@@ -6,6 +6,7 @@
 import {
     answerRestVisit,
     closeRestVisit,
+    openRestVisit,
     pickInRestVisit,
     visitorsFor,
     type GameState,
@@ -34,6 +35,14 @@ function apply(store: AppStore, step: Step): void {
     } catch {
         // A failed write must not strand the player at the bedside.
     }
+}
+
+/**
+ * Drops a visit that cannot be opened (its visitor is gone), before a night is
+ * rolled: the roll would otherwise hand the same dead visit back.
+ */
+export function closeUnopenableVisitAction(store: AppStore): void {
+    apply(store, (host, roster) => (host.visitors?.open && !openRestVisit(host, roster) ? closeRestVisit(host, roster) : host));
 }
 
 export function answerVisitAction(store: AppStore, answer: VisitAnswerId): void {

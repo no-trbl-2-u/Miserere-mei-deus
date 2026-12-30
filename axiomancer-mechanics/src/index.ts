@@ -318,9 +318,21 @@ export {
     swapBoots, wearBoots, bootsUseLeft, spendBootsUse,
 } from './World/boots';
 export { BOOTS_FINDINGS, BOOTS_LAST_LINES, BOOTS_CHAPEL_LINE } from './World/MapEvents/content';
+export {
+    passBootsCanSpare, hazardPaysXp, hazardOutcomeInBoots, hazardPuzzleOutcomeInBoots,
+    wardenBootsCanRest, restByWardenBoots, wageForfeit, patronBootsFee,
+} from './World/boots-stops';
+export {
+    walkPastTerms, canWalkPast, walkPast, campUpgradeBarred, payCampPrice,
+    mapShowsEveryStop, foeUnread,
+} from './World/boots-road';
+export type { WalkPastTerms } from './World/boots-road';
 export type {
     BootsPairId, BootsId, BootsPair, BootsSource, BootsVisitor, BootsState, StandingBoots,
 } from './World/boots';
+
+export { gamblerCanRethrow, gamblerRethrow, lamplighterSees, cacheShillings, carrierCounters } from './World/boots-trades';
+export type { LastVillage } from './World/boots-trades';
 
 // ─── Game (state, store, persistence, constants) ──────────────────────────────
 export {
@@ -402,7 +414,7 @@ export {
 export type {
     HazardColor, HazardDieKind, HazardProgressKey, HazardCardDef,
     HazardHandEntry, HazardRouteKey,
-    HazardMark, HazardOutcomeTier, HazardPhase, HazardSessionState,
+    HazardMark, HazardOutcome, HazardOutcomeTier, HazardPhase, HazardSessionState,
 } from './World/Hazard';
 
 // Hazard puzzle: the fixed, one-round hazard (dev-menu only for now).
@@ -560,7 +572,7 @@ export type {
 // irreversible choice of `card` / `item`.
 export {
     createLootCacheChoiceSession, chooseLootCacheChoiceOffer,
-    claimLootCacheChoiceOutcome,
+    takeBothLootCacheOffers, claimLootCacheChoiceOutcome,
 } from './World/LootCacheChoice';
 export type {
     LootCacheChoiceOfferId, LootCacheChoiceOutcome, LootCacheChoiceSession,

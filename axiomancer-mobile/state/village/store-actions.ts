@@ -15,6 +15,8 @@ import {
     FRESH_VILLAGE_VISIT,
     buyVillageCard,
     buyVillageEquipment,
+    carrierCounters,
+    isWearingBoots,
     removeVillageCard,
     restAtVillage,
     rollRestVisit,
@@ -26,6 +28,7 @@ import {
 import { deckEventPoster, deckEventRunId, deckEventWhere, runDeck, type DeckEventState } from '@/lib/deckEvents';
 
 import type { AppStore } from '../store';
+import { closeUnopenableVisitAction } from '../visit/store-actions';
 
 /** What a counter did: `ok` with what it cost, or the reason it was refused. */
 export type VillageCounterResult =
@@ -43,12 +46,22 @@ export type VillageRestResult =
 
 const NO_VILLAGE: Extract<VillageCounterResult, { ok: false }> = Object.freeze({ ok: false, refusal: 'there is no village here' });
 
-/** The pending village event and this visit's record, or null when no village is pending. */
+/**
+ * The counters in reach and this visit's record: the pending village's, or at a
+ * camp the ones the Carrier's Boots bring (card shop and equipment only). Null
+ * when neither.
+ */
 function villageAt(store: AppStore) {
-    const slice = store.getState().event;
+    const state = store.getState();
+    const slice = state.event;
     const pending = slice?.pending;
-    if (!pending || pending.event.kind !== 'village') return null;
-    return { event: pending.event, visit: slice.villageVisit ?? FRESH_VILLAGE_VISIT };
+    if (pending?.event.kind === 'village') {
+        const { event } = pending;
+        return { event, camp: false, visit: slice.villageVisit ?? FRESH_VILLAGE_VISIT };
+    }
+    const counters = state.rest?.session ? carrierCounters(state as unknown as GameState) : null;
+    if (!counters) return null;
+    return { event: { ...counters, rest: undefined }, camp: true, visit: state.rest.campVisit ?? FRESH_VILLAGE_VISIT };
 }
 
 /** The engine-owned slice the counters read. */
@@ -57,9 +70,11 @@ function host(store: AppStore): Pick<GameState, 'player' | 'flags' | 'dying'> {
     return { player: state.player, flags: state.flags ?? [], dying: state.dying };
 }
 
-/** Writes the visit record beside the still-pending village event. */
-function withVisit(store: AppStore, visit: VillageVisit) {
-    return { event: { ...store.getState().event, villageVisit: visit } };
+/** Writes the visit record beside the still-pending village event, or beside the camp. */
+function withVisit(store: AppStore, camp: boolean, visit: VillageVisit) {
+    return camp
+        ? { rest: { ...store.getState().rest, campVisit: visit } }
+        : { event: { ...store.getState().event, villageVisit: visit } };
 }
 
 /** Persists, never stranding the player on a failed write. */
@@ -84,6 +99,7 @@ export function restAtVillageAction(store: AppStore): VillageRestResult {
     if (!at?.event.rest) return NO_VILLAGE;
     const result = restAtVillage(host(store), at.visit);
     if (!result.ok) return { ok: false, refusal: result.refusal };
+    closeUnopenableVisitAction(store);
     const state = store.getState() as unknown as GameState;
     const map = state.world.currentMap;
     const night = rollRestVisit(state, {
@@ -92,6 +108,7 @@ export function restAtVillageAction(store: AppStore): VillageRestResult {
         roster: visitorsFor(map.name),
         healAmount: result.state.player.health - state.player.health,
         price: result.spent,
+        quiet: isWearingBoots(state, 'quiet'),
     });
     store.setState({
         ...(night.visit
@@ -103,7 +120,7 @@ export function restAtVillageAction(store: AppStore): VillageRestResult {
                 dying: result.state.dying,
             }),
         ...(night.state.visitors ? { visitors: night.state.visitors } : {}),
-        ...withVisit(store, result.visit),
+        ...withVisit(store, at.camp, result.visit),
     } as never);
     persist(store);
     if (night.visit) return { ok: true, spent: 0, scarMended: 0, visited: true };
@@ -116,7 +133,7 @@ export function buyVillageCardAction(store: AppStore, cardId: string): VillageCo
     if (!at?.event.cardShop) return NO_VILLAGE;
     const result = buyVillageCard(host(store), at.visit, at.event.cardShop, cardId);
     if (!result.ok) return { ok: false, refusal: result.refusal };
-    store.setState({ player: result.state.player, ...withVisit(store, result.visit) } as never);
+    store.setState({ player: result.state.player, ...withVisit(store, at.camp, result.visit) } as never);
     persist(store);
     return { ok: true, spent: result.spent };
 }
@@ -127,7 +144,7 @@ export function buyVillageEquipmentAction(store: AppStore, pieceId: string): Vil
     if (!at?.event.equipmentShop) return NO_VILLAGE;
     const result = buyVillageEquipment(host(store), at.visit, at.event.equipmentShop, pieceId);
     if (!result.ok) return { ok: false, refusal: result.refusal };
-    store.setState({ player: result.state.player, ...withVisit(store, result.visit) } as never);
+    store.setState({ player: result.state.player, ...withVisit(store, at.camp, result.visit) } as never);
     persist(store);
     return { ok: true, spent: result.spent };
 }
@@ -135,7 +152,8 @@ export function buyVillageEquipmentAction(store: AppStore, pieceId: string): Vil
 /** Removes one copy of a card from the deck for the escalating removal price. */
 export function removeVillageCardAction(store: AppStore, cardId: string): VillageCounterResult {
     const at = villageAt(store);
-    if (!at?.event.cardShop) return NO_VILLAGE;
+    // No card removal at a camp: the boots bring the two shop counters only.
+    if (!at?.event.cardShop || at.camp) return NO_VILLAGE;
     const result = removeVillageCard(host(store), at.visit, cardId);
     if (!result.ok) return { ok: false, refusal: result.refusal };
     store.setState({ player: result.state.player, flags: result.state.flags } as never);
