@@ -11,7 +11,7 @@
 
 import type { BootsId, GameState, GameStore, MapEventKind } from '@mechanics';
 import type { AppStore } from '../store';
-import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode, ENEMY_REGISTRY } from '@mechanics';
+import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode, ENEMY_REGISTRY, mapShowsEveryStop } from '@mechanics';
 
 import { readCurrentNodeId } from '../actions';
 import { getMapLayout, roadBends } from '@/state/exploration-maps';
@@ -852,6 +852,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
     );
 
     const boots = bootsMarks(state, mapName);
+    const everyKind = mapShowsEveryStop(state);
 
     const nodes: ExplorationNode[] = def.nodes.map((eng) => {
         const meta = metaById.get(eng.id)!;
@@ -876,7 +877,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             walkable: legal.includes(eng.id),
             actsAgain: actsAgain.has(eng.id),
             blockedBy: heldBy,
-            showKind: kindShown.has(eng.id),
+            showKind: everyKind || kindShown.has(eng.id),
             ...(eng.id === currentNodeId && boots.worn !== null ? { wornBoots: boots.worn } : {}),
             ...(boots.left.has(eng.id) ? { leftBoots: boots.left.get(eng.id) } : {}),
             ...(farWalk.has(eng.id) && nodeKind === 'completed' ? { farWalk: farWalk.get(eng.id) } : {}),

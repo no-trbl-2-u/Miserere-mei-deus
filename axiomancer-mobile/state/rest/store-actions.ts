@@ -14,12 +14,14 @@ import type { GameState } from '@mechanics';
 
 import {
     buildCombatDeck,
+    campUpgradeBarred,
     cancelRestChoiceUpgrade as engineCancelUpgrade,
     chooseRestChoiceOffer as engineChooseOffer,
     claimRestChoiceOutcome as engineClaim,
     createRestChoiceSession,
     DEFAULT_REST_SHELTER,
     mendHazardScar,
+    payCampPrice,
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
@@ -87,6 +89,7 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
         deckCardIds: buildCombatDeck(player),
         description: options.description,
         dream: options.dream,
+        upgradeBarred: campUpgradeBarred(state),
     });
     store.setState({ rest: { session, arrival: options.arrival ?? null } });
     return true;
@@ -194,6 +197,8 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
         // Only the heal choice mends dying; an explicit undefined, because
         // the store's set() merges.
         ...(outcome.chosen === 'rest' ? { dying: undefined } : {}),
+        // A camp taken is the Sea Boots' price paid, whichever offer it was.
+        ...(campUpgradeBarred(state) ? { boots: payCampPrice(state).boots } : {}),
         rest: EMPTY_REST_SLICE,
     } as never);
 

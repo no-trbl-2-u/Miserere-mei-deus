@@ -55,6 +55,7 @@ import { enemySlugOf } from './defeat-ledger';
 import { bumpFoe, seedFoes } from './foes-ledger';
 import { appendRunLog } from './run-log';
 import { spendBootsUse, swapBoots, wearBoots } from '../World/boots';
+import { walkPast } from '../World/boots-road';
 import { advanceStoryBeats } from '../Story/story-so-far';
 import { resolveDeath, freshRunKeepingCharacter, runOverState, createShellPlayer } from './death';
 
@@ -597,6 +598,9 @@ function reduceGame(state: GameState, action: GameAction): GameState {
 
         case 'SPEND_BOOTS_USE':
             return spendBootsUse(state, action.payload.pair);
+
+        case 'WALK_PAST':
+            return walkPast(state);
 
         case 'UNLOCK_CODEX_ENTRY': {
             const { entryId } = action.payload;

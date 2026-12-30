@@ -64,15 +64,20 @@ export interface RevealVM {
     readonly bossCard: { readonly place: string; readonly subtitle: string } | null;
 }
 
-/** The reveal view-model for the foe walked to at `nodeId`; off the chapter it is a plain fight. */
+/** The name a fight goes by before it starts when it does not say who is in it. */
+export const UNNAMED_FOE = 'UNKNOWN';
+
+/** The reveal view-model for the foe walked to at `nodeId`; off the chapter it is a plain fight.
+ *  `unread`: the worn boots keep the foe's name off it (`foeUnread`). */
 export function buildRevealVM(
     nodeId: string | undefined,
     foe: { readonly name: string; readonly level: number; readonly hp: number },
+    unread = false,
 ): RevealVM {
     const frame = buildRevealFrame(nodeId);
     return {
         tier: frame.tier,
-        name: foe.name,
+        name: unread ? UNNAMED_FOE : foe.name,
         level: foe.level,
         vitae: foe.hp,
         chip: frame.tier === 'elite' ? ELITE_CHIP : null,
