@@ -73,12 +73,34 @@
 
 ## Pending
 
-### [ ] [process] `act1-walk-e2e.mjs:291`: The new ", <pair> left here" label suffix matches the unanchored `/here/` in `walkBack` (and… (PR #2568 review, 2026-12-30)
+### [ ] [tests] `node-here-label.test.mjs:14`: The first test checks its own `HERE` constant against hand-written strings; it never reads the walk… (PR #2574 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2574 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2574#issuecomment-8232226483). `axiomancer-mobile/scripts/node-here-label.test.mjs:14`: [tests] The first test checks its own `HERE` constant against hand-written strings; it never reads the walk scripts or the label builder, so a label wording change in `ExplorationNode.tsx` would not fail it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `node-here-label.test.mjs:24`: The ban regex matches only two spellings of the old bug (`/here/i.test`, `/\bhere\b/` or `/here$/`… (PR #2574 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2574 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2574#issuecomment-8232226483). `axiomancer-mobile/scripts/node-here-label.test.mjs:24`: [tests] The ban regex matches only two spellings of the old bug (`/here/i.test`, `/\bhere\b/` or `/here$/` would pass), and `src.includes(HERE.source)` passes if the pattern appears anywhere, even in a comment.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `scripts/measured-land.test.mjs`: "the report lands beside rows and a report that reached main during the run" fails on a clean main (iterate, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: Root `npm test` shows one failure on `main` at 4de51b7b1 with no local change; found while gating the walk-regex fix.
+- next: `/iterate`: run `node --test scripts/measured-land.test.mjs`, find why it fails, fix it.
+
+### [x] [process] `act1-walk-e2e.mjs:291`: The new ", <pair> left here" label suffix matches the unanchored `/here/` in `walkBack` (and… (PR #2568 review, 2026-12-30)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2568 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2568#issuecomment-8225651165). `axiomancer-mobile/scripts/act1-walk-e2e.mjs:291`: [control] The new ", <pair> left here" label suffix matches the unanchored `/here/` in `walkBack` (and `expectHere`, line 273). The walk plan walks back onto `bw-h5`, a boots source node, so its label can match before the move lands. The check is weakened, and the walk may race or flake in `e2e:act1-walk` (the control reader rated this HIGH; I could confirm the plan reaches `bw-h5` but not that it fails, so MED). The same pattern is in `map-walk-e2e.mjs` and `feature-map-e2e.mjs`. This file is not in the diff, so there is no inline comment.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed: the four walk scripts match `/, here(?:,|$)/`; `node-here-label.test.mjs` pins it
 
 ### [ ] [tests] `boots-marks.test.ts:9`: Only `bootsMarks` is tested. (PR #2568 review, 2026-12-30)
 - category: tests

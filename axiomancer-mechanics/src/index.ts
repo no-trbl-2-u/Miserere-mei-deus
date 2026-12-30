@@ -83,7 +83,7 @@ export {
     handCards, buildCombatSummary, finalBlowTier,
     combatDieCanPower,
     toCombatCard, buildCombatDeck,
-    getThreatSequence, nextEnemyPhaseIndex,
+    enemyMoveText, getThreatSequence, nextEnemyPhaseIndex,
     mechanicText,
     // Turn lifecycle, Conviction, Signature Skills
     startTurn, endTurn, discardCombatCard, scrapOffer,
