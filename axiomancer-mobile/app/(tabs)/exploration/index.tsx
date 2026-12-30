@@ -110,8 +110,10 @@ export default function ExplorationScreen() {
     // let the interaction settle and re-read the store at fire time.
     const store = useGameStore();
     const arrivalOwed = vm.arrivalPending || vm.startNodePending;
+    // A night visitor's fight, owed once its visit is closed (claimed and saved).
+    const visitFightOwed = useGameState((s) => s.visitors?.fight != null && s.visitors.open === undefined);
     useEffect(() => {
-        if (!arrivalOwed || anySession || inCombat) return;
+        if ((!arrivalOwed && !visitFightOwed) || anySession || inCombat) return;
         const settle = setTimeout(() => {
             // A fight still on the books (the combat route has it) owns the
             // node: its arrival stays owed until the fight ends, and
@@ -124,10 +126,14 @@ export default function ExplorationScreen() {
             // A walk to a fight whose ink is still spreading owes this arrival to
             // the ink: it resolves the node once it covers (CX1b).
             if (inkOwes.current) return;
+            if (visitFightOwed) {
+                actions.beginVisitFight();
+                return;
+            }
             actions.resolveCurrentMapEvent();
         }, 0);
         return () => clearTimeout(settle);
-    }, [vm.mapId, vm.currentNodeId, arrivalOwed, anySession, inCombat, store, actions]);
+    }, [vm.mapId, vm.currentNodeId, arrivalOwed, visitFightOwed, anySession, inCombat, store, actions]);
     // The map's description: opens by itself once the first arrival at a map
     // has played out, later only from the map's name. It is pinned to the node
     // it was opened on, so any move closes it. While the errand's lamps burn it

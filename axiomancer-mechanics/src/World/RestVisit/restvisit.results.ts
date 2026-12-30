@@ -5,7 +5,7 @@
 
 import { bootsResult } from './results-boots';
 import { CARD_RESULT_HANDLERS } from './results-cards';
-import { visitFightResult } from './results-fight';
+import { visitFightResult, visitLoseVitaeResult } from './results-fight';
 import type { VisitAsk, VisitChip, VisitHost, VisitPick, VisitResult, VisitResultKind, Visitor, OpenVisit } from './restvisit.types';
 import { curseDieResult, honeDieResult, nextFightResult } from './results-dice';
 
@@ -42,5 +42,6 @@ export const VISIT_RESULT_HANDLERS: VisitResultHandlers = {
     'hone-die': honeDieResult,
     'next-fight': nextFightResult,
     fight: visitFightResult,
+    'lose-vitae': visitLoseVitaeResult,
     boots: bootsResult,
 };

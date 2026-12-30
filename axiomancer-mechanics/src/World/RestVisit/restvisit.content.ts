@@ -13,6 +13,22 @@ export const RESTVISIT_TUNING = Object.freeze({
     villageChance: 0.35,
     /** Of a village's visits, the share that are its own visitor's while they still come. */
     ownShare: 0.5,
+    /** After CONTINUE RESTING, a camp visitor's own result comes this often. */
+    campRestShare: 0.5,
+    /** CONTINUE RESTING's seven nights: their chances, in the order rolled. */
+    nights: Object.freeze({
+        attacked: 0.1,
+        hurt: 0.15,
+        sleepless: 0.15,
+        half: 0.2,
+        halfAndFlask: 0.1,
+        whole: 0.2,
+        wholeAndFlask: 0.1,
+    }),
+    /** VITAE missing as the night's own fight starts, percent of the maximum. */
+    attackedHurtPercent: 20,
+    /** VITAE lost by waking hurt, percent of the maximum. */
+    hurtPercent: 10,
 });
 
 const OFFERING_BEARER: Visitor = {
