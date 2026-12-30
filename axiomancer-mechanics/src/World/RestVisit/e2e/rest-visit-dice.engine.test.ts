@@ -26,7 +26,7 @@ function host(player: Character = deepClone(Player)): VisitHost {
         runId: 'run', player, flags: [],
         visitors: {
             met: [], nights: 1, villageNights: {}, boots: [],
-            open: { visitorId: 'v', nodeId: 'n', night: 0, seed: 7, healRoll: false, healAmount: 0, price: 0 },
+            open: { visitorId: 'v', nodeId: 'n', night: 0, seed: 7, healAmount: 0, price: 0 },
         },
     };
 }
