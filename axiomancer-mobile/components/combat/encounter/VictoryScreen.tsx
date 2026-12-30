@@ -60,6 +60,8 @@ export interface VictoryScreenProps {
     onPick: (cardId: string | null) => void;
     upgradeRows?: readonly CardUpgradeRowVM[] | null;
     onUpgrade?: (cardId: string) => void;
+    /** The Gambler's Boots, when they can act on this offer. */
+    onRethrow?: () => void;
     /** The offer's lane set line. */
     laneLine?: string | null;
     /** CONTINUE, when there is no offer. */
@@ -121,7 +123,7 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
 export function VictoryScreen(props: VictoryScreenProps) {
     const styles = useStyles();
     const AXM = usePalette();
-    const { offers, deck, onPick, upgradeRows, onUpgrade, laneLine, onContinue } = props;
+    const { offers, deck, onPick, upgradeRows, onUpgrade, onRethrow, laneLine, onContinue } = props;
     const reveal = useAftermathReveal(props.settled);
     const lift = usePinnedFoot();
     const header = <VictoryHeader {...props} reveal={reveal} />;
@@ -136,6 +138,7 @@ export function VictoryScreen(props: VictoryScreenProps) {
                     onPick={onPick}
                     upgradeRows={upgradeRows}
                     onUpgrade={onUpgrade}
+                    onRethrow={onRethrow}
                     laneLine={laneLine}
                 />
             </View>

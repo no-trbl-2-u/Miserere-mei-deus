@@ -30,6 +30,7 @@
 - detail: #2499 made the hazard play area scroll when its cards do not fit; a 5th card is reached only by scrolling. The staged-card pan (`minDistance(10)`) is not tied to that ScrollView, so a vertical swipe that starts on a card may drag it instead of scrolling. Only the web build was run. A loose drop also counts cards scrolled out of view as takers.
 - next: `/iterate`: check the swipe on a native device or a gesture-level test, then tie the pan to the scroll view if the card wins.
 - note 2026-12-30: looked at and left open: needs a native device or a gesture-level harness; not reproducible on the web build
+- note 2026-12-30: partly fixed: a loose drop no longer counts cards scrolled out of view as takers. Still open: the swipe on a staged card, which needs a device.
 
 ### [x] [MED] The draft screen's lane line has no test from the store to the screen (review of #2122, 320.2)
 - category: review-finding
@@ -50,6 +51,119 @@
 
 ## Pending
 
+### [ ] [bug] `village/store-actions.ts`: a camp offers again a card bought at the village or an earlier camp (PR #2547 review, 2026-12-30)
+- category: bug
+- impact: 3
+- ease: 6
+- detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). Each camp starts a fresh `rest.campVisit`, as each entry to a village does; `sold this visit` holds only within one visit.
+- next: decide whether "sold" should last the run for the Carrier's Boots; if so keep the bought ids on `lastVillage`.
+
+### [ ] [bug] `game.migrate.ts`: `lastVillage` keeps card and piece ids the library no longer holds (PR #2547 review, 2026-12-30)
+- category: bug
+- impact: 3
+- ease: 7
+- detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). `dropUnknownCardIds` does not prune the saved counters, so a retired id would still be offered at a camp.
+- next: prune `lastVillage.cardShop.cardIds` and `equipmentShop.pieceIds` on load, with a test.
+
+### [ ] [tests] Boots buttons are driven through actions, not pressed (PR #2547 review, 2026-12-30)
+- category: tests
+- impact: 3
+- ease: 7
+- detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). No test renders or presses the Gambler's `combat-reward-rethrow` button, or presses the Patron's TAKE BOTH button.
+- next: one mounted press for each, in `state/e2e/`.
+
+### [ ] [loop-call] Gambler's, Lamplighter's and Carrier's calls (347.9, PR #2547, 2026-12-30)
+- category: process
+- impact: 3
+- ease: 8
+- detail: taken without T: the thrown cards never come back in the new offer; the Lamplighter's halving is in `resolveLootCache`, so CLI and sims pay it too; a camp's purchases are not saved across a reload; the terminal client has no camp counter; `THROW THEM BACK`, `Holds:` and the camp `SHOP` line are working copy.
+- next: stands until T says otherwise.
+
+### [ ] [process] `store.ts:435`: The Warden's wage forfeit zeroes `shillings`, but a spared win still pays `rollSpareReward(...… (PR #2547 review, 2026-12-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). `axiomancer-mechanics/src/Game/store.ts:435`: [control] The Warden's wage forfeit zeroes `shillings`, but a spared win still pays `rollSpareReward(..., encounterWage(encounter))` (line 464), so the forfeit does not reach the spare shillings result the PR says it covers.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `combat-encounter.engine.ts:1371`: `unread` blanks the intent VM, but `holding` (`holdingLine(unbroken)`) and `armedChips` are not… (PR #2547 review, 2026-12-30)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). `axiomancer-mobile/state/presenters/combat-encounter.engine.ts:1371`: [a5:seams] `unread` blanks the intent VM, but `holding` (`holdingLine(unbroken)`) and `armedChips` are not gated, so Shepherd's Boots can still name the foe's armed move on an UNKNOWN sign.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `RewardsOverlay.test.tsx:82`: could-not-fail: the only change is a `sparedNote: null` fixture field; nothing renders the Pass… (PR #2547 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). `axiomancer-mobile/components/hazard/__tests__/RewardsOverlay.test.tsx:82`: [tests] could-not-fail: the only change is a `sparedNote: null` fixture field; nothing renders the Pass Boots spared note in the overlay.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `restvisit.engine.test.ts:198`: The "older saves load" half of A4 is trivial: it only checks that save() omits an absent field and… (PR #2542 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2542 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2542#issuecomment-8214702689). `axiomancer-mechanics/src/World/RestVisit/e2e/restvisit.engine.test.ts:198`: [tests] The "older saves load" half of A4 is trivial: it only checks that save() omits an absent field and passes on the merge base.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `restvisit.engine.test.ts:190`: "The roll does not change on a reload" rolls the same cloned host twice; it never saves, loads and… (PR #2542 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2542 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2542#issuecomment-8214702689). `axiomancer-mechanics/src/World/RestVisit/e2e/restvisit.engine.test.ts:190`: [tests] "The roll does not change on a reload" rolls the same cloned host twice; it never saves, loads and re-rolls.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `death.ts:79`: The run-over clear of `visitors` is covered by no test; only the keepCharacter reset path is. (PR #2542 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2542 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2542#issuecomment-8214702689). `axiomancer-mechanics/src/Game/death.ts:79`: [tests] The run-over clear of `visitors` is covered by no test; only the keepCharacter reset path is.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [bug] `restvisit.results.ts:18`: the doc says an `ask` step keeps state, but the type has none (PR #2542 review, 2026-12-30)
+- category: bug
+- impact: 3
+- ease: 7
+- detail: LOW from the `pass` verdict on #2542. The comment says an `ask` step's `state` carries what was already applied; the `ask` variant has no `state` field and `runResults` keeps none, so a handler that applies and then asks loses the change.
+- next: check what 348.2 and 348.4 did, then either add `state?: S` to the `ask` step and apply it, or correct the comment.
+
+### [ ] [bug] `restvisit.roll.ts`: an open visit is returned even for another node or a removed visitor (PR #2542 review, 2026-12-30)
+- category: bug
+- impact: 3
+- ease: 7
+- detail: LOW from the `pass` verdict on #2542. `rollRestVisit` returns `visitors.open` as it is; `openRestVisit` cannot open one whose visitor left the roster, so a host that trusts the roll shows nothing.
+- next: when 348.6 wires the rest screen, close a visit that cannot be opened before rolling.
+
+### [ ] [bug] `restvisit.engine.ts`: a village night can leave shillings negative (PR #2542 review, 2026-12-30)
+- category: bug
+- impact: 3
+- ease: 7
+- detail: LOW from the `pass` verdict on #2542. `answerRestVisit` takes `visit.price` with no floor at 0; it relies on the host having checked the purse before `rollRestVisit`.
+- next: in 348.7, check `villageRestQuote` before the roll, or floor the currency in the engine.
+
+### [ ] [tests] `CombatBoard.discard-pick.test.tsx:319`: `besideCard` is tested directly, but nothing renders CombatBoard to check the call that feeds it… (PR #2546 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2546 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2546#issuecomment-8214547805). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.discard-pick.test.tsx:319`: [tests] `besideCard` is tested directly, but nothing renders CombatBoard to check the call that feeds it into `DiscardPrompt`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [x] [debt] `DiscardPicker.tsx:45`: `minWidth: 0` drops the 116 floor and `side.width` is never clamped in CombatBoard, so a staged… (PR #2537 review, 2026-12-30)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2537 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2537#issuecomment-8213661215). `axiomancer-mobile/components/combat/encounter/DiscardPicker.tsx:45`: [a3:seams][control] `minWidth: 0` drops the 116 floor and `side.width` is never clamped in CombatBoard, so a staged card near the left edge gives a zero or negative width and "Take it back" is clipped or unreachable except by hardware back.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: closed 2026-12-30: fixed: the button now takes the wider of the two gaps beside the card (`besideCard`), so a card at either edge leaves it room.
+
+### [ ] [bug] `game.cli.ts:791`: the CLI load keeps the session's boots when the save has none (PR #2541 review, 2026-12-30)
+- category: bug
+- impact: 2
+- ease: 5
+- detail: LOW from the `pass` verdict on #2541. `loadTab`'s `setState` clears `owedCardReward` and `unpaidAnvil` but not `boots`, so loading a boots-free save over a session wearing a pair keeps the pair. CLI only; mobile hydrate clears it.
+- next: `/iterate`: add `boots` to that `setState`, with a test.
+
 ### [ ] [tests] `boots.engine.test.ts:129`: A3 is ticked `[x]` for "no drop, lane set or satchel pane", but the test only checks the nine pair… (PR #2541 review, 2026-12-30)
 - category: tests
 - impact: 5
@@ -64,12 +178,13 @@
 - detail: MED from the `pass` verdict on #2541 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2541#issuecomment-8213527780). `axiomancer-mobile/state/e2e/menu-store-actions.engine.test.ts:56`: [tests] A2 "save and load" on mobile is covered only in the negative direction. No test hydrates a save that has boots, so `boots: next.boots` could become `boots: undefined` and still pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `mutation-pr.test.mjs:183`: The new test stubs `sizeOf`; `scopeOf` in `mutation-pr.mjs` (the `git cat-file -s` call, the path… (PR #2539 review, 2026-12-30)
+### [x] [tests] `mutation-pr.test.mjs:183`: The new test stubs `sizeOf`; `scopeOf` in `mutation-pr.mjs` (the `git cat-file -s` call, the path… (PR #2539 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2539 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2539#issuecomment-8212616784). `scripts/eval/mutation-pr.test.mjs:183`: [tests] The new test stubs `sizeOf`; `scopeOf` in `mutation-pr.mjs` (the `git cat-file -s` call, the path join, the call into `splitHeavy`) has no test, so a wrong path or size would pass every test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: closed 2026-12-30: fixed: a test runs the real `scope` command on a scratch repository, where one file is heavy only at the head commit.
 
 ### [ ] [process] `keywords.ts:119`: BOON reads "triggers your weapon", but the board plaque appends `specialFaceText` ("No weapon… (PR #2533 review, 2026-12-30)
 - category: process
@@ -114,12 +229,13 @@
 - detail: Each is pinned by an `UNTRUE:` test in `axiomancer-mechanics/src/Combat/e2e/definitions.engine.test.ts`. PIP: lane cards ignore pips. SCOUR: never removes the foe's BLIZZARD or MERCY. FROZEN: a grey card's DEAL neither doubles nor spends it. BLIZZARD: no drop the round it is laid. VULNERABLE: on you it caps at 30%. UNBROKEN: pays at the start of your next turn. Also: the CURSE glossary entry says "until played", and a Barnacle can be discarded; Rummage skips Curses and its line does not say so.
 - next: T rules per word: change the word or change the rule. The words are T's; do not edit them without T.
 
-### [ ] [debt] `OptionRow.tsx:141`: `flexGrow: 1` stretches every kit segment to fill its line and the settings body has no `maxWidth`… (PR #2529 review, 2026-12-30)
+### [x] [debt] `OptionRow.tsx:141`: `flexGrow: 1` stretches every kit segment to fill its line and the settings body has no `maxWidth`… (PR #2529 review, 2026-12-30)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2529 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2529#issuecomment-8209109527). `axiomancer-mobile/components/menu/OptionRow.tsx:141`: [a1:seams][tests] `flexGrow: 1` stretches every kit segment to fill its line and the settings body has no `maxWidth`, so at 1280 the chips become very wide (the 390 baseline cannot show it); also no test pins the new constants or the one-row fit at 375, and the visual smoke is report-only
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed: a line of kit segments grows to 420 wide at most, and `menuKit.test.tsx` pins that and the one-line fit of the four TEXT SIZE choices at 375 by the font's own letter widths.
 
 ### [x] [tests] `shock-unbroken.engine.test.ts:343`: REFLECT now soaks against foe GUARD with no test; only THORNS is covered (PR #2501 review, 2026-12-30)
 - category: tests
@@ -165,13 +281,15 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2526 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2526#issuecomment-8204947824). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCombatantPane.armed-chips.test.tsx:48`: [tests] The chipRow test reads the `maxWidth: '100%'` style off the row and never lays it out, so nothing in the suite would catch the wrap regressing; the proof is the manual 375px browser run in the PR body.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-30: looked at and left open: Jest lays nothing out, so no test there can catch the wrap; it needs a browser check on a fight that arms about eleven chips, which no fixture does.
 
-### [ ] [tests] `CombatEncounterPanel.armed-tip.test.tsx:81`: parent-tests reports could-not-fail: both new cases already pass on the merge base, and the… (PR #2526 review, 2026-12-30)
+### [x] [tests] `CombatEncounterPanel.armed-tip.test.tsx:81`: parent-tests reports could-not-fail: both new cases already pass on the merge base, and the… (PR #2526 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2526 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2526#issuecomment-8204947824). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.armed-tip.test.tsx:81`: [tests] parent-tests reports could-not-fail: both new cases already pass on the merge base, and the pilgrim-sheet case asserts the output of a `jest.spyOn` mock of `armedChips`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed: the pilgrim-sheet case now prints chips the presenter makes, and the file is marked as a guard test (#2526 closed the behaviour as already right).
 
 ### [ ] [balance] `chapter2-4-lords.engine.test.ts`: the Beaconward is out of the grey deck's band check until deck-building bots play Chapter 3 (PR #2501, 2026-12-29)
 - category: balance
@@ -2883,6 +3001,7 @@
 - detail: (1) the pick `Pressable` sits inside the hand card's `GestureDetector`, which stays attached while a choice is open, and the lifted cards stand outside the dock's bounds, so a native touch may not land; only the web build was run. (2) The spread is measured once when the choice opens, so a resize or rotation leaves the lifted cards off-centre until it closes. (3) `minWidth: 116` on "Take it back" (`DiscardPicker.tsx`) overlaps the staged card when the content is under about 336 px wide.
 - next: 346.15 is T's phone pass: check that one touch on a lifted card discards it. If it does not, detach the gesture while a choice is open. Then measure again on a width change.
 - note 2026-12-30: looked at and left open: waits on T's phone pass (346.15); the web build cannot show the native touch
+- note 2026-12-30: (2) and (3) fixed: the room is measured again when the screen turns or resizes, and "Take it back" is never wider than its place beside the card. Left open for (1) only, which waits on T's phone pass (346.15).
 
 ### [ ] [rules] A RETRIEVE can hand back a Barnacle you discarded (#2495 review LOW, 2026-12-29)
 - category: rules

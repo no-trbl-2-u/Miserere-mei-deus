@@ -11,7 +11,7 @@
 
 import type { GameState, GameStore, MapEventKind } from '@mechanics';
 import type { AppStore } from '../store';
-import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode, ENEMY_REGISTRY } from '@mechanics';
+import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, roadReachable, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode, ENEMY_REGISTRY, mapShowsEveryStop } from '@mechanics';
 
 import { readCurrentNodeId } from '../actions';
 import { getMapLayout, roadBends } from '@/state/exploration-maps';
@@ -701,6 +701,7 @@ const FALLBACK_VM: ExplorationViewModel = {
 // log's reference are part of the key.
 let _expWorldRef: unknown;
 let _expQuestsRef: unknown;
+let _expBootsRef: unknown;
 let _expCurrency: number | undefined;
 let _expLevel: number | undefined;
 let _expVm: ExplorationViewModel | null = null;
@@ -716,10 +717,11 @@ function readLevel(state: GameStore): number {
 export function selectExplorationViewModel(state: GameStore): ExplorationViewModel {
     const currency = readCurrency(state);
     const level = readLevel(state);
-    if (state.world === _expWorldRef && state.quests === _expQuestsRef && currency === _expCurrency && level === _expLevel && _expVm !== null) return _expVm;
+    if (state.world === _expWorldRef && state.quests === _expQuestsRef && state.boots === _expBootsRef && currency === _expCurrency && level === _expLevel && _expVm !== null) return _expVm;
     const vm = computeExplorationViewModel(state);
     _expWorldRef = state.world;
     _expQuestsRef = state.quests;
+    _expBootsRef = state.boots;
     _expCurrency = currency;
     _expLevel = level;
     _expVm = vm;
@@ -842,6 +844,8 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
         neighboursOf,
     );
 
+    const everyKind = mapShowsEveryStop(state);
+
     const nodes: ExplorationNode[] = def.nodes.map((eng) => {
         const meta = metaById.get(eng.id)!;
         const nodeKind = classifyNode(eng.id, currentNodeId, spent, reachable);
@@ -865,7 +869,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             walkable: legal.includes(eng.id),
             actsAgain: actsAgain.has(eng.id),
             blockedBy: heldBy,
-            showKind: kindShown.has(eng.id),
+            showKind: everyKind || kindShown.has(eng.id),
             ...(farWalk.has(eng.id) && nodeKind === 'completed' ? { farWalk: farWalk.get(eng.id) } : {}),
             ...(walkedOff ? { outOfReach: 'no-road' as const } : {}),
             ...(unreached ? { outOfReach: walkReach.has(eng.id) ? 'far' as const : 'no-road' as const } : {}),

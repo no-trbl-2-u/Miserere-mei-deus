@@ -401,7 +401,7 @@ export function selectHazardPuzzleOutcomeVM(
     applied: HazardPuzzleApplied = { vitaeLost: outcome.vitaeLoss, scarApplied: outcome.scar },
 ): HazardPuzzleOutcomeVM {
     const headline = result.cleared ? HAZARD_PUZZLE_CLEARED : timedOut ? HAZARD_PUZZLE_TIME_UP : HAZARD_PUZZLE_SHORT;
-    const rewards = [hazardPuzzleXpChip(outcome.xp), ...outcome.items.map((i) => hazardPuzzleItemChip(i.name))];
+    const rewards = [...(outcome.xp > 0 ? [hazardPuzzleXpChip(outcome.xp)] : []), ...outcome.items.map((i) => hazardPuzzleItemChip(i.name))];
     if (outcome.shillings > 0) rewards.push(hazardPuzzleShillingsChip(outcome.shillings));
     const penalties: string[] = [];
     if (applied.vitaeLost > 0) penalties.push(hazardPuzzleVitaeChip(applied.vitaeLost));

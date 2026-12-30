@@ -74,7 +74,7 @@ import { SignatureColumn, SignatureDetails, signatureColumnTop, signatureNamesFi
 import { useSkillHold } from './useSkillHold';
 import { ScrapBox, SCRAP_BOX_REACH } from './ScrapBox';
 import { SCRAP_BOX_COPY } from './scrap-box.copy';
-import { DiscardPrompt, DISCARD_PROMPT_H, SIDE_EDGE } from './DiscardPicker';
+import { DiscardPrompt, DISCARD_PROMPT_H, besideCard } from './DiscardPicker';
 import { handSpread, type SpreadArea } from './hand-spread';
 import { useDiscardPick, type DiscardOptions } from './useDiscardPick';
 import { SeamFog } from './SeamFog';
@@ -1095,7 +1095,7 @@ export const CombatBoard = React.memo(function CombatBoard({
         setHudMeasuredH(h);
         onHudLayout?.(h);
     }, [onHudLayout]);
-    const { width: screenW } = useWindowDimensions();
+    const { width: screenW, height: screenH } = useWindowDimensions();
     const playAreaRef = useRef<View | null>(null);
     const scrapRef = useRef<View | null>(null);
     const setScrapRef = useCallback((node: View | null) => { scrapRef.current = node; }, []);
@@ -1658,7 +1658,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     const contentRef = useRef<View | null>(null);
     const dockRef = useRef<View | null>(null);
     const [room, setRoom] = useState<(SpreadArea & {
-        dockTop: number; dockBottom: number; promptTop: number; side: { top: number; width: number } | null;
+        dockTop: number; dockBottom: number; promptTop: number; side: { top: number; left: number; width: number } | null;
     }) | null>(null);
     const askUid = ask?.uid ?? null;
     useEffect(() => {
@@ -1685,12 +1685,13 @@ export const CombatBoard = React.memo(function CombatBoard({
                 promptTop: tight ? topInset + CHOICE_EDGE : Math.max(topInset + CHOICE_EDGE, over),
                 side: tight ? {
                     top: paying.y - content.y + paying.height / 2,
-                    width: paying.x - content.x - SIDE_EDGE * 2,
+                    ...besideCard(paying, content),
                 } : null,
             });
         });
         return () => { live = false; };
-    }, [askUid, hudBottom, topInset, bottomInset, choosing]);
+    // `screenW` and `screenH`: a turned or resized screen moves the room, so it is measured again.
+    }, [askUid, hudBottom, topInset, bottomInset, screenW, screenH, choosing]);
     const pick = ask ? discardPickVM(vm.hand, ask.uid, ask, ask.picked) : null;
     const spread = room ? handSpread(room, { width: HAND_CARD_W, height: HAND_CARD_H }, n) : null;
     const promptTop = room ? room.promptTop - room.dockTop : -CHOICE_PROMPT_RISE;
@@ -2079,7 +2080,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                             />
                         ))}
                     </View>
-                    {pick ? <DiscardPrompt title={pick.title} playedName={pick.playedName} top={promptTop} side={room?.side ? { top: room.side.top - room.dockTop, width: room.side.width } : null} onBack={discard.takeBack} /> : null}
+                    {pick ? <DiscardPrompt title={pick.title} playedName={pick.playedName} top={promptTop} side={room?.side ? { ...room.side, top: room.side.top - room.dockTop } : null} onBack={discard.takeBack} /> : null}
                 </View>
 
                 {/* footer dock — avatar · VITAE column · END. Dice are the

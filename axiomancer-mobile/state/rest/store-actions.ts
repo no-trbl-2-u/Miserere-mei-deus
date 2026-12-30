@@ -17,15 +17,18 @@ import {
     openRestVisit,
     visitorsFor,
     buildCombatDeck,
+    campUpgradeBarred,
     cancelRestChoiceUpgrade as engineCancelUpgrade,
     chooseRestChoiceOffer as engineChooseOffer,
     claimRestChoiceOutcome as engineClaim,
     createRestChoiceSession,
     DEFAULT_REST_SHELTER,
     mendHazardScar,
+    payCampPrice,
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
+    restByWardenBoots,
 } from '@mechanics';
 import type {
     Character,
@@ -90,8 +93,27 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
         deckCardIds: buildCombatDeck(player),
         description: options.description,
         dream: options.dream,
+        upgradeBarred: campUpgradeBarred(state),
     });
     store.setState({ rest: { session, arrival: options.arrival ?? null } });
+    return true;
+}
+
+/**
+ * The Warden's Boots: opens the used camp underfoot again, spending this map's
+ * rest and owing the next won fight's wage, and saves. The caller resolves the
+ * node to bring up the rest screen. False when the boots cannot here.
+ */
+export function openWardenCampAction(store: AppStore): boolean {
+    const state = store.getState() as unknown as GameState;
+    const next = restByWardenBoots(state);
+    if (next === state) return false;
+    store.setState({ boots: next.boots, world: next.world } as never);
+    try {
+        store.getState().save();
+    } catch {
+        // Persistence failures must not strand the player at the camp.
+    }
     return true;
 }
 
@@ -205,6 +227,8 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
         // Only the heal choice mends dying; an explicit undefined, because
         // the store's set() merges.
         ...(outcome.chosen === 'rest' ? { dying: undefined } : {}),
+        // A camp taken is the Sea Boots' price paid, whichever offer it was.
+        ...(campUpgradeBarred(state) ? { boots: payCampPrice(state).boots } : {}),
         rest: EMPTY_REST_SLICE,
         // A visited night closes its visit here, and `dying` stays as the answer left it.
         ...(visited ? { visitors: closeRestVisit(state, roster).visitors, dying: state.dying } : {}),
