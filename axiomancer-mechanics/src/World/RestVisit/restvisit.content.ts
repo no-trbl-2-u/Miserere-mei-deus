@@ -5,6 +5,7 @@
 
 import type { MapName } from '../map.library';
 import type { Visitor } from './restvisit.types';
+import { VILLAGE_VISITORS } from './restvisit.villages';
 
 export const RESTVISIT_TUNING = Object.freeze({
     /** A rest used once brings its own visitor. */
@@ -17,7 +18,9 @@ export const RESTVISIT_TUNING = Object.freeze({
     healChance: 0.75,
 });
 
-const VISITORS: Partial<Record<MapName, readonly Visitor[]>> = {};
+const VISITORS: Partial<Record<MapName, readonly Visitor[]>> = {
+    breakwater: VILLAGE_VISITORS,
+};
 
 /** The visitors of a map, empty where none are written. */
 export function visitorsFor(map: MapName): readonly Visitor[] {
