@@ -15,6 +15,13 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [ ] [bug] `boots.engine.ts`: the map does not mark a pair still standing where it was first found (347.4 residue, 2026-12-30)
+- category: bug
+- impact: 4
+- ease: 7
+- detail: spec 347 says "The map marks where a pair stands". `bootsMarks` reads `leftBoots` only, so the six laid road pairs show no mark until one has been swapped. Walking past the finding panel leaves nothing on the map to come back to.
+- next: `/iterate`: mark a laid source pair on a node the player has visited (not on unvisited nodes: the finding is made on arrival), with a test.
+
 ### [ ] [process] `claude.yml:28`: any comment that only quotes the Claude mention starts a Claude run with T's token (PR #2536, 2026-12-30)
 - category: process
 - impact: 7
@@ -58,6 +65,55 @@
 ## Top 5 findings (scored)
 
 ## Pending
+
+### [ ] [tests] `night-visit.NV1f.test.tsx:124`: A11 promises a chip for each change, but the test asserts only the VITAE chip and the remove-card… (PR #2557 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2557 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2557#issuecomment-8222001138). `axiomancer-mobile/state/e2e/night-visit.NV1f.test.tsx:124`: [tests] A11 promises a chip for each change, but the test asserts only the VITAE chip and the remove-card pick. The die, sale, buy, decline and upgrade-bead branches of `VisitPanel.tsx` are exercised by no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A12`: The ticked line names the 375-wide fit (a Chromium check, not a test), back-button blocking… (PR #2557 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2557 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2557#issuecomment-8222001138). `PR body:A12`: [tests] The ticked line names the 375-wide fit (a Chromium check, not a test), back-button blocking (asserted only as `selectHasAnyActiveSession` being true, with no hardware-back press) and screen-reader labels (only the three answer labels are checked). The remove-card, die, buy, decline and continue labels are unchecked.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `run-boots.ts:53`: `holdBoots` puts the run's pair back when a visitor hands over another, but the bots still pay for… (PR #2560 review, 2026-12-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2560 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2560#issuecomment-8222014511). `axiomancer-mobile/sim/run-boots.ts:53`: [control] `holdBoots` puts the run's pair back when a visitor hands over another, but the bots still pay for the handed pair (`buys` is true for boots sales; `results-boots.ts` debits in the same write), so `--boots` rows spend shillings on a pair taken off at once and the report's "Shillings at end" columns carry that cost undisclosed.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `sim-run.mjs:64`: The new flags `--no-visitors`, `--always-sleep`, `--walked-is-done`, `--boots` and their `tuningOf`… (PR #2560 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2560 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2560#issuecomment-8222014511). `scripts/sim-run.mjs:64`: [tests][a1:logic][a1:seams] The new flags `--no-visitors`, `--always-sleep`, `--walked-is-done`, `--boots` and their `tuningOf` mapping have no case in `scripts/sim-run.test.mjs` (unchanged, 25 passing cases cover only the old flags); `--boots` takes any string unchecked here.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `boots.ts:70`: `laid` is now true for quiet, gambler and lamplighter, but `docs/game-model.md` (~871, ~900) still… (PR #2560 review, 2026-12-30)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2560 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2560#issuecomment-8222014511). `axiomancer-mechanics/src/World/boots.ts:70`: [a3:seams] `laid` is now true for quiet, gambler and lamplighter, but `docs/game-model.md` (~871, ~900) still says no pair is `laid` and the Quiet Boots are read by no rule; the page was not updated.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A13`: The line promises "a dated report gives the numbers", but `run-visit.test.ts` never reads… (PR #2560 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2560 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2560#issuecomment-8222014511). `PR body:A13`: [tests] The line promises "a dated report gives the numbers", but `run-visit.test.ts` never reads `2026-12-30-night-visitors.md`; it proves only that runs end and visits are logged.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A14`: `run-boots.test.ts` proves the pair is worn at the end of each run; nothing checks the dated boots… (PR #2560 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2560 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2560#issuecomment-8222014511). `PR body:A14`: [tests] `run-boots.test.ts` proves the pair is worn at the end of each run; nothing checks the dated boots report or its "runs in each pair beside runs in none" columns.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [process] `game-model.md:870`: The boots section still says "None is `laid` yet" (870) and "The Quiet Boots' benefit and price are… (PR #2558 review, 2026-12-30)
 - category: process
