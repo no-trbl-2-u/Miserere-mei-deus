@@ -1,5 +1,5 @@
 /**
- * Night visitors (spec 348, A5): what an answer does to cards and shillings,
+ * Night visitors: what an answer does to cards and shillings,
  * and what happens instead when it cannot. Staged visitors, through the public
  * visit API.
  */
