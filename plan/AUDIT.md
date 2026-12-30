@@ -51,6 +51,20 @@
 
 ## Pending
 
+### [ ] [bug] `hazard-puzzle.copy.ts:72`: the puzzle's reward line promises XP while the Pass Boots pay none (347.3 residue, 2026-12-30)
+- category: bug
+- impact: 3
+- ease: 7
+- detail: `hazardPuzzleRouteReward` (:72) and the clear line (:122) say "XP and a find" whatever is worn; `hazardPaysXp` is false in the Pass Boots and no screen reads it. Only the outcome chip is dropped. No pair is laid yet, so no player sees it today.
+- next: `/iterate`: pass `hazardPaysXp` into the two presenters and drop "XP" when false, with a test.
+
+### [ ] [debt] state fixtures carry no boots, so no deep link shows a screen in a pair (347.3 residue, 2026-12-30)
+- category: debt
+- impact: 4
+- ease: 6
+- detail: `StateFixture` has no `boots` field. Checking the cache fee and the hazard ledger in the browser took a temporary source edit to the fixture boot.
+- next: `/iterate`: add an optional `boots` (the `BootsState` shape) to the fixture, validated and applied by the builder.
+
 ### [ ] [debt] `DiscardPicker.tsx:45`: `minWidth: 0` drops the 116 floor and `side.width` is never clamped in CombatBoard, so a staged… (PR #2537 review, 2026-12-30)
 - category: debt
 - impact: 5
