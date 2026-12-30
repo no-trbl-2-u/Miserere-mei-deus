@@ -42,6 +42,7 @@ import {
 import { DialogueTree, DialogueChoice } from '../NPCs/types';
 import { GameState } from './types';
 import { GameAction } from './actions.types';
+import type { BootsPairId } from '../World/boots';
 import { gameReducer, createNewGameState } from './game.reducer';
 import { GameEventEmitter, GameEvent, GameEventType } from './events';
 import { PersistenceAdapter } from './persistence/types';
@@ -85,6 +86,9 @@ const DURABLE_ACTIONS: ReadonlySet<GameAction['type']> = new Set<GameAction['typ
     'TURN_IN_QUEST_STEP', // Pays the step once: a reload must not lose the payout.
     'UNLOCK_CODEX_ENTRY', // Persist codex unlock immediately.
     'MARK_STORY_READ', // Persist the read mark.
+    'SWAP_BOOTS', // A reload must not put the old pair back on.
+    'WEAR_BOOTS',
+    'SPEND_BOOTS_USE', // A spent use stays spent across a reload.
 ]);
 
 /**
@@ -197,6 +201,13 @@ export interface GameActions {
      * Dispatches `PLAYER_DIED`; persists through DURABLE_ACTIONS.
      */
     playerDied: (cause: 'fight' | 'hazard') => 'revived' | 'run-over';
+    // ── Boots (`World/boots.ts`) ─────────────────────────────────────────────
+    /** Swaps the worn pair for the one standing on the current node. */
+    swapBoots: () => void;
+    /** A pair handed over: it goes on, the worn pair stays on this node. */
+    wearBoots: (pair: BootsPairId) => void;
+    /** Spends this map's once-a-map use of the worn pair. */
+    spendBootsUse: (pair: BootsPairId) => void;
     // ── Codex ────────────────────────────────────────────────────────────────
     /**
      * Append a codex entry id to `state.codex.unlockedEntries`
@@ -302,12 +313,13 @@ function logGameEventSanitized(event: GameEvent): void {
  * `labyrinth` is the Aporia's durable progress, and with it an open
  * visit's way back; it is absent until the player first
  * enters, so saves from before then are unchanged. `runLog` is left out the
- * same way while the state has none, and so are `owedCardReward`, `unpaidAnvil` and `visitors`.
+ * same way while the state has none, and so are `owedCardReward`, `unpaidAnvil`,
+ * `visitors` and `boots`.
  */
 function durableSlice(next: GameState): GameState {
     const {
         version, runId, player, world, quests, flags,
-        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, visitors,
+        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, visitors, boots,
     } = next;
     return {
         version, runId, player, world, quests, flags,
@@ -319,6 +331,7 @@ function durableSlice(next: GameState): GameState {
         ...(owedCardReward ? { owedCardReward } : {}),
         ...(unpaidAnvil ? { unpaidAnvil } : {}),
         ...(visitors ? { visitors } : {}),
+        ...(boots ? { boots } : {}),
     };
 }
 
@@ -523,6 +536,19 @@ export function createGameStore(
                 const wasDying = get().dying === true;
                 dispatch({ type: 'PLAYER_DIED', payload: { cause } });
                 return wasDying ? 'run-over' : 'revived';
+            },
+
+            // ── Boots ────────────────────────────────────────────────────────
+            swapBoots() {
+                dispatch({ type: 'SWAP_BOOTS' });
+            },
+
+            wearBoots(pair) {
+                dispatch({ type: 'WEAR_BOOTS', payload: { pair } });
+            },
+
+            spendBootsUse(pair) {
+                dispatch({ type: 'SPEND_BOOTS_USE', payload: { pair } });
             },
 
             // ── Codex ────────────────────────────────────────────────────────
