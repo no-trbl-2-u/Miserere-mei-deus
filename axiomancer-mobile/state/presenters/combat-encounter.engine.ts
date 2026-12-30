@@ -1369,7 +1369,7 @@ function enemyPane(state: CombatEncounterState, seen: SeenDangerNames, unread: b
         hpPct: e.maxHealth > 0 ? Math.max(0, e.health) / e.maxHealth : 0,
         effects: [...chips(e.effects), ...programChips(state), ...weatherChips(state, 'enemy'), ...enemyWordChips(state, 'enemy'), ...armedChips(state, 'enemy')],
         intent: intentVM(state, seen, unread),
-        holding: (state.enemyWords?.ward ?? 0) > 0 ? holdingLine(state.enemyWords?.unbroken) : null,
+        holding: !unread && (state.enemyWords?.ward ?? 0) > 0 ? holdingLine(state.enemyWords?.unbroken) : null,
         stagesEntered: (state.stagesEntered ?? []).length,
         pendingDot: lethality.pendingDot,
         roundsToKill: lethality.roundsToKill,

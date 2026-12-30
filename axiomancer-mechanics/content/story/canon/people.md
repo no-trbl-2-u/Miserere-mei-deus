@@ -221,6 +221,26 @@ the cast is in the overview's cast tables.
   What it is, and what it does awake, is not decided (`open.md`,
   `act1-ending.md`).
 
+## The boots
+
+- **What they are.** Nine pairs on the road, each off someone who lost them
+  (spec 347). None is a piece of the Lamp and none touches it.
+- **The owners, who are not named.** A drowned man, whose boots a child
+  chalked a name on (the moored ship, `bw-h5`). One who was turned back at the
+  high pass for want of the toll (`bw-p3`). Someone of a house with a sick
+  child in it (the riverbank, `bw-m3`). The warden of the ruined tower, who sat
+  down by the cradle and did not get up (`cw-2`). A man who could not pay the
+  morning fee at the west cave (`cw-6`). A carrier who knew every door on the
+  coast road (the hermit's hut, `cw-13`). A shepherd (the fold, `bc-4`). One
+  who lost them on a wager (the Stakeholder holds them; spec 348). A
+  lamplighter (the Night-Seller holds them; spec 348).
+- **The shoes on the step** of the rock chapel (`cw-16`) are the Collier's
+  daughter's (Overview, Chapter 2). They are too small for the penitent. They
+  are not a tenth pair.
+- **What is not decided.** How the carrier's boots came to the hermit's hut,
+  who left the felt soles on the bank, how the Night-Seller had a
+  lamplighter's boots.
+
 ## The night visitors named by place
 
 Added by spec 348 (T, 2026-12-30). Each comes while the penitent sleeps. None

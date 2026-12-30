@@ -1,5 +1,5 @@
 /** Pass, Warden's and Patron's Boots on a hazard, a camp, a wage and a cache. */
-import { describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
 import {
     createGameStore, createNewGameState, nullAdapter, resolveMapEvent, claimHazardPuzzleOutcome,
     createLootCacheChoiceSession, chooseLootCacheChoiceOffer, takeBothLootCacheOffers,
@@ -8,6 +8,10 @@ import {
     type BootsId, type GameState, type HazardOutcome, type HazardPuzzleOutcome,
 } from '../..';
 import { FloatEye } from '../../Enemy/enemy.library';
+import { getRng, setRng, setSeed } from '../../Utils/rng';
+
+const originalRng = getRng();
+afterAll(() => setRng(originalRng));
 
 const wearing = (worn: BootsId, nodeId?: string): GameState => {
     const base = createNewGameState({ characterId: 'the-chosen' });
@@ -108,6 +112,29 @@ describe("Warden's Boots (A7)", () => {
         const paid = winAFight(store);
         expect(paid.shillings).toBeGreaterThan(0);
         expect(store.getState().player.currency).toBe(purse + paid.shillings);
+    });
+});
+
+describe("Warden's Boots on a spared foe (A7)", () => {
+    const spareShillings = (unpaidWins: number) => {
+        const paid: number[] = [];
+        for (let seed = 0; seed < 40; seed++) {
+            setSeed(`spare-${seed}`);
+            const state = wearing('own');
+            const store = createGameStore(nullAdapter, { ...state, boots: { ...state.boots!, unpaidWins } });
+            store.getState().startCombat(FloatEye);
+            const report = store.getState().endCombat('victory', undefined, { spared: true });
+            if (report.spareReward?.kind !== 'shillings') continue;
+            expect(store.getState().player.currency).toBe(50 + report.shillings + report.spareReward.amount);
+            paid.push(report.shillings + report.spareReward.amount);
+        }
+        expect(paid.length).toBeGreaterThan(0);
+        return paid;
+    };
+
+    it("the Spare table's shillings are forfeit with the wage", () => {
+        expect(spareShillings(1).every((n) => n === 0)).toBe(true);
+        expect(spareShillings(0).every((n) => n > 0)).toBe(true);
     });
 });
 

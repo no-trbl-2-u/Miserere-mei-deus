@@ -19,6 +19,7 @@ import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { StyleSheet, View } from 'react-native';
 
 import {
+    hazardPaysXp,
     activeHazardPuzzleUnlocks,
     confirmHazardPuzzle,
     createHazardPuzzleSession,
@@ -114,6 +115,7 @@ export function HazardPuzzleDemo({
 }: HazardPuzzleDemoProps) {
     const actions = useGameActions();
     const baseStats = useGameState((s) => s.player.baseStats);
+    const paysXp = useGameState((s) => hazardPaysXp(s));
     const [picked, setPicked] = useState<HazardPuzzleLayout | null>(() => findLayout(initialId));
     const [play, setPlay] = useState<Play | null>(null);
     const [outcome, setOutcome] = useState<HazardPuzzleOutcomeVM | null>(null);
@@ -273,7 +275,7 @@ export function HazardPuzzleDemo({
                 />
                 <View style={styles.surface}>
                     <RouteSelect
-                        vm={selectHazardPuzzleRouteSelectVM(picked, unlocks)}
+                        vm={selectHazardPuzzleRouteSelectVM(picked, unlocks, paysXp)}
                         onPick={(route) => start(picked, route)}
                         onInspect={setDetailCard}
                     />
