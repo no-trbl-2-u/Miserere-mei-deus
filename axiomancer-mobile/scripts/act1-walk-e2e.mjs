@@ -177,6 +177,29 @@ async function tap(page, testId) {
     return true
 }
 
+/** Taps the first visible test id that starts with `prefix`. */
+async function tapPrefix(page, prefix) {
+    const el = page.locator(`[data-testid^="${prefix}"]`).first()
+    if (!(await el.count())) return false
+    if (!(await el.isVisible().catch(() => false))) return false
+    await el.click({ timeout: 3000, force: true }).catch(() => {})
+    return true
+}
+
+/** Holds a hold-to-confirm control down, as a player does, and lets go. */
+async function holdTap(page, testId) {
+    const el = page.getByTestId(testId).first()
+    if (!(await el.count())) return false
+    if (!(await el.isVisible().catch(() => false))) return false
+    const box = await el.boundingBox()
+    if (!box) return false
+    await page.mouse.move(box.x + box.width / 2, box.y + box.height / 2)
+    await page.mouse.down()
+    await sleep(1800)
+    await page.mouse.up()
+    return true
+}
+
 async function waitFor(page, testId, what, timeout = 15000) {
     await page
         .getByTestId(testId)
@@ -382,13 +405,26 @@ const RESOLVERS = {
     async none() {
         return 'screen'
     },
+    // A night may bring a visitor (World/RestVisit): the visit panel answers
+    // first, its picks (a card, a die, a removal, a sale, an upgrade) are taken
+    // as a player would, and only then does the rest outcome's claim appear.
     async rest(page, nodeId) {
         await expectPath(page, '/rest', nodeId)
         await waitFor(page, 'rest-choice-offer-rest', `${nodeId} rest`)
         await page.getByTestId('rest-choice-offer-rest').first().click({ force: true })
-        await waitFor(page, 'rest-claim', `${nodeId} rest outcome`)
-        await tap(page, 'rest-claim')
-        return 'screen'
+        const until = Date.now() + 15000
+        while (Date.now() < until) {
+            if (await tap(page, 'rest-claim')) return 'screen'
+            if (await tapPrefix(page, 'visit-answer-')) { await sleep(300); continue }
+            if (await tapPrefix(page, 'visit-die-')) { await sleep(300); continue }
+            if (await tap(page, 'visit-remove-stop')) { await sleep(300); continue }
+            if (await tap(page, 'visit-decline')) { await sleep(300); continue }
+            if (await tap(page, 'visit-continue')) { await sleep(300); continue }
+            if (await tap(page, 'combat-reward-skip')) { await sleep(300); continue }
+            if (await holdTap(page, 'card-upgrade-hold')) { await sleep(300); continue }
+            await sleep(250)
+        }
+        fail(`${nodeId} rest outcome: \`rest-claim\` never appeared (at ${pathname(page)})`)
     },
     // A village: the hub opens, the Anvil counter opens /blacksmith, leaving
     // the anvil unchanged lands back on the hub, and TAKE THE ROAD ends the visit.
