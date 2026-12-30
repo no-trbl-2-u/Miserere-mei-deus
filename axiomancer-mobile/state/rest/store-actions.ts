@@ -17,11 +17,9 @@ import {
     cancelRestChoiceUpgrade as engineCancelUpgrade,
     chooseRestChoiceOffer as engineChooseOffer,
     claimRestChoiceOutcome as engineClaim,
-    closeRestVisit,
     createRestChoiceSession,
     DEFAULT_REST_SHELTER,
     mendHazardScar,
-    openRestVisit,
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
@@ -198,10 +196,6 @@ function settleNight(
     let player: Character = state.player;
     const visited = night.visitors?.open !== undefined;
     const heals = night.chosen === 'rest' && !visited;
-
-    const visited = state.visitors?.open;
-    const roster = visitorsFor(state.world.currentMap.name);
-    if (visited && !visited.answered && openRestVisit(state, roster)) return NOOP_CLAIM;
 
     // An `upgrade` swaps exactly one owned copy for its upgraded id; the
     // other copies stay as they were.

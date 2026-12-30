@@ -48,7 +48,7 @@ const MOBILE = path.join(ROOT, 'axiomancer-mobile')
 /** The sim's jest config with the experience recorder added (`scripts/sim-xp/`). */
 export const JEST_CONFIG = path.join(ROOT, 'scripts', 'sim-xp', 'jest.config.cjs')
 
-export const USAGE = 'usage: npm run sim:run -- --policy <id|a,b|lanes> [--runs <n>] [--seed <s>] [--json] [--post] [--breaks <file>] [--ledger <file>]\n       tuning (never with --post): [--shillings <n>] [--boss-level <n>] [--start-relic <id>]... [--no-relic-stats] [--fight <policy>] [--no-anvil] [--no-guard]\n       npm run sim:run -- --compare [--runs <n>] [--seed <s>]   (spare-all against finish-all)'
+export const USAGE = 'usage: npm run sim:run -- --policy <id|a,b|lanes> [--runs <n>] [--seed <s>] [--json] [--post] [--breaks <file>] [--ledger <file>]\n       tuning (never with --post): [--shillings <n>] [--boss-level <n>] [--start-relic <id>]... [--no-relic-stats] [--fight <policy>] [--no-anvil] [--no-guard] [--no-visitors] [--always-sleep]\n       npm run sim:run -- --compare [--runs <n>] [--seed <s>]   (spare-all against finish-all)'
 
 /** One batch posts at most this many bytes (A13). */
 export const POST_BATCH_CAP_BYTES = 25 * 1024 * 1024
@@ -64,6 +64,8 @@ export function parseArgs(argv) {
     if (arg === '--no-relic-stats') { opts.noRelicStats = true; continue }
     if (arg === '--no-anvil') { opts.noAnvil = true; continue }
     if (arg === '--no-guard') { opts.noGuard = true; continue }
+    if (arg === '--no-visitors') { opts.noVisitors = true; continue }
+    if (arg === '--always-sleep') { opts.alwaysSleep = true; continue }
     if (arg === '--help' || arg === '-h') { opts.help = true; continue }
     const m = /^--(policy|runs|seed|breaks|ledger|shillings|boss-level|start-relic|fight)(?:=(.*))?$/.exec(arg)
     if (!m) throw new Error(`unknown argument '${arg}'`)
@@ -195,6 +197,8 @@ export function tuningOf(opts) {
     ...(opts.fight !== undefined ? { fight: opts.fight } : {}),
     ...(opts.noAnvil ? { noAnvil: true } : {}),
     ...(opts.noGuard ? { noGuard: true } : {}),
+    ...(opts.noVisitors ? { noVisitors: true } : {}),
+    ...(opts.alwaysSleep ? { alwaysSleep: true } : {}),
   }
   return Object.keys(tuning).length > 0 ? tuning : null
 }

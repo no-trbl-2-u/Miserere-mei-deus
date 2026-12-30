@@ -40,7 +40,6 @@ import {
     moveToNode,
     openHostedPlace,
     retreatFromArrival,
-    openVisitFight,
     revealAdjacent,
     STARTING_CARD_IDS,
     legalMovesFrom,
@@ -280,13 +279,6 @@ export interface AppActions {
      */
     beginHazardEncounter: () => Enemy | null;
     /** Stages the fight a night visitor left owed (`visitors.fight`), or returns null. */
-    beginVisitFight: () => Enemy | null;
-    /**
-     * Stage the fight a night visitor started (`visitors.fight`), once the
-     * night is claimed and its visit closed. The night is saved first; the
-     * fight stays owed until it ends, so a reload stages it again. Returns the
-     * staged foe, or null when there is nothing to stage.
-     */
     beginVisitFight: () => Enemy | null;
     /**
      * Engine `endCombat` bridge. The live hazard encounter applies its
@@ -864,21 +856,15 @@ export function createAppActions(store: AppStore): AppActions {
         },
         beginVisitFight: () => {
             const state = store.getState() as unknown as GameState;
-            if (state.currentEncounter || state.visitors?.open) return null;
             const enemy = openVisitFight(state);
-            if (!enemy) return null;
-            try {
-                store.getState().save();
-            } catch {
-                /* persistence must not block the fight */
-            }
+            if (!enemy || state.currentEncounter) return null;
             ensureStarterCards(store);
-            clearEventSlice(store);
+            // A normal foe: it takes the same live-fight VITAE as a map's.
             const hpMultiplier = encounterEnemyHpMultiplier(store.getState().player.level);
-            const scaledEnemy = withScaledEnemyHp(enemy, hpMultiplier);
-            store.getState().startCombat(scaledEnemy);
-            recordFightStart(store, scaledEnemy, hpMultiplier);
-            return scaledEnemy;
+            const scaled = withScaledEnemyHp(enemy, hpMultiplier);
+            store.getState().startCombat(scaled);
+            recordFightStart(store, scaled, hpMultiplier);
+            return scaled;
         },
         endCombat: (outcome) => {
             // Cross-combat resource carry is engine-owned (the reducer's
@@ -1874,8 +1860,6 @@ function fleeEncounterAction(store: AppStore): void {
  *, so the way past the fight stays shut.
  */
 function answerArrivalAction(store: AppStore): void {
-    // A night visitor's fight owes no arrival: withdrawing sends the player nowhere.
-    if ((store.getState() as unknown as GameState).visitors?.fight) return;
     const answered = retreatFromArrival(store.getState() as unknown as GameState);
     store.setState({ world: answered.world });
 }

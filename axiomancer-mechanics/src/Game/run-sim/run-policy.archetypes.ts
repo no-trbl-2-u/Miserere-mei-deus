@@ -26,6 +26,7 @@
  * never a card id, so a new card in a lane is picked up with no edit.
  */
 
+import { alwaysAnswer, anyAnswer, pickByTaste } from './run-policy.visit';
 import { CHARACTER_GREY_DECK } from '../../Character/roster';
 import type { CombatSimPolicy } from '../../Combat/combat.sim-policies';
 import { greedyAnvil } from './run-policy.anvil';
@@ -48,6 +49,8 @@ export interface ArchetypeSpec {
     readonly description: string;
     /** The share of max VITAE under which it rests and walks away from elites. */
     readonly restBelow: number;
+    /** How it meets a night visitor. */
+    readonly answerVisit: RunPolicy['answerVisit'];
 }
 
 /** The deck size under which a bot has nothing more removed: the size of a character's dealt deck. */
@@ -164,6 +167,22 @@ export function archetypePolicy(spec: ArchetypeSpec): RunPolicy {
             }
             return { offer: 'rest' };
         },
+        answerVisit: spec.answerVisit,
+        pickInVisit: pickByTaste({
+            // Removes off its lane and takes or upgrades in it.
+            card: (ctx) => {
+                const offered = ctx.cardIds ?? [];
+                if (ctx.kind === 'remove-card') return offLaneRemovals(k, offered, ctx.deck.length, 1)[0];
+                if (ctx.kind === 'free-card') return offered.find(id => inLane(k, id)) ?? bestLaneOffer(k, offered) ?? undefined;
+                return offered.find(id => inLane(k, id)) ?? offered[0];
+            },
+            die: laneStat(spec.laneId),
+            buys: (ctx) => {
+                if (ctx.kind !== 'equipment' || ctx.itemId === undefined) return true;
+                const lane = itemLaneId(ctx.itemId);
+                return lane === undefined || lane === spec.laneId;
+            },
+        }),
         chooseCacheOffer: (ctx) =>
             (bestLaneOffer(k, [ctx.cardCandidate]) !== null || ctx.itemIds.length === 0 ? 'card' : 'item'),
         visitAnvil: (ctx) => greedyAnvil(ctx, { inLane: id => inLane(k, id), firstColor: laneStat(spec.laneId) }),
@@ -202,6 +221,7 @@ export function archetypePolicy(spec: ArchetypeSpec): RunPolicy {
 /** Blood Price: pays in its own blood, so it keeps more VITAE in hand before it rests. */
 export const BLOOD_PRICE_POLICY = archetypePolicy({
     laneId: 'blood-price',
+    answerVisit: alwaysAnswer('attack'),
     description: 'Builds Blood Price: its lane\'s cards first, SACRIFICE when a signature pays it back.',
     restBelow: 0.5,
 });
@@ -209,6 +229,7 @@ export const BLOOD_PRICE_POLICY = archetypePolicy({
 /** The Defender: holds the line, so it presses on lower. */
 export const DEFENDER_POLICY = archetypePolicy({
     laneId: 'defender',
+    answerVisit: alwaysAnswer('rest'),
     description: 'Builds the Defender: its lane\'s cards first, a guard up against every ATTACK and DANGER.',
     restBelow: 0.35,
 });
@@ -216,6 +237,7 @@ export const DEFENDER_POLICY = archetypePolicy({
 /** The Merciful: plays its mercy lines first, casts The Open Hand, and spares. */
 export const MERCIFUL_POLICY = archetypePolicy({
     laneId: 'merciful',
+    answerVisit: alwaysAnswer('greet'),
     description: 'Builds the Merciful: its lane\'s cards first, mercy lines first in a fight, and it spares.',
     restBelow: 0.4,
 });
@@ -223,6 +245,7 @@ export const MERCIFUL_POLICY = archetypePolicy({
 /** The Elementalist: burns itself to burn the foe, so it rests early. */
 export const ELEMENTALIST_POLICY = archetypePolicy({
     laneId: 'elementalist',
+    answerVisit: anyAnswer,
     description: 'Builds the Elementalist: its lane\'s cards first, its elements chained, no self-burn that ends it.',
     restBelow: 0.45,
 });

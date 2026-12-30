@@ -53,6 +53,7 @@ import {
     resolveTravel,
     resolveVillage,
 } from './run-screens';
+import { resolveVisit, type VisitRecord } from './run-visit';
 import { detailOf, questFindings, tapRunEvents, type EventTap, type RunFinding } from './run-breaks';
 import { RunCrashError, RunStuckError, stuck, stuckStateOf } from './run-stuck';
 
@@ -81,6 +82,10 @@ export interface RunResult {
     /** The XP into the level at the end, and the shillings held then. */
     readonly experience: number;
     readonly currency: number;
+    /** Nights slept where someone could come. */
+    readonly nightsSlept: number;
+    /** Every night someone came. */
+    readonly visits: readonly VisitRecord[];
     /** Node arrivals the run resolved. */
     readonly nodesResolved: number;
     readonly steps: number;
@@ -124,6 +129,8 @@ interface Tally {
     fled: Map<string, number>;
     /** What the won fights paid and what the mercy checks did. */
     mercy: MercyLedger;
+    /** The nights someone came. */
+    visits: VisitRecord[];
     /** How the last fight with the boss went. */
     boss: BossLedger;
     /** The last state seen alive, for a run-over's summary. */
@@ -251,6 +258,14 @@ function step(store: AppStore, actions: AppActions, policy: RunPolicy, tally: Ta
     if (resolveItemReward(store, policy)) return;
     if ((s.quest?.cardOffers.length ?? 0) > 0 && resolveQuest(store, actions, policy)) return;
     if (resolveHazard(store, actions, policy, tally.hazard)) return;
+    // The visit panel stands in front of the rest and the village; its fight comes before the road.
+    if (resolveVisit(store, actions, policy, tally.visits)) return;
+    if ((s as unknown as GameState).visitors?.fight && !s.currentEncounter && actions.beginVisitFight()) {
+        const result = playFight(store, actions, policy, tally.fled, tally.mercy, tally.boss);
+        if (result === null) throw stuck('a visitor\'s fight was owed but would not stage', s, n);
+        tally.fights[result]++;
+        return;
+    }
     if (resolveRest(store, actions, policy)) return;
     if (resolveCache(store, actions, policy)) return;
     if (s.blacksmith?.session) {
@@ -311,6 +326,8 @@ function summarize(
         mercy: { ...tally.mercy, table: { ...tally.mercy.table } },
         experience: game.player.experience,
         currency: game.player.currency,
+        nightsSlept: (end as unknown as GameState).visitors?.nights ?? 0,
+        visits: [...tally.visits],
         nodesResolved: tally.nodesResolved,
         steps,
         deckByLane: deckByLane(end),
@@ -363,6 +380,7 @@ function playOn(store: AppStore, tap: EventTap, options: PlayRunOptions, maxStep
             fled: new Map(),
             mercy: emptyMercyLedger(),
             boss: emptyBossLedger(),
+            visits: [],
             alive: store.getState(),
             owed: null,
             findings: [],
