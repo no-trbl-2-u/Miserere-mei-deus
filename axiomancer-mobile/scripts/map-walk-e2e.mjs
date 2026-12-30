@@ -244,7 +244,7 @@ async function travelTo(page, nodeId) {
 
 async function expectHere(page, nodeId) {
     const label = await nodeLabel(page, nodeId)
-    if (!label || !/here/.test(label)) fail(`expected to stand on ${nodeId}, its label reads "${label}"`)
+    if (!label || !/, here(?:,|$)/.test(label)) fail(`expected to stand on ${nodeId}, its label reads "${label}"`)
 }
 
 /**
@@ -257,7 +257,7 @@ async function walkBack(page, nodeId) {
     if (!label || !/a road back/.test(label)) fail(`node-${nodeId} is not a road back (label: "${label}")`)
     await page.evaluate((id) => document.querySelector(`[data-testid="node-${id}"]`).click(), nodeId)
     for (let i = 0; i < 20; i++) {
-        if (/here/.test((await nodeLabel(page, nodeId)) ?? '')) break
+        if (/, here(?:,|$)/.test((await nodeLabel(page, nodeId)) ?? '')) break
         await sleep(150)
     }
     await expectHere(page, nodeId)

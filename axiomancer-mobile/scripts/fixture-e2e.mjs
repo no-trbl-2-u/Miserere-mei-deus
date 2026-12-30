@@ -134,7 +134,7 @@ async function expectLiveNode(page, nodeId, label) {
     const node = page.getByTestId(`node-${nodeId}`)
     await node.waitFor({ state: 'visible', timeout: 20000 }).catch(() => fail(`${label}: node-${nodeId} never rendered`))
     const aria = await node.getAttribute('aria-label')
-    if (!aria || !aria.includes('here')) fail(`${label}: node-${nodeId} is not the live node (aria-label: ${aria})`)
+    if (!aria || !/, here(?:,|$)/.test(aria)) fail(`${label}: node-${nodeId} is not the live node (aria-label: ${aria})`)
     log(`${label}: node-${nodeId} is the live node ✔`)
 }
 
@@ -201,7 +201,7 @@ async function caseUnknownIdFallback(browser, baseUrl) {
         if (text.length === 0) fail('C (unknown id): the app rendered nothing')
         const bwK1 = page.getByTestId('node-bw-k1')
         const aria = (await bwK1.count()) > 0 ? await bwK1.first().getAttribute('aria-label') : null
-        if (aria && aria.includes('here')) fail(`C (unknown id): a fixture was applied (bw-k1 aria-label: ${aria})`)
+        if (aria && /, here(?:,|$)/.test(aria)) fail(`C (unknown id): a fixture was applied (bw-k1 aria-label: ${aria})`)
         log('C (unknown id → fresh game): request ignored, app painted, no crash ✔')
     } finally {
         await context.close()

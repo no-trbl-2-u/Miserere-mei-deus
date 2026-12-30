@@ -270,7 +270,7 @@ async function travelTo(page, nodeId, { playScene = true } = {}) {
 
 async function expectHere(page, nodeId) {
     const label = await nodeLabel(page, nodeId)
-    if (!label || !/here/.test(label)) fail(`expected to stand on ${nodeId}, its label reads "${label}"`)
+    if (!label || !/, here(?:,|$)/.test(label)) fail(`expected to stand on ${nodeId}, its label reads "${label}"`)
 }
 
 /**
@@ -288,7 +288,7 @@ async function walkBack(page, nodeId, { takePassage = false } = {}) {
     await page.evaluate((id) => document.querySelector(`[data-testid="node-${id}"]`).click(), nodeId)
     let confirmed = false
     for (let i = 0; i < 20; i++) {
-        if (/here/.test((await nodeLabel(page, nodeId)) ?? '')) break
+        if (/, here(?:,|$)/.test((await nodeLabel(page, nodeId)) ?? '')) break
         if (await page.getByTestId('node-confirm-go').count()) {
             await page.evaluate(() => document.querySelector('[data-testid="node-confirm-go"]').click())
             confirmed = true
