@@ -8,6 +8,7 @@
 
 - **T, 2026-12-29** (attended): "Dead Man's Boots. Plot this as an anytime spec. This is a really cool idea." The text is the proposal "Dead Men's Boots" on T's page of that day.
 - **T, 2026-12-29**, asked whether boots are armor: a slot of their own, a fourth thing to wear.
+- **T, 2026-12-30**, on #2525's calls: "two of the boots are dropped by the repeatable visitors in chapter 1. (each repeatable place has their own repeatable visitors)". "The boots shouldn't add any stats, only QoL trade offs. Create an artifact with 15 proposals for boots and I'll pick 5." The fifteen are at https://claude.ai/artifact/EPSWkhZeYE23Y8SF6iBHfD (private to T).
 - D88 and D99: content is built only from a brief T approved. This spec is that brief once T merges it. Ruling 7 (`story-overview.md`): the Lamp's pieces stay story only, and no pair touches one. Ruling 12: a child's death is named, never shown. P2 (`identity/principles.md`) is not touched: no pair acts in a fight.
 - Prior art: UNGROUNDED. `kb-query` found nothing for boots that change map travel.
 
@@ -22,13 +23,16 @@
 
 ### Wearing them
 
+- **No pair adds a stat** (T, 2026-12-30). Each is one convenience and one price.
 - A run starts in the penitent's own boots, which do nothing.
-- Boots are their own slot, not a satchel item: one pair worn, never carried. They never drop, are never sold but for the Red Boots, count toward no lane set, and change no fight.
+- Boots are their own slot, not a satchel item: one pair worn, never carried. They never drop, count toward no lane set, and change no fight.
 - Taking a pair is free and is asked beside the stop's own event. The pair you had on stays there. The map marks where a pair stands; walking back lets you change again.
 - "Once a map" counts for each pair and map, and swapping pairs does not refill it.
 - A new run starts over. An older save loads in its own boots.
 
 ### The five pairs
+
+**PLACEHOLDER until T picks five of the fifteen.** Nothing in this table is built before then: 347.2, 347.3 and 347.4 are Held for the pick, which rewrites the table and those chunks. Two of the five come from the harbour town's and the manor's own visitors (spec 348); three lie on the road.
 
 | Pair | Where | What it does | Its price |
 |---|---|---|---|
@@ -42,9 +46,9 @@
 - **Sea Boots** work on a normal foe's node only: never an elite, a lord, or a node that holds its road. The player stands on the node, its roads read as open from there, and it can still be fought by walking back in. It pays nothing and counts for no quest.
 - **Red Boots** read a column as `location[0]`. They never pass a shut gate, a held road or a lord, and never land on a lord or a sealed door. The stops climbed over stay unvisited.
 - **Warden's Boots** give a whole rest: heal or upgrade, the scar, the elites that come back.
-- Numbers and names are the proposal's. **[T to confirm #1]** Default: ship them as above, and let the measuring chunk say what to change.
-- Two pairs lie on the Breakwater, where ruling 10 keeps the mechanics as built. **[T to confirm #2]** Default: allowed. The quest chain and both gates do not change, and no pair opens either.
-- **[T to confirm #3]** Default: Mags Prowse still has Red Boots' boots, not only the rope. This is new canon.
+- Confirmed by T (2026-12-30): two pairs come from Chapter 1's repeatable visitors, one in each village (#1).
+- Confirmed by T (2026-12-30): no stats, and T picks five from fifteen (#2). Prices ship as the pick has them, and the measuring chunk says what to change. The quest chain and both gates do not change, and no pair opens either.
+- **[T to confirm #3]** Only if Red Boots are picked. Default: Mags Prowse still has Red Boots' boots, not only the rope. This is new canon.
 
 ### On screen
 
@@ -68,7 +72,7 @@ Five findings, five last lines and the chapel step: eleven lines, drafted with `
 - **A6** Pass Boots make one failed hazard a map cost nothing, on both hazard boards, and no hazard pays XP while they are worn.
 - **A7** Warden's Boots open a used rest again once a map, and the next won fight pays no wage.
 - **A8** Patron's Boots give both offers for 10 shillings, and one offer when the purse is short; the cache's title is true in both cases.
-- **A9** Each pair is offered at its node beside that node's own event, and Red Boots cost 25 shillings.
+- **A9** The three road pairs are each offered at their node beside that node's own event; the two visitor pairs come only from their visitor.
 - **A10** The map shows the worn pair, the pairs left behind and the stops where the pair can act.
 - **A11** Using a pair asks first and names its price and what is missed.
 - **A12** The defeat screen names the worn pair's owner, and the chapel shoes can be stooped to and change nothing.
@@ -78,7 +82,7 @@ Five findings, five last lines and the chapel step: eleven lines, drafted with `
 
 ## Open questions
 
-Three, each with its default above: the numbers (#1), two pairs on the Breakwater (#2), Mags Prowse's stock (#3).
+The five pairs wait for T's pick. Mags Prowse's stock (#3) has its default above.
 
 ## Chunks
 
@@ -86,16 +90,16 @@ Measure: 15 open · 0 closed · next A16
 
 - [ ] **347.1** Boots: one pair worn, the old pair left behind · M · closes A1, A2, A3 · needs —
   - alias: BT1a
-  - The run's worn pair, the pairs left on nodes and the once-a-map uses, all optional save fields; the swap; the five pairs as data; the mobile gate.
+  - The run's worn pair, the pairs left on nodes and the once-a-map uses, all optional save fields; the swap; test pairs only, until T's pick; the mobile gate.
 - [ ] **347.2** Sea Boots and Red Boots move you · M · closes A4, A5 · needs 347.1
   - alias: BT1b
-  - `World/roads.ts` and the arrival rule. Test on the Breakwater's held roads and the Deep's columns. Rules change: T merges.
+  - Held for T's pick; A4 and A5 are rewritten to the picked pairs. `World/roads.ts` and the arrival rule. Test on the Breakwater's held roads and the Deep's columns. Rules change: T merges.
 - [ ] **347.3** Pass, Warden's and Patron's Boots · M · closes A6, A7, A8 · needs 347.1
   - alias: BT1c
-  - The hazard, rest and cache engines, and the wage. Both hazard boards. Rules change: T merges.
+  - Held for T's pick; A6 to A8 are rewritten to the picked pairs. The hazard, rest and cache engines, and the wage. Both hazard boards. Rules change: T merges.
 - [ ] **347.4** The pairs on the road, and their lines · M · closes A9, A13 · needs 347.1
   - alias: BT1d
-  - The five nodes, the finding panel, Mags Prowse's sale, the canon entry. Content: T merges.
+  - Held for T's pick. The three road nodes, the finding panel, the canon entry. Content: T merges.
 - [ ] **347.5** The map shows the boots, and asks before using them · M · closes A10, A11 · needs 347.2, 347.3, 347.4
   - alias: BT1e
   - Small marks drawn from what is in the tree; a `NEEDS_T` row for painted icons.
