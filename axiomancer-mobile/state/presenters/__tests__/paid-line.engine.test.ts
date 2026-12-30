@@ -81,11 +81,13 @@ describe('paidLineFit', () => {
 
         it('only a line that would be cut goes smaller, and it is then whole at the largest size that is', () => {
             let shrunk = 0;
+            let capped = 0;
             for (const card of cardLibrary) {
                 const line = paidFaceLine(card, lookupEffect);
                 const estimate = [10, 9, 8].find((z) => paidLineRows(line, z, paidLineRoom(HAND_W, LEAD)) <= PAID_LINE_ROWS) ?? PAID_LINE_FLOOR;
                 const { size, cap } = handFit(line);
                 if (cap) {
+                    capped += 1;
                     // The fourth row, a REFLECT line's alone.
                     expect(line).toMatch(/REFLECT \d+% for \d+ turns/);
                     expect(printed(line, size)).toBeLessThanOrEqual(cap);
@@ -99,6 +101,11 @@ describe('paidLineFit', () => {
                 expect(printed(line, size + 0.5)).toBeGreaterThan(PAID_LINE_ROWS);
             }
             expect(shrunk).toBeGreaterThan(0);
+            expect(capped).toBeGreaterThan(0);
+        });
+
+        it('a REFLECT line still cut in three rows stands a fourth', () => {
+            expect(handFit(lineOf('Riposte'))).toEqual({ size: 8.5, rows: 4, cap: 4 });
         });
     });
 
