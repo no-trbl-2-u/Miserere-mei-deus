@@ -17,6 +17,7 @@ import {
 
 import RestScreen from '@/app/rest';
 import { createAppActions } from '@/state/actions';
+import { skipCurrentEvent } from '@/state/dev/skip-event';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { selectHasAnyActiveSession, selectOpenSessionRoute } from '@/state/presenters/navigation.engine';
 import { selectRestVM } from '@/state/presenters/rest.engine';
@@ -155,6 +156,13 @@ describe('a visitor at a camp', () => {
         press(ui, 'visit-continue');
         expect(gs(again.store).visitors?.open).toBeUndefined();
         expect(gs(again.store).player.health).toBeGreaterThan(100);
+    });
+
+    it('the dev SKIP EVENT rests with nobody coming', () => {
+        const { store, actions } = atCamp();
+        skipCurrentEvent(store, actions);
+        expect(selectVisitVM(store.getState() as never)).toBeNull();
+        expect(gs(store).player.health).toBeGreaterThan(100);
     });
 
     it('UPGRADE A CARD brings nobody', () => {

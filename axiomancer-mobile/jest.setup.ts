@@ -86,3 +86,10 @@ jest.mock('@/lib/buildProfile', () => ({
     getBuildProfile: () => null,
     getBuildCommit: () => null,
 }));
+
+// Who comes in the night is rolled from the run's id, so a rest in any test
+// could meet a visitor. Nobody comes unless a test brings visitors of its own.
+jest.mock('../axiomancer-mechanics/src/World/RestVisit/restvisit.content', () => ({
+    ...(jest.requireActual('../axiomancer-mechanics/src/World/RestVisit/restvisit.content') as object),
+    visitorsFor: () => [],
+}));
