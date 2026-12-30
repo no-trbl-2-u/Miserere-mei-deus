@@ -182,4 +182,4 @@ export interface VisitorState {
 
 /** The slice of the game a visit reads and writes. */
 export type VisitHost = Pick<GameState, 'runId' | 'player' | 'flags'>
-    & Partial<Pick<GameState, 'dying' | 'visitors'>>;
+    & Partial<Pick<GameState, 'dying' | 'visitors' | 'boots'>>;

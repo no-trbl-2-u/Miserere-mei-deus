@@ -73,14 +73,14 @@ export const visitFightResult: VisitResultHandler<'fight'> = (state, result, { v
     };
 };
 
-/** The foe of the owed fight as it is staged, or null when none is owed. */
+/** The foe of the owed fight as it is staged, or null when none is owed or it cannot be. */
 export function openVisitFight(state: Pick<VisitHost, 'visitors'>): Enemy | null {
     const fight = state.visitors?.fight;
     if (fight === undefined) return null;
     const source = ENEMY_REGISTRY[fight.foe];
-    if (source === undefined) return null;
-    const { map } = placeOf(fight.visit.nodeId);
-    return paidAtMapShare(scaleEnemyToLevel(sourceAtTier(source, 'normal'), fight.level), map);
+    const place = NIGHT_FIGHT_PLACES[fight.visit.nodeId];
+    if (source === undefined || place === undefined) return null;
+    return paidAtMapShare(scaleEnemyToLevel(sourceAtTier(source, 'normal'), fight.level), place.map);
 }
 
 /** Drops the owed fight: withdrawn from, or over. */

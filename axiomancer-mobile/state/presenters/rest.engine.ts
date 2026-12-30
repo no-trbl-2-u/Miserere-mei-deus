@@ -8,7 +8,7 @@
  * IS that reason; this module only shapes it for render.
  */
 
-import { ENEMY_REGISTRY, getCardById, previewRestChoiceHeal, settledEliteNodes } from '@mechanics';
+import { getCardById, previewRestChoiceHeal } from '@mechanics';
 import type {
     Character,
     RestChoiceOfferId,
@@ -16,8 +16,8 @@ import type {
     WorldState,
 } from '@mechanics';
 import type { AppStoreState } from '@/state/store';
-import { getMapLayout } from '@/state/exploration-maps';
-import { REST_CHOICE_OFFER_DESC, REST_CHOICE_OFFER_LABEL, restEliteReturnLine, restOfferDesc } from './rest.copy';
+import { REST_CHOICE_OFFER_DESC, REST_CHOICE_OFFER_LABEL, restOfferDesc } from './rest.copy';
+import { eliteReturnLines } from './elite-returns';
 import { cardUpgradeRowsVM, type CardUpgradeRowVM } from './card-upgrade.engine';
 
 // ---------------------------------------------------------------------------
@@ -80,6 +80,8 @@ const EMPTY_VM: RestChoiceVM = Object.freeze({
     dream: null,
 });
 
+export { eliteReturnLines };
+
 export function selectHasActiveRest(state: Pick<AppStoreState, 'rest'>): boolean {
     return state.rest?.session != null;
 }
@@ -114,22 +116,6 @@ export function restDisplayHealth(
     return Math.min(maxHealth, health + outcome.healed);
 }
 
-/**
- * The rest screen's return lines: one per elite a claim would bring back
- * (`settledEliteNodes`, which leaves retired elites out), current region
- * first, each naming the foe and the place as the map screen names the node.
- * Derived from the world; no state of its own.
- */
-export function eliteReturnLines(world: WorldState | null | undefined): string[] {
-    if (!world?.currentMap) return [];
-    return settledEliteNodes(world).map((elite) => {
-        const foe = ENEMY_REGISTRY[elite.enemySlug]?.name ?? elite.enemySlug;
-        const label = getMapLayout(elite.map)?.nodes.find((n) => n.id === elite.node)?.label;
-        const place = label ? label.replace(/\s*\n\s*/g, ' ') : elite.node;
-        return restEliteReturnLine(foe, place);
-    });
-}
-
 export function selectRestVM(
     state: Pick<AppStoreState, 'rest'> & { world?: WorldState | null; player?: Character | null },
 ): RestChoiceVM {
@@ -151,15 +137,20 @@ export function selectRestVM(
 
     const upgrade = s.phase !== 'upgrade-pick' ? null : cardUpgradeRowsVM(state.player, s.upgradableCardIds, s.deckCardIds);
 
+    // A visited night is already written: the player is the truth, and the
+    // panel has shown what the night changed.
+    const night = state.rest?.night;
+    const live = night ? state.player : null;
+
     const outcome: RestChoiceOutcomeVM | null = s.outcome === null ? null : {
         chosen: s.outcome.chosen,
         label: REST_CHOICE_OFFER_LABEL[s.outcome.chosen],
-        healed: s.outcome.healed,
+        healed: night ? 0 : s.outcome.healed,
         upgraded: s.outcome.upgradedCardId === null || s.outcome.upgradedToCardId === null ? null : {
             fromName: cardName(s.outcome.upgradedCardId),
             toName: cardName(s.outcome.upgradedToCardId),
         },
-        eliteReturns: eliteReturnLines(state.world),
+        eliteReturns: night ? night.eliteReturns : eliteReturnLines(state.world),
     };
 
     return {
@@ -167,9 +158,9 @@ export function selectRestVM(
         phase: s.phase,
         // The readout follows the settled ledger, not the
         // pre-choice snapshot.
-        health: restDisplayHealth(s.health, s.maxHealth, s.outcome),
-        maxHealth: s.maxHealth,
-        currency: s.currency,
+        health: live ? live.health : restDisplayHealth(s.health, s.maxHealth, s.outcome),
+        maxHealth: live?.maxHealth ?? s.maxHealth,
+        currency: live?.currency ?? s.currency,
         offers,
         upgrade,
         outcome,

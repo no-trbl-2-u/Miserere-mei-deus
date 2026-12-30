@@ -39,6 +39,7 @@ import { fileURLToPath } from 'node:url'
 import { injectStateFixture } from './fixture-injector.mjs'
 import { openDevSection } from './dev-section.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
+import { settleRestVisit } from './lib/rest-visit.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
@@ -252,7 +253,9 @@ async function runRoundTrip(page, baseUrl) {
     if (await page.getByTestId('rest-choice-offers').count()) {
         log('start-node arrival rest took the screen — resting and moving on')
         await page.getByTestId('rest-choice-offer-rest').click({ timeout: 5000 })
-        await page.getByTestId('rest-claim').click({ timeout: 5000 })
+        if (await settleRestVisit(page, { what: 'start-node rest', log, fail }) === 'claim') {
+            await page.getByTestId('rest-claim').click({ timeout: 5000 })
+        }
     }
 
     if (await page.getByTestId('cutscene-advance').count()) {

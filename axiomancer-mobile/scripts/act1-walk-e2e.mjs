@@ -51,6 +51,7 @@ import { fileURLToPath } from 'node:url'
 import { ensureWebExport } from './lib/web-export.mjs'
 import { mendIfLow } from './mend-if-low.mjs'
 import { smithBenchFits } from './smith-bench-fit.mjs'
+import { settleRestVisit } from './lib/rest-visit.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
@@ -386,8 +387,7 @@ const RESOLVERS = {
         await expectPath(page, '/rest', nodeId)
         await waitFor(page, 'rest-choice-offer-rest', `${nodeId} rest`)
         await page.getByTestId('rest-choice-offer-rest').first().click({ force: true })
-        await waitFor(page, 'rest-claim', `${nodeId} rest outcome`)
-        await tap(page, 'rest-claim')
+        if (await settleRestVisit(page, { what: `${nodeId} rest`, log, fail }) === 'claim') await tap(page, 'rest-claim')
         return 'screen'
     },
     // A village: the hub opens, the Anvil counter opens /blacksmith, leaving

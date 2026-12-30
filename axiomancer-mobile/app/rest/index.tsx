@@ -12,6 +12,10 @@
  * outcome at dawn; reduced motion lands on the dawn at once. All rules live in
  * `axiomancer-mechanics` (World/RestChoice); this screen renders the
  * presenter VM and dispatches store actions only.
+ *
+ * When someone comes in the night (World/RestVisit) `<VisitPanel>` stands
+ * here, before the dream. A visit with no rest under it (a village's, or one
+ * saved before the game closed) is shown here too.
  */
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
@@ -52,6 +56,8 @@ import {
     restDawnUpgradedChip,
     restCampShopLine,
 } from '@/state/presenters/rest.copy';
+import { VisitPanel } from '@/components/visit/VisitPanel';
+import { selectVisitVM } from '@/state/presenters/visit.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
@@ -123,6 +129,8 @@ export default function RestScreen() {
     const world = useGameState((s) => s.world);
     const player = useGameState((s) => s.player);
     const vm = useMemo(() => selectRestVM({ rest: slice, world, player }), [slice, world, player]);
+    const visitors = useGameState((s) => s.visitors);
+    const visit = useMemo(() => selectVisitVM({ visitors, world, player }), [visitors, world, player]);
     const actions = useGameActions();
     const router = useRouter();
 
@@ -136,9 +144,14 @@ export default function RestScreen() {
     }, [vm.phase]);
     const nightPassing = vm.phase === 'outcome' && choosing.current && !dawned && !instant;
 
+    const open = vm.active || visit !== null;
     useEffect(() => {
-        if (!vm.active) leaveScreen(router);
-    }, [vm.active, router]);
+        if (!open) leaveScreen(router);
+    }, [open, router]);
+
+    // Someone came: the panel holds the screen until the visit is closed, then
+    // the night passes into the dawn.
+    if (visit !== null) return <VisitPanel vm={visit} />;
 
     // Inactive shell — visible for a frame while the router unwinds; never a
     // blank screen.

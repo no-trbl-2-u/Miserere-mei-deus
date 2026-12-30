@@ -18,7 +18,7 @@ import {
 import type { HazardSessionState } from '@mechanics';
 import type { HazardPuzzleNodePlay } from './hazard/puzzle-node-actions';
 import type { BlacksmithSession, EliteRewardUpgrade, LootCacheChoiceSession, RestChoiceSession, SpareReward } from '@mechanics';
-import type { LabyrinthActId, ResolvedEvent, VillageVisit, WorldState } from '@mechanics';
+import type { LabyrinthActId, ResolvedEvent, VillageVisit, VisitorState, WorldState } from '@mechanics';
 
 import { resumeLabyrinthSession } from './labyrinth/resume';
 
@@ -110,6 +110,13 @@ export interface MobileRestSlice {
     session: RestChoiceSession | null;
     /** The map node whose arrival opened it, unspent until the claim (`state/hosted-place.ts`). */
     arrival?: string | null;
+    /** A night slept with no visitor, counted and not yet written: the claim writes it. */
+    visitors?: VisitorState;
+    /**
+     * Set when a visitor came: the night was claimed then, so the dawn's claim
+     * only closes the screen. The lines are the elites the claim brought back.
+     */
+    night?: { eliteReturns: readonly string[] };
     /** What was bought from the counters the Carrier's Boots brought to this camp; absent until something is. */
     campVisit?: VillageVisit;
 }
