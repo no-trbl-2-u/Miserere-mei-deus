@@ -239,6 +239,19 @@ describe('night visitors — the heal', () => {
         answerRestVisit(open, roster, 'rest', handlers, () => ({ healShare: 0, results: [{ kind: 'lose-vitae', percent: 10 }], own: false }));
         expect(seen).toEqual(['lose-vitae']);
     });
+
+    it('gives a camp visitor\'s own result after CONTINUE RESTING half the time, and always to the other answers', () => {
+        const results: VisitOutcome['results'] = [{ kind: 'lose-card' }];
+        const roster = [{ ...camp('bearer', 'bw-w4'), nights: [night('n', { rest: outcome('r', { results }), greet: outcome('g', { results }) })] }] as Visitor[];
+        let runs = 0;
+        const handlers: VisitResultHandlers = { 'lose-card': (state) => { runs += 1; return { status: 'done', state, chips: [] }; } };
+        const opens = SEEDS.map(s => rollRestVisit(host(s), atCamp('bw-w4', { roster })).state).filter(s => s.visitors!.open);
+        opens.forEach(open => answerRestVisit(open, roster, 'rest', handlers));
+        expect(Math.abs(runs / opens.length - 0.5)).toBeLessThan(0.04);
+        runs = 0;
+        opens.forEach(open => answerRestVisit(open, roster, 'greet', handlers));
+        expect(runs).toBe(opens.length);
+    });
 });
 
 describe('night visitors — the answer and its results', () => {

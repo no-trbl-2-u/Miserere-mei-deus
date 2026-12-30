@@ -1,7 +1,7 @@
 /**
  * What CONTINUE RESTING does to the night, before the visitor's own result.
  * This is the seam the spec's table of nights fills: until it does, the night
- * is whole and the visitor's result always comes.
+ * is whole and always leaves room for the visitor's result.
  */
 
 import type { OpenVisit, VisitResult, Visitor } from './restvisit.types';
@@ -11,7 +11,7 @@ export interface NightRoll {
     healShare: number;
     /** What the night itself does, applied before the visitor's own results. */
     results: readonly VisitResult[];
-    /** Whether the visitor's own result comes. */
+    /** Whether the night leaves room for the visitor's own result; a camp's half share is the engine's. */
     own: boolean;
 }
 
