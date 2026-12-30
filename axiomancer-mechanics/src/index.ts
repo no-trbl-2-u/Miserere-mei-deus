@@ -316,6 +316,11 @@ export {
     wornBoots, isWearingBoots, bootsAt, leftBoots, hasComeByBoots,
     swapBoots, wearBoots, bootsUseLeft, spendBootsUse,
 } from './World/boots';
+export {
+    walkPastTerms, canWalkPast, walkPast, campUpgradeBarred, payCampPrice,
+    mapShowsEveryStop, foeUnread,
+} from './World/boots-road';
+export type { WalkPastTerms } from './World/boots-road';
 export type {
     BootsPairId, BootsId, BootsPair, BootsSource, BootsVisitor, BootsState, StandingBoots,
 } from './World/boots';
