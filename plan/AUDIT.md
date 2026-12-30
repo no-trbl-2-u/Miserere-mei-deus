@@ -59,6 +59,27 @@
 
 ## Pending
 
+### [ ] [debt] `combat-encounter.engine.ts:1372`: Shepherd's Boots hide the `holding` line, but the "Unbroken" chip note in `effects` still prints… (PR #2556 review, 2026-12-30)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2556 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2556#issuecomment-8219226341). `axiomancer-mobile/state/presenters/combat-encounter.engine.ts:1372`: [a4:seams] Shepherd's Boots hide the `holding` line, but the "Unbroken" chip note in `effects` still prints what the GUARD pays (e.g. "SHOCK 1 if GUARD holds"); the new test pins `unread.effects` equal to `read.effects`. The spec says counters and statuses still show, so this may be intended.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A12`: The ticked A12 line names only `chapelStoop.test.tsx`. (PR #2556 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2556 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2556#issuecomment-8219226341). `PR body:A12`: [tests] The ticked A12 line names only `chapelStoop.test.tsx`. The defeat-line half is tested only at selector level (`selectDefeatVM(...).bootsLine`); nothing renders `defeat-boots-line` or checks `CombatEncounterPanel` passes `boots`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `BootsFind.test.tsx:36`: `BootsFind` is only mounted alone; its placement on the rest, cache and map screens and the… (PR #2556 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2556 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2556#issuecomment-8219226341). `axiomancer-mobile/components/exploration/__tests__/BootsFind.test.tsx:36`: [tests] `BootsFind` is only mounted alone; its placement on the rest, cache and map screens and the hidden-while-an-option-is-open guard have no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `smoke-routes-for.mjs:66`: The new rule names only UpgradeSign, upgrade-sign and useUpgradeClock, but `CombatCardFace` (which… (PR #2540 review, 2026-12-30)
 - category: finding
 - impact: 5
