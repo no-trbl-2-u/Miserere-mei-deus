@@ -1,0 +1,107 @@
+/**
+ * What the map and the ask panel read about the boots. Which pair is worn,
+ * where pairs stand and what a pair does are the engine's (`World/boots.ts`).
+ */
+
+import {
+    BOOTS_PAIRS, ENEMY_REGISTRY, canWalkPast, carrierCounters, gamblerCanRethrow, lamplighterSees,
+    passBootsCanSpare, patronBootsFee, wardenBootsCanRest,
+    leftBoots, walkPastTerms, wornBoots,
+    confirmHazardPuzzle, hazardPuzzleOutcome, hazardPuzzleOutcomeInBoots,
+    type BootsId, type BootsPairId, type GameState, type HazardPuzzleLayout, type HazardPuzzleSession, type MapName,
+} from '@mechanics';
+
+import { OWN_BOOTS_NAME, bootsMissedFight } from './boots.copy';
+
+export function bootsName(boots: BootsId): string {
+    return boots === 'own' ? OWN_BOOTS_NAME : BOOTS_PAIRS[boots].name;
+}
+
+export interface BootsMarks {
+    /** The pair on the figure, or null in the penitent's own. */
+    worn: BootsPairId | null;
+    /** The pairs left standing on `map`, by node id. */
+    left: ReadonlyMap<string, BootsId>;
+}
+
+export function bootsMarks(state: Pick<GameState, 'boots'>, map: MapName): BootsMarks {
+    const worn = wornBoots(state);
+    return {
+        worn: worn === 'own' ? null : worn,
+        left: new Map(leftBoots(state).filter((b) => b.map === map).map((b) => [b.nodeId, b.boots])),
+    };
+}
+
+/** A stop as the map knows it: its kind, and whether the player has spent it. */
+export interface BootsStop {
+    id: string;
+    type: string;
+    spent: boolean;
+}
+
+/**
+ * True when the worn pair could act on `stop`: each pair's own engine question,
+ * asked of the run as it would stand on that stop.
+ */
+export function bootsActsAt(state: Pick<GameState, 'boots' | 'world' | 'lastVillage' | 'player'>, stop: BootsStop): boolean {
+    if (stop.spent) {
+        // Only the Warden's Boots act on a spent stop: a used camp.
+        const map = state.world.currentMap;
+        const usedCamp = { ...map, currentNode: stop.id, pendingArrival: null, consumedNodes: [...(map.consumedNodes ?? []), stop.id] };
+        return wardenBootsCanRest({ boots: state.boots, world: { ...state.world, currentMap: usedCamp } });
+    }
+    const currentMap = { ...state.world.currentMap, currentNode: stop.id, pendingArrival: stop.id };
+    const there = { boots: state.boots, lastVillage: state.lastVillage, world: { ...state.world, currentMap } };
+    return canWalkPast(there)
+        || (stop.type === 'encounter' && gamblerCanRethrow(there, { offers: [stop.id], upgrade: null }))
+        || (stop.type === 'treasure' && lamplighterSees(there))
+        || (stop.type === 'rest' && carrierCounters(there) !== null)
+        || (stop.type === 'hazard' && passBootsCanSpare(there))
+        || (stop.type === 'treasure' && patronBootsFee({ boots: there.boots, player: state.player }) !== null);
+}
+
+/**
+ * True when confirming this puzzle board now would be a failure the Pass Boots
+ * can spare, so the player is asked first. The find's roll moves no cost, so
+ * any seed answers.
+ */
+export function puzzleBootsCanSpare(
+    state: Pick<GameState, 'boots' | 'world' | 'player'>,
+    region: HazardPuzzleLayout['region'],
+    session: HazardPuzzleSession,
+): boolean {
+    const resolved = confirmHazardPuzzle(session);
+    if (!resolved.result) return false;
+    const outcome = hazardPuzzleOutcome({
+        route: resolved.route,
+        result: { p: resolved.result.p },
+        playerLevel: state.player.level,
+        region,
+        map: state.world.currentMap.name,
+        seed: 0,
+    });
+    return hazardPuzzleOutcomeInBoots(state, outcome).spared;
+}
+
+/** What the ask panel says before a pair is used. */
+export interface BootsAsk {
+    pair: BootsPairId;
+    name: string;
+    benefit: string;
+    price: string;
+    /** What this use gives up here (XP, a fight), one line each. */
+    missed: readonly string[];
+}
+
+export function bootsAsk(pair: BootsPairId, missed: readonly string[] = []): BootsAsk {
+    const { name, benefit, price } = BOOTS_PAIRS[pair];
+    return { pair, name, benefit, price, missed };
+}
+
+/** The ask before walking past the fight underfoot, or null when the boots cannot. */
+export function walkPastAsk(state: Pick<GameState, 'boots' | 'world'>): BootsAsk | null {
+    const terms = walkPastTerms(state);
+    if (terms === null) return null;
+    const foes = terms.enemySlugs.flatMap((slug) => ENEMY_REGISTRY[slug as keyof typeof ENEMY_REGISTRY]?.name ?? []);
+    return bootsAsk('sea', [bootsMissedFight(foes)]);
+}

@@ -92,6 +92,9 @@ import {
 } from '@/state/combat/store-actions';
 import { useGamblerRethrow } from '@/components/combat/encounter/useGamblerRethrow';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
+import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
+import { BOOTS_WALK_PAST } from '@/state/presenters/boots.copy';
+import type { BootsAsk } from '@/state/presenters/boots.engine';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { makeStyles, usePalette } from '@/theme/runtime';
@@ -161,6 +164,8 @@ export interface CombatEncounterPanelProps {
      * Omitted (dev sandbox, boss encounters) = no retreat is offered.
      */
     onWithdraw?: () => void;
+    /** The Sea Boots at the reveal: what walking past would cost, and doing it. Omitted = they cannot. */
+    walkPast?: { ask: BootsAsk; onUse: () => void };
     /**
      * The map node the fight was walked to (live play). It dresses the reveal:
      * the ink curtain, the node's arrival line, an elite's oxblood frame and
@@ -382,6 +387,7 @@ export function CombatEncounterPanel({
     seed,
     persistOutcome = false,
     onWithdraw,
+    walkPast,
     nodeId,
     onExit,
     region,
@@ -647,6 +653,11 @@ export function CombatEncounterPanel({
         if (persistOutcome) setFightOpen(store, openFlag, false);
         onWithdraw?.();
     }, [onWithdraw, persistOutcome, store, openFlag]);
+    const [walkAsking, setWalkAsking] = useState(false);
+    const handleWalkPast = useCallback(() => {
+        if (persistOutcome) setFightOpen(store, openFlag, false);
+        walkPast?.onUse();
+    }, [walkPast, persistOutcome, store, openFlag]);
     // Doing what a hint teaches retires it for the run: a run flag, saved now
     // so a reload of the same run keeps it gone.
     const learn = useCallback((id: PlayHintId) => {
@@ -1006,6 +1017,18 @@ export function CombatEncounterPanel({
                             {revealBrass ? <KitBackdrop piece="action-button-selected" /> : null}
                             <Text style={[styles.revealBtnText, { color: revealBrass ? AXM.bg : AXM.sulfur }]}>ENTER COMBAT ›</Text>
                         </Pressable>
+                        {walkPast && (
+                            <Pressable
+                                onPress={() => setWalkAsking(true)}
+                                testID="combat-walk-past"
+                                accessibilityRole="button"
+                                accessibilityLabel={BOOTS_WALK_PAST}
+                                style={[styles.withdrawBtn, revealBrass ? styles.withdrawBtnBare : null]}
+                            >
+                                {revealBrass ? <KitBackdrop piece="action-button-idle" /> : null}
+                                <Text style={[styles.withdrawBtnText, { color: AXM.bone }]}>{BOOTS_WALK_PAST}</Text>
+                            </Pressable>
+                        )}
                         {/* The retreat: the reveal is the commit gate, so the choice
                             sits beside the commit. Absent when retreat is sealed. */}
                         {onWithdraw && (
@@ -1021,6 +1044,12 @@ export function CombatEncounterPanel({
                             </Pressable>
                         )}
                     </View>
+                </View>
+            )}
+
+            {showReveal && walkPast && walkAsking && (
+                <View style={styles.backdrop}>
+                    <BootsAskPanel ask={walkPast.ask} onUse={handleWalkPast} onBack={() => setWalkAsking(false)} />
                 </View>
             )}
 

@@ -462,6 +462,8 @@ export interface AppActions {
      * boss encounters never surface it.
      */
     fleeEncounter: () => void;
+    /** The Sea Boots walk past the fight underfoot (engine `walkPast`). */
+    walkPast: () => void;
     /** Clear the pending event without dispatching any engine call. */
     dismissEvent: () => void;
     /**
@@ -518,7 +520,7 @@ export interface AppActions {
     /** A puzzle hazard node (HP6c): one board move while its round is open. */
     moveHazardPuzzleNode: (move: (session: HazardPuzzleSession) => HazardPuzzleSession) => void;
     /** A puzzle hazard node: CONFIRM (or the clock out) resolves and claims the round. */
-    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number }) => ClaimHazardPuzzleResult | null;
+    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number; spare?: boolean }) => ClaimHazardPuzzleResult | null;
     /** A puzzle hazard node: the outcome panel's DONE closes the board. */
     leaveHazardPuzzleNode: () => void;
     /** A puzzle hazard node: the `noisy-greedy` bot plays the round and claims it (run driver, dev skip). */
@@ -983,6 +985,10 @@ export function createAppActions(store: AppStore): AppActions {
             resolveCurrentMapEventAction(store, sourceNodeType, staged),
         pickEventChoice: (choiceId) => pickEventChoiceAction(store, choiceId),
         fleeEncounter: () => fleeEncounterAction(store),
+        walkPast: () => {
+            (store.getState() as unknown as { walkPast: () => void }).walkPast();
+            clearEventSlice(store);
+        },
         dismissEvent: () => dismissEventAction(store),
         continueToNode: () => continueToNodeAction(store),
         beginHazard: (options) => beginHazardAction(store, options),

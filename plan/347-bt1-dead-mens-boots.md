@@ -70,8 +70,6 @@ Nine findings, nine last lines and the chapel step: nineteen lines, drafted with
 ## Acceptance
 
 - **A9** The seven road pairs are each offered at their node beside that node's own event; the two visitor pairs come only from their visitor.
-- **A10** The map shows the worn pair, the pairs left behind and the stops where the pair can act.
-- **A11** Using a pair asks first and names its price and what is missed.
 - **A12** The defeat screen names the worn pair's owner, and the chapel shoes can be stooped to and change nothing.
 - **A13** The nineteen lines and the canon entry are T's, by T's merge.
 - **A14** A dated report sets simulated runs in each pair beside runs in none: clears, level at each lord, shillings.
@@ -84,12 +82,9 @@ None. T answered them on 2026-12-30.
 
 ## Chunks
 
-Measure: 8 open · 11 closed · next A20
+Measure: 6 open · 13 closed · next A20
 
-- [ ] **347.5** The map shows the boots, and asks before using them · M · closes A10, A11 · needs —
-  - alias: BT1e
-  - Small marks drawn from what is in the tree; a `NEEDS_T` row for painted icons.
-- [ ] **347.4** Six pairs on the road, and their lines · M · closes A9, A13 · needs 347.5
+- [ ] **347.4** Six pairs on the road, and their lines · M · closes A9, A13 · needs —
   - alias: BT1d
   - Six nodes (the Quiet Boots come with 347.10), the finding panel, the canon entry. After the map, so no pair can be found before it works. Content: T merges.
 - [ ] **347.6** Whose boots you died in, and the chapel step · S · closes A12 · needs 347.4
