@@ -868,8 +868,9 @@ going back changes again. A once-a-map use is spent per pair and map, and
 swapping does not refill it. Every new run drops the record; a save without it
 wears its own boots.
 
-The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
-come by in play. The rules of eight are built (`World/boots-stops.ts`,
+The nine pairs are data (`BOOTS_PAIRS`). All nine are `laid`: seven stand on
+a node, and the Gambler's and Lamplighter's come from a night visitor. The
+rules of eight are built (`World/boots-stops.ts`,
 `World/boots-road.ts`, `World/boots-trades.ts`):
 
 - **Pass Boots.** Once a map a failed hazard costs nothing: on the three-round
@@ -898,7 +899,8 @@ come by in play. The rules of eight are built (`World/boots-stops.ts`,
   (`GameState.lastVillage`), each price 2 shillings more. No rest, Anvil or
   card removal; nothing with no village entered this run.
 
-The Quiet Boots' benefit and price are read by no rule yet.
+The Quiet Boots are read by `rollRestVisit` (`isWearingBoots(host, 'quiet')`):
+while worn, no night visitor comes, good or bad.
 
 ## What the game does not have
 
