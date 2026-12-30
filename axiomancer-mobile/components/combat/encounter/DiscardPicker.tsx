@@ -23,7 +23,8 @@ export function DiscardPrompt({ title, playedName, top, side, onBack }: {
     /** From the top of the box it sits in. */
     top: number;
     /** A short screen has no room for the button over the card being paid for:
-     *  it goes beside that card, at this place in the same box. */
+     *  it goes beside that card, at this place in the same box. Never wider
+     *  than that place, so a narrow one wraps its words and leaves the card clear. */
     side: { top: number; width: number } | null;
     onBack: () => void;
 }) {
@@ -41,7 +42,7 @@ export function DiscardPrompt({ title, playedName, top, side, onBack }: {
             <Text style={[styles.title, { top }]} accessibilityRole="header" testID="combat-discard-title" numberOfLines={1}>{title}</Text>
             <Pressable
                 onPress={onBack}
-                style={[styles.back, side ? { left: SIDE_EDGE, width: side.width, top: side.top } : { alignSelf: 'center', top: top + DISCARD_PROMPT_H - BACK_H }]}
+                style={[styles.back, side ? { left: SIDE_EDGE, width: side.width, minWidth: 0, top: side.top } : { alignSelf: 'center', top: top + DISCARD_PROMPT_H - BACK_H }]}
                 testID="combat-discard-back" accessibilityRole="button" accessibilityLabel={DISCARD_PICK_COPY.back}
             >
                 <Text style={styles.backText}>{DISCARD_PICK_COPY.back}</Text>

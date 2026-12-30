@@ -1,6 +1,6 @@
 import React from 'react';
-import { StyleSheet } from 'react-native';
-import { fireEvent, render, within } from '@testing-library/react-native';
+import { StyleSheet, View } from 'react-native';
+import { act, fireEvent, render, within } from '@testing-library/react-native';
 
 import { HazardBoard } from '../HazardBoard';
 import type { HazardViewModel } from '@/state/presenters/hazard.engine';
@@ -241,6 +241,41 @@ describe('HazardBoard', () => {
         expect(root).toBeTruthy();
     });
 });
+describe('HazardBoard — a die dropped loosely in the play area', () => {
+    const AREA = { x: 0, y: 0, width: 300, height: 200 };
+    const inView = { x: 0, y: 10, width: 100, height: 150 };
+    const scrolledOut = { x: 0, y: 260, width: 100, height: 150 };
+    let spy: jest.SpyInstance;
+    afterEach(() => spy.mockRestore());
+
+    /** Drops a red die clear of every card; `cards` says where each red staged card lies. */
+    async function drop(cards: Record<string, typeof AREA>) {
+        // Jest lays nothing out: each node answers with its rect, and every other node with the play area's.
+        spy = jest.spyOn(View.prototype as unknown as { measure: (cb: (...a: number[]) => void) => void }, 'measure')
+            .mockImplementation(function (this: { props?: { testID?: string } }, cb) {
+                const at = cards[(this.props?.testID ?? '').replace('hazard-staged-', '')] ?? AREA;
+                cb(0, 0, at.width, at.height, at.x, at.y);
+            });
+        const onPower = jest.fn();
+        const noop = () => undefined;
+        const drag = { begin: noop, move: noop, end: noop, active: null } as DragController & { resolveDrop?: (p: unknown, x: number, y: number) => Promise<void> };
+        const vm: HazardViewModel = { ...mockHazardViewModel, play: Object.keys(cards).map((uid) => ({ ...mockHazardViewModel.hand[0], uid })) };
+        render(<HazardBoard vm={vm} drag={drag} onStage={noop} onUnstage={noop} onPower={onPower} onApply={noop} onDiscard={noop} onResolve={noop} onInspect={noop} />);
+        await act(async () => { await drag.resolveDrop!({ type: 'die', dieId: 'die-1', die: vm.dice[0] }, 250, 100); });
+        return onPower.mock.calls;
+    }
+
+    it('goes to the one card in view that takes it, whatever is scrolled out of view', async () => {
+        expect(await drop({ a: inView, b: scrolledOut })).toEqual([['a', 'die-1']]);
+    });
+    it('never goes to a card the player cannot see', async () => {
+        expect(await drop({ b: scrolledOut })).toEqual([]);
+    });
+    it('goes nowhere when two cards in view take it', async () => {
+        expect(await drop({ a: inView, c: { ...inView, x: 110 } })).toEqual([]);
+    });
+});
+
 describe('HazardBoard — the round hazard\'s verdict sound', () => {
     const drag = { begin: jest.fn(), move: jest.fn(), end: jest.fn(), active: null } as unknown as DragController;
     const noop = () => undefined;
