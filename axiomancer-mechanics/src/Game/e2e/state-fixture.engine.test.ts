@@ -17,6 +17,7 @@ import { nullAdapter } from '../persistence/null.adapter';
 import { GAME_STATE_VERSION, createNewGameState } from '../game.reducer';
 import { migrate } from '../game.migrate';
 import { setSeed } from '../../Utils/rng';
+import { nextUpgradeId, upgradableCardIds, upgradeLevel } from '../../Cards/card-upgrades';
 import { armorLibrary, weaponLibrary } from '../../Items/equipment.library';
 import { relicLibrary } from '../../Items/relic.library';
 import { getMapDefinition } from '../../World/map.registry';
@@ -430,6 +431,12 @@ describe('the satchel\'s two fixtures', () => {
             'relic-thornback-signet', 'relic-mirror-brooch', 'relic-ruby-signet',
         ]);
         expect(state.player.inventory.some(item => item.category === 'consumable')).toBe(true);
+    });
+
+    it('leaves the foil fixture one card to upgrade, whose next upgrade is its third', () => {
+        const { knownCards } = build('apprentice-bw-rest-foil').player;
+        const next = upgradableCardIds(knownCards).map(id => nextUpgradeId(id)!);
+        expect(next.map(upgradeLevel)).toEqual([3]);
     });
 
     it('names each unknown gear id and character', () => {

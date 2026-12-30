@@ -1171,3 +1171,6 @@
 - 2026-12-30 · 348.4 · A night visitor's fight starts from a rest · 27af8431..a96e11bf (#2548)
 - 2026-12-30 · 347.5 · The map shows the boots and asks before use · plan only
 - 2026-12-30 · 348.5 · Six night visitors are in, with lines and canon · 0872131b..b467198f (#2553)
+- 2026-12-30 · 99.42 · A lint fails when landing stops diffing the spec against main · 9b939edd..9b939edd (#2559)
+- 2026-12-30 · 347.4 · Six pairs stand on the road, with their lines · 4bae3c1b..8be4ace1 (#2556)
+- 2026-12-30 · 347.6 · The defeat screen names the boots you died in; the rock chapel's shoes can be stooped to · 29a349a0..29a349a0 (#2556)

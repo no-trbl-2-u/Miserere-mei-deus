@@ -22,7 +22,6 @@ fd21d04ab:plan/steps/01_build_plan.md`.
 **Asap** (built before the table, in this order, once their
 needs are done):
 
-- **99.42** · automate footgun `spec-replot-mid-build` (seen 2×), spec 99's ladder chunk.
 
 
 
@@ -123,9 +122,8 @@ deadline; past it, or past
 | 342 | Five picked designs: the lamps, the altarpiece, the triptych, the standing card, the dice shelf | [342-pk1-five-picks.md](342-pk1-five-picks.md) | planned (T, 2026-12-25 and 2026-12-26; T's merge approves) | 1 left |
 | 344 | Ten picked designs: the fight's five, the smith's bench, true card numbers, and what mercy gave | [344-pt1-ten-picks.md](344-pt1-ten-picks.md) | planned (T, 2026-12-26; T's merge approves) | 1 left |
 | 346 | One rule for effects, the same words for both sides, and an EXILE pile | [346-vn2-status-rules-and-words.md](346-vn2-status-rules-and-words.md) | planned (T, 2026-12-28; T's merge approves) | 2 left |
-| 347 | Dead Men's Boots: nine pairs that each bend one rule of the road | [347-bt1-dead-mens-boots.md](347-bt1-dead-mens-boots.md) | planned (T, 2026-12-29; T's merge approves) | 5 left |
+| 347 | Dead Men's Boots: nine pairs that each bend one rule of the road | [347-bt1-dead-mens-boots.md](347-bt1-dead-mens-boots.md) | planned (T, 2026-12-29; T's merge approves) | 3 left |
 | 348 | Night visitors: someone comes while you sleep, and you answer | [348-nv1-night-visitors.md](348-nv1-night-visitors.md) | planned (T, 2026-12-29; T's merge approves) | 5 left |
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
 
