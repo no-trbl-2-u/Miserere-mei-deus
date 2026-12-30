@@ -20,7 +20,11 @@ export type VisitNextFightEffect = 'vulnerable' | 'brittle' | 'thorns';
  * One thing an answer does. `second` is what happens instead when this cannot
  * (a deck at its floor, no upgraded card, no mana face).
  */
-export type VisitResult = { second?: VisitResult } & (
+export type VisitResult = {
+    second?: VisitResult;
+    /** On a second result: the line shown in place of the outcome's. */
+    line?: string;
+} & (
     /** One of three from the reward pool; `upgraded` offers them upgraded once. */
     | { kind: 'free-card'; upgraded?: boolean }
     /** The player picks up to `count` cards to remove, free. */
@@ -125,6 +129,8 @@ export interface AnsweredVisit {
     answer: VisitAnswerId;
     outcomeId: string;
     healed: number;
+    /** Set when a second result ran and names its own line. */
+    line?: string;
     chips: readonly VisitChip[];
     /** Results not yet applied; the first is the one being asked about. */
     waiting: readonly VisitResult[];
