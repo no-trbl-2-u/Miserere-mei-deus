@@ -1830,13 +1830,14 @@
 - note 2026-12-29: looked at and left open: reproduced on a real run (12 changed lines in CombatBoard.tsx): 61 suites after narrowing, "Initial test run timed out" at 310 s. Those 61 suites take 298 s in band without instrumentation, so a longer dry-run limit still leaves no budget for mutants. A score needs a choice of which smaller set of tests scores the board (the score would then understate) or a much larger budget.
 - note 2026-12-29: a second diff without `CombatBoard.tsx` (#2514) times out the same way at 310 s; see the `mutation-pr` row. The budget choice is still open.
 
-### [ ] [tests] `smoke-screens.mjs`: no baseline shot shows a card upgraded two or three times, or the foil (spec 328 residue, 2026-12-24)
+### [x] [tests] `smoke-screens.mjs`: no baseline shot shows a card upgraded two or three times, or the foil (spec 328 residue, 2026-12-24)
 - category: tests
 - impact: 4
 - ease: 6
 - detail: `rest-upgrade` shows one corner on one card. The second and third corners and the foil were looked at by hand on #2198 and no shot holds them, so a change could lose the foil with every visual check green.
 - next: `/iterate`: add one route on a fixture whose deck holds a rare at two and at three upgrades, shot with motion stilled.
 - note 2026-12-29: looked at and left open: a new route needs a new baseline, which CI commits to the PR and T approves by reading the image and merging (screenshots/baseline/README.md). A sweep PR that the review merges cannot give that approval.
+- closed 2026-12-30: closed 2026-12-30: `rest-upgrade-foil` shoots the upgrade screen on a rare card at two upgrades beside its third, and fails to load if the third corner or the foil is gone. CI stamps the picture on the PR and T approves it by merging.
 
 ### [x] [content] measured drift: cw-17/collier grey winRate 55% -> 87% (even, 2026-12-24)
 - issue: #2208

@@ -18,9 +18,16 @@ test('every ROUTES name is produced by at least one rule', () => {
     assert.deepEqual(names.filter((n) => !reached.has(n)), [])
 })
 
-test('the upgrade screen and the rest site select the rest-upgrade shot (UP1j)', () => {
-    assert.deepEqual(routesForPaths(['axiomancer-mobile/components/upgrade/CardUpgradePicker.tsx'], names).routes, ['rest-upgrade'])
-    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/rest/index.tsx'], names).routes, ['rest-upgrade'])
+test('the upgrade screen and the rest site select both upgrade shots (UP1j)', () => {
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/components/upgrade/CardUpgradePicker.tsx'], names).routes, ['rest-upgrade', 'rest-upgrade-foil'])
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/rest/index.tsx'], names).routes, ['rest-upgrade', 'rest-upgrade-foil'])
+})
+
+test('the gold corners and the foil select the upgrade shots and the fight', () => {
+    for (const file of ['UpgradeSign.tsx', 'upgrade-sign.engine.ts', 'useUpgradeClock.ts']) {
+        const { routes } = routesForPaths([`axiomancer-mobile/components/combat/encounter/${file}`], names)
+        for (const id of ['rest-upgrade', 'rest-upgrade-foil', 'combat-board']) assert.ok(routes.includes(id), `${file} selects ${id}`)
+    }
 })
 
 test('the story page selects the story shot', () => {
