@@ -861,7 +861,15 @@ swapping does not refill it. Every new run drops the record; a save without it
 wears its own boots.
 
 The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
-come by in play and no benefit or price is read by any rule.
+come by in play. Two pairs' rules are built (`World/boots-road.ts`):
+
+- **Sea Boots:** once a map, `walkPast` answers a normal fight's arrival
+  without a retreat (never an elite, a lord or a node that holds its road). It
+  pays nothing and can be fought by walking back in; the next camp offers no
+  upgrade. No screen offers it yet.
+- **Shepherd's Boots:** the map shows every stop's kind, the fight reveal names
+  the foe UNKNOWN, and every intent reads UNKNOWN. The fight's own board names
+  the foe.
 
 ## What the game does not have
 
