@@ -113,6 +113,7 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 
 - The rule pieces
 - Relics and The Open Hand
+- Boots
 
 ## Unnamed features
 

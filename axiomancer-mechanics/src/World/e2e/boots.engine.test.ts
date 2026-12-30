@@ -1,4 +1,4 @@
-/** Dead men's boots: one pair worn, the old pair left behind (spec 347 A1-A3). */
+/** Dead men's boots: one pair worn, the old pair left behind. */
 import { describe, expect, it } from 'vitest';
 import {
     createGameStore, createNewGameState, migrate, GAME_STATE_VERSION, nullAdapter,
@@ -45,9 +45,11 @@ describe('one pair worn, the old pair left behind', () => {
 
     it('takes a pair, leaves the worn one there, and swaps back on return', () => {
         const store = createGameStore(nullAdapter, atSeaBoots());
+        const carried = store.getState().player.inventory;
         store.getState().swapBoots();
         expect(wornBoots(store.getState())).toBe('sea');
         expect(bootsAt(store.getState(), 'breakwater', 'bw-h5')).toBe('own');
+        expect(store.getState().player.inventory).toEqual(carried);
         store.getState().swapBoots();
         expect(wornBoots(store.getState())).toBe('own');
         expect(bootsAt(store.getState(), 'breakwater', 'bw-h5')).toBe('sea');

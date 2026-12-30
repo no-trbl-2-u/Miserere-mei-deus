@@ -670,12 +670,6 @@ levels under each lord; their numbers were set against a player at the lord's le
   waypoints). The Breakwater has no cutscene node of its own: its 22 scenes
   play from node slots (`BW_NODE_SCENES`, `World/MapEvents/content.ts`). Act 1 has no
   NPCs; that plumbing is kept and tested with fixtures.
-- **Dead men's boots** (`World/boots.ts`, `World/boots-trades.ts`): one pair
-  worn, no stats; no pair is laid yet, so a run wears its own. Gambler's: once
-  a map, a normal fight's three cards are thrown back for two new ones.
-  Lamplighter's: a cache names both offers and pays half its shillings, rounded
-  down. Carrier's: at a camp, the last village's card shop and equipment
-  counter, each price 2 shillings more; no rest, Anvil or removal.
 - **The Breakwater questline** (`World/breakwater-chapter.questline.ts`, phases
   BW1a, BW1e): one questline of four steps, each paying 20 XP (`STEP_XP`) and one reward.
   Step 1 (given by the windmill's cutscene) is to find the fishermen, turned in
@@ -855,6 +849,27 @@ levels under each lord; their numbers were set against a player at the lord's le
   candidate's board on its graded route, with no route choice, and the claim
   applies the outcome. Every other Act 1 hazard (Charcoal Wood, Beacon Crags,
   Lantern Deep) still runs the three-round board.
+
+## Boots
+
+A run tracks one worn pair (`GameState.boots`, `World/boots.ts`); it starts in
+the penitent's own, which do nothing. Boots are not equipment: they are never
+carried or dropped, count toward no lane set and change no fight. Taking the
+pair standing on the current node leaves the worn pair there (`swapBoots`), so
+going back changes again. A once-a-map use is spent per pair and map, and
+swapping does not refill it. Every new run drops the record; a save without it
+wears its own boots.
+
+The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
+come by in play. Three pairs' rules are built (`World/boots-trades.ts`):
+
+- **Gambler's:** once a map, a normal fight's three cards are thrown back for
+  two new ones. The use and the new offer are saved together.
+- **Lamplighter's:** a cache names both its offers before the choice and pays
+  half its shillings, rounded down.
+- **Carrier's:** at a camp, the last village's card shop and equipment counter
+  (`GameState.lastVillage`), each price 2 shillings more. No rest, Anvil or
+  card removal; nothing with no village entered this run.
 
 ## What the game does not have
 
