@@ -89,6 +89,7 @@ import {
     claimCombatRewardAction, claimCombatUpgradeAction, resetCombatRewardAction, rollCombatRewardAction,
     settleEliteEquipmentAction, settleEliteRelicAction, settleSpareAction,
 } from '@/state/combat/store-actions';
+import { useGamblerRethrow } from '@/components/combat/encounter/useGamblerRethrow';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
@@ -827,6 +828,7 @@ export function CombatEncounterPanel({
         claimCombatUpgradeAction(store, cardId);
         handleExit();
     }, [store, handleExit]);
+    const onRewardRethrow = useGamblerRethrow();
     // The elite reward's upgrade as the shared picker's one row (null hides it).
     const rewardUpgradeRows = useMemo(
         () => (rewardUpgrade && player
@@ -1397,6 +1399,7 @@ export function CombatEncounterPanel({
                     upgradeRows={rewardUpgradeRows}
                     laneLine={rewardLane}
                     onUpgrade={onRewardUpgrade}
+                    onRethrow={onRewardRethrow}
                     onContinue={handleExit}
                 />
             )}

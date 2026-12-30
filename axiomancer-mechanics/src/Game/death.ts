@@ -77,6 +77,7 @@ export function runOverState(
         owedCardReward: undefined,
         unpaidAnvil: undefined,
         boots: undefined,
+        lastVillage: undefined,
     };
 }
 
@@ -111,6 +112,7 @@ export function freshRunKeepingCharacter(
         owedCardReward: undefined,
         unpaidAnvil: undefined,
         boots: undefined,
+        lastVillage: undefined,
     };
 }
 

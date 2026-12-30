@@ -57,6 +57,8 @@ import { BrassButton } from '@/components/experience/BrassButton';
 import {
     ELITE_UPGRADE_BACK_LABEL,
     ELITE_UPGRADE_OPEN_LABEL,
+    GAMBLER_RETHROW_LABEL,
+    GAMBLER_RETHROW_NOTE,
     SPOILS_OFFER_TITLE,
     SPOILS_SKIP_A11Y,
     SPOILS_SKIP_LABEL,
@@ -115,6 +117,7 @@ export function CombatRewardsOverlay({
     onPick,
     upgradeRows = null,
     onUpgrade,
+    onRethrow,
     laneLine = null,
     ground = false,
     header = null,
@@ -128,6 +131,8 @@ export function CombatRewardsOverlay({
     upgradeRows?: readonly CardUpgradeRowVM[] | null;
     /** Commits the upgrade of `cardId`, from the shared picker's confirm. */
     onUpgrade?: (cardId: string) => void;
+    /** The Gambler's Boots, when they can act on this draft (ground only). */
+    onRethrow?: () => void;
     /** The lane set behind the first offers, under the title. */
     laneLine?: string | null;
     /** A won fight's offer (the victory screen, `/card-reward`): the screen's
@@ -330,6 +335,17 @@ export function CombatRewardsOverlay({
                         onPress={() => setUpgrading(true)}
                         testID="combat-reward-upgrade-open"
                         accessibilityLabel={`Upgrade ${upgradeRow.name} instead of taking a card`}
+                        style={styles.groundUpgrade}
+                    />
+                )}
+                {onRethrow && (
+                    <BrassButton
+                        label={GAMBLER_RETHROW_LABEL}
+                        detail={GAMBLER_RETHROW_NOTE}
+                        align="center"
+                        onPress={() => { setPicked(null); onRethrow(); }}
+                        testID="combat-reward-rethrow"
+                        accessibilityLabel={`${GAMBLER_RETHROW_LABEL}: ${GAMBLER_RETHROW_NOTE}`}
                         style={styles.groundUpgrade}
                     />
                 )}

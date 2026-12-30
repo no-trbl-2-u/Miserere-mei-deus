@@ -96,13 +96,16 @@ function OfferRow({ offer, first, onPress }: { offer: CacheChoiceOfferVM; first:
                 <Text style={styles.offerAction} testID={`cache-choice-action-${offer.id}`}>
                     {offer.action}
                 </Text>
+                {offer.holds !== null && (
+                    <Text style={styles.offerHolds} testID={`cache-choice-holds-${offer.id}`}>{offer.holds}</Text>
+                )}
             </View>
             <BrassButton
                 label={CACHE_CHOICE_TAKE_LABEL}
                 place="K-01"
                 align="center"
                 onPress={onPress}
-                accessibilityLabel={`${offer.label}. ${offer.action}`}
+                accessibilityLabel={[offer.label, offer.action, offer.holds].filter(Boolean).join('. ')}
                 style={styles.takeButton}
                 testID={`cache-choice-offer-${offer.id}`}
             />
@@ -153,9 +156,10 @@ export default function CacheScreen() {
     const styles = useStyles();
     const slice = useGameState((s) => s.cache);
     const player = useGameState((s) => s.player);
+    const boots = useGameState((s) => s.boots);
     const nodeId = useGameState((s) => s.world?.currentMap?.currentNode ?? null);
     const regionPlate = useGameState((s) => mapBackdropFor(s.world?.currentMap?.name));
-    const vm = useMemo(() => selectCacheVM({ cache: slice, player }), [slice, player]);
+    const vm = useMemo(() => selectCacheVM({ cache: slice, player, boots }), [slice, player, boots]);
     const actions = useGameActions();
     const router = useRouter();
     // Null-safe: the context is null with no SafeAreaProvider (tests, web).
@@ -379,6 +383,13 @@ const useStyles = makeStyles((AXM) => ({
         fontSize: 14,
         lineHeight: 19,
         color: AXM.parchment,
+        marginTop: 3,
+    },
+    offerHolds: {
+        fontFamily: TYPE_ROLES.rules.fontFamily,
+        fontSize: 14,
+        lineHeight: 19,
+        color: AXM.sulfur,
         marginTop: 3,
     },
     takeButton: { width: 120 },
