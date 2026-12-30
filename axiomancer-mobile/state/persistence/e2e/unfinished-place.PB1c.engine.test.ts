@@ -32,7 +32,7 @@ import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter, type MemoryAdapter } from '@/test-utils/memoryAdapter';
 import { settledBreakwater } from '@/test-utils/settledBreakwater';
 
-// These cases are about the place itself: nobody comes in the night (spec 348).
+// These cases are about the place itself: nobody comes in the night .
 jest.mock('../../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content', () => ({
     ...(jest.requireActual('../../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content') as object),
     visitorsFor: () => [],

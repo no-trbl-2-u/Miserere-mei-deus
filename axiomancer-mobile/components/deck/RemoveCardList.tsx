@@ -9,10 +9,10 @@ import { makeStyles } from '@/theme/runtime';
 export interface RemoveCardListProps {
     cards: readonly { cardId: string; name: string; count: number }[];
     onRemove: (card: { cardId: string; name: string }) => void;
-    testIDPrefix: string;
+    testIDFor: (cardId: string) => string;
 }
 
-export function RemoveCardList({ cards, onRemove, testIDPrefix }: RemoveCardListProps) {
+export function RemoveCardList({ cards, onRemove, testIDFor }: RemoveCardListProps) {
     const styles = useStyles();
     return (
         <View>
@@ -23,7 +23,7 @@ export function RemoveCardList({ cards, onRemove, testIDPrefix }: RemoveCardList
                     accessibilityLabel={`Remove ${c.name} from the deck`}
                     onPress={() => onRemove(c)}
                     style={styles.row}
-                    testID={`${testIDPrefix}-${c.cardId}`}
+                    testID={testIDFor(c.cardId)}
                 >
                     <Text style={styles.name}>
                         {c.name}{c.count > 1 ? ` ×${c.count}` : ''}

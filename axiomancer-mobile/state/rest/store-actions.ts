@@ -37,7 +37,7 @@ import type {
 
 import { settledPlace } from '../hosted-place';
 import { resolveMinigameSeed } from '../minigame-seeds';
-import { eliteReturnLines } from '../presenters/rest.engine';
+import { eliteReturnLines } from '../presenters/elite-returns';
 import { offerCompletedQuestExtrasAction } from '../quest/store-actions';
 import { recordDeckUpgrade, recordNodeResolved } from '../run-log';
 import { EMPTY_REST_SLICE, type AppStore, type MobileRestSlice } from '../store';

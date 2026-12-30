@@ -1,7 +1,6 @@
 /**
- * Hermetic e2e: a night visitor at a camp and in a village (spec 348, A11,
- * A12, A15, A4), driven through the app's actions and the `/rest` screen with
- * test visitors.
+ * Hermetic e2e: a night visitor at a camp and in a village, driven through the
+ * app's actions and the `/rest` screen with test visitors.
  */
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';

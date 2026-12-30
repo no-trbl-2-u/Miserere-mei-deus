@@ -9091,12 +9091,6 @@
     {
       "kind": "coupling",
       "from": "route:rest",
-      "to": "area:Enemy",
-      "file": "axiomancer-mobile/state/presenters/rest.engine.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/GameStoreProvider.tsx"
     },
