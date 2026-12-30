@@ -367,6 +367,36 @@ const bossCards = []
 /** The most lines any smith's bill held while his bench was measured. */
 let billLines = 0
 
+/**
+ * A slept night may bring a visitor (World/RestVisit): the visit panel holds
+ * the rest screen before the dawn's claim. Answer it and take each ask as a
+ * player would (a card, a die, the sale, the close), until `rest-claim` shows.
+ */
+async function settleRestVisit(page, nodeId) {
+    const asks = [
+        /^visit-answer-/,
+        /^visit-remove-card-/,
+        'visit-remove-stop',
+        'visit-decline',
+        /^visit-die-(?!.*-cube$)/,
+        'visit-continue',
+        'combat-reward-skip',
+    ]
+    const until = Date.now() + 20000
+    while (Date.now() < until) {
+        if (await page.getByTestId('rest-claim').count()) return
+        let acted = false
+        for (const id of asks) {
+            if (await tap(page, id)) {
+                if (id !== 'visit-continue') log(`${nodeId}: visitor took ${String(id)}`)
+                acted = true
+                break
+            }
+        }
+        if (!acted) await sleep(250)
+    }
+}
+
 /** Each returns 'screen' or 'skip', how the node was resolved. */
 const RESOLVERS = {
     async 'loot-cache'(page, nodeId) {
@@ -386,6 +416,7 @@ const RESOLVERS = {
         await expectPath(page, '/rest', nodeId)
         await waitFor(page, 'rest-choice-offer-rest', `${nodeId} rest`)
         await page.getByTestId('rest-choice-offer-rest').first().click({ force: true })
+        await settleRestVisit(page, nodeId)
         await waitFor(page, 'rest-claim', `${nodeId} rest outcome`)
         await tap(page, 'rest-claim')
         return 'screen'
