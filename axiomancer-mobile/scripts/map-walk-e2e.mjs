@@ -333,11 +333,23 @@ async function tapFirst(page, selector) {
  * the rest screen is the visit panel until it is answered and closed, and only
  * then the dawn's claim appears. Answer it the way a player would: the first
  * offered answer, a refusal of any card, a die, a decline, then CONTINUE.
+ * False when the night started a fight: the dev skip seam wins it, and there
+ * is no claim left to take.
  */
 async function playOutVisit(page) {
     for (let k = 0; k < 30; k++) {
         // No visit panel up: an undisturbed night, the claim is the caller's to wait for.
-        if (!(await page.getByTestId('visit-panel').first().isVisible().catch(() => false))) return
+        if (!(await page.getByTestId('visit-panel').first().isVisible().catch(() => false))) {
+            // k is 0 on an undisturbed night; after a visit, give its fight time to open.
+            if (k === 0) return true
+            const fight = await page.getByTestId('combat-reveal').first().waitFor({ state: 'visible', timeout: 3000 }).then(() => true, () => false)
+            if (!fight) return true
+            await page.waitForFunction(() => typeof globalThis.__AXM_SKIP_EVENT__ === 'function', null, { timeout: 15000 })
+                .catch(() => fail('bw-w4 night fight: the dev skip seam is not installed'))
+            await page.evaluate(() => { globalThis.__AXM_SKIP_EVENT__() })
+            log('bw-w4 night fight: won by the skip seam')
+            return false
+        }
         if (await tapFirst(page, '[data-testid^="visit-answer-"]')) { log('bw-w4: a visitor came in the night, answered'); await sleep(400); continue }
         if (await tap(page, 'visit-remove-stop')) { await sleep(400); continue }
         if (await tapFirst(page, '[data-testid^="visit-die-"]:not([data-testid$="-cube"])')) { await sleep(400); continue }
@@ -352,9 +364,13 @@ async function rest(page) {
     await travelTo(page, 'bw-w4')
     await waitFor(page, 'rest-choice-offer-rest', 'bw-w4 rest')
     await page.getByTestId('rest-choice-offer-rest').first().click({ force: true })
-    await playOutVisit(page)
-    await waitFor(page, 'rest-claim', 'bw-w4 rest outcome')
-    await tap(page, 'rest-claim')
+    // The panel takes a beat to replace the night screen.
+    await page.getByTestId('rest-claim').or(page.getByTestId('visit-panel')).first()
+        .waitFor({ state: 'visible', timeout: 15000 }).catch(() => {})
+    if (await playOutVisit(page)) {
+        await waitFor(page, 'rest-claim', 'bw-w4 rest outcome')
+        await tap(page, 'rest-claim')
+    }
     await settleOnMap(page, 'bw-w4')
     await expectHere(page, 'bw-w4')
     log('bw-w4 rest: rested, back on the map')
