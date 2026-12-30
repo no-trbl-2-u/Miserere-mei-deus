@@ -21,6 +21,12 @@ import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, EMPTY_EVENT_SLICE, type AppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
+// These cases are about the place itself: nobody comes in the night .
+jest.mock('../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content', () => ({
+    ...(jest.requireActual('../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content') as object),
+    visitorsFor: () => [],
+}));
+
 jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({
         replace: jest.fn(),

@@ -37,7 +37,7 @@ import type {
 
 import { settledPlace } from '../hosted-place';
 import { resolveMinigameSeed } from '../minigame-seeds';
-import { eliteReturnLines } from '../presenters/rest.engine';
+import { eliteReturnLines } from '../presenters/elite-returns';
 import { offerCompletedQuestExtrasAction } from '../quest/store-actions';
 import { recordDeckUpgrade, recordNodeResolved } from '../run-log';
 import { EMPTY_REST_SLICE, type AppStore, type MobileRestSlice } from '../store';
@@ -103,13 +103,19 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
  * claims the night at once, with no heal: the node is spent and saved, and
  * the heal waits for the answer. With nobody, the counted night rides the
  * slice to the claim, so closing before it rolls the same again.
+ *
+ * `undisturbed` is the dev SKIP EVENT's: a rest nobody can come to.
  */
-export function chooseRestChoiceOfferAction(store: AppStore, offer: RestChoiceOfferId): void {
+export function chooseRestChoiceOfferAction(
+    store: AppStore,
+    offer: RestChoiceOfferId,
+    { undisturbed = false }: { undisturbed?: boolean } = {},
+): void {
     const slice = store.getState().rest ?? EMPTY_REST_SLICE;
     const s = slice.session;
     if (!s) return;
     const session = engineChooseOffer(s, offer);
-    if (session.phase !== 'outcome' || session.outcome?.chosen !== 'rest') {
+    if (undisturbed || session.phase !== 'outcome' || session.outcome?.chosen !== 'rest') {
         setSession(store, session);
         return;
     }

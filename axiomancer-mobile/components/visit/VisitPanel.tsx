@@ -15,7 +15,7 @@ import { buildCombatDeck } from '@mechanics';
 
 import { SmithDie } from '@/components/blacksmith/SmithDie';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
-import { RemoveCardList } from '@/components/deck/RemoveCardList';
+import { RemoveCardList } from '@/components/visit/RemoveCardList';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ScreenBg } from '@/components/ScreenBg';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
@@ -94,7 +94,7 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
                             <RemoveCardList
                                 cards={ask.cards}
                                 testIDPrefix="visit-remove-card"
-                                onRemove={(c) => actions.pickInVisit({ cardId: c.cardId })}
+                                onPick={(c) => actions.pickInVisit({ cardId: c.cardId })}
                             />
                             <BrassButton
                                 label={copy.VISIT_REMOVE_STOP_LABEL}
