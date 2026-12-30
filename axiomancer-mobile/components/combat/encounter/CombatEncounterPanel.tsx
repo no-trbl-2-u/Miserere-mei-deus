@@ -394,6 +394,7 @@ export function CombatEncounterPanel({
     const dying = useGameState((s) => s.dying === true);
     const store = useGameStore();
     const hintFlags = useGameState((s) => (s as unknown as GameState).flags);
+    const boots = useGameState((s) => s.boots);
     // The live reward draft (store-owned so it survives a panel remount).
     const rewardOffers = useGameState((s) => s.combatReward?.offers ?? EMPTY_OFFERS);
     const rewardsClaimed = useGameState((s) => s.combatReward?.claimed ?? false);
@@ -1413,6 +1414,7 @@ export function CombatEncounterPanel({
                         playerMaxVitae: live.player.maxHealth,
                         records: live.turnRecords ?? [],
                         cause: summary.defeatCause,
+                        boots,
                     }}
                     foeArt={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
                     causeLine={causeLine}

@@ -12,9 +12,10 @@
  * Pure: the screen works nothing out.
  */
 
-import { getCardById, type CombatTurnLoss, type CombatTurnRecord, type DefeatCause } from '@mechanics';
+import { getCardById, wornBoots, type BootsId, type CombatTurnLoss, type CombatTurnRecord, type DefeatCause, type GameState } from '@mechanics';
 
 import {
+    DEFEAT_BOOTS_LINES,
     DEFEAT_CURSES_PLURAL,
     DEFEAT_DETAIL_SEPARATOR,
     DEFEAT_LAST_TURNS_HEAD,
@@ -52,6 +53,8 @@ export interface DefeatInput {
     playerMaxVitae: number;
     records: readonly CombatTurnRecord[];
     cause: DefeatCause | undefined;
+    /** The boots the run wore when it fell. Absent reads as the penitent's own. */
+    boots?: GameState['boots'];
 }
 
 /** One turn's row. */
@@ -98,6 +101,8 @@ export interface DefeatVM {
     /** The earlier turns, oldest first. */
     rows: readonly DefeatTurnRowVM[];
     last: DefeatLastRowVM | null;
+    /** The last line about the boots the run died in; null in its own boots. */
+    bootsLine: string | null;
 }
 
 const cardName = (id: string): string => getCardById(id)?.name ?? id;
@@ -197,6 +202,11 @@ function lastRowOf(r: CombatTurnRecord, cause: DefeatCause | undefined, max: num
     return { ...row, cause: source, curses };
 }
 
+/** The line for the worn pair; the penitent's own boots and any unknown id read as none. */
+function bootsLineOf(worn: BootsId): string | null {
+    return worn in DEFEAT_BOOTS_LINES ? DEFEAT_BOOTS_LINES[worn as keyof typeof DEFEAT_BOOTS_LINES] : null;
+}
+
 /** The defeat screen's rows, read off the lost fight's turn records. */
 export function selectDefeatVM(input: DefeatInput): DefeatVM {
     const { records, playerMaxVitae: max } = input;
@@ -211,5 +221,6 @@ export function selectDefeatVM(input: DefeatInput): DefeatVM {
             return rowOf(r, title, detailOf(r, title, false), max);
         }),
         last: last ? lastRowOf(last, input.cause, max) : null,
+        bootsLine: bootsLineOf(wornBoots({ boots: input.boots })),
     };
 }

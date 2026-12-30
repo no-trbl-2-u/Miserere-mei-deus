@@ -3272,6 +3272,12 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Game",
+      "file": "axiomancer-mechanics/src/World/boots.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Game",
       "file": "axiomancer-mechanics/src/World/dialogue.runtime.ts"
     },
     {
@@ -5954,6 +5960,12 @@
       "kind": "coupling",
       "from": "route:combat-encounter",
       "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/defeat-screen.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Game",
       "file": "axiomancer-mobile/state/presenters/exploration.engine.ts"
     },
     {
@@ -6147,6 +6159,12 @@
       "from": "route:combat-encounter",
       "to": "area:World",
       "file": "axiomancer-mobile/state/presenters/cache.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/defeat-screen.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6944,6 +6962,12 @@
       "kind": "coupling",
       "from": "route:devdefeat",
       "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/defeat-screen.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devdefeat",
+      "to": "area:Game",
       "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
@@ -6981,6 +7005,12 @@
       "from": "route:devdefeat",
       "to": "area:World",
       "file": "axiomancer-mobile/state/presenters/cache.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devdefeat",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/defeat-screen.engine.ts"
     },
     {
       "kind": "coupling",

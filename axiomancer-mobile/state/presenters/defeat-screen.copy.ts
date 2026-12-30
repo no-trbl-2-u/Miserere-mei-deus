@@ -73,3 +73,24 @@ export function defeatRowA11yLabel(turn: number, name: string, detail: string, l
     const said = detail ? `${name}, ${detail}` : name;
     return `Turn ${turn}: ${said}. ${lost} VITAE lost, ${left} left.`;
 }
+
+/**
+ * The last line of the defeat screen, by the pair the run died in. The
+ * penitent's own boots say nothing, so they have no line here.
+ */
+export const DEFEAT_BOOTS_LINES: Readonly<Record<'sea' | 'gambler' | 'warden' | 'carrier' | 'pass' | 'quiet' | 'shepherd' | 'lamplighter' | 'patron', string>> = {
+    sea: 'You fell in a drowned man\'s boots. A child chose them at the water and chalked a name on them, that no grown man should take them. They were to be grown into.',
+    gambler: 'You fell in boots that were put up on a wager and lost. Another held the stake, and after him you. The road does not ask whose they were.',
+    warden: 'You fell in the boots of a warden who sat down by an empty cradle one winter and did not get up. The cold has no memory of him, nor will it of you.',
+    carrier: 'You fell in a carrier\'s boots. Every door on the coast road has known them on its step. Not one of those doors will open to ask where you are.',
+    pass: 'You fell in boots the toll men took from someone who came a coin short. They put them on the heap and never asked how that one fared on the road with bare feet.',
+    quiet: 'You fell in soles of felt, made so that a sick child might sleep. They made no sound on the road. They make none now.',
+    shepherd: 'You fell in a shepherd\'s boots. His people pay the beacon by the head of the flock, and in a thin year with the lambs, and they drive the lambs up with their own dogs.',
+    lamplighter: 'You fell in a lamplighter\'s boots, soled for long stairs and creased at the toe with much stooping. They have come to the bottom of one more.',
+    patron: 'You fell in the boots of a man who came up short at dawn and sat down to think how he might pay. He is thinking yet. You took them off him, and he is charged for tonight.',
+};
+
+/** The rock chapel's step: stooping to the shoes changes nothing and marks nothing. */
+export const CHAPEL_SHOES_LINE = 'The shoes are on the step where they were left, side by side. You stoop and try them. They are too small. You set them back as they stood, and the chapel says nothing.';
+/** The stoop's button on the rock chapel's panel. */
+export const CHAPEL_STOOP_LABEL = 'STOOP TO THE SHOES';
