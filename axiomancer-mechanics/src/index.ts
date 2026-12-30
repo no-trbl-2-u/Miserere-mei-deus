@@ -316,6 +316,10 @@ export {
     wornBoots, isWearingBoots, bootsAt, leftBoots, hasComeByBoots,
     swapBoots, wearBoots, bootsUseLeft, spendBootsUse,
 } from './World/boots';
+export {
+    passBootsCanSpare, hazardPaysXp, hazardOutcomeInBoots, hazardPuzzleOutcomeInBoots,
+    wardenBootsCanRest, restByWardenBoots, wageForfeit, patronBootsFee,
+} from './World/boots-road';
 export type {
     BootsPairId, BootsId, BootsPair, BootsSource, BootsVisitor, BootsState, StandingBoots,
 } from './World/boots';
@@ -400,7 +404,7 @@ export {
 export type {
     HazardColor, HazardDieKind, HazardProgressKey, HazardCardDef,
     HazardHandEntry, HazardRouteKey,
-    HazardMark, HazardOutcomeTier, HazardPhase, HazardSessionState,
+    HazardMark, HazardOutcome, HazardOutcomeTier, HazardPhase, HazardSessionState,
 } from './World/Hazard';
 
 // Hazard puzzle: the fixed, one-round hazard (dev-menu only for now).
@@ -546,7 +550,7 @@ export type {
 // irreversible choice of `card` / `item`.
 export {
     createLootCacheChoiceSession, chooseLootCacheChoiceOffer,
-    claimLootCacheChoiceOutcome,
+    takeBothLootCacheOffers, claimLootCacheChoiceOutcome,
 } from './World/LootCacheChoice';
 export type {
     LootCacheChoiceOfferId, LootCacheChoiceOutcome, LootCacheChoiceSession,

@@ -18,6 +18,7 @@ export type {
     HazardRouteKey,
     HazardDef,
     HazardMark,
+    HazardOutcome,
     HazardOutcomeTier,
     HazardPhase,
     HazardSessionState,

@@ -20,8 +20,10 @@ import {
     chooseLootCacheChoiceOffer as engineChooseOffer,
     claimLootCacheChoiceOutcome as engineClaim,
     createLootCacheChoiceSession,
+    patronBootsFee,
     rollCacheReward,
     rollCombatCardRewards,
+    takeBothLootCacheOffers,
 } from '@mechanics';
 import type { CacheLootTier, LootCacheChoiceOfferId, LootCacheChoiceOutcome, LootCacheChoiceSession } from '@mechanics';
 import { deckEventPoster, deckEventRunId, deckEventWhere, runDeck, type DeckEventState } from '@/lib/deckEvents';
@@ -80,6 +82,7 @@ export function beginLootCacheChoiceAction(store: AppStore, options: BeginLootCa
         currencyCandidate: options.currency ?? 0,
         description: options.description,
         actions: options.actions,
+        bothFee: player ? patronBootsFee(state as unknown as GameState) : null,
     });
     store.setState({ cache: { session, arrival: options.arrival ?? null } });
     return true;
@@ -92,22 +95,31 @@ export function beginLootCacheChoiceAction(store: AppStore, options: BeginLootCa
  * and the currency. Closing the game on the ledger keeps what was taken.
  */
 export function chooseLootCacheChoiceOfferAction(store: AppStore, offer: LootCacheChoiceOfferId): void {
+    takeCache(store, (s) => engineChooseOffer(s, offer));
+}
+
+/** Both offers at once, for the Patron's Boots' fee: paid and spent like a single TAKE. */
+export function takeBothLootCacheOffersAction(store: AppStore): void {
+    takeCache(store, takeBothLootCacheOffers);
+}
+
+function takeCache(store: AppStore, take: (s: LootCacheChoiceSession) => LootCacheChoiceSession): void {
     const slice = store.getState().cache;
     const s = slice?.session;
     if (!s || s.phase !== 'offer') return;
-    const taken = engineChooseOffer(s, offer);
+    const taken = take(s);
     const outcome = taken.outcome;
     if (taken.phase !== 'outcome' || !outcome) return;
 
     const state = store.getState() as unknown as GameState;
     let player: Character = state.player;
-    if (outcome.chosen === 'card' && outcome.rewardCardId) {
-        player = addRewardCard(player, outcome.rewardCardId);
-    } else if (outcome.chosen === 'item') {
+    // A single offer fills only its own side of the outcome; `both` fills each.
+    if (outcome.rewardCardId) player = addRewardCard(player, outcome.rewardCardId);
+    if (outcome.chosen !== 'card') {
         player = {
             ...player,
             inventory: [...player.inventory, ...(outcome.items as Item[])],
-            currency: player.currency + outcome.currency,
+            currency: player.currency + outcome.currency - (outcome.fee ?? 0),
         };
     }
     store.setState({
@@ -120,10 +132,10 @@ export function chooseLootCacheChoiceOfferAction(store: AppStore, offer: LootCac
         // Persistence failures must not strand the player on the ledger.
     }
 
-    postCacheRewardEvent(store, s.cardCandidate, outcome.chosen === 'card' ? outcome.rewardCardId : null);
+    postCacheRewardEvent(store, s.cardCandidate, outcome.rewardCardId);
     // The run log: the offer taken, and each item of the haul.
     recordNodeResolved(store, outcome.chosen);
-    if (outcome.chosen === 'item') for (const item of outcome.items as Item[]) recordItemGained(store, item, 'cache');
+    if (outcome.chosen !== 'card') for (const item of outcome.items as Item[]) recordItemGained(store, item, 'cache');
     offerCompletedQuestExtrasAction(store, state.quests);
 }
 

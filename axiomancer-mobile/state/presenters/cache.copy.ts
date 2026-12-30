@@ -16,6 +16,20 @@ export const CACHE_CHOICE_OFFER_LABEL: Record<LootCacheChoiceOfferId, string> = 
     item: 'TAKE THE GOODS',
 });
 
+/** The title when the Patron's Boots can pay for both offers. */
+export function cacheBothTitle(fee: number): string {
+    return `ONE, OR BOTH FOR ${fee} SHILLINGS`;
+}
+
+export function cacheTakeBothLabel(fee: number): string {
+    return `TAKE BOTH \u00b7 ${fee} SHILLINGS`;
+}
+
+/** The settled ledger's line for both offers. */
+export function cacheBothOutcomeLabel(fee: number): string {
+    return `TOOK BOTH \u00b7 PAID ${fee} SHILLINGS`;
+}
+
 export const CACHE_OUTCOME_EYEBROW = 'SETTLED';
 export const CACHE_OUTCOME_CLAIM_LABEL = 'MOVE ON';
 /** The brass button at the right end of each choice row. */

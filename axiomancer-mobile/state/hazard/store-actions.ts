@@ -17,10 +17,12 @@ import {
     createHazardSession,
     discardHazardCard as engineDiscardCard,
     finishHazardRolling as engineFinishRolling,
+    hazardOutcomeInBoots,
     isDefeated as engineIsDefeated,
     powerHazardCard as enginePowerCard,
     resolveHazardRound as engineResolveRound,
     selectHazardRoute as engineSelectRoute,
+    spendBootsUse,
     stageHazardCard as engineStageCard,
     unstageHazardCard as engineUnstageCard,
 } from '@mechanics';
@@ -341,7 +343,10 @@ export function claimHazardRewardsAction(
     const done = engineClaimRewards(s, cardId);
     if (done.phase !== 'done') return NOOP_CLAIM;
 
-    const outcome = s.outcome;
+    // The worn boots can take a failed crossing's cost, once a map.
+    const worn = store.getState() as unknown as GameState;
+    const { outcome, spared } = hazardOutcomeInBoots(worn, s.outcome);
+    const boots = spared ? spendBootsUse(worn, 'pass').boots : worn.boots;
     // Finished, whatever it cost: the hazard counts and its node is spent (a
     // fatal crossing's death rule opens the node again). Written with the
     // spoils below, or just before the death rule moves the player.
@@ -440,6 +445,7 @@ export function claimHazardRewardsAction(
         quests: state.quests,
         world: state.world,
         runLog: state.runLog,
+        ...(boots ? { boots } : {}),
         hazard: EMPTY_HAZARD_SLICE,
     } as never);
 
