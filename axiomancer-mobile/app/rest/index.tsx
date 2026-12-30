@@ -34,7 +34,6 @@ import { NightPassing } from '@/components/rest/NightPassing';
 import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
 import { bootsAsk } from '@/state/presenters/boots.engine';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
-import { VisitPanel } from '@/components/visit/VisitPanel';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
@@ -56,6 +55,7 @@ import {
     restDawnUpgradedChip,
     restCampShopLine,
 } from '@/state/presenters/rest.copy';
+import { VisitPanel } from '@/components/visit/VisitPanel';
 import { selectVisitVM } from '@/state/presenters/visit.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
