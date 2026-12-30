@@ -51,6 +51,27 @@
 
 ## Pending
 
+### [ ] [process] `store-actions.ts:174`: The claim guard blocks only an unanswered visit, but `closeRestVisit` also keeps a visit open while… (PR #2548 review, 2026-12-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2548 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2548#issuecomment-8216174288). `axiomancer-mobile/state/rest/store-actions.ts:174`: [control] The claim guard blocks only an unanswered visit, but `closeRestVisit` also keeps a visit open while asks are waiting; an answered visit with a pending ask is claimed, stays open, and the owed `visitors.fight` is never staged (dormant until 348.5/348.6).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `CombatEncounterPanel.tsx:476`: The mount effect empties `player.nextFight` and `onEnter` saves it, so a reload mid-fight or a… (PR #2548 review, 2026-12-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2548 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2548#issuecomment-8216174288). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:476`: [a5:logic][a5:seams][control] The mount effect empties `player.nextFight` and `onEnter` saves it, so a reload mid-fight or a WITHDRAW at the reveal loses the waiting effects without a fight consuming them.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `run-fight.ts:143`: The headless driver never empties `Character.nextFight` (only the panel effect does), so a… (PR #2548 review, 2026-12-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2548 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2548#issuecomment-8216174288). `axiomancer-mobile/sim/run-fight.ts:143`: [control] The headless driver never empties `Character.nextFight` (only the panel effect does), so a `next-fight` result would re-lay on every later sim fight (dormant while no content emits one).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [bug] `village/store-actions.ts`: a camp offers again a card bought at the village or an earlier camp (PR #2547 review, 2026-12-30)
 - category: bug
 - impact: 3
