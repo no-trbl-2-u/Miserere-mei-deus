@@ -802,6 +802,7 @@
 - ease: 4
 - detail: shipped setting, 6000 fights, seeds 1 and 10001. Plain went 26.6% and 26.6% to 21.5% and 21.0% (band: 25% or less); half-upgraded 53.4% and 53.6% to 48.9% and 48.7% (band: over 50%). No test holds the band strictly; no number changed.
 - next: T's call, at 321.13, where T tunes the Creditor.
+- note 2026-12-30: the five raised Blood Price cards move it the other way. The plain test deck beats him 44.7% and 45.3% (band: 25% or less), the half-upgraded one 68.3% and 67.2% (`docs/reports/chapter2-4-enemies.md`). The held setting's bound in its test went from 4.4 to 20.4 points. Preset decks, so no evidence for a retune.
 
 ### [x] [ci] `pr-resolve`'s agent merge can drop a PR's own hunks (#2493, #2495, #2501, 2026-12-29)
 - category: ci
