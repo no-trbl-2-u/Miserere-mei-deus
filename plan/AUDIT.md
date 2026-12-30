@@ -50,6 +50,13 @@
 
 ## Pending
 
+### [ ] [tests] `mutation-pr.test.mjs:183`: The new test stubs `sizeOf`; `scopeOf` in `mutation-pr.mjs` (the `git cat-file -s` call, the path… (PR #2539 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2539 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2539#issuecomment-8212616784). `scripts/eval/mutation-pr.test.mjs:183`: [tests] The new test stubs `sizeOf`; `scopeOf` in `mutation-pr.mjs` (the `git cat-file -s` call, the path join, the call into `splitHeavy`) has no test, so a wrong path or size would pass every test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [process] `keywords.ts:119`: BOON reads "triggers your weapon", but the board plaque appends `specialFaceText` ("No weapon… (PR #2533 review, 2026-12-30)
 - category: process
 - impact: 5
@@ -218,13 +225,14 @@
 - next: `/iterate`: a seeded test with two or more non-Curse ids in EXILE that pins which one returns.
 - closed 2026-12-29: added `Combat/e2e/unexile-pick.engine.test.ts` (every non-Curse card can return; seed 1 is pinned). Fails on `/ open.length`.
 
-### [ ] [ci] `mutation-pr`: the mobile leg times out in its first test run and scores nothing (#2494, #2514, 2026-12-29)
+### [x] [ci] `mutation-pr`: the mobile leg times out in its first test run and scores nothing (#2494, #2514, 2026-12-29)
 - category: ci
 - impact: 4
 - ease: 5
 - detail: both runs ended mobile with `DryRunExecutor Initial test run timed out!` (#2494's first run failed on a test error instead). Mechanics scored on #2514. The job is report-only, so nothing turns red.
 - next: `/iterate`: narrow the tests the dry run picks, or raise its timeout.
 - note 2026-12-29: measured on #2514's diff (`860d03b4...e2fdf2dc`, 900 s budget): mechanics scored in 233 s (10 of 11 killed; the survivor is the `unexileRandom` mutant now covered). Mobile (131 lines, 4 files, `combat-encounter.engine.ts` among them) hit `Initial test run timed out` at 310 s, as on #2198. Left open with the `mutation-pr.mjs` row: it needs a budget or test-set choice.
+- closed 2026-12-30: fixed with the `CombatBoard.tsx` row below: `splitHeavy` runs an app file over 100 KB on its own, after the rest, so its slow suites cost no other file its score.
 
 ### [x] [ui] EXILE list: a Barnacle shows `SACRIFICE 15` only, not the body-die way out (346.10, 2026-12-29)
 - category: ui
@@ -1826,7 +1834,7 @@
 - note 2026-12-25: looked at and left open: the line is tap-to-dismiss by design, so it covers nodes while it is open. The longest shipped map description is 194 characters, so reaching the foot is unlikely (judged from length, not rendered). A height cap means clipping or scrolling, which is a layout choice for T.
 - closed 2026-12-27: T's ruling: the description line stays as it is, shown until tapped away.
 
-### [ ] [process] `mutation-pr.mjs`: the mutation report gives no score on a PR that touches `CombatBoard.tsx` (PR #2198, 2026-12-24)
+### [x] [process] `mutation-pr.mjs`: the mutation report gives no score on a PR that touches `CombatBoard.tsx` (PR #2198, 2026-12-24)
 - category: process
 - impact: 4
 - ease: 5
@@ -1835,6 +1843,7 @@
 - note 2026-12-25: partly fixed: A run with no report now names the tests that failed the initial test run (first three, then a count), via failureOutcome/failedTestNames. Output shape taken from the installed Stryker's dry-run executor. Still open: Mutating mobile file by file (or narrowing the board's set) is not done: it needs a per-file budget choice and a real run to confirm. The 'Initial test run timed out' case on CombatBoard.tsx therefore still gives no score.
 - note 2026-12-29: looked at and left open: reproduced on a real run (12 changed lines in CombatBoard.tsx): 61 suites after narrowing, "Initial test run timed out" at 310 s. Those 61 suites take 298 s in band without instrumentation, so a longer dry-run limit still leaves no budget for mutants. A score needs a choice of which smaller set of tests scores the board (the score would then understate) or a much larger budget.
 - note 2026-12-29: a second diff without `CombatBoard.tsx` (#2514) times out the same way at 310 s; see the `mutation-pr` row. The budget choice is still open.
+- closed 2026-12-30: fixed for every other file of such a PR (`splitHeavy` in `mutation-lib.mjs`). Accepted for the three files over 100 KB themselves: their own suites take about five minutes before a mutant runs, so their row can still read as timed out. The job is report only.
 
 ### [ ] [tests] `smoke-screens.mjs`: no baseline shot shows a card upgraded two or three times, or the foil (spec 328 residue, 2026-12-24)
 - category: tests
