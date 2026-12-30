@@ -575,7 +575,7 @@ export const REFUSED_MARKER = '<!-- pr-resolve:refused -->'
 
 /** The refusal comment's body. The lines it quotes are the PR's, so no marker in them stays live. Pure. @param {string} branch  @param {string[]} problems  @param {string} runUrl */
 export function refusalBody(branch, problems, runUrl) {
-  return [REFUSED_MARKER, `## The merge bot did not push its merge of \`main\` into \`${branch}\``, '', ...problems, '',
+  return [REFUSED_MARKER, `## The merge bot did not push its merge of \`main\` into \`${branch}\``, '', ...problems.map((p) => p.replaceAll('<!--', '&lt;!--')), '',
     `Nothing on the branch changed. Merge \`main\` into it by hand and keep both sides, or let the next push to \`main\` try again.${runUrl ? ` Run: ${runUrl}` : ''}`].join('\n')
 }
 
