@@ -1,5 +1,6 @@
 import { WorldState, QuestLog, Encounter, NodeId } from '../World/types';
 import type { UnpaidAnvil } from '../World/Blacksmith/blacksmith.types';
+import type { VisitorState } from '../World/RestVisit/restvisit.types';
 import { LabyrinthProgress } from '../World/Labyrinth/types';
 import { Character } from '../Character/types';
 import type { EnemySlug } from '../Enemy/enemy.library';
@@ -206,4 +207,10 @@ export interface GameState {
      * the penitent's own boots and nothing left anywhere.
      */
     boots?: BootsState;
+    /**
+     * The run's night visitors: who has come, the nights slept, and a visit not
+     * yet closed (`World/RestVisit`). Absent until the first night that could
+     * be visited, as in every save written before it.
+     */
+    visitors?: VisitorState;
 }
