@@ -39,8 +39,8 @@ import { learnCard, replaceCard } from '../Cards';
 import { createStartingWorld, emptyQuestLog } from '../World';
 import type { MapName } from '../World/map.library';
 import { moveToNode as moveWorld } from '../World/world.reducer';
-import { clearVisitFight, settleVisitFight } from '../World/RestVisit/results-fight';
-import { VISIT_RESULT_HANDLERS } from '../World/RestVisit/restvisit.results';
+import { clearVisitFight } from '../World/RestVisit/results-fight';
+import { settleVisitFight } from '../World/RestVisit/restvisit.fight';
 import { resolveMapEvent, settleArrival, isBeforeScene } from '../World';
 import { answerUnsettledArrival, retreatFromArrival } from '../World/MapEvents/resolve-map-event';
 import { applyDialogueChoice as applyDialogueRuntime } from '../World/dialogue.runtime';
@@ -455,7 +455,7 @@ function reduceGame(state: GameState, action: GameAction): GameState {
             // the map moves. A win pays the visitor's prize, a withdraw drops the
             // fight, and a defeat leaves it for the death rule to read.
             if (state.visitors?.fight && enemySlugOf(foe) === state.visitors.fight.foe) {
-                if (outcome === 'victory') return settleVisitFight(over, VISIT_RESULT_HANDLERS).state;
+                if (outcome === 'victory') return settleVisitFight(over);
                 return outcome === 'flee' ? clearVisitFight(over) : over;
             }
 

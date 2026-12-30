@@ -16,12 +16,13 @@ import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 const VISITED: VisitorState = {
     met: [], nights: 1, villageNights: {}, boots: [],
     open: {
-        visitorId: 'gone', nodeId: 'bw-w4', night: 0, seed: 1, healRoll: true, healAmount: 20, price: 0,
+        visitorId: 'gone', nodeId: 'bw-w4', night: 0, seed: 1, healAmount: 20, price: 0,
         answered: { answer: 'attack', outcomeId: 'fight', healed: 0, chips: [], waiting: [] },
     },
     fight: {
         foe: 'quay-crab', level: 2,
-        visit: { visitorId: 'gone', nodeId: 'bw-w4', night: 0, seed: 1, healRoll: true, healAmount: 20, price: 0 },
+        answer: 'attack', outcomeId: 'fight',
+        visit: { visitorId: 'gone', nodeId: 'bw-w4', night: 0, seed: 1, healAmount: 20, price: 0 },
     },
 };
 

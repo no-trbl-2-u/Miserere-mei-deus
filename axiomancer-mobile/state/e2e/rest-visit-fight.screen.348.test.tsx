@@ -44,7 +44,8 @@ afterEach(() => {
 
 const FIGHT = {
     foe: 'quay-crab', level: 2,
-    visit: { visitorId: 'gone', nodeId: 'bw-w4', night: 0, seed: 1, healRoll: true, healAmount: 0, price: 0 },
+    answer: 'attack', outcomeId: 'fight',
+    visit: { visitorId: 'gone', nodeId: 'bw-w4', night: 0, seed: 1, healAmount: 0, price: 0 },
 };
 
 describe('an owed night fight', () => {
