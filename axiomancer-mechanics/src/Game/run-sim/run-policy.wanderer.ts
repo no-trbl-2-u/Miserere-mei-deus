@@ -14,6 +14,7 @@
  * picks among what the rest can afford.
  */
 
+import { alwaysAnswer, pickByTaste } from './run-policy.visit';
 import { PLAYER_WITNESS, SPARE_ALL_WITNESS } from './player-witness';
 import { randomAnvil } from './run-policy.anvil';
 import type { RunPolicy, RunRoadOption, RunVillageContext, RunVillageDecision } from './run-policy.types';
@@ -92,6 +93,8 @@ export const WANDERER_POLICY: RunPolicy = Object.freeze<RunPolicy>({
         }
         return { offer: 'rest' };
     },
+    answerVisit: alwaysAnswer('rest'),
+    pickInVisit: pickByTaste(),
     chooseCacheOffer: () => 'card',
     visitAnvil: randomAnvil,
     visitVillage: randomVillage,

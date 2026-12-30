@@ -34,6 +34,7 @@ import { selectVillageVM } from '@/state/presenters/village.engine';
 import type { AppStore } from '@/state/store';
 
 import { spendAs, type MoneyLedger } from './run-money';
+import { resolveVisit, type VisitRecord } from './run-visit';
 
 /** Thrown by a resolver whose screen has no legal tap; the driver adds the state. */
 export class ScreenStuckError extends Error {}
@@ -235,7 +236,13 @@ const ANVIL_MAX_WORKS = 12;
 type AnvilVariants = NonNullable<Parameters<AppActions['beginBlacksmith']>[0]>['variants'];
 
 /** `/village`: the anvil, then rest, buy, remove as the policy says, then LEAVE; each spend is booked on `money` by kind. */
-export function resolveVillage(store: AppStore, actions: AppActions, policy: RunPolicy, money?: MoneyLedger): boolean {
+export function resolveVillage(
+    store: AppStore,
+    actions: AppActions,
+    policy: RunPolicy,
+    money?: MoneyLedger,
+    visits?: VisitRecord[],
+): boolean {
     if (store.getState().event?.pending?.event.kind !== 'village') return false;
     const first = selectVillageVM({
         event: store.getState().event,
@@ -261,7 +268,13 @@ export function resolveVillage(store: AppStore, actions: AppActions, policy: Run
         deck: deckOf(store),
         rng: () => getRng().random(),
     });
-    if (decision.rest && vm.rest?.enabled) spendAs(store, money, 'rest', () => actions.restAtVillage());
+    if (decision.rest && vm.rest?.enabled) {
+        // Someone may come: the visit panel stands before the counters, and the bed is paid by its answer.
+        spendAs(store, money, 'rest', () => {
+            actions.restAtVillage();
+            resolveVisit(store, actions, policy, visits);
+        });
+    }
     for (const cardId of decision.buy) spendAs(store, money, 'card', () => actions.buyVillageCard(cardId));
     for (const cardId of decision.remove) spendAs(store, money, 'removal', () => actions.removeVillageCard(cardId));
     actions.dismissEvent();
