@@ -69,7 +69,12 @@ export function runVisitResults<S extends VisitHost>(
             break;
         }
         if (step.status === 'cannot') {
-            answered = { ...answered, waiting: result!.second ? [result!.second, ...rest] : rest };
+            const second = result!.second;
+            answered = {
+                ...answered,
+                waiting: second ? [second, ...rest] : rest,
+                ...(second?.line ? { line: second.line } : {}),
+            };
             continue;
         }
         // The handler's state carries the visit as it was; `answered` is written back after the loop.

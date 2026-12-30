@@ -221,6 +221,26 @@ the cast is in the overview's cast tables.
   What it is, and what it does awake, is not decided (`open.md`,
   `act1-ending.md`).
 
+## The night visitors named by place
+
+Added by spec 348 (T, 2026-12-30). Each comes while the penitent sleeps. None
+carries anything the story needs.
+
+- **The Offering-Bearer** (west cliff road). A woman who walks to the keep's
+  tide line with something to leave there. She knows what people give the lord in
+  the keep and what they ask of him. The player never learns her name.
+- **The Swimmer** (moored ship). A man from a wreck older than the town's own
+  lost boat, with a hand on the hulk. The town's custom is that no swimmer is
+  pulled out until the cargo is in (the moored ship's scene).
+- **The Door-Taker** (cliff road). He took the door of the tower men's hut the
+  year the lamp was sold, and comes back for the lintel. His house voted, and
+  every house that voted took a share.
+- **The Stakeholder** (harbour town). He comes to count the penitent's purse,
+  for the town lays wagers on the sum. A poor year for wrecks has left the town
+  its evenings for it.
+- **The Night-Seller** (walled manor). He reads the marks on a candle. Light is
+  sold by the night inland as well, and he is met again in the Charcoal Wood.
+
 ## The boots
 
 - **What they are.** Nine pairs on the road, each off someone who lost them

@@ -1169,3 +1169,4 @@
 - 2026-12-30 · 348.2 · Visit results move cards, shillings, flasks and gear · c8418a35..d28ff16e (#2548)
 - 2026-12-30 · 348.3 · Cursed dice and next-fight effects are built · fb362e2d..8bf5ea95 (#2548)
 - 2026-12-30 · 348.4 · A night visitor's fight starts from a rest · 27af8431..a96e11bf (#2548)
+- 2026-12-30 · 347.5 · The map shows the boots and asks before use · plan only
