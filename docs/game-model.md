@@ -861,15 +861,23 @@ swapping does not refill it. Every new run drops the record; a save without it
 wears its own boots.
 
 The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
-come by in play. Two pairs' rules are built (`World/boots-road.ts`):
+come by in play. Five pairs' rules are built (`World/boots-road.ts`,
+`World/boots-trades.ts`):
 
 - **Sea Boots:** once a map, `walkPast` answers a normal fight's arrival
   without a retreat (never an elite, a lord or a node that holds its road). It
   pays nothing and can be fought by walking back in; the next camp offers no
-  upgrade. No screen offers it yet.
+  upgrade. The fight reveal offers it, asked first.
 - **Shepherd's Boots:** the map shows every stop's kind, the fight reveal names
   the foe UNKNOWN, and every intent reads UNKNOWN. The fight's own board names
   the foe.
+- **Gambler's:** once a map, a normal fight's three cards are thrown back for
+  two new ones. The use and the new offer are saved together.
+- **Lamplighter's:** a cache names both its offers before the choice and pays
+  half its shillings, rounded down.
+- **Carrier's:** at a camp, the last village's card shop and equipment counter
+  (`GameState.lastVillage`), each price 2 shillings more. No rest, Anvil or
+  card removal; nothing with no village entered this run.
 
 ## What the game does not have
 

@@ -103,7 +103,8 @@ export default function VillageShopScreen() {
     const gearAt = Math.min(gearIndex, Math.max(0, gear.length - 1));
     const card = cards[cardAt];
     const piece = gear[gearAt];
-    const removal = vm.cardShop?.removal ?? null;
+    // A camp's counters (the Carrier's Boots) bring no card removal.
+    const removal = vm.camp ? null : vm.cardShop?.removal ?? null;
     // The removal list, while it is open: it stands where the wares do.
     const picking = removing && removal?.enabled ? removal : null;
     const shelf: ShopSide | null = picking ? null : side;
