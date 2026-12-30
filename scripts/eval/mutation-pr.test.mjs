@@ -5,7 +5,7 @@
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
-import { mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { copyFileSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { execFileSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
@@ -199,6 +199,40 @@ test('splitHeavy: a very large app file runs alone and last; the engine and a li
   assert.deepEqual(splitHeavy(scopes, () => 10), scopes)
   const alone = scopeChangedLines(new Map([['axiomancer-mobile/state/huge.ts', [[7, 7]]]]))
   assert.deepEqual(splitHeavy(alone, size), alone, 'one heavy file is already a run of its own')
+})
+
+/** What `mutation-pr.mjs scope` loads. */
+const SCOPE_SCRIPTS = ['mutation-pr.mjs', 'mutation-lib.mjs', 'mutation.mjs']
+
+test('scope reads each file\'s size at the head: a heavy app file changed beside a light one is a run of its own', () => {
+  const root = join(dirname(fileURLToPath(import.meta.url)), '../..')
+  const dir = mkdtempSync(join(tmpdir(), 'mutation-scope-'))
+  const git = (...args) => execFileSync('git', ['-c', 'user.name=t', '-c', 'user.email=t@t', ...args], { cwd: dir, encoding: 'utf8' }).trim()
+  try {
+    for (const d of ['scripts/eval', 'axiomancer-mobile/components', 'axiomancer-mobile/state']) mkdirSync(join(dir, d), { recursive: true })
+    for (const f of SCOPE_SCRIPTS) copyFileSync(join(root, 'scripts/eval', f), join(dir, 'scripts/eval', f))
+    const light = join(dir, 'axiomancer-mobile/state/a.ts')
+    const heavy = join(dir, 'axiomancer-mobile/components/Big.tsx')
+    writeFileSync(light, 'export const a = 1\n')
+    writeFileSync(heavy, 'export const b = 1\n')
+    git('init', '-q')
+    git('add', '-A')
+    git('commit', '-qm', 'base')
+    const base = git('rev-parse', 'HEAD')
+    writeFileSync(light, 'export const a = 2\n')
+    // Light on the base, heavy at the head.
+    writeFileSync(heavy, `export const b = 2\n// ${'x'.repeat(HEAVY_BYTES)}\n`)
+    git('commit', '-qam', 'head')
+    // The working tree is neither: the sizes come from the commit.
+    writeFileSync(heavy, '')
+    const output = join(dir, 'output.txt')
+    writeFileSync(output, '')
+    const out = execFileSync(process.execPath, [join(dir, 'scripts/eval/mutation-pr.mjs'), 'scope', '--base', base], { cwd: dir, encoding: 'utf8', env: { ...process.env, GITHUB_OUTPUT: output } })
+    assert.deepEqual(out.match(/^\S.*$/gm), ['mobile: 1 file(s), 1 line(s)', 'mobile: Big.tsx: 1 file(s), 2 line(s)'])
+    assert.equal(readFileSync(output, 'utf8'), 'count=2\n')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
 
 test('renderPrReport: score and each survivor with its file and line, behind the comment marker', () => {

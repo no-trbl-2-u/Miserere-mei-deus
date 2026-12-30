@@ -143,10 +143,6 @@ Each visitor needs an arriving line and a line for each result: about sixty, dra
 
 ## Acceptance
 
-- **A1** Over many seeds a heal at a rest used once brings its visitor half the time, a village's paid rest 35%, and an upgrade never.
-- **A2** A village's visits are half its own visitor and half a common one, never the same common one twice running, and never a camp's visitor.
-- **A3** A camp visitor comes once a run; a new run can meet them all again; a chapter with none never rolls.
-- **A4** Closing the game on an open visit brings back the same visitor, and closing it before the roll does not change the roll. Older saves load.
 - **A5** Each card and shilling result does what the table says, and its named second result when it cannot.
 - **A6** A cursed die has one mana face fewer in the next fight, and one HONE mends it.
 - **A7** A next-fight effect is there when the next fight opens, runs by its own rules, and is gone from the fight after.
@@ -167,15 +163,12 @@ One, with its default above: the chances of the seven nights (#12).
 
 ## Chunks
 
-Measure: 17 open · 0 closed · next A18
+Measure: 13 open · 4 closed · next A18
 
-- [ ] **348.1** Who comes, and when · M · closes A1, A2, A3, A4 · needs —
-  - alias: NV1a
-  - A pure visit engine beside `World/RestChoice/`, with test visitors; the run's met list, night count and open visit as optional save fields. Nothing shows in the app yet.
-- [ ] **348.2** What an answer does to cards and shillings · M · closes A5 · needs 348.1
+- [ ] **348.2** What an answer does to cards and shillings · M · closes A5 · needs —
   - alias: NV1b
   - One result type with its second result. Reuse removal, offers and upgrades; losing an upgrade is new.
-- [ ] **348.3** Cursed dice, and effects that wait for the next fight · M · closes A6, A7 · needs 348.1
+- [ ] **348.3** Cursed dice, and effects that wait for the next fight · M · closes A6, A7 · needs —
   - alias: NV1c
   - `Character.dieGear` through its reducer; one optional save field the fight's start reads and empties. Rules change: T merges.
 - [ ] **348.4** A fight that starts from a rest · M · closes A8, A15 · needs 348.2
