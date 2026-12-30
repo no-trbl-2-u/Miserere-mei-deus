@@ -5,7 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost } from '..';
+import { createNewGameState } from '../../../Game/game.reducer';
+import { answerRestVisit, pickInRestVisit, rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost, type VisitorState } from '..';
 
 /** The camp and common visitors; the two village ones are `restvisit-villages`' subject. */
 const ROSTER = visitorsFor('breakwater').filter(v => v.kind !== 'village');
@@ -107,6 +108,30 @@ describe('Chapter 1 night visitors', () => {
             expect(line.split(' ').length).toBeLessThanOrEqual(45);
             expect(line).not.toMatch(/["!;]/);
         }
+    });
+
+    it('runs every answer of every visitor to its end', () => {
+        const base = createNewGameState();
+        const stuck: string[] = [];
+        for (const v of ROSTER) {
+            for (const answer of ['rest', 'attack', 'greet'] as const) {
+                for (let seed = 0; seed < 40; seed++) {
+                    const nodeId = v.kind === 'common' ? 'bw-t4' : v.nodeId;
+                    const open = { visitorId: v.id, nodeId, night: 0, seed, healAmount: 5, price: 0 };
+                    const visitors: VisitorState = { met: [], nights: 1, villageNights: {}, boots: [], open };
+                    let state = answerRestVisit({ ...base, visitors }, ROSTER, answer);
+                    for (let i = 0; i < 6; i++) {
+                        const ask = state.visitors?.open?.answered?.ask;
+                        if (!ask) break;
+                        const pick = ask.cardIds ? { cardId: ask.cardIds[0] } : ask.dice ? { die: ask.dice[0] } : { skip: true };
+                        state = pickInRestVisit(state, ROSTER, pick);
+                    }
+                    const waiting = state.visitors?.open?.answered?.waiting;
+                    if (waiting === undefined || waiting.length > 0) stuck.push(`${v.id} ${answer} ${seed}`);
+                }
+            }
+        }
+        expect(stuck).toEqual([]);
     });
 
     it('draws a common visitor in a village whose own visitor is not written', () => {
