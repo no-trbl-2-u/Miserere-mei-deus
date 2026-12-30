@@ -13,8 +13,6 @@ export const RESTVISIT_TUNING = Object.freeze({
     villageChance: 0.35,
     /** Of a village's visits, the share that are its own visitor's while they still come. */
     ownShare: 0.5,
-    /** CONTINUE RESTING heals on a visited night. */
-    healChance: 0.75,
 });
 
 const VISITORS: Partial<Record<MapName, readonly Visitor[]>> = {};

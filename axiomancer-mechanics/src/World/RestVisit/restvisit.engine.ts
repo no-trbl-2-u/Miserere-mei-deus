@@ -3,12 +3,13 @@
  *
  *   rollRestVisit ──▶ open ──answerRestVisit──▶ answered ──pickInRestVisit*──▶ closeRestVisit
  *
- * Only CONTINUE RESTING heals, and only when the heal roll said so or the
- * outcome names it. With no heal a village takes no price and `dying` stays.
+ * Only CONTINUE RESTING can heal, by the share its night rolls
+ * (`restvisit.night`). With no heal a village takes no price and `dying` stays.
  * A hazard's scar mends either way: the night passes.
  */
 
 import { mendHazardScar } from '../Hazard/hazard-scar';
+import { rollNight, type NightRoller } from './restvisit.night';
 import { VISIT_RESULT_HANDLERS, type VisitResultHandler, type VisitResultHandlers } from './restvisit.results';
 import { visitRng } from './restvisit.roll';
 import type {
@@ -91,6 +92,7 @@ export function answerRestVisit<S extends VisitHost>(
     roster: readonly Visitor[],
     answer: VisitAnswerId,
     handlers: VisitResultHandlers = VISIT_RESULT_HANDLERS,
+    roller: NightRoller = rollNight,
 ): S {
     const open = openRestVisit(host, roster);
     if (open === null || open.visit.answered !== undefined) return host;
@@ -101,8 +103,10 @@ export function answerRestVisit<S extends VisitHost>(
     const outcome = outcomes[Math.floor(rng() * outcomes.length)]!;
 
     const scar = mendHazardScar(host.player.maxHealth, host.flags);
-    const heals = answer === 'rest' && (visit.healRoll || outcome.healCertain === true);
-    const healed = heals ? Math.max(0, Math.min(visit.healAmount, scar.maxHealth - host.player.health)) : 0;
+    const slept = answer === 'rest' ? roller(visit, visitor, visitRng(`${visit.seed}:night`)) : undefined;
+    const share = slept?.healShare ?? 0;
+    const healed = Math.max(0, Math.min(Math.round(visit.healAmount * share), scar.maxHealth - host.player.health));
+    const heals = share > 0;
     const player = {
         ...host.player,
         maxHealth: scar.maxHealth,
@@ -116,7 +120,7 @@ export function answerRestVisit<S extends VisitHost>(
             outcomeId: outcome.id,
             healed,
             chips: healed > 0 ? [{ kind: 'heal', gained: true, amount: healed }] : [],
-            waiting: outcome.results,
+            waiting: slept === undefined ? outcome.results : [...slept.results, ...(slept.own ? outcome.results : [])],
         },
     });
     if (heals && next.dying) next.dying = undefined;
