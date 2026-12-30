@@ -44,6 +44,13 @@ describe('<BootsFind>', () => {
         expect(wornBoots(state(handle))).toBe('own');
     });
 
+    it('offers the Quiet Boots at the riverbank', () => {
+        mountAt('bw-m3');
+        fireEvent.press(screen.getByTestId('boots-strip'));
+        expect(screen.getByTestId('boots-finding').props.children).toBe(BOOTS_FINDINGS.quiet);
+        expect(screen.getByText(new RegExp(BOOTS_PAIRS.quiet.price))).toBeTruthy();
+    });
+
     it('puts the pair on and offers your own boots back', () => {
         const handle = mountAt('bw-h5');
         fireEvent.press(screen.getByTestId('boots-strip'));
