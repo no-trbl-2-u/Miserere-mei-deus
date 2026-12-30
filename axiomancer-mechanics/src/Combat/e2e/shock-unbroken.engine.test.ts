@@ -1,3 +1,4 @@
+// guard-test: pins the rule that foe GUARD soaks a REFLECT answer, shipped untested by #2501, so it passes on the parent by design
 /**
  * Hermetic E2E: SHOCK and UNBROKEN, the two words 162.2 adds.
  *
@@ -346,6 +347,22 @@ describe('UNBROKEN', () => {
         expect(hitsOnYou(r.events)).toEqual([4, 4]);
         expect(r.state.enemy.health).toBe(foes.enemy.health);
         expect(r.state.enemyWords!.ward).toBeLessThan(10);
+    });
+
+    it.each([
+        // REFLECT 50% of a 4 hit answers 2, twice.
+        ['GUARD that covers it', 10, { lost: 0, ward: 6 }],
+        ['GUARD that covers part of it', 3, { lost: 1, ward: 0 }],
+        ['no GUARD', 0, { lost: 4, ward: 0 }],
+    ])('REFLECT answering a held hit is a DEAL too: %s', (_name, ward, want) => {
+        const foes = foeTurn(yourTurn(armed([RIPOSTE, RIPOSTE]))).state;
+        const program = foes.program ?? initProgramLedger();
+        const r = startTurn({
+            ...foes, enemyWords: { ...foes.enemyWords!, ward },
+            program: { ...program, spikes: { ...initProgramLedger().spikes!, reflect: 50, reflectTurns: 3 } },
+        }, rng);
+        expect(hitsOnYou(r.events)).toEqual([4, 4]);
+        expect({ lost: foes.enemy.health - r.state.enemy.health, ward: r.state.enemyWords!.ward }).toEqual(want);
     });
 
     it('the GUARD left over stays up through the foe\'s turn and is gone once yours starts', () => {
