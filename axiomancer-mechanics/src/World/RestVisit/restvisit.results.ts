@@ -21,7 +21,7 @@ export interface VisitResultContext {
 /**
  * - `done`: applied. `then` runs next, before the rest (a second pick).
  * - `cannot`: it cannot happen; the result's `second` runs instead.
- * - `ask`: it waits for the player; `state` carries anything already applied.
+ * - `ask`: it waits for the player and applies nothing; what earlier results did is kept.
  */
 export type VisitResultStep<S extends VisitHost> =
     | { status: 'done'; state: S; chips: readonly VisitChip[]; then?: VisitResult }
