@@ -28,7 +28,7 @@ export const EFFECT_KIND: Readonly<Record<string, EffectKind>> = Object.freeze({
     'weather-blizzard': 'drops',
     'enemy-word-brittle': 'drops',
     'spike-thorns': 'spent',
-    'enemy-word-ward': 'spent',
+    'enemy-word-guard': 'spent',
     'weather-storm': 'grows',
     'weather-frozen': 'once',
     'enemy-word-tangle': 'once',

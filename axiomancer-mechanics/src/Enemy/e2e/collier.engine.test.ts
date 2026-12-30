@@ -1,7 +1,7 @@
 /**
  * Hermetic E2E: Absalom Tarr, the Collier, the Charcoal Wood's lord at the
  * Wayside Cross (`cw-17`). Four HP phases at the boss lines, each with its
- * entry and DANGER; Bank the Kiln, Rake (bigger when his WARD held through
+ * entry and DANGER; Bank the Kiln, Rake (bigger when his GUARD held through
  * your turn) and Look (he opens himself, and your mind die sits out).
  *
  * His moves are played at the boss tier's authored level, 2, so every number
@@ -95,7 +95,7 @@ describe('A4 — the Collier plays exactly his table', () => {
         ]);
         expect(phases.map(p => p.entry?.name)).toEqual([undefined, 'THE KILN IS BANKED', 'HE UNCOVERS IT', 'ONLY THE LOOKING']);
         expect(phases[3]!.moves.some(m => (m.ward ?? 0) > 0)).toBe(false);
-        expect(enemyPhaseKeywords(Collier)).toEqual(['ward', 'tangle', 'seized', 'barnacle', 'unbroken']);
+        expect(enemyPhaseKeywords(Collier)).toEqual(['guard', 'tangle', 'seized', 'barnacle', 'unbroken']);
     });
 
     it('a boss keeps no mercy fields and carries a journal and aftermath lines', () => {
@@ -114,14 +114,14 @@ describe('A4 — the Collier plays exactly his table', () => {
 });
 
 describe('his moves at the door', () => {
-    it('Bank the Kiln: WARD 15, UNBROKEN BARNACLE 1', () => {
+    it('Bank the Kiln: GUARD 15, UNBROKEN BARNACLE 1', () => {
         const res = foeTurn(at('Bank the Kiln'));
         expect(res.lost).toBe(0);
         expect(res.next.enemyWords?.ward).toBe(15);
         expect(res.next.enemyWords?.unbroken).toMatchObject({ barnacle: 1 });
     });
 
-    it('Rake: 7, and +4 only when his WARD held through your turn', () => {
+    it('Rake: 7, and +4 only when his GUARD held through your turn', () => {
         const s = at('Rake');
         expect(threatHits(s)).toEqual([7]);
         expect(threatHits(withWard(s, 1))).toEqual([11]);
@@ -129,7 +129,7 @@ describe('his moves at the door', () => {
         expect(foeTurn(withWard(s, 15)).lost).toBe(11);
     });
 
-    it('Bank then Rake: the WARD you leave standing makes the Rake 11, the WARD you break keeps it 7', () => {
+    it('Bank then Rake: the GUARD you leave standing makes the Rake 11, the GUARD you break keeps it 7', () => {
         const banked = foeTurn(at('Bank the Kiln')).next;
         expect(banked.threatPhases[banked.currentPhaseIndex]!.enemyMove).toMatchObject({ name: 'Rake', phase: 0 });
         // Read on the first round, before the boss clock grows every hit.

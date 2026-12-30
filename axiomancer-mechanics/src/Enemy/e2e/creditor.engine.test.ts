@@ -5,7 +5,7 @@
  * entry line. He lends: Advance puts a Pledge in your hand, a Pledge played
  * FREE raises his DEBT and played PAID lowers it, and his Audit, his Books
  * and every DANGER read it. He opens at DEBT 0. Foreclose takes your banked
- * dice for WARD; Distrain hits harder for each Pledge you still hold. Then
+ * dice for GUARD; Distrain hits harder for each Pledge you still hold. Then
  * the door fight is fought from the map through all four phases, borrowing
  * on his Pledges through the real card play, and his death line hands over
  * the last piece.
@@ -111,7 +111,7 @@ describe('A8 — the Creditor plays exactly his table', () => {
         expect(Creditor.phases![3]!.danger).toMatchObject({
             damage: 60, rider: { kind: 'debt-every-lamp', damage: 23, pct: 50, turns: 2 },
         });
-        expect(enemyPhaseKeywords(Creditor)).toEqual(['ward']);
+        expect(enemyPhaseKeywords(Creditor)).toEqual(['guard']);
     });
 
     it('carries a journal and the aftermath lines, and no mercy: the Act Boss is never spared', () => {
@@ -149,7 +149,7 @@ describe('A8 — the Creditor\'s moves (at the Ruined City\'s level)', () => {
         expect(foeTurn(withDebt(at('Audit'), 3)).lost).toBe(c(30) + 3 * c(8));
     });
 
-    it('The Books: WARD 23, +11 per DEBT', () => {
+    it('The Books: GUARD 23, +11 per DEBT', () => {
         expect(foeTurn(at('The Books')).next.enemyWords?.ward).toBe(c(23));
         expect(foeTurn(withDebt(at('The Books'), 2)).next.enemyWords?.ward).toBe(c(23) + 2 * c(11));
     });
@@ -172,7 +172,7 @@ describe('A8 — the Creditor\'s moves (at the Ruined City\'s level)', () => {
         expect(threatHits(at('Call the Note', 1))).toEqual([]);
     });
 
-    it('Foreclose: takes every banked die, WARD 15 per die; with none banked, nothing', () => {
+    it('Foreclose: takes every banked die, GUARD 15 per die; with none banked, nothing', () => {
         const res = foeTurn({ ...at('Foreclose', 2), reserve: [die('a'), die('b'), die('c')], conviction: 3 });
         expect(res.lost).toBe(0);
         expect(res.next.reserve ?? []).toEqual([]);

@@ -129,7 +129,7 @@ describe('A6 — the Beaconward plays exactly his table', () => {
         expect(Beaconward.phases![1]!.danger).toMatchObject({ shock: 2, rider: { kind: 'signal-gain', signal: 2 } });
         expect(Beaconward.phases![2]!.danger!.rider).toEqual({ kind: 'signal-call', damage: 8 });
         expect(Beaconward.phases![3]!.danger!.rider).toEqual({ kind: 'inferno-both', amount: 4 });
-        expect(enemyPhaseKeywords(Beaconward)).toEqual(['ward', 'shock', 'unbroken']);
+        expect(enemyPhaseKeywords(Beaconward)).toEqual(['guard', 'shock', 'unbroken']);
     });
 
     it('carries a journal and the aftermath lines, and no mercy: a boss is never spared', () => {
@@ -222,7 +222,7 @@ describe('the Beaconward\'s moves (at the Stone Gate\'s level)', () => {
         expect(foeTurn(withSignal(at('Light the Beacon'), 2)).lost).toBe(b(6) + b(4) * 2);
     });
 
-    it('Watch the Stair: WARD 11 with UNBROKEN SHOCK 1', () => {
+    it('Watch the Stair: GUARD 11 with UNBROKEN SHOCK 1', () => {
         const res = foeTurn(at('Watch the Stair'));
         expect(res.lost).toBe(0);
         expect(res.next.enemyWords?.ward).toBe(b(11));
