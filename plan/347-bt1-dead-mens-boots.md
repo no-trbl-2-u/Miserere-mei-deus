@@ -52,7 +52,7 @@
 - **Gambler's Boots** work on a normal fight's three cards, not an elite's reward and not a cache.
 - **Quiet Boots** matter only where visitors come: Chapter 1, until T writes the others.
 - Confirmed by T (2026-12-30): two pairs come from Chapter 1's repeatable visitors, one in each village (#1); no stats, and these nine pairs (#2). Red Boots were not picked, so nothing is asked of Mags Prowse (#3).
-- Which stop holds the Quiet, Carrier's and Shepherd's Boots, and every price, are drafts. **[T to confirm #11]** Default: as in the table; the measuring chunk says what to change.
+- Which stop holds the Quiet, Carrier's and Shepherd's Boots, and every price, were drafts. Confirmed by T (2026-12-30): as in the table (#11); the measuring chunk says what to change.
 - The quest chain and both gates do not change, and no pair opens either.
 
 ### On screen
@@ -91,7 +91,7 @@ Nine findings, nine last lines and the chapel step: nineteen lines, drafted with
 
 ## Open questions
 
-One, with its default above: where three of the pairs lie, and the prices (#11).
+None. T answered them on 2026-12-30.
 
 ## Chunks
 

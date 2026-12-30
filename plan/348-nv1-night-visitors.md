@@ -18,6 +18,7 @@
   - "once all the non repeatable visitors are met it switches to the repeatable visitors. Then, it randomly decides from the repeatable visitors with a small (maybe 25% chance) chance for it to be the unique repeatable visitor that stops spawning once you get the boots they offer (unique repeatable visitors choice outcomes don't repeat)."
   - "No, you don't always get the heal. You only ever get the heal of you "Continue resting" and even then, it's not guaranteed".
   - "Different every time. Sometimes for sale, sometimes as a combat drop, sometimes they leave them for you by your feet if you continue to sleep. Each repeat of the unique repeatable visitor will be different. BUT, once you do get the boots, you will not see them anymore. Also, if you don't get the boots, the reward is mid. Regarding the other rewards Non unique repeatable visitors is pretty low. Unique non repeatable visitors is pretty good."
+- **T, 2026-12-30**, last word, on how rare a village's own visitor is and on the open defaults: "Raise them, yes, and yes". Read as: take the recommended rule for who comes (#9), and keep the other defaults (#6, #8, #10, and spec 347's #11). It replaces the "used up first" order and the 25% above.
 - This takes the place of the proposal "The Knock". The penitent's sin (`canon/open.md`, R3) and the East Stairs are not touched.
 - D88 and D99: this spec is the brief for the eight visitors once T merges it.
 - Prior art: UNGROUNDED. `kb-query` found nothing for visits during a rest.
@@ -34,22 +35,19 @@
 ### When someone comes
 
 - Only when the player chose to sleep: the rest node's heal, or a village's paid rest. Choosing the upgrade never brings anyone.
-- **A camp (a rest used once):** 50% for its own visitor. A village draws unmet camp visitors first, so a camp's visitor can have come already. Then that camp's night is quiet. **[T to confirm #4]**
-- **A village:** 35%. Who comes:
-  1. a camp visitor of this chapter not met this run, picked at random;
-  2. once all three are met, a repeatable visitor: 25% this village's own (the Stakeholder or the Night-Seller), else one of the three common ones, never the same one twice running.
-- A village's own visitor stops coming for the run once you have its boots; its 25% then goes to the common ones.
-- How many visits a run brings, resting at all three camps and healing each time (computed from these rules, 60,000 runs a row):
+- **A camp (a rest used once):** 50% for its own visitor, who comes nowhere else. Missed, they are gone for the run. No camp's visitor can have come already, so #4 is settled.
+- **A village:** 35%. Half of those visits are this village's own visitor (the Stakeholder or the Night-Seller), the other half one of the three common ones, never the same common one twice running.
+- A village's own visitor stops coming for the run once you have its boots; its half then goes to the common ones.
+- Resting at all three camps meets 1.5 camp visitors a run on average. In villages, before any boots are taken (computed from these rules):
 
-| Paid village nights | Camp visitors met, of 3 | Common visits | Visits by a village's own | Chance of any visit by a village's own |
-|---|---|---|---|---|
-| 0 | 1.5 | 0 | 0 | 0% |
-| 2 | 2.1 | 0.1 | 0.03 | 3% |
-| 4 | 2.5 | 0.3 | 0.1 | 10% |
-| 6 | 2.7 | 0.7 | 0.2 | 19% |
-| 10 | 2.9 | 1.6 | 0.5 | 40% |
+| Paid village nights | Common visits | Visits by a village's own | Chance of any visit by a village's own |
+|---|---|---|---|
+| 2 | 0.3 | 0.3 | 32% |
+| 4 | 0.7 | 0.7 | 54% |
+| 6 | 1.0 | 1.0 | 68% |
+| 10 | 1.8 | 1.8 | 85% |
 
-- So most runs would never be offered either pair of visitor boots. **[T to confirm #9]** Default: T's rule as written. Recommended instead: camp visitors come only at their own camp, and a village draws only repeatable ones, half of them its own. Six village nights then bring its own visitor 68% of the time, and #4 cannot happen.
+- Confirmed by T (2026-12-30): these rates (#9).
 - "Met" lasts the run, and so does which nights of its own a village's visitor has had. The roll is seeded by the run, the place and the count of nights, so closing the game does not roll again.
 - In the Quiet Boots (spec 347) no one ever comes.
 - A chapter with no visitors never rolls. Only Chapter 1 has them; Chapters 2 to 4 wait for T's brief.
@@ -57,7 +55,7 @@
 ### The night
 
 - Confirmed by T (2026-12-30): the heal comes only from CONTINUE RESTING, and not always (#5). A night when no one comes heals as today.
-- CONTINUE RESTING heals 75% of the time, rolled with the visit. The 75% is the drafter's number, not T's. **[T to confirm #8]** A result that names its own heal overrides the roll.
+- CONTINUE RESTING heals 75% of the time, rolled with the visit. Confirmed by T (2026-12-30): the default, 75% (#8). A result that names its own heal overrides the roll.
 - SURPRISE ATTACK and WAKE AND GREET give no heal. With no heal, `dying` stays, and a village keeps its 6 shillings. The scar still mends and the elites still come back, since the night still passes.
 - The visitor's line plays before the dream. Three buttons: CONTINUE RESTING, SURPRISE ATTACK, WAKE AND GREET. The screen says that only resting can heal; no other result is shown before the answer.
 - After the answer: one or two lines of what happened, and a chip for each thing gained or lost, naming the card or die.
@@ -88,7 +86,7 @@
 
 ### Chapter 1's eight visitors
 
-Drafted for T. **[T to confirm #6]** Default: these eight, at these numbers. "Heal roll" is the 75% above.
+Drafted for T. Confirmed by T (2026-12-30): these eight, at these numbers (#6). "Heal roll" is the 75% above.
 
 **Camp visitors, once a run: the good rewards**
 
@@ -113,7 +111,7 @@ Each has three nights, in order. Each night, one answer gives the boots. The oth
 
 - Confirmed by T (2026-12-30): the way to the boots differs each time, sale, combat drop or left by your feet; then the visitor stops coming (#7).
 - A boots sale can be declined. The Stakeholder carries the Gambler's Boots and the Night-Seller the Lamplighter's (spec 347).
-- After a third night without the boots, the visitor does not come again that run. **[T to confirm #10]**
+- After a third night without the boots, the visitor does not come again that run. Confirmed by T (2026-12-30): the default (#10).
 
 **The three common visitors: the smallest rewards.** They are shared by both villages. Each answer rolls one of its two results, evenly.
 
@@ -132,7 +130,7 @@ Each visitor needs an arriving line and a line for each result: about fifty, dra
 ## Acceptance
 
 - **A1** Over many seeds a heal at a rest used once brings its visitor half the time, a village's paid rest 35%, and an upgrade never.
-- **A2** A village draws unmet camp visitors first; then its own visitor 25% of the time, else a common one, never the same one twice running.
+- **A2** A village's visits are half its own visitor and half a common one, never the same common one twice running, and never a camp's visitor.
 - **A3** A camp visitor comes once a run; a new run can meet them all again; a chapter with none never rolls.
 - **A4** Closing the game on an open visit brings back the same visitor, and closing it before the roll does not change the roll. Older saves load.
 - **A5** Each card and shilling result does what the table says, and its named second result when it cannot.
@@ -150,7 +148,7 @@ Each visitor needs an arriving line and a line for each result: about fifty, dra
 
 ## Open questions
 
-Five, each with its default above: a camp whose visitor has already come (#4), the visitors and their results (#6), the 75% heal (#8), how rare a village's own visitor is (#9), a third night without the boots (#10).
+None. T answered them on 2026-12-30.
 
 ## Chunks
 
