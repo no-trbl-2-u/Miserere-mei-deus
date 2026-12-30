@@ -202,15 +202,15 @@ export interface GameState {
      */
     unpaidAnvil?: UnpaidAnvil;
     /**
-     * Run-scoped: the worn pair, the pairs left on nodes and the once-a-map uses
-     * spent (`World/boots.ts`). Absent, as in every save written before it, is
-     * the penitent's own boots and nothing left anywhere.
-     */
-    boots?: BootsState;
-    /**
      * The run's night visitors: who has come, the nights slept, and a visit not
      * yet closed (`World/RestVisit`). Absent until the first night that could
      * be visited, as in every save written before it.
      */
     visitors?: VisitorState;
+    /**
+     * Run-scoped: the worn pair, the pairs left on nodes and the once-a-map uses
+     * spent (`World/boots.ts`). Absent, as in every save written before it, is
+     * the penitent's own boots and nothing left anywhere.
+     */
+    boots?: BootsState;
 }
