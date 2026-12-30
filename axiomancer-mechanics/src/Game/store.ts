@@ -317,6 +317,7 @@ function logGameEventSanitized(event: GameEvent): void {
  * the explicit `save()`. `rngState` is the live random state, or the one held for
  * the place the player still owes (`savedRngState`), never the one the run was
  * born with.
+ * `lastVillage` is written only once a village has been entered this run.
  * `labyrinth` is the Aporia's durable progress, and with it an open
  * visit's way back; it is absent until the player first
  * enters, so saves from before then are unchanged. `runLog` is left out the
@@ -328,6 +329,7 @@ function durableSlice(next: GameState): GameState {
         version, runId, player, world, quests, flags,
         codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, visitors, boots, lastVillage,
     } = next;
+    const { lastVillage } = next;
     return {
         version, runId, player, world, quests, flags,
         rngState: savedRngState(next), codex,
