@@ -36,8 +36,8 @@ export interface CacheChoiceOfferVM {
     label: string;
     /** What you do to earn this side, from the node's data; the cache placeholder when unwritten. */
     action: string;
-    /** What this side holds, named only in the Lamplighter's Boots; `null` otherwise. */
-    holds: string | null;
+    /** What this side holds, named only in the Lamplighter's Boots; absent otherwise. */
+    holds?: string;
 }
 
 /** One good taken: its icon key, its name, and one line saying what it does. */
@@ -108,7 +108,7 @@ function offersFor(s: LootCacheChoiceSession, sees: boolean): readonly CacheChoi
         label: CACHE_CHOICE_OFFER_LABEL[id],
         // A session persisted without action lines falls back to the placeholder.
         action: s.actions?.[id]?.trim() || CACHE_ACTION_PLACEHOLDER,
-        holds: sees ? holdsLine(s, id) : null,
+        ...(sees ? { holds: holdsLine(s, id) } : {}),
     }));
 }
 

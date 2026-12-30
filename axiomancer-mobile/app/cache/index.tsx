@@ -96,7 +96,7 @@ function OfferRow({ offer, first, onPress }: { offer: CacheChoiceOfferVM; first:
                 <Text style={styles.offerAction} testID={`cache-choice-action-${offer.id}`}>
                     {offer.action}
                 </Text>
-                {offer.holds !== null && (
+                {offer.holds !== undefined && (
                     <Text style={styles.offerHolds} testID={`cache-choice-holds-${offer.id}`}>{offer.holds}</Text>
                 )}
             </View>
