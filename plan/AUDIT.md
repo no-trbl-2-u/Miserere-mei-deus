@@ -93,26 +93,29 @@
 - detail: MED from the `pass` verdict on #2551 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2551#issuecomment-8216708546). `PR body:A11`: [tests] A11 ("asks first ... on both boards") names a test that never renders `app/hazard/index.tsx` or `HazardPuzzleNodeBoard`, so a board that skips the ask or passes `spare` the wrong way would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `store-actions.ts:174`: The claim guard blocks only an unanswered visit, but `closeRestVisit` also keeps a visit open while… (PR #2548 review, 2026-12-30)
+### [x] [process] `store-actions.ts:174`: The claim guard blocks only an unanswered visit, but `closeRestVisit` also keeps a visit open while… (PR #2548 review, 2026-12-30)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2548 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2548#issuecomment-8216174288). `axiomancer-mobile/state/rest/store-actions.ts:174`: [control] The claim guard blocks only an unanswered visit, but `closeRestVisit` also keeps a visit open while asks are waiting; an answered visit with a pending ask is claimed, stays open, and the owed `visitors.fight` is never staged (dormant until 348.5/348.6).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed: the claim refuses a visit with a pending ask (348.4's review fix, carried by 348.6).
 
-### [ ] [finding] `CombatEncounterPanel.tsx:476`: The mount effect empties `player.nextFight` and `onEnter` saves it, so a reload mid-fight or a… (PR #2548 review, 2026-12-30)
+### [x] [finding] `CombatEncounterPanel.tsx:476`: The mount effect empties `player.nextFight` and `onEnter` saves it, so a reload mid-fight or a… (PR #2548 review, 2026-12-30)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2548 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2548#issuecomment-8216174288). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:476`: [a5:logic][a5:seams][control] The mount effect empties `player.nextFight` and `onEnter` saves it, so a reload mid-fight or a WITHDRAW at the reveal loses the waiting effects without a fight consuming them.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed: `END_COMBAT` empties `nextFight` on a win or a loss; the panel no longer does (348.4's review fix).
 
-### [ ] [process] `run-fight.ts:143`: The headless driver never empties `Character.nextFight` (only the panel effect does), so a… (PR #2548 review, 2026-12-30)
+### [x] [process] `run-fight.ts:143`: The headless driver never empties `Character.nextFight` (only the panel effect does), so a… (PR #2548 review, 2026-12-30)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2548 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2548#issuecomment-8216174288). `axiomancer-mobile/sim/run-fight.ts:143`: [control] The headless driver never empties `Character.nextFight` (only the panel effect does), so a `next-fight` result would re-lay on every later sim fight (dormant while no content emits one).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-30: fixed: `END_COMBAT` empties `nextFight`, and the driver settles through it (348.4's review fix).
 
 ### [ ] [bug] `village/store-actions.ts`: a camp offers again a card bought at the village or an earlier camp (PR #2547 review, 2026-12-30)
 - category: bug
@@ -198,19 +201,21 @@
 - detail: LOW from the `pass` verdict on #2542. The comment says an `ask` step's `state` carries what was already applied; the `ask` variant has no `state` field and `runResults` keeps none, so a handler that applies and then asks loses the change.
 - next: check what 348.2 and 348.4 did, then either add `state?: S` to the `ask` step and apply it, or correct the comment.
 
-### [ ] [bug] `restvisit.roll.ts`: an open visit is returned even for another node or a removed visitor (PR #2542 review, 2026-12-30)
+### [x] [bug] `restvisit.roll.ts`: an open visit is returned even for another node or a removed visitor (PR #2542 review, 2026-12-30)
 - category: bug
 - impact: 3
 - ease: 7
 - detail: LOW from the `pass` verdict on #2542. `rollRestVisit` returns `visitors.open` as it is; `openRestVisit` cannot open one whose visitor left the roster, so a host that trusts the roll shows nothing.
 - next: when 348.6 wires the rest screen, close a visit that cannot be opened before rolling.
+- closed 2026-12-30: fixed: the rest and village actions close a visit that cannot be opened before they roll (348.6).
 
-### [ ] [bug] `restvisit.engine.ts`: a village night can leave shillings negative (PR #2542 review, 2026-12-30)
+### [x] [bug] `restvisit.engine.ts`: a village night can leave shillings negative (PR #2542 review, 2026-12-30)
 - category: bug
 - impact: 3
 - ease: 7
 - detail: LOW from the `pass` verdict on #2542. `answerRestVisit` takes `visit.price` with no floor at 0; it relies on the host having checked the purse before `rollRestVisit`.
 - next: in 348.7, check `villageRestQuote` before the roll, or floor the currency in the engine.
+- closed 2026-12-30: fixed: the village refuses a short purse before it rolls, with a test (348.7).
 
 ### [ ] [tests] `CombatBoard.discard-pick.test.tsx:319`: `besideCard` is tested directly, but nothing renders CombatBoard to check the call that feeds it… (PR #2546 review, 2026-12-30)
 - category: tests

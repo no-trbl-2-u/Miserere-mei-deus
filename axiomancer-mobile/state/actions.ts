@@ -41,6 +41,7 @@ import {
     openHostedPlace,
     retreatFromArrival,
     openVisitFight,
+    clearVisitFight,
     revealAdjacent,
     STARTING_CARD_IDS,
     legalMovesFrom,
@@ -873,7 +874,19 @@ export function createAppActions(store: AppStore): AppActions {
             const state = store.getState() as unknown as GameState;
             if (state.currentEncounter || state.visitors?.open) return null;
             const enemy = openVisitFight(state);
-            if (!enemy) return null;
+            if (!enemy) {
+                // A fight whose foe or place is gone can never open: dropped, so
+                // nothing waits on it.
+                if (state.visitors?.fight) {
+                    store.setState({ visitors: clearVisitFight(state).visitors } as never);
+                    try {
+                        store.getState().save();
+                    } catch {
+                        /* persistence must not block the road */
+                    }
+                }
+                return null;
+            }
             try {
                 store.getState().save();
             } catch {

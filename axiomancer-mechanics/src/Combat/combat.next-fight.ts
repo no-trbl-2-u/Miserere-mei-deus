@@ -1,7 +1,8 @@
 /**
  * Effects that wait for the next fight. They sit on `Character.nextFight`; the
  * fight's start lays them on the encounter, each then running by its own rules,
- * and the host empties the field so the fight after has none.
+ * and `END_COMBAT` empties the field once a fight is won or lost, so the fight
+ * after has none.
  *
  * VULNERABLE lasts its `turns` foe attacks, BRITTLE drops by 1 a foe turn and
  * THORNS by 1 a strike it answers.
