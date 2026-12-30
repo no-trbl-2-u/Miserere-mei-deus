@@ -22,6 +22,11 @@ front matter: those `D?<slug>`s, that test or file, or `none`.
 Settle then retires the spec (file, row, a `spec complete`
 archive line, any `Follow-ups` to `plan/CANDIDATES.md`); with
 no `absorb:` the close is held and `pr-resolve` goes red.
+**Before writing the close, diff the spec against main** (footgun
+`spec-replot-mid-build`): `git fetch origin`, then `git diff
+<base sha> origin/main -- plan/<NN>-*.md`. A plot that merged
+mid-build can move an acceptance ID or change the fields the
+close saves; re-read the spec and write the close against it.
 **The Retro's outcome is a front-matter line on every close:**
 `retro:`, with the values `skills/next.md` Step 6 lists (the Retro is `skills/march.lanes.md`, the
 "Retro" note).

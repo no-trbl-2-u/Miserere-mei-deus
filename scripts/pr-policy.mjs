@@ -75,7 +75,7 @@ export const PIPELINE_PATHS = Object.freeze([
   // pr-file-meds imports and trusts both: its lint and its verdict regex decide what it writes to main
   'scripts/check-plan-queues.mjs', 'scripts/eval/ledger-lib.mjs',
   // pr-resolve imports it, and pr-merge imports pr-resolve: the merge job runs it.
-  'scripts/audit-merge.mjs',
+  'scripts/audit-merge.mjs', 'scripts/merge-losses.mjs',
   'skills/review.md', 'skills/review-fix.md', 'skills/fix-ci.md',
 ])
 

@@ -1171,3 +1171,4 @@
 - 2026-12-30 · 348.4 · A night visitor's fight starts from a rest · 27af8431..a96e11bf (#2548)
 - 2026-12-30 · 347.5 · The map shows the boots and asks before use · plan only
 - 2026-12-30 · 348.5 · Six night visitors are in, with lines and canon · 0872131b..b467198f (#2553)
+- 2026-12-30 · 99.42 · A lint fails when landing stops diffing the spec against main · 9b939edd..9b939edd (#2559)
