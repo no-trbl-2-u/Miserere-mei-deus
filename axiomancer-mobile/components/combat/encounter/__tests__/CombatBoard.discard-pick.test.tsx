@@ -13,7 +13,7 @@ import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-han
 
 import { BARNACLE_ID, cardLibrary, initializeCombatEncounter, rollEncounterDice } from '@mechanics';
 import { CombatBoard, type CombatBoardProps, type DragController } from '@/components/combat/encounter/CombatBoard';
-import { DiscardPrompt, SIDE_EDGE } from '@/components/combat/encounter/DiscardPicker';
+import { besideCard, DiscardPrompt, SIDE_EDGE } from '@/components/combat/encounter/DiscardPicker';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { buildCombatViewModel, dieCanPowerCardVM } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
@@ -311,8 +311,15 @@ describe('a card played with no die that asks for a DISCARD', () => {
 
 describe('the way out beside the card', () => {
     it.each([40, 200])('is as wide as its place (%i), so it never lies over the card being paid for', (width) => {
-        render(<DiscardPrompt title="DISCARD 1" playedName="Shield Bash" top={0} side={{ top: 20, width }} onBack={() => undefined} />);
+        render(<DiscardPrompt title="DISCARD 1" playedName="Shield Bash" top={0} side={{ top: 20, left: SIDE_EDGE, width }} onBack={() => undefined} />);
         expect(StyleSheet.flatten(screen.getByTestId('combat-discard-back').props.style)).toMatchObject({ left: SIDE_EDGE, width, minWidth: 0 });
+    });
+
+    it('takes the wider gap, so a card at the left edge still leaves the button room', () => {
+        const box = { x: 10, width: 375 };
+        expect(besideCard({ x: 10, width: 120 }, box)).toEqual({ left: 120 + SIDE_EDGE, width: 255 - SIDE_EDGE * 2 });
+        expect(besideCard({ x: 265, width: 120 }, box)).toEqual({ left: SIDE_EDGE, width: 255 - SIDE_EDGE * 2 });
+        expect(besideCard({ x: 137.5, width: 120 }, box)).toEqual({ left: SIDE_EDGE, width: 127.5 - SIDE_EDGE * 2 });
     });
 });
 
