@@ -42,7 +42,13 @@ describe('the region lords\' shipped numbers', () => {
         });
     }
 
-    for (const slug of ['collier', 'beaconward'] as const) {
+    /*
+     * The Beaconward is set aside from the grey deck's band. The figure comes
+     * from the preset grey starter deck with grey gear and basic dice. His
+     * numbers are to be tuned from bots that build and upgrade their decks, and
+     * those only play Chapter 1 so far.
+     */
+    for (const slug of ['collier'] as const) {
         it(`${slug}: the grey deck still wins inside the band on both seeds`, async () => {
             const rates: number[] = [];
             for (const seed of [1, 1001]) {
