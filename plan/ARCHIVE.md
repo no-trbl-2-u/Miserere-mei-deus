@@ -1174,3 +1174,7 @@
 - 2026-12-30 · 99.42 · A lint fails when landing stops diffing the spec against main · 9b939edd..9b939edd (#2559)
 - 2026-12-30 · 347.4 · Six pairs stand on the road, with their lines · 4bae3c1b..8be4ace1 (#2556)
 - 2026-12-30 · 347.6 · The defeat screen names the boots you died in; the rock chapel's shoes can be stooped to · 29a349a0..29a349a0 (#2556)
+- 2026-12-30 · 347.10 · Quiet Boots lie at the riverbank; nobody visits · 0819f844..5e33afd5 (#2558)
+- 2026-12-30 · 348.10 · The two village visitors come back and hand over boots · ca4e8a5d..d92b6a4b (#2558)
+- 2026-12-30 · 348.6 · The night visit panel stands on the rest screen · d2df8990..d790f87d (#2558)
+- 2026-12-30 · 348.7 · A paid village rest can bring a visitor · 47e1b3cf..47e1b3cf (#2558)

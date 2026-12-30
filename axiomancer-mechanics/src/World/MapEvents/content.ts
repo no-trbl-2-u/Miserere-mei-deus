@@ -1440,10 +1440,10 @@ registerMapEventContent();
 
 // ─── Dead men's boots ───
 //
-// Each finding belongs to the node the pair first stands on; the two visitor
-// pairs have none here. The last lines are for a run's end.
+// Each finding belongs to the node the pair first stands on, or to the visitor
+// who hands it over. The last lines are for a run's end.
 
-/** What is seen where a pair first stands. */
+/** What is seen where a pair first stands, or is first handed over. */
 export const BOOTS_FINDINGS: Readonly<Partial<Record<BootsPairId, string>>> = {
     sea: 'The sea boots are tall and black and stiff with salt. They came off a drowned man, and a child has chalked a name on them to claim them, as the children may.',
     warden: 'The warden sits yet beside the empty cradle with his coat about him and his chin upon his chest. There was nothing left to burn. He will not rise, and his boots are whole.',
@@ -1452,6 +1452,8 @@ export const BOOTS_FINDINGS: Readonly<Partial<Record<BootsPairId, string>>> = {
     shepherd: 'Under the wall of the fold stands a pair of shepherd\'s boots, patched with hide and shaped to long walking. Whoever wore them could tell a ewe from a stone across the whole of a valley.',
     patron: 'The man by the wall could not pay at dawn, and the burners chalk him yet for every night he lies there. They leave his boots on him where each new lodger must step over them. The fee comes in early.',
     carrier: 'Inside the hermit\'s door stands a pair of carrier\'s boots, heeled and heeled again until little is left of the first leather. Whoever wore them knew every door on the coast road, and this door among them.',
+    gambler: 'The boots are good calf and worn at the heel, and inside each is a chalk tally of the wagers they have stood, struck through one by one.',
+    lamplighter: 'The boots are soled for long stairs and creased at the toe with much stooping. Whoever wore them climbed while others slept, and the stairs have not missed him.',
 };
 
 /** Said when a run ends in the pair. */

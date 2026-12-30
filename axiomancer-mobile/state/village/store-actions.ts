@@ -16,8 +16,11 @@ import {
     buyVillageCard,
     buyVillageEquipment,
     carrierCounters,
+    isWearingBoots,
     removeVillageCard,
     restAtVillage,
+    rollRestVisit,
+    visitorsFor,
     type GameState,
     type VillageVisit,
 } from '@mechanics';
@@ -25,15 +28,20 @@ import {
 import { deckEventPoster, deckEventRunId, deckEventWhere, runDeck, type DeckEventState } from '@/lib/deckEvents';
 
 import type { AppStore } from '../store';
+import { closeUnopenableVisitAction } from '../visit/store-actions';
 
 /** What a counter did: `ok` with what it cost, or the reason it was refused. */
 export type VillageCounterResult =
     | { ok: true; spent: number }
     | { ok: false; refusal: string };
 
-/** A paid rest's result: what it cost, and the max VITAE it gave back from hazard scars. */
+/**
+ * A paid rest's result: what it cost, and the max VITAE it gave back from
+ * hazard scars. `visited` means someone came, and nothing is paid or said
+ * until the player answers.
+ */
 export type VillageRestResult =
-    | { ok: true; spent: number; scarMended: number }
+    | { ok: true; spent: number; scarMended: number; visited?: true }
     | { ok: false; refusal: string };
 
 const NO_VILLAGE: Extract<VillageCounterResult, { ok: false }> = Object.freeze({ ok: false, refusal: 'there is no village here' });
@@ -81,20 +89,41 @@ function persist(store: AppStore): void {
 /**
  * Rests at the village: 25% of max VITAE for the rest price, once per visit.
  * Mends a hazard's scar and clears `dying`, as a rest node's heal does.
+ *
+ * Someone may come (`rollRestVisit`). Then only the night is taken (the
+ * village's one rest is used): the price, the heal and `dying` wait for the
+ * answer.
  */
 export function restAtVillageAction(store: AppStore): VillageRestResult {
     const at = villageAt(store);
     if (!at?.event.rest) return NO_VILLAGE;
     const result = restAtVillage(host(store), at.visit);
     if (!result.ok) return { ok: false, refusal: result.refusal };
+    closeUnopenableVisitAction(store);
+    const state = store.getState() as unknown as GameState;
+    const map = state.world.currentMap;
+    const night = rollRestVisit(state, {
+        nodeId: map.currentNode,
+        place: 'village',
+        roster: visitorsFor(map.name),
+        healAmount: result.state.player.health - state.player.health,
+        price: result.spent,
+        quiet: isWearingBoots(state, 'quiet'),
+    });
     store.setState({
-        player: result.state.player,
-        flags: result.state.flags,
-        // An explicit undefined: the store's set() merges.
-        dying: result.state.dying,
+        ...(night.visit
+            ? {}
+            : {
+                player: result.state.player,
+                flags: result.state.flags,
+                // An explicit undefined: the store's set() merges.
+                dying: result.state.dying,
+            }),
+        ...(night.state.visitors ? { visitors: night.state.visitors } : {}),
         ...withVisit(store, at.camp, result.visit),
     } as never);
     persist(store);
+    if (night.visit) return { ok: true, spent: 0, scarMended: 0, visited: true };
     return { ok: true, spent: result.spent, scarMended: result.scarMended };
 }
 

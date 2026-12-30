@@ -3332,6 +3332,12 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Game",
+      "file": "axiomancer-mechanics/src/World/RestVisit/results-boots.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Game",
       "file": "axiomancer-mechanics/src/World/RestVisit/results-fight.ts"
     },
     {
@@ -9157,6 +9163,18 @@
     {
       "kind": "coupling",
       "from": "route:rest",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/components/blacksmith/SmithDie.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
       "to": "area:Character",
       "file": "axiomancer-mobile/state/presenters/card-upgrade.engine.ts"
     },
@@ -9193,6 +9211,12 @@
     {
       "kind": "coupling",
       "from": "route:rest",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
     },
@@ -9219,6 +9243,12 @@
       "from": "route:rest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/visit/VisitPanel.tsx"
     },
     {
       "kind": "coupling",
@@ -9278,6 +9308,12 @@
       "kind": "coupling",
       "from": "route:rest",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/store.ts"
     },
     {
@@ -9303,12 +9339,6 @@
       "from": "route:rest",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
-      "to": "area:Enemy",
-      "file": "axiomancer-mobile/state/presenters/rest.engine.ts"
     },
     {
       "kind": "coupling",
@@ -9374,6 +9404,12 @@
       "kind": "coupling",
       "from": "route:rest",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/store.ts"
     },
     {
@@ -9423,6 +9459,18 @@
       "from": "route:rest",
       "to": "area:World",
       "file": "axiomancer-mobile/state/presenters/village.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/visit.copy.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
     },
     {
       "kind": "coupling",

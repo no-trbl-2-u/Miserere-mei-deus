@@ -69,7 +69,8 @@ describe('one pair worn, the old pair left behind', () => {
     });
 
     it('a pair not laid stands nowhere; a laid one stands on its source node until taken', () => {
-        expect(bootsAt(fresh(), 'breakwater', 'bw-m3')).toBeNull();
+        const unlaid = { ...BOOTS_PAIRS, sea: { ...BOOTS_PAIRS.sea, laid: false } };
+        expect(bootsAt(fresh(), 'breakwater', 'bw-h5', unlaid)).toBeNull();
         const state = standingOn(fresh(), 'bw-h5');
         expect(bootsAt(state, 'breakwater', 'bw-h5')).toBe('sea');
         const taken = swapBoots(state);
@@ -149,25 +150,25 @@ describe('a fight in any pair', () => {
     });
 });
 
-describe('the six pairs on the road', () => {
+describe('the seven pairs on the road', () => {
     const road = [
         ['sea', 'breakwater', 'bw-h5'], ['pass', 'breakwater', 'bw-p3'],
         ['warden', 'charcoal-wood', 'cw-2'], ['patron', 'charcoal-wood', 'cw-6'],
         ['carrier', 'charcoal-wood', 'cw-13'], ['shepherd', 'beacon-crags', 'bc-4'],
+        ['quiet', 'breakwater', 'bw-m3'],
     ] as const;
 
     it.each(road)('%s stands on %s %s of a new run', (pair, map, nodeId) => {
         expect(bootsAt(fresh(), map, nodeId)).toBe(pair);
     });
 
-    it('lays no other pair: the Quiet Boots and the two visitor pairs wait', () => {
+    it('lays no other pair but the two the visitors hand over', () => {
         const laid = BOOTS_PAIR_IDS.filter((id) => BOOTS_PAIRS[id].laid);
-        expect([...laid].sort()).toEqual(road.map(([pair]) => pair).sort());
+        expect([...laid].sort()).toEqual([...road.map(([pair]) => pair), 'gambler', 'lamplighter'].sort());
     });
 
-    it('has a finding for every pair that stands somewhere, and a last line for all nine', () => {
-        const onANode = BOOTS_PAIR_IDS.filter((id) => BOOTS_PAIRS[id].source.kind === 'node');
-        expect(Object.keys(BOOTS_FINDINGS).sort()).toEqual([...onANode].sort());
+    it('has a finding and a last line for all nine pairs', () => {
+        expect(Object.keys(BOOTS_FINDINGS).sort()).toEqual([...BOOTS_PAIR_IDS].sort());
         expect(Object.keys(BOOTS_LAST_LINES).sort()).toEqual([...BOOTS_PAIR_IDS].sort());
         expect(BOOTS_CHAPEL_LINE.length).toBeGreaterThan(0);
     });

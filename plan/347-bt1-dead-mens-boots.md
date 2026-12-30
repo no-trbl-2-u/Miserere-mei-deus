@@ -71,7 +71,6 @@ Nine findings, nine last lines and the chapel step: nineteen lines, drafted with
 
 - **A14** A dated report sets simulated runs in each pair beside runs in none: clears, level at each lord, shillings.
 - **A15** T plays a run with them and says so.
-- **A19** In Quiet Boots no visitor ever comes and every rest taken as a heal heals; they lie at the riverbank.
 
 ## Open questions
 
@@ -79,12 +78,9 @@ None. T answered them on 2026-12-30.
 
 ## Chunks
 
-Measure: 3 open · 16 closed · next A20
+Measure: 2 open · 17 closed · next A20
 
-- [ ] **347.10** Quiet Boots · S · closes A19 · needs 348.7
-  - alias: BT1j
-  - The visit roll and the heal roll read them. Their finding and its lines. Content: T merges.
-- [ ] **347.7** Simulated runs in each pair · M · closes A14 · needs 347.10, 348.10
+- [ ] **347.7** Simulated runs in each pair · M · closes A14 · needs —
   - alias: BT1g
   - The personas take and use each pair; a report under `docs/reports/sim/`. No number changes here.
 - [ ] **347.8** T tries it on a phone (attended) · S · closes A15 · needs 347.7

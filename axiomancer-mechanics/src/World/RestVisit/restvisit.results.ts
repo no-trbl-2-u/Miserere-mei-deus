@@ -3,8 +3,9 @@
  * throws, so no visitor can ship before its results are built.
  */
 
-import { visitFightResult, visitLoseVitaeResult } from './results-fight';
+import { bootsResult } from './results-boots';
 import { CARD_RESULT_HANDLERS } from './results-cards';
+import { visitFightResult, visitLoseVitaeResult } from './results-fight';
 import type { VisitAsk, VisitChip, VisitHost, VisitPick, VisitResult, VisitResultKind, Visitor, OpenVisit } from './restvisit.types';
 import { curseDieResult, honeDieResult, nextFightResult } from './results-dice';
 
@@ -42,4 +43,5 @@ export const VISIT_RESULT_HANDLERS: VisitResultHandlers = {
     'next-fight': nextFightResult,
     fight: visitFightResult,
     'lose-vitae': visitLoseVitaeResult,
+    boots: bootsResult,
 };

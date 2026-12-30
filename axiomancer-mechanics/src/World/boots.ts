@@ -67,7 +67,7 @@ export const BOOTS_PAIRS: Readonly<Record<BootsPairId, BootsPair>> = {
         id: 'quiet', name: 'Quiet Boots', owner: 'a parent with a sick child in the house',
         benefit: 'No one comes in the night, and a rest always heals.',
         price: 'No visitors at all, good or bad.',
-        onceAMap: false, source: node('breakwater', 'bw-m3'), laid: false,
+        onceAMap: false, source: node('breakwater', 'bw-m3'), laid: true,
     },
     warden: {
         id: 'warden', name: "Warden's Boots", owner: 'a warden who sat down by a cradle',
@@ -97,13 +97,13 @@ export const BOOTS_PAIRS: Readonly<Record<BootsPairId, BootsPair>> = {
         id: 'gambler', name: "Gambler's Boots", owner: 'a man who staked them',
         benefit: "Once a map, throw back a won fight's cards and see new ones.",
         price: 'The new offer has two cards, not three.',
-        onceAMap: true, source: visitor('stakeholder'), laid: false,
+        onceAMap: true, source: visitor('stakeholder'), laid: true,
     },
     lamplighter: {
         id: 'lamplighter', name: "Lamplighter's Boots", owner: 'a lamplighter',
         benefit: 'See what a cache holds before you choose.',
         price: 'Caches pay half their shillings.',
-        onceAMap: false, source: visitor('night-seller'), laid: false,
+        onceAMap: false, source: visitor('night-seller'), laid: true,
     },
 };
 

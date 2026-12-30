@@ -41,6 +41,7 @@ import {
     openHostedPlace,
     retreatFromArrival,
     openVisitFight,
+    clearVisitFight,
     revealAdjacent,
     STARTING_CARD_IDS,
     legalMovesFrom,
@@ -58,6 +59,8 @@ import {
     type MapState,
     type ResolveMapEventResult,
     type WorldState,
+    VisitAnswerId,
+    VisitPick,
 } from '@mechanics';
 
 
@@ -105,6 +108,7 @@ import {
     type BeginRestOptions,
     type ClaimRestChoiceResult,
 } from './rest/store-actions';
+import { answerVisitAction, closeVisitAction, pickInVisitAction } from './visit/store-actions';
 import {
     beginLootCacheChoiceAction,
     chooseLootCacheChoiceOfferAction,
@@ -552,6 +556,10 @@ export interface AppActions {
     cancelRestChoiceUpgrade: () => void;
     /** Confirm the settled ledger; applies heal/upgrade and persists. */
     claimRestOutcome: () => ClaimRestChoiceResult;
+    /** Night visit (engine: World/RestVisit): answer, decide what a result asks, leave. */
+    answerVisit: (answer: VisitAnswerId) => void;
+    pickInVisit: (pick: VisitPick) => void;
+    closeVisit: () => void;
 
     // -----------------------------------------------------------------
     // The quest screen (see state/quest/). ACCEPT starts the step the open
@@ -866,14 +874,25 @@ export function createAppActions(store: AppStore): AppActions {
             const state = store.getState() as unknown as GameState;
             if (state.currentEncounter || state.visitors?.open) return null;
             const enemy = openVisitFight(state);
-            if (!enemy) return null;
+            if (!enemy) {
+                // A fight whose foe or place is gone can never open: dropped, so
+                // nothing waits on it.
+                if (state.visitors?.fight) {
+                    store.setState({ visitors: clearVisitFight(state).visitors } as never);
+                    try {
+                        store.getState().save();
+                    } catch {
+                        /* persistence must not block the road */
+                    }
+                }
+                return null;
+            }
             try {
                 store.getState().save();
             } catch {
                 /* persistence must not block the fight */
             }
             ensureStarterCards(store);
-            clearEventSlice(store);
             const hpMultiplier = encounterEnemyHpMultiplier(store.getState().player.level);
             const scaledEnemy = withScaledEnemyHp(enemy, hpMultiplier);
             store.getState().startCombat(scaledEnemy);
@@ -996,10 +1015,7 @@ export function createAppActions(store: AppStore): AppActions {
             resolveCurrentMapEventAction(store, sourceNodeType, staged),
         pickEventChoice: (choiceId) => pickEventChoiceAction(store, choiceId),
         fleeEncounter: () => fleeEncounterAction(store),
-        walkPast: () => {
-            (store.getState() as unknown as { walkPast: () => void }).walkPast();
-            clearEventSlice(store);
-        },
+        walkPast: () => walkPastAction(store),
         dismissEvent: () => dismissEventAction(store),
         continueToNode: () => continueToNodeAction(store),
         beginHazard: (options) => beginHazardAction(store, options),
@@ -1057,6 +1073,9 @@ export function createAppActions(store: AppStore): AppActions {
         pickRestChoiceUpgrade: (cardId) => pickRestChoiceUpgradeAction(store, cardId),
         cancelRestChoiceUpgrade: () => cancelRestChoiceUpgradeAction(store),
         claimRestOutcome: () => claimRestChoiceOutcomeAction(store),
+        answerVisit: (answer) => answerVisitAction(store, answer),
+        pickInVisit: (pick) => pickInVisitAction(store, pick),
+        closeVisit: () => closeVisitAction(store),
         restByWardenBoots: () => openWardenCampAction(store) && resolveCurrentMapEventAction(store),
         acceptQuestStep: () => acceptQuestStepAction(store),
         turnInQuestStep: () => turnInQuestStepAction(store),
@@ -1870,8 +1889,23 @@ function fleeEncounterAction(store: AppStore): void {
     } catch (error) {
         console.error('Failed to process flee action:', error);
     }
-    clearEventSlice(store);
+    // A night visitor's fight can stand over a village still open: it stays.
+    if (!(store.getState() as unknown as GameState).visitors?.fight) clearEventSlice(store);
     answerArrivalAction(store);
+}
+
+/**
+ * The Sea Boots walk past the fight underfoot. The engine drops the fight, so
+ * the `endCombat('flee')` that follows finds none to log: the node is logged
+ * and the spent use is saved here.
+ */
+function walkPastAction(store: AppStore): void {
+    const before = (store.getState() as unknown as GameState).boots;
+    (store.getState() as unknown as { walkPast: () => void }).walkPast();
+    clearEventSlice(store);
+    if ((store.getState() as unknown as GameState).boots === before) return;
+    recordNodeResolved(store, 'flee');
+    try { store.getState().save(); } catch { /* persistence must not block the road */ }
 }
 
 /**
