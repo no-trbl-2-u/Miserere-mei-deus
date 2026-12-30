@@ -52,6 +52,7 @@ import {
     requiredRoutes,
     routePathForId,
 } from './lib/feature-map-drive.mjs'
+import { settleRestVisit } from './lib/rest-visit.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const MOBILE_ROOT = resolve(__dirname, '..')
@@ -269,6 +270,7 @@ async function settleOnMap(page, what) {
         if (await page.getByTestId('cutscene-advance').count()) { await playOutCutscene(page); continue }
         if (await tap(page, 'death-return-continue')) continue
         if (await tap(page, 'item-reward-confirm')) continue
+        if (await page.getByTestId('visit-panel').count()) { await settleRestVisit(page, { what, log, fail }); continue }
         if (await tap(page, 'rest-claim')) continue
     }
     fail(`${what}: never got back to the map (stuck at ${new URL(page.url()).pathname})`)

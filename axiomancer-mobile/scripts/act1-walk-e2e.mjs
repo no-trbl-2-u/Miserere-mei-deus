@@ -51,6 +51,7 @@ import { fileURLToPath } from 'node:url'
 import { ensureWebExport } from './lib/web-export.mjs'
 import { mendIfLow } from './mend-if-low.mjs'
 import { smithBenchFits } from './smith-bench-fit.mjs'
+import { settleRestVisit } from './lib/rest-visit.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const REPO_ROOT = resolve(__dirname, '..')
@@ -367,43 +368,6 @@ const bossCards = []
 /** The most lines any smith's bill held while his bench was measured. */
 let billLines = 0
 
-/**
- * A slept night may bring a visitor (World/RestVisit): the visit panel holds
- * the rest screen before the dawn's claim. Answer it and take each ask as a
- * player would (a card, a die, the sale, the close), until `rest-claim` shows.
- * False when the night started a fight: the dev skip seam wins it, and there
- * is no claim left to take.
- */
-async function settleRestVisit(page, nodeId) {
-    const asks = [
-        /^visit-answer-/,
-        /^visit-remove-card-/,
-        'visit-remove-stop',
-        'visit-decline',
-        /^visit-die-(?!.*-cube$)/,
-        'visit-continue',
-        'combat-reward-skip',
-    ]
-    const until = Date.now() + 20000
-    while (Date.now() < until) {
-        if (await page.getByTestId('rest-claim').count()) return true
-        if (await page.getByTestId('combat-reveal').count()) {
-            await skipEvent(page, `${nodeId} night fight`)
-            return false
-        }
-        let acted = false
-        for (const id of asks) {
-            if (await tap(page, id)) {
-                if (id !== 'visit-continue') log(`${nodeId}: visitor took ${String(id)}`)
-                acted = true
-                break
-            }
-        }
-        if (!acted) await sleep(250)
-    }
-    return true
-}
-
 /** Each returns 'screen' or 'skip', how the node was resolved. */
 const RESOLVERS = {
     async 'loot-cache'(page, nodeId) {
@@ -423,10 +387,7 @@ const RESOLVERS = {
         await expectPath(page, '/rest', nodeId)
         await waitFor(page, 'rest-choice-offer-rest', `${nodeId} rest`)
         await page.getByTestId('rest-choice-offer-rest').first().click({ force: true })
-        if (await settleRestVisit(page, nodeId)) {
-            await waitFor(page, 'rest-claim', `${nodeId} rest outcome`)
-            await tap(page, 'rest-claim')
-        }
+        if (await settleRestVisit(page, { what: `${nodeId} rest`, log, fail }) === 'claim') await tap(page, 'rest-claim')
         return 'screen'
     },
     // A village: the hub opens, the Anvil counter opens /blacksmith, leaving
