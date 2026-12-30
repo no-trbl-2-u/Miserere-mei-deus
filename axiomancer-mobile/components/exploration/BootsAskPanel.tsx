@@ -13,10 +13,12 @@ interface BootsAskPanelProps {
     ask: BootsAsk;
     onUse: () => void;
     onBack: () => void;
+    /** The refusal's words, where saying no costs something. */
+    backLabel?: string;
 }
 
 /** Asked before a pair is used: what it does, what it costs, what is missed. */
-export function BootsAskPanel({ ask, onUse, onBack }: BootsAskPanelProps) {
+export function BootsAskPanel({ ask, onUse, onBack, backLabel = BOOTS_ASK_BACK }: BootsAskPanelProps) {
     const styles = useStyles();
     return (
         <View style={styles.panel} testID="boots-ask">
@@ -33,9 +35,9 @@ export function BootsAskPanel({ ask, onUse, onBack }: BootsAskPanelProps) {
                 </View>
             )}
             <View style={styles.actions}>
-                <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={BOOTS_ASK_BACK} testID="boots-ask-back" style={styles.button}>
+                <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={backLabel} testID="boots-ask-back" style={styles.button}>
                     <KitBackdrop piece="action-button-vellum" />
-                    <Text style={styles.back}>{BOOTS_ASK_BACK}</Text>
+                    <Text style={styles.back}>{backLabel}</Text>
                 </Pressable>
                 <Pressable onPress={onUse} accessibilityRole="button" accessibilityLabel={BOOTS_ASK_USE} testID="boots-ask-use" style={styles.button}>
                     <KitBackdrop piece="action-button-vellum" />
@@ -47,7 +49,7 @@ export function BootsAskPanel({ ask, onUse, onBack }: BootsAskPanelProps) {
 }
 
 const useStyles = makeStyles(() => ({
-    panel: { alignSelf: 'stretch', marginHorizontal: 8, marginBottom: 8, paddingHorizontal: 30, paddingVertical: 20 },
+    panel: { alignSelf: 'stretch', marginHorizontal: 8, marginBottom: 8, paddingHorizontal: 44, paddingVertical: 22 },
     head: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: VELLUM_OXBLOOD, marginTop: 6 },
     name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 16, color: VELLUM_INK },
     body: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: INK_SOFT, marginTop: 2 },

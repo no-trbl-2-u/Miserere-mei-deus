@@ -55,6 +55,7 @@ import { enemySlugOf } from './defeat-ledger';
 import { bumpFoe, seedFoes } from './foes-ledger';
 import { appendRunLog } from './run-log';
 import { spendBootsUse, swapBoots, wearBoots } from '../World/boots';
+import { payWageForfeit, restByWardenBoots, wageForfeit } from '../World/boots-stops';
 import { walkPast } from '../World/boots-road';
 import { advanceStoryBeats } from '../Story/story-so-far';
 import { resolveDeath, freshRunKeepingCharacter, runOverState, createShellPlayer } from './death';
@@ -357,8 +358,10 @@ function reduceGame(state: GameState, action: GameAction): GameState {
                 const grantedLoot = action.payload?.grantedLoot ?? [];
                 const grantedXp = action.payload?.grantedXp
                     ?? (spared ? 0 : totalEncounterXp(encounter));
-                const grantedShillings = action.payload?.grantedShillings
-                    ?? (spared ? spareWage(foe.level) : encounterWage(encounter));
+                const grantedShillings = wageForfeit(state)
+                    ? 0
+                    : action.payload?.grantedShillings
+                        ?? (spared ? spareWage(foe.level) : encounterWage(encounter));
 
                 let nextInventory = nextPlayer.inventory;
                 for (const drop of grantedLoot) {
@@ -431,7 +434,7 @@ function reduceGame(state: GameState, action: GameAction): GameState {
             }
 
             const fought: GameState = {
-                ...state,
+                ...(outcome === 'victory' ? payWageForfeit(state) : state),
                 player: nextPlayer,
                 flags: nextFlags,
                 codex: nextCodex,
@@ -598,6 +601,9 @@ function reduceGame(state: GameState, action: GameAction): GameState {
 
         case 'SPEND_BOOTS_USE':
             return spendBootsUse(state, action.payload.pair);
+
+        case 'WARDEN_BOOTS_REST':
+            return restByWardenBoots(state);
 
         case 'WALK_PAST':
             return walkPast(state);

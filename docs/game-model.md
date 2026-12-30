@@ -861,9 +861,19 @@ swapping does not refill it. Every new run drops the record; a save without it
 wears its own boots.
 
 The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
-come by in play. Five pairs' rules are built (`World/boots-road.ts`,
-`World/boots-trades.ts`):
+come by in play. The rules of eight are built (`World/boots-stops.ts`,
+`World/boots-road.ts`, `World/boots-trades.ts`):
 
+- **Pass Boots.** Once a map a failed hazard costs nothing: on the three-round
+  board a `failure` loses its route penalty and consequences (VITAE, scar,
+  CRACK), and on a puzzle a short resolve loses no VITAE and takes no scar.
+  While worn a puzzle pays no XP (the three-round board pays none anyway). A
+  quest a hazard completes still pays.
+- **Warden's Boots.** Once a map a used camp opens again as a whole rest
+  (`restByWardenBoots`). Each use costs one won fight its wage, spared or
+  felled, even after the boots come off (`boots.unpaidWins`).
+- **Patron's Boots.** With `PATRON_BOOTS_FEE` in the purse a cache offers both
+  its sides for that fee beside the usual two; short of it, one.
 - **Sea Boots:** once a map, `walkPast` answers a normal fight's arrival
   without a retreat (never an elite, a lord or a node that holds its road). It
   pays nothing and can be fought by walking back in; the next camp offers no
@@ -878,6 +888,8 @@ come by in play. Five pairs' rules are built (`World/boots-road.ts`,
 - **Carrier's:** at a camp, the last village's card shop and equipment counter
   (`GameState.lastVillage`), each price 2 shillings more. No rest, Anvil or
   card removal; nothing with no village entered this run.
+
+The Quiet Boots' benefit and price are read by no rule yet.
 
 ## What the game does not have
 

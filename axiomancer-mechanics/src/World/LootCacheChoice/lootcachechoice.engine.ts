@@ -41,6 +41,8 @@ export interface CreateLootCacheChoiceOptions {
     description?: string | null;
     /** The cache's two action lines. A missing or blank line falls back to `CACHE_ACTION_PLACEHOLDER`. */
     actions?: LootCacheActionLines | null;
+    /** `patronBootsFee(state)`: what both offers cost, or `null` when only one may be taken. */
+    bothFee?: number | null;
 }
 
 /** Both lines, always filled: the authored line, else `CACHE_ACTION_PLACEHOLDER`. */
@@ -64,6 +66,7 @@ export function createLootCacheChoiceSession(
         description: opts.description?.trim() || null,
         actions: actionLines(opts.actions),
         outcome: null,
+        bothFee: opts.bothFee ?? null,
         seed,
     };
 }
@@ -98,6 +101,15 @@ export function chooseLootCacheChoiceOffer(
         });
     }
     return s;
+}
+
+/** offer → outcome with both offers, for the session's fee. A no-op when it offers none. */
+export function takeBothLootCacheOffers(s: LootCacheChoiceSession): LootCacheChoiceSession {
+    if (s.phase !== 'offer' || s.bothFee == null) return s;
+    return sealOutcome(s, {
+        chosen: 'both', fee: s.bothFee, rewardCardId: s.cardCandidate,
+        items: s.itemCandidates, currency: s.currencyCandidate,
+    });
 }
 
 // ---------------------------------------------------------------------------
