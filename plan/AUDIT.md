@@ -51,6 +51,34 @@
 
 ## Pending
 
+### [ ] [process] `keywords.ts:119`: BOON reads "triggers your weapon", but the board plaque appends `specialFaceText` ("No weapon… (PR #2533 review, 2026-12-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2533 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2533#issuecomment-8210635530). `axiomancer-mobile/state/combat/keywords.ts:119`: [control] BOON reads "triggers your weapon", but the board plaque appends `specialFaceText` ("No weapon special worn: this face only powers its card.") when no special is worn, so the two lines contradict. BOON is not in the PR's listed wording rows and has no engine proof.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `keywords.ts:104`: MERCY reads "Set a timer for 3 turns" for every MERCY; `addMercy` starts the clock only when it is… (PR #2533 review, 2026-12-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2533 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2533#issuecomment-8210635530). `axiomancer-mobile/state/combat/keywords.ts:104`: [control] MERCY reads "Set a timer for 3 turns" for every MERCY; `addMercy` starts the clock only when it is 0 (combat.mercy.ts:51), so a later MERCY adds to the total and does not reset it. Not in the PR's listed rows.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `keywords.ts:107`: SCOUR reads "Remove statuses from yourself" but the glossary shows it on the foe's chip and slip… (PR #2533 review, 2026-12-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2533 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2533#issuecomment-8210635530). `axiomancer-mobile/state/combat/keywords.ts:107`: [control] SCOUR reads "Remove statuses from yourself" but the glossary shows it on the foe's chip and slip, where "yourself" reads as the player. Same side confusion as the listed foe GUARD row; the listed SCOUR row covers only BLIZZARD and MERCY staying.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `definitions.engine.test.ts:1`: `parent-tests` reports could-not-fail: the file passes on the base because the PR changes no engine… (PR #2533 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2533 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2533#issuecomment-8210635530). `axiomancer-mechanics/src/Combat/e2e/definitions.engine.test.ts:1`: [tests] `parent-tests` reports could-not-fail: the file passes on the base because the PR changes no engine code. It is a pinning file and says so in its header, and it is the only evidence for the PR body's "Proven by" and "Proven untrue" lines.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [content] The Elementalist signet deck clears less than the plain Elementalist row after VN2 (346.14, 2026-12-30)
 - category: content
 - impact: 3
