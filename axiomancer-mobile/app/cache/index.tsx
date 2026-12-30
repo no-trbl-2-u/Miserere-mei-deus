@@ -59,7 +59,6 @@ import {
 } from '@/state/presenters/cache.engine';
 import {
     CACHE_CHOICE_TAKE_LABEL,
-    CACHE_CHOICE_TITLE,
     CACHE_OUTCOME_CLAIM_LABEL,
     CACHE_OUTCOME_EYEBROW,
     cacheOutcomeCurrencyChip,
@@ -208,6 +207,16 @@ export default function CacheScreen() {
                     onPress={() => actions.chooseLootCacheChoiceOffer(offer.id)}
                 />
             ))}
+            {vm.takeBoth !== null && (
+                <BrassButton
+                    label={vm.takeBoth}
+                    place="K-01"
+                    align="center"
+                    onPress={actions.takeBothLootCacheOffers}
+                    accessibilityLabel={vm.takeBoth}
+                    testID="cache-choice-both"
+                />
+            )}
         </View>
     );
 
@@ -250,7 +259,7 @@ export default function CacheScreen() {
                     </View>
                     <View style={[styles.topBar, { paddingTop: inset + 12 }]}>
                         <Text style={styles.eyebrow} testID="cache-eyebrow">
-                            {outcome ? CACHE_OUTCOME_EYEBROW : CACHE_CHOICE_TITLE}
+                            {outcome ? CACHE_OUTCOME_EYEBROW : vm.title}
                         </Text>
                         <Text style={styles.purse} testID="cache-purse">{cachePurseLine(vm.purse)}</Text>
                     </View>

@@ -1928,12 +1928,6 @@
       "kind": "coupling",
       "from": "area:Combat",
       "to": "area:Character",
-      "file": "axiomancer-mechanics/src/Combat/combat.next-fight.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:Combat",
-      "to": "area:Character",
       "file": "axiomancer-mechanics/src/Combat/combat.pacing.sim.ts"
     },
     {
@@ -2037,12 +2031,6 @@
       "from": "area:Combat",
       "to": "area:Effects",
       "file": "axiomancer-mechanics/src/Combat/combat.engine.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:Combat",
-      "to": "area:Effects",
-      "file": "axiomancer-mechanics/src/Combat/combat.next-fight.ts"
     },
     {
       "kind": "coupling",
@@ -2319,12 +2307,6 @@
       "from": "area:Combat",
       "to": "area:World",
       "file": "axiomancer-mechanics/src/Combat/combat.measured-truth.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:Combat",
-      "to": "area:World",
-      "file": "axiomancer-mechanics/src/Combat/combat.next-fight.ts"
     },
     {
       "kind": "coupling",
@@ -3062,12 +3044,6 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Cards",
-      "file": "axiomancer-mechanics/src/World/RestVisit/results-cards.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Cards",
       "file": "axiomancer-mechanics/src/World/Village/village.engine.ts"
     },
     {
@@ -3099,24 +3075,6 @@
       "from": "area:World",
       "to": "area:Character",
       "file": "axiomancer-mechanics/src/World/MapEvents/handlers.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Character",
-      "file": "axiomancer-mechanics/src/World/RestVisit/restvisit.types.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Character",
-      "file": "axiomancer-mechanics/src/World/RestVisit/results-cards.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Character",
-      "file": "axiomancer-mechanics/src/World/RestVisit/results-dice.ts"
     },
     {
       "kind": "coupling",
@@ -3165,12 +3123,6 @@
       "from": "area:World",
       "to": "area:Combat",
       "file": "axiomancer-mechanics/src/World/MapEvents/handlers.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Combat",
-      "file": "axiomancer-mechanics/src/World/RestVisit/results-cards.ts"
     },
     {
       "kind": "coupling",
@@ -3225,18 +3177,6 @@
       "from": "area:World",
       "to": "area:Enemy",
       "file": "axiomancer-mechanics/src/World/MapEvents/types.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Enemy",
-      "file": "axiomancer-mechanics/src/World/RestVisit/restvisit.types.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Enemy",
-      "file": "axiomancer-mechanics/src/World/RestVisit/results-fight.ts"
     },
     {
       "kind": "coupling",
@@ -3320,18 +3260,6 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Game",
-      "file": "axiomancer-mechanics/src/World/RestVisit/restvisit.types.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Game",
-      "file": "axiomancer-mechanics/src/World/RestVisit/results-fight.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Game",
       "file": "axiomancer-mechanics/src/World/Village/village.engine.ts"
     },
     {
@@ -3339,6 +3267,18 @@
       "from": "area:World",
       "to": "area:Game",
       "file": "axiomancer-mechanics/src/World/Village/village.types.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Game",
+      "file": "axiomancer-mechanics/src/World/boots-stops.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Game",
+      "file": "axiomancer-mechanics/src/World/boots.ts"
     },
     {
       "kind": "coupling",
@@ -3405,12 +3345,6 @@
       "from": "area:World",
       "to": "area:Items",
       "file": "axiomancer-mechanics/src/World/MapEvents/types.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "area:World",
-      "to": "area:Items",
-      "file": "axiomancer-mechanics/src/World/RestVisit/results-cards.ts"
     },
     {
       "kind": "coupling",
@@ -8923,18 +8857,6 @@
     {
       "kind": "coupling",
       "from": "route:rest",
-      "to": "area:Cards",
-      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
-      "to": "area:Character",
-      "file": "axiomancer-mobile/components/blacksmith/SmithDie.tsx"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
       "to": "area:Character",
       "file": "axiomancer-mobile/state/presenters/card-upgrade.engine.ts"
     },
@@ -8971,12 +8893,6 @@
     {
       "kind": "coupling",
       "from": "route:rest",
-      "to": "area:Character",
-      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
     },
@@ -9003,12 +8919,6 @@
       "from": "route:rest",
       "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/useDiscardPick.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
-      "to": "area:Combat",
-      "file": "axiomancer-mobile/components/visit/VisitPanel.tsx"
     },
     {
       "kind": "coupling",
@@ -9062,12 +8972,6 @@
       "kind": "coupling",
       "from": "route:rest",
       "to": "area:Combat",
-      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
-      "to": "area:Combat",
       "file": "axiomancer-mobile/state/store.ts"
     },
     {
@@ -9087,6 +8991,12 @@
       "from": "route:rest",
       "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/intent-slip.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/rest.engine.ts"
     },
     {
       "kind": "coupling",
@@ -9134,12 +9044,6 @@
       "kind": "coupling",
       "from": "route:rest",
       "to": "area:Items",
-      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
-      "to": "area:Items",
       "file": "axiomancer-mobile/state/store.ts"
     },
     {
@@ -9171,18 +9075,6 @@
       "from": "route:rest",
       "to": "area:World",
       "file": "axiomancer-mobile/state/presenters/rest.engine.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
-      "to": "area:World",
-      "file": "axiomancer-mobile/state/presenters/visit.copy.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:rest",
-      "to": "area:World",
-      "file": "axiomancer-mobile/state/presenters/visit.engine.ts"
     },
     {
       "kind": "coupling",

@@ -868,7 +868,20 @@ swapping does not refill it. Every new run drops the record; a save without it
 wears its own boots.
 
 The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
-come by in play and no benefit or price is read by any rule.
+come by in play. Three are read by the rules (`World/boots-stops.ts`):
+
+- **Pass Boots.** Once a map a failed hazard costs nothing: on the three-round
+  board a `failure` loses its route penalty and consequences (VITAE, scar,
+  CRACK), and on a puzzle a short resolve loses no VITAE and takes no scar.
+  While worn a puzzle pays no XP (the three-round board pays none anyway). A
+  quest a hazard completes still pays.
+- **Warden's Boots.** Once a map a used camp opens again as a whole rest
+  (`restByWardenBoots`). Each use costs one won fight its wage, spared or
+  felled, even after the boots come off (`boots.unpaidWins`).
+- **Patron's Boots.** With `PATRON_BOOTS_FEE` in the purse a cache offers both
+  its sides for that fee beside the usual two; short of it, one.
+
+No other pair's benefit or price is read by any rule.
 
 ## What the game does not have
 

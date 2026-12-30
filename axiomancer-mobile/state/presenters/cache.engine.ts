@@ -20,7 +20,10 @@ import type { Character, Consumable, Equipment, Item, LootCacheChoiceOfferId, Lo
 import { getItemSprite } from '@/components/icons/item-sprites';
 import type { AppStoreState } from '@/state/store';
 import type { CacheMoment } from '@/assets/images/treasure/cache-pictures';
-import { CACHE_CHOICE_OFFER_LABEL, cacheGoodHealLine } from './cache.copy';
+import {
+    CACHE_CHOICE_OFFER_LABEL, CACHE_CHOICE_TITLE, cacheBothOutcomeLabel, cacheBothTitle,
+    cacheGoodHealLine, cacheTakeBothLabel,
+} from './cache.copy';
 import { cardVMsFor, type CombatCardVM } from './combat-encounter.engine';
 import type { InventoryCategory } from './inventory.engine';
 import { equipmentEffectLine } from './equipment-effect-line';
@@ -53,7 +56,7 @@ export interface CacheGoodVM {
 }
 
 export interface CacheChoiceOutcomeVM {
-    chosen: LootCacheChoiceOfferId;
+    chosen: LootCacheChoiceOfferId | 'both';
     label: string;
     /** The picture moment the band wears: `goods` or `card`. */
     moment: CacheMoment;
@@ -77,6 +80,10 @@ export interface CacheChoiceVM {
     active: boolean;
     phase: LootCacheChoiceSession['phase'] | 'none';
     offers: readonly CacheChoiceOfferVM[];
+    /** The choice screen's title: it names the fee when both can be taken. */
+    title: string;
+    /** The label of the take-both button, or `null` when only one may be taken. */
+    takeBoth: string | null;
     outcome: CacheChoiceOutcomeVM | null;
     /** The picture moment: `choice` on the offer, else the outcome's. */
     moment: CacheMoment;
@@ -105,6 +112,8 @@ const EMPTY_VM: CacheChoiceVM = Object.freeze({
     active: false,
     phase: 'none',
     offers: Object.freeze([]),
+    title: CACHE_CHOICE_TITLE,
+    takeBoth: null,
     outcome: null,
     moment: 'choice',
     purse: 0,
@@ -164,7 +173,7 @@ export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick
     const o = s.outcome;
     const outcome: CacheChoiceOutcomeVM | null = o === null ? null : {
         chosen: o.chosen,
-        label: CACHE_CHOICE_OFFER_LABEL[o.chosen],
+        label: o.chosen === 'both' ? cacheBothOutcomeLabel(o.fee ?? 0) : CACHE_CHOICE_OFFER_LABEL[o.chosen],
         moment: o.chosen === 'item' ? 'goods' : 'card',
         card: o.rewardCardId === null ? null : (cardVMsFor(state.player, [o.rewardCardId])[0] ?? null),
         held: o.rewardCardId === null ? null : heldLane(o.rewardCardId, deckBefore(state.player, o.rewardCardId)),
@@ -179,6 +188,8 @@ export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick
         active: true,
         phase: s.phase,
         offers: offersFor(s),
+        title: s.bothFee == null ? CACHE_CHOICE_TITLE : cacheBothTitle(s.bothFee),
+        takeBoth: s.bothFee == null ? null : cacheTakeBothLabel(s.bothFee),
         outcome,
         moment: outcome ? outcome.moment : 'choice',
         purse,

@@ -25,7 +25,9 @@ export type LootCacheChoicePhase =
 
 /** The claim-time ledger. Narrow on `chosen` for the fields that apply. */
 export interface LootCacheChoiceOutcome {
-    chosen: LootCacheChoiceOfferId;
+    chosen: LootCacheChoiceOfferId | 'both';
+    /** Shillings paid for both offers (the Patron's Boots); set iff `chosen === 'both'`. */
+    fee?: number;
     /** The host-rolled card id to grant — non-null iff `chosen === 'card'`. */
     rewardCardId: string | null;
     /** The host-rolled consumables to grant — non-empty iff `chosen === 'item'`. */
@@ -50,5 +52,7 @@ export interface LootCacheChoiceSession {
      */
     actions: LootCacheActionLines;
     outcome: LootCacheChoiceOutcome | null;
+    /** What both offers cost, when the Patron's Boots can pay for them; else absent or `null`. */
+    bothFee?: number | null;
     seed: SeedInput;
 }
