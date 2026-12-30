@@ -25,6 +25,7 @@ import {
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
+    restByWardenBoots,
 } from '@mechanics';
 import type {
     Character,
@@ -92,6 +93,24 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
         upgradeBarred: campUpgradeBarred(state),
     });
     store.setState({ rest: { session, arrival: options.arrival ?? null } });
+    return true;
+}
+
+/**
+ * The Warden's Boots: opens the used camp underfoot again, spending this map's
+ * rest and owing the next won fight's wage, and saves. The caller resolves the
+ * node to bring up the rest screen. False when the boots cannot here.
+ */
+export function openWardenCampAction(store: AppStore): boolean {
+    const state = store.getState() as unknown as GameState;
+    const next = restByWardenBoots(state);
+    if (next === state) return false;
+    store.setState({ boots: next.boots, world: next.world } as never);
+    try {
+        store.getState().save();
+    } catch {
+        // Persistence failures must not strand the player at the camp.
+    }
     return true;
 }
 

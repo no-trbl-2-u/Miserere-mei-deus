@@ -43,6 +43,7 @@ import { DialogueTree, DialogueChoice } from '../NPCs/types';
 import { GameState } from './types';
 import { GameAction } from './actions.types';
 import type { BootsPairId } from '../World/boots';
+import { wageForfeit } from '../World/boots-stops';
 import { gameReducer, createNewGameState } from './game.reducer';
 import { GameEventEmitter, GameEvent, GameEventType } from './events';
 import { PersistenceAdapter } from './persistence/types';
@@ -89,6 +90,7 @@ const DURABLE_ACTIONS: ReadonlySet<GameAction['type']> = new Set<GameAction['typ
     'SWAP_BOOTS', // A reload must not put the old pair back on.
     'WEAR_BOOTS',
     'SPEND_BOOTS_USE', // A spent use stays spent across a reload.
+    'WARDEN_BOOTS_REST', // The use, the price and the camp's owed arrival survive a reload.
     'WALK_PAST', // So does a fight walked past.
 ]);
 
@@ -209,6 +211,8 @@ export interface GameActions {
     wearBoots: (pair: BootsPairId) => void;
     /** Spends this map's once-a-map use of the worn pair. */
     spendBootsUse: (pair: BootsPairId) => void;
+    /** The Warden's Boots: opens the used camp underfoot again. */
+    restByWardenBoots: () => void;
     /** The Sea Boots walk past the fight underfoot (`World/boots-road.ts`). */
     walkPast: () => void;
     // ── Codex ────────────────────────────────────────────────────────────────
@@ -425,6 +429,9 @@ export function createGameStore(
                     shillings = encounterWage(encounter);
                 }
 
+                // The Warden's price.
+                if (wageForfeit(pre)) shillings = 0;
+
                 // An elite's relic takes the XP's place; the wage still stands.
                 if (options?.withholdSpoils) {
                     xpGained = 0;
@@ -552,6 +559,10 @@ export function createGameStore(
 
             spendBootsUse(pair) {
                 dispatch({ type: 'SPEND_BOOTS_USE', payload: { pair } });
+            },
+
+            restByWardenBoots() {
+                dispatch({ type: 'WARDEN_BOOTS_REST' });
             },
 
             walkPast() {

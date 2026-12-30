@@ -99,6 +99,7 @@ import {
     cancelRestChoiceUpgradeAction,
     chooseRestChoiceOfferAction,
     claimRestChoiceOutcomeAction,
+    openWardenCampAction,
     pickRestChoiceUpgradeAction,
     type BeginRestOptions,
     type ClaimRestChoiceResult,
@@ -107,6 +108,7 @@ import {
     beginLootCacheChoiceAction,
     chooseLootCacheChoiceOfferAction,
     claimLootCacheChoiceOutcomeAction,
+    takeBothLootCacheOffersAction,
     type BeginLootCacheChoiceOptions,
     type ClaimLootCacheChoiceResult,
 } from './cache/store-actions';
@@ -587,6 +589,10 @@ export interface AppActions {
     chooseLootCacheChoiceOffer: (offer: LootCacheChoiceOfferId) => void;
     /** Confirm the ledger; applies the grant (if any) and persists. */
     claimLootCacheChoiceOutcome: () => ClaimLootCacheChoiceResult;
+    /** The Patron's Boots: both of the cache's offers, for their fee. */
+    takeBothLootCacheOffers: () => void;
+    /** The Warden's Boots: opens the used camp underfoot. False when they cannot. */
+    restByWardenBoots: () => boolean;
 
     // -----------------------------------------------------------------
     // Blacksmith encounter ("The Anvil" — see state/blacksmith/). Phase
@@ -1014,6 +1020,7 @@ export function createAppActions(store: AppStore): AppActions {
         pickRestChoiceUpgrade: (cardId) => pickRestChoiceUpgradeAction(store, cardId),
         cancelRestChoiceUpgrade: () => cancelRestChoiceUpgradeAction(store),
         claimRestOutcome: () => claimRestChoiceOutcomeAction(store),
+        restByWardenBoots: () => openWardenCampAction(store) && resolveCurrentMapEventAction(store),
         acceptQuestStep: () => acceptQuestStepAction(store),
         turnInQuestStep: () => turnInQuestStepAction(store),
         closeQuest: () => closeQuestAction(store),
@@ -1028,6 +1035,7 @@ export function createAppActions(store: AppStore): AppActions {
         beginLootCacheChoice: (options) => beginLootCacheChoiceAction(store, options),
         chooseLootCacheChoiceOffer: (offer) => chooseLootCacheChoiceOfferAction(store, offer),
         claimLootCacheChoiceOutcome: () => claimLootCacheChoiceOutcomeAction(store),
+        takeBothLootCacheOffers: () => takeBothLootCacheOffersAction(store),
         beginBlacksmith: (options) => beginBlacksmithAction(store, options),
         startBlacksmithForging: () => startBlacksmithForgingAction(store),
         honeBlacksmith: (color) => honeBlacksmithAction(store, color),

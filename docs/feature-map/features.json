@@ -3284,6 +3284,12 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Game",
+      "file": "axiomancer-mechanics/src/World/boots-stops.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Game",
       "file": "axiomancer-mechanics/src/World/boots-trades.ts"
     },
     {
@@ -5282,6 +5288,12 @@
       "kind": "coupling",
       "from": "route:card-reward",
       "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
     },
     {
@@ -5301,6 +5313,12 @@
       "from": "route:card-reward",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/combat/store-actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",
@@ -5379,6 +5397,12 @@
       "from": "route:card-reward",
       "to": "area:World",
       "file": "axiomancer-mobile/state/combat/store-actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7886,6 +7910,12 @@
       "kind": "coupling",
       "from": "route:devvictory",
       "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
     },
     {
@@ -7905,6 +7935,12 @@
       "from": "route:devvictory",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/GameStoreProvider.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7971,6 +8007,12 @@
       "from": "route:devvictory",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",
@@ -8756,6 +8798,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
     },
     {
@@ -8769,6 +8817,12 @@
       "from": "route:quest",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/GameStoreProvider.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",
@@ -8835,6 +8889,12 @@
       "from": "route:quest",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",
@@ -9080,6 +9140,12 @@
       "kind": "coupling",
       "from": "route:rest",
       "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Enemy",
       "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
     },
     {
@@ -9099,6 +9165,12 @@
       "from": "route:rest",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/GameStoreProvider.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",
@@ -9177,6 +9249,12 @@
       "from": "route:rest",
       "to": "area:World",
       "file": "axiomancer-mobile/app/rest/index.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",

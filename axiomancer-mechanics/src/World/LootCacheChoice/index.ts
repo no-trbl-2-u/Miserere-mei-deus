@@ -19,5 +19,6 @@ export type {
 export {
     createLootCacheChoiceSession,
     chooseLootCacheChoiceOffer,
+    takeBothLootCacheOffers,
     claimLootCacheChoiceOutcome,
 } from './lootcachechoice.engine';

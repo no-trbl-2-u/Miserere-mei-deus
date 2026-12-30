@@ -265,6 +265,38 @@ export function scopeChangedLines(changed, scopes = PR_SCOPES) {
   return out
 }
 
+/** An app source file over this many bytes is mutated in a run of its own (see `splitHeavy`). */
+export const HEAVY_BYTES = 100_000
+
+/**
+ * The app's scope as one run for the ordinary files, then one for each heavy file. Dozens of suites test the board
+ * and the fight presenter themselves, so a run that holds one of them passes Stryker's five-minute first run, and
+ * every other file of the PR lost its score with it (#2198, #2494, #2514). The heavy runs come last, on what is
+ * left of the budget. The engine's scope is left whole: its suites are quick.
+ *
+ * @param {ReturnType<typeof scopeChangedLines>} scopes the workspaces, in run order.
+ * @param {(path: string) => number} sizeOf the bytes of a repo-relative file.
+ * @returns {ReturnType<typeof scopeChangedLines>} the runs, in order; `key` and `name` are unique.
+ */
+export function splitHeavy(scopes, sizeOf) {
+  return scopes.flatMap((scope) => {
+    if (scope.key !== 'mobile') return [scope]
+    const byFile = Map.groupBy(scope.mutate, (m) => m.replace(/:\d+-\d+$/, ''))
+    const heavy = [...byFile.keys()].filter((f) => sizeOf(`${scope.cwd}/${f}`) > HEAVY_BYTES)
+    if (heavy.length === 0 || byFile.size === 1) return [scope]
+    const run = (files, key, name) => {
+      const mutate = files.flatMap((f) => byFile.get(f))
+      const lines = mutate.reduce((n, m) => { const [a, b] = m.match(/:(\d+)-(\d+)$/).slice(1).map(Number); return n + b - a + 1 }, 0)
+      return { ...scope, key, name, mutate, files: files.length, lines }
+    }
+    const rest = [...byFile.keys()].filter((f) => !heavy.includes(f))
+    return [
+      ...(rest.length ? [run(rest, scope.key, scope.name)] : []),
+      ...heavy.map((f, i) => run([f], `${scope.key}-heavy-${i + 1}`, `${scope.name}: ${baseName(f)}`)),
+    ]
+  })
+}
+
 /**
  * The source of a Stryker config that is the workspace's base config with `mutate` replaced. It sets
  * EVAL_STRYKER_MUTATE (a JSON array of the `file:from-to` entries) before the base loads, because the mobile
