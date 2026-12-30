@@ -40,8 +40,6 @@ export type VisitResult = {
     | { kind: 'hone-die'; die?: DieGearColor }
     /** `amount` is stacks, or the percent for `vulnerable`; `turns` where it lasts. */
     | { kind: 'next-fight'; effect: VisitNextFightEffect; amount: number; turns?: number }
-    /** Loses a share of maximum VITAE, never the last point. */
-    | { kind: 'vitae-loss'; percent: number }
     /** Gained, or lost (negative) down to 0. */
     | { kind: 'shillings'; amount: number }
     /**

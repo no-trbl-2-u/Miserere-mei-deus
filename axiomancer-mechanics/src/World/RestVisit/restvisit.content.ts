@@ -79,7 +79,7 @@ const DOOR_TAKER: Visitor = {
             ],
             attack: [
                 { id: 'runs', line: 'He runs. The bar rings on the stones where he drops it and he does not come back for it.', results: [{ kind: 'upgrade', choose: 'pick', second: { kind: 'shillings', amount: 10, line: 'He runs and leaves the bar, and you find no use for it. By the step lie the coins he meant to give the mother whose roof he stripped. She has no roof now to sleep under.' } }] },
-                { id: 'swings', line: 'He swings the bar as a tired man swings it and it finds you. Something of yours breaks under it that will not be made again.', results: [{ kind: 'vitae-loss', percent: 10 }, { kind: 'remove-card', count: 1, second: { kind: 'shillings', amount: -5 } }] },
+                { id: 'swings', line: 'He swings the bar as a tired man swings it and it finds you. Something of yours breaks under it that will not be made again.', results: [{ kind: 'lose-vitae', percent: 10 }, { kind: 'remove-card', count: 1, second: { kind: 'shillings', amount: -5 } }] },
             ],
             greet: [
                 { id: 'props', line: 'He lays down the bar and tells you how his house raised its hand that evening with all the rest. Then he props the sagging wall and sits with his back to it until light.', results: [{ kind: 'next-fight', effect: 'thorns', amount: 5 }, { kind: 'hone-die', second: { kind: 'shillings', amount: 5, line: 'There is nothing in you for the night\'s rest to mend. He props the wall against the wind and leaves a little coin by your head, and is gone before the light.' } }] },

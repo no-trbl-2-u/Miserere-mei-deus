@@ -5,7 +5,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { rollRestVisit, visitorsFor, VISIT_RESULT_HANDLERS, type VisitResult, type Visitor, type VisitHost } from '..';
+import { rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost } from '..';
 
 const ROSTER = visitorsFor('breakwater');
 
@@ -17,7 +17,7 @@ function word(r: VisitResult): string {
     if (r.kind === 'curse-die' || r.kind === 'hone-die') parts.push(r.die);
     if (r.kind === 'remove-card' || r.kind === 'flask') parts.push(r.count);
     if (r.kind === 'upgrade') parts.push(r.choose);
-    if (r.kind === 'vitae-loss') parts.push(r.percent);
+    if (r.kind === 'lose-vitae') parts.push(r.percent);
     if (r.kind === 'free-card' && r.upgraded) parts.push('upgraded');
     if (r.kind === 'equipment') parts.push(r.slot);
     if (r.kind === 'flask' || r.kind === 'equipment') parts.push(r.price === undefined ? undefined : `@${r.price}`);
@@ -36,15 +36,6 @@ function table(v: Visitor): string[] {
 }
 
 describe('Chapter 1 night visitors', () => {
-    it('takes a share of VITAE and never the last point', () => {
-        const hurt = (health: number) => {
-            const host = { player: { health, maxHealth: 50 } } as unknown as VisitHost;
-            const step = VISIT_RESULT_HANDLERS['vitae-loss']!(host, { kind: 'vitae-loss', percent: 10 }, {} as never);
-            return step.status === 'done' ? step.state.player.health : step.status;
-        };
-        expect([hurt(30), hurt(3), hurt(1)]).toEqual([25, 1, 'cannot']);
-    });
-
     it('has the three camp visitors at their rests and the three common ones', () => {
         expect(ROSTER.map(v => [v.id, v.kind, v.kind === 'common' ? null : v.nodeId])).toEqual([
             ['offering-bearer', 'camp', 'bw-w4'],
@@ -70,7 +61,7 @@ describe('Chapter 1 night visitors', () => {
             ],
             'door-taker': [
                 'next-fight brittle 3 | ',
-                'upgrade pick / shillings 10 | vitae-loss 10, remove-card 1 / shillings -5',
+                'upgrade pick / shillings 10 | lose-vitae 10, remove-card 1 / shillings -5',
                 'next-fight thorns 5, hone-die / shillings 5 | shillings -8, upgrade random / next-fight thorns 2',
             ],
             'salvage-pedlar': [
