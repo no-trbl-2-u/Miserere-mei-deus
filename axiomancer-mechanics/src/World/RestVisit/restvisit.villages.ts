@@ -12,7 +12,7 @@ export const THE_STAKEHOLDER: Visitor = {
     id: 'stakeholder',
     name: 'The Stakeholder',
     nodeId: 'bw-t4',
-    bootsId: 'gamblers',
+    bootsId: 'gambler',
     nights: [
         {
             arriving: 'A thin man sits on the foot of your bed with a stub of chalk and asks, most politely, if he might count your purse. The town has a wager laid on the sum.',
@@ -83,7 +83,7 @@ export const THE_NIGHT_SELLER: Visitor = {
     id: 'night-seller',
     name: 'The Night-Seller',
     nodeId: 'bw-m5',
-    bootsId: 'lamplighters',
+    bootsId: 'lamplighter',
     nights: [
         {
             arriving: 'A man stands at your bedside holding your candle close to his eye, reading the marks down its side. Light is sold by the night, inland as well as on the coast.',

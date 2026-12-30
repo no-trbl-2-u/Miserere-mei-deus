@@ -3,6 +3,7 @@
  * throws, so no visitor can ship before its results are built.
  */
 
+import { bootsResult } from './results-boots';
 import type { VisitAsk, VisitChip, VisitHost, VisitPick, VisitResult, VisitResultKind, Visitor, OpenVisit } from './restvisit.types';
 
 export interface VisitResultContext {
@@ -32,4 +33,6 @@ export type VisitResultHandler<K extends VisitResultKind> = <S extends VisitHost
 
 export type VisitResultHandlers = { [K in VisitResultKind]?: VisitResultHandler<K> };
 
-export const VISIT_RESULT_HANDLERS: VisitResultHandlers = {};
+export const VISIT_RESULT_HANDLERS: VisitResultHandlers = {
+    boots: bootsResult,
+};
