@@ -47,7 +47,7 @@ export function BootsAskPanel({ ask, onUse, onBack }: BootsAskPanelProps) {
 }
 
 const useStyles = makeStyles(() => ({
-    panel: { marginHorizontal: 8, marginBottom: 8, paddingHorizontal: 30, paddingVertical: 20 },
+    panel: { alignSelf: 'stretch', marginHorizontal: 8, marginBottom: 8, paddingHorizontal: 30, paddingVertical: 20 },
     head: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: VELLUM_OXBLOOD, marginTop: 6 },
     name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 16, color: VELLUM_INK },
     body: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: INK_SOFT, marginTop: 2 },

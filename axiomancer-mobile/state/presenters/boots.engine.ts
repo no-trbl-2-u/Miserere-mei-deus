@@ -3,9 +3,12 @@
  * where pairs stand and what a pair does are the engine's (`World/boots.ts`).
  */
 
-import { BOOTS_PAIRS, leftBoots, wornBoots, type BootsId, type BootsPairId, type GameState, type MapName } from '@mechanics';
+import {
+    BOOTS_PAIRS, ENEMY_REGISTRY, canWalkPast, leftBoots, walkPastTerms, wornBoots,
+    type BootsId, type BootsPairId, type GameState, type MapName,
+} from '@mechanics';
 
-import { OWN_BOOTS_NAME } from './boots.copy';
+import { OWN_BOOTS_NAME, bootsMissedFight } from './boots.copy';
 
 export function bootsName(boots: BootsId): string {
     return boots === 'own' ? OWN_BOOTS_NAME : BOOTS_PAIRS[boots].name;
@@ -26,6 +29,15 @@ export function bootsMarks(state: Pick<GameState, 'boots'>, map: MapName): Boots
     };
 }
 
+/**
+ * True when the worn pair could act on a stop the player has not spent: the
+ * engine is asked about the run as it would stand on arriving there.
+ */
+export function bootsActsAt(state: Pick<GameState, 'boots' | 'world'>, nodeId: string): boolean {
+    const currentMap = { ...state.world.currentMap, currentNode: nodeId, pendingArrival: nodeId };
+    return canWalkPast({ boots: state.boots, world: { ...state.world, currentMap } });
+}
+
 /** What the ask panel says before a pair is used. */
 export interface BootsAsk {
     pair: BootsPairId;
@@ -39,4 +51,12 @@ export interface BootsAsk {
 export function bootsAsk(pair: BootsPairId, missed: readonly string[] = []): BootsAsk {
     const { name, benefit, price } = BOOTS_PAIRS[pair];
     return { pair, name, benefit, price, missed };
+}
+
+/** The ask before walking past the fight underfoot, or null when the boots cannot. */
+export function walkPastAsk(state: Pick<GameState, 'boots' | 'world'>): BootsAsk | null {
+    const terms = walkPastTerms(state);
+    if (terms === null) return null;
+    const foes = terms.enemySlugs.flatMap((slug) => ENEMY_REGISTRY[slug as keyof typeof ENEMY_REGISTRY]?.name ?? []);
+    return bootsAsk('sea', [bootsMissedFight(foes)]);
 }

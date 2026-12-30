@@ -18,7 +18,7 @@ import { getMapLayout, roadBends } from '@/state/exploration-maps';
 import type { MapSheet } from '@/state/exploration-maps';
 import { FALLBACK_SHEET, LEGACY_SHEET_SIZE } from '@/state/exploration-maps/sheet';
 import { freezeViewModel } from './freeze';
-import { bootsMarks } from './boots.engine';
+import { bootsActsAt, bootsMarks } from './boots.engine';
 import { questHoldingRoad } from './quest-tracker.engine';
 import { anvilShortLine, bossDoorLine, nodePurseLine } from './node-confirm.copy';
 
@@ -880,6 +880,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             showKind: everyKind || kindShown.has(eng.id),
             ...(eng.id === currentNodeId && boots.worn !== null ? { wornBoots: boots.worn } : {}),
             ...(boots.left.has(eng.id) ? { leftBoots: boots.left.get(eng.id) } : {}),
+            ...(boots.worn !== null && !spent.has(eng.id) && bootsActsAt(state, eng.id) ? { bootsActs: true } : {}),
             ...(farWalk.has(eng.id) && nodeKind === 'completed' ? { farWalk: farWalk.get(eng.id) } : {}),
             ...(walkedOff ? { outOfReach: 'no-road' as const } : {}),
             ...(unreached ? { outOfReach: walkReach.has(eng.id) ? 'far' as const : 'no-road' as const } : {}),

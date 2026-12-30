@@ -17,4 +17,10 @@ export function bootsLeftLabel(name: string): string {
     return `${name} left here`;
 }
 
+export const BOOTS_WALK_PAST = 'WALK PAST';
+
+export function bootsMissedFight(foes: readonly string[]): string {
+    return foes.length > 0 ? `The fight with ${foes.join(' or ')}.` : 'This fight.';
+}
+
 export const BOOTS_ACTS_LABEL = 'your boots can act here';

@@ -13,12 +13,14 @@ jest.mock('@/lib/platform/router', () => ({
     Tabs: Object.assign(() => null, { Screen: () => null }),
 }));
 
-import { BOOTS_PAIRS, createNewGameState, type GameState } from '@mechanics';
+import { BOOTS_PAIRS, createNewGameState, placeOnNode, type GameState } from '@mechanics';
+import { createAppActions } from '@/state/actions';
+import { selectExplorationViewModel } from '@/state/presenters/exploration.engine';
 import ExplorationScreen from '@/app/(tabs)/exploration';
 import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
-import { bootsAsk } from '@/state/presenters/boots.engine';
+import { bootsAsk, walkPastAsk } from '@/state/presenters/boots.engine';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
@@ -73,5 +75,35 @@ describe('the ask', () => {
         fireEvent.press(tree.getByTestId('boots-ask-use'));
         expect(onUse).toHaveBeenCalledTimes(1);
         expect(onBack).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('the Sea Boots', () => {
+    const sea: GameState['boots'] = { worn: 'sea', left: {}, used: [] };
+
+    it('glow on an unspent fight they can walk past, and on nothing else', () => {
+        const app = createAppStore({
+            adapter: createMemoryAdapter(),
+            overrides: { ...createNewGameState({ startMap: 'breakwater' }), boots: sea },
+        });
+        const glowing = selectExplorationViewModel(app.getState()).nodes.filter((n) => n.bootsActs);
+        expect(glowing.length).toBeGreaterThan(0);
+        expect(glowing.every((n) => n.type === 'encounter')).toBe(true);
+    });
+
+    it('walk past the fight owed: the node stays unspent and the use is spent', () => {
+        const fresh = createNewGameState({ startMap: 'breakwater' });
+        const app = createAppStore({ adapter: createMemoryAdapter(), overrides: { ...fresh, boots: sea } });
+        const fight = selectExplorationViewModel(app.getState()).nodes.find((n) => n.bootsActs)!.id;
+        const world = placeOnNode(fresh.world, fight);
+        app.setState({ world: { ...world, currentMap: { ...world.currentMap, pendingArrival: fight } } } as never);
+        const ask = walkPastAsk(app.getState());
+        expect(ask?.price).toBe(BOOTS_PAIRS.sea.price);
+        expect(ask?.missed[0]).toMatch(/^The fight with /);
+        createAppActions(app).walkPast();
+        const after = app.getState();
+        expect(after.world.currentMap.pendingArrival).toBeNull();
+        expect(after.boots?.campOwed).toBe(true);
+        expect(walkPastAsk(after)).toBeNull();
     });
 });
