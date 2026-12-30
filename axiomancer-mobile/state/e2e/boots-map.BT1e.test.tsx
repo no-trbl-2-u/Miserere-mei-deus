@@ -97,7 +97,8 @@ describe('the Sea Boots', () => {
 
     it('walk past the fight owed: the node stays unspent and the use is spent', () => {
         const fresh = createNewGameState({ startMap: 'breakwater' });
-        const app = createAppStore({ adapter: createMemoryAdapter(), overrides: { ...fresh, boots: sea } });
+        const adapter = createMemoryAdapter();
+        const app = createAppStore({ adapter, overrides: { ...fresh, boots: sea } });
         const fight = selectExplorationViewModel(app.getState()).nodes.find((n) => n.bootsActs)!.id;
         const world = placeOnNode(fresh.world, fight);
         app.setState({ world: { ...world, currentMap: { ...world.currentMap, pendingArrival: fight } } } as never);
@@ -109,6 +110,9 @@ describe('the Sea Boots', () => {
         expect(after.world.currentMap.pendingArrival).toBeNull();
         expect(after.boots?.campOwed).toBe(true);
         expect(walkPastAsk(after)).toBeNull();
+        // Closing the game now does not give the use back.
+        expect(adapter.load()?.boots?.used).toEqual(['sea:breakwater']);
+        expect(adapter.load()?.world.currentMap.pendingArrival).toBeNull();
     });
 });
 
