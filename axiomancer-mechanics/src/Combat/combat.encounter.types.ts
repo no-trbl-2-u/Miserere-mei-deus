@@ -252,7 +252,7 @@ export interface CombatThreatEffect {
     undertow?: WheelStance | 'random';
     /** BARNACLE: this many Barnacle Curses join your hand. */
     barnacle?: number;
-    /** SHOCK on you: each DEAL against you deals this much more, per hit, for 3 turns. */
+    /** SHOCK on you: each DEAL against you deals this much more, per hit. It drops by 1 at the end of each foe turn it was carried into. */
     shock?: number;
     /** UNBROKEN: this move's clause, armed when it fires (damage already scaled). */
     unbroken?: UnbrokenPayout;
