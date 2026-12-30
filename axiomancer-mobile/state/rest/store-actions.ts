@@ -25,6 +25,7 @@ import {
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
+    rollRestVisit,
     visitorsFor,
 } from '@mechanics';
 import type {
@@ -33,13 +34,15 @@ import type {
     RestChoiceOfferId,
     RestChoiceSession,
     RestShelter,
+    VisitorState,
 } from '@mechanics';
 
 import { settledPlace } from '../hosted-place';
 import { resolveMinigameSeed } from '../minigame-seeds';
+import { eliteReturnLines } from '../presenters/elite-returns';
 import { offerCompletedQuestExtrasAction } from '../quest/store-actions';
 import { recordDeckUpgrade, recordNodeResolved } from '../run-log';
-import { EMPTY_REST_SLICE, type AppStore } from '../store';
+import { EMPTY_REST_SLICE, type AppStore, type MobileRestSlice } from '../store';
 
 /**
  * Flag prefix banking a held dream / watchful find. Nothing in the game
@@ -95,11 +98,45 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
     return true;
 }
 
-/** offer -> outcome | upgrade-pick. */
-export function chooseRestChoiceOfferAction(store: AppStore, offer: RestChoiceOfferId): void {
-    const s = store.getState().rest?.session;
+/**
+ * offer -> outcome | upgrade-pick.
+ *
+ * REST is a night slept, so someone may come (`rollRestVisit`). A visitor
+ * claims the night at once, with no heal: the node is spent and saved, and
+ * the heal waits for the answer. With nobody, the counted night rides the
+ * slice to the claim, so closing before it rolls the same again.
+ *
+ * `undisturbed` is the dev SKIP EVENT's: a rest nobody can come to.
+ */
+export function chooseRestChoiceOfferAction(
+    store: AppStore,
+    offer: RestChoiceOfferId,
+    { undisturbed = false }: { undisturbed?: boolean } = {},
+): void {
+    const slice = store.getState().rest ?? EMPTY_REST_SLICE;
+    const s = slice.session;
     if (!s) return;
-    setSession(store, engineChooseOffer(s, offer));
+    const session = engineChooseOffer(s, offer);
+    const open = (store.getState() as unknown as GameState).visitors?.open;
+    // A visit already open is the claim's to settle, not a new night.
+    if (open || undisturbed || session.phase !== 'outcome' || session.outcome?.chosen !== 'rest') {
+        setSession(store, session);
+        return;
+    }
+    const state = store.getState() as unknown as GameState;
+    const map = state.world.currentMap;
+    const night = rollRestVisit(state, {
+        nodeId: slice.arrival ?? map.currentNode,
+        place: 'camp',
+        roster: visitorsFor(map.name),
+        healAmount: session.outcome.healed,
+        price: 0,
+    });
+    if (night.visit === null) {
+        store.setState({ rest: { ...slice, session, visitors: night.state.visitors } });
+        return;
+    }
+    settleNight(store, { ...slice, session }, { chosen: 'rest', visitors: night.state.visitors });
 }
 
 /** upgrade-pick -> outcome. `cardId` must be one of `session.upgradableCardIds`. */
@@ -138,8 +175,7 @@ const NOOP_CLAIM: ClaimRestChoiceResult = Object.freeze({
 });
 
 /**
- * Confirms the outcome ledger and applies the rest node to the engine
- * `GameState`.
+ * Applies a claimed night to the engine `GameState`.
  *
  * Any rest, inn or camp, mends hazard-scarred max-VITAE regardless of
  * which offer was taken (the night is the trigger, not the choice; the
@@ -155,28 +191,35 @@ const NOOP_CLAIM: ClaimRestChoiceResult = Object.freeze({
  * leaves it set. Arriving at the rest and leaving before the claim brings back
  * nothing: the claim is the trigger.
  *
- * A visited night (`state.visitors.open`) has had its heal and its `dying`
- * settled by the answer, so the claim gives neither, and closes the visit in
- * the same write. Unanswered, the night cannot be claimed.
+ * With `night.visitors.open` set someone has just come: there is no heal here,
+ * `dying` stays (the answer settles both), and the session stays in the slice
+ * for the dawn.
+ *
+ * A visit already open when the night is claimed has had its heal and its
+ * `dying` settled by the answer, so the claim gives neither, and closes the
+ * visit in the same write. Unanswered, the night cannot be claimed.
  */
-export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceResult {
-    const { session: s, arrival } = store.getState().rest ?? EMPTY_REST_SLICE;
-    if (!s || s.phase !== 'outcome' || !s.outcome) return NOOP_CLAIM;
-    const done = engineClaim(s);
-    if (done.phase !== 'done') return NOOP_CLAIM;
-
-    const outcome = s.outcome;
+function settleNight(
+    store: AppStore,
+    slice: MobileRestSlice,
+    night: { chosen: RestChoiceOfferId; visitors?: VisitorState },
+): ClaimRestChoiceResult {
+    const s = slice.session!;
+    const outcome = s.outcome!;
     const state = store.getState() as unknown as GameState;
     let player: Character = state.player;
+    const visitor = night.visitors?.open !== undefined;
+    const already = state.visitors?.open;
+    const visited = visitor || already !== undefined;
+    const heals = night.chosen === 'rest' && !visited;
 
-    const visited = state.visitors?.open;
     const roster = visitorsFor(state.world.currentMap.name);
-    if (visited && !visited.answered && openRestVisit(state, roster)) return NOOP_CLAIM;
+    if (already && !already.answered && openRestVisit(state, roster)) return NOOP_CLAIM;
 
     // An `upgrade` swaps exactly one owned copy for its upgraded id; the
     // other copies stay as they were.
     let upgradedToCardId: string | null = null;
-    if (outcome.chosen === 'upgrade' && outcome.upgradedCardId && outcome.upgradedToCardId) {
+    if (night.chosen === 'upgrade' && outcome.upgradedCardId && outcome.upgradedToCardId) {
         const upgraded = replaceCard(player, outcome.upgradedCardId, outcome.upgradedToCardId);
         if (upgraded !== player) {
             player = upgraded;
@@ -187,9 +230,7 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
     // The one mend an inn's night shares (`restAtVillage`).
     const { maxHealth: recoveredMax, flags, mended: scarMended } = mendHazardScar(player.maxHealth, state.flags ?? []);
 
-    const healed = outcome.chosen !== 'rest' || visited
-        ? 0
-        : Math.min(outcome.healed, recoveredMax - player.health);
+    const healed = heals ? Math.min(outcome.healed, recoveredMax - player.health) : 0;
 
     const nextPlayer: Character = {
         ...player,
@@ -197,16 +238,18 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
         health: player.health + healed,
     };
 
+    const eliteReturns = eliteReturnLines(state.world);
     const respawn = respawnElites(state.world);
 
     store.setState({
-        ...settledPlace({ ...state, player: nextPlayer, flags, world: respawn.world }, 'rest', arrival),
+        ...settledPlace({ ...state, player: nextPlayer, flags, world: respawn.world }, 'rest', slice.arrival),
         flags,
-        // Only the heal choice mends dying; an explicit undefined, because
-        // the store's set() merges.
-        ...(outcome.chosen === 'rest' && !visited ? { dying: undefined } : {}),
-        ...(visited ? { visitors: closeRestVisit(state, roster).visitors } : {}),
-        rest: EMPTY_REST_SLICE,
+        // Only a heal mends dying; an explicit undefined, because the store's
+        // set() merges.
+        ...(heals ? { dying: undefined } : {}),
+        ...(night.visitors ? { visitors: night.visitors } : {}),
+        ...(already ? { visitors: closeRestVisit(state, roster).visitors } : {}),
+        rest: visitor ? { session: s, night: { eliteReturns } } : EMPTY_REST_SLICE,
     } as never);
 
     try {
@@ -216,7 +259,7 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
     }
 
     // The run log: the node's choice, and the upgrade as a deck change (the card before, the card after).
-    recordNodeResolved(store, outcome.chosen);
+    recordNodeResolved(store, night.chosen);
     if (upgradedToCardId !== null && outcome.upgradedCardId) {
         recordDeckUpgrade(store, outcome.upgradedCardId, upgradedToCardId, 'rest');
     }
@@ -224,12 +267,27 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
 
     return {
         applied: true,
-        chosen: outcome.chosen,
+        chosen: night.chosen,
         healed,
         upgradedToCardId,
         scarMended,
         respawnedElites: respawn.respawned,
     };
+}
+
+/** Confirms the outcome ledger: the dawn's MOVE ON. */
+export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceResult {
+    const slice = store.getState().rest ?? EMPTY_REST_SLICE;
+    const s = slice.session;
+    if (!s || s.phase !== 'outcome' || !s.outcome) return NOOP_CLAIM;
+    const done = engineClaim(s);
+    if (done.phase !== 'done') return NOOP_CLAIM;
+    // A visited night was claimed when the visitor came; this only leaves.
+    if (slice.night) {
+        store.setState({ rest: EMPTY_REST_SLICE });
+        return NOOP_CLAIM;
+    }
+    return settleNight(store, slice, { chosen: s.outcome.chosen, visitors: slice.visitors });
 }
 
 /** Closes the rest with nothing chosen; its node is spent (dev escape). */

@@ -187,6 +187,11 @@ export function CombatModeProvider({ children }: { children: React.ReactNode }) 
     return <CombatModeContext.Provider value={value}>{children}</CombatModeContext.Provider>;
 }
 
+/** The combat flag alone: false where no `<CombatModeProvider>` is mounted. */
+export function useInCombatFlag(): boolean {
+    return useContext(CombatModeContext)?.inCombat ?? false;
+}
+
 export function useCombatMode(): CombatModeApi {
     const ctx = useContext(CombatModeContext);
     if (ctx === null) {

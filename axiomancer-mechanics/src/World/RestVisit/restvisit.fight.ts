@@ -1,7 +1,8 @@
 /**
  * The win over a visitor's fight: the visitor's own prize runs through the
  * same result handlers as an answer. A prize that asks the player (a card to
- * upgrade) opens the visit again with that ask, saved until it is picked.
+ * upgrade) opens the visit again with that ask, saved until it is picked, and
+ * boots open it again to name the pair won and the pair taken off.
  */
 
 import { visitorsFor } from './restvisit.content';
@@ -38,5 +39,8 @@ export function settleVisitFight<S extends VisitHost>(
             },
         },
     };
-    return closeRestVisit(runVisitResults(won, visitor, handlers), [visitor]);
+    const paid = runVisitResults(won, visitor, handlers);
+    // Boots change what is worn, so the visit stays open to say which came off.
+    const saysSo = paid.visitors?.open?.answered?.chips.some(chip => chip.kind === 'boots');
+    return saysSo ? paid : closeRestVisit(paid, [visitor]);
 }

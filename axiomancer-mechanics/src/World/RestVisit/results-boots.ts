@@ -5,7 +5,7 @@
  */
 
 import type { GameState } from '../../Game/types';
-import { hasComeByBoots, wearBoots, type BootsPairId } from '../boots';
+import { hasComeByBoots, wearBoots, wornBoots, type BootsPairId } from '../boots';
 import type { VisitResultHandler } from './restvisit.results';
 import type { VisitChip, VisitHost } from './restvisit.types';
 
@@ -30,11 +30,13 @@ export const bootsResult: VisitResultHandler<'boots'> = <S extends VisitHost>(
         }
     }
 
+    const off = wornBoots(host);
     const worn = wearBoots(host, pair);
     const seen = worn.visitors!;
     const chips: VisitChip[] = [
         ...(price > 0 ? [{ kind: 'shillings' as const, gained: false, amount: price }] : []),
         { kind: 'boots', gained: true, itemId: pair },
+        { kind: 'boots', gained: false, itemId: off },
     ];
     return {
         status: 'done' as const,

@@ -737,6 +737,13 @@ levels under each lord; their numbers were set against a player at the lord's le
   `restHealFraction` = 25% of maximum VITAE, upgrade one card the player
   picks (free, no heal; the shared upgrade screen shows it before and after,
   beside a locked "???" slot). Card removal is the village's.
+- **A night visitor** (`World/RestVisit/`) may come on a rest's heal or a
+  village's paid rest, never on an upgrade. The night is taken at once with no
+  heal; the app shows the visitor's line and three answers (CONTINUE RESTING,
+  SURPRISE ATTACK, WAKE AND GREET) with no word of what they do, then what
+  happened, a chip for each change. A visit cannot be backed out of and is
+  saved until answered; a fight it starts opens after it, and walking away
+  from that fight moves the player nowhere.
 - **The village** (one per region, near its exit; `World/Village/`,
   `VILLAGE_TUNING`) is a hub of three counters. A paid rest heals 25% of
   maximum VITAE for 6 shillings, once per visit; it mends a hazard's scar

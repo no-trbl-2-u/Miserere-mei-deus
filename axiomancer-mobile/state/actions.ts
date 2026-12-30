@@ -58,6 +58,8 @@ import {
     type MapState,
     type ResolveMapEventResult,
     type WorldState,
+    VisitAnswerId,
+    VisitPick,
 } from '@mechanics';
 
 
@@ -104,6 +106,7 @@ import {
     type BeginRestOptions,
     type ClaimRestChoiceResult,
 } from './rest/store-actions';
+import { answerVisitAction, closeVisitAction, pickInVisitAction } from './visit/store-actions';
 import {
     beginLootCacheChoiceAction,
     chooseLootCacheChoiceOfferAction,
@@ -548,6 +551,10 @@ export interface AppActions {
     cancelRestChoiceUpgrade: () => void;
     /** Confirm the settled ledger; applies heal/upgrade and persists. */
     claimRestOutcome: () => ClaimRestChoiceResult;
+    /** Night visit (engine: World/RestVisit): answer, decide what a result asks, leave. */
+    answerVisit: (answer: VisitAnswerId) => void;
+    pickInVisit: (pick: VisitPick) => void;
+    closeVisit: () => void;
 
     // -----------------------------------------------------------------
     // The quest screen (see state/quest/). ACCEPT starts the step the open
@@ -865,7 +872,6 @@ export function createAppActions(store: AppStore): AppActions {
                 /* persistence must not block the fight */
             }
             ensureStarterCards(store);
-            clearEventSlice(store);
             const hpMultiplier = encounterEnemyHpMultiplier(store.getState().player.level);
             const scaledEnemy = withScaledEnemyHp(enemy, hpMultiplier);
             store.getState().startCombat(scaledEnemy);
@@ -1045,6 +1051,9 @@ export function createAppActions(store: AppStore): AppActions {
         pickRestChoiceUpgrade: (cardId) => pickRestChoiceUpgradeAction(store, cardId),
         cancelRestChoiceUpgrade: () => cancelRestChoiceUpgradeAction(store),
         claimRestOutcome: () => claimRestChoiceOutcomeAction(store),
+        answerVisit: (answer) => answerVisitAction(store, answer),
+        pickInVisit: (pick) => pickInVisitAction(store, pick),
+        closeVisit: () => closeVisitAction(store),
         acceptQuestStep: () => acceptQuestStepAction(store),
         turnInQuestStep: () => turnInQuestStepAction(store),
         closeQuest: () => closeQuestAction(store),
@@ -1856,7 +1865,8 @@ function fleeEncounterAction(store: AppStore): void {
     } catch (error) {
         console.error('Failed to process flee action:', error);
     }
-    clearEventSlice(store);
+    // A night visitor's fight can stand over a village still open: it stays.
+    if (!(store.getState() as unknown as GameState).visitors?.fight) clearEventSlice(store);
     answerArrivalAction(store);
 }
 
