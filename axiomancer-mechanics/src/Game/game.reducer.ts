@@ -39,6 +39,8 @@ import { learnCard, replaceCard } from '../Cards';
 import { createStartingWorld, emptyQuestLog } from '../World';
 import type { MapName } from '../World/map.library';
 import { moveToNode as moveWorld } from '../World/world.reducer';
+import { clearVisitFight } from '../World/RestVisit/results-fight';
+import { settleVisitFight } from '../World/RestVisit/restvisit.fight';
 import { resolveMapEvent, settleArrival, isBeforeScene } from '../World';
 import { answerUnsettledArrival, retreatFromArrival } from '../World/MapEvents/resolve-map-event';
 import { applyDialogueChoice as applyDialogueRuntime } from '../World/dialogue.runtime';
@@ -452,6 +454,14 @@ function reduceGame(state: GameState, action: GameAction): GameState {
                 })
                 : fought;
             const over = settleQuestLog(logged, nextQuests).state;
+
+            // A visitor's fight: the night was claimed before it, so nothing on
+            // the map moves. A win pays the visitor's prize, a withdraw drops the
+            // fight, and a defeat leaves it for the death rule to read.
+            if (state.visitors?.fight && enemySlugOf(foe) === state.visitors.fight.foe) {
+                if (outcome === 'victory') return settleVisitFight(over);
+                return outcome === 'flee' ? clearVisitFight(over) : over;
+            }
 
             // A won fight settles the node it was
             // fought on: `resolveMapEvent` left the arrival owed so a save

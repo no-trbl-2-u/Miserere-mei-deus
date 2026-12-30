@@ -40,6 +40,7 @@ import {
     moveToNode,
     openHostedPlace,
     retreatFromArrival,
+    openVisitFight,
     revealAdjacent,
     STARTING_CARD_IDS,
     legalMovesFrom,
@@ -276,6 +277,13 @@ export interface AppActions {
      * there's no pending encounter.
      */
     beginHazardEncounter: () => Enemy | null;
+    /**
+     * Stage the fight a night visitor started (`visitors.fight`), once the
+     * night is claimed and its visit closed. The night is saved first; the
+     * fight stays owed until it ends, so a reload stages it again. Returns the
+     * staged foe, or null when there is nothing to stage.
+     */
+    beginVisitFight: () => Enemy | null;
     /**
      * Engine `endCombat` bridge. The live hazard encounter applies its
      * own spoils; this store-level action forwards an outcome to the
@@ -844,6 +852,24 @@ export function createAppActions(store: AppStore): AppActions {
             // Testing: fatten every live foe so encounters run longer (more
             // turns to exercise status-effect play), less so at levels 1 to 3.
             // See encounterEnemyHpMultiplier.
+            const hpMultiplier = encounterEnemyHpMultiplier(store.getState().player.level);
+            const scaledEnemy = withScaledEnemyHp(enemy, hpMultiplier);
+            store.getState().startCombat(scaledEnemy);
+            recordFightStart(store, scaledEnemy, hpMultiplier);
+            return scaledEnemy;
+        },
+        beginVisitFight: () => {
+            const state = store.getState() as unknown as GameState;
+            if (state.currentEncounter || state.visitors?.open) return null;
+            const enemy = openVisitFight(state);
+            if (!enemy) return null;
+            try {
+                store.getState().save();
+            } catch {
+                /* persistence must not block the fight */
+            }
+            ensureStarterCards(store);
+            clearEventSlice(store);
             const hpMultiplier = encounterEnemyHpMultiplier(store.getState().player.level);
             const scaledEnemy = withScaledEnemyHp(enemy, hpMultiplier);
             store.getState().startCombat(scaledEnemy);
@@ -1840,6 +1866,8 @@ function fleeEncounterAction(store: AppStore): void {
  *, so the way past the fight stays shut.
  */
 function answerArrivalAction(store: AppStore): void {
+    // A night visitor's fight owes no arrival: withdrawing sends the player nowhere.
+    if ((store.getState() as unknown as GameState).visitors?.fight) return;
     const answered = retreatFromArrival(store.getState() as unknown as GameState);
     store.setState({ world: answered.world });
 }

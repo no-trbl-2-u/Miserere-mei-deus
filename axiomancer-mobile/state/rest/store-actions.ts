@@ -13,6 +13,9 @@
 import type { GameState } from '@mechanics';
 
 import {
+    closeRestVisit,
+    openRestVisit,
+    visitorsFor,
     buildCombatDeck,
     campUpgradeBarred,
     cancelRestChoiceUpgrade as engineCancelUpgrade,
@@ -173,6 +176,10 @@ const NOOP_CLAIM: ClaimRestChoiceResult = Object.freeze({
  * `save()`, and spends the node it was reached on. The `rest` (heal) choice also clears `dying` there; upgrade
  * leaves it set. Arriving at the rest and leaving before the claim brings back
  * nothing: the claim is the trigger.
+ *
+ * A visited night (`state.visitors.open`) has had its heal and its `dying`
+ * settled by the answer, so the claim gives neither, and closes the visit in
+ * the same write. Unanswered, the night cannot be claimed.
  */
 export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceResult {
     const { session: s, arrival } = store.getState().rest ?? EMPTY_REST_SLICE;
@@ -183,6 +190,10 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
     const outcome = s.outcome;
     const state = store.getState() as unknown as GameState;
     let player: Character = state.player;
+
+    const visited = state.visitors?.open;
+    const roster = visitorsFor(state.world.currentMap.name);
+    if (visited && !visited.answered && openRestVisit(state, roster)) return NOOP_CLAIM;
 
     // An `upgrade` swaps exactly one owned copy for its upgraded id; the
     // other copies stay as they were.
@@ -198,7 +209,7 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
     // The one mend an inn's night shares (`restAtVillage`).
     const { maxHealth: recoveredMax, flags, mended: scarMended } = mendHazardScar(player.maxHealth, state.flags ?? []);
 
-    const healed = outcome.chosen !== 'rest'
+    const healed = outcome.chosen !== 'rest' || visited
         ? 0
         : Math.min(outcome.healed, recoveredMax - player.health);
 
@@ -219,6 +230,8 @@ export function claimRestChoiceOutcomeAction(store: AppStore): ClaimRestChoiceRe
         // A camp taken is the Sea Boots' price paid, whichever offer it was.
         ...(campUpgradeBarred(state) ? { boots: payCampPrice(state).boots } : {}),
         rest: EMPTY_REST_SLICE,
+        // A visited night closes its visit here, and `dying` stays as the answer left it.
+        ...(visited ? { visitors: closeRestVisit(state, roster).visitors, dying: state.dying } : {}),
     } as never);
 
     try {

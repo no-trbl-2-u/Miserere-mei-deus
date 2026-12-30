@@ -3,7 +3,10 @@
  * throws, so no visitor can ship before its results are built.
  */
 
+import { visitFightResult, visitLoseVitaeResult } from './results-fight';
+import { CARD_RESULT_HANDLERS } from './results-cards';
 import type { VisitAsk, VisitChip, VisitHost, VisitPick, VisitResult, VisitResultKind, Visitor, OpenVisit } from './restvisit.types';
+import { curseDieResult, honeDieResult, nextFightResult } from './results-dice';
 
 export interface VisitResultContext {
     visitor: Visitor;
@@ -17,7 +20,7 @@ export interface VisitResultContext {
 /**
  * - `done`: applied. `then` runs next, before the rest (a second pick).
  * - `cannot`: it cannot happen; the result's `second` runs instead.
- * - `ask`: it waits for the player; `state` carries anything already applied.
+ * - `ask`: it waits for the player and applies nothing; what earlier results did is kept.
  */
 export type VisitResultStep<S extends VisitHost> =
     | { status: 'done'; state: S; chips: readonly VisitChip[]; then?: VisitResult }
@@ -32,4 +35,11 @@ export type VisitResultHandler<K extends VisitResultKind> = <S extends VisitHost
 
 export type VisitResultHandlers = { [K in VisitResultKind]?: VisitResultHandler<K> };
 
-export const VISIT_RESULT_HANDLERS: VisitResultHandlers = {};
+export const VISIT_RESULT_HANDLERS: VisitResultHandlers = {
+    ...CARD_RESULT_HANDLERS,
+    'curse-die': curseDieResult,
+    'hone-die': honeDieResult,
+    'next-fight': nextFightResult,
+    fight: visitFightResult,
+    'lose-vitae': visitLoseVitaeResult,
+};
