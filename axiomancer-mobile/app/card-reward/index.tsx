@@ -12,6 +12,7 @@ import React, { useCallback, useEffect, useMemo } from 'react';
 import { buildCombatDeck } from '@mechanics';
 
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
+import { useGamblerRethrow } from '@/components/combat/encounter/useGamblerRethrow';
 import { ScreenBg } from '@/components/ScreenBg';
 import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
@@ -51,6 +52,7 @@ export default function CardRewardScreen() {
         leave();
     }, [store, leave]);
 
+    const onRethrow = useGamblerRethrow();
     const upgradeRows = useMemo(
         () => (upgrade && player
             ? cardUpgradeRowsVM(player, [upgrade.fromCardId], [...player.knownCards, ...(player.combatRewardCards ?? [])])
@@ -68,6 +70,7 @@ export default function CardRewardScreen() {
                     onPick={onPick}
                     upgradeRows={upgradeRows}
                     onUpgrade={onUpgrade}
+                    onRethrow={onRethrow}
                     laneLine={reward.laneLine ?? null}
                 />
             )}

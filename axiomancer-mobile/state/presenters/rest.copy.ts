@@ -91,3 +91,9 @@ export const REST_NIGHT_STAGE_WORD = Object.freeze({
 } as const);
 
 export const REST_NIGHT_SKIP_LABEL = 'Skip the night';
+
+/** The Carrier's Boots at a camp: the way to the last village's two counters. */
+export const REST_CAMP_SHOP_LABEL = 'SHOP';
+export function restCampShopLine(villageName: string, markup: number): string {
+    return `${villageName}'s counters, ${markup} shillings more on each`;
+}

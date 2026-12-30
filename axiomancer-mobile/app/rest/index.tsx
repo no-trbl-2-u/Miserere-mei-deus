@@ -19,6 +19,8 @@
  */
 
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { CARRIER_BOOTS_MARKUP, carrierCounters } from '@mechanics';
+import { VILLAGE_SHOP_ROUTE } from '@/components/village/useVillageCounter';
 import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
@@ -41,6 +43,7 @@ import {
     type RestChoiceOfferVM,
 } from '@/state/presenters/rest.engine';
 import {
+    REST_CAMP_SHOP_LABEL,
     REST_CHOICE_FREE_LABEL,
     REST_CHOICE_PURSE_LABEL,
     REST_CHOICE_TITLE,
@@ -50,10 +53,33 @@ import {
     REST_UPGRADE_BACK_LABEL,
     restOutcomeHealChip,
     restDawnUpgradedChip,
+    restCampShopLine,
 } from '@/state/presenters/rest.copy';
 import { selectVisitVM } from '@/state/presenters/visit.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+
+/** The Carrier's Boots: the last village's shop, come to the fire. Nothing when the engine brings none. */
+function CampShopRow({ onPress }: { onPress: () => void }) {
+    const styles = useStyles();
+    const boots = useGameState((s) => s.boots);
+    const lastVillage = useGameState((s) => s.lastVillage);
+    const counters = carrierCounters({ boots, lastVillage });
+    if (!counters) return null;
+    const line = restCampShopLine(counters.villageName, CARRIER_BOOTS_MARKUP);
+    return (
+        <TouchableOpacity
+            accessibilityRole="button"
+            accessibilityLabel={`${REST_CAMP_SHOP_LABEL}. ${line}`}
+            onPress={onPress}
+            style={[styles.offerButton, styles.campShop]}
+            testID="rest-camp-shop"
+        >
+            <Text style={styles.offerLabel}>{REST_CAMP_SHOP_LABEL}</Text>
+            <Text style={styles.offerDesc}>{line}</Text>
+        </TouchableOpacity>
+    );
+}
 
 function OfferCard({ offer, onPress }: { offer: RestChoiceOfferVM; onPress: () => void }) {
     const styles = useStyles();
@@ -182,6 +208,7 @@ export default function RestScreen() {
                                     />
                                 ))}
                             </View>
+                            <CampShopRow onPress={() => router.push(VILLAGE_SHOP_ROUTE)} />
                         </View>
                     )}
 
@@ -225,6 +252,7 @@ export default function RestScreen() {
                                     {line}
                                 </Text>
                             ))}
+                            <CampShopRow onPress={() => router.push(VILLAGE_SHOP_ROUTE)} />
                             <TouchableOpacity
                                 accessibilityRole="button"
                                 accessibilityLabel="Move on"
@@ -291,6 +319,7 @@ const useStyles = makeStyles((AXM) => ({
     // The night brings a fought elite back: one quiet line per foe.
     eliteReturn: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 13, color: AXM.parchment, lineHeight: 18, marginTop: 8 },
     offerCol: { marginBottom: 8 },
+    campShop: { marginTop: 8 },
     offerButton: {
         borderWidth: 2,
         borderColor: AXM.sulfur,

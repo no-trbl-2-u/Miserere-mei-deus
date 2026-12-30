@@ -55,3 +55,8 @@ export function cacheGoodHealLine(heal: number, belowHalf?: number): string {
     const base = `Heal ${heal} VITAE`;
     return belowHalf && belowHalf > 0 ? `${base} · ${belowHalf} below half VITAE` : base;
 }
+
+/** The Lamplighter's Boots: what one side of the cache holds. */
+export function cacheHoldsLine(names: readonly string[]): string {
+    return `Holds: ${names.length > 0 ? names.join(', ') : 'nothing'}`;
+}

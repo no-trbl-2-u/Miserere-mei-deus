@@ -321,12 +321,12 @@ function logGameEventSanitized(event: GameEvent): void {
  * visit's way back; it is absent until the player first
  * enters, so saves from before then are unchanged. `runLog` is left out the
   * same way while the state has none, and so are `owedCardReward`, `unpaidAnvil`,
-  * `visitors` and `boots`.
+  * `visitors`, `boots` and `lastVillage`.
  */
 function durableSlice(next: GameState): GameState {
     const {
         version, runId, player, world, quests, flags,
-        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, visitors, boots,
+        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, visitors, boots, lastVillage,
     } = next;
     return {
         version, runId, player, world, quests, flags,
@@ -339,6 +339,7 @@ function durableSlice(next: GameState): GameState {
         ...(unpaidAnvil ? { unpaidAnvil } : {}),
         ...(visitors ? { visitors } : {}),
         ...(boots ? { boots } : {}),
+        ...(lastVillage ? { lastVillage } : {}),
     };
 }
 
