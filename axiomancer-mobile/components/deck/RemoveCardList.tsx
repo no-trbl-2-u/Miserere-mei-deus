@@ -8,11 +8,11 @@ import { makeStyles } from '@/theme/runtime';
 
 export interface RemoveCardListProps {
     cards: readonly { cardId: string; name: string; count: number }[];
-    onRemove: (card: { cardId: string; name: string }) => void;
+    onPress: (card: { cardId: string; name: string }) => void;
     testIDFor: (cardId: string) => string;
 }
 
-export function RemoveCardList({ cards, onRemove, testIDFor }: RemoveCardListProps) {
+export function RemoveCardList({ cards, onPress, testIDFor }: RemoveCardListProps) {
     const styles = useStyles();
     return (
         <View>
@@ -21,7 +21,7 @@ export function RemoveCardList({ cards, onRemove, testIDFor }: RemoveCardListPro
                     key={c.cardId}
                     accessibilityRole="button"
                     accessibilityLabel={`Remove ${c.name} from the deck`}
-                    onPress={() => onRemove(c)}
+                    onPress={() => onPress(c)}
                     style={styles.row}
                     testID={testIDFor(c.cardId)}
                 >

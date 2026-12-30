@@ -94,7 +94,7 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
                             <RemoveCardList
                                 cards={ask.cards}
                                 testIDFor={(cardId) => `visit-remove-card-${cardId}`}
-                                onRemove={(c) => actions.pickInVisit({ cardId: c.cardId })}
+                                onPress={(c) => actions.pickInVisit({ cardId: c.cardId })}
                             />
                             <BrassButton
                                 label={copy.VISIT_REMOVE_STOP_LABEL}

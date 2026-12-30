@@ -281,7 +281,7 @@ export default function VillageShopScreen() {
                     <RemoveCardList
                         cards={picking.cards}
                         testIDFor={(cardId) => `village-remove-card-${cardId}`}
-                        onRemove={(c) => {
+                        onPress={(c) => {
                             setRemoving(false);
                             report(`Removed ${c.name}`, actions.removeVillageCard(c.cardId));
                         }}
