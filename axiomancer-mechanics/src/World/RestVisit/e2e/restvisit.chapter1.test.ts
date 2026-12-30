@@ -6,7 +6,7 @@
 import { describe, expect, it } from 'vitest';
 
 import { createNewGameState } from '../../../Game/game.reducer';
-import { answerRestVisit, pickInRestVisit, rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost } from '..';
+import { answerRestVisit, pickInRestVisit, rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost, type VisitorState } from '..';
 
 const ROSTER = visitorsFor('breakwater');
 
@@ -117,7 +117,7 @@ describe('Chapter 1 night visitors', () => {
                 for (let seed = 0; seed < 40; seed++) {
                     const nodeId = v.kind === 'common' ? 'bw-t4' : v.nodeId;
                     const open = { visitorId: v.id, nodeId, night: 0, seed, healAmount: 5, price: 0 };
-                    const visitors = { met: [], nights: 1, villageNights: {}, boots: [], open };
+                    const visitors: VisitorState = { met: [], nights: 1, villageNights: {}, boots: [], open };
                     let state = answerRestVisit({ ...base, visitors }, ROSTER, answer);
                     for (let i = 0; i < 6; i++) {
                         const ask = state.visitors?.open?.answered?.ask;
