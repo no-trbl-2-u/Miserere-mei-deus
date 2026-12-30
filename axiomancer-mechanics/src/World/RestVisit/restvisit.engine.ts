@@ -9,6 +9,7 @@
  */
 
 import { mendHazardScar } from '../Hazard/hazard-scar';
+import { RESTVISIT_TUNING } from './restvisit.content';
 import { rollNight, type NightRoller } from './restvisit.night';
 import { VISIT_RESULT_HANDLERS, type VisitResultHandler, type VisitResultHandlers } from './restvisit.results';
 import { visitRng } from './restvisit.roll';
@@ -113,6 +114,8 @@ export function answerRestVisit<S extends VisitHost>(
         health: host.player.health + healed,
         currency: heals ? host.player.currency - visit.price : host.player.currency,
     };
+    const own = slept === undefined || (slept.own
+        && (visitor.kind !== 'camp' || visitRng(`${visit.seed}:own`)() < RESTVISIT_TUNING.campRestShare));
     const next: S = withVisit({ ...host, player, flags: scar.flags }, {
         ...visit,
         answered: {
@@ -120,7 +123,7 @@ export function answerRestVisit<S extends VisitHost>(
             outcomeId: outcome.id,
             healed,
             chips: healed > 0 ? [{ kind: 'heal', gained: true, amount: healed }] : [],
-            waiting: slept === undefined ? outcome.results : [...slept.results, ...(slept.own ? outcome.results : [])],
+            waiting: [...(slept?.results ?? []), ...(own ? outcome.results : [])],
         },
     });
     if (heals && next.dying) next.dying = undefined;

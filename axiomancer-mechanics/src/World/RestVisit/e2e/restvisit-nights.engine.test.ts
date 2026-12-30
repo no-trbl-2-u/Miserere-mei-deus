@@ -74,14 +74,6 @@ describe('the seven nights', () => {
         }
     });
 
-    it('gives a camp visitor their own result half the time', () => {
-        let own = 0;
-        for (let seed = 1; seed <= 4000; seed++) {
-            if (rollNight(visit(seed), visitor(), visitRng(seed)).own) own++;
-        }
-        expect(Math.abs(own / 4000 - 0.5)).toBeLessThan(0.03);
-    });
-
     it('never comes at you on a night that leaves the boots by your feet', () => {
         const stake: Visitor = { ...visitor([{ kind: 'boots', how: 'given' }]), kind: 'village', nodeId: 'bw-t4', bootsId: 'x' };
         for (let seed = 1; seed <= 2000; seed++) {

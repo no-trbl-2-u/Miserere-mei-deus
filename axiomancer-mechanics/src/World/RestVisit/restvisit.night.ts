@@ -1,8 +1,7 @@
 /**
  * What CONTINUE RESTING does to the night, before the visitor's own result:
- * one of seven nights. A camp visitor's own result comes half the time, the
- * others' always; on a night that leaves the boots by your feet no one comes
- * at you.
+ * one of seven nights. On a night that leaves the boots by your feet no one
+ * comes at you.
  */
 
 import { RESTVISIT_TUNING } from './restvisit.content';
@@ -13,7 +12,7 @@ export interface NightRoll {
     healShare: number;
     /** What the night itself does, applied before the visitor's own results. */
     results: readonly VisitResult[];
-    /** Whether the visitor's own result comes. */
+    /** Whether the night leaves room for the visitor's own result; a camp's half share is the engine's. */
     own: boolean;
 }
 
@@ -44,6 +43,5 @@ export const rollNight: NightRoller = (visit, visitor, rng) => {
         .filter(kind => kind !== 'attacked' || !leavesBoots(visit, visitor));
     let roll = rng() * kinds.reduce((sum, kind) => sum + T.nights[kind], 0);
     const night = kinds.find(kind => (roll -= T.nights[kind]) < 0) ?? kinds[kinds.length - 1]!;
-    const own = visitor.kind !== 'camp' || rng() < T.campOwnChance;
-    return { ...NIGHTS[night], own };
+    return { ...NIGHTS[night], own: true };
 };
