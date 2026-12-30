@@ -6,6 +6,7 @@ export const OWN_BOOTS_NAME = 'Your own boots';
 export const BOOTS_ASK_HEAD = 'BOOTS';
 export const BOOTS_ASK_USE = 'USE THEM';
 export const BOOTS_ASK_BACK = 'BACK';
+export const BOOTS_ASK_KEEP_COST = 'TAKE THE COST';
 export const BOOTS_PRICE_HEAD = 'PRICE';
 export const BOOTS_MISSED_HEAD = 'YOU MISS';
 

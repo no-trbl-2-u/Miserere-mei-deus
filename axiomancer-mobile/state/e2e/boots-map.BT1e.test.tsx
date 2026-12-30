@@ -14,7 +14,7 @@ jest.mock('@/lib/platform/router', () => ({
     Tabs: Object.assign(() => null, { Screen: () => null }),
 }));
 
-import { BOOTS_PAIRS, COMBAT_REWARD_POOL, createNewGameState, placeOnNode, type GameState } from '@mechanics';
+import { BOOTS_PAIRS, COMBAT_REWARD_POOL, createNewGameState, placeOnNode, claimHazardPuzzleOutcome, type GameState } from '@mechanics';
 import { createAppActions } from '@/state/actions';
 import { selectExplorationViewModel } from '@/state/presenters/exploration.engine';
 import ExplorationScreen from '@/app/(tabs)/exploration';
@@ -162,5 +162,48 @@ describe('the Gambler’s Boots at a won fight', () => {
         expect(tree.queryByText(BOOTS_PAIRS.gambler.price)).not.toBeNull();
         fireEvent.press(tree.getByTestId('boots-ask-use'));
         expect(onRethrow).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('the Warden’s Boots', () => {
+    it('glow on a used camp, and ask before it opens again', () => {
+        const fresh = createNewGameState({ startMap: 'breakwater' });
+        const probe = createAppStore({ adapter: createMemoryAdapter(), overrides: fresh });
+        const camp = selectExplorationViewModel(probe.getState()).nodes.find((n) => n.type === 'rest')!.id;
+        const world = placeOnNode(fresh.world, camp);
+        const used = { ...world, currentMap: { ...world.currentMap, consumedNodes: [camp], pendingArrival: null } };
+        const app = createAppStore({
+            adapter: createMemoryAdapter(),
+            overrides: { ...fresh, world: used, boots: { worn: 'warden', left: {}, used: [] } },
+        });
+        const tree = render(
+            <CombatModeProvider>
+                <GameStoreProvider store={app}>
+                    <ExplorationScreen />
+                </GameStoreProvider>
+            </CombatModeProvider>,
+        );
+        act(() => { jest.advanceTimersByTime(1); });
+        expect(tree.queryByTestId(`node-${camp}-boots-glow`)).not.toBeNull();
+        fireEvent.press(tree.getByTestId(`node-${camp}`));
+        expect(app.getState().rest?.session ?? null).toBeNull();
+        expect(tree.queryByText(BOOTS_PAIRS.warden.price)).not.toBeNull();
+        fireEvent.press(tree.getByTestId('boots-ask-use'));
+        expect(app.getState().rest?.session).toBeTruthy();
+        expect(app.getState().boots?.unpaidWins).toBe(1);
+    });
+});
+
+describe('the Pass Boots’ ask keeps the failure on a no', () => {
+    it('claims the cost and keeps the use', () => {
+        const fresh = createNewGameState({ startMap: 'breakwater' });
+        const state = { ...fresh, boots: { worn: 'pass' as const, left: {}, used: [] } };
+        const short = { completed: false, xp: 0, shillings: 0, items: [], vitaeLoss: 3, scar: 0 } as never;
+        const kept = claimHazardPuzzleOutcome(state, short, false);
+        expect(kept.vitaeLost).toBe(3);
+        expect(kept.state.boots?.used).toEqual([]);
+        const spared = claimHazardPuzzleOutcome(state, short);
+        expect(spared.vitaeLost).toBe(0);
+        expect(spared.state.boots?.used).toEqual(['pass:breakwater']);
     });
 });

@@ -512,7 +512,7 @@ export interface AppActions {
     /** A puzzle hazard node (HP6c): one board move while its round is open. */
     moveHazardPuzzleNode: (move: (session: HazardPuzzleSession) => HazardPuzzleSession) => void;
     /** A puzzle hazard node: CONFIRM (or the clock out) resolves and claims the round. */
-    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number }) => ClaimHazardPuzzleResult | null;
+    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number; spare?: boolean }) => ClaimHazardPuzzleResult | null;
     /** A puzzle hazard node: the outcome panel's DONE closes the board. */
     leaveHazardPuzzleNode: () => void;
     /** A puzzle hazard node: the `noisy-greedy` bot plays the round and claims it (run driver, dev skip). */

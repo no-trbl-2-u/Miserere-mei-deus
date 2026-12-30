@@ -33,6 +33,9 @@ import { useActiveSlot } from '@/state/SaveSlotsProvider';
 import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
 import { selectHazardStakes } from '@/state/presenters/hazard-stakes.engine';
 import { selectHazardViewModel, type HazardCardVM } from '@/state/presenters/hazard.engine';
+import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
+import { bootsAsk } from '@/state/presenters/boots.engine';
+import { BOOTS_ASK_KEEP_COST } from '@/state/presenters/boots.copy';
 import { HUE } from '@/theme/axm';
 
 declare global {
@@ -50,6 +53,10 @@ export default function HazardScreen() {
     const [faced, setFaced] = useState(false);
     const actions = useGameActions();
     const store = useGameStore();
+    const answerBoots = (spare: boolean) => {
+        const open = store.getState().hazard;
+        store.setState({ hazard: { ...open, bootsSpare: spare } } as never);
+    };
     const slot = useActiveSlot();
     const router = useRouter();
 
@@ -155,6 +162,17 @@ export default function HazardScreen() {
                 />
             )}
 
+            {vm.phase === 'rewards' && vm.rewards?.asksBoots === true && (
+                <View style={styles.bootsAsk}>
+                    <BootsAskPanel
+                        ask={bootsAsk('pass')}
+                        backLabel={BOOTS_ASK_KEEP_COST}
+                        onUse={() => answerBoots(true)}
+                        onBack={() => answerBoots(false)}
+                    />
+                </View>
+            )}
+
             {detailCard !== null && (
                 <CardDetailOverlay card={detailCard} onClose={() => setDetailCard(null)} />
             )}
@@ -166,6 +184,8 @@ export default function HazardScreen() {
 
 const styles = StyleSheet.create({
     root: { flex: 1, backgroundColor: HUE.inkBg },
+    // Over the rewards ledger until the boots are answered.
+    bootsAsk: { ...StyleSheet.absoluteFillObject, zIndex: 80, justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.85)' },
     line: {
         color: HUE.white,
         fontSize: 14,

@@ -34,14 +34,18 @@ export function hazardOutcomeInBoots(
     return { outcome: { ...outcome, consequences: [], penaltyVitae: 0 }, spared: true };
 }
 
-/** The puzzle board's outcome as the worn pair takes it; short of the goal is a failure. */
+/**
+ * The puzzle board's outcome as the worn pair takes it; short of the goal is a
+ * failure. `spare: false` is the player keeping the failure and the use.
+ */
 export function hazardPuzzleOutcomeInBoots(
     state: Pick<GameState, 'boots' | 'world'>,
     outcome: HazardPuzzleOutcome,
+    spare = true,
 ): { outcome: HazardPuzzleOutcome; spared: boolean } {
     const paid = hazardPaysXp(state) ? outcome : { ...outcome, xp: 0 };
     const costs = outcome.vitaeLoss > 0 || outcome.scar > 0;
-    if (outcome.completed || !costs || !passBootsCanSpare(state)) return { outcome: paid, spared: false };
+    if (!spare || outcome.completed || !costs || !passBootsCanSpare(state)) return { outcome: paid, spared: false };
     return { outcome: { ...paid, vitaeLoss: 0, scar: 0 }, spared: true };
 }
 

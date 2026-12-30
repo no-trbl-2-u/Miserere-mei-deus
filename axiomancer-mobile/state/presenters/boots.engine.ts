@@ -5,8 +5,10 @@
 
 import {
     BOOTS_PAIRS, ENEMY_REGISTRY, canWalkPast, carrierCounters, gamblerCanRethrow, lamplighterSees,
+    passBootsCanSpare, patronBootsFee, wardenBootsCanRest,
     leftBoots, walkPastTerms, wornBoots,
-    type BootsId, type BootsPairId, type GameState, type MapName,
+    confirmHazardPuzzle, hazardPuzzleOutcome, hazardPuzzleOutcomeInBoots,
+    type BootsId, type BootsPairId, type GameState, type HazardPuzzleLayout, type HazardPuzzleSession, type MapName,
 } from '@mechanics';
 
 import { OWN_BOOTS_NAME, bootsMissedFight } from './boots.copy';
@@ -41,14 +43,44 @@ export interface BootsStop {
  * True when the worn pair could act on `stop`: each pair's own engine question,
  * asked of the run as it would stand on that stop.
  */
-export function bootsActsAt(state: Pick<GameState, 'boots' | 'world' | 'lastVillage'>, stop: BootsStop): boolean {
-    if (stop.spent) return false;
+export function bootsActsAt(state: Pick<GameState, 'boots' | 'world' | 'lastVillage' | 'player'>, stop: BootsStop): boolean {
+    if (stop.spent) {
+        // Only the Warden's Boots act on a spent stop: a used camp.
+        const map = state.world.currentMap;
+        const usedCamp = { ...map, currentNode: stop.id, pendingArrival: null, consumedNodes: [...(map.consumedNodes ?? []), stop.id] };
+        return wardenBootsCanRest({ boots: state.boots, world: { ...state.world, currentMap: usedCamp } });
+    }
     const currentMap = { ...state.world.currentMap, currentNode: stop.id, pendingArrival: stop.id };
     const there = { boots: state.boots, lastVillage: state.lastVillage, world: { ...state.world, currentMap } };
     return canWalkPast(there)
         || (stop.type === 'encounter' && gamblerCanRethrow(there, { offers: [stop.id], upgrade: null }))
         || (stop.type === 'treasure' && lamplighterSees(there))
-        || (stop.type === 'rest' && carrierCounters(there) !== null);
+        || (stop.type === 'rest' && carrierCounters(there) !== null)
+        || (stop.type === 'hazard' && passBootsCanSpare(there))
+        || (stop.type === 'treasure' && patronBootsFee({ boots: there.boots, player: state.player }) !== null);
+}
+
+/**
+ * True when confirming this puzzle board now would be a failure the Pass Boots
+ * can spare, so the player is asked first. The find's roll moves no cost, so
+ * any seed answers.
+ */
+export function puzzleBootsCanSpare(
+    state: Pick<GameState, 'boots' | 'world' | 'player'>,
+    region: HazardPuzzleLayout['region'],
+    session: HazardPuzzleSession,
+): boolean {
+    const resolved = confirmHazardPuzzle(session);
+    if (!resolved.result) return false;
+    const outcome = hazardPuzzleOutcome({
+        route: resolved.route,
+        result: { p: resolved.result.p },
+        playerLevel: state.player.level,
+        region,
+        map: state.world.currentMap.name,
+        seed: 0,
+    });
+    return hazardPuzzleOutcomeInBoots(state, outcome).spared;
 }
 
 /** What the ask panel says before a pair is used. */
