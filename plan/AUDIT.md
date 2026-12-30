@@ -59,6 +59,13 @@
 
 ## Pending
 
+### [ ] [finding] `smoke-routes-for.mjs:66`: The new rule names only UpgradeSign, upgrade-sign and useUpgradeClock, but `CombatCardFace` (which… (PR #2540 review, 2026-12-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2540 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2540#issuecomment-8213413203). `axiomancer-mobile/scripts/lib/smoke-routes-for.mjs:66`: [a2:logic][a2:seams][control] The new rule names only UpgradeSign, upgrade-sign and useUpgradeClock, but `CombatCardFace` (which draws the gold corners and the foil) lives in `CombatBoard.tsx`, which falls to the COMBAT-only rule; a local run after a CombatBoard-only edit skips `rest-upgrade` and `rest-upgrade-foil`. CI runs every route.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `restvisit.content.ts:43`: Camp CONTINUE RESTING answers (also :67, :91) are two evenly rolled outcomes with an empty invented… (PR #2553 review, 2026-12-30)
 - category: finding
 - impact: 5
