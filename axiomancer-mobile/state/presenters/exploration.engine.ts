@@ -709,6 +709,7 @@ const FALLBACK_VM: ExplorationViewModel = {
 let _expWorldRef: unknown;
 let _expQuestsRef: unknown;
 let _expBootsRef: unknown;
+let _expVillageRef: unknown;
 let _expCurrency: number | undefined;
 let _expLevel: number | undefined;
 let _expVm: ExplorationViewModel | null = null;
@@ -724,11 +725,12 @@ function readLevel(state: GameStore): number {
 export function selectExplorationViewModel(state: GameStore): ExplorationViewModel {
     const currency = readCurrency(state);
     const level = readLevel(state);
-    if (state.world === _expWorldRef && state.quests === _expQuestsRef && state.boots === _expBootsRef && currency === _expCurrency && level === _expLevel && _expVm !== null) return _expVm;
+    if (state.world === _expWorldRef && state.quests === _expQuestsRef && state.boots === _expBootsRef && state.lastVillage === _expVillageRef && currency === _expCurrency && level === _expLevel && _expVm !== null) return _expVm;
     const vm = computeExplorationViewModel(state);
     _expWorldRef = state.world;
     _expQuestsRef = state.quests;
     _expBootsRef = state.boots;
+    _expVillageRef = state.lastVillage;
     _expCurrency = currency;
     _expLevel = level;
     _expVm = vm;
@@ -880,7 +882,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             showKind: everyKind || kindShown.has(eng.id),
             ...(eng.id === currentNodeId && boots.worn !== null ? { wornBoots: boots.worn } : {}),
             ...(boots.left.has(eng.id) ? { leftBoots: boots.left.get(eng.id) } : {}),
-            ...(boots.worn !== null && !spent.has(eng.id) && bootsActsAt(state, eng.id) ? { bootsActs: true } : {}),
+            ...(boots.worn !== null && bootsActsAt(state, { id: eng.id, type: meta.type, spent: spent.has(eng.id) }) ? { bootsActs: true } : {}),
             ...(farWalk.has(eng.id) && nodeKind === 'completed' ? { farWalk: farWalk.get(eng.id) } : {}),
             ...(walkedOff ? { outOfReach: 'no-road' as const } : {}),
             ...(unreached ? { outOfReach: walkReach.has(eng.id) ? 'far' as const : 'no-road' as const } : {}),

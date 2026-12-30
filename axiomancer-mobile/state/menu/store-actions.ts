@@ -78,6 +78,7 @@ export function hydrateStoreWithGameState(store: AppStore, next: GameState): voi
         unpaidAnvil: next.unpaidAnvil,
         // Nor the last run's boots.
         boots: next.boots,
+        lastVillage: next.lastVillage,
         event: EMPTY_EVENT_SLICE,
         combatReward: EMPTY_COMBAT_REWARD_SLICE,
         itemReward: EMPTY_ITEM_REWARD_SLICE,

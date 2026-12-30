@@ -326,6 +326,9 @@ export type {
     BootsPairId, BootsId, BootsPair, BootsSource, BootsVisitor, BootsState, StandingBoots,
 } from './World/boots';
 
+export { gamblerCanRethrow, gamblerRethrow, lamplighterSees, cacheShillings, carrierCounters } from './World/boots-trades';
+export type { LastVillage } from './World/boots-trades';
+
 // ─── Game (state, store, persistence, constants) ──────────────────────────────
 export {
     createGameStore, createNewGameState, GAME_STATE_VERSION,

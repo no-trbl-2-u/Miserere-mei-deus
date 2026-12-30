@@ -25,3 +25,7 @@ export const ELITE_UPGRADE_BACK_LABEL = 'BACK TO THE CARDS';
 export function eliteUpgradeNote(cardName: string): string {
     return `chance picked ${cardName}`;
 }
+
+/** The Gambler's Boots: the offer to throw this draft back. */
+export const GAMBLER_RETHROW_LABEL = 'THROW THEM BACK';
+export const GAMBLER_RETHROW_NOTE = 'two new cards, once a map';

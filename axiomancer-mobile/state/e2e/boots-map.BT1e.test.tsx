@@ -7,16 +7,20 @@ import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals
 import { act, fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 
+const mockPush = jest.fn();
 jest.mock('@/lib/platform/router', () => ({
     onNavigation: () => () => undefined,
-    useRouter: () => ({ replace: jest.fn(), push: jest.fn(), back: jest.fn(), canGoBack: () => false }),
+    useRouter: () => ({ replace: jest.fn(), push: mockPush, back: jest.fn(), canGoBack: () => false }),
     Tabs: Object.assign(() => null, { Screen: () => null }),
 }));
 
-import { BOOTS_PAIRS, createNewGameState, placeOnNode, type GameState } from '@mechanics';
+import { BOOTS_PAIRS, COMBAT_REWARD_POOL, createNewGameState, placeOnNode, type GameState } from '@mechanics';
 import { createAppActions } from '@/state/actions';
 import { selectExplorationViewModel } from '@/state/presenters/exploration.engine';
 import ExplorationScreen from '@/app/(tabs)/exploration';
+import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
+import RestScreen from '@/app/rest/index';
+import { beginRestAction } from '@/state/rest/store-actions';
 import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
@@ -105,5 +109,58 @@ describe('the Sea Boots', () => {
         expect(after.world.currentMap.pendingArrival).toBeNull();
         expect(after.boots?.campOwed).toBe(true);
         expect(walkPastAsk(after)).toBeNull();
+    });
+});
+
+describe('the other pairs on the map', () => {
+    const glowTypes = (worn: 'gambler' | 'lamplighter', used: string[] = []) => {
+        const app = createAppStore({
+            adapter: createMemoryAdapter(),
+            overrides: { ...createNewGameState({ startMap: 'breakwater' }), boots: { worn, left: {}, used } },
+        });
+        return new Set(selectExplorationViewModel(app.getState()).nodes.filter((n) => n.bootsActs).map((n) => n.type));
+    };
+
+    it('glow on the stops each can act on', () => {
+        expect(glowTypes('gambler')).toEqual(new Set(['encounter']));
+        expect(glowTypes('gambler', ['gambler:breakwater'])).toEqual(new Set());
+        expect(glowTypes('lamplighter')).toEqual(new Set(['treasure']));
+    });
+});
+
+describe('the Carrier’s Boots at a camp', () => {
+    it('ask before the shop opens', () => {
+        const app = createAppStore({ adapter: createMemoryAdapter() });
+        app.setState({
+            boots: { worn: 'carrier', left: {}, used: [] },
+            lastVillage: { nodeId: 'bw-w1', villageName: 'Saltmouth', cardShop: { cardIds: COMBAT_REWARD_POOL.slice(0, 3), price: 6 } },
+        } as never);
+        beginRestAction(app, { seed: 7, shelter: 'camp' });
+        const tree = render(<GameStoreProvider store={app}><RestScreen /></GameStoreProvider>);
+        fireEvent.press(tree.getByTestId('rest-camp-shop'));
+        expect(mockPush).not.toHaveBeenCalled();
+        expect(tree.queryByText(BOOTS_PAIRS.carrier.price)).not.toBeNull();
+        fireEvent.press(tree.getByTestId('boots-ask-use'));
+        expect(mockPush).toHaveBeenCalledTimes(1);
+    });
+});
+
+describe('the Gambler’s Boots at a won fight', () => {
+    it('ask before the offer is thrown back', () => {
+        const onRethrow = jest.fn();
+        const tree = render(
+            <CombatRewardsOverlay
+                offers={[]}
+                deck={[]}
+                ground
+                onPick={() => undefined}
+                onRethrow={onRethrow}
+            />,
+        );
+        fireEvent.press(tree.getByTestId('combat-reward-rethrow'));
+        expect(onRethrow).not.toHaveBeenCalled();
+        expect(tree.queryByText(BOOTS_PAIRS.gambler.price)).not.toBeNull();
+        fireEvent.press(tree.getByTestId('boots-ask-use'));
+        expect(onRethrow).toHaveBeenCalledTimes(1);
     });
 });

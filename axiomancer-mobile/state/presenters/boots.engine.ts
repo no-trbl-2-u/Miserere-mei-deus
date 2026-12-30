@@ -5,7 +5,8 @@
  */
 
 import {
-    BOOTS_FINDINGS, BOOTS_PAIRS, ENEMY_REGISTRY, bootsAt, canWalkPast, leftBoots, walkPastTerms, wornBoots,
+    BOOTS_FINDINGS, BOOTS_PAIRS, ENEMY_REGISTRY, bootsAt, canWalkPast, carrierCounters, gamblerCanRethrow,
+    lamplighterSees, leftBoots, walkPastTerms, wornBoots,
     type BootsId, type BootsPairId, type GameState, type MapName,
 } from '@mechanics';
 
@@ -30,13 +31,25 @@ export function bootsMarks(state: Pick<GameState, 'boots'>, map: MapName): Boots
     };
 }
 
+/** A stop as the map knows it: its kind, and whether the player has spent it. */
+export interface BootsStop {
+    id: string;
+    type: string;
+    spent: boolean;
+}
+
 /**
- * True when the worn pair could act on a stop the player has not spent: the
- * engine is asked about the run as it would stand on arriving there.
+ * True when the worn pair could act on `stop`: each pair's own engine question,
+ * asked of the run as it would stand on that stop.
  */
-export function bootsActsAt(state: Pick<GameState, 'boots' | 'world'>, nodeId: string): boolean {
-    const currentMap = { ...state.world.currentMap, currentNode: nodeId, pendingArrival: nodeId };
-    return canWalkPast({ boots: state.boots, world: { ...state.world, currentMap } });
+export function bootsActsAt(state: Pick<GameState, 'boots' | 'world' | 'lastVillage'>, stop: BootsStop): boolean {
+    if (stop.spent) return false;
+    const currentMap = { ...state.world.currentMap, currentNode: stop.id, pendingArrival: stop.id };
+    const there = { boots: state.boots, lastVillage: state.lastVillage, world: { ...state.world, currentMap } };
+    return canWalkPast(there)
+        || (stop.type === 'encounter' && gamblerCanRethrow(there, { offers: [stop.id], upgrade: null }))
+        || (stop.type === 'treasure' && lamplighterSees(there))
+        || (stop.type === 'rest' && carrierCounters(there) !== null);
 }
 
 /** What the ask panel says before a pair is used. */

@@ -33,11 +33,11 @@ export function BootsAskPanel({ ask, onUse, onBack }: BootsAskPanelProps) {
                 </View>
             )}
             <View style={styles.actions}>
-                <Pressable onPress={onBack} accessibilityRole="button" testID="boots-ask-back" style={styles.button}>
+                <Pressable onPress={onBack} accessibilityRole="button" accessibilityLabel={BOOTS_ASK_BACK} testID="boots-ask-back" style={styles.button}>
                     <KitBackdrop piece="action-button-vellum" />
                     <Text style={styles.back}>{BOOTS_ASK_BACK}</Text>
                 </Pressable>
-                <Pressable onPress={onUse} accessibilityRole="button" testID="boots-ask-use" style={styles.button}>
+                <Pressable onPress={onUse} accessibilityRole="button" accessibilityLabel={BOOTS_ASK_USE} testID="boots-ask-use" style={styles.button}>
                     <KitBackdrop piece="action-button-vellum" />
                     <Text style={styles.use}>{BOOTS_ASK_USE}</Text>
                 </Pressable>

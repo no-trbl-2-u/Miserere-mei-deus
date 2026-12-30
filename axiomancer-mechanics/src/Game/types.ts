@@ -7,6 +7,7 @@ import type { EliteRewardUpgrade } from '../Combat/combat.rewards';
 import type { Equipment } from '../Items/types';
 
 import type { BootsState } from '../World/boots';
+import type { LastVillage } from '../World/boots-trades';
 /**
  * Top-level game state. The root object that aggregates the player,
  * the world, the staged encounter, the quest log, and world flags.
@@ -129,6 +130,8 @@ export interface OwedCardReward {
     offers: readonly string[];
     /** After an elite, the upgrade offered beside the cards. */
     upgrade: EliteRewardUpgrade | null;
+    /** An elite's reward: the Gambler's Boots cannot throw it back. */
+    elite?: true;
     /** The pick's lane set line, when a set fills a slot. */
     laneLine?: string | null;
     /** The relic an elite dropped, already in the inventory, whose screen is not answered yet. */
@@ -206,4 +209,9 @@ export interface GameState {
      * the penitent's own boots and nothing left anywhere.
      */
     boots?: BootsState;
+    /**
+     * Run-scoped: the last village entered, with its counters (the Carrier's
+     * Boots). Absent until a village is entered this run.
+     */
+    lastVillage?: LastVillage;
 }

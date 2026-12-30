@@ -12,15 +12,16 @@
  * goods chips, no generic "straight into the deck" blurb. The line is the
  * cache node's own data; a cache T has not written yet carries the
  * cache placeholder (`CACHE_ACTION_PLACEHOLDER`). The rewards are unchanged and still paid, and the
- * outcome ledger after the pick still names them.
+ * outcome ledger after the pick still names them. The one exception is the
+ * Lamplighter's Boots, which name what each side holds before the choice.
  */
 
-import { CACHE_ACTION_PLACEHOLDER, buildCombatDeck, getCardById } from '@mechanics';
+import { CACHE_ACTION_PLACEHOLDER, buildCombatDeck, getCardById, lamplighterSees } from '@mechanics';
 import type { Character, Consumable, Equipment, Item, LootCacheChoiceOfferId, LootCacheChoiceSession } from '@mechanics';
 import { getItemSprite } from '@/components/icons/item-sprites';
 import type { AppStoreState } from '@/state/store';
 import type { CacheMoment } from '@/assets/images/treasure/cache-pictures';
-import { CACHE_CHOICE_OFFER_LABEL, cacheGoodHealLine } from './cache.copy';
+import { CACHE_CHOICE_OFFER_LABEL, cacheGoodHealLine, cacheHoldsLine, cachePurseLine } from './cache.copy';
 import { cardVMsFor, type CombatCardVM } from './combat-encounter.engine';
 import type { InventoryCategory } from './inventory.engine';
 import { equipmentEffectLine } from './equipment-effect-line';
@@ -35,6 +36,8 @@ export interface CacheChoiceOfferVM {
     label: string;
     /** What you do to earn this side, from the node's data; the cache placeholder when unwritten. */
     action: string;
+    /** What this side holds, named only in the Lamplighter's Boots; absent otherwise. */
+    holds?: string;
 }
 
 /** One good taken: its icon key, its name, and one line saying what it does. */
@@ -92,12 +95,20 @@ export interface CacheChoiceVM {
 
 const OFFER_IDS: readonly LootCacheChoiceOfferId[] = Object.freeze(['card', 'item']);
 
-function offersFor(s: LootCacheChoiceSession): readonly CacheChoiceOfferVM[] {
+/** What one offer holds, in names: the card, or the goods and the shillings. */
+function holdsLine(s: LootCacheChoiceSession, id: LootCacheChoiceOfferId): string {
+    if (id === 'card') return cacheHoldsLine([getCardById(s.cardCandidate)?.name ?? s.cardCandidate]);
+    const goods = foldGoods(s.itemCandidates).map(g => (g.count > 1 ? `${g.name} \u00d7${g.count}` : g.name));
+    return cacheHoldsLine(s.currencyCandidate > 0 ? [...goods, cachePurseLine(s.currencyCandidate)] : goods);
+}
+
+function offersFor(s: LootCacheChoiceSession, sees: boolean): readonly CacheChoiceOfferVM[] {
     return OFFER_IDS.map(id => ({
         id,
         label: CACHE_CHOICE_OFFER_LABEL[id],
         // A session persisted without action lines falls back to the placeholder.
         action: s.actions?.[id]?.trim() || CACHE_ACTION_PLACEHOLDER,
+        ...(sees ? { holds: holdsLine(s, id) } : {}),
     }));
 }
 
@@ -156,7 +167,7 @@ export function selectHasActiveCache(state: Pick<AppStoreState, 'cache'>): boole
     return state.cache?.session != null;
 }
 
-export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick<AppStoreState, 'player'>>): CacheChoiceVM {
+export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick<AppStoreState, 'player' | 'boots'>>): CacheChoiceVM {
     const s = state.cache?.session;
     if (!s) return EMPTY_VM;
 
@@ -178,7 +189,7 @@ export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick
     return {
         active: true,
         phase: s.phase,
-        offers: offersFor(s),
+        offers: offersFor(s, lamplighterSees(state)),
         outcome,
         moment: outcome ? outcome.moment : 'choice',
         purse,
