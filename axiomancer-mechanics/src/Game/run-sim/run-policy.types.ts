@@ -26,6 +26,7 @@ import type { BaseStats } from '../../Character/types';
 import type { CombatSimPolicy } from '../../Combat/combat.sim-policies';
 import type { DieGearColor } from '../../Character/dieGear.reducer';
 import type { HazardPolicyId } from '../../World/Hazard/hazard.sim';
+import type { VisitAnswerId, VisitAsk, VisitPick } from '../../World/RestVisit/restvisit.types';
 
 /** One legal road from where the player stands. */
 export interface RunRoadOption {
@@ -130,6 +131,21 @@ export interface RunRestContext {
 export type RunRestDecision =
     | { readonly offer: 'rest' }
     | { readonly offer: 'upgrade'; readonly cardId: string };
+
+/** A night visitor at the bedside, before the answer. */
+export interface RunVisitContext {
+    readonly health: number;
+    readonly maxHealth: number;
+    readonly currency: number;
+    /** The engine's seeded stream, so a seed replays the same answers. */
+    readonly rng: () => number;
+}
+
+/** Something an answered visit asks of the player: the engine's ask, the purse and the deck. */
+export interface RunVisitPickContext extends VisitAsk {
+    readonly currency: number;
+    readonly deck: readonly string[];
+}
 
 /** A loot cache: the card offer or the item offer. */
 export interface RunCacheContext {
@@ -265,6 +281,10 @@ export interface RunPolicy {
     pickReward(ctx: RunRewardContext): RunRewardDecision;
     /** Which rest option to take at a rest node. */
     chooseRest(ctx: RunRestContext): RunRestDecision;
+    /** Which of the three answers a night visitor gets. */
+    answerVisit(ctx: RunVisitContext): VisitAnswerId;
+    /** The card, die or sale an answered visit asks about. */
+    pickInVisit(ctx: RunVisitPickContext): VisitPick;
     /** Which loot-cache offer to take. */
     chooseCacheOffer(ctx: RunCacheContext): 'card' | 'item';
     /** What to spend at a village's anvil, asked before the rest of the village (only when it has one). */

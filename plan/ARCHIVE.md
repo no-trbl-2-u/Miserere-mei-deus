@@ -1178,3 +1178,5 @@
 - 2026-12-30 · 348.10 · The two village visitors come back and hand over boots · ca4e8a5d..d92b6a4b (#2558)
 - 2026-12-30 · 348.6 · The night visit panel stands on the rest screen · d2df8990..d790f87d (#2558)
 - 2026-12-30 · 348.7 · A paid village rest can bring a visitor · 47e1b3cf..47e1b3cf (#2558)
+- 2026-12-30 · 347.7 · Simulated runs in each pair of boots are reported · d12ff442..692f924f (#2560)
+- 2026-12-30 · 348.8 · Simulated players answer night visitors, with a dated report · d12ff442..692f924f (#2560)
