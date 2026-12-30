@@ -5,6 +5,7 @@
 
 import { CARD_RESULT_HANDLERS } from './results-cards';
 import type { VisitAsk, VisitChip, VisitHost, VisitPick, VisitResult, VisitResultKind, Visitor, OpenVisit } from './restvisit.types';
+import { curseDieResult, honeDieResult, nextFightResult } from './results-dice';
 
 export interface VisitResultContext {
     visitor: Visitor;
@@ -35,4 +36,7 @@ export type VisitResultHandlers = { [K in VisitResultKind]?: VisitResultHandler<
 
 export const VISIT_RESULT_HANDLERS: VisitResultHandlers = {
     ...CARD_RESULT_HANDLERS,
+    'curse-die': curseDieResult,
+    'hone-die': honeDieResult,
+    'next-fight': nextFightResult,
 };
