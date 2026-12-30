@@ -7651,3 +7651,1994 @@ Defaults taken: open question 1 accepted (a row waiting on a person gets a dated
 Built inline by the lead. Defaults taken: a chest, a hazard or a rest counts for a `reach` quest when it is finished, not when it opens. Counting at the opening would count it again on every reload, and a marker for it would be a new save field. No live quest names such a place (both `reach` steps name other kinds). The chest's TAKE pays, spends and saves; MOVE ON only closes. A puzzle hazard is spent when CONFIRM settles it, so closing on its result does not open it again. A fatal crossing still opens its node again, as the death rule says. The dev skip spends the place with nothing paid, as before. The engine-only path (`resolveMapEvent` alone, the CLI) still spends these places as it resolves them. No new save field and `GAME_STATE_VERSION` did not move: an older save taken between the move and the screen still opens it.
 
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=- date=2026-12-25 line=64 -->
+### [x] [MED] The draft screen's lane line has no test from the store to the screen (review of #2122, 320.2)
+- category: review-finding
+- impact: 4
+- ease: 7
+- next: `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155` gives `laneLine` straight to `CombatRewardsOverlay`, and the store test checks `combatReward.laneLine` on its own. Nothing tests the step between them: `CombatEncounterPanel` reads `combatReward.laneLine` and passes it to `VictoryScreen`, which forwards it to the overlay. Add a render test that runs that whole path.
+- closed 2026-12-25: fixed: Render test from the store combatReward.laneLine through the panel to the victory screen offer.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1303 -->
+### [x] [tests] `hazard-puzzle-node.screen.test.tsx:118`: A18 names the three new lines, but only line 1's text is asserted; lines 2 and 3 are checked only… (PR #2404 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2404 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2404#issuecomment-8098800207). `axiomancer-mobile/state/e2e/hazard-puzzle-node.screen.test.tsx:118`: [tests] A18 names the three new lines, but only line 1's text is asserted; lines 2 and 3 are checked only by pre-existing testIDs, so rewording them would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the three lines' own words are asserted.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1311 -->
+### [x] [tests] `hazard-puzzle-node.screen.test.tsx:120`: The unlock line now lives on the card, but no test with real store state sees it there (the card… (PR #2404 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2404 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2404#issuecomment-8098800207). `axiomancer-mobile/state/e2e/hazard-puzzle-node.screen.test.tsx:120`: [tests] The unlock line now lives on the card, but no test with real store state sees it there (the card test hand-builds it, the engine test has no `storyLine`/`unlockLine` case); a presenter that dropped `play.unlocks` would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the card is mounted from the store with and without an unlock.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1319 -->
+### [x] [finding] `hazardBoardFit.ts:57`: ABOVE_PLAY (311) is an estimate below what the siblings render (tray about 97 not 86, meters and… (PR #2414 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2414 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2414#issuecomment-8098469001). `axiomancer-mobile/components/hazard/hazardBoardFit.ts:57`: [a1:logic][a1:seams][control] ABOVE_PLAY (311) is an estimate below what the siblings render (tray about 97 not 86, meters and ladder 95 to 135) and omits host chrome (node line in app/hazard/index.tsx, puzzle strip in HazardPuzzleDemo.tsx), so at 360x740 with 4 staged the strip is fitted too tall and the play area minHeight still pushes the dock and CONFIRM disc down.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the estimate is gone with its file. The play area is as tall as what stands in it and never shrinks, and the story strip takes what is left, so the host's own chrome counts too.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1327 -->
+### [x] [tests] `hazardBoardFit.test.ts:28`: The A21 proof checks a model built from the same constants it asserts on; the disc sits far below… (PR #2414 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2414 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2414#issuecomment-8098469001). `axiomancer-mobile/components/hazard/__tests__/hazardBoardFit.test.ts:28`: [tests][control] The A21 proof checks a model built from the same constants it asserts on; the disc sits far below the APPLY rects so no-intersect cannot fail, and nothing ties the model to the real styles or to HazardBoard's wiring.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the model and its test are gone. `scripts/hazard-e2e.mjs` stages four cards and reads the real boxes at 360 by 740, 390 by 844 and 360 by 692, and presses the middle of each APPLY.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1335 -->
+### [x] [tests] `PR body:Acceptance`: The [x] A21 line names only hazardBoardFit.test.ts; reverting the HazardBoard.tsx wiring… (PR #2414 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2414 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2414#issuecomment-8098469001). `PR body:Acceptance`: [tests] The [x] A21 line names only hazardBoardFit.test.ts; reverting the HazardBoard.tsx wiring (sceneHeight, minHeight, numberOfLines) leaves every test green, and the body admits no device or screenshot check.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: `HazardBoard.test.tsx` goes red when the board's own layout is reverted, and the browser journey measures it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1343 -->
+### [x] [tests] `hazard-puzzle-node.screen.test.tsx:218`: The reduced-motion case claims he stands at the end with the sign, but only checks the panel is… (PR #2403 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2403 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2403#issuecomment-8097394587). `axiomancer-mobile/state/e2e/hazard-puzzle-node.screen.test.tsx:218`: [tests] The reduced-motion case claims he stands at the end with the sign, but only checks the panel is absent after 1 ms and present after ROAD_STAND_MS; it never reads the `hazard-road-short-*` sign or the figure position.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the reduced-motion case reads the sign and where he stands.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1351 -->
+### [x] [finding] `hand.geometry.ts:115`: `roadShown` is floored at `ROAD_SHOWN * s`, which scales with width only. (PR #2398 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2398 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2398#issuecomment-8095405813). `axiomancer-mobile/components/hazard/hand/hand.geometry.ts:115`: [a1:logic][control] `roadShown` is floored at `ROAD_SHOWN * s`, which scales with width only. In a short, wide window (1280x720, 1280x800) the post and card area collapses: 4-row written hazards scroll, and stacked dice get a `dieSize` near 2pt. Below that the post height goes negative. The old `handFit` cut the road to fit the cards. The geometry test and `HAND_VIEWPORTS` only render phone sizes plus 1280x800, and the test exempts `width < 520`. At 375x667 written hazards also scroll about 12px; the test skips that size as `small`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: a wide window is drawn no wider than its height allows, the road gives way to four cards to a side, and two always show; tested at 375x667, 320x568, 1280x720 and down to 1280x360.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1359 -->
+### [x] [tests] `hazard-hand.engine.test.ts:270`: 'past eight cards a side is full at half of them' passes on the merge base. (PR #2398 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2398 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2398#issuecomment-8095405813). `axiomancer-mobile/state/presenters/__tests__/hazard-hand.engine.test.ts:270`: [tests] 'past eight cards a side is full at half of them' passes on the merge base. It uses all-red `haul` cards, which the old fixed `COLUMN_FULL=4` rule also alternates to the same counts. Reverting `most = max(4, ceil(n/2))` would not fail it. Use mixed kinds so one side reaches 4 while the other is shorter.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: a mixed ten-card hand, which the old fixed four would split otherwise.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1442 -->
+### [x] [tests] `pr-resolve.test.mjs:947`: The scan test stubs `headAge` as a constant, so the real `git log %ct` minutes conversion and the… (PR #2407 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2407 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2407#issuecomment-8089580479). `scripts/pr-resolve.test.mjs:947`: [tests] The scan test stubs `headAge` as a constant, so the real `git log %ct` minutes conversion and the new `baseRefName` query field are never exercised.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: `minutesSince` and `RESOLVE_PR_FIELDS` are exported from `pr-resolve.mjs` and tested (the %ct minutes conversion, a real git commit time, the `baseRefName` query field).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1450 -->
+### [x] [tests] `loop-pr.test.mjs:395`: The stand-in `gh` test covers only the "unstable" refusal; the `is in clean status` branch and a… (PR #2407 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2407 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2407#issuecomment-8089580479). `scripts/loop-pr.test.mjs:395`: [tests] The stand-in `gh` test covers only the "unstable" refusal; the `is in clean status` branch and a failing plain retry are untested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the stand-in `gh` test now drives the `is in clean status` refusal and a failing plain retry (the step exits 1).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1458 -->
+### [x] [finding] `combat-playtest.mjs:138`: The built-deck caveat is printed only on the sheet; `renderReport` (line 176) never reads `built`… (PR #2408 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2408 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2408#issuecomment-8092638006). `scripts/combat-playtest.mjs:138`: [a2:logic][a2:seams] The built-deck caveat is printed only on the sheet; `renderReport` (line 176) never reads `built`, so the committed report shows T's verdict on the Saint row beside the opening-deck new-run number with no note.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: `renderReport` prints the built-deck lines under the chapter line, tested with and without a built row.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1474 -->
+### [x] [tests] `hazard-hand.engine.test.ts:189`: A6 branches on `preview.locks`, which the source defines as `effects.length > 0`, so the… (PR #2388 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2388 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2388#issuecomment-8092798045). `axiomancer-mobile/state/presenters/__tests__/hazard-hand.engine.test.ts:189`: [tests] A6 branches on `preview.locks`, which the source defines as `effects.length > 0`, so the expectation comes from the code under test; nothing asserts that a half which draws a card or changes a die is locked, or that both branches run.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: which River meadow halves lock is written out, and a draw or a roll must lock.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1509 -->
+### [x] [tests] `iterate.lanes.md:463`: The Sweep-mode branch-date edit (UTC day) is a prose change on a path no `verify-*` workflow… (PR #2396 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2396 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2396#issuecomment-8088367996). `skills/iterate.lanes.md:463`: [tests] The Sweep-mode branch-date edit (UTC day) is a prose change on a path no `verify-*` workflow covers, with no test in the diff. Low risk.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: `audit-sweep-due.test.mjs` pins the lane's branch template and UTC-date wording against `sweepBranch`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1525 -->
+### [x] [tests] `pr-file-meds.test.mjs:455`: The git-reading `ticked()` is imported by no test; `run` tests inject a fake. (PR #2375 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2375 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2375#issuecomment-8084776626). `scripts/pr-file-meds.test.mjs:455`: [tests] The git-reading `ticked()` is imported by no test; `run` tests inject a fake. A wrong merge-subject regex or a swallowed git error disables the feature with every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: a test runs the real `ticked()` over a scratch git repo (squash subject, unknown PR, git error).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1550 -->
+### [x] [debt] `iterate.lanes.md:467`: The lane passes the pick's area to `loop-land.mjs open --area`, but the script returns `engine`… (PR #2376 review, 2026-12-26)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2376 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2376#issuecomment-8087284343). `skills/iterate.lanes.md:467`: [a1:seams][control] The lane passes the pick's area to `loop-land.mjs open --area`, but the script returns `engine`, `mobile`, `loop` or `other` and `AREAS` accepts only `combat, cards, ui, mobile, ci, loop`; an `engine` or `other` sweep fails at land time with no mapping given.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: `pick` now returns `landArea` (engine to combat, mobile to ui, loop and other to loop), the lane passes it to `--area`, and a test checks every value is in loop-land's AREAS.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1558 -->
+### [x] [tests] `game.cli.ts:763`: The CLI Save and Load tab change has no test beside it; reverting it leaves every test in the diff… (PR #2374 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2374 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2374#issuecomment-8084836689). `axiomancer-mechanics/src/CLI/game.cli.ts:763`: [tests] The CLI Save and Load tab change has no test beside it; reverting it leaves every test in the diff green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: `game.cli.save-load.engine.test.ts` drives the Save and Load tabs through `runGameCli`: the held random state is written while a place is owed, the live one otherwise, and the hold is neither saved nor kept by a load.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1566 -->
+### [x] [tests] `store-actions.ts:231`: No test enters a labyrinth room and reloads; dropping the `holdArrivalRng` call leaves every test… (PR #2374 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2374 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2374#issuecomment-8084836689). `axiomancer-mobile/state/labyrinth/store-actions.ts:231`: [tests] No test enters a labyrinth room and reloads; dropping the `holdArrivalRng` call leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: `labyrinth.flow.engine.test.ts` now enters a room through `labyrinthMoveAction` and checks `arrivalRng` holds the pre-move random state and `savedRngState` returns it; dropping the `holdArrivalRng` call fails it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1574 -->
+### [x] [tests] `walk-back.FW1a.test.tsx:216`: A6 is ticked but cannot exercise its claim: on the Breakwater every acts-again place is a dead end… (PR #2373 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2373 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2373#issuecomment-8083370616). `axiomancer-mobile/state/e2e/walk-back.FW1a.test.tsx:216`: [tests] A6 is ticked but cannot exercise its claim: on the Breakwater every acts-again place is a dead end (the PR body says so), so no walk crosses a village, door or errand. The loop only re-checks the engine's `roadRouteTo`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: still true, and the fix is not in the test. On the Breakwater no acting place is crossed, so the loop proves nothing; a probe over every non-labyrinth map showed routes that do cross an acting place on beacon-crags and lantern-deep (`roadRouteTo` steps through any spent node), so a real A6 test needs the map-engine route rule settled first (World/**, mechanics).
+- closed 2026-12-26: fixed: spec 338 settles the rule ("On the way, nothing opens"), and A6 now walks every route on the Beacon Crags and the Lantern Deep that crosses the village in the middle of the road: the walk passes it, opens nothing and leaves it acting.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1583 -->
+### [x] [finding] `defeat-screen.engine.ts:112`: `moveHit` sums `amount + blocked`, but the turn record caps each loss at the VITAE left, so an… (PR #2371 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2371 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2371#issuecomment-8079344696). `axiomancer-mobile/state/presenters/defeat-screen.engine.ts:112`: [a1:logic][a1:seams][control] `moveHit` sums `amount + blocked`, but the turn record caps each loss at the VITAE left, so an overkilling last blow reads low and `eachOf` prints a wrong "N each" and "x N" (5 Curses at 16 with 50 VITAE left prints 10 each), or drops "each" when the capped figure does not divide evenly.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: still true, but the turn record keeps only the capped loss, so the presenter cannot recover the swing; the fix is a record field for the uncapped hit in `combat.turn-records.ts` (mechanics), and hiding "each" on every fatal blow in the presenter would drop the feature the screen is for.
+- closed 2026-12-26: fixed: a loss keeps what it swung for past the last VITAE (`CombatTurnLoss.overkill`), and `moveHit` counts it, so five Curses at 16 with 50 VITAE left read 16 each.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1592 -->
+### [x] [finding] `defeat-screen.engine.ts:117`: `eachOf` divides the whole swing by the Curses counted, but for the `assess` and `garnish` riders… (PR #2371 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2371 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2371#issuecomment-8079344696). `axiomancer-mobile/state/presenters/defeat-screen.engine.ts:117`: [a1:logic] `eachOf` divides the whole swing by the Curses counted, but for the `assess` and `garnish` riders the counted Barnacles are Liens in hand and the hit is base + perScrap + perLien x Liens, so "3 Barnacles, 4 each" prints where each added 2.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: still true, but the record's `cursesCounted` ids cannot tell a `curse-count-hit` count from the Barnacles of an `assess` or `garnish` rider (both read as `barnacle`); the fix is the rider kind or the per-Curse hit on the turn record (mechanics), not the presenter.
+- closed 2026-12-26: fixed: the turn record says when the counted Curses only added to the move's own hit (`cursesAddOn`, for `assess` and `garnish`), and the screen then names the count with no "each".
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1601 -->
+### [x] [tests] `CombatSummaryModal.test.tsx:137`: `parent-tests` reports `could-not-fail` for A14 (this is the only test it names), but A14 claims… (PR #2371 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2371 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2371#issuecomment-8079344696). `axiomancer-mobile/components/combat/encounter/__tests__/CombatSummaryModal.test.tsx:137`: [tests] `parent-tests` reports `could-not-fail` for A14 (this is the only test it names), but A14 claims the spared ending is unchanged, so passing before and after is expected, hence MED, not HIGH. Nothing here pins the new panel routing that keeps a spared foe off `DefeatScreen`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the Spare case in `CombatEncounterPanel.aftermath-line.test.tsx` now asserts the summary shows and `defeat-screen` is absent; routing a spared foe to `DefeatScreen` fails it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1609 -->
+### [x] [tests] `turn-records.engine.test.ts:105`: A7 asserts `healed >= 0` only; nothing requires that any turn in the 200 fights healed, so the… (PR #2370 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2370 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2370#issuecomment-8076760110). `axiomancer-mechanics/src/Combat/e2e/turn-records.engine.test.ts:105`: [tests] A7 asserts `healed >= 0` only; nothing requires that any turn in the 200 fights healed, so the "plus healing" half of the invariant may never be exercised.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: A7 now requires that more than 50 turns of the 200 fights healed (274 of 807 do), so the healing half of the sum is exercised.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1617 -->
+### [x] [tests] `telemetry.test.mjs:480`: The new half-written-state test passes on the merge base and the PR does not change telemetry.mjs… (PR #2366 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `.claude/hooks/telemetry.test.mjs:480`: [tests] The new half-written-state test passes on the merge base and the PR does not change telemetry.mjs, so it pins existing behaviour and cannot catch a regression in this change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1625 -->
+### [x] [tests] `plan-check.test.mjs:1`: could-not-fail: the new footgun-cap cases pass on the base because no plan-check source is in the… (PR #2366 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `scripts/__tests__/plan-check.test.mjs:1`: [tests] could-not-fail: the new footgun-cap cases pass on the base because no plan-check source is in the diff.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1633 -->
+### [x] [tests] `narrative-extract.test.mjs:1`: could-not-fail: the new --check exit 0/1 case passes on the base; narrative-extract.mjs is… (PR #2366 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `scripts/narrative-extract.test.mjs:1`: [tests] could-not-fail: the new --check exit 0/1 case passes on the base; narrative-extract.mjs is unchanged.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1641 -->
+### [x] [tests] `retro-report.test.mjs:1`: could-not-fail: the merged-PR count cases pass on the base because retro-report.mjs is not in the… (PR #2366 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2366 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2366#issuecomment-8074621481). `scripts/plan/retro-report.test.mjs:1`: [tests] could-not-fail: the merged-PR count cases pass on the base because retro-report.mjs is not in the diff; scripts/pr-retro.test.mjs (--dry-run) and scripts/skill-tune/card-reserve.test.mjs (shuffled A/B ballots) have the same result.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: backfill echo of the rows #2366 ticked; the filer now leaves these alone (340.1)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1658 -->
+### [x] [finding] `inventory.engine.ts:665`: The set row still offers sets whose pieces are all worn (`ownedSets` counts worn), but… (PR #2352 review, 2026-12-25)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2352 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2352#issuecomment-8068997660). `axiomancer-mobile/state/presenters/inventory.engine.ts:665`: [a2:logic][a2:seams] The set row still offers sets whose pieces are all worn (`ownedSets` counts worn), but `carriedRows` drops worn rows, so picking such a set shows a blank grid with no empty message.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed in 336.8: the grid says "every piece of this set is worn." for such a set; the set's button stays.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1666 -->
+### [x] [tests] The satchel's reviews: ten MEDs in one row (PR #2344, #2345, #2349, #2352 and #2353 reviews, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MEDs from five `pass` verdicts, word for word: `scripts/pr-file-meds.mjs` files a finding again unless its `file:line` and text both stand here, so do not reword them while those merges are recent. From #2344 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2344#issuecomment-8065916590): (1) `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:94`: [tests] A5 (no piece name cut off) is only checked by pane-width arithmetic and a constant `numberOfLines`; nothing measures a name against the pane or the 12pt to 8pt step-down. The browser e2e that does is run by no `verify-*` workflow. (2) `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:63`: [tests] The pane accessibility label and the set-line `a11yLabel` are rendered but never asserted; a wording change or duplicated labels would pass. From #2345 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2345#issuecomment-8067442937): (3) `axiomancer-mobile/state/presenters/inventory.engine.ts:667`: [control] `isEmpty` is still `rows.length === 0` over all tabs, but the satchel now opens on Gear. A player holding only phials, sealed things or stuff, or a set filter that matches nothing, gets empty `items` with `isEmpty` false, so `ItemGrid.tsx:60` draws a blank panel with no empty-sack message. No test or baseline covers it. (4) `axiomancer-mobile/scripts/act1-walk-e2e.mjs:357`: [tests] The new `tab-consumable` tap has no test beside it, and the PR body says the walk never drank, so the added lines never ran. Two readers confirmed the testID matches `InventoryTabs` on reading. From #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991): (5) `axiomancer-mobile/components/inventory/ItemGrid.tsx:100`: [a1:logic][control] The open ItemCard renders above the scroll box as an unconstrained non-scrolling sibling; a tall card at 360/375 can squeeze the grid or push USE/DISCARD under the dock. Untested at small viewports. (6) `axiomancer-mobile/components/inventory/ItemGrid.tsx:90`: [control] The empty line is driven only by the presenter `isEmpty` (all tabs); a tab or set filter with no carried pieces (all gear worn, only phials carried; a set chip whose pieces are all worn) renders a blank panel with no message. (7) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:170`: [tests] A10 "three full rows at 360 by 740" is not derived (panel height hand-set to 3*57), and "36 pieces scroll" is not asserted (RN renders every child). (8) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:140`: [tests] A9 "six across" is checked only via container and cell width; no test shows a seventh cell wrapping to a second row. From #2352 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2352#issuecomment-8068997660): (9) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:1`: [tests] `parent-tests` reports `could-not-fail`: the diff only drops removed props, so the test passes on the old code and pins nothing new. From #2353 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2353#issuecomment-8072939095): (10) `PR body:Acceptance A14`: [tests] The named test (`state-fixture.engine.test.ts`) checks only the two fixtures' contents in the registry. It does not check that `fixture-gallery.mjs`, `smoke-screens.mjs` or `smoke-routes-for.mjs` list them, so dropping either from the gallery or the visual set would still pass. "No file imports a deleted component" is proven only by the typecheck, not by that test.
+- next: `/iterate`: verify each finding on `main` (336.5 removed the card in 5; #2352's review found 6 again for a set worn whole), then fix it or close it as not reproduced.
+- note 2026-12-25: partly fixed: (1) both verify workflows now run `e2e:dock-drag`; (2) the pane and set-line labels are asserted; (8) the seventh-cell wrap is asserted; (10) both satchel fixtures are pinned in the visual set, the gallery and the route picker; (7) the pieces are asserted to sit in a scroll view with scrolling on. Still open: (3) and (6) wait on the planned panel work and its wording; (4) `mendIfLow` sits in a walk script that runs on import, so a test needs that script split or a browser walk; (7) three full rows at 360 by 740 needs real layout; (5) was already fixed and (9) is not actionable.
+- closed 2026-12-26: fixed, the four that were left: (3) and (6) by #2362 (`isEmpty` reads the rows on show and each empty filter says why); (4) the walk's potion stop is `scripts/mend-if-low.mjs`, tested without a browser, and the satchel screen's test drinks a stack by the same taps; (7) `e2e:dock-drag` measures three full rows of six at 360x740 in a real browser. (9) asked for nothing.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1675 -->
+### [x] [tests] `CombatEncounterPanel.boss-card.test.tsx:69`: Expected level and VITAE are read from the card's own accessibilityLabel, so the test never checks… (PR #2347 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2347 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2347#issuecomment-8068052386). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.boss-card.test.tsx:69`: [tests] Expected level and VITAE are read from the card's own accessibilityLabel, so the test never checks them against the enemy's real values; `toContain` on single digits is loose.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Level and VITAE are now asserted against the staged enemy's own level and health, exactly, in both label and body.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=1683 -->
+### [x] [tests] `CombatEncounterPanel.boss-card.test.tsx:79`: A2 is pinned only by style and child-order props; nothing renders or measures at 360x740 or 390x844. (PR #2347 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2347 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2347#issuecomment-8068052386). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.boss-card.test.tsx:79`: [tests] A2 is pinned only by style and child-order props; nothing renders or measures at 360x740 or 390x844.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: a measure at 360x740 and 390x844 needs a rendered layout (a browser or a visual baseline); jest's renderer has no layout engine, so a test here can only repeat the style and child-order props it already pins.
+- closed 2026-12-26: fixed: the Act 1 browser walk measures the boss's title card at 360x740 and 390x844 (`scripts/boss-card-fit.mjs`) and fails when the hint starts above the foot of the figure's box or the card runs off the screen.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1692 -->
+### [x] [finding] `release-apk.mjs:64`: `eas build:list` has no `--limit`, so only about 10 builds are listed; a tag whose production build… (PR #2334 review, 2026-12-25) (shipped: `--limit 100`, pinned by `buildListArgs`)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2334 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2334#issuecomment-8056140939). `scripts/release-apk.mjs:64`: [a1:logic][a1:seams][control] `eas build:list` has no `--limit`, so only about 10 builds are listed; a tag whose production build is older is refused with "no finished Android production build" (fails closed, but refuses older releases).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1699 -->
+### [x] [tests] `release-apk.test.mjs:20`: Only the pure helpers are tested; `main()`'s refuse-and-exit-1 path and the upload path are… (PR #2334 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2334 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2334#issuecomment-8056140939). `scripts/release-apk.test.mjs:20`: [tests] Only the pure helpers are tested; `main()`'s refuse-and-exit-1 path and the upload path are unpinned.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: main() exported with injectable exec/fetch/log/error and returns the exit code (the CLI sets process.exitCode); refusal, upload, failed download and usage paths are tested.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1716 -->
+### [x] [finding] `FeedbackSheet.tsx:57`: An in-flight send is not cancelled when the sheet closes: it resolves after the close reset and… (PR #2332 review, 2026-12-25)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/components/menu/FeedbackSheet.tsx:57`: [a1:logic][control] An in-flight send is not cancelled when the sheet closes: it resolves after the close reset and sets `failed` on the closed sheet (a reopened empty form shows "Not sent"), and a late `true` closes and thanks a reopened sheet.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: A send that resolves after the sheet was closed is ignored: no status on the reopened sheet, no close or thanks. Consequence: a cancelled send that does succeed shows no thanks.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1733 -->
+### [x] [tests] `settings.screen.test.tsx:200`: The sending line and the disabled-while-sending double-post guard are never asserted; the mock… (PR #2332 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:200`: [tests] The sending line and the disabled-while-sending double-post guard are never asserted; the mock resolves at once.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Deferred-promise test: sending line shown, SUBMIT disabled, one post after a second press.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1741 -->
+### [x] [tests] `settings.screen.test.tsx:209`: The rejected-promise path of `FeedbackSheet.submit` has no test, and there is no FeedbackSheet unit… (PR #2332 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:209`: [tests] The rejected-promise path of `FeedbackSheet.submit` has no test, and there is no FeedbackSheet unit test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Rejecting-post test: failed line, draft kept, SUBMIT re-armed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1749 -->
+### [x] [tests] `pressable-names.test.tsx:119`: `parent-tests` reports could-not-fail; the edit is a type-only adaptation that asserts nothing… (PR #2332 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/components/__tests__/pressable-names.test.tsx:119`: [tests] `parent-tests` reports could-not-fail; the edit is a type-only adaptation that asserts nothing about the change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: no change needed: the edit is a type cast; the assertions still check the role and label of the kit pressable.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1757 -->
+### [x] [debt] `digest.md:79`: The /digest recipe calls `compare()` without `splitExpected` or `expected-drift.json`, so… (PR #2327 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2327 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2327#issuecomment-8045776346). `skills/digest.md:79`: [a1:seams][control] The /digest recipe calls `compare()` without `splitExpected` or `expected-drift.json`, so `renderDigestSection` (`scripts/measured-compare.mjs:459`) still lists a brief-named drift as "each filed as a `[content]` AUDIT row" when the run filed none. The DevLog is published. Latent while the file is `[]`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: the `/digest` recipe reads `expected-drift.json` and renders only the drifts `splitExpected` leaves to file.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1765 -->
+### [x] [tests] `measured-compare.test.mjs:337`: The wiring in `scripts/measured-truth.mjs` (read of `expected-drift.json`, the… (PR #2327 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2327 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2327#issuecomment-8045776346). `scripts/measured-compare.test.mjs:337`: [tests] The wiring in `scripts/measured-truth.mjs` (read of `expected-drift.json`, the `expectedEntryProblem` throw, the `splitExpected` call) is untested; `measured-land.test.mjs` fails in this sandbox before and after.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Tests cover reading expected-drift.json, the bad-entry throw (nothing written) and splitExpected keeping a named drift out of AUDIT.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1773 -->
+### [x] [tests] `telemetry.mjs:240`: The temp-file-plus-rename change to `writeState` has no test, and `.claude/hooks/` is covered by no… (PR #2321 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2321 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2321#issuecomment-8045096118). `.claude/hooks/telemetry.mjs:240`: [tests][a3:logic] The temp-file-plus-rename change to `writeState` has no test, and `.claude/hooks/` is covered by no `verify-*` workflow.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: A preload makes the state write die half way; asserts the old state is unchanged and no .tmp is left.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1781 -->
+### [x] [tests] `measured-truth.mjs:132`: `openDriftIssues` now lists by `--label loop:opened` and no test in the diff reaches it. (PR #2321 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2321 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2321#issuecomment-8045096118). `scripts/measured-truth.mjs:132`: [tests] `openDriftIssues` now lists by `--label loop:opened` and no test in the diff reaches it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: The gh stub asserts the exact 'issue list ... --label loop:opened' arguments.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1789 -->
+### [x] [tests] `check-e2e-script-paths.test.mjs:24`: `parent-tests` reports `could-not-fail`: the new case passes on the merge base because the PR… (PR #2321 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2321 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2321#issuecomment-8045096118). `scripts/check-e2e-script-paths.test.mjs:24`: [tests] `parent-tests` reports `could-not-fail`: the new case passes on the merge base because the PR changes no source in the script.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: no change needed: the case is a real assertion over `run()`; it passes on the merge base only because it adds coverage for unchanged source.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1797 -->
+### [x] [tests] `stat-scaling.engine.test.ts:247`: New Pledge case is `could-not-fail`: it passes at the merge base, and the case at line 233 already… (PR #2320 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2320 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2320#issuecomment-8044488630). `axiomancer-mechanics/src/Combat/e2e/stat-scaling.engine.test.ts:247`: [tests][control] New Pledge case is `could-not-fail`: it passes at the merge base, and the case at line 233 already pins the same `paidSummary`; only the `paidFaceLine` assertion is new.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Folded the paidFaceLine assertion into the earlier Pledge case, deleted the duplicate case and its now unused import.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1805 -->
+### [x] [process] `stat-scaling.ts:183`: The diff changes only a comment, but the PR body and AUDIT note say `scaleCardForStats` "now keeps"… (PR #2320 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2320 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2320#issuecomment-8044488630). `axiomancer-mechanics/src/Combat/stat-scaling.ts:183`: [control] The diff changes only a comment, but the PR body and AUDIT note say `scaleCardForStats` "now keeps" the sentence; the guard was already on main.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: not actionable: the finding is about #2320's PR body, which cannot change; the guard it describes is on the tree in `scaleCardForStats`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1813 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey winRate 100% -> 7% (even, 2026-12-24)
+- issue: #2289
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the grey deck (even spread) from 100% at a45f47c9f to 7% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 18% at bd100a8
+- evidence 2026-12-24: body 99% -> 30% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1824 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey lowestVitaeFractionP10 0.54 -> 0.00 (even, 2026-12-24)
+- issue: #2290
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the grey deck (even spread) from 0.54 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.55 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.55 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1835 -->
+### [x] [content] measured drift: bw-k2/saint-beneath blood-price winRate 93% -> 19% (even, 2026-12-24)
+- issue: #2291
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the blood-price deck (even spread) from 93% at a45f47c9f to 19% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 94% -> 18% at bd100a8
+- evidence 2026-12-24: body 93% -> 20% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1846 -->
+### [x] [content] measured drift: bw-k2/saint-beneath blood-price lowestVitaeFractionP10 0.21 -> 0.00 (even, 2026-12-24)
+- issue: #2292
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the blood-price deck (even spread) from 0.21 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.30 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.27 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1857 -->
+### [x] [content] measured drift: bw-k2/saint-beneath elementalist lowestVitaeFractionP10 0.80 -> 0.36 (even, 2026-12-24)
+- issue: #2293
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the elementalist deck (even spread) from 0.80 at a45f47c9f to 0.36 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.83 -> 0.33 at bd100a8
+- evidence 2026-12-24: body 0.84 -> 0.42 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1868 -->
+### [x] [content] measured drift: bw-k2/saint-beneath defender winRate 100% -> 83% (even, 2026-12-24)
+- issue: #2294
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the defender deck (even spread) from 100% at a45f47c9f to 83% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 83% at bd100a8
+- evidence 2026-12-24: body 100% -> 81% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1879 -->
+### [x] [content] measured drift: bw-k2/saint-beneath defender lowestVitaeFractionP10 0.79 -> 0.00 (even, 2026-12-24)
+- issue: #2295
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the defender deck (even spread) from 0.79 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.76 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.74 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1890 -->
+### [x] [content] measured drift: bw-k2/saint-beneath merciful winRate 95% -> 48% (even, 2026-12-24)
+- issue: #2296
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the merciful deck (even spread) from 95% at a45f47c9f to 48% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 96% -> 46% at bd100a8
+- evidence 2026-12-24: body 95% -> 46% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1901 -->
+### [x] [content] measured drift: bw-k2/saint-beneath merciful lowestVitaeFractionP10 0.58 -> 0.00 (even, 2026-12-24)
+- issue: #2297
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the merciful deck (even spread) from 0.58 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.61 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.56 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1912 -->
+### [x] [content] measured drift: bw-k2/saint-beneath blood-price+half winRate 94% -> 20% (even, 2026-12-24)
+- issue: #2298
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the blood-price+half deck (even spread) from 94% at a45f47c9f to 20% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 93% -> 24% at bd100a8
+- evidence 2026-12-24: body 92% -> 25% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1923 -->
+### [x] [content] measured drift: bw-k2/saint-beneath blood-price+half lowestVitaeFractionP10 0.33 -> 0.00 (even, 2026-12-24)
+- issue: #2299
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the blood-price+half deck (even spread) from 0.33 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.36 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.32 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1934 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey+bare winRate 100% -> 0% (even, 2026-12-24)
+- issue: #2300
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the grey+bare deck (even spread) from 100% at a45f47c9f to 0% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 5% at bd100a8
+- evidence 2026-12-24: body 100% -> 14% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1945 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey+bare lowestVitaeFractionP10 0.49 -> 0.00 (even, 2026-12-24)
+- issue: #2301
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the grey+bare deck (even spread) from 0.49 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.51 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.54 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1956 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey+bare meanRounds 32.6 -> 26.3 (even, 2026-12-24)
+- issue: #2302
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the grey+bare deck (even spread) from 32.6 at a45f47c9f to 26.3 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 25.8 -> 22.7 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1966 -->
+### [x] [content] measured drift: bw-k2/saint-beneath elementalist~20of30 winRate 100% -> 86% (even, 2026-12-24)
+- issue: #2303
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the elementalist~20of30 deck (even spread) from 100% at a45f47c9f to 86% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 85% at bd100a8
+- evidence 2026-12-24: body 100% -> 85% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1977 -->
+### [x] [content] measured drift: bw-k2/saint-beneath elementalist~20of30 lowestVitaeFractionP10 0.82 -> 0.00 (even, 2026-12-24)
+- issue: #2304
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the elementalist~20of30 deck (even spread) from 0.82 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.81 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.81 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1988 -->
+### [x] [content] measured drift: bw-k2/saint-beneath elementalist~20of30 meanRounds 7.9 -> 10.2 (even, 2026-12-24)
+- issue: #2305
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the elementalist~20of30 deck (even spread) from 7.9 at a45f47c9f to 10.2 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 7.6 -> 9.8 at bd100a8
+- evidence 2026-12-24: body 7.4 -> 9.8 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=1999 -->
+### [x] [content] measured drift: bw-k2/saint-beneath defender~20of30 winRate 100% -> 83% (even, 2026-12-24)
+- issue: #2306
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the defender~20of30 deck (even spread) from 100% at a45f47c9f to 83% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 82% at bd100a8
+- evidence 2026-12-24: body 100% -> 81% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2010 -->
+### [x] [content] measured drift: bw-k2/saint-beneath defender~20of30 lowestVitaeFractionP10 0.77 -> 0.00 (even, 2026-12-24)
+- issue: #2307
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the defender~20of30 deck (even spread) from 0.77 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.77 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.74 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2021 -->
+### [x] [content] measured drift: bw-k2/saint-beneath merciful~20of30 winRate 100% -> 48% (even, 2026-12-24)
+- issue: #2308
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the merciful~20of30 deck (even spread) from 100% at a45f47c9f to 48% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 99% -> 51% at bd100a8
+- evidence 2026-12-24: body 99% -> 50% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2032 -->
+### [x] [content] measured drift: bw-k2/saint-beneath merciful~20of30 lowestVitaeFractionP10 0.78 -> 0.00 (even, 2026-12-24)
+- issue: #2309
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the merciful~20of30 deck (even spread) from 0.78 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.79 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.77 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2043 -->
+### [x] [content] measured drift: bw-k2/saint-beneath mixed~20of60 winRate 96% -> 35% (even, 2026-12-24)
+- issue: #2310
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the mixed~20of60 deck (even spread) from 96% at a45f47c9f to 35% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 95% -> 34% at bd100a8
+- evidence 2026-12-24: body 96% -> 35% at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2054 -->
+### [x] [content] measured drift: bw-k2/saint-beneath mixed~20of60 lowestVitaeFractionP10 0.50 -> 0.00 (even, 2026-12-24)
+- issue: #2311
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the mixed~20of60 deck (even spread) from 0.50 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.51 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.51 -> 0.00 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2065 -->
+### [x] [content] measured drift: bw-k2/saint-beneath mixed~20of60 meanRounds 10.3 -> 12.4 (body-mind, 2026-12-24)
+- issue: #2312
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the mixed~20of60 deck (body-mind spread) from 10.3 at a45f47c9f to 12.4 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 10.0 -> 12.1 at bd100a8
+- closed 2026-12-25: explained, not an unplanned drift: the Saint Beneath was rebuilt in 6fba5670 (three Barnacles), and 0f7b4d3c holds his door to a drafted deck; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=2075 -->
+### [x] [process] `335.3.md:2`: `close: 335.3` closes the chunk, which closes A4 and A5 in spec 335; the PR body leaves A5 (T's… (PR #2266 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2266 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2266#issuecomment-8033035367). `plan/pending/335.3.md:2`: [control] `close: 335.3` closes the chunk, which closes A4 and A5 in spec 335; the PR body leaves A5 (T's played Saint verdict) open, so settle archives it with A5 unmet.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: not actionable in the plan any more: settle archived 335 and T's played verdict on the Saint is kept open as `saint-played-verdict` in `plan/NEEDS_T.md`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2083 -->
+### [x] [content] measured drift: bw-t1/coralback grey+bare meanRounds 5.0 -> 7.1 (body-mind, 2026-12-24)
+- issue: #2274
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t1/coralback with the grey+bare deck (body-mind spread) from 5.0 at af22bf232 to 7.1 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 4.5 -> 7.1 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 3, not 6; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2093 -->
+### [x] [content] measured drift: bw-t3/brine-widow grey+bare meanRounds 3.2 -> 5.9 (even, 2026-12-24)
+- issue: #2275
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t3/brine-widow with the grey+bare deck (even spread) from 3.2 at af22bf232 to 5.9 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 2.8 -> 5.6 at a45f47c9f
+- evidence 2026-12-24: body 2.4 -> 4.7 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 4, not 15; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2104 -->
+### [x] [content] measured drift: bw-t3/brine-widow grey meanRounds 2.5 -> 4.6 (body-mind, 2026-12-24)
+- issue: #2276
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t3/brine-widow with the grey deck (body-mind spread) from 2.5 at af22bf232 to 4.6 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 4, not 15; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2113 -->
+### [x] [content] measured drift: bw-h7/brine-widow grey+bare meanRounds 3.0 -> 5.0 (even, 2026-12-24)
+- issue: #2277
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-h7/brine-widow with the grey+bare deck (even spread) from 3.0 at af22bf232 to 5.0 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 5, not 15; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2122 -->
+### [x] [content] measured drift: bw-t6/coralback grey meanRounds 3.2 -> 5.6 (even, 2026-12-24)
+- issue: #2278
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t6/coralback with the grey deck (even spread) from 3.2 at af22bf232 to 5.6 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 2.7 -> 5.0 at a45f47c9f
+- evidence 2026-12-24: body 2.3 -> 4.7 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 5, not 15; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2133 -->
+### [x] [content] measured drift: bw-t6/coralback grey+bare meanRounds 3.8 -> 8.2 (even, 2026-12-24)
+- issue: #2279
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t6/coralback with the grey+bare deck (even spread) from 3.8 at af22bf232 to 8.2 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.2 -> 6.7 at a45f47c9f
+- evidence 2026-12-24: body 2.6 -> 6.0 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 5, not 15; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2144 -->
+### [x] [content] measured drift: bw-l1/bilge-stalker grey+bare meanRounds 3.7 -> 6.3 (even, 2026-12-24)
+- issue: #2280
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-l1/bilge-stalker with the grey+bare deck (even spread) from 3.7 at af22bf232 to 6.3 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.2 -> 5.4 at a45f47c9f
+- evidence 2026-12-24: body 2.6 -> 5.0 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 5, not 15; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2155 -->
+### [x] [content] measured drift: bw-c1/cave-choir grey meanRounds 3.9 -> 6.5 (even, 2026-12-24)
+- issue: #2281
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-c1/cave-choir with the grey deck (even spread) from 3.9 at af22bf232 to 6.5 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.4 -> 5.4 at a45f47c9f
+- evidence 2026-12-24: body 2.7 -> 4.8 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 6, not 16; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2166 -->
+### [x] [content] measured drift: bw-c1/cave-choir grey+bare meanRounds 4.5 -> 8.4 (even, 2026-12-24)
+- issue: #2282
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-c1/cave-choir with the grey+bare deck (even spread) from 4.5 at af22bf232 to 8.4 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.8 -> 6.4 at a45f47c9f
+- evidence 2026-12-24: body 3.0 -> 5.6 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 6, not 16; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2177 -->
+### [x] [content] measured drift: bw-d1/net-mender grey meanRounds 3.1 -> 5.3 (even, 2026-12-24)
+- issue: #2283
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-d1/net-mender with the grey deck (even spread) from 3.1 at af22bf232 to 5.3 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 7, not 16; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2186 -->
+### [x] [content] measured drift: bw-d1/net-mender grey+bare meanRounds 3.6 -> 6.9 (even, 2026-12-24)
+- issue: #2284
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-d1/net-mender with the grey+bare deck (even spread) from 3.6 at af22bf232 to 6.9 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.1 -> 5.5 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 7, not 16; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2196 -->
+### [x] [content] measured drift: bw-l4/lamplighter grey meanRounds 4.6 -> 7.4 (even, 2026-12-24)
+- issue: #2285
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-l4/lamplighter with the grey deck (even spread) from 4.6 at af22bf232 to 7.4 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 4.3 -> 6.6 at a45f47c9f
+- evidence 2026-12-24: body 3.3 -> 5.7 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 7, not 17; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2207 -->
+### [x] [content] measured drift: bw-l4/lamplighter grey+bare meanRounds 5.2 -> 9.3 (even, 2026-12-24)
+- issue: #2286
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-l4/lamplighter with the grey+bare deck (even spread) from 5.2 at af22bf232 to 9.3 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 4.9 -> 7.8 at a45f47c9f
+- evidence 2026-12-24: body 3.7 -> 6.6 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 7, not 17; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2218 -->
+### [x] [content] measured drift: cw-17/collier blood-price lowestVitaeFractionP10 0.49 -> 0.33 (body, 2026-12-24)
+- issue: #2287
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the blood-price deck (body spread) from 0.49 at af22bf232 to 0.33 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: Chapter 1 pays less experience since d2125b8d, so this fight is met at player level 19, not 21; a deliberate change. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2227 -->
+### [x] [tests] `build-credits.test.mjs:46`: The "no line is caught" test only exercises its own `uncredited` helper; acceptance A3 rests on a… (PR #2257 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2257 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2257#issuecomment-8027491946). `axiomancer-mobile/scripts/build-credits.test.mjs:46`: [tests] The "no line is caught" test only exercises its own `uncredited` helper; acceptance A3 rests on a self-referential test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: no change needed: "the committed data module matches the records in the tree" in the same file runs over the real tree, so a dropped credit is caught.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2235 -->
+### [x] [tests] `hazard-puzzle.pick.engine.test.ts:104`: The new rank-19 pin case passes on the merge base (could-not-fail) and is the only test acceptance… (PR #2256 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2256 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2256#issuecomment-8025862825). `axiomancer-mechanics/src/World/Hazard/puzzle/e2e/hazard-puzzle.pick.engine.test.ts:104`: [tests] The new rank-19 pin case passes on the merge base (could-not-fail) and is the only test acceptance line A5 names. That is expected for a pin meant to stay unchanged, but the other half of A5, that the chapel's comment no longer says placeholder, has no test. The Tests lens rated this HIGH under the sole-test rule. I rated it MED because the pin is meant to be unchanged.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: no change needed: the rank-19 pin is a real assertion and the row expects it to pass on the merge base; the other half is comment text, which no test should assert.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2272 -->
+### [x] [content] measured drift: cw-17/collier grey winRate 55% -> 87% (even, 2026-12-24)
+- issue: #2208
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for cw-17/collier with the grey deck (even spread) from 55% at 00b81fc to 87% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 21, foe level 19 became player level 21, foe level 21), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2281 -->
+### [x] [content] measured drift: cw-17/collier grey meanRounds 12.8 -> 9.2 (even, 2026-12-24)
+- issue: #2209
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for cw-17/collier with the grey deck (even spread) from 12.8 at 00b81fc to 9.2 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 12.5 -> 8.3 at e1cca02
+- evidence 2026-12-24: body 9.9 -> 6.7 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 21, foe level 19 became player level 21, foe level 21), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2292 -->
+### [x] [content] measured drift: cw-17/collier blood-price+half lowestVitaeFractionP10 0.40 -> 0.25 (even, 2026-12-24)
+- issue: #2210
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the blood-price+half deck (even spread) from 0.40 at 00b81fc to 0.25 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 0.37 -> 0.62 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 21, foe level 19 became player level 21, foe level 21), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2302 -->
+### [x] [content] measured drift: cw-17/collier grey+bare winRate 29% -> 66% (even, 2026-12-24)
+- issue: #2211
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for cw-17/collier with the grey+bare deck (even spread) from 29% at 00b81fc to 66% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 69% -> 96% at e1cca02
+- evidence 2026-12-24: body-mind 96% -> 75% at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 21, foe level 19 became player level 21, foe level 21), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2313 -->
+### [x] [content] measured drift: cw-17/collier grey+bare meanRounds 13.7 -> 10.3 (even, 2026-12-24)
+- issue: #2212
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for cw-17/collier with the grey+bare deck (even spread) from 13.7 at 00b81fc to 10.3 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 13.7 -> 9.5 at e1cca02
+- evidence 2026-12-24: body 10.8 -> 7.2 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 21, foe level 19 became player level 21, foe level 21), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2324 -->
+### [x] [content] measured drift: cw-17/collier mixed~20of60 meanRounds 10.0 -> 7.5 (even, 2026-12-24)
+- issue: #2213
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for cw-17/collier with the mixed~20of60 deck (even spread) from 10.0 at 00b81fc to 7.5 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 9.0 -> 6.7 at e1cca02
+- evidence 2026-12-24: body 8.0 -> 5.8 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 21, foe level 19 became player level 21, foe level 21), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2335 -->
+### [x] [content] measured drift: cw-17/collier grey lowestVitaeFractionP10 0.00 -> 0.19 (body-mind, 2026-12-24)
+- issue: #2214
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the grey deck (body-mind spread) from 0.00 at 00b81fc to 0.19 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 0.20 -> 0.42 at e1cca02
+- evidence 2026-12-24: body-mind 0.19 -> 0.00 at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 21, foe level 19 became player level 21, foe level 21), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2346 -->
+### [x] [content] measured drift: cw-17/collier grey+bare lowestVitaeFractionP10 0.13 -> 0.30 (body, 2026-12-24)
+- issue: #2215
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the grey+bare deck (body spread) from 0.13 at 00b81fc to 0.30 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 21, foe level 19 became player level 21, foe level 21), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2355 -->
+### [x] [content] measured drift: bc-15/beaconward grey+bare lowestVitaeFractionP10 0.19 -> 0.04 (even, 2026-12-24)
+- issue: #2216
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bc-15/beaconward with the grey+bare deck (even spread) from 0.19 at 00b81fc to 0.04 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 27, foe level 20 became player level 27, foe level 27), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2364 -->
+### [x] [content] measured drift: bc-15/beaconward grey+bare meanRounds 7.9 -> 5.7 (even, 2026-12-24)
+- issue: #2217
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bc-15/beaconward with the grey+bare deck (even spread) from 7.9 at 00b81fc to 5.7 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 7.4 -> 5.4 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 27, foe level 20 became player level 27, foe level 27), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2374 -->
+### [x] [content] measured drift: bc-15/beaconward elementalist~20of30 lowestVitaeFractionP10 0.62 -> 0.39 (even, 2026-12-24)
+- issue: #2218
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bc-15/beaconward with the elementalist~20of30 deck (even spread) from 0.62 at 00b81fc to 0.39 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 27, foe level 20 became player level 27, foe level 27), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2383 -->
+### [x] [content] measured drift: bc-15/beaconward mixed~20of60 lowestVitaeFractionP10 0.35 -> 0.15 (even, 2026-12-24)
+- issue: #2219
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bc-15/beaconward with the mixed~20of60 deck (even spread) from 0.35 at 00b81fc to 0.15 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 27, foe level 20 became player level 27, foe level 27), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2392 -->
+### [x] [content] measured drift: ld-16/creditor grey meanRounds 8.2 -> 5.7 (even, 2026-12-24)
+- issue: #2220
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the grey deck (even spread) from 8.2 at 00b81fc to 5.7 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 8.5 -> 6.2 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2402 -->
+### [x] [content] measured drift: ld-16/creditor blood-price winRate 29% -> 83% (even, 2026-12-24)
+- issue: #2221
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the blood-price deck (even spread) from 29% at 00b81fc to 83% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 44% -> 93% at e1cca02
+- evidence 2026-12-24: body 55% -> 99% at e1cca02
+- evidence 2026-12-24: even 83% -> 68% at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2414 -->
+### [x] [content] measured drift: ld-16/creditor blood-price meanRounds 18.6 -> 7.5 (even, 2026-12-24)
+- issue: #2222
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the blood-price deck (even spread) from 18.6 at 00b81fc to 7.5 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 15.9 -> 6.7 at e1cca02
+- evidence 2026-12-24: body 13.5 -> 5.5 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2425 -->
+### [x] [content] measured drift: ld-16/creditor elementalist winRate 86% -> 47% (even, 2026-12-24)
+- issue: #2223
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the elementalist deck (even spread) from 86% at 00b81fc to 47% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 89% -> 73% at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2435 -->
+### [x] [content] measured drift: ld-16/creditor elementalist meanRounds 18.2 -> 9.1 (even, 2026-12-24)
+- issue: #2224
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the elementalist deck (even spread) from 18.2 at 00b81fc to 9.1 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 16.9 -> 8.9 at e1cca02
+- evidence 2026-12-24: body 15.6 -> 8.2 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2446 -->
+### [x] [content] measured drift: ld-16/creditor blood-price+half winRate 54% -> 93% (even, 2026-12-24)
+- issue: #2225
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the blood-price+half deck (even spread) from 54% at 00b81fc to 93% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 64% -> 97% at e1cca02
+- evidence 2026-12-24: body 70% -> 99% at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2457 -->
+### [x] [content] measured drift: ld-16/creditor blood-price+half meanRounds 16.0 -> 6.5 (even, 2026-12-24)
+- issue: #2226
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the blood-price+half deck (even spread) from 16.0 at 00b81fc to 6.5 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 14.0 -> 5.9 at e1cca02
+- evidence 2026-12-24: body 11.8 -> 4.9 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2468 -->
+### [x] [content] measured drift: ld-16/creditor grey+bare meanRounds 8.1 -> 5.3 (even, 2026-12-24)
+- issue: #2227
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the grey+bare deck (even spread) from 8.1 at 00b81fc to 5.3 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 8.4 -> 5.9 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2478 -->
+### [x] [content] measured drift: ld-16/creditor elementalist~20of30 winRate 81% -> 50% (even, 2026-12-24)
+- issue: #2228
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the elementalist~20of30 deck (even spread) from 81% at 00b81fc to 50% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 85% -> 62% at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2488 -->
+### [x] [content] measured drift: ld-16/creditor elementalist~20of30 meanRounds 17.1 -> 8.6 (even, 2026-12-24)
+- issue: #2229
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the elementalist~20of30 deck (even spread) from 17.1 at 00b81fc to 8.6 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 16.8 -> 8.9 at e1cca02
+- evidence 2026-12-24: body 15.5 -> 8.1 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2499 -->
+### [x] [content] measured drift: ld-16/creditor mixed~20of60 winRate 23% -> 37% (even, 2026-12-24)
+- issue: #2230
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the mixed~20of60 deck (even spread) from 23% at 00b81fc to 37% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 20% -> 46% at e1cca02
+- evidence 2026-12-24: body 20% -> 66% at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2510 -->
+### [x] [content] measured drift: ld-16/creditor mixed~20of60 meanRounds 17.7 -> 8.5 (even, 2026-12-24)
+- issue: #2231
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the mixed~20of60 deck (even spread) from 17.7 at 00b81fc to 8.5 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 17.8 -> 8.9 at e1cca02
+- evidence 2026-12-24: body 16.5 -> 8.1 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2521 -->
+### [x] [content] measured drift: ld-16/creditor blood-price+half lowestVitaeFractionP10 0.00 -> 0.34 (body-mind, 2026-12-24)
+- issue: #2232
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for ld-16/creditor with the blood-price+half deck (body-mind spread) from 0.00 at 00b81fc to 0.34 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 0.00 -> 0.56 at e1cca02
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2531 -->
+### [x] [content] measured drift: ld-16/creditor grey winRate 0% -> 41% (body, 2026-12-24)
+- issue: #2233
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the grey deck (body spread) from 0% at 00b81fc to 41% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2540 -->
+### [x] [content] measured drift: ld-16/creditor blood-price lowestVitaeFractionP10 0.00 -> 0.41 (body, 2026-12-24)
+- issue: #2234
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for ld-16/creditor with the blood-price deck (body spread) from 0.00 at 00b81fc to 0.41 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2549 -->
+### [x] [content] measured drift: ld-16/creditor grey+bare winRate 0% -> 33% (body, 2026-12-24)
+- issue: #2235
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the grey+bare deck (body spread) from 0% at 00b81fc to 33% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 33% -> 22% at a45f47c9f
+- closed 2026-12-25: explained, not a balance drift: the fight's levels were re-pinned between the two runs (player level 30, foe level 67 became player level 31, foe level 31), a deliberate change, and the numbers here are no longer the current ones. T, 2026-12-25: close.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2559 -->
+### [x] [tests] `measured-land.test.mjs:52`: stub `npm` ignores its arguments, so the `--commit=${GITHUB_SHA}` / `--from` flags the workflow… (PR #2236 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2236 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2236#issuecomment-8015895611). `scripts/measured-land.test.mjs:52`: [tests] stub `npm` ignores its arguments, so the `--commit=${GITHUB_SHA}` / `--from` flags the workflow passes are untested
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: The stub npm now records its argv; the test asserts --from=measured-shards and --commit=<sha> on every report call.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2567 -->
+### [x] [tests] `measured-compare.test.mjs:329`: only the pure matcher is tested; `openDriftIssues()` and the reuse wiring in `main()` run in no test (PR #2236 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2236 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2236#issuecomment-8015895611). `scripts/measured-compare.test.mjs:329`: [tests] only the pure matcher is tested; `openDriftIssues()` and the reuse wiring in `main()` run in no test
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: measured-truth.mjs is now importable (main guard, main() takes argv/root/spawn/spawnSync/env); tests run main() on a temp repo and check an open drift issue is reused, not reopened.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2575 -->
+### [x] [process] `provenance.json:53`: Stale backing_qa after the 2026-12-24 rebuild: backingBytes is 18964 but the 24 backings on disk… (PR #2200 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `axiomancer-mobile/assets/images/enemies/anim/lightless-brother/provenance.json:53`: [control] Stale backing_qa after the 2026-12-24 rebuild: backingBytes is 18964 but the 24 backings on disk total 19128 B (the other eight foes match disk); minCoverage and the overshoot figures on lines 49-52 likely come from the old bake. No test checks them.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Updated backingBytes to 19128, minCoverage to 0.9980527261833433 and meanOvershoot to 0.0002992678256359695 (maxOvershoot and beyond were already right); added a test that backingBytes matches disk. The QA tool is not in the repo; the formulas were reconstructed and reproduce collier, tallyman, beaconward and creditor minCoverage, and collier's overshoot, before being applied here.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2583 -->
+### [x] [tests] `frame-cells.test.mjs:77`: The new sets are only checked for presence, count, naming and the byte ceiling. (PR #2200 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `axiomancer-mobile/scripts/frame-cells.test.mjs:77`: [tests] The new sets are only checked for presence, count, naming and the byte ceiling. The claim that cells 00, 15 and 23 are identical (one-shots return to the first idle cell) and the Lightless Brother noise removal are covered by no test in the diff.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added byte equality of cells 00/15/23 for the nine newer sets, and a haze check on lightless-brother (share of alpha 1-10 pixels under 5% per cell; about 2% now, about half before the cleanup).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=2591 -->
+### [x] [tests] `PR body:Validation "Real fights at phone size (390 x 844)"`: Ticked line names no test or command and has no screenshots, so nothing re-runnable backs the… (PR #2200 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `PR body:Validation "Real fights at phone size (390 x 844)"`: [tests] Ticked line names no test or command and has no screenshots, so nothing re-runnable backs the per-frame observation.
+- next: write the check as a script, since the PR body can no longer change. How it was done by hand: boot a fixture with `arrive: true` on the foe's node, enter the fight, and on every animation frame record the `<foe>-NN` image whose opacity, multiplied up through its ancestors, is above 0.5 (all 24 cells stay mounted, so "is in the DOM" proves nothing). Idle must show only 00 to 07, a played Blow must add 08 to 15, and END must add 16 to 23. Sibling scripts: `scripts/fixture-e2e.mjs`, `scripts/combat-round-e2e.mjs`.
+- closed 2026-12-26: fixed: `npm run e2e:combat-round` now watches the foe's 24 cells in each fight at 390x844 (`scripts/foe-cells.mjs`) and fails when a resting foe leaves its first row or holds still, a hit shows no struck cell, or the foe never acts.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2599 -->
+### [x] [tests] `CombatCardFace.upgrade-sign.test.tsx:68`: A3 "a screen reader says how many" is asserted only on the rarity a11y node; the card button label… (PR #2198 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2198 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2198#issuecomment-8015239579). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCardFace.upgrade-sign.test.tsx:68`: [tests] A3 "a screen reader says how many" is asserted only on the rarity a11y node; the card button label, staged-card labels, Spoils tile, deck row label and `spokenCardName` in the picker have no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added upgraded-card assertions for the hand card label, staged label (unarmed and with a die), Spoils tile, deck row label and picker pair labels. The two die-ineligible staged label branches are still not asserted (the upgraded grey card takes any die).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2607 -->
+### [x] [tests] `measured-truth.yml:1`: The four-job matrix, the `report` join, the new concurrency group, the artifact handoff and the… (PR #2204 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `.github/workflows/measured-truth.yml:1`: [tests] The four-job matrix, the `report` join, the new concurrency group, the artifact handoff and the `sim-runs.yml` edit have no test or lint beside them; the shard arithmetic is only checked by the join refusing on `main`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added a text-shape test of measured-truth.yml: concurrency group, matrix against --part=N/of, shard places via the real shardPlan, needs: measure, and the artifact upload/download names and paths. The sim-runs.yml part was comment-only and needs nothing.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2615 -->
+### [x] [finding] `measured-truth.mjs:1`: The sharding driver changed (`--shards`, `--part`, `--out-dir`, `--from`, spawn and join) with no… (PR #2204 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `scripts/measured-truth.mjs:1`: [a2:logic][tests] The sharding driver changed (`--shards`, `--part`, `--out-dir`, `--from`, spawn and join) with no test beside it, and `scripts/` is on no `verify-*` path.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Exported parseFlags, shardPlan and failedShard; tests cover the flags, the --out-dir spawn args and the --from join/--commit path.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2623 -->
+### [x] [tests] `measured-truth.cli.ts:67`: The new `--shard=i/n`, `--out` and `--merge` parsing (the `place - 1` conversion) has no test; the… (PR #2204 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `axiomancer-mechanics/src/CLI/measured-truth.cli.ts:67`: [tests] The new `--shard=i/n`, `--out` and `--merge` parsing (the `place - 1` conversion) has no test; the engine test calls `measuredTruthPart` and `mergeMeasuredTruth` directly, so an off-by-one would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Exported parseShard from the CLI and added a test of the 1-based to 0-based conversion and the default. --out/--merge file IO is not covered; the finding named the place - 1 conversion.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2631 -->
+### [x] [tests] `enemy-backings.test.mjs:278`: No direct test for the new `provenanceEntry` covers-lookup and "Missing provenance" throw, or for… (PR #2196 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2196 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2196#issuecomment-8011742415). `axiomancer-mobile/scripts/enemy-backings.test.mjs:278`: [tests] No direct test for the new `provenanceEntry` covers-lookup and "Missing provenance" throw, or for `bakeAlpha` skipping the close step on planes over 256px.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added tests for provenanceEntry (covers lookup and throw) and for bakeAlpha skipping the close over 256px.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2639 -->
+### [x] [tests] `chapter2-4-enemies.engine.test.ts:84`: The test is marked could-not-fail: the three changed Creditor cases pass on the base. (PR #2195 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2195 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2195#issuecomment-8010885331). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:84`: [tests] The test is marked could-not-fail: the three changed Creditor cases pass on the base. The pick-equals-search assertion is now `worstShortfall(held) < 0.05` plus a trivially true `nearestBandSetting <= held`. Nothing here fails if the new FREE lines push the held setting up to 5 points out of its band.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Held boss setting pinned to worst shortfall < 0.044 (recorded 0.0433) instead of < 0.05; trivially true nearest-band line deleted; test title updated.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2647 -->
+### [x] [tests] `iron-report.engine.test.ts:62`: The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and… (PR #2178 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2178 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2178#issuecomment-7986675218). `axiomancer-mechanics/src/Combat/e2e/iron-report.engine.test.ts:62`: [tests] The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and the Hammer's "over" verdict rests on it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added a real-run assertion that biggestPlay equals a Strike's DEAL, and that bigPlayRuns on a real level-1 fight is 0 for grey and strictly between 0 and runs for blood-price.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2655 -->
+### [x] [tests] `PR body:Acceptance A13`: A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command… (PR #2169 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2169 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2169#issuecomment-7982209086). `PR body:Acceptance A13`: [tests] A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command that re-measures it. The Act Boss gets a recorded-search test plus a live re-measure of its pick; the lords have neither, so a later sim or engine change could leave them out of band with every test still green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added a live re-measure (600 runs, seeds 1 and 1001) that each lord's shipped pick keeps the grey deck in the band, yielding between seeds; extracted lordGreyRates from lordSearch so the test skips the lane decks (about 8s total instead of 64s). Measured now: collier 25.3%/26.8%, beaconward 26.8%/27.2%.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2663 -->
+### [x] [tests] `iron-seams.engine.test.ts:31`: No test makes a rule act at any of the new seams (scrap, bank, ripen, Surge, levy-before-bank… (PR #2168 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2168 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2168#issuecomment-7980003157). `axiomancer-mechanics/src/Combat/e2e/iron-seams.engine.test.ts:31`: [tests] No test makes a rule act at any of the new seams (scrap, bank, ripen, Surge, levy-before-bank, turn-start gate); only setup, flag clearing and the absent case are tested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: already fixed on main: `src/Combat/iron/turn-rules.test.ts` drives scrap, bank, ripening and the Surge chain through the engine; `iron-hand-rules.engine.test.ts` pins levy-before-bank and `iron-plays.engine.test.ts` the startTurn gate.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2671 -->
+### [x] [tests] `iron-seams.engine.test.ts:65`: The older-save case round-trips `createNewGameState()`, which wears none of the six pieces, and the… (PR #2168 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2168 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2168#issuecomment-7980003157). `axiomancer-mechanics/src/Combat/e2e/iron-seams.engine.test.ts:65`: [tests] The older-save case round-trips `createNewGameState()`, which wears none of the six pieces, and the version case asserts only the constant 41; neither proves a save carrying its pieces loads unchanged.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: not reproduced: the same file's "keeps the rule on a carried piece" case round-trips a save carrying the Boat-Breaker's Hook and asserts it loads unchanged.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2679 -->
+### [x] [tests] `PR body:A7`: Ticked, but the one test renders the legend only for Salve (tile) and Siphon (none); the hexagon… (PR #2160 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `PR body:A7`: [tests] Ticked, but the one test renders the legend only for Salve (tile) and Siphon (none); the hexagon, `n\|m`, two-hexagon and boxed-number entries, and the legend mounts in the opened card and reward preview, are never asserted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Plain HEXAGON legend cases (Brimming, Full Tally); legend mount asserted in the opened card and reward preview (two-hexagon, n|m were already covered).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2687 -->
+### [x] [tests] `PR body:A4`: Names `free-face.engine.test.ts`, which classifies faces but never renders a card; the component… (PR #2160 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `PR body:A4`: [tests] Names `free-face.engine.test.ts`, which classifies faces but never renders a card; the component test draws only three cards by name and its all-cards loop checks boxed text and the label, not that the right mark is present.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: All-lane-cards loop now checks the drawn mark (tile halves, hexagon count, multiplier glyph) against face.mark.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2695 -->
+### [x] [tests] `narrate-tune.test.mjs:67`: A7 (the proposal holds diff, scores, agreement, three drafts) is proven only on `renderProposal`… (PR #2155 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2155 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2155#issuecomment-7972473103). `scripts/skill-tune/narrate-tune.test.mjs:67`: [tests] A7 (the proposal holds diff, scores, agreement, three drafts) is proven only on `renderProposal` output from a fake model; no test reads the committed `plan/ballots/tuning/narrate-2026-12-22.md` or `docs/reports/skill-tune/narrate-round.md`, so a malformed or missing staged file would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Reads every committed narrate-*.md proposal (headings, Result line, three drafts) and checks narrate-round.md names an existing one.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2703 -->
+### [x] [tests] `narrate-tune.test.mjs:39`: The only test of the real change set skips when `origin/main` is absent and returns with no… (PR #2155 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2155 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2155#issuecomment-7972473103). `scripts/skill-tune/narrate-tune.test.mjs:39`: [tests] The only test of the real change set skips when `origin/main` is absent and returns with no assertion when no narrate proposal is in the diff; `main()` (the refusal and the file writes) has no test, so A8 is enforced only by the pure `checkChangeSet` unit tests.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: main()'s write step is now writeRound(root, ...); tested in a scratch dir for the skill-changed refusal and for writing exactly the two files.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2727 -->
+### [x] [tests] `story-consistency.test.mjs:1`: Acceptance A1 names this test as proof of the seven canon files, but it never reads… (PR #2136 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2136 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2136#issuecomment-7944101294). `scripts/story-consistency.test.mjs:1`: [tests] Acceptance A1 names this test as proof of the seven canon files, but it never reads `axiomancer-mechanics/content/story/canon/` (it checks only `plan/ballots/story-consistency.md` against game sources). It passes 7 of 7 with the canon folder deleted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Asserts the seven canon files exist and are non-empty and the canon README has a table row for the other six.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2735 -->
+### [x] [tests] `plan-check.mjs:1`: Acceptance A2 names `node scripts/plan-check.mjs` as proof the overview links the canon and… (PR #2136 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2136 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2136#issuecomment-7944101294). `scripts/plan-check.mjs:1`: [tests] Acceptance A2 names `node scripts/plan-check.mjs` as proof the overview links the canon and confirms the defaults. That script checks plan and spec shape and never reads `story-overview.md`, so it would not catch a missing link or an unconfirmed default.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: not actionable: the finding faults the proof named on merged #2136's acceptance line, which cannot change; the overview links the canon and carries T's confirmation.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2743 -->
+### [x] [tests] `build-title-assets.test.mjs:15`: The test asserts only the exported `WORDMARK_FONT` constant and that a TTF exists; a wrong… (PR #2145 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2145 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2145#issuecomment-7952188717). `axiomancer-mobile/scripts/build-title-assets.test.mjs:15`: [tests] The test asserts only the exported `WORDMARK_FONT` constant and that a TTF exists; a wrong `fontfile` or font family in `renderWordmark` would still pass, and nothing renders or inspects `splash-icon.png`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Extracted wordmarkTextOptions() (same values) and asserted font family/size and fontfile. splash-icon.png's pixels are still not inspected (a byte comparison would depend on the libvips build).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2751 -->
+### [x] [tests] `PR body:Acceptance A1`: A1 is ticked as "the splash wordmark is Uncial Antiqua", but the named test never renders the… (PR #2145 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2145 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2145#issuecomment-7952188717). `PR body:Acceptance A1`: [tests] A1 is ticked as "the splash wordmark is Uncial Antiqua", but the named test never renders the wordmark or checks the shipped PNG.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Exported renderWordmark; new test compares a fresh render with the shipped splash-icon.png; added to assets:check.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=2759 -->
+### [x] [process] `lantern-deep.layout.ts:82`: The ld-8 blurb still says a Breakwater man "hangs in the jelly", but the node now draws the Green… (PR #2130 review, 2026-12-22)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2130 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2130#issuecomment-7942225911). `axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:82`: [control] The ld-8 blurb still says a Breakwater man "hangs in the jelly", but the node now draws the Green Jelly or the Lampwright (`LD_ELITE_DRAWS`), so half of runs show a jelly blurb over a Lampwright fight. This file is not in the diff, so no inline comment.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-26: fixed: the blurb says he "hangs in the water", which fits the Green Jelly and the Lampwright both.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2767 -->
+### [x] [tests] `lane-set.engine.test.tsx:155`: The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks… (PR #2122 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2122 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2122#issuecomment-7927958494). `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155`: [tests] The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks the slice separately. The `CombatEncounterPanel` to `VictoryScreen` to overlay hop is untested, so dropping either leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: the same render test, from the store's combatReward.laneLine through the panel to the victory screen offer, covers it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2775 -->
+### [x] [tests] `item-sprites.test.ts:1`: The two relic sprites moved from the ring placeholder to new PNGs and their labels changed, but no… (PR #2094 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2094 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2094#issuecomment-7923147398). `axiomancer-mobile/components/icons/__tests__/item-sprites.test.ts:1`: [tests] The two relic sprites moved from the ring placeholder to new PNGs and their labels changed, but no test changed. The existing tests check only that a sprite and a label exist, so they pass with the old relic-disarming-plea.png still wired in.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Pins the two relic labels and that each sprite is its own file.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2783 -->
+### [x] [finding] `act1-playtest.ts:60`: The fight key, foe and level name only the first foe of an elite node (`bw-c1`, `bw-l4`, `bw-w5`… (PR #2101 review, 2026-12-21)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `axiomancer-mechanics/src/Game/act1-playtest.ts:60`: [a2:logic] The fight key, foe and level name only the first foe of an elite node (`bw-c1`, `bw-l4`, `bw-w5` draw one of 2 to 3); `arrive` runs the seeded draw, so the sheet can show numbers for a foe that does not open.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: A playtest fixture on a node that draws several foes now stages the ledger foe's payload (stagedEvent), so the fight that opens matches the sheet; new test checks every fight under three draw rolls.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2791 -->
+### [x] [finding] `combat-playtest.mjs:220`: `record` rebuilds the rows from the current measured history, not the sheet T played; a refresh in… (PR #2101 review, 2026-12-21)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `scripts/combat-playtest.mjs:220`: [a1:logic] `record` rebuilds the rows from the current measured history, not the sheet T played; a refresh in between can renumber rows and misattribute verdicts.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: `sheet` saves its rows and stamps to node_modules/.cache/combat-playtest-sheet.json; `record` reads that file (never the engine or the history) and refuses without one. Command doc says so.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2799 -->
+### [x] [tests] `combat-playtest.test.mjs:1`: `main()` (sheet and record modes, the CLI spawn, the report write, `--dry-run`) has no test; only… (PR #2101 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `scripts/combat-playtest.test.mjs:1`: [tests] `main()` (sheet and record modes, the CLI spawn, the report write, `--dry-run`) has no test; only pure helpers are covered.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: main() and loadFights() exported with injectable deps; tests cover sheet, record, --dry-run, report write, missing sheet and flag, usage, and the CLI call/failure.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2807 -->
+### [x] [debt] `status.mjs:52`: The `- Ballots seen: <ids>` line a `## Ruling` must carry is documented only in status.mjs and its… (PR #2102 review, 2026-12-21)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2102 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2102#issuecomment-7921407790). `scripts/skill-tune/status.mjs:52`: [a1:seams] The `- Ballots seen: <ids>` line a `## Ruling` must carry is documented only in status.mjs and its tests (not in the spec, `plan/ballots/README.md`, `docs/lane-creator-drafting.md` or the card-round staging). A ruling written without it makes `lastRuledCardProposal` throw and crashes step 5 of /lane-creator; a ruling on the A/B results that omits the two A/B ballot ids counts those slots as new forever.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: step 5 of `.claude/commands/lane-creator.md` says a tuning round's `## Ruling` carries the `- Ballots seen:` line and why.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2815 -->
+### [x] [tests] `card-reserve.test.mjs:24`: `parent-tests` reports could-not-fail: the new loop only copies the pages the live ledgers' `page:`… (PR #2102 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2102 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2102#issuecomment-7921407790). `scripts/skill-tune/card-reserve.test.mjs:24`: [tests] `parent-tests` reports could-not-fail: the new loop only copies the pages the live ledgers' `page:` keys name, adds no assertion, and passes on the parent. No test pins the new A/B keys or pages (id coverage, shuffle, no leaked "new"/"original" or old ids; the Playwright check is not committed).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: One test over both committed A/B pages and keys: half of each slot new, order shuffled, no new/original in shown card text, only known CARDS fields, why not rendered, no old ids.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=2823 -->
+### [x] [finding] `content.ts:942`: The Beacon Crags stair prompt says "I have counted them" without placing the count before the fall, as its siblings at 829 and 1137 now do (PR #2088 review, 2026-12-21)
+- category: content
+- impact: 4
+- ease: 9
+- detail: LOW from the `pass` verdict on #2088 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2088#issuecomment-7899497267). `axiomancer-mechanics/src/World/MapEvents/content.ts:942`: the narrator never left the Deep (spec 317 ruling R1), so a count made on this stair has to be one he made before the Lamp fell. Swaps CH1-07 and CH1-12 reworded the other two stairs to say so; this one was missed.
+- next: `/iterate`: reword in the voice of the CH1-07 and CH1-12 swaps, then update `narrative.md` and `narrative-extract.json`.
+- closed 2026-12-26: fixed: "I counted them before the Lamp came down", so the count stands before the narrator stayed in the Deep.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=2831 -->
+### [x] [finding] `hazard.content.ts:174`: The Rising Water now comes "in over the rock", but its safe note, route names and id still describe an interior gallery (PR #2088 review, 2026-12-21)
+- category: content
+- impact: 4
+- ease: 7
+- detail: LOW from the `pass` verdict on #2088. `axiomancer-mechanics/src/World/Hazard/hazard.content.ts:174`: swap CH1-35 moved the scenario onto the open reef (SC-36), but `safeBoardNote` "wade the long gallery before it fills", `safeRouteName` "THE LONG GALLERY", `riskRouteName` "THE DROWNED DOOR" and the id `flooded-undercroft` still put it indoors. Keep the id, since saves and tests key on it; reword the three display strings only.
+- next: `/iterate`: reword the three strings, re-run check-prose and hazard.engine.test.
+- closed 2026-12-26: fixed: THE LONG REEF and THE DROWNED GAP, with their note and the one line that still named a door; the id stays.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2839 -->
+### [x] [tests] `CombatCombatantPane.lamplighter.test.tsx:31`: The test cannot fail; the #2088 diff only renamed its fixture and titles (PR #2088 review, 2026-12-21)
+- category: tests
+- impact: 3
+- ease: 8
+- detail: LOW from the `pass` verdict on #2088. `axiomancer-mobile/components/combat/encounter/__tests__/CombatCombatantPane.lamplighter.test.tsx:31`: the test passes on the merge base too. The Glass-Boy name is pinned by the Enemy engine tests, so this pane test should pin something of its own: the lamp tooltip in `combat-encounter.engine.ts:2238`, read through the pane, or nothing.
+- next: `/iterate`: make it fail on the merge base, or delete it.
+- closed 2026-12-25: not reproduced: the test asserts the frame rows for idle, attack, struck and reduced motion, so it can fail; only the #2088 rename could not.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2871 -->
+### [x] [process] `2026-12-20-oracle-diff.md:56`: NC-06 (class A, Half-Taken spared) has no SC row in the ballot and is not listed under "Findings… (PR #2085 review, 2026-12-20)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2085 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2085#issuecomment-7886919143). `docs/reports/narrative/2026-12-20-oracle-diff.md:56`: [control] NC-06 (class A, Half-Taken spared) has no SC row in the ballot and is not listed under "Findings not filed as rows", so the claim that confirmed findings are rows SC-25 to SC-52 drops it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: NC-06 is listed under "Findings not filed as rows", with CH1-24 as what closed it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2879 -->
+### [x] [tests] `narrative-extract.test.mjs:28`: Nothing runs `--check` against the committed narrative.md or the CLI exit path, and the… (PR #2085 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2085 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2085#issuecomment-7886919143). `scripts/narrative-extract.test.mjs:28`: [tests] Nothing runs `--check` against the committed narrative.md or the CLI exit path, and the missing-line test has no altered-line case; its escape replace is a no-op, so the "1,341 of 1,341" claim is not guarded.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Escape now reaches missingFrom, added an altered-line case and a --check CLI test (exit 0 and 1) against a temp file.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2887 -->
+### [x] [tests] `charcoal-wood.engine.test.ts:165`: The `[content]` sweep is the only check on the tower and hermit cache actions, the cw-6 actions and… (PR #2074 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2074 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2074#issuecomment-7882626018). `axiomancer-mechanics/src/World/e2e/charcoal-wood.engine.test.ts:165`: [tests] The `[content]` sweep is the only check on the tower and hermit cache actions, the cw-6 actions and the camp, hazard and rest lines; they could be empty, duplicated or swapped and it would pass. Nothing names `CW_TOWER_CACHE_ACTIONS`, `CW_HERMIT_CACHE_ACTIONS` or Caleb Sowerby's camp line.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: cw-2 and cw-13 cache actions are now asserted slot by slot with toEqual, replacing the whole-JSON toContain entries.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2895 -->
+### [x] [tests] `charcoal-wood.engine.test.ts:149`: The PR says T's cw-6 cave lines are kept word for word and that T's locked passage is the cw-19… (PR #2074 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2074 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2074#issuecomment-7882626018). `axiomancer-mechanics/src/World/e2e/charcoal-wood.engine.test.ts:149`: [tests] The PR says T's cw-6 cave lines are kept word for word and that T's locked passage is the cw-19 fight line, but the other fights get only a truthy check, so rewording either would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added the cw-19 fight line to the word-for-word table.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2903 -->
+### [x] [tests] `village-keepers.test.ts:62`: Per-village lookup is tested only at the selector. (PR #2079 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2079 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2079#issuecomment-7881752099). `axiomancer-mobile/state/presenters/__tests__/village-keepers.test.ts:62`: [tests] Per-village lookup is tested only at the selector. No screen-level test renders the village counter or blacksmith on a keeper node, so a dropped `world` argument in `useVillageCounter` or the blacksmith screen would pass every test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: already fixed on main: `smiths-iron-trade.SI1f.test.tsx` renders the Shop and Blacksmith screens and asserts each node's own keeper line.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2911 -->
+### [x] [tests] `village-keepers.test.ts:100`: `chapterCompleteChapterName` is asserted as a bare function. (PR #2079 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2079 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2079#issuecomment-7881752099). `axiomancer-mobile/state/presenters/__tests__/village-keepers.test.ts:100`: [tests] `chapterCompleteChapterName` is asserted as a bare function. No test covers the chapter-complete screen calling it with the map being left, so reverting to the fixed constant would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Screen case with the current map charcoal-wood asserts THE CHARCOAL WOOD.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2919 -->
+### [x] [tests] `aftermath-lines.engine.test.ts:52`: The full-roster guard checks only that each A7 field is non-empty; spec A7's clause that no foe's… (PR #2078 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2078 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2078#issuecomment-7881591644). `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts:52`: [tests] The full-roster guard checks only that each A7 field is non-empty; spec A7's clause that no foe's lore names another creature has no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added a full-roster case: no foe's lore names another creature, with an exact list of the five existing mentions of the Creditor and the Beaconward.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2927 -->
+### [x] [tests] `combat.signature.test.ts:283`: Nothing pins the six new descriptions or the Lee Shore, Borrowed Light and Stand the Tide names… (PR #2072 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/src/Combat/combat.signature.test.ts:283`: [tests] Nothing pins the six new descriptions or the Lee Shore, Borrowed Light and Stand the Tide names; blood-price.engine.test.ts and CombatEncounterPanel.screen-events.test.tsx pass on the parent (could-not-fail).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Table test pins name and description of the three Blood Price and three Defender signatures as they are today.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2935 -->
+### [x] [tests] `hazard-stakes.engine.test.ts:43`: The call-site wiring that passes the place in (`app/hazard/index.tsx`, `HazardPuzzleNodeBoard.tsx`)… (PR #2063 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/__tests__/hazard-stakes.engine.test.ts:43`: [tests] The call-site wiring that passes the place in (`app/hazard/index.tsx`, `HazardPuzzleNodeBoard.tsx`) is not covered; reverting either leaves tests green
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Three-round board on bw-h4 asserts the place title and hazard subtitle (puzzle half was already covered).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2952 -->
+### [x] [tests] `plan-marked-scripts.test.mjs:28`: `parent-tests` reports could-not-fail: all three cases pass on the merge base. (PR #2036 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2036 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2036#issuecomment-7835132140). `scripts/plan-marked-scripts.test.mjs:28`: [tests] `parent-tests` reports could-not-fail: all three cases pass on the merge base. Acceptance A5 (the deviations row for the settled view's footgun check) names only this test, but `settled.mjs` is already named in two other rows, so the test cannot show that the new row exists. A6 is covered in kind by the scratch-copy case, which does fail when a marked script is unlisted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Asserts the deviations row for the settled view's footgun check exists and names settled.mjs and footgunsRefusal.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2960 -->
+### [x] [tests] `report.test.mjs:27`: A28's "a run writes the report" branch in `run.mjs` (full run writes, chosen ids do not) has no… (PR #2030 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2030 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2030#issuecomment-7823381928). `scripts/probe/report.test.mjs:27`: [tests] A28's "a run writes the report" branch in `run.mjs` (full run writes, chosen ids do not) has no test; inverting the `only.length` guard passes every test
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: The only.length guard moved into finishRun() in report.mjs, used by run.mjs; both branches are tested and run.mjs is pinned to it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2977 -->
+### [x] [process] `state.mjs:117`: A ticked AUDIT row with no ISO date in its text is now skipped by `compact` and never moved by the… (PR #2021 review, 2026-12-17)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2021 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2021#issuecomment-7822770337). `scripts/plan/state.mjs:117`: [control] A ticked AUDIT row with no ISO date in its text is now skipped by `compact` and never moved by the prune (`blockDate` is null), so it stays forever; `compact` used to delete it by blame date. Two such rows exist today.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: prunesTickedRows now takes the row text and only claims a ticked row that carries an ISO date, so compact drops an undated one by blame date again after 30 days (git keeps it; it is not copied to ARCHIVE-queues.md).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2985 -->
+### [x] [tests] `plan-prune.test.mjs:350`: The A6 test calls `compactText` with `file` directly; no test covers `main`'s `file: rel` argument… (PR #2021 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2021 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2021#issuecomment-7822770337). `scripts/plan-prune.test.mjs:350`: [tests] The A6 test calls `compactText` with `file` directly; no test covers `main`'s `file: rel` argument, so dropping it would leave every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Runs state.mjs main compact --write on a temp tree and asserts the old ticked AUDIT row stays.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=2993 -->
+### [x] [tests] `loop-pr.test.mjs:1732`: The test is titled `land:` but never calls `land`; the call-site wiring and the `!number` guard are… (PR #1989 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1989 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1989#issuecomment-7822366869). `scripts/loop-pr.test.mjs:1732`: [tests][control] The test is titled `land:` but never calls `land`; the call-site wiring and the `!number` guard are untested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: already fixed on main: "land: a REST fallback reply with no PR number throws the intended error" calls `land()` and covers the `!number` guard.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3001 -->
+### [x] [tests] `plan-check.test.mjs:316`: Only one pending file edits the list; the carried-forward `list`, the held-file filter and the… (PR #2013 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2013 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2013#issuecomment-7822388112). `scripts/__tests__/plan-check.test.mjs:316`: [tests] Only one pending file edits the list; the carried-forward `list`, the held-file filter and the `catch { continue }` path (missing or doubled old text) are not exercised, so a mutation of any of them stays green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: New test: two footgun edits where only the carried-forward list trips the cap, a held file with an over-cap edit, and missing/doubled old text.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3009 -->
+### [x] [process] `CRITIQUE.md:495`: 495 of 500 lines, with every remaining banner under MIN_AGE; the next pass goes over budget. (PR #1997 review, 2026-12-17)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `plan/CRITIQUE.md:495`: [control] 495 of 500 lines, with every remaining banner under MIN_AGE; the next pass goes over budget. The spec budget for CANDIDATES (900) disagrees with `BUDGETS` (1900).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: already fixed on main: CRITIQUE's budget is 700 lines (`BUDGETS` in `scripts/plan-prune.mjs`) and the file stands at 601.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3017 -->
+### [x] [debt] `loop-land.mjs:179`: The guard is only in `land()`; skills/plot.md, iterate.lanes.md and march.lanes.md open PRs with a… (PR #1986 review, 2026-12-17)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1986 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1986#issuecomment-7797620793). `scripts/loop-land.mjs:179`: [a1:seams][control] The guard is only in `land()`; skills/plot.md, iterate.lanes.md and march.lanes.md open PRs with a raw `gh pr create`, so the footgun is marked guarded while those paths are not.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: New `loop-land.mjs check` subcommand runs attributionIn on a title and body file; every raw gh pr create block in the three skills runs it first with `|| exit 1`. The check is skill-enforced, not a hook.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3025 -->
+### [x] [tests] `pr-retro.test.mjs:191`: `dryRun` changed (label filter dropped, `created: RETRO_ALL_FROM`) and no test covers it; restoring… (PR #1957 review, 2026-12-16)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1957 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1957#issuecomment-7752188913). `scripts/pr-retro.test.mjs:191`: [tests] `dryRun` changed (label filter dropped, `created: RETRO_ALL_FROM`) and no test covers it; restoring the filter would pass the suite.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: New --dry-run test with a stubbed gh: an unlabelled merged PR with no Retro line is reported fail.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3033 -->
+### [x] [tests] `quest.engine.test.ts:58`: The giver-line case asserts the description the fixture already carries, so it passes on the… (PR #1925 review, 2026-12-16)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1925 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1925#issuecomment-7705571567). `axiomancer-mobile/state/presenters/__tests__/quest.engine.test.ts:58`: [tests] The giver-line case asserts the description the fixture already carries, so it passes on the parent; nothing proves the `[content]` fallback is gone.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: no change needed: `QuestPayload.description` is required and `node-lines.test.ts` pins every quest node authoring one; there is no fallback left to test.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3041 -->
+### [x] [tests] `village.engine.test.ts:259`: The `hostLine` assertion passes on the parent because the fixture now supplies a description; no… (PR #1925 review, 2026-12-16)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1925 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1925#issuecomment-7705571567). `axiomancer-mobile/state/presenters/__tests__/village.engine.test.ts:259`: [tests] The `hostLine` assertion passes on the parent because the fixture now supplies a description; no village without one is exercised.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: no change needed: `VillagePayload.description` is required and `node-lines.test.ts` pins every village node; the case asserts two different descriptions pass through.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3049 -->
+### [x] [tests] `node-lines.test.ts:16`: `could-not-fail` against the merge base (declared guard test); it walks pool payloads only and… (PR #1925 review, 2026-12-16)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1925 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1925#issuecomment-7705571567). `axiomancer-mechanics/src/World/MapEvents/node-lines.test.ts:16`: [tests] `could-not-fail` against the merge base (declared guard test); it walks pool payloads only and never calls the presenters, so a returning presenter fallback would not be caught.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added presenter assertions that a village or quest node with no authored line produces no fallback text.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3057 -->
+### [x] [process] `plot.md:242`: `pr-retro.mjs` reads `lesson:`/`needs-t:` slugs from the checkout holding the script; the snippet… (PR #1955 review, 2026-12-15)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1955 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1955#issuecomment-7748888018). `skills/plot.md:242`: [control] `pr-retro.mjs` reads `lesson:`/`needs-t:` slugs from the checkout holding the script; the snippet creates the branch in a separate worktree with no `cd`, so a new lessons row on the plot branch fails locally while the gate passes it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: the section 7.1 snippet of `skills/plot.md` moves into the worktree before it runs `pr-retro.mjs`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3065 -->
+### [x] [tests] `retro-report.test.mjs:93`: No test runs retroReport with prs set or checks describeReport's PR lines or the skipped note (PR #1954 review, 2026-12-15)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1954 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1954#issuecomment-7745934722). `scripts/plan/retro-report.test.mjs:93`: [tests] No test runs retroReport with prs set or checks describeReport's PR lines or the skipped note
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Asserts describeReport's PR lines and the skipped note, and retroReport's prs with and without PRs.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3073 -->
+### [x] [tests] `ballot-kit.test.mjs:432`: The shell's exclusivity `change` handler, the `slotLine` glue and the `mount()` collect and restore… (PR #1914 review, 2026-12-09)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1914 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1914#issuecomment-7557336837). `scripts/ballot-kit.test.mjs:432`: [tests] The shell's exclusivity `change` handler, the `slotLine` glue and the `mount()` collect and restore of liked ticks and reasons have no behavioural test; only `cardVerdictLine` and the draft round trip are covered.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: already fixed on main: `ballot-kit.test.mjs` drives the shell's change handler and `slotLine` on a fake page, and boots `mount()` to assert collect and restore.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3081 -->
+### [x] [process] `card-round.mjs:146`: keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also… (PR #1890 review, 2026-12-07)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.mjs:146`: [control][a1:logic] keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also an unparseable reply (-1) counts as "draft not beaten" and inflates scores.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: keptWins passes pickExamples(records, r.family) to the judge, and an unreadable reply stops the round (nothing kept) instead of counting as 'draft not beaten'. Existing fake judges now read only the judged slot and the fixture has a third family.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3089 -->
+### [x] [tests] `status-depth-selectors.engine.test.ts:108`: Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test… (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Combat/e2e/status-depth-selectors.engine.test.ts:108`: [tests] Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test drives a live combo.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added a case that registers a temporary amplify_damage interaction and asserts both getActiveDotAmplifications and getActiveDotTotal; removes it in finally.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3097 -->
+### [x] [tests] `PIERCE"`: The line names no test or script that asserts the engine kind, flag or state is gone; only the… (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `PR body:Acceptance "Engine faces RIPOSTE/FORETELL/PIERCE"`: [tests] The line names no test or script that asserts the engine kind, flag or state is gone; only the glossary half is backed (`keywords.test.ts`). The "no `debuff_bleed`" line is likewise unbacked, and `debuff_bleed` strings remain in `hazard-pattern-combat.engine.test.ts:166` and `tooltip.engine.test.ts:200`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Replaced the stale debuff_bleed strings in the two named tests, added an assertion that debuff_bleed is not in the library, and removed the orphaned FORETELL comment in actions.ts. The engine-kind half was already backed by keywords.test.ts.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-25 line=3203 -->
+### [x] [process] Closing ticks skip the Retro: ~16 `lessons: retro` commits against ~30 shipped phases (R11 watch, 2026-10-31)
+- category: process
+- impact: 6
+- ease: 6
+- detail: R11 watch window 2026-10-28..2026-10-31: `git log --grep='^lessons: retro'` = 16; `plan: phase .* shipped` commits = 30. Other R11 counts in the same window: 3 of 23 march ticks picked nothing; 2 of 70 `loop:pr` PRs went `loop:pr-stuck` (#1148, #1025, both merged); 21 plots, 0 messies; pr-review 196 success / 47 failure / 81 cancelled. T chose "fix the weakest signal now" via /oversight 2026-10-31; the watch itself continues to 2026-11-11.
+- next (`/iterate`): find which closing paths end without the Retro (`skills/march.md` §3 "Retro": ship-a-phase via PR merge, review-fix, fix-ci, heads-down) and tighten the verb so the Retro step is mandatory and checked, e.g. a tick-end telemetry field or a lint that a `plan: phase X shipped` commit has a matching retro commit or a recorded "no lesson" line. Ship the guard with a test.
+- 2026-11-22: left open, no sound automated guard built. The Retro's outcome is not recorded anywhere a lint can read: a clean retro is the words "retro: clean" in the run report (`skills/next.md` Step 6), a lesson lands as an edit to `plan/lessons.md` or a pending-file footgun, and `skills/march.md` no longer carries a §3 "Retro". The `lessons: retro` commit prefix and `plan: phase X shipped` subject this row counts no longer match the current closers (`plan: close N` / `plan: settle N`, and no `lessons: retro` in the 101-commit shallow history), so a commit-pair lint would fail on every close or pass vacuously, and a clean retro writes no artifact to pair with. A real guard needs the retro outcome recorded first (a `retro:` field on the pending file or on the `tick-end` row, which is hook-owned under `.claude/`), then a lint on that; that is a design call for `/plot`, not an `/iterate` slice.
+- plotted: RT1a, RT1b, RT1c, RT1d in spec 203 (2026-12-06, T triage)
+- 2026-12-06 baseline (`node scripts/plan/retro-report.mjs --since 2026-11-06`, `origin/main`): 192 settled close lines added to `plan/ARCHIVE.md`, 2 `lessons: retro` commits, 136 pending closes added, 0 carrying a `retro:` line. Box left open: a later `/iterate` ticks it once the report over a fortnight after `retroFrom` shows no close without a `retro:`.
+- 2026-12-15 baseline restated from the fixed report (`node scripts/plan/retro-report.mjs --since 2026-12-06 --ref origin/main --no-prs`, full clone, `--full-history` on both walks, so a close a merge resolved away is counted): 36 settled close lines added to `plan/ARCHIVE.md`, 34 pending closes added (18 clean, 3 footgun, 0 lesson, 0 needs-t, 13 with no `retro:` line). The 2026-12-06 line counted from 2026-11-06 and the old report used default history simplification and read `lessons: retro` commits, a number the report no longer prints.
+- closed 2026-12-25: already fixed on main: the Retro guard exists (`scripts/plan/retro-local.mjs`, `scripts/pr-retro.mjs`), and `retro-report.mjs --since 2026-12-10` shows 189 closes, none without a `retro:` line.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=3247 -->
+### [x] [contract] Two review-pipeline gaps: a merge-job race, and no checks on a stacked PR (session ccfe163b, 2026-12-24)
+- category: contract
+- impact: 5
+- ease: 5
+- next: T call, the pipeline is T's. (1) On #2262 `gh pr merge --auto` failed "Pull request is in unstable status" because the PR's checks had already finished; one re-run merged it; a retry or a plain merge on that refusal would close it. (2) A PR stacked on a branch in review (`skills/next/land.md` §4) gets no verify check and no review when GitHub retargets it to `main` (that fires `edited` only); #2260, #2261, #2263 to #2266 and #2268 each needed a merge of `main` and a push. ([loop-call] for T: a pipeline change.)
+- closed 2026-12-26: fixed, held for T's merge: (1) a refused `--auto` whose checks have ended asks for the same merge at once, pinned to the reviewed head; (2) `pr-resolve`'s scan merges `main` once into a PR no review check ever ran on, so its checks start.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-26 line=3267 -->
+### [x] [debt] Three loose ends the Chapter 1 pilot's builders reported (session ccfe163b, 2026-12-24)
+- category: debt
+- impact: 3
+- ease: 6
+- next: fix or rule out each. (1) The run log writes a finished errand inside `turnInQuestStep`, so a questline whose last step pays on victory or on arrival would log none (none shipped does; reported by #2258's builder, not checked again). (2) The `/combat-playtest` sheet's link for bw-k2 deals the ten opening cards, which win about 1% against the Saint since #2266, so a verdict from that row misleads: give the row a drafted deck at level 9, as the "Fight the Saint Beneath at level 9" link in #2266's body does. (3) In a cloud session `verify:visual` cannot start (the image lacks `chromium_headless_shell-1228`: the `playtest-chrome-mismatch` trap at a second entry point), and the mobile verify runs past the 600 second foreground limit, so the builders ran its legs one at a time, jest in three shards, and left the pictures to CI.
+- note 2026-12-25: partly fixed: (1) ruled out, with a test that every authored questline ends on a turn-in; (3) `smoke-screens` retries once on the image's chromium, with a warning, when the pinned build is missing (the 600 second limit is the session's, untouched). Still open: (2) is T's call: the #2266 link fights the Saint at level 9 but the ledger now meets bw-k2 at level 8, and it would write a deck snapshot into the playtest sheet.
+- closed 2026-12-26: fixed, held for T's merge: (2) the sheet's bw-k2 link now deals the 26 cards, stats and gear a simulated run brought to him at level 8, the level the ledger meets him at. The link carries that deck, and the sheet says so.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+Defaults taken: a fight Back takes away in a browser starts over, as after a reload; Back out of a won fight's spoils leaves them, as today (339.4 keeps the pick), and now frees the map; Back out of the Labyrinth stays as it is, since the spec does not name it. The saves, settings, foes and story screens' own back buttons get the same way out.
+
+Default taken: the stopped sound is answered in the audio seam, on the player's own element, and not by its message in the crash handler, because Safari gives an aborted request the same words. The crash handler is unchanged.
+
+Built inline by the lead. Defaults taken: open question 2 (a floor of 6 rows) as written. When GitHub does not answer, the lane is not due, since a sweep lands by pull request and a second one could start on a day that had its own. The row count is read before GitHub is asked, so a short queue costs no call. The six rows are counted in the one area the pick would take, not over the whole queue. The day is the UTC day, as the branch name's date is.
+
+Built inline by the lead. Defaults taken: open question 3 (a foe's level counts as a ledger move too) as written. The table has a spread column, since one fight and deck can drift on several spreads. The title counts cells, so two metrics of one cell are one cell and two table lines. The table stops at 100 lines and the commit list at 30, each saying how many it leaves out, so one broad change cannot put AUDIT over its size budget. Merge commits are left out of the commit list. A report made again on a newer main reuses the open issue that names the same measured commit. The workflow's report job now checks out the whole history, which the commit list needs. A history line from before the levels were recorded is compared as before.
+
+Defaults taken: open questions 3 and 4 accepted (damage by card and Best card leave the defeat screen; the new words ship as drafts). The screen keeps the combat-summary and combat-summary-close ids so the walk and e2e drivers still end a fight on them. A turn "the foe lost" reads as a turn the foe did not act. The defeat-panel baseline is re-stamped by CI.
+
+Built inline by the lead. The spec names no screen for a pick with no fight behind it, so a small route (`/card-reward`) shows the same draft the victory screen shows, with no new words. `OwedRewardGate` opens it on the map, or in the Labyrinth for a run saved there, and opens it again if a back press leaves it unanswered. An elite's relic was already kept in the satchel; its screen now comes back too, once. The pick is written when it is rolled, with the win already in the state; a win whose whole reward is a relic now saves as well. A lane piece an elite drops beside the cards is still only kept, not shown again: the spec does not name it. Additive field, `GAME_STATE_VERSION` did not move.
+
+Defaults taken: `ticked` is a `run` dependency (run must know the echoes before it calls `write`); name matching is case-sensitive substring on the test path, base name and tested file. The git lookup in `ticked()` finds the merge by subject in 300 first-parent commits and returns none (files as before) when it cannot. The root test `measured-land` fails only in this sandbox (`safe.bareRepository`), unrelated.
+
+Built inline by the lead. Defaults taken: open question 4 (not draining past 60 open rows with more filed than closed) as written. The last 7 days are the 7 finished UTC days; today's rows so far are printed beside them and not counted in the line. A day needs a commit from before it began, so the day of a clone's first commit is not measured either. A row folded away or cut counts as closed, and a reopened one as filed, so filed less closed is always the move in the open count. The line opens the Needs you panel, which the public site holds back; when the queue is not draining that panel is the entry's first section. The review of 340.3 asked that Sweep mode say its branch date is the UTC day; it does now. If 340.1 merges after this one, its close is the spec's last and has no `absorb:` line, so settle will hold it until it gets one.
+
+Defaults taken: the words and sentences of the spec's table shipped as drafts for T to edit on this PR. Where the engine and the table differ the engine won: TURN counts a blocked die as an unspent one, and a major CONVERT turns every blocked die, spent or not. A yellow die prints "+1 YELLOW DIE" when it is a half's only effect and "+1 ◆" beside others. The close-up now grows to fit its sentences, and the "Play free" rules line under each half may want merging with the new sentence in 341.5.
+
+- One goal with a total below zero: the points owed come off the other kind's pieces, so the road is whole exactly when the goal is reached.
+- One goal overfilled: steps keep their ground and lamps give way.
+
+- The undrawn cards of each side sit at its foot, so no gap opens between two named cards.
+- A side that already holds four sends its next card across. None of the seven hazards needs it.
+
+- River meadow stands on the toll bridge's painting until T paints a meadow, as the spec says.
+
+Defaults taken: open question 3 accepted (the two lines ship as drafted; T edits them on this PR). "Too far" is said only when a walk from here really reaches the place beside it (the engine's `roadReachable`); with an elite back on the only road, a place beyond it says no road leads there, since "walk to the place beside it" could not be followed. The spoken label of a far visited place now says "a road back", as a neighbour's does, because its tap walks there. The unshown map legend keeps its word SEALED for the mark.
+
+Defaults taken: `bends` holds a list of points for each road, not the one point the contract drew, because the Root Graveyard to Rock Chapel road has to pass two places on opposite sides. Six roads bend: two on the Breakwater, two on the Charcoal Wood, two on the Beacon Crags. Each clears every place by 35 units or more. A road's line is now sampled in one place (`components/exploration/roadPath.ts`, `pointAlong`), so anything set on a road later follows the bend.
+
+Defaults taken: the heal is measured after the mend, so a scarred player at full VITAE gets the limit back filled (95 of 95 becomes 100 of 100). A rest place still measures its heal before the mend; its numbers are unchanged. `villageRestQuote` now takes the run's flags, so no caller can quote a rest without reading the scar. No new words: the counter prints the heal it already printed.
+
+Built inline by the lead. Defaults taken: the card families' lines are empty with nothing in their place (default 3 of the spec). A state chip with no number prints no span line in its popup. ANY/WILD breaks at the slash by a zero-width space. A lingering effect's summary row counts no plays.
+
+- The place's own line and the stat-unlock line show over the stakes card until 341.8 moves them into it.
+- A used die already leaves the post; its slot stays until 341.6 closes the gap.
+- Card names print in upper and lower case on the flat card, as in the picture.
+
+Built inline by the lead. Defaults taken: `playCombatCard` still refuses a Barnacle, so the app cannot charge the price before 339.6 shows it; the sim's player keeps two Barnacles and does not pay into a lethal hit while a card still fits its hand. With a Barnacle payable at 15 the run-sim bots beat the Saint in nearly every run, so his two late attacks were raised with it: Tithe of the Drowned 3 to 14 damage per card, Pull Under 16 and 24 to 32 and 48. Eight run-sim bots, 799 runs, one retry counted: 69% (main 69%, 15 VITAE without this change 96%). A foe may add at most 3 BARNACLE in one move, or A2 breaks.
+
+Built inline by the lead, on 339.1's branch. Defaults taken: the staged button reads "SACRIFICE 15" without "APPLY", which would not fit the 112pt ribbon (146pt of text in 109pt of room, measured from the font file); the spoken label says Apply. A Barnacle always stages, whatever the tray holds. Its own cost note says it takes what is there and leaves 1, where the SACRIFICE gloss says an unpayable line is refused. The Pledge reached the same placeholder and now prints its own sentence.
+
+- The road's height comes from every card the hazard can show, all of them open, so it does not change while a hazard is played.
+- The road shows 294 of its 303 high at its shortest; twelve open cards need the rest.
+- A side takes up to half of the cards once there are more than eight, so twelve make two columns of six.
+- `crowd` and `crowd-13` in the hand gallery are the test hands of A15.
+
+<!-- plan-prune end -->
