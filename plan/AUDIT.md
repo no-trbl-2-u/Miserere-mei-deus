@@ -22,6 +22,27 @@
 - detail: spec 347 says "The map marks where a pair stands". `bootsMarks` reads `leftBoots` only, so the six laid road pairs show no mark until one has been swapped. Walking past the finding panel leaves nothing on the map to come back to.
 - next: `/iterate`: mark a laid source pair on a node the player has visited (not on unvisited nodes: the finding is made on arrival), with a test.
 
+### [ ] [ci] `mutation-pr`: the mobile leg still times out in its first test run after the `splitHeavy` fix (PR #2557, 2026-12-30)
+- category: ci
+- impact: 4
+- ease: 4
+- detail: both reports on #2557 (heads `76f0a18d` and `433f8d76`, 719 mobile lines) ended mobile with `DryRunExecutor Initial test run timed out!` after about 6 minutes. `76f0a18d` already holds the `splitHeavy` fix (`2b617d8d3`). The job is report-only, so nothing turns red.
+- next: `/iterate`: reproduce on #2557's diff and narrow the tests the dry run picks, or raise its timeout.
+
+### [ ] [process] `_claude-skill.yml:353`: a tick's telemetry-only push to a PR branch cancels the verify runs in progress (PR #2557, 2026-12-30)
+- category: process
+- impact: 5
+- ease: 4
+- detail: `433f8d76` changed one telemetry shard and was pushed while `verify-mechanics` and `verify-mobile` ran on `76f0a18d`. Both were cancelled after about 29 minutes, `verify-gate` on that head went red for it, and both ran again from the start.
+- next: T's merge (a pipeline file): hold the telemetry push while the branch head has verify runs in progress, or let the verify workflows skip a telemetry-only push.
+
+### [ ] [tests] `scripts/lib/rest-visit.mjs`: nothing shows the sale, die pick and hold-to-upgrade steps of the night driver ever ran (PR #2557, 2026-12-30)
+- category: tests
+- impact: 3
+- ease: 5
+- detail: the journeys pick a random run id, so which visitor comes is chance. The local runs passed and one night fight was seen; no run was shown to reach `visit-decline`, a `visit-die-` button or the upgrade hold, and no test drives the helper.
+- next: `/iterate`: run a journey with a fixed seed per answer shape, or add a test of the helper against a stub page.
+
 ### [ ] [process] `claude.yml:28`: any comment that only quotes the Claude mention starts a Claude run with T's token (PR #2536, 2026-12-30)
 - category: process
 - impact: 7
@@ -79,6 +100,13 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2557 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2557#issuecomment-8222001138). `PR body:A12`: [tests] The ticked line names the 375-wide fit (a Chromium check, not a test), back-button blocking (asserted only as `selectHasAnyActiveSession` being true, with no hardware-back press) and screen-reader labels (only the three answer labels are checked). The remove-card, die, buy, decline and continue labels are unchecked.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `verify:visual`: `exploration-errand` and `exploration-boss-door` snapshots differ between captures of one tree (348.8 build, 2026-12-30)
+- category: tests
+- impact: 6
+- ease: 5
+- detail: seen on `main` (73f4d773b, 2f3ee2095, 3c8da1dc4) and on branches from 07:14 UTC 2026-12-30, before the boots map marks. Local repro at 8bb0c63de with `SMOKE_ONLY=exploration-errand,exploration-boss-door SMOKE_RUNS=6`: errand runs 5-6 differ from 1-4 in 1308 px, only the rims and glyphs of the map node markers; boss-door did not reproduce. Cause not proven (guess: Chromium antialiasing of the counter-scaled node layers, `ExplorationNode.tsx` `counterScale`).
+- next: `/iterate`: hold or bypass the node counter-scale under smoke, then run `SMOKE_RUNS=10`.
 
 ### [ ] [process] `run-boots.ts:53`: `holdBoots` puts the run's pair back when a visitor hands over another, but the bots still pay for… (PR #2560 review, 2026-12-30)
 - category: process
