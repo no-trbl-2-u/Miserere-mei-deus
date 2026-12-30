@@ -1,11 +1,13 @@
 /**
- * What the map and the ask panel read about the boots. Which pair is worn,
- * where pairs stand and what a pair does are the engine's (`World/boots.ts`).
+ * What the map, the ask panel and the finding panel read about the boots.
  */
 
-import { BOOTS_PAIRS, leftBoots, wornBoots, type BootsId, type BootsPairId, type GameState, type MapName } from '@mechanics';
+import {
+    BOOTS_FINDINGS, BOOTS_PAIRS, bootsAt, leftBoots, wornBoots,
+    type BootsId, type BootsPairId, type GameState, type MapName,
+} from '@mechanics';
 
-import { OWN_BOOTS_NAME } from './boots.copy';
+import { BOOTS_OWN_NAME, OWN_BOOTS_NAME } from './boots.copy';
 
 export function bootsName(boots: BootsId): string {
     return boots === 'own' ? OWN_BOOTS_NAME : BOOTS_PAIRS[boots].name;
@@ -39,4 +41,29 @@ export interface BootsAsk {
 export function bootsAsk(pair: BootsPairId, missed: readonly string[] = []): BootsAsk {
     const { name, benefit, price } = BOOTS_PAIRS[pair];
     return { pair, name, benefit, price, missed };
+}
+
+/** The finding panel's view model: the pair standing on the player's node, when it is not the one worn. */
+export interface BootsFindVM {
+    name: string;
+    finding: string | null;
+    benefit: string | null;
+    price: string | null;
+}
+
+export function selectBootsFindVM(state: Partial<Pick<GameState, 'boots' | 'world'>>): BootsFindVM | null {
+    const map = state.world?.currentMap;
+    if (!map) return null;
+    const standing = bootsAt(state, map.name, map.currentNode);
+    if (standing === null || standing === wornBoots(state)) return null;
+    if (standing === 'own') return { name: BOOTS_OWN_NAME, finding: null, benefit: null, price: null };
+    const pair = BOOTS_PAIRS[standing];
+    const atSource = pair.source.kind === 'node'
+        && pair.source.map === map.name && pair.source.nodeId === map.currentNode;
+    return {
+        name: pair.name,
+        finding: atSource ? BOOTS_FINDINGS[standing] ?? null : null,
+        benefit: pair.benefit,
+        price: pair.price,
+    };
 }

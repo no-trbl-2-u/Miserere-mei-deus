@@ -31,6 +31,7 @@ import { CampfireFrames } from '@/components/rest/CampfireFrames';
 import { NightPassing } from '@/components/rest/NightPassing';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
 import { VisitPanel } from '@/components/visit/VisitPanel';
+import { BootsFind } from '@/components/exploration/BootsFind';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
@@ -161,6 +162,7 @@ export default function RestScreen() {
 
                     {vm.phase === 'offer' && (
                         <View style={styles.offerPhase}>
+                            <BootsFind />
                             {/* Everything but the two choices sits high; the fire
                               * fills the middle and the choices rest below it. */}
                             {vm.description ? (

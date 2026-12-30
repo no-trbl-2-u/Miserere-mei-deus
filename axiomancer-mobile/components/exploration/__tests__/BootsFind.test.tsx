@@ -1,0 +1,54 @@
+/**
+ * The finding panel: offered where a pair stands, beside the
+ * stop's own event, and taking the pair leaves the worn one there.
+ */
+
+import { describe, expect, it } from '@jest/globals';
+import { fireEvent, render, screen } from '@testing-library/react-native';
+import React from 'react';
+
+import { BOOTS_FINDINGS, BOOTS_PAIRS, wornBoots, type GameState } from '@mechanics';
+
+import { BootsFind } from '@/components/exploration/BootsFind';
+import { GameStoreProvider } from '@/state/GameStoreProvider';
+import { BOOTS_OWN_NAME, bootsStripLabel } from '@/state/presenters/boots.copy';
+import { createFixtureStore } from '@/test-utils/fixtureStore';
+
+function mountAt(node: string) {
+    const handle = createFixtureStore({
+        id: `bt-${node}`, seed: `bt-${node}`,
+        world: { continent: 'coastal-continent', map: 'breakwater', node },
+    });
+    render(
+        <GameStoreProvider store={handle.store}>
+            <BootsFind />
+        </GameStoreProvider>,
+    );
+    return handle;
+}
+
+const state = (handle: ReturnType<typeof mountAt>) => handle.store.getState() as unknown as GameState;
+
+describe('<BootsFind>', () => {
+    it('draws nothing where no pair stands', () => {
+        mountAt('bw-w2');
+        expect(screen.queryByTestId('boots-strip')).toBeNull();
+    });
+
+    it('opens on the finding, the gift and the price, and leaving changes nothing', () => {
+        const handle = mountAt('bw-h5');
+        fireEvent.press(screen.getByTestId('boots-strip'));
+        expect(screen.getByTestId('boots-finding').props.children).toBe(BOOTS_FINDINGS.sea);
+        expect(screen.getByText(new RegExp(BOOTS_PAIRS.sea.price))).toBeTruthy();
+        fireEvent.press(screen.getByTestId('boots-leave'));
+        expect(wornBoots(state(handle))).toBe('own');
+    });
+
+    it('puts the pair on and offers your own boots back', () => {
+        const handle = mountAt('bw-h5');
+        fireEvent.press(screen.getByTestId('boots-strip'));
+        fireEvent.press(screen.getByTestId('boots-take'));
+        expect(wornBoots(state(handle))).toBe('sea');
+        expect(screen.getByText(bootsStripLabel(BOOTS_OWN_NAME))).toBeTruthy();
+    });
+});
