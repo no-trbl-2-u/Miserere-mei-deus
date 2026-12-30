@@ -3944,6 +3944,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/exploration",
       "to": "area:World",
+      "file": "axiomancer-mobile/app/(tabs)/exploration/index.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/exploration",
+      "to": "area:World",
       "file": "axiomancer-mobile/state/actions.ts"
     },
     {
@@ -8143,6 +8149,12 @@
     {
       "kind": "coupling",
       "from": "route:hazard",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:hazard",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/GameStoreProvider.tsx"
     },
@@ -8163,6 +8175,12 @@
       "from": "route:hazard",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/persistence/saveSlots.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:hazard",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",
@@ -8295,6 +8313,12 @@
       "from": "route:hazard",
       "to": "area:World",
       "file": "axiomancer-mobile/state/hazard/puzzle-node-actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:hazard",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
     },
     {
       "kind": "coupling",
