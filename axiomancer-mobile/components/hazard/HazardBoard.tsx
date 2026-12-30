@@ -40,7 +40,7 @@ import { HazardHeader } from './HazardHeader';
 import { LiveMeter } from './HazardMeters';
 import { HazardTray, HazardTrashBin } from './HazardTray';
 import { HZ } from './palette';
-import { dieFits, handFan, measureRect, rectContains } from './hazardDrop';
+import { dieFits, handFan, measureRect, rectContains, rectsMeet } from './hazardDrop';
 import type { DragController, DragPayload } from './hazardDrop';
 import { useVerdictSound } from './useVerdictSound';
 
@@ -137,12 +137,15 @@ export const HazardBoard = React.memo(function HazardBoard({
                     }
                 }
                 // 2) Forgiveness: a die dropped loosely in the play area, when
-                //    exactly one staged card can still take it, lands there.
+                //    exactly one staged card in view can still take it, lands there.
                 if (onCard === null) {
                     if (rectContains(area, x, y)) {
-                        const takers = vm.play.filter(
-                            (p) => !p.applied && dieFits(payload.die.kind, p),
-                        );
+                        const takers: HazardCardVM[] = [];
+                        for (const p of vm.play) {
+                            if (p.applied || !dieFits(payload.die.kind, p)) continue;
+                            const rect = await measureRect({ current: stagedRefs.current.get(p.uid) ?? null });
+                            if (!rect || !area || rectsMeet(rect, area)) takers.push(p);
+                        }
                         if (takers.length === 1) onCard = takers[0].uid;
                     }
                 }
