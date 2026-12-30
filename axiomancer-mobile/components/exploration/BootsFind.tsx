@@ -9,6 +9,7 @@ import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 import { BrassButton } from '@/components/experience/BrassButton';
+import { BootsPicture } from '@/components/exploration/BootsPicture';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
 import {
     BOOTS_LEAVE_LABEL,
@@ -43,6 +44,7 @@ export function BootsFind({ style }: { style?: StyleProp<ViewStyle> }) {
                 accessibilityLabel={bootsStripLabel(vm.name)}
                 testID="boots-strip"
             >
+                <BootsPicture boots={vm.boots} size={36} testID="boots-strip-picture" />
                 <Text style={styles.stripText}>{bootsStripLabel(vm.name)}</Text>
                 <Text style={styles.stripHint}>{BOOTS_STRIP_HINT}</Text>
             </Pressable>
@@ -51,6 +53,11 @@ export function BootsFind({ style }: { style?: StyleProp<ViewStyle> }) {
                     <View style={styles.panel} testID="boots-panel">
                         <ScrollView contentContainerStyle={styles.body}>
                             <Text style={styles.title}>{vm.name}</Text>
+                            {vm.boots !== 'own' && (
+                                <View style={styles.picture}>
+                                    <BootsPicture boots={vm.boots} size={144} testID="boots-picture" />
+                                </View>
+                            )}
                             {vm.finding !== null && (
                                 <Text style={styles.finding} testID="boots-finding">{vm.finding}</Text>
                             )}
@@ -93,7 +100,7 @@ const useStyles = makeStyles((AXM) => ({
         borderWidth: 1,
         borderColor: AXM.ash,
     },
-    stripText: { flexShrink: 1, fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, color: AXM.parchment },
+    stripText: { flex: 1, fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, color: AXM.parchment },
     stripHint: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, color: AXM.sulfur },
     scrim: { flex: 1, justifyContent: 'center', padding: 16, backgroundColor: HUE.black },
     panel: {
@@ -109,6 +116,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     body: { gap: 10, paddingBottom: 8 },
     title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 24, lineHeight: 30, color: AXM.sulfur, textAlign: 'center' },
+    picture: { alignItems: 'center' },
     finding: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 23, color: AXM.parchment, textAlign: 'center' },
     term: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.parchment },
     note: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, lineHeight: 18, color: AXM.bone },

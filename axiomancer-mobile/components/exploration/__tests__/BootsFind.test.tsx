@@ -9,6 +9,7 @@ import React from 'react';
 
 import { BOOTS_FINDINGS, BOOTS_PAIRS, wornBoots, type GameState } from '@mechanics';
 
+import { BOOTS_PICTURE_FILES } from '@/assets/images/boots';
 import { BootsFind } from '@/components/exploration/BootsFind';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { OWN_BOOTS_NAME, bootsStripLabel } from '@/state/presenters/boots.copy';
@@ -39,6 +40,7 @@ describe('<BootsFind>', () => {
         const handle = mountAt('bw-h5');
         fireEvent.press(screen.getByTestId('boots-strip'));
         expect(screen.getByTestId('boots-finding').props.children).toBe(BOOTS_FINDINGS.sea);
+        expect(screen.getByTestId('boots-picture').props.source).toEqual([BOOTS_PICTURE_FILES.sea]);
         expect(screen.getByText(new RegExp(BOOTS_PAIRS.sea.price))).toBeTruthy();
         fireEvent.press(screen.getByTestId('boots-leave'));
         expect(wornBoots(state(handle))).toBe('own');
@@ -57,5 +59,7 @@ describe('<BootsFind>', () => {
         fireEvent.press(screen.getByTestId('boots-take'));
         expect(wornBoots(state(handle))).toBe('sea');
         expect(screen.getByText(bootsStripLabel(OWN_BOOTS_NAME))).toBeTruthy();
+        // The penitent's own boots have no painted picture.
+        expect(screen.queryByTestId('boots-strip-picture')).toBeNull();
     });
 });

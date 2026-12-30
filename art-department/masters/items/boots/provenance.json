@@ -1,0 +1,25 @@
+{
+  "generated_by": "OpenAI ImageGen, directed by the Boots icon prompts brief",
+  "date": "2026-12-30",
+  "tool": "ChatGPT image generation and Pillow raster export",
+  "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+  "source": "https://claude.ai/artifact/N6VZLiPsDSYuRrrWPpdq1Q",
+  "style_references": [
+    "armor-wreck-salvors-harness.png",
+    "weapon-climbers-irons.png",
+    "armor-dark-rule-habit.png",
+    "armor-mending-vestments.png"
+  ],
+  "covers": [
+    "boots-sea.png",
+    "boots-pass.png",
+    "boots-quiet.png",
+    "boots-warden.png",
+    "boots-patron.png",
+    "boots-carrier.png",
+    "boots-shepherd.png",
+    "boots-gambler.png",
+    "boots-lamplighter.png"
+  ],
+  "post_process": "Trimmed to the alpha bounds, centred each sprite on a 1024 × 1024 RGBA canvas with its longest dimension at about 85% of the canvas, and reviewed at 20, 48 and 160 px on near-black."
+}

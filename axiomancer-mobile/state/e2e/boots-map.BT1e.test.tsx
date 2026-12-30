@@ -21,6 +21,7 @@ import ExplorationScreen from '@/app/(tabs)/exploration';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import RestScreen from '@/app/rest/index';
 import { beginRestAction } from '@/state/rest/store-actions';
+import { BOOTS_PICTURE_FILES } from '@/assets/images/boots';
 import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
@@ -56,13 +57,17 @@ describe('the boots on the map', () => {
     it('marks the worn pair beside the figure and each pair left standing', () => {
         const { tree, here } = mapWith({
             worn: 'sea',
-            left: { 'breakwater:bw-h5': 'own', 'charcoal-wood:cw-2': 'pass' },
+            left: { 'breakwater:bw-h5': 'own', 'breakwater:bw-w4': 'patron', 'charcoal-wood:cw-2': 'pass' },
             used: [],
         });
         expect(tree.queryByTestId(`node-${here}-boots-worn`)).not.toBeNull();
         expect(tree.queryByTestId('node-bw-h5-boots-left')).not.toBeNull();
         // A pair on another map draws nothing here.
-        expect(tree.queryAllByTestId(/-boots-left$/)).toHaveLength(1);
+        expect(tree.queryAllByTestId(/-boots-left$/)).toHaveLength(2);
+        // Each mark wears its own pair's picture; the penitent's own has none.
+        expect(tree.getByTestId(`node-${here}-boots-worn-sea`).props.source).toEqual([BOOTS_PICTURE_FILES.sea]);
+        expect(tree.getByTestId('node-bw-w4-boots-left-patron').props.source).toEqual([BOOTS_PICTURE_FILES.patron]);
+        expect(tree.queryByTestId('node-bw-h5-boots-left-own')).toBeNull();
         expect(tree.queryByLabelText(new RegExp(`wearing ${BOOTS_PAIRS.sea.name}`))).not.toBeNull();
     });
 });

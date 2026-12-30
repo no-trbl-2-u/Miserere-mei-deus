@@ -1,17 +1,18 @@
 import React from 'react';
 import { View } from 'react-native';
-import { ActionIcon } from '@/components/ActionIcon';
+import type { BootsId } from '@mechanics';
+import { BootsPicture } from '@/components/exploration/BootsPicture';
 import { usePalette } from '@/theme/runtime';
 
 /** The mark's diameter, in the map's own px (it scales with its node). */
-export const BOOTS_MARK_SIZE = 20;
+export const BOOTS_MARK_SIZE = 30;
 
 /**
- * A pair of boots on the map: the winged foot on a small disc at the node's
- * foot. `worn` rings it in sulfur beside the figure; a pair standing on
- * a node is ringed in bone.
+ * A pair of boots on the map: its picture on a small disc at the node's
+ * foot. `worn` rings it in sulfur beside the figure; a pair standing on a node
+ * is ringed in bone.
  */
-export function BootsMark({ worn, testID }: { worn: boolean; testID: string }) {
+export function BootsMark({ boots, worn, testID }: { boots: BootsId; worn: boolean; testID: string }) {
     const AXM = usePalette();
     return (
         <View
@@ -33,7 +34,7 @@ export function BootsMark({ worn, testID }: { worn: boolean; testID: string }) {
                 zIndex: 1,
             }}
         >
-            <ActionIcon kind="flee" size={13} color={AXM.parchment} />
+            <BootsPicture boots={boots} size={24} testID={`${testID}-${boots}`} />
         </View>
     );
 }

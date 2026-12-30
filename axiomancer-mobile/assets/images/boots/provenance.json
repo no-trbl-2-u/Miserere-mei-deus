@@ -1,0 +1,25 @@
+[
+  {
+    "generated_by": "OpenAI ImageGen, directed by the Boots icon prompts brief",
+    "date": "2026-12-30",
+    "tool": "ChatGPT image generation; Pillow raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "source": "https://claude.ai/artifact/N6VZLiPsDSYuRrrWPpdq1Q",
+    "master": "art-department/masters/items/boots/",
+    "post_process": "Trim real-alpha bounding box (alpha > 10), contain in 244 x 244, add 6 px transparent padding, PNG 256 x 256.",
+    "covers": [
+      "boots-sea.png",
+      "boots-pass.png",
+      "boots-quiet.png",
+      "boots-warden.png",
+      "boots-patron.png",
+      "boots-carrier.png",
+      "boots-shepherd.png",
+      "boots-gambler.png",
+      "boots-lamplighter.png"
+    ],
+    "used_by": [
+      "components/exploration/BootsPicture.tsx"
+    ]
+  }
+]
