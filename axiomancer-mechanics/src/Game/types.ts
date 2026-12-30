@@ -6,6 +6,7 @@ import type { EnemySlug } from '../Enemy/enemy.library';
 import type { EliteRewardUpgrade } from '../Combat/combat.rewards';
 import type { Equipment } from '../Items/types';
 
+import type { BootsState } from '../World/boots';
 /**
  * Top-level game state. The root object that aggregates the player,
  * the world, the staged encounter, the quest log, and world flags.
@@ -199,4 +200,10 @@ export interface GameState {
      * nothing is owed, as in every save written before it.
      */
     unpaidAnvil?: UnpaidAnvil;
+    /**
+     * Run-scoped: the worn pair, the pairs left on nodes and the once-a-map uses
+     * spent (`World/boots.ts`). Absent, as in every save written before it, is
+     * the penitent's own boots and nothing left anywhere.
+     */
+    boots?: BootsState;
 }

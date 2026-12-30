@@ -54,6 +54,7 @@ import { generateRunId } from './run-loop';
 import { enemySlugOf } from './defeat-ledger';
 import { bumpFoe, seedFoes } from './foes-ledger';
 import { appendRunLog } from './run-log';
+import { spendBootsUse, swapBoots, wearBoots } from '../World/boots';
 import { advanceStoryBeats } from '../Story/story-so-far';
 import { resolveDeath, freshRunKeepingCharacter, runOverState, createShellPlayer } from './death';
 
@@ -587,6 +588,15 @@ function reduceGame(state: GameState, action: GameAction): GameState {
             if (told.every(id => read.includes(id))) return state;
             return { ...state, codex: { ...state.codex, storyRead: [...new Set([...read, ...told])] } };
         }
+
+        case 'SWAP_BOOTS':
+            return swapBoots(state);
+
+        case 'WEAR_BOOTS':
+            return wearBoots(state, action.payload.pair);
+
+        case 'SPEND_BOOTS_USE':
+            return spendBootsUse(state, action.payload.pair);
 
         case 'UNLOCK_CODEX_ENTRY': {
             const { entryId } = action.payload;
