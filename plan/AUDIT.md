@@ -73,6 +73,20 @@
 
 ## Pending
 
+### [ ] [tests] `node-here-label.test.mjs:14`: The first test checks its own `HERE` constant against hand-written strings; it never reads the walk… (PR #2574 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2574 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2574#issuecomment-8232226483). `axiomancer-mobile/scripts/node-here-label.test.mjs:14`: [tests] The first test checks its own `HERE` constant against hand-written strings; it never reads the walk scripts or the label builder, so a label wording change in `ExplorationNode.tsx` would not fail it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `node-here-label.test.mjs:24`: The ban regex matches only two spellings of the old bug (`/here/i.test`, `/\bhere\b/` or `/here$/`… (PR #2574 review, 2026-12-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2574 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2574#issuecomment-8232226483). `axiomancer-mobile/scripts/node-here-label.test.mjs:24`: [tests] The ban regex matches only two spellings of the old bug (`/here/i.test`, `/\bhere\b/` or `/here$/` would pass), and `src.includes(HERE.source)` passes if the pattern appears anywhere, even in a comment.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `scripts/measured-land.test.mjs`: "the report lands beside rows and a report that reached main during the run" fails on a clean main (iterate, 2026-12-30)
 - category: tests
 - impact: 5
