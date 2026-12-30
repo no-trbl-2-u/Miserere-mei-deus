@@ -73,3 +73,6 @@ export function defeatRowA11yLabel(turn: number, name: string, detail: string, l
     const said = detail ? `${name}, ${detail}` : name;
     return `Turn ${turn}: ${said}. ${lost} VITAE lost, ${left} left.`;
 }
+
+/** The stoop's button on the rock chapel's panel. */
+export const CHAPEL_STOOP_LABEL = 'STOOP TO THE SHOES';

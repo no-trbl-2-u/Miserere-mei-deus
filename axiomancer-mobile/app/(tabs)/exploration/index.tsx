@@ -28,6 +28,7 @@ import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
 import { bootsAsk } from '@/state/presenters/boots.engine';
 import { lookOf } from '@/components/experience/looks';
 import { BAND_BLACK } from '@/components/exploration/wildsInk';
+import { ChapelStoop } from '@/components/exploration/ChapelStoop';
 import { BootsFind } from '@/components/exploration/BootsFind';
 import { useDevSetting } from '@/state/dev/dev-settings';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -422,7 +423,12 @@ export default function ExplorationScreen() {
                         testID="wilds-foot"
                         onLayout={(e) => setFootHeight(e.nativeEvent.layout.height)}
                     >
-                        {selectedOption === null && shutNode === null && <BootsFind />}
+                        {selectedOption === null && shutNode === null && (
+                            <>
+                                <ChapelStoop />
+                                <BootsFind />
+                            </>
+                        )}
                         {foot}
                     </View>
                 </View>
