@@ -46,7 +46,6 @@ export interface Character {
     bonusTurnDice?: number;
     dieUpgradeLevel?: number;
     cardRemovals?: number;
-    /** Effects waiting for the next fight's start, which empties the field. */
     nextFight?: readonly NextFightEffect[];
 }
 

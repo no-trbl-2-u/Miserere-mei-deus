@@ -60,6 +60,7 @@ export function visitChipLine(chip: VisitChip): string {
     const amount = chip.amount ?? 0;
     switch (chip.kind) {
         case 'heal': return copy.visitHealChip(amount);
+        case 'lose-vitae': return copy.visitVitaeLostChip(amount);
         case 'free-card': return copy.visitGainedChip(card);
         case 'remove-card': return copy.visitRemovedChip(card);
         case 'lose-card': return copy.visitLostChip(card);

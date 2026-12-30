@@ -5,7 +5,8 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost } from '..';
+import { createNewGameState } from '../../../Game/game.reducer';
+import { answerRestVisit, pickInRestVisit, rollRestVisit, visitorsFor, type VisitResult, type Visitor, type VisitHost, type VisitorState } from '..';
 
 const ROSTER = visitorsFor('breakwater');
 
@@ -17,6 +18,7 @@ function word(r: VisitResult): string {
     if (r.kind === 'curse-die' || r.kind === 'hone-die') parts.push(r.die);
     if (r.kind === 'remove-card' || r.kind === 'flask') parts.push(r.count);
     if (r.kind === 'upgrade') parts.push(r.choose);
+    if (r.kind === 'lose-vitae') parts.push(r.percent);
     if (r.kind === 'free-card' && r.upgraded) parts.push('upgraded');
     if (r.kind === 'equipment') parts.push(r.slot);
     if (r.kind === 'flask' || r.kind === 'equipment') parts.push(r.price === undefined ? undefined : `@${r.price}`);
@@ -49,19 +51,19 @@ describe('Chapter 1 night visitors', () => {
     it('does what the tables say', () => {
         expect(Object.fromEntries(ROSTER.map(v => [v.id, table(v)]))).toEqual({
             'offering-bearer': [
-                'lose-card / shillings -10',
-                'shillings 25, next-fight vulnerable 25 2',
-                'remove-card 2 / shillings 10',
+                'lose-card / shillings -10 | ',
+                'shillings 25, next-fight vulnerable 25 2 | fight prize(upgrade pick / shillings 10)',
+                'remove-card 2 / shillings 10 | lose-card / shillings -10, upgrade pick / shillings 10',
             ],
             swimmer: [
-                'shillings -20, curse-die heart / curse-die body',
-                'lose-upgrade / curse-die body',
-                'free-card upgraded',
+                'shillings -20, curse-die heart / curse-die body | ',
+                'lose-upgrade / curse-die body | fight prize(shillings 25)',
+                'free-card upgraded | shillings 25, curse-die body / curse-die heart',
             ],
             'door-taker': [
-                'next-fight brittle 3',
-                'upgrade pick / shillings 10',
-                'next-fight thorns 5, hone-die / shillings 5',
+                'next-fight brittle 3 | ',
+                'upgrade pick / shillings 10 | lose-vitae 10, remove-card 1 / shillings -5',
+                'next-fight thorns 5, hone-die / shillings 5 | shillings -8, upgrade random / next-fight thorns 2',
             ],
             'salvage-pedlar': [
                 ' | shillings -4',
@@ -81,6 +83,15 @@ describe('Chapter 1 night visitors', () => {
         });
     });
 
+    it('gives every answer more than one result', () => {
+        for (const v of ROSTER) {
+            for (const answer of Object.values(v.nights[0]!.answers)) {
+                const outcomes = 'results' in answer ? [answer] : answer;
+                expect(new Set(outcomes.map(o => o.results.map(word).join())).size).toBe(2);
+            }
+        }
+    });
+
     it('lets only the common visitors give equipment', () => {
         const givers = ROSTER.filter(v => table(v).some(row => row.includes('equipment')));
         expect(givers.every(v => v.kind === 'common')).toBe(true);
@@ -96,6 +107,30 @@ describe('Chapter 1 night visitors', () => {
             expect(line.split(' ').length).toBeLessThanOrEqual(45);
             expect(line).not.toMatch(/["!;]/);
         }
+    });
+
+    it('runs every answer of every visitor to its end', () => {
+        const base = createNewGameState();
+        const stuck: string[] = [];
+        for (const v of ROSTER) {
+            for (const answer of ['rest', 'attack', 'greet'] as const) {
+                for (let seed = 0; seed < 40; seed++) {
+                    const nodeId = v.kind === 'common' ? 'bw-t4' : v.nodeId;
+                    const open = { visitorId: v.id, nodeId, night: 0, seed, healAmount: 5, price: 0 };
+                    const visitors: VisitorState = { met: [], nights: 1, villageNights: {}, boots: [], open };
+                    let state = answerRestVisit({ ...base, visitors }, ROSTER, answer);
+                    for (let i = 0; i < 6; i++) {
+                        const ask = state.visitors?.open?.answered?.ask;
+                        if (!ask) break;
+                        const pick = ask.cardIds ? { cardId: ask.cardIds[0] } : ask.dice ? { die: ask.dice[0] } : { skip: true };
+                        state = pickInRestVisit(state, ROSTER, pick);
+                    }
+                    const waiting = state.visitors?.open?.answered?.waiting;
+                    if (waiting === undefined || waiting.length > 0) stuck.push(`${v.id} ${answer} ${seed}`);
+                }
+            }
+        }
+        expect(stuck).toEqual([]);
     });
 
     it('draws a common visitor in a village whose own visitor is not written', () => {

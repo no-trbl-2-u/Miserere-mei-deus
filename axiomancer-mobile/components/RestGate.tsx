@@ -1,6 +1,7 @@
 import { useEffect, useRef } from 'react';
 import { useRouter } from '@/lib/platform/router';
 
+import { useInCombatFlag } from '@/state/combat-mode';
 import { useGameState } from '@/state/GameStoreProvider';
 import { selectHasActiveRest } from '@/state/presenters/rest.engine';
 import { selectHasOpenVisit } from '@/state/presenters/visit.engine';
@@ -14,7 +15,10 @@ import { selectHasOpenVisit } from '@/state/presenters/visit.engine';
  */
 export function RestGate() {
     const resting = useGameState(selectHasActiveRest);
-    const visited = useGameState(selectHasOpenVisit);
+    // A night fight's prize can ask for a pick: it waits for the fight's screen
+    // to be left.
+    const fighting = useInCombatFlag();
+    const visited = useGameState(selectHasOpenVisit) && !fighting;
     const hasRest = resting || visited;
     const router = useRouter();
 

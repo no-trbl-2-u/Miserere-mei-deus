@@ -17,9 +17,11 @@ import {
     cancelRestChoiceUpgrade as engineCancelUpgrade,
     chooseRestChoiceOffer as engineChooseOffer,
     claimRestChoiceOutcome as engineClaim,
+    closeRestVisit,
     createRestChoiceSession,
     DEFAULT_REST_SHELTER,
     mendHazardScar,
+    openRestVisit,
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
@@ -115,7 +117,9 @@ export function chooseRestChoiceOfferAction(
     const s = slice.session;
     if (!s) return;
     const session = engineChooseOffer(s, offer);
-    if (undisturbed || session.phase !== 'outcome' || session.outcome?.chosen !== 'rest') {
+    const open = (store.getState() as unknown as GameState).visitors?.open;
+    // A visit already open is the claim's to settle, not a new night.
+    if (open || undisturbed || session.phase !== 'outcome' || session.outcome?.chosen !== 'rest') {
         setSession(store, session);
         return;
     }
@@ -187,9 +191,13 @@ const NOOP_CLAIM: ClaimRestChoiceResult = Object.freeze({
  * leaves it set. Arriving at the rest and leaving before the claim brings back
  * nothing: the claim is the trigger.
  *
- * With `visitors.open` set someone came: there is no heal here, `dying`
- * stays (the answer settles both), and the session stays in the slice for
- * the dawn.
+ * With `night.visitors.open` set someone has just come: there is no heal here,
+ * `dying` stays (the answer settles both), and the session stays in the slice
+ * for the dawn.
+ *
+ * A visit already open when the night is claimed has had its heal and its
+ * `dying` settled by the answer, so the claim gives neither, and closes the
+ * visit in the same write. Unanswered, the night cannot be claimed.
  */
 function settleNight(
     store: AppStore,
@@ -200,8 +208,13 @@ function settleNight(
     const outcome = s.outcome!;
     const state = store.getState() as unknown as GameState;
     let player: Character = state.player;
-    const visited = night.visitors?.open !== undefined;
+    const visitor = night.visitors?.open !== undefined;
+    const already = state.visitors?.open;
+    const visited = visitor || already !== undefined;
     const heals = night.chosen === 'rest' && !visited;
+
+    const roster = visitorsFor(state.world.currentMap.name);
+    if (already && !already.answered && openRestVisit(state, roster)) return NOOP_CLAIM;
 
     // An `upgrade` swaps exactly one owned copy for its upgraded id; the
     // other copies stay as they were.
@@ -235,7 +248,8 @@ function settleNight(
         // set() merges.
         ...(heals ? { dying: undefined } : {}),
         ...(night.visitors ? { visitors: night.visitors } : {}),
-        rest: visited ? { session: s, night: { eliteReturns } } : EMPTY_REST_SLICE,
+        ...(already ? { visitors: closeRestVisit(state, roster).visitors } : {}),
+        rest: visitor ? { session: s, night: { eliteReturns } } : EMPTY_REST_SLICE,
     } as never);
 
     try {
