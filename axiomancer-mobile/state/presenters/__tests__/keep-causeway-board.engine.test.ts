@@ -13,7 +13,7 @@ import {
     ENEMY_REGISTRY, getThreatSequence, payTheToll, rollEncounterDice, type CombatEncounterState, type StateFixture,
 } from '@mechanics';
 
-import { buildCombatViewModel, effectChipA11y, TOLL_COPY } from '../combat-encounter.engine';
+import { buildCombatViewModel, effectChipA11y, revealDangers, TOLL_COPY } from '../combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 
 const DECK = ['grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-ward'];
@@ -151,5 +151,15 @@ describe('the Toll-Keeper keeps its TOLL on the board, staged directly (EN3b, EN
         expect(effects.length).toBeGreaterThan(0);
         expect(chipOf(s, 'enemy-counter-toll-owed')).toBeDefined();
         expect(chipOf(s, 'enemy-counter-distrained')).toBeDefined();
+    });
+});
+
+describe('a seen DANGER on the fight-or-flee screen', () => {
+    it('prints the hit it will deal', () => {
+        const s = fightAt('enemy-tide-gate');
+        const dealt = s.threatPhases.find((p) => p.enemyMove?.name === 'The Gate Opens')!
+            .threatAction.effects.find((e) => e.damage !== undefined)!.damage;
+        const line = revealDangers(s, new Set(['The Gate Opens']))!.find((d) => d.name === 'The Gate Opens')!.line;
+        expect(line).toContain(`TIDE to 0 and ${dealt} damage`);
     });
 });

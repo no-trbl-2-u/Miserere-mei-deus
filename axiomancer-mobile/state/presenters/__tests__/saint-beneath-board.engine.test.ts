@@ -29,8 +29,9 @@ describe('the Saint Beneath at the door', () => {
     it('reveals one unseen line per DANGER, then the move once seen', () => {
         const s = door();
         expect(revealDangers(s, NO_DANGERS_SEEN)?.map((d) => d.line)).toEqual([UNSEEN_DANGER_LINE, UNSEEN_DANGER_LINE, UNSEEN_DANGER_LINE]);
+        // Its numbers at the Saint's level, the ones it deals; its library line is written at level 2.
         const seen = revealDangers(s, new Set(['Pull Under']))!;
-        expect(seen[2]!.line).toBe('Pull Under: 32 damage. If you are under half VITAE: 48 damage, and it HEALs 12.');
+        expect(seen[2]!.line).toBe('Pull Under: 52 damage. If you are under half VITAE: 78 damage, and it HEALs 20.');
         expect(seen[0]!.line).toBe(UNSEEN_DANGER_LINE);
     });
 
