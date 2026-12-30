@@ -853,7 +853,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
         neighboursOf,
     );
 
-    const boots = bootsMarks(state, mapName);
+    const boots = bootsMarks(state, mapName, new Set([...spent, currentNodeId]));
     const everyKind = mapShowsEveryStop(state);
 
     const nodes: ExplorationNode[] = def.nodes.map((eng) => {
