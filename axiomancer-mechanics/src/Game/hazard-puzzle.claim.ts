@@ -18,6 +18,8 @@ import type { HazardPuzzleOutcome } from '../World/Hazard/puzzle/hazard-puzzle.o
 import { HAZARD_SCAR_FLAG_PREFIX } from '../World/Hazard/hazard-scar';
 import { grantItem } from '../Items/item-grant';
 import { gameReducer } from './game.reducer';
+import { spendBootsUse } from '../World/boots';
+import { hazardPuzzleOutcomeInBoots } from '../World/boots-stops';
 import type { GameState } from './types';
 
 /** Max VITAE a scar never pushes below (the live hazard claim's floor). */
@@ -25,6 +27,8 @@ const MIN_MAX_VITAE = 5;
 
 export interface HazardPuzzleClaim {
     state: GameState;
+    /** The outcome as claimed: the worn boots can take its cost and its XP. */
+    outcome: HazardPuzzleOutcome;
     /** VITAE actually lost, after the floor of 1. */
     vitaeLost: number;
     /** Max VITAE actually taken by the scar, after the floor; the flag's suffix. */
@@ -33,8 +37,10 @@ export interface HazardPuzzleClaim {
     lethal: boolean;
 }
 
-export function claimHazardPuzzleOutcome(state: GameState, outcome: HazardPuzzleOutcome): HazardPuzzleClaim {
-    let next = gameReducer(state, { type: 'GRANT_XP', payload: { amount: outcome.xp } });
+export function claimHazardPuzzleOutcome(state: GameState, resolved: HazardPuzzleOutcome): HazardPuzzleClaim {
+    const { outcome, spared } = hazardPuzzleOutcomeInBoots(state, resolved);
+    const booted = spared ? spendBootsUse(state, 'pass') : state;
+    let next = gameReducer(booted, { type: 'GRANT_XP', payload: { amount: outcome.xp } });
 
     let player = next.player;
     for (const item of outcome.items) {
@@ -56,5 +62,5 @@ export function claimHazardPuzzleOutcome(state: GameState, outcome: HazardPuzzle
     const flags = scarApplied > 0 ? [...next.flags, `${HAZARD_SCAR_FLAG_PREFIX}${scarApplied}`] : next.flags;
     next = { ...next, player, flags };
 
-    return { state: next, vitaeLost, scarApplied, lethal: nominal <= 0 };
+    return { state: next, outcome, vitaeLost, scarApplied, lethal: nominal <= 0 };
 }

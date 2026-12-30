@@ -79,6 +79,7 @@ const mockRewardsVM: HazardRewardsVM = {
     ],
     offerSubLabel: 'Choose one card',
     canSkip: true,
+    sparedNote: null,
     reserveNote: '+2 VITAE — unspent dice',
     penaltyNote: null,
 };

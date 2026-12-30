@@ -3278,6 +3278,18 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Game",
+      "file": "axiomancer-mechanics/src/World/boots-road.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Game",
+      "file": "axiomancer-mechanics/src/World/boots-stops.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Game",
       "file": "axiomancer-mechanics/src/World/boots-trades.ts"
     },
     {
@@ -6141,6 +6153,12 @@
       "from": "route:combat-encounter",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx"
     },
     {
       "kind": "coupling",

@@ -14,8 +14,9 @@
 //
 // `scope` prints the line ranges and writes `count=<workspaces>` to
 // `$GITHUB_OUTPUT`, so the job installs dependencies only when there is
-// something to mutate. A workspace reached with under two minutes of budget
-// left is skipped and says so.
+// something to mutate. A very large app file runs on its own, after the rest
+// (`splitHeavy`), so its slow suites cost no other file its score. A run
+// reached with under two minutes of budget left is skipped and says so.
 
 import { execFileSync } from 'node:child_process'
 import { appendFileSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
@@ -23,7 +24,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-import { PR_SCOPES, parseChangedLines, rangeConfigSource, renderPrReport, scopeChangedLines } from './mutation-lib.mjs'
+import { PR_SCOPES, parseChangedLines, rangeConfigSource, renderPrReport, scopeChangedLines, splitHeavy } from './mutation-lib.mjs'
 import { closeWorktree, openWorktree, runTarget } from './mutation.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
@@ -38,7 +39,8 @@ const git = (args) => execFileSync('git', args, { cwd: ROOT, encoding: 'utf8', m
 
 function scopeOf(base, head) {
   const diff = git(['diff', '--no-color', '--unified=0', `${base}...${head}`, '--', ...PR_SCOPES.map((s) => s.cwd)])
-  return scopeChangedLines(parseChangedLines(diff))
+  const sizeOf = (path) => Number(git(['cat-file', '-s', `${head}:${path}`]))
+  return splitHeavy(scopeChangedLines(parseChangedLines(diff)), sizeOf)
 }
 
 /** A config file that is the workspace's EV1c config with `mutate` replaced. */
