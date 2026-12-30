@@ -17,6 +17,18 @@ const BACK_H = 44;
 /** The button's inset when it stands beside the card. */
 export const SIDE_EDGE = 6;
 
+/**
+ * Where the button stands beside the card being paid for: the wider of the two gaps, the left one on a tie.
+ * `card` and `box` share one origin; `left` is from the box's own edge.
+ */
+export function besideCard(card: { x: number; width: number }, box: { x: number; width: number }): { left: number; width: number } {
+    const before = card.x - box.x;
+    const after = box.width - before - card.width;
+    return before >= after
+        ? { left: SIDE_EDGE, width: before - SIDE_EDGE * 2 }
+        : { left: box.width - after + SIDE_EDGE, width: after - SIDE_EDGE * 2 };
+}
+
 export function DiscardPrompt({ title, playedName, top, side, onBack }: {
     title: string;
     playedName: string;
@@ -25,7 +37,7 @@ export function DiscardPrompt({ title, playedName, top, side, onBack }: {
     /** A short screen has no room for the button over the card being paid for:
      *  it goes beside that card, at this place in the same box. Never wider
      *  than that place, so a narrow one wraps its words and leaves the card clear. */
-    side: { top: number; width: number } | null;
+    side: { top: number; left: number; width: number } | null;
     onBack: () => void;
 }) {
     const styles = useStyles();
@@ -42,7 +54,7 @@ export function DiscardPrompt({ title, playedName, top, side, onBack }: {
             <Text style={[styles.title, { top }]} accessibilityRole="header" testID="combat-discard-title" numberOfLines={1}>{title}</Text>
             <Pressable
                 onPress={onBack}
-                style={[styles.back, side ? { left: SIDE_EDGE, width: side.width, minWidth: 0, top: side.top } : { alignSelf: 'center', top: top + DISCARD_PROMPT_H - BACK_H }]}
+                style={[styles.back, side ? { left: side.left, width: side.width, minWidth: 0, top: side.top } : { alignSelf: 'center', top: top + DISCARD_PROMPT_H - BACK_H }]}
                 testID="combat-discard-back" accessibilityRole="button" accessibilityLabel={DISCARD_PICK_COPY.back}
             >
                 <Text style={styles.backText}>{DISCARD_PICK_COPY.back}</Text>
