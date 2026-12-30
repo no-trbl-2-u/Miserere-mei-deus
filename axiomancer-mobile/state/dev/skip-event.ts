@@ -580,7 +580,7 @@ function skipHazard(store: AppStore, actions: SkipEventActions, nodeId: string |
 /** The free REST offer, claimed. An upgrade already in progress upgrades the first offered card. */
 function skipRest(store: AppStore, nodeId: string | null): SkipEventResult {
     const session = store.getState().rest.session;
-    if (session?.phase === 'offer') chooseRestChoiceOfferAction(store, 'rest');
+    if (session?.phase === 'offer') chooseRestChoiceOfferAction(store, 'rest', { undisturbed: true });
     else if (session?.phase === 'upgrade-pick') {
         const first = session.upgradableCardIds[0];
         if (first) pickRestChoiceUpgradeAction(store, first);
