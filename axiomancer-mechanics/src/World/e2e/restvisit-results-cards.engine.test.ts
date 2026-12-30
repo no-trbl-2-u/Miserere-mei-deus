@@ -155,6 +155,29 @@ describe('upgrades', () => {
     });
 });
 
+describe('two results in one answer', () => {
+    it('loses a random card, then asks which card to upgrade', () => {
+        const { roster, state } = visit(
+            [{ kind: 'lose-card' }, { kind: 'upgrade', choose: 'pick' }],
+            { deck: greys(11) },
+        );
+        expect(deckOf(state)).toHaveLength(10);
+        expect(answeredOf(state).ask!.kind).toBe('upgrade');
+        const done = pick(roster, state, { cardId: GREY });
+        expect(answeredOf(done).chips.map(c => c.kind)).toEqual(['lose-card', 'upgrade']);
+        expect(answeredOf(done).waiting).toEqual([]);
+    });
+
+    it('takes shillings, then upgrades a random card', () => {
+        const { state } = visit(
+            [{ kind: 'shillings', amount: -8 }, { kind: 'upgrade', choose: 'random' }],
+            { deck: greys(10), currency: 8 },
+        );
+        expect(state.player.currency).toBe(0);
+        expect(answeredOf(state).chips.map(c => c.kind)).toEqual(['shillings', 'upgrade']);
+    });
+});
+
 describe('shillings', () => {
     it('gains them, and loses them down to 0 with a chip for what was taken', () => {
         expect(visit([{ kind: 'shillings', amount: 25 }], { deck: greys(10) }).state.player.currency).toBe(25);
