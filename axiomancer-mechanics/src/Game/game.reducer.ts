@@ -58,6 +58,7 @@ import { bumpFoe, seedFoes } from './foes-ledger';
 import { appendRunLog } from './run-log';
 import { spendBootsUse, swapBoots, wearBoots } from '../World/boots';
 import { payWageForfeit, restByWardenBoots, wageForfeit } from '../World/boots-stops';
+import { walkPast } from '../World/boots-road';
 import { advanceStoryBeats } from '../Story/story-so-far';
 import { resolveDeath, freshRunKeepingCharacter, runOverState, createShellPlayer } from './death';
 
@@ -613,6 +614,8 @@ function reduceGame(state: GameState, action: GameAction): GameState {
 
         case 'WARDEN_BOOTS_REST':
             return restByWardenBoots(state);
+        case 'WALK_PAST':
+            return walkPast(state);
 
         case 'UNLOCK_CODEX_ENTRY': {
             const { entryId } = action.payload;

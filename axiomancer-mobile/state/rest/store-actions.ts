@@ -14,12 +14,14 @@ import type { GameState } from '@mechanics';
 
 import {
     buildCombatDeck,
+    campUpgradeBarred,
     cancelRestChoiceUpgrade as engineCancelUpgrade,
     chooseRestChoiceOffer as engineChooseOffer,
     claimRestChoiceOutcome as engineClaim,
     createRestChoiceSession,
     DEFAULT_REST_SHELTER,
     mendHazardScar,
+    payCampPrice,
     pickRestChoiceUpgrade as engineUpgrade,
     replaceCard,
     respawnElites,
@@ -92,6 +94,7 @@ export function beginRestAction(store: AppStore, options: BeginRestOptions = {})
         deckCardIds: buildCombatDeck(player),
         description: options.description,
         dream: options.dream,
+        upgradeBarred: campUpgradeBarred(state),
     });
     store.setState({ rest: { session, arrival: options.arrival ?? null } });
     return true;
@@ -254,6 +257,8 @@ function settleNight(
         // set() merges.
         ...(heals ? { dying: undefined } : {}),
         ...(night.visitors ? { visitors: night.visitors } : {}),
+        // A camp taken is the Sea Boots' price paid, whichever offer it was.
+        ...(campUpgradeBarred(state) ? { boots: payCampPrice(state).boots } : {}),
         rest: visited ? { session: s, night: { eliteReturns } } : EMPTY_REST_SLICE,
     } as never);
 

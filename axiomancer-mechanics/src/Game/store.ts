@@ -91,6 +91,7 @@ const DURABLE_ACTIONS: ReadonlySet<GameAction['type']> = new Set<GameAction['typ
     'WEAR_BOOTS',
     'SPEND_BOOTS_USE', // A spent use stays spent across a reload.
     'WARDEN_BOOTS_REST', // The use, the price and the camp's owed arrival survive a reload.
+    'WALK_PAST', // So does a fight walked past.
 ]);
 
 /**
@@ -212,6 +213,8 @@ export interface GameActions {
     spendBootsUse: (pair: BootsPairId) => void;
     /** The Warden's Boots: opens the used camp underfoot again. */
     restByWardenBoots: () => void;
+    /** The Sea Boots walk past the fight underfoot (`World/boots-road.ts`). */
+    walkPast: () => void;
     // ── Codex ────────────────────────────────────────────────────────────────
     /**
      * Append a codex entry id to `state.codex.unlockedEntries`
@@ -560,6 +563,9 @@ export function createGameStore(
 
             restByWardenBoots() {
                 dispatch({ type: 'WARDEN_BOOTS_REST' });
+            },
+            walkPast() {
+                dispatch({ type: 'WALK_PAST' });
             },
 
             // ── Codex ────────────────────────────────────────────────────────
