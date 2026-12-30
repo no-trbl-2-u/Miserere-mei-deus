@@ -861,7 +861,8 @@ swapping does not refill it. Every new run drops the record; a save without it
 wears its own boots.
 
 The nine pairs are data (`BOOTS_PAIRS`). None is `laid` yet, so none can be
-come by in play. Three are read by the rules (`World/boots-stops.ts`):
+come by in play. The rules of five are built (`World/boots-stops.ts`,
+`World/boots-road.ts`):
 
 - **Pass Boots.** Once a map a failed hazard costs nothing: on the three-round
   board a `failure` loses its route penalty and consequences (VITAE, scar,
@@ -873,6 +874,13 @@ come by in play. Three are read by the rules (`World/boots-stops.ts`):
   felled, even after the boots come off (`boots.unpaidWins`).
 - **Patron's Boots.** With `PATRON_BOOTS_FEE` in the purse a cache offers both
   its sides for that fee beside the usual two; short of it, one.
+- **Sea Boots:** once a map, `walkPast` answers a normal fight's arrival
+  without a retreat (never an elite, a lord or a node that holds its road). It
+  pays nothing and can be fought by walking back in; the next camp offers no
+  upgrade. No screen offers it yet.
+- **Shepherd's Boots:** the map shows every stop's kind, the fight reveal names
+  the foe UNKNOWN, and every intent reads UNKNOWN. The fight's own board names
+  the foe.
 
 No other pair's benefit or price is read by any rule.
 

@@ -118,6 +118,8 @@ export interface BootsState {
     used: readonly string[];
     /** Won fights that pay no wage (the Warden's price). */
     unpaidWins?: number;
+    /** The Sea Boots' price is still owed: the next camp offers no upgrade. */
+    campOwed?: boolean;
 }
 
 /** A pair standing on a node. */

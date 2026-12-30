@@ -320,6 +320,11 @@ export {
     passBootsCanSpare, hazardPaysXp, hazardOutcomeInBoots, hazardPuzzleOutcomeInBoots,
     wardenBootsCanRest, restByWardenBoots, wageForfeit, patronBootsFee,
 } from './World/boots-stops';
+export {
+    walkPastTerms, canWalkPast, walkPast, campUpgradeBarred, payCampPrice,
+    mapShowsEveryStop, foeUnread,
+} from './World/boots-road';
+export type { WalkPastTerms } from './World/boots-road';
 export type {
     BootsPairId, BootsId, BootsPair, BootsSource, BootsVisitor, BootsState, StandingBoots,
 } from './World/boots';

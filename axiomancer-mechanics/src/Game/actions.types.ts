@@ -95,4 +95,6 @@ export type GameAction =
     /** Spends this map's use of the worn pair (`spendBootsUse`). */
     | { type: 'SPEND_BOOTS_USE'; payload: { pair: BootsPairId } }
     /** Opens the used camp underfoot again (`restByWardenBoots`). */
-    | { type: 'WARDEN_BOOTS_REST' };
+    | { type: 'WARDEN_BOOTS_REST' }
+    /** The Sea Boots walk past the fight underfoot (`walkPast`). */
+    | { type: 'WALK_PAST' };
