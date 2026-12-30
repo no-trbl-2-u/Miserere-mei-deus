@@ -156,8 +156,10 @@ export interface OpenVisit {
 export interface VisitFight {
     foe: EnemySlug;
     level: number;
-    /** The night it came from. */
+    /** The night it came from, and the answer that started it. */
     visit: OpenVisit;
+    answer: VisitAnswerId;
+    outcomeId: string;
     /** The visitor's own reward, paid at the win on top of the usual ones. */
     prize?: VisitResult;
 }
