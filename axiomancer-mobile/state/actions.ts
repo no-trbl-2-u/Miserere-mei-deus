@@ -99,6 +99,7 @@ import {
     cancelRestChoiceUpgradeAction,
     chooseRestChoiceOfferAction,
     claimRestChoiceOutcomeAction,
+    openWardenCampAction,
     pickRestChoiceUpgradeAction,
     type BeginRestOptions,
     type ClaimRestChoiceResult,
@@ -107,6 +108,7 @@ import {
     beginLootCacheChoiceAction,
     chooseLootCacheChoiceOfferAction,
     claimLootCacheChoiceOutcomeAction,
+    takeBothLootCacheOffersAction,
     type BeginLootCacheChoiceOptions,
     type ClaimLootCacheChoiceResult,
 } from './cache/store-actions';
@@ -454,6 +456,8 @@ export interface AppActions {
      * boss encounters never surface it.
      */
     fleeEncounter: () => void;
+    /** The Sea Boots walk past the fight underfoot (engine `walkPast`). */
+    walkPast: () => void;
     /** Clear the pending event without dispatching any engine call. */
     dismissEvent: () => void;
     /**
@@ -510,7 +514,7 @@ export interface AppActions {
     /** A puzzle hazard node (HP6c): one board move while its round is open. */
     moveHazardPuzzleNode: (move: (session: HazardPuzzleSession) => HazardPuzzleSession) => void;
     /** A puzzle hazard node: CONFIRM (or the clock out) resolves and claims the round. */
-    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number }) => ClaimHazardPuzzleResult | null;
+    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number; spare?: boolean }) => ClaimHazardPuzzleResult | null;
     /** A puzzle hazard node: the outcome panel's DONE closes the board. */
     leaveHazardPuzzleNode: () => void;
     /** A puzzle hazard node: the `noisy-greedy` bot plays the round and claims it (run driver, dev skip). */
@@ -587,6 +591,10 @@ export interface AppActions {
     chooseLootCacheChoiceOffer: (offer: LootCacheChoiceOfferId) => void;
     /** Confirm the ledger; applies the grant (if any) and persists. */
     claimLootCacheChoiceOutcome: () => ClaimLootCacheChoiceResult;
+    /** The Patron's Boots: both of the cache's offers, for their fee. */
+    takeBothLootCacheOffers: () => void;
+    /** The Warden's Boots: opens the used camp underfoot. False when they cannot. */
+    restByWardenBoots: () => boolean;
 
     // -----------------------------------------------------------------
     // Blacksmith encounter ("The Anvil" — see state/blacksmith/). Phase
@@ -962,6 +970,10 @@ export function createAppActions(store: AppStore): AppActions {
             resolveCurrentMapEventAction(store, sourceNodeType, staged),
         pickEventChoice: (choiceId) => pickEventChoiceAction(store, choiceId),
         fleeEncounter: () => fleeEncounterAction(store),
+        walkPast: () => {
+            (store.getState() as unknown as { walkPast: () => void }).walkPast();
+            clearEventSlice(store);
+        },
         dismissEvent: () => dismissEventAction(store),
         continueToNode: () => continueToNodeAction(store),
         beginHazard: (options) => beginHazardAction(store, options),
@@ -1019,6 +1031,7 @@ export function createAppActions(store: AppStore): AppActions {
         pickRestChoiceUpgrade: (cardId) => pickRestChoiceUpgradeAction(store, cardId),
         cancelRestChoiceUpgrade: () => cancelRestChoiceUpgradeAction(store),
         claimRestOutcome: () => claimRestChoiceOutcomeAction(store),
+        restByWardenBoots: () => openWardenCampAction(store) && resolveCurrentMapEventAction(store),
         acceptQuestStep: () => acceptQuestStepAction(store),
         turnInQuestStep: () => turnInQuestStepAction(store),
         closeQuest: () => closeQuestAction(store),
@@ -1033,6 +1046,7 @@ export function createAppActions(store: AppStore): AppActions {
         beginLootCacheChoice: (options) => beginLootCacheChoiceAction(store, options),
         chooseLootCacheChoiceOffer: (offer) => chooseLootCacheChoiceOfferAction(store, offer),
         claimLootCacheChoiceOutcome: () => claimLootCacheChoiceOutcomeAction(store),
+        takeBothLootCacheOffers: () => takeBothLootCacheOffersAction(store),
         beginBlacksmith: (options) => beginBlacksmithAction(store, options),
         startBlacksmithForging: () => startBlacksmithForgingAction(store),
         honeBlacksmith: (color) => honeBlacksmithAction(store, color),

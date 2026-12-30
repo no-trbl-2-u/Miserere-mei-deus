@@ -123,7 +123,7 @@ export function settledEliteNodes(world: WorldState): SettledEliteNode[] {
 }
 
 /** Un-spends `nodes` on one map and re-syncs its move lists. */
-function unspend(map: MapState, nodes: ReadonlySet<NodeId>): MapState {
+export function unspendNodes(map: MapState, nodes: ReadonlySet<NodeId>): MapState {
     const cleared: MapState = {
         ...map,
         completedNodes: map.completedNodes.filter(id => !nodes.has(id)),
@@ -158,13 +158,13 @@ export function respawnElites(world: WorldState): RespawnElitesResult {
         byMap.set(s.map, set);
     }
     const currentNodes = byMap.get(world.currentMap.name);
-    const currentMap = currentNodes ? unspend(world.currentMap, currentNodes) : world.currentMap;
+    const currentMap = currentNodes ? unspendNodes(world.currentMap, currentNodes) : world.currentMap;
     let mapStates = world.mapStates;
     for (const [name, nodes] of byMap) {
         if (name === world.currentMap.name) continue;
         const departed = mapStates?.[name];
         if (!departed) continue;
-        mapStates = { ...mapStates, [name]: unspend(departed, nodes) };
+        mapStates = { ...mapStates, [name]: unspendNodes(departed, nodes) };
     }
     return {
         world: { ...world, currentMap, mapStates },

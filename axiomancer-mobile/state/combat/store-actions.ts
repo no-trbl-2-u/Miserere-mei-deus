@@ -26,6 +26,7 @@ import {
     type Equipment,
     type GameState,
     type OwedCardReward,
+    gamblerRethrow,
     type SpareReward,
     type WorldState,
 } from '@mechanics';
@@ -177,7 +178,7 @@ export function rollCombatRewardAction(
         const node = eliteFightNode(game.world);
         const upgradeTaken = node !== null && isEliteUpgradeTaken(game.world, node);
         const upgrade = upgradeTaken ? null : elite.upgrade;
-        openDraft(store, { offers: elite.cards, upgrade });
+        openDraft(store, { offers: elite.cards, upgrade, elite: true });
         return elite.cards;
     }
     const offers = rollCombatCardRewards(player, Math.random, COMBAT_REWARD_OFFER_COUNT);
@@ -186,10 +187,30 @@ export function rollCombatRewardAction(
     return offers;
 }
 
-/** Opens a rolled draft and saves it as owed; a draft with nothing in it owes nothing. */
-function openDraft(store: AppStore, draft: OwedCardReward): void {
+/**
+ * The Gambler's Boots: throws the open draft's cards back for the engine's new
+ * offer. The spent use and the new offer are saved in one write, so a reload
+ * gives neither the old cards nor the use back. False when it cannot be used.
+ */
+export function rethrowCombatRewardAction(store: AppStore): boolean {
+    const slice = store.getState().combatReward;
+    if (!slice || slice.claimed) return false;
+    const thrown = gamblerRethrow(store.getState() as unknown as GameState, slice, Math.random);
+    if (!thrown) return false;
+    const { offers } = thrown;
+    const laneLine = rewardLaneLine(thrown.state.player, offers);
+    openDraft(store, { offers, upgrade: null, laneLine }, { boots: thrown.state.boots });
+    return true;
+}
+
+/**
+ * Opens a rolled draft and saves it as owed; a draft with nothing in it owes
+ * nothing. `extra` is game state written in the same step.
+ */
+function openDraft(store: AppStore, draft: OwedCardReward, extra: Partial<GameState> = {}): void {
     const owed = draft.offers.length > 0 || draft.upgrade !== null;
     store.setState({
+        ...extra,
         combatReward: { ...draft, claimed: false },
         owedCardReward: owed ? draft : undefined,
     } as never);
@@ -206,8 +227,8 @@ export function reopenOwedRewardAction(store: AppStore): 'cards' | 'relic' | nul
     const owed = game.owedCardReward;
     if (!owed) return null;
     if (owed.offers.length > 0 || owed.upgrade) {
-        const { offers, upgrade, laneLine } = owed;
-        store.setState({ combatReward: { offers, claimed: false, upgrade, laneLine: laneLine ?? null } } as never);
+        const { offers, upgrade, laneLine, elite } = owed;
+        store.setState({ combatReward: { offers, claimed: false, upgrade, laneLine: laneLine ?? null, ...(elite ? { elite } : {}) } } as never);
         return 'cards';
     }
     const drop = owed.relicDrop;
