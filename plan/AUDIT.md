@@ -21,6 +21,7 @@
 - ease: 6
 - detail: run 52478761163 (job 162349773729) on #2502 had a `pass` verdict and a green tree check, then `gh pr merge` failed with "Base branch was modified. Review and try the merge again." because another PR merged in the same minute. The PR stayed open until a session re-ran the failed job by hand.
 - next: in the merge step, retry `gh pr merge` a few times on that message only, keeping `--match-head-commit`; it is a pipeline file, so T merges that PR.
+- note 2026-12-30: looked at and left open: a pipeline file (the review merge job), so the change waits on T's merge and T's word; the step still has only the unstable/clean retry
 
 ### [ ] [a11y] `HazardBoard.tsx`: scrolling the play area against a card drag is unproven on a device (PR #2499, 2026-12-29)
 - category: a11y
@@ -28,6 +29,7 @@
 - ease: 4
 - detail: #2499 made the hazard play area scroll when its cards do not fit; a 5th card is reached only by scrolling. The staged-card pan (`minDistance(10)`) is not tied to that ScrollView, so a vertical swipe that starts on a card may drag it instead of scrolling. Only the web build was run. A loose drop also counts cards scrolled out of view as takers.
 - next: `/iterate`: check the swipe on a native device or a gesture-level test, then tie the pan to the scroll view if the card wins.
+- note 2026-12-30: looked at and left open: needs a native device or a gesture-level harness; not reproducible on the web build
 
 ### [x] [MED] The draft screen's lane line has no test from the store to the screen (review of #2122, 320.2)
 - category: review-finding
@@ -331,6 +333,7 @@
 - impact: 5
 - ease: 3
 - next: T's call, a measurement and not a gate; change no number without T. THORNS now drops only when hit, so it holds through the Saint Beneath's two ordinary moves that do not attack. The plain elementalist bot went 162 to 214 clears in 300 (seed 1): its THORNS damage to that boss went from 15,153 to 35,019. BRITTLE alone clears 168, THORNS alone 215 (#2497 body). Raise it with 346.14's report.
+- note 2026-12-30: looked at and left open: T's call, a measurement; no number moves without T
 
 ### [x] [LOW] Comments still give BRINE's old timing, and the narrative extract still says BRINE (review of #2497, 346.7)
 - category: docs
@@ -360,6 +363,7 @@
 - ease: 5
 - detail: #2491 takes the lesser of the commit age and `updatedAt` because `gh pr list` has no push time. A comment or label also moves `updatedAt`, so such a PR waits for the next scan.
 - next: T: accept by merging #2491, or ask for a push-time source.
+- note 2026-12-30: looked at and left open: waits on T to accept #2491 or name a push-time source
 
 ### [x] [tests] `character-altarpiece.test.tsx:83`: Wrap test passes on the parent (could-not-fail); it pins existing style values and never measures… (PR #2484 review, 2026-12-29)
 - category: tests
@@ -2704,6 +2708,7 @@
 - ease: 7
 - detail: `tickMercy`, `healsPlus` and `nextHealRadiance` lost their last card in #2202, and `triggerStorm` loses its last with the Elementalist's voted lines (323). They keep their engine code and tests.
 - next: after 321.13 settles the families' lines, delete the ones still unused, with their tests.
+- note 2026-12-30: looked at and left open: 321.13 is still open, so the families' lines are not settled; the four verbs still sit in the free-line text tables and card-rules, and deleting them now would pre-empt that chunk
 
 ### [x] [contract] Two review-pipeline gaps: a merge-job race, and no checks on a stacked PR (session ccfe163b, 2026-12-24)
 - category: contract
@@ -2745,6 +2750,7 @@
 - ease: 5
 - detail: (1) the pick `Pressable` sits inside the hand card's `GestureDetector`, which stays attached while a choice is open, and the lifted cards stand outside the dock's bounds, so a native touch may not land; only the web build was run. (2) The spread is measured once when the choice opens, so a resize or rotation leaves the lifted cards off-centre until it closes. (3) `minWidth: 116` on "Take it back" (`DiscardPicker.tsx`) overlaps the staged card when the content is under about 336 px wide.
 - next: 346.15 is T's phone pass: check that one touch on a lifted card discards it. If it does not, detach the gesture while a choice is open. Then measure again on a width change.
+- note 2026-12-30: looked at and left open: waits on T's phone pass (346.15); the web build cannot show the native touch
 
 ### [ ] [rules] A RETRIEVE can hand back a Barnacle you discarded (#2495 review LOW, 2026-12-29)
 - category: rules
@@ -2752,5 +2758,6 @@
 - ease: 7
 - detail: `retrieve()` in `combat.card-program.ts` picks at random from the whole discard pile, and since 346.8 a Barnacle can be in it. Neither spec 346 nor the PR says whether RETRIEVE should skip it.
 - next: [loop-call] kept as it is, since a discarded Barnacle can be drawn again anyway. If T says skip it, filter Curses as 346.10 does for Rummage.
+- note 2026-12-30: looked at and left open: waits on T's word whether RETRIEVE skips Curses; kept as is by the loop-call
 
 ## Done
