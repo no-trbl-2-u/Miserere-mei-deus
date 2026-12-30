@@ -5,6 +5,10 @@ Measured 2026-12-30 at `54fb1dce3` (branch `loop/next-348.8`: main plus
 included). Next-fight effects are emptied after the fight they wait for. 300 runs a row, seeds 1 to 300,
 Chapter 1. A measurement, not a gate. No number changed.
 
+The branch then merged `loop/next-348.10` at `e6fab5ed1`. Seeds 1 to 20 of the
+unflagged and `--always-sleep` rows were replayed on that tree and matched run
+for run, so the numbers were not measured again.
+
 Command: `npm run -s sim:run -- --policy <id> --runs 300 --seed 1` plus the
 flags in the table. `--always-sleep` takes every rest node's heal and pays for
 every village bed it can afford. `--no-visitors` empties the visitor roster.
