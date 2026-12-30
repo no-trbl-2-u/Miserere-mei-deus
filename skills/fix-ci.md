@@ -168,9 +168,8 @@ settle by union. This run uses **Read and Edit only** (no shell):
    place and say which one in your final message: a person settles it.
 2. Do not edit any file the prompt did not list. The workflow commits
    and pushes after you exit. It pushes nothing, and says why on the
-   PR, when a marker remains, when the PR's side of a conflict is gone
-   from the file (`scripts/merge-losses.mjs`), or when a test the PR
-   adds or edits fails on the merged tree.
+   PR, when a marker remains or when the PR's side of a conflict is
+   gone from the file (`scripts/merge-losses.mjs`).
 
 ## 4. Hard rules
 

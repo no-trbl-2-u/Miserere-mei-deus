@@ -144,6 +144,15 @@ test('fix-ci names the two fixable verify-gate reds and the re-run after a body 
   assert.match(s, /`rerun` job/)
 })
 
+test('fix-ci --resolve tells the agent to keep both sides, never to drop the PR\'s half', () => {
+  const s = read('skills/fix-ci.md')
+  const resolve = s.slice(s.indexOf('## 3.6 '), s.indexOf('\n## 4.')).replace(/\s+/g, ' ')
+  assert.match(resolve, /both sides' intent survives/)
+  assert.match(resolve, /The upper half is this PR's work: never drop it to keep `main`'s half/)
+  assert.match(resolve, /When they truly cannot both hold, leave that block's markers in place/)
+  assert.doesNotMatch(resolve, /(prefer|keep|take) `?main`?'s (side|version|half) (when|if)/i)
+})
+
 test('pr-autofix only acts on red, non-main, same-repo pull_request runs', () => {
   assert.match(autofix, /workflow_run\.conclusion == 'failure'/)
   assert.match(autofix, /workflow_run\.head_branch != 'main'/)

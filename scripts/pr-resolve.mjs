@@ -19,11 +19,10 @@
 //       the union files, leave conflict markers in the rest and write their
 //       paths to .git/pr-resolve-files.txt for the prompt to name.
 //   node scripts/pr-resolve.mjs finish --branch <b>
-//       Post-run: fail if any listed file still has a marker, if the resolved
-//       files lost the PR's side of a conflict (scripts/merge-losses.mjs), or if
-//       a test the PR adds or edits fails on the merged tree; else stage, commit
-//       the merge and push <b>. A refusal pushes nothing and says why in one
-//       comment on the PR, edited in place.
+//       Post-run: fail if any listed file still has a marker, or if the resolved
+//       files lost the PR's side of a conflict (scripts/merge-losses.mjs); else
+//       stage, commit the merge and push <b>. A refusal pushes nothing and says
+//       why in one comment on the PR, edited in place.
 //   node scripts/pr-resolve.mjs update --branch <b>
 //       The update the merge job's tree check makes (phase MD1c): `mergeMain`
 //       plus the push, run in a throwaway worktree with this checkout's scripts
@@ -556,78 +555,25 @@ function fileProblems(file, cwd = ROOT) {
   return { problems: lost.filter((l) => l.side === 'ours').map(say), warnings: lost.filter((l) => l.side === 'theirs').map(say) }
 }
 
-/** Minutes the PR's own tests may take before the push goes ahead without them; its checks run them again. */
-const TESTS_MINUTES = 8
-
 /**
- * The test runs for the PR's own tests, one per runner. Pure.
- * @param {string[]} changed repo-relative paths the PR adds or edits  @param {(file: string) => { runner: string, cwd: string } | null} runnerFor
- * @returns {{ label: string, argv: string[], cwd: string, runner: string }[]}
+ * Why the resolved merge must not be pushed. Stages the files when none has a problem. The PR's own tests are
+ * not run here: a test can read the job's tokens off the disk. The push starts the PR's checks, which run them.
+ * @param {string[]} files
+ * @returns {string[]} empty when the merge can go.
  */
-export function ownTestRuns(changed, runnerFor) {
-  const groups = new Map()
-  for (const file of changed) {
-    const r = runnerFor(file)
-    if (!r) continue
-    const key = `${r.runner}:${r.cwd}`
-    if (!groups.has(key)) groups.set(key, { ...r, files: [] })
-    groups.get(key).files.push(r.cwd ? file.slice(r.cwd.length + 1) : file)
-  }
-  const command = { node: ['node', '--test'], jest: ['npx', '--no-install', 'jest', '--ci', '--runTestsByPath'], vitest: ['npx', '--no-install', 'vitest', 'run'] }
-  return [...groups.values()].map((g) => ({ label: `${g.runner} ${g.files.join(' ')}`, argv: [...command[g.runner], ...g.files], cwd: g.cwd, runner: g.runner }))
-}
-
-/**
- * Run the tests this PR adds or edits on the merged tree, with no token in reach of them.
- * @param {string} branch
- * @returns {Promise<string[]>} one problem per red run.
- */
-async function ownTestProblems(branch) {
-  const { runnerFor } = await import('./eval/parent-replay-lib.mjs')
-  const { runProof } = await import('./pr-judge.mjs')
-  const changed = git(['diff', '--name-only', '--diff-filter=AMR', `origin/main...origin/${branch}`]).split('\n')
-    .filter((f) => f && fs.existsSync(path.join(ROOT, f)))
-  const held = Object.entries(process.env).filter(([k]) => /TOKEN|SECRET|PASSWORD|WEBHOOK|_PAT$|_KEY$|^NOTIFY_/i.test(k))
-  for (const [k] of held) delete process.env[k]
-  const until = Date.now() + TESTS_MINUTES * 60_000
-  const problems = []
-  try {
-    for (const run of ownTestRuns(changed, runnerFor)) {
-      if (run.runner !== 'node' && !fs.existsSync(path.join(ROOT, 'node_modules'))) {
-        console.log(`pr-resolve: not run, no node_modules: ${run.label}`)
-        continue
-      }
-      const r = await runProof(run, { root: ROOT, timeoutMs: Math.max(1000, until - Date.now()) })
-      console.log(`pr-resolve: ${r.ok ? 'passed' : r.timedOut ? 'out of time, left to the checks' : 'FAILED'}: ${run.label}`)
-      if (r.ok || r.timedOut) continue
-      console.error(r.tail)
-      problems.push(`- a test this PR adds or edits fails on the merged tree: \`${run.label}\``)
-    }
-  } finally {
-    for (const [k, v] of held) process.env[k] = v
-  }
-  return problems
-}
-
-/**
- * Why the resolved merge must not be pushed: the files first, then (only when they are sound) the PR's own tests.
- * Stages each sound file.
- * @param {string[]} files  @param {string} branch
- * @returns {Promise<string[]>} empty when the merge can go.
- */
-async function resolveProblems(files, branch) {
+function resolveProblems(files) {
   const checked = files.map((f) => fileProblems(f))
   for (const w of checked.flatMap((c) => c.warnings)) console.log(`::warning::${w.replace(/\n\s*/g, ' | ')}`)
   const problems = checked.flatMap((c) => c.problems)
   if (problems.length > 0) return problems
   for (const file of files) git(['add', '--', file])
-  return ownTestProblems(branch)
+  return []
 }
 
 /** The marker of the one comment a refused merge keeps on its PR. */
 export const REFUSED_MARKER = '<!-- pr-resolve:refused -->'
 
-/** The refusal comment's body. Pure. @param {string} branch  @param {string[]} problems  @param {string} runUrl */
+/** The refusal comment's body. The lines it quotes are the PR's, so no marker in them stays live. Pure. @param {string} branch  @param {string[]} problems  @param {string} runUrl */
 export function refusalBody(branch, problems, runUrl) {
   return [REFUSED_MARKER, `## The merge bot did not push its merge of \`main\` into \`${branch}\``, '', ...problems, '',
     `Nothing on the branch changed. Merge \`main\` into it by hand and keep both sides, or let the next push to \`main\` try again.${runUrl ? ` Run: ${runUrl}` : ''}`].join('\n')
@@ -734,7 +680,7 @@ async function main() {
     const files = fs.existsSync(FILES_LIST)
       ? fs.readFileSync(FILES_LIST, 'utf8').split('\n').filter(Boolean)
       : []
-    const problems = files.length ? await resolveProblems(files, branch) : []
+    const problems = resolveProblems(files)
     if (problems.length > 0) {
       console.error(`pr-resolve: the merge of main into ${branch} is not pushed:\n${problems.join('\n')}`)
       reportRefusal(branch, problems)

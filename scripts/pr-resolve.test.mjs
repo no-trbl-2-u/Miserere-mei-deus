@@ -15,8 +15,9 @@ import { fileURLToPath } from 'node:url'
 
 import { lintTree, treeVerdict } from './pr-merge.mjs'
 import { mergeAudit } from './audit-merge.mjs'
+import { AUTO_MARKER } from './pr-policy.mjs'
 import { lintQueue } from './check-plan-queues.mjs'
-import { conclusionsFromRuns, decideRefresh, driverCommand, headAgeMinutes, MERGE_DRIVERS, mainChecksFrom, mergeMain, neverChecked, ownTestRuns, refusalBody, REFUSED_MARKER, RESOLVE_PR_FIELDS, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
+import { conclusionsFromRuns, decideRefresh, driverCommand, headAgeMinutes, MERGE_DRIVERS, mainChecksFrom, mergeMain, neverChecked, refusalBody, REFUSED_MARKER, RESOLVE_PR_FIELDS, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
 import { reportSettle, settleMain, settleStuck } from './pr-settle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -1054,18 +1055,12 @@ test('updateBranch aborts a merge a failing commit left half done, so the next b
 
 // --- finish: the merge the agent resolved (2026-12-29: it kept main's side of whole files on three PRs) ----
 
-/** Scripts `finish` loads for the PR's own tests, on top of COPIED_SCRIPTS. */
-const FINISH_SCRIPTS = ['pr-judge.mjs', 'pr-acceptance.mjs', 'eval/parent-replay-lib.mjs']
-
 /**
  * A PR branch `loop/next-f` that conflicts with main in notes.txt, merged by the real `prepare` and `finish`,
  * with `resolve` standing in for the agent between them.
  */
 function finishRun(resolve, { ours = 'one, and the PR adds this\n', theirs = 'one, as main has it\n', edit, comments = [] } = {}) {
-  const { dir, work } = scratch((d) => {
-    fs.mkdirSync(path.join(d, 'scripts', 'eval'), { recursive: true })
-    for (const f of FINISH_SCRIPTS) fs.copyFileSync(path.join(ROOT, 'scripts', f), path.join(d, 'scripts', f))
-  })
+  const { dir, work } = scratch()
   try {
     branchWith(work, 'loop/next-f', (d) => {
       if (ours === null) fs.rmSync(path.join(d, 'notes.txt'))
@@ -1081,7 +1076,7 @@ function finishRun(resolve, { ours = 'one, and the PR adds this\n', theirs = 'on
     const calls = path.join(dir, 'gh.txt')
     fs.writeFileSync(calls, '')
     fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/sh\nprintf '%s\\n' "$@" --end-- >> "$GH_CALLS"\ncase "$*" in "pr list"*) printf '[{"number":7}]';; *slurp*) printf '%s' '${JSON.stringify([comments])}';; esac\n`, { mode: 0o755 })
-    const env = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, GH_REPO: 'o/r', GH_CALLS: calls, GH_TOKEN: 'hush', SEEN_ENV: path.join(dir, 'env.txt') }
+    const env = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, GH_REPO: 'o/r', GH_CALLS: calls, GH_TOKEN: 'hush', OWN_TEST_RAN: path.join(dir, 'ran.txt') }
     delete env.NODE_TEST_CONTEXT // node --test under node --test reports to its parent instead of failing
     const cli = (mode) => spawnSync(process.execPath, [path.join(work, 'scripts', 'pr-resolve.mjs'), mode, '--branch', 'loop/next-f'], { cwd: work, encoding: 'utf8', env })
     const prepared = cli('prepare')
@@ -1094,7 +1089,7 @@ function finishRun(resolve, { ours = 'one, and the PR adds this\n', theirs = 'on
       pushed: git(work, 'rev-parse', 'origin/loop/next-f').trim() !== before,
       notes: spawnSync('git', ['show', 'origin/loop/next-f:notes.txt'], { cwd: work, encoding: 'utf8' }).stdout,
       gh: fs.readFileSync(calls, 'utf8').split('--end--\n').filter(Boolean),
-      seenEnv: fs.existsSync(env.SEEN_ENV) ? fs.readFileSync(env.SEEN_ENV, 'utf8') : null,
+      ownTestRan: fs.existsSync(env.OWN_TEST_RAN),
     }
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
@@ -1142,29 +1137,16 @@ test('finish: a marker left in place, or a file one side deleted, pushes nothing
   assert.match(deleted.out, /`notes\.txt`: this PR deleted it and the other side changed it/)
 })
 
-test('finish: the PR\'s own tests run on the merged tree, with no token in reach, and a red one stops the push', () => {
-  const own = (body) => ({ edit: (d) => write(d, 'scripts/own.test.mjs', `import fs from 'node:fs'\nfs.writeFileSync(process.env.SEEN_ENV, String(process.env.GH_TOKEN))\n${body}\n`) })
-  const green = finishRun(both, own(''))
-  assert.equal(green.status, 0, green.out)
-  assert.ok(green.pushed)
-  assert.equal(green.seenEnv, 'undefined')
-  const red = finishRun(both, own("if (fs.readFileSync('notes.txt', 'utf8').includes('as main has it')) throw new Error('no')"))
-  assert.equal(red.status, 1, red.out)
-  assert.ok(!red.pushed)
-  assert.match(red.out, /fails on the merged tree: `node scripts\/own\.test\.mjs`/)
-})
-
-test('ownTestRuns: one run per runner, package paths made relative, and nothing for a file no runner owns', () => {
-  const runner = (f) => (f.startsWith('axiomancer-mobile/') ? { runner: 'jest', cwd: 'axiomancer-mobile' } : f.endsWith('.test.mjs') ? { runner: 'node', cwd: '' } : null)
-  const runs = ownTestRuns(['axiomancer-mobile/a.test.tsx', 'scripts/b.test.mjs', 'README.md', 'axiomancer-mobile/c.test.ts'], runner)
-  assert.deepEqual(runs.map((r) => [r.cwd, r.argv.join(' ')]), [
-    ['axiomancer-mobile', 'npx --no-install jest --ci --runTestsByPath a.test.tsx c.test.ts'],
-    ['', 'node --test scripts/b.test.mjs'],
-  ])
+test('finish: no test of the PR\'s runs beside the job\'s tokens', () => {
+  const r = finishRun(both, { edit: (d) => write(d, 'scripts/own.test.mjs', "import fs from 'node:fs'\nfs.writeFileSync(process.env.OWN_TEST_RAN, 'yes')\n") })
+  assert.equal(r.status, 0, r.out)
+  assert.ok(r.pushed)
+  assert.equal(r.ownTestRan, false)
 })
 
 test('the refusal comment opens with its marker, which no verdict or merge reader matches', () => {
   const body = refusalBody('loop/next-f', ['- `a.ts`: a conflict marker is left'], 'https://x/runs/1')
   assert.ok(body.startsWith(`${REFUSED_MARKER}\n`))
   assert.doesNotMatch(body, /review-verdict|## Review verdict|pr-merge:auto/)
+  assert.ok(!refusalBody('loop/next-f', [`- lost\n      ${AUTO_MARKER}`], '').includes(AUTO_MARKER), 'a marker the PR wrote is quoted, never live')
 })
