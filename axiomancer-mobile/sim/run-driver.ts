@@ -283,7 +283,7 @@ function step(store: AppStore, actions: AppActions, policy: RunPolicy, tally: Ta
         tally.fights[result]++;
         return;
     }
-    if (resolveVillage(store, actions, policy, tally.money)) return;
+    if (resolveVillage(store, actions, policy, tally.money, tally.visits)) return;
     if (resolvePacedEvent(store, actions)) return;
     if (resolveStatPoints(store, actions, policy)) return;
     const vm = selectExplorationViewModel(s);

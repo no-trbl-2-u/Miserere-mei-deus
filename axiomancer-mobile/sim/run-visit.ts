@@ -61,7 +61,8 @@ export function resolveVisit(
         log.push({
             visitorId: open.visitorId,
             kind: visitor?.kind ?? 'common',
-            place: visitor?.kind === 'camp' || !store.getState().event?.pending ? 'camp' : 'village',
+            // Only a village draws its own visitor or a common one.
+            place: visitor?.kind === 'camp' ? 'camp' : 'village',
             night: open.night,
             answer,
             outcomeId,
