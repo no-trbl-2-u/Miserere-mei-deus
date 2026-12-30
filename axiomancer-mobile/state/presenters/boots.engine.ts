@@ -1,11 +1,12 @@
 /**
- * What the map and the ask panel read about the boots. Which pair is worn,
- * where pairs stand and what a pair does are the engine's (`World/boots.ts`).
+ * What the map, the ask panel and the finding panel read about the boots. Which
+ * pair is worn, where pairs stand and what a pair does are the engine's
+ * (`World/boots.ts`).
  */
 
 import {
-    BOOTS_PAIRS, ENEMY_REGISTRY, canWalkPast, carrierCounters, gamblerCanRethrow, lamplighterSees,
-    passBootsCanSpare, patronBootsFee, wardenBootsCanRest,
+    BOOTS_FINDINGS, BOOTS_PAIRS, ENEMY_REGISTRY, bootsAt, canWalkPast, carrierCounters, gamblerCanRethrow,
+    lamplighterSees, passBootsCanSpare, patronBootsFee, wardenBootsCanRest,
     leftBoots, walkPastTerms, wornBoots,
     confirmHazardPuzzle, hazardPuzzleOutcome, hazardPuzzleOutcomeInBoots,
     type BootsId, type BootsPairId, type GameState, type HazardPuzzleLayout, type HazardPuzzleSession, type MapName,
@@ -104,4 +105,33 @@ export function walkPastAsk(state: Pick<GameState, 'boots' | 'world'>): BootsAsk
     if (terms === null) return null;
     const foes = terms.enemySlugs.flatMap((slug) => ENEMY_REGISTRY[slug as keyof typeof ENEMY_REGISTRY]?.name ?? []);
     return bootsAsk('sea', [bootsMissedFight(foes)]);
+}
+
+/**
+ * The finding panel's view model: the pair standing on the player's node, when
+ * it is not the one worn. The finding line shows only where a pair first
+ * stands; a pair left elsewhere has its name, gift and price alone.
+ */
+export interface BootsFindVM {
+    name: string;
+    finding: string | null;
+    benefit: string | null;
+    price: string | null;
+}
+
+export function selectBootsFindVM(state: Partial<Pick<GameState, 'boots' | 'world'>>): BootsFindVM | null {
+    const map = state.world?.currentMap;
+    if (!map) return null;
+    const standing = bootsAt(state, map.name, map.currentNode);
+    if (standing === null || standing === wornBoots(state)) return null;
+    if (standing === 'own') return { name: bootsName(standing), finding: null, benefit: null, price: null };
+    const pair = BOOTS_PAIRS[standing];
+    const atSource = pair.source.kind === 'node'
+        && pair.source.map === map.name && pair.source.nodeId === map.currentNode;
+    return {
+        name: pair.name,
+        finding: atSource ? BOOTS_FINDINGS[standing] ?? null : null,
+        benefit: pair.benefit,
+        price: pair.price,
+    };
 }
