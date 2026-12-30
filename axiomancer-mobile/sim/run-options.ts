@@ -25,7 +25,7 @@ import { guardWhenHit } from '@mechanics/Game/run-sim/run-policy.fight';
 
 import type { AppStore } from '@/state/store';
 
-import { bootsIdOf, keepBoots } from './run-boots';
+import { bootsIdOf, holdBoots } from './run-boots';
 import { noStatRelics, noVisitors, setNoStatRelics, setNoVisitors } from './run-wraps';
 
 /** The tuning flags of one batch; every field is off when absent. */
@@ -215,7 +215,7 @@ export function startTuning(store: AppStore, tuning: RunTuning | undefined): () 
         const quietBefore = noVisitors();
         setNoVisitors(tuning.noVisitors === true);
         undo.push(() => setNoVisitors(quietBefore));
-        if (tuning.boots !== undefined) keepBoots(store, bootsIdOf(tuning.boots));
+        if (tuning.boots !== undefined) undo.push(holdBoots(store, bootsIdOf(tuning.boots)));
         if (tuning.startRelics?.length) wearRelics(store, tuning.startRelics);
         if (tuning.shillings !== undefined) undo.push(multiplyShillings(store, tuning.shillings));
         if (tuning.bossLevel !== undefined) undo.push(setBossLevel(store, tuning.bossLevel));

@@ -41,11 +41,20 @@ export function bootsIdOf(value: string): BootsId {
     throw new Error(`--boots must be own or one of ${BOOTS_PAIR_IDS.join(', ')}, not '${value}'`);
 }
 
-/** Puts the run's pair on, and back on if a visitor handed over another. */
-export function keepBoots(store: AppStore, pair: BootsId): void {
-    const boots = gameOf(store).boots;
-    if ((boots?.worn ?? 'own') === pair) return;
-    store.setState({ boots: { left: {}, used: [], ...boots, worn: pair } } as never);
+/**
+ * Puts the run's pair on, and puts it back the moment a visitor hands over
+ * another, so no other pair ever acts.
+ *
+ * @returns The undo: stops holding the pair.
+ */
+export function holdBoots(store: AppStore, pair: BootsId): () => void {
+    const keep = (): void => {
+        const boots = gameOf(store).boots;
+        if ((boots?.worn ?? 'own') === pair) return;
+        store.setState({ boots: { left: {}, used: [], ...boots, worn: pair } } as never);
+    };
+    keep();
+    return store.subscribe(keep);
 }
 
 /** The pair's own move before the step's screens. True when it made one. */

@@ -53,7 +53,7 @@ import {
     resolveTravel,
     resolveVillage,
 } from './run-screens';
-import { bootsIdOf, emptyBootsLog, keepBoots, useBoots, type BootsLog } from './run-boots';
+import { emptyBootsLog, useBoots, type BootsLog } from './run-boots';
 import { resolveVisit, type VisitRecord } from './run-visit';
 import { detailOf, questFindings, tapRunEvents, type EventTap, type RunFinding } from './run-breaks';
 import { RunCrashError, RunStuckError, stuck, stuckStateOf } from './run-stuck';
@@ -420,7 +420,6 @@ function playOn(store: AppStore, tap: EventTap, options: PlayRunOptions, maxStep
             tally.alive = s;
             standOn(tally, s, startMap);
             options.onStep?.(store, n);
-            if (options.tuning?.boots !== undefined) keepBoots(store, bootsIdOf(options.tuning.boots));
             const purseBefore = s.player?.currency ?? 0;
             const bookedBefore = spentTotal(tally.money);
             try {
