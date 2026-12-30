@@ -15,11 +15,10 @@
  */
 
 import React, { useState } from 'react';
-import { Pressable, Text, View } from 'react-native';
+import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 
 import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
-import { RemoveCardList } from '@/components/deck/RemoveCardList';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import { ScreenBg } from '@/components/ScreenBg';
@@ -278,14 +277,23 @@ export default function VillageShopScreen() {
                         {villageRemovePriceLine(picking.price, picking.nextPrice)}
                     </Text>
                     <Text style={styles.emptyNote}>{VILLAGE_REMOVE_PICK_HINT}</Text>
-                    <RemoveCardList
-                        cards={picking.cards}
-                        testIDFor={(cardId) => `village-remove-card-${cardId}`}
-                        onPress={(c) => {
-                            setRemoving(false);
-                            report(`Removed ${c.name}`, actions.removeVillageCard(c.cardId));
-                        }}
-                    />
+                    {picking.cards.map(c => (
+                        <TouchableOpacity
+                            key={c.cardId}
+                            accessibilityRole="button"
+                            accessibilityLabel={`Remove ${c.name} from the deck`}
+                            onPress={() => {
+                                setRemoving(false);
+                                report(`Removed ${c.name}`, actions.removeVillageCard(c.cardId));
+                            }}
+                            style={styles.removeRow}
+                            testID={`village-remove-card-${c.cardId}`}
+                        >
+                            <Text style={styles.removeName}>
+                                {c.name}{c.count > 1 ? ` ×${c.count}` : ''}
+                            </Text>
+                        </TouchableOpacity>
+                    ))}
                 </View>
             )}
         </VillageCounterFrame>
@@ -349,6 +357,14 @@ const useStyles = makeStyles((AXM) => ({
     removeLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.parchment },
     removePrice: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 12, color: AXM.sulfur, marginTop: 2 },
     removePriceRefused: { color: AXM.bone, opacity: 0.6 },
+    removeRow: {
+        borderWidth: 1,
+        borderColor: AXM.ash,
+        backgroundColor: AXM.bg,
+        padding: 8,
+        marginBottom: 4,
+    },
+    removeName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 13, color: AXM.parchment },
     emptyNote: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: AXM.bone, marginBottom: 6 },
     wareDesc: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: DESC_FONT_SIZE, color: AXM.bone, textTransform: 'uppercase', textAlign: 'center' },
     // The effect line is the piece's load-bearing text, so it takes full parchment.

@@ -1,4 +1,4 @@
-/** The deck as a list to take one card out of: the village's removal and a night visitor's. */
+/** The deck as a list to take one card out of, as the village's removal lists it. */
 
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
@@ -8,11 +8,11 @@ import { makeStyles } from '@/theme/runtime';
 
 export interface RemoveCardListProps {
     cards: readonly { cardId: string; name: string; count: number }[];
-    onPress: (card: { cardId: string; name: string }) => void;
-    testIDFor: (cardId: string) => string;
+    onPick: (card: { cardId: string; name: string }) => void;
+    testIDPrefix: string;
 }
 
-export function RemoveCardList({ cards, onPress, testIDFor }: RemoveCardListProps) {
+export function RemoveCardList({ cards, onPick, testIDPrefix }: RemoveCardListProps) {
     const styles = useStyles();
     return (
         <View>
@@ -21,9 +21,9 @@ export function RemoveCardList({ cards, onPress, testIDFor }: RemoveCardListProp
                     key={c.cardId}
                     accessibilityRole="button"
                     accessibilityLabel={`Remove ${c.name} from the deck`}
-                    onPress={() => onPress(c)}
+                    onPress={() => onPick(c)}
                     style={styles.row}
-                    testID={testIDFor(c.cardId)}
+                    testID={`${testIDPrefix}-${c.cardId}`}
                 >
                     <Text style={styles.name}>
                         {c.name}{c.count > 1 ? ` ×${c.count}` : ''}
