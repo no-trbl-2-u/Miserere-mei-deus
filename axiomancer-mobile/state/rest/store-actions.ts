@@ -46,6 +46,7 @@ import { resolveMinigameSeed } from '../minigame-seeds';
 import { eliteReturnLines } from '../presenters/elite-returns';
 import { offerCompletedQuestExtrasAction } from '../quest/store-actions';
 import { recordDeckUpgrade, recordNodeResolved } from '../run-log';
+import { closeUnopenableVisitAction } from '../visit/store-actions';
 import { EMPTY_REST_SLICE, type AppStore, type MobileRestSlice } from '../store';
 
 /**
@@ -140,6 +141,10 @@ export function chooseRestChoiceOfferAction(
     const s = slice.session;
     if (!s) return;
     const session = engineChooseOffer(s, offer);
+    // An answered visit is left for the claim, which closes it and pays no
+    // second heal.
+    const unanswered = (store.getState() as unknown as GameState).visitors?.open?.answered === undefined;
+    if (session.outcome?.chosen === 'rest' && unanswered) closeUnopenableVisitAction(store);
     const open = (store.getState() as unknown as GameState).visitors?.open;
     // A visit already open is the claim's to settle, not a new night.
     if (open || undisturbed || session.phase !== 'outcome' || session.outcome?.chosen !== 'rest') {
