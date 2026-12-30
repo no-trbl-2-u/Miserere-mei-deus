@@ -50,6 +50,13 @@
 
 ## Pending
 
+### [ ] [finding] Six definitions are untrue of the engine, so A16 is not met (spec 346, 2026-12-30)
+- category: design
+- impact: 6
+- ease: 4
+- detail: Each is pinned by an `UNTRUE:` test in `axiomancer-mechanics/src/Combat/e2e/definitions.engine.test.ts`. PIP: lane cards ignore pips. SCOUR: never removes the foe's BLIZZARD or MERCY. FROZEN: a grey card's DEAL neither doubles nor spends it. BLIZZARD: no drop the round it is laid. VULNERABLE: on you it caps at 30%. UNBROKEN: pays at the start of your next turn. Also: the CURSE glossary entry says "until played", and a Barnacle can be discarded; Rummage skips Curses and its line does not say so.
+- next: T rules per word: change the word or change the rule. The words are T's; do not edit them without T.
+
 ### [ ] [debt] `OptionRow.tsx:141`: `flexGrow: 1` stretches every kit segment to fill its line and the settings body has no `maxWidth`… (PR #2529 review, 2026-12-30)
 - category: debt
 - impact: 5
