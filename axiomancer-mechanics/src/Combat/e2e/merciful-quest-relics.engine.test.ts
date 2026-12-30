@@ -68,7 +68,7 @@ describe('A13 · Brim Over (the Brimming Locket)', () => {
     });
 
     it('RADIANCE gives GUARD for the overflow but still DEALs only what it restored', () => {
-        const amt = heartRadiance(3);
+        const amt = heartRadiance(2);
         const s = play(playSignatureSkill(fight([SEARING], 99), LOCKET).state);
         expect(s.player.health).toBe(100);
         expect(500 - s.enemy.health).toBe(1);

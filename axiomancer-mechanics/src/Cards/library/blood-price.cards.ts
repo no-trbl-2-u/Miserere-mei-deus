@@ -84,8 +84,8 @@ const ENTRIES: Entry[] = [
         free: L(`SACRIFICE 2, DEAL {deal:${u.m(7)}}`, c => { c.sacrifice(2); c.deal(u.m(7)); }),
         paid: L(`SACRIFICE 4, DEAL {deal:${u.m(16)}}`, c => { c.sacrifice(4); c.deal(u.m(16)); }) }) },
     { slot: 'p-02a', name: 'Scar Tissue', type: 'skill', color: BLUE, rank: 2, program: u => ({
-        free: L(`SACRIFICE 2, GUARD {guard:${u.m(7)}}`, c => { c.sacrifice(2); c.guard(u.m(7)); }),
-        paid: L(`SACRIFICE 4, GUARD {guard:${u.m(16)}}`, c => { c.sacrifice(4); c.guard(u.m(16)); }) }) },
+        free: L(`SACRIFICE 2, GUARD {guard:${u.m(10)}}`, c => { c.sacrifice(2); c.guard(u.m(10)); }),
+        paid: L(`SACRIFICE 4, GUARD {guard:${u.m(22)}}`, c => { c.sacrifice(4); c.guard(u.m(22)); }) }) },
     { slot: 'p-03a', name: 'Cornered', type: 'attack', color: RED, rank: 3, program: u => ({
         free: L(`DEAL {deal:${u.m(3)}} or {deal:${u.m(6)}} at half your VITAE`, c => { c.deal(c.q.atHalf ? u.m(6) : u.m(3)); }),
         paid: L(`DEAL {deal:${u.m(6)}} or {deal:${u.m(14)}} at half your VITAE`, c => { c.deal(c.q.atHalf ? u.m(14) : u.m(6)); }) }) },
@@ -134,7 +134,7 @@ const ENTRIES: Entry[] = [
         paid: L(`WAIVE, CONVICTION ${S(u).i(1)}. EXILE`, c => { c.sacModifier({ kind: 'next-free', count: 1 }); c.conviction(S(u).i(1)); }, EX) }) },
     { slot: 'e-05n', name: 'Open Vein', type: 'skill', color: PURPLE, rank: 5, program: u => ({
         free: L('TETHER 2, SACRIFICE 2', c => { c.tether(2); c.sacrifice(2); }),
-        paid: L(`TETHER 3, SACRIFICE 4, LEECH {leech:${u.i(2)}}`, c => { c.tether(3); c.sacrifice(4); c.leech(u.i(2)); }) }) },
+        paid: L(`TETHER 3, SACRIFICE 4, LEECH {leech:${u.i(3)}}`, c => { c.tether(3); c.sacrifice(4); c.leech(u.i(3)); }) }) },
     { slot: 'e-06b', name: 'Double-Edged', type: 'attack', color: RED, rank: 2, program: u => ({
         free: L(`DEAL {deal:${u.m(6)}}, SACRIFICE 2`, c => { c.deal(u.m(6)); c.sacrifice(2); }),
         paid: L(`DEAL {deal:${u.m(9)}}, twice; SACRIFICE 2 after each`, c => { c.deal(u.m(9)); c.sacrifice(2); c.deal(u.m(9)); c.sacrifice(2); }) }) },
@@ -167,7 +167,7 @@ const ENTRIES: Entry[] = [
     // ── MISC: related utility ────────────────────────────────────────────────
     { slot: 'm-01d', name: 'Siphon', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`HEAL {heal:${u.m(3)}}`, c => { c.heal(u.m(3)); }),
-        paid: L(`LEECH {leech:${u.i(4)}}`, c => { c.leech(u.i(4)); }) }) },
+        paid: L(`LEECH {leech:${u.i(5)}}`, c => { c.leech(u.i(5)); }) }) },
     { slot: 'm-02b', name: 'Reclaim', type: 'attack', color: RED, rank: 2, program: u => ({
         free: L(`DEAL {deal:${u.m(2)}}, HEAL damage dealt`, c => { const d = c.deal(u.m(2)); c.heal(d, { exact: true }); }),
         paid: L(`DEAL {deal:${u.m(6)}}, HEAL damage dealt`, c => { const d = c.deal(u.m(6)); c.heal(d, { exact: true }); }) }) },
@@ -190,8 +190,8 @@ const ENTRIES: Entry[] = [
         global: { trigger: 'sac', text: `LEECH {leech:${u.i(1)}}`,
             run: c => { c.leech(u.i(1)); } } }) },
     { slot: 'm-09a', name: 'Brimming', type: 'skill', color: BLUE, rank: 2, program: u => ({
-        free: L(`HEAL {heal:${u.m(4)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(4), { overflowToGuard: true }); }),
-        paid: L(`HEAL {heal:${u.m(10)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(10), { overflowToGuard: true }); }) }) },
+        free: L(`HEAL {heal:${u.m(6)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(6), { overflowToGuard: true }); }),
+        paid: L(`HEAL {heal:${u.m(14)}}, GUARD 1× the HEAL over max VITAE`, c => { c.heal(u.m(14), { overflowToGuard: true }); }) }) },
     // Uncapped (T, 2026-10-26), PAID is twice the damage taken: as a plain
     // discard card it would read the damage once (30 at the Spell law probe).
     { slot: 'm-10a', name: 'Repaid in Kind', type: 'spell', color: RED, spellLaw: { foeLoses: 30 }, program: u => ({
