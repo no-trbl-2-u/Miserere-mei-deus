@@ -4040,6 +4040,24 @@
       "kind": "coupling",
       "from": "route:(tabs)/exploration",
       "to": "area:World",
+      "file": "axiomancer-mobile/assets/images/boots/index.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/exploration",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/exploration/BootsMark.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/exploration",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/exploration/BootsPicture.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/exploration",
+      "to": "area:World",
       "file": "axiomancer-mobile/components/exploration/ChapelStoop.tsx"
     },
     {
@@ -5151,6 +5169,18 @@
       "from": "route:cache",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:World",
+      "file": "axiomancer-mobile/assets/images/boots/index.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/exploration/BootsPicture.tsx"
     },
     {
       "kind": "coupling",
@@ -9441,6 +9471,18 @@
       "from": "route:rest",
       "to": "area:World",
       "file": "axiomancer-mobile/app/rest/index.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:World",
+      "file": "axiomancer-mobile/assets/images/boots/index.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/exploration/BootsPicture.tsx"
     },
     {
       "kind": "coupling",

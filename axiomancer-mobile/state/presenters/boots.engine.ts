@@ -127,6 +127,7 @@ export function walkPastAsk(state: Pick<GameState, 'boots' | 'world'>): BootsAsk
  * stands; a pair left elsewhere has its name, gift and price alone.
  */
 export interface BootsFindVM {
+    boots: BootsId;
     name: string;
     finding: string | null;
     benefit: string | null;
@@ -138,11 +139,12 @@ export function selectBootsFindVM(state: Partial<Pick<GameState, 'boots' | 'worl
     if (!map) return null;
     const standing = bootsAt(state, map.name, map.currentNode);
     if (standing === null || standing === wornBoots(state)) return null;
-    if (standing === 'own') return { name: bootsName(standing), finding: null, benefit: null, price: null };
+    if (standing === 'own') return { boots: standing, name: bootsName(standing), finding: null, benefit: null, price: null };
     const pair = BOOTS_PAIRS[standing];
     const atSource = pair.source.kind === 'node'
         && pair.source.map === map.name && pair.source.nodeId === map.currentNode;
     return {
+        boots: standing,
         name: pair.name,
         finding: atSource ? BOOTS_FINDINGS[standing] ?? null : null,
         benefit: pair.benefit,
