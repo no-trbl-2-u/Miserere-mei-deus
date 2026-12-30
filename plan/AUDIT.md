@@ -117,6 +117,13 @@
 - detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). No test renders or presses the Gambler's `combat-reward-rethrow` button, or presses the Patron's TAKE BOTH button.
 - next: one mounted press for each, in `state/e2e/`.
 
+### [ ] [loop-call] The boots map's calls (347.5, PR #2551, 2026-12-30)
+- category: process
+- impact: 3
+- ease: 8
+- detail: taken without T: the Patron's priced TAKE BOTH button on the cache screen counts as the ask, with no second confirm (A11); only pairs left standing are marked, never an unfound one; a stop glows even when no road reaches it; the dev puzzle board and the run driver still spare with the Pass Boots unasked; `TAKE THE COST`, `WALK PAST` and the panel's heads are working copy.
+- next: stands until T says otherwise.
+
 ### [ ] [loop-call] Gambler's, Lamplighter's and Carrier's calls (347.9, PR #2547, 2026-12-30)
 - category: process
 - impact: 3
