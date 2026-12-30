@@ -99,6 +99,18 @@ describe('RewardsOverlay', () => {
         expect(root).toBeTruthy();
     });
 
+    it('says the boots took the cost, and leaves no scar line', () => {
+        const spared = {
+            ...mockRewardsVM,
+            rewards: [], consequences: [], consequencesLabel: null, offerCards: [],
+            reserveNote: null, sparedNote: 'THE PASS BOOTS',
+        };
+        const { getByTestId, queryByText } = render(<RewardsOverlay {...mockProps} rewards={spared} />);
+        expect(getByTestId('hazard-rewards-spared').props.children).toBe('THE PASS BOOTS');
+        expect(queryByText(/Only the scars remain/)).toBeNull();
+        expect(queryByText(/flawless/)).toBeNull();
+    });
+
     it('renders reward items', () => {
         // Boon chips show only their icon; the name/desc live on the
         // accessibility label (and in the tap tooltip).
