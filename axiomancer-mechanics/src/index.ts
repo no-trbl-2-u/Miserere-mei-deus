@@ -311,6 +311,16 @@ export {
     checkFaceGrammar, checkTextOrder,
 } from './Cards';
 
+// ─── Boots ────────────────────────────────────────────────────────────────────
+export {
+    BOOTS_PAIRS, BOOTS_PAIR_IDS, PATRON_BOOTS_FEE, CARRIER_BOOTS_MARKUP, GAMBLER_BOOTS_OFFER,
+    wornBoots, isWearingBoots, bootsAt, leftBoots, hasComeByBoots,
+    swapBoots, wearBoots, bootsUseLeft, spendBootsUse,
+} from './World/boots';
+export type {
+    BootsPairId, BootsId, BootsPair, BootsSource, BootsVisitor, BootsState, StandingBoots,
+} from './World/boots';
+
 // ─── Game (state, store, persistence, constants) ──────────────────────────────
 export {
     createGameStore, createNewGameState, GAME_STATE_VERSION,

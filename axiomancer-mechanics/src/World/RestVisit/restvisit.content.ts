@@ -5,6 +5,7 @@
 
 import type { MapName } from '../map.library';
 import type { Visitor } from './restvisit.types';
+import { VILLAGE_VISITORS } from './restvisit.villages';
 
 export const RESTVISIT_TUNING = Object.freeze({
     /** A rest used once brings its own visitor. */
@@ -133,7 +134,7 @@ const WRECKERS_LOOKOUT: Visitor = {
 
 /** A village with no visitor of its own here draws a common one. */
 const VISITORS: Partial<Record<MapName, readonly Visitor[]>> = {
-    breakwater: [OFFERING_BEARER, SWIMMER, DOOR_TAKER, SALVAGE_PEDLAR, LODGER, WRECKERS_LOOKOUT],
+    breakwater: [OFFERING_BEARER, SWIMMER, DOOR_TAKER, SALVAGE_PEDLAR, LODGER, WRECKERS_LOOKOUT, ...VILLAGE_VISITORS],
 };
 
 /** The visitors of a map, empty where none are written. */
