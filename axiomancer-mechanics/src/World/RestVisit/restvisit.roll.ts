@@ -4,6 +4,7 @@
  */
 
 import type { RestChoiceOfferId } from '../RestChoice/restchoice.types';
+import { isWearingBoots } from '../boots';
 import { seedInputToUint32 } from '../seed';
 import { RESTVISIT_TUNING } from './restvisit.content';
 import type { OpenVisit, VisitHost, VisitPlace, Visitor, VisitorState } from './restvisit.types';
@@ -39,7 +40,7 @@ export interface RestNight {
     /** What a heal tonight gives, and what it costs (0 at a camp). */
     healAmount: number;
     price: number;
-    /** Nothing comes to this player (the Quiet Boots). */
+    /** Nothing comes tonight. The Quiet Boots need no flag: the roll reads them. */
     quiet?: boolean;
 }
 
@@ -82,7 +83,8 @@ function pickVisitor(night: RestNight, seen: VisitorState, rng: () => number): V
 export function rollRestVisit<S extends VisitHost>(host: S, night: RestNight): { state: S; visit: OpenVisit | null } {
     const seen = host.visitors ?? FRESH_VISITOR_STATE;
     if (seen.open !== undefined) return { state: host, visit: seen.open };
-    if (night.choice === 'upgrade' || night.quiet === true || night.roster.length === 0) return { state: host, visit: null };
+    const quiet = night.quiet === true || isWearingBoots(host, 'quiet');
+    if (night.choice === 'upgrade' || quiet || night.roster.length === 0) return { state: host, visit: null };
 
     const seed = seedInputToUint32(`rest-visit:${host.runId}:${night.nodeId}:${seen.nights}`);
     const rng = visitRng(seed);
