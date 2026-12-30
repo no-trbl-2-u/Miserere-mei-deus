@@ -36,7 +36,7 @@ import {
     type WheelStance,
     type WeatherElement,
     type SpikeReading,
-    hasEnemyPhases, nextEnemyPhaseIndex, playLimitBlock,
+    enemyMoveText, hasEnemyPhases, nextEnemyPhaseIndex, playLimitBlock,
     lampOf, intentsInTheDark, baitSet,
     // The smiths' rule pieces: the any-order chain and the two item libraries.
     ironSurgeReading, weaponLibrary, armorLibrary,
@@ -1274,11 +1274,13 @@ export function revealDangers(state: CombatEncounterState, seen: SeenDangerNames
     return (state.enemy.phases ?? []).flatMap((p, i) => {
         if (i === 0 || !p.danger) return [];
         const known = seen.has(p.danger.name);
+        // The numbers it deals at this foe's level, not the ones it is written at.
+        const text = enemyMoveText(state.enemy, p.danger);
         return [known
             ? {
-                phase: i + 1, name: p.danger.name, text: p.danger.text,
-                line: `${p.danger.name}: ${p.danger.text}`,
-                a11y: `Danger, ${p.danger.name}. ${p.danger.text}`,
+                phase: i + 1, name: p.danger.name, text,
+                line: `${p.danger.name}: ${text}`,
+                a11y: `Danger, ${p.danger.name}. ${text}`,
             }
             : {
                 phase: i + 1, name: null, text: null,

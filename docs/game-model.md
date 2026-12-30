@@ -313,8 +313,9 @@ rules.
   boss at 75%, 50% and 25%. At most one change happens per turn boundary, and
   each change plays that phase's DANGER move, once, and nowhere else. Its move
   numbers are authored at `PHASES_AUTHORED_LEVEL` (normal 2, elite 3) and
-  scale with the foe's level the way damage does. A foe without `phases`
-  keeps the deck path above.
+  scale with the foe's level the way damage does, and a move's line prints
+  them scaled (`enemyMoveText`). A foe without `phases` keeps the deck path
+  above.
 - **The telegraph names a kind, not a number.** For a `phases` foe the
   intent is ATTACK, DEFEND, STATUS, DANGER or UNKNOWN, with the move's name
   and no damage, GUARD or stack number anywhere on the board. A DANGER move's
