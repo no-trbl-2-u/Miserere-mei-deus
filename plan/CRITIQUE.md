@@ -1,13 +1,19 @@
 # Critique log
 
-> Last pass: 2026-12-29 at commit cbfcda2a6
-> Pass count: 144
+> Last pass: 2026-12-30 at commit 32ebdf14c
+> Pass count: 145
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
 > `playtester` agent — there is no hosted URL), drained by
 > `/iterate`. See `skills/critique.md` for the contract and
 > `plan/bearings.md` § Surface for the local-build adaptation.
+
+> **[critique pass 145, 2026-12-30, commit 32ebdf14c] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812, 19 screens, 0 nav
+> trouble, 0 console/page errors. Read the title, combat-board, dying and
+> victory-levelled captures. Only the already-filed hand-card text cut-off
+> at mobile width reconfirmed, not re-filed. Zero fresh findings this pass.
 
 > **[critique pass 143, 2026-12-29, commit 9079ba2d2] Unattended `/march`
 > tick.** `critique:drive` (§3.5), mobile 375x812 and desktop 1280x800,
