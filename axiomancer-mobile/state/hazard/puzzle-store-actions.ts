@@ -39,6 +39,7 @@ export function claimHazardPuzzleAction(
     route: HazardRouteKey,
     p: number,
     seed?: number,
+    spare?: boolean,
 ): ClaimHazardPuzzleResult {
     const state = store.getState() as unknown as GameState;
     const outcome = hazardPuzzleOutcome({
@@ -49,7 +50,7 @@ export function claimHazardPuzzleAction(
         map: state.world.currentMap.name,
         seed: resolveMinigameSeed('hazard', seed, globalThis.__AXM_HAZARD_SEED__),
     });
-    const claim = claimHazardPuzzleOutcome(state, outcome);
+    const claim = claimHazardPuzzleOutcome(state, outcome, spare);
     const hazard = store.getState().hazard;
     store.setState({
         ...settledPlace(claim.state, 'hazard', hazard?.arrival),

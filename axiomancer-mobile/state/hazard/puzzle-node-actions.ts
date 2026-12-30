@@ -124,11 +124,11 @@ export function moveHazardPuzzleNodeAction(
  */
 export function confirmHazardPuzzleNodeAction(
     store: AppStore,
-    options: { timedOut?: boolean; seed?: number } = {},
+    options: { timedOut?: boolean; seed?: number; spare?: boolean } = {},
 ): ClaimHazardPuzzleResult | null {
     const play = currentPlay(store);
     if (!play || play.session.phase !== 'playing') return null;
-    return claimResolved(store, play, confirmHazardPuzzle(play.session), options.timedOut === true, options.seed);
+    return claimResolved(store, play, confirmHazardPuzzle(play.session), options.timedOut === true, options.seed, options.spare);
 }
 
 function claimResolved(
@@ -137,10 +137,11 @@ function claimResolved(
     resolved: HazardPuzzleSession,
     timedOut: boolean,
     seed: number | undefined,
+    spare?: boolean,
 ): ClaimHazardPuzzleResult | null {
     const result = resolved.result;
     if (!result) return null;
-    const claim = claimHazardPuzzleAction(store, hazardPuzzleNodeCandidate(play), resolved.route, result.p, seed);
+    const claim = claimHazardPuzzleAction(store, hazardPuzzleNodeCandidate(play), resolved.route, result.p, seed, spare);
     setPlay(store, { ...play, session: resolved, claim, timedOut });
     return claim;
 }

@@ -94,6 +94,8 @@ export interface MobileHazardSlice {
     line?: string | null;
     /** The map node whose arrival opened it, unspent until the claim (`state/hosted-place.ts`); none for a dev or labyrinth one. */
     arrival?: string | null;
+    /** The Pass Boots' answer on a failed crossing (`MobileHazardSlice.bootsSpare`). */
+    bootsSpare?: boolean;
 }
 
 /**

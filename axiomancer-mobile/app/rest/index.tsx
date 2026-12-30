@@ -27,6 +27,8 @@ import { LeaveRow } from '@/components/LeaveRow';
 import { StatBar } from '@/components/StatBar';
 import { CampfireFrames } from '@/components/rest/CampfireFrames';
 import { NightPassing } from '@/components/rest/NightPassing';
+import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
+import { bootsAsk } from '@/state/presenters/boots.engine';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -58,13 +60,17 @@ function CampShopRow({ onPress }: { onPress: () => void }) {
     const boots = useGameState((s) => s.boots);
     const lastVillage = useGameState((s) => s.lastVillage);
     const counters = carrierCounters({ boots, lastVillage });
+    const [asking, setAsking] = useState(false);
     if (!counters) return null;
+    if (asking) {
+        return <BootsAskPanel ask={bootsAsk('carrier')} onBack={() => setAsking(false)} onUse={() => { setAsking(false); onPress(); }} />;
+    }
     const line = restCampShopLine(counters.villageName, CARRIER_BOOTS_MARKUP);
     return (
         <TouchableOpacity
             accessibilityRole="button"
             accessibilityLabel={`${REST_CAMP_SHOP_LABEL}. ${line}`}
-            onPress={onPress}
+            onPress={() => setAsking(true)}
             style={[styles.offerButton, styles.campShop]}
             testID="rest-camp-shop"
         >

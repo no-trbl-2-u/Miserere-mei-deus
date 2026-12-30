@@ -53,6 +53,9 @@ import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import type { CombatCardVM } from '@/state/presenters/combat-encounter.engine';
 import type { CardUpgradeRowVM } from '@/state/presenters/card-upgrade.engine';
+import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
+import { bootsAsk } from '@/state/presenters/boots.engine';
+import { BOOTS_MISSED_OFFER } from '@/state/presenters/boots.copy';
 import { BrassButton } from '@/components/experience/BrassButton';
 import {
     ELITE_UPGRADE_BACK_LABEL,
@@ -145,6 +148,8 @@ export function CombatRewardsOverlay({
     const AXM = usePalette();
     const styles = useStyles();
     const [picked, setPicked] = useState<string | null>(null);
+    // The Gambler's Boots ask before the offer is thrown back.
+    const [asking, setAsking] = useState(false);
     const [preview, setPreview] = useState<string | null>(null);
     const [upgrading, setUpgrading] = useState(false);
     const [heldTile, setHeldTile] = useState<string | null>(null);
@@ -343,7 +348,7 @@ export function CombatRewardsOverlay({
                         label={GAMBLER_RETHROW_LABEL}
                         detail={GAMBLER_RETHROW_NOTE}
                         align="center"
-                        onPress={() => { setPicked(null); onRethrow(); }}
+                        onPress={() => setAsking(true)}
                         testID="combat-reward-rethrow"
                         accessibilityLabel={`${GAMBLER_RETHROW_LABEL}: ${GAMBLER_RETHROW_NOTE}`}
                         style={styles.groundUpgrade}
@@ -355,6 +360,15 @@ export function CombatRewardsOverlay({
 
     const previewLayer = (
         <>
+            {asking && onRethrow && (
+                <View style={styles.previewOverlay}>
+                    <BootsAskPanel
+                        ask={bootsAsk('gambler', [BOOTS_MISSED_OFFER])}
+                        onBack={() => setAsking(false)}
+                        onUse={() => { setAsking(false); setPicked(null); onRethrow(); }}
+                    />
+                </View>
+            )}
             {/* tap-to-inspect — the FULL face plus its keyword definitions, so
                 nothing is committed to the run unread. */}
             {previewCard && (

@@ -54,6 +54,8 @@ export interface MobileHazardSlice {
     line?: string | null;
     /** The map node whose arrival opened it, unspent until the claim (`state/hosted-place.ts`). */
     arrival?: string | null;
+    /** The Pass Boots' ask on a failed crossing: false keeps the failure and the use. */
+    bootsSpare?: boolean;
 }
 
 export const EMPTY_HAZARD_SLICE: MobileHazardSlice = Object.freeze({ session: null });
@@ -345,7 +347,9 @@ export function claimHazardRewardsAction(
 
     // The worn boots can take a failed crossing's cost, once a map.
     const worn = store.getState() as unknown as GameState;
-    const { outcome, spared } = hazardOutcomeInBoots(worn, s.outcome);
+    const { outcome, spared } = store.getState().hazard?.bootsSpare === false
+        ? { outcome: s.outcome, spared: false }
+        : hazardOutcomeInBoots(worn, s.outcome);
     const boots = spared ? spendBootsUse(worn, 'pass').boots : worn.boots;
     // Finished, whatever it cost: the hazard counts and its node is spent (a
     // fatal crossing's death rule opens the node again). Written with the
