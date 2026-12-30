@@ -69,21 +69,11 @@ Nine findings, nine last lines and the chapel step: nineteen lines, drafted with
 
 ## Acceptance
 
-- **A4** Sea Boots pass a normal fight once a map leave it unfought, make the next camp offer no upgrade, and are refused at an elite, a lord and a node that holds its road.
-- **A5** Shepherd's Boots show every stop's kind on the map, hide the foe's name before a fight, and show UNKNOWN for every intent in it; the fight's outcome from one seed and the same plays is unchanged.
-- **A6** Pass Boots make one failed hazard a map cost nothing, on both hazard boards, and no hazard pays XP while they are worn.
-- **A7** Warden's Boots open a used rest again once a map, and the next won fight pays no wage.
-- **A8** Patron's Boots give both offers for 10 shillings, and one offer when the purse is short; the cache's title is true in both cases.
 - **A9** The seven road pairs are each offered at their node beside that node's own event; the two visitor pairs come only from their visitor.
-- **A10** The map shows the worn pair, the pairs left behind and the stops where the pair can act.
-- **A11** Using a pair asks first and names its price and what is missed.
 - **A12** The defeat screen names the worn pair's owner, and the chapel shoes can be stooped to and change nothing.
 - **A13** The nineteen lines and the canon entry are T's, by T's merge.
 - **A14** A dated report sets simulated runs in each pair beside runs in none: clears, level at each lord, shillings.
 - **A15** T plays a run with them and says so.
-- **A16** Gambler's Boots swap a normal win's three cards for two new ones, once a map, and closing the game does not give the swap back.
-- **A17** Lamplighter's Boots name both of a cache's offers before the choice, and the cache pays half its shillings.
-- **A18** Carrier's Boots open the last village's two shop counters at a camp, at 2 shillings more each, and nothing when no village has been entered.
 - **A19** In Quiet Boots no visitor ever comes and every rest taken as a heal heals; they lie at the riverbank.
 
 ## Open questions
@@ -92,21 +82,9 @@ None. T answered them on 2026-12-30.
 
 ## Chunks
 
-Measure: 16 open · 3 closed · next A20
+Measure: 6 open · 13 closed · next A20
 
-- [ ] **347.2** Sea Boots walk past, Shepherd's Boots see far · M · closes A4, A5 · needs —
-  - alias: BT1b
-  - The arrival rule and `World/roads.ts`, tested on the Breakwater's held roads; the map's kinds; the prelude and the intent slip. Rules change: T merges.
-- [ ] **347.3** Pass, Warden's and Patron's Boots · M · closes A6, A7, A8 · needs —
-  - alias: BT1c
-  - The hazard, rest and cache engines, and the wage. Both hazard boards. Rules change: T merges.
-- [ ] **347.9** Gambler's, Lamplighter's and Carrier's Boots · M · closes A16, A17, A18 · needs —
-  - alias: BT1i
-  - The card offer after a win (`owedCardReward` keeps the swap), the cache screen, the village counters at a camp. Rules change: T merges.
-- [ ] **347.5** The map shows the boots, and asks before using them · M · closes A10, A11 · needs 347.2, 347.3, 347.9
-  - alias: BT1e
-  - Small marks drawn from what is in the tree; a `NEEDS_T` row for painted icons.
-- [ ] **347.4** Six pairs on the road, and their lines · M · closes A9, A13 · needs 347.5
+- [ ] **347.4** Six pairs on the road, and their lines · M · closes A9, A13 · needs —
   - alias: BT1d
   - Six nodes (the Quiet Boots come with 347.10), the finding panel, the canon entry. After the map, so no pair can be found before it works. Content: T merges.
 - [ ] **347.6** Whose boots you died in, and the chapel step · S · closes A12 · needs 347.4

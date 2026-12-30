@@ -189,3 +189,8 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 
 - Debt Forgiven and Owed in Blood are drops that carry the HEAL and LEECH glyphs where the number stands, after a blind read could not tell them apart by colour.
 - WAIVE uses the drop, not the padlock; the longer-status badge uses the hourglass.
+
+- Pass: "failed" is a failure tier on the three-round board, a short resolve on a puzzle. A forgiven failure also adds no CRACK. A quest a hazard completes still pays its XP. The use is automatic.
+- Warden: a spared win is a won fight, so its wage is forfeit too; each use owes one wage, kept after the boots come off.
+- Patron: both offers is a third button beside the two single takes, so the fee can be declined.
+- No pair is laid. 347.5 adds the Warden's way in (`restByWardenBoots` has no button yet).
