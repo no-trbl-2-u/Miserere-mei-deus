@@ -314,7 +314,7 @@
 - ease: 7
 - detail: the glossary row in `axiomancer-mobile/state/combat/keywords.ts` is T's words, "SHOCK is decremented by 1 each turn"; the engine drops it only at the end of the opponent's turn, and on you only if you carried it into that turn. `combat.encounter.types.ts` still says SHOCK lasts "for 3 turns", and `Enemy/types.ts` says `lengthen-next-status` only lengthens turns, though it also adds to LEECH, SHOCK, BLIZZARD and STORM.
 - next: [loop-call] the definition stays as T wrote it until T says otherwise (346's A16 asks that each be true of the engine); fix the two comments with the next change to those files.
-- closed 2026-12-30: the two comments are fixed (`combat.encounter.types.ts`, `Enemy/types.ts`); the definition stays as T wrote it, and is checked by `definitions.engine.test.ts`.
+- closed 2026-12-30: the two comments fixed (combat.encounter.types.ts SHOCK, Enemy/types.ts lengthen-next-status); the glossary row stays T's words, tracked by the A16 row.
 
 ### [x] [tests] `cave-choir-board.engine.test.ts:17`: Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about… (PR #2505 review, 2026-12-29)
 - category: tests
