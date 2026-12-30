@@ -4,13 +4,16 @@
  * owed fight is then staged, and a WITHDRAW leaves the player on the node.
  */
 
-import { describe, expect, it } from '@jest/globals';
+import { describe, expect, it, jest } from '@jest/globals';
 import type { GameState, VisitorState } from '@mechanics';
 
 import { createAppActions } from '@/state/actions';
 import { beginRestAction, chooseRestChoiceOfferAction, claimRestChoiceOutcomeAction } from '@/state/rest/store-actions';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
+
+// The real visitors, which the suite's setup turns off.
+jest.unmock('../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content');
 
 /** An answered visit that started a fight, on the rest at `bw-w4`. */
 const VISITED: VisitorState = {
@@ -71,6 +74,33 @@ describe('a fight from a rest', () => {
         actions.endCombat('flee');
 
         expect(game(store).world.currentMap.currentNode).toBe(node);
+        expect(game(store).visitors?.fight).toBeUndefined();
+    });
+
+    it('refuses the claim while the answered visit still waits on a pick', () => {
+        const { store } = visitedStore();
+        const open = VISITED.open!;
+        // A visitor who is in the game, so the pick is still owed.
+        const visitorId = 'offering-bearer';
+        const waiting = [{ kind: 'upgrade' as const, choose: 'pick' as const }];
+        beginRestAction(store, { seed: 7, shelter: 'camp' });
+        store.setState({
+            visitors: { ...VISITED, open: { ...open, visitorId, answered: { ...open.answered!, waiting } } },
+        } as never);
+        chooseRestChoiceOfferAction(store, 'rest');
+
+        expect(claimRestChoiceOutcomeAction(store).applied).toBe(false);
+        expect(store.getState().rest.session).not.toBeNull();
+    });
+
+    it('drops a fight that cannot open, so nothing waits on it', () => {
+        const { store, actions } = visitedStore();
+        const { open: _closed, ...closed } = VISITED;
+        store.setState({
+            visitors: { ...closed, fight: { ...VISITED.fight!, foe: 'no-such-foe' as never } },
+        } as never);
+
+        expect(actions.beginVisitFight()).toBeNull();
         expect(game(store).visitors?.fight).toBeUndefined();
     });
 });

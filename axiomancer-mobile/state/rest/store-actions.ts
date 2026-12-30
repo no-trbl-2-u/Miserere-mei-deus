@@ -226,7 +226,8 @@ const NOOP_CLAIM: ClaimRestChoiceResult = Object.freeze({
  *
  * A visit already open when the night is claimed has had its heal and its
  * `dying` settled by the answer, so the claim gives neither, and closes the
- * visit in the same write. Unanswered, the night cannot be claimed.
+ * visit in the same write. While it owes an answer or a pick, the night cannot
+ * be claimed.
  */
 function settleNight(
     store: AppStore,
@@ -243,7 +244,9 @@ function settleNight(
     const heals = night.chosen === 'rest' && !visited;
 
     const roster = visitorsFor(state.world.currentMap.name);
-    if (already && !already.answered && openRestVisit(state, roster)) return NOOP_CLAIM;
+    // The same debt `closeRestVisit` refuses on: unanswered, or a result still waiting.
+    const owes = already && (!already.answered || already.answered.waiting.length > 0);
+    if (owes && openRestVisit(state, roster)) return NOOP_CLAIM;
 
     // An `upgrade` swaps exactly one owned copy for its upgraded id; the
     // other copies stay as they were.

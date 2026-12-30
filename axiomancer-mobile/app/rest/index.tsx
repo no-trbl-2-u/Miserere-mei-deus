@@ -57,6 +57,7 @@ import {
     restDawnUpgradedChip,
     restCampShopLine,
 } from '@/state/presenters/rest.copy';
+import { VisitPanel } from '@/components/visit/VisitPanel';
 import { selectVisitVM } from '@/state/presenters/visit.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';

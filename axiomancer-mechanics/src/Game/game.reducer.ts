@@ -39,6 +39,7 @@ import { learnCard, replaceCard } from '../Cards';
 import { createStartingWorld, emptyQuestLog } from '../World';
 import type { MapName } from '../World/map.library';
 import { moveToNode as moveWorld } from '../World/world.reducer';
+import { emptyNextFight } from '../Combat/combat.next-fight';
 import { clearVisitFight } from '../World/RestVisit/results-fight';
 import { settleVisitFight } from '../World/RestVisit/restvisit.fight';
 import { resolveMapEvent, settleArrival, isBeforeScene } from '../World';
@@ -352,6 +353,10 @@ function reduceGame(state: GameState, action: GameAction): GameState {
                     ? finalPlayer
                     : { ...finalPlayer, inventory: state.player.inventory })
                 : state.player;
+
+            // What waited for this fight (`Character.nextFight`) is used once it
+            // is fought out. A withdraw or a reload leaves it waiting.
+            if (outcome !== 'flee') nextPlayer = emptyNextFight(nextPlayer);
 
             let nextQuests: QuestLog = state.quests;
 
