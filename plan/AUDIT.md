@@ -51,6 +51,34 @@
 
 ## Pending
 
+### [ ] [bug] `village/store-actions.ts`: a camp offers again a card bought at the village or an earlier camp (PR #2547 review, 2026-12-30)
+- category: bug
+- impact: 3
+- ease: 6
+- detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). Each camp starts a fresh `rest.campVisit`, as each entry to a village does; `sold this visit` holds only within one visit.
+- next: decide whether "sold" should last the run for the Carrier's Boots; if so keep the bought ids on `lastVillage`.
+
+### [ ] [bug] `game.migrate.ts`: `lastVillage` keeps card and piece ids the library no longer holds (PR #2547 review, 2026-12-30)
+- category: bug
+- impact: 3
+- ease: 7
+- detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). `dropUnknownCardIds` does not prune the saved counters, so a retired id would still be offered at a camp.
+- next: prune `lastVillage.cardShop.cardIds` and `equipmentShop.pieceIds` on load, with a test.
+
+### [ ] [tests] Boots buttons are driven through actions, not pressed (PR #2547 review, 2026-12-30)
+- category: tests
+- impact: 3
+- ease: 7
+- detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). No test renders or presses the Gambler's `combat-reward-rethrow` button, or presses the Patron's TAKE BOTH button.
+- next: one mounted press for each, in `state/e2e/`.
+
+### [ ] [loop-call] Gambler's, Lamplighter's and Carrier's calls (347.9, PR #2547, 2026-12-30)
+- category: process
+- impact: 3
+- ease: 8
+- detail: taken without T: the thrown cards never come back in the new offer; the Lamplighter's halving is in `resolveLootCache`, so CLI and sims pay it too; a camp's purchases are not saved across a reload; the terminal client has no camp counter; `THROW THEM BACK`, `Holds:` and the camp `SHOP` line are working copy.
+- next: stands until T says otherwise.
+
 ### [ ] [process] `store.ts:435`: The Warden's wage forfeit zeroes `shillings`, but a spared win still pays `rollSpareReward(...… (PR #2547 review, 2026-12-30)
 - category: process
 - impact: 5
