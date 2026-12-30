@@ -31,4 +31,5 @@ export {
     type VisitResultHandlers,
     type VisitResultStep,
 } from './restvisit.results';
+export { rollNight, type NightRoll, type NightRoller } from './restvisit.night';
 export { openRestVisit, answerRestVisit, pickInRestVisit, closeRestVisit } from './restvisit.engine';
