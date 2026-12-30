@@ -15,6 +15,13 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [ ] [process] `claude.yml:28`: any comment that only quotes the Claude mention starts a Claude run with T's token (PR #2536, 2026-12-30)
+- category: process
+- impact: 7
+- ease: 5
+- detail: the review posts with GH_PAT, so its comment on #2536, which quoted the mention while describing a hole, started run 52697566117 on that PR. The job checks only that the text holds the mention: not who wrote it, not whether it is the review's own comment, and not whether the mention sits in code.
+- next: T's call on the rule, since it decides who may start that job. Suggested: skip a comment that carries a `<!-- pr-review:` or `**HIGH**`-style review body, and take the mention only at the start of a line, from T or a collaborator.
+
 ### [x] [process] `pr-review.yml:381`: the merge job fails on "Base branch was modified" and nothing retries it (PR #2502, 2026-12-29)
 - category: process
 - impact: 5

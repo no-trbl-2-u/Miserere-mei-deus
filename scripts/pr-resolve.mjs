@@ -50,6 +50,7 @@ import { fileURLToPath } from 'node:url'
 
 import { mergeAudit } from './audit-merge.mjs'
 import { mergeLosses } from './merge-losses.mjs'
+import { TRUSTED_AUTHORS } from './pr-policy.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const FILES_LIST = path.join(ROOT, '.git', 'pr-resolve-files.txt')
@@ -536,6 +537,9 @@ export function updateBranchIsolated(branch, beforePush, root = ROOT) {
   }
 }
 
+/** A path or branch name as the bot may print it: a PR picks both, so anything that could open markup or a mention becomes `?`. */
+const shown = (name) => name.replace(/[^\w./()[\]+-]/g, '?')
+
 /**
  * What is wrong with one file the agent resolved, read against the merge stages still in the index
  * (so before `git add`). Main's side going missing is a warning and not a problem: it shows in the PR's diff
@@ -546,11 +550,12 @@ export function updateBranchIsolated(branch, beforePush, root = ROOT) {
 function fileProblems(file, cwd = ROOT) {
   const stages = new Set(git(['ls-files', '-u', '--', file], { cwd }).split('\n').filter(Boolean).map((l) => Number(l.split(/\s+/)[2])))
   if (!stages.has(2) || !stages.has(3)) {
-    return { problems: [`- \`${file}\`: ${stages.has(3) ? 'this PR' : 'main'} deleted it and the other side changed it, which this step cannot settle`], warnings: [] }
+    return { problems: [`- \`${shown(file)}\`: ${stages.has(3) ? 'this PR' : 'main'} deleted it and the other side changed it, which this step cannot settle`], warnings: [] }
   }
+  if (!fs.existsSync(path.join(cwd, file))) return { problems: [`- \`${shown(file)}\`: the resolve deleted it, and both sides still have it`], warnings: [] }
   const resolved = fs.readFileSync(path.join(cwd, file), 'utf8')
-  if (hasMarker(resolved)) return { problems: [`- \`${file}\`: a conflict marker is left`], warnings: [] }
-  const say = (l) => `- \`${file}\`, conflict ${l.hunk}: ${l.side === 'ours' ? 'this PR' : 'main'}'s side is gone\n${l.lines.slice(0, 3).map((t) => `      ${t.slice(0, 160)}`).join('\n')}`
+  if (hasMarker(resolved)) return { problems: [`- \`${shown(file)}\`: a conflict marker is left`], warnings: [] }
+  const say = (l) => `- \`${shown(file)}\`, conflict ${l.hunk}: ${l.side === 'ours' ? 'this PR' : 'main'}'s side is gone\n${l.lines.slice(0, 3).map((t) => `      ${t.slice(0, 160)}`).join('\n')}`
   const lost = mergeLosses({ base: stage(1, file, cwd), ours: stage(2, file, cwd), theirs: stage(3, file, cwd), resolved })
   return { problems: lost.filter((l) => l.side === 'ours').map(say), warnings: lost.filter((l) => l.side === 'theirs').map(say) }
 }
@@ -573,10 +578,10 @@ function resolveProblems(files) {
 /** The marker of the one comment a refused merge keeps on its PR. */
 export const REFUSED_MARKER = '<!-- pr-resolve:refused -->'
 
-/** The refusal comment's body. The lines it quotes are the PR's, so no marker in them stays live. Pure. @param {string} branch  @param {string[]} problems  @param {string} runUrl */
+/** The refusal comment's body: each problem's first line. The lost lines under it are the PR's own text, which a bot comment must not repeat (a mention in one starts a Claude run), so they stay in the run's log. Pure. @param {string} branch  @param {string[]} problems  @param {string} runUrl */
 export function refusalBody(branch, problems, runUrl) {
-  return [REFUSED_MARKER, `## The merge bot did not push its merge of \`main\` into \`${branch}\``, '', ...problems.map((p) => p.replaceAll('<!--', '&lt;!--')), '',
-    `Nothing on the branch changed. Merge \`main\` into it by hand and keep both sides, or let the next push to \`main\` try again.${runUrl ? ` Run: ${runUrl}` : ''}`].join('\n')
+  return [REFUSED_MARKER, `## The merge bot did not push its merge of \`main\` into \`${shown(branch)}\``, '', ...problems.map((p) => p.split('\n')[0]), '',
+    `Nothing on the branch changed. Merge \`main\` into it by hand and keep both sides, or let the next push to \`main\` try again.${runUrl ? ` The lost lines are in the log: ${runUrl}` : ''}`].join('\n')
 }
 
 /** Write the refusal on the branch's open PR, one comment edited in place. A failure here is only logged. */
@@ -588,7 +593,7 @@ function reportRefusal(branch, problems) {
     const pr = JSON.parse(gh(['pr', 'list', '--repo', repo, '--state', 'open', '--head', branch, '--json', 'number']))[0]?.number
     if (!pr) return
     const had = JSON.parse(gh(['api', '--paginate', '--slurp', `repos/${repo}/issues/${pr}/comments?per_page=100`])).flat()
-      .find((c) => c.body?.startsWith(REFUSED_MARKER))
+      .find((c) => c.body?.startsWith(REFUSED_MARKER) && TRUSTED_AUTHORS.includes(c.user?.login))
     if (had) gh(['api', '-X', 'PATCH', `repos/${repo}/issues/comments/${had.id}`, '--raw-field', `body=${body}`])
     else gh(['api', '-X', 'POST', `repos/${repo}/issues/${pr}/comments`, '--raw-field', `body=${body}`])
   } catch (err) {
