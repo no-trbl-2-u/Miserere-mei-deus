@@ -1,3 +1,4 @@
+// guard-test: pins the popup and pilgrim lines #2526 closed as already right, so it passes on the parent by design
 /**
  * The effect popup's meta line for chips with no badge: an armed effect with no
  * amount still says how long it lasts; a standing state chip prints no line.
@@ -90,21 +91,19 @@ describe('CombatEncounterPanel, an armed chip in the panel', () => {
     });
 
     it('the pilgrim sheet prints an armed effect\'s amount, never intensity or turns', () => {
-        const spy = jest.spyOn(armed, 'armedChips').mockImplementation((_state, side) => (side === 'player' ? [{
-            effectId: 'armed-sacrifice-double', intensity: 2, duration: 0, badge: '2×',
-            glyph: { glyph: '♦', color: '#ff0', kind: 'statup', label: 'Doubled' }, gloss: 'Doubled.',
-        }, {
-            effectId: 'armed-sacrifice-heals', intensity: 0, duration: 0, noBadge: true,
-            glyph: { glyph: '♥', color: '#ff0', kind: 'statup', label: 'Mended' }, gloss: 'Mended.',
-        }] : []));
+        // The presenter makes the chips from an armed ledger; only their way into the panel's own fight is stood in for.
+        const ledger = { enemy: {}, player: {}, round: 1, program: { nextDouble: true, nextSacHeals: true, waives: 0, pendingHeal: 0, attackLess: 0 } };
+        const chips = armed.armedChips(ledger as unknown as CombatEncounterState, 'player');
+        expect(chips.map((c) => c.effectId)).toEqual(['armed-sacrifice-double', 'armed-sacrifice-heals']);
+        const spy = jest.spyOn(armed, 'armedChips').mockImplementation((_state, side) => (side === 'player' ? chips : []));
         try {
             mount();
             const board = screen.UNSAFE_root.findAll(
                 (n: { props: unknown }) => !!(n.props as Partial<CombatBoardProps>).drag && !!(n.props as Partial<CombatBoardProps>).stagedUids,
             )[0].props as CombatBoardProps;
             act(() => { board.onPlayerInspect?.(); });
-            expect(screen.getByText('Doubled  ·  2×')).toBeTruthy();
-            expect(screen.getByText('Mended')).toBeTruthy();
+            expect(screen.getByText('Sacrifice doubled  ·  2×')).toBeTruthy();
+            expect(screen.getByText('Sacrifice heals')).toBeTruthy();
         } finally {
             spy.mockRestore();
         }

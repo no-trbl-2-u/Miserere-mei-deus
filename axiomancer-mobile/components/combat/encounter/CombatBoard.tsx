@@ -1095,7 +1095,7 @@ export const CombatBoard = React.memo(function CombatBoard({
         setHudMeasuredH(h);
         onHudLayout?.(h);
     }, [onHudLayout]);
-    const { width: screenW } = useWindowDimensions();
+    const { width: screenW, height: screenH } = useWindowDimensions();
     const playAreaRef = useRef<View | null>(null);
     const scrapRef = useRef<View | null>(null);
     const setScrapRef = useCallback((node: View | null) => { scrapRef.current = node; }, []);
@@ -1690,7 +1690,8 @@ export const CombatBoard = React.memo(function CombatBoard({
             });
         });
         return () => { live = false; };
-    }, [askUid, hudBottom, topInset, bottomInset, choosing]);
+    // `screenW` and `screenH`: a turned or resized screen moves the room, so it is measured again.
+    }, [askUid, hudBottom, topInset, bottomInset, screenW, screenH, choosing]);
     const pick = ask ? discardPickVM(vm.hand, ask.uid, ask, ask.picked) : null;
     const spread = room ? handSpread(room, { width: HAND_CARD_W, height: HAND_CARD_H }, n) : null;
     const promptTop = room ? room.promptTop - room.dockTop : -CHOICE_PROMPT_RISE;
