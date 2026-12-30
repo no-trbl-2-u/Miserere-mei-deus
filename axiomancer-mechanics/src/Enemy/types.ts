@@ -270,7 +270,8 @@ export interface EnemyMove {
  *   steal-conviction-per-hit each hit that gets through takes `amount` Conviction.
  *   guard-to-ward            if your GUARD blocks all of it, it gains your GUARD as WARD.
  *   self-vulnerable-on-block if you block all of it, it takes VULNERABLE `pct`% for `turns`.
- *   lengthen-next-status     until its next turn, the next status you put on it lasts `turns` longer.
+ *   lengthen-next-status     until its next turn, the next status you put on it lasts `turns` longer; LEECH, SHOCK, BLIZZARD
+ *                            and STORM, which are one number, gain `turns` instead.
  *   unhit-next-attack-bonus  if you do not hit it on your next turn, its next attack gains `damage`.
  *   steal-banked-die         takes your newest banked die; with none banked, TANGLE `tangle`.
  *   delayed-hit              a `damage` hit on its next turn unless you deal it `unless`+ first.

@@ -1,3 +1,4 @@
+// guard-test: pins the foe GUARD and VULNERABLE rule #2501 shipped, on the DEAL paths it left untested, so it passes on the parent by design
 /**
  * Hermetic E2E — enemy words, parts 1 and 2 (phases EN1d and EN1e, acceptance A7 and A8).
  *
@@ -39,13 +40,13 @@ import type { Card } from '../../Cards/types';
 import type { ProgramCtx } from '../../Cards/card-program.types';
 import { deepClone } from '../../Utils';
 import {
-    discardCombatCard, initializeCombatEncounter, playCombatCard, resolveThreatPhase, rollEncounterDice, startTurn,
+    discardCombatCard, initializeCombatEncounter, payTheToll, playCombatCard, resolveThreatPhase, rollEncounterDice, startTurn,
 } from '../combat.engine';
 import { getThreatSequence, scaleMoveNumber } from '../combat.threat';
 import { initProgramLedger } from '../combat.card-program';
 import { initElementState } from '../combat.elements';
 import { scaleFor } from '../stat-scaling';
-import { brittleCut, wardSoak } from '../combat.enemy-words';
+import { brittleCut, wardSoak, wordsOf } from '../combat.enemy-words';
 import { BARNACLE_ID } from '../../Cards/library/enemy-curses.cards';
 import { getCardById } from '../../Cards/cards.library';
 import type { CombatEncounterState, CombatEvent } from '../combat.encounter.types';
@@ -67,6 +68,7 @@ const CARDS: Card[] = [
     { id: 'ew-hit-10', name: 'Hit 10', color: 'any', description: 'x', tier: 1, rank: 1, cardType: 'spell', targetType: 'enemy', free: { damage: 10 } },
     { id: 'ew-guard-2', name: 'Guard 2', color: 'any', description: 'x', tier: 1, rank: 1, cardType: 'skill', targetType: 'self', free: { guard: 2 } },
     { id: 'ew-guard-5', name: 'Guard 5', color: 'any', description: 'x', tier: 1, rank: 1, cardType: 'skill', targetType: 'self', free: { guard: 5 } },
+    { id: 'ew-paid-deal-6', name: 'Paid 6', color: 'any', description: 'x', tier: 1, rank: 1, cardType: 'attack', targetType: 'enemy', free: { damage: 1 }, specialMechanics: [{ kind: 'deal', amount: 6 }] },
     program('ew-deal-10', c => { c.deal(10, { exact: true }); }),
     program('ew-loses-6', c => { c.foeLoses(6); }),
     program('ew-guard-6', c => { c.guard(6, { exact: true }); }),
@@ -94,7 +96,7 @@ function makePlayer(): Character {
     p.baseStats = { ...STATS };
     p.health = 500; p.maxHealth = 500;
     p.effects = [];
-    p.knownCards = ['grey-strike', 'grey-ward'];
+    p.knownCards = ['grey-strike', 'grey-ward', 'ew-paid-deal-6'];
     return p;
 }
 
@@ -210,6 +212,32 @@ describe('GUARD', () => {
         expect(r.state.enemy.health).toBe(hp);
         expect(r.state.enemyWords?.ward).toBe(0);
         expect(wardSoak(15, 15)).toEqual({ dealt: 0, soaked: 15, ward: 0 });
+    });
+
+    describe('stops it on every other path a DEAL takes, and VULNERABLE raises what is left', () => {
+        const VULNERABLE_50 = { effectId: 'debuff_vulnerable', remainingDuration: 3, intensity: 50, appliedAt: 1, tier: 1 as const };
+        /** VITAE the foe loses, and the GUARD it keeps, to one DEAL at VULNERABLE 50%. */
+        const at = (base: CombatEncounterState, ward: number, strike: (s: CombatEncounterState) => CombatEncounterState) => {
+            const s = { ...base, enemyWords: { ...wordsOf(base), ward }, enemy: { ...base.enemy, effects: [VULNERABLE_50] } };
+            const after = strike(s);
+            return { lost: s.enemy.health - after.enemy.health, ward: after.enemyWords?.ward };
+        };
+        const hand = (cardId: string) => yourTurn(foeTurn(open(foe([LOCK]))).state, [cardId]).state;
+        const levy: EnemyMove = { name: 'Levy', kind: 'attack', text: 'x', damage: 1, rider: { kind: 'toll-levy', damage: 1 } };
+
+        it.each<[string, () => CombatEncounterState, (s: CombatEncounterState) => CombatEncounterState, number]>([
+            ['a program DEAL of 10', () => hand('ew-deal-10'), s => play(s, 'h0').state, 15],
+            ['a PAID DEAL line of 6', () => hand('ew-paid-deal-6'), s => play(s, 'h0', true).state, 9],
+            ['a TETHER hit of 3', () => ({
+                ...open(foe([levy])), phase: 'phase-play' as const, enemyRiders: { tollOwed: 3 },
+                program: { ...initProgramLedger(), tetherUntil: 99, tetherCardId: 'ew-hit-5' },
+            }), s => payTheToll(s).state, 5],
+        ])('%s', (_name, base, strike, sent) => {
+            expect(at(base(), 0, strike)).toEqual({ lost: sent, ward: 0 });
+            expect(at(base(), sent, strike)).toEqual({ lost: 0, ward: 0 });
+            expect(at(base(), sent + 4, strike)).toEqual({ lost: 0, ward: 4 });
+            expect(at(base(), sent - 2, strike)).toEqual({ lost: 2, ward: 0 });
+        });
     });
 
     it('a plain VITAE loss (not a DEAL) skips it', () => {
