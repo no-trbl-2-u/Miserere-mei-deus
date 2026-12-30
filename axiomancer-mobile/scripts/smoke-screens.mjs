@@ -157,8 +157,8 @@ export const ROUTES = [
     // at the rest site: the fixture's arrival opens /rest, `tapTestId` picks
     // UPGRADE A CARD, and the shot waits for HOLD and the way back under it.
     { name: 'rest-upgrade', path: '/exploration', fixture: 'apprentice-bw-rest', waitForPath: '/rest', tapTestId: 'rest-choice-offer-upgrade', expectTestIds: ['card-upgrade-sheet', 'card-upgrade-figure', 'card-upgrade-centre', 'card-upgrade-hold', 'rest-upgrade-back'] },
-    // The same screen on a rare card at two upgrades: two gold corners on the old
-    // face, three and the foil on the new. Reduced motion holds both still.
+    // The same screen on a rare card at two upgrades: three gold corners and the
+    // foil on the new face, the old one half behind it. Reduced motion holds both still.
     { name: 'rest-upgrade-foil', path: '/exploration', fixture: 'apprentice-bw-rest-foil', waitForPath: '/rest', tapTestId: 'rest-choice-offer-upgrade', expectTestIds: ['card-upgrade-sheet', 'card-upgrade-preview', 'combat-card-face-gold-topRight', 'combat-card-face-foil-art'] },
     // The cave cache (cw-6, T's action lines), seed pinned by the injector (plan 174, A6):
     // the choice, then each TAKE tapped (`tapTestId`) to its outcome.

@@ -191,7 +191,7 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
     },
     {
         id: 'apprentice-bw-rest-foil',
-        description: 'The same rest node with a deck of one rare card at two upgrades. The upgrade screen then draws it beside its third upgrade: two gold corners, and three with the foil.',
+        description: 'The same rest node with a deck of one rare card at two upgrades. The upgrade screen then draws its third upgrade: three gold corners and the foil.',
         seed: 'fixture-apprentice-bw-rest-foil',
         preset: 'apprentice',
         world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w4' },
