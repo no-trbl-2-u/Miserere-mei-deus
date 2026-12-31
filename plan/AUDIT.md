@@ -387,7 +387,7 @@
 - detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). Each camp starts a fresh `rest.campVisit`, as each entry to a village does; `sold this visit` holds only within one visit.
 - next: decide whether "sold" should last the run for the Carrier's Boots; if so keep the bought ids on `lastVillage`.
 
-### [ ] [bug] `game.migrate.ts`: `lastVillage` keeps card and piece ids the library no longer holds (PR #2547 review, 2026-12-30)
+### [x] [bug] `game.migrate.ts`: `lastVillage` keeps card and piece ids the library no longer holds (PR #2547 review, 2026-12-30)
 - category: bug
 - impact: 3
 - ease: 7

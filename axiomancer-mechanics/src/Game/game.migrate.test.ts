@@ -6,8 +6,10 @@
 
 import { describe, it, expect } from 'vitest';
 
-import { migrate, dropCutNodes, dropRetiredMapFields } from './game.migrate';
+import { migrate, dropCutNodes, dropRetiredMapFields, dropUnknownCardIds } from './game.migrate';
 import { GAME_STATE_VERSION, createNewGameState } from './game.reducer';
+import { STARTING_CARD_IDS } from '../Combat/combat.rewards';
+import { equipmentLibrary } from '../Items/equipment.library';
 import { defeatedEnemies } from './defeat-ledger';
 import type { BlockedRoute, MapState } from '../World/types';
 import type { MapName } from '../World/map.library';
@@ -157,5 +159,48 @@ describe('dropRetiredMapFields: a save written while maps carried hazardOutcomes
         expect(dropRetiredMapFields(state)).toBe(state);
         const fresh = createNewGameState();
         expect(dropRetiredMapFields(fresh)).toBe(fresh);
+    });
+});
+
+describe('the last village keeps only ids the library holds', () => {
+    const base = () => createNewGameState();
+
+    it('prunes a retired card and a retired piece from the counters', () => {
+        const state = {
+            ...base(),
+            lastVillage: {
+                nodeId: 'n1',
+                villageName: 'Ash',
+                cardShop: { cardIds: ['no-such-card'], price: 5 },
+                equipmentShop: { pieceIds: ['no-such-piece'], price: 9 },
+            },
+        };
+        const loaded = dropUnknownCardIds(state);
+        expect(loaded.lastVillage).toEqual({ nodeId: 'n1', villageName: 'Ash' });
+    });
+
+    it('leaves a village of live ids as the same state', () => {
+        const state = {
+            ...base(),
+            lastVillage: {
+                nodeId: 'n1',
+                villageName: 'Ash',
+                cardShop: { cardIds: [STARTING_CARD_IDS[0]], price: 5 },
+                equipmentShop: { pieceIds: [equipmentLibrary[0].id], price: 9 },
+            },
+        };
+        expect(dropUnknownCardIds(state)).toBe(state);
+    });
+
+    it('keeps the live ids when only some are retired', () => {
+        const state = {
+            ...base(),
+            lastVillage: {
+                nodeId: 'n1',
+                villageName: 'Ash',
+                cardShop: { cardIds: [STARTING_CARD_IDS[0], 'no-such-card'], price: 5 },
+            },
+        };
+        expect(dropUnknownCardIds(state).lastVillage?.cardShop?.cardIds).toEqual([STARTING_CARD_IDS[0]]);
     });
 });
