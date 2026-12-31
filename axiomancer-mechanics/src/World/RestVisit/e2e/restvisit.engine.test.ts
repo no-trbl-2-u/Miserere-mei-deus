@@ -189,20 +189,25 @@ describe('night visitors — closing the game', () => {
 
     it('does not change the roll of a night not yet slept', () => {
         for (const seed of SEEDS.slice(0, 50)) {
-            const start = JSON.stringify(host(seed));
-            expect(rollRestVisit(JSON.parse(start), atVillage()).visit)
-                .toEqual(rollRestVisit(JSON.parse(start), atVillage()).visit);
+            const before = host(seed);
+            const adapter = saving();
+            createGameStore(adapter, { runId: seed, player: before.player, flags: before.flags }).getState().save();
+            const loaded = createGameStore(adapter).getState();
+            expect(rollRestVisit(loaded, atVillage()).visit).toEqual(rollRestVisit(before, atVillage()).visit);
         }
     });
 
-    it('loads a save written before visitors', () => {
+    it('loads a save written before visitors and rolls its first night', () => {
         const old = createNewGameState();
         expect(old.visitors).toBeUndefined();
         const adapter = saving();
         adapter.save(old);
         const store = createGameStore(adapter);
+        expect(store.getState().visitors).toBeUndefined();
         store.getState().save();
         expect('visitors' in adapter.load()!).toBe(false);
+        const rolled = rollRestVisit(store.getState(), atVillage());
+        expect(rolled.state.visitors?.nights).toBe(1);
     });
 });
 
