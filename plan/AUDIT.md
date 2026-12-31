@@ -76,6 +76,109 @@
 
 ## Pending
 
+### [ ] [content] measured drift: 76 cells moved, 7a92c38af to 80b426651
+- issue: #2582
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run of 2026-12-31 moved these past the thresholds (`docs/reports/measured/history.jsonl`, `latest.md`):
+  | fight | deck | spread | metric | before | after |
+  |---|---|---|---|---|---|
+  | bw-w5/wreckmaster | grey | even | winRate | 100% | 2% |
+  | bw-w5/wreckmaster | grey | even | lowestVitaeFractionP10 | 0.49 | 0.00 |
+  | bw-w5/wreckmaster | grey | even | meanRounds | 13.4 | 6.9 |
+  | bw-w5/wreckmaster | blood-price | even | lowestVitaeFractionP10 | 0.63 | 0.16 |
+  | bw-w5/wreckmaster | elementalist | even | lowestVitaeFractionP10 | 0.91 | 0.50 |
+  | bw-w5/wreckmaster | defender | even | lowestVitaeFractionP10 | 0.84 | 0.14 |
+  | bw-w5/wreckmaster | merciful | even | lowestVitaeFractionP10 | 0.86 | 0.41 |
+  | bw-w5/wreckmaster | blood-price+half | even | lowestVitaeFractionP10 | 0.66 | 0.32 |
+  | bw-w5/wreckmaster | grey+bare | even | winRate | 99% | 0% |
+  | bw-w5/wreckmaster | grey+bare | even | lowestVitaeFractionP10 | 0.24 | 0.00 |
+  | bw-w5/wreckmaster | grey+bare | even | meanRounds | 16.2 | 7.1 |
+  | bw-w5/wreckmaster | elementalist~20of30 | even | lowestVitaeFractionP10 | 0.90 | 0.51 |
+  | bw-w5/wreckmaster | defender~20of30 | even | lowestVitaeFractionP10 | 0.86 | 0.21 |
+  | bw-w5/wreckmaster | merciful~20of30 | even | lowestVitaeFractionP10 | 0.86 | 0.03 |
+  | bw-w5/wreckmaster | mixed~20of60 | even | lowestVitaeFractionP10 | 0.81 | 0.20 |
+  | bw-w5/wreckmaster | grey | body-mind | winRate | 100% | 2% |
+  | bw-w5/wreckmaster | grey | body-mind | lowestVitaeFractionP10 | 0.49 | 0.00 |
+  | bw-w5/wreckmaster | grey | body-mind | meanRounds | 13.4 | 6.9 |
+  | bw-w5/wreckmaster | blood-price | body-mind | lowestVitaeFractionP10 | 0.63 | 0.16 |
+  | bw-w5/wreckmaster | elementalist | body-mind | lowestVitaeFractionP10 | 0.91 | 0.50 |
+  | bw-w5/wreckmaster | defender | body-mind | lowestVitaeFractionP10 | 0.84 | 0.14 |
+  | bw-w5/wreckmaster | merciful | body-mind | lowestVitaeFractionP10 | 0.86 | 0.41 |
+  | bw-w5/wreckmaster | blood-price+half | body-mind | lowestVitaeFractionP10 | 0.66 | 0.32 |
+  | bw-w5/wreckmaster | grey+bare | body-mind | winRate | 99% | 0% |
+  | bw-w5/wreckmaster | grey+bare | body-mind | lowestVitaeFractionP10 | 0.24 | 0.00 |
+  | bw-w5/wreckmaster | grey+bare | body-mind | meanRounds | 16.2 | 7.1 |
+  | bw-w5/wreckmaster | elementalist~20of30 | body-mind | lowestVitaeFractionP10 | 0.90 | 0.51 |
+  | bw-w5/wreckmaster | defender~20of30 | body-mind | lowestVitaeFractionP10 | 0.86 | 0.21 |
+  | bw-w5/wreckmaster | merciful~20of30 | body-mind | lowestVitaeFractionP10 | 0.86 | 0.03 |
+  | bw-w5/wreckmaster | mixed~20of60 | body-mind | lowestVitaeFractionP10 | 0.81 | 0.20 |
+  | bw-w5/wreckmaster | grey | body | winRate | 100% | 2% |
+  | bw-w5/wreckmaster | grey | body | lowestVitaeFractionP10 | 0.49 | 0.00 |
+  | bw-w5/wreckmaster | grey | body | meanRounds | 13.4 | 6.9 |
+  | bw-w5/wreckmaster | blood-price | body | lowestVitaeFractionP10 | 0.63 | 0.16 |
+  | bw-w5/wreckmaster | elementalist | body | lowestVitaeFractionP10 | 0.91 | 0.50 |
+  | bw-w5/wreckmaster | defender | body | lowestVitaeFractionP10 | 0.84 | 0.14 |
+  | bw-w5/wreckmaster | merciful | body | lowestVitaeFractionP10 | 0.86 | 0.41 |
+  | bw-w5/wreckmaster | blood-price+half | body | lowestVitaeFractionP10 | 0.66 | 0.32 |
+  | bw-w5/wreckmaster | grey+bare | body | winRate | 99% | 0% |
+  | bw-w5/wreckmaster | grey+bare | body | lowestVitaeFractionP10 | 0.24 | 0.00 |
+  | bw-w5/wreckmaster | grey+bare | body | meanRounds | 16.2 | 7.1 |
+  | bw-w5/wreckmaster | elementalist~20of30 | body | lowestVitaeFractionP10 | 0.90 | 0.51 |
+  | bw-w5/wreckmaster | defender~20of30 | body | lowestVitaeFractionP10 | 0.86 | 0.21 |
+  | bw-w5/wreckmaster | merciful~20of30 | body | lowestVitaeFractionP10 | 0.86 | 0.03 |
+  | bw-w5/wreckmaster | mixed~20of60 | body | lowestVitaeFractionP10 | 0.81 | 0.20 |
+  | bw-c1/cave-choir | grey | even | lowestVitaeFractionP10 | 0.92 | 0.59 |
+  | bw-c1/cave-choir | defender | even | lowestVitaeFractionP10 | 0.93 | 0.78 |
+  | bw-c1/cave-choir | grey+bare | even | lowestVitaeFractionP10 | 0.85 | 0.36 |
+  | bw-c1/cave-choir | grey | body-mind | lowestVitaeFractionP10 | 0.94 | 0.67 |
+  | bw-c1/cave-choir | grey+bare | body-mind | lowestVitaeFractionP10 | 0.89 | 0.58 |
+  | bw-c1/cave-choir | grey | body | lowestVitaeFractionP10 | 0.94 | 0.76 |
+  | bw-c1/cave-choir | defender | body | lowestVitaeFractionP10 | 0.93 | 0.78 |
+  | bw-c1/cave-choir | grey+bare | body | lowestVitaeFractionP10 | 0.91 | 0.63 |
+  | bw-l4/lamplighter | grey | even | lowestVitaeFractionP10 | 0.87 | 0.16 |
+  | bw-l4/lamplighter | blood-price | even | lowestVitaeFractionP10 | 0.78 | 0.58 |
+  | bw-l4/lamplighter | elementalist | even | lowestVitaeFractionP10 | 0.96 | 0.76 |
+  | bw-l4/lamplighter | defender | even | lowestVitaeFractionP10 | 0.91 | 0.57 |
+  | bw-l4/lamplighter | merciful | even | lowestVitaeFractionP10 | 0.96 | 0.77 |
+  | bw-l4/lamplighter | blood-price+half | even | lowestVitaeFractionP10 | 0.80 | 0.61 |
+  | bw-l4/lamplighter | grey+bare | even | winRate | 100% | 88% |
+  | bw-l4/lamplighter | grey+bare | even | lowestVitaeFractionP10 | 0.80 | 0.00 |
+  | bw-l4/lamplighter | elementalist~20of30 | even | lowestVitaeFractionP10 | 0.94 | 0.75 |
+  | bw-l4/lamplighter | defender~20of30 | even | lowestVitaeFractionP10 | 0.92 | 0.60 |
+  | bw-l4/lamplighter | merciful~20of30 | even | lowestVitaeFractionP10 | 0.95 | 0.71 |
+  | bw-l4/lamplighter | mixed~20of60 | even | lowestVitaeFractionP10 | 0.89 | 0.62 |
+  | bw-l4/lamplighter | grey | body-mind | lowestVitaeFractionP10 | 0.90 | 0.37 |
+  | bw-l4/lamplighter | blood-price | body-mind | lowestVitaeFractionP10 | 0.80 | 0.61 |
+  | bw-l4/lamplighter | elementalist | body-mind | lowestVitaeFractionP10 | 0.96 | 0.77 |
+  | bw-l4/lamplighter | defender | body-mind | lowestVitaeFractionP10 | 0.91 | 0.59 |
+  | bw-l4/lamplighter | merciful | body-mind | lowestVitaeFractionP10 | 0.96 | 0.78 |
+  | bw-l4/lamplighter | blood-price+half | body-mind | lowestVitaeFractionP10 | 0.83 | 0.65 |
+  | bw-l4/lamplighter | grey+bare | body-mind | lowestVitaeFractionP10 | 0.85 | 0.16 |
+  | bw-l4/lamplighter | elementalist~20of30 | body-mind | lowestVitaeFractionP10 | 0.95 | 0.76 |
+  | bw-l4/lamplighter | defender~20of30 | body-mind | lowestVitaeFractionP10 | 0.93 | 0.62 |
+  | bw-l4/lamplighter | merciful~20of30 | body-mind | lowestVitaeFractionP10 | 0.95 | 0.72 |
+  | bw-l4/lamplighter | mixed~20of60 | body-mind | lowestVitaeFractionP10 | 0.90 | 0.63 |
+  | bw-l4/lamplighter | grey | body | lowestVitaeFractionP10 | 0.93 | 0.58 |
+  | bw-l4/lamplighter | blood-price | body | lowestVitaeFractionP10 | 0.83 | 0.65 |
+  | bw-l4/lamplighter | elementalist | body | lowestVitaeFractionP10 | 0.96 | 0.79 |
+  | bw-l4/lamplighter | defender | body | lowestVitaeFractionP10 | 0.92 | 0.62 |
+  | bw-l4/lamplighter | merciful | body | lowestVitaeFractionP10 | 0.96 | 0.79 |
+  | bw-l4/lamplighter | blood-price+half | body | lowestVitaeFractionP10 | 0.84 | 0.67 |
+  | bw-l4/lamplighter | grey+bare | body | lowestVitaeFractionP10 | 0.89 | 0.38 |
+  | bw-l4/lamplighter | elementalist~20of30 | body | lowestVitaeFractionP10 | 0.95 | 0.77 |
+  | bw-l4/lamplighter | defender~20of30 | body | lowestVitaeFractionP10 | 0.93 | 0.62 |
+  | bw-l4/lamplighter | merciful~20of30 | body | lowestVitaeFractionP10 | 0.96 | 0.71 |
+  | bw-l4/lamplighter | mixed~20of60 | body | lowestVitaeFractionP10 | 0.91 | 0.66 |
+  | ld-16/creditor | blood-price | even | winRate | 66% | 79% |
+  | ld-16/creditor | mixed~20of60 | even | winRate | 32% | 44% |
+- commits: in `7a92c38af..80b426651`, these touched `axiomancer-mechanics/src/`:
+  - 764b48793 measured: Chapters 2 to 4 re-measured with the five Blood Price cards
+  - 9d18fd119 test: update the pins the harder elites and the five Blood Price cards move
+  - bce961f75 balance: Chapter 1 elites hit harder and five Blood Price cards pay more
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits above and add what it finds here, nothing more.
+
 ### [ ] [finding] `enemy.library.ts:427`: Glass-Boy Wick-Lash phase 3 (32) now hits 4 less than phases 1 and 2 (36), and… (PR #2575 review, 2026-12-31)
 - category: finding
 - impact: 5
