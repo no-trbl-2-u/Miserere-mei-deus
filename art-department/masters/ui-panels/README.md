@@ -37,6 +37,18 @@ All edges stretch. The cut faces are graded to the panel colour.
 
 `k5-marker-gold` is `k5-marker` recoloured, not a separate image.
 
+### Five color variations
+
+Recolours only, no new images. `mock/slate.html?s=map&v=1` to `v=5` (`v=0` is
+the first version). `recolor.py`, run from this directory, rebuilds
+`cut/slate/`; the colours are in it and in `VARS` in the mock.
+
+1. Slate on paper: grey slate, the map's own sepia.
+2. Old colors: brown stone, today's gold, rust, green and bone, the map's sepia.
+3. Night sea: blue stone, blue light.
+4. Colored light: grey slate, one colour of light per screen.
+5. Pale stone: bone stone with dark words.
+
 ## Notes on Shield and Cloth
 
 Shield edges can be stretched. Cloth edges carry a zigzag, so they must tile.

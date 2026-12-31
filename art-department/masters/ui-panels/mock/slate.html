@@ -2,7 +2,7 @@
 <style>
 *{box-sizing:border-box;margin:0;text-wrap:pretty}
 body{width:390px;height:844px;overflow:hidden;position:relative;background:#14171b;color:#f2e9d8;font:600 18px/1.25 Grenze}
-.a{position:absolute}.t{font-family:"Grenze Gotisch";font-weight:700;line-height:1;color:#e7b04c;white-space:nowrap}
+.a{position:absolute}.t{font-family:"Grenze Gotisch";font-weight:700;line-height:1;color:#e7b04d;white-space:nowrap}.o,.tag,.card{color:#f2e9d9}
 .slab,.tag,.dock,.mk{position:absolute;border:0 solid}
 /* slice and width of each painted piece */
 .slab{border-image:url(../cut/k1-panel.webp) 152 128 184 190 fill/46px 39px 56px 57px/0 stretch}
@@ -17,13 +17,22 @@ body{width:390px;height:844px;overflow:hidden;position:relative;background:#1417
 .card .r{position:absolute;bottom:10px;height:34px;left:0;right:0;display:grid;place-items:center;font-weight:600;font-size:16px}
 .card .tag{left:-1px;top:29px;height:23px;padding:0 9px;font-size:14px;border-image-width:8px}
 .pick{filter:drop-shadow(2.5px 0 0 #e7b04c) drop-shadow(-2.5px 0 0 #e7b04c) drop-shadow(0 2.5px 0 #e7b04c) drop-shadow(0 -2.5px 0 #e7b04c)}
-.pick .n{color:#e7b04c}
+.pick .n{color:#e7b04d}
 .go{position:absolute;background:#e7b04c;color:#17130a;display:grid;place-items:center;font:700 21px Grenze;clip-path:polygon(0 0,calc(100% - 14px) 0,100% 14px,100% 100%,14px 100%,0 calc(100% - 14px))}
 .no{position:absolute;display:grid;place-items:center;font:700 19px Grenze}.no span{border-bottom:2px solid}
 svg{display:block}
 </style></head><body><script src="icons.js"></script><script>
-const S=new URLSearchParams(location.search).get('s'),I='#f2e9d8',K='#17130a';
-const ic=(n,s,f=I)=>`<svg width="${s}" height="${s}" viewBox="0 0 512 512"><path d="${ICONS[n]}" fill="${f}"/></svg>`;
+/* The variations. g ground, wash = colour laid over the engraving, map = its filter. */
+const HUES={map:['#0d2422','#4a7f74'],fight:['#0a2028','#3f7480'],reward:['#1c1430','#6d4bb0'],quest:['#2b0f0d','#a33a2a']};
+const VARS=[
+ {map:'filter:grayscale(.7) brightness(.42)'},
+ {g:'#1f1810',wash:'#6e5f48',map:''},
+ {dir:'old',g:'#120d08',wash:'#75583a',map:'',ink:'#ece0c8',on:'#ece0c8',gold:'#dcb04a',title:'#dcb04a',red:'#e05a45',you:'#8fa855'},
+ {dir:'sea',g:'#0b1524',wash:'#45688a',map:'filter:brightness(.5)'},
+ {hue:1,map:'filter:brightness(.52)'},
+ {dir:'pale',map:'filter:grayscale(.75) brightness(.5)',on:'#1d1811',title:'#7a2415'}];
+const S=new URLSearchParams(location.search).get('s'),I='#f2e9d8',O='#f2e9d9',K='#17130a',V=+(new URLSearchParams(location.search).get('v')||0);
+const ic=(n,s,f=O)=>`<svg width="${s}" height="${s}" viewBox="0 0 512 512"><path d="${ICONS[n]}" fill="${f}"/></svg>`;
 const at=(x,y,w,h,r)=>`left:${x}px;top:${y}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}${r?`transform:rotate(${r}deg);`:''}`;
 const box=(c,x,y,w,h,r=0,s='')=>`<div class="${c}" style="${at(x,y,w,h,r)}">${s}</div>`;
 const tx=(x,y,z,s,c='',e='')=>`<div class="a ${c}" style="${at(x,y)}font-size:${z}px;${e}">${s}</div>`;
@@ -32,22 +41,24 @@ const bar=(x,y,w,f,h=12)=>`<div class="bar" style="${at(x,y,w,h)}"><i style="wid
 const R={Blow:['blow','Deal 5','sword','2'],Ward:['ward','Guard 5','shield','2'],Word:['word','Vulnerable','debuff','10%']};
 const card=(n,x,y,w,h,r=0,p='')=>`<div class="card ${p}" style="${at(x,y,w,h,r)}"><div class="n">${n}</div><img src="art/${R[n][0]}.webp"><div class="tag">${ic(R[n][2],13)}${R[n][3]}</div><div class="r">${R[n][1]}</div></div>`;
 const hero=(x,y,d)=>`<div class="a" style="${at(x,y,d,d)}border-radius:50%;background:#000;border:3px solid #e7b04c;display:grid;place-items:center"><img src="art/hero.webp" width="${d*.76}"></div>`;
+const T=VARS[V];if(T.hue){[T.g,T.wash]=HUES[S]}
+const wash=(x,y,w,q)=>T.wash&&!(S=='map'&&T.map=='')?`<div class="a" style="${at(x,y,w,q)}background:${T.wash};mix-blend-mode:color"></div>`:'';
 let h='';
 if(S=='map'){
  const N=[[66,164,'hazard'],[157,206,'chest'],[260,182,'village'],[330,266,'sword'],[121,302,'sword'],[232,326,'rest'],[317,404,'hero'],[106,446,'sword'],[198,512,'eye'],[315,548,'hazard']],E=[[0,1],[1,2],[2,3],[1,4],[4,5],[5,6],[3,6],[6,9],[4,7],[7,8],[8,6]];
- h+=`<img class="a" src="art/map.webp" style="${at(0,60,390,715)}object-fit:cover;filter:grayscale(.7) brightness(.42)"><svg class="a" style="${at(0,0)}" width="390" height="844">`+E.map(([a,b])=>{const p=N[a],q=N[b],d=`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`;return a==8?`<path d="${d}" stroke="#14171b" stroke-width="10"/><path d="${d}" stroke="#e7b04c" stroke-width="5" stroke-dasharray=".1 9" stroke-linecap="round"/>`:`<path d="${d}" stroke="#14171b" stroke-width="6"/><path d="${d}" stroke="${I}" stroke-width="2.4"/>`}).join('')+'</svg>';
- N.forEach(n=>{const g=n[2]=='eye',r=g?25:20;h+=n[2]=='hero'?hero(n[0]-33,n[1]-33,66):box('mk'+(g?' g':''),n[0]-r,n[1]-r,2*r,2*r,0,ic(n[2],g?25:20,g?K:I))});
- h+=box('slab',-4,-16,398,118)+tx(20,18,32,'The Breakwater','t')+tx(20,58,17,'Apprentice, level 1')+end(58,17,'170 VITAE');
- h+=box('slab',-4,658,398,118)+tx(20,680,24,'The boat on the rocks','t')+tx(20,710,17.5,'Find the men of the boat that did not come in.','','font-weight:400;width:350px');
+ h+=`<img class="a" src="art/map.webp" style="${at(0,60,390,715)}object-fit:cover;MAPFILTER">${wash(0,60,390,715)}<svg class="a" style="${at(0,0)}" width="390" height="844">`+E.map(([a,b])=>{const p=N[a],q=N[b],d=`M${p[0]} ${p[1]}L${q[0]} ${q[1]}`;return a==8?`<path d="${d}" stroke="#14171b" stroke-width="10"/><path d="${d}" stroke="#e7b04c" stroke-width="5" stroke-dasharray=".1 9" stroke-linecap="round"/>`:`<path d="${d}" stroke="#14171b" stroke-width="6"/><path d="${d}" stroke="${I}" stroke-width="2.4"/>`}).join('')+'</svg>';
+ N.forEach(n=>{const g=n[2]=='eye',r=g?25:20;h+=n[2]=='hero'?hero(n[0]-33,n[1]-33,66):box('mk'+(g?' g':' '+n[2]),n[0]-r,n[1]-r,2*r,2*r,0,ic(n[2],g?25:20,g?K:V==2?({hazard:O,rest:K,sword:K,village:K,chest:O})[n[2]]:O))});
+ h+=box('slab',-4,-16,398,118)+tx(20,18,32,'The Breakwater','t')+tx(20,58,17,'Apprentice, level 1','o')+end(58,17,'170 VITAE','o');
+ h+=box('slab',-4,658,398,118)+tx(20,680,24,'The boat on the rocks','t')+tx(20,710,17.5,'Find the men of the boat that did not come in.','o','font-weight:400;width:350px');
  h+=box('dock',-6,774,402,82);['eye','crown','quill','bag','scroll','settings'].forEach((n,i)=>{const c=33+i*65;h+=i?`<div class="a" style="${at(c-14,797)}">${ic(n,28)}</div>`:box('mk g',c-25,786,50,50,0,ic(n,29,K))})}
 if(S=='fight'){
- h+=`<img class="a" src="art/arena.webp" style="${at(0,60,390,500)}object-fit:cover;filter:brightness(1.5)"><div class="a" style="${at(0,430,390,140)}background:linear-gradient(#14171b00,#14171b)"></div><img class="a" src="art/crab.webp" style="${at(42,216,306)}">`;
- h+=box('slab',-4,-16,398,94)+tx(20,22,34,'Quay-Crab','t')+end(20,36,'81','','font-weight:700;line-height:1')+bar(16,81,358,1);
+ h+=`<img class="a" src="art/arena.webp" style="${at(0,60,390,500)}object-fit:cover;filter:brightness(1.5)">${wash(0,60,390,500)}<div class="a" style="${at(0,430,390,140)}background:linear-gradient(#14171b00,#14171b)"></div><img class="a" src="art/crab.webp" style="${at(42,216,306)}">`;
+ h+=box('slab',-4,-16,398,94)+tx(20,22,34,'Quay-Crab','t')+end(20,36,'81','o','font-weight:700;line-height:1')+bar(16,81,358,1);
  h+=box('tag',8,104,128,38,-2,'Conviction 0')+box('tag',292,112,74,56,2,ic('sword',32));
  const die=(x,a,b,c)=>`<g transform="translate(${x} 455)" stroke="#0b0d10" stroke-width="3" stroke-linejoin="round"><path d="M0-27L24-13.500L0 0L-24-13.500Z" fill="${a}"/><path d="M-24-13.500L0 0V27L-24 13.500Z" fill="${b}"/><path d="M24-13.500L0 0V27L24 13.500Z" fill="${c}"/></g>`;
  h+=`<svg class="a" style="${at(0,0)}" width="390" height="844">${die(163,'#8db6ee','#4a7fcc','#2c5594')+die(227,'#cda4ee','#8d57c4','#5f3590')}</svg>`;
  h+=card('Blow',12,552,108,178,-6)+card('Word',76,543,108,178,-3)+card('Ward',141,537,108,178,1)+card('Blow',204,541,108,178,3)+card('Blow',264,524,112,190,4,'pick');
- h+=box('dock',-6,746,402,114)+hero(17,768,58)+tx(86,776,27,'170','','font-weight:700;line-height:1')+tx(130,783,16,'of 170 VITAE','','font-weight:400')+bar(86,806,172,1,8)+tx(86,816,14.5,'5 to draw, 0 spent','','font-weight:400')+box('go',278,772,92,50,0,'End')}
+ h+=box('dock',-6,746,402,114)+hero(17,768,58)+tx(86,776,27,'170','o','font-weight:700;line-height:1')+tx(130,783,16,'of 170 VITAE','o','font-weight:400')+bar(86,806,172,1,8).replace('<i style="','<i style="background:YOU;')+tx(86,816,14.5,'5 to draw, 0 spent','o','font-weight:400')+box('go',278,772,92,50,0,'End')}
 if(S=='reward'){
  h+=box('slab',-10,34,410,122,-4)+`<img class="a" src="art/crab.webp" style="${at(162,136,212)}"><div class="a t" style="${at(20,52,0,0,-4)}font-size:88px;font-weight:800">Victory</div>`;
  h+=tx(20,184,21,'+15 shillings')+tx(20,212,21,'+40 XP')+bar(18,272,354,.57,22)+tx(20,304,17,'30 XP to level 2')+tx(20,350,28,'Add a card to your deck','t',`color:${I}`);
@@ -57,7 +68,12 @@ if(S=='quest'){
  h+=box('slab',46,22,304,430,2)+`<div class="a" style="${at(18,14,356,412)}overflow:hidden"><img src="art/warden.webp" style="width:356px"></div>`;
  h+=box('slab',-8,414,406,84,-2.5)+`<div class="a t" style="${at(26,438,0,0,-2.5)}font-size:37px">Serjeant Dunmore</div>`;
  h+=tx(20,514,20.5,'The stair goes down. Keep to the wall. Do not look into the light. Do not.','','width:350px');
- h+=box('slab sm',-4,584,398,150)+tx(20,602,24,'The Saint Beneath','t')+tx(20,631,16.5,'Go down under the keep to the lord the town feeds its drowned to, and take what he bought.','','font-weight:400;width:268px;line-height:1.2');
- h+=`<img class="a" src="art/coat.webp" style="${at(306,606,54)}">`+tx(294,668,16,'+40 XP','','width:78px;text-align:center')+box('no',20,744,120,60,0,'<span>Leave</span>')+box('go',156,744,214,60,0,'Accept')}
-document.body.insertAdjacentHTML('beforeend',h);
+ h+=box('slab sm',-4,584,398,150)+tx(20,602,24,'The Saint Beneath','t')+tx(20,631,16.5,'Go down under the keep to the lord the town feeds its drowned to, and take what he bought.','o','font-weight:400;width:268px;line-height:1.2');
+ h+=`<img class="a" src="art/coat.webp" style="${at(306,606,54)}">`+tx(294,668,16,'+40 XP','o','width:78px;text-align:center')+box('no',20,744,120,60,0,'<span>Leave</span>')+box('go',156,744,214,60,0,'Accept')}
+const skin=s=>{s=s.replaceAll('MAPFILTER',T.map).replaceAll('YOU',T.you||'#d8503f');
+ for(const [a,b] of [['#14171b00',T.g&&T.g+'00'],['#14171b',T.g],['#f2e9d9',T.on],['#f2e9d8',T.ink],['#e7b04d',T.title],['#e7b04c',T.gold],['#d8503f',T.red]])if(b)s=s.replaceAll(a,b);
+ return T.dir?s.replace(/cut\/(k\d-(?:panel|tag|card|bar|marker)\.webp)/g,`cut/slate/${T.dir}/$1`):s};
+const css=document.querySelector('style');css.textContent=skin(css.textContent);
+if(V==2)css.textContent+=Object.entries({hazard:'rust',rest:'heal',sword:'bone',village:'parchment',chest:'loot'}).map(([k,c])=>`.mk.${k}{background-image:url(../cut/slate/old/marker-${c}.webp)}`).join('');
+document.body.insertAdjacentHTML('beforeend',skin(h));
 </script></body></html>
