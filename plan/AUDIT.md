@@ -83,7 +83,7 @@
 - detail: MED from the `pass` verdict on #2589 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2589#issuecomment-8257043045). `axiomancer-mechanics/src/Game/e2e/run-end.engine.test.ts:34`: [tests] The new test passes with the visitors clear removed: `runOverState` builds a fresh literal, so `.visitors` is undefined regardless. Assert `'visitors' in runOverState(run)` or merge through the store.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `node_modules:1`: The PR adds a stray tracked symlink (`../../Miserere-mei-deus/axiomancer-mechanics/node_modules`)… (PR #2589 review, 2026-12-31)
+### [x] [process] `node_modules:1`: The PR adds a stray tracked symlink (`../../Miserere-mei-deus/axiomancer-mechanics/node_modules`)… (PR #2589 review, 2026-12-31) — closed 2026-12-31 (symlink untracked; root ignore now matches a symlink)
 - category: process
 - impact: 5
 - ease: 5
