@@ -41,7 +41,11 @@ const bar=(x,y,w,f,h=12)=>`<div class="bar" style="${at(x,y,w,h)}"><i style="wid
 const R={Blow:['blow','Deal 5','sword','2'],Ward:['ward','Guard 5','shield','2'],Word:['word','Vulnerable','debuff','10%']};
 const card=(n,x,y,w,h,r=0,p='')=>`<div class="card ${p}" style="${at(x,y,w,h,r)}"><div class="n">${n}</div><img src="art/${R[n][0]}.webp"><div class="tag">${ic(R[n][2],13)}${R[n][3]}</div><div class="r">${R[n][1]}</div></div>`;
 const hero=(x,y,d)=>`<div class="a" style="${at(x,y,d,d)}border-radius:50%;background:#000;border:3px solid #e7b04c;display:grid;place-items:center"><img src="art/hero.webp" width="${d*.76}"></div>`;
-const T=VARS[V];if(T.hue){[T.g,T.wash]=HUES[S]}
+const T=VARS[V];
+/* fix=1: lighter slate on the two grey themes, bone titles, bone XP bar, plain Grenze for card names. */
+const FIX=new URLSearchParams(location.search).get('fix');
+if(FIX){if(!T.dir)T.dir='paper';if(V!=5)T.title=T.on||'#f2e9d8';T.xp=V==5?'#cdc1a6':'#d9cdb2'}
+if(T.hue){[T.g,T.wash]=HUES[S]}
 const wash=(x,y,w,q)=>T.wash&&!(S=='map'&&T.map=='')?`<div class="a" style="${at(x,y,w,q)}background:${T.wash};mix-blend-mode:color"></div>`:'';
 let h='';
 if(S=='map'){
@@ -61,7 +65,7 @@ if(S=='fight'){
  h+=box('dock',-6,746,402,114)+hero(17,768,58)+tx(86,776,27,'170','o','font-weight:700;line-height:1')+tx(130,783,16,'of 170 VITAE','o','font-weight:400')+bar(86,806,172,1,8).replace('<i style="','<i style="background:YOU;')+tx(86,816,14.5,'5 to draw, 0 spent','o','font-weight:400')+box('go',278,772,92,50,0,'End')}
 if(S=='reward'){
  h+=box('slab',-10,34,410,122,-4)+`<img class="a" src="art/crab.webp" style="${at(162,136,212)}"><div class="a t" style="${at(20,52,0,0,-4)}font-size:88px;font-weight:800">Victory</div>`;
- h+=tx(20,184,21,'+15 shillings')+tx(20,212,21,'+40 XP')+bar(18,272,354,.57,22)+tx(20,304,17,'30 XP to level 2')+tx(20,350,28,'Add a card to your deck','t',`color:${I}`);
+ h+=tx(20,184,21,'+15 shillings')+tx(20,212,21,'+40 XP')+bar(18,272,354,.57,22).replace('<i style="','<i style="background:XPBAR;')+tx(20,304,17,'30 XP to level 2')+tx(20,350,28,'Add a card to your deck','t',`color:${I}`);
  h+=card('Blow',20,396,110,250)+card('Ward',140,386,110,250,0,'pick')+card('Word',260,396,110,250);
  h+=box('no',20,744,142,60,0,'<span>Take nothing</span>')+box('go',176,744,194,60,0,'Take Ward')}
 if(S=='quest'){
@@ -70,10 +74,30 @@ if(S=='quest'){
  h+=tx(20,514,20.5,'The stair goes down. Keep to the wall. Do not look into the light. Do not.','','width:350px');
  h+=box('slab sm',-4,584,398,150)+tx(20,602,24,'The Saint Beneath','t')+tx(20,631,16.5,'Go down under the keep to the lord the town feeds its drowned to, and take what he bought.','o','font-weight:400;width:268px;line-height:1.2');
  h+=`<img class="a" src="art/coat.webp" style="${at(306,606,54)}">`+tx(294,668,16,'+40 XP','o','width:78px;text-align:center')+box('no',20,744,120,60,0,'<span>Leave</span>')+box('go',156,744,214,60,0,'Accept')}
-const skin=s=>{s=s.replaceAll('MAPFILTER',T.map).replaceAll('YOU',T.you||'#d8503f');
+const skin=s=>{s=s.replaceAll('MAPFILTER',T.map).replaceAll('YOU',T.you||'#d8503f').replaceAll('XPBAR',T.xp||'#d8503f');
  for(const [a,b] of [['#14171b00',T.g&&T.g+'00'],['#14171b',T.g],['#f2e9d9',T.on],['#f2e9d8',T.ink],['#e7b04d',T.title],['#e7b04c',T.gold],['#d8503f',T.red]])if(b)s=s.replaceAll(a,b);
  return T.dir?s.replace(/cut\/(k\d-(?:panel|tag|card|bar|marker)\.webp)/g,`cut/slate/${T.dir}/$1`):s};
 const css=document.querySelector('style');css.textContent=skin(css.textContent);
+if(FIX)css.textContent+='.card .n{font:700 18px/1 Grenze}';
 if(V==2)css.textContent+=Object.entries({hazard:'rust',rest:'heal',sword:'bone',village:'parchment',chest:'loot'}).map(([k,c])=>`.mk.${k}{background-image:url(../cut/slate/old/marker-${c}.webp)}`).join('');
+if(S.startsWith('satchel')){
+ const G={red:'#6b1a20',jade:'#1c5a50',clear:'#4b5160'},P=[['weapon-cradle-hammer','Cradle Hammer','Weapon','clear',0],['relic-thornback-signet','Thornback Signet','Relic','jade','shield'],['relic-mirror-brooch','Mirror Brooch','Relic','jade','shield'],['relic-ruby-signet','Ruby Signet','Relic','red','debuff'],['armor-bloodward-mail','Bloodward Mail','Armor','red','debuff']],H=[212,226,240,226,212];
+ h+=box('slab',-4,-16,398,78)+tx(20,14,30,'Satchel','t')+end(24,17,'75 shillings');
+ if(S=='satchel')h+=box('slab',-6,62,402,292);
+ P.forEach((p,i)=>{const w=68,x=16+i*72.5,y=S=='satchel'?332-H[i]:340-H[i],q=H[i];
+  if(S=='satchel')h+=`<svg class="a" style="${at(x,y,w,q)}" viewBox="0 0 ${w} ${q}"><path d="M2 ${q-2}V46Q4 18 34 3Q64 18 66 46V${q-2}Z" fill="${G[p[3]]}" stroke="#0b0a10" stroke-width="4"/><path d="M2 54H66M2 ${q-62}H66M2 54L66 ${q-62}M66 54L2 ${q-62}" stroke="#0b0a10" stroke-width="1.6" opacity=".55" fill="none"/><circle cx="34" cy="${q/2-4}" r="29" fill="#fff" opacity=".2"/></svg>`;
+  else h+=box('slab sm',x-3,y,w+7,q);
+  const cy=y+q/2-4;h+=`<img class="a" src="art/items/${p[0]}.webp" style="${at(x+6,cy-28,56,56)}object-fit:contain">`+(p[4]?`<div class="a" style="${at(x+23,y+(S=='satchel'?24:20),22,22)}border-radius:50%;background:${S=='satchel'?'#0b0a10':G[p[3]]};display:grid;place-items:center">${ic(p[4],14,I)}</div>`:'')+`<div class="a" style="${at(x,y+q-56,w)}text-align:center;font-size:14px;line-height:1;color:${S=='satchel'?I:O}">${p[1]}<div style="font-weight:400;font-size:13px;margin-top:3px">${p[2]}</div></div>`});
+ h+=`<div class="a" style="${at(0,360,390)}text-align:center;font-size:16px">Blood Price 2 of 5 &nbsp;&nbsp; Defender 2 of 5</div>`;
+ ['All','No set','debuff','rest','shield','bag'].forEach((n,i)=>{const x=14+i*54;h+=box('mk'+(i?'':' g'),x,390,46,46,0,i<2?`<span style="font-size:15px;line-height:1;text-align:center;color:${i?O:K}">${n}</span>`:ic(n,22))});
+ h+=tx(18,448,18,'<span style="border-bottom:3px solid #e7b04c">Gear 23</span> &nbsp; Phials 5 &nbsp; Sealed 0');
+ h+=box('slab',-4,478,398,300);
+ 'weapon-opening-blade weapon-siphoning-blade weapon-stormcaller-staff weapon-bulwark-mace weapon-humbling-rod weapon-boat-breakers-hook weapon-colliers-rake weapon-climbers-irons armor-bracing-coat armor-flame-guard armor-mending-vestments armor-wreck-salvors-harness armor-dark-rule-habit relic-crimson-circlet relic-elementalist-belt relic-carapace-belt relic-brimming-locket relic-penitents-brooch relic-elementalist-brooch relic-elementalist-signet'.split(' ').forEach((n,i)=>{const x=22+i%6*58,y=498+(i/6|0)*62;h+=`<img class="a" src="art/items/${n}.webp" style="${at(x+5,y+4,48,48)}object-fit:contain">`+(i%6?`<div class="a" style="${at(x,y,1,58)}background:#f2e9d929"></div>`:'')+(i>5&&i%6==0?`<div class="a" style="${at(22,y-2,346,1)}background:#f2e9d929"></div>`:'')});
+ h+=box('dock',-6,774,402,82);['eye','crown','quill','bag','scroll','settings'].forEach((n,i)=>{const c=33+i*65;h+=i!=3?`<div class="a" style="${at(c-14,797)}">${ic(n,28)}</div>`:box('mk g',c-25,786,50,50,0,ic(n,29,K))})}
+if(S.startsWith('title')){
+ const two=S=='title2',psalm=`Have mercy upon me, O God, according to thy lovingkindness.<div style="font-weight:400;font-size:15px;margin-top:4px">Psalm 51</div>`;
+ h+=`<img class="a" src="art/wood.webp" style="${at(0,0,390,two?640:844)}object-fit:cover;object-position:50% 0;filter:brightness(${two?2:1.7}) sepia(.55)"><div class="a" style="${at(0,two?420:520,390,two?230:324)}background:linear-gradient(#14171b00,#14171b)"></div>`;
+ if(two){h+=`<div class="a t" style="${at(0,150,390)}font-size:62px;font-weight:800;text-align:center;line-height:.95;text-shadow:0 0 18px #000,0 3px 0 #000">Miserere<br>Mei, Deus</div>`+box('slab',-8,566,406,300)+`<div class="a o" style="${at(34,606,322)}text-align:center;font-size:21px">${psalm}</div>`+box('go',34,700,322,64,0,'<span style="font-size:27px">Embark</span>')+`<div class="a o" style="${at(34,778,322)}text-align:center;font-weight:400;font-size:15px;line-height:1.15">Your road begins on the coast, at a windmill above the breakwater, where a woman waits in the door.</div>`}
+ else h+=box('slab',-12,150,414,176,-3)+`<div class="a t" style="${at(26,172,0,0,-3)}font-size:66px;font-weight:800;line-height:.95">Miserere<br>&nbsp;Mei, Deus</div>`+`<div class="a" style="${at(34,560,322)}text-align:center;font-size:21px">${psalm}</div>`+box('go',34,664,322,68,0,'<span style="font-size:28px">Embark</span>')+`<div class="a" style="${at(44,752,302)}text-align:center;font-weight:400;font-size:15.5px;line-height:1.2">Your road begins on the coast, at a windmill above the breakwater, where a woman waits in the door.</div>`}
 document.body.insertAdjacentHTML('beforeend',skin(h));
 </script></body></html>

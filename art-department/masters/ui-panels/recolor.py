@@ -3,7 +3,7 @@ Each stone is (darkest bevel, face, light edge)."""
 import os, numpy as np
 from PIL import Image
 OLD={'gold':'#dcb04a','blood':'#e05a45','rust':'#c36431','heal':'#8fa855','bone':'#9c937f','parchment':'#ece0c8','loot':'#7e6330'}
-STONES={'old':('#1c140d','#4a3a2a','#b08d56'),'sea':('#0e1a29','#2a4662','#6f94b4'),'pale':('#75694f','#cdc1a6','#f3ead2')}
+STONES={'paper':('#171b21','#3d4652','#7c8794'),'old':('#1c140d','#4a3a2a','#b08d56'),'sea':('#0e1a29','#2a4662','#6f94b4'),'pale':('#75694f','#cdc1a6','#f3ead2')}
 rgb=lambda h:np.array([int(h[i:i+2],16) for i in (1,3,5)],float)
 def paint(src,dst,dark,face,edge):
     a=np.asarray(Image.open(f'cut/{src}.webp').convert('RGBA')).astype(float); l=a[...,:3]@[.299,.587,.114]

@@ -49,6 +49,14 @@ the first version). `recolor.py`, run from this directory, rebuilds
 4. Colored light: grey slate, one colour of light per screen.
 5. Pale stone: bone stone with dark words.
 
+### The approved versions
+
+Add `&fix=1` for the versions to build: lighter slate (`#3d4652`, edge
+`#7c8794`, in `cut/slate/paper/`) for 1 and 4, bone titles, a bone XP bar and
+plain Grenze card names. `s=satchel`, `satchel2`, `title1` and `title2` (with
+`v=1`) are the satchel and title drawings; `mock/art/items` and `wood.webp`
+are small copies of the game's own art.
+
 ## Notes on Shield and Cloth
 
 Shield edges can be stretched. Cloth edges carry a zigzag, so they must tile.
