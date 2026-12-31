@@ -1,0 +1,66 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Spectral:wght@400;600&family=Uncial+Antiqua&display=block">
+<style>
+*{box-sizing:border-box;margin:0;text-wrap:pretty}body{width:390px;height:844px;overflow:hidden;position:relative;background:#0b0a10 url(../cut/ground.webp) center/cover;color:#fef8e2;font:16px/1.35 Spectral}
+.a{position:absolute}.t{font-family:"Uncial Antiqua";line-height:1.1}
+.panel{position:absolute;border-style:solid}
+.v .panel{border-width:18px;border-image:url(../cut/v1-panel.webp) 76 fill/21px/0 round}
+.s .panel{border-width:26px;border-image:url(../cut/s1-panel.webp) 96 fill/26px/0 stretch}
+.in{margin:5px 8px 0}.s .in{margin:-6px 8px 0}
+.go,.no{position:absolute;height:58px;display:grid;place-items:center;font:19px "Uncial Antiqua";border-style:solid;white-space:nowrap}
+.go>span,.no>span{margin:-20px}
+.v .go{color:#fff8e6;border-width:10px 24px;border-image:url(../cut/v2-main.webp) 34 108 fill/10px 27px/0 round}
+.v .no{color:#d5cfe2;border-width:9px;border-image:url(../cut/v3-quiet.webp) 32 fill/10px/0 round}
+.s .go{color:#fff8e6;border-width:10px 24px;border-image:url(../cut/s2-main.webp) 36 fill/9px/0 stretch}
+.s .no{color:#d3dce0;border-width:9px;border-image:url(../cut/s3-quiet.webp) 40 fill/10px/0 stretch}
+.dock{position:absolute;left:0;right:0;bottom:0;border-style:solid;border-width:26px 0 0}
+.v .dock{border-image:url(../cut/v5-bar.webp) 95 0 8 0 fill/26px 0 0 0/0 round}
+.s .dock{border-image:url(../cut/s5-bar.webp) var(--sb,95) 0 8 0 fill/22px 0 0 0/0 stretch}
+.bar{height:10px;background:#0d0a12;border:2px solid #000}.bar i{display:block;height:100%;background:#efe3c4}
+.card{position:absolute;width:112px;height:164px;color:#1c140c;background:center/100% 100% no-repeat}
+.v .card{background-image:url(../cut/v4-card.webp)}.s .card{background-image:url(../cut/s4-card.webp)}
+.card .n{position:absolute;top:3.4%;left:0;right:0;height:8%;display:grid;place-items:center;color:#fef8e2;font:600 13px/1 Spectral}
+.card img{position:absolute;left:9%;top:14%;width:82%;height:42%;object-fit:contain}
+.card .r{position:absolute;top:66%;bottom:5%;left:8%;right:8%;display:grid;place-items:center;text-align:center;font:600 15px/1.1 Spectral}
+.pick{outline:3px solid #e23a1c;outline-offset:2px}
+svg{display:block}
+</style></head><body><script src="icons.js"></script><script>
+const q=new URLSearchParams(location.search),L=q.get('l'),S=q.get('s');document.body.className=L;
+const ic=(n,s,f)=>`<svg width="${s}" height="${s}" viewBox="0 0 512 512"><path d="${ICONS[n]}" fill="${f}"/></svg>`;
+const at=(x,y,w,h)=>`left:${x}px;top:${y}px;${w?`width:${w}px;`:''}${h?`height:${h}px;`:''}`;
+const panel=(x,y,w,h,s)=>`<div class="panel" style="${at(x,y,w,h)}"><div class="in">${s}</div></div>`;
+const btn=(k,x,y,w,s)=>`<div class="${k}" style="${at(x,y,w)}"><span>${s}</span></div>`;
+const bar=(f,s='')=>`<div class="bar" style="${s}"><i style="width:${f*100}%"></i></div>`;
+const R={Blow:['blow','Deal 5'],Ward:['ward','Guard 5'],Word:['word','Vulnerable']};
+const card=(n,x,y,r=0,c='',w=112,h=164)=>`<div class="card ${c}" style="${at(x,y,w,h)}transform:rotate(${r}deg)"><div class="n">${n}</div><img src="art/${R[n][0]}.webp"><div class="r" ${n=='Word'?'style="font-size:13.5px"':''}>${R[n][1]}</div></div>`;
+const acc=L=='v'?'#d9cdf7':'#f0c46a',node=L=='v'?'#4f357d':'#34525c';
+const row='display:flex;justify-content:space-between;align-items:baseline';
+let h='';
+if(S=='map'){
+ const N=[[52,190,'hazard'],[150,232,'chest'],[262,200,'village'],[338,300,'sword'],[112,330,'sword'],[232,352,'rest'],[322,420,'hero'],[92,470,'sword'],[196,540,'eye'],[322,574,'hazard']],E=[[0,1],[1,2],[2,3],[1,4],[4,5],[5,6],[3,6],[6,9],[4,7],[7,8],[8,6]];
+ h+=`<img class="a" src="art/map.webp" style="${at(0,60,390,650)}object-fit:cover"><svg class="a" style="${at(0,0)}" width="390" height="844">`+E.map(([a,b])=>{const g=a==8,p=N[a],r=N[b];return `<path d="M${p[0]} ${p[1]}L${r[0]} ${r[1]}" stroke="#0b0a10" stroke-width="${g?9:4}"/>`+(g?`<path d="M${p[0]} ${p[1]}L${r[0]} ${r[1]}" stroke="#fef8e2" stroke-width="4" stroke-dasharray="7 7"/>`:'')}).join('')+'</svg>';
+ N.forEach(n=>{const go=n[2]=='eye',he=n[2]=='hero',r=he?31:go?25:18;h+=`<div class="a" style="${at(n[0]-r,n[1]-r,2*r,2*r)}border-radius:50%;border:3px solid #0b0a10;box-shadow:0 0 0 2px #fef8e2;background:${he?'#000':go?'#d9361a':node};display:grid;place-items:center;overflow:hidden">${he?'<img src="art/hero.webp" width="48">':ic(n[2],r*1.15,'#fef8e2')}</div>`});
+ h+=panel(6,6,378,122,`<div class="t" style="font-size:27px">The Breakwater</div><div style="${row};margin-top:5px"><span>Apprentice, level 1</span><b style="font-weight:600">170 VITAE</b></div>`+bar(1,'margin-top:6px'));
+ h+=panel(6,632,378,118,`<div class="t" style="font-size:20px;color:${acc}">The boat on the rocks</div><div style="margin-top:4px;font-size:16px">Find the men of the boat that did not come in.</div>`);
+ h+=`<div class="dock" style="height:86px"><div style="display:flex;justify-content:space-around;padding-top:12px">${['eye','crown','quill','bag','scroll','settings'].map((n,i)=>`<div style="${i?'opacity:.72':'box-shadow:0 5px 0 -1px #fef8e2'}">${ic(n,30,'#fef8e2')}</div>`).join('')}</div></div>`}
+if(S=='fight'){
+ h+=`<img class="a" src="art/arena.webp" style="${at(0,60,390,470)}object-fit:cover;filter:brightness(1.9)"><div class="a" style="${at(0,400,390,140)}background:linear-gradient(#0b0a1000,#0b0a10)"></div><img class="a" src="art/crab.webp" style="${at(42,208,306)}">`;
+ h+=panel(6,6,378,104,`<div style="${row}"><span class="t" style="font-size:25px">Quay-Crab</span><span class="t" style="font-size:29px">81</span></div>`+bar(1,'margin-top:6px'));
+ h+=`<div class="a" style="${at(300,128,66,66)}border-radius:50%;background:#0b0a10;border:3px solid #fef8e2;display:grid;place-items:center">${ic('sword',38,'#fef8e2')}</div><div class="a" style="${at(20,130)}font-weight:600;font-size:17px">Conviction 0</div>`;
+ const die=(x,a,b,c)=>`<g transform="translate(${x} 456)" stroke="#0b0a10" stroke-width="3" stroke-linejoin="round"><path d="M0-30L26-15L0 0L-26-15Z" fill="${a}"/><path d="M-26-15L0 0V30L-26 15Z" fill="${b}"/><path d="M26-15L0 0V30L26 15Z" fill="${c}"/></g>`;
+ h+=`<svg class="a" style="${at(0,0)}" width="390" height="844">${die(163,'#8db6ee','#4a7fcc','#2c5594')+die(227,'#cda4ee','#8d57c4','#5f3590')}</svg>`;
+ [['Blow',-8],['Word',-4],['Ward',0],['Blow',4]].forEach(([n,a],i)=>h+=card(n,10+i*62,536+Math.abs(a)*2,a,'',118,176));h+=card('Blow',262,522,5,'pick',118,176);
+ h+=`<div class="dock" style="height:122px"></div><div class="a" style="${at(14,762,64,64)}border-radius:50%;background:#000;border:3px solid #fef8e2;display:grid;place-items:center"><img src="art/hero.webp" width="48"></div><div class="a" style="${at(90,764)}"><span class="t" style="font-size:26px">170</span> of 170 VITAE</div>`+`<div class="a" style="${at(90,800,166)}">${bar(1)}</div>`+btn('go',270,764,108,'End')}
+if(S=='reward'){
+ h+=`<img class="a" src="art/crab.webp" style="${at(80,34,230)}"><div class="a t" style="${at(0,168,390)}text-align:center;font-size:46px">Victory</div>`;
+ h+=panel(6,230,378,122,`<div style="${row};font-weight:600;font-size:18px"><span>+15 shillings</span><span>+40 XP</span></div>${bar(.57,'margin:7px 0 6px')}<div>30 XP to level 2</div>`);
+ h+=`<div class="a t" style="${at(0,382,390)}text-align:center;font-size:21px">Add a card to your deck</div>`;
+ ['Blow','Ward','Word'].forEach((n,i)=>h+=card(n,9+i*126,438-(i==1?8:0),0,i==1?'pick':'',120,180));
+ h+=btn('no',10,750,172,'Take nothing')+btn('go',192,750,188,'Take Ward')}
+if(S=='quest'){
+ h+=`<img class="a" src="art/warden.webp" style="${at(30,14,330)}">`;
+ h+=panel(6,392,378,154,`<div class="t" style="font-size:25px">Serjeant Dunmore</div><div style="margin-top:7px;font-size:17px;line-height:1.4">The stair goes down. Keep to the wall. Do not look into the light. Do not.</div>`);
+ h+=panel(6,554,378,184,`<div class="t" style="font-size:20px;color:${acc}">The Saint Beneath</div><div style="margin-top:6px;font-size:16px;width:222px">Go down under the keep to the lord the town feeds its drowned to, and take what he bought.</div>`);
+ h+=`<img class="a" src="art/coat.webp" style="${at(280,594,66)}"><div class="a" style="${at(266,664,94)}text-align:center;font-weight:600">+40 XP</div>`;
+ h+=btn('no',12,758,126,'Leave')+btn('go',150,758,228,'Accept')}
+document.body.insertAdjacentHTML('beforeend',h);
+</script></body></html>
