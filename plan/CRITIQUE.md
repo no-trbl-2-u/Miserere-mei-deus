@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-30 at commit 32ebdf14c
-> Pass count: 145
+> Last pass: 2026-12-31 at commit 865ef53aa
+> Pass count: 146
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
@@ -102,6 +102,24 @@
 > village fixture (placeholder content, D88).
 
 ## Pending
+
+### [LOW] /title — the "THE CHRONICLE" label under the art is a few points tall and sits on the busy rocks
+- pass: 146 (commit 865ef53aa)
+- viewport: mobile
+- category: visual
+- observation: at 375 wide a tiny caps label reading "THE CHRONICLE" floats mid-screen above LOAD GAME in a size and contrast the player cannot read against the engraving, so it reads as a smudge, and the screen's text dump shows no matching line for it
+- evidence: mobile/01-title.png, label at about y 525, above the menu buttons
+- suggested fix: give the label the eyebrow role at a readable size with a dark plate behind it, or drop it if it names nothing the player can use
+- source: critique:drive
+
+### [LOW] victory — the LEVEL 2 panel shows an empty XP bar above a full-width level number
+- pass: 146 (commit 865ef53aa)
+- viewport: mobile
+- category: comprehension
+- observation: after "XP +70" and a level-up, the panel draws a bar with no fill and the word LEVEL 2 in a gold frame; the empty bar reads as no progress toward level 3 (or as a broken fill), and nothing says what the level gave
+- evidence: mobile/18-victory-levelled.png, the framed LEVEL 2 panel under the reward line
+- suggested fix: fill the bar to the carried-over XP toward the next level, or hide it on the level-up beat and print the one thing the level gave
+- source: critique:drive
 
 ### [LOW] /settings — the TEXT SIZE row wraps and leaves LARGER alone on a second line
 - pass: 144 (commit cbfcda2a6)
