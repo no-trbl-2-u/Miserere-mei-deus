@@ -1,12 +1,14 @@
 # Painted UI panels (proposal, 2026-12-31)
 
-Two candidate looks for the interface, painted to match the portraits. Nothing
-here is used by the app. The recommended look is Shield (`s*`).
+Three candidate looks for the interface, painted to match the portraits. Nothing
+here is used by the app. Broken slate (`k*`) is the mix T saved; Shield (`s*`) and
+Cloth (`v*`) came first.
 
-- `raw/`: the 13 images as generated, on a green key, lossless.
+- `raw/`: the 18 images as generated, on a green key, lossless.
 - `cut/`: the usable pieces, transparent, 900 px wide. `ground.webp` is
   `x2-ground` darkened to half, shared by both looks. `s2-main` is darkened 13%
   so its label reads at 4.9 to 1.
+- `mock/slate.html?s=map`: the Broken slate screens.
 - `mock/index.html?l=s&s=map`: the four mock screens. `l` is `s` (Shield) or
   `v` (Cloth); `s` is `map`, `fight`, `reward` or `quest`.
 
@@ -18,14 +20,33 @@ here is used by the app. The recommended look is Shield (`s*`).
 | Card | `s4-card` | `v4-card` | none, fixed shape |
 | Bottom bar | `s5-bar` | `v5-bar` | 95 top, 8 bottom |
 
+## Broken slate
+
+Ground `#14171b`, panel `#2c323a`, edge light `#56606d`, text `#f2e9d8`, gold
+`#e7b04c`. Titles in Grenze Gotisch, the rest in Grenze. The yes button (gold
+block, two cut corners) and the no button (underlined words) are drawn in code.
+All edges stretch. The cut faces are graded to the panel colour.
+
+| Piece | File | Slice: top, right, bottom, left |
+|---|---|---|
+| Wide panel | `k1-panel` | 152, 128, 184, 190 |
+| Small tag | `k2-tag` | 150, 126, 150, 140 |
+| Card (600 px wide, words area trimmed) | `k3-card` | 215, 108, 345, 108 |
+| Bottom bar | `k4-bar` | 122, 192, 50, 222 |
+| Map marker (400 px wide) | `k5-marker`, `k5-marker-gold` | none, fixed shape |
+
+`k5-marker-gold` is `k5-marker` recoloured, not a separate image.
+
+## Notes on Shield and Cloth
+
 Shield edges can be stretched. Cloth edges carry a zigzag, so they must tile.
 `b1-panel` (Bone) and `x1-ground` were tried and dropped.
 
 ## Provenance
 
-Meshy image-to-image, model `nano-banana-2-lite`, 3 credits each, 39 in all,
+Meshy image-to-image, model `nano-banana-2-lite`, 3 credits each, 54 in all,
 2026-12-31. Style references were the game's own art: gignos-cleric-a,
-tithe-collector, paladin-cursed-b and Serjeant Dunmore. Icons in `mock/` are
+tithe-collector, paladin-cursed-b, toll-keeper and Serjeant Dunmore. Icons in `mock/` are
 from game-icons.net (CC BY 3.0).
 
 | Image | Meshy task |
@@ -43,3 +64,8 @@ from game-icons.net (CC BY 3.0).
 | `v5-bar` | `01a2cbd7-9e8c-7178-b650-02a00cc04dfc` |
 | `x1-ground` | `01a2cbd8-1b71-7054-88ef-5725646dd79a` |
 | `x2-ground` | `01a2cbd9-33f9-72f8-84ff-ce287db0aff5` |
+| `k1-panel` | `01a2cd15-af33-76ce-8a26-ddeeb7dffea6` |
+| `k2-tag` | `01a2cd16-4167-767b-8d05-67dc5e7e08d3` |
+| `k3-card` | `01a2cd16-b7d7-73ed-8b87-3eb9f1d91c31` |
+| `k4-bar` | `01a2cd17-486a-7556-a039-4f28dd1a7d75` |
+| `k5-marker` | `01a2cd17-eed8-749e-af5d-30e2aa952c86` |
