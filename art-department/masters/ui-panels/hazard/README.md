@@ -1,10 +1,31 @@
-# Hazard road marks (test, 2026-12-31)
+# Hazard road marks (proposal, 2026-12-31)
 
-Lamp and footprint cut from concept B (`b-carved-road.webp`, PR #2595, branch
-`art/road-progression-reskin-concepts`) and recoloured per stone by `marks.py`,
-which reads that picture from `road/`. `../mock/slate.html?s=hazard&v=1&fix=1`
-(`v` 1 to 5) places them with the geometry of `road.geometry.ts`.
+Painted boot prints, a stone lamp and a slate road surface for the hazard
+road, in the Broken slate look. Based on concept B of PR #2595. Nothing in the
+app uses them.
 
-The lamp works at phone size. The footprint reads as a bean and needs a new
-painting: a boot print with its own heel. The mock leaves out the small card
-symbols.
+- `raw/`: the three images as generated. `marks/<stone>/`: the cut marks, one
+  set per theme stone (Colored light shares `paper`). `marks.py` makes them;
+  the unlit lamp is the lit one with its windows darkened.
+- `../mock/slate.html?s=hazard&p=0&v=1&fix=1` draws the screen. `p` is the
+  place, 0 to 6, with its real painting and goal; `v` is the theme, 1 to 5.
+
+What the seven places showed:
+
+- With one goal for both (the wreck, Foothills, Manor road, Tower switchbacks)
+  lamps on the middle of the road stack into a tower. The mock stands them at
+  the road's two edges instead, which changes `lampOnRoad` in
+  `road.geometry.ts`.
+- Each painting fades out at its foot, or it ends in a hard line.
+- Not drawn yet: marks that would be lost, marks owed below zero, and the
+  small card symbols.
+
+## Provenance
+
+Meshy image-to-image, `nano-banana-2-lite`, 3 credits each, 2026-12-31.
+
+| Image | Meshy task |
+|---|---|
+| `h1-boot` | `01a2ce5d-edf9-72de-bd98-e1143b1fea16` |
+| `h2-lamp` | `01a2ce5e-63d7-7509-b3aa-65dcdf267973` |
+| `h3-road` | `01a2ce5e-f49e-7433-acf7-80257d5894f5` |

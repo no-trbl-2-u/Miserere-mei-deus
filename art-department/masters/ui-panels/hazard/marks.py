@@ -1,25 +1,26 @@
-"""Cut concept B's lamp and footprint into see-through marks, one set per stone."""
+"""Cut the painted hazard marks from their green key and recolour the stone ones per theme.
+Run beside gen/ (h1-boot, h2-lamp, h3-road). Writes mock/art/haz/<stone>/."""
 import os, numpy as np
-from PIL import Image, ImageDraw
-src=Image.open('road/b-carved-road.webp').convert('RGB')
-def cut(box,k,poly,turn=0):
-    c=src.crop(box);c=c.resize((c.width*3,c.height*3),Image.LANCZOS)
-    m=Image.new('L',c.size,0);ImageDraw.Draw(m).polygon([(x/k*3,y/k*3) for x,y in poly],fill=255)
-    c.putalpha(m);c=c.rotate(turn,Image.BICUBIC,expand=True);c=c.crop(c.getbbox());c.thumbnail((300,300),Image.LANCZOS);return np.asarray(c).astype(float)
-lamp=cut((10,590,190,840),2.24,[(122,62),(122,42),(186,14),(252,40),(252,72),(338,108),(338,152),(298,168),(296,304),(322,322),(322,368),(348,378),(370,548),(310,556),(0,556),(0,432),(12,408),(44,396),(52,328),(82,312),(78,178),(22,166),(22,128)])
-step=cut((290,665,400,800),4.148,[(360,28),(440,46),(456,90),(450,200),(372,282),(346,330),(352,400),(302,500),(250,520),(190,552),(100,556),(44,500),(28,430),(70,340),(74,250),(108,170),(200,88),(290,40)],24)
+from PIL import Image
 rgb=lambda h:np.array([int(h[i:i+2],16) for i in (1,3,5)],float)
-STONE={'paper':('#3d4652','#f2e9d8'),'old':('#5a4632','#ece0c8'),'sea':('#2a4662','#e6ecf2'),'pale':('#8f8468','#fbf5e4')}
-def stone(a,face,ink,keep):
-    l=a[...,:3]@[.299,.587,.114]; o=np.dstack([np.interp(l,[0,30,95,235],[4,rgb(face)[i]*.45,rgb(face)[i]*1.05,rgb(ink)[i]]) for i in range(3)])
-    return np.where(keep[...,None],a[...,:3],o)
-def save(p,o,al): Image.fromarray(np.dstack([o,al]).clip(0,255).astype(np.uint8),'RGBA').save(p,quality=90)
-for n,(f,i) in STONE.items():
-    d=f'mock/art/haz/{n}';os.makedirs(d,exist_ok=True)
-    r,g,b=lamp[...,0],lamp[...,1],lamp[...,2]; blue=(b-r>45)
-    o=stone(lamp,f,i,blue);save(d+'/lamp-lit.webp',o,lamp[...,3])
-    u=o.copy();u[blue]=np.where((b[blue]>200)[:,None],[12,14,20],[70,110,160]);save(d+'/lamp-out.webp',u,lamp[...,3])
-    r,g,b=step[...,0],step[...,1],step[...,2]; red=(r-b>45); lt=(step[...,:3].min(-1)>120)
-    s=step[...,:3].copy(); s[red]=s[red]*[1.22,1.05,.9]; save(d+'/step.webp',s,step[...,3])
-    e=step[...,:3].copy(); e[red]=[16,16,20]; e[lt]=[190,72,58]; save(d+'/step-empty.webp',e,step[...,3])
-print(lamp.shape,step.shape)
+def key(p,box=None):
+    i=Image.open(p).convert('RGB'); i=i.crop(box) if box else i
+    a=np.asarray(i).astype(float); r,g,b=a[...,0],a[...,1],a[...,2]; m=np.maximum(r,b)
+    al=(1-np.clip((g-m-30)/150,0,1))*255; o=np.dstack([r,np.minimum(g,m+6),b,al])
+    ys=np.where((al>128).any(1))[0]; xs=np.where((al>128).any(0))[0]; return o[ys[0]:ys[-1]+1,xs[0]:xs[-1]+1]
+def save(p,a,h):
+    i=Image.fromarray(a.clip(0,255).round().astype(np.uint8),'RGBA'); i.resize((round(i.width*h/i.height),h),Image.LANCZOS).save(p,quality=90,method=6)
+boot=key('gen/h1-boot/image_0.png',(0,0,600,896)); empty=key('gen/h1-boot/image_0.png',(600,0,1200,896))
+rim=empty[...,0]-empty[...,1]>50; empty[rim,:3]=empty[rim,:3]*[1.5,1.9,1.7]  # a brighter rim, so an empty print shows on the road
+lamp=key('gen/h2-lamp/image_0.png',(0,0,896,996))          # the peg under the foot is left out
+road=np.asarray(Image.open('gen/h3-road/image_0.png').convert('RGB')).astype(float)
+#        lamp shade, lamp face, lamp light, road tint
+STONE={'paper':('#262c34','#6d7885','#f2e9d8',(1,1,1)),'old':('#2e2216','#8a6c4a','#ece0c8',(1.25,.98,.72)),
+       'sea':('#152638','#4f789c','#e6ecf2',(.72,1,1.35)),'pale':('#4c4433','#b3a685','#fbf5e4',(1.12,1.02,.9))}
+for n,(d,f,l,t) in STONE.items():
+    q=f'mock/art/haz/{n}'; os.makedirs(q,exist_ok=True)
+    save(q+'/step.webp',boot,150); save(q+'/step-empty.webp',empty,150)
+    blue=lamp[...,2]-lamp[...,0]>40; g=lamp[...,:3]@[.299,.587,.114]
+    o=lamp.copy(); s=np.dstack([np.interp(g,[0,10,55,150,235],[0,4,rgb(d)[i],rgb(f)[i],rgb(l)[i]]) for i in range(3)]); o[~blue,:3]=s[~blue]
+    save(q+'/lamp-lit.webp',o,240); u=o.copy(); u[blue,:3]=[17,22,32]; save(q+'/lamp-out.webp',u,240)
+    Image.fromarray((road*t).clip(0,255).astype(np.uint8)).save(q+'/road.webp',quality=86,method=6)
