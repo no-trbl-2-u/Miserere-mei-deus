@@ -24,4 +24,22 @@ describe('BootsMark', () => {
         const icon = kindTokenRadius('available', 'quest') * (NODE_SIZE / 32);
         expect(apart).toBeGreaterThanOrEqual(icon + BOOTS_MARK_SIZE / 2);
     });
+
+    it('hangs a worn pair off the right foot and a laid pair off the left, never both on one side', () => {
+        const worn = StyleSheet.flatten(render(<BootsMark boots="sea" worn here={false} testID="w" />).getByTestId('w').props.style);
+        const laid = StyleSheet.flatten(render(<BootsMark boots="sea" worn={false} here={false} testID="l" />).getByTestId('l').props.style);
+        expect(worn.right).toBe(-15);
+        expect(worn.left).toBeUndefined();
+        expect(laid.left).toBe(-15);
+        expect(laid.right).toBeUndefined();
+    });
+
+    it('hangs only 4px past the portrait node underfoot, on either side', () => {
+        const worn = StyleSheet.flatten(render(<BootsMark boots="sea" worn here testID="w" />).getByTestId('w').props.style);
+        const laid = StyleSheet.flatten(render(<BootsMark boots="sea" worn={false} here testID="l" />).getByTestId('l').props.style);
+        expect(worn.right).toBe(-4);
+        expect(worn.bottom).toBe(-4);
+        expect(laid.left).toBe(-4);
+        expect(laid.bottom).toBe(-4);
+    });
 });
