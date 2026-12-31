@@ -76,6 +76,27 @@
 
 ## Pending
 
+### [ ] [finding] `OptionRow.tsx:145`: Equal-share chips (`flexBasis: 0`) mean the widest label sets the limit: at 375 wide DEFAULT needs… (PR #2586 review, 2026-12-31)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2586 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2586#issuecomment-8253252849). `axiomancer-mobile/components/menu/OptionRow.tsx:145`: [a1:logic][a1:seams] Equal-share chips (`flexBasis: 0`) mean the widest label sets the limit: at 375 wide DEFAULT needs about 80px against about 76-77px per chip, so it overflows or breaks mid-word on native. The baseline is 390 wide, where it fits. Not confirmed by a run.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `OptionRow.tsx:129`: `nowrap` removes the wrap fallback while the TEXT SIZE setting scales the labels (1.15, 1.3) and… (PR #2586 review, 2026-12-31)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2586 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2586#issuecomment-8253252849). `axiomancer-mobile/components/menu/OptionRow.tsx:129`: [a1:logic] `nowrap` removes the wrap fallback while the TEXT SIZE setting scales the labels (1.15, 1.3) and chip padding stays fixed, so LARGE and LARGER may clip labels. Not confirmed by a run.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `menuKit.test.tsx:70`: The diff adds no test. (PR #2586 review, 2026-12-31)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2586 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2586#issuecomment-8253252849). `axiomancer-mobile/components/menu/__tests__/menuKit.test.tsx:70`: [tests] The diff adds no test. The existing "share one line at 375" test sums the label widths, passed before the change and would pass with `nowrap` reverted. Nothing pins `nowrap`, `flexShrink` or `flexBasis`, or checks each chip against its own label.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [content] measured drift: 76 cells moved, 7a92c38af to 80b426651
 - issue: #2582
 - category: content
