@@ -109,11 +109,11 @@ describe('A15 — the Cave Choir plays exactly the Appendix', () => {
 });
 
 describe('VERSE: each Hymn adds one', () => {
-    it('Hymn: 3 damage, 2 hits, +1 VERSE', () => {
+    it('Hymn: 12 damage, 2 hits, +1 VERSE', () => {
         const s = at('Hymn');
-        expect(threatHits(s)).toEqual([s5(3), s5(3)]);
+        expect(threatHits(s)).toEqual([s5(12), s5(12)]);
         const fired = foeTurn(s);
-        expect(fired.lost).toBe(2 * s5(3));
+        expect(fired.lost).toBe(2 * s5(12));
         expect(verseOf(fired.next)).toBe(1);
         expect(riderEvents(fired.events)).toContainEqual({ kind: 'enemy-rider', rider: 'verse-gain', amount: 1 });
         expect(verseOf(foeTurn({ ...at('Hymn'), enemyRiders: fired.next.enemyRiders }).next)).toBe(2);
@@ -126,9 +126,9 @@ describe('VERSE: each Hymn adds one', () => {
         expect(foeTurn(withVerse(at('Hush'), 3)).next.enemyWords?.tangle).toBe(2);
     });
 
-    it('Crescendo: one hit of 2 damage per VERSE, and none with no VERSE', () => {
-        expect(threatHits(withVerse(at('Crescendo', 1), 4))).toEqual([4 * s5(2)]);
-        expect(foeTurn(withVerse(at('Crescendo', 1), 4)).lost).toBe(4 * s5(2));
+    it('Crescendo: one hit of 7 damage per VERSE, and none with no VERSE', () => {
+        expect(threatHits(withVerse(at('Crescendo', 1), 4))).toEqual([4 * s5(7)]);
+        expect(foeTurn(withVerse(at('Crescendo', 1), 4)).lost).toBe(4 * s5(7));
         expect(threatHits(at('Crescendo', 1))).toEqual([]);
         expect(verseOf(foeTurn(withVerse(at('Crescendo', 1), 4)).next)).toBe(4);
     });
@@ -140,9 +140,9 @@ describe('VERSE: each Hymn adds one', () => {
 });
 
 describe('the two DANGERs', () => {
-    it('Toll for the Drowned: SEIZED on the Heart and Mind dice, then 8 damage', () => {
+    it('Toll for the Drowned: SEIZED on the Heart and Mind dice, then 24 damage', () => {
         const fired = foeTurn(at('Toll for the Drowned', 1));
-        expect(fired.lost).toBe(s5(8));
+        expect(fired.lost).toBe(s5(24));
         expect(fired.next.enemyWords).toMatchObject({ undertow: 'heart', undertowAlso: 'mind' });
         const next = startTurn(fired.next, rng);
         const colors = next.state.dice.map(d => d.color);
@@ -154,13 +154,13 @@ describe('the two DANGERs', () => {
         expect(next.state.enemyWords?.undertowAlso).toBeUndefined();
     });
 
-    it('the Amen spends every VERSE: 3 damage per VERSE, and it HEALs the same', () => {
+    it('the Amen spends every VERSE: 7 damage per VERSE, and it HEALs the same', () => {
         const s = withVerse(at('Amen', 2), 5);
         const hurt = { ...s, enemy: { ...s.enemy, health: Math.floor(s.enemy.maxHealth * 0.25) } };
-        expect(threatHits(hurt)).toEqual([5 * s5(3)]);
+        expect(threatHits(hurt)).toEqual([5 * s5(7)]);
         const fired = foeTurn(hurt);
-        expect(fired.lost).toBe(5 * s5(3));
-        expect(fired.next.enemy.health - hurt.enemy.health).toBe(5 * s5(3));
+        expect(fired.lost).toBe(5 * s5(7));
+        expect(fired.next.enemy.health - hurt.enemy.health).toBe(5 * s5(7));
         expect(verseOf(fired.next)).toBe(0);
         expect(riderEvents(fired.events)).toContainEqual({ kind: 'enemy-rider', rider: 'verse-amen', amount: 5 });
     });
@@ -194,9 +194,9 @@ describe('the Antiphon answers your last turn (UNKNOWN)', () => {
     it('you guarded: it answers with a Hymn worth +2 VERSE', () => {
         const s = withVerse({ ...at('Antiphon', 2), directDamageDealt: 3, enemyRiders: { dealtMark: 3 }, guard: 4 }, 2);
         expect(antiphonAnswer(s)).toBe('hymn');
-        expect(threatHits(s)).toEqual([s5(3), s5(3)]);
+        expect(threatHits(s)).toEqual([s5(12), s5(12)]);
         const fired = foeTurn(s);
-        expect(fired.lost).toBe(Math.max(0, s5(3) - 4) + s5(3));
+        expect(fired.lost).toBe(Math.max(0, s5(12) - 4) + s5(12));
         expect(fired.next.enemyWords?.ward ?? 0).toBe(0);
         expect(verseOf(fired.next)).toBe(4);
         expect(riderEvents(fired.events)).toContainEqual({ kind: 'enemy-rider', rider: 'antiphon', amount: 2 });

@@ -292,13 +292,13 @@ describe('TIDE 0-5: rises 1 each foe turn, VULNERABLE 25% at TIDE 0-1', () => {
         expect(tideOf(s)).toBe(TIDE_MAX);
     });
 
-    it('Wash Over: 4 damage + TIDE', () => {
-        expect(threatHits(withRiders(at(gate, 'Wash Over'), { tide: 3 }))).toEqual([s8(4) + 3 * s8(1)]);
+    it('Wash Over: 24 damage + TIDE', () => {
+        expect(threatHits(withRiders(at(gate, 'Wash Over'), { tide: 3 }))).toEqual([s8(24) + 3 * s8(1)]);
     });
 
     it('in phase 2 Wash Over hits twice at TIDE 4+', () => {
-        expect(threatHits(withRiders(at(gate, 'Wash Over', 1), { tide: 3 }))).toEqual([s8(4) + 3 * s8(1)]);
-        expect(threatHits(withRiders(at(gate, 'Wash Over', 1), { tide: 4 }))).toEqual([s8(4) + 4 * s8(1), s8(4) + 4 * s8(1)]);
+        expect(threatHits(withRiders(at(gate, 'Wash Over', 1), { tide: 3 }))).toEqual([s8(24) + 3 * s8(1)]);
+        expect(threatHits(withRiders(at(gate, 'Wash Over', 1), { tide: 4 }))).toEqual([s8(24) + 4 * s8(1), s8(24) + 4 * s8(1)]);
     });
 
     it('Sluice: GUARD 3 per TIDE, none at TIDE 0', () => {
@@ -310,20 +310,20 @@ describe('TIDE 0-5: rises 1 each foe turn, VULNERABLE 25% at TIDE 0-1', () => {
         expect(foeTurn(at(gate, 'Undertow')).next.enemyWords?.undertow).toBe('mind');
     });
 
-    it('Spring Tide: TIDE jumps to 5, then 3 damage per TIDE, and does not rise that turn', () => {
+    it('Spring Tide: TIDE jumps to 5, then 10 damage per TIDE, and does not rise that turn', () => {
         const s = withRiders(at(gate, 'Spring Tide', 1), { tide: 2 });
         const hurt = { ...s, enemy: { ...s.enemy, health: Math.floor(s.enemy.maxHealth * 0.5) } };
-        expect(threatHits(hurt)).toEqual([5 * s8(3)]);
+        expect(threatHits(hurt)).toEqual([5 * s8(10)]);
         const fired = foeTurn(hurt);
-        expect(fired.lost).toBe(5 * s8(3));
+        expect(fired.lost).toBe(5 * s8(10));
         expect(tideOf(fired.next)).toBe(5);
     });
 
-    it('The Gate Opens: TIDE to 0 and 18 damage, then VULNERABLE 50% for 2 turns (the low tide does not stack on it)', () => {
+    it('The Gate Opens: TIDE to 0 and 44 damage, then VULNERABLE 50% for 2 turns (the low tide does not stack on it)', () => {
         const s = withRiders(at(gate, 'The Gate Opens', 2), { tide: 5 });
         const hurt = { ...s, enemy: { ...s.enemy, effects: [], health: Math.floor(s.enemy.maxHealth * 0.25) } };
         const fired = foeTurn(hurt);
-        expect(fired.lost).toBe(s8(18));
+        expect(fired.lost).toBe(s8(44));
         expect(tideOf(fired.next)).toBe(0);
         expect(vulnerableOn(fired.next.enemy)).toBe(50);
         // Your two turns: the 50% holds through both, then the low tide is back to 25%.

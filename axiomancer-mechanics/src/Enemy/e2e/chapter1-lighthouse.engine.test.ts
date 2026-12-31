@@ -122,15 +122,15 @@ describe('A16 — LIT and DARK', () => {
         expect(lampOf(at(wrecker, 'Cudgel'))).toBeNull();
     });
 
-    it('Wick-Lash while Lit: 6 damage and INFERNO 2 on you', () => {
+    it('Wick-Lash while Lit: 36 damage and INFERNO 2 on you', () => {
         const fired = foeTurn(at(lamplighter, 'Wick-Lash'));
-        expect(fired.lost).toBe(s7(6));
+        expect(fired.lost).toBe(s7(36));
         expect(burnOn(fired.next)).toBe(2);
     });
 
-    it('Wick-Lash while Dark: 6 damage and no INFERNO', () => {
+    it('Wick-Lash while Dark: 36 damage and no INFERNO', () => {
         const fired = foeTurn(dark(at(lamplighter, 'Wick-Lash')));
-        expect(fired.lost).toBe(s7(6));
+        expect(fired.lost).toBe(s7(36));
         expect(burnOn(fired.next)).toBe(0);
     });
 
@@ -166,9 +166,9 @@ describe('A16 — LIT and DARK', () => {
     });
 
     it('phase 2 Wick-Lash hits +3 while Dark, and burns while Lit', () => {
-        expect(foeTurn(dark(at(lamplighter, 'Wick-Lash', 1))).lost).toBe(s7(6) + s7(3));
+        expect(foeTurn(dark(at(lamplighter, 'Wick-Lash', 1))).lost).toBe(s7(36) + s7(3));
         const lit = foeTurn(at(lamplighter, 'Wick-Lash', 1));
-        expect(lit.lost).toBe(s7(6));
+        expect(lit.lost).toBe(s7(36));
         expect(burnOn(lit.next)).toBe(2);
     });
 
@@ -195,11 +195,11 @@ describe('A16 — LIT and DARK', () => {
         }
     });
 
-    it('phase 3 hits +3: Wick-Lash in the dark is 9 and 3 more', () => {
+    it('phase 3 Wick-Lash in the dark is 32 and 3 more', () => {
         const s = dark(at(lamplighter, 'Wick-Lash', 2), 'out');
         expect(s.threatPhases[s.currentPhaseIndex]!.intentType).toBe('unknown');
-        expect(threatHits(s)).toEqual([s7(9) + s7(3)]);
-        expect(foeTurn(s).lost).toBe(s7(9) + s7(3));
+        expect(threatHits(s)).toEqual([s7(32) + s7(3)]);
+        expect(foeTurn(s).lost).toBe(s7(32) + s7(3));
     });
 });
 
@@ -239,11 +239,11 @@ describe("A17 — Wrecker's Bait reads your turn end (UNKNOWN)", () => {
         expect(baitSet(at(wrecker, 'Cudgel'))).toBe(false);
     });
 
-    it('no GUARD at your turn end: 12 damage', () => {
+    it('no GUARD at your turn end: 36 damage', () => {
         const s = at(wrecker, "Wrecker's Bait");
-        expect(threatHits(s)).toEqual([s7(12)]);
+        expect(threatHits(s)).toEqual([s7(36)]);
         const fired = foeTurn(s);
-        expect(fired.lost).toBe(s7(12));
+        expect(fired.lost).toBe(s7(36));
         expect(fired.next.enemyWords?.ward ?? 0).toBe(0);
     });
 
@@ -257,7 +257,7 @@ describe("A17 — Wrecker's Bait reads your turn end (UNKNOWN)", () => {
 
     it('a GUARD card played on your turn turns the hit into GUARD', () => {
         const s = { ...at(wrecker, "Wrecker's Bait"), phase: 'phase-play' as const, hand: [{ uid: 'h0', cardId: 'qa-en1k-guard' }] };
-        expect(threatHits(s)).toEqual([s7(12)]);
+        expect(threatHits(s)).toEqual([s7(36)]);
         const played = playCombatCard(s, { uid: 'h0' }, false, undefined, rng).state;
         expect(played.guard).toBeGreaterThan(0);
         expect(threatHits(played)).toEqual([]);
@@ -271,9 +271,9 @@ describe('the Wrecker\'s other moves', () => {
     const die = (id: string): CombatManaDie => ({ id, color: 'body', face: 'mana', state: 'available', temporary: false });
     const barnacles = (s: CombatEncounterState) => s.hand.filter(h => h.cardId === BARNACLE_ID).length;
 
-    it('Cudgel: 7 damage, and a BARNACLE only if it gets through your GUARD', () => {
+    it('Cudgel: 36 damage, and a BARNACLE only if it gets through your GUARD', () => {
         const through = foeTurn(at(wrecker, 'Cudgel'));
-        expect(through.lost).toBe(s7(7));
+        expect(through.lost).toBe(s7(36));
         expect(barnacles(through.next)).toBe(1);
         const blocked = foeTurn({ ...at(wrecker, 'Cudgel'), guard: 100 });
         expect(blocked.lost).toBe(0);
@@ -284,15 +284,15 @@ describe('the Wrecker\'s other moves', () => {
         expect(foeTurn(at(wrecker, 'Rope')).next.enemyWords?.tangle).toBe(2);
     });
 
-    it('Onto the Rocks: 4 damage per card in your hand', () => {
+    it('Onto the Rocks: 7 damage per card in your hand', () => {
         const s = { ...below(at(wrecker, 'Onto the Rocks', 1), 0.5), hand: [0, 1, 2].map(i => ({ uid: `h${i}`, cardId: 'qa-en1k-guard' })) };
-        expect(threatHits(s)).toEqual([3 * s7(4)]);
-        expect(foeTurn(s).lost).toBe(3 * s7(4));
+        expect(threatHits(s)).toEqual([3 * s7(7)]);
+        expect(foeTurn(s).lost).toBe(3 * s7(7));
     });
 
-    it('Salvage Hook: 6 damage and steals a banked die', () => {
+    it('Salvage Hook: 32 damage and steals a banked die', () => {
         const fired = foeTurn({ ...at(wrecker, 'Salvage Hook', 1), reserve: [die('r1'), die('r2')] });
-        expect(fired.lost).toBe(s7(6));
+        expect(fired.lost).toBe(s7(32));
         expect(fired.next.reserve).toHaveLength(1);
     });
 
@@ -309,8 +309,8 @@ describe('the Wrecker\'s other moves', () => {
         expect(foeTurn(s).next.enemyWords?.ward ?? 0).toBe(0);
     });
 
-    it('phase 3 hits +3: Cudgel 10, Salvage Hook 9', () => {
-        expect(threatHits(at(wrecker, 'Cudgel', 2))).toEqual([s7(10)]);
-        expect(threatHits(at(wrecker, 'Salvage Hook', 2))).toEqual([s7(9)]);
+    it('phase 3 hits +2: Cudgel 38, Salvage Hook 34', () => {
+        expect(threatHits(at(wrecker, 'Cudgel', 2))).toEqual([s7(38)]);
+        expect(threatHits(at(wrecker, 'Salvage Hook', 2))).toEqual([s7(34)]);
     });
 });

@@ -49,7 +49,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "bp-e-03d": {
     "free": {
       "keyword": "LEECH",
-      "value": "1",
+      "value": "2",
     },
     "keywords": [
       "GLOBAL",
@@ -58,7 +58,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "LEECH",
-      "value": "1",
+      "value": "2",
     },
   },
   "bp-e-04c": {
@@ -89,7 +89,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "LEECH",
-      "value": "3",
+      "value": "5",
     },
   },
   "bp-e-06b": {
@@ -204,13 +204,13 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "LEECH",
-      "value": "3",
+      "value": "5",
     },
   },
   "bp-m-04n": {
     "free": {
       "keyword": "HEAL",
-      "value": "6",
+      "value": "10",
     },
     "keywords": [
       "HEAL",
@@ -218,7 +218,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "HEAL",
-      "value": "12",
+      "value": "20",
     },
   },
   "bp-m-05b": {
@@ -283,7 +283,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "bp-m-09a": {
     "free": {
       "keyword": "HEAL",
-      "value": "6",
+      "value": "9",
     },
     "keywords": [
       "GUARD",
@@ -291,7 +291,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "HEAL",
-      "value": "14",
+      "value": "20",
     },
   },
   "bp-m-10a": {

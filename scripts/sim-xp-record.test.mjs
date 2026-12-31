@@ -68,7 +68,7 @@ test('a run that ends in death keeps its own id and numbers through the reset', 
 const jestHere = existsSync(fileURLToPath(new URL('../node_modules/jest/bin/jest.js', import.meta.url)))
 
 test('a real run accounts for every point of experience it ends with', { skip: !jestHere && 'jest is not installed' }, () => {
-  const [run] = playRuns({ policy: 'rusher', runs: 1, seed: 1 }).runs
+  const [run] = playRuns({ policy: 'explorer', runs: 1, seed: 1 }).runs
   const total = Object.values(run.xp.all).reduce((a, b) => a + b, 0)
   assert.equal(total, run.experience)
   assert.equal(run.xp.all.unattributed, undefined)
