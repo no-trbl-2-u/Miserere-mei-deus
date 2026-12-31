@@ -121,15 +121,6 @@
 - suggested fix: fill the bar to the carried-over XP toward the next level, or hide it on the level-up beat and print the one thing the level gave
 - source: critique:drive
 
-### [LOW] /settings — the TEXT SIZE row wraps and leaves LARGER alone on a second line
-- pass: 144 (commit cbfcda2a6)
-- viewport: mobile
-- category: visual
-- observation: at 375 wide the four text-size chips (SMALL, DEFAULT, LARGE, LARGER) do not fit one row, so LARGER sits by itself under SMALL, which reads as a stray control rather than the fourth step of a scale
-- evidence: mobile/16-settings.png, TEXT SIZE panel
-- suggested fix: give the chips equal flex width so the four share one row, or lay them out two by two
-- source: critique:drive
-
 ### [LOW] /exploration — the region blurb's first line runs to the parchment border
 - pass: 137 (commit 4c37afb9d)
 - viewport: mobile
@@ -560,6 +551,15 @@
 - source: loop
 
 ## Done
+
+### [x] [LOW] /settings — the TEXT SIZE row wraps and leaves LARGER alone on a second line — RESOLVED 2026-12-31 (branch loop/iterate-settings-text-size-row: the segment chips share one line)
+- pass: 144 (commit cbfcda2a6)
+- viewport: mobile
+- category: visual
+- observation: at 375 wide the four text-size chips (SMALL, DEFAULT, LARGE, LARGER) do not fit one row, so LARGER sits by itself under SMALL, which reads as a stray control rather than the fourth step of a scale
+- evidence: mobile/16-settings.png, TEXT SIZE panel
+- suggested fix: give the chips equal flex width so the four share one row, or lay them out two by two
+- source: critique:drive
 
 ### [x] [LOW] /settings — the sound note says effects are still to come, and seven play — RESOLVED 2026-12-26 (branch loop/next-343.3: the note says what plays and that the music switch leaves it alone)
 - pass: session 2026-12-25 (commit 67a5b0e2c)

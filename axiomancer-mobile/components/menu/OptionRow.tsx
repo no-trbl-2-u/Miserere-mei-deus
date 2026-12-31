@@ -125,7 +125,8 @@ const useStyles = makeStyles((AXM) => ({
     label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.parchment },
     hint: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 11, color: AXM.bone, marginTop: 2 },
     segments: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-    segmentsKit: { maxWidth: SEGMENTS_MAX_W },
+    // One line: the chips share the width equally, so a fourth never wraps alone.
+    segmentsKit: { maxWidth: SEGMENTS_MAX_W, flexWrap: 'nowrap' },
     segment: {
         paddingVertical: 6,
         paddingHorizontal: 10,
@@ -141,6 +142,8 @@ const useStyles = makeStyles((AXM) => ({
         paddingHorizontal: 8,
         minWidth: 0,
         flexGrow: 1,
+        flexShrink: 1,
+        flexBasis: 0,
         borderWidth: 0,
         borderBottomWidth: 0,
         backgroundColor: 'transparent',
