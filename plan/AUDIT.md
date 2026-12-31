@@ -76,6 +76,27 @@
 
 ## Pending
 
+### [ ] [finding] `BootsMark.tsx:30`: The -15 overhang puts a small node's mark over the selected node's label (about 14px of text left… (PR #2573 review, 2026-12-31)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2573 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2573#issuecomment-8232043026). `axiomancer-mobile/components/exploration/BootsMark.tsx:30`: [a2:logic][control] The -15 overhang puts a small node's mark over the selected node's label (about 14px of text left with both marks); it also hangs about 9px past the node at the 28px minimum size and may clip at the canvas edge (`graphWrap` is `overflow: hidden`). Only checked at 390 x 844 with nothing selected.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `BootsMark.test.tsx:17`: Only the `worn={false} here={false}` branch is rendered; the worn side and the unchanged… (PR #2573 review, 2026-12-31)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2573 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2573#issuecomment-8232043026). `axiomancer-mobile/components/exploration/__tests__/BootsMark.test.tsx:17`: [tests] Only the `worn={false} here={false}` branch is rendered; the worn side and the unchanged `here={true}` -4 offset are not pinned.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `BootsFind.test.tsx:41`: `could-not-fail`: the strip-picture assertion passes on the parent, and nothing pins the Sea… (PR #2573 review, 2026-12-31)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2573 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2573#issuecomment-8232043026). `axiomancer-mobile/components/exploration/__tests__/BootsFind.test.tsx:41`: [tests] `could-not-fail`: the strip-picture assertion passes on the parent, and nothing pins the Sea finding to "green".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `node-here-label.test.mjs:14`: The first test checks its own `HERE` constant against hand-written strings; it never reads the walk… (PR #2574 review, 2026-12-30)
 - category: tests
 - impact: 5
