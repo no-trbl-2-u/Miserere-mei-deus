@@ -76,7 +76,7 @@
 
 ## Pending
 
-### [ ] [tests] `run-end.engine.test.ts:34`: The new test passes with the visitors clear removed: `runOverState` builds a fresh literal, so… (PR #2589 review, 2026-12-31)
+### [x] [tests] `run-end.engine.test.ts:34`: The new test passes with the visitors clear removed: `runOverState` builds a fresh literal, so… (PR #2589 review, 2026-12-31) — closed 2026-12-31 (asserts the visitors key is spelled out)
 - category: tests
 - impact: 5
 - ease: 5
