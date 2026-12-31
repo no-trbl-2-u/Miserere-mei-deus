@@ -76,6 +76,20 @@
 
 ## Pending
 
+### [ ] [tests] `run-end.engine.test.ts:34`: The new test passes with the visitors clear removed: `runOverState` builds a fresh literal, so… (PR #2589 review, 2026-12-31)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2589 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2589#issuecomment-8257043045). `axiomancer-mechanics/src/Game/e2e/run-end.engine.test.ts:34`: [tests] The new test passes with the visitors clear removed: `runOverState` builds a fresh literal, so `.visitors` is undefined regardless. Assert `'visitors' in runOverState(run)` or merge through the store.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `node_modules:1`: The PR adds a stray tracked symlink (`../../Miserere-mei-deus/axiomancer-mechanics/node_modules`)… (PR #2589 review, 2026-12-31)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2589 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2589#issuecomment-8257043045). `axiomancer-mechanics/node_modules:1`: [control] The PR adds a stray tracked symlink (`../../Miserere-mei-deus/axiomancer-mechanics/node_modules`) that is not in `main`. It loops in the runner checkout and dangles elsewhere. The `node_modules/` ignore rule does not match a symlink.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `OptionRow.tsx:145`: Equal-share chips (`flexBasis: 0`) mean the widest label sets the limit: at 375 wide DEFAULT needs… (PR #2586 review, 2026-12-31)
 - category: finding
 - impact: 5
