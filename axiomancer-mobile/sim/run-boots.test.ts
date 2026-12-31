@@ -1,7 +1,13 @@
 /**
+ * guard-test: the dated report already exists with its columns on the base (AUDIT PR #2560 A14), so the report
+ * block passes by design; it pins that the report is not deleted or emptied.
+ *
  * Whole runs in each pair (chunk 347.7): the pair stays on from start to end
  * and no run sticks. It asserts no rate and no clear.
  */
+
+import { readFileSync } from 'fs';
+import { join } from 'path';
 
 import { BOOTS_PAIR_IDS, DEFENDER_POLICY } from '@mechanics';
 
@@ -28,5 +34,19 @@ describe('the run driver in the boots', () => {
 
     it('refuses a pair that does not exist', () => {
         expect(() => bootsIdOf('slippers')).toThrow(/--boots/);
+    });
+});
+
+describe('the dated boots report', () => {
+    const report = readFileSync(join(__dirname, '../../docs/reports/sim/2026-12-30-boots.md'), 'utf8').split('\n');
+
+    it('has the runs-in-each-pair table with both columns and a row per pair', () => {
+        const at = report.findIndex((l) => l.startsWith('| Pair | Clears |'));
+        expect(at).toBeGreaterThan(-1);
+        expect(report[at]).toContain('Runs where it acted');
+        expect(report[at]).toContain('Times a run');
+        const rows: string[] = [];
+        for (let i = at + 2; i < report.length && report[i].startsWith('|'); i++) rows.push(report[i]);
+        expect(rows).toHaveLength(1 + BOOTS_PAIR_IDS.length);
     });
 });
