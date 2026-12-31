@@ -76,6 +76,20 @@
 
 ## Pending
 
+### [ ] [finding] `enemy.library.ts:427`: Glass-Boy Wick-Lash phase 3 (32) now hits 4 less than phases 1 and 2 (36), and… (PR #2575 review, 2026-12-31)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2575 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2575#issuecomment-8234854197). `axiomancer-mechanics/src/Enemy/enemy.library.ts:427`: [a1:logic][a1:seams][control] Glass-Boy Wick-Lash phase 3 (32) now hits 4 less than phases 1 and 2 (36), and Cudgel_3/Salvage_Hook_3 rise only +2; the comment still says the last loop hits "+3". Stale comment if deliberate (PR body says 9 to 32), a wrong number if not.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `chapter2-4-enemies.engine.test.ts:85`: The held Creditor bound was loosened from 0.044 to 0.204 against a recorded worst shortfall of… (PR #2575 review, 2026-12-31)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2575 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2575#issuecomment-8234854197). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:85`: [tests] The held Creditor bound was loosened from 0.044 to 0.204 against a recorded worst shortfall of about 0.2033; it no longer checks the band, only stops drift, and is marked could-not-fail.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `BootsMark.tsx:30`: The -15 overhang puts a small node's mark over the selected node's label (about 14px of text left… (PR #2573 review, 2026-12-31)
 - category: finding
 - impact: 5
