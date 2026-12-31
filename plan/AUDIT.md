@@ -21,6 +21,7 @@
 - ease: 4
 - detail: both reports on #2557 (heads `76f0a18d` and `433f8d76`, 719 mobile lines) ended mobile with `DryRunExecutor Initial test run timed out!` after about 6 minutes. `76f0a18d` already holds the `splitHeavy` fix (`2b617d8d3`). The job is report-only, so nothing turns red.
 - next: `/iterate`: reproduce on #2557's diff and narrow the tests the dry run picks, or raise its timeout.
+- note 2026-12-31: looked at and left open: a CI job change needing runs on a PR diff, not reproducible in a sweep
 
 ### [ ] [process] `_claude-skill.yml:353`: a tick's telemetry-only push to a PR branch cancels the verify runs in progress (PR #2557, 2026-12-30)
 - category: process
@@ -28,6 +29,7 @@
 - ease: 4
 - detail: `433f8d76` changed one telemetry shard and was pushed while `verify-mechanics` and `verify-mobile` ran on `76f0a18d`. Both were cancelled after about 29 minutes, `verify-gate` on that head went red for it, and both ran again from the start.
 - next: T's merge (a pipeline file): hold the telemetry push while the branch head has verify runs in progress, or let the verify workflows skip a telemetry-only push.
+- note 2026-12-31: looked at and left open: a pipeline file, so it waits on T's merge and word
 
 ### [ ] [tests] `scripts/lib/rest-visit.mjs`: nothing shows the sale, die pick and hold-to-upgrade steps of the night driver ever ran (PR #2557, 2026-12-30)
 - category: tests
@@ -42,6 +44,7 @@
 - ease: 5
 - detail: the review posts with GH_PAT, so its comment on #2536, which quoted the mention while describing a hole, started run 52697566117 on that PR. The job checks only that the text holds the mention: not who wrote it, not whether it is the review's own comment, and not whether the mention sits in code.
 - next: T's call on the rule, since it decides who may start that job. Suggested: skip a comment that carries a `<!-- pr-review:` or `**HIGH**`-style review body, and take the mention only at the start of a line, from T or a collaborator.
+- note 2026-12-31: looked at and left open: a pipeline file and T's call on the rule
 
 ### [x] [process] `pr-review.yml:381`: the merge job fails on "Base branch was modified" and nothing retries it (PR #2502, 2026-12-29)
 - category: process
@@ -131,12 +134,13 @@
   - a7aa1040a feat: Chapter 1 card balance, ten cards' numbers (proposal for T)
 - next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits above and add what it finds here, nothing more.
 
-### [ ] [process] `2026-12-30-card-balance.md:80`: Says Searing Mend RADIANCE 3 and 7 are pinned by the test "prints the numbers T chose to ship", but… (PR #2562 review, 2026-12-30)
+### [x] [process] `2026-12-30-card-balance.md:80`: Says Searing Mend RADIANCE 3 and 7 are pinned by the test "prints the numbers T chose to ship", but… (PR #2562 review, 2026-12-30)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2562 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2562#issuecomment-8221055517). `docs/reports/sim/2026-12-30-card-balance.md:80`: [control] Says Searing Mend RADIANCE 3 and 7 are pinned by the test "prints the numbers T chose to ship", but the PR rewrote that test (`merciful.engine.test.ts:146`) to expect 2 and 4; the claim is now false.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-31: already fixed on main: the report line now says the test expects 2 and 4 (commit 5479f60fe)
 
 ### [ ] [tests] `night-visit.NV1f.test.tsx:124`: A11 promises a chip for each change, but the test asserts only the VITAE chip and the remove-card… (PR #2557 review, 2026-12-30)
 - category: tests
@@ -151,6 +155,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2557 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2557#issuecomment-8222001138). `PR body:A12`: [tests] The ticked line names the 375-wide fit (a Chromium check, not a test), back-button blocking (asserted only as `selectHasAnyActiveSession` being true, with no hardware-back press) and screen-reader labels (only the three answer labels are checked). The remove-card, die, buy, decline and continue labels are unchecked.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-31: looked at and left open: needs a Chromium check and a hardware-back press that no jest test can show
 
 ### [ ] [tests] `verify:visual`: `exploration-errand` and `exploration-boss-door` snapshots differ between captures of one tree (348.8 build, 2026-12-30)
 - category: tests
@@ -158,6 +163,7 @@
 - ease: 5
 - detail: seen on `main` (73f4d773b, 2f3ee2095, 3c8da1dc4) and on branches from 07:14 UTC 2026-12-30, before the boots map marks. Local repro at 8bb0c63de with `SMOKE_ONLY=exploration-errand,exploration-boss-door SMOKE_RUNS=6`: errand runs 5-6 differ from 1-4 in 1308 px, only the rims and glyphs of the map node markers; boss-door did not reproduce. Cause not proven (guess: Chromium antialiasing of the counter-scaled node layers, `ExplorationNode.tsx` `counterScale`).
 - next: `/iterate`: hold or bypass the node counter-scale under smoke, then run `SMOKE_RUNS=10`.
+- note 2026-12-31: looked at and left open: needs a browser and SMOKE_RUNS captures to prove the cause
 
 ### [ ] [process] `run-boots.ts:53`: `holdBoots` puts the run's pair back when a visitor hands over another, but the bots still pay for… (PR #2560 review, 2026-12-30)
 - category: process
@@ -181,19 +187,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-30: fixed: the boots section of `docs/game-model.md` now says all nine pairs are laid and that the Quiet Boots stop night visitors (`rollRestVisit`).
 
-### [ ] [tests] `PR body:A13`: The line promises "a dated report gives the numbers", but `run-visit.test.ts` never reads… (PR #2560 review, 2026-12-30)
+### [x] [tests] `PR body:A13`: The line promises "a dated report gives the numbers", but `run-visit.test.ts` never reads… (PR #2560 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2560 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2560#issuecomment-8222014511). `PR body:A13`: [tests] The line promises "a dated report gives the numbers", but `run-visit.test.ts` never reads `2026-12-30-night-visitors.md`; it proves only that runs end and visits are logged.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-31: fixed: run-visit.test.ts now reads the dated night-visitors report and checks its sections, columns and row counts
 
-### [ ] [tests] `PR body:A14`: `run-boots.test.ts` proves the pair is worn at the end of each run; nothing checks the dated boots… (PR #2560 review, 2026-12-30)
+### [x] [tests] `PR body:A14`: `run-boots.test.ts` proves the pair is worn at the end of each run; nothing checks the dated boots… (PR #2560 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2560 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2560#issuecomment-8222014511). `PR body:A14`: [tests] `run-boots.test.ts` proves the pair is worn at the end of each run; nothing checks the dated boots report or its "runs in each pair beside runs in none" columns.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-31: fixed: run-boots.test.ts now reads the dated boots report and checks the runs-in-each-pair columns and rows
 
 ### [x] [process] `game-model.md:870`: The boots section still says "None is `laid` yet" (870) and "The Quiet Boots' benefit and price are… (PR #2558 review, 2026-12-30)
 - category: process
@@ -231,12 +239,13 @@
 - detail: MED from the `pass` verdict on #2556 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2556#issuecomment-8219226341). `axiomancer-mobile/state/presenters/combat-encounter.engine.ts:1372`: [a4:seams] Shepherd's Boots hide the `holding` line, but the "Unbroken" chip note in `effects` still prints what the GUARD pays (e.g. "SHOCK 1 if GUARD holds"); the new test pins `unread.effects` equal to `read.effects`. The spec says counters and statuses still show, so this may be intended.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `PR body:A12`: The ticked A12 line names only `chapelStoop.test.tsx`. (PR #2556 review, 2026-12-30)
+### [x] [tests] `PR body:A12`: The ticked A12 line names only `chapelStoop.test.tsx`. (PR #2556 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2556 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2556#issuecomment-8219226341). `PR body:A12`: [tests] The ticked A12 line names only `chapelStoop.test.tsx`. The defeat-line half is tested only at selector level (`selectDefeatVM(...).bootsLine`); nothing renders `defeat-boots-line` or checks `CombatEncounterPanel` passes `boots`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-31: fixed: DefeatScreen.test.tsx and CombatEncounterPanel.boots-line.test.tsx render defeat-boots-line from the panel
 
 ### [ ] [tests] `BootsFind.test.tsx:36`: `BootsFind` is only mounted alone; its placement on the rest, cache and map screens and the… (PR #2556 review, 2026-12-30)
 - category: tests
@@ -258,6 +267,7 @@
 - ease: 6
 - detail: `restvisit.engine.ts`: a second result's `line` is copied even when that second also cannot run, so a line can show with no chip. `restvisit.content.ts`: Door-Taker `swings` says something breaks but its -5 shillings fallback has no `line`; Door-Taker `props` second line replaces the outcome line for a THORNS result that still applied; Offering-Bearer `gives-up` says the lord marks her short while VULNERABLE lands on the player. Line edits are game writing, so T merges them.
 - next: `/iterate`: fix the engine's copy; offer the three line edits in a content PR.
+- note 2026-12-31: looked at and left open: three of the four edits are game writing that T merges
 
 ### [ ] [loop-call] Night visitors: second results the spec does not name, chosen by the build (348.5, 2026-12-30)
 - category: loop-call
@@ -597,6 +607,7 @@
 - ease: 2
 - detail: under the one GUARD rule the preset grey deck's win rate against him reads 20.4 / 20.8% at 6,000 fights (seeds 1 / 10001), from 26.1 / 26.5%; the band is 25-35%. T set the check aside; no number was retuned.
 - next: once deck-building bots can play Chapter 3, tune the Beaconward from them and put him back in the band test. Not before.
+- note 2026-12-31: looked at and left open: a balance tune that waits on deck-building bots playing Chapter 3 and on T
 
 ### [x] [debt] `CombatEncounterPanel.tsx:1176`: The tap popup hides its meta line for any `noBadge` chip, but `armed-chips.engine.ts` sets… (PR #2519 review, 2026-12-29)
 - category: debt
@@ -820,6 +831,7 @@
 - cards: Pinpricks, Raised Stakes, Crimson Pact, Not Yet, Feeding Mark, Returned Twofold, Shared Wound, Uneven Trade, Cracking Swing, Spiked Shell, Boil to Steam, Read the Elements, Pin with Lightning, Spit Fire, Hurl Your Fire, Bind the Three, Deep Well, Stay the Hand (base only, a semicolon)
 - choice (T's design call): a taller ledger (more rows, less art), or smaller text still.
 - next: after T picks, fix the face and replace the estimate with a check that fails on a face that really cuts.
+- note 2026-12-31: looked at and left open: T picks the design (taller ledger or smaller text) and the fix needs a rendered check
 
 ### [ ] [content] Half-upgraded Blood Price misses the Creditor's band under the new LEECH (346.4, 2026-12-29)
 - category: content

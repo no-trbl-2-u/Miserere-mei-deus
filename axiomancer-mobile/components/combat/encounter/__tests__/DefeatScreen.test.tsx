@@ -1,4 +1,6 @@
 /**
+ * guard-test: the boots line already renders on the base (AUDIT PR #2556 A12); the boots block pins its testID and words.
+ *
  * The defeat screen: a lost fight's last turns. The view draws what
  * `selectDefeatVM` made of the turn records and works nothing out: the foe,
  * the turn and what the foe had left at the top, up to four earlier turns
@@ -10,6 +12,7 @@
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
+import { BOOTS_LAST_LINES } from '@mechanics';
 import type { CombatSummary, CombatTurnRecord } from '@mechanics';
 
 import { CombatSummaryModal } from '@/components/combat/encounter/CombatSummaryModal';
@@ -54,6 +57,20 @@ const show = (props: Partial<React.ComponentProps<typeof DefeatScreen>> = {}) =>
     render(withAllProviders(
         <DefeatScreen headline="Defeat" defeat={DEFEAT} foeArt={1} onClose={() => undefined} {...props} />,
     ).tree);
+
+describe('DefeatScreen: the boots line (AUDIT PR #2556 A12)', () => {
+    const boots = (worn: string) => ({ worn, left: {}, used: [] }) as unknown as DefeatInput['boots'];
+
+    it('draws the worn pair\'s last line under defeat-boots-line', () => {
+        show({ defeat: { ...DEFEAT, boots: boots('sea') } });
+        expect(textOf('defeat-boots-line')).toBe(BOOTS_LAST_LINES.sea);
+    });
+
+    it('draws no boots line in the penitent\'s own boots', () => {
+        show({ defeat: { ...DEFEAT, boots: boots('own') } });
+        expect(screen.queryByTestId('defeat-boots-line')).toBeNull();
+    });
+});
 
 describe('DefeatScreen: the top and the rows (A10)', () => {
     it('shows the foe in its ring, "Defeat", the foe\'s name, the turn and what the foe had left', () => {
