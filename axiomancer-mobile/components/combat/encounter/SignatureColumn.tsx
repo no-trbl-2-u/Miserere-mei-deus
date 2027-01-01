@@ -379,7 +379,7 @@ export const useSignatureColumnStyles = makeStyles((AXM) => ({
     },
     heading: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, lineHeight: 17, letterSpacing: 0.4, color: AXM.bone, paddingHorizontal: 12 },
     titleRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, paddingHorizontal: 12 },
-    title: { flexShrink: 1, fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 20, lineHeight: 27, color: AXM.parchment },
+    title: { flexShrink: 1, fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 20, lineHeight: 27, color: AXM.parchment },
     price: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, lineHeight: 20, color: AXM.sulfur },
     what: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 8 },
     foot: { borderTopWidth: 1, borderTopColor: AXM.divider, paddingVertical: 7, paddingHorizontal: 12, alignItems: 'center', overflow: 'hidden', borderBottomLeftRadius: 5, borderBottomRightRadius: 5 },

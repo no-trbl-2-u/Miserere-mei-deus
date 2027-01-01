@@ -212,7 +212,7 @@ const useVellumStyles = makeStyles(() => ({
     letterSpacing: TYPE_ROLES.smallTitle.letterSpacing,
   },
   mapName: {
-    fontFamily: TYPE_ROLES.mapName.fontFamily,
+    fontFamily: TYPE_ROLES.title.fontFamily,
     fontSize: 26,
     lineHeight: 30,
     color: VELLUM_INK,
@@ -278,7 +278,7 @@ const useStyles = makeStyles((AXM) => ({
     gap: 6,
   },
   mapName: {
-    fontFamily: TYPE_ROLES.mapName.fontFamily,
+    fontFamily: TYPE_ROLES.title.fontFamily,
     fontSize: 28,
     lineHeight: 32,
     color: AXM.parchment,

@@ -390,7 +390,7 @@ const useStyles = makeStyles((AXM) => ({
     // Clears the brass button's drawn corners (about 16 high, 13 wide).
     actCardKit: { paddingVertical: 22, paddingHorizontal: 22 },
     actTitle: {
-        fontFamily: TYPE_ROLES.mapName.fontFamily,
+        fontFamily: TYPE_ROLES.title.fontFamily,
         fontSize: 23,
         color: AXM.parchment,
     },

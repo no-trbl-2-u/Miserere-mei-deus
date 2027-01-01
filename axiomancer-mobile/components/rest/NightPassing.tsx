@@ -76,6 +76,6 @@ export function NightPassing({ dream, onDone }: NightPassingProps) {
 const styles = StyleSheet.create({
     fill: { width: '100%' },
     sky: { minHeight: 220, alignItems: 'center', justifyContent: 'center', padding: 16, borderWidth: 2 },
-    stage: { fontFamily: TYPE_ROLES.mapName.fontFamily, fontSize: 26, marginBottom: 10 },
+    stage: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 26, marginBottom: 10 },
     dream: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 16, lineHeight: 23, textAlign: 'center' },
 });

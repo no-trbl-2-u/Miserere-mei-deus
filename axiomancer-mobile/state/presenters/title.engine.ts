@@ -38,11 +38,11 @@ export const TITLE_COPY = Object.freeze({
 export const SPLASH_WORDMARK_WIDTH = 180;
 
 /**
- * Grenze Gotisch's (FONTS.gothic) width for the wordmark, in ems: the font's own
- * advances at size 1. The component measures the real text on layout and
+ * Grenze Gotisch's width for the wordmark, in ems, as Chromium lays it out
+ * at size 1. The component measures the real text on layout and
  * corrects; this is only the first frame's estimate.
  */
-export const WORDMARK_EM_WIDTH = 7.55;
+export const WORDMARK_EM_WIDTH = 7.54;
 
 /** The sequence's beats, in ms. */
 export const TITLE_TIMING = Object.freeze({

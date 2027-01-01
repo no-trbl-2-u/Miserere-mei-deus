@@ -91,7 +91,7 @@ const useStyles = makeStyles((AXM) => ({
         marginBottom: 8,
     },
     actTitle: {
-        fontFamily: TYPE_ROLES.mapName.fontFamily,
+        fontFamily: TYPE_ROLES.title.fontFamily,
         fontSize: 20,
         color: AXM.bone,
         marginVertical: 10,

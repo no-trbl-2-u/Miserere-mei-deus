@@ -62,7 +62,7 @@ export function DeckGroupHeading({ title, count }: { title: string; count: numbe
 
 const useStyles = makeStyles((AXM) => ({
     root: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 6 },
-    title: { fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 28, lineHeight: 34, color: AXM.parchment },
+    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 34, color: AXM.parchment },
     counts: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 4 },
     mix: { flexDirection: 'row', height: 3, gap: 2, marginTop: 10 },
     group: {

@@ -225,7 +225,7 @@ const useStyles = makeStyles((AXM) => ({
     alignItems: 'center',
   },
   wordmark: {
-    fontFamily: TYPE_ROLES.chip.fontFamily,
+    fontFamily: TYPE_ROLES.title.fontFamily,
     color: AXM.parchment,
     textAlign: 'center',
     textShadowColor: 'rgba(0,0,0,0.85)',

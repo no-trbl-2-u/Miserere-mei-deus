@@ -303,7 +303,7 @@ const useStyles = makeStyles((AXM) => ({
     routePanel: { borderWidth: 2, padding: 13, overflow: 'hidden' },
     routeTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
     badge: { alignSelf: 'flex-start', fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, letterSpacing: 1.6, color: AXM.bg, paddingHorizontal: 7, paddingVertical: 2, overflow: 'hidden' },
-    routeName: { fontFamily: TYPE_ROLES.mapName.fontFamily, fontSize: 28, lineHeight: 29, color: AXM.parchment, letterSpacing: 0.5, marginTop: 7 },
+    routeName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 29, color: AXM.parchment, letterSpacing: 0.5, marginTop: 7 },
     reqChips: { flexDirection: 'row', gap: 6 },
     reqChip: { alignItems: 'center', gap: 2, paddingHorizontal: 6, paddingVertical: 3, borderWidth: 1, backgroundColor: 'rgba(0,0,0,0.3)' },
     reqChipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 0.8 },
