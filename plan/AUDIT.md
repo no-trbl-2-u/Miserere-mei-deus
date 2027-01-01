@@ -76,6 +76,13 @@
 
 ## Pending
 
+### [ ] [finding] `run-boots.ts:65`: the refund write is seen by `multiplyShillings` as a purse rise and scaled by `--shillings`, so… (PR #2596 review, 2027-01-01)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2596 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2596#issuecomment-8270776142). `axiomancer-mobile/sim/run-boots.ts:65`: [a1:logic] the refund write is seen by `multiplyShillings` as a purse rise and scaled by `--shillings`, so with `--boots` and `--shillings` the sale is not refunded exactly; the new test never sets `--shillings`
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [tests] `run-end.engine.test.ts:34`: The new test passes with the visitors clear removed: `runOverState` builds a fresh literal, so… (PR #2589 review, 2026-12-31) — closed 2026-12-31 (asserts the visitors key is spelled out)
 - category: tests
 - impact: 5
