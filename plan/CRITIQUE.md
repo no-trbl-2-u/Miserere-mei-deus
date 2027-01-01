@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-31 at commit 865ef53aa
-> Pass count: 146
+> Last pass: 2027-01-01 at commit 5aa035efe
+> Pass count: 147
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
@@ -102,6 +102,24 @@
 > village fixture (placeholder content, D88).
 
 ## Pending
+
+### [LOW] /hazard — the hazard arrival is a black screen with a banner and one button, no art, no hint of what the hazard is
+- pass: 147 (commit 5aa035efe)
+- viewport: mobile
+- category: comprehension
+- observation: the "River meadow" banner floats mid-screen over empty black with a bare outlined FACE IT button; every other arrival (combat preview, cache) has art or a line saying what waits, so the player cannot tell what kind of test this is before committing
+- evidence: mobile/10-hazard.png, the whole screen; the .txt holds only "River meadow" and "FACE IT"
+- suggested fix: show the hazard's art or a one-line description under the banner, and give FACE IT the same gilt button frame as ENTER COMBAT
+- source: critique:drive
+
+### [LOW] combat / preview vs board — the Quay-Crab preview reads "81 VITAE" and the board opens the same foe at 92/92
+- pass: 147 (commit 5aa035efe)
+- viewport: mobile
+- category: comprehension
+- observation: the pre-fight card says LEVEL 3 with 81 VITAE, while the combat-dying capture of the same foe shows a 92 pool; if the two captures share a fixture the preview number is stale or scaled differently, and a player would read it as the foe gaining VITAE
+- evidence: mobile/03-combat.png (81 VITAE) against mobile/14-combat-dying.png (92/92)
+- suggested fix: confirm both read the same scaled pool; if the fixtures differ, say so here and drop the row, otherwise have the preview read the board's number
+- source: critique:drive
 
 ### [LOW] /title — the "THE CHRONICLE" label under the art is a few points tall and sits on the busy rocks
 - pass: 146 (commit 865ef53aa)
