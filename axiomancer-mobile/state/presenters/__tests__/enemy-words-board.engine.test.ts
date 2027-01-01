@@ -150,7 +150,8 @@ describe('the enemy words stand on the board as chips', () => {
         expect(buildCombatViewModel(s).enemy.effects.some((e) => e.effectId === 'enemy-word-guard')).toBe(false);
         const warded = buildCombatViewModel({ ...s, enemyWords: { ...NO_WORDS, ward: 11 } }).enemy.effects;
         expect(warded).toContainEqual(expect.objectContaining({ effectId: 'enemy-word-guard', intensity: 11 }));
-        expect(warded.find((e) => e.effectId === 'enemy-word-guard')!.gloss).toMatch(/GUARD/);
+        expect(warded.find((e) => e.effectId === 'enemy-word-guard')!.gloss)
+            .toBe('Prevents 1 DEAL damage per stack of GUARD. Fades at the start of the foe\'s next turn.');
     });
 
     it('BRITTLE, TANGLE, LEECH and SEIZED show on yours', () => {

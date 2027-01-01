@@ -36,7 +36,7 @@ export function programLifecycle(card: Pick<Card, 'cardType'>): string {
         case 'global':
             return `Global: stays in play and fires on its trigger. ${globalDurationLine()}. Copies stack.`;
         case 'curse':
-            return 'Curse: holds a hand slot until played. It cannot be scrapped.';
+            return 'Curse: holds a hand slot until it leaves your hand. It cannot be scrapped.';
         default:
             return 'Play FREE or PAID, then discard (EXILE removes it for the combat).';
     }
@@ -89,7 +89,8 @@ const HEADLINES: readonly { re: RegExp; keyword: string | null; value: (m: RegEx
     { re: /\bSACRIFICE (\d+)\b(?!×)/, keyword: 'SACRIFICE', value: (m) => m[1] },
     { re: /\bSACRIFICE X\b/, keyword: 'SACRIFICE', value: () => VARIES },
     { re: /\bSACRIFICE\b/, keyword: 'SACRIFICE', value: () => '×2' },
-    { re: /\bCurses?\b/, keyword: null, value: () => 'Curse' },
+    // "Curses stay in EXILE" names what a line leaves alone, so it is no headline.
+    { re: /\bCurses?\b(?! stay\b)/, keyword: null, value: () => 'Curse' },
     // A line that only reads the weather ("GUARD equal to the foe's
     // BLIZZARD", "Remove your INFERNO") headlines its verb, or the element.
     { re: /\bGUARD\b/, keyword: 'GUARD', value: () => VARIES },
