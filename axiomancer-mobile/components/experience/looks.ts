@@ -26,8 +26,10 @@
  */
 
 import type { KitPiece } from '@/assets/images/experience/kit';
+import { slateOn, useSlateOn } from '@/theme/slate';
 
-export type Look = 'normal' | 'brass' | 'vellum';
+/** `slate` is never in the table: it stands for every place while the slate switch is on. */
+export type Look = 'normal' | 'brass' | 'vellum' | 'slate';
 
 /** The 44 places of the kit ledger, in ledger order. */
 export type PlaceId =
@@ -202,5 +204,10 @@ export const PLACE_PIECES: Record<PlaceId, readonly KitPiece[]> = {
     'K-01': ['action-button-idle', 'action-button-selected', 'action-button-disabled'],
 };
 
-/** The look a place wears. */
-export const lookOf = (place: PlaceId): Look => LOOKS[place];
+/** The look a place wears now: slate everywhere while the switch is on, else the table's. */
+export const lookOf = (place: PlaceId): Look => (slateOn() ? 'slate' : LOOKS[place]);
+
+/** `lookOf` for a component: re-renders when the slate switch is flipped. */
+export function useLook(place: PlaceId): Look {
+    return useSlateOn() ? 'slate' : LOOKS[place];
+}

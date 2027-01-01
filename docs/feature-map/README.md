@@ -56,6 +56,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Devart | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart") |
 | Devart Roads | dev route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart Roads") |
 | Devart Rooms | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart Rooms") |
+| Devart Slate | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart Slate") |
 | Devdefeat | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devdefeat") |
 | Devframes | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devframes") |
 | Devlevelup | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devlevelup") |
@@ -103,6 +104,7 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 - Devart (`route:devart`)
 - Devart Roads (`route:devart/roads`)
 - Devart Rooms (`route:devart/rooms`)
+- Devart Slate (`route:devart/slate`)
 - Devdefeat (`route:devdefeat`)
 - Devframes (`route:devframes`)
 - The hazard puzzle demos (`route:devpuzzle`)
@@ -148,6 +150,7 @@ Features with no name from `game-model.md` vocabulary; each keeps its path-deriv
 - Devart (`route:devart`)
 - Devart Roads (`route:devart/roads`)
 - Devart Rooms (`route:devart/rooms`)
+- Devart Slate (`route:devart/slate`)
 - Devdefeat (`route:devdefeat`)
 - Devframes (`route:devframes`)
 - Devlevelup (`route:devlevelup`)
