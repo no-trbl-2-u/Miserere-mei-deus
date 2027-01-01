@@ -1,4 +1,5 @@
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useSetting } from '@/state/settings';
 import { Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
@@ -63,7 +64,8 @@ export default function CharacterScreen() {
     setMeasured((prev) => (prev && prev.width === width && prev.height === height ? prev : { width, height }));
   }, []);
   const page = measured ?? { width: window.width, height: window.height - DOCK_ROOM - insets.bottom };
-  const layout = altarpieceLayout({ ...page, insetTop: insets.top, hasEffects: vm.showEffects });
+  const textScale = useSetting('textScale');
+  const layout = altarpieceLayout({ ...page, insetTop: insets.top, textScale, hasEffects: vm.showEffects });
   const scrolled = useRef(0);
   const onScrollY = useCallback((y: number) => { scrolled.current = y; }, []);
 
@@ -163,7 +165,7 @@ export default function CharacterScreen() {
                   current={r.value}
                   spent={0}
                   width={layout.statWidth}
-                  height={ROWS.stats}
+                  height={layout.stats[0].height}
                   testID={`self-base-arch-${r.stanceKey}`}
                 />
               </TooltipTarget>

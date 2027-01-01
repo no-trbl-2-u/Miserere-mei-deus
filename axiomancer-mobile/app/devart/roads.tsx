@@ -108,7 +108,7 @@ export default function DevRoadGallery() {
         <ScrollView style={styles.root} contentContainerStyle={styles.grid} testID="devart-roads-gallery">
             {ROAD_CASES.map((c) => (
                 <View key={c.id} style={{ width: cell }} testID={`devart-road-${c.id}`}>
-                    <Text style={styles.label} numberOfLines={1}>{c.label}</Text>
+                    <Text style={styles.label} numberOfLines={2}>{c.label}</Text>
                     <Road road={c} width={cell} />
                 </View>
             ))}

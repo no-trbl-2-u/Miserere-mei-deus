@@ -192,15 +192,14 @@ const HAND_NAME_SIZE = 14;
 const HAND_TEXT_W = 90 - 3 - 8;
 /** The name's letter spacing (`styles.name`). */
 const NAME_SPACING = 0;
-/** Hand-mode name size. A multi-word name wraps at its spaces; a single word cannot, so
- *  one too long for the strip left beside the pips and a fanned neighbour shrinks to fit
- *  on one line rather than breaking mid-word ("CLIFFRUNN / ER"). Computed, not
+/** Hand-mode name size. A name wraps at its spaces, but a word cannot break, so a
+ *  word too long for the strip left beside the pips and a fanned neighbour shrinks the
+ *  name until it fits ("CLIFFRUNN / ER", "BALAN" under the next card). Computed, not
  *  `adjustsFontSizeToFit`, which react-native-web ignores. */
 export function handNameFontSize(name: string, nameInset = 0): number {
-    if (/\s/.test(name.trim())) return HAND_NAME_SIZE;
     const room = HAND_TEXT_W - PIP_CLEAR - Math.max(PIP_CLEAR, nameInset);
-    const spaced = name.length * NAME_SPACING;
-    return Math.min(HAND_NAME_SIZE, Math.floor((room - spaced) / cardNameWidth(name, 1)));
+    const sizes = name.trim().split(/\s+/).map((word) => Math.floor((room - word.length * NAME_SPACING) / cardNameWidth(word, 1)));
+    return Math.min(HAND_NAME_SIZE, ...sizes);
 }
 
 const HAND_EFFECT_SIZE = 13;
@@ -437,7 +436,7 @@ export const HazardCard = React.memo(function HazardCard({
     return (
         <View style={frame}>
             {overlays}
-            <Text numberOfLines={2} style={[styles.name, { fontSize: handNameFontSize(card.name, nameInset), minHeight: 28, paddingHorizontal: PIP_CLEAR, paddingRight: Math.max(PIP_CLEAR, nameInset) }]}>{card.name}</Text>
+            <Text numberOfLines={3} style={[styles.name, { fontSize: handNameFontSize(card.name, nameInset), minHeight: 28, paddingHorizontal: PIP_CLEAR, paddingRight: Math.max(PIP_CLEAR, nameInset) }]}>{card.name}</Text>
             <View style={{ alignItems: 'center', marginVertical: card.utility ? 1 : 3 }}>
                 <CardArt kind={card.kind} size={handArtSize(card.utility)} />
             </View>
@@ -470,6 +469,8 @@ const styles = StyleSheet.create({
         letterSpacing: NAME_SPACING,
         textAlign: 'center',
         lineHeight: 17,
+        // The frame is fixed: the art and rows give way, never a line of the name.
+        flexShrink: 0,
     },
     rowsBox: { marginTop: 'auto', borderWidth: 1, borderColor: CARD_EDGE },
     appliedVeil: {

@@ -48,8 +48,11 @@ export function HazardHeader({ vm }: { vm: HazardViewModel }) {
             <View style={styles.scene} onLayout={(e) => setSceneHeight(e.nativeEvent.layout.height)} testID="hazard-story-strip">
                 <Cracks seed={7} opacity={0.6} />
                 {/* A line that no longer fits whole is left out, never cut in half. */}
-                {sceneHeight >= Math.max(SCENE_TITLE_H, styles.sceneTitle.lineHeight as number) ? <Text style={styles.sceneTitle} numberOfLines={1}>{vm.boardHeadline}</Text> : null}
-                {sceneHeight >= SCENE_BOTH_H ? <Text style={styles.sceneNote} numberOfLines={1}>— {vm.boardNote}</Text> : null}
+                {/* A strip too short for the title face takes the smaller title before the line is left out. */}
+                {sceneHeight >= SCENE_TITLE_H ? (
+                    <Text style={[styles.sceneTitle, sceneHeight < (styles.sceneTitle.lineHeight as number) && styles.sceneTitleSmall]} numberOfLines={1}>{vm.boardHeadline}</Text>
+                ) : null}
+                {sceneHeight >= Math.max(SCENE_BOTH_H, (styles.sceneTitle.lineHeight as number) + (styles.sceneNote.lineHeight as number)) ? <Text style={styles.sceneNote} numberOfLines={1}>— {vm.boardNote}</Text> : null}
             </View>
         </>
     );
@@ -71,6 +74,7 @@ const useStyles = makeStyles((AXM) => ({
     routeBadge: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bg, paddingHorizontal: 5, paddingVertical: 1, overflow: 'hidden' },
     roundLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
     scene: { flexBasis: SCENE_H, flexGrow: 0, flexShrink: 1000, minHeight: 0, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: AXM.ash, backgroundColor: HZ.stone, alignItems: 'center', justifyContent: 'center' },
+    sceneTitleSmall: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 17, lineHeight: 20 },
     sceneTitle: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 23, lineHeight: 26, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing, textShadowColor: HUE.black, textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },
-    sceneNote: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 14, color: AXM.bone, marginTop: 1 },
+    sceneNote: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 14, color: AXM.bone, marginTop: 1, lineHeight: 18 },
 }));

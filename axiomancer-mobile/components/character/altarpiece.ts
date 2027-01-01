@@ -39,6 +39,8 @@ export const ROWS = {
 export const DOCK_ROOM = 76;
 /** The scroll view's own foot under the page's last row (`ScreenBg`). */
 export const SCROLL_FOOT = 20;
+/** The two lines of type a small arch stacks, in points at the designed text size. */
+const STAT_TYPE = 48;
 /** The gap between two small arches. */
 export const STAT_GAP = 8;
 
@@ -55,6 +57,8 @@ export interface AltarpieceRoom {
     width: number;
     height: number;
     insetTop: number;
+    /** The player's text size step (1 when absent). */
+    textScale?: number;
     /** Whether an affliction or a blessing needs a row of chips. */
     hasEffects: boolean;
 }
@@ -79,8 +83,9 @@ export interface AltarpieceLayout {
  * The Ascend bar's room is kept when it is absent, so the arch does not change
  * size the moment a point is spent.
  */
-export function altarpieceLayout({ width, height, insetTop, hasEffects }: AltarpieceRoom): AltarpieceLayout {
-    const r = ROWS;
+export function altarpieceLayout({ width, height, insetTop, hasEffects, textScale = 1 }: AltarpieceRoom): AltarpieceLayout {
+    // The small arches grow by what their type grows, so a large text size stays inside them.
+    const r = { ...ROWS, stats: ROWS.stats + Math.ceil(STAT_TYPE * Math.max(0, textScale - 1)) };
     const column = Math.floor(Math.min(WIDEST, width - (BEAD_MARGIN + 10) * 2));
     const archTop = MEDALLION - MEDALLION_OVERLAP;
     const fixed = insetTop + r.padTop + archTop + r.gap + r.vitae + r.gap + r.stats + r.gap + r.ascend

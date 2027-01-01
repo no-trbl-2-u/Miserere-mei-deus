@@ -168,8 +168,8 @@ export function AltarpieceArch({
                 </Svg>
             </View>
             <View style={[styles.medallion, { left: fullWidth / 2 - MEDALLION / 2 }]} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden testID="self-level">
-                <Text style={styles.level} numberOfLines={1}>{level}</Text>
-                <Text style={styles.levelCaption} numberOfLines={1}>LVL</Text>
+                <Text style={[styles.level, medallionType.level]} numberOfLines={1}>{level}</Text>
+                <Text style={[styles.levelCaption, medallionType.caption]} numberOfLines={1}>LVL</Text>
             </View>
             <View
                 style={[styles.identity, { left: BEAD_MARGIN, width }]}
@@ -216,11 +216,9 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    level: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 27, lineHeight: 28, color: AXM.sulfur },
+    level: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, color: AXM.sulfur },
     levelCaption: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 13,
-        lineHeight: 17,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
@@ -241,3 +239,9 @@ const useStyles = makeStyles((AXM) => ({
         color: AXM.sulfur,
     },
 }));
+
+/** The medallion's two lines hold their size at every text size: the ring is chrome and does not grow. */
+const medallionType = StyleSheet.create({
+    level: { fontSize: 25, lineHeight: 25 },
+    caption: { fontSize: 13, lineHeight: 15 },
+});

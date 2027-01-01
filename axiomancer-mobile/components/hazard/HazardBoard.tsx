@@ -313,7 +313,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                                 accessibilityLabel={hazardHandCardSpokenLabel(card)}
                                 accessibilityHint="Drag up to stage this card, or tap to read details"
                             >
-                                <HazardCard card={card} mode="hand" />
+                                <HazardCard card={card} mode="hand" nameInset={i < vm.hand.length - 1 ? Math.max(0, overlap) : 0} />
                             </Animated.View>
                         </GestureDetector>
                     ))}

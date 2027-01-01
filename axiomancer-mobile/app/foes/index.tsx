@@ -194,7 +194,10 @@ const useStyles = makeStyles((AXM) => ({
     },
     tabs: { flexDirection: 'row', gap: 4, paddingHorizontal: SIDE_PAD, marginTop: 10 },
     tab: {
-        flex: 1,
+        // A tab is as wide as its word, so a long region keeps its letters.
+        flexGrow: 1,
+        flexShrink: 1,
+        flexBasis: 'auto',
         minWidth: 0,
         flexDirection: 'row',
         alignItems: 'center',

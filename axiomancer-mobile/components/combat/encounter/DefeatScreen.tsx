@@ -67,7 +67,7 @@ function TurnRow({ row, first }: { row: DefeatTurnRowVM; first: boolean }) {
         >
             <View style={styles.ring}><Text style={styles.ringText}>{row.turn}</Text></View>
             <View style={styles.rowWords}>
-                <Text style={styles.rowTitle} numberOfLines={1} testID={`defeat-row-${row.turn}-title`}>{row.title}</Text>
+                <Text style={styles.rowTitle} numberOfLines={2} testID={`defeat-row-${row.turn}-title`}>{row.title}</Text>
                 {row.detail !== '' && <Text style={styles.rowDetail} testID={`defeat-row-${row.turn}-detail`}>{row.detail}</Text>}
             </View>
             <Text style={[styles.rowLoss, row.lost === 0 && styles.noLoss]} testID={`defeat-row-${row.turn}-loss`}>{row.lossLabel}</Text>

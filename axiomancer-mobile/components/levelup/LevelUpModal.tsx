@@ -18,6 +18,7 @@
  */
 
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useSetting } from '@/state/settings';
 import { Pressable, Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
@@ -140,7 +141,9 @@ export function LevelUpModal({
         setSize((prev) => (prev && prev.width === width && prev.height === height ? prev : { width, height }));
     }, []);
     const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
+    const textScale = useSetting('textScale');
     const room = {
+        textScale,
         width: size?.width ?? window.width,
         height: size?.height ?? window.height,
         insetTop: insets.top,
@@ -379,7 +382,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     ground: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: AXM.deepBg },
     topBinder: {
-        height: SHEET_ROWS.binder,
+        minHeight: SHEET_ROWS.binder,
         borderBottomWidth: 1,
         borderBottomColor: AXM.ash,
         alignItems: 'center',

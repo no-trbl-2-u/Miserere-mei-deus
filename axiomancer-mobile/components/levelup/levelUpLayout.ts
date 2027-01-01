@@ -59,10 +59,11 @@ export function archRise(width: number): number {
     return Math.round(Math.min(34, Math.max(14, width * 0.3)));
 }
 
-/** An arch's height with nothing left out, and with its glyph left out. */
-export function archHeights(width: number): { full: number; least: number } {
+/** An arch's height with nothing left out, and with its glyph left out; its three lines of type grow with `textScale`. */
+export function archHeights(width: number, textScale = 1): { full: number; least: number } {
     const p = ARCH_PARTS;
-    const least = archRise(width) + 4 + p.name + p.number + p.from + p.controlsGap
+    const type = Math.ceil((p.name + p.number + p.from) * Math.max(1, textScale));
+    const least = archRise(width) + 4 + type + p.controlsGap
         + PLUS_SIZE.height + p.buttonsGap + MINUS_SIZE.height + p.padBottom;
     return { full: least + p.glyph + p.glyphGap, least };
 }
@@ -98,6 +99,8 @@ export interface LevelUpSheetRoom {
      * bottom: the page the sheet covers ends above the dock, which holds it.
      */
     insetTop?: number;
+    /** The player's text size step (1 when absent). */
+    textScale?: number;
     /** Whether there is a summary line to show at all. */
     hasSummary: boolean;
 }
@@ -106,7 +109,7 @@ export interface LevelUpSheetRoom {
 export function levelUpSheetLayout(room: LevelUpSheetRoom): LevelUpSheetLayout {
     const r = SHEET_ROWS;
     const width = archWidth(room.width);
-    const { full, least } = archHeights(width);
+    const { full, least } = archHeights(width, room.textScale);
     const fixed = (room.insetTop ?? 0) + r.binder + r.padTop + r.eyebrow + r.levelRow + r.title
         + r.points + r.panelsGap + r.vitae + r.reset + FOOT_HEIGHT;
     const summary = room.hasSummary ? r.summary : 0;

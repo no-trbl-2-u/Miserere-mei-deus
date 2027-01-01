@@ -142,7 +142,9 @@ const useStyles = makeStyles((AXM) => ({
         paddingVertical: 6,
         paddingHorizontal: 8,
         minWidth: 104,
+        maxWidth: '100%',
         flexGrow: 1,
+        flexShrink: 1,
     },
     dots: {
         flexDirection: 'row',

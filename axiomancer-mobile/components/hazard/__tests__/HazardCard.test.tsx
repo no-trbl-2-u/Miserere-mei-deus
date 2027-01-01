@@ -140,9 +140,10 @@ describe('CardArt', () => {
     });
 });
 describe('handNameFontSize', () => {
-    it('keeps multi-word names at full size; they wrap at their spaces', () => {
-        expect(handNameFontSize('UNBROKEN OATH', 22)).toBe(14);
-        expect(handNameFontSize('DEAD-MAN HAUL', 22)).toBe(14);
+    it('sizes a multi-word name by its longest word, which cannot break', () => {
+        expect(handNameFontSize('FAITH LEAP')).toBe(14);
+        expect(handNameFontSize('UNBROKEN OATH', 22)).toBe(handNameFontSize('UNBROKEN', 22));
+        expect(handNameFontSize('UNBROKEN OATH', 22)).toBeLessThan(14);
     });
 
     it('keeps a short single word at full size', () => {
