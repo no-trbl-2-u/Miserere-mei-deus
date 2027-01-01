@@ -100,6 +100,10 @@ deadline; past it, or past
 
 - **347.8** · attended: T tries the boots on a phone (BT1h) · since: 2026-12-29 · until: T's word · max_age: 60d
 
+- **350.1** · held: the road wears the slate themes, so it waits for all five (HR2a) · since: 2027-01-01 · until: the other four slate themes ship (BS1m, PR #2593) · max_age: 45d
+
+- **350.4** · attended: T tries the painted hazard road on a phone (HR2d) · since: 2027-01-01 · until: T's word · max_age: 90d
+
 - **348.9** · attended: T meets a night visitor on a phone (NV1i) · since: 2026-12-29 · until: T's word · max_age: 60d
 
 - **341.10** · attended: T tries two hazards on a phone (HS1j) · since: 2026-12-27 · until: T's word · max_age: 60d
@@ -123,6 +127,7 @@ deadline; past it, or past
 | 344 | Ten picked designs: the fight's five, the smith's bench, true card numbers, and what mercy gave | [344-pt1-ten-picks.md](344-pt1-ten-picks.md) | planned (T, 2026-12-26; T's merge approves) | 1 left |
 | 346 | One rule for effects, the same words for both sides, and an EXILE pile | [346-vn2-status-rules-and-words.md](346-vn2-status-rules-and-words.md) | planned (T, 2026-12-28; T's merge approves) | 2 left |
 | 347 | Dead Men's Boots: nine pairs that each bend one rule of the road | [347-bt1-dead-mens-boots.md](347-bt1-dead-mens-boots.md) | planned (T, 2026-12-29; T's merge approves) | 1 left |
+| 350 | The painted hazard road: real ground, boot prints and stone lamps | [350-hr2-painted-hazard-road.md](350-hr2-painted-hazard-road.md) | planned (T, 2027-01-01; T's merge approves) | 4 left |
 | 348 | Night visitors: someone comes while you sleep, and you answer | [348-nv1-night-visitors.md](348-nv1-night-visitors.md) | planned (T, 2026-12-29; T's merge approves) | 1 left |
 
 ## How the loop reads this folder
