@@ -27,7 +27,7 @@ import VillageScreen from '@/app/village/index';
 import VillageRestScreen from '@/app/village/rest';
 import VillageShopScreen from '@/app/village/shop';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
-import { KEEPER_LABEL_INSET, KEEPER_RIGHT, KEEPER_W } from '@/components/village/KeeperButton';
+import { KEEPER_AIR, KEEPER_LABEL_INSET, KEEPER_RIGHT, KEEPER_W } from '@/components/village/KeeperButton';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { selectHasActiveBlacksmith } from '@/state/presenters/blacksmith.engine';
 import { createAppStore, EMPTY_EVENT_SLICE, type AppStore } from '@/state/store';
@@ -135,9 +135,9 @@ describe('the village hub (168 A1)', () => {
     });
 
     it('keeps each label clear of the keeper standing at its right end', () => {
-        // The label's right inset, plus the plate's own 30 pt end padding,
-        // covers the keeper's box from the plate's right edge.
-        expect(KEEPER_LABEL_INSET + 30).toBeGreaterThanOrEqual(KEEPER_RIGHT + KEEPER_W);
+        // The label's right inset, plus the plate's own 26 pt end padding,
+        // covers the drawn figure: the keeper's box less its clear margin.
+        expect(KEEPER_LABEL_INSET + 26).toBeGreaterThanOrEqual(KEEPER_RIGHT + KEEPER_W - KEEPER_AIR);
     });
 
     it('has no button for a counter the village lacks', () => {
