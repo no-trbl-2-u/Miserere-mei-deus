@@ -88,7 +88,7 @@ raw logged id so a caller can join to Chapter 1 content.
   `resolutionsWithoutStats` counts the node's `node-resolved` events that carry
   no level or VITAE (older builds); `avgLevel` and `avgVitae` leave them out.
 - coverage, per kind and id (`runs` distinct, `count` events, `cleared` the part
-  that went through): node (node-entered; cleared = node-resolved), quest-step
+  that went through): node (node-entered; cleared = node-resolved, except one whose `choice` is `flee`; a resolution with no `choice` counts), quest-step
   (`<questId>/<stepId>` or bare questId; cleared = `turn-in` and `complete`),
   enemy (from `fights`; cleared = victories; policy is its run's), hazard
   (hazard-ended; cleared = `cleared` true), item (item-gained; cleared null).

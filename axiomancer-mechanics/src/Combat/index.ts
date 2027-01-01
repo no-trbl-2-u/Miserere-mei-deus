@@ -139,7 +139,7 @@ export {
     programFaceText, GLOBAL_TRIGGER_TEXT, GLOBAL_TRIGGER_FACE, paidFaceLine,
 } from './combat.cards';
 export {
-    getThreatSequence, nextEnemyPhaseIndex,
+    enemyMoveText, getThreatSequence, nextEnemyPhaseIndex,
 } from './combat.threat';
 
 export {

@@ -15,6 +15,7 @@ export const ALL = 'all'
 const COMBAT = ['combat-encounter', 'combat-board', 'combat-elite', 'combat-boss', 'defeat-panel', 'spared-end', 'victory-levelled', 'victory-plain']
 const SATCHEL = ['inventory', 'satchel-run-start', 'satchel-full']
 const CACHE = ['cache', 'cache-goods', 'cache-card', 'cache-sheds', 'cache-sheds-goods', 'cache-sheds-card']
+const UPGRADE = ['rest-upgrade', 'rest-upgrade-foil']
 const HAZARD = ['hazard-board', 'hazard-puzzle-stakes', 'hazard-puzzle-node', 'devpuzzle-list', 'devpuzzle-board', 'devpuzzle-outcome', 'hazard-roads', 'hazard-road']
 // The fixture shots boot on /exploration and wait for the screen its
 // event gate pushes, so the exploration tab is under each of them.
@@ -61,6 +62,8 @@ export const RULES = [
     { test: /^axiomancer-mobile\/app\/devdefeat\//, routes: ['defeat-panel'] },
     { test: /^axiomancer-mobile\/app\/devspare\//, routes: ['spared-end'] },
     { test: /^axiomancer-mobile\/app\/devvictory\//, routes: ['victory-levelled', 'victory-plain'] },
+    // The gold corners and the foil: the fight's hand (CombatCardFace lives in CombatBoard), and the upgrade screen's pair.
+    { test: /^axiomancer-mobile\/components\/combat\/encounter\/(UpgradeSign|upgrade-sign|useUpgradeClock|CombatBoard|CombatCardFace)/, routes: [...COMBAT, ...UPGRADE] },
     { test: /^axiomancer-mobile\/components\/combat\//, routes: COMBAT },
     { test: /^axiomancer-mobile\/app\/labyrinth\//, routes: ['labyrinth'] },
     { test: /^axiomancer-mobile\/components\/labyrinth\//, routes: ['labyrinth'] },
@@ -72,11 +75,11 @@ export const RULES = [
     { test: /^axiomancer-mobile\/app\/death-return\//, routes: ['death-return'] },
     { test: /^axiomancer-mobile\/app\/chapter-complete\//, routes: ['chapter-complete'] },
     { test: /^axiomancer-mobile\/app\/game-over\//, routes: ['game-over'] },
-    { test: /^axiomancer-mobile\/app\/rest\//, routes: ['rest-upgrade'] },
+    { test: /^axiomancer-mobile\/app\/rest\//, routes: UPGRADE },
     { test: /^axiomancer-mobile\/app\/cache\//, routes: CACHE },
     // The shared upgrade screen: shot at the rest site (the Anvil and the elite
     // reward host the same screen).
-    { test: /^axiomancer-mobile\/components\/upgrade\//, routes: ['rest-upgrade'] },
+    { test: /^axiomancer-mobile\/components\/upgrade\//, routes: UPGRADE },
     { test: /^axiomancer-mobile\/app\/(hazard|devpuzzle)\//, routes: HAZARD },
     { test: /^axiomancer-mobile\/app\/devart\/roads\.tsx$/, routes: ['hazard-roads', 'hazard-road'] },
     // The combat board draws two hazard glyphs.

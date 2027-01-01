@@ -76,6 +76,11 @@ export function hydrateStoreWithGameState(store: AppStore, next: GameState): voi
         owedCardReward: next.owedCardReward,
         // Nor the last run's unpaid smith.
         unpaidAnvil: next.unpaidAnvil,
+        // Nor the last run's night visitors, or its open visit.
+        visitors: next.visitors,
+        // Nor the last run's boots.
+        boots: next.boots,
+        lastVillage: next.lastVillage,
         event: EMPTY_EVENT_SLICE,
         combatReward: EMPTY_COMBAT_REWARD_SLICE,
         itemReward: EMPTY_ITEM_REWARD_SLICE,

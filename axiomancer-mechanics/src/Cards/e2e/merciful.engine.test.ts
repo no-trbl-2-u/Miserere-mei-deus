@@ -146,8 +146,8 @@ describe('the Merciful set', () => {
     it('prints the numbers T chose to ship (the sims\' fixes)', () => {
         const free = (id: string) => getCardById(id)!.program!.free!.text;
         const paid = (id: string) => getCardById(id)!.program!.paid!.text;
-        expect(free('mc-p-01a')).toBe('RADIANCE {radiance:3}');
-        expect(paid('mc-p-01a')).toBe('RADIANCE {radiance:7}');
+        expect(free('mc-p-01a')).toBe('RADIANCE {radiance:2}');
+        expect(paid('mc-p-01a')).toBe('RADIANCE {radiance:4}');
         expect(free('mc-m-08a')).toBe("If the foe has MERCY, its next attack deals 2 less; if not, MERCY {mercy:3}");
         expect(paid('mc-m-08a')).toBe("If the foe has MERCY, its next attack deals 5 less; if not, MERCY {mercy:5}");
         expect(free('mc-m-09c')).toBe('Return the last MERCY card you played to your hand');
@@ -244,11 +244,11 @@ describe("the Suppliant's Ring", () => {
 });
 
 describe('the cards play RADIANCE and MERCY', () => {
-    it('P-01 FREE: RADIANCE 3 heals 3 and hits for 3 below max, and hits for 0 at full', () => {
+    it('P-01 FREE: RADIANCE 2 heals 2 and hits for 2 below max, and hits for 0 at full', () => {
         const hurt = fight(['mc-p-01a'], { vitae: 90, foeVitae: 300 });
         const s = play(hurt, 't0');
-        expect(s.player.health).toBe(93);
-        expect(hurt.enemy.health - s.enemy.health).toBe(3);
+        expect(s.player.health).toBe(92);
+        expect(hurt.enemy.health - s.enemy.health).toBe(2);
         const full = play(fight(['mc-p-01a'], { vitae: 100, foeVitae: 300 }), 't0');
         expect(full.enemy.health).toBe(300);
     });
@@ -294,14 +294,14 @@ describe('the cards play RADIANCE and MERCY', () => {
         expect(mercy(play(fight(['mc-p-08b'], { foeVitae: 300 }), 't0')).total).toBe(0);
     });
 
-    it('M-02 is MERCY 3 FREE or MERCY 7 PAID, one step more upgraded, and the foe heals that', () => {
+    it('M-02 is MERCY 2 FREE or MERCY 4 PAID, one step more upgraded, and the foe heals that', () => {
         const free = play(fight(['mc-m-02b'], { foeVitae: 300 }), 't0');
-        expect(mercy(free).total).toBe(3);
+        expect(mercy(free).total).toBe(2);
         expect(mercy(free).clock).toBe(3);
         const paid = play(fight(['mc-m-02b'], { foeVitae: 300 }), 't0', true);
-        expect(mercy(paid).total).toBe(7);
-        expect(mercy(play(fight(['mc-m-02b+'], { foeVitae: 300 }), 't0')).total).toBe(4);
-        expect(mercy(play(fight(['mc-m-02b+'], { foeVitae: 300 }), 't0', true)).total).toBe(8);
+        expect(mercy(paid).total).toBe(4);
+        expect(mercy(play(fight(['mc-m-02b+'], { foeVitae: 300 }), 't0')).total).toBe(3);
+        expect(mercy(play(fight(['mc-m-02b+'], { foeVitae: 300 }), 't0', true)).total).toBe(5);
         const card = getCardById('mc-m-02b')!;
         expect(card.name).toBe('Offer of Peace');
         expect(card.cardType).toBe('skill');
@@ -342,15 +342,15 @@ describe('the cards play RADIANCE and MERCY', () => {
         };
         const vigil = start(['mc-e-09b']);
         expect(mercy(vigil).total).toBe(1);
-        // Steady Pulse: below half VITAE heals 5, otherwise 2 (against the same turn with a filler).
+        // Steady Pulse: below half VITAE heals 3, otherwise 2 (against the same turn with a filler).
         const gain = (vitae: number): number => start(['mc-m-06c'], { vitae }).player.health - start([FILLER], { vitae }).player.health;
-        expect(gain(40)).toBe(5);
+        expect(gain(40)).toBe(3);
         expect(gain(90)).toBe(2);
         // Absolve at Dawn hits only while the foe has MERCY.
         const dry = start(['mc-p-10c']);
         expect(dry.enemy.health).toBe(300);
         const wet = start(['mc-e-02c', 'mc-p-10c']);
-        expect(wet.enemy.health).toBeLessThan(300);
+        expect(wet.enemy.health).toBe(start(['mc-e-02c', 'grey-ward']).enemy.health - 2);
     });
 });
 
@@ -364,7 +364,7 @@ describe('printed equals applied', () => {
     });
 
     it('RADIANCE and MERCY print the Heart-scaled number they apply, at neutral and raised stats', () => {
-        for (const stats of [{ heart: 5, body: 5, mind: 5 }, { heart: 9, body: 5, mind: 5 }]) {
+        for (const stats of [{ heart: 5, body: 5, mind: 5 }, { heart: 10, body: 5, mind: 5 }]) {
             const printed = (id: string, re: RegExp): number => {
                 const line = programText(getCardById(id)!.program!.free!.text, stats);
                 return Number(re.exec(line)![1]);
@@ -374,7 +374,7 @@ describe('printed equals applied', () => {
             expect(hit.player.health, JSON.stringify(stats)).toBe(50 + radiance);
             const owed = printed('mc-p-03b', /MERCY (\d+)/);
             expect(mercy(play(fight(['mc-p-03b'], { foeVitae: 300, stats }), 't0')).total, JSON.stringify(stats)).toBe(owed);
-            if (stats.heart > 5) expect(radiance).toBeGreaterThan(3);
+            if (stats.heart > 5) expect(radiance).toBeGreaterThan(2);
         }
     });
 

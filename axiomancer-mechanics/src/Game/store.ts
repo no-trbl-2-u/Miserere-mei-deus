@@ -42,6 +42,8 @@ import {
 import { DialogueTree, DialogueChoice } from '../NPCs/types';
 import { GameState } from './types';
 import { GameAction } from './actions.types';
+import type { BootsPairId } from '../World/boots';
+import { wageForfeit } from '../World/boots-stops';
 import { gameReducer, createNewGameState } from './game.reducer';
 import { GameEventEmitter, GameEvent, GameEventType } from './events';
 import { PersistenceAdapter } from './persistence/types';
@@ -85,6 +87,11 @@ const DURABLE_ACTIONS: ReadonlySet<GameAction['type']> = new Set<GameAction['typ
     'TURN_IN_QUEST_STEP', // Pays the step once: a reload must not lose the payout.
     'UNLOCK_CODEX_ENTRY', // Persist codex unlock immediately.
     'MARK_STORY_READ', // Persist the read mark.
+    'SWAP_BOOTS', // A reload must not put the old pair back on.
+    'WEAR_BOOTS',
+    'SPEND_BOOTS_USE', // A spent use stays spent across a reload.
+    'WARDEN_BOOTS_REST', // The use, the price and the camp's owed arrival survive a reload.
+    'WALK_PAST', // So does a fight walked past.
 ]);
 
 /**
@@ -197,6 +204,17 @@ export interface GameActions {
      * Dispatches `PLAYER_DIED`; persists through DURABLE_ACTIONS.
      */
     playerDied: (cause: 'fight' | 'hazard') => 'revived' | 'run-over';
+    // ── Boots (`World/boots.ts`) ─────────────────────────────────────────────
+    /** Swaps the worn pair for the one standing on the current node. */
+    swapBoots: () => void;
+    /** A pair handed over: it goes on, the worn pair stays on this node. */
+    wearBoots: (pair: BootsPairId) => void;
+    /** Spends this map's once-a-map use of the worn pair. */
+    spendBootsUse: (pair: BootsPairId) => void;
+    /** The Warden's Boots: opens the used camp underfoot again. */
+    restByWardenBoots: () => void;
+    /** The Sea Boots walk past the fight underfoot (`World/boots-road.ts`). */
+    walkPast: () => void;
     // ── Codex ────────────────────────────────────────────────────────────────
     /**
      * Append a codex entry id to `state.codex.unlockedEntries`
@@ -299,16 +317,19 @@ function logGameEventSanitized(event: GameEvent): void {
  * the explicit `save()`. `rngState` is the live random state, or the one held for
  * the place the player still owes (`savedRngState`), never the one the run was
  * born with.
+ * `lastVillage` is written only once a village has been entered this run.
  * `labyrinth` is the Aporia's durable progress, and with it an open
  * visit's way back; it is absent until the player first
  * enters, so saves from before then are unchanged. `runLog` is left out the
- * same way while the state has none, and so are `owedCardReward` and `unpaidAnvil`.
+ * same way while the state has none, and so are `owedCardReward`, `unpaidAnvil`,
+ * `visitors` and `boots`.
  */
 function durableSlice(next: GameState): GameState {
     const {
         version, runId, player, world, quests, flags,
-        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil,
+        codex, labyrinth, dying, runOver, runLog, owedCardReward, unpaidAnvil, visitors, boots,
     } = next;
+    const { lastVillage } = next;
     return {
         version, runId, player, world, quests, flags,
         rngState: savedRngState(next), codex,
@@ -318,6 +339,9 @@ function durableSlice(next: GameState): GameState {
         ...(runLog ? { runLog } : {}),
         ...(owedCardReward ? { owedCardReward } : {}),
         ...(unpaidAnvil ? { unpaidAnvil } : {}),
+        ...(visitors ? { visitors } : {}),
+        ...(boots ? { boots } : {}),
+        ...(lastVillage ? { lastVillage } : {}),
     };
 }
 
@@ -408,6 +432,10 @@ export function createGameStore(
                     shillings = encounterWage(encounter);
                 }
 
+                // The Warden's price: no wage, and no shillings the Spare table counts from one.
+                const unpaid = wageForfeit(pre);
+                if (unpaid) shillings = 0;
+
                 // An elite's relic takes the XP's place; the wage still stands.
                 if (options?.withholdSpoils) {
                     xpGained = 0;
@@ -435,7 +463,8 @@ export function createGameStore(
                 // The roll reads the player as the fight left them (a quest the
                 // kill completed may have paid a relic it must not offer again).
                 if (spared) {
-                    const reward = rollSpareReward(get().player, () => getRng().random(), encounterWage(encounter), foe.difficulty);
+                    const wage = unpaid ? 0 : encounterWage(encounter);
+                    const reward = rollSpareReward(get().player, () => getRng().random(), wage, foe.difficulty);
                     report.spareReward = reward;
                     dispatch({ type: 'APPLY_SPARE_REWARD', payload: { reward } });
                 }
@@ -522,6 +551,27 @@ export function createGameStore(
                 const wasDying = get().dying === true;
                 dispatch({ type: 'PLAYER_DIED', payload: { cause } });
                 return wasDying ? 'run-over' : 'revived';
+            },
+
+            // ── Boots ────────────────────────────────────────────────────────
+            swapBoots() {
+                dispatch({ type: 'SWAP_BOOTS' });
+            },
+
+            wearBoots(pair) {
+                dispatch({ type: 'WEAR_BOOTS', payload: { pair } });
+            },
+
+            spendBootsUse(pair) {
+                dispatch({ type: 'SPEND_BOOTS_USE', payload: { pair } });
+            },
+
+            restByWardenBoots() {
+                dispatch({ type: 'WARDEN_BOOTS_REST' });
+            },
+
+            walkPast() {
+                dispatch({ type: 'WALK_PAST' });
             },
 
             // ── Codex ────────────────────────────────────────────────────────

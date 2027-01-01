@@ -31,6 +31,8 @@ export interface OptionRowProps<V> {
     plain?: boolean;
 }
 
+/** The widest a line of kit segments grows: past a phone's width they would stretch into bars. */
+const SEGMENTS_MAX_W = 420;
 const TOGGLE_W = 72;
 const TOGGLE_H = 34;
 const KNOB = 25;
@@ -49,7 +51,7 @@ export function OptionRow<V extends string | number | boolean>({
                 <Text style={styles.label}>{label}</Text>
                 {hint ? <Text style={styles.hint}>{hint}</Text> : null}
             </View>
-            <View style={[styles.segments, toggle && styles.toggle]} accessibilityRole="radiogroup">
+            <View style={[styles.segments, segmentKit && styles.segmentsKit, toggle && styles.toggle]} accessibilityRole="radiogroup" testID={`${testID}-choices`}>
                 {toggle ? (
                     <>
                         <KitImage
@@ -123,6 +125,8 @@ const useStyles = makeStyles((AXM) => ({
     label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.parchment },
     hint: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 11, color: AXM.bone, marginTop: 2 },
     segments: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+    // Each chip starts at its own label's width and the spare room is shared: the line holds one row while the labels fit, and wraps rather than clips when a larger TEXT SIZE outgrows it.
+    segmentsKit: { maxWidth: SEGMENTS_MAX_W },
     segment: {
         paddingVertical: 6,
         paddingHorizontal: 10,
@@ -138,6 +142,8 @@ const useStyles = makeStyles((AXM) => ({
         paddingHorizontal: 8,
         minWidth: 0,
         flexGrow: 1,
+        flexShrink: 1,
+        flexBasis: 'auto',
         borderWidth: 0,
         borderBottomWidth: 0,
         backgroundColor: 'transparent',

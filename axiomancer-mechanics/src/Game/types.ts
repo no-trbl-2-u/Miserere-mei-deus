@@ -1,11 +1,14 @@
 import { WorldState, QuestLog, Encounter, NodeId } from '../World/types';
 import type { UnpaidAnvil } from '../World/Blacksmith/blacksmith.types';
+import type { VisitorState } from '../World/RestVisit/restvisit.types';
 import { LabyrinthProgress } from '../World/Labyrinth/types';
 import { Character } from '../Character/types';
 import type { EnemySlug } from '../Enemy/enemy.library';
 import type { EliteRewardUpgrade } from '../Combat/combat.rewards';
 import type { Equipment } from '../Items/types';
 
+import type { BootsState } from '../World/boots';
+import type { LastVillage } from '../World/boots-trades';
 /**
  * Top-level game state. The root object that aggregates the player,
  * the world, the staged encounter, the quest log, and world flags.
@@ -128,6 +131,8 @@ export interface OwedCardReward {
     offers: readonly string[];
     /** After an elite, the upgrade offered beside the cards. */
     upgrade: EliteRewardUpgrade | null;
+    /** An elite's reward: the Gambler's Boots cannot throw it back. */
+    elite?: true;
     /** The pick's lane set line, when a set fills a slot. */
     laneLine?: string | null;
     /** The relic an elite dropped, already in the inventory, whose screen is not answered yet. */
@@ -199,4 +204,21 @@ export interface GameState {
      * nothing is owed, as in every save written before it.
      */
     unpaidAnvil?: UnpaidAnvil;
+    /**
+     * The run's night visitors: who has come, the nights slept, and a visit not
+     * yet closed (`World/RestVisit`). Absent until the first night that could
+     * be visited, as in every save written before it.
+     */
+    visitors?: VisitorState;
+    /**
+     * Run-scoped: the worn pair, the pairs left on nodes and the once-a-map uses
+     * spent (`World/boots.ts`). Absent, as in every save written before it, is
+     * the penitent's own boots and nothing left anywhere.
+     */
+    boots?: BootsState;
+    /**
+     * Run-scoped: the last village entered, with its counters (the Carrier's
+     * Boots). Absent until a village is entered this run.
+     */
+    lastVillage?: LastVillage;
 }

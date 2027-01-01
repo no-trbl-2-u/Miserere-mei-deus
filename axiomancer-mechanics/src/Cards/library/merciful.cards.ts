@@ -87,8 +87,8 @@ function turnGlobal(text: string, body: (c: ProgramCtx) => void): CardProgram {
 const ENTRIES: Entry[] = [
     // ── PAYOFF: paid for heals that land and MERCY that comes due ────────────
     { slot: 'P-01', option: 'a', name: 'Searing Mend', type: 'attack', color: RED, rank: 2, program: u => ({
-        free: L(`RADIANCE {radiance:${u.i(3)}}`, c => { c.radiance(u.i(3)); }),
-        paid: L(`RADIANCE {radiance:${u.i(7)}}`, c => { c.radiance(u.i(7)); }) }) },
+        free: L(`RADIANCE {radiance:${u.i(2)}}`, c => { c.radiance(u.i(2)); }),
+        paid: L(`RADIANCE {radiance:${u.i(4)}}`, c => { c.radiance(u.i(4)); }) }) },
     { slot: 'P-02', option: 'b', name: 'Dawn Bulwark', type: 'skill', color: BLUE, rank: 2, program: u => ({
         free: L(`RADIANCE {radiance:${u.i(4)}}, GUARD {guard:${u.m(2)}}`, c => { c.radiance(u.i(4)); c.guard(u.m(2)); }),
         paid: L(`RADIANCE {radiance:${u.i(9)}}, GUARD {guard:${u.m(5)}}`, c => { c.radiance(u.i(9)); c.guard(u.m(5)); }) }) },
@@ -136,7 +136,7 @@ const ENTRIES: Entry[] = [
         free: L('GUARD half your missing VITAE', c => { c.guard(Math.floor(c.q.missing / 2), { exact: true }); }),
         paid: L('GUARD 1× your missing VITAE', c => { c.guard(c.q.missing, { exact: true }); }) }) },
     { slot: 'P-10', option: 'c', name: 'Absolve at Dawn', type: 'global', color: PURPLE, rank: 5, program: u => turnGlobal(
-        `RADIANCE {radiance:${u.i(5)}} if the foe has MERCY`, c => { if (c.q.foeHasMercy) c.radiance(u.i(5)); }) },
+        `RADIANCE {radiance:${u.i(2)}} if the foe has MERCY`, c => { if (c.q.foeHasMercy) c.radiance(u.i(2)); }) },
 
     // ── ENGINE: makes room to heal and keeps MERCY going ─────────────────────
     { slot: 'E-01', option: 'b', name: 'Salve', type: 'skill', color: BLUE, rank: 3, program: u => ({
@@ -158,8 +158,8 @@ const ENTRIES: Entry[] = [
             c.allHealsRadianceDouble();
         }, EX) }) },
     { slot: 'E-07', option: 'b', name: 'Draw the Fever', type: 'attack', color: RED, rank: 2, program: u => ({
-        free: L(`DEAL {deal:${u.m(2)}}, LEECH {leech:${u.i(1)}}`, c => { c.deal(u.m(2)); c.leech(u.i(1)); }),
-        paid: L(`DEAL {deal:${u.m(4)}}, LEECH {leech:${u.i(2)}}`, c => { c.deal(u.m(4)); c.leech(u.i(2)); }) }) },
+        free: L(`DEAL {deal:${u.m(1)}}, LEECH {leech:${u.i(1)}}`, c => { c.deal(u.m(1)); c.leech(u.i(1)); }),
+        paid: L(`DEAL {deal:${u.m(2)}}, LEECH {leech:${u.i(1)}}`, c => { c.deal(u.m(2)); c.leech(u.i(1)); }) }) },
     // T: MERCY first, then RADIANCE.
     { slot: 'E-08', option: 'b', name: 'Twin Mending', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`MERCY {mercy:${u.i(2)}}, RADIANCE {radiance:${u.i(3)}}`, c => { c.mercy(u.i(2)); c.radiance(u.i(3)); }),
@@ -178,10 +178,10 @@ const ENTRIES: Entry[] = [
         paid: L(`GUARD {guard:${u.m(7)}} or {guard:${u.m(11)}} if the foe has MERCY`, c => {
             c.guard(c.q.foeHasMercy ? u.m(11) : u.m(7));
         }) }) },
-    // T, 2026-11-03: bigger MERCY.
+    // T, 2026-11-03: bigger MERCY (3 and 7). Lowered by the Chapter 1 card balance, 2026-12-30.
     { slot: 'M-02', option: 'b', name: 'Offer of Peace', type: 'skill', color: PURPLE, rank: 2, program: u => ({
-        free: L(`MERCY {mercy:${u.i(3)}}`, c => { c.mercy(u.i(3)); }),
-        paid: L(`MERCY {mercy:${u.i(7)}}`, c => { c.mercy(u.i(7)); }) }) },
+        free: L(`MERCY {mercy:${u.i(2)}}`, c => { c.mercy(u.i(2)); }),
+        paid: L(`MERCY {mercy:${u.i(4)}}`, c => { c.mercy(u.i(4)); }) }) },
     { slot: 'M-04', option: 'b', name: 'Purifying Light', type: 'skill', color: RED, rank: 2, program: u => ({
         free: L(`Remove 1 of your debuffs, RADIANCE {radiance:${u.i(2)}}`, c => {
             c.clearDebuffs(1); c.radiance(u.i(2));
@@ -196,8 +196,8 @@ const ENTRIES: Entry[] = [
             c.maxVitae(u.m(6)); c.healToFull();
         }, EX) }) },
     { slot: 'M-06', option: 'c', name: 'Steady Pulse', type: 'global', color: BLUE, rank: 5, program: u => turnGlobal(
-        `HEAL {heal:${u.m(2)}} or {heal:${u.m(5)}} below half your VITAE`, c => {
-            c.heal(c.q.belowHalf ? u.m(5) : u.m(2));
+        `HEAL {heal:${u.m(2)}} or {heal:${u.m(3)}} below half your VITAE`, c => {
+            c.heal(c.q.belowHalf ? u.m(3) : u.m(2));
         }) },
     // T, 2026-12-27: PAID DEAL 5 (was 3), so the die buys a hit a hero of low Body can see.
     { slot: 'M-07', option: 'c', name: 'Kind Cut', type: 'attack', color: RED, rank: 3, program: u => ({
@@ -215,11 +215,11 @@ const ENTRIES: Entry[] = [
         free: L('Return the last MERCY card you played to your hand', c => { c.returnMercyCards(1); }),
         paid: L('Return the last 2 MERCY cards you played to your hand', c => { c.returnMercyCards(2); }) }) },
     { slot: 'M-10', option: 'c', name: 'Overflowing Cup', type: 'attack', color: RED, rank: 3, program: u => ({
-        free: L(`If the foe is at max VITAE, DEAL {deal:${u.m(4)}}; if not, MERCY {mercy:${u.i(2)}}`, c => {
-            if (c.q.foeAtMax) c.deal(u.m(4)); else c.mercy(u.i(2));
+        free: L(`If the foe is at max VITAE, DEAL {deal:${u.m(3)}}; if not, MERCY {mercy:${u.i(1)}}`, c => {
+            if (c.q.foeAtMax) c.deal(u.m(3)); else c.mercy(u.i(1));
         }),
-        paid: L(`If the foe is at max VITAE, DEAL {deal:${u.m(9)}}; if not, MERCY {mercy:${u.i(5)}}`, c => {
-            if (c.q.foeAtMax) c.deal(u.m(9)); else c.mercy(u.i(5));
+        paid: L(`If the foe is at max VITAE, DEAL {deal:${u.m(7)}}; if not, MERCY {mercy:${u.i(4)}}`, c => {
+            if (c.q.foeAtMax) c.deal(u.m(7)); else c.mercy(u.i(4));
         }) }) },
 ];
 

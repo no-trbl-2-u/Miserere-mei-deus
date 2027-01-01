@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it } from '@jest/globals';
-import type { CombatTurnRecord } from '@mechanics';
+import { BOOTS_LAST_LINES, type CombatTurnRecord } from '@mechanics';
 
 import {
     DEFEAT_NO_MOVE, DEFEAT_NOTHING_BLOCKED, DEFEAT_TURNS_RAN_OUT,
@@ -220,3 +220,24 @@ describe('selectDefeatVM: the cause in the last row (A13)', () => {
         expect(last.a11yLabel).toBe(`Turn 20: ${DEFEAT_TURNS_RAN_OUT}, 3 blocked · 12 from Communion. 12 VITAE lost, 48 left.`);
     });
 });
+
+describe('the defeat screen names the boots the run died in (347 A12)', () => {
+    const boots = (worn: string) => ({ worn, left: {}, used: [] }) as unknown as DefeatInput['boots'];
+
+    it('reads the worn pair\'s line, the same words as the copy', () => {
+        expect(selectDefeatVM(input(SAINT, { boots: boots('sea') })).bootsLine).toBe(BOOTS_LAST_LINES.sea);
+        expect(BOOTS_LAST_LINES.sea.startsWith('You fell in a drowned man')).toBe(true);
+    });
+
+    it('says nothing in the penitent\'s own boots, or with no boots saved', () => {
+        expect(selectDefeatVM(input(SAINT, { boots: boots('own') })).bootsLine).toBeNull();
+        expect(selectDefeatVM(input(SAINT)).bootsLine).toBeNull();
+    });
+
+    it('has one line for each of the nine pairs', () => {
+        expect(Object.keys(BOOTS_LAST_LINES).sort()).toEqual(
+            ['carrier', 'gambler', 'lamplighter', 'pass', 'patron', 'quiet', 'sea', 'shepherd', 'warden'],
+        );
+    });
+});
+

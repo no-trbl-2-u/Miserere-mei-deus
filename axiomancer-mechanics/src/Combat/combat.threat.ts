@@ -358,6 +358,45 @@ export function scaleMoveNumber(n: number, level: number, authoredLevel: number)
     return Math.max(1, Math.round(n * at(level) / at(authoredLevel)));
 }
 
+/** Where a move's text prints one of its scaled numbers: "8 damage", "GUARD 4", "+3 for", "6 more". */
+const TEXT_NUMBER = /(\b(?:DEAL|HEALs?|GUARD|BRITTLE|LEECH|at most|GUARD up,|costs you) |\+|\b)(\d+)(?![\d%])([ -]damage\b| more\b)?/g;
+
+/** The numbers of a move that grow with the foe's level: each authored value, and what it becomes. */
+function scaledMoveNumbers(move: EnemyMove, scale: (n: number) => number): Map<string, number> {
+    const out = new Map<string, number>();
+    const add = (n: number | undefined): void => { if (n !== undefined && n > 0) out.set(String(n), scale(n)); };
+    for (const n of [move.damage, move.enemyHeal, move.ward, move.brittle, move.leech, move.unbroken?.damage]) add(n);
+    if (move.rider) {
+        // `scaleRider` alone knows which fields scale: mark them, and read the authored value back.
+        const marked = scaleRider(move.rider, () => -1) as unknown as Record<string, unknown>;
+        for (const [key, authored] of Object.entries(move.rider)) {
+            if (marked[key] === -1 && typeof authored === 'number') add(authored);
+        }
+    }
+    return out;
+}
+
+/**
+ * A `phases` move's text with its numbers at the foe's level. The text is
+ * written at the level its tier is authored at, so without this a foe met
+ * higher up prints less than it deals. Counts (TANGLE, Curses, turns) and
+ * percentages read as written.
+ */
+export function enemyMoveText(enemy: Pick<Enemy, 'level' | 'difficulty' | 'authoredDifficulty'>, move: EnemyMove): string {
+    return moveTextAt(move, Math.max(1, enemy.level), authoredLevelOf(enemy));
+}
+
+function moveTextAt(move: EnemyMove, level: number, authoredLevel: number): string {
+    const numbers = scaledMoveNumbers(move, n => scaleMoveNumber(n, level, authoredLevel));
+    return move.text.replace(TEXT_NUMBER, (whole: string, before: string, n: string, after: string | undefined) =>
+        (before || after ? `${before}${numbers.get(n) ?? n}${after ?? ''}` : whole));
+}
+
+/** The level a foe's move numbers are written at. */
+function authoredLevelOf(enemy: Pick<Enemy, 'difficulty' | 'authoredDifficulty'>): number {
+    return PHASES_AUTHORED_LEVEL[enemyPhaseTier(enemy.authoredDifficulty ?? enemy.difficulty)];
+}
+
 /** Builds the engine's threat action for one `phases` move at the foe's level. */
 function moveThreatAction(move: EnemyMove, level: number, authoredLevel: number): CombatThreatAction {
     const effects: CombatThreatEffect[] = [];
@@ -399,7 +438,7 @@ function moveThreatAction(move: EnemyMove, level: number, authoredLevel: number)
     // The move's conditional effect rides along, its level-bound numbers scaled
     // (`combat.enemy-riders.ts` resolves it).
     const rider = move.rider ? scaleRider(move.rider, n => scaleMoveNumber(n, level, authoredLevel)) : undefined;
-    return { description: `${move.name}: ${move.text}`, effects, ...(rider ? { rider } : {}) };
+    return { description: `${move.name}: ${moveTextAt(move, level, authoredLevel)}`, effects, ...(rider ? { rider } : {}) };
 }
 
 /**
@@ -411,7 +450,7 @@ function moveThreatAction(move: EnemyMove, level: number, authoredLevel: number)
 export function resolveEnemyPhases(enemy: Enemy): CombatThreatPhase[] {
     const phases = enemy.phases ?? [];
     const level = Math.max(1, enemy.level);
-    const authoredLevel = PHASES_AUTHORED_LEVEL[enemyPhaseTier(enemy.authoredDifficulty ?? enemy.difficulty)];
+    const authoredLevel = authoredLevelOf(enemy);
     const out: CombatThreatPhase[] = [];
     const push = (move: EnemyMove, phase: number, step: number, danger: boolean): void => {
         out.push(withIntent({

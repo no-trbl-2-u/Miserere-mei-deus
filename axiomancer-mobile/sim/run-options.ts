@@ -25,7 +25,8 @@ import { guardWhenHit } from '@mechanics/Game/run-sim/run-policy.fight';
 
 import type { AppStore } from '@/state/store';
 
-import { noStatRelics, setNoStatRelics } from './run-wraps';
+import { bootsIdOf, holdBoots, isRefunding } from './run-boots';
+import { noStatRelics, noVisitors, setNoStatRelics, setNoVisitors } from './run-wraps';
 
 /** The tuning flags of one batch; every field is off when absent. */
 export interface RunTuning {
@@ -43,6 +44,14 @@ export interface RunTuning {
     readonly noAnvil?: boolean;
     /** The guard-when-hit rule is off. */
     readonly noGuard?: boolean;
+    /** No one ever comes in the night. */
+    readonly noVisitors?: boolean;
+    /** Every rest node is slept at and every village bed paid for, whatever the VITAE. */
+    readonly alwaysSleep?: boolean;
+    /** The pair worn from the start to the end of the run (`own`: the penitent's own). */
+    readonly boots?: string;
+    /** A node the Sea Boots walked past counts as done: the fight is skipped for good and the route is unchanged. */
+    readonly walkedIsDone?: boolean;
 }
 
 /** The four lane bots and the Wanderer, what `--policy lanes` plays. */
@@ -54,6 +63,8 @@ export function isTuned(tuning: RunTuning | undefined): tuning is RunTuning {
         tuning.shillings !== undefined || tuning.bossLevel !== undefined
         || (tuning.startRelics?.length ?? 0) > 0 || tuning.noRelicStats === true
         || tuning.fight !== undefined || tuning.noAnvil === true || tuning.noGuard === true
+        || tuning.noVisitors === true || tuning.alwaysSleep === true
+        || tuning.boots !== undefined || tuning.walkedIsDone === true
     );
 }
 
@@ -84,6 +95,7 @@ export function expandPolicies(spec: string): RunPolicy[] {
  * @throws Error naming the flag.
  */
 export function checkTuning(tuning: RunTuning): void {
+    if (tuning.boots !== undefined) bootsIdOf(tuning.boots);
     if (tuning.shillings !== undefined && !(Number.isFinite(tuning.shillings) && tuning.shillings > 0)) {
         throw new Error(`--shillings must be a positive number, not '${tuning.shillings}'`);
     }
@@ -124,6 +136,19 @@ export function tunedPolicy(policy: RunPolicy, tuning: RunTuning | undefined): R
             },
         };
     }
+    if (tuning.alwaysSleep === true) {
+        const visitVillage = tuned.visitVillage;
+        tuned = {
+            ...tuned,
+            chooseRest: () => ({ offer: 'rest' }),
+            visitVillage: (ctx) => {
+                const rest = ctx.rest !== null && ctx.rest.enabled && ctx.rest.price <= ctx.currency;
+                // The bed comes out of the purse first, so the counters see what is left.
+                const left = rest && ctx.rest ? ctx.currency - ctx.rest.price : ctx.currency;
+                return { ...visitVillage({ ...ctx, currency: left }), rest };
+            },
+        };
+    }
     return tuned;
 }
 
@@ -131,7 +156,7 @@ export function tunedPolicy(policy: RunPolicy, tuning: RunTuning | undefined): R
 function multiplyShillings(store: AppStore, factor: number): () => void {
     let applying = false;
     return store.subscribe((state, prev) => {
-        if (applying) return;
+        if (applying || isRefunding()) return;
         const gained = (state.player?.currency ?? 0) - (prev.player?.currency ?? 0);
         if (gained <= 0 || !state.player) return;
         const extra = Math.round(gained * factor) - gained;
@@ -189,6 +214,10 @@ export function startTuning(store: AppStore, tuning: RunTuning | undefined): () 
         // The stat lines are read as none before the relics go on, so no VITAE bonus is folded in.
         setNoStatRelics(tuning.noRelicStats === true ? tuning.startRelics ?? [] : []);
         undo.push(() => setNoStatRelics(before));
+        const quietBefore = noVisitors();
+        setNoVisitors(tuning.noVisitors === true);
+        undo.push(() => setNoVisitors(quietBefore));
+        if (tuning.boots !== undefined) undo.push(holdBoots(store, bootsIdOf(tuning.boots)));
         if (tuning.startRelics?.length) wearRelics(store, tuning.startRelics);
         if (tuning.shillings !== undefined) undo.push(multiplyShillings(store, tuning.shillings));
         if (tuning.bossLevel !== undefined) undo.push(setBossLevel(store, tuning.bossLevel));

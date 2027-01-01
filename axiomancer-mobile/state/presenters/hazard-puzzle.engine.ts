@@ -221,7 +221,7 @@ function routeGoal(layout: HazardPuzzleLayout, route: HazardRouteKey): number | 
 }
 
 /** The route panels: each route's one-round goal, its band and clock, and what it pays and costs. */
-function puzzleRouteChoices(layout: HazardPuzzleLayout, text: HazardText): HazardRouteChoiceVM[] {
+function puzzleRouteChoices(layout: HazardPuzzleLayout, text: HazardText, paysXp: boolean): HazardRouteChoiceVM[] {
     return (['safe', 'risk'] as const).map((key) => {
         const name = key === 'risk' ? text.riskRouteName : text.safeRouteName;
         return {
@@ -231,7 +231,7 @@ function puzzleRouteChoices(layout: HazardPuzzleLayout, text: HazardText): Hazar
             badgeTone: key === 'risk' ? 'sulfur' : 'bone',
             description: key === 'risk' ? text.riskRouteDesc : text.safeRouteDesc,
             ladder: hazardThresholdLadder(key, [routeGoal(layout, key)]),
-            rewardLabel: hazardPuzzleRouteReward(HAZARD_PUZZLE_REWARDS.purse[key]),
+            rewardLabel: hazardPuzzleRouteReward(HAZARD_PUZZLE_REWARDS.purse[key], paysXp),
             penaltyLabel: hazardPuzzleRoutePenalty(HAZARD_PUZZLE_FAILURE.maxVitaeLoss[key]),
             ctaLabel: hazardPuzzleRouteCta(name),
             dual: key === 'risk',
@@ -261,6 +261,7 @@ export function selectHazardPuzzleViewModel(
     phase: 'route-select' | 'playing' = 'playing',
     place: string | null = null,
     nodeId: string | null = null,
+    paysXp = true,
 ): HazardViewModel {
     const board = session.board;
     const text = hazardTextAtNode(nodeId, layout.hazardId);
@@ -285,7 +286,7 @@ export function selectHazardPuzzleViewModel(
         marks: board.marks,
         routeKey: routeSelect ? null : route,
         routeLabel: routeSelect ? '' : isRisk ? 'RISK ROUTE' : 'SAFE ROUTE',
-        routeChoices: routeSelect ? puzzleRouteChoices(layout, text) : [],
+        routeChoices: routeSelect ? puzzleRouteChoices(layout, text, paysXp) : [],
         dice,
         diceReady: dice.filter((d) => d.usable).length,
         hexCount: dice.filter((d) => d.isHex).length,
@@ -314,8 +315,10 @@ export function selectHazardPuzzleViewModel(
 export function selectHazardPuzzleRouteSelectVM(
     layout: HazardPuzzleLayout,
     unlocks: readonly HazardPuzzleUnlock[],
+    paysXp = true,
 ): HazardViewModel {
-    return selectHazardPuzzleViewModel(layout, createHazardPuzzleSession(layout, 'safe', unlocks), 'route-select');
+    const preview = createHazardPuzzleSession(layout, 'safe', unlocks);
+    return selectHazardPuzzleViewModel(layout, preview, 'route-select', null, null, paysXp);
 }
 
 // ---------------------------------------------------------------------------
@@ -401,7 +404,7 @@ export function selectHazardPuzzleOutcomeVM(
     applied: HazardPuzzleApplied = { vitaeLost: outcome.vitaeLoss, scarApplied: outcome.scar },
 ): HazardPuzzleOutcomeVM {
     const headline = result.cleared ? HAZARD_PUZZLE_CLEARED : timedOut ? HAZARD_PUZZLE_TIME_UP : HAZARD_PUZZLE_SHORT;
-    const rewards = [hazardPuzzleXpChip(outcome.xp), ...outcome.items.map((i) => hazardPuzzleItemChip(i.name))];
+    const rewards = [...(outcome.xp > 0 ? [hazardPuzzleXpChip(outcome.xp)] : []), ...outcome.items.map((i) => hazardPuzzleItemChip(i.name))];
     if (outcome.shillings > 0) rewards.push(hazardPuzzleShillingsChip(outcome.shillings));
     const penalties: string[] = [];
     if (applied.vitaeLost > 0) penalties.push(hazardPuzzleVitaeChip(applied.vitaeLost));

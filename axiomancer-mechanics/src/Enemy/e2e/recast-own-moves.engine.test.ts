@@ -111,18 +111,18 @@ describe('the five foes play exactly the spec\'s moves, each Danger at its line 
     it('prints each move as the spec words it', () => {
         const text = (foe: Enemy) => Object.fromEntries(movesOf(foe).map(m => [m.name, m.text]));
         expect(text(Wreckmaster)).toEqual({
-            'Sabre and Pistol': '7 damage, +4 if you played 3+ cards this turn.',
-            Riposte: 'GUARD 10. UNBROKEN: DEAL 4 twice.',
+            'Sabre and Pistol': '38 damage, +6 if you played 3+ cards this turn.',
+            Riposte: 'GUARD 10. UNBROKEN: DEAL 14 twice.',
             'Press-Ganged': 'Steals one banked die. With none banked: TANGLE 2.',
             'Reload Under Fire': 'TANGLE 3 and 2 BARNACLE.',
             'Take the Colours': 'Takes up to 4 Conviction, GUARD 4 per Conviction taken. BARNACLE 1.',
         });
         expect(text(SaltwickSwarm)).toEqual({
-            'Many Stings': '1 damage, 5 hits.',
+            'Many Stings': '5 damage, 5 hits.',
             'Drift Apart': 'GUARD 8. UNBROKEN: SHOCK 1.',
             'Static Bloom': 'SHOCK 2.',
-            'Drown in Light': '3 damage per card in your hand, then TANGLE 2.',
-            'The Whole Bloom': 'DEAL 2, once per card in your discard. No minimum.',
+            'Drown in Light': '8 damage per card in your hand, then TANGLE 2.',
+            'The Whole Bloom': 'DEAL 4, once per card in your discard. No minimum.',
         });
         expect(text(QuayCrab)).toEqual({
             Pincer: '7 damage. Your GUARD counts half against it.',
@@ -240,10 +240,10 @@ describe('Reload Under Fire and Press-Ganged (A6)', () => {
         expect(r.next.enemyWords?.tangle ?? 0).toBe(0);
     });
 
-    it('Sabre and Pistol: 7, and 11 once you played 3+ cards', () => {
-        expect(turn(at(Wreckmaster, 'Sabre and Pistol')).lost).toBe(7);
+    it('Sabre and Pistol: 38, and 44 once you played 3+ cards', () => {
+        expect(turn(at(Wreckmaster, 'Sabre and Pistol')).lost).toBe(38);
         const played = { ...at(Wreckmaster, 'Sabre and Pistol'), enemyRiders: { played: 3 } };
-        expect(turn(played).lost).toBe(11);
+        expect(turn(played).lost).toBe(44);
     });
 });
 
@@ -265,26 +265,26 @@ describe('Coral Grows Over reuses the Curse count (A6)', () => {
 });
 
 describe('Saltwick Swarm (A8)', () => {
-    it('Many Stings: five hits of 1', () => {
+    it('Many Stings: five hits of 5', () => {
         const r = turn(at(SaltwickSwarm, 'Many Stings'));
-        expect(r.lost).toBe(5);
+        expect(r.lost).toBe(25);
     });
 
-    it('Static Bloom: SHOCK 2 on you, which Many Stings then feels on every hit (5 x 3)', () => {
+    it('Static Bloom: SHOCK 2 on you, which Many Stings then feels on every hit (5 x 7)', () => {
         const bloomed = turn(at(SaltwickSwarm, 'Static Bloom')).next;
         expect(bloomed.player.effects.find(e => e.effectId === 'debuff_shock')).toMatchObject({ intensity: 2, remainingDuration: -1 });
         const stung = turn({ ...at(SaltwickSwarm, 'Many Stings'), player: bloomed.player });
-        expect(stung.lost).toBe(15);
+        expect(stung.lost).toBe(35);
     });
 
-    it('Drown in Light: 3 per card in your hand, then TANGLE 2', () => {
+    it('Drown in Light: 8 per card in your hand, then TANGLE 2', () => {
         const r = turn({ ...at(SaltwickSwarm, 'Drown in Light', 1), hand: cards(4) });
-        expect(r.lost).toBe(12);
+        expect(r.lost).toBe(32);
         expect(r.next.enemyWords?.tangle).toBe(2);
     });
 
-    it('The Whole Bloom: a hit of 2 per card in your discard, and nothing at all with none', () => {
-        expect(turn({ ...at(SaltwickSwarm, 'The Whole Bloom', 2), discard: Array(5).fill('qa-recast-free') }).lost).toBe(10);
+    it('The Whole Bloom: a hit of 4 per card in your discard, and nothing at all with none', () => {
+        expect(turn({ ...at(SaltwickSwarm, 'The Whole Bloom', 2), discard: Array(5).fill('qa-recast-free') }).lost).toBe(20);
         expect(turn(at(SaltwickSwarm, 'The Whole Bloom', 2)).lost).toBe(0);
     });
 });

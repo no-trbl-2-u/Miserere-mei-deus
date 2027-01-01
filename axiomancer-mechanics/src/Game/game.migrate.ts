@@ -18,6 +18,8 @@ import type { GameState, OwedCardReward } from './types';
 import type { MapState, NodeId } from '../World/types';
 import type { MapName } from '../World/map.library';
 import { getRelicById } from '../Items/relic.library';
+import { getEquipmentPieceById } from '../Items/equipment.library';
+import type { LastVillage } from '../World/boots-trades';
 import type { Item } from '../Items/types';
 import { getCardById } from '../Cards/cards.library';
 import { STARTING_CARD_IDS } from '../Combat/combat.rewards';
@@ -69,9 +71,30 @@ function knownOwedReward(
     return { ...owed, offers, upgrade };
 }
 
+/** The last village's counters with the ids the library no longer holds taken out; a counter left empty goes. */
+function knownLastVillage(last: LastVillage | undefined): LastVillage | undefined {
+    if (!last || typeof last !== 'object') return last;
+    const cards = last.cardShop && Array.isArray(last.cardShop.cardIds)
+        ? last.cardShop.cardIds.filter(id => getCardById(id) !== undefined)
+        : undefined;
+    const pieces = last.equipmentShop && Array.isArray(last.equipmentShop.pieceIds)
+        ? last.equipmentShop.pieceIds.filter(id => getEquipmentPieceById(id) !== undefined)
+        : undefined;
+    const cardsKept = !last.cardShop || !cards || cards.length === last.cardShop.cardIds.length;
+    const piecesKept = !last.equipmentShop || !pieces || pieces.length === last.equipmentShop.pieceIds.length;
+    if (cardsKept && piecesKept) return last;
+    const { cardShop, equipmentShop, ...rest } = last;
+    return {
+        ...rest,
+        ...(cardShop && (cards?.length ?? 1) > 0 ? { cardShop: cards ? { ...cardShop, cardIds: cards } : cardShop } : {}),
+        ...(equipmentShop && (pieces?.length ?? 1) > 0 ? { equipmentShop: pieces ? { ...equipmentShop, pieceIds: pieces } : equipmentShop } : {}),
+    };
+}
+
 /**
  * Drop the player card ids the library no longer holds, on every load, from the
- * deck and from an owed card pick (`owedCardReward`).
+ * deck, from an owed card pick (`owedCardReward`) and from the last village's
+ * counters (`lastVillage`).
  *
  * A save can outlive the cards it names: the grey-card purge left old ids in
  * `knownCards` and `combatRewardCards`, and a trial set taken out of the
@@ -86,7 +109,12 @@ export function dropUnknownCardIds(loaded: GameState): GameState {
     if (!player || typeof player !== 'object') return loaded;
     const known = (id: string): boolean => getCardById(id) !== undefined;
     const owed = knownOwedReward(loaded.owedCardReward, known);
-    const state = owed === loaded.owedCardReward ? loaded : { ...loaded, owedCardReward: owed };
+    const village = knownLastVillage(loaded.lastVillage);
+    let state = owed === loaded.owedCardReward ? loaded : { ...loaded, owedCardReward: owed };
+    if (village !== loaded.lastVillage) {
+        const { lastVillage: _gone, ...without } = state;
+        state = village ? { ...state, lastVillage: village } : without;
+    }
     const knownCards = player.knownCards ?? [];
     const rewards = player.combatRewardCards;
     const keptKnown = knownCards.filter(known);

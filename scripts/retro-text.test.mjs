@@ -35,7 +35,8 @@ function retroSection() {
 
 test('A2: no file under skills/, .claude/commands/ or plan/ says skills/march.md section 3 "Retro"', () => {
   const bad = [...walk('skills'), ...walk('.claude/commands'), ...walk('plan')]
-    .filter((f) => f !== 'plan/207-rc1-retro-chain.md' && !f.startsWith('plan/ballots') && f !== 'plan/AUDIT.md')
+    // AUDIT.md's rows are history, and plan-prune moves them word for word to the archive.
+    .filter((f) => f !== 'plan/207-rc1-retro-chain.md' && !f.startsWith('plan/ballots') && f !== 'plan/AUDIT.md' && f !== 'plan/ARCHIVE-queues.md')
     .filter((f) => /march\.md.{1,3}§3 "Retro"/.test(read(f)))
   assert.deepEqual(bad, [])
 })

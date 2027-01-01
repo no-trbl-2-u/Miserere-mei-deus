@@ -313,8 +313,9 @@ rules.
   boss at 75%, 50% and 25%. At most one change happens per turn boundary, and
   each change plays that phase's DANGER move, once, and nowhere else. Its move
   numbers are authored at `PHASES_AUTHORED_LEVEL` (normal 2, elite 3) and
-  scale with the foe's level the way damage does. A foe without `phases`
-  keeps the deck path above.
+  scale with the foe's level the way damage does, and a move's line prints
+  them scaled (`enemyMoveText`). A foe without `phases` keeps the deck path
+  above.
 - **The telegraph names a kind, not a number.** For a `phases` foe the
   intent is ATTACK, DEFEND, STATUS, DANGER or UNKNOWN, with the move's name
   and no damage, GUARD or stack number anywhere on the board. A DANGER move's
@@ -487,15 +488,15 @@ levels under each lord; their numbers were set against a player at the lord's le
   the map's seeded pool roll draws one on arrival, with equal odds. The sea
   cave draws the Cave Choir, the Tithe-Collector or Saltwick Swarm, a third each.
 - **Saltwick Swarm:** level 5, an elite with three HP phases (60% and 30% lines;
-  MV1d), drawn at the sea cave. Many Stings (1 damage, 5 hits), Drift Apart
+  MV1d), drawn at the sea cave. Many Stings (5 damage, 5 hits), Drift Apart
   (GUARD 8; UNBROKEN: SHOCK 1) and Static Bloom (SHOCK 2) make the loop: SHOCK
-  adds to every hit, so Many Stings after a Static Bloom lands 15. Its DANGERs
-  are Drown in Light (3 damage per card in your hand, then TANGLE 2) and The
-  Whole Bloom (a hit of 2 per card in your discard, none with an empty discard).
+  adds to every hit, so Many Stings after a Static Bloom lands 35. Its DANGERs
+  are Drown in Light (8 damage per card in your hand, then TANGLE 2) and The
+  Whole Bloom (a hit of 4 per card in your discard, none with an empty discard).
   It is in no wandering pool.
 - **The Wreckmaster:** level 8, the keep causeway's elite with the Tide-Gate
-  (`bw-w5`), three HP phases (MV1d). Sabre and Pistol (7, +4 if you played 3+
-  cards), Riposte (GUARD 10; UNBROKEN: DEAL 4 twice) and Press-Ganged (steals a
+  (`bw-w5`), three HP phases (MV1d). Sabre and Pistol (38, +6 if you played 3+
+  cards), Riposte (GUARD 10; UNBROKEN: DEAL 14 twice) and Press-Ganged (steals a
   banked die, or TANGLE 2). Reload Under Fire (TANGLE 3, 2 BARNACLE) at 60%;
   Take the Colours (takes up to 4 Conviction, GUARD 4 per point, BARNACLE 1) at 30%.
 - **Quay-Crab, Coralback and Bilge-Stalker:** normals with two HP phases (the
@@ -737,6 +738,13 @@ levels under each lord; their numbers were set against a player at the lord's le
   `restHealFraction` = 25% of maximum VITAE, upgrade one card the player
   picks (free, no heal; the shared upgrade screen shows it before and after,
   beside a locked "???" slot). Card removal is the village's.
+- **A night visitor** (`World/RestVisit/`) may come on a rest's heal or a
+  village's paid rest, never on an upgrade. The night is taken at once with no
+  heal; the app shows the visitor's line and three answers (CONTINUE RESTING,
+  SURPRISE ATTACK, WAKE AND GREET) with no word of what they do, then what
+  happened, a chip for each change. A visit cannot be backed out of and is
+  saved until answered; a fight it starts opens after it, and walking away
+  from that fight moves the player nowhere.
 - **The village** (one per region, near its exit; `World/Village/`,
   `VILLAGE_TUNING`) is a hub of three counters. A paid rest heals 25% of
   maximum VITAE for 6 shillings, once per visit; it mends a hazard's scar
@@ -849,6 +857,50 @@ levels under each lord; their numbers were set against a player at the lord's le
   candidate's board on its graded route, with no route choice, and the claim
   applies the outcome. Every other Act 1 hazard (Charcoal Wood, Beacon Crags,
   Lantern Deep) still runs the three-round board.
+
+## Boots
+
+A run tracks one worn pair (`GameState.boots`, `World/boots.ts`); it starts in
+the penitent's own, which do nothing. Boots are not equipment: they are never
+carried or dropped, count toward no lane set and change no fight. Taking the
+pair standing on the current node leaves the worn pair there (`swapBoots`), so
+going back changes again. A once-a-map use is spent per pair and map, and
+swapping does not refill it. Every new run drops the record; a save without it
+wears its own boots.
+
+The nine pairs are data (`BOOTS_PAIRS`). All nine are `laid`: seven stand on
+a node, and the Gambler's and Lamplighter's come from a night visitor. The
+rules of eight are built (`World/boots-stops.ts`,
+`World/boots-road.ts`, `World/boots-trades.ts`):
+
+- **Pass Boots.** Once a map a failed hazard costs nothing: on the three-round
+  board a `failure` loses its route penalty and consequences (VITAE, scar,
+  CRACK), and on a puzzle a short resolve loses no VITAE and takes no scar.
+  While worn a puzzle pays no XP (the three-round board pays none anyway). A
+  quest a hazard completes still pays.
+- **Warden's Boots.** Once a map a used camp opens again as a whole rest
+  (`restByWardenBoots`). Each use costs one won fight its wage, spared or
+  felled, even after the boots come off (`boots.unpaidWins`); a spared foe's
+  Spare roll then pays no shillings either.
+- **Patron's Boots.** With `PATRON_BOOTS_FEE` in the purse a cache offers both
+  its sides for that fee beside the usual two; short of it, one.
+- **Sea Boots:** once a map, `walkPast` answers a normal fight's arrival
+  without a retreat (never an elite, a lord or a node that holds its road). It
+  pays nothing and can be fought by walking back in; the next camp offers no
+  upgrade. The fight reveal offers it, asked first.
+- **Shepherd's Boots:** the map shows every stop's kind, the fight reveal names
+  the foe UNKNOWN, and every intent reads UNKNOWN. The fight's own board names
+  the foe.
+- **Gambler's:** once a map, a normal fight's three cards are thrown back for
+  two new ones. The use and the new offer are saved together.
+- **Lamplighter's:** a cache names both its offers before the choice and pays
+  half its shillings, rounded down.
+- **Carrier's:** at a camp, the last village's card shop and equipment counter
+  (`GameState.lastVillage`), each price 2 shillings more. No rest, Anvil or
+  card removal; nothing with no village entered this run.
+
+The Quiet Boots are read by `rollRestVisit` (`isWearingBoots(host, 'quiet')`):
+while worn, no night visitor comes, good or bad.
 
 ## What the game does not have
 

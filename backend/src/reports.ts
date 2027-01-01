@@ -651,7 +651,7 @@ WITH r AS (
                    WHEN 'item-gained' THEN json_extract(p, '$.itemId')
                    ELSE json_extract(p, '$.nodeId') END AS cov_id,
                kind <> 'node-resolved' AS counted,
-               CASE kind WHEN 'node-resolved' THEN 1
+               CASE kind WHEN 'node-resolved' THEN COALESCE(json_extract(p, '$.choice') <> 'flee', 1)
                          WHEN 'quest-step' THEN json_extract(p, '$.action') IN ('turn-in', 'complete')
                          WHEN 'hazard-ended' THEN json_extract(p, '$.cleared') = 1
                          ELSE 0 END AS went

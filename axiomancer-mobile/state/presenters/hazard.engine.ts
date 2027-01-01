@@ -8,6 +8,7 @@
 import {
     getHazardCardDef,
     getHazardDef,
+    hazardOutcomeInBoots,
     HAZARD_CONSEQUENCES,
     HAZARD_KEYWORDS,
     HAZARD_REWARDS,
@@ -16,6 +17,8 @@ import {
 import { dieCanPowerCard, hazardProjectedProgress } from '@mechanics';
 import type { AppStoreState } from '@/state/store';
 import { HAZARD_OUTCOME_LINES } from './narration.copy';
+
+const HAZARD_SPARED_NOTE = 'THE PASS BOOTS \u00b7 NO VITAE LOST, NO SCAR';
 import {
     type HazardCardDef,
     type HazardColor,
@@ -140,6 +143,10 @@ export interface HazardRewardsVM {
     offerCards: HazardCardVM[];
     offerSubLabel: string;
     canSkip: boolean;
+    /** Set when the worn boots took a failed crossing's cost. */
+    /** True while the Pass Boots' use on this failure is still to be asked. */
+    asksBoots?: boolean;
+    sparedNote: string | null;
     /** e.g. "+2 VITAE — unspent dice" (REC#3); null when zero. */
     reserveNote: string | null;
     /** e.g. "−8 VITAE — route penalty"; null when zero. */
@@ -737,7 +744,7 @@ export function selectCurrentNodePlace(state: Pick<AppStoreState, 'world'>): str
  * place, the header title is that place (the stakes card's name) and the
  * hazard's own title is the subtitle.
  */
-export function selectHazardViewModel(state: Pick<AppStoreState, 'hazard'> & Partial<Pick<AppStoreState, 'world'>>): HazardViewModel {
+export function selectHazardViewModel(state: Pick<AppStoreState, 'hazard'> & Partial<Pick<AppStoreState, 'world' | 'boots'>>): HazardViewModel {
     const session = state.hazard?.session ?? null;
     if (!session) return EMPTY_VM;
     const def = getHazardDef(session.hazardId);
@@ -800,13 +807,18 @@ export function selectHazardViewModel(state: Pick<AppStoreState, 'hazard'> & Par
               }
             : null;
 
-    const rewardsVM: HazardRewardsVM | null = outcome
+    // What the claim will take: the worn boots can spare a failed crossing its cost.
+    const booted = outcome && state.world && state.hazard?.bootsSpare !== false
+        ? hazardOutcomeInBoots({ boots: state.boots, world: state.world }, outcome)
+        : null;
+    const cost = booted?.outcome ?? outcome;
+    const rewardsVM: HazardRewardsVM | null = outcome && cost
         ? {
               tier: outcome.tier,
               rewards: outcome.rewards.map((r) => ({ id: r, ...HAZARD_REWARDS[r] })),
-              consequences: outcome.consequences.map((c) => ({ id: c, ...HAZARD_CONSEQUENCES[c] })),
+              consequences: cost.consequences.map((c) => ({ id: c, ...HAZARD_CONSEQUENCES[c] })),
               consequencesLabel:
-                  outcome.consequences.length > 0
+                  cost.consequences.length > 0
                       ? `☠ CONSEQUENCES — ${outcome.losses} ROUND${outcome.losses > 1 ? 'S' : ''} LOST`
                       : null,
               offerCards: outcome.offerCards.map(offerCardVM),
@@ -817,12 +829,14 @@ export function selectHazardViewModel(state: Pick<AppStoreState, 'hazard'> & Par
                         ? 'CHOOSE ONE · NO RARE THIS TIME'
                         : 'CHOOSE ONE OF THREE',
               canSkip: outcome.canSkip,
+              sparedNote: booted?.spared ? HAZARD_SPARED_NOTE : null,
+              asksBoots: booted?.spared === true && state.hazard?.bootsSpare === undefined,
               reserveNote:
                   outcome.reserveBonus > 0
                       ? `+${outcome.reserveBonus} VITAE — unspent dice held in reserve`
                       : null,
               penaltyNote:
-                  outcome.penaltyVitae > 0 ? `−${outcome.penaltyVitae} VITAE — route penalty` : null,
+                  cost.penaltyVitae > 0 ? `−${cost.penaltyVitae} VITAE — route penalty` : null,
           }
         : null;
 

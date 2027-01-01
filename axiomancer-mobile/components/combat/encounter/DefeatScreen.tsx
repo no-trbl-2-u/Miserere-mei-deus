@@ -138,6 +138,9 @@ export function DefeatScreen({ headline, defeat, foeArt, causeLine, settled, onC
                             {vm.last && <LastRow row={vm.last} />}
                         </View>
                     )}
+                    {vm.bootsLine !== null && (
+                        <Text style={styles.lastDetail} testID="defeat-boots-line">{vm.bootsLine}</Text>
+                    )}
                 </View>
             </ScrollView>
             <View style={[styles.pinnedRow, lift]} testID="defeat-continue-row">

@@ -13,6 +13,7 @@
  * settled it on the defeat.
  */
 
+import { clearVisitFight } from '../World/RestVisit/results-fight';
 import type { GameState } from './types';
 import type { MapState, NodeId } from '../World/types';
 import { createStartingWorld } from '../World/starting-world';
@@ -76,6 +77,9 @@ export function runOverState(
         runLog: [],
         owedCardReward: undefined,
         unpaidAnvil: undefined,
+        visitors: undefined,
+        boots: undefined,
+        lastVillage: undefined,
     };
 }
 
@@ -109,6 +113,9 @@ export function freshRunKeepingCharacter(
         runLog: [],
         owedCardReward: undefined,
         unpaidAnvil: undefined,
+        visitors: undefined,
+        boots: undefined,
+        lastVillage: undefined,
     };
 }
 
@@ -134,13 +141,16 @@ export function resolveDeath(state: GameState, cause: DeathCause): DeathResult {
     const deathNode = map.currentNode;
     const back = returnNode(map);
 
-    // The death node is live again whatever the defeat did to it.
-    let revived: MapState = unspendNode(map, deathNode);
-    if (back === deathNode) {
+    // A visitor's fight leaves the rest spent: the fall does not open it again.
+    const nightFight = state.visitors?.fight?.visit.nodeId === deathNode;
+
+    // Any other death node is live again whatever the defeat did to it.
+    let revived: MapState = nightFight ? map : unspendNode(map, deathNode);
+    if (back === deathNode && !nightFight) {
         // No previous node and the death node is the start: stay, with the
         // arrival owed, as a reload re-offers a fight.
         revived = { ...revived, pendingArrival: deathNode, arrivedFrom: null };
-    } else {
+    } else if (back !== deathNode) {
         revived = revealAdjacent(
             { ...revived, currentNode: back, pendingArrival: null, arrivedFrom: null },
             back,
@@ -151,7 +161,7 @@ export function resolveDeath(state: GameState, cause: DeathCause): DeathResult {
 
     return {
         state: appendRunLog({
-            ...state,
+            ...clearVisitFight(state),
             player: { ...state.player, health: 1, effects: [] },
             world: { ...state.world, currentMap: revived },
             currentEncounter: undefined,

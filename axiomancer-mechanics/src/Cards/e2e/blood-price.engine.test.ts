@@ -204,7 +204,7 @@ describe('SACRIFICE, WAIVE, HEAL, EXILE', () => {
         expect(play(fight(['bp-m-01d'], max - 1), 't0', false).player.health).toBe(max);
         const s = play(fight(['bp-m-09a'], max - 1), 't0', false);
         expect(s.player.health).toBe(max);
-        expect(s.guard).toBe(3);
+        expect(s.guard).toBe(8);
     });
 
     it('"HEAL all the damage dealt" heals the actual amount, unscaled', () => {
@@ -286,7 +286,8 @@ describe('Globals', () => {
         expect(s.program!.globals).toEqual([{ uid: 'g1', cardId: 'bp-e-03d', paid: false, turnsLeft: 3 }]);
         for (let turn = 1; turn <= 3; turn++) {
             s = startTurn({ ...s, turnTakenThisPhase: false }).state;
-            expect(s.program!.leech).toBe(turn);
+            // LEECH drops on the foe's turn, which this test never plays.
+            expect(s.program!.leech).toBe(2 * turn);
             expect(s.player.health).toBe(100 - 2 * turn);
         }
         expect(s.program!.globals).toEqual([]);
@@ -298,7 +299,7 @@ describe('Globals', () => {
         expect(s.program!.globals).toEqual([{ uid: 'g1', cardId: 'bp-e-03d', paid: true, turnsLeft: null }]);
         for (let turn = 1; turn <= 5; turn++) s = startTurn({ ...s, turnTakenThisPhase: false }).state;
         expect(s.program!.globals).toHaveLength(1);
-        expect(s.program!.leech).toBe(5);
+        expect(s.program!.leech).toBe(10);
     });
 
     it('a SACRIFICE fires the 🩸 Globals: P-10c deals X, played FREE or PAID', () => {
@@ -342,12 +343,12 @@ describe('Globals stack as independent instances (experimental, T 2026-10-14)', 
         expect(s.enemy.health).toBe(500 - 7 - 2 - 2);
     });
 
-    it('two ⟳ copies apply their SACRIFICE 2 and LEECH 1 twice per turn', () => {
+    it('two ⟳ copies apply their SACRIFICE 2 and LEECH 2 twice per turn', () => {
         let s = play(fight(['bp-e-03d', 'bp-e-03d']), 't0', false);
         s = play(s, 't1', false);
         for (let turn = 1; turn <= 3; turn++) {
             s = startTurn({ ...s, turnTakenThisPhase: false }).state;
-            expect(s.program!.leech).toBe(2 * turn);
+            expect(s.program!.leech).toBe(4 * turn);
             expect(s.player.health).toBe(100 - 4 * turn);
         }
         expect(s.program!.globals).toEqual([]);
@@ -446,7 +447,7 @@ describe('the revision 2 cards', () => {
         expect(paid.program!.exiled).toContain('bp-e-01n');
     });
 
-    it('Open Vein: TETHER comes first, so its own SACRIFICE lands on the foe; PAID adds LEECH 2', () => {
+    it('Open Vein: TETHER comes first, so its own SACRIFICE lands on the foe; PAID adds LEECH 5', () => {
         const free = play(fight(['bp-e-05n']), 't0', false);
         expect(free.player.health).toBe(98);
         expect(free.enemy.health).toBe(498);
@@ -455,7 +456,7 @@ describe('the revision 2 cards', () => {
         expect(paid.player.health).toBe(96);
         expect(paid.enemy.health).toBe(496);
         expect(paid.program!.tetherUntil).toBe(paid.round + 2);
-        expect(paid.program!.leech).toBe(2);
+        expect(paid.program!.leech).toBe(5);
     });
 
     it('Blood for Blood: FREE SACRIFICE 3, DEAL 9; PAID SACRIFICE X (max 12), DEAL 3X body-scaled', () => {
@@ -466,6 +467,24 @@ describe('the revision 2 cards', () => {
         expect([paid.player.health, paid.enemy.health]).toEqual([95, 485]);
         const strong = play(fight(['bp-e-08n'], 100, { body: 10, mind: 5, heart: 5 }), 't0', true, 5);
         expect(strong.enemy.health).toBe(470);
+    });
+
+    it('Scar Tissue and Siphon print the balanced numbers (2026-12-30)', () => {
+        const scar = getCardById('bp-p-02a')!.program!;
+        expect(scar.free!.text).toBe('SACRIFICE 2, GUARD {guard:10}');
+        expect(scar.paid!.text).toBe('SACRIFICE 4, GUARD {guard:22}');
+        expect(getCardById('bp-m-01d')!.program!.paid!.text).toBe('LEECH {leech:5}');
+    });
+
+    it('the five cards raised beside the harder elites print their numbers (2026-12-30)', () => {
+        const line = (id: string) => getCardById(id)!.program!;
+        expect(line('bp-e-05n').paid!.text).toBe('TETHER 3, SACRIFICE 4, LEECH {leech:5}');
+        expect(line('bp-e-03d').global!.text).toBe('SACRIFICE 2, LEECH {leech:2}');
+        expect(line('bp-m-03d').paid!.text).toBe('LEECH {leech:5} or {leech:9} at half your VITAE');
+        expect(line('bp-m-04n').free!.text).toBe('SACRIFICE 3, HEAL {heal:10} at the start of your next turn');
+        expect(line('bp-m-04n').paid!.text).toBe('SACRIFICE 5, HEAL {heal:20} at the start of your next turn');
+        expect(line('bp-m-09a').free!.text).toBe('HEAL {heal:9}, GUARD 1× the HEAL over max VITAE');
+        expect(line('bp-m-09a').paid!.text).toBe('HEAL {heal:20}, GUARD 1× the HEAL over max VITAE');
     });
 
     it('Blood for Blood is the first rare (UP1 A5): Skull, bigger than its Ash numbers, three upgrades and no fourth', () => {
@@ -509,11 +528,11 @@ describe('the revision 2 cards', () => {
         let s = play(fight(['bp-m-04n'], 100, { body: 5, mind: 10, heart: 5 }), 't0', false);
         expect(s.player.health).toBe(97);
         s = startTurn({ ...s, turnTakenThisPhase: false }).state;
-        expect(s.player.health).toBe(97 + 12);
+        expect(s.player.health).toBe(97 + 20);
         let p = play(fight(['bp-m-04n']), 't0', true);
         expect(p.player.health).toBe(95);
         p = startTurn({ ...p, turnTakenThisPhase: false }).state;
-        expect(p.player.health).toBe(107);
+        expect(p.player.health).toBe(115);
     });
 });
 
@@ -582,16 +601,16 @@ describe('TETHER, LEECH and the wards', () => {
 
     it('LEECH: each application adds n to the number, the first included', () => {
         let s = play(fight(['bp-m-01d', 'bp-m-01d']), 't0', true);
-        expect(s.program!.leech).toBe(4);
+        expect(s.program!.leech).toBe(5);
         s = play(s, 't1', true);
-        expect(s.program!.leech).toBe(8);
+        expect(s.program!.leech).toBe(10);
     });
 
     it('LEECH: each foe turn the foe loses its LEECH, you heal what it lost, then it drops by 1; at 0 it is gone', () => {
         let s = play(fight(['bp-m-01d'], 90), 't0', true);
         const vitae0 = s.player.health;
         let foe = s.enemy.health;
-        for (const amount of [4, 3, 2, 1]) {
+        for (const amount of [5, 4, 3, 2, 1]) {
             const r = resolveThreatPhase(s);
             const leeched = r.events.find(e => e.kind === 'damage-dealt' && e.target === 'enemy');
             expect(leeched && leeched.kind === 'damage-dealt' ? leeched.amount : 0).toBe(amount);
@@ -624,12 +643,12 @@ describe('TETHER, LEECH and the wards', () => {
         expect(s.program!.leech).toBe(0);
 
         const stacked = play({ ...base, program: { ...base.program!, leech: 3 } }, 't0', true);
-        expect(stacked.program!.leech).toBe(7);
+        expect(stacked.program!.leech).toBe(8);
     });
 
     it('LEECH is heart-scaled when applied', () => {
         const s = play(fight(['bp-m-01d'], 100, { body: 5, mind: 5, heart: 10 }), 't0', true);
-        expect(s.program!.leech).toBe(6);
+        expect(s.program!.leech).toBe(7);
     });
 
     it('the death ward keeps VITAE at 1 this turn; the delayed HEAL lands next turn', () => {

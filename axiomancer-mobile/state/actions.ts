@@ -40,6 +40,8 @@ import {
     moveToNode,
     openHostedPlace,
     retreatFromArrival,
+    openVisitFight,
+    clearVisitFight,
     revealAdjacent,
     STARTING_CARD_IDS,
     legalMovesFrom,
@@ -57,6 +59,8 @@ import {
     type MapState,
     type ResolveMapEventResult,
     type WorldState,
+    VisitAnswerId,
+    VisitPick,
 } from '@mechanics';
 
 
@@ -99,14 +103,17 @@ import {
     cancelRestChoiceUpgradeAction,
     chooseRestChoiceOfferAction,
     claimRestChoiceOutcomeAction,
+    openWardenCampAction,
     pickRestChoiceUpgradeAction,
     type BeginRestOptions,
     type ClaimRestChoiceResult,
 } from './rest/store-actions';
+import { answerVisitAction, closeVisitAction, pickInVisitAction } from './visit/store-actions';
 import {
     beginLootCacheChoiceAction,
     chooseLootCacheChoiceOfferAction,
     claimLootCacheChoiceOutcomeAction,
+    takeBothLootCacheOffersAction,
     type BeginLootCacheChoiceOptions,
     type ClaimLootCacheChoiceResult,
 } from './cache/store-actions';
@@ -184,6 +191,8 @@ import { endCombatOutcome, fightRecorder } from '@/lib/fightRecorder';
 import { deckEventPoster, deckEventRunId, deckEventWhere, runDeck, type DeckEventState } from '@/lib/deckEvents';
 import {
     recordFightSettled,
+    nodeUnderfoot,
+    type NodeAt,
     recordNodeEntered,
     recordNodeResolved,
     recordProgress,
@@ -274,6 +283,13 @@ export interface AppActions {
      * there's no pending encounter.
      */
     beginHazardEncounter: () => Enemy | null;
+    /**
+     * Stage the fight a night visitor started (`visitors.fight`), once the
+     * night is claimed and its visit closed. The night is saved first; the
+     * fight stays owed until it ends, so a reload stages it again. Returns the
+     * staged foe, or null when there is nothing to stage.
+     */
+    beginVisitFight: () => Enemy | null;
     /**
      * Engine `endCombat` bridge. The live hazard encounter applies its
      * own spoils; this store-level action forwards an outcome to the
@@ -416,6 +432,8 @@ export interface AppActions {
      * Labyrinth cleanup. The combat route calls it for a lost fight on the map.
      */
     playerDied: (cause: 'fight' | 'hazard') => 'revived' | 'run-over';
+    /** Engine `swapBoots`: put on the pair standing on this node and leave the worn one; saved at once. */
+    swapBoots: () => void;
     save: () => void;
     /**
      * Run `resolveMapEvent(state)` on the current node, cache the
@@ -452,6 +470,8 @@ export interface AppActions {
      * boss encounters never surface it.
      */
     fleeEncounter: () => void;
+    /** The Sea Boots walk past the fight underfoot (engine `walkPast`). */
+    walkPast: () => void;
     /** Clear the pending event without dispatching any engine call. */
     dismissEvent: () => void;
     /**
@@ -508,7 +528,7 @@ export interface AppActions {
     /** A puzzle hazard node (HP6c): one board move while its round is open. */
     moveHazardPuzzleNode: (move: (session: HazardPuzzleSession) => HazardPuzzleSession) => void;
     /** A puzzle hazard node: CONFIRM (or the clock out) resolves and claims the round. */
-    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number }) => ClaimHazardPuzzleResult | null;
+    confirmHazardPuzzleNode: (options?: { timedOut?: boolean; seed?: number; spare?: boolean }) => ClaimHazardPuzzleResult | null;
     /** A puzzle hazard node: the outcome panel's DONE closes the board. */
     leaveHazardPuzzleNode: () => void;
     /** A puzzle hazard node: the `noisy-greedy` bot plays the round and claims it (run driver, dev skip). */
@@ -538,6 +558,10 @@ export interface AppActions {
     cancelRestChoiceUpgrade: () => void;
     /** Confirm the settled ledger; applies heal/upgrade and persists. */
     claimRestOutcome: () => ClaimRestChoiceResult;
+    /** Night visit (engine: World/RestVisit): answer, decide what a result asks, leave. */
+    answerVisit: (answer: VisitAnswerId) => void;
+    pickInVisit: (pick: VisitPick) => void;
+    closeVisit: () => void;
 
     // -----------------------------------------------------------------
     // The quest screen (see state/quest/). ACCEPT starts the step the open
@@ -585,6 +609,10 @@ export interface AppActions {
     chooseLootCacheChoiceOffer: (offer: LootCacheChoiceOfferId) => void;
     /** Confirm the ledger; applies the grant (if any) and persists. */
     claimLootCacheChoiceOutcome: () => ClaimLootCacheChoiceResult;
+    /** The Patron's Boots: both of the cache's offers, for their fee. */
+    takeBothLootCacheOffers: () => void;
+    /** The Warden's Boots: opens the used camp underfoot. False when they cannot. */
+    restByWardenBoots: () => boolean;
 
     // -----------------------------------------------------------------
     // Blacksmith encounter ("The Anvil" — see state/blacksmith/). Phase
@@ -844,6 +872,35 @@ export function createAppActions(store: AppStore): AppActions {
             recordFightStart(store, scaledEnemy, hpMultiplier);
             return scaledEnemy;
         },
+        beginVisitFight: () => {
+            const state = store.getState() as unknown as GameState;
+            if (state.currentEncounter || state.visitors?.open) return null;
+            const enemy = openVisitFight(state);
+            if (!enemy) {
+                // A fight whose foe or place is gone can never open: dropped, so
+                // nothing waits on it.
+                if (state.visitors?.fight) {
+                    store.setState({ visitors: clearVisitFight(state).visitors } as never);
+                    try {
+                        store.getState().save();
+                    } catch {
+                        /* persistence must not block the road */
+                    }
+                }
+                return null;
+            }
+            try {
+                store.getState().save();
+            } catch {
+                /* persistence must not block the fight */
+            }
+            ensureStarterCards(store);
+            const hpMultiplier = encounterEnemyHpMultiplier(store.getState().player.level);
+            const scaledEnemy = withScaledEnemyHp(enemy, hpMultiplier);
+            store.getState().startCombat(scaledEnemy);
+            recordFightStart(store, scaledEnemy, hpMultiplier);
+            return scaledEnemy;
+        },
         endCombat: (outcome) => {
             // Cross-combat resource carry is engine-owned (the reducer's
             // END_COMBAT banks unspent philosophical resources onto the player
@@ -856,12 +913,14 @@ export function createAppActions(store: AppStore): AppActions {
             const questsBefore = (store.getState() as unknown as GameState).quests;
             const playerBefore = (store.getState() as unknown as GameState).player;
             const staged = Boolean(store.getState().currentEncounter);
+            const nodeAt = fledFrom.get(store);
+            fledFrom.delete(store);
             const report = store.getState().endCombat(outcome ?? 'flee');
             // A kill that completed a quest: its relic goes to the reward screen.
             if (questsBefore) offerCompletedQuestExtrasAction(store, questsBefore);
             // The run log: a staged fight ended here (a WITHDRAW; a fight the panel finished
             // was settled, and logged, by `applyHazardOutcome`).
-            if (staged) recordFightSettled(store, playerBefore, report ?? null, outcome ?? 'flee');
+            if (staged) recordFightSettled(store, playerBefore, report ?? null, outcome ?? 'flee', outcome === 'flee' || outcome === undefined ? nodeAt : undefined);
             // The play log: posts a fight the panel never finished (a WITHDRAW);
             // one it finished has already posted, so this is a no-op then.
             void fightRecorder.end(endCombatOutcome(outcome ?? 'flee'));
@@ -932,6 +991,15 @@ export function createAppActions(store: AppStore): AppActions {
             }
             return outcome;
         },
+        swapBoots: () => {
+            (store.getState() as unknown as { swapBoots?: () => void }).swapBoots?.();
+            // Mobile owns save timing: a reload must not put the old pair back on.
+            try {
+                store.getState().save();
+            } catch {
+                // Persistence failures must not strand the player at the stop.
+            }
+        },
         levelUp: () => {
             // Engine `levelUp` action. Same
             // cast pattern as `allocateStatPoint` / `resetRun`. The
@@ -951,6 +1019,7 @@ export function createAppActions(store: AppStore): AppActions {
             resolveCurrentMapEventAction(store, sourceNodeType, staged),
         pickEventChoice: (choiceId) => pickEventChoiceAction(store, choiceId),
         fleeEncounter: () => fleeEncounterAction(store),
+        walkPast: () => walkPastAction(store),
         dismissEvent: () => dismissEventAction(store),
         continueToNode: () => continueToNodeAction(store),
         beginHazard: (options) => beginHazardAction(store, options),
@@ -1008,6 +1077,10 @@ export function createAppActions(store: AppStore): AppActions {
         pickRestChoiceUpgrade: (cardId) => pickRestChoiceUpgradeAction(store, cardId),
         cancelRestChoiceUpgrade: () => cancelRestChoiceUpgradeAction(store),
         claimRestOutcome: () => claimRestChoiceOutcomeAction(store),
+        answerVisit: (answer) => answerVisitAction(store, answer),
+        pickInVisit: (pick) => pickInVisitAction(store, pick),
+        closeVisit: () => closeVisitAction(store),
+        restByWardenBoots: () => openWardenCampAction(store) && resolveCurrentMapEventAction(store),
         acceptQuestStep: () => acceptQuestStepAction(store),
         turnInQuestStep: () => turnInQuestStepAction(store),
         closeQuest: () => closeQuestAction(store),
@@ -1022,6 +1095,7 @@ export function createAppActions(store: AppStore): AppActions {
         beginLootCacheChoice: (options) => beginLootCacheChoiceAction(store, options),
         chooseLootCacheChoiceOffer: (offer) => chooseLootCacheChoiceOfferAction(store, offer),
         claimLootCacheChoiceOutcome: () => claimLootCacheChoiceOutcomeAction(store),
+        takeBothLootCacheOffers: () => takeBothLootCacheOffersAction(store),
         beginBlacksmith: (options) => beginBlacksmithAction(store, options),
         startBlacksmithForging: () => startBlacksmithForgingAction(store),
         honeBlacksmith: (color) => honeBlacksmithAction(store, color),
@@ -1813,14 +1887,34 @@ function announceFlee(store: AppStore): void {
  * pending event; the slice is cleared defensively for any path that still has
  * one, and the arrival is answered with the node left unspent. The modal teardown is the caller's (the overlay's) concern.
  */
+/** The node a withdrawal left, until the `endCombat('flee')` that follows logs it. */
+const fledFrom = new WeakMap<AppStore, NodeAt>();
+
 function fleeEncounterAction(store: AppStore): void {
+    const here = nodeUnderfoot(store);
+    if (here) fledFrom.set(store, here);
     try {
         announceFlee(store);
     } catch (error) {
         console.error('Failed to process flee action:', error);
     }
-    clearEventSlice(store);
+    // A night visitor's fight can stand over a village still open: it stays.
+    if (!(store.getState() as unknown as GameState).visitors?.fight) clearEventSlice(store);
     answerArrivalAction(store);
+}
+
+/**
+ * The Sea Boots walk past the fight underfoot. The engine drops the fight, so
+ * the `endCombat('flee')` that follows finds none to log: the node is logged
+ * and the spent use is saved here.
+ */
+function walkPastAction(store: AppStore): void {
+    const before = (store.getState() as unknown as GameState).boots;
+    (store.getState() as unknown as { walkPast: () => void }).walkPast();
+    clearEventSlice(store);
+    if ((store.getState() as unknown as GameState).boots === before) return;
+    recordNodeResolved(store, 'flee');
+    try { store.getState().save(); } catch { /* persistence must not block the road */ }
 }
 
 /**
@@ -1832,6 +1926,8 @@ function fleeEncounterAction(store: AppStore): void {
  *, so the way past the fight stays shut.
  */
 function answerArrivalAction(store: AppStore): void {
+    // A night visitor's fight owes no arrival: withdrawing sends the player nowhere.
+    if ((store.getState() as unknown as GameState).visitors?.fight) return;
     const answered = retreatFromArrival(store.getState() as unknown as GameState);
     store.setState({ world: answered.world });
 }

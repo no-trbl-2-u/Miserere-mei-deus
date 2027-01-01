@@ -23,6 +23,9 @@ const HELD = 424242;
 /** Whether the booted run still owes the place it stands on, with the random state held for it. */
 let owes = false;
 
+/** Whether the booted run wears a pair of boots. */
+let shod = false;
+
 vi.mock('../../Game/fixtures', async (original) => {
     const actual = await original<typeof import('../../Game/fixtures')>();
     return {
@@ -34,6 +37,7 @@ vi.mock('../../Game/fixtures', async (original) => {
                 ...state,
                 world: { ...state.world, currentMap: { ...state.world.currentMap, pendingArrival: owes ? nodeId : null } },
                 arrivalRng: { nodeId, rngState: HELD },
+                ...(shod ? { boots: { worn: 'sea' as const, left: {}, used: [] } } : {}),
             };
         },
     };
@@ -49,10 +53,11 @@ afterEach(() => {
 });
 
 /** Runs the tabs named, then quits. Returns the save it wrote and each logged action's state after. */
-async function run(tabs: readonly string[]) {
+async function run(tabs: readonly string[], seed?: GameState) {
     const dir = fs.mkdtempSync(path.join(os.tmpdir(), `axm-cli-save-${randomUUID().slice(0, 8)}-`));
     dirs.push(dir);
     const file = (name: string): string => path.join(dir, name);
+    if (seed) fs.writeFileSync(file('save.json'), JSON.stringify(seed));
     fs.writeFileSync(file('script.json'), JSON.stringify([...tabs, 'quit'].map(tab => ({ tab }))));
     await runGameCli([
         '--fixture', 'sage-bw-door-gate', '--script', file('script.json'),
@@ -84,5 +89,17 @@ describe('the CLI Save and Load tabs', () => {
         expect(saved.rngState).toBe(getRng().getState());
         expect(saved.rngState).not.toBe(HELD);
         expect(saved).not.toHaveProperty('arrivalRng');
+    });
+
+    it('a load of a save with no boots takes the pair off the run', async () => {
+        shod = false;
+        const { saved } = await run(['save']);
+        expect(saved).not.toHaveProperty('boots');
+        shod = true;
+        const { log } = await run(['load'], saved);
+        expect(log[0]!.after.boots).toEqual({ worn: 'sea', left: {}, used: [] });
+        expect(log[1]!.action).toBe('load');
+        expect(log[1]!.after.boots).toBeUndefined();
+        shod = false;
     });
 });

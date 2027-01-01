@@ -1,13 +1,19 @@
 # Critique log
 
-> Last pass: 2026-12-29 at commit cbfcda2a6
-> Pass count: 144
+> Last pass: 2027-01-01 at commit 5aa035efe
+> Pass count: 147
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
 > `playtester` agent — there is no hosted URL), drained by
 > `/iterate`. See `skills/critique.md` for the contract and
 > `plan/bearings.md` § Surface for the local-build adaptation.
+
+> **[critique pass 145, 2026-12-30, commit 32ebdf14c] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812, 19 screens, 0 nav
+> trouble, 0 console/page errors. Read the title, combat-board, dying and
+> victory-levelled captures. Only the already-filed hand-card text cut-off
+> at mobile width reconfirmed, not re-filed. Zero fresh findings this pass.
 
 > **[critique pass 143, 2026-12-29, commit 9079ba2d2] Unattended `/march`
 > tick.** `critique:drive` (§3.5), mobile 375x812 and desktop 1280x800,
@@ -97,13 +103,40 @@
 
 ## Pending
 
-### [LOW] /settings — the TEXT SIZE row wraps and leaves LARGER alone on a second line
-- pass: 144 (commit cbfcda2a6)
+### [LOW] /hazard — the hazard arrival is a black screen with a banner and one button, no art, no hint of what the hazard is
+- pass: 147 (commit 5aa035efe)
+- viewport: mobile
+- category: comprehension
+- observation: the "River meadow" banner floats mid-screen over empty black with a bare outlined FACE IT button; every other arrival (combat preview, cache) has art or a line saying what waits, so the player cannot tell what kind of test this is before committing
+- evidence: mobile/10-hazard.png, the whole screen; the .txt holds only "River meadow" and "FACE IT"
+- suggested fix: show the hazard's art or a one-line description under the banner, and give FACE IT the same gilt button frame as ENTER COMBAT
+- source: critique:drive
+
+### [LOW] combat / preview vs board — the Quay-Crab preview reads "81 VITAE" and the board opens the same foe at 92/92
+- pass: 147 (commit 5aa035efe)
+- viewport: mobile
+- category: comprehension
+- observation: the pre-fight card says LEVEL 3 with 81 VITAE, while the combat-dying capture of the same foe shows a 92 pool; if the two captures share a fixture the preview number is stale or scaled differently, and a player would read it as the foe gaining VITAE
+- evidence: mobile/03-combat.png (81 VITAE) against mobile/14-combat-dying.png (92/92)
+- suggested fix: confirm both read the same scaled pool; if the fixtures differ, say so here and drop the row, otherwise have the preview read the board's number
+- source: critique:drive
+
+### [LOW] /title — the "THE CHRONICLE" label under the art is a few points tall and sits on the busy rocks
+- pass: 146 (commit 865ef53aa)
 - viewport: mobile
 - category: visual
-- observation: at 375 wide the four text-size chips (SMALL, DEFAULT, LARGE, LARGER) do not fit one row, so LARGER sits by itself under SMALL, which reads as a stray control rather than the fourth step of a scale
-- evidence: mobile/16-settings.png, TEXT SIZE panel
-- suggested fix: give the chips equal flex width so the four share one row, or lay them out two by two
+- observation: at 375 wide a tiny caps label reading "THE CHRONICLE" floats mid-screen above LOAD GAME in a size and contrast the player cannot read against the engraving, so it reads as a smudge, and the screen's text dump shows no matching line for it
+- evidence: mobile/01-title.png, label at about y 525, above the menu buttons
+- suggested fix: give the label the eyebrow role at a readable size with a dark plate behind it, or drop it if it names nothing the player can use
+- source: critique:drive
+
+### [LOW] victory — the LEVEL 2 panel shows an empty XP bar above a full-width level number
+- pass: 146 (commit 865ef53aa)
+- viewport: mobile
+- category: comprehension
+- observation: after "XP +70" and a level-up, the panel draws a bar with no fill and the word LEVEL 2 in a gold frame; the empty bar reads as no progress toward level 3 (or as a broken fill), and nothing says what the level gave
+- evidence: mobile/18-victory-levelled.png, the framed LEVEL 2 panel under the reward line
+- suggested fix: fill the bar to the carried-over XP toward the next level, or hide it on the level-up beat and print the one thing the level gave
 - source: critique:drive
 
 ### [LOW] /exploration — the region blurb's first line runs to the parchment border
@@ -536,6 +569,15 @@
 - source: loop
 
 ## Done
+
+### [x] [LOW] /settings — the TEXT SIZE row wraps and leaves LARGER alone on a second line — RESOLVED 2026-12-31 (branch loop/iterate-settings-text-size-row: the segment chips share one line)
+- pass: 144 (commit cbfcda2a6)
+- viewport: mobile
+- category: visual
+- observation: at 375 wide the four text-size chips (SMALL, DEFAULT, LARGE, LARGER) do not fit one row, so LARGER sits by itself under SMALL, which reads as a stray control rather than the fourth step of a scale
+- evidence: mobile/16-settings.png, TEXT SIZE panel
+- suggested fix: give the chips equal flex width so the four share one row, or lay them out two by two
+- source: critique:drive
 
 ### [x] [LOW] /settings — the sound note says effects are still to come, and seven play — RESOLVED 2026-12-26 (branch loop/next-343.3: the note says what plays and that the music switch leaves it alone)
 - pass: session 2026-12-25 (commit 67a5b0e2c)

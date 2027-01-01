@@ -9,6 +9,7 @@ export type {
     RunPolicy, RunRoadOption, RunRoadContext, RunTravelContext, RunRewardSource,
     RunRewardContext, RunRewardDecision, RunRestContext, RunRestDecision, RunCacheContext,
     RunVillageContext, RunVillageDecision, RunAnvilContext, RunAnvilDecision, RunAnvilPrices, RunHazardContext, RunHazardCardContext,
+    RunVisitContext, RunVisitPickContext,
     RunFightContext, RunLevelUpContext, RunItemContext, RunStat,
 } from './run-policy.types';
 export { greedyAnvil, randomAnvil, anvilBudget, ANVIL_BED_RESERVE_BELOW } from './run-policy.anvil';

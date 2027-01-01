@@ -137,6 +137,8 @@ export function RewardsOverlay({
                                 ))}
                             </View>
                         </>
+                    ) : rewards.sparedNote !== null ? (
+                        <Text style={styles.flawless} testID="hazard-rewards-spared">{rewards.sparedNote}</Text>
                     ) : rewards.penaltyNote === null ? (
                         <Text style={styles.flawless}>— flawless. no consequences befall you —</Text>
                     ) : null}
@@ -187,7 +189,7 @@ export function RewardsOverlay({
                             </View>
                         </>
                     ) : (
-                        <Text style={styles.noSpoils}>No spoils for the fallen. Only the scars remain.</Text>
+                        <Text style={styles.noSpoils}>{rewards.sparedNote === null ? 'No spoils for the fallen. Only the scars remain.' : 'No spoils for the fallen.'}</Text>
                     )}
                 </View>
             </ScrollView>

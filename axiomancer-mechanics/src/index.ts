@@ -71,6 +71,7 @@ export type {
 // ─── Hazard-pattern combat ────────────────────────────────────────────────────
 // Card-and-dice combat: emptying the foe's VITAE (`isDefeated`) wins, and the
 // lethal blow on a normal or elite foe may ask spare or finish instead.
+export { emptyNextFight, type NextFightEffect } from './Combat/combat.next-fight';
 export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
     // The Cradle Hammer: may this PAID attack take a second die, and what would it add
@@ -82,7 +83,7 @@ export {
     handCards, buildCombatSummary, finalBlowTier,
     combatDieCanPower,
     toCombatCard, buildCombatDeck,
-    getThreatSequence, nextEnemyPhaseIndex,
+    enemyMoveText, getThreatSequence, nextEnemyPhaseIndex,
     mechanicText,
     // Turn lifecycle, Conviction, Signature Skills
     startTurn, endTurn, discardCombatCard, scrapOffer,
@@ -310,6 +311,29 @@ export {
     checkFaceGrammar, checkTextOrder,
 } from './Cards';
 
+// ─── Boots ────────────────────────────────────────────────────────────────────
+export {
+    BOOTS_PAIRS, BOOTS_PAIR_IDS, PATRON_BOOTS_FEE, CARRIER_BOOTS_MARKUP, GAMBLER_BOOTS_OFFER,
+    wornBoots, isWearingBoots, bootsAt, leftBoots, hasComeByBoots,
+    swapBoots, wearBoots, bootsUseLeft, spendBootsUse,
+} from './World/boots';
+export { BOOTS_FINDINGS, BOOTS_LAST_LINES, BOOTS_CHAPEL_LINE } from './World/MapEvents/content';
+export {
+    passBootsCanSpare, hazardPaysXp, hazardOutcomeInBoots, hazardPuzzleOutcomeInBoots,
+    wardenBootsCanRest, restByWardenBoots, wageForfeit, patronBootsFee,
+} from './World/boots-stops';
+export {
+    walkPastTerms, canWalkPast, walkPast, campUpgradeBarred, payCampPrice,
+    mapShowsEveryStop, foeUnread,
+} from './World/boots-road';
+export type { WalkPastTerms } from './World/boots-road';
+export type {
+    BootsPairId, BootsId, BootsPair, BootsSource, BootsVisitor, BootsState, StandingBoots,
+} from './World/boots';
+
+export { gamblerCanRethrow, gamblerRethrow, lamplighterSees, cacheShillings, carrierCounters } from './World/boots-trades';
+export type { LastVillage } from './World/boots-trades';
+
 // ─── Game (state, store, persistence, constants) ──────────────────────────────
 export {
     createGameStore, createNewGameState, GAME_STATE_VERSION,
@@ -390,7 +414,7 @@ export {
 export type {
     HazardColor, HazardDieKind, HazardProgressKey, HazardCardDef,
     HazardHandEntry, HazardRouteKey,
-    HazardMark, HazardOutcomeTier, HazardPhase, HazardSessionState,
+    HazardMark, HazardOutcome, HazardOutcomeTier, HazardPhase, HazardSessionState,
 } from './World/Hazard';
 
 // Hazard puzzle: the fixed, one-round hazard (dev-menu only for now).
@@ -516,6 +540,18 @@ export {
     RESTCHOICE_TUNING, createRestChoiceSession, previewRestChoiceHeal,
     chooseRestChoiceOffer, pickRestChoiceUpgrade, cancelRestChoiceUpgrade, claimRestChoiceOutcome,
 } from './World/RestChoice';
+// Night visitors — someone comes while the player sleeps.
+export {
+    RESTVISIT_TUNING, visitorsFor, FRESH_VISITOR_STATE, rollRestVisit, visitRng,
+    VISIT_RESULT_HANDLERS, openRestVisit, answerRestVisit, pickInRestVisit, closeRestVisit, rollNight,
+    NIGHT_FIGHT_PLACES, openVisitFight, settleVisitFight, clearVisitFight,
+} from './World/RestVisit';
+export type {
+    AnsweredVisit, OpenVisit, VisitAnswer, VisitAnswerId, VisitAsk, VisitChip, VisitFight, VisitHost,
+    VisitNextFightEffect, VisitNight, VisitOutcome, VisitPick, VisitPlace, VisitResult,
+    VisitResultKind, Visitor, VisitorState, RestNight, VisitResultContext, VisitResultHandler,
+    VisitResultHandlers, VisitResultStep, NightRoll, NightRoller,
+} from './World/RestVisit';
 // Village counters — the paid rest and the card shop (buy a card, or pay to
 // remove one), beside the Anvil.
 export {
@@ -536,7 +572,7 @@ export type {
 // irreversible choice of `card` / `item`.
 export {
     createLootCacheChoiceSession, chooseLootCacheChoiceOffer,
-    claimLootCacheChoiceOutcome,
+    takeBothLootCacheOffers, claimLootCacheChoiceOutcome,
 } from './World/LootCacheChoice';
 export type {
     LootCacheChoiceOfferId, LootCacheChoiceOutcome, LootCacheChoiceSession,

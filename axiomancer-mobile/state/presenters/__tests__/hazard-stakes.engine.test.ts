@@ -1,8 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { createHazardPuzzleSession, createHazardSession, hazardStarterBag, createMapState, getHazardPuzzleLayout, getMapDefinition } from '@mechanics';
+import { createHazardPuzzleSession, createHazardSession, hazardStarterBag, getHazardPuzzleCandidate, HAZARD_PUZZLE_CANDIDATES, createMapState, getHazardPuzzleLayout, getMapDefinition } from '@mechanics';
 import { selectHazardPuzzleViewModel } from '../hazard-puzzle.engine';
-import { HAZARD_STAKES_CTA, selectHazardStakes } from '../hazard-stakes.engine';
+import { HAZARD_STAKES_CTA, selectHazardPuzzleStakes, selectHazardStakes } from '../hazard-stakes.engine';
 import { selectCurrentNodePlace, selectHazardViewModel } from '../hazard.engine';
 import { hazardPuzzleStakesGoalParts } from '../hazard-puzzle.copy';
 
@@ -97,5 +97,22 @@ describe('the goal line', () => {
 
     it('reads the two goals on the risk route', () => {
         expect(goalLine([18, 10])).toBe('Goal: Force 18 | Escape 10');
+    });
+});
+
+describe('the puzzle stakes card in the Pass Boots', () => {
+    const clearing = (worn: 'pass' | 'own') => {
+        const layout = getHazardPuzzleCandidate(HAZARD_PUZZLE_CANDIDATES[0]!.id);
+        const vm = selectHazardPuzzleStakes({
+            ...(stateAt('bw-t5') as object),
+            hazard: { puzzle: { candidateId: layout.id, session: createHazardPuzzleSession(layout, 'safe'), unlocks: [] } },
+            boots: { worn, left: {}, used: [] },
+        } as never)!;
+        return vm.lines.find((l) => l.key === 'clear')!.values.join(' ');
+    };
+
+    it('names no XP, and still names the find and the shillings', () => {
+        expect(clearing('own')).toMatch(/^XP and a find;/);
+        expect(clearing('pass')).toMatch(/^A find; a full clear adds \+\d+ shillings$/);
     });
 });

@@ -23,9 +23,13 @@ import {
 import { selectErrandWay, type ErrandWay } from '@/state/presenters/quest-tracker.engine';
 import { selectHasAnyActiveSession } from '@/state/presenters/navigation.engine';
 import { FAR_NODE_TIP, NO_ROAD_NODE_TIP } from '@/state/presenters/narration.copy';
-import { selectIsInCombat } from '@mechanics';
+import { selectIsInCombat, wardenBootsCanRest } from '@mechanics';
+import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
+import { bootsAsk } from '@/state/presenters/boots.engine';
 import { lookOf } from '@/components/experience/looks';
 import { BAND_BLACK } from '@/components/exploration/wildsInk';
+import { ChapelStoop } from '@/components/exploration/ChapelStoop';
+import { BootsFind } from '@/components/exploration/BootsFind';
 import { useDevSetting } from '@/state/dev/dev-settings';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
@@ -34,6 +38,8 @@ import { hasMapInkHost, startMapInk } from '@/state/map-ink';
 export default function ExplorationScreen() {
     const { inCombat, recordDeepestNode } = useCombatMode();
     const [nodeTip, setNodeTip] = useState<string | null>(null);
+    // The Warden's Boots ask before a used camp opens again: the camp asked at.
+    const [wardenAt, setWardenAt] = useState<string | null>(null);
     const [selectedNodeId, setSelectedNodeId] = useState<string | null>(null);
     // The TOP HALF of the status card on a solid black band, to quiet the map's
     // lines behind it (T, 2026-11-06, W-01; halved by T, 2026-11-08). It ships on; the dev menu's
@@ -109,8 +115,10 @@ export default function ExplorationScreen() {
     // let the interaction settle and re-read the store at fire time.
     const store = useGameStore();
     const arrivalOwed = vm.arrivalPending || vm.startNodePending;
+    // A night visitor's fight, owed once its visit is closed (claimed and saved).
+    const visitFightOwed = useGameState((s) => s.visitors?.fight != null && s.visitors.open === undefined);
     useEffect(() => {
-        if (!arrivalOwed || anySession || inCombat) return;
+        if ((!arrivalOwed && !visitFightOwed) || anySession || inCombat) return;
         const settle = setTimeout(() => {
             // A fight still on the books (the combat route has it) owns the
             // node: its arrival stays owed until the fight ends, and
@@ -123,10 +131,14 @@ export default function ExplorationScreen() {
             // A walk to a fight whose ink is still spreading owes this arrival to
             // the ink: it resolves the node once it covers (CX1b).
             if (inkOwes.current) return;
+            if (visitFightOwed) {
+                actions.beginVisitFight();
+                return;
+            }
             actions.resolveCurrentMapEvent();
         }, 0);
         return () => clearTimeout(settle);
-    }, [vm.mapId, vm.currentNodeId, arrivalOwed, anySession, inCombat, store, actions]);
+    }, [vm.mapId, vm.currentNodeId, arrivalOwed, visitFightOwed, anySession, inCombat, store, actions]);
     // The map's description: opens by itself once the first arrival at a map
     // has played out, later only from the map's name. It is pinned to the node
     // it was opened on, so any move closes it. While the errand's lamps burn it
@@ -199,6 +211,7 @@ export default function ExplorationScreen() {
      */
     const onNodePress = (node: ExplorationNode) => {
         restartWait();
+        setWardenAt(null);
         if (node.kind === 'locked') {
             // A road blocked by a questline's lock or gate says why on the
             // confirm panel (the quest named, no way to travel); any other
@@ -239,6 +252,12 @@ export default function ExplorationScreen() {
             return;
         }
         if (node.kind === 'current') {
+            const now = store.getState();
+            if (node.id === vm.currentNodeId && wardenBootsCanRest(now)) {
+                setSelectedNodeId(null);
+                setWardenAt(node.id);
+                return;
+            }
             // A travel node underfoot offers its trip again on every tap
             // ("Move to X?"), spent or not (phase NK1d).
             if (node.id === vm.currentNodeId && actions.offerTravelHere()) return;
@@ -339,7 +358,13 @@ export default function ExplorationScreen() {
     // quest log). It is laid over the map's foot with nothing drawn behind it
     // but its own vellum (T, 2026-11-08: "no black behind the quest card, nor
     // behind the Travel here buttons").
-    const foot = selectedOption !== null || shutNode !== null ? (
+    const foot = wardenAt === vm.currentNodeId ? (
+        <BootsAskPanel
+            ask={bootsAsk('warden')}
+            onUse={() => { setWardenAt(null); actions.restByWardenBoots(); }}
+            onBack={() => setWardenAt(null)}
+        />
+    ) : selectedOption !== null || shutNode !== null ? (
         <NodeConfirmPanel
             selected={selectedOption}
             shut={shutNode}
@@ -398,6 +423,12 @@ export default function ExplorationScreen() {
                         testID="wilds-foot"
                         onLayout={(e) => setFootHeight(e.nativeEvent.layout.height)}
                     >
+                        {selectedOption === null && shutNode === null && (
+                            <>
+                                <ChapelStoop />
+                                <BootsFind />
+                            </>
+                        )}
                         {foot}
                     </View>
                 </View>

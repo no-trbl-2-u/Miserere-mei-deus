@@ -145,6 +145,18 @@ describe('A8: the two lines', () => {
     });
 });
 
+describe('A9b: the boots clauses ride after the road words', () => {
+    it('a laid pair standing on a reached stop says so, and the road words stay whole', () => {
+        const store = storeAt('bw-w1', [...WALKED, 'bw-h5']);
+        expect(nodeOf(store, 'bw-h5').leftBoots).toBe('sea');
+        const tree = mountExploration(store);
+        const label = tree.getByTestId('node-bw-h5').props.accessibilityLabel as string;
+        expect(label).toMatch(/, Sea Boots left here$/);
+        expect(label).toMatch(/, (walked, )?(a road back|no road|too far)/);
+        tree.unmount();
+    });
+});
+
 describe('A9: every place\'s spoken label agrees with its tap', () => {
     const cases: [string, string, readonly string[]][] = [
         ['a new walk', 'bw-w1', WALKED],
@@ -154,12 +166,14 @@ describe('A9: every place\'s spoken label agrees with its tap', () => {
     it.each(cases)('%s', (_name, from, walked) => {
         const store = storeAt(from, walked);
         const tree = mountExploration(store);
-        const quietBack = (id: string) => /, a road back$/.test(tree.getByTestId(`node-${id}`).props.accessibilityLabel as string);
+        // The boots add up to three clauses after the road words, in this order: worn, left here, can act here.
+        const bare = (label: string) => label.replace(/(, wearing [^,]+)?(, [^,]+ left here)?(, your boots can act here)?$/, '');
+        const quietBack = (id: string) => /, a road back$/.test(bare(tree.getByTestId(`node-${id}`).props.accessibilityLabel as string));
         const moves = ALL_IDS.filter(quietBack);
         // Every tap that only answers, or only opens its panel, on one map.
         for (const id of ALL_IDS.filter((n) => !moves.includes(n))) {
             const said = tap(tree, id);
-            const { label } = said;
+            const label = bare(said.label);
             expect({ id, at: at(store) }).toEqual({ id, at: from });
             expect({ id, far: said.far }).toEqual({ id, far: /, too far$/.test(label) });
             expect({ id, noRoad: said.noRoad }).toEqual({ id, noRoad: /, no road$/.test(label) });

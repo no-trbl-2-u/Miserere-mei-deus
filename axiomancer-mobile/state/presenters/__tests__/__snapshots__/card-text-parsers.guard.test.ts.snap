@@ -49,7 +49,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "bp-e-03d": {
     "free": {
       "keyword": "LEECH",
-      "value": "1",
+      "value": "2",
     },
     "keywords": [
       "GLOBAL",
@@ -58,7 +58,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "LEECH",
-      "value": "1",
+      "value": "2",
     },
   },
   "bp-e-04c": {
@@ -89,7 +89,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "LEECH",
-      "value": "2",
+      "value": "5",
     },
   },
   "bp-e-06b": {
@@ -176,7 +176,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "LEECH",
-      "value": "4",
+      "value": "5",
     },
   },
   "bp-m-02b": {
@@ -204,13 +204,13 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "LEECH",
-      "value": "3",
+      "value": "5",
     },
   },
   "bp-m-04n": {
     "free": {
       "keyword": "HEAL",
-      "value": "6",
+      "value": "10",
     },
     "keywords": [
       "HEAL",
@@ -218,7 +218,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "HEAL",
-      "value": "12",
+      "value": "20",
     },
   },
   "bp-m-05b": {
@@ -283,7 +283,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "bp-m-09a": {
     "free": {
       "keyword": "HEAL",
-      "value": "4",
+      "value": "9",
     },
     "keywords": [
       "GUARD",
@@ -291,7 +291,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "HEAL",
-      "value": "10",
+      "value": "20",
     },
   },
   "bp-m-10a": {
@@ -324,7 +324,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "bp-p-02a": {
     "free": {
       "keyword": "GUARD",
-      "value": "7",
+      "value": "10",
     },
     "keywords": [
       "GUARD",
@@ -332,7 +332,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "GUARD",
-      "value": "16",
+      "value": "22",
     },
   },
   "bp-p-03a": {
@@ -1435,7 +1435,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": null,
-      "value": "Deal 4",
+      "value": "Deal 2",
     },
   },
   "mc-e-08b": {
@@ -1498,14 +1498,14 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "mc-m-02b": {
     "free": {
       "keyword": "MERCY",
-      "value": "3",
+      "value": "2",
     },
     "keywords": [
       "MERCY",
     ],
     "paid": {
       "keyword": "MERCY",
-      "value": "7",
+      "value": "4",
     },
   },
   "mc-m-04b": {
@@ -1594,7 +1594,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "mc-m-10c": {
     "free": {
       "keyword": "MERCY",
-      "value": "2",
+      "value": "1",
     },
     "keywords": [
       "DEAL",
@@ -1602,20 +1602,20 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": null,
-      "value": "Deal 9",
+      "value": "Deal 7",
     },
   },
   "mc-p-01a": {
     "free": {
       "keyword": "RADIANCE",
-      "value": "3",
+      "value": "2",
     },
     "keywords": [
       "RADIANCE",
     ],
     "paid": {
       "keyword": "RADIANCE",
-      "value": "7",
+      "value": "4",
     },
   },
   "mc-p-02b": {
@@ -1746,7 +1746,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "mc-p-10c": {
     "free": {
       "keyword": "RADIANCE",
-      "value": "5",
+      "value": "2",
     },
     "keywords": [
       "GLOBAL",
@@ -1755,7 +1755,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": "RADIANCE",
-      "value": "5",
+      "value": "2",
     },
   },
 }

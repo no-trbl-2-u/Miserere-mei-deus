@@ -39,6 +39,9 @@ import { learnCard, replaceCard } from '../Cards';
 import { createStartingWorld, emptyQuestLog } from '../World';
 import type { MapName } from '../World/map.library';
 import { moveToNode as moveWorld } from '../World/world.reducer';
+import { emptyNextFight } from '../Combat/combat.next-fight';
+import { clearVisitFight } from '../World/RestVisit/results-fight';
+import { settleVisitFight } from '../World/RestVisit/restvisit.fight';
 import { resolveMapEvent, settleArrival, isBeforeScene } from '../World';
 import { answerUnsettledArrival, retreatFromArrival } from '../World/MapEvents/resolve-map-event';
 import { applyDialogueChoice as applyDialogueRuntime } from '../World/dialogue.runtime';
@@ -54,6 +57,9 @@ import { generateRunId } from './run-loop';
 import { enemySlugOf } from './defeat-ledger';
 import { bumpFoe, seedFoes } from './foes-ledger';
 import { appendRunLog } from './run-log';
+import { spendBootsUse, swapBoots, wearBoots } from '../World/boots';
+import { payWageForfeit, restByWardenBoots, wageForfeit } from '../World/boots-stops';
+import { walkPast } from '../World/boots-road';
 import { advanceStoryBeats } from '../Story/story-so-far';
 import { resolveDeath, freshRunKeepingCharacter, runOverState, createShellPlayer } from './death';
 
@@ -348,6 +354,10 @@ function reduceGame(state: GameState, action: GameAction): GameState {
                     : { ...finalPlayer, inventory: state.player.inventory })
                 : state.player;
 
+            // What waited for this fight (`Character.nextFight`) is used once it
+            // is fought out. A withdraw or a reload leaves it waiting.
+            if (outcome !== 'flee') nextPlayer = emptyNextFight(nextPlayer);
+
             let nextQuests: QuestLog = state.quests;
 
             if (outcome === 'victory') {
@@ -355,8 +365,10 @@ function reduceGame(state: GameState, action: GameAction): GameState {
                 const grantedLoot = action.payload?.grantedLoot ?? [];
                 const grantedXp = action.payload?.grantedXp
                     ?? (spared ? 0 : totalEncounterXp(encounter));
-                const grantedShillings = action.payload?.grantedShillings
-                    ?? (spared ? spareWage(foe.level) : encounterWage(encounter));
+                const grantedShillings = wageForfeit(state)
+                    ? 0
+                    : action.payload?.grantedShillings
+                        ?? (spared ? spareWage(foe.level) : encounterWage(encounter));
 
                 let nextInventory = nextPlayer.inventory;
                 for (const drop of grantedLoot) {
@@ -429,7 +441,7 @@ function reduceGame(state: GameState, action: GameAction): GameState {
             }
 
             const fought: GameState = {
-                ...state,
+                ...(outcome === 'victory' ? payWageForfeit(state) : state),
                 player: nextPlayer,
                 flags: nextFlags,
                 codex: nextCodex,
@@ -447,6 +459,14 @@ function reduceGame(state: GameState, action: GameAction): GameState {
                 })
                 : fought;
             const over = settleQuestLog(logged, nextQuests).state;
+
+            // A visitor's fight: the night was claimed before it, so nothing on
+            // the map moves. A win pays the visitor's prize, a withdraw drops the
+            // fight, and a defeat leaves it for the death rule to read.
+            if (state.visitors?.fight && enemySlugOf(foe) === state.visitors.fight.foe) {
+                if (outcome === 'victory') return settleVisitFight(over);
+                return outcome === 'flee' ? clearVisitFight(over) : over;
+            }
 
             // A won fight settles the node it was
             // fought on: `resolveMapEvent` left the arrival owed so a save
@@ -587,6 +607,21 @@ function reduceGame(state: GameState, action: GameAction): GameState {
             if (told.every(id => read.includes(id))) return state;
             return { ...state, codex: { ...state.codex, storyRead: [...new Set([...read, ...told])] } };
         }
+
+        case 'SWAP_BOOTS':
+            return swapBoots(state);
+
+        case 'WEAR_BOOTS':
+            return wearBoots(state, action.payload.pair);
+
+        case 'SPEND_BOOTS_USE':
+            return spendBootsUse(state, action.payload.pair);
+
+        case 'WARDEN_BOOTS_REST':
+            return restByWardenBoots(state);
+
+        case 'WALK_PAST':
+            return walkPast(state);
 
         case 'UNLOCK_CODEX_ENTRY': {
             const { entryId } = action.payload;

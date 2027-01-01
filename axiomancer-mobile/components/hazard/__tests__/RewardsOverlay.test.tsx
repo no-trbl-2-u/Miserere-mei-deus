@@ -79,6 +79,7 @@ const mockRewardsVM: HazardRewardsVM = {
     ],
     offerSubLabel: 'Choose one card',
     canSkip: true,
+    sparedNote: null,
     reserveNote: '+2 VITAE — unspent dice',
     penaltyNote: null,
 };
@@ -96,6 +97,18 @@ describe('RewardsOverlay', () => {
     it('renders rewards overlay without errors', () => {
         const { root } = render(<RewardsOverlay {...mockProps} />);
         expect(root).toBeTruthy();
+    });
+
+    it('says the boots took the cost, and leaves no scar line', () => {
+        const spared = {
+            ...mockRewardsVM,
+            rewards: [], consequences: [], consequencesLabel: null, offerCards: [],
+            reserveNote: null, sparedNote: 'THE PASS BOOTS',
+        };
+        const { getByTestId, queryByText } = render(<RewardsOverlay {...mockProps} rewards={spared} />);
+        expect(getByTestId('hazard-rewards-spared').props.children).toBe('THE PASS BOOTS');
+        expect(queryByText(/Only the scars remain/)).toBeNull();
+        expect(queryByText(/flawless/)).toBeNull();
     });
 
     it('renders reward items', () => {

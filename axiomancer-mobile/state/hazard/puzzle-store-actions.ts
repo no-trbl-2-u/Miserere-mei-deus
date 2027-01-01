@@ -39,6 +39,7 @@ export function claimHazardPuzzleAction(
     route: HazardRouteKey,
     p: number,
     seed?: number,
+    spare?: boolean,
 ): ClaimHazardPuzzleResult {
     const state = store.getState() as unknown as GameState;
     const outcome = hazardPuzzleOutcome({
@@ -49,11 +50,12 @@ export function claimHazardPuzzleAction(
         map: state.world.currentMap.name,
         seed: resolveMinigameSeed('hazard', seed, globalThis.__AXM_HAZARD_SEED__),
     });
-    const claim = claimHazardPuzzleOutcome(state, outcome);
+    const claim = claimHazardPuzzleOutcome(state, outcome, spare);
     const hazard = store.getState().hazard;
     store.setState({
         ...settledPlace(claim.state, 'hazard', hazard?.arrival),
         flags: claim.state.flags,
+        ...(claim.state.boots ? { boots: claim.state.boots } : {}),
         hazard: { ...hazard, session: hazard?.session ?? null, arrival: null },
     } as never);
     try {
@@ -64,13 +66,13 @@ export function claimHazardPuzzleAction(
     // The run log: the crossing, the VITAE on either side of it, and the XP, levels and items it paid.
     recordHazardEnded(store, {
         hazardId: layout.id,
-        cleared: outcome.completed,
+        cleared: claim.outcome.completed,
         vitaeBefore: state.player.health,
         vitaeAfter: claim.state.player.health,
     });
-    recordNodeResolved(store, outcome.completed ? 'hazard-cleared' : 'hazard-failed');
+    recordNodeResolved(store, claim.outcome.completed ? 'hazard-cleared' : 'hazard-failed');
     recordProgress(store, state.player, 'hazard');
-    for (const item of outcome.items) recordItemGained(store, item, 'hazard');
+    for (const item of claim.outcome.items) recordItemGained(store, item, 'hazard');
     offerCompletedQuestExtrasAction(store, state.quests);
-    return { outcome, vitaeLost: claim.vitaeLost, scarApplied: claim.scarApplied };
+    return { outcome: claim.outcome, vitaeLost: claim.vitaeLost, scarApplied: claim.scarApplied };
 }

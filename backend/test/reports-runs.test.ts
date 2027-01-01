@@ -4,7 +4,7 @@
  * count is worked out by hand in the comments. Nothing here grades the game: the numbers are the fixtures'.
  */
 
-import { SELF } from 'cloudflare:test';
+import { env, SELF } from 'cloudflare:test';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import type { FightPost, PlayLogSourceKind, PlayRunEndPost, PlayRunPost, RunEvent, RunEventsPost } from '../src/contract';
@@ -14,6 +14,7 @@ const BASE = 'https://miserere-api.test';
 const AUTH = { Authorization: 'Bearer test-token' };
 const B = 'sm2e01';
 const OTHER = 'sm2e02';
+const NO_CHOICE = 'sm2e03';
 
 async function post(path: string, body: unknown): Promise<void> {
     const res = await SELF.fetch(`${BASE}${path}`, {
@@ -73,6 +74,8 @@ beforeAll(async () => {
     await run('sm2e-h1', 'human', null, { outcome: 'chapter-clear', endNodeId: 'n-a', level: 5, vitaeEnd: 40 });
     await run('sm2e-x1', 'harness', null, { outcome: 'run-over', endNodeId: 'n-x', level: 3, vitaeEnd: 0 });
     await run('sm2e-h2', 'human', null, undefined, { buildCommit: OTHER });
+    // A resolution with no `choice` (a row that predates the field): it counts as cleared, where a bare `<> 'flee'` would drop it.
+    await run('sm2e-nc', 'sim', 'cautious', undefined, { buildCommit: NO_CHOICE });
 
     await events('sm2e-c1', 'sim', [
         entered(0, 'n-a'), resolved(1, 'n-a', 'fight', 1, 20),
@@ -88,6 +91,11 @@ beforeAll(async () => {
         hazard(4, 'h-1', false), item(5, 'relic-a'),
     ]);
     await events('sm2e-h1', 'human', [entered(0, 'n-a'), resolved(1, 'n-a', 'fight', 5, 40)]);
+    await events('sm2e-nc', 'sim', [entered(0, 'n-a')]);
+    // The route requires `choice`, so the bare row goes straight into D1, as a row from before the field would be.
+    await env.DB.prepare(
+        `INSERT INTO run_events (received_at, run_id, source, seq, kind, payload_json) VALUES (?, 'sm2e-nc', 'sim', 1, 'node-resolved', ?)`,
+    ).bind(new Date().toISOString(), JSON.stringify({ nodeId: 'n-a', nodeKind: null })).run();
 
     await fight('sm2e-c1', 'sim', 'gutter-wretch', 'victory');
     await fight('sm2e-c2', 'sim', 'gutter-wretch', 'defeat');
@@ -164,7 +172,8 @@ describe('coverage', () => {
         expect(body.coverage).toEqual([
             // n-b: entered 3 times (c1 twice, c2 once) by 2 runs, resolved twice (c1 both times; c2 never resolved it).
             row('cautious', 'node', 'n-b', 2, 3, 2),
-            row('cautious', 'node', 'n-a', 2, 2, 2),
+            // n-a: entered by both runs, but c2 fled it, so only c1's fight counts as cleared.
+            row('cautious', 'node', 'n-a', 2, 2, 1),
             row('cautious', 'node', 'n-c', 1, 1, 1),
             row('cautious', 'quest-step', 'breakwater-line/1', 1, 1, 0),
             row('cautious', 'enemy', 'gutter-wretch', 2, 2, 1),
@@ -189,6 +198,11 @@ describe('coverage', () => {
         const all = await report<CoverageReport>(`/v1/reports/coverage?build=${B}`);
         expect(all.source).toBe('all');
         expect(new Set(all.coverage.map(r => r.source))).toEqual(new Set(['human', 'sim']));
+    });
+
+    it('counts a node-resolved with no choice as cleared', async () => {
+        const body = await report<CoverageReport>(`/v1/reports/coverage?build=${NO_CHOICE}&source=sim`);
+        expect(body.coverage).toEqual([row('cautious', 'node', 'n-a', 1, 1, 1)]);
     });
 
     it('is empty for a build with no run, and 400s on a bad source', async () => {

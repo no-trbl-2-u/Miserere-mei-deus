@@ -36,7 +36,7 @@ import {
     type WheelStance,
     type WeatherElement,
     type SpikeReading,
-    hasEnemyPhases, nextEnemyPhaseIndex, playLimitBlock,
+    enemyMoveText, hasEnemyPhases, nextEnemyPhaseIndex, playLimitBlock,
     lampOf, intentsInTheDark, baitSet,
     // The smiths' rule pieces: the any-order chain and the two item libraries.
     ironSurgeReading, weaponLibrary, armorLibrary,
@@ -1274,11 +1274,13 @@ export function revealDangers(state: CombatEncounterState, seen: SeenDangerNames
     return (state.enemy.phases ?? []).flatMap((p, i) => {
         if (i === 0 || !p.danger) return [];
         const known = seen.has(p.danger.name);
+        // The numbers it deals at this foe's level, not the ones it is written at.
+        const text = enemyMoveText(state.enemy, p.danger);
         return [known
             ? {
-                phase: i + 1, name: p.danger.name, text: p.danger.text,
-                line: `${p.danger.name}: ${p.danger.text}`,
-                a11y: `Danger, ${p.danger.name}. ${p.danger.text}`,
+                phase: i + 1, name: p.danger.name, text,
+                line: `${p.danger.name}: ${text}`,
+                a11y: `Danger, ${p.danger.name}. ${text}`,
             }
             : {
                 phase: i + 1, name: null, text: null,
@@ -1289,9 +1291,9 @@ export function revealDangers(state: CombatEncounterState, seen: SeenDangerNames
 }
 
 /** The intent of a `phases` foe: the move's kind and name, every number left out. */
-function phasesIntentVM(state: CombatEncounterState, cur: CombatThreatPhase, seen: SeenDangerNames): CombatIntentVM {
-    // The Lamplighter's Dark (phase EN1k): every intent it shows reads UNKNOWN, unnamed.
-    const dark = intentsInTheDark(state);
+function phasesIntentVM(state: CombatEncounterState, cur: CombatThreatPhase, seen: SeenDangerNames, unread: boolean): CombatIntentVM {
+    // The Lamplighter's Dark (phase EN1k) and the Shepherd's Boots: every intent reads UNKNOWN, unnamed.
+    const dark = unread || intentsInTheDark(state);
     const type = dark ? 'unknown' : (cur.intentType ?? 'unknown') as CombatIntentType;
     const meta = INTENT_ICONS[type];
     const moveName = dark ? null : telegraphName(cur, seen);
@@ -1314,9 +1316,21 @@ function phasesIntentVM(state: CombatEncounterState, cur: CombatThreatPhase, see
     };
 }
 
-function intentVM(state: CombatEncounterState, seen: SeenDangerNames): CombatIntentVM {
+/** An intent the player cannot read: the kind UNKNOWN, no name, figure or fork. */
+function unreadIntentVM(hasNext: boolean): CombatIntentVM {
+    const meta = INTENT_ICONS.unknown;
+    const kind = { type: 'unknown' as const, icon: meta.icon, label: meta.label };
+    return {
+        ...kind, color: meta.color, description: '', moveName: null, damage: 0, debuffs: false, words: [],
+        branch: null, next: hasNext ? { ...kind, branch: null, moveName: null } : null,
+        wallMath: { projectedDamage: 0, netDamage: 0, willDeny: false, guard: 0, barrier: 0, blizzardCut: 0 },
+    };
+}
+
+function intentVM(state: CombatEncounterState, seen: SeenDangerNames, unread: boolean): CombatIntentVM {
     const cur = currentPhase(state);
-    if (cur?.enemyMove && hasEnemyPhases(state.enemy)) return phasesIntentVM(state, cur, seen);
+    if (cur?.enemyMove && hasEnemyPhases(state.enemy)) return phasesIntentVM(state, cur, seen, unread);
+    if (unread) return unreadIntentVM(!cur?.isFinalPhase && state.threatPhases[state.currentPhaseIndex + 1] !== undefined);
     const type = (cur?.intentType ?? 'pass') as CombatIntentType;
     const meta = INTENT_ICONS[type];
     const nextPhase = state.threatPhases[state.currentPhaseIndex + 1];
@@ -1339,7 +1353,7 @@ function intentVM(state: CombatEncounterState, seen: SeenDangerNames): CombatInt
     };
 }
 
-function enemyPane(state: CombatEncounterState, seen: SeenDangerNames): CombatEnemyPaneVM {
+function enemyPane(state: CombatEncounterState, seen: SeenDangerNames, unread: boolean): CombatEnemyPaneVM {
     const e = state.enemy;
     const isBoss = e.difficulty === 'boss' || e.difficulty === 'unique'
         || (e.tags ?? []).includes('boss') || (e.tags ?? []).includes('unique');
@@ -1356,14 +1370,14 @@ function enemyPane(state: CombatEncounterState, seen: SeenDangerNames): CombatEn
         hp: Math.max(0, e.health), maxHp: e.maxHealth,
         hpPct: e.maxHealth > 0 ? Math.max(0, e.health) / e.maxHealth : 0,
         effects: [...chips(e.effects), ...programChips(state), ...weatherChips(state, 'enemy'), ...enemyWordChips(state, 'enemy'), ...armedChips(state, 'enemy')],
-        intent: intentVM(state, seen),
-        holding: (state.enemyWords?.ward ?? 0) > 0 ? holdingLine(state.enemyWords?.unbroken) : null,
+        intent: intentVM(state, seen, unread),
+        holding: !unread && (state.enemyWords?.ward ?? 0) > 0 ? holdingLine(state.enemyWords?.unbroken) : null,
         stagesEntered: (state.stagesEntered ?? []).length,
         pendingDot: lethality.pendingDot,
         roundsToKill: lethality.roundsToKill,
         isLethalInFlight: lethality.isLethalInFlight,
         dangers: (e.phases ?? []).flatMap((p, i) => (i > 0 && p.danger
-            ? [{ phase: i + 1, name: seen.has(p.danger.name) ? p.danger.name : null }]
+            ? [{ phase: i + 1, name: !unread && seen.has(p.danger.name) ? p.danger.name : null }]
             : [])),
         ...(toll ? { toll } : {}),
     };
@@ -2898,14 +2912,15 @@ function dieGearRailVM(state: CombatEncounterState): CombatDieGearRailVM {
 
 // ── Entry point ──────────────────────────────────────────────────────────────
 
-/** `seen`: the foe's DANGER names the player has seen fire, so those names show. */
-export function buildCombatViewModel(state: CombatEncounterState, seen: SeenDangerNames = NO_DANGERS_SEEN): CombatViewModel {
+/** `seen`: the foe's DANGER names the player has seen fire, so those names show.
+ *  `unread`: the worn boots hide every intent (`foeUnread`). */
+export function buildCombatViewModel(state: CombatEncounterState, seen: SeenDangerNames = NO_DANGERS_SEEN, unread = false): CombatViewModel {
     const total = state.threatPhases.length;
     const idx = Math.min(state.currentPhaseIndex, total - 1);
     const dice = diceVM(state);
     return {
         phase: state.phase,
-        enemy: enemyPane(state, seen),
+        enemy: enemyPane(state, seen, unread),
         player: playerPane(state),
         dice,
         reserveRoom: (state.reserve ?? []).length < RESERVE_MAX,

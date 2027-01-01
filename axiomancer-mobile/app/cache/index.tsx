@@ -46,6 +46,7 @@ import { TREASURE_FALLING_COINS } from '@/assets/images/treasure';
 import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { BootsFind } from '@/components/exploration/BootsFind';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import { ScreenBg } from '@/components/ScreenBg';
 import { Image } from '@/lib/platform/image';
@@ -58,7 +59,6 @@ import {
 } from '@/state/presenters/cache.engine';
 import {
     CACHE_CHOICE_TAKE_LABEL,
-    CACHE_CHOICE_TITLE,
     CACHE_OUTCOME_CLAIM_LABEL,
     CACHE_OUTCOME_EYEBROW,
     cacheOutcomeCurrencyChip,
@@ -96,13 +96,16 @@ function OfferRow({ offer, first, onPress }: { offer: CacheChoiceOfferVM; first:
                 <Text style={styles.offerAction} testID={`cache-choice-action-${offer.id}`}>
                     {offer.action}
                 </Text>
+                {offer.holds !== undefined && (
+                    <Text style={styles.offerHolds} testID={`cache-choice-holds-${offer.id}`}>{offer.holds}</Text>
+                )}
             </View>
             <BrassButton
                 label={CACHE_CHOICE_TAKE_LABEL}
                 place="K-01"
                 align="center"
                 onPress={onPress}
-                accessibilityLabel={`${offer.label}. ${offer.action}`}
+                accessibilityLabel={[offer.label, offer.action, offer.holds].filter(Boolean).join('. ')}
                 style={styles.takeButton}
                 testID={`cache-choice-offer-${offer.id}`}
             />
@@ -153,9 +156,10 @@ export default function CacheScreen() {
     const styles = useStyles();
     const slice = useGameState((s) => s.cache);
     const player = useGameState((s) => s.player);
+    const boots = useGameState((s) => s.boots);
     const nodeId = useGameState((s) => s.world?.currentMap?.currentNode ?? null);
     const regionPlate = useGameState((s) => mapBackdropFor(s.world?.currentMap?.name));
-    const vm = useMemo(() => selectCacheVM({ cache: slice, player }), [slice, player]);
+    const vm = useMemo(() => selectCacheVM({ cache: slice, player, boots }), [slice, player, boots]);
     const actions = useGameActions();
     const router = useRouter();
     // Null-safe: the context is null with no SafeAreaProvider (tests, web).
@@ -207,6 +211,16 @@ export default function CacheScreen() {
                     onPress={() => actions.chooseLootCacheChoiceOffer(offer.id)}
                 />
             ))}
+            {vm.takeBoth !== null && (
+                <BrassButton
+                    label={vm.takeBoth}
+                    place="K-01"
+                    align="center"
+                    onPress={actions.takeBothLootCacheOffers}
+                    accessibilityLabel={vm.takeBoth}
+                    testID="cache-choice-both"
+                />
+            )}
         </View>
     );
 
@@ -249,14 +263,19 @@ export default function CacheScreen() {
                     </View>
                     <View style={[styles.topBar, { paddingTop: inset + 12 }]}>
                         <Text style={styles.eyebrow} testID="cache-eyebrow">
-                            {outcome ? CACHE_OUTCOME_EYEBROW : CACHE_CHOICE_TITLE}
+                            {outcome ? CACHE_OUTCOME_EYEBROW : vm.title}
                         </Text>
                         <Text style={styles.purse} testID="cache-purse">{cachePurseLine(vm.purse)}</Text>
                     </View>
                 </View>
 
                 {/* The choice is never a scroll: the scene gives way instead. */}
-                {choosing && <View style={styles.offersWrap}>{offers}</View>}
+                {choosing && (
+                    <View style={styles.offersWrap}>
+                        <BootsFind />
+                        {offers}
+                    </View>
+                )}
 
                 {!choosing && (
                 <ScrollView style={styles.scrollOuter} contentContainerStyle={styles.scroll}>
@@ -379,6 +398,13 @@ const useStyles = makeStyles((AXM) => ({
         fontSize: 14,
         lineHeight: 19,
         color: AXM.parchment,
+        marginTop: 3,
+    },
+    offerHolds: {
+        fontFamily: TYPE_ROLES.rules.fontFamily,
+        fontSize: 14,
+        lineHeight: 19,
+        color: AXM.sulfur,
         marginTop: 3,
     },
     takeButton: { width: 120 },

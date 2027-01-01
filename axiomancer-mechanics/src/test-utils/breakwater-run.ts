@@ -36,6 +36,7 @@ import { takeTravel } from '../World/MapEvents/travel';
 import { resolveMapEvent } from '../World/MapEvents/resolve-map-event';
 import type { ResolvedEvent } from '../World/MapEvents/types';
 import { BREAKWATER_CHAPTER_QUESTLINE_ID as LINE } from '../World/breakwater-chapter.questline';
+import { FRESH_VILLAGE_VISIT, restAtVillage } from '../World/Village/village.engine';
 import { walkRoadTo } from '../World/world.reducer';
 import { resolvePastScene } from './past-scene';
 import '../World/index';
@@ -194,6 +195,15 @@ export function playBreakwaterRun(): BreakwaterRun {
         return takeTravel(offered);
     };
 
+    /** Walks to a village and pays for its bed. */
+    const sleepAt = (state: GameState, nodeId: string): GameState => {
+        const { state: there, event } = arrive(state, nodeId);
+        if (event.kind !== 'village') throw new Error(`expected a village at ${nodeId}, got ${event.kind}`);
+        const slept = restAtVillage(there, FRESH_VILLAGE_VISIT);
+        if (!slept.ok) throw new Error(`no bed at ${nodeId}: ${slept.refusal}`);
+        return slept.state;
+    };
+
     // The windmill: a new game on the Breakwater, its arrival played.
     const first = resolveMapEvent(createNewGameState({ startMap: 'breakwater', characterId: CHARACTER_ROSTER[0]!.id }), seededRng(1));
     let s = resolveMapEvent(first.state, seededRng(1)).state;
@@ -218,6 +228,9 @@ export function playBreakwaterRun(): BreakwaterRun {
     // Step 3: the key to the keep gate, past the causeway elite; then step 4 taken there.
     s = arrive(s, 'bw-w4').state;
     s = fightAt(s, 'bw-w5');
+    // The causeway's elite leaves the run hurt, so it pays for two nights in the harbour town before the boss, as a player would.
+    s = sleepAt(s, 'bw-t4');
+    s = sleepAt(arrive(s, 'bw-t3').state, 'bw-t4');
     s = accept(turnIn(quest(s, 'bw-k1'), 3), 4);
 
     // The chapter boss.

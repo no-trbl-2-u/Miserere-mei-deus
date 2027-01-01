@@ -52,6 +52,7 @@ import {
     requiredRoutes,
     routePathForId,
 } from './lib/feature-map-drive.mjs'
+import { settleRestVisit } from './lib/rest-visit.mjs'
 
 const __dirname = dirname(fileURLToPath(import.meta.url))
 const MOBILE_ROOT = resolve(__dirname, '..')
@@ -226,7 +227,7 @@ async function nodeLabel(page, nodeId) {
 
 async function expectHere(page, nodeId) {
     const label = await nodeLabel(page, nodeId)
-    if (!label || !/here/.test(label)) fail(`expected to stand on ${nodeId}, its label reads "${label}"`)
+    if (!label || !/, here(?:,|$)/.test(label)) fail(`expected to stand on ${nodeId}, its label reads "${label}"`)
 }
 
 /**
@@ -239,7 +240,7 @@ async function walkBack(page, nodeId) {
     if (!label || !/a road back/.test(label)) fail(`node-${nodeId} is not a road back (label: "${label}")`)
     await page.evaluate((id) => document.querySelector(`[data-testid="node-${id}"]`).click(), nodeId)
     for (let i = 0; i < 20; i++) {
-        if (/here/.test((await nodeLabel(page, nodeId)) ?? '')) break
+        if (/, here(?:,|$)/.test((await nodeLabel(page, nodeId)) ?? '')) break
         await sleep(150)
     }
     await expectHere(page, nodeId)
@@ -269,6 +270,7 @@ async function settleOnMap(page, what) {
         if (await page.getByTestId('cutscene-advance').count()) { await playOutCutscene(page); continue }
         if (await tap(page, 'death-return-continue')) continue
         if (await tap(page, 'item-reward-confirm')) continue
+        if (await page.getByTestId('visit-panel').count()) { await settleRestVisit(page, { what, log, fail }); continue }
         if (await tap(page, 'rest-claim')) continue
     }
     fail(`${what}: never got back to the map (stuck at ${new URL(page.url()).pathname})`)

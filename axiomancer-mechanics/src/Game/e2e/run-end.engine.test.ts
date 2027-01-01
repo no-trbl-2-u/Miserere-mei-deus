@@ -31,6 +31,14 @@ function chosenRun(): GameState {
 }
 
 describe('the run-over state', () => {
+    it('a run over clears the night visitors', () => {
+        const run = { ...chosenRun(), visitors: { nights: 3 } } as GameState;
+        const over = runOverState(run);
+        expect(over.visitors).toBeUndefined();
+        // The key is spelled out so a store merging this over the old state drops it.
+        expect('visitors' in over).toBe(true);
+    });
+
     it('a death while dying gives the shell: no character, codex and rng kept, marker set', () => {
         const run = { ...chosenRun(), dying: true as const, flags: ['f'] };
         const { state, outcome } = resolveDeath(run, 'fight');
