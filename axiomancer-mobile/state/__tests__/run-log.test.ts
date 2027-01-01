@@ -313,11 +313,13 @@ describe('the fight', () => {
         walkOn(store, actions);
         const { enemy } = firstFight();
         actions.startCombat(enemy);
+        const fought = store.getState().world.currentMap.currentNode;
         actions.fleeEncounter();
         actions.endCombat('flee');
         actions.resetRun({ keepCharacter: true });
         await landed();
         expect(eventsOf('node-resolved').map((e) => e.payload.choice)).toEqual(['flee']);
+        expect(eventsOf('node-resolved').map((e) => e.payload.nodeId)).toEqual([fought]);
         expect(eventsOf('xp-gained')).toEqual([]);
     });
 

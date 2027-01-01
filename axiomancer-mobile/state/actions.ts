@@ -191,6 +191,8 @@ import { endCombatOutcome, fightRecorder } from '@/lib/fightRecorder';
 import { deckEventPoster, deckEventRunId, deckEventWhere, runDeck, type DeckEventState } from '@/lib/deckEvents';
 import {
     recordFightSettled,
+    nodeUnderfoot,
+    type NodeAt,
     recordNodeEntered,
     recordNodeResolved,
     recordProgress,
@@ -911,12 +913,14 @@ export function createAppActions(store: AppStore): AppActions {
             const questsBefore = (store.getState() as unknown as GameState).quests;
             const playerBefore = (store.getState() as unknown as GameState).player;
             const staged = Boolean(store.getState().currentEncounter);
+            const nodeAt = fledFrom.get(store);
+            fledFrom.delete(store);
             const report = store.getState().endCombat(outcome ?? 'flee');
             // A kill that completed a quest: its relic goes to the reward screen.
             if (questsBefore) offerCompletedQuestExtrasAction(store, questsBefore);
             // The run log: a staged fight ended here (a WITHDRAW; a fight the panel finished
             // was settled, and logged, by `applyHazardOutcome`).
-            if (staged) recordFightSettled(store, playerBefore, report ?? null, outcome ?? 'flee');
+            if (staged) recordFightSettled(store, playerBefore, report ?? null, outcome ?? 'flee', outcome === 'flee' || outcome === undefined ? nodeAt : undefined);
             // The play log: posts a fight the panel never finished (a WITHDRAW);
             // one it finished has already posted, so this is a no-op then.
             void fightRecorder.end(endCombatOutcome(outcome ?? 'flee'));
@@ -1883,7 +1887,12 @@ function announceFlee(store: AppStore): void {
  * pending event; the slice is cleared defensively for any path that still has
  * one, and the arrival is answered with the node left unspent. The modal teardown is the caller's (the overlay's) concern.
  */
+/** The node a withdrawal left, until the `endCombat('flee')` that follows logs it. */
+const fledFrom = new WeakMap<AppStore, NodeAt>();
+
 function fleeEncounterAction(store: AppStore): void {
+    const here = nodeUnderfoot(store);
+    if (here) fledFrom.set(store, here);
     try {
         announceFlee(store);
     } catch (error) {
