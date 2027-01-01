@@ -21,3 +21,6 @@ date: 2027-01-01
 
 - **348.9** ·
 ~~~
+
+## Footguns
+- **held-line-names-another-chunk** · a Held line whose `until:` named another spec's chunk (350.1 waiting on 349.13) held that chunk too, so both would have waited forever, with `plan-check` green (plot 350) → name only the held chunk's id in a Held line, give the other by its alias, and read `order.mjs` with both plans merged · seen 1× · last 2027-01-01 · open
