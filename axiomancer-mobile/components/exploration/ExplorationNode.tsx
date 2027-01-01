@@ -7,6 +7,8 @@ import { NodeMark } from '@/components/NodeMark';
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useTooltip } from '@/hooks/useTooltip';
+import { SlateNodeMark } from './SlateMapParts';
+import { useInks, useSlateOn, useTheme } from '@/theme/slate';
 import { MapCameraContext, MapSheetContext } from './mapSheetContext';
 import { KindToken } from './KindToken';
 import { BootsMark } from './BootsMark';
@@ -22,6 +24,8 @@ interface ExplorationNodeProps {
     onNodePress: (n: ExplorationNodeType) => void;
     /** True for the node the player has tapped but not yet confirmed. */
     isSelected: boolean;
+    /** The errand's goal: the slate look draws it in gold. */
+    isGoal?: boolean;
 }
 
 /**
@@ -74,9 +78,13 @@ export function nodeCounterScale(camera: number): number {
 
 const AnimatedTouchable = Animated.createAnimatedComponent(TouchableOpacity);
 
-export function ExplorationNode({ node: n, onNodePress, isSelected }: ExplorationNodeProps) {
+export function ExplorationNode({ node: n, onNodePress, isSelected, isGoal = false }: ExplorationNodeProps) {
     const styles = useStyles();
     const AXM = usePalette();
+    const slate = useSlateOn();
+    const theme = useTheme();
+    const stoneInks = useInks('stone');
+    const groundInks = useInks('ground');
     const tooltip = useTooltip();
     const sheet = useContext(MapSheetContext);
     const camera = useContext(MapCameraContext);
@@ -172,15 +180,17 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
                 style={[
                     styles.glyphWrap,
                     { width: size, height: size, borderRadius: size / 2 },
-                    roadBack && [styles.roadBack, { borderColor: actsAgain ? AXM.sulfur : AXM.parchment, backgroundColor: AXM.nodeBg }],
-                    isSelected && { borderColor: AXM.sulfur, borderWidth: 2, borderStyle: 'solid' as const },
+                    roadBack && [styles.roadBack, { borderColor: slate ? groundInks.words : actsAgain ? AXM.sulfur : AXM.parchment, backgroundColor: slate ? theme.stone.face : AXM.nodeBg }, slate && actsAgain && styles.roadBackActs],
+                    isSelected && { borderColor: slate ? groundInks.words : AXM.sulfur, borderWidth: 2, borderStyle: 'solid' as const },
                     n.kind === 'available' && pulseStyle,
                 ]}
             >
                 {n.bootsActs === true && (
-                    <View testID={`node-${n.id}-boots-glow`} pointerEvents="none" style={styles.bootsGlow} />
+                    <View testID={`node-${n.id}-boots-glow`} pointerEvents="none" style={[styles.bootsGlow, slate && { borderColor: groundInks.words, backgroundColor: 'transparent' }]} />
                 )}
-                {here ? (
+                {slate ? (
+                    <SlateNodeMark node={n} size={size} goal={isGoal} />
+                ) : here ? (
                     <View
                         testID={`node-${n.id}-portrait`}
                         style={[
@@ -193,15 +203,15 @@ export function ExplorationNode({ node: n, onNodePress, isSelected }: Exploratio
                 ) : (
                     <NodeMark kind={n.kind} size={NODE_SIZE} />
                 )}
-                {n.showKind === true && !here && (
+                {n.showKind === true && !here && !slate && (
                     <KindToken type={n.type} state={n.kind} size={NODE_SIZE} testID={`node-${n.id}-kind`} />
                 )}
                 {n.wornBoots !== undefined && <BootsMark boots={n.wornBoots} worn here={here} testID={`node-${n.id}-boots-worn`} />}
                 {n.leftBoots !== undefined && <BootsMark boots={n.leftBoots} worn={false} here={here} testID={`node-${n.id}-boots-left`} />}
             </Animated.View>
             {isSelected && (
-                <View style={[styles.nodeLabel, { backgroundColor: AXM.nodeBg }]}>
-                    <Text style={[styles.nodeLabelText, { color: AXM.parchment }]}>
+                <View style={[styles.nodeLabel, { backgroundColor: slate ? theme.stone.face : AXM.nodeBg }]}>
+                    <Text style={[styles.nodeLabelText, { color: slate ? stoneInks.words : AXM.parchment }]}>
                         {n.label}
                     </Text>
                 </View>
@@ -258,6 +268,8 @@ const useStyles = makeStyles((AXM) => ({
         borderWidth: 3,
         borderStyle: 'dashed',
     },
+    // Slate: a road back whose place acts again has a heavier ring, where Old colors gave it gold.
+    roadBackActs: { borderWidth: 5 },
     nodeLabel: {
         marginTop: 2,
         paddingHorizontal: 4,
