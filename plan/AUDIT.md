@@ -76,6 +76,27 @@
 
 ## Pending
 
+### [ ] [process] `paid-line.fit.engine.test.ts:33`: Rummage's longer PAID line needs four rows at 10px and drops to the 8px floor on the 375 hand; no… (PR #2543 review, 2027-01-01)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2543 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2543#issuecomment-8291208705). `axiomancer-mobile/state/presenters/__tests__/paid-line.fit.engine.test.ts:33`: [control] Rummage's longer PAID line needs four rows at 10px and drops to the 8px floor on the 375 hand; no screenshots attached and jest only runs the row estimator.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `definitions.engine.test.ts:735`: parent-tests reports the file could-not-fail: every new case also passes at the merge base, so it… (PR #2543 review, 2027-01-01)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2543 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2543#issuecomment-8291208705). `axiomancer-mechanics/src/Combat/e2e/definitions.engine.test.ts:735`: [tests] parent-tests reports the file could-not-fail: every new case also passes at the merge base, so it guards none of the reworded text.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hand.js:273`: Curse wording changed with no test beside it on a path no verify-* workflow covers. (PR #2543 review, 2027-01-01)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2543 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2543#issuecomment-8291208705). `scripts/atlas/hand.js:273`: [tests] Curse wording changed with no test beside it on a path no verify-* workflow covers.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [debt] `ADR-0004-play-log-reports.md:91`: The ADR still says node `cleared = node-resolved`; after this change a `node-resolved` with… (PR #2613 review, 2027-01-01) — closed 2027-01-01 (the ADR names the flee rule)
 - category: debt
 - impact: 5
