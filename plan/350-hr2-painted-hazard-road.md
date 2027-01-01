@@ -108,7 +108,7 @@ Each has a default. T's merge accepts the default.
 
 Measure: 8 open · 0 closed · next A9
 
-- [ ] **350.1** Painted ground under each of the seven places · M · closes A1, A2, A3 · needs — · alias: HR2a
+- [ ] **350.1** Painted ground under each of the seven places · M · closes A1, A2, A3 · needs 349.13 · alias: HR2a
 - [ ] **350.2** Painted boot prints and stone lamps in every state · M · closes A4, A5, A6 · needs 350.1 · alias: HR2b
 - [ ] **350.3** The small boots and lamps, and the drawn ones deleted · S · closes A7 · needs 350.2 · alias: HR2c
 - [ ] **350.4** T tries the painted road on a phone (attended) · S · closes A8 · needs 350.3 · alias: HR2d

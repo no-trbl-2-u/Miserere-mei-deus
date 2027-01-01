@@ -100,7 +100,6 @@ deadline; past it, or past
 
 - **347.8** · attended: T tries the boots on a phone (BT1h) · since: 2026-12-29 · until: T's word · max_age: 60d
 
-- **350.1** · held: the road wears the slate themes, so it waits for all five (HR2a) · since: 2027-01-01 · until: the other four slate themes ship (BS1m, PR #2593) · max_age: 45d
 
 - **350.4** · attended: T tries the painted hazard road on a phone (HR2d) · since: 2027-01-01 · until: T's word · max_age: 90d
 
