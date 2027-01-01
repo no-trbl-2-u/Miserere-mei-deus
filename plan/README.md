@@ -104,6 +104,8 @@ deadline; past it, or past
 
 - **350.4** · attended: T tries the painted hazard road on a phone (HR2d) · since: 2027-01-01 · until: T's word · max_age: 90d
 
+- **349.15** · attended: T tries the five themes on a phone (BS1o) · since: 2026-12-31 · until: T's word · max_age: 60d
+
 - **348.9** · attended: T meets a night visitor on a phone (NV1i) · since: 2026-12-29 · until: T's word · max_age: 60d
 
 - **341.10** · attended: T tries two hazards on a phone (HS1j) · since: 2026-12-27 · until: T's word · max_age: 60d
@@ -129,6 +131,7 @@ deadline; past it, or past
 | 347 | Dead Men's Boots: nine pairs that each bend one rule of the road | [347-bt1-dead-mens-boots.md](347-bt1-dead-mens-boots.md) | planned (T, 2026-12-29; T's merge approves) | 1 left |
 | 350 | The painted hazard road: real ground, boot prints and stone lamps | [350-hr2-painted-hazard-road.md](350-hr2-painted-hazard-road.md) | planned (T, 2027-01-01; T's merge approves) | 4 left |
 | 348 | Night visitors: someone comes while you sleep, and you answer | [348-nv1-night-visitors.md](348-nv1-night-visitors.md) | planned (T, 2026-12-29; T's merge approves) | 1 left |
+| 349 | Broken slate: one look for the whole game, in five themes the player picks | [349-bs1-broken-slate-themes.md](349-bs1-broken-slate-themes.md) | planned (T, 2026-12-31; T's merge approves) | 15 left |
 
 ## How the loop reads this folder
 
