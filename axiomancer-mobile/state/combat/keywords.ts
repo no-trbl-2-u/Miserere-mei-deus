@@ -90,13 +90,13 @@ const KEYWORD_GLOSS: Record<string, string> = {
     Discard: 'Remove a card from the hand.',
     Retrieve: 'Add a random card from the discard pile to your hand.',
     // ── Affliction ──
-    Vulnerable: 'Take extra damage equal to the percentage of VULNERABLE. On you, at most 30%.',
+    Vulnerable: 'Take extra damage equal to the percentage of VULNERABLE.',
     Shock: 'When dealt damage from DEAL, take additional damage equal to SHOCK. SHOCK is decremented by 1 each turn.',
     Leech: 'Lose VITAE equal to the stack of LEECH each turn. The opponent HEALS the amount lost and LEECH is decremented by 1.',
     Storm: 'Lose VITAE equal to STORM each turn. STORM is then incremented by 1.',
     Inferno: 'Lose VITAE equal to INFERNO at the start of the turn. INFERNO is then decremented by 1.',
     Blizzard: 'Each attack deals less damage equal to BLIZZARD. BLIZZARD is decremented by 1 each turn after its first.',
-    Frozen: 'Take double damage from the next DEAL of a card that is not grey. Triggers when BLIZZARD blocks the whole attack.',
+    Frozen: 'Take double damage from the next DEAL. Triggers when BLIZZARD blocks the whole attack.',
     Tether: 'Each SACRIFICE also damages the opponent equal to the VITAE paid. TETHER is decremented by 1 each turn.',
     // ── Answers ──
     Thorns: 'When attacked, DEAL damage equal to THORNS. THORNS is decremented by 1 each attack.',
@@ -109,7 +109,7 @@ const KEYWORD_GLOSS: Record<string, string> = {
         'The opponent HEALS equal to MERCY then increase the MERCY stack. The first MERCY sets a timer for 3 turns. '
         + 'Each turn decrement the counter. When the timer ends, DEAL damage equal to 2× the MERCY stack.',
     // ── Foe moves ──
-    Scour: 'Remove statuses from the user equal to SCOUR. BLIZZARD and MERCY stay.',
+    Scour: 'Remove statuses from the caster equal to SCOUR.',
     Brittle: "Each GUARD gained is reduced by BRITTLE. Decrement BRITTLE at the end of the opponent's turn.",
     Tangle:
         'The next cards you play cannot be FREE, equal to TANGLE. Each PAID card removes 1. '
@@ -118,11 +118,9 @@ const KEYWORD_GLOSS: Record<string, string> = {
     Barnacle:
         'Add a Barnacle to your hand. '
         + `Barnacle: SACRIFICE ${BARNACLE_SACRIFICE} or spend a body die on any card to EXILE this card.`,
-    Unbroken:
-        "If any GUARD remains after the opponent's turn, trigger the effect that follows "
-        + 'at the start of your next turn.',
+    Unbroken: "If any GUARD remains after the opponent's turn, trigger the effect that follows.",
     // ── Dice ──
-    Pip: `Adds 2 intensity, or 5 GUARD, per PIP, on grey cards only. A Reserve die gains 1 PIP each turn, up to ${RESERVE_PIP_CAP}.`,
+    Pip: `Adds 2 intensity, or 5 GUARD, per PIP. A Reserve die gains 1 PIP each turn, up to ${RESERVE_PIP_CAP}.`,
     Boon: "Powers a card of the die's color and triggers your weapon special, if you wear one.",
     Hone: 'Add a mana face to a die. Upgrade acquired at the Blacksmith.',
     Temper: 'Turn a mana face into a BOON face. Upgrade acquired at the Blacksmith.',

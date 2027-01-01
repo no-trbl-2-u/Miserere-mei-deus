@@ -134,7 +134,7 @@ function pipped(cardId: string, pips: number) {
     return playCombatCard({ ...hold(state, [cardId], []), reserve: [d], guard: 0 }, { uid: 'h0' }, true, d.id, rng);
 }
 
-describe('PIP: "Adds 2 intensity, or 5 GUARD, per PIP, on grey cards only. A Reserve die gains 1 PIP each turn, up to 2."', () => {
+describe('PIP: "Adds 2 intensity, or 5 GUARD, per PIP. A Reserve die gains 1 PIP each turn, up to 2."', () => {
     it('a Reserve die gains 1 pip each turn, up to 2', () => {
         expect(twoPips().pipsByTurn).toEqual([0, 1, 2, 2]);
     });
@@ -153,7 +153,7 @@ describe('PIP: "Adds 2 intensity, or 5 GUARD, per PIP, on grey cards only. A Res
         expect([vuln(0), vuln(2)]).toEqual([25, 29]);
     });
 
-    it('a program card ignores pips, GUARD, INFERNO and THORNS all as at 0 pips', () => {
+    it('UNTRUE: a program card ignores pips, GUARD, INFERNO and THORNS all as at 0 pips', () => {
         const dry = pipped('df-status', 0).state;
         const wet = pipped('df-status', 2);
         expect([wet.state.guard, wet.state.program!.el.infFoe, wet.state.program!.spikes.thorns]).toEqual([6, 3, 3]);
@@ -162,14 +162,14 @@ describe('PIP: "Adds 2 intensity, or 5 GUARD, per PIP, on grey cards only. A Res
         expect(wet.state.reserve).toEqual([]);
     });
 
-    it('a lane card (Hunker Down) gains the same GUARD at 2 pips as at 0; only the three greys have none', () => {
+    it('UNTRUE: a lane card (Hunker Down) gains the same GUARD at 2 pips as at 0; only the three greys have none', () => {
         const id = named('Hunker Down');
         expect(pipped(id, 2).state.guard).toBe(pipped(id, 0).state.guard);
         expect(cardLibrary.filter(c => !c.program).map(c => c.id)).toEqual(['grey-strike', 'grey-ward', 'grey-word']);
     });
 });
 
-describe('SCOUR: "Remove statuses from the user equal to SCOUR. BLIZZARD and MERCY stay."', () => {
+describe('SCOUR: "Remove statuses from the caster equal to SCOUR."', () => {
     const lay = (ids: string[], n: number) => {
         let s = open([word({ enemyCleanse: n })]);
         for (const id of ids) s = cast(s, id).state;
@@ -188,7 +188,7 @@ describe('SCOUR: "Remove statuses from the user equal to SCOUR. BLIZZARD and MER
         expect(stripped(lay(['df-inferno-3', 'df-storm-2'], 2).events)).toEqual(['INFERNO', 'STORM']);
     });
 
-    it('SCOUR 9 leaves BLIZZARD and MERCY on the foe', () => {
+    it('UNTRUE: SCOUR 9 leaves BLIZZARD and MERCY on the foe', () => {
         const r = lay(['df-blizzard-3', 'df-mercy-3'], 9);
         expect(stripped(r.events)).toEqual([]);
         expect(r.state.program!.el.blizzard).toBe(3);
@@ -204,7 +204,7 @@ describe('SCOUR: "Remove statuses from the user equal to SCOUR. BLIZZARD and MER
         expect(one.state.program!.el.infFoe).toBeGreaterThan(0);
     });
 
-    it('UNTRUE: SCOUR 9 also leaves FROZEN on the foe, which the line does not name', () => {
+    it('UNTRUE: SCOUR 9 also leaves FROZEN on the foe', () => {
         const s = round(cast(open([HIT(5), word({ enemyCleanse: 9 })]), 'df-blizzard-40').state).state;
         expect(s.program!.el.frozen).toBe(true);
         const r = resolveThreatPhase(s, rng);
@@ -219,7 +219,7 @@ describe('SCOUR: "Remove statuses from the user equal to SCOUR. BLIZZARD and MER
     });
 });
 
-describe('FROZEN: "Take double damage from the next DEAL of a card that is not grey. Triggers when BLIZZARD blocks the whole attack."', () => {
+describe('FROZEN: "Take double damage from the next DEAL. Triggers when BLIZZARD blocks the whole attack."', () => {
     /** BLIZZARD 40 against a hit of 5, then your next turn. */
     const frozen = () => {
         const r = round(cast(open([HIT(5)]), 'df-blizzard-40').state);
@@ -238,7 +238,7 @@ describe('FROZEN: "Take double damage from the next DEAL of a card that is not g
         expect(r.state.program!.el.frozen).toBe(false);
     });
 
-    it('the grey Blow, PAID or FREE, lands its plain number and leaves FROZEN up', () => {
+    it('UNTRUE: the grey Blow, PAID or FREE, lands its plain number and leaves FROZEN up', () => {
         const paid = cast(frozen().state, 'grey-strike');
         expect(dealt(paid.events)).toEqual([5]);
         expect(paid.state.program!.el.frozen).toBe(true);
@@ -248,7 +248,7 @@ describe('FROZEN: "Take double damage from the next DEAL of a card that is not g
         expect(dealt(cast(free.state, 'df-deal-8').events)).toEqual([16]);
     });
 
-    it('UNTRUE: a THORNS answer, no card\'s own DEAL, is doubled 3 to 6 and spends FROZEN first', () => {
+    it('a THORNS answer is a DEAL: it is doubled 3 to 6 and spends FROZEN', () => {
         const s = cast(cast(open([HIT(5)]), 'df-thorns-3').state, 'df-blizzard-40').state;
         const f = resolveThreatPhase(s, rng);
         expect(f.events.flatMap(e => (e.kind === 'spike-struck' ? [e.amount] : []))).toEqual([6]);
@@ -304,7 +304,7 @@ describe('TANGLE: "The next cards you play cannot be FREE, equal to TANGLE. Each
     });
 });
 
-describe('VULNERABLE: "Take extra damage equal to the percentage of VULNERABLE. On you, at most 30%."', () => {
+describe('VULNERABLE: "Take extra damage equal to the percentage of VULNERABLE."', () => {
     const laidOnYou = (moves: EnemyMove[]) => {
         let s = open(moves);
         for (let i = 0; i < moves.length - 1; i++) s = round(s).state;
@@ -321,13 +321,13 @@ describe('VULNERABLE: "Take extra damage equal to the percentage of VULNERABLE. 
         expect(laidOnYou([word({ vulnerable: { pct: 25, turns: 2 } }), HIT(20)]).hit).toEqual([25]);
     });
 
-    it('a foe-laid 50% stops at 30: a hit of 20 lands 26, not 30', () => {
+    it('UNTRUE: a foe-laid 50% stops at 30: a hit of 20 lands 26, not 30', () => {
         const r = laidOnYou([word({ vulnerable: { pct: 50, turns: 2 } }), HIT(20)]);
         expect(pct(r.s)).toBe(30);
         expect(r.hit).toEqual([26]);
     });
 
-    it('two foe-laid 25% stop at 30 too, while the foe takes a card\'s 75 in full', () => {
+    it('UNTRUE: two foe-laid 25% stop at 30 too, while the foe takes a card\'s 75 in full', () => {
         const v = word({ vulnerable: { pct: 25, turns: 3 } });
         const r = laidOnYou([v, v, HIT(20)]);
         expect(pct(r.s)).toBe(30);
@@ -350,7 +350,7 @@ describe('TEMPER: "Turn a mana face into a BOON face. Upgrade acquired at the Bl
     });
 });
 
-describe('UNBROKEN: "If any GUARD remains after the opponent\'s turn, trigger the effect that follows at the start of your next turn."', () => {
+describe('UNBROKEN: "If any GUARD remains after the opponent\'s turn, trigger the effect that follows."', () => {
     const brace = () => open([word({ kind: 'defend', ward: 8, unbroken: { damage: 9 } })]);
     const armed = () => round(brace()).state;
 
@@ -362,7 +362,7 @@ describe('UNBROKEN: "If any GUARD remains after the opponent\'s turn, trigger th
         expect([...taken(a.startEvents), ...taken(b.startEvents)]).toEqual([]);
     });
 
-    it('GUARD left after your turn pays at the start of your next turn, not at the foe\'s turn', () => {
+    it('UNTRUE: GUARD left after your turn pays one whole foe turn later, at the start of your next turn', () => {
         const a = resolveThreatPhase(armed(), rng);
         expect(taken(a.events)).toEqual([]);
         expect(a.state.enemyWords!.unbrokenHeld).toBeDefined();
