@@ -76,6 +76,13 @@
 
 ## Pending
 
+### [ ] [process] `reports.ts:654`: The coverage SQL counts every `node-resolved` as `went` whatever its `choice`. (PR #2612 review, 2027-01-01)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2612 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2612#issuecomment-8279990551). `backend/src/reports.ts:654`: [control] The coverage SQL counts every `node-resolved` as `went` whatever its `choice`. A flee is now logged against the fled node, so that node counts as `cleared` in the coverage report although it was left unspent. Before, the flee was credited to the node the player retreated to, so the miscount moves rather than appears. Coverage needs `choice <> 'flee'`. The line is outside this diff, so it is not posted inline.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [user-issue #2598 #2599 #2600 #2601 #2602 #2603 #2604 #2605 #2606 #2607] [MED] sim break: `node-unresolved` at ten Breakwater nodes under the `cautious` persona (2027-01-01)
 - category: external-issue
 - impact: 6
