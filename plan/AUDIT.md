@@ -282,19 +282,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-30: fixed: the four walk scripts match `/, here(?:,|$)/`; `node-here-label.test.mjs` pins it
 
-### [ ] [tests] `boots-marks.test.ts:9`: Only `bootsMarks` is tested. (PR #2568 review, 2026-12-30)
+### [x] [tests] `boots-marks.test.ts:9`: Only `bootsMarks` is tested. (PR #2568 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2568 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2568#issuecomment-8225651165). `axiomancer-mobile/state/presenters/boots-marks.test.ts:9`: [tests] Only `bootsMarks` is tested. Nothing checks that `exploration.engine.ts` passes `spent` plus the current node, or that a reached source node's label carries the suffix.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: boots-marks.test.ts and far-place.FW1b.test.tsx now pin the map view model's leftBoots and the rendered label
 
-### [ ] [tests] `far-place.FW1b.test.tsx:158`: The file is `could-not-fail`, and `bare` hides the suffix from every label. (PR #2568 review, 2026-12-30)
+### [x] [tests] `far-place.FW1b.test.tsx:158`: The file is `could-not-fail`, and `bare` hides the suffix from every label. (PR #2568 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2568 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2568#issuecomment-8225651165). `axiomancer-mobile/state/e2e/far-place.FW1b.test.tsx:158`: [tests][control] The file is `could-not-fail`, and `bare` hides the suffix from every label. It also does not strip a trailing ", your boots can act here" on a node with a left pair.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: `bare` strips the worn, left-here and can-act-here clauses; the A9b test checks the rendered label
 
 ### [ ] [content] measured drift: 1 cell moved, 3393b82fd to 121dc1fcf
 - issue: #2567
@@ -318,12 +320,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-31: already fixed on main: the report line now says the test expects 2 and 4 (commit 5479f60fe)
 
-### [ ] [tests] `night-visit.NV1f.test.tsx:124`: A11 promises a chip for each change, but the test asserts only the VITAE chip and the remove-card… (PR #2557 review, 2026-12-30)
+### [x] [tests] `night-visit.NV1f.test.tsx:124`: A11 promises a chip for each change, but the test asserts only the VITAE chip and the remove-card… (PR #2557 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2557 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2557#issuecomment-8222001138). `axiomancer-mobile/state/e2e/night-visit.NV1f.test.tsx:124`: [tests] A11 promises a chip for each change, but the test asserts only the VITAE chip and the remove-card pick. The die, sale, buy, decline and upgrade-bead branches of `VisitPanel.tsx` are exercised by no test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: NV1f tests press the die, buy, decline, short-purse and upgrade-bead picks on the screen
 
 ### [ ] [tests] `PR body:A12`: The ticked line names the 375-wide fit (a Chromium check, not a test), back-button blocking… (PR #2557 review, 2026-12-30)
 - category: tests
@@ -341,12 +344,13 @@
 - next: `/iterate`: hold or bypass the node counter-scale under smoke, then run `SMOKE_RUNS=10`.
 - note 2026-12-31: looked at and left open: needs a browser and SMOKE_RUNS captures to prove the cause
 
-### [ ] [process] `run-boots.ts:53`: `holdBoots` puts the run's pair back when a visitor hands over another, but the bots still pay for… (PR #2560 review, 2026-12-30)
+### [x] [process] `run-boots.ts:53`: `holdBoots` puts the run's pair back when a visitor hands over another, but the bots still pay for… (PR #2560 review, 2026-12-30)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2560 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2560#issuecomment-8222014511). `axiomancer-mobile/sim/run-boots.ts:53`: [control] `holdBoots` puts the run's pair back when a visitor hands over another, but the bots still pay for the handed pair (`buys` is true for boots sales; `results-boots.ts` debits in the same write), so `--boots` rows spend shillings on a pair taken off at once and the report's "Shillings at end" columns carry that cost undisclosed.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: holdBoots refunds the shillings a boots sale took; run-boots.test.ts pins it
 
 ### [ ] [tests] `sim-run.mjs:64`: The new flags `--no-visitors`, `--always-sleep`, `--walked-is-done`, `--boots` and their `tuningOf`… (PR #2560 review, 2026-12-30)
 - category: tests
@@ -387,12 +391,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-30: fixed: the boots section of `docs/game-model.md` now says all nine pairs are laid and that the Quiet Boots stop night visitors (`rollRestVisit`).
 
-### [ ] [tests] `night-visit.NV1f.test.tsx:254`: The sale UI is never exercised: no mobile test calls `pickInVisit` or presses a buy or decline… (PR #2558 review, 2026-12-30)
+### [x] [tests] `night-visit.NV1f.test.tsx:254`: The sale UI is never exercised: no mobile test calls `pickInVisit` or presses a buy or decline… (PR #2558 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2558 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2558#issuecomment-8221510618). `axiomancer-mobile/state/e2e/night-visit.NV1f.test.tsx:254`: [tests] The sale UI is never exercised: no mobile test calls `pickInVisit` or presses a buy or decline control, so a wrong price label or an unwired BUY button would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: NV1f tests press BUY and NOT TODAY and check the price label
 
 ### [ ] [tests] `boots-quiet.engine.test.ts:36`: A19 says a quiet rest heals, but the test only checks `rolled.state` is unchanged; no assertion… (PR #2558 review, 2026-12-30)
 - category: tests
@@ -401,12 +406,13 @@
 - detail: MED from the `pass` verdict on #2558 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2558#issuecomment-8221510618). `axiomancer-mechanics/src/World/e2e/boots-quiet.engine.test.ts:36`: [tests] A19 says a quiet rest heals, but the test only checks `rolled.state` is unchanged; no assertion that HP rose.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `boots-map.BT1e.test.tsx:113`: The test pins the saved `boots.used` and `pendingArrival` but not that `walkPastAction` logs the… (PR #2558 review, 2026-12-30)
+### [x] [tests] `boots-map.BT1e.test.tsx:113`: The test pins the saved `boots.used` and `pendingArrival` but not that `walkPastAction` logs the… (PR #2558 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2558 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2558#issuecomment-8221510618). `axiomancer-mobile/state/e2e/boots-map.BT1e.test.tsx:113`: [tests] The test pins the saved `boots.used` and `pendingArrival` but not that `walkPastAction` logs the node; removing the log call would not fail it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: the walk-past test spies on runLogPoster.event for the node-resolved flee row
 
 ### [ ] [debt] `combat-encounter.engine.ts:1372`: Shepherd's Boots hide the `holding` line, but the "Unbroken" chip note in `effects` still prints… (PR #2556 review, 2026-12-30)
 - category: debt
@@ -414,6 +420,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2556 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2556#issuecomment-8219226341). `axiomancer-mobile/state/presenters/combat-encounter.engine.ts:1372`: [a4:seams] Shepherd's Boots hide the `holding` line, but the "Unbroken" chip note in `effects` still prints what the GUARD pays (e.g. "SHOCK 1 if GUARD holds"); the new test pins `unread.effects` equal to `read.effects`. The spec says counters and statuses still show, so this may be intended.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2027-01-01: looked at and left open: spec 347 line 51 says counters and statuses still show, so the chip note may be intended; T to say
 
 ### [x] [tests] `PR body:A12`: The ticked A12 line names only `chapelStoop.test.tsx`. (PR #2556 review, 2026-12-30)
 - category: tests
@@ -423,19 +430,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-31: fixed: DefeatScreen.test.tsx and CombatEncounterPanel.boots-line.test.tsx render defeat-boots-line from the panel
 
-### [ ] [tests] `BootsFind.test.tsx:36`: `BootsFind` is only mounted alone; its placement on the rest, cache and map screens and the… (PR #2556 review, 2026-12-30)
+### [x] [tests] `BootsFind.test.tsx:36`: `BootsFind` is only mounted alone; its placement on the rest, cache and map screens and the… (PR #2556 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2556 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2556#issuecomment-8219226341). `axiomancer-mobile/components/exploration/__tests__/BootsFind.test.tsx:36`: [tests] `BootsFind` is only mounted alone; its placement on the rest, cache and map screens and the hidden-while-an-option-is-open guard have no test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: state/e2e/boots-find-placement.test.tsx mounts the rest, cache and map screens
 
-### [ ] [finding] `smoke-routes-for.mjs:66`: The new rule names only UpgradeSign, upgrade-sign and useUpgradeClock, but `CombatCardFace` (which… (PR #2540 review, 2026-12-30)
+### [x] [finding] `smoke-routes-for.mjs:66`: The new rule names only UpgradeSign, upgrade-sign and useUpgradeClock, but `CombatCardFace` (which… (PR #2540 review, 2026-12-30)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2540 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2540#issuecomment-8213413203). `axiomancer-mobile/scripts/lib/smoke-routes-for.mjs:66`: [a2:logic][a2:seams][control] The new rule names only UpgradeSign, upgrade-sign and useUpgradeClock, but `CombatCardFace` (which draws the gold corners and the foil) lives in `CombatBoard.tsx`, which falls to the COMBAT-only rule; a local run after a CombatBoard-only edit skips `rest-upgrade` and `rest-upgrade-foil`. CI runs every route.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: CombatBoard and CombatCardFace route to combat plus the two rest-upgrade routes
 
 ### [ ] [finding] `RestVisit` lines and stale `line`: four LOWs from the night visitors (PR #2553 review, 2026-12-30)
 - category: finding
@@ -476,19 +485,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-30: fixed: c8b2af365 (348.5 follow-up, carried by 348.6).
 
-### [ ] [finding] `CombatEncounterPanel.tsx:1042`: The walk-past ask sits in the full-screen backdrop with no width cap; `BootsAskPanel` is… (PR #2551 review, 2026-12-30)
+### [x] [finding] `CombatEncounterPanel.tsx:1042`: The walk-past ask sits in the full-screen backdrop with no width cap; `BootsAskPanel` is… (PR #2551 review, 2026-12-30)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2551 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2551#issuecomment-8216708546). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1042`: [a6] The walk-past ask sits in the full-screen backdrop with no width cap; `BootsAskPanel` is `alignSelf: 'stretch'`, so at 1280 it spans about 1220px.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: the walk-past ask is capped at maxWidth 380 (combat-walk-ask)
 
-### [ ] [tests] `boots-map.BT1e.test.tsx:98`: The walk-past test calls the action directly and never renders the combat panel, so the new ask… (PR #2551 review, 2026-12-30)
+### [x] [tests] `boots-map.BT1e.test.tsx:98`: The walk-past test calls the action directly and never renders the combat panel, so the new ask… (PR #2551 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2551 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2551#issuecomment-8216708546). `axiomancer-mobile/state/e2e/boots-map.BT1e.test.tsx:98`: [tests] The walk-past test calls the action directly and never renders the combat panel, so the new ask, button and `walkAsking` state are untested; the hazard boards are covered only through `claimHazardPuzzleOutcome`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: fixed: CombatEncounterPanel.walk-past.test.tsx renders the panel and its ask
 
 ### [ ] [tests] `PR body:A11`: A11 ("asks first ... (PR #2551 review, 2026-12-30)
 - category: tests

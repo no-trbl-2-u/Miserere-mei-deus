@@ -28,6 +28,7 @@ import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { bootsAsk, walkPastAsk } from '@/state/presenters/boots.engine';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
+import { runLogPoster } from '@/lib/runLog';
 
 beforeEach(() => { jest.useFakeTimers(); });
 afterEach(() => { jest.useRealTimers(); jest.clearAllMocks(); });
@@ -104,6 +105,8 @@ describe('the Sea Boots', () => {
         const fresh = createNewGameState({ startMap: 'breakwater' });
         const adapter = createMemoryAdapter();
         const app = createAppStore({ adapter, overrides: { ...fresh, boots: sea } });
+        app.setState({ runId: 'walk-past-run' } as never);
+        const logged = jest.spyOn(runLogPoster, 'event').mockImplementation(() => undefined);
         const fight = selectExplorationViewModel(app.getState()).nodes.find((n) => n.bootsActs)!.id;
         const world = placeOnNode(fresh.world, fight);
         app.setState({ world: { ...world, currentMap: { ...world.currentMap, pendingArrival: fight } } } as never);
@@ -118,6 +121,12 @@ describe('the Sea Boots', () => {
         // Closing the game now does not give the use back.
         expect(adapter.load()?.boots?.used).toEqual(['sea:breakwater']);
         expect(adapter.load()?.world.currentMap.pendingArrival).toBeNull();
+        // The walk is logged against the node it passed, as a flee (the engine drops the fight, so nothing else logs it).
+        const resolved = logged.mock.calls.filter((c) => c[1] === 'node-resolved');
+        expect(resolved).toHaveLength(1);
+        expect(resolved[0]![0]).toBe('walk-past-run');
+        expect(resolved[0]![2]).toMatchObject({ nodeId: fight, choice: 'flee' });
+        logged.mockRestore();
     });
 });
 

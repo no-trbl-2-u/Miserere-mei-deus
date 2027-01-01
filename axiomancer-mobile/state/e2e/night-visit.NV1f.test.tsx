@@ -25,6 +25,8 @@ import { selectVisitFightOwed, selectVisitVM, type VisitVM } from '@/state/prese
 import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter, type MemoryAdapter } from '@/test-utils/memoryAdapter';
 import { settledBreakwater } from '@/test-utils/settledBreakwater';
+import { upgradeByA11yAction } from '@/test-utils/cardUpgrade';
+import { visitSaleLine } from '@/state/presenters/visit.copy';
 
 // The real visitors, and someone every night a test sleeps.
 jest.mock('../../../axiomancer-mechanics/src/World/RestVisit/restvisit.content', () => {
@@ -326,5 +328,74 @@ describe('a visitor in a village', () => {
         const again = boot(settledBreakwater(), saved);
         expect(selectVisitFightOwed(again.store.getState())).toBe(true);
         expect(again.actions.beginVisitFight()).not.toBeNull();
+    });
+});
+
+describe('the picks a visitor asks for, pressed on the screen', () => {
+    /** A run whose greeting ends on an ask of `kind`, opened on the screen and greeted. */
+    function greeted(place: 'camp' | 'village', kind: 'die' | 'sale' | 'upgrade') {
+        const n = night(place, 'greet', (r) => vmOf(r).ask?.kind === kind);
+        const run = place === 'camp' ? atCamp(n) : atVillage(n);
+        const ui = screen(run.store);
+        if (place === 'camp') act(() => run.actions.chooseRestChoiceOffer('rest'));
+        else act(() => { run.actions.restAtVillage(); });
+        press(ui, 'visit-answer-greet');
+        return { run, ui };
+    }
+
+    it('a die pick names the die, is written as a chip, and lets the visit close', () => {
+        const { run, ui } = greeted('village', 'die');
+        const ask = vmOf(run).ask;
+        if (ask?.kind !== 'die') throw new Error('no die ask');
+        expect(ui.getByTestId('visit-die')).toBeTruthy();
+        expect(ui.queryByTestId('visit-continue')).toBeNull();
+        const pick = ask.dice[0]!;
+        expect(ui.getByLabelText(`Pick the ${pick.label} die`)).toBeTruthy();
+        press(ui, `visit-die-${pick.die}`);
+        expect(ui.queryByTestId('visit-die')).toBeNull();
+        expect(chipLines(run).some((c) => c.endsWith(`${pick.label} die`))).toBe(true);
+        expect(ui.getByText(chipLines(run).find((c) => c.endsWith(`${pick.label} die`))!)).toBeTruthy();
+        expect(ui.getByTestId('visit-continue')).toBeTruthy();
+    });
+
+    it('a sale shows its name and price, and BUY takes exactly that price', () => {
+        const { run, ui } = greeted('village', 'sale');
+        const ask = vmOf(run).ask;
+        if (ask?.kind !== 'sale') throw new Error('no sale ask');
+        expect(ui.getByText(visitSaleLine(ask.name, ask.price))).toBeTruthy();
+        expect(ui.getByLabelText(`Buy ${ask.name} for ${ask.price} shillings`)).toBeTruthy();
+        press(ui, 'visit-buy');
+        expect(gs(run.store).player.currency).toBe(60 - ask.price);
+        expect(ui.queryByTestId('visit-sale')).toBeNull();
+        expect(chipLines(run).length).toBeGreaterThan(0);
+        expect(ui.getByTestId('visit-continue')).toBeTruthy();
+    });
+
+    it('NOT TODAY takes nothing and closes the offer', () => {
+        const { run, ui } = greeted('village', 'sale');
+        const before = gs(run.store).player;
+        press(ui, 'visit-decline');
+        expect(ui.queryByTestId('visit-sale')).toBeNull();
+        expect(gs(run.store).player.currency).toBe(before.currency);
+        expect(gs(run.store).player.knownCards).toEqual(before.knownCards);
+        expect(ui.getByTestId('visit-continue')).toBeTruthy();
+    });
+
+    it('BUY does nothing when the purse is short', () => {
+        const { run, ui } = greeted('village', 'sale');
+        act(() => { run.store.setState({ player: { ...gs(run.store).player, currency: 0 } } as never); });
+        expect(ui.getByLabelText(/^Buy .* shillings$/)).toBeDisabled();
+        press(ui, 'visit-buy');
+        expect(gs(run.store).player.currency).toBe(0);
+        expect(ui.getByTestId('visit-sale')).toBeTruthy();
+    });
+
+    it('an upgrade ask is answered on the beads, and reads upgraded', () => {
+        const { run, ui } = greeted('camp', 'upgrade');
+        expect(ui.getByTestId('card-upgrade-sheet')).toBeTruthy();
+        act(() => { upgradeByA11yAction(ui); });
+        expect(ui.queryByTestId('card-upgrade-sheet')).toBeNull();
+        expect(chipLines(run).some((c) => c.endsWith(' upgraded'))).toBe(true);
+        expect(ui.getByTestId('visit-continue')).toBeTruthy();
     });
 });
