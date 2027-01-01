@@ -69,7 +69,7 @@ import { equipmentEffectLine, equipmentFiredText, ironFiredText, specialFaceText
 /** The barrel doesn't re-export the union, so derive it from Card. */
 type CardSpecialMechanic = NonNullable<Card['specialMechanics']>[number];
 import { effectGlyph, GLYPH_COLORS, type StatusGlyph, type StatusGlyphKind } from '@/components/combat/statusGlyphs';
-import { keywordForEffect, keywordForVerb, keywordForMechanic, keywordGloss, keywordsInText } from '@/state/combat/keywords';
+import { keywordForEffect, keywordForVerb, keywordForMechanic, keywordGloss, keywordsInText, FOE_GUARD_GLOSS } from '@/state/combat/keywords';
 import { AXM, HUE } from '@/theme/axm';
 import {
     BARNACLE_LINE, programFreeCell, programHeadline, programLinesFor, programLifecycle, programPlayVM, programTypeTag,
@@ -2303,7 +2303,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
     });
     if (side === 'enemy') {
         return [
-            ...(w.ward > 0 ? [chip('Guard', w.ward, 0, '⛨', 'statup')] : []),
+            ...(w.ward > 0 ? [{ ...chip('Guard', w.ward, 0, '⛨', 'statup'), gloss: FOE_GUARD_GLOSS }] : []),
             ...(w.unbroken && w.ward > 0 ? [{ ...chip('Unbroken', 0, 0, '⛊', 'mark'), noBadge: true, note: unbrokenNote(w.unbroken) }] : []),
             ...counters,
         ];

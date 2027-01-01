@@ -622,7 +622,7 @@ const FACE_CONTENT_WORDS: ReadonlySet<string> = new Set([
     'spent',
     'combat', 'damage', 'dealt', 'took', 'lost', 'healed', 'played', 'missing', 'lose', 'loses',
     'card', 'cards', 'deck', 'discarded', 'debuffs', 'element', 'elements', 'attack', 'attacks', 'hit', 'time', 'bursts',
-    'sooner', 'grows', 'return', 'remove', 'move', 'swap', 'keep', 'take', 'cannot', 'random',
+    'sooner', 'grows', 'return', 'remove', 'move', 'swap', 'keep', 'take', 'cannot', 'random', 'curses', 'stay',
 ]);
 
 /** Capitalised words that are a number or an entity, not a keyword. */

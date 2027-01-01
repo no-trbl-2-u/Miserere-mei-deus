@@ -203,7 +203,7 @@ export function isProgramCard(cardId: string): boolean {
     return cardProgram(cardId) !== undefined;
 }
 
-/** A Curse: a dead card that holds a hand slot until played; it cannot be scrapped. */
+/** A Curse: a dead card that holds a hand slot until it leaves your hand; it cannot be scrapped. */
 export function isCurseCard(cardId: string): boolean {
     return getCardById(cardId)?.cardType === 'curse';
 }

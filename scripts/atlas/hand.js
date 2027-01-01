@@ -270,7 +270,7 @@ D['d-pr']=diagram('d-pr',{w:1060,h:420,label:'Change pipeline',intro:'review',no
 
 diagram('d-life',{w:1040,h:360,label:'Card lifecycle',intro:'hand',sparks:false,nodes:[
  {id:'draw',kind:'state',x:30,y:140,w:150,h:70,title:'draw pile',info:'Remaining draw order. When it empties, the discard reshuffles into it.'},
- {id:'hand',kind:'state',k2:'gold',x:260,y:140,w:150,h:70,title:'hand',desc:'refills to 5',info:'<code>COMBAT_HAND_SIZE</code> = 5. Unplayed cards stay. A Curse holds a hand slot until played and cannot be scrapped.'},
+ {id:'hand',kind:'state',k2:'gold',x:260,y:140,w:150,h:70,title:'hand',desc:'refills to 5',info:'<code>COMBAT_HAND_SIZE</code> = 5. Unplayed cards stay. A Curse holds a hand slot until it leaves your hand and cannot be scrapped.'},
  {id:'discard',kind:'state',x:560,y:20,w:170,h:70,title:'discard',info:'Attack and Skill on either line, a Spell’s FREE line, scrapped cards, and random discards (Defender costs).'},
  {id:'exile',kind:'state',x:560,y:140,w:170,h:70,title:'exiled',desc:'out of combat',info:'A Spell’s PAID line, and other PAID lines marked EXILE. Rummage’s PAID line returns a random exiled card to the draw pile.'},
  {id:'inplay',kind:'state',x:560,y:260,w:170,h:70,title:'in play',desc:'Globals',info:'FREE: 3 turn starts (<code>GLOBAL_FREE_TURNS</code>). PAID: rest of combat. Each copy fires and expires on its own.'},
