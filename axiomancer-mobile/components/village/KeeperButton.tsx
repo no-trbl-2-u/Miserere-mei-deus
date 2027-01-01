@@ -25,7 +25,7 @@ export const KEEPER_RIGHT = 6;
 /** How far the keeper's head rises above the plate. */
 export const KEEPER_RISE = KEEPER_H - BRASS_BUTTON_HEIGHT;
 /** The clear margin inside the keeper's box on each side of the drawn figure. */
-export const KEEPER_AIR = 4;
+export const KEEPER_AIR = 10;
 /**
  * Room the label keeps clear at its right end: the drawn figure from the
  * plate's edge, less the plate's own 26 pt end padding.
