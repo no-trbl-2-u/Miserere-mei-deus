@@ -8,7 +8,7 @@
  * A light lies straight beside the picture it colours, after it, in the same
  * positioned parent:
  *
- *     <View style={box}><Image ... /><SlateLight screen="fight" />{the rest}</View>
+ *     <View style={box}>{the picture}<SlateLight screen="fight" />{the rest}</View>
  *
  * Never give a light a wrapper of its own: every `View` blends on its own, so a
  * wrapped light would mix with nothing and paint a flat colour over the art. For

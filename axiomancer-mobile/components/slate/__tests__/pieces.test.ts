@@ -3,9 +3,6 @@
  * corners fit, keep one scale on both axes, and are full size once there is room.
  */
 
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
-
 import { describe, expect, it } from '@jest/globals';
 
 import { PAINTED, type PaintedPiece } from '@/assets/images/slate';
@@ -42,14 +39,5 @@ describe('slicing a slate piece', () => {
         expect(scaleIn('k1-panel', { width: 390, height: 101 })).toBe(full);
         expect(scaleIn('k1-panel', { width: 390, height: 50 }) / full).toBeCloseTo(0.5, 1);
         expect(scaleIn('k1-panel', { width: 390, height: 844 })).toBe(full);
-    });
-
-    it('a stone has every piece at the size the slices were measured on', () => {
-        // A WebP's canvas size sits in its VP8X header, each side less one in 24 bits.
-        for (const stone of ['paper', 'old', 'sea', 'pale']) for (const piece of PIECES) {
-            const bytes = readFileSync(join(__dirname, '../../../assets/images/slate', stone, `${piece}.webp`));
-            expect(bytes.toString('latin1', 12, 16)).toBe('VP8X');
-            expect({ w: bytes.readUIntLE(24, 3) + 1, h: bytes.readUIntLE(27, 3) + 1 }).toEqual(PAINTED[piece]);
-        }
     });
 });

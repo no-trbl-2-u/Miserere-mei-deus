@@ -42,7 +42,6 @@ import { DEFAULT_THEME, THEMES, THEME_KEY, isThemeId, type Inks, type ScreenKind
 export type SlateRequest = ThemeId | 'on' | 'off';
 
 declare global {
-    // eslint-disable-next-line no-var
     var __AXM_SLATE__: SlateRequest | undefined;
 }
 

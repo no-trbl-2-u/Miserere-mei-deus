@@ -31,9 +31,7 @@ interface Answer {
     testID?: string;
 }
 
-const access = ({ label, onPress, disabled = false, why, accessibilityLabel, accessibilityHint, testID }: Answer) => ({
-    accessibilityRole: 'button' as const,
-    accessibilityLabel: accessibilityLabel ?? label,
+const access = ({ onPress, disabled = false, why, accessibilityHint, testID }: Answer) => ({
     accessibilityHint: (disabled && why) || accessibilityHint,
     accessibilityState: { disabled },
     disabled,
@@ -65,9 +63,9 @@ function CutBlock({ fill }: { fill: string }) {
 /** Inputs: the answer, and `size` of its words in points (EMBARK's are larger). */
 export function SlateYes({ size, style, ...answer }: Answer & { size?: number }) {
     const { gold, refused } = useTheme();
-    const { label, disabled = false, why, testID } = answer;
+    const { label, disabled = false, why, accessibilityLabel, testID } = answer;
     return (
-        <Pressable {...access(answer)} style={[styles.yes, style]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} {...access(answer)} style={[styles.yes, style]}>
             {({ pressed }) => (
                 <>
                     <CutBlock fill={disabled ? refused.fill : pressed ? gold.pressed : gold.fill} />
@@ -80,9 +78,9 @@ export function SlateYes({ size, style, ...answer }: Answer & { size?: number })
 }
 
 export function SlateNo({ style, ...answer }: Answer) {
-    const { label, disabled = false, why, testID } = answer;
+    const { label, disabled = false, why, accessibilityLabel, testID } = answer;
     return (
-        <Pressable {...access(answer)} style={({ pressed }) => [styles.no, pressed && styles.held, style]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} {...access(answer)} style={({ pressed }) => [styles.no, pressed && styles.held, style]}>
             <SlateText role="button" size={18} tone={disabled ? 'quiet' : 'words'} style={[styles.centre, !disabled && styles.underline]} numberOfLines={2}>{label}</SlateText>
             {disabled && why ? <SlateText role="chip" tone="quiet" style={styles.centre} testID={testID && `${testID}-why`}>{why}</SlateText> : null}
         </Pressable>
@@ -101,11 +99,10 @@ export function SlateRow({ detail, left, right, picked = false, style, ...answer
     picked?: boolean;
 }) {
     const { gold, stone } = useTheme();
-    const { label, disabled = false, why, testID } = answer;
+    const { label, disabled = false, why, accessibilityLabel, testID } = answer;
     const under = disabled && why ? why : detail;
-    const props = access(answer);
     return (
-        <Pressable {...props} accessibilityState={{ disabled, selected: picked }} style={({ pressed }) => [styles.rowBox, pressed && styles.held, style]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} {...access(answer)} accessibilityState={{ disabled, selected: picked }} style={({ pressed }) => [styles.rowBox, pressed && styles.held, style]}>
             <SlatePiece piece="k2-tag" scale={0.15} />
             <OnSurface surface="stone">
                 {picked ? <View pointerEvents="none" style={[styles.picked, { backgroundColor: gold.fill, borderColor: stone.bevel }]} testID={testID && `${testID}-picked`} /> : null}
