@@ -76,14 +76,14 @@
 
 ## Pending
 
-### [ ] [debt] `ADR-0004-play-log-reports.md:91`: The ADR still says node `cleared = node-resolved`; after this change a `node-resolved` with… (PR #2613 review, 2027-01-01)
+### [x] [debt] `ADR-0004-play-log-reports.md:91`: The ADR still says node `cleared = node-resolved`; after this change a `node-resolved` with… (PR #2613 review, 2027-01-01) — closed 2027-01-01 (the ADR names the flee rule)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2613 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2613#issuecomment-8281242771). `backend/docs/adr/ADR-0004-play-log-reports.md:91`: [a1:seams] The ADR still says node `cleared = node-resolved`; after this change a `node-resolved` with `choice` `flee` no longer counts, so the doc misreads. No doc update is in the PR.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `reports-runs.test.ts:46`: The `resolved()` helper always sets a string `choice`, so no fixture covers the no-`choice`… (PR #2613 review, 2027-01-01)
+### [x] [tests] `reports-runs.test.ts:46`: The `resolved()` helper always sets a string `choice`, so no fixture covers the no-`choice`… (PR #2613 review, 2027-01-01) — closed 2027-01-01 (a no-choice row is inserted straight into D1; pinned in reports-runs.test.ts)
 - category: tests
 - impact: 5
 - ease: 5
