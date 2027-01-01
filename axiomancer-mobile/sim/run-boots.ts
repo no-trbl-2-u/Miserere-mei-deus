@@ -47,15 +47,23 @@ export function bootsIdOf(value: string): BootsId {
 
 /**
  * Puts the run's pair on, and puts it back the moment a visitor hands over
- * another, so no other pair ever acts.
+ * another, so no other pair ever acts. A pair bought from a night visitor is
+ * refused in effect: the shillings the sale took in the same write are given
+ * back, so the run never pays for a pair taken off at once.
  *
  * @returns The undo: stops holding the pair.
  */
 export function holdBoots(store: AppStore, pair: BootsId): () => void {
-    const keep = (): void => {
+    const keep = (_now?: unknown, before?: unknown): void => {
         const boots = gameOf(store).boots;
         if ((boots?.worn ?? 'own') === pair) return;
-        store.setState({ boots: { left: {}, used: [], ...boots, worn: pair } } as never);
+        const patch: Record<string, unknown> = { boots: { left: {}, used: [], ...boots, worn: pair } };
+        const now = gameOf(store);
+        const was = before as GameState | undefined;
+        const bought = (now.visitors?.boots.length ?? 0) > (was?.visitors?.boots.length ?? 0);
+        const paid = (was?.player.currency ?? 0) - now.player.currency;
+        if (bought && paid > 0) patch.player = { ...now.player, currency: now.player.currency + paid };
+        store.setState(patch as never);
     };
     keep();
     return store.subscribe(keep);

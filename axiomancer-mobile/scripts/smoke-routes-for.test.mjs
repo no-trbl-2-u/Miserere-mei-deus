@@ -24,7 +24,7 @@ test('the upgrade screen and the rest site select both upgrade shots (UP1j)', ()
 })
 
 test('the gold corners and the foil select the upgrade shots and the fight', () => {
-    for (const file of ['UpgradeSign.tsx', 'upgrade-sign.engine.ts', 'useUpgradeClock.ts']) {
+    for (const file of ['UpgradeSign.tsx', 'upgrade-sign.engine.ts', 'useUpgradeClock.ts', 'CombatBoard.tsx']) {
         const { routes } = routesForPaths([`axiomancer-mobile/components/combat/encounter/${file}`], names)
         for (const id of ['rest-upgrade', 'rest-upgrade-foil', 'combat-board']) assert.ok(routes.includes(id), `${file} selects ${id}`)
     }

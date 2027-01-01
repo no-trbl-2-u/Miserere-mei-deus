@@ -62,8 +62,8 @@ export const RULES = [
     { test: /^axiomancer-mobile\/app\/devdefeat\//, routes: ['defeat-panel'] },
     { test: /^axiomancer-mobile\/app\/devspare\//, routes: ['spared-end'] },
     { test: /^axiomancer-mobile\/app\/devvictory\//, routes: ['victory-levelled', 'victory-plain'] },
-    // The gold corners and the foil: the fight's hand, and the upgrade screen's pair.
-    { test: /^axiomancer-mobile\/components\/combat\/encounter\/(UpgradeSign|upgrade-sign|useUpgradeClock)/, routes: [...COMBAT, ...UPGRADE] },
+    // The gold corners and the foil: the fight's hand (CombatCardFace lives in CombatBoard), and the upgrade screen's pair.
+    { test: /^axiomancer-mobile\/components\/combat\/encounter\/(UpgradeSign|upgrade-sign|useUpgradeClock|CombatBoard|CombatCardFace)/, routes: [...COMBAT, ...UPGRADE] },
     { test: /^axiomancer-mobile\/components\/combat\//, routes: COMBAT },
     { test: /^axiomancer-mobile\/app\/labyrinth\//, routes: ['labyrinth'] },
     { test: /^axiomancer-mobile\/components\/labyrinth\//, routes: ['labyrinth'] },

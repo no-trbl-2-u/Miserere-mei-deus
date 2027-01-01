@@ -1040,7 +1040,9 @@ export function CombatEncounterPanel({
 
             {showReveal && walkPast && walkAsking && (
                 <View style={styles.backdrop}>
-                    <BootsAskPanel ask={walkPast.ask} onUse={handleWalkPast} onBack={() => setWalkAsking(false)} />
+                    <View style={styles.walkAsk} testID="combat-walk-ask">
+                        <BootsAskPanel ask={walkPast.ask} onUse={handleWalkPast} onBack={() => setWalkAsking(false)} />
+                    </View>
                 </View>
             )}
 
@@ -1513,6 +1515,7 @@ const useStyles = makeStyles((AXM) => ({
     logScrollContent: { padding: 12, gap: 4 },
     logLine: { fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 12, lineHeight: 17 },
     backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(4,3,6,0.93)', alignItems: 'center', justifyContent: 'center', padding: 20, zIndex: 50 },
+    walkAsk: { width: '100%', maxWidth: 380 },
     modal: { width: '100%', maxWidth: 380, borderWidth: 2, backgroundColor: AXM.panelBg, padding: 18, alignItems: 'center' },
     modalTitle: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 18, color: AXM.parchment, textAlign: 'center' },
     modalSub: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 13, color: AXM.bone, textAlign: 'center', marginTop: 4, marginBottom: 14 },
