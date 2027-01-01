@@ -190,7 +190,7 @@ Flags: 26 do nothing in the empty state (1 in both states); 1 are at or under gr
 | Defender | Hedge Strike (df-e-04a) | GUARD 2, THORNS 2 | DEAL 3, GUARD 4, THORNS 2 | - | DEAL |
 | Defender | Mend the Shell (df-m-02b) | THORNS 2, HEAL 2 | HEAL 1× your GUARD and THORNS | THORNS | - |
 | Defender | Draw In (df-m-04b) | GUARD 4 | GUARD 4, keep your GUARD after the foe's turn | - | GUARD holds |
-| Defender | Rummage (df-m-07c) | RETRIEVE 1 | Return 1 random card from EXILE to your deck | RETRIEVE | unEXILE |
+| Defender | Rummage (df-m-07c) | RETRIEVE 1 | Return 1 random card from EXILE to your deck. Curses stay in EXILE | RETRIEVE | unEXILE |
 | Defender | Nettle Poke (df-m-08c) | DEAL 1, THORNS 2 | DEAL 2, THORNS 2, DRAW 1 | - | DRAW |
 | Defender | Loose the Barbs (df-m-09a) | GUARD 4 | DEAL 5, GUARD 4. If discarded, THORNS 2 | - | DEAL |
 | Merciful | Swelling Grace (mc-e-03b) | HEAL 3, DRAW 1 | 2× each HEAL this turn. EXILE | DRAW | - |

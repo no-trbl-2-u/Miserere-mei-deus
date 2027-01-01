@@ -220,7 +220,7 @@ const GREY_CURSE: Card = {
     id: CURSE_ID,
     name: 'Grey Curse',
     color: 'any',
-    description: 'A dead card that holds a hand slot until played. It cannot be scrapped.',
+    description: 'A dead card that holds a hand slot until it leaves your hand. It cannot be scrapped.',
     tier: 1, rank: 1, cardType: 'curse', targetType: 'self',
     program: {
         free: L('SACRIFICE 5', c => { c.sacrifice(5); }),
