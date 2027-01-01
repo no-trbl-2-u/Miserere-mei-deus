@@ -16,7 +16,7 @@ import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
 import { bootsIdOf, holdBoots } from './run-boots';
 import { playRun } from './run-driver';
-import { tunedPolicy } from './run-options';
+import { startTuning, tunedPolicy } from './run-options';
 
 const SEEDS = [1, 2, 3, 4];
 
@@ -73,6 +73,19 @@ describe('holdBoots: a pair a visitor sells is not paid for', () => {
         } as never);
         expect(state().boots?.worn).toBe('sea');
         expect(state().player.currency).toBe(60);
+    });
+
+    it('gives the sale back exactly under a shillings scale', () => {
+        const store = createAppStore({ adapter: createMemoryAdapter() });
+        store.setState({ player: { ...store.getState().player, currency: 60 } } as never);
+        const undo = startTuning(store, { boots: 'sea', shillings: 2 });
+        store.setState({
+            boots: { worn: 'gambler', left: {}, used: [] },
+            player: { ...store.getState().player, currency: 35 },
+            visitors: { met: [], nights: 1, villageNights: {}, boots: ['some-visitor'] },
+        } as never);
+        expect(store.getState().player.currency).toBe(60);
+        undo();
     });
 
     it('leaves a plain spend alone', () => {

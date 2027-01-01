@@ -45,6 +45,11 @@ export function bootsIdOf(value: string): BootsId {
     throw new Error(`--boots must be own or one of ${BOOTS_PAIR_IDS.join(', ')}, not '${value}'`);
 }
 
+let refunding = false;
+
+/** True while `holdBoots` writes a refund back, so a shillings scale does not count it as income. */
+export const isRefunding = (): boolean => refunding;
+
 /**
  * Puts the run's pair on, and puts it back the moment a visitor hands over
  * another, so no other pair ever acts. A pair bought from a night visitor is
@@ -63,7 +68,12 @@ export function holdBoots(store: AppStore, pair: BootsId): () => void {
         const bought = (now.visitors?.boots.length ?? 0) > (was?.visitors?.boots.length ?? 0);
         const paid = (was?.player.currency ?? 0) - now.player.currency;
         if (bought && paid > 0) patch.player = { ...now.player, currency: now.player.currency + paid };
-        store.setState(patch as never);
+        refunding = patch.player !== undefined;
+        try {
+            store.setState(patch as never);
+        } finally {
+            refunding = false;
+        }
     };
     keep();
     return store.subscribe(keep);
