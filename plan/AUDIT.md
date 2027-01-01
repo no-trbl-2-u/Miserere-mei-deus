@@ -76,6 +76,13 @@
 
 ## Pending
 
+### [ ] [user-issue #2598 #2599 #2600 #2601 #2602 #2603 #2604 #2605 #2606 #2607] [MED] sim break: `node-unresolved` at ten Breakwater nodes under the `cautious` persona (2027-01-01)
+- category: external-issue
+- impact: 6
+- ease: 4
+- detail: the nightly sim (build `167a98f6`) filed ten breaks, one shape: a Breakwater node is entered with an event and the run leaves before it resolves (in #2607, bw-w5 is entered, resolved as fight, entered again, then bw-w4 is resolved as flee). Nodes: bw-w3, bw-h1, bw-h2, bw-h3, bw-c1, bw-h7, bw-t1, bw-t2, bw-t3, bw-w5. Replay: `npm run sim:run -- --policy cautious --runs 1 --seed 2`.
+- next: `/iterate`: replay, decide whether the flee path leaves a node unresolved (engine) or the cautious policy does (sim), fix it, and name the issues in the commit body.
+
 ### [x] [finding] `run-boots.ts:65`: the refund write is seen by `multiplyShillings` as a purse rise and scaled by `--shillings`, so… (PR #2596 review, 2027-01-01) — closed 2027-01-01 (the shillings scale skips the refund write; pinned in run-boots.test.ts)
 - category: finding
 - impact: 5
