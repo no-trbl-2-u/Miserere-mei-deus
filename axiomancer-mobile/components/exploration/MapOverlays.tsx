@@ -66,7 +66,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     gestures: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         color: AXM.bone,
     },
 }));

@@ -119,6 +119,6 @@ export default function DevRoadGallery() {
 const useStyles = makeStyles((AXM) => ({
     root: { flex: 1, backgroundColor: AXM.bg },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, padding: GAP },
-    heading: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 22, color: AXM.parchment, paddingHorizontal: 16, paddingVertical: 10 },
+    heading: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 27, color: AXM.parchment, paddingHorizontal: 16, paddingVertical: 10 },
     label: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.bone },
 }));

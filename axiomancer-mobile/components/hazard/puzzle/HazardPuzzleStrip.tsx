@@ -56,7 +56,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10 },
     back: { borderWidth: 1, borderColor: AXM.ash, paddingHorizontal: 10, paddingVertical: 3 },
-    backText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.bone },
-    reserve: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 11, color: HZ.acid },
-    unlocks: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 12, color: AXM.bone },
+    backText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.bone },
+    reserve: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 13, color: HZ.acid },
+    unlocks: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 14, color: AXM.bone },
 }));

@@ -61,7 +61,7 @@ const SCENE_MAX_WIDTH = 560;
  * screen. Input: none (a constant). Output: the point size the chips share
  * with the rest of the app's description copy.
  */
-const CHIP_FONT_SIZE = 12;
+const CHIP_FONT_SIZE = 15;
 
 /** Preview chips for `choice.consequences`, so a
  *  quest-granting reply (e.g. Old Marrow's "Consider it done.") says
@@ -271,7 +271,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
         marginBottom: 8,
@@ -284,11 +284,11 @@ const useStyles = makeStyles((AXM) => ({
     },
     name: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 30,
-        lineHeight: 34,
+        fontSize: 36,
+        lineHeight: 41,
         color: AXM.parchment,
     },
-    subtitle: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 2 },
+    subtitle: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 15, color: AXM.bone, marginTop: 2 },
     speech: { marginBottom: 10 },
     speechPlain: {
         borderWidth: 1,
@@ -300,14 +300,14 @@ const useStyles = makeStyles((AXM) => ({
     speechKit: { paddingVertical: 28, paddingHorizontal: 40 },
     speechText: {
         fontFamily: TYPE_ROLES.spoken.fontFamily,
-        fontSize: 14,
-        lineHeight: 21,
+        fontSize: 16,
+        lineHeight: 24,
         color: AXM.parchment,
     },
     speechTextKit: { color: HUE.hzCardInk },
     sectionLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
         marginBottom: 6,
@@ -325,12 +325,12 @@ const useStyles = makeStyles((AXM) => ({
     },
     // Clears the brass button's drawn corners (about 16 high, 13 wide).
     replyRowKit: { paddingVertical: 20, paddingHorizontal: 20 },
-    replyMark: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 16, color: AXM.sulfur },
-    replyConfirm: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 16, color: AXM.sulfur, marginLeft: 4 },
-    replyLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 16, color: AXM.parchment, letterSpacing: TYPE_ROLES.button.letterSpacing},
+    replyMark: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 19, color: AXM.sulfur },
+    replyConfirm: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 19, color: AXM.sulfur, marginLeft: 4 },
+    replyLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 19, color: AXM.parchment, letterSpacing: TYPE_ROLES.button.letterSpacing},
     replyDesc: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         color: AXM.bone,
         marginTop: 3,
         textTransform: 'uppercase',
@@ -348,5 +348,5 @@ const useStyles = makeStyles((AXM) => ({
         paddingVertical: 1,
     },
     inactiveWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-    inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },
+    inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 18, lineHeight: 25, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },
 }));

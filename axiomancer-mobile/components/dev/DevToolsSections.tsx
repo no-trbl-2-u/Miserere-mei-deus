@@ -76,7 +76,7 @@ function LoadingFallback() {
     const AXM = usePalette();
     return (
         <View style={{ padding: 8 }} testID="dev-tools-loading">
-            <Text style={{ fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 10, color: AXM.bone }}>Loading debug tools...</Text>
+            <Text style={{ fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.bone }}>Loading debug tools...</Text>
         </View>
     );
 }
@@ -195,7 +195,7 @@ const useStyles = makeStyles((AXM) => ({
         borderBottomColor: AXM.ash,
         borderStyle: 'dashed',
     },
-    sectionLabel: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 11, color: AXM.sulfur },
-    sectionHint: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 9, color: AXM.bone, flexShrink: 1, textAlign: 'right' },
+    sectionLabel: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.sulfur },
+    sectionHint: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.bone, flexShrink: 1, textAlign: 'right' },
     sectionBody: { paddingTop: 4, paddingBottom: 6 },
 }));

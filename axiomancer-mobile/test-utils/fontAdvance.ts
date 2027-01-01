@@ -9,10 +9,10 @@ import path from 'node:path';
 
 /** Faces by the `fontFamily` string the theme uses: the package and file that ship it. */
 const FACE_FILES: Readonly<Record<string, string>> = {
-    UncialAntiqua_400Regular: '@expo-google-fonts/uncial-antiqua/400Regular/UncialAntiqua_400Regular.ttf',
-    Rosarivo_400Regular: '@expo-google-fonts/rosarivo/400Regular/Rosarivo_400Regular.ttf',
+    GrenzeGotisch_700Bold: '@expo-google-fonts/grenze-gotisch/700Bold/GrenzeGotisch_700Bold.ttf',
     Grenze_400Regular: '@expo-google-fonts/grenze/400Regular/Grenze_400Regular.ttf',
-    Fondamento_400Regular: '@expo-google-fonts/fondamento/400Regular/Fondamento_400Regular.ttf',
+    Grenze_600SemiBold: '@expo-google-fonts/grenze/600SemiBold/Grenze_600SemiBold.ttf',
+    Grenze_700Bold: '@expo-google-fonts/grenze/700Bold/Grenze_700Bold.ttf',
 };
 
 export interface Face { buf: Buffer; unitsPerEm: number; hmtx: number; metrics: number; cmap: number }

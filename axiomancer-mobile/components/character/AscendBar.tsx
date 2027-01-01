@@ -62,10 +62,10 @@ const useStyles = makeStyles((AXM) => ({
     pressed: { opacity: 0.85 },
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 19,
-        lineHeight: 26,
+        fontSize: 23,
+        lineHeight: 31,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         color: AXM.bg,
     },
-    line: { flexShrink: 1, fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.bg },
+    line: { flexShrink: 1, fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 23, color: AXM.bg },
 }));

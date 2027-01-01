@@ -38,7 +38,7 @@ export default function DevToolsScreen() {
         <ScreenBg>
             <View style={styles.headerRow}>
                 <View style={styles.headerText}>
-                    <SectionLabel size={10} color={AXM.bone}>DEVELOPER</SectionLabel>
+                    <SectionLabel color={AXM.bone}>DEVELOPER</SectionLabel>
                     <Text style={styles.title}>DEV TOOLS</Text>
                     <Text style={styles.subtitle}>
                         evidence + encounter controls — not shipped to players
@@ -84,14 +84,14 @@ const useStyles = makeStyles((AXM) => ({
     headerText: { flex: 1 },
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 22,
+        fontSize: 27,
         color: AXM.sulfur,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         marginTop: 1,
     },
     subtitle: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         color: AXM.bone,
         marginTop: 2,
     },
@@ -119,7 +119,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     linkLabel: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.bone,
     },
     body: {

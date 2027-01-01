@@ -7,11 +7,11 @@ import { CORE_FACES, LOADED_FACE_NAMES, SECONDARY_FACES } from '../fontFaces';
 
 const ROLE_IDS = [
   'title', 'eyebrow', 'sectionHead', 'narration', 'spoken', 'rules', 'button', 'chip',
-  'mapName', 'bigNumber', 'count', 'cardName', 'cardRules', 'foeName', 'entry',
+  'mapName', 'bigNumber', 'count', 'cardName', 'cardRules', 'foeName', 'entry', 'smallTitle',
 ];
 
 describe('TYPE_ROLES', () => {
-  it('holds the 15 ballot roles', () => {
+  it('holds the 16 roles', () => {
     expect(Object.keys(TYPE_ROLES).sort()).toEqual([...ROLE_IDS].sort());
   });
 
@@ -23,9 +23,18 @@ describe('TYPE_ROLES', () => {
     expect(role.letterSpacing).toBeLessThanOrEqual(0.5);
   });
 
-  it('card names are Fondamento, which has real lowercase', () => {
-    expect(TYPE_ROLES.cardName.fontFamily).toBe('Fondamento_400Regular');
-    expect(TYPE_ROLES.cardName.textTransform).toBe('none');
+  it('sets titles, section heads and foe names in Grenze Gotisch, and every other role in Grenze', () => {
+    const gothic = ['title', 'sectionHead', 'foeName'];
+    for (const [id, role] of Object.entries(TYPE_ROLES)) {
+      expect([id, role.fontFamily.split('_')[0]]).toEqual([id, gothic.includes(id) ? 'GrenzeGotisch' : 'Grenze']);
+    }
+  });
+
+  it('keeps Grenze Gotisch at 20 pt or more, and every role but the card rules at 13 pt or more', () => {
+    for (const [id, role] of Object.entries(TYPE_ROLES)) {
+      if (role.fontFamily.startsWith('GrenzeGotisch')) expect(role.fontSize).toBeGreaterThanOrEqual(20);
+      if (id !== 'cardRules') expect(role.fontSize).toBeGreaterThanOrEqual(13);
+    }
   });
 
   it('every FONTS face slot names a loaded face', () => {

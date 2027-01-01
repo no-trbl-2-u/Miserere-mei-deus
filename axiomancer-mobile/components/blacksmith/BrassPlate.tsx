@@ -76,14 +76,14 @@ const useStyles = makeStyles((AXM) => ({
     text: { alignItems: 'center' },
     label: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 18,
+        fontSize: 21,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.parchment,
         textAlign: 'center',
     },
     sub: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 12,
+        fontSize: 13,
         color: AXM.sulfur,
         marginTop: 1,
     },

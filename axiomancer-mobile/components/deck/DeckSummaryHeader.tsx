@@ -62,7 +62,7 @@ export function DeckGroupHeading({ title, count }: { title: string; count: numbe
 
 const useStyles = makeStyles((AXM) => ({
     root: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 6 },
-    title: { fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 26, lineHeight: 32, color: AXM.parchment },
+    title: { fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 28, lineHeight: 34, color: AXM.parchment },
     counts: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 4 },
     mix: { flexDirection: 'row', height: 3, gap: 2, marginTop: 10 },
     group: {
@@ -72,7 +72,7 @@ const useStyles = makeStyles((AXM) => ({
         paddingTop: 14,
         paddingBottom: 6,
     },
-    groupText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bone },
+    groupText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 16, color: AXM.bone },
     groupTitle: { width: DECK_ROW.thumb + DECK_ROW.gap },
     noDie: { flex: 1 },
     // Set in from its column's edge, so it does not read on from the group's name.

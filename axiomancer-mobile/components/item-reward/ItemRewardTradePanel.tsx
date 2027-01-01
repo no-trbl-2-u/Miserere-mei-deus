@@ -57,7 +57,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 8,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.sulfur,
         marginBottom: 4,
@@ -66,15 +66,15 @@ const useStyles = makeStyles((AXM) => ({
     // it reads in the blood register the delta panel already uses for losses.
     tradeNote: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 12,
-        lineHeight: 17,
+        fontSize: 14,
+        lineHeight: 20,
         color: AXM.blood,
         marginTop: 6,
     },
     freeNote: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 12,
-        lineHeight: 17,
+        fontSize: 14,
+        lineHeight: 20,
         color: AXM.bone,
         marginTop: 6,
     },

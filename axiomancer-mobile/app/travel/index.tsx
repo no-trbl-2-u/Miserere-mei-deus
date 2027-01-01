@@ -86,11 +86,11 @@ export default function TravelScreen() {
 const useStyles = makeStyles((AXM) => ({
     inactiveWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
     body: { paddingHorizontal: 14, paddingTop: 4, gap: 10 },
-    prompt: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.parchment, lineHeight: 19 },
+    prompt: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 15, color: AXM.parchment, lineHeight: 22 },
     question: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 24,
-        lineHeight: 28,
+        fontSize: 29,
+        lineHeight: 34,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         color: AXM.parchment,
     },

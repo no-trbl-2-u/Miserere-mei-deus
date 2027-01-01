@@ -146,18 +146,18 @@ const useStyles = makeStyles((AXM) => ({
     },
     stripNumber: {
         fontFamily: TYPE_ROLES.bigNumber.fontFamily,
-        fontSize: 22,
+        fontSize: 24,
         color: AXM.sulfur,
     },
     stripName: {
         flex: 1,
         fontFamily: TYPE_ROLES.mapName.fontFamily,
-        fontSize: 15,
+        fontSize: 17,
         color: AXM.parchment,
     },
     stripChevron: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 14,
+        fontSize: 17,
         color: AXM.bone,
     },
     body: {
@@ -171,7 +171,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     sectionLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
         marginTop: 12,
@@ -179,20 +179,20 @@ const useStyles = makeStyles((AXM) => ({
     },
     narration: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 14,
-        lineHeight: 20,
+        fontSize: 16,
+        lineHeight: 23,
         color: AXM.parchment,
     },
     riddle: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 14,
-        lineHeight: 20,
+        fontSize: 16,
+        lineHeight: 23,
         fontStyle: 'italic',
         color: AXM.sulfur,
     },
     pocketEmpty: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         color: AXM.bone,
     },
     chipRow: {
@@ -209,17 +209,17 @@ const useStyles = makeStyles((AXM) => ({
     },
     chipWord: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 13,
+        fontSize: 16,
         color: AXM.parchment,
     },
     chipSource: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         color: AXM.bone,
     },
     debtLine: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.rust,
         marginBottom: 6,
     },
@@ -239,23 +239,23 @@ const useStyles = makeStyles((AXM) => ({
     },
     hintLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
     },
     hintDesc: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.bone,
     },
     hintPrice: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 12,
+        fontSize: 13,
         color: AXM.sulfur,
     },
     hintLine: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         fontStyle: 'italic',
         color: AXM.parchment,
         marginTop: 4,
@@ -269,7 +269,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     settleButtonText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 13,
+        fontSize: 16,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.sulfur,
     },

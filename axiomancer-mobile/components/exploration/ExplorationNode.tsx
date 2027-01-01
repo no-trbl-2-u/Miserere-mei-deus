@@ -266,7 +266,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     nodeLabelText: {
         fontFamily: TYPE_ROLES.mapName.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         textTransform: 'uppercase',
     },
 }));

@@ -1,14 +1,14 @@
 {
   "generated_by": "derived",
-  "date": "2026-10-11",
+  "date": "2027-01-01",
   "tool": "scripts/build-title-assets.mjs (sharp)",
   "license": "SIL Open Font License 1.1",
-  "license_note": "The licence is the typeface's, read from LICENSE_FONT in the @expo-google-fonts/uncial-antiqua package.",
-  "artist": "Brian J. Bonislawsky DBA Astigmatic",
+  "license_note": "The licence is the typeface's, read from LICENSE_FONT in the @expo-google-fonts/grenze-gotisch package.",
+  "artist": "The Grenze Gotisch Project Authors",
   "covers": [
     "splash-icon.png"
   ],
-  "source": "The 'Miserere Mei, Deus' wordmark, set in Uncial Antiqua (the TTF in the @expo-google-fonts/uncial-antiqua package, the same face as the title screen; scripts/build-title-assets.mjs, WORDMARK_FONT).",
+  "source": "The 'Miserere Mei, Deus' wordmark, set in Grenze Gotisch (the TTF in the @expo-google-fonts/grenze-gotisch package, the same face as the title screen; scripts/build-title-assets.mjs, WORDMARK_FONT).",
   "used_by": [
     "app.json (expo-splash-screen image)"
   ]

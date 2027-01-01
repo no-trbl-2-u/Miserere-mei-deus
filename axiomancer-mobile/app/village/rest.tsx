@@ -100,15 +100,15 @@ const useStyles = makeStyles((AXM) => ({
     offer: { marginTop: 24, alignItems: 'stretch' },
     effect: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 18,
-        lineHeight: 24,
+        fontSize: 20,
+        lineHeight: 27,
         color: AXM.parchment,
         textAlign: 'center',
         textTransform: 'uppercase',
     },
     desc: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.bone,
         textAlign: 'center',
         marginTop: 4,
@@ -118,15 +118,15 @@ const useStyles = makeStyles((AXM) => ({
     // A refused rest names its reason under the plate, in the inn's reason voice.
     refusal: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 13,
-        lineHeight: 18,
+        fontSize: 15,
+        lineHeight: 21,
         color: AXM.bone,
         textAlign: 'center',
         marginTop: 6,
     },
     note: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         color: AXM.sulfur,
         textAlign: 'center',
         marginTop: 6,

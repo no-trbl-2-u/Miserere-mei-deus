@@ -117,19 +117,19 @@ const useStyles = makeStyles((AXM) => ({
     },
     label: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
     current: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.sulfur,
     },
     chevron: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.bone,
     },
     grid: {
@@ -155,14 +155,14 @@ const useStyles = makeStyles((AXM) => ({
         borderRadius: 5,
     },
     name: {
-        fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 12,
-        letterSpacing: TYPE_ROLES.title.letterSpacing,
+        fontFamily: TYPE_ROLES.smallTitle.fontFamily,
+        fontSize: 15,
+        letterSpacing: TYPE_ROLES.smallTitle.letterSpacing,
     },
     blurb: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 10,
-        lineHeight: 13,
+        fontSize: 13,
+        lineHeight: 17,
         marginTop: 2,
     },
 }));

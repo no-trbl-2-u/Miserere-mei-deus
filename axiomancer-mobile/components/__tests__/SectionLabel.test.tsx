@@ -35,10 +35,10 @@ describe('SectionLabel: children + defaults', () => {
         expect(flattenStyle(node).color).toBe(AXM.parchment);
     });
 
-    it('renders the default font size of 11 when no size prop is passed', () => {
+    it('renders the default font size of 13 when no size prop is passed', () => {
         const tree = render(<SectionLabel>X</SectionLabel>);
         const node = tree.UNSAFE_getAllByType(Text)[0];
-        expect(flattenStyle(node).fontSize).toBe(11);
+        expect(flattenStyle(node).fontSize).toBe(13);
     });
 
     it('always applies the base typographic invariants (uppercase, the eyebrow face and its tracking)', () => {

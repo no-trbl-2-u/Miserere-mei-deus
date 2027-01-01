@@ -122,8 +122,8 @@ const useStyles = makeStyles((AXM) => ({
         gap: 8,
     },
     text: {},
-    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.parchment },
-    hint: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 11, color: AXM.bone, marginTop: 2 },
+    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.parchment },
+    hint: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 2 },
     segments: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
     // Each chip starts at its own label's width and the spare room is shared: the line holds one row while the labels fit, and wraps rather than clips when a larger TEXT SIZE outgrows it.
     segmentsKit: { maxWidth: SEGMENTS_MAX_W },
@@ -162,6 +162,6 @@ const useStyles = makeStyles((AXM) => ({
     radioLabelOn: { color: AXM.sulfur },
     segmentLabelKitOn: { color: AXM.bg },
     segmentOn: { borderColor: AXM.sulfur, backgroundColor: AXM.selectFill },
-    segmentLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.bone },
+    segmentLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.bone },
     segmentLabelOn: { color: AXM.sulfur },
 }));

@@ -12,6 +12,8 @@
  */
 
 import React from 'react';
+import { CAPS_WIDTHS } from '@/state/presenters/paid-face-widths';
+import { cardNameWidth } from '@/components/combat/encounter/card-name-fit';
 import { StyleSheet, Text, View } from 'react-native';
 
 import { hazardEffectSentences, hazardSignedNumber, hazardStatPairLabel } from '@/state/presenters/hazard.engine';
@@ -141,7 +143,7 @@ function Row({
     const powered = card.poweredByDieId !== null;
     const active = bottom ? powered : !powered;
     const effectLabel = bottom ? card.poweredEffectLabel : card.freeEffectLabel;
-    const effectSize = compact ? 10 : handEffectFontSize(card.freeEffectLabel, card.poweredEffectLabel);
+    const effectSize = compact ? 12 : handEffectFontSize(card.freeEffectLabel, card.poweredEffectLabel);
     return (
         <View
             style={{
@@ -163,7 +165,7 @@ function Row({
                 {bottom ? (
                     <ManaSocket kind={card.kind} filled={powered} size={compact ? 15 : 17} pulse={!powered && card.dieAvailable} />
                 ) : (
-                    <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: compact ? 10 : 11, letterSpacing: 1, color: CARD_INK2 }}>FREE</Text>
+                    <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: compact ? 12 : 13, letterSpacing: 1, color: CARD_INK2 }}>FREE</Text>
                 )}
             </View>
             {card.utility && effectLabel !== null && (
@@ -185,12 +187,11 @@ function Row({
 /** Hand-mode name inset that keeps the last letter out from under the rarity pip. */
 const PIP_CLEAR = 9;
 
-const HAND_NAME_SIZE = 13;
+const HAND_NAME_SIZE = 14;
 /** Hand-mode text width: the 90px card less its 1.5px borders and 4px padding. */
 const HAND_TEXT_W = 90 - 3 - 8;
-/** Gothic capital width per px of font size, letter spacing included, with a little slack. */
-export const GOTHIC_CAP_EM = 0.43;
-
+/** The name's letter spacing (`styles.name`). */
+const NAME_SPACING = 0;
 /** Hand-mode name size. A multi-word name wraps at its spaces; a single word cannot, so
  *  one too long for the strip left beside the pips and a fanned neighbour shrinks to fit
  *  on one line rather than breaking mid-word ("CLIFFRUNN / ER"). Computed, not
@@ -198,19 +199,20 @@ export const GOTHIC_CAP_EM = 0.43;
 export function handNameFontSize(name: string, nameInset = 0): number {
     if (/\s/.test(name.trim())) return HAND_NAME_SIZE;
     const room = HAND_TEXT_W - PIP_CLEAR - Math.max(PIP_CLEAR, nameInset);
-    return Math.min(HAND_NAME_SIZE, Math.floor(room / (name.length * GOTHIC_CAP_EM)));
+    const spaced = name.length * NAME_SPACING;
+    return Math.min(HAND_NAME_SIZE, Math.floor((room - spaced) / cardNameWidth(name, 1)));
 }
 
-const HAND_EFFECT_SIZE = 11;
-const EFFECT_SPACING = 0.4;
+const HAND_EFFECT_SIZE = 13;
+const EFFECT_SPACING = 0;
 /** Hand-mode effect-line width: the text width less the rows box's 1px borders and the row's 6px padding. */
 const HAND_EFFECT_W = HAND_TEXT_W - 2 - 12;
 
-/** Bebas Neue advance per px of font size: capitals, digits and `-+` run 0.4, a space 0.25,
- *  and the fallback-font symbols (✕ → ◆) up to 1.0, so 0.9 leaves a little slack. */
+/** Grenze advance per px of font size: capitals and digits as the font file has them,
+ *  a space 0.17, and the fallback-font symbols (✕ → ◆) up to 1.0, so 0.9 leaves a little slack. */
 export function effectGlyphEm(ch: string): number {
-    if (ch === ' ') return 0.25;
-    return /[A-Z0-9+\-]/.test(ch) ? 0.4 : 0.9;
+    if (ch === ' ') return 0.17;
+    return CAPS_WIDTHS[ch] ?? (ch === '-' ? 0.33 : 0.9);
 }
 
 /** Hand-mode effect-line size, shared by a card's two rows so FREE and SURGE read at one
@@ -225,7 +227,7 @@ export function handEffectFontSize(...labels: (string | null)[]): number {
     return Math.min(HAND_EFFECT_SIZE, ...sizes);
 }
 
-/** Detail-mode height of a utility card's effect line (15px gothic, 2px gap). Each stat
+/** Detail-mode height of a utility card's effect line (15px type, 2px gap). Each stat
  *  section prints it on its own line, so the card grows by two of them. */
 export const DETAIL_EFFECT_LINE_H = 19;
 
@@ -286,7 +288,7 @@ export const HazardCard = React.memo(function HazardCard({
         return (
             <View style={frame}>
                 {overlays}
-                <Text numberOfLines={2} style={[styles.name, { fontSize: 12, lineHeight: 13, minHeight: 26 }]}>{card.name}</Text>
+                <Text numberOfLines={2} style={[styles.name, { fontSize: 14, lineHeight: 15, minHeight: 30 }]}>{card.name}</Text>
                 <View style={{ alignItems: 'center', marginVertical: 2 }}>
                     <CardArt kind={card.kind} size={20} />
                 </View>
@@ -326,7 +328,7 @@ export const HazardCard = React.memo(function HazardCard({
                             size={14}
                         />
                         <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
-                            <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, letterSpacing: 1.2, color: bottom ? c.dark : CARD_INK2 }}>
+                            <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, letterSpacing: 1.2, color: bottom ? c.dark : CARD_INK2 }}>
                                 {bottom ? 'MANA' : 'FREE'}
                             </Text>
                             {bottom && <ManaSocket kind={card.kind} filled={powered} size={18} />}
@@ -336,7 +338,7 @@ export const HazardCard = React.memo(function HazardCard({
                     {effectWords !== null && (
                         <Text
                             testID={`hazard-card-effect-${bottom ? 'die' : 'free'}`}
-                            style={{ fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 15, color: bottom ? c.dark : CARD_INK, marginTop: 2 }}
+                            style={{ fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 18, color: bottom ? c.dark : CARD_INK, marginTop: 2 }}
                         >
                             ⬡ {effectWords}
                         </Text>
@@ -344,12 +346,12 @@ export const HazardCard = React.memo(function HazardCard({
                     {effectText !== null && (
                         <Text
                             testID={`hazard-card-effect-text-${bottom ? 'die' : 'free'}`}
-                            style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 14, color: CARD_INK, lineHeight: 17, marginTop: 3 }}
+                            style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 15.5, color: CARD_INK, lineHeight: 19, marginTop: 3 }}
                         >
                             {effectText}
                         </Text>
                     )}
-                    <Text style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 14, color: CARD_INK, lineHeight: 17, marginTop: 3 }}>
+                    <Text style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 15.5, color: CARD_INK, lineHeight: 19, marginTop: 3 }}>
                         {card.dead
                             ? 'Dead weight. It does nothing, and nothing can power it.'
                             : bottom
@@ -366,14 +368,14 @@ export const HazardCard = React.memo(function HazardCard({
                 {overlays}
                 <View style={{ alignItems: 'center', paddingTop: 11, paddingHorizontal: 14 }}>
                     <View style={{ flexDirection: 'row', gap: 6, marginBottom: 4 }}>
-                        <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, letterSpacing: 1.5, color: HUE.white, backgroundColor: rar.c, paddingHorizontal: 7, paddingVertical: 1 }}>
+                        <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 1.5, color: HUE.white, backgroundColor: rar.c, paddingHorizontal: 7, paddingVertical: 1 }}>
                             {rar.label}
                         </Text>
-                        <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, letterSpacing: 1.5, color: c.dark, borderWidth: 1, borderColor: c.c, paddingHorizontal: 7, paddingVertical: 1 }}>
+                        <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 1.5, color: c.dark, borderWidth: 1, borderColor: c.c, paddingHorizontal: 7, paddingVertical: 1 }}>
                             {powerLabel}
                         </Text>
                     </View>
-                    <Text style={{ fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 22, lineHeight: 23, letterSpacing: 0.5, color: CARD_INK, textAlign: 'center' }}>
+                    <Text style={{ fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 26.5, lineHeight: 28, letterSpacing: 0.5, color: CARD_INK, textAlign: 'center' }}>
                         {card.name}
                     </Text>
                     <View style={{ marginVertical: 9 }}>
@@ -385,8 +387,8 @@ export const HazardCard = React.memo(function HazardCard({
                     {section(true)}
                     {card.salvageLabel !== null && (
                         <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, marginTop: 6, paddingVertical: 4, borderWidth: 1, borderStyle: 'dashed', borderColor: CARD_EDGE }}>
-                            <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, letterSpacing: 1.2, color: CARD_INK2 }}>SALVAGE</Text>
-                            <Text style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 13, color: CARD_INK }}>
+                            <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 1.2, color: CARD_INK2 }}>SALVAGE</Text>
+                            <Text style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 14.5, color: CARD_INK }}>
                                 scrap for {card.salvageLabel}
                             </Text>
                         </View>
@@ -395,13 +397,13 @@ export const HazardCard = React.memo(function HazardCard({
                         <View style={{ marginTop: 8, gap: 4 }}>
                             {card.keywords.filter(kw => kw.id !== 'salvage').map(kw => (
                                 <View key={kw.id} style={{ flexDirection: 'row', gap: 6, alignItems: 'flex-start' }}>
-                                    <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, letterSpacing: 1.2, color: CARD_INK2, minWidth: 64, paddingTop: 1 }}>{kw.name}</Text>
-                                    <Text style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 11, color: CARD_INK, flex: 1, lineHeight: 14 }}>{kw.desc}</Text>
+                                    <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, letterSpacing: 1.2, color: CARD_INK2, minWidth: 64, paddingTop: 1 }}>{kw.name}</Text>
+                                    <Text style={{ fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 12, color: CARD_INK, flex: 1, lineHeight: 15 }}>{kw.desc}</Text>
                                 </View>
                             ))}
                         </View>
                     )}
-                    <Text style={{ fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 13, color: CARD_INK2, marginTop: 8, lineHeight: 17, textAlign: 'center' }}>
+                    <Text style={{ fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 15, color: CARD_INK2, marginTop: 8, lineHeight: 20, textAlign: 'center' }}>
                         “{card.flavor}”
                     </Text>
                 </View>
@@ -412,17 +414,17 @@ export const HazardCard = React.memo(function HazardCard({
     if (mode === 'offer') {
         return (
             <View style={[frame, { paddingBottom: 6 }]}>
-                <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, letterSpacing: 1.5, color: HUE.badgeInk, backgroundColor: rar.c, textAlign: 'center', paddingVertical: 2 }}>
+                <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 1.5, color: HUE.badgeInk, backgroundColor: rar.c, textAlign: 'center', paddingVertical: 2 }}>
                     {rar.label}
                 </Text>
                 <View pointerEvents="none" style={[StyleSheet.absoluteFillObject, { backgroundColor: `${c.c}1c` }]} />
-                <Text numberOfLines={2} style={[styles.name, { fontSize: 14, lineHeight: 15, minHeight: 30, paddingTop: 4 }]}>{card.name}</Text>
+                <Text numberOfLines={2} style={[styles.name, { fontSize: 16, lineHeight: 18, minHeight: 36, paddingTop: 4 }]}>{card.name}</Text>
                 <View style={{ alignItems: 'center', marginVertical: 4 }}>
                     <CardArt kind={card.kind} size={42} />
                 </View>
                 <View style={{ alignItems: 'center', paddingBottom: 2 }}>
                     {card.utility ? (
-                        <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, letterSpacing: 0.6, color: c.dark }}>{card.freeEffectLabel}</Text>
+                        <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, letterSpacing: 0.6, color: c.dark }}>{card.freeEffectLabel}</Text>
                     ) : (
                         <StatPair force={card.powered.force} escape={card.powered.escape} size={11} />
                     )}
@@ -463,11 +465,11 @@ const styles = StyleSheet.create({
     },
     edgeStripe: { position: 'absolute', top: 0, left: 0, right: 0, height: 3 },
     name: {
-        fontFamily: TYPE_ROLES.title.fontFamily,
+        fontFamily: TYPE_ROLES.cardName.fontFamily,
         color: CARD_INK,
-        letterSpacing: 0.2,
+        letterSpacing: NAME_SPACING,
         textAlign: 'center',
-        lineHeight: 14,
+        lineHeight: 17,
     },
     rowsBox: { marginTop: 'auto', borderWidth: 1, borderColor: CARD_EDGE },
     appliedVeil: {
@@ -479,7 +481,7 @@ const styles = StyleSheet.create({
     },
     appliedTag: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 10,
+        fontSize: 12,
         letterSpacing: 1,
         color: HUE.inkBg,
         backgroundColor: HUE.hzAcid,

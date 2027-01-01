@@ -50,12 +50,12 @@ export function BootsAskPanel({ ask, onUse, onBack, backLabel = BOOTS_ASK_BACK }
 
 const useStyles = makeStyles(() => ({
     panel: { alignSelf: 'stretch', marginHorizontal: 8, marginBottom: 8, paddingHorizontal: 44, paddingVertical: 22 },
-    head: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: VELLUM_OXBLOOD, marginTop: 6 },
-    name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 16, color: VELLUM_INK },
-    body: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: INK_SOFT, marginTop: 2 },
-    cost: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 13, color: VELLUM_INK, marginTop: 2 },
+    head: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: VELLUM_OXBLOOD, marginTop: 6 },
+    name: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 19, color: VELLUM_INK },
+    body: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 14, color: INK_SOFT, marginTop: 2 },
+    cost: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 15, color: VELLUM_INK, marginTop: 2 },
     actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 10 },
     button: { minHeight: 36, minWidth: 92, paddingHorizontal: 24, paddingVertical: 8, alignItems: 'center', justifyContent: 'center' },
-    back: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: 1, color: VELLUM_INK },
-    use: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: 1, color: VELLUM_OXBLOOD },
+    back: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, letterSpacing: 1, color: VELLUM_INK },
+    use: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, letterSpacing: 1, color: VELLUM_OXBLOOD },
 }));

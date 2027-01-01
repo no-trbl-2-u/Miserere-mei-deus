@@ -47,6 +47,6 @@ const useStyles = makeStyles((AXM) => ({
         borderWidth: 1,
         borderRadius: ROWS.chips / 2,
     },
-    name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 13, lineHeight: 18, color: AXM.parchment },
-    meta: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10, lineHeight: 14, color: AXM.bone },
+    name: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment },
+    meta: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, lineHeight: 18, color: AXM.bone },
 }));

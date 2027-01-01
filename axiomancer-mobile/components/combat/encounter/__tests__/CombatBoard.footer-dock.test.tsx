@@ -146,7 +146,7 @@ describe('A4 — the footer dock', () => {
         expect(DOCK_AVATAR_INSET).toBeGreaterThan(0);
         const AXM = currentPalette();
         const vitae = StyleSheet.flatten(screen.getByTestId('combat-rail-vitae', { includeHiddenElements: true }).props.style) as { fontSize: number; color: string };
-        expect(vitae.fontSize).toBe(16);
+        expect(vitae.fontSize).toBe(18);
         expect(vitae.color).toBe(AXM.parchment);
         for (const id of ['combat-pile-deck-count', 'combat-pile-discard-count']) {
             const count = flat(id) as { fontSize: number; color: string };

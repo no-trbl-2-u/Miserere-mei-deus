@@ -2402,16 +2402,16 @@ const FREE_PILL_BAND_PAD = 12;
 const FREE_PILL_BAND_PAD_LARGE = 16;
 /** The name's sizes per face size: the ONE source for the `plateName*` styles and the band's height. */
 export const PLATE_NAME = {
-    normal: { fontSize: TYPE_ROLES.cardName.fontSize, lineHeight: 15 },
-    large: { fontSize: 20, lineHeight: 24 },
-    narrow: { fontSize: 10.5, lineHeight: 12 },
+    normal: { fontSize: TYPE_ROLES.cardName.fontSize, lineHeight: 16 },
+    large: { fontSize: 22, lineHeight: 26 },
+    narrow: { fontSize: 11.5, lineHeight: 13 },
 } as const;
 /** The name's vertical padding, each side (`plateName.paddingVertical`). */
 export const PLATE_NAME_PAD_V = 2;
 /** The smallest size a name steps down to, per face size. The narrow face (the Spoils
  *  tile) cannot hold the longest Act 1 name on one line at 10, so its floor is lower:
  *  one line wins over size there. */
-export const PLATE_NAME_FLOOR = { normal: 10, large: 10, narrow: 7 } as const;
+export const PLATE_NAME_FLOOR = { normal: 11, large: 11, narrow: 7.5 } as const;
 /** The name band's fixed height: ONE name line, the name's padding, and the pill room only
  *  when the face wears a pill (a card without one gives that room to its art). */
 export function nameBandHeight(large: boolean, narrow: boolean, hasPill = false): number {
@@ -2424,9 +2424,8 @@ export function nameBandHeight(large: boolean, narrow: boolean, hasPill = false)
 export function nameColumnWidth(width: number, large: boolean, narrow: boolean, rarityWord = ''): number {
     if (narrow) return width - 2 * 1.5 - 2 * 3;
     const chrome = 2 * 1.5 + 2 * 6 + 5 + 5;
-    // The rarity word: 10pt capitals with 1.6 of tracking (measured off a render: "COMMON" is
-    // 65 pt wide, about 11 pt a letter), a 6pt margin and the band's gap.
-    const tail = large && rarityWord ? rarityWord.length * 11.5 + 6 + 5 : 0;
+    // The rarity word: 12pt capitals, about 8 pt a letter ("COMMON" is 46 pt wide), plus, a 6pt margin and the band's gap.
+    const tail = large && rarityWord ? rarityWord.length * 8 + 6 + 5 : 0;
     return width - chrome - tail;
 }
 /** The name's font size on a face: the nominal size, stepped down until the whole name
@@ -2881,18 +2880,18 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         borderColor: 'transparent', borderRadius: 10, justifyContent: 'flex-end',
     },
     playHint: {
-        position: 'absolute', top: 8, alignSelf: 'center', fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 11,
+        position: 'absolute', top: 8, alignSelf: 'center', fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13,
         color: AXM.sulfur, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3,
     },
     stagedRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center', alignItems: 'flex-end' },
     stageHint: {
-        alignSelf: 'center', marginTop: 4, fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 12,
+        alignSelf: 'center', marginTop: 4, fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 14,
         color: AXM.bone, textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3,
     },
     // Loud-rejection reason line — the refusal,
     // said out loud where the drop just failed.
     rejectLine: {
-        alignSelf: 'center', marginTop: 4, paddingHorizontal: 10, fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 11,
+        alignSelf: 'center', marginTop: 4, paddingHorizontal: 10, fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13,
         color: AXM.blood, textAlign: 'center',
         textShadowColor: 'rgba(0,0,0,0.95)', textShadowRadius: 3,
     },
@@ -2910,18 +2909,18 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         alignItems: 'center', justifyContent: 'center',
     },
     secondSocketGlyph: { fontSize: 13, color: AXM.sulfur },
-    secondLabel: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10, color: AXM.bone },
-    secondAdds: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, color: AXM.sulfur },
+    secondLabel: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.bone },
+    secondAdds: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, color: AXM.sulfur },
     dieSocketEmpty: {
         width: 30, height: 30, borderRadius: 15, borderWidth: 1.5, borderStyle: 'dashed', borderColor: AXM.bone,
         backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center',
     },
-    dieSocketGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bone },
+    dieSocketGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 15.5, color: AXM.bone },
     applyRibbon: {
         marginTop: -2, borderWidth: 1.5, borderTopWidth: 0, borderBottomLeftRadius: 6, borderBottomRightRadius: 6,
         paddingVertical: 5, alignItems: 'center',
     },
-    applyText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing},
+    applyText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.button.letterSpacing},
 
     // One rung above `sigColumn`'s 30, so a die is never swallowed by a rune
     // (see the comment at the tray's call site). Still below the SCRAP bin at
@@ -2936,10 +2935,10 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // Drawn X/dud die — a small greyed pip, in the middle of a die's place.
     dieXSlot: { alignItems: 'center', justifyContent: 'center' },
     dieXPip: { width: 24, height: 24, borderRadius: 6, borderWidth: 1, borderColor: HUE.deadGrey, backgroundColor: 'rgba(0,0,0,0.4)', alignItems: 'center', justifyContent: 'center', opacity: 0.6, alignSelf: 'center' },
-    dieXGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, color: HUE.stoneGrey },
+    dieXGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, color: HUE.stoneGrey },
     // A die's mark is wider than a small die: it reaches past the die's place
     // on both sides, so the dice stay where the shelf expects them.
-    dieConv: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, color: AXM.bone, textAlign: 'center', marginTop: 2, marginHorizontal: -20, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3 },
+    dieConv: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone, textAlign: 'center', marginTop: 2, marginHorizontal: -20, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3 },
 
     // ── the hand dock ── (fits the 176pt hand card above the fan's 20pt bottom
     // padding and the FREE corner pill's overhang above the card tops). It does
@@ -2950,28 +2949,28 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // ── momentum chip row (shared by the chain chip's nodes + SURGED tag) ──
     wheelRow: { alignSelf: 'center', flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 3, paddingHorizontal: 10, marginBottom: 2 },
     wheelGlyph: { fontSize: 12, lineHeight: 15, textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } },
-    wheelCharged: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.button.letterSpacing, marginLeft: 7, textShadowRadius: 7, textShadowOffset: { width: 0, height: 0 } },
+    wheelCharged: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.button.letterSpacing, marginLeft: 7, textShadowRadius: 7, textShadowOffset: { width: 0, height: 0 } },
     // ── momentum chain chip ──
     chainNode: { width: 24, height: 24, borderRadius: 12, borderWidth: 2, alignItems: 'center', justifyContent: 'center' },
-    chainNext: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, marginLeft: 4 },
+    chainNext: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 15, marginLeft: 4 },
     // Bare "○ no momentum" text vanishes against the arena floor art. Give the
     // empty state the same
     // contrast-guaranteeing container the filled chain nodes get: dark alpha
     // fill + ash border. `overflow: 'hidden'` keeps the radius on Android
     // (the guardChip treatment).
     chainEmpty: {
-        fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 11, 
+        fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, 
         backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: AXM.ash,
         borderRadius: 5, paddingHorizontal: 7, paddingVertical: 2, overflow: 'hidden',
     },
-    chainBroke: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 11, textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } },
+    chainBroke: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, textShadowRadius: 6, textShadowOffset: { width: 0, height: 0 } },
     // The tap mark on the momentum chip. Quiet chrome; the chip's own colours
     // stay the loud part. It floats on the arena floor art beside the
     // readout's plate, not on it, so it carries the same contrast-guaranteeing
     // backing as the empty readout (bare, it reads ~1.5:1 against the bright
     // floor). Fixed width: `chipInfoGutter` mirrors it.
     chipInfoMark: {
-        fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, lineHeight: 14, color: AXM.bone, textAlign: 'center',
+        fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, lineHeight: 17, color: AXM.bone, textAlign: 'center',
         marginLeft: CHIP_INFO_MARK_GAP, width: CHIP_INFO_MARK_W,
         backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: AXM.ash,
         borderRadius: 5, paddingVertical: 2, overflow: 'hidden',
@@ -2998,13 +2997,13 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     greyWash: { position: 'absolute', top: GREY_REACH, left: GREY_REACH, right: GREY_REACH, bottom: GREY_REACH, backgroundColor: AXM.ash, opacity: 0.35, borderRadius: 6 },
     // The tag sits on the picture, just over the die line it is about, the card's own width.
     cardTag: { position: 'absolute', left: 0, right: 0, bottom: SMALL_LEDGER_H + 2, backgroundColor: AXM.blood, paddingVertical: 3, paddingHorizontal: 4 },
-    cardTagText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 12, lineHeight: 15, color: HUE.black, textAlign: 'center' },
+    cardTagText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13.5, lineHeight: 17, color: HUE.black, textAlign: 'center' },
     typeTag: {
         position: 'absolute', left: 0, right: 0, bottom: 0, alignItems: 'center',
         backgroundColor: 'rgba(0,0,0,0.72)', paddingVertical: 1,
     },
-    typeTagText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 8, color: AXM.sulfur },
-    typeTagTextLarge: { fontSize: 12 },
+    typeTagText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9.5, color: AXM.sulfur },
+    typeTagTextLarge: { fontSize: 14 },
     // The amount over its two buttons. The padding under the buttons is the gap
     // that keeps them clear of the APPLY ribbon.
     xRow: { marginTop: 2, paddingTop: 2, paddingBottom: 6, backgroundColor: 'rgba(0,0,0,0.65)', borderRadius: 4 },
@@ -3013,22 +3012,22 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         flex: 1, minWidth: X_STEP_MIN_W, height: X_STEP_H, alignItems: 'center', justifyContent: 'center',
         borderWidth: 1, borderColor: AXM.ash, borderRadius: 4,
     },
-    xStepGlyph: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 20, lineHeight: 24, color: AXM.sulfur },
+    xStepGlyph: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 23, lineHeight: 28, color: AXM.sulfur },
     // The middle: label then amount, centred over the buttons. `minWidth: 0`
     // lets the label shrink inside the row; the amount keeps its own width.
     xMiddle: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', minWidth: 0, paddingHorizontal: 8 },
-    xLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 10, color: AXM.parchment, flexShrink: 1, minWidth: 0, marginRight: 4 },
-    xAmount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 10, color: AXM.parchment, flexShrink: 0 },
+    xLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.parchment, flexShrink: 1, minWidth: 0, marginRight: 4 },
+    xAmount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.parchment, flexShrink: 0 },
     globalsRow: {
         flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end',
         gap: 6, paddingHorizontal: 12, paddingBottom: 4,
     },
-    globalsLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
+    globalsLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 10.5, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
     globalChip: {
         borderWidth: 1, borderRadius: 4, backgroundColor: 'rgba(0,0,0,0.7)', paddingHorizontal: 6, paddingVertical: 2,
         maxWidth: 170,
     },
-    globalChipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, letterSpacing: 0.4, color: AXM.parchment },
+    globalChipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, letterSpacing: 0.4, color: AXM.parchment },
     globalChipTurns: { color: AXM.sulfur },
 
     // ── player status strip (in-flow, above the dice; RIGHT-aligned so the
@@ -3037,7 +3036,7 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // the board clips at its edge.
     statusStrip: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', justifyContent: 'flex-end', gap: 8, paddingHorizontal: 12, paddingBottom: 6 },
     guardChip: {
-        fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, color: HUE.guardBlue, 
+        fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: HUE.guardBlue, 
         backgroundColor: 'rgba(0,0,0,0.7)', borderWidth: 1, borderColor: HUE.guardBlueEdge, borderRadius: 4,
         paddingHorizontal: 5, paddingVertical: 2, overflow: 'hidden',
     },
@@ -3084,15 +3083,15 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // name's `flex: 1`, so it can never squeeze the name on a small face
     // (it is not rendered there at all).
     plateRarityLabel: {
-        fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, 
+        fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, 
         marginLeft: 6, flexShrink: 0,
     },
     // The name draws on ONE line on every face and steps its font down to fit (`plateNameSize`
     // overrides `fontSize` inline); its explicit lineHeight makes the band's height a known quantity.
     plateName: { flex: 1, fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: TYPE_ROLES.cardName.fontSize, lineHeight: PLATE_NAME.normal.lineHeight, letterSpacing: 0, color: AXM.parchment, paddingVertical: PLATE_NAME_PAD_V },
     plateNameLarge: { ...PLATE_NAME.large },
-    // Narrow faces (< NARROW_FACE_W: the Spoils tiles): 10.5 pt nominal in a 71 pt column; the
-    // longest Act 1 name steps down to about 7.5 pt to hold one line (measured off the Fondamento font file).
+    // Narrow faces (< NARROW_FACE_W: the Spoils tiles): 11.5 pt nominal in a 71 pt column; a long
+    // name steps down to hold one line (`card-name-fit.ts`).
     plateNameNarrow: { ...PLATE_NAME.narrow },
     plateBandNarrow: { paddingHorizontal: 3, gap: 0 },
     plateRaritySpacerNarrow: { width: 0 },
@@ -3137,8 +3136,8 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // The GLOBAL plate sits in the FREE pill's place and shape, text only.
     globalPlate: { paddingHorizontal: 7 },
     globalPlateLarge: { paddingHorizontal: 11 },
-    globalPlateText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, lineHeight: 14},
-    globalPlateTextLarge: { fontSize: 17, lineHeight: 20, letterSpacing: 1.4 },
+    globalPlateText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, lineHeight: 16},
+    globalPlateTextLarge: { fontSize: 20, lineHeight: 23, letterSpacing: 1.4 },
 }));
 
 /** In-file alias read by every `const styles = useStyles()` call site. */

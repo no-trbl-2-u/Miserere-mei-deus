@@ -160,7 +160,7 @@ export function HazardHand(props: HazardHandProps) {
                 />
             </View>
             <View style={[at(fit.header), styles.header, { paddingHorizontal: 18 * s }]}>
-                <Text numberOfLines={1} style={[styles.title, { fontSize: 22 * s, lineHeight: 30 * s, color: AXM.parchment }]} testID="hazard-hand-place">{title}</Text>
+                <Text numberOfLines={1} style={[styles.title, { fontSize: 26 * s, lineHeight: 32 * s, color: AXM.parchment }]} testID="hazard-hand-place">{title}</Text>
                 <Text
                     style={{ fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 27 * s, lineHeight: 32 * s, color: clock.urgent ? AXM.blood : AXM.sulfur }}
                     accessibilityRole="timer"
@@ -189,7 +189,7 @@ export function HazardHand(props: HazardHandProps) {
                 {pile ? (
                     <Animated.View layout={slide} style={[inCards(pile), styles.pile, { gap: 8 * s }]} accessible accessibilityLabel={vm.drawLabel ?? undefined} testID="hazard-hand-pile">
                         <CardBack height={50 * s} />
-                        <Text style={{ fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 17 * s, lineHeight: 24 * s, color: AXM.parchment }}>{vm.drawLabel}</Text>
+                        <Text style={{ fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 18 * s, lineHeight: 26 * s, color: AXM.parchment }}>{vm.drawLabel}</Text>
                     </Animated.View>
                 ) : null}
             </ScrollView>
@@ -223,7 +223,7 @@ export function HazardHand(props: HazardHandProps) {
                 testID="hazard-play-button"
             >
                 {vm.met ? null : <View style={[styles.confirmLine, { borderColor: AXM.sulfur }]} />}
-                <Text style={{ fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 20 * s, lineHeight: 28 * s, color: vm.met ? HUE.hzPlate : AXM.sulfur }}>{confirmLabel}</Text>
+                <Text style={{ fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 24 * s, lineHeight: 30 * s, color: vm.met ? HUE.hzPlate : AXM.sulfur }}>{confirmLabel}</Text>
             </Pressable>
         </View>
     );

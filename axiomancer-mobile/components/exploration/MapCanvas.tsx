@@ -1324,8 +1324,8 @@ const useStyles = makeStyles((AXM) => ({
     },
     recenterGlyph: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 15,
-        lineHeight: 18,
+        fontSize: 18,
+        lineHeight: 22,
         color: AXM.bone,
     },
     edgeStrip: {

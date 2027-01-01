@@ -106,7 +106,7 @@ test('no line carries two licences, and the icons and the lettering each have th
   assert.match(icon.use, /the app icon/)
   const lettering = lines.find((l) => l.from.includes('assets/images/splash-icon.provenance.json'))
   assert.equal(lettering.licence, 'SIL Open Font License 1.1')
-  assert.match(lettering.use, /Uncial Antiqua/)
+  assert.match(lettering.use, /Grenze Gotisch/)
 })
 
 test('the theme and the fight track share one line, with the free plan in it', () => {

@@ -93,14 +93,14 @@ const useStyles = makeStyles((AXM) => ({
     },
     empty: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         fontStyle: 'italic',
         color: AXM.bone,
         padding: 20,
     },
     hint: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.bone,
         marginTop: 6,
     },

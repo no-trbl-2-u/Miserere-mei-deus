@@ -25,7 +25,7 @@ const PAPER: Readonly<Record<HazardColor, string>> = {
     gold: HUE.hzPaperGold,
 };
 /** The card's name, in the entry face at 14. */
-const NAME_SIZE = 14;
+const NAME_SIZE = 15;
 const HOLD_MS = 350;
 const VALUE_SIZE = 20;
 const EFFECT_SIZE = 14;
@@ -48,7 +48,7 @@ export interface HandCardProps {
     onHold: (uid: string) => void;
 }
 
-const FOLD_NAME_SIZE = 12;
+const FOLD_NAME_SIZE = 13;
 /** The folded line's paper, at its right end, and the room its numbers have on it. */
 const FOLD_PAPER = 57;
 const FOLD_VALUE_SIZE = 15;

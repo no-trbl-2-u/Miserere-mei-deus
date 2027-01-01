@@ -42,5 +42,5 @@ const useStyles = makeStyles((AXM) => ({
         padding: 8,
         marginBottom: 4,
     },
-    name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 13, color: AXM.parchment },
+    name: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 16, color: AXM.parchment },
 }));

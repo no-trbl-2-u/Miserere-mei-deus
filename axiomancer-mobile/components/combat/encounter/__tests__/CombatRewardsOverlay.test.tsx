@@ -71,9 +71,9 @@ describe('CombatRewardsOverlay', () => {
             return StyleSheet.flatten(line.props.style).fontSize as number;
         };
         // The vellum tile (80pt) takes the Word line to the measured floor; Blow and Ward keep the full size.
-        expect(sizeOf('grey-word')).toBe(6.5);
-        expect(sizeOf('grey-strike')).toBe(10);
-        expect(sizeOf('grey-ward')).toBe(10);
+        expect(sizeOf('grey-word')).toBe(7.5);
+        expect(sizeOf('grey-strike')).toBe(11.5);
+        expect(sizeOf('grey-ward')).toBe(11.5);
     });
 
     describe('a Word face by width', () => {
@@ -90,10 +90,10 @@ describe('CombatRewardsOverlay', () => {
         };
 
         it.each([
-            [100, 7.5],
-            [92, 6.5],
-            [112, 8.5],
-            [120, 10],
+            [100, 10.5],
+            [92, 9],
+            [112, 11.5],
+            [120, 11.5],
         ])('the %ipx face prints "VULNERABLE 25% for 2 turns" at %ipx', (width, size) => {
             const line = paidLine(width);
             expect(StyleSheet.flatten(line.props.style).fontSize).toBe(size);

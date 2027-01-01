@@ -125,7 +125,7 @@ const useStyles = makeStyles((AXM) => ({
     text: { flex: 1 },
     label: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 18,
+        fontSize: 21,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
     },
@@ -133,14 +133,14 @@ const useStyles = makeStyles((AXM) => ({
     labelDanger: { color: AXM.blood },
     hint: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.bone,
         marginTop: 2,
     },
     hintPrimary: { color: AXM.bg, opacity: 0.75 },
     chevron: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 22,
+        fontSize: 26,
         color: AXM.bone,
         marginLeft: 10,
     },

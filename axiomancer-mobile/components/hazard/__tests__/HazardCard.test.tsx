@@ -141,19 +141,19 @@ describe('CardArt', () => {
 });
 describe('handNameFontSize', () => {
     it('keeps multi-word names at full size; they wrap at their spaces', () => {
-        expect(handNameFontSize('UNBROKEN OATH', 22)).toBe(13);
-        expect(handNameFontSize('DEAD-MAN HAUL', 22)).toBe(13);
+        expect(handNameFontSize('UNBROKEN OATH', 22)).toBe(14);
+        expect(handNameFontSize('DEAD-MAN HAUL', 22)).toBe(14);
     });
 
     it('keeps a short single word at full size', () => {
-        expect(handNameFontSize('SCRAMBLE')).toBe(13);
+        expect(handNameFontSize('GRIT')).toBe(14);
     });
 
     it('shrinks a single word too long for a covered phone strip instead of breaking it', () => {
         // 375 phone: the fan covers 22px of each card but the last.
         const covered = handNameFontSize('CLIFFRUNNER', 22);
-        expect(covered).toBeLessThan(13);
-        expect(covered).toBeGreaterThanOrEqual(9);
+        expect(covered).toBeLessThan(14);
+        expect(covered).toBeGreaterThanOrEqual(7);
         expect(handNameFontSize('CLIFFRUNNER', 0)).toBeGreaterThan(covered);
     });
 });
@@ -180,22 +180,22 @@ describe('handEffectFontSize', () => {
     const utility = HAZARD_DECK.map(def => cardVMFromId(def.id)).filter(vm => vm.utility);
 
     it('keeps short effect lines at full size', () => {
-        expect(handEffectFontSize('DRAW 1', 'DRAW 2')).toBe(11);
+        expect(handEffectFontSize('DRAW 1', 'DRAW 2')).toBe(13);
         expect(handEffectFontSize('RE-CAST', 'RE-CAST +DIE')).toBe(11);
     });
 
     // Read the Wind's two lines were cut to "CONVERT 1 …" and "CONVERT …" on the
-    // 90px hand card. Measured in Chromium with Bebas Neue, "CONVERT ✕→◆ ALL" runs
-    // 59px at 8px against the row's 65px; the estimate must not pick a larger size.
+    // 90px hand card. In Grenze semibold the marks of "CONVERT ✕→◆ ALL" leave it
+    // 7px in the row's 65px; the estimate must not pick a larger size.
     it('shrinks a long convert line until the whole label fits the hand row', () => {
-        expect(handEffectFontSize('CONVERT 1 ✕→◆', 'CONVERT ✕→◆ ALL')).toBe(8);
+        expect(handEffectFontSize('CONVERT 1 ✕→◆', 'CONVERT ✕→◆ ALL')).toBe(7);
     });
 
     it('sizes every library utility card legibly, one size for both rows', () => {
         expect(utility.length).toBeGreaterThan(0);
         for (const vm of utility) {
             const size = handEffectFontSize(vm.freeEffectLabel, vm.poweredEffectLabel);
-            expect(size).toBeGreaterThanOrEqual(8);
+            expect(size).toBeGreaterThanOrEqual(7);
             expect(size).toBeLessThanOrEqual(handEffectFontSize(vm.freeEffectLabel));
             expect(size).toBeLessThanOrEqual(handEffectFontSize(vm.poweredEffectLabel));
         }

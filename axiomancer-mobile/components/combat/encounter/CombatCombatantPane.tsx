@@ -92,11 +92,11 @@ const TICK_ROW_PX = 28;
 /** The first tick row's distance from the hit, so a tick never lands on it. */
 const TICK_ROW_GAP_PX = 30;
 
-const ENEMY_NAME_SIZE = 18;
-const ENEMY_NAME_FLOOR = 11;
-const ENEMY_NAME_SPACING = 0.6;
+const ENEMY_NAME_SIZE = 24;
+const ENEMY_NAME_FLOOR = 13;
+const ENEMY_NAME_SPACING = 0.2;
 // Fixed, so a smaller name leaves the row as tall as before and the VITAE bar where it was.
-const ENEMY_NAME_LINE = 24;
+const ENEMY_NAME_LINE = 27;
 
 // ── Enemy HP bar + crest ─────────────────────────────────────────────────────
 
@@ -940,15 +940,15 @@ const useStyles = makeStyles((AXM) => ({
     crest: { position: 'absolute', top: -14, left: '50%', marginLeft: -31, width: 62, height: 70, alignItems: 'center' },
     crestInner: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', paddingBottom: 10 },
     crestHp: {
-        fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 26, lineHeight: 28, color: AXM.parchment,
+        fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 29, lineHeight: 31, color: AXM.parchment,
         textShadowColor: HUE.black, textShadowRadius: 4, textShadowOffset: { width: 0, height: 1 },
     },
-    crestMax: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 9, lineHeight: 10, color: AXM.bone, marginTop: -1 },
+    crestMax: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 13, lineHeight: 14, color: AXM.bone, marginTop: -1 },
 
     // Slim meters under the VITAE bar (the DoT kill-path foresight).
     altMeter: { marginTop: 4 },
     altMeterLabel: {
-        fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 10, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone,
+        fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone,
         textShadowColor: HUE.black, textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 },
     },
     // The payoff word rides quieter than the tally it follows.
@@ -974,8 +974,8 @@ const useStyles = makeStyles((AXM) => ({
         borderWidth: 1, borderColor: AXM.blood, backgroundColor: AXM.bg,
     },
     tollButtonRefused: { opacity: 0.55 },
-    tollLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, color: AXM.blood, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-    tollReason: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10, color: AXM.blood, marginTop: 2, maxWidth: 200 },
+    tollLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, color: AXM.blood, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
+    tollReason: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.blood, marginTop: 2, maxWidth: 200 },
 
     // Status tiles.
     // Held to its strip's width, so a full row wraps instead of running off it.
@@ -994,15 +994,15 @@ const useStyles = makeStyles((AXM) => ({
     },
     // A captioned chip sits beside its caption, the pair one item of the row.
     chipWithCaption: { flexDirection: 'row', alignItems: 'center', gap: 4, maxWidth: '100%' },
-    chipCaption: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9, letterSpacing: 0.4, flexShrink: 1 },
-    chipBadgeText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9, lineHeight: 11, color: HUE.white },
+    chipCaption: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 0.4, flexShrink: 1 },
+    chipBadgeText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, lineHeight: 16, color: HUE.white },
     // The mark tag (top-left), distinct from the stacks badge.
     chipDur: {
         position: 'absolute', left: -4, top: -6, minWidth: 14, height: 13, borderRadius: 7, flexDirection: 'row', gap: 1,
         paddingHorizontal: 2, backgroundColor: 'rgba(0,0,0,0.85)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)',
         alignItems: 'center', justifyContent: 'center',
     },
-    chipDurText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 8, lineHeight: 10, color: 'rgba(255,255,255,0.82)' },
+    chipDurText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, lineHeight: 16, color: 'rgba(255,255,255,0.82)' },
 
     // Floats.
     // The float band mirrors `sceneBand`'s geometry (no paint) so the anchor
@@ -1014,7 +1014,7 @@ const useStyles = makeStyles((AXM) => ({
     playerFloatLayer: { position: 'absolute', top: -26, left: 0, right: 0, alignItems: 'center', zIndex: 20 },
     floatNum: { position: 'absolute', top: 0, alignItems: 'center' },
     floatNumText: {
-        fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 24, 
+        fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 27, 
         textShadowColor: HUE.black, textShadowRadius: 5, textShadowOffset: { width: 0, height: 1 },
     },
 
@@ -1028,5 +1028,5 @@ const useStyles = makeStyles((AXM) => ({
     },
     medallionFlash: { ...StyleSheet.absoluteFillObject, backgroundColor: HUE.damageRed },
     contactSlash: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', zIndex: 6 },
-    contactSlashText: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 34, color: HUE.white, textShadowColor: HUE.damageRed, textShadowRadius: 6 },
+    contactSlashText: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 41, color: HUE.white, textShadowColor: HUE.damageRed, textShadowRadius: 6 },
 }));

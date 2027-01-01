@@ -70,9 +70,9 @@ describe('a PAID line with a timer prints it', () => {
 });
 
 describe('the hand card holds a REFLECT line with its turns', () => {
-    it('Riposte stands a fourth row instead of cutting its last words', () => {
+    it('Riposte prints its turns in the three rows every card has', () => {
         draw(idOf('Riposte'));
-        expect(paid()).toHaveProp('numberOfLines', 4);
+        expect(paid()).toHaveProp('numberOfLines', 3);
     });
 
     it('a line with no REFLECT timer keeps three rows', () => {

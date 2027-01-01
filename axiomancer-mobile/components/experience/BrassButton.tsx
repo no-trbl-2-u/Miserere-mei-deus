@@ -103,7 +103,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     // The plate's corner ornaments eat room at each end, so the words keep
     // clear of them. No border: the art is the frame.
-    rootKit: { paddingHorizontal: 30, paddingVertical: 8, backgroundColor: 'transparent' },
+    rootKit: { paddingHorizontal: 26, paddingVertical: 8, backgroundColor: 'transparent' },
     rootPlain: {
         paddingHorizontal: 14,
         paddingVertical: 8,
@@ -118,13 +118,13 @@ const useStyles = makeStyles((AXM) => ({
     textCenter: { alignItems: 'center' },
     label: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 18,
+        fontSize: 21,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
     },
     detail: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 12,
+        fontSize: 13,
         color: AXM.sulfur,
         marginTop: 1,
     },

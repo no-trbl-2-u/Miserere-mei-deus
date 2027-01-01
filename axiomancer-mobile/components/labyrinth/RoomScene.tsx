@@ -286,7 +286,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     displayText: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 22,
+        fontSize: 27,
         color: AXM.bg,
     },
     doorWrap: {
@@ -304,7 +304,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     plaqueText: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 14,
+        fontSize: 16,
         color: AXM.parchment,
     },
     doorImageBox: {
@@ -345,7 +345,7 @@ const useStyles = makeStyles((AXM) => ({
         position: 'absolute',
         bottom: 26,
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         color: AXM.blood,
         backgroundColor: AXM.parchment,
         paddingHorizontal: 2,
@@ -375,8 +375,8 @@ const useStyles = makeStyles((AXM) => ({
     poiLabel: {
         marginTop: 3,
         fontFamily: TYPE_ROLES.mapName.fontFamily,
-        fontSize: 11,
-        lineHeight: 13,
+        fontSize: 13,
+        lineHeight: 15,
         textAlign: 'center',
         color: AXM.bg,
         backgroundColor: AXM.parchment,

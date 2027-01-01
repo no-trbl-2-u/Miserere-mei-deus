@@ -86,13 +86,13 @@ const useStyles = makeStyles((AXM) => ({
     },
     heading: {
         fontFamily: TYPE_ROLES.sectionHead.fontFamily,
-        fontSize: 22,
+        fontSize: 27,
         color: AXM.parchment,
         marginBottom: 8,
     },
     actTitle: {
         fontFamily: TYPE_ROLES.mapName.fontFamily,
-        fontSize: 17,
+        fontSize: 20,
         color: AXM.bone,
         marginVertical: 10,
         textAlign: 'center',
@@ -104,7 +104,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     label: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.ash,
     },

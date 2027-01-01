@@ -78,7 +78,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                 <KitHeader variant={variant}>{text}</KitHeader>
             </>
         ) : (
-            <SectionLabel size={10} color={AXM.sulfur} style={divider !== undefined || variant !== undefined ? styles.sectionGap : undefined}>{text}</SectionLabel>
+            <SectionLabel color={AXM.sulfur} style={divider !== undefined || variant !== undefined ? styles.sectionGap : undefined}>{text}</SectionLabel>
         );
 
     const [confirmReset, setConfirmReset] = useState(false);
@@ -96,7 +96,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
         <ScreenBg>
             <View style={styles.headerRow}>
                 <View style={styles.headerText}>
-                    <SectionLabel size={10} color={AXM.bone}>{SETTINGS_COPY.eyebrow}</SectionLabel>
+                    <SectionLabel color={AXM.bone}>{SETTINGS_COPY.eyebrow}</SectionLabel>
                     <Text style={styles.title}>{SETTINGS_COPY.title}</Text>
                     <Text style={styles.subtitle}>{SETTINGS_COPY.subtitle}</Text>
                 </View>
@@ -284,8 +284,8 @@ const useStyles = makeStyles((AXM) => ({
         paddingBottom: 6,
     },
     headerText: { flex: 1 },
-    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 22, color: AXM.sulfur, letterSpacing: TYPE_ROLES.title.letterSpacing, marginTop: 1 },
-    subtitle: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: AXM.bone, marginTop: 2 },
+    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 27, color: AXM.sulfur, letterSpacing: TYPE_ROLES.title.letterSpacing, marginTop: 1 },
+    subtitle: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 14, color: AXM.bone, marginTop: 2 },
     backBtn: {
         width: 40,
         height: 40,
@@ -295,8 +295,8 @@ const useStyles = makeStyles((AXM) => ({
         justifyContent: 'center',
         backgroundColor: AXM.panelBg,
     },
-    backLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 16, color: AXM.bone },
+    backLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 19, color: AXM.bone },
     body: { paddingHorizontal: 12, paddingTop: 6, gap: 8 },
     sectionGap: { marginTop: 14 },
-    note: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 11, color: AXM.bone, paddingHorizontal: 2 },
+    note: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 13, color: AXM.bone, paddingHorizontal: 2 },
 }));

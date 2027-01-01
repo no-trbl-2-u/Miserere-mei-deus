@@ -43,16 +43,16 @@ function drawnName(name: string, natural: number, room: number) {
 describe('Self name', () => {
     it('is whole and at its full size at every phone width', () => {
         for (const room of Object.values(ROOM)) {
-            // "The Chosen" at 26 points in UncialAntiqua is about 170 wide.
-            expect(drawnName('The Chosen', 170, room)).toMatchObject({ text: 'The Chosen', size: 26 });
+            // "The Chosen" at 31 points in Grenze Gotisch is about 132 wide.
+            expect(drawnName('The Chosen', 132, room)).toMatchObject({ text: 'The Chosen', size: 31 });
         }
     });
 
     it('steps a longer name down to fit, and lets one longer still take a second line', () => {
         const long = drawnName('Grief-for-No-One the Elder', 400, ROOM[360]);
         expect(long.text).toBe('Grief-for-No-One the Elder');
-        expect(long.size).toBeLessThan(26);
-        expect(400 * (long.size / 26)).toBeLessThanOrEqual(ROOM[360]);
+        expect(long.size).toBeLessThan(31);
+        expect(400 * (long.size / 31)).toBeLessThanOrEqual(ROOM[360]);
         const longest = drawnName('A name that goes on and on past any arch', 900, ROOM[360]);
         expect(longest.size).toBe(15);
         expect(longest.lines).toBe(2);

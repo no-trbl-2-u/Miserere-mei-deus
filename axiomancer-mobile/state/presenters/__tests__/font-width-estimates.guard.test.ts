@@ -26,8 +26,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 import { TYPE_ROLES, type TypeRoleId } from '@/theme/axm';
-import { CAPS_EM, SERIF_EM, SPACE_EM } from '@/state/presenters/paid-line.engine';
-import { GOTHIC_CAP_EM, effectGlyphEm } from '@/components/hazard/HazardCard';
+import { PAID_FACE_ADVANCE, SPACE_EM } from '@/state/presenters/paid-line.engine';
+import { effectGlyphEm } from '@/components/hazard/HazardCard';
 import { DIGIT_EM, PLUS_EM } from '@/components/hazard/hand/HandMarks';
 import { STRIP_MONO_EM } from '@/components/hazard/RouteSelect';
 import { advanceEm, faceFor, type Face } from '@/test-utils/fontAdvance';
@@ -48,10 +48,9 @@ interface Site {
 }
 
 const SITES: readonly Site[] = [
-    { id: 'paid-line.engine: CAPS_EM', role: 'chip', glyphs: UPPER, estimate: () => CAPS_EM },
-    { id: 'paid-line.engine: SERIF_EM', role: 'cardRules', glyphs: LOWER, estimate: () => SERIF_EM },
+    { id: 'paid-line.engine: PAID_FACE_ADVANCE.caps', role: 'chip', glyphs: UPPER, estimate: () => PAID_FACE_ADVANCE.caps },
+    { id: 'paid-line.engine: PAID_FACE_ADVANCE.serif', role: 'cardRules', glyphs: LOWER, estimate: () => PAID_FACE_ADVANCE.serif },
     { id: 'paid-line.engine: SPACE_EM', role: 'cardRules', glyphs: ' ', estimate: () => SPACE_EM },
-    { id: 'HazardCard: GOTHIC_CAP_EM', role: 'title', glyphs: UPPER, estimate: () => GOTHIC_CAP_EM },
     { id: 'HazardCard: effectGlyphEm caps', role: 'chip', glyphs: CAPS_DIGITS, estimate: effectGlyphEm },
     { id: 'HazardCard: effectGlyphEm space', role: 'chip', glyphs: ' ', estimate: effectGlyphEm },
     { id: 'RouteSelect: STRIP_MONO_EM', role: 'count', glyphs: `${UPPER}—`, estimate: () => STRIP_MONO_EM },
@@ -67,19 +66,13 @@ const SITES: readonly Site[] = [
 const NOT_A_FACE_WIDTH: readonly string[] = ['GLYPH_EM', 'LABEL_GLYPH_EM', 'STRIP_DIAMOND_EM'];
 
 /**
- * Sites whose estimate was measured for a face the text has since left (the
- * Bebas / Pirata / JetBrains days) and has not been remeasured. Each is a real
- * misfit today: the face runs wider than the estimate, so the fit check passes
- * while the text overflows or wraps. Remeasure the number, run with a screenshot,
- * and delete the row; the test fails once a listed site covers its face.
+ * Sites whose estimate was measured for a face the text has since left and has
+ * not been remeasured. Each is a real misfit: the face runs wider than the
+ * estimate, so the fit check passes while the text overflows or wraps.
+ * Remeasure the number, run with a screenshot, and delete the row; the test
+ * fails once a listed site covers its face.
  */
-const STALE: ReadonlySet<string> = new Set([
-    'paid-line.engine: CAPS_EM',
-    'paid-line.engine: SERIF_EM',
-    'paid-line.engine: SPACE_EM',
-    'HazardCard: GOTHIC_CAP_EM',
-    'HazardCard: effectGlyphEm caps',
-]);
+const STALE: ReadonlySet<string> = new Set<string>([]);
 
 /** The mean advance of the glyphs the face has, em per px. */
 function meanAdvance(face: Face, glyphs: string): number {
@@ -99,10 +92,10 @@ function estimateMean(site: Site): number {
 // ---- the tests --------------------------------------------------------------
 
 describe('font width estimates cover the faces they size (footgun font-width-estimates-stale)', () => {
-    it('reads the faces: Uncial Antiqua capitals run wider than half an em', () => {
+    it('reads the faces: Grenze capitals run wider than half an em', () => {
         // Anchors the reader: a broken parse would pass every site below.
-        expect(meanAdvance(faceFor('UncialAntiqua_400Regular'), UPPER)).toBeGreaterThan(0.5);
-        expect(advanceEm(faceFor('UncialAntiqua_400Regular'), ' ')).toBeCloseTo(0.25, 2);
+        expect(meanAdvance(faceFor('Grenze_400Regular'), UPPER)).toBeGreaterThan(0.5);
+        expect(advanceEm(faceFor('Grenze_400Regular'), ' ')).toBeCloseTo(0.159, 2);
     });
 
     it.each(SITES.map(s => [s.id, s] as const))('%s covers its face unless listed STALE', (id, site) => {

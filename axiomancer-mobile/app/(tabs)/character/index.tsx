@@ -213,10 +213,10 @@ const useStyles = makeStyles((AXM) => ({
   vitae: { marginTop: ROWS.gap - BEAD_RADIUS, height: ROWS.vitae },
   vitaeHeader: { height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   // `flexShrink` so the label yields to the value instead of overflowing the row.
-  vitaeGloss: { flexShrink: 1, fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.bone },
+  vitaeGloss: { flexShrink: 1, fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 16, lineHeight: 23, color: AXM.bone },
   vitaeLabel: {
     fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-    fontSize: 13,
+    fontSize: 15,
     letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
     color: AXM.blood,
   },

@@ -178,7 +178,7 @@ export function PlayButton({
 
 
 const useStyles = makeStyles((AXM) => ({
-    dieTag: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, color: AXM.bone, textAlign: 'center', marginTop: 2 },
+    dieTag: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bone, textAlign: 'center', marginTop: 2 },
     applyBtn: {
         width: 70,
         borderWidth: 1.5,
@@ -188,9 +188,9 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    applyText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.parchment },
+    applyText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.parchment },
     applyLocked: { borderColor: HZ.acidDim, backgroundColor: 'rgba(134,168,33,0.16)' },
-    applyLockedText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.button.letterSpacing, color: HZ.acid },
+    applyLockedText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.button.letterSpacing, color: HZ.acid },
     playWrap: {
         position: 'absolute',
         right: 10,
@@ -202,6 +202,6 @@ const useStyles = makeStyles((AXM) => ({
         elevation: 8,
     },
     playBtn: { width: 78, height: 78, borderRadius: 39, borderWidth: 2.5, alignItems: 'center', justifyContent: 'center' },
-    playText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 17, letterSpacing: TYPE_ROLES.button.letterSpacing, lineHeight: 18 },
-    playSub: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10, marginTop: 2 },
+    playText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 20, letterSpacing: TYPE_ROLES.button.letterSpacing, lineHeight: 21 },
+    playSub: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, marginTop: 2 },
 }));

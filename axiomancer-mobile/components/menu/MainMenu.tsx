@@ -102,13 +102,13 @@ const useStyles = makeStyles((AXM) => ({
     header: { alignItems: 'center', marginBottom: 28 },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 30,
+        fontSize: 36,
         color: AXM.parchment,
         marginTop: 6,
         textAlign: 'center',

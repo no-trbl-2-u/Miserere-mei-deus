@@ -73,6 +73,6 @@ const useStyles = makeStyles((AXM) => ({
         borderColor: AXM.ash,
     },
     buttonPicked: { backgroundColor: AXM.parchment, borderColor: AXM.parchment },
-    word: { ...TYPE_ROLES.eyebrow, lineHeight: 14, color: AXM.parchment, textAlign: 'center' },
+    word: { ...TYPE_ROLES.eyebrow, lineHeight: 16, color: AXM.parchment, textAlign: 'center' },
     wordPicked: { color: AXM.bg },
 }));

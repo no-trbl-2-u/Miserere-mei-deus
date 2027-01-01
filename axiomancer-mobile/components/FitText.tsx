@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
-import { Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { StyleSheet, Text, View, type StyleProp, type TextStyle, type ViewStyle } from 'react-native';
+import { TYPE_ROLES } from '@/theme/axm';
 
 import { fitSizeToRoom } from '@/lib/text-fit';
 
@@ -27,6 +28,10 @@ function useFontEpoch(): number {
   }, []);
   return epoch;
 }
+
+const GOTHIC_MIN = 20;
+const GOTHIC_FACES: ReadonlySet<string> = new Set([TYPE_ROLES.title.fontFamily, TYPE_ROLES.sectionHead.fontFamily, TYPE_ROLES.foeName.fontFamily]);
+const SMALL_TITLE = { fontFamily: TYPE_ROLES.smallTitle.fontFamily } as const;
 
 /** Points kept free so a renderer's rounding never wraps the last letter. */
 export const FIT_AIR = 1;
@@ -69,13 +74,16 @@ export function FitText({
   const size = fitSizeToRoom(
     natural, probe.length, (room ? room(width) : width) - FIT_AIR, nominal, floor, letterSpacing,
   );
+  // Grenze Gotisch is never drawn below GOTHIC_MIN: a name stepped under it is
+  // set in the bold text face, whose letters run as wide.
+  const small = size < GOTHIC_MIN && GOTHIC_FACES.has(StyleSheet.flatten(style)?.fontFamily ?? '');
   return (
     <View
       style={[{ alignSelf: 'stretch' }, wrapStyle]}
       onLayout={(e) => setWidth(e.nativeEvent.layout.width)}
       pointerEvents="none"
     >
-      <Text style={[style, { fontSize: size }]} numberOfLines={numberOfLines} testID={testID}>
+      <Text style={[style, { fontSize: size }, small && SMALL_TITLE]} numberOfLines={numberOfLines} testID={testID}>
         {text}
       </Text>
       <View key={`${fontEpoch}-${width}`} style={PROBE_BOX} pointerEvents="none">

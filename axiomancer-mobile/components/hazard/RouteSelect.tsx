@@ -162,20 +162,21 @@ export function routeFanOverlap(n: number, rowWidth: number): number {
 export const TOP_STRIP_SIDE_LEFT = '◆ HAZARD';
 export const TOP_STRIP_SIDE_RIGHT = '◆';
 export const TOP_STRIP_MID = 'NO RETREAT — CHOOSE TO PROCEED';
-const TOP_STRIP_SIZE = 11;
+const TOP_STRIP_SIZE = 13;
 const TOP_STRIP_SPACING = 2;
 /** The floor the middle segment's letter spacing tightens to. */
 export const TOP_STRIP_SPACING_FLOOR = 0.5;
 const TOP_STRIP_PAD_X = 12;
 const TOP_STRIP_GAP = 10;
-/** JetBrains Mono advance per px of font size, with a little slack; the ◆ falls back
+/** Grenze advance per px of font size, with a little slack; the ◆ falls back
  *  to a wider face, so it is counted as a full em. */
-export const STRIP_MONO_EM = 0.62;
+export const STRIP_MONO_EM = 0.55;
+const STRIP_SPACE_ADVANCE = 0.17;
 const STRIP_DIAMOND_EM = 1;
 
 /** A strip segment's width at `spacing`, in points. */
 function stripTextWidth(text: string, spacing: number): number {
-    return [...text].reduce((w, ch) => w + (ch === '◆' ? STRIP_DIAMOND_EM : STRIP_MONO_EM) * TOP_STRIP_SIZE + spacing, 0);
+    return [...text].reduce((w, ch) => w + (ch === '◆' ? STRIP_DIAMOND_EM : ch === ' ' ? STRIP_SPACE_ADVANCE : STRIP_MONO_EM) * TOP_STRIP_SIZE + spacing, 0);
 }
 
 /** The middle segment's letter spacing at `screenW`: the full 2 when it fits, otherwise
@@ -292,35 +293,35 @@ const useStyles = makeStyles((AXM) => ({
     // Its letter spacing is set per width (`topStripMidSpacing`).
     topStripMid: { flexShrink: 1, textAlign: 'center', fontFamily: TYPE_ROLES.count.fontFamily, fontSize: TOP_STRIP_SIZE, color: AXM.bone },
     header: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: AXM.ash },
-    headerEyebrow: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: 2, color: AXM.blood },
-    subtitle: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, marginTop: 3 },
-    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 29, color: AXM.parchment, letterSpacing: 0.5, marginTop: 6, textShadowColor: HUE.black, textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },
-    scenario: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 13, color: AXM.bone, marginTop: 5, lineHeight: 17 },
-    handLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: 1.6, color: AXM.bone, textAlign: 'center', marginTop: 12 },
+    headerEyebrow: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, letterSpacing: 2, color: AXM.blood },
+    subtitle: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, marginTop: 3 },
+    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 34, lineHeight: 35, color: AXM.parchment, letterSpacing: 0.5, marginTop: 6, textShadowColor: HUE.black, textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },
+    scenario: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 15, color: AXM.bone, marginTop: 5, lineHeight: 20 },
+    handLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, letterSpacing: 1.6, color: AXM.bone, textAlign: 'center', marginTop: 12 },
     handPreview: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', paddingTop: 10, paddingBottom: 16, minHeight: 140 },
-    chooseLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: 2, color: AXM.parchment, textAlign: 'center', marginVertical: 8 },
+    chooseLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 14, letterSpacing: 2, color: AXM.parchment, textAlign: 'center', marginVertical: 8 },
     routePanel: { borderWidth: 2, padding: 13, overflow: 'hidden' },
     routeTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'flex-start' },
-    badge: { alignSelf: 'flex-start', fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, letterSpacing: 1.6, color: AXM.bg, paddingHorizontal: 7, paddingVertical: 2, overflow: 'hidden' },
-    routeName: { fontFamily: TYPE_ROLES.mapName.fontFamily, fontSize: 24, lineHeight: 25, color: AXM.parchment, letterSpacing: 0.5, marginTop: 7 },
+    badge: { alignSelf: 'flex-start', fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, letterSpacing: 1.6, color: AXM.bg, paddingHorizontal: 7, paddingVertical: 2, overflow: 'hidden' },
+    routeName: { fontFamily: TYPE_ROLES.mapName.fontFamily, fontSize: 28, lineHeight: 29, color: AXM.parchment, letterSpacing: 0.5, marginTop: 7 },
     reqChips: { flexDirection: 'row', gap: 6 },
     reqChip: { alignItems: 'center', gap: 2, paddingHorizontal: 6, paddingVertical: 3, borderWidth: 1, backgroundColor: 'rgba(0,0,0,0.3)' },
-    reqChipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, letterSpacing: 0.8 },
-    routeDesc: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, color: AXM.bone, lineHeight: 18, marginTop: 7 },
-    eyebrow: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: 1.6, color: AXM.bone, marginTop: 10, marginBottom: 4 },
+    reqChipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 0.8 },
+    routeDesc: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, color: AXM.bone, lineHeight: 21, marginTop: 7 },
+    eyebrow: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: 1.6, color: AXM.bone, marginTop: 10, marginBottom: 4 },
     ladderRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     ladderLabel: { flexDirection: 'row', alignItems: 'center', gap: 3, width: 46 },
-    ladderLabelText: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: 0.6 },
+    ladderLabelText: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: 0.6 },
     ladderCells: { flexDirection: 'row', gap: 4, flex: 1 },
     ladderCell: { flex: 1, flexDirection: 'row', alignItems: 'baseline', justifyContent: 'center', paddingVertical: 3, borderWidth: 1, borderColor: AXM.ash, backgroundColor: 'rgba(0,0,0,0.35)' },
-    ladderRound: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 10, color: AXM.bone },
+    ladderRound: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.bone },
     ladderValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 15, lineHeight: 16 },
     chipsRow: { flexDirection: 'row', gap: 6, marginTop: 10 },
     rewardChip: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 5, borderWidth: 1 },
     failChip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 8, paddingVertical: 5, borderWidth: 1, backgroundColor: 'rgba(122,58,58,0.1)' },
-    chipLabel: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, letterSpacing: 1 },
+    chipLabel: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 1 },
     chipValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.parchment, flexShrink: 1 },
-    chipValueMono: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 12, color: AXM.parchment },
+    chipValueMono: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.parchment },
     cta: { marginTop: 11, paddingVertical: 9, alignItems: 'center', borderWidth: 2 },
-    ctaText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 15, letterSpacing: 1.5 },
+    ctaText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 18, letterSpacing: 1.5 },
 }));

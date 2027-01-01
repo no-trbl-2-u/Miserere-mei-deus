@@ -99,7 +99,7 @@ export default function SaveSlotsScreen() {
         <ScreenBg>
             <View style={styles.headerRow}>
                 <View style={styles.headerText}>
-                    <SectionLabel size={10} color={AXM.bone}>{SAVE_SLOTS_COPY.eyebrow}</SectionLabel>
+                    <SectionLabel color={AXM.bone}>{SAVE_SLOTS_COPY.eyebrow}</SectionLabel>
                     <Text style={styles.title}>
                         {mode === 'new' ? SAVE_SLOTS_COPY.titleNew : SAVE_SLOTS_COPY.titleLoad}
                     </Text>
@@ -148,8 +148,8 @@ const useStyles = makeStyles((AXM) => ({
         paddingBottom: 6,
     },
     headerText: { flex: 1 },
-    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 22, color: AXM.sulfur, letterSpacing: TYPE_ROLES.title.letterSpacing, marginTop: 1 },
-    subtitle: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: AXM.bone, marginTop: 2 },
+    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 27, color: AXM.sulfur, letterSpacing: TYPE_ROLES.title.letterSpacing, marginTop: 1 },
+    subtitle: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 14, color: AXM.bone, marginTop: 2 },
     backBtn: {
         width: 40,
         height: 40,
@@ -159,6 +159,6 @@ const useStyles = makeStyles((AXM) => ({
         justifyContent: 'center',
         backgroundColor: AXM.panelBg,
     },
-    backLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 16, color: AXM.bone },
+    backLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 19, color: AXM.bone },
     list: { paddingHorizontal: 12, paddingTop: 10, gap: 10 },
 }));

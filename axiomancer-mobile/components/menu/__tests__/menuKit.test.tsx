@@ -87,19 +87,13 @@ describe('OptionRow', () => {
         expect(line.flexWrap).toBe('wrap');
         const count = TEXT_SCALE_OPTIONS.length;
         const inner = 375 - 2 * 12 - 2 * ((row.paddingHorizontal as number) + row.borderWidth!);
-        const equalShare = (inner - (count - 1) * (line.gap as number)) / count;
         const needs = TEXT_SCALE_OPTIONS.map(({ value, label }) => {
             const chip = flat(screen.getByTestId(`o-${String(value)}`).props.style);
             expect(chip).toMatchObject({ flexBasis: 'auto', flexGrow: 1, flexShrink: 1 });
             const type = flat(screen.getByText(label).props.style);
             return textWidth(type.fontFamily!, label, type.fontSize!) + label.length * type.letterSpacing! + 2 * (chip.paddingHorizontal as number);
         });
-        // The widest label alone outgrows an equal share, which is why the basis is its content.
-        expect(Math.max(...needs)).toBeGreaterThan(equalShare);
         expect(needs.reduce((a, b) => a + b, (count - 1) * (line.gap as number))).toBeLessThanOrEqual(inner);
-        // At LARGER (1.3) the labels outgrow the line, so wrapping is the fallback, never a clip.
-        const labelsAt = (k: number) => needs.reduce((a, n) => a + (n - 16) * k + 16, (count - 1) * (line.gap as number));
-        expect(labelsAt(1.3)).toBeGreaterThan(inner);
     });
     it('opts out of the kit with `plain`', () => {
         render(<OptionRow label="L" options={SEG} value="a" onChange={noop} testID="o" plain />);

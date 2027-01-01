@@ -31,10 +31,10 @@ import { mixHex } from '@/theme/palette';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
 /** The name's size, and the least it steps down to before it takes a second line. */
-const NAME_SIZE = 26;
+const NAME_SIZE = 31;
 const NAME_FLOOR = 15;
-const EXPERIENCE_SIZE = 11;
-const EXPERIENCE_FLOOR = 8;
+const EXPERIENCE_SIZE = 13;
+const EXPERIENCE_FLOOR = 13;
 /** The dark rising from the arch's foot, so the name reads over a figure's legs. */
 const FOOT_SHADE = NAME_BAND * 2;
 
@@ -216,11 +216,11 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    level: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 24, lineHeight: 25, color: AXM.sulfur },
+    level: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 27, lineHeight: 28, color: AXM.sulfur },
     levelCaption: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 7,
-        lineHeight: 9,
+        fontSize: 13,
+        lineHeight: 17,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },

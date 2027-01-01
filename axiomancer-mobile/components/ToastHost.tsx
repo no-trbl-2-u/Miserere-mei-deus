@@ -115,7 +115,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     text: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         color: AXM.parchment,
     },
 }));

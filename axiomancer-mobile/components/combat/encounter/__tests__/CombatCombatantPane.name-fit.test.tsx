@@ -1,12 +1,12 @@
 /**
  * The foe's name never runs under the VITAE shield.
  *
- * The widths are from a rendered web export (UncialAntiqua at 18 points, 0.6
- * letter spacing): "The Death Beholder" measured 213.6, "Smokehouse Gutter" 214.7
- * (the longest of the library), "The Tithe-Collector" 212.9. The name row measured
- * 366 at 390 wide, so the room left of the shield is 144; the export drew these at
- * 11.5 points with the right edge short of the shield. The shield and the bar sit
- * where they sat, so the row keeps its height as the name shrinks.
+ * The widths are the font file's own (Grenze Gotisch at 24 points, 0.2 letter
+ * spacing): "Smokehouse Gutter" 183.7 (the longest of the library), "The Death
+ * Beholder" 181.6, "The Tithe-Collector" 176.4. The name row measured 366 at 390
+ * wide, so the room left of the shield is 144. A name stepped under 20 points is
+ * set in Grenze bold. The shield and the bar sit where they sat, so the row keeps
+ * its height as the name shrinks.
  */
 
 import React from 'react';
@@ -15,6 +15,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 
 import { CombatCombatantPane } from '@/components/combat/encounter/CombatCombatantPane';
 import type { CombatEnemyPaneVM, CombatPlayerPaneVM } from '@/state/presenters/combat-encounter.engine';
+import { TYPE_ROLES } from '@/theme/axm';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 function foe(name: string): CombatEnemyPaneVM {
@@ -46,23 +47,28 @@ function drawName(name: string, natural: number, row: number) {
 
 describe('the foe name beside the VITAE shield', () => {
     it.each([
-        ['The Death Beholder', 213.6, 11.5],
-        ['The Tithe-Collector', 212.9, 11.5],
-        ['Smokehouse Gutter', 214.7, 11.5],
-    ])('draws %s whole on one line at %d wide, stepped down to %d', (name, natural, size) => {
+        ['The Death Beholder', 181.6],
+        ['The Tithe-Collector', 176.4],
+        ['Smokehouse Gutter', 183.7],
+    ])('draws %s whole on one line at %d wide, stepped down in the bold text face', (name, natural) => {
         const { text, flat, lines } = drawName(name, natural, 366);
         expect(text).toBe(name);
         expect(lines).toBe(1);
-        expect(flat.fontSize).toBe(size);
+        expect(flat.fontSize).toBeLessThan(20);
+        expect(flat.fontSize).toBeGreaterThanOrEqual(13);
+        expect(natural * ((flat.fontSize as number) / 24)).toBeLessThanOrEqual(144);
+        expect(flat.fontFamily).toBe(TYPE_ROLES.smallTitle.fontFamily);
     });
 
-    it('leaves a short name at its full size', () => {
-        expect(drawName('Float-Eye', 107.9, 366).flat.fontSize).toBe(18);
+    it('leaves a short name at its full size, in Grenze Gotisch', () => {
+        const { flat } = drawName('Float-Eye', 91.5, 366);
+        expect(flat.fontSize).toBe(24);
+        expect(flat.fontFamily).toBe(TYPE_ROLES.foeName.fontFamily);
     });
 
     it('keeps the name row one height at every size, so the bar does not move', () => {
-        const big = drawName('Float-Eye', 107.9, 366).flat;
-        const small = drawName('The Death Beholder', 213.6, 366).flat;
+        const big = drawName('Float-Eye', 91.5, 366).flat;
+        const small = drawName('The Death Beholder', 181.6, 366).flat;
         expect(small.lineHeight).toBe(big.lineHeight);
         expect(big.lineHeight).toBeGreaterThan(0);
     });
