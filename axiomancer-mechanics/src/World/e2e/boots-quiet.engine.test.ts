@@ -34,10 +34,12 @@ describe('the Quiet Boots', () => {
         expect(visitsIn('quiet')).toBe(0);
     });
 
-    it('count no night, so the rest heals as a quiet one', () => {
+    it('count no night and open no visit, leaving the host to heal the rest as a quiet one', () => {
         const state: GameState = { ...fresh(), boots: { worn: 'quiet', left: {}, used: [] } };
         const rolled = rollRestVisit(state, { nodeId: 'bw-t4', place: 'village', roster: ROSTER, healAmount: 25, price: 6 });
+        expect(rolled.visit).toBeNull();
         expect(rolled.state).toBe(state);
+        expect(rolled.state.visitors?.nights ?? 0).toBe(0);
     });
 
     it('lie at the riverbank until taken', () => {
