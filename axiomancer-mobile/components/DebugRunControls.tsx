@@ -8,6 +8,7 @@
  *                saved, then character select for the slot.
  *   GALLERIES  — the dev-only visual routes: enemy art (`/devart`),
  *                Aporia rooms (`/devart/rooms`), hazard roads (`/devart/roads`),
+ *                the slate kit in all five themes (`/devart/slate`),
  *                and the frame-engine harness (`/devframes`).
  *
  * Renders null outside dev builds.
@@ -27,6 +28,7 @@ const GALLERIES: readonly { label: string; route: string; testID: string }[] = [
     { label: 'ENEMY ART', route: '/devart', testID: 'debug-gallery-enemy-art' },
     { label: 'APORIA ROOMS', route: '/devart/rooms', testID: 'debug-gallery-rooms' },
     { label: 'HAZARD ROADS', route: '/devart/roads', testID: 'debug-gallery-roads' },
+    { label: 'SLATE KIT', route: '/devart/slate', testID: 'debug-gallery-slate' },
     { label: 'FRAME ENGINE', route: '/devframes', testID: 'debug-gallery-frames' },
 ];
 

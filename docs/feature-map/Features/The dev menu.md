@@ -27,6 +27,7 @@ dev route in Dev routes, from `axiomancer-mobile/app/dev/index.tsx`.
 - [[Features/Devart|Devart]]
 - [[Features/Devart Roads|Devart Roads]]
 - [[Features/Devart Rooms|Devart Rooms]]
+- [[Features/Devart Slate|Devart Slate]]
 - [[Features/Devframes|Devframes]]
 - [[Features/The hazard puzzle demos|The hazard puzzle demos]]
 

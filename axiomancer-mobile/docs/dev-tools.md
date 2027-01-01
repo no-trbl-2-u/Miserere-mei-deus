@@ -150,6 +150,14 @@ finish as it falls, so the prompt can be seen without waiting on the chance. An
 elite or a boss still never asks. It lives in the dev settings beside the switch
 below.
 
+**The slate look.** `/dev` → RUN & DIAGNOSTICS → "Draw the game in slate"
+(`components/DebugSlateSwitch.tsx`) shows the screens dressed so far in the new
+look, in any of its five themes. Off by default. A link does the same for one
+session: `?slate=on`, `?slate=pale-stone` (any theme id), `?slate=off`. A browser
+script sets it with `injectSlate` (`scripts/slate-injector.mjs`), and
+`SMOKE_SLATE=pale-stone npm run verify:visual` shoots the real screens in it into
+`screenshots/slate/`, comparing nothing. `/devart/slate` draws every part.
+
 **The switch.** `/dev` → RUN & DIAGNOSTICS → "Card & combat logging"
 (`components/DebugPlayLogSwitch.tsx`) reads and flips `playLogging`, kept in
 the dev-settings store (`state/dev/dev-settings.ts`) under its own
@@ -373,7 +381,7 @@ shaping who the player is.
 | Leaf | What it does | Test ids |
 |---|---|---|
 | `DebugCurrencyControl` | +50S, +500S, BROKE (wallet to zero). Lived under PLAYER until 2026-10-16 | `debug-currency-{small-grant,large-grant,broke}` |
-| `DebugRunControls` | SAVE, RESET RUN (keep character), NEW RUN; gallery links to `/devart`, `/devart/rooms`, `/devart/roads` (the hazard road on each Breakwater goal and its odd cases; `?case=<id>` draws one full size, `?hand=<id>` plays an opening on the two-column screen) | `debug-run-{save,reset,new}`, `debug-gallery-{enemy-art,rooms,roads}` |
+| `DebugRunControls` | SAVE, RESET RUN (keep character), NEW RUN; gallery links to `/devart`, `/devart/rooms`, `/devart/roads` (the hazard road on each Breakwater goal and its odd cases; `?case=<id>` draws one full size, `?hand=<id>` plays an opening on the two-column screen), `/devart/slate` (every part of the slate kit in all five themes; `?theme=<id>` shows one) | `debug-run-{save,reset,new}`, `debug-gallery-{enemy-art,rooms,roads,slate}` |
 | `DebugLogViewer` | AXM Log ring buffer with level / domain filters and the previous-session tail | `debug-log-viewer`, … |
 
 ## Retired in the 2026-09 audit
