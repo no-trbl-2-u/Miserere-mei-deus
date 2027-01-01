@@ -76,6 +76,41 @@
 
 ## Pending
 
+### [ ] [finding] `looks.ts:208`: `lookOf` returns `slate` for every place while the switch is on, but consumers do not follow… (PR #2621 review, 2027-01-01)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2621 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2621#issuecomment-8291600861). `axiomancer-mobile/components/experience/looks.ts:208`: [a5:logic][a5:seams][control] `lookOf` returns `slate` for every place while the switch is on, but consumers do not follow: import-time reads never re-read it, and `LOOKS[place]` readers bypass it. A slate screen mixes old vellum and brass kit with slate surfaces (dev switch only, default off).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `index.tsx:21`: `LEDGER_VELLUM = lookOf(...)` is read once at import, so the dev switch never reaches it and a… (PR #2621 review, 2027-01-01)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2621 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2621#issuecomment-8291600861). `axiomancer-mobile/app/(tabs)/memoir/index.tsx:21`: [a5:seams][control] `LEDGER_VELLUM = lookOf(...)` is read once at import, so the dev switch never reaches it and a boot-time slate request drops the vellum look. Same pattern in `(tabs)/exploration/index.tsx:50`, `app/dialogue/index.tsx:41-42`, `app/character-select/index.tsx:52-54`, `app/labyrinth/index.tsx:41-42`; they need `useLook`, which nothing calls yet.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `_layout.tsx:39`: `VELLUM_DOCK` is read once at import and goes false under a boot-time slate request, so the dock… (PR #2621 review, 2027-01-01)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2621 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2621#issuecomment-8291600861). `axiomancer-mobile/app/(tabs)/_layout.tsx:39`: [a5:seams][control] `VELLUM_DOCK` is read once at import and goes false under a boot-time slate request, so the dock loses its vellum kit with no slate piece in its place.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `BrassButton.tsx:57`: `LOOKS[place] === 'brass'` bypasses the slate override, so BrassButton keeps wearing brass with… (PR #2621 review, 2027-01-01)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2621 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2621#issuecomment-8291600861). `axiomancer-mobile/components/experience/BrassButton.tsx:57`: [a5:seams] `LOOKS[place] === 'brass'` bypasses the slate override, so BrassButton keeps wearing brass with slate on. Same in `MenuButton.tsx:45`, `OptionRow.tsx:45-47`, `StepperRow.tsx:35`, `SettingsBody.tsx:71`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A2`: The ticked A2 line also claims "Seen on web at 1x, 2x and 2.625x"; no test or command covers it… (PR #2621 review, 2027-01-01)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2621 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2621#issuecomment-8291600861). `PR body:A2`: [tests] The ticked A2 line also claims "Seen on web at 1x, 2x and 2.625x"; no test or command covers it, and `verify:visual` ran with the switch off. `pieces.test.ts` covers the corner maths only; the component is rendered at one small box in `kit.test.tsx`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `paid-line.fit.engine.test.ts:33`: Rummage's longer PAID line needs four rows at 10px and drops to the 8px floor on the 375 hand; no… (PR #2543 review, 2027-01-01)
 - category: process
 - impact: 5

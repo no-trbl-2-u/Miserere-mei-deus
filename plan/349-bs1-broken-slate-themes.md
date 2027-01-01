@@ -112,8 +112,6 @@ T plays with the default and tries each theme on a preview build, and says what 
 
 ## Acceptance
 
-- **A1** One registry describes all five themes in full (stone, ground, light, map, inks, markers, bars), and a test fails when a theme leaves a field out.
-- **A2** The slate pieces draw at any size from 100 × 100 pt to a full screen with their corners and cracks unsquashed, on web and Android; each set has its provenance.
 - **A3** Every type role is Grenze Gotisch or Grenze; no text on the visual-check screens clips or overlaps at 360 and 390 wide or at the largest text size.
 - **A4** With the switch on, the map screen matches its picture: slate header, node panel, tab bar and markers over the map's own sepia, with gold only on the goal, the hero and the current tab.
 - **A5** With the switch on, the fight matches its picture and nothing on it has moved.
@@ -140,19 +138,18 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 16 open · 0 closed · next A17
+Measure: 14 open · 2 closed · next A17
 
-- [ ] **349.1** The theme carries the whole look, behind a dev switch · M · closes A1, A2 · needs — · alias: BS1a
 - [ ] **349.2** Two typefaces everywhere · M · closes A3 · needs — · alias: BS1b
-- [ ] **349.3** The map screen in slate · M · closes A4 · needs 349.1, 349.2 · alias: BS1c
-- [ ] **349.4** The fight in slate · M · closes A5 · needs 349.1, 349.2 · alias: BS1d
-- [ ] **349.5** One slate card frame everywhere · M · closes A6 · needs 349.1, 349.2 · alias: BS1e
+- [ ] **349.3** The map screen in slate · M · closes A4 · needs 349.2 · alias: BS1c
+- [ ] **349.4** The fight in slate · M · closes A5 · needs 349.2 · alias: BS1d
+- [ ] **349.5** One slate card frame everywhere · M · closes A6 · needs 349.2 · alias: BS1e
 - [ ] **349.6** Victory, defeat and level up in slate · M · closes A7 · needs 349.5 · alias: BS1f
-- [ ] **349.7** People, story and rests in slate · M · closes A8 · needs 349.1, 349.2 · alias: BS1g
+- [ ] **349.7** People, story and rests in slate · M · closes A8 · needs 349.2 · alias: BS1g
 - [ ] **349.8** Village, anvil, caches and labyrinth in slate · M · closes A9 · needs 349.5 · alias: BS1h
 - [ ] **349.9** The satchel, Self, ledger, deck and foes in slate · M · closes A10 · needs 349.5 · alias: BS1i
-- [ ] **349.10** The hazard screens' panels in slate · S · closes A11 · needs 349.1, 349.2 · alias: BS1j
-- [ ] **349.11** The menus and the title in slate · M · closes A12 · needs 349.1, 349.2 · alias: BS1k
+- [ ] **349.10** The hazard screens' panels in slate · S · closes A11 · needs 349.2 · alias: BS1j
+- [ ] **349.11** The menus and the title in slate · M · closes A12 · needs 349.2 · alias: BS1k
 - [ ] **349.12** Slate goes live and the old looks are deleted · M · closes A13 · needs 349.3, 349.4, 349.6, 349.7, 349.8, 349.9, 349.10, 349.11 · alias: BS1l
 - [ ] **349.13** The other four themes, checked on real screens · M · closes A14 · needs 349.12 · alias: BS1m
 - [ ] **349.14** One Theme choice in Settings · S · closes A15 · needs 349.13 · alias: BS1n
