@@ -625,26 +625,29 @@
 - detail: MED from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). `axiomancer-mobile/components/hazard/__tests__/RewardsOverlay.test.tsx:82`: [tests] could-not-fail: the only change is a `sparedNote: null` fixture field; nothing renders the Pass Boots spared note in the overlay.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `restvisit.engine.test.ts:198`: The "older saves load" half of A4 is trivial: it only checks that save() omits an absent field and… (PR #2542 review, 2026-12-30)
+### [x] [tests] `restvisit.engine.test.ts:198`: The "older saves load" half of A4 is trivial: it only checks that save() omits an absent field and… (PR #2542 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2542 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2542#issuecomment-8214702689). `axiomancer-mechanics/src/World/RestVisit/e2e/restvisit.engine.test.ts:198`: [tests] The "older saves load" half of A4 is trivial: it only checks that save() omits an absent field and passes on the merge base.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: already fixed: bb39da58f pins the save-and-load roll, the pre-visitors save and the run-over clear (run-end.engine.test.ts, restvisit.engine.test.ts)
 
-### [ ] [tests] `restvisit.engine.test.ts:190`: "The roll does not change on a reload" rolls the same cloned host twice; it never saves, loads and… (PR #2542 review, 2026-12-30)
+### [x] [tests] `restvisit.engine.test.ts:190`: "The roll does not change on a reload" rolls the same cloned host twice; it never saves, loads and… (PR #2542 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2542 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2542#issuecomment-8214702689). `axiomancer-mechanics/src/World/RestVisit/e2e/restvisit.engine.test.ts:190`: [tests] "The roll does not change on a reload" rolls the same cloned host twice; it never saves, loads and re-rolls.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: already fixed: bb39da58f pins the save-and-load roll, the pre-visitors save and the run-over clear (run-end.engine.test.ts, restvisit.engine.test.ts)
 
-### [ ] [tests] `death.ts:79`: The run-over clear of `visitors` is covered by no test; only the keepCharacter reset path is. (PR #2542 review, 2026-12-30)
+### [x] [tests] `death.ts:79`: The run-over clear of `visitors` is covered by no test; only the keepCharacter reset path is. (PR #2542 review, 2026-12-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2542 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2542#issuecomment-8214702689). `axiomancer-mechanics/src/Game/death.ts:79`: [tests] The run-over clear of `visitors` is covered by no test; only the keepCharacter reset path is.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2027-01-01: already fixed: bb39da58f pins the save-and-load roll, the pre-visitors save and the run-over clear (run-end.engine.test.ts, restvisit.engine.test.ts)
 
 ### [x] [bug] `restvisit.results.ts:18`: the doc says an `ask` step keeps state, but the type has none (PR #2542 review, 2026-12-30)
 - category: bug
