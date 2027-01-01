@@ -76,7 +76,7 @@
 
 ## Pending
 
-### [ ] [finding] `run-boots.ts:65`: the refund write is seen by `multiplyShillings` as a purse rise and scaled by `--shillings`, so… (PR #2596 review, 2027-01-01)
+### [x] [finding] `run-boots.ts:65`: the refund write is seen by `multiplyShillings` as a purse rise and scaled by `--shillings`, so… (PR #2596 review, 2027-01-01) — closed 2027-01-01 (the shillings scale skips the refund write; pinned in run-boots.test.ts)
 - category: finding
 - impact: 5
 - ease: 5

@@ -25,7 +25,7 @@ import { guardWhenHit } from '@mechanics/Game/run-sim/run-policy.fight';
 
 import type { AppStore } from '@/state/store';
 
-import { bootsIdOf, holdBoots } from './run-boots';
+import { bootsIdOf, holdBoots, isRefunding } from './run-boots';
 import { noStatRelics, noVisitors, setNoStatRelics, setNoVisitors } from './run-wraps';
 
 /** The tuning flags of one batch; every field is off when absent. */
@@ -156,7 +156,7 @@ export function tunedPolicy(policy: RunPolicy, tuning: RunTuning | undefined): R
 function multiplyShillings(store: AppStore, factor: number): () => void {
     let applying = false;
     return store.subscribe((state, prev) => {
-        if (applying) return;
+        if (applying || isRefunding()) return;
         const gained = (state.player?.currency ?? 0) - (prev.player?.currency ?? 0);
         if (gained <= 0 || !state.player) return;
         const extra = Math.round(gained * factor) - gained;
