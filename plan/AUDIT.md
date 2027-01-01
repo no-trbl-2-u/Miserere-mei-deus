@@ -76,6 +76,20 @@
 
 ## Pending
 
+### [ ] [debt] `ADR-0004-play-log-reports.md:91`: The ADR still says node `cleared = node-resolved`; after this change a `node-resolved` with… (PR #2613 review, 2027-01-01)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2613 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2613#issuecomment-8281242771). `backend/docs/adr/ADR-0004-play-log-reports.md:91`: [a1:seams] The ADR still says node `cleared = node-resolved`; after this change a `node-resolved` with `choice` `flee` no longer counts, so the doc misreads. No doc update is in the PR.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `reports-runs.test.ts:46`: The `resolved()` helper always sets a string `choice`, so no fixture covers the no-`choice`… (PR #2613 review, 2027-01-01)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2613 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2613#issuecomment-8281242771). `backend/test/reports-runs.test.ts:46`: [tests] The `resolved()` helper always sets a string `choice`, so no fixture covers the no-`choice` COALESCE branch the PR names as a Decision; a bare `<> 'flee'` would pass every test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [process] `reports.ts:654`: The coverage SQL counts every `node-resolved` as `went` whatever its `choice`. (PR #2612 review, 2027-01-01) — closed 2027-01-01 (a flee no longer counts as cleared; pinned in reports-runs.test.ts)
 - category: process
 - impact: 5
