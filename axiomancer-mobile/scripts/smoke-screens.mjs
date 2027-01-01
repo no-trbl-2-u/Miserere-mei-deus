@@ -22,6 +22,9 @@
 //   With neither SMOKE_ONLY nor SMOKE_ROUTES=all, a run shoots only the routes
 //   the paths changed since the merge-base with origin/main map to, failing
 //   closed to all (lib/smoke-routes-for.mjs). CI passes SMOKE_ROUTES=all.
+//   SMOKE_SLATE=pale-stone  shoot the routes in the slate look, in that theme
+//   (or `on`), into screenshots/slate/<theme>/. Nothing is compared and no
+//   baseline is touched: exit 0 unless a route fails to load (slate-injector.mjs)
 //   Every run writes screenshots/visual-summary.json (routes, counts, timings)
 //   and, under CI, the same table to $GITHUB_STEP_SUMMARY (visual-report.mjs).
 //
@@ -39,6 +42,7 @@ import { resolve, dirname, join, extname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { injectMinigameSeeds } from './minigame-seed-injector.mjs'
 import { forceDevTools } from './fixture-injector.mjs'
+import { injectSlate, parseSlateRequest } from './slate-injector.mjs'
 import { enterLiveFight } from './live-fight-entry.mjs'
 import { waitForReady } from './lib/page-ready.mjs'
 import { ensureWebExport } from './lib/web-export.mjs'
@@ -251,6 +255,8 @@ export const BASELINE_DIR = resolve(REPO_ROOT, 'screenshots/baseline')
 /** Engine seed for the live-fight capture, so its baseline is stable. */
 const LIVE_FIGHT_SEED = 16
 export const CURRENT_DIR = resolve(REPO_ROOT, 'screenshots/current')
+/** Shots of the slate look, apart from `current/`, which baseline:approve copies. */
+export const SLATE_DIR = resolve(REPO_ROOT, 'screenshots/slate')
 export const DIFF_DIR = resolve(REPO_ROOT, 'screenshots/diff')
 export const SUMMARY_PATH = resolve(REPO_ROOT, 'screenshots/visual-summary.json')
 
@@ -612,7 +618,9 @@ function startStaticServer(rootDir) {
 // ---------------------------------------------------------------------------
 
 async function captureAndDiff({ playwright, PNG, pixelmatch }, baseUrl, routes) {
-    await mkdir(CURRENT_DIR, { recursive: true })
+    const slate = parseSlateRequest(process.env.SMOKE_SLATE)
+    const shotDir = slate ? join(SLATE_DIR, slate) : CURRENT_DIR
+    await mkdir(shotDir, { recursive: true })
     await mkdir(DIFF_DIR, { recursive: true })
 
     // SMOKE_CHROME=/path/to/chrome overrides the browser binary (the other
@@ -623,7 +631,12 @@ async function captureAndDiff({ playwright, PNG, pixelmatch }, baseUrl, routes) 
         deviceScaleFactor: 1,
         reducedMotion: 'reduce',
     }
-    const context = await browser.newContext(contextOptions)
+    const newContext = async () => {
+        const made = await browser.newContext(contextOptions)
+        if (slate) await injectSlate(made, slate)
+        return made
+    }
+    const context = await newContext()
     await injectMinigameSeeds(context)
     const page = await context.newPage()
 
@@ -646,7 +659,7 @@ async function captureAndDiff({ playwright, PNG, pixelmatch }, baseUrl, routes) 
     let fixtureContext = null
     async function fixturePage(fixtureId) {
         if (fixtureContext === null) {
-            fixtureContext = await browser.newContext(contextOptions)
+            fixtureContext = await newContext()
             await injectMinigameSeeds(fixtureContext)
             await forceDevTools(fixtureContext)
         }
@@ -663,7 +676,7 @@ async function captureAndDiff({ playwright, PNG, pixelmatch }, baseUrl, routes) 
     // Load the route and shoot it; returns the PNG. A fixture page or a
     // live fight's own context is closed straight after its shot.
     async function shootRoute(route) {
-        const liveContext = route.liveFight ? await browser.newContext(contextOptions) : null
+        const liveContext = route.liveFight ? await newContext() : null
         const target = route.fixture ? await fixturePage(route.fixture)
             : liveContext ? await liveContext.newPage()
             : page
@@ -728,8 +741,12 @@ async function captureAndDiff({ playwright, PNG, pixelmatch }, baseUrl, routes) 
             }
         }
 
-        const currentPath = join(CURRENT_DIR, `${route.name}.png`)
+        const currentPath = join(shotDir, `${route.name}.png`)
         await writeFile(currentPath, captures[0])
+        if (slate) {
+            matched.push({ route: route.name, ratio: 0 })
+            continue
+        }
 
         const baselinePath = join(BASELINE_DIR, `${route.name}.png`)
         if (!existsSync(baselinePath)) {
@@ -763,10 +780,11 @@ async function captureAndDiff({ playwright, PNG, pixelmatch }, baseUrl, routes) 
 // ---------------------------------------------------------------------------
 
 async function main() {
-    // A bad SMOKE_ONLY, SMOKE_ROUTES or SMOKE_RUNS fails here, before the export.
+    // A bad SMOKE_ONLY, SMOKE_ROUTES, SMOKE_RUNS or SMOKE_SLATE fails here, before the export.
     const { routes, log } = routesForRun(ROUTES, process.env, () => changedPaths(resolve(REPO_ROOT, '..')))
     console.log(`smoke-screens: ${log}`)
     parseSmokeRuns(process.env.SMOKE_RUNS)
+    parseSlateRequest(process.env.SMOKE_SLATE)
     const exportTiming = await runExpoExport()
     const deps = await loadDeps()
 

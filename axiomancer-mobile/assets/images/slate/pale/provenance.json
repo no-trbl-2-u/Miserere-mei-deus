@@ -1,0 +1,19 @@
+[
+  {
+    "generated_by": "meshy",
+    "date": "2026-12-31",
+    "tool": "Meshy image-to-image; keyed, cut and recoloured with Pillow (recolor.py)",
+    "license": "Open source, as all art made for this project (T, 2026-10-29; D115)",
+    "source": "Meshy image-to-image tasks: k1-panel 01a2cd15-af33-76ce-8a26-ddeeb7dffea6, k2-tag 01a2cd16-4167-767b-8d05-67dc5e7e08d3, k3-card 01a2cd16-b7d7-73ed-8b87-3eb9f1d91c31, k4-bar 01a2cd17-486a-7556-a039-4f28dd1a7d75, k5-marker 01a2cd17-eed8-749e-af5d-30e2aa952c86. Style references were the game's own portraits (gignos-cleric-a, tithe-collector, paladin-cursed-b, toll-keeper, Serjeant Dunmore).",
+    "master": "art-department/masters/ui-panels/cut/slate/pale/",
+    "post_process": "Pale stone: face #cdc1a6, edge #f3ead2. The four sliced pieces are the cut masters byte for byte; the markers are resized to 200 px (LANCZOS, WebP q90). Written by art-department/masters/ui-panels/recolor.py --app.",
+    "covers": [
+      "k1-panel.webp",
+      "k2-tag.webp",
+      "k3-card.webp",
+      "k4-bar.webp",
+      "k5-marker-gold.webp",
+      "k5-marker.webp"
+    ]
+  }
+]

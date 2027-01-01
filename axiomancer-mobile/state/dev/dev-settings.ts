@@ -19,6 +19,9 @@
  *   in the kit mixer, so T can compare the two. Not a debugging aid, so a production
  *   build reads the default and never shows the switch.
  *
+ * - `slateLook`: draws the game in the slate look being built beside the old one
+ *   (`theme/slate.tsx`). Off by default, and deleted when slate goes live.
+ *
  * Same tiny external-store shape as `state/settings.ts`, so the poster in
  * `lib/playLog.ts` reads it synchronously and the dev row subscribes with
  * `useDevSetting`.
@@ -38,12 +41,14 @@ export interface DevSettings {
     readonly playLogging: boolean;
     readonly forceMercyCheck: boolean;
     readonly wildsBlackBand: boolean;
+    readonly slateLook: boolean;
 }
 
 export const DEFAULT_DEV_SETTINGS: DevSettings = Object.freeze({
     playLogging: true,
     forceMercyCheck: false,
     wildsBlackBand: true,
+    slateLook: false,
 });
 
 /** Its own key, never the player settings key. `:v1` so a shape change can migrate. */
@@ -56,6 +61,7 @@ export function sanitizeDevSettings(raw: unknown): DevSettings {
         playLogging: typeof r.playLogging === 'boolean' ? r.playLogging : DEFAULT_DEV_SETTINGS.playLogging,
         forceMercyCheck: typeof r.forceMercyCheck === 'boolean' ? r.forceMercyCheck : DEFAULT_DEV_SETTINGS.forceMercyCheck,
         wildsBlackBand: typeof r.wildsBlackBand === 'boolean' ? r.wildsBlackBand : DEFAULT_DEV_SETTINGS.wildsBlackBand,
+        slateLook: typeof r.slateLook === 'boolean' ? r.slateLook : DEFAULT_DEV_SETTINGS.slateLook,
     };
 }
 
@@ -94,6 +100,7 @@ export function createDevSettingsStore(options: DevSettingsStoreOptions = {}): D
                 next.playLogging === current.playLogging
                 && next.forceMercyCheck === current.forceMercyCheck
                 && next.wildsBlackBand === current.wildsBlackBand
+                && next.slateLook === current.slateLook
             ) return;
             current = next;
             emit();

@@ -40,6 +40,7 @@ const SURFACES = {
   maps: 'maps',
   portraits: 'character portraits',
   screens: 'screen backgrounds',
+  slate: 'stone panels and buttons',
   splatter: 'ink splatters',
   title: 'the title screen',
   travel: 'travel scenes',
@@ -56,6 +57,7 @@ const GENERATORS = [
   [/chatgpt/i, 'ChatGPT image generation'],
   [/imagegen/i, 'OpenAI ImageGen'],
   [/built-in image generator/i, 'a built-in image generator'],
+  [/meshy/i, 'Meshy'],
   [/cursor-agent/i, 'cursor-agent'],
 ]
 

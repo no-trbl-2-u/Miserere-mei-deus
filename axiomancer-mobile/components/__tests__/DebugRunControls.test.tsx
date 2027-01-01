@@ -75,6 +75,8 @@ describe('DebugRunControls', () => {
         expect(mockPush).toHaveBeenCalledWith('/devart/rooms');
         fireEvent.press(tree.getByTestId('debug-gallery-roads'));
         expect(mockPush).toHaveBeenCalledWith('/devart/roads');
+        fireEvent.press(tree.getByTestId('debug-gallery-slate'));
+        expect(mockPush).toHaveBeenCalledWith('/devart/slate');
         fireEvent.press(tree.getByTestId('debug-gallery-frames'));
         expect(mockPush).toHaveBeenCalledWith('/devframes');
     });
