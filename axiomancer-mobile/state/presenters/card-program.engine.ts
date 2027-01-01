@@ -36,7 +36,7 @@ export function programLifecycle(card: Pick<Card, 'cardType'>): string {
         case 'global':
             return `Global: stays in play and fires on its trigger. ${globalDurationLine()}. Copies stack.`;
         case 'curse':
-            return 'Curse: holds a hand slot until played. It cannot be scrapped.';
+            return 'Curse: holds a hand slot until it leaves your hand. It cannot be scrapped.';
         default:
             return 'Play FREE or PAID, then discard (EXILE removes it for the combat).';
     }

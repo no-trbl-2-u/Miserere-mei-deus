@@ -3,7 +3,9 @@
  */
 
 import { describe, expect, it } from '@jest/globals';
+import { cardLibrary, type Card } from '@mechanics';
 import { allRegistryKeywords, FOE_GUARD_GLOSS, keywordGloss, SYSTEM_GLOSSARY } from '@/state/combat/keywords';
+import { programHeadline, programLifecycle, programLinesFor } from '@/state/presenters/card-program.engine';
 
 const DEFINITIONS: Record<string, string> = {
     GUARD: 'Prevents 1 DEAL damage per stack of GUARD. Fades at the start of your next turn.',
@@ -64,12 +66,31 @@ describe('the glossary reads as the definitions table', () => {
         expect(FOE_GUARD_GLOSS).toBe('Prevents 1 DEAL damage per stack of GUARD. Fades at the start of the foe\'s next turn.');
     });
 
-    it('CURSE', () => {
+    it('the card-type glossary keeps a CURSE in the slot until it leaves your hand', () => {
         expect(SYSTEM_GLOSSARY.find((s) => s.term === 'CURSE')?.def)
             .toBe('A dead card that holds a hand slot until it leaves your hand. It cannot be scrapped.');
     });
 
     it('has a row for every registered keyword and no other (no WARD, no MEND)', () => {
         expect([...allRegistryKeywords()].sort()).toEqual(Object.keys(DEFINITIONS).map(titleCase).sort());
+    });
+});
+
+describe('the reworded cards print what was approved', () => {
+    const named = (name: string): Card => cardLibrary.find((c) => c.name === name)!;
+
+    it('prints on Rummage that Curses stay in EXILE', () => {
+        expect(programLinesFor(named('Rummage')).paid).toBe('Return 1 random card from EXILE to your deck. Curses stay in EXILE');
+    });
+
+    it('does not headline Rummage as a Curse for naming what it leaves alone', () => {
+        expect(programHeadline(programLinesFor(named('Rummage')).paid)).toEqual({ keyword: null, value: '' });
+        expect(programHeadline('Add 1 Curse to your discard.')).toEqual({ keyword: null, value: 'Curse' });
+    });
+
+    it('words a Curse the same on the card and in the inspect overlay', () => {
+        const curse = named('Grey Curse');
+        expect(curse.description).toBe('A dead card that holds a hand slot until it leaves your hand. It cannot be scrapped.');
+        expect(programLifecycle(curse)).toBe('Curse: holds a hand slot until it leaves your hand. It cannot be scrapped.');
     });
 });
