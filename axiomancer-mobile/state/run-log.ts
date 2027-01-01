@@ -119,19 +119,31 @@ export function recordNodeEntered(store: AppStore): void {
     });
 }
 
+/** A node as it stood before a withdrawal stepped the player back off it. */
+export interface NodeAt {
+    readonly nodeId: string;
+    readonly nodeKind: string | null;
+}
+
+/** The node underfoot now, kept to log a resolve after the player has moved. */
+export function nodeUnderfoot(store: AppStore): NodeAt | undefined {
+    const world = stateOf(store).world;
+    return world ? { nodeId: world.currentMap.currentNode, nodeKind: nodeKindOf(world) } : undefined;
+}
+
 /**
  * The node underfoot was resolved, and `choice` is what the player did there.
  * The event carries the player's level and VITAE after the node (pacing reads them).
  */
-export function recordNodeResolved(store: AppStore, choice: string): void {
+export function recordNodeResolved(store: AppStore, choice: string, at?: NodeAt): void {
     safely(() => {
         const state = stateOf(store);
         if (!state.world) return;
         const map = state.world.currentMap;
         const player = state.player;
         record(store, 'node-resolved', {
-            nodeId: map.currentNode,
-            nodeKind: nodeKindOf(state.world),
+            nodeId: at?.nodeId ?? map.currentNode,
+            nodeKind: at ? at.nodeKind : nodeKindOf(state.world),
             choice,
             ...(player ? { level: player.level, vitae: player.health } : {}),
         });
@@ -199,9 +211,10 @@ export function recordFightSettled(
     before: Character | undefined,
     report: { loot?: readonly Item[]; xpGained?: number } | null,
     outcome: string,
+    at?: NodeAt,
 ): void {
     safely(() => {
-        recordNodeResolved(store, outcome === 'flee' ? 'flee' : 'fight');
+        recordNodeResolved(store, outcome === 'flee' ? 'flee' : 'fight', at);
         recordProgress(store, before, 'fight', report?.xpGained);
         for (const item of report?.loot ?? []) recordItemGained(store, item, 'fight');
     });
