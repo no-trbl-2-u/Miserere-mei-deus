@@ -164,7 +164,8 @@ describe('coverage', () => {
         expect(body.coverage).toEqual([
             // n-b: entered 3 times (c1 twice, c2 once) by 2 runs, resolved twice (c1 both times; c2 never resolved it).
             row('cautious', 'node', 'n-b', 2, 3, 2),
-            row('cautious', 'node', 'n-a', 2, 2, 2),
+            // n-a: entered by both runs, but c2 fled it, so only c1's fight counts as cleared.
+            row('cautious', 'node', 'n-a', 2, 2, 1),
             row('cautious', 'node', 'n-c', 1, 1, 1),
             row('cautious', 'quest-step', 'breakwater-line/1', 1, 1, 0),
             row('cautious', 'enemy', 'gutter-wretch', 2, 2, 1),

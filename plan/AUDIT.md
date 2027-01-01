@@ -76,7 +76,7 @@
 
 ## Pending
 
-### [ ] [process] `reports.ts:654`: The coverage SQL counts every `node-resolved` as `went` whatever its `choice`. (PR #2612 review, 2027-01-01)
+### [x] [process] `reports.ts:654`: The coverage SQL counts every `node-resolved` as `went` whatever its `choice`. (PR #2612 review, 2027-01-01) — closed 2027-01-01 (a flee no longer counts as cleared; pinned in reports-runs.test.ts)
 - category: process
 - impact: 5
 - ease: 5
