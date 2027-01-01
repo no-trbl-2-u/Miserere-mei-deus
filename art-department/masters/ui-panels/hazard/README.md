@@ -7,7 +7,7 @@ app uses them.
   set per theme stone (Colored light shares `paper`). `marks.py` makes them;
   the unlit lamp is the lit one with its windows darkened.
 - `../mock/slate.html?s=hazard&p=0&v=1&fix=1` draws the screen. `p` is the
-  place, 0 to 6, with its real painting and goal; `v` is the theme, 1 to 5.
+  place, 0 to 6 (7 and 8 are odd cases), with its real painting and goal; `v` is the theme, 1 to 5.
 
 | Road | Places |
 |---|---|
@@ -30,8 +30,8 @@ What the seven places showed:
   `road.geometry.ts`.
 - Each painting fades out at its foot, or it ends in a hard line.
 - Empty prints are still faint far up the road.
-- Not drawn yet: marks that would be lost, marks owed below zero, and the
-  small card symbols.
+- `p=7` shows a half that takes lamps away; `p=8` shows marks owed below zero.
+  Both are made from the same pieces, with an amber rim and a bar or a cross.
 
 ## Provenance
 
