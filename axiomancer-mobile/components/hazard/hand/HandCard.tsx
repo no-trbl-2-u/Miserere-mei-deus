@@ -63,8 +63,8 @@ export interface FoldedCardProps {
     onHold: (uid: string) => void;
 }
 
-/** How far the slate frame runs past a card, in design points: inside the gaps round the columns. */
-const RIM = 3.5;
+/** How far the slate frame runs past a card, in design points: half the gap between two cards, so two rims never overlap. */
+export const RIM = 2;
 
 /** A locked card on one line: its lock, its name and what it gave. A touch opens it to be read. */
 export const FoldedCard = React.memo(function FoldedCard({ card, width, height, scale: s, onTouch, onHold }: FoldedCardProps) {

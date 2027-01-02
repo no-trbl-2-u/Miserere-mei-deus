@@ -31,6 +31,8 @@ import { CardDetailOverlay, DiceRollOverlay, OutcomeOverlay, ResolveFlashOverlay
 import { HazardPuzzleOutcomePanel } from '../puzzle/HazardPuzzleOutcomePanel';
 import { HAND_CASES } from '../hand/hand.cases';
 import { HazardHand } from '../hand/HazardHand';
+import { handFit } from '../hand/hand.geometry';
+import { RIM } from '../hand/HandCard';
 import type { DragController } from '../hazardDrop';
 import { DEBT_ACCENT, HZ, TYPE_ACCENT } from '../palette';
 import { RewardsOverlay } from '../RewardsOverlay';
@@ -179,6 +181,37 @@ describe('the buttons', () => {
     it('casts the dice on the theme ground', () => {
         render(<DiceRollOverlay dice={[]} routeLabel="RISK ROUTE" routeKey="risk" onDone={nothing} />);
         expect(flat('hazard-dice-roll').backgroundColor).toBe(THEME.ground.other);
+    });
+});
+
+describe('one gold answer on the rewards, and faces that hide their rims', () => {
+    it('keeps gold for the confirm: neither an opened boon nor the picked card takes it', () => {
+        render(<RewardsOverlay rewards={REWARDS} onConfirm={nothing} />);
+        const chipArt = () => screen.getByTestId('hazard-reward-r').findAllByType(Image)[0]!.props.source;
+        const plain = chipArt();
+        fireEvent.press(screen.getByTestId('hazard-reward-r'));
+        expect(chipArt()).toEqual(plain);
+        fireEvent.press(screen.getByTestId('hazard-offer-strike'));
+        fireEvent.press(screen.getByTestId('hazard-preview-confirm'));
+        const ring = screen.getByTestId('hazard-offer-strike').findAll((node) => {
+            const style = StyleSheet.flatten(node.props.style) as { borderColor?: string; padding?: number } | undefined;
+            return style?.padding === 6 && style.borderColor !== undefined;
+        });
+        expect(ring.length).toBeGreaterThan(0);
+        expect((StyleSheet.flatten(ring[0]!.props.style) as { borderColor: string }).borderColor).toBe(THEME.inks.ground.words);
+        expect(screen.UNSAFE_getAllByType(SlateYes)).toHaveLength(1);
+    });
+
+    it('veils a dead card and leaves its face solid, so its rim does not show through', () => {
+        render(<HazardCard card={{ ...CARD, dead: true }} mode="play" />);
+        expect(screen.getByTestId('hazard-card-dead-veil')).toBeTruthy();
+        const seeThrough = screen.root.findAll((node) => (StyleSheet.flatten(node.props.style) as { opacity?: number } | undefined)?.opacity === 0.82);
+        expect(seeThrough).toHaveLength(0);
+    });
+
+    it('gives a rim no more than half the gap between two cards', () => {
+        const fit = handFit(390, 844, 4);
+        expect(RIM * fit.scale * 2).toBeLessThanOrEqual(fit.gap);
     });
 });
 
