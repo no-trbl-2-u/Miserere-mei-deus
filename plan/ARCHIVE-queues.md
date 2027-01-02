@@ -9680,3 +9680,1016 @@ Built inline by the lead, on 339.1's branch. Defaults taken: the staged button r
 > whole at desktop width. `deploy:check`: no verify-* workflow for HEAD
 > (plan-only). Zero fresh findings this pass.
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=964 -->
+### [x] [debt] `CombatEncounterPanel.tsx:1176`: The tap popup hides its meta line for any `noBadge` chip, but `armed-chips.engine.ts` sets… (PR #2519 review, 2026-12-29)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2519 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2519#issuecomment-8193094375). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1176`: [a3:seams] The tap popup hides its meta line for any `noBadge` chip, but `armed-chips.engine.ts` sets `noBadge: true` and a `span` for sacrifice-heals, sacrifice-leech and guard-hold, so their popups never show the span; the a11y label does. No test pins it (`expectArmed` checks `effectTipMeta` only when `badge !== null`).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: armed chips with a span now print it in the popup; standing state chips still print no meta line (CombatEncounterPanel.armed-tip.test.tsx).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=972 -->
+### [x] [tests] `CombatCombatantPane.armed-chips.test.tsx:1`: The `CombatEncounterPanel.tsx` changes (plaque `GlyphBurst` icon, pilgrim-sheet `armed-` label… (PR #2519 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2519 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2519#issuecomment-8193094375). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCombatantPane.armed-chips.test.tsx:1`: [tests] The `CombatEncounterPanel.tsx` changes (plaque `GlyphBurst` icon, pilgrim-sheet `armed-` label format) have no test; the new test renders only `EffectChips`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: CombatEncounterPanel.armed-tip.test.tsx pins the plaque icon and the pilgrim sheet's armed label; both failed with that code broken.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=980 -->
+### [x] [process] `paid-line.engine.ts:205`: The fourth-row `cap` is only returned on the non-measured path; narrow faces (112-wide Spoils… (PR #2515 review, 2026-12-29)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2515 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2515#issuecomment-8189369900). `axiomancer-mobile/state/presenters/paid-line.engine.ts:205`: [control] The fourth-row `cap` is only returned on the non-measured path; narrow faces (112-wide Spoils tiles) can still clip the longer REFLECT lines. Read from the code, not measured.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: narrow faces give a REFLECT line as many rows as the ledger holds; CombatCardFace.reflect-rows.test.tsx (already fixed by #2519).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=988 -->
+### [x] [tests] `paid-line.engine.test.ts:87`: could-not-fail: the new `cap` branch is never entered on the parent, so the file passes without the… (PR #2515 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2515 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2515#issuecomment-8189369900). `axiomancer-mobile/state/presenters/__tests__/paid-line.engine.test.ts:87`: [tests] could-not-fail: the new `cap` branch is never entered on the parent, so the file passes without the change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the loop now counts the cap branch and a Riposte case pins the fourth row; both fail with the unmeasured cap turned off.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=996 -->
+### [x] [tests] `CombatCardFace.free-turns.test.tsx:41`: The two-glyph corner test passes on base and has no count showing it matched anything. (PR #2515 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2515 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2515#issuecomment-8189369900). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCardFace.free-turns.test.tsx:41`: [tests] The two-glyph corner test passes on base and has no count showing it matched anything.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the test counts two-glyph corners and needs at least one; it failed (0) with the corner testID broken.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1004 -->
+### [x] [tests] `weather-board.engine.test.ts:90`: LEECH and SHOCK "drops by 1 each turn" and the `timed` entries are not asserted. (PR #2515 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2515 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2515#issuecomment-8189369900). `axiomancer-mobile/state/presenters/__tests__/weather-board.engine.test.ts:90`: [tests] LEECH and SHOCK "drops by 1 each turn" and the `timed` entries are not asserted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: added "how the badges say they end" to that file: LEECH, SHOCK and TETHER chips speak "drops by 1 each turn" with no hourglass, and the `timed` entries wear one. Fails on a broken span line, on `debuff_vulnerable` as drops and on `program-tether` as timed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1012 -->
+### [x] [tests] `combat.card-program.ts` `unexileRandom`: no test notices a wrong random pick (#2514 mutation run, 2026-12-29)
+- category: tests
+- impact: 3
+- ease: 8
+- detail: the report-only mutation job on #2514 left one mutant alive: `getRng().random() * open.length` changed to `/ open.length` passes every test.
+- next: `/iterate`: a seeded test with two or more non-Curse ids in EXILE that pins which one returns.
+- closed 2026-12-29: added `Combat/e2e/unexile-pick.engine.test.ts` (every non-Curse card can return; seed 1 is pinned). Fails on `/ open.length`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1029 -->
+### [x] [ui] EXILE list: a Barnacle shows `SACRIFICE 15` only, not the body-die way out (346.10, 2026-12-29)
+- category: ui
+- impact: 3
+- ease: 6
+- detail: the list draws the deck tab's opened card; the hand's opened view also prints the Curse's full rule, the list does not.
+- next: `/iterate`: verify on `main`, then show the same rule text in the list.
+- closed 2026-12-29: fixed: the opened card prints the Curse's written rule, existing words (CombatBoard.exile-pile.test.tsx).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1037 -->
+### [x] [ui] Dock VITAE row at 360 wide: END covers the EXILE count at extreme values (#2514, measured 2026-12-29)
+- category: ui
+- impact: 2
+- ease: 6
+- detail: bears on the `CombatFooterDock.tsx:245` MED. Web build, values typed into the DOM. At 375 wide, 230, 554 and 888 VITAE with two-digit counts keep a 10px gap to END. Overlap (14px) only at 360 wide with 999/999 VITAE, three-digit piles and EXILE 99, which normal play does not reach.
+- next: `/iterate`: let the row shrink if the MED row is worked; no fix needed at 375.
+- closed 2026-12-29: not fixed, closed on the measurement above: overlap needs 999/999 VITAE, three-digit piles and EXILE 99, which normal play does not reach; a shrink would clip those numbers.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1045 -->
+### [x] [finding] `CombatFooterDock.tsx:245`: The EXILE chip joins a row of `flexShrink: 0` cells in a VITAE column of about 209pt at 375 wide… (PR #2514 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2514 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2514#issuecomment-8188700941). `axiomancer-mobile/components/combat/encounter/CombatFooterDock.tsx:245`: [a2:logic][a2:seams][control] The EXILE chip joins a row of `flexShrink: 0` cells in a VITAE column of about 209pt at 375 wide; estimated row width is 207-230pt, so it can overhang toward END at 3-digit VITAE or pile counts. The control reader rated this HIGH on the same estimate; the widths are not measured and I kept it at MED. No test renders a non-empty pile at 375.
+- measured: fits at 375 wide (230, 554 and 888 VITAE, two-digit counts: 10px gap to END; piles taps hit the piles). Web build, values typed into the DOM; native tap areas not measured.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: not reproduced at 375: the measurement above shows a 10px gap to END up to 888 VITAE.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1062 -->
+### [x] [process] `defender.cards.ts:218`: Same Rummage text and `unexileRandom` doc string (`Cards/card-program.types.ts:202`) drift from the… (PR #2514 review, 2026-12-29)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2514 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2514#issuecomment-8188700941). `axiomancer-mechanics/src/Cards/library/defender.cards.ts:218`: [control] Same Rummage text and `unexileRandom` doc string (`Cards/card-program.types.ts:202`) drift from the new rule. File not in the diff, so no inline comment.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the `unexileRandom` doc now says a Curse stays in EXILE. The Rummage card text is T's call and stays on the row above.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1070 -->
+### [x] [finding] `combat.encounter.types.ts:243`: `EnemyThreatEffect.brittle` doc still says "until the end of your next turn" with no drop-by-1… (PR #2517 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2517 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2517#issuecomment-8190172913). `axiomancer-mechanics/src/Combat/combat.encounter.types.ts:243`: [a2:logic][a2:seams][control] `EnemyThreatEffect.brittle` doc still says "until the end of your next turn" with no drop-by-1 timing, although the ticked AUDIT row names this threat-effect doc; it now disagrees with the updated `EnemyMove.brittle` doc. The comment-only edits otherwise match `enemyWordsFoeTurnEnd`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the `EnemyThreatEffect.brittle` doc now says it drops by 1 at the end of the foe's turn, as `EnemyMove.brittle` does.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1078 -->
+### [x] [finding] `CombatBoard.tsx:1602`: On the unstaged `play` path (verdict `play`, no die can power the card), the card being played is… (PR #2512 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2512 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2512#issuecomment-8188012582). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1602`: [a1:logic][control] On the unstaged `play` path (verdict `play`, no die can power the card), the card being played is not in `stagedSet`, so `fan` keeps it. It takes a slot in the spread (`n`) and shows as a grey "cannot be discarded" card, while the prompt names it as the card being paid for. Exclude `ask.uid` from `fan` when it is not staged.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the card being paid for is left out of the lifted hand, staged or not (CombatBoard.discard-pick.test.tsx).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1114 -->
+### [x] [tests] `cave-choir-board.engine.test.ts:17`: Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about… (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/cave-choir-board.engine.test.ts:17`: [tests] Fixture rename (leechTurns/leechPotency to leech) that passes on the parent; asserts nothing about the new LEECH shape in the presenter
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no new assertion needed there: that fight lays no LEECH. The presenter shape is proven by `enemy-words-board.engine.test.ts` ("BRITTLE, TANGLE, LEECH and SEIZED show on yours", "each chip says how long it lasts"), which fails when the "drops by 1 each turn" line is removed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1122 -->
+### [x] [tests] `deep-foes-board.engine.test.ts:65`: Fixture-shape rename only; no new assertion the change controls (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/deep-foes-board.engine.test.ts:65`: [tests] Fixture-shape rename only; no new assertion the change controls
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no new assertion needed there: that fight lays no LEECH. The presenter shape is proven by `enemy-words-board.engine.test.ts` ("BRITTLE, TANGLE, LEECH and SEIZED show on yours", "each chip says how long it lasts"), which fails when the "drops by 1 each turn" line is removed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1130 -->
+### [x] [tests] `intent-slip.engine.test.ts:20`: `NO_WORDS` fixture rename only; passes without the change (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/state/presenters/__tests__/intent-slip.engine.test.ts:20`: [tests] `NO_WORDS` fixture rename only; passes without the change
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no new assertion needed there: the slip reads no LEECH. The presenter shape is proven by `enemy-words-board.engine.test.ts` ("BRITTLE, TANGLE, LEECH and SEIZED show on yours", "each chip says how long it lasts"), which fails when the "drops by 1 each turn" line is removed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1138 -->
+### [x] [tests] `CombatBoard.intent-slip.test.tsx:155`: Fixture rename only (same in `CombatBoard.barnacle.test.tsx:28`); the changed LEECH display is not… (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.intent-slip.test.tsx:155`: [tests] Fixture rename only (same in `CombatBoard.barnacle.test.tsx:28`); the changed LEECH display is not asserted at the board
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: added "LEECH on the board" to `CombatBoard.barnacle.test.tsx`: both LEECH badges on the rendered board speak one number that drops and no turns left. Fails when the span line is removed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1146 -->
+### [x] [tests] `barnacle-pay-off.engine.test.ts:147`: Fixture rename only (same at `Enemy/e2e/chapter1-keep-causeway.engine.test.ts:250`); would not… (PR #2505 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2505 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2505#issuecomment-8182418956). `axiomancer-mechanics/src/Combat/e2e/barnacle-pay-off.engine.test.ts:147`: [tests] Fixture rename only (same at `Enemy/e2e/chapter1-keep-causeway.engine.test.ts:250`); would not catch a wrong LEECH change
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: the engine rule is proven by `enemy-words.engine.test.ts` "LEECH on you" (three cases), which fails when LEECH stops dropping.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1154 -->
+### [x] [tests] `PR body:A14 acceptance line`: The line says `discard-choice.engine.test.ts` holds "the lane sims". (PR #2495 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2495 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2495#issuecomment-8182935275). `PR body:A14 acceptance line`: [tests] The line says `discard-choice.engine.test.ts` holds "the lane sims". Its only sim test runs the greedy policy on four Barnacle foes with a hand-built deck. The lane runs behind "stuck 0" are manual `sim:run` numbers, and only `discard-bots.engine.test.ts` covers "no simulated run sticks".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: nothing in the tree is wrong and a merged body cannot be edited. "No simulated run sticks" also has a case in `discard-choice.engine.test.ts` ("every fight against a Barnacle foe ends"); `discard-bots.engine.test.ts` covers who picks.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1162 -->
+### [x] [tests] `discard-choice.engine.test.ts:184`: The case passes on the base: `expect(e.random).toBeUndefined()` is true there because the base has… (PR #2495 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2495 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2495#issuecomment-8182935275). `axiomancer-mechanics/src/Combat/e2e/discard-choice.engine.test.ts:184`: [tests] The case passes on the base: `expect(e.random).toBeUndefined()` is true there because the base has no `random` field, so the bots-never-get-a-random-pick half asserts nothing the change controls.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: not reproduced: with `botDiscards` dropped from `combat.encounter.sim.ts` that case fails on the head (and so does "the witness pacing sim" in `discard-bots.engine.test.ts`), so the `random` check is controlled.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1207 -->
+### [x] [finding] `card-voice.md:165`: The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now… (PR #2496 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `docs/card-voice.md:165`: [a1:logic][a2:seams] The retired-forms table still maps `equal to` to `=`, but the lint at `card-rules.ts:595` now rejects `=` and says to print `1×`. Lines 10, 108, 110 and 137 of the same guide also still describe `=` as live wording.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1214 -->
+### [x] [finding] `keywords.ts:234`: The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. (PR #2496 review, 2026-12-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mobile/state/combat/keywords.ts:234`: [a1:logic][control] The player-facing TWO HEXAGONS glossary still reads `1× for "=" or a bare stat`. No card prints `=` now, so the shipped help text describes wording that no longer exists.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1221 -->
+### [x] [tests] `card-rules.test.ts:249`: The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the… (PR #2496 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2496 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2496#issuecomment-8179042340). `axiomancer-mechanics/src/Cards/card-rules.test.ts:249`: [tests] The file passes on the merge base (`could-not-fail`): its edits swap `=` for `1×` in lines the grammar accepts either way. The new `=` retired-form has no negative case in the "fails one line per retired form" table, and the new `and` logic word and the `HEAL (?!1×)` headline rule have no direct case (only library-wide lint and snapshots).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: added the `=` retired-form case and an `and` case in `card-rules.test.ts`, and a `HEAL 3×` against `HEAL 1×` headline case in `card-program.engine.test.ts`. Each fails when its rule is removed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1237 -->
+### [x] [tests] `spikes.engine.test.ts:272`: The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds… (PR #2497 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2497 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2497#issuecomment-8179011649). `axiomancer-mechanics/src/Combat/e2e/spikes.engine.test.ts:272`: [tests] The bot-valuation rewrite (`thornsAnswer`, `thornsValue`'s one-stack-per-hit sum, the GUARD-holds term) has no test that fails if it is wrong: the only valuation assertions are `> 0` and `< 6`. The ticked A10 and A11 lines are real (both files fail on the parent and pass on the head).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: added "what the witness counts THORNS as" with exact values. Fails on a wrong one-stack-per-hit sum, a missing subtraction of the stacks already up, and a GUARD-holds term that ignores incoming hits.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1258 -->
+### [x] [ui] Your effect chip row runs off the left edge of the board when it holds many chips (346.16, 2026-12-29)
+- category: ui
+- impact: 4
+- ease: 5
+- detail: seen at 390 wide with effects `main` already has (GUARD, INFERNO, THORNS, REFLECT, curfew, BRITTLE, TANGLE, LEECH, SEIZED): the first chips sat off screen (x = -369). Chip captions take most of the width. The armed one-time badges of 346.16 add to the row.
+- next: wrap the row, or drop captions when it is full.
+- closed 2026-12-29: fixed: the chip row is held to its strip's width and wraps. Browser at 375 with 11 chips: before one row from x=-431, after three rows inside 27-363.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1266 -->
+### [x] [ui] Inspect lists print "0 turns" for effects with no timer (346.13, 2026-12-29)
+- category: ui
+- impact: 3
+- ease: 7
+- detail: the pilgrim inspect list in `CombatEncounterPanel.tsx` and the character inspect list print "0 turns" for effects that have no timer.
+- next: omit the turns when the duration is 0.
+- closed 2026-12-29: fixed: the pilgrim list already omits it (b9b15de5); the Character screen chip now omits turns of 0 or less (EffectChip.test.tsx).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1283 -->
+### [x] [tests] `character-altarpiece.test.tsx:83`: Wrap test passes on the parent (could-not-fail); it pins existing style values and never measures… (PR #2484 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/app/__tests__/character-altarpiece.test.tsx:83`: [tests] Wrap test passes on the parent (could-not-fail); it pins existing style values and never measures overflow.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: not reproduced: measured in Chromium at text size 1.3 with all 7 debuffs on a saved character, at 390x844 and 320x568: the chips wrap onto 5 and 7 rows, none leaves the chip box or the screen, and the page scrolls to the last one. The jest case fails when `flexWrap` is removed from the chip row (Expected "wrap", Received undefined), so it guards the layout it names.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1291 -->
+### [x] [tests] `CombatBoard.S1-board.test.tsx:150`: Asserts the key set of a constant (`DEAD_TRAY_COPY`); passes on the parent and would not fail if… (PR #2484 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.S1-board.test.tsx:150`: [tests] Asserts the key set of a constant (`DEAD_TRAY_COPY`); passes on the parent and would not fail if the copy changed back.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the case renders the board with an all-MISS tray and pins the printed END line to its literal text, so the old copy or a FREE-plays line fails it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1299 -->
+### [x] [tests] `CombatBoard.nothing-to-discard.test.tsx:140`: Ghost-in-panel cases pass on the parent; the "carries neither" negative assertion also passes if… (PR #2484 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:140`: [tests] Ghost-in-panel cases pass on the parent; the "carries neither" negative assertion also passes if the ghost never renders the tag.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the no-tag ghost case now first drags the stuck card (tag and struck DISCARD present) and then the payable one in the same ghost, so it fails when the ghost never renders the tag (seen with `CardTag` removed). Both cases pin behaviour that already held, so passing on the merge base is expected.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1307 -->
+### [x] [tests] `CombatBoard.signature-hold.test.tsx:199`: `slide()` fakes the drift cancel from the config constant, so the block checks the config against… (PR #2484 review, 2026-12-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2484 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2484#issuecomment-8171091053). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.signature-hold.test.tsx:199`: [tests] `slide()` fakes the drift cancel from the config constant, so the block checks the config against itself; the tap-race cases in the file do fail on the parent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the faked `slide()` is gone (jest has no pointer to drift); the gesture's config is pinned to literal values, 22 points and cancel outside, which fails when `SignatureColumn` widens the distance or keeps the press outside the skill. Let go early is already pinned by the hold cases.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1315 -->
+### [x] [tests] `CombatRewardsOverlay.test.tsx:201`: `parent-tests` reports `could-not-fail`: the new case also passes on the merge base, and acceptance… (PR #2476 review, 2026-12-28)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2476 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2476#issuecomment-8142230414). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:201`: [tests] `parent-tests` reports `could-not-fail`: the new case also passes on the merge base, and acceptance A1 names it alone. I rated this MED, not HIGH. The layout it pins (BACK and CHOOSE THIS in `combat-reward-preview-panel`, after the `combat-reward-preview-scroll` ScrollView closes, `CombatRewardsOverlay.tsx:352-393`) shipped in #2473, so this is a regression pin and passing on the base is expected. The test does discriminate. Moving the buttons into the scroll view puts `combat-reward-preview-scroll` in their ancestor chain and fails the `not.toContain`. The case passes at head under jest.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: not reproduced: the layout shipped in #2473 and this test is its regression pin, so passing on the merge base is expected; it fails if the buttons move inside `combat-reward-preview-scroll` (the `not.toContain` on the ancestor chain). No change.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1323 -->
+### [x] [tests] `PR body:18`: Acceptance A4 is ticked [x] but names no test or command: the claim that BACK and CHOOSE THIS sit… (PR #2473 review, 2026-12-28)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2473 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2473#issuecomment-8138228924). `PR body:18`: [tests] Acceptance A4 is ticked [x] but names no test or command: the claim that BACK and CHOOSE THIS sit outside the preview's scroll view could be pinned by a jest check that they are not descendants of `combat-reward-preview-scroll`; the `previewPanel` paddingTop change (16 to 4) is also uncovered.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: a case in CombatRewardsOverlay.test.tsx pins BACK and CHOOSE THIS inside the preview panel and outside its scroll view; the paddingTop change stays a style value read in code.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1331 -->
+### [x] [tests] `CombatBoard.grey-card.test.tsx:214`: The new test covers only `diceRolled: false`; the `diceLanded === false` half of the guard (a drop… (PR #2468 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2468 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2468#issuecomment-8130922117). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.grey-card.test.tsx:214`: [tests][control] The new test covers only `diceRolled: false`; the `diceLanded === false` half of the guard (a drop during the tumble) is not exercised, so reverting to `!vm.diceRolled` leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: a drop while the dice tumble now stands nothing and stands once they land; the case fails when the guard reads `!vm.diceRolled`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1339 -->
+### [x] [tests] `CombatBoard.program-cards.test.tsx:1`: could-not-fail: the new case "- and + fit side by side across the narrowest staged card" passes on… (PR #2451 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.program-cards.test.tsx:1`: [tests] could-not-fail: the new case "- and + fit side by side across the narrowest staged card" passes on the merge base. It comes from the stacked plan 342-344 builds, not this PR's grey-card fix.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: on main the case fails when the code it pins is broken (X_STEP_MIN_W set to 60 fails it at `Expected: <= 92, Received: 124`); it passed on #2451's merge base only because the stacked plan 342-344 builds had already landed there.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1347 -->
+### [x] [tests] `CombatEncounterPanel.endcombat-routing.test.ts:1`: could-not-fail: the new case "saves the shillings the fight paid with the relic that is owed"… (PR #2451 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.endcombat-routing.test.ts:1`: [tests] could-not-fail: the new case "saves the shillings the fight paid with the relic that is owed" passes on the merge base.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: skipping the relic-owed `save()` in `applyHazardOutcome` fails the case; it passed on #2451's merge base only because the fix it pins had already landed there.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1355 -->
+### [x] [tests] `unfinished-place.PB1c.engine.test.ts:1`: could-not-fail: the new A8 cases (an errand the arrival completes is logged in the run log) all… (PR #2451 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/state/persistence/e2e/unfinished-place.PB1c.engine.test.ts:1`: [tests] could-not-fail: the new A8 cases (an errand the arrival completes is logged in the run log) all pass on the merge base.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: dropping the `errand` run-log append in `questline.ts` fails all four A8 runs (`Expected {kind: 'errand', ...}, Received []`).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1363 -->
+### [x] [tests] `combat-cards.test.ts:1`: could-not-fail: the new case "every description is the engine card description verbatim" passes on… (PR #2451 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/state/selectors/__tests__/combat-cards.test.ts:1`: [tests] could-not-fail: the new case "every description is the engine card description verbatim" passes on the merge base.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: lower-casing the description in `combat-cards.ts` fails the verbatim case.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1371 -->
+### [x] [tests] `combat-round-looks.test.mjs:1`: could-not-fail: all the new cases (measureBossCard, foe watch, waitForFoeRow) pass on the merge… (PR #2451 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2451 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2451#issuecomment-8111336041). `axiomancer-mobile/scripts/combat-round-looks.test.mjs:1`: [tests] could-not-fail: all the new cases (measureBossCard, foe watch, waitForFoeRow) pass on the merge base.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: closed: not reproduced: five mutations of `boss-card-fit.mjs` and `foe-cells.mjs` (figure selector, window height, cell opacity read, row range, take-empties) each fail a named case; a sixth (the ancestor-opacity `if`) is an equivalent mutant, since the cell read multiplies the same factor.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1379 -->
+### [x] [tests] `WayLamps.test.tsx:61`: The reduced-motion branch ("every lamp is lit at once and the camera jumps") is never asserted in… (PR #2444 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2444 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2444#issuecomment-8111345651). `axiomancer-mobile/components/exploration/__tests__/WayLamps.test.tsx:61`: [tests] The reduced-motion branch ("every lamp is lit at once and the camera jumps") is never asserted in jest. MapCanvas.way.test.tsx runs with reduced motion on but does not check lamp strength, so a regression that staggered lamps under reduced motion would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: `MapCanvas.way.test.tsx` now freezes timings and asserts every lamp is whole under reduced motion and dark while motion is on.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1387 -->
+### [x] [tests] `VictoryScreen.test.tsx:47`: This file and four others (DefeatScreen.test.tsx:165, VictoryScreen.boss-win.test.tsx:44… (PR #2432 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2432 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2432#issuecomment-8111292634). `axiomancer-mobile/components/combat/encounter/__tests__/VictoryScreen.test.tsx:47`: [tests] This file and four others (DefeatScreen.test.tsx:165, VictoryScreen.boss-win.test.tsx:44, fewer-taps.TQ1.test.tsx:53, lane-set.engine.test.tsx:233) are `could-not-fail`: each diff is only a new `deck: []` prop, so none checks that the deck it is given is drawn.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: `VictoryScreen.test.tsx` now mounts a lane deck and checks each offered card's seal counts that lane in it; passing `deck={[]}` on to the overlay fails it. The other four files mount no offer (`offers={[]}` or a harness), so their `deck: []` has nothing to draw; the panel's own deck wiring is in `fight-won.FE1a.test.tsx` below.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1395 -->
+### [x] [tests] `quest.screen.test.tsx:1`: No screen test mounts the quest offer, the post-fight victory offer or the elite upgrade… (PR #2430 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2430 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2430#issuecomment-8110396343). `axiomancer-mobile/state/e2e/quest.screen.test.tsx:1`: [tests] No screen test mounts the quest offer, the post-fight victory offer or the elite upgrade (`CombatEncounterPanel.tsx`) with worn gear and checks the printed numbers. Only `card-reward.PB1d.screen.test.tsx` does. The A20 engine test and the source guard prove `cardVMsFor`, not that each call site passes the saved player.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: `quest.screen.test.tsx` (the quest card-pick), `fight-won.FE1a.test.tsx` (the victory offer, normal and elite; the elite upgrade row) now wear a +5 Body relic and check the printed numbers; calling `cardVMsFor(null, ...)` / `cardUpgradeRowsVM(null, ...)` at each site fails them.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1403 -->
+### [x] [tests] `spare-reward.engine.test.ts:48`: The spare-gift case builds the player with default (empty) equipment, so it passes if the presenter… (PR #2430 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2430 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2430#issuecomment-8110396343). `axiomancer-mobile/state/presenters/__tests__/spare-reward.engine.test.ts:48`: [tests] The spare-gift case builds the player with default (empty) equipment, so it passes if the presenter ignored worn gear.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: the spare-gift case now wears a +5 Body relic and expects the worn numbers; dropping the worn relics in `giftPicture` fails both kinds.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1411 -->
+### [x] [finding] `DiceShelf.tsx:51`: `shelfRows` budgets the board width as if centred, but the board is offset (15 left, 31 right of… (PR #2447 review, 2026-12-27)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/components/combat/encounter/DiceShelf.tsx:51`: [a3:logic] `shelfRows` budgets the board width as if centred, but the board is offset (15 left, 31 right of the dice row); with squeezed gaps (5 dice at 390) its right edge lands on the screen edge, a 0 margin against the intended 8.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: `shelfReach` budgets the row with the board's wider (right) overhang kept clear on both sides, so the 8-point margin holds each side; `CombatBoard.dice-shelf.test.tsx` checks both edges for 1-8 dice at 360 and 390 and fails on the old budget (4 to 8 dice). Four dice at 360 now stand closer than 14 apart to hold the margin.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1419 -->
+### [x] [process] `CombatEncounterPanel.tsx:1470`: The drag ghost greys on `diceRolled && cardStuck` without waiting for `diceLanded`, so it can… (PR #2447 review, 2026-12-27)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1470`: [control] The drag ghost greys on `diceRolled && cardStuck` without waiting for `diceLanded`, so it can disagree with the hand card (`stuckOf`) during the roll.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: the board tells the panel when the dice land (`onDiceLanded`), and the drag ghost greys only then; a test in `CombatEncounterPanel.drag-commits.test.tsx` fails without it. The ghost tag still reads `cardStuck`, so a stuck ghost names its reason.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1427 -->
+### [x] [tests] `play-hints.engine.test.tsx:55`: Hint test only feeds hand-set facts; the `signReads` wiring at `CombatBoard.tsx:1743` is not… (PR #2447 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/state/e2e/play-hints.engine.test.tsx:55`: [tests] Hint test only feeds hand-set facts; the `signReads` wiring at `CombatBoard.tsx:1743` is not covered.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: two board cases read the end-turn hint off a tappable sign and off the older badge; pinning `signReads` to true or false at the board fails one each.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1435 -->
+### [x] [tests] `CombatBoard.intent-slip.test.tsx:83`: Slip label plus `announceForAccessibility` and the sign label are not asserted against double… (PR #2447 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2447 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2447#issuecomment-8110532096). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.intent-slip.test.tsx:83`: [tests] Slip label plus `announceForAccessibility` and the sign label are not asserted against double speech; no test for the sign `accessibilityHint` or `expanded` state.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: new cases assert the sign's label, `accessibilityHint` and `expanded` state, and that the slip is announced once and not repeated in the sign's label; dropping the hint or expanded state, announcing twice, or adding the slip's words to the sign label each fail.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1443 -->
+### [x] [process] `useSkillHold.ts:92`: The 200 ms JS timer and the native Tap `maxDuration(200)` use different clocks; a tap released at… (PR #2448 review, 2026-12-27)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2448 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2448#issuecomment-8110358543). `axiomancer-mobile/components/combat/encounter/useSkillHold.ts:92`: [control] The 200 ms JS timer and the native Tap `maxDuration(200)` use different clocks; a tap released at about 150-200 ms can lose the race, flash "Let go early", then have `onTap` close the details. No test covers this order.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a press let go within 80 ms of the 200 ms timer now counts as a tap that lost the race and opens the details; three tests in CombatBoard.signature-hold.test.tsx fail without it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1451 -->
+### [x] [tests] `CombatBoard.signature-hold.test.tsx:131`: A6 "full hold spends once" calls the gesture handlers by hand; the real `LongPress` config… (PR #2448 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2448 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2448#issuecomment-8110358543). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.signature-hold.test.tsx:131`: [tests] A6 "full hold spends once" calls the gesture handlers by hand; the real `LongPress` config (`minDuration`, `maxDistance` / `SKILL_HOLD_DRIFT`) is never rendered or tested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a test reads the real LongPress config (minDuration, maxDistance, tap maxDuration) and fails if SKILL_HOLD_DRIFT changes.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1459 -->
+### [x] [tests] `CombatBoard.signature-hold.test.tsx:150`: The "slides off" case only calls `onFinalize`; no finger moves, so sliding off and the 22-point… (PR #2448 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2448 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2448#issuecomment-8110358543). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.signature-hold.test.tsx:150`: [tests] The "slides off" case only calls `onFinalize`; no finger moves, so sliding off and the 22-point drift are not exercised.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a test applies the config's maxDist to a 21 and a 23 point slide; it fails if maxDistance changes. Jest does no real pointer tracking, so the platform's own drift detection stays unexercised.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1467 -->
+### [x] [finding] `CombatBoard.tsx:1360`: `stageFromHand` decides 'stand' from `cardStuck` alone, but the grey face and tag (`stuckOf`, line… (PR #2442 review, 2026-12-27)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2442 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2442#issuecomment-8109763982). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1360`: [a1:logic][control] `stageFromHand` decides 'stand' from `cardStuck` alone, but the grey face and tag (`stuckOf`, line 1665) wait for `vm.diceRolled && diceLanded`. Before the roll and during the tumble a refused card is not grey and has no tag, so a second tap returns silently and a drop stands it with no reason shown.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed on main already: stageFromHand returns early unless vm.diceRolled && diceLanded (commit 5fe641057); the test 'dropped into play while the dice are still tumbling' in CombatBoard.grey-card.test.tsx pins it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1475 -->
+### [x] [tests] `CombatBoard.S1-board.test.tsx:148`: The edit only deletes the `combat-dead-tray` assertions, so the remaining cases pass on the old… (PR #2442 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2442 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2442#issuecomment-8109763982). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.S1-board.test.tsx:148`: [tests] The edit only deletes the `combat-dead-tray` assertions, so the remaining cases pass on the old code. A21 is pinned only by a text regex in `CombatBoard.dice-shelf.test.tsx`. Not the only A21 test, so MED.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: new tests pin the dead tray copy keys and that neither tray renders combat-dead-tray; they fail with a stray combat-dead-tray added.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1483 -->
+### [x] [tests] `CombatBoard.dice-shelf.test.tsx:52`: The five-dice claim (closer together from 390, a second shelf below) is not pinned. (PR #2442 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2442 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2442#issuecomment-8109763982). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.dice-shelf.test.tsx:52`: [tests] The five-dice claim (closer together from 390, a second shelf below) is not pinned. The tests check four dice at gap 14, and five dice only for presence and width.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: five-dice tests pin the second shelf and the board render; the 'closer together from 390' wording was wrong (it is from about 430), the tests pin the real behaviour.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1491 -->
+### [x] [finding] `CombatEncounterPanel.tsx:1469`: Drag ghost greys without the `diceLanded` gate the hand fan uses, so it can go grey mid-tumble; its… (PR #2441 review, 2026-12-27)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2441 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2441#issuecomment-8109713461). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1469`: [a3:logic][a3:seams][control] Drag ghost greys without the `diceLanded` gate the hand fan uses, so it can go grey mid-tumble; its tag reads `cardTagText`, not `cardStuck`, so a TANGLE, limit or cost-stuck ghost has no reason.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: the board tells the panel when the dice land (`onDiceLanded`), and the drag ghost greys only then; a test in `CombatEncounterPanel.drag-commits.test.tsx` fails without it. The ghost tag still reads `cardStuck`, so a stuck ghost names its reason.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1499 -->
+### [x] [tests] `CombatBoard.grey-card.test.tsx:72`: The engine sweep never sets a foe card-limit; the `shutBy: 'limit'` branch and its tag are checked… (PR #2441 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2441 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2441#issuecomment-8109713461). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.grey-card.test.tsx:72`: [tests] The engine sweep never sets a foe card-limit; the `shutBy: 'limit'` branch and its tag are checked only on a hand-built `play` object.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: tests set a foe card-limit (enemyRiders curfew) across all trays and pin shutBy 'limit', its tag and the stand verdict; they fail with the limit branch off.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1507 -->
+### [x] [tests] `CombatBoard.nothing-to-discard.test.tsx:122`: The dragged-card ghost path in `CombatEncounterPanel.tsx` is untested, though the PR body and A19… (PR #2440 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2440 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2440#issuecomment-8108226503). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:122`: [tests] The dragged-card ghost path in `CombatEncounterPanel.tsx` is untested, though the PR body and A19 claim it. The test mounts `<CardTag>` alone and never renders the ghost block, so removing `<CardTag>` or the `struck` prop from the ghost would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a test mounts CombatEncounterPanel, drags a card and checks the ghost carries the tag and the struck DISCARD; it fails without either.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1515 -->
+### [x] [tests] `CombatBoard.nothing-to-discard.test.tsx:109`: A19's "only when" is checked on the board path only. (PR #2440 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2440 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2440#issuecomment-8108226503). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.nothing-to-discard.test.tsx:109`: [tests] A19's "only when" is checked on the board path only. The three negative cases override `play.paidDiscard` by hand, so they prove the board hides the mark for that input, not the engine's decision. No negative case covers the ghost.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: board and ghost cases now use the engine's own paidDiscard, plus a ghost negative; they fail when paidDiscard is forced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1523 -->
+### [x] [tests] `givers.test.ts:21`: The only file check is `fs.existsSync`, so the old copy of `host.webp` would still pass. (PR #2335 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2335 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2335#issuecomment-8058044930). `axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts:21`: [tests] The only file check is `fs.existsSync`, so the old copy of `host.webp` would still pass. Nothing asserts the new `lighthouse-keeper.webp` is 640x640, has alpha, or differs from `keepers/host.webp`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: givers.test.ts now checks lighthouse-keeper.webp is a 640x640 VP8X webp with alpha, differs from keepers/host.webp, and that its provenance entry names the master and a sha256.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1531 -->
+### [x] [tests] `givers.test.ts:30`: The provenance check only does `covers` contains `<id>.webp`, so a stale or wrong lighthouse-keeper… (PR #2335 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2335 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2335#issuecomment-8058044930). `axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts:30`: [tests] The provenance check only does `covers` contains `<id>.webp`, so a stale or wrong lighthouse-keeper entry passes. Nothing checks the new `source` and sha256 against the file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: givers.test.ts now checks lighthouse-keeper.webp is a 640x640 VP8X webp with alpha, differs from keepers/host.webp, and that its provenance entry names the master and a sha256.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1539 -->
+### [x] [tests] `altarpiece.test.ts:62`: A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover… (PR #2439 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2439 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2439#issuecomment-8107625565). `axiomancer-mobile/components/character/__tests__/altarpiece.test.ts:62`: [tests] A10 is ticked for "it scrolls when there are more effects than fit", but the named tests only cover a 300-high page with one chip row and one chip row at the phone sizes. No test passes more effects than fit, and `levelup-fit-e2e.mjs` runs with no effects.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: character-altarpiece.test.tsx mounts 12 effects and checks the chips wrap inside a ScrollView that is not disabled; it fails without flexWrap. Real overflow height still needs a browser.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1547 -->
+### [x] [tests] `run-driver.test.ts:258`: `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what… (PR #2426 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `axiomancer-mobile/sim/run-driver.test.ts:258`: [tests] `parent-tests` reports `could-not-fail`: the new "works a die to its caps and pays exactly what that came to, once" case passes on the merge base too, and it is one of the two things A16 names.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: not reproducible as a gap: the PR changed the driver path with no change in behaviour, so no test can fail on the merge base; the test fails when temper is removed in run-screens.ts (manaFaces 4 against 3).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1555 -->
+### [x] [tests] `PR body:37`: A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or… (PR #2426 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2426 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2426#issuecomment-8103851555). `PR body:37`: [tests] A16 is ticked ("48 bot runs on the same seeds spent the same before and after") but no test or command in the diff runs that 48-run comparison; the single-seed case passes on the old code and the Act 1 walk is a browser script no `verify-*` gate runs.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: not reproducible as a gap: a before and after comparison of two code versions cannot be a test at head. The #2426 body says the 48-run comparison was done by hand and is not kept as a test; the kept guard is `sim/run-driver.test.ts`, which fails when `temper` is removed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1563 -->
+### [x] [tests] `settings.screen.test.tsx:68`: The largest-text-size test is could-not-fail (the old lines also had no `numberOfLines`) and jest… (PR #2434 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2434 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2434#issuecomment-8105522950). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:68`: [tests][control] The largest-text-size test is could-not-fail (the old lines also had no `numberOfLines`) and jest cannot measure clipping; it is the only proof of the ticked "neither line is cut" half of the acceptance line.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-29: looked at and left open: jest cannot measure text clipping; needs a rendered check in a browser at the largest text size.
+- closed 2026-12-29: not reproduced: measured in Chromium at text size 1.3, at 390 and 320 wide: both sound lines stand whole on two lines (14.3px, no line clamp, scroll size equal to box size, nothing past a clipping parent). The jest case fails when `numberOfLines={1}` is put on the sound note.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1572 -->
+### [x] [tests] `settings.engine.test.ts:32`: The ticked "neither old sentence is left in the app or its docs" names a test that only asserts the… (PR #2434 review, 2026-12-27)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2434 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2434#issuecomment-8105522950). `axiomancer-mobile/state/presenters/__tests__/settings.engine.test.ts:32`: [tests] The ticked "neither old sentence is left in the app or its docs" names a test that only asserts the new strings; nothing searches for the old ones. True today by grep, unproven by the test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a new case in `settings.engine.test.ts` searches the app's `app`, `components`, `state` and `docs` folders for both retired sentences; it fails when one is put back.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1580 -->
+### [x] [finding] `combat-round-e2e.mjs:391`: stageByTwoTaps throws tap-no-stage when the card stays in the hand after the second tap, which also… (PR #2438 review, 2026-12-27)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2438 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2438#issuecomment-8106929130). `axiomancer-mobile/scripts/combat-round-e2e.mjs:391`: [a2:logic][control] stageByTwoTaps throws tap-no-stage when the card stays in the hand after the second tap, which also happens on the refuse verdict that the old drag path skipped quietly; a refused round-1 card fails the run as a crash
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: already fixed (a4cc573): `stageByTwoTaps` reads `combat-card-grey`, drawn from the same `cardStuck` that gives the refuse (`stand`) verdict, and expects such a card to stay (`tap-grey-fell` if it does not). `tap-no-stage` is raised only for a card that is not grey.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1588 -->
+### [x] [process] `CombatBoard.tsx:573`: standingFanLayout clamps shown to STAND_MIN_SLIVER, so at 375 wide with 8 or more cards the parted… (PR #2438 review, 2026-12-27)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2438 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2438#issuecomment-8106929130). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:573`: [control] standingFanLayout clamps shown to STAND_MIN_SLIVER, so at 375 wide with 8 or more cards the parted fan overhangs or sits inside STAND_EDGE, and the dock no longer clips it
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: already fixed (a4cc573): `standingFanLayout` lowers the sliver floor when a full hand has no room. `CombatBoard.standing-card.test.tsx` "a hand of 8 to 10 stays on the screen too" passes, and fails at 360, 375 and 390 wide with the floor forced back to `STAND_MIN_SLIVER`. Using the edge inset down to the FREE pill's overhang is the documented intent.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1596 -->
+### [x] [debt] `store-actions.ts:82`: `acceptQuestStepAction` writes back only `quests` and `world`, but `acceptQuestStep` now reaches… (PR #2433 review, 2026-12-26)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2433 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2433#issuecomment-8105550960). `axiomancer-mobile/state/quest/store-actions.ts:82`: [a2:seams][a3:seams][control] `acceptQuestStepAction` writes back only `quests` and `world`, but `acceptQuestStep` now reaches `settleQuestLog`, which logs an errand `runLog` entry. A step that completes at accept (a carry objective already met) loses its Chronicle line; `turnInQuestStepAction` copies `runLog`, this path does not.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: the accept write carries `runLog`, shown by accept-run-log.test.ts.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1604 -->
+### [x] [tests] `hosted-place.ts:26`: The new `runLog` carried by `settledPlace` and the hazard claim write… (PR #2433 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2433 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2433#issuecomment-8105550960). `axiomancer-mobile/state/hosted-place.ts:26`: [tests] The new `runLog` carried by `settledPlace` and the hazard claim write (`hazard/store-actions.ts:394`) is driven by no test in the diff; the memoir test calls `settleQuestLog` directly, so dropping `runLog` from those patches would pass every changed test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: case A8 of the unfinished-place test finishes each place with an errand due and reads the Chronicle line.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1612 -->
+### [x] [finding] `LevelUpModal.tsx:142`: The sheet pads its bottom by `insets.bottom` and the layout subtracts `insetBottom`, but it covers… (PR #2427 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2427 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2427#issuecomment-8103897195). `axiomancer-mobile/components/levelup/LevelUpModal.tsx:142`: [a1:logic][control] The sheet pads its bottom by `insets.bottom` and the layout subtracts `insetBottom`, but it covers only the Character page, which ends above the tab dock (already `DOCK_HEIGHT + bottomInset` tall). On a notched phone the inset is counted twice, so the foot floats about 34pt above the dock and the quote and summary drop earlier than needed. Not verified with a non-zero inset; the tests and baseline screenshot use zero.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: the modal reads only `insets.top`; the bottom inset is the dock's, and the existing test "pads by the one at the top and leaves no gap for the one at the bottom" holds it (1056cc826).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1620 -->
+### [x] [finding] `hand.geometry.ts:123`: ROAD_LEAST=230 lets roadShown fall well under the road's drawn height; the road is clipped from the… (PR #2422 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2422 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2422#issuecomment-8103367058). `axiomancer-mobile/components/hazard/hand/hand.geometry.ts:123`: [a1:logic] ROAD_LEAST=230 lets roadShown fall well under the road's drawn height; the road is clipped from the top, so the "N short" sign can be mostly or fully clipped on short screens once he has walked past about 65%
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: the road keeps the whole "N short" sign below the cut the screen makes, tested in HazardRoad.test.tsx.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1628 -->
+### [x] [tests] `ci-e2e-scope.test.mjs:8`: could-not-fail: asserts only `hazard === true`, which main already gives via the full fallback… (PR #2422 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2422 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2422#issuecomment-8103367058). `scripts/ci-e2e-scope.test.mjs:8`: [tests] could-not-fail: asserts only `hazard === true`, which main already gives via the full fallback; never asserts `full`, `encounters` or `combat` false
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the test also asserts `full`, `encounters` and `combat` are false.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1636 -->
+### [x] [process] `hazard-fit.mjs:21`: The 360 by 692 viewport is unproven. (PR #2421 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2421 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2421#issuecomment-8103014717). `axiomancer-mobile/scripts/lib/hazard-fit.mjs:21`: [control] The 360 by 692 viewport is unproven. The layout sums from the constants leave the story strip 87 px down to 2, and the 36 px node line (when `hazard.line` is set) could push the total about 30 px past 692, cutting off the dock and PLAY disc. This is arithmetic, not a browser run; the PR's own `hazard-e2e` run is the first real check.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-27: looked at and left open: layout arithmetic that only a browser run (hazard-e2e at 360 by 692) can prove.
+- closed 2026-12-29: fixed: measured in a browser and real: with the node line and four staged cards PLAY stood at y 715-793 of 692 (375x667: 681-759 of 667), and five staged cards put it at 745-823 with no line. The play area now scrolls, the story strip gives up room first and the line leaves while a card is staged; PLAY is at 602-680 (577-655), checked by `hazard-e2e`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1645 -->
+### [x] [tests] `hazard-fit.mjs:73`: `readBoard` (the DOM reader behind the "no APPLY under PLAY" check) has no test… (PR #2421 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2421 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2421#issuecomment-8103014717). `axiomancer-mobile/scripts/lib/hazard-fit.mjs:73`: [tests] `readBoard` (the DOM reader behind the "no APPLY under PLAY" check) has no test; `scripts/hazard-fit.test.mjs` is unchanged. Only the browser e2e exercises it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: two readBoard tests on a stub page in scripts/hazard-fit.test.mjs.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1653 -->
+### [x] [tests] `HazardBoard.test.tsx:175`: The test checks only style flags (dock `flexShrink` 0, strip `flexShrink` 1). (PR #2421 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2421 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2421#issuecomment-8103014717). `axiomancer-mobile/components/hazard/__tests__/HazardBoard.test.tsx:175`: [tests] The test checks only style flags (dock `flexShrink` 0, strip `flexShrink` 1). Nothing asserts the hint keeps its two lines, and the no-overlap claim at 360x740 and 390x844 rests on the CI-only browser check.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-27: looked at and left open: the hint has no `numberOfLines` to assert; the no-overlap claim rests on the browser check.
+- closed 2026-12-29: fixed: `HazardBoard.test.tsx` holds the hint whole inside the scrolled play area, and `hazard-e2e` boxes it against every APPLY, the bin and PLAY; measured at two lines (28 px) at 360 wide with no overlap at 360x740 and 390x844.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1662 -->
+### [x] [tests] `PR body:14`: The ticked A1 acceptance line names no test or command ("no test: the broken-then-restored runs are… (PR #2411 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2411 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2411#issuecomment-8095644370). `PR body:14`: [tests] The ticked A1 acceptance line names no test or command ("no test: the broken-then-restored runs are the proof"); the break-and-restore runs leave nothing a reviewer can re-run.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no change: the tests A1 covers are in the repo and run in root `npm test`; the break-and-restore runs were one-off, and a merged PR body is a record.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1670 -->
+### [x] [tests] `audit-sweep-due.test.mjs:134`: Nothing asserts that `pick()` returns `landArea`, or `landArea: null` for an empty pick; the test… (PR #2411 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2411 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2411#issuecomment-8095644370). `scripts/lanes/audit-sweep-due.test.mjs:134`: [tests] Nothing asserts that `pick()` returns `landArea`, or `landArea: null` for an empty pick; the test checks only the `LAND_AREA` map against `AREAS` and greps lane prose.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: `scripts/audit-sweep.test.mjs` asserts `landArea` per area and `landArea: null` for an empty pick.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1678 -->
+### [x] [tests] `pr-resolve.test.mjs:965`: `RESOLVE_PR_FIELDS` is compared with a literal copy of itself; no test drives `listResolvable` to… (PR #2411 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2411 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2411#issuecomment-8095644370). `scripts/pr-resolve.test.mjs:965`: [tests] `RESOLVE_PR_FIELDS` is compared with a literal copy of itself; no test drives `listResolvable` to check its `gh pr list --json` call passes the constant.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a scan CLI test reads the argv the `gh` stub received and checks `--json` is `RESOLVE_PR_FIELDS`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1697 -->
+### [x] [process] `combat.engine.ts:2360`: `payOffBarnacle` guards only `phase-play` and `finalOutcome`, not `mercyCheckOpen`; the paid… (PR #2393 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2393 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2393#issuecomment-8095485801). `axiomancer-mechanics/src/Combat/combat.engine.ts:2360`: [control] `payOffBarnacle` guards only `phase-play` and `finalOutcome`, not `mercyCheckOpen`; the paid SACRIFICE can open a mercy check, and the sim, CLI and panel loops then keep paying while it is pending.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: `payOffBarnacle` and `payTheToll` now refuse while a mercy check is open; a test pins the Barnacle case.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1705 -->
+### [x] [process] `enemy.library.ts:1886`: The Saint's Tithe (3 to 14 per card) and Pull Under (16/24 to 32/48) get harder, but mobile cannot… (PR #2386 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/Enemy/enemy.library.ts:1886`: [control] The Saint's Tithe (3 to 14 per card) and Pull Under (16/24 to 32/48) get harder, but mobile cannot pay a Barnacle until 339.6, so app players get the harder Saint with no counterplay. The 69% figure comes from bots that can pay.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no longer true: the app pays a Barnacle since 339.6 (c0e2b912, #2393): `CombatEncounterPanel.tsx` dispatches `payOffBarnacle`, the card shows `SACRIFICE <cost>`, and `CombatBoard.barnacle.test.tsx` "applied with no die it leaves the hand and takes the VITAE shown beside it" passes, so app players have the counterplay. No number changed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-28 line=1713 -->
+### [x] [finding] `combat.cli.ts:321`: `rankedAutoCards` still ranks the Barnacle, so the `--auto` paid-play loop (about line 287) can… (PR #2386 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/CLI/combat.cli.ts:321`: [a3:logic][a3:seams] `rankedAutoCards` still ranks the Barnacle, so the `--auto` paid-play loop (about line 287) can pick it. The engine refuses it, state does not change, and the loop spins until `safety` runs out. Only the wind-down drain was filtered.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-28: fixed: `rankedAutoCards` drops the Barnacle; `combat.cli.engine.test.ts` shows an all-Barnacle hand makes only pay-off plays (fails on the old code with refused plays).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1721 -->
+### [x] [process] `combat.engine.ts:2336`: `BARNACLE_PLAY_REFUSAL` tells the player to SACRIFICE 15, but the app has no control to do so until… (PR #2386 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/Combat/combat.engine.ts:2336`: [control] `BARNACLE_PLAY_REFUSAL` tells the player to SACRIFICE 15, but the app has no control to do so until 339.6.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no longer true: the app pays a Barnacle since 339.6 (c0e2b912, #2393): `CombatEncounterPanel.tsx` dispatches `payOffBarnacle`, the card shows `SACRIFICE <cost>`, and `CombatBoard.barnacle.test.tsx` "applied with no die it leaves the hand and takes the VITAE shown beside it" passes, so the refusal's SACRIFICE 15 has a control.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1729 -->
+### [x] [debt] `index.ts:105`: `payOffBarnacle` and `barnaclePayCost` have no mobile consumer, so only the CLI and sim can pay a… (PR #2386 review, 2026-12-26)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/index.ts:105`: [a1:seams] `payOffBarnacle` and `barnaclePayCost` have no mobile consumer, so only the CLI and sim can pay a Barnacle.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: no longer true: `CombatEncounterPanel.tsx` consumes `payOffBarnacle` and `card-program.engine.ts` consumes `barnaclePayCost` (339.6, c0e2b912, #2393).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1737 -->
+### [x] [tests] `combat.cli.ts:310`: No test covers the CLI `pay:<uid>` branch, the `payOff` dispatch, the `--auto` pay-off loop or the… (PR #2386 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2386 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2386#issuecomment-8093114135). `axiomancer-mechanics/src/CLI/combat.cli.ts:310`: [tests] No test covers the CLI `pay:<uid>` branch, the `payOff` dispatch, the `--auto` pay-off loop or the wind-down filter.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a new `combat.cli.engine.test.ts` case picks the `pay:<uid>` row at the card prompt and pins the SACRIFICE and the card leaving the hand (fails with the `payOff` dispatch or the `[pay]` row removed). The `--auto` pay-off loop and the wind-down filter were already pinned by "--auto leaves a Barnacle-heavy hand to the pay-off", which fails with either removed.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1745 -->
+### [x] [tests] `combat-cards.test.ts:23`: `parent-tests` reports could-not-fail: the edit only drops the description-length assertion, so the… (PR #2383 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2383 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2383#issuecomment-8088429374). `axiomancer-mobile/state/selectors/__tests__/combat-cards.test.ts:23`: [tests] `parent-tests` reports could-not-fail: the edit only drops the description-length assertion, so the remaining test passes without the change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: a test pins each card's description to the engine's, red when the mapper blanks it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1753 -->
+### [x] [finding] `pr-resolve.mjs:534`: `headAge` is the head commit's committer time, not push or PR-open time, so a fresh PR whose commit… (PR #2407 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2407 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2407#issuecomment-8089580479). `scripts/pr-resolve.mjs:534`: [a1:logic][a1:seams][control] `headAge` is the head commit's committer time, not push or PR-open time, so a fresh PR whose commit predates a long local verify passes the ten-minute guard and gets a premature merge-of-main that restarts its checks.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: the head age is the lesser of the commit's age and the minutes since the PR's `updatedAt`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1761 -->
+### [x] [tests] `CombatBoard.program-cards.test.tsx:147`: The fit check asserts `2 * X_STEP_MIN_W + 4 <= 92` against a hard-coded 92, never the rendered card… (PR #2387 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2387 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2387#issuecomment-8088460614). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.program-cards.test.tsx:147`: [tests] The fit check asserts `2 * X_STEP_MIN_W + 4 <= 92` against a hard-coded 92, never the rendered card width, so it cannot fail if the card or buttons change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: the fit check reads the rendered ribbon width, not a hard-coded 92.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1769 -->
+### [x] [process] `HazardOverlays.tsx:313`: The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it… (PR #2372 review, 2026-12-26)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2372 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2372#issuecomment-8081364735). `axiomancer-mobile/components/hazard/HazardOverlays.tsx:313`: [control] The detail card now grows with its effect sentences (`HazardCard.tsx:263` uses `minHeight` where it was a fixed `height`), but `H` at `HazardCard.tsx:256` still counts only two effect lines. In the flex:1 centred box above `HazardStatKey`, a two-effect card (for example RE-CAST plus a die, with a draw) can exceed the box at 375x667 and clip. The PR has no 375 screenshot and no test measures it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-27: looked at and left open: whether the detail card overflows depends on real text layout, which only a browser run measures.
+- closed 2026-12-29: fixed: real: at 375x667 the PILGRIM'S BLESSING card was 745 px in a 481 px box (top at y -21, bottom at 724), and OATH, READ THE WIND, BALANCE POLE and SURE FOOTING overflowed too. The detail view now scrolls, tested in `HazardOverlays.test.tsx`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1778 -->
+### [x] [tests] `audit-flow.test.mjs:158`: A14's "the digest's entry carries the AUDIT line" is not proven by a test of an entry: the test… (PR #2396 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2396 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2396#issuecomment-8088367996). `scripts/audit-flow.test.mjs:158`: [tests] A14's "the digest's entry carries the AUDIT line" is not proven by a test of an entry: the test builds the entry from `flowLine()` itself and parses it, so it checks the parser and its own template.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: no code writes a digest entry (the digest agent writes it from `skills/digest.md`), so a test of a real entry has nothing to run; the parser test is the closest proof.
+- closed 2026-12-29: added a check of every digest entry dated after 2026-12-26: `Needs you` starts with the AUDIT line, and is the first section when it ends "not draining". No such entry is on main yet; the one on #2460 passes.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1787 -->
+### [x] [tests] `audit-flow.test.mjs:155`: The skill-text regexes pin exact prose in `skills/digest.md`; they prove the wording exists, not… (PR #2396 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2396 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2396#issuecomment-8088367996). `scripts/audit-flow.test.mjs:155`: [tests] The skill-text regexes pin exact prose in `skills/digest.md`; they prove the wording exists, not that the line is first in `Needs you` of a real entry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-26: looked at and left open: same as the :158 row, the entry is agent prose; the wording pin is the only check that can run.
+- closed 2026-12-29: the skill text is the instruction, so its wording stays pinned; where the line lands in a real entry is now checked by the entry test in the same file.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1796 -->
+### [x] [finding] `pr-file-meds.mjs:152`: The echo match is a bare substring of the test path, base name and tested file name against all… (PR #2375 review, 2026-12-26)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2375 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2375#issuecomment-8084776626). `scripts/pr-file-meds.mjs:152`: [a1:logic][a1:seams][control] The echo match is a bare substring of the test path, base name and tested file name against all ticked-row text, with no tie to a backfill and no word boundary. A genuine "could-not-fail" MED on a new test is dropped whenever the PR ticks any row naming the tested file, and a `pass` verdict is final. `a.ts` matches inside `data.ts`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-29: fixed: a name matches only whole, and only a ticked tests row counts as a backfill.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1804 -->
+### [x] [tests] `CombatEncounterPanel.tsx:300`: The new `if (relicOnly) save()` in `applyHazardOutcome` has no test that fails without it; the… (PR #2380 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2380 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2380#issuecomment-8090679670). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:300`: [tests] The new `if (relicOnly) save()` in `applyHazardOutcome` has no test that fails without it; the elite-relic test calls `settleEliteRelicAction` directly, so XP and shillings saved with the owed relic are unpinned.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: fixed: the endcombat-routing test saves a relic-only hazard win and reads the saved state.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1812 -->
+### [x] [tests] `combat-round-looks.test.mjs:55`: The node test covers only the pure judges and a stub-page `bossCardFits`. (PR #2401 review, 2026-12-26)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2401 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2401#issuecomment-8089194210). `axiomancer-mobile/scripts/combat-round-looks.test.mjs:55`: [tests] The node test covers only the pure judges and a stub-page `bossCardFits`. The browser-side reads (`measureBossCard`, `watchFoeCells`, the `foe.hits/struck/ends/acted` wiring, the new `bossCards.length` fail) are untested here, and the PR says the two browser checks were never run. A wrong selector or counter would show only as a red or false-green CI run after merge.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-28: looked at and left open: `measureBossCard`, `watchFoeCells`, `takeFoeCells` and `waitForFoeRow` are now covered by stub-page cases in `combat-round-looks.test.mjs`; what stays is the wiring inside `combat-round-e2e.mjs` (`foe.hits/struck/ends/acted`) and `act1-walk-e2e.mjs` (`bossCards.length` fail), which are top-level browser scripts with no importable seam, so it needs a refactor or a browser run.
+- closed 2026-12-29: settled by a browser run on main: `e2e:combat-round` seeds 16, 8, 3 passed and each foe printed rest cells, "flinched when hit" and "acted when the turn ended"; `e2e:act1-walk` passed and measured the boss title card. Both scripts also run in `verify-mobile`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1821 -->
+### [x] [process] `index.tsx:151`: The shadow guard `picture !== null && !wholePicture` also draws it under the goods moment's gold… (PR #2356 review, 2026-12-25)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2356 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2356#issuecomment-8072120484). `axiomancer-mobile/app/cache/index.tsx:151`: [control][tests] The shadow guard `picture !== null && !wholePicture` also draws it under the goods moment's gold hoard, and `cache-goods.png` was not re-stamped; the `cache-shadow` view and its condition also have no test. Gate on `vm.moment === 'choice'` or re-stamp, and pin it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-25: left open. The cache screen was redrawn on main after this row was filed (the chest and the hoard now stand in the place the cache was found), and the goods screenshot was re-stamped with the shadow under the hoard. Tests now pin the shadow present on the choice moment and absent on the card moment. Whether the hoard keeps the shadow is T's call on the look.
+- closed 2026-12-27: T's ruling: the hoard keeps the shadow under it. The chest screen stays as it is.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1839 -->
+### [x] [process] `SettingsBody.tsx:218`: `FEEDBACK_ENABLED` is always true but `sendFeedback` returns false with no request when… (PR #2332 review, 2026-12-25)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/components/settings/SettingsBody.tsx:218`: [control] `FEEDBACK_ENABLED` is always true but `sendFeedback` returns false with no request when `puzzleApiConfig()` is null (dev, web, builds before 163.2's token), so the row shows and every submit says "Not sent".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-25: looked at and left open: a product choice for T. Hiding the row where no API is configured removes feedback from the TestFlight beta, which by design never gets the token; the other way is to give beta the token.
+- closed 2026-12-27: T's ruling: hide it where it can't send. SETTINGS shows the FEEDBACK section only when the build carries the API's address and token (`canSendFeedback()`); dev, web and TestFlight builds don't show it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1848 -->
+### [x] [process] `index.tsx:281`: The description line is a full-width absolute Pressable with no height cap, over the top of the map. (PR #2249 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2249 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2249#issuecomment-8024619995). `axiomancer-mobile/app/(tabs)/exploration/index.tsx:281`: [control] The description line is a full-width absolute Pressable with no height cap, over the top of the map. Map nodes under it cannot be tapped until it is dismissed, and a long description may overlap the foot on a short screen. No test renders the layout.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-25: looked at and left open: the line is tap-to-dismiss by design, so it covers nodes while it is open. The longest shipped map description is 194 characters, so reaching the foot is unlikely (judged from length, not rendered). A height cap means clipping or scrolling, which is a layout choice for T.
+- closed 2026-12-27: T's ruling: the description line stays as it is, shown until tapped away.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1877 -->
+### [x] [process] `the-lamp.md:34`: The canon contradicts itself on the boy's shadow. (PR #2136 review, 2026-12-22)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2136 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2136#issuecomment-7944101294). `axiomancer-mechanics/content/story/canon/the-lamp.md:34`: [control] The canon contradicts itself on the boy's shadow. `the-lamp.md` says the shadows the Lamp forbids go to the sea and cites N:153 (the boy lost his shadow), while `people.md:115-117` says his shadow stayed with his father "rather than going to the sea".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: T's ruling: the boy's shadow stayed with his father. `the-lamp.md` now names it as the one shadow known not to have gone to the sea.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=1885 -->
+### [x] [process] `people.md:41`: The Keeper "has stood under no piece since the fall", but `the-lamp.md:122-125` (Draft A, item 7)… (PR #2136 review, 2026-12-22)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2136 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2136#issuecomment-7944101294). `axiomancer-mechanics/content/story/canon/people.md:41`: [control] The Keeper "has stood under no piece since the fall", but `the-lamp.md:122-125` (Draft A, item 7) keeps him in the Deep with the other lamplighters tending the largest piece's chain, and the largest piece casts no shadow (N:1237). The shadow claim and Draft A cannot both hold.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-27: T's ruling: the Keeper has stood under no piece since the fall. Draft A, item 7, now says he did not keep the largest piece's chain with the others. Draft A itself is still a draft (R2 is open).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-29 line=1926 -->
+### [x] [finding] `glue.mjs:41`: `claudeStarts` pin is weaker than claimed: `([^\n]*)` swallows a second same-line `claude` start… (PR #2028 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2028 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2028#issuecomment-7823108052). `scripts/probe/glue.mjs:41`: [a1:logic][tests] `claudeStarts` pin is weaker than claimed: `([^\n]*)` swallows a second same-line `claude` start into the first start's args (confirmed by running it), `args` is only checked with `startsWith('probeArgs(')` so `probeArgs(...).concat([...])` passes, non-literal `claude` forms are not found, and a `claude` string in a block comment counts as a start.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-25: partly fixed: Block and trailing comments are blanked (strings kept), every quoted claude literal counts including two on a line, and args must be exactly one probeArgs(...) call. Still open: A command built without a `claude...` literal (string concatenation, a full path such as /usr/bin/claude) is still not found; a source-text pin cannot cover that. A literal held in a variable does now fail the pin.
+- closed 2026-12-29: fixed: a `claude` given by a path now counts as a start; a command built by splitting the word itself is out of reach of a source-text pin.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-27 line=2049 -->
+### [x] [content] An upgrade changes nothing on Scarred Resolve (session 004320ff, 2026-12-24)
+- category: content
+- impact: 3
+- ease: 4
+- detail: both its lines read missing VITAE and print no number, since T's vote of 2026-12-23 (#2202). `card-upgrade-law.engine.test.ts` pins it with the other cards an upgrade cannot help, so a player can still spend an upgrade on one.
+- next: T's call: give such cards something to grow, or stop offering them an upgrade.
+- closed 2026-12-27: T's ruling: stop offering it. `Card.noUpgradeOffer` keeps Scarred Resolve out of the smith, the rest, the elite reward and the spare gift; a `+` copy in a save still plays. Sixteen more cards print the same text after an upgrade and are still offered one, listed as `noPayoff` in `card-upgrade-law.engine.test.ts`: T hasn't ruled on them.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+- A whole road takes 2.4 seconds to walk and he stands 0.9 before the result; a shorter one takes its share. With reduced motion he only stands.
+- The words of the sign live in `hazard-puzzle.copy.ts`, so this PR waits for T.
+- The hand gallery (`/devart/roads?hand=`) walks after CONFIRM too, with no result panel.
+
+- The three rules lines are the plan's drafts, word for word. New words, so this PR waits for T.
+- The old foot line about time running out stays in `hazard-rules.copy.ts` until 341.9 takes the old puzzle board out.
+
+- `HazardPuzzleBoard` holds the clock, the touches, the walk and the result; the node board and the dev menu each own their session and mount it.
+- The dev menu's move log still records the session's own moves; a touch's stage, die and apply share one time.
+- `scripts/lib/hazard-meadow-line.json` is the winning line the browser walk plays, checked against the engine by a test.
+- A removed line of rules copy, so this PR waits for T.
+
+- The fit is computed from `ABOVE_PLAY` (311), an estimate of the header, meters and tray heights, not a device measurement; a real 360 by 740 and 390 by 844 screenshot with four staged cards would settle it.
+- The strip shrinks before the hint does; the hint drops from two lines to one only when the strip alone cannot make room.
+
+- `components/icons/set-signs.ts` is now `lane-signs.ts`: `LANE_SIGNS` and `laneSign(laneId)`. The five drafts are drawn paths in `lane-sign-drafts.ts`, no library's art; a picked sign changes its row in `LANE_SIGNS`.
+- `cardLane(cardId)` in `lane-set.engine.ts` finds a card's lane; `LaneSeal` takes `laneId`, `size`, and an optional `label` (what a hold and a screen reader say), `onPress` and `style`. The held words grow to the left from the seal and are not kept on the screen, so long words on the first offer tile need a look (344.10).
+- Defaults taken: in the deck the seal stands on the opened card's face and not on the closed row, as the deck's picture shows no seal on a row. A cache's won card wears one too, as a reward. The shop's peeking neighbours, the offer's full-size preview and the upgrade pickers have none. The name shows only while the finger is held.
+- The look-alike test compares ink at 12 points, the satchel cell's sign and the smallest drawn; two signs closer than 0.3 of the lighter one's ink fail. The closest pair of the drafts, the drop and the flame, measures 0.40.
+
+<!-- plan-prune end -->
