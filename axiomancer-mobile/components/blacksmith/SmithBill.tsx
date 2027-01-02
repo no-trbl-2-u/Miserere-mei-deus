@@ -199,8 +199,8 @@ const useStyles = makeStyles((AXM) => ({
     text: {
         flex: 1,
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 14,
-        lineHeight: 18,
+        fontSize: 16,
+        lineHeight: 21,
         color: AXM.parchment,
     },
     cost: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, color: AXM.sulfur },
@@ -216,6 +216,6 @@ const useStyles = makeStyles((AXM) => ({
         justifyContent: 'center',
     },
     crossSmall: { width: 18, height: 18, borderRadius: 9, backgroundColor: AXM.bg },
-    crossTextSmall: { fontSize: 10, lineHeight: 12 },
+    crossTextSmall: { fontSize: 13, lineHeight: 15 },
     crossText: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, lineHeight: 16, color: AXM.blood },
 }));

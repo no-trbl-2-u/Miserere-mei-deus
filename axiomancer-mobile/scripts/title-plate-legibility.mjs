@@ -58,10 +58,10 @@ export const TITLE_STACK = Object.freeze({
   paddingHorizontal: 28,
   gap: 22,
   psalmMaxWidth: 340,
-  psalmFontSize: 17,
-  psalmLineHeight: 25,
-  footerFontSize: 12,
-  footerLineHeight: 17,
+  psalmFontSize: 20,
+  psalmLineHeight: 29,
+  footerFontSize: 14,
+  footerLineHeight: 20,
   footerMaxWidth: 320,
   embarkMaxWidth: 320,
   /** Width over height of the Embark scroll (`EMBARK_SCROLL_ASPECT`). */
@@ -69,11 +69,11 @@ export const TITLE_STACK = Object.freeze({
 })
 
 /**
- * Estimates the stack cannot import: IM Fell English's mean advance per
+ * Estimates the stack cannot import: Grenze's mean advance per
  * character in ems (used to wrap the psalm and footer), and the line height a
  * Text with no `lineHeight` takes, as a multiple of its font size.
  */
-const SERIF_EM_PER_CHAR = 0.42
+const SERIF_EM_PER_CHAR = 0.36
 const DEFAULT_LINE_HEIGHT = 1.2
 
 function wrappedLines(text, fontSize, maxWidth) {
@@ -104,7 +104,7 @@ export function textRegions(viewport, copy) {
   const embarkHeight = Math.min(s.embarkMaxWidth, viewport.width - 2 * s.paddingHorizontal) / s.embarkAspect
   const psalmLines = wrappedLines(copy.psalm, s.psalmFontSize, blockWidth)
   const psalmHeight = psalmLines * s.psalmLineHeight
-  const psalmSourceHeight = 6 + 9 * DEFAULT_LINE_HEIGHT
+  const psalmSourceHeight = 6 + 13 * DEFAULT_LINE_HEIGHT
   const psalmBottom = viewport.height - s.paddingBottom - footerHeight - s.gap - embarkHeight - s.gap - psalmSourceHeight
   const psalmWidth = Math.min(blockWidth, copy.psalm.length * SERIF_EM_PER_CHAR * s.psalmFontSize / psalmLines)
   const psalm = {

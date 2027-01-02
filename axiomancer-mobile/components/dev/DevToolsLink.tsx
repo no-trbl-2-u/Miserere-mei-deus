@@ -57,18 +57,18 @@ const useStyles = makeStyles((AXM) => ({
     text: { flex: 1 },
     label: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.sulfur,
     },
     sub: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         color: AXM.bone,
         marginTop: 2,
     },
     chevron: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 20,
+        fontSize: 24,
         color: AXM.bone,
     },
 }));

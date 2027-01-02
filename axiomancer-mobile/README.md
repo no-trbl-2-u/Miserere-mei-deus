@@ -300,10 +300,8 @@ values below are the default `ashen-gold` theme from `theme/palette.ts`):
 
 Fonts:
 
-- **Uncial Antiqua** — display headers.
-- **IM Fell English** — body serif (with italic variant).
-- **Bebas Neue** — sans labels (button captions, section labels).
-- **JetBrains Mono** — numerics (HP / damage / rolls).
+- **Grenze Gotisch** (bold) — screen titles, section heads, foe and speaker names, the wordmark.
+- **Grenze** (regular, semibold, bold) — every other role (`TYPE_ROLES` in `theme/axm.ts`).
 
 ## AI screenshot walkthrough
 

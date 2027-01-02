@@ -5,10 +5,11 @@
 
 import React from 'react';
 import { StyleSheet, Text } from 'react-native';
-import { render, fireEvent, act } from '@testing-library/react-native';
+import { render, fireEvent, act, screen } from '@testing-library/react-native';
 import { EMBARK_PRESSED, EmbarkButton } from '../EmbarkButton';
 import { TitleScreen } from '../TitleScreen';
 import { EMBARK_SCROLL, EMBARK_SCROLL_ASPECT } from '@/assets/images/title';
+import { TYPE_ROLES } from '@/theme/axm';
 import { createAppStore } from '@/state/store';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { TITLE_COPY, TITLE_TIMING } from '@/state/presenters/title.engine';
@@ -188,5 +189,14 @@ describe('TitleScreen', () => {
     const held = StyleSheet.flatten(getByTestId('embark').props.style);
     expect(held.opacity).toBe(EMBARK_PRESSED.opacity);
     expect(held.transform).toEqual([{ scale: EMBARK_PRESSED.scale }]);
+  });
+});
+
+describe('the wordmark face', () => {
+  it('is set in Grenze Gotisch', () => {
+    mount();
+    const wordmark = StyleSheet.flatten(screen.getByTestId('title-wordmark').props.style);
+    expect(wordmark.fontFamily).toBe(TYPE_ROLES.title.fontFamily);
+    expect(wordmark.fontFamily).toMatch(/^GrenzeGotisch_/);
   });
 });

@@ -123,8 +123,8 @@ const useStyles = makeStyles((AXM) => ({
     nameBesideEye: { paddingRight: 40 },
     row: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginTop: 3 },
     text: { flex: 1 },
-    name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 13, color: AXM.parchment },
-    objective: { fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 11, color: AXM.bone },
-    progress: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 11, color: AXM.parchment },
-    more: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10, color: AXM.bone, marginTop: 3 },
+    name: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 16, color: AXM.parchment },
+    objective: { fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 13, color: AXM.bone },
+    progress: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.parchment },
+    more: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 3 },
 }));

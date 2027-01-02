@@ -366,20 +366,20 @@ const useStyles = makeStyles((AXM) => ({
     },
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 34,
+        fontSize: 41,
         color: AXM.parchment,
         textAlign: 'center',
     },
     sub: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 14,
-        lineHeight: 20,
+        fontSize: 16,
+        lineHeight: 23,
         color: AXM.bone,
         textAlign: 'center',
     },
     warning: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         fontStyle: 'italic',
         color: AXM.sulfur,
         textAlign: 'center',
@@ -390,19 +390,19 @@ const useStyles = makeStyles((AXM) => ({
     // Clears the brass button's drawn corners (about 16 high, 13 wide).
     actCardKit: { paddingVertical: 22, paddingHorizontal: 22 },
     actTitle: {
-        fontFamily: TYPE_ROLES.mapName.fontFamily,
-        fontSize: 20,
+        fontFamily: TYPE_ROLES.title.fontFamily,
+        fontSize: 23,
         color: AXM.parchment,
     },
     actRiddle: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         fontStyle: 'italic',
         color: AXM.bone,
     },
     actEnter: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.sulfur,
         marginTop: 4,
@@ -412,7 +412,7 @@ const useStyles = makeStyles((AXM) => ({
     leaveButtonKit: { paddingVertical: 20, paddingHorizontal: 40 },
     leaveText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.bone,
     },
@@ -426,13 +426,13 @@ const useStyles = makeStyles((AXM) => ({
     headerTitle: {
         flex: 1,
         fontFamily: TYPE_ROLES.sectionHead.fontFamily,
-        fontSize: 18,
+        fontSize: 22,
         color: AXM.parchment,
         textAlign: 'center',
     },
     headerAction: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.sulfur,
     },
@@ -476,7 +476,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     toastText: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         fontStyle: 'italic',
         color: AXM.sulfur,
     },
@@ -491,19 +491,19 @@ const useStyles = makeStyles((AXM) => ({
     },
     remarkText: {
         fontFamily: TYPE_ROLES.spoken.fontFamily,
-        fontSize: 14,
-        lineHeight: 20,
+        fontSize: 16,
+        lineHeight: 23,
         color: AXM.parchment,
     },
     pickupText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.sulfur,
     },
     trapText: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.blood,
     },
     confirmStrip: {
@@ -515,7 +515,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     confirmText: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 14,
+        fontSize: 16,
         color: AXM.parchment,
     },
     confirmButtons: {
@@ -531,7 +531,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     confirmGoText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.sulfur,
     },
@@ -544,7 +544,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     confirmStayText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.bone,
     },

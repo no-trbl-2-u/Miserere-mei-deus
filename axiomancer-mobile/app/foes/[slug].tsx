@@ -180,7 +180,7 @@ export default function FoeEntryScreen() {
 
                         <KitDivider piece="divider-plain-ink" />
                         <View style={styles.tally}>
-                            <SectionLabel size={11} color={AXM.bone}>
+                            <SectionLabel color={AXM.bone}>
                                 {entry.tallyLine}
                             </SectionLabel>
                         </View>
@@ -198,7 +198,7 @@ const useStyles = makeStyles((AXM) => ({
     topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 6, marginBottom: 6 },
     topText: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
@@ -233,20 +233,20 @@ const useStyles = makeStyles((AXM) => ({
     name: {
         flexShrink: 1,
         fontFamily: TYPE_ROLES.foeName.fontFamily,
-        fontSize: 20,
-        lineHeight: 24,
+        fontSize: 24,
+        lineHeight: 29,
         color: AXM.bone,
     },
     rank: { paddingHorizontal: 10, paddingVertical: 3 },
     rankText: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.chip.letterSpacing,
         color: VELLUM_OXBLOOD,
     },
     place: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
         marginTop: 4,
@@ -262,21 +262,21 @@ const useStyles = makeStyles((AXM) => ({
     },
     blockLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: VELLUM_OXBLOOD,
         marginBottom: 6,
     },
     blockText: {
         fontFamily: TYPE_ROLES.entry.fontFamily,
-        fontSize: 15,
-        lineHeight: 22,
+        fontSize: 16,
+        lineHeight: 23,
         color: VELLUM_INK,
     },
     blockLocked: {
         fontFamily: TYPE_ROLES.entry.fontFamily,
-        fontSize: 15,
-        lineHeight: 22,
+        fontSize: 16,
+        lineHeight: 23,
         color: HUE.vellumInkSoft,
     },
     tally: { alignItems: 'center', marginTop: 6 },

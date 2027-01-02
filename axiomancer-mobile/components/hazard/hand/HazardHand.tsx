@@ -17,6 +17,7 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import type { HazardPuzzleGoal } from '@mechanics';
 
+import { FitText } from '@/components/FitText';
 import type { HazardDieRoll } from '@/state/presenters/hazard.engine';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import {
@@ -160,7 +161,7 @@ export function HazardHand(props: HazardHandProps) {
                 />
             </View>
             <View style={[at(fit.header), styles.header, { paddingHorizontal: 18 * s }]}>
-                <Text numberOfLines={1} style={[styles.title, { fontSize: 22 * s, lineHeight: 30 * s, color: AXM.parchment }]} testID="hazard-hand-place">{title}</Text>
+                <FitText text={title} style={[styles.title, { lineHeight: 32 * s, color: AXM.parchment }]} nominal={26 * s} floor={14} wrapStyle={styles.titleRoom} testID="hazard-hand-place" />
                 <Text
                     style={{ fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 27 * s, lineHeight: 32 * s, color: clock.urgent ? AXM.blood : AXM.sulfur }}
                     accessibilityRole="timer"
@@ -189,7 +190,7 @@ export function HazardHand(props: HazardHandProps) {
                 {pile ? (
                     <Animated.View layout={slide} style={[inCards(pile), styles.pile, { gap: 8 * s }]} accessible accessibilityLabel={vm.drawLabel ?? undefined} testID="hazard-hand-pile">
                         <CardBack height={50 * s} />
-                        <Text style={{ fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 17 * s, lineHeight: 24 * s, color: AXM.parchment }}>{vm.drawLabel}</Text>
+                        <Text style={{ fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 18 * s, lineHeight: 26 * s, color: AXM.parchment }}>{vm.drawLabel}</Text>
                     </Animated.View>
                 ) : null}
             </ScrollView>
@@ -223,7 +224,7 @@ export function HazardHand(props: HazardHandProps) {
                 testID="hazard-play-button"
             >
                 {vm.met ? null : <View style={[styles.confirmLine, { borderColor: AXM.sulfur }]} />}
-                <Text style={{ fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 20 * s, lineHeight: 28 * s, color: vm.met ? HUE.hzPlate : AXM.sulfur }}>{confirmLabel}</Text>
+                <Text style={{ fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 24 * s, lineHeight: 30 * s, color: vm.met ? HUE.hzPlate : AXM.sulfur }}>{confirmLabel}</Text>
             </Pressable>
         </View>
     );
@@ -256,7 +257,8 @@ const styles = StyleSheet.create({
     root: { ...StyleSheet.absoluteFillObject, backgroundColor: HUE.roadNight },
     cut: { overflow: 'hidden', justifyContent: 'flex-end' },
     header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-    title: { flexShrink: 1, fontFamily: TYPE_ROLES.title.fontFamily, letterSpacing: TYPE_ROLES.title.letterSpacing },
+    titleRoom: { flex: 1 },
+    title: { fontFamily: TYPE_ROLES.title.fontFamily, letterSpacing: TYPE_ROLES.title.letterSpacing },
     post: { backgroundColor: HUE.hzPost, borderWidth: 2, borderColor: HUE.hzHexDark },
     rail: { position: 'absolute', top: 0, bottom: 0, backgroundColor: HUE.payoffGold },
     slot: { borderRadius: 3, borderWidth: 1, borderColor: HUE.hzPostSlotEdge, backgroundColor: HUE.hzPostSlot },

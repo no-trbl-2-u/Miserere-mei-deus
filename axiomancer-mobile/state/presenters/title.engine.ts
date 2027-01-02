@@ -38,11 +38,11 @@ export const TITLE_COPY = Object.freeze({
 export const SPLASH_WORDMARK_WIDTH = 180;
 
 /**
- * Uncial Antiqua's (FONTS.gothic) ink width for the wordmark, in ems: the rendered width at font
- * size 1, measured in Chromium (1123px at 100; the slot was Pirata One at 6.87). The component measures the real text on layout and corrects; this is
- * only the first frame's estimate.
+ * Grenze Gotisch's width for the wordmark, in ems, as Chromium lays it out
+ * at size 1. The component measures the real text on layout and
+ * corrects; this is only the first frame's estimate.
  */
-export const WORDMARK_EM_WIDTH = 11.3;
+export const WORDMARK_EM_WIDTH = 7.54;
 
 /** The sequence's beats, in ms. */
 export const TITLE_TIMING = Object.freeze({

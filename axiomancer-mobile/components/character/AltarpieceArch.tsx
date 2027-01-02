@@ -31,10 +31,10 @@ import { mixHex } from '@/theme/palette';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
 /** The name's size, and the least it steps down to before it takes a second line. */
-const NAME_SIZE = 26;
+const NAME_SIZE = 31;
 const NAME_FLOOR = 15;
-const EXPERIENCE_SIZE = 11;
-const EXPERIENCE_FLOOR = 8;
+const EXPERIENCE_SIZE = 13;
+const EXPERIENCE_FLOOR = 13;
 /** The dark rising from the arch's foot, so the name reads over a figure's legs. */
 const FOOT_SHADE = NAME_BAND * 2;
 
@@ -168,8 +168,8 @@ export function AltarpieceArch({
                 </Svg>
             </View>
             <View style={[styles.medallion, { left: fullWidth / 2 - MEDALLION / 2 }]} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden testID="self-level">
-                <Text style={styles.level} numberOfLines={1}>{level}</Text>
-                <Text style={styles.levelCaption} numberOfLines={1}>LVL</Text>
+                <Text style={[styles.level, medallionType.level]} numberOfLines={1}>{level}</Text>
+                <Text style={[styles.levelCaption, medallionType.caption]} numberOfLines={1}>LVL</Text>
             </View>
             <View
                 style={[styles.identity, { left: BEAD_MARGIN, width }]}
@@ -216,11 +216,9 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    level: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 24, lineHeight: 25, color: AXM.sulfur },
+    level: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, color: AXM.sulfur },
     levelCaption: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 7,
-        lineHeight: 9,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
@@ -241,3 +239,9 @@ const useStyles = makeStyles((AXM) => ({
         color: AXM.sulfur,
     },
 }));
+
+/** The medallion's two lines hold their size at every text size: the ring is chrome and does not grow. */
+const medallionType = StyleSheet.create({
+    level: { fontSize: 25, lineHeight: 25 },
+    caption: { fontSize: 13, lineHeight: 15 },
+});

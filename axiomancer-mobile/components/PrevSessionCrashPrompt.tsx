@@ -130,13 +130,13 @@ const useStyles = makeStyles((AXM) => ({
     bannerBody: { flex: 1 },
     bannerText: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.sulfur,
     },
     bannerDismiss: { paddingHorizontal: 8, paddingVertical: 2 },
     bannerDismissLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.bone,
     },
     modalRoot: { flex: 1, backgroundColor: AXM.panelBg },
@@ -155,12 +155,12 @@ const useStyles = makeStyles((AXM) => ({
     modalTitle: {
         flexShrink: 1,
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 22,
+        fontSize: 27,
         color: AXM.parchment,
     },
     modalKind: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.rust,
         marginBottom: 12,
@@ -176,7 +176,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     closeButtonLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 13,
+        fontSize: 16,
         color: AXM.bone,
     },
 }));

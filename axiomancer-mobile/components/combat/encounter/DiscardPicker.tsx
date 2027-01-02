@@ -65,7 +65,7 @@ export function DiscardPrompt({ title, playedName, top, side, onBack }: {
 
 const useStyles = makeStyles((AXM) => ({
     prompt: { position: 'absolute', left: 0, right: 0, top: 0 },
-    title: { position: 'absolute', left: 0, right: 0, fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 18, lineHeight: 24, color: AXM.parchment, textAlign: 'center' },
+    title: { position: 'absolute', left: 0, right: 0, fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 22, lineHeight: 29, color: AXM.parchment, textAlign: 'center' },
     back: { position: 'absolute', minHeight: BACK_H, minWidth: 116, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: AXM.bone },
-    backText: { textAlign: 'center', fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 16, color: AXM.parchment, letterSpacing: TYPE_ROLES.button.letterSpacing },
+    backText: { textAlign: 'center', fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 19, color: AXM.parchment, letterSpacing: TYPE_ROLES.button.letterSpacing },
 }));

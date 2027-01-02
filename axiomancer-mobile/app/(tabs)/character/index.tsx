@@ -1,4 +1,5 @@
 import React, { useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import { useSetting } from '@/state/settings';
 import { Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
@@ -63,7 +64,8 @@ export default function CharacterScreen() {
     setMeasured((prev) => (prev && prev.width === width && prev.height === height ? prev : { width, height }));
   }, []);
   const page = measured ?? { width: window.width, height: window.height - DOCK_ROOM - insets.bottom };
-  const layout = altarpieceLayout({ ...page, insetTop: insets.top, hasEffects: vm.showEffects });
+  const textScale = useSetting('textScale');
+  const layout = altarpieceLayout({ ...page, insetTop: insets.top, textScale, hasEffects: vm.showEffects });
   const scrolled = useRef(0);
   const onScrollY = useCallback((y: number) => { scrolled.current = y; }, []);
 
@@ -147,7 +149,7 @@ export default function CharacterScreen() {
             <StatBar value={player.health} max={player.maxHealth} color={AXM.blood} height={8} look="brass" />
           </View>
 
-          <View style={styles.stats} accessibilityLabel={vm.a11y.baseStats} testID="self-stats">
+          <View style={[styles.stats, { height: layout.stats[0].height }]} accessibilityLabel={vm.a11y.baseStats} testID="self-stats">
             {vm.base.map((r) => (
               <TooltipTarget
                 key={r.stanceKey}
@@ -163,7 +165,7 @@ export default function CharacterScreen() {
                   current={r.value}
                   spent={0}
                   width={layout.statWidth}
-                  height={ROWS.stats}
+                  height={layout.stats[0].height}
                   testID={`self-base-arch-${r.stanceKey}`}
                 />
               </TooltipTarget>
@@ -213,16 +215,16 @@ const useStyles = makeStyles((AXM) => ({
   vitae: { marginTop: ROWS.gap - BEAD_RADIUS, height: ROWS.vitae },
   vitaeHeader: { height: 20, flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   // `flexShrink` so the label yields to the value instead of overflowing the row.
-  vitaeGloss: { flexShrink: 1, fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.bone },
+  vitaeGloss: { flexShrink: 1, fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 16, lineHeight: 23, color: AXM.bone },
   vitaeLabel: {
     fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-    fontSize: 13,
+    fontSize: 15,
     letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
     color: AXM.blood,
   },
   vitaeValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.parchment },
   vitaeMax: { color: AXM.bone },
-  stats: { marginTop: ROWS.gap, height: ROWS.stats, flexDirection: 'row', gap: STAT_GAP },
+  stats: { marginTop: ROWS.gap, flexDirection: 'row', gap: STAT_GAP },
   row: { marginTop: ROWS.gap },
   effects: { marginTop: ROWS.gap, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6 },
 }));

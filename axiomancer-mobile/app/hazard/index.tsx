@@ -36,7 +36,7 @@ import { selectHazardViewModel, type HazardCardVM } from '@/state/presenters/haz
 import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
 import { bootsAsk } from '@/state/presenters/boots.engine';
 import { BOOTS_ASK_KEEP_COST } from '@/state/presenters/boots.copy';
-import { HUE } from '@/theme/axm';
+import { HUE, TYPE_ROLES } from '@/theme/axm';
 
 declare global {
     // eslint-disable-next-line no-var
@@ -188,8 +188,9 @@ const styles = StyleSheet.create({
     bootsAsk: { ...StyleSheet.absoluteFillObject, zIndex: 80, justifyContent: 'center', backgroundColor: 'rgba(0,0,0,0.85)' },
     line: {
         color: HUE.white,
-        fontSize: 14,
-        lineHeight: 20,
+        fontFamily: TYPE_ROLES.narration.fontFamily,
+        fontSize: 17,
+        lineHeight: 22,
         fontStyle: 'italic',
         paddingHorizontal: 16,
         paddingTop: 12,

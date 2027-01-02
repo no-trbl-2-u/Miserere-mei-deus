@@ -88,14 +88,14 @@ const useStyles = makeStyles((AXM) => ({
     head: { alignItems: 'center', gap: 8 },
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 26,
+        fontSize: 31,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         color: AXM.sulfur,
         textAlign: 'center',
     },
     chapter: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 14,
+        fontSize: 16,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
         textAlign: 'center',
@@ -105,7 +105,7 @@ const useStyles = makeStyles((AXM) => ({
     label: {
         flexShrink: 1,
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },

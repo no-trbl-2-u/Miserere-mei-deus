@@ -62,5 +62,5 @@ export default function DeckScreen() {
 const useStyles = makeStyles((AXM) => ({
     fill: { flex: 1 },
     emptyPanel: { padding: 18 },
-    emptyText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.bone },
+    emptyText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 23, color: AXM.bone },
 }));

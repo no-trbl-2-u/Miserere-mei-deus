@@ -19,7 +19,7 @@ export function EventBadge({ eventCallout }: EventBadgeProps) {
         <View style={styles.eventCallout}>
             <View style={styles.eventCalloutRow}>
                 <ActionIcon kind={eventCallout.iconKey} size={20} color={AXM.blood} />
-                <SectionLabel size={9} color={AXM.blood}>NEW EVENT</SectionLabel>
+                <SectionLabel color={AXM.blood}>NEW EVENT</SectionLabel>
             </View>
             <Text style={styles.eventCalloutText}>{eventCallout.title}</Text>
         </View>
@@ -44,10 +44,10 @@ const useStyles = makeStyles((AXM) => ({
         gap: 6,
     },
     eventCalloutText: {
-        fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 13,
+        fontFamily: TYPE_ROLES.smallTitle.fontFamily,
+        fontSize: 16,
         color: AXM.parchment,
         marginTop: 2,
-        lineHeight: 15,
+        lineHeight: 18,
     },
 }));

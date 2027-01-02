@@ -61,7 +61,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     text: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.bone,
     },
 }));

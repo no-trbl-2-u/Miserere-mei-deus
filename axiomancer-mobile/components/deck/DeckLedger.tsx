@@ -19,8 +19,8 @@ import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
 /** The two columns' type. */
-const LINE_SIZE = 13;
-const LINE_H = 17;
+const LINE_SIZE = 15;
+const LINE_H = 20;
 
 export function DeckLedger({ vm }: { vm: DeckViewModel }) {
     const [openId, setOpenId] = useState<string | null>(null);
@@ -103,7 +103,7 @@ const useStyles = makeStyles((AXM) => ({
     thumb: { width: DECK_ROW.thumb, height: DECK_ROW.thumb },
     words: { flex: 1 },
     nameRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-    name: { flexShrink: 1, fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 15, lineHeight: 20, color: AXM.parchment },
+    name: { flexShrink: 1, fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 16, lineHeight: 21, color: AXM.parchment },
     count: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.sulfur },
     columns: { flexDirection: 'row', alignItems: 'flex-start' },
     column: { flex: 1 },

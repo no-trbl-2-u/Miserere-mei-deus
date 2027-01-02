@@ -172,7 +172,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     lineLevel: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 26,
+        fontSize: 31,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         color: AXM.sulfur,
     },

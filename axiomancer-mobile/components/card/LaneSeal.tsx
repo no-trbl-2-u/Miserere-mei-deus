@@ -138,8 +138,8 @@ const useStyles = makeStyles((AXM) => ({
     words: { position: 'absolute', width: SEAL_WORDS_W, alignItems: 'flex-end' },
     wordsText: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 14,
-        lineHeight: 19,
+        fontSize: 16,
+        lineHeight: 22,
         paddingHorizontal: 8,
         paddingVertical: 2,
         color: HUE.badgeInk,

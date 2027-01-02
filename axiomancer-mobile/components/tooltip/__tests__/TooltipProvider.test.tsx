@@ -206,6 +206,20 @@ describe('<TooltipProvider> placement math', () => {
         expect(measuredPosition(screen)).toEqual({ left: 40, top: 96 });
     });
 
+    it('stands wholly above the anchor once the panel has its height', () => {
+        const screen = renderWithWindow(measureAt(40, 300, 24), { width: 400, height: 800 });
+        fireEvent.press(screen.getByTestId('anchor'));
+        fireEvent(screen.getByTestId('tap-tooltip'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 150 } } });
+        expect(measuredPosition(screen).top + 150).toBeLessThanOrEqual(300);
+    });
+
+    it('goes below an anchor it is too tall to stand above', () => {
+        const screen = renderWithWindow(measureAt(40, 120, 24), { width: 400, height: 800 });
+        fireEvent.press(screen.getByTestId('anchor'));
+        fireEvent(screen.getByTestId('tap-tooltip'), 'layout', { nativeEvent: { layout: { x: 0, y: 0, width: 280, height: 150 } } });
+        expect(measuredPosition(screen).top).toBe(120 + 24 + 8);
+    });
+
     it('flips below the anchor when y is under the top-flip threshold', () => {
         // y=50 < 100 → flipBelow → top = 50 + 24 + 8 = 82 (fits, tall window).
         const screen = renderWithWindow(measureAt(40, 50, 24), { width: 400, height: 800 });

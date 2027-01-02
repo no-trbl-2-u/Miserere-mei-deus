@@ -276,13 +276,13 @@ const useStyles = makeStyles((AXM) => ({
     },
     label: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
     sub: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         color: AXM.parchment,
     },
     buttonGroup: {
@@ -299,7 +299,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     buttonLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.rust,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
     },

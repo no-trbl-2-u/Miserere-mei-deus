@@ -90,7 +90,7 @@ import DevLevelUpPreview from './devlevelup/index';
 import DevFrameHarness from './devframes/index';
 
 // Faces come from the @expo-google-fonts packages, registered in theme/fontFaces.ts under the exact
-// fontFamily strings theme/axm.ts references. The splash wordmark is drawn from the Uncial Antiqua package too (scripts/build-title-assets.mjs).
+// fontFamily strings theme/axm.ts references. The splash wordmark is drawn from the Grenze Gotisch package too (scripts/build-title-assets.mjs).
 
 SplashScreen.preventAutoHideAsync();
 

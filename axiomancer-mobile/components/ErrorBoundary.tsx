@@ -340,7 +340,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     errorCode: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.rust,
         textAlign: 'center',
@@ -351,8 +351,8 @@ const useStyles = makeStyles((AXM) => ({
     // line keep the offsets predictable.
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 38,
-        lineHeight: 42,
+        fontSize: 46,
+        lineHeight: 51,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         color: AXM.parchment,
         textAlign: 'center',
@@ -368,16 +368,16 @@ const useStyles = makeStyles((AXM) => ({
         left: 0,
         right: 0,
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 38,
-        lineHeight: 42,
+        fontSize: 46,
+        lineHeight: 51,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         color: AXM.parchment,
         textAlign: 'center',
     },
     scribeHint: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 13,
-        lineHeight: 18,
+        fontSize: 15,
+        lineHeight: 21,
         color: AXM.bone,
         textAlign: 'center',
         marginTop: 22,
@@ -386,7 +386,7 @@ const useStyles = makeStyles((AXM) => ({
     section: { marginTop: 14 },
     sectionLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.sulfur,
         marginBottom: 4,
@@ -399,8 +399,8 @@ const useStyles = makeStyles((AXM) => ({
     },
     codeBlock: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 10,
-        lineHeight: 14,
+        fontSize: 13,
+        lineHeight: 18,
         color: AXM.parchment,
     },
     actions: {
@@ -418,7 +418,7 @@ const useStyles = makeStyles((AXM) => ({
     tryAgainPressed: { opacity: 0.85 },
     tryAgainLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 16,
+        fontSize: 19,
         color: AXM.parchment,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
     },
@@ -429,12 +429,12 @@ const useStyles = makeStyles((AXM) => ({
     },
     returnHearthLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 13,
+        fontSize: 16,
         color: AXM.bone,
     },
     consolation: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         color: AXM.bone,
         textAlign: 'center',
         marginTop: 14,

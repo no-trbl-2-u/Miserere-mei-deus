@@ -3,7 +3,7 @@
  *
  * A card name draws on one line on every face, and a name too long for its column
  * steps its font down until it fits. The size is computed here from the face's
- * name column and the Fondamento advance widths, so web and native agree (the
+ * name column and the Grenze bold advance widths, so web and native agree (the
  * platform text-fit props round differently and do not exist on every renderer).
  *
  * Inputs: the name, the column's width in points, the face's nominal size and floor.
@@ -12,15 +12,15 @@
  */
 
 /**
- * Advance widths of Fondamento_400Regular for ASCII 32..126, in thousandths of an
+ * Advance widths of Grenze_700Bold for ASCII 32..126, in thousandths of an
  * em (read off the font file's `hmtx` through its `cmap`).
  */
 const ADVANCE_PER_MILLE: readonly number[] = [
-    244, 267, 341, 524, 521, 947, 1060, 195, 458, 464, 488, 503, 236, 576, 230, 453, 721, 368, 535, 538,
-    664, 542, 629, 479, 590, 626, 270, 272, 444, 597, 447, 509, 742, 685, 603, 679, 758, 553, 528, 799,
-    813, 358, 347, 796, 547, 1082, 891, 857, 598, 861, 700, 565, 609, 842, 718, 1058, 805, 614, 609, 347,
-    462, 350, 325, 487, 241, 454, 549, 462, 573, 427, 364, 474, 543, 282, 265, 521, 270, 764, 558, 538,
-    553, 575, 432, 407, 333, 571, 522, 748, 532, 556, 444, 425, 259, 425, 530,
+    164, 299, 363, 551, 521, 890, 612, 187, 278, 278, 327, 607, 239, 316, 226, 386, 525, 385, 459, 425,
+    500, 417, 476, 451, 474, 476, 227, 227, 574, 583, 574, 478, 903, 628, 561, 480, 598, 525, 489, 573,
+    664, 339, 327, 616, 498, 829, 640, 585, 550, 586, 586, 454, 545, 643, 612, 912, 621, 565, 500, 276,
+    330, 276, 533, 443, 214, 483, 476, 377, 485, 430, 302, 453, 495, 259, 247, 482, 250, 727, 503, 488,
+    485, 476, 360, 386, 330, 501, 443, 684, 464, 445, 411, 321, 231, 321, 593,
 ];
 
 /** What a character outside the table is taken to measure, per mille of an em. */

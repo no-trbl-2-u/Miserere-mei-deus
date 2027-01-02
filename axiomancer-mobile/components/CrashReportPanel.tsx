@@ -125,7 +125,7 @@ const useStyles = makeStyles((AXM) => ({
         top: 8,
         left: 12,
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 8,
+        fontSize: 13,
         color: AXM.ash,
     },
     copyButton: {
@@ -144,21 +144,21 @@ const useStyles = makeStyles((AXM) => ({
     },
     copyButtonLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.bone,
     },
     copyButtonLabelPressed: { color: AXM.sulfur },
     technicalText: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 10.5,
-        lineHeight: 14,
+        fontSize: 13,
+        lineHeight: 17,
         color: AXM.parchmentDim,
     },
     section: { marginTop: 14 },
     sectionLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.sulfur,
         marginBottom: 4,
@@ -171,8 +171,8 @@ const useStyles = makeStyles((AXM) => ({
     },
     codeBlock: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 10,
-        lineHeight: 14,
+        fontSize: 13,
+        lineHeight: 18,
         color: AXM.parchment,
     },
 }));

@@ -2068,3 +2068,12 @@
 - next: `/iterate`: mark a laid source pair on a node the player has visited (not on unvisited nodes: the finding is made on arrival), with a test.
 
 - done: 2026-12-30, `bootsMarks` takes the visited stops and marks a laid source pair still standing there.
+
+### [x] [HIGH] [ci] `axiomancer-mobile/components/hazard/HazardMeters.tsx`: 349.2's larger meter type makes the risk route's board fail the hazard fit at 375 by 667 (red verify-mechanics run 53205383593, PR #2622 head af3e9fab2, 2027-01-01)
+- category: ci
+- impact: 5
+- ease: 3
+- detail: `e2e:hazard` ("Hazard playthrough (both routes)") aborts on the risk route, seed 424243, round 1, 4 staged cards, at 375 by 667: `hazard-apply-c2` to `c5` are covered. Probe: each APPLY's centre hits `hazard-board` (the root), so the buttons sit below the play scroll. Cause: the risk route's meter panel (`hazard-meters`) is 142px tall where the pre-PR board had 98px (BOTH REQUIRED row, meterDetail and the ladder line wrap). The play area drops from 204px to 159px, the scroll box is 119px against 166px of content, and the APPLY row lands at y=483 beyond it. The safe route passes at the same size. main's `verify-mechanics` is green (run 53201536524, head ad4a1e0e). The PR enlarged the board chrome in HazardBoard, HazardHeader, HazardMeters, HazardTray and HazardControls. Reverting the meter panel's type sizes alone to their pre-PR values did NOT clear it (rerun still fails at 375 by 667), so the growth is not only in HazardMeters' text sizes. Next: measure the header (subtitle and ledger), the meter head (`meterValue`, `segRow`) and the dice tray on the risk route, then restore the fit without reverting the Grenze face.
+- next: `/iterate`: fix the 375 by 667 board fit for the risk route (the hazard-e2e fit check at 375 by 667 with 4 staged cards is the acceptance test, not a suppression), then run `npm run e2e:hazard` locally.
+
+- done: 2027-01-01, the header, meter and dice tray rows have tighter line heights and padding, no text smaller; `npm run e2e:hazard` passes on both routes at every board size, 375 by 667 included.

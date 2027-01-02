@@ -139,7 +139,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     emptyText: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         color: AXM.bone,
         textAlign: 'center',
     },

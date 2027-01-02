@@ -122,14 +122,14 @@ const useStyles = makeStyles((AXM) => ({
   },
   label: {
     fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-    fontSize: 11,
+    fontSize: 13,
     letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
     color: AXM.parchment,
     opacity: 0.85,
   },
   value: {
     fontFamily: TYPE_ROLES.count.fontFamily,
-    fontSize: 11,
+    fontSize: 13,
     color: AXM.parchment,
     opacity: 0.85,
   },

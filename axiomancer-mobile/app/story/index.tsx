@@ -83,7 +83,7 @@ export default function StoryScreen() {
                             onLayout={(e) => { chapterY.current[chapter.key] = e.nativeEvent.layout.y; }}
                             testID={`story-chapter-${chapter.key}`}
                         >
-                            <SectionLabel size={10} color={AXM.bone}>{chapter.heading}</SectionLabel>
+                            <SectionLabel color={AXM.bone}>{chapter.heading}</SectionLabel>
                             <KitDivider piece="divider-plain-ink" />
                             {chapter.beats.map((beat) => (
                                 <View
@@ -115,7 +115,7 @@ const useStyles = makeStyles((AXM) => ({
     topRow: { paddingHorizontal: SIDE_PAD + 6, marginBottom: 6 },
     topText: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
@@ -126,28 +126,28 @@ const useStyles = makeStyles((AXM) => ({
     beatTitle: {
         flexShrink: 1,
         fontFamily: TYPE_ROLES.cardName.fontFamily,
-        fontSize: 16,
-        lineHeight: 20,
+        fontSize: 18,
+        lineHeight: 23,
         color: AXM.bone,
     },
     unread: {
         flexShrink: 0,
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 8,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.chip.letterSpacing,
         color: AXM.sulfur,
     },
     beatBody: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 14,
-        lineHeight: 21,
+        fontSize: 16,
+        lineHeight: 24,
         color: AXM.bone,
         marginTop: 4,
     },
     rule: { width: 48, height: 1, backgroundColor: AXM.sulfur, marginTop: 14 },
     emptyLine: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 15,
+        fontSize: 17,
         color: AXM.bone,
         textAlign: 'center',
         marginTop: 32,

@@ -90,5 +90,5 @@ const useStyles = makeStyles((AXM) => ({
     rules: { ...TYPE_ROLES.rules, color: AXM.parchment },
     valueKit: { color: HUE.hzCardInk },
     cta: { borderWidth: 1, paddingVertical: 14, alignItems: 'center' },
-    ctaText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.button.letterSpacing},
+    ctaText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 16, letterSpacing: TYPE_ROLES.button.letterSpacing},
 }));

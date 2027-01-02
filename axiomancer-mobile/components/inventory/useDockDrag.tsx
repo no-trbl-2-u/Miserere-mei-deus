@@ -295,7 +295,7 @@ const useStyles = makeStyles((AXM) => ({
     ghostName: {
         flex: 1,
         fontFamily: TYPE_ROLES.cardName.fontFamily,
-        fontSize: 12,
+        fontSize: 13,
         color: AXM.parchment,
     },
 }));

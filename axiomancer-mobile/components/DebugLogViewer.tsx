@@ -205,7 +205,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     chipLabel: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         color: AXM.bone,
     },
     chipLabelActive: { color: AXM.sulfur },
@@ -218,13 +218,13 @@ const useStyles = makeStyles((AXM) => ({
     },
     emptyLine: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         color: AXM.bone,
     },
     entryLine: {
         fontFamily: TYPE_ROLES.entry.fontFamily,
-        fontSize: 9.5,
-        lineHeight: 13,
+        fontSize: 13,
+        lineHeight: 18,
         color: AXM.parchmentDim,
     },
     entryWarn: { color: AXM.sulfur },

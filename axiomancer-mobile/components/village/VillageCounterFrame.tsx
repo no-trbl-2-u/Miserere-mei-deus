@@ -123,7 +123,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     title: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 15,
+        fontSize: 17,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
         flexShrink: 1,
@@ -136,13 +136,13 @@ const useStyles = makeStyles((AXM) => ({
     keeperWords: { flex: 1, paddingBottom: 8 },
     keeperEyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.sulfur,
         marginBottom: 2,
     },
     keeperExtra: { marginTop: 10, alignSelf: 'stretch' },
-    keeperLine: { fontFamily: TYPE_ROLES.spoken.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.parchment },
+    keeperLine: { fontFamily: TYPE_ROLES.spoken.fontFamily, fontSize: 16, lineHeight: 23, color: AXM.parchment },
     // The pinned exit keeps the page's 14pt gutter; its bottom padding clears the vignette and the phone's bar.
     exitBar: { paddingHorizontal: 14, paddingTop: 8 },
 }));

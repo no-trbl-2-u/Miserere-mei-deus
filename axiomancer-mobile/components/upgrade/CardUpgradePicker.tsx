@@ -472,7 +472,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
 
 const useStyles = makeStyles((AXM) => ({
     root: { alignItems: 'stretch' },
-    priceLine: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 12, color: AXM.sulfur, textAlign: 'center', marginBottom: 4 },
+    priceLine: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, color: AXM.sulfur, textAlign: 'center', marginBottom: 4 },
     figureSlot: { height: FIGURE_H, alignItems: 'center', justifyContent: 'center' },
     figure: { width: '70%', height: FIGURE_H - 12 },
     pair: { flexDirection: 'row', justifyContent: 'center', alignItems: 'center', marginTop: FIGURE_GAP },
@@ -498,12 +498,12 @@ const useStyles = makeStyles((AXM) => ({
     },
     changeLine: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 14,
+        fontSize: 16,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         textAlign: 'center',
         marginTop: 8,
     },
-    sameLine: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, color: AXM.bone, textAlign: 'center', marginTop: 8 },
+    sameLine: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, color: AXM.bone, textAlign: 'center', marginTop: 8 },
     wheel: { height: WHEEL_H, marginTop: 10, overflow: 'hidden' },
     beadSlot: { position: 'absolute', top: NOTCH_ROOM, width: CENTRE_BEAD, height: CENTRE_BEAD },
     bead: {
@@ -567,7 +567,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     holdText: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 26,
+        fontSize: 31,
         letterSpacing: 1,
         color: AXM.parchment,
     },

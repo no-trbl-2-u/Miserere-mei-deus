@@ -108,7 +108,7 @@ export default function DevRoadGallery() {
         <ScrollView style={styles.root} contentContainerStyle={styles.grid} testID="devart-roads-gallery">
             {ROAD_CASES.map((c) => (
                 <View key={c.id} style={{ width: cell }} testID={`devart-road-${c.id}`}>
-                    <Text style={styles.label} numberOfLines={1}>{c.label}</Text>
+                    <Text style={styles.label} numberOfLines={2}>{c.label}</Text>
                     <Road road={c} width={cell} />
                 </View>
             ))}
@@ -119,6 +119,6 @@ export default function DevRoadGallery() {
 const useStyles = makeStyles((AXM) => ({
     root: { flex: 1, backgroundColor: AXM.bg },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GAP, padding: GAP },
-    heading: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 22, color: AXM.parchment, paddingHorizontal: 16, paddingVertical: 10 },
+    heading: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 27, color: AXM.parchment, paddingHorizontal: 16, paddingVertical: 10 },
     label: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.bone },
 }));

@@ -15,22 +15,22 @@ import { WORDMARK_FONT, wordmarkTextOptions } from './build-title-assets.mjs'
 const MOBILE = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(path.join(MOBILE, 'package.json'))
 
-test('the splash wordmark is set in Uncial Antiqua', () => {
-  assert.equal(WORDMARK_FONT, 'Uncial Antiqua')
-  const ttf = require.resolve('@expo-google-fonts/uncial-antiqua/400Regular/UncialAntiqua_400Regular.ttf')
+test('the splash wordmark is set in Grenze Gotisch', () => {
+  assert.equal(WORDMARK_FONT, 'Grenze Gotisch')
+  const ttf = require.resolve('@expo-google-fonts/grenze-gotisch/700Bold/GrenzeGotisch_700Bold.ttf')
   assert.ok(fs.existsSync(ttf))
 })
 
-test('the wordmark is drawn from the Uncial Antiqua family and its own TTF', () => {
+test('the wordmark is drawn from the Grenze Gotisch family and its own TTF', () => {
   const { font, fontfile } = wordmarkTextOptions()
-  assert.equal(font, 'Uncial Antiqua 300')
-  assert.equal(path.basename(fontfile), 'UncialAntiqua_400Regular.ttf')
+  assert.equal(font, 'Grenze Gotisch Bold 300')
+  assert.equal(path.basename(fontfile), 'GrenzeGotisch_700Bold.ttf')
   assert.ok(fs.existsSync(fontfile))
 })
 
-test('the splash record names Uncial Antiqua and no Pirata One font is bundled', () => {
+test('the splash record names Grenze Gotisch and no Pirata One font is bundled', () => {
   const record = fs.readFileSync(path.join(MOBILE, 'assets', 'images', 'splash-icon.provenance.json'), 'utf-8')
-  assert.match(record, /set in Uncial Antiqua/)
+  assert.match(record, /set in Grenze Gotisch/)
   assert.doesNotMatch(record, /Pirata/)
   const fontsDir = path.join(MOBILE, 'assets', 'fonts')
   const files = fs.existsSync(fontsDir)

@@ -166,7 +166,7 @@ export function KitHeader({ children, variant = 'star', look = 'brass', right }:
     return (
         <View style={styles.header}>
             <KitBackdrop piece={piece} />
-            <SectionLabel size={11} color={look === 'vellum' ? VELLUM_OXBLOOD : undefined}>{children}</SectionLabel>
+            <SectionLabel color={look === 'vellum' ? VELLUM_OXBLOOD : undefined}>{children}</SectionLabel>
             {right ? <View style={styles.headerRight}>{right}</View> : null}
         </View>
     );

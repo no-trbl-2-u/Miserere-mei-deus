@@ -279,7 +279,7 @@ const useStyles = makeStyles((AXM) => ({
         paddingHorizontal: 14,
         paddingTop: 8,
     },
-    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 34, color: AXM.parchment },
-    purse: { flexShrink: 1, fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone },
-    purseCount: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 20, color: AXM.parchment },
+    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 34, lineHeight: 41, color: AXM.parchment },
+    purse: { flexShrink: 1, fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 15, color: AXM.bone },
+    purseCount: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 22, color: AXM.parchment },
 }));

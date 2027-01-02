@@ -98,7 +98,7 @@ const useStyles = makeStyles((AXM) => ({
     have: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.sulfur },
     left: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.sulfur },
     // One line: at 14 the words are wider than the box and spill over its border.
-    here: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, lineHeight: 20, color: AXM.sulfur },
+    here: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 16, lineHeight: 25, color: AXM.sulfur },
     paid: {
         position: 'absolute', left: SCRAP_BOX_W + 8, top: 10, borderRadius: 4, backgroundColor: AXM.sulfur,
         paddingHorizontal: 8, paddingVertical: 2,

@@ -57,8 +57,8 @@ export const FADE_IN_MS = 600;
 export const FADE_OUT_MS = 320;
 
 /** The line's default size, and the floor a long line steps down to (pt). */
-export const LINE_SIZE = 26;
-export const LINE_SIZE_FLOOR = 20;
+export const LINE_SIZE = 30;
+export const LINE_SIZE_FLOOR = 23;
 /** How many characters the panel holds at `LINE_SIZE` (about five lines). */
 const LINE_FIT_CHARS = 100;
 
@@ -248,7 +248,7 @@ const useStyles = makeStyles((AXM) => ({
         top: 22,
         left: 16,
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
         textShadowColor: 'rgba(0, 0, 0, 0.85)',
@@ -270,7 +270,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     count: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: SPOILS_INK.soft,
         textAlign: 'center',
         marginTop: 12,
@@ -293,5 +293,5 @@ const useStyles = makeStyles((AXM) => ({
         minHeight: 44,
     },
     inactiveWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-    inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },
+    inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 18, lineHeight: 25, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },
 }));

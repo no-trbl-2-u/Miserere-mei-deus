@@ -56,5 +56,5 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: AXM.panelBg,
         padding: 10,
     },
-    relicName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 20, color: AXM.sulfur },
+    relicName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 24, color: AXM.sulfur },
 }));

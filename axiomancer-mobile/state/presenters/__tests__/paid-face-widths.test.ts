@@ -40,8 +40,8 @@ function advances(file: string): (ch: string) => number {
 
 describe('the PAID line letter widths', () => {
     it.each([
-        ['capitals', TYPE_ROLES.chip.fontFamily, 'uncial-antiqua/400Regular/UncialAntiqua_400Regular', CAPS_WIDTHS],
-        ['serif', TYPE_ROLES.cardRules.fontFamily, 'rosarivo/400Regular/Rosarivo_400Regular', SERIF_WIDTHS],
+        ['capitals', TYPE_ROLES.chip.fontFamily, 'grenze/600SemiBold/Grenze_600SemiBold', CAPS_WIDTHS],
+        ['serif', TYPE_ROLES.cardRules.fontFamily, 'grenze/400Regular/Grenze_400Regular', SERIF_WIDTHS],
     ])('the %s are %s', (_name, family, file, widths) => {
         expect(file.endsWith(family)).toBe(true);
         const real = advances(require.resolve(`@expo-google-fonts/${file}.ttf`));

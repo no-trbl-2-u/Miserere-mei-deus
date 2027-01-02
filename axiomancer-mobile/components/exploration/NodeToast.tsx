@@ -55,7 +55,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     nodeToastText: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.parchment,
     },
 }));

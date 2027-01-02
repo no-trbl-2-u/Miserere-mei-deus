@@ -340,8 +340,8 @@ const useStyles = makeStyles((AXM) => ({
   badgeText: {
     color: AXM.parchment,
     fontFamily: TYPE_ROLES.chip.fontFamily,
-    fontSize: 10,
+    fontSize: 13,
     fontWeight: 'bold',
-    lineHeight: 16,
+    lineHeight: 21,
   },
 }));
