@@ -15,6 +15,7 @@ import {
     archHeights,
     controlWidths,
     levelUpSheetLayout,
+    textRows,
     type LevelUpSheetLayout,
     type LevelUpSheetRoom,
 } from '@/components/levelup/levelUpLayout';
@@ -22,9 +23,10 @@ import {
 /** The height the sheet stacks, top to bottom, for the layout it chose. */
 function stacked(room: LevelUpSheetRoom, l: LevelUpSheetLayout): number {
     const r = SHEET_ROWS;
-    return (room.insetTop ?? 0) + r.binder + r.padTop + r.eyebrow + r.levelRow
-        + (l.showSummary ? r.summary : 0) + r.title + (l.showQuote ? r.quote : 0)
-        + r.points + r.panelsGap + l.archHeight + r.vitae + r.reset + FOOT_HEIGHT;
+    const t = textRows(room.textScale);
+    return (room.insetTop ?? 0) + t.binder + r.padTop + (l.showEyebrow ? t.eyebrow : 0) + t.levelRow
+        + (l.showSummary ? t.summary : 0) + r.title + (l.showQuote ? t.quote : 0)
+        + r.points + r.panelsGap + l.archHeight + t.vitae + t.reset + FOOT_HEIGHT + t.consolation - r.consolation;
 }
 
 /** The two phones, the sheet over the page above the dock (and over all of it). */
@@ -108,5 +110,34 @@ describe('a short screen gives up the quote, then the summary, then arch height'
             lostSummary ||= !l.showSummary;
         }
         expect(lostQuote && lostSummary).toBe(true);
+    });
+});
+
+describe('at a larger text size the rows are counted as tall as they are drawn', () => {
+    const SHORT: LevelUpSheetRoom[] = [
+        { width: 360, height: 640 - DOCK_HEIGHT, hasSummary: true },
+        { width: 375, height: 667 - DOCK_HEIGHT, hasSummary: true },
+        { width: 360, height: 740 - DOCK_HEIGHT, hasSummary: true },
+    ];
+
+    it.each([1.15, 1.3])('fits every short phone at %s', (textScale) => {
+        for (const room of SHORT) {
+            const sized = { ...room, textScale };
+            expect(stacked(sized, levelUpSheetLayout(sized))).toBeLessThanOrEqual(room.height);
+        }
+    });
+
+    // 564 is the page a 360 by 640 browser lays out above the dock.
+    it('gives up the eyebrow, never the foot, on the shortest page at the largest text', () => {
+        const room = { width: 360, height: 564, hasSummary: true, textScale: 1.3 };
+        const l = levelUpSheetLayout(room);
+        expect(l.showEyebrow).toBe(false);
+        expect(stacked(room, l)).toBeLessThanOrEqual(room.height);
+        expect(levelUpSheetLayout({ ...room, height: 844 - DOCK_HEIGHT }).showEyebrow).toBe(true);
+    });
+
+    it('grows the text rows and gives the arches that much less', () => {
+        expect(textRows(1.3)).toMatchObject({ eyebrow: 24, summary: 24, vitae: 34, reset: 37, consolation: 24 });
+        expect(textRows(0.9)).toMatchObject({ eyebrow: SHEET_ROWS.eyebrow, summary: SHEET_ROWS.summary });
     });
 });

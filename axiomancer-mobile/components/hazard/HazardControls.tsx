@@ -26,6 +26,7 @@ import { makeStyles, usePalette } from '@/theme/runtime';
 
 import { SlateMarker, SlatePiece } from '@/components/slate';
 
+import { PLAY_W } from './HazardCard';
 import type { DragController } from './HazardBoard';
 import { useHazardSlate } from './slate';
 import { HazardDie } from './HazardDie';
@@ -203,7 +204,7 @@ const useStyles = makeStyles((AXM) => ({
     noGlow: { shadowOpacity: 0, elevation: 0 },
     dieTag: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bone, textAlign: 'center', marginTop: 2 },
     applyBtn: {
-        width: 74,
+        width: PLAY_W,
         borderWidth: 1.5,
         borderColor: AXM.bone,
         backgroundColor: 'rgba(0,0,0,0.4)',

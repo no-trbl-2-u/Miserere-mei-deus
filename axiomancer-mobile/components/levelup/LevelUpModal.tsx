@@ -27,7 +27,7 @@ import { previewStatAllocation } from '@mechanics';
 import { FitText } from '@/components/FitText';
 import { GrowingPanel, type PanelRect } from '@/components/levelup/GrowingPanel';
 import { StatArch, type LevelStance } from '@/components/levelup/StatArch';
-import { ARCH_GAP, SHEET_ROWS, SHEET_SIDE_PAD, levelUpSheetLayout, triptychRects } from '@/components/levelup/levelUpLayout';
+import { ARCH_GAP, SHEET_ROWS, SHEET_SIDE_PAD, levelUpSheetLayout, textRows, triptychRects } from '@/components/levelup/levelUpLayout';
 import { pickFlavor } from '@/components/levelup/levelUpFlavor';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -150,6 +150,7 @@ export function LevelUpModal({
         hasSummary: Boolean(summary),
     };
     const layout = levelUpSheetLayout(room);
+    const rows = textRows(textScale);
     const panels = triptychRects(room, layout);
 
     // The growing move: once, when the sheet opens.
@@ -184,7 +185,7 @@ export function LevelUpModal({
             {/* The panels grow from below the body's edge, so it clips only once they stand. */}
             <View style={[styles.body, growing && styles.bodyGrowing]} testID="levelup-modal-body">
                 <Animated.View style={fade}>
-                    <Text style={styles.eyebrow}>✠ THE LEDGER OPENS</Text>
+                    {layout.showEyebrow ? <Text style={styles.eyebrow}>✠ THE LEDGER OPENS</Text> : null}
 
                     {/* Level transition */}
                     <View style={styles.levelRow}>
@@ -218,7 +219,7 @@ export function LevelUpModal({
 
                     {/* Chronicle flavor */}
                     {layout.showQuote && (
-                        <Text style={styles.flavor} numberOfLines={2} testID="levelup-modal-quote">
+                        <Text style={[styles.flavor, { height: rows.quote }]} numberOfLines={2} testID="levelup-modal-quote">
                             “{flavor}”
                         </Text>
                     )}
@@ -268,13 +269,13 @@ export function LevelUpModal({
 
                 <Animated.View style={fade}>
                     {/* The VITAE this allocation buys */}
-                    <View style={styles.vitaeRow} testID="levelup-modal-vitae">
+                    <View style={[styles.vitaeRow, { height: rows.vitae }]} testID="levelup-modal-vitae">
                         <Text style={styles.pointsLabel}>MAX VITAE</Text>
                         <Text style={styles.vitaeValue}>+{vitaeGain}</Text>
                     </View>
 
                     {/* Reset link */}
-                    <View style={styles.resetRow}>
+                    <View style={[styles.resetRow, { height: rows.reset }]} testID="levelup-modal-reset-row">
                         <Pressable
                             onPress={sumSpent > 0 ? onReset : undefined}
                             accessibilityRole="button"
@@ -392,6 +393,7 @@ const useStyles = makeStyles((AXM) => ({
     binderGlyphs: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
         fontSize: 13,
+        lineHeight: SHEET_ROWS.binder,
         color: AXM.sulfur,
     },
     // Fixed rows over the triptych; clipped rather than pushed past the foot.
@@ -421,6 +423,7 @@ const useStyles = makeStyles((AXM) => ({
     levelFromLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
         fontSize: 13,
+        lineHeight: SHEET_ROWS.levelRow,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
@@ -440,6 +443,7 @@ const useStyles = makeStyles((AXM) => ({
     levelToLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
         fontSize: 13,
+        lineHeight: SHEET_ROWS.levelRow,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
     },
@@ -463,7 +467,6 @@ const useStyles = makeStyles((AXM) => ({
         fontFamily: TYPE_ROLES.narration.fontFamily,
         fontSize: 15,
         lineHeight: 21,
-        height: SHEET_ROWS.quote,
         paddingTop: 4,
         color: AXM.parchment,
         textAlign: 'center',
@@ -507,7 +510,6 @@ const useStyles = makeStyles((AXM) => ({
         gap: ARCH_GAP,
     },
     vitaeRow: {
-        height: SHEET_ROWS.vitae,
         paddingHorizontal: 12,
         flexDirection: 'row',
         alignItems: 'center',
@@ -518,7 +520,7 @@ const useStyles = makeStyles((AXM) => ({
         fontSize: 15,
         color: AXM.sulfur,
     },
-    resetRow: { alignItems: 'flex-end', height: SHEET_ROWS.reset, justifyContent: 'center' },
+    resetRow: { alignItems: 'flex-end', justifyContent: 'center' },
     resetBtn: { paddingHorizontal: 12, paddingVertical: 4 },
     resetLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,

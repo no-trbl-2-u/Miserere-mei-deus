@@ -244,7 +244,7 @@ export default function MemoirScreen() {
                                 {vm.foes.lastMet.map((f) => (
                                     <View key={f.slug} style={styles.foesFace} testID={`memoir-foes-last-${f.slug}`}>
                                         <FoePortrait asset={f.portraitAsset} silhouette={false} style={styles.foesPortrait} />
-                                        <Text numberOfLines={1} style={styles.foesName}>{f.name}</Text>
+                                        <Text numberOfLines={2} style={styles.foesName}>{f.name}</Text>
                                     </View>
                                 ))}
                             </View>
@@ -292,6 +292,9 @@ export default function MemoirScreen() {
         </ScreenBg>
     );
 }
+
+/** The widest a foe's face and name stand in the FOES row. */
+export const FOE_FACE_MAX_W = 110;
 
 const useStyles = makeStyles((AXM) => ({
     scroll: { paddingBottom: 32 },
@@ -350,9 +353,10 @@ const useStyles = makeStyles((AXM) => ({
         flexShrink: 0,
     },
     foesStrip: { flexDirection: 'row', gap: 12, marginTop: 8 },
-    foesFace: { width: 72, alignItems: 'center' },
+    // Three at most: they share the row, so a name has room to stand whole on two lines.
+    foesFace: { flex: 1, maxWidth: FOE_FACE_MAX_W, alignItems: 'center' },
     foesPortrait: { width: 56, height: 56 },
-    foesName: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 2 },
+    foesName: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 2, textAlign: 'center' },
     questGroup: { marginTop: 6 },
     questCard: {
         marginTop: 4,

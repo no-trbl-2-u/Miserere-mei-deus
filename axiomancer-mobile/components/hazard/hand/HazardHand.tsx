@@ -167,7 +167,7 @@ export function HazardHand(props: HazardHandProps) {
             </View>
             <View style={[at(fit.header), styles.header, { paddingHorizontal: 18 * s }]}>
                 {sl.on ? <SlatePiece piece="k1-panel" scale={0.14 * s} testID="hazard-header-stone" /> : null}
-                <FitText text={title} style={[styles.title, { lineHeight: 32 * s, color: sl.on ? sl.stone.title : AXM.parchment }]} nominal={26 * s} floor={14} wrapStyle={sl.on ? [styles.titleRoom, { top: 3 * s }] : styles.titleRoom} testID="hazard-hand-place" />
+                <FitText text={title} style={[styles.title, { lineHeight: 32 * s, color: sl.on ? sl.stone.title : AXM.parchment }]} nominal={26 * s} floor={14} letterSpacing={TYPE_ROLES.title.letterSpacing} wrapStyle={styles.titleRoom} testID="hazard-hand-place" />
                 <Text
                     style={{ fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 27 * s, lineHeight: 32 * s, color: sl.on ? (clock.urgent ? sl.read(AXM.blood, 'stone', LARGE) : sl.stone.words) : clock.urgent ? AXM.blood : AXM.sulfur }}
                     accessibilityRole="timer"
@@ -279,7 +279,8 @@ const styles = StyleSheet.create({
     root: { ...StyleSheet.absoluteFillObject, backgroundColor: HUE.roadNight },
     cut: { overflow: 'hidden', justifyContent: 'flex-end' },
     header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12 },
-    titleRoom: { flex: 1 },
+    // `FitText` stretches by default, which set the title above the clock.
+    titleRoom: { flex: 1, alignSelf: 'center' },
     title: { fontFamily: TYPE_ROLES.title.fontFamily, letterSpacing: TYPE_ROLES.title.letterSpacing },
     post: { backgroundColor: HUE.hzPost, borderWidth: 2, borderColor: HUE.hzHexDark },
     rail: { position: 'absolute', top: 0, bottom: 0, backgroundColor: HUE.payoffGold },
