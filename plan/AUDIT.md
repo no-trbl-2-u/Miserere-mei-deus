@@ -76,6 +76,27 @@
 
 ## Pending
 
+### [ ] [tests] `altarpiece.test.ts:71`: `expect(SLATE_DOCK_ROOM).toBe(SLATE_BAR_HEIGHT)` compares two constants and passes on the parent… (PR #2623 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2623 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2623#issuecomment-8300011101). `axiomancer-mobile/components/character/__tests__/altarpiece.test.ts:71`: [tests] `expect(SLATE_DOCK_ROOM).toBe(SLATE_BAR_HEIGHT)` compares two constants and passes on the parent (could-not-fail).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:15`: The ticked A4 line ("matches its picture") names tests that check structure only (test ids, stone… (PR #2623 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2623 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2623#issuecomment-8300011101). `PR body:15`: [tests] The ticked A4 line ("matches its picture") names tests that check structure only (test ids, stone sources, words, presses); the stated Decisions (gold TRAVEL HERE, words ink on hazard and warning text, ground-ink selection ring, two-line map name) are not asserted, and no screenshot is attached.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `slateMap.test.tsx:190`: The screen test asserts only test ids that also exist with the switch off, so the slate tracker… (PR #2623 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2623 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2623#issuecomment-8300011101). `axiomancer-mobile/components/exploration/__tests__/slateMap.test.tsx:190`: [tests] The screen test asserts only test ids that also exist with the switch off, so the slate tracker card and the slate branches in NodeGrid, MapCanvas and WayLamps could render the old look and it would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `levelUpLayout.test.ts:26`: `stacked` rebuilds the production sum from the same `textRows`, so an under-counted row still… (PR #2627 review, 2027-01-02)
 - category: tests
 - impact: 5
