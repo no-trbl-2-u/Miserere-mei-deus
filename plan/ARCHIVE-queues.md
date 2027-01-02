@@ -9642,3 +9642,41 @@ Built inline by the lead, on 339.1's branch. Defaults taken: the staged button r
 - `crowd` and `crowd-13` in the hand gallery are the test hands of A15.
 
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-12-16 line=64 -->
+> **[critique pass 131, 2026-12-16, commit 763296f58] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812 and desktop 1280x800,
+> 38 screens, 0 nav trouble, 0 console/page errors. Read mobile title,
+> onboarding, combat-board, exploration hub, satchel and quest, and the
+> desktop combat-board. Only the already-filed hand-card DEAL/GUARD/
+> VULNERABLE cut-off at mobile width (whole at desktop) reconfirmed, not
+> re-filed; the quest fixture text is known placeholder content.
+> `deploy:check`: no verify-* workflow for HEAD (plan-only). Zero fresh
+> findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-12-14 line=74 -->
+> **[critique pass 130, 2026-12-14, commit 1604344c3] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812, 19 screens, 0 nav
+> trouble, 0 console/page errors. Read the title and combat-board captures.
+> Only the already-filed hand-card DEAL/GUARD/VULNERABLE text cut off at
+> hand width reconfirmed, not re-filed. `deploy:check`: no verify-* workflow
+> for HEAD (plan-only). Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-12-04 line=81 -->
+> **[critique pass 129, 2026-12-04, commit 9d0d035ce] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812 and desktop 1280x800,
+> 38 screens, 0 nav trouble, 0 console/page errors. Read mobile combat
+> intro, exploration hub and quest; the "[content]" lines and the quest
+> fixture text are known placeholder content. Zero fresh findings.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-12-03 line=87 -->
+> **[critique pass 128, 2026-12-03, commit 05812a92c] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812 and desktop 1280x800,
+> 38 screens, 0 nav trouble, 0 console/page errors. Read the desktop
+> title and combat-board captures; card text (DEAL/GUARD/VULNERABLE) reads
+> whole at desktop width. `deploy:check`: no verify-* workflow for HEAD
+> (plan-only). Zero fresh findings this pass.
+<!-- plan-prune end -->
