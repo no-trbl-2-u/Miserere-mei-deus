@@ -151,6 +151,9 @@ export function LabyrinthAccordion({
     );
 }
 
+/** What slate's thicker strip adds to the collapsed accordion's height, in points: what floats over it moves up by this. */
+export const STONE_STRIP_EXTRA = 12;
+
 const useStyles = makeStyles((AXM) => ({
     wrap: {
         borderTopWidth: 2,
