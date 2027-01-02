@@ -15,7 +15,7 @@ export const GRID_COLUMNS = 6;
 export const GRID_MARGIN = 9;
 /** In slate the grid stands on a stone panel: its margin and the room inside its bevel. */
 const SLATE_MARGIN = 4;
-const SLATE_INSET = 8;
+const SLATE_INSET = 14;
 /** A cell stops growing here, so a wide window does not spread six pieces across it. */
 export const GRID_MAX_CELL = 72;
 /** The hairline's ivory ink. */

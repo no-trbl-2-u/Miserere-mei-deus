@@ -22,7 +22,6 @@ import InventoryScreen from '@/app/(tabs)/inventory';
 import MemoirScreen from '@/app/(tabs)/memoir';
 import FoeEntryScreen from '@/app/foes/[slug]';
 import FoesScreen from '@/app/foes';
-import { SLATE_DOCK_ROOM, altarpieceLayout } from '@/components/character/altarpiece';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore } from '@/state/store';
@@ -106,11 +105,11 @@ describe('Self', () => {
         const spy = jest.spyOn(Dimensions, 'get').mockReturnValue(window);
         try {
             render(app(<CharacterScreen />));
-            const page = { width: window.width, height: window.height - SLATE_DOCK_ROOM };
-            const { archWidth, archHeight } = altarpieceLayout({ ...page, insetTop: 0, hasEffects: false });
             const pictures = screen.UNSAFE_root.findAll((n: { props: { testID?: unknown }; type: unknown }) => n.props.testID === 'self-portrait' || n.props.testID === 'self-portrait-cycle');
             const box = StyleSheet.flatten(pictures[pictures.length - 1].props.style);
-            expect([box.width, box.height]).toEqual([archWidth, archHeight]);
+            // Worked by hand for a 375 by 667 phone under the 82 pt slate bar; under
+            // the old 76 pt bar it would be 274 by 316.
+            expect([box.width, box.height]).toEqual([269, 310]);
         } finally {
             spy.mockRestore();
         }

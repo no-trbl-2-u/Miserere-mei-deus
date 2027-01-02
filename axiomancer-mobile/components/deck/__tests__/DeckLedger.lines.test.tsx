@@ -8,7 +8,7 @@
  * browser half is case D of `scripts/fixture-e2e.mjs`.
  */
 
-import { beforeAll, describe, expect, it } from '@jest/globals';
+import { afterEach, beforeAll, beforeEach, describe, expect, it } from '@jest/globals';
 import { render, screen, within } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet, type TextStyle } from 'react-native';
@@ -21,6 +21,7 @@ import { DeckGroupHeading } from '@/components/deck/DeckSummaryHeader';
 import {
     NO_DIE_HEAD, WITH_DIE_HEAD, printedLine, selectDeckViewModel, type DeckCardVM, type DeckViewModel,
 } from '@/state/presenters/deck.engine';
+import { forceSlate } from '@/theme/slate';
 import { textWidth } from '@/test-utils/fontAdvance';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -80,6 +81,29 @@ describe('every card of the library on a deck row', () => {
             const { fontFamily, fontSize } = styleOf(screen.getByTestId(testID));
             // A point of slack for a renderer's rounding.
             wide.push(...[...column].filter((word) => textWidth(fontFamily!, word, fontSize!) + 1 > deckColumnWidth(width)));
+        }
+        expect(wide).toEqual([]);
+    });
+});
+
+describe('the rows on stone', () => {
+    beforeEach(() => forceSlate('slate-on-paper'));
+    afterEach(() => forceSlate(null));
+
+    // The stone's margin and the room inside its bevel take 20 pt from a row.
+    it.each([375, 360])('have no word wider than their narrower column at %i', (width) => {
+        mount(deckAt(5, ['grey-strike']));
+        expect(screen.getByTestId('deck-stone-attack')).toBeTruthy();
+        const stone = styleOf(screen.getByTestId('deck-stone-attack')) as { marginHorizontal: number; paddingHorizontal: number };
+        const column = deckColumnWidth(width - 2 * (stone.marginHorizontal + stone.paddingHorizontal));
+        const words = (pick: (card: DeckCardVM) => string | null) => new Set(cardsOf(full).flatMap((c) => (pick(c) ?? '').split(/\s+/)));
+        const wide: string[] = [];
+        for (const [testID, texts] of [
+            ['deck-no-die-grey-strike', words((c) => c.freeText)],
+            ['deck-with-die-grey-strike', words((c) => c.paidText)],
+        ] as const) {
+            const { fontFamily, fontSize } = styleOf(screen.getByTestId(testID));
+            wide.push(...[...texts].filter((word) => textWidth(fontFamily!, word, fontSize!) + 1 > column));
         }
         expect(wide).toEqual([]);
     });

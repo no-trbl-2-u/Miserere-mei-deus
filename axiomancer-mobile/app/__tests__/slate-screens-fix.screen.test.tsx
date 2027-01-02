@@ -13,17 +13,22 @@ import { Polygon } from 'react-native-svg';
 
 import { buildStateFromFixture, getStateFixtureById } from '@mechanics';
 
+import FoesScreen from '@/app/foes';
+import InventoryScreen from '@/app/(tabs)/inventory';
 import DialogueScreen from '@/app/dialogue/index';
 import QuestScreen from '@/app/quest/index';
 import StoryScreen from '@/app/story/index';
 import { giverCutout, giverFigure, GIVER_IDS } from '@/assets/images/givers';
 import { SmithBench } from '@/components/blacksmith/SmithBench';
 import { benchLayout } from '@/components/blacksmith/bench-layout';
+import { altarpieceLayout } from '@/components/character/altarpiece';
 import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
 import { MenuButton } from '@/components/menu/MenuButton';
 import { SlatePiece } from '@/components/slate';
 import type { BlacksmithTradeVM } from '@/state/presenters/blacksmith.engine';
+import { CombatModeProvider } from '@/state/combat-mode';
 import { bootsAsk } from '@/state/presenters/boots.engine';
+import { DISCARD_ASK_LABEL } from '@/state/presenters/satchel-panel.copy';
 import { createAppStore, EMPTY_EVENT_SLICE, type AppStore } from '@/state/store';
 import { createFixtureStore } from '@/test-utils/fixtureStore';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -46,7 +51,7 @@ beforeEach(() => forceSlate('slate-on-paper'));
 afterEach(() => forceSlate(null));
 
 const mount = (node: React.ReactElement, store: AppStore = createAppStore({ adapter: createMemoryAdapter() })) =>
-    render(withAllProviders(node, { store }).tree);
+    render(withAllProviders(<CombatModeProvider>{node}</CombatModeProvider>, { store }).tree);
 
 const flat = (testID: string) => StyleSheet.flatten(screen.getByTestId(testID).props.style) as Record<string, unknown>;
 const stones = (testID: string) => within(screen.getByTestId(testID)).UNSAFE_queryAllByType(SlatePiece).length;
@@ -184,5 +189,39 @@ describe('a destructive row in slate', () => {
         const plain = (StyleSheet.flatten(screen.getByText('CREDITS').props.style) as { color: string }).color;
         expect(red).not.toBe(plain);
         expect(contrastOf(red, theme.stone.face)).toBeGreaterThanOrEqual(3);
+    });
+});
+
+describe('what you carry, in slate', () => {
+    it('gives the VITAE line and the Ascend block their room at larger text, and only in slate', () => {
+        const phone = { width: 360, height: 640, insetTop: 0, hasEffects: false };
+        const stat = (textScale: number, slate: boolean) => altarpieceLayout({ ...phone, textScale, slate }).stats[0]!.y
+            + altarpieceLayout({ ...phone, textScale, slate }).stats[0]!.height;
+        const at = (textScale: number, slate: boolean) => altarpieceLayout({ ...phone, textScale, slate });
+        expect(at(1, true)).toEqual(at(1, false));
+        // 44 becomes two lines of Ascend and VITAE gains its larger line, out of the arch's height.
+        expect(at(1.3, false).archHeight - at(1.3, true).archHeight).toBe((2 * 29 + 16 - 44) + 6);
+        expect(stat(1.3, true)).toBeLessThanOrEqual(phone.height);
+    });
+
+    it('stands an elite rank on the picture, out of the name\'s way', () => {
+        mount(<FoesScreen />);
+        const ranked = screen.getAllByTestId(/^foes-tile-.*-rank$/);
+        expect(ranked.length).toBeGreaterThan(0);
+        const slug = (ranked[0]!.props.testID as string).replace(/^foes-tile-|-rank$/g, '');
+        expect(within(screen.getByTestId(`foes-tile-${slug}-picture`)).getByTestId(`foes-tile-${slug}-rank`)).toBeTruthy();
+        expect(within(screen.getByTestId(`foes-tile-${slug}-picture`)).queryByTestId(`foes-tile-${slug}-name`)).toBeNull();
+    });
+
+    it('asks before it discards in words small enough for their slot', () => {
+        const handle = createFixtureStore('satchel-full');
+        mount(<InventoryScreen />, handle.store);
+        fireEvent.press(screen.getAllByTestId(/^item-weapon-/)[0]!);
+        const size = () => (StyleSheet.flatten(screen.getByText(/^Discard/).props.style) as { fontSize: number }).fontSize;
+        const before = size();
+        fireEvent.press(screen.getByTestId('panel-discard'));
+        expect(screen.getByText(DISCARD_ASK_LABEL)).toBeTruthy();
+        expect(size()).toBeLessThan(before);
+        expect(size()).toBeGreaterThanOrEqual(13);
     });
 });

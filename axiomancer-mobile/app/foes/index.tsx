@@ -70,24 +70,38 @@ function FoeTile({ tile, width, onOpen }: { tile: FoeTileViewModel; width: numbe
                     )}
                 </View>
             </View>
-            <FoePortrait
-                asset={tile.portraitAsset}
-                silhouette={tile.silhouette}
-                style={styles.portrait}
-                testID={`foes-tile-${tile.slug}-portrait`}
-                ink={ink?.quiet.color}
-            />
-            <Text numberOfLines={ink ? 2 : 1} style={[styles.tileName, ink?.words]} testID={`foes-tile-${tile.slug}-name`}>{tile.name}</Text>
-            {tile.rankLabel && (ink ? (
-                <SlatePanel piece="k2-tag" style={styles.slatePip} testID={`foes-tile-${tile.slug}-rank`}>
-                    <Text style={[styles.pipText, ink.title]}>{tile.rankLabel}</Text>
-                </SlatePanel>
+            {ink ? (
+                // The rank stands on the picture's foot, so it never covers a name of two lines.
+                <View style={styles.slatePicture} testID={`foes-tile-${tile.slug}-picture`}>
+                    <FoePortrait
+                        asset={tile.portraitAsset}
+                        silhouette={tile.silhouette}
+                        style={styles.portrait}
+                        testID={`foes-tile-${tile.slug}-portrait`}
+                        ink={ink?.quiet.color}
+                    />
+                    {tile.rankLabel && (
+                        <SlatePanel piece="k2-tag" style={styles.slatePip} testID={`foes-tile-${tile.slug}-rank`}>
+                            <Text style={[styles.pipText, ink.title]}>{tile.rankLabel}</Text>
+                        </SlatePanel>
+                    )}
+                </View>
             ) : (
+                <FoePortrait
+                    asset={tile.portraitAsset}
+                    silhouette={tile.silhouette}
+                    style={styles.portrait}
+                    testID={`foes-tile-${tile.slug}-portrait`}
+                    ink={ink?.quiet.color}
+                />
+            )}
+            <Text numberOfLines={ink ? 2 : 1} style={[styles.tileName, ink?.words]} testID={`foes-tile-${tile.slug}-name`}>{tile.name}</Text>
+            {tile.rankLabel && !ink && (
                 <View style={styles.pip} testID={`foes-tile-${tile.slug}-rank`}>
                     <KitBackdrop piece="vellum-chip" />
                     <Text style={styles.pipText}>{tile.rankLabel}</Text>
                 </View>
-            ))}
+            )}
             </Stone>
         </TouchableOpacity>
     );
@@ -259,7 +273,8 @@ const useStyles = makeStyles((AXM) => ({
     // The stone runs up past its box: keep it off the back row.
     slateHead: { marginTop: 18 },
     slateTile: { minHeight: 156, paddingHorizontal: 8, paddingTop: 8, paddingBottom: 10, alignItems: 'center' },
-    slatePip: { position: 'absolute', left: 4, bottom: 38, paddingHorizontal: 8, paddingTop: 2, paddingBottom: 4 },
+    slatePicture: { flex: 1, alignSelf: 'stretch' },
+    slatePip: { position: 'absolute', left: -4, bottom: 0, paddingHorizontal: 8, paddingTop: 2, paddingBottom: 4 },
     tileTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'stretch' },
     tileNumber: {
         fontFamily: TYPE_ROLES.count.fontFamily,

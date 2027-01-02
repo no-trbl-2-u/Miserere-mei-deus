@@ -343,9 +343,9 @@ const useStyles = makeStyles((AXM) => ({
     },
     section: { padding: 14, paddingTop: 12 },
     // Narrow sides, so three foe names keep their room at 360.
-    slatePart: { marginHorizontal: 4, marginTop: 8, paddingHorizontal: 18, paddingTop: 12, paddingBottom: 18 },
+    slatePart: { marginHorizontal: 4, marginTop: 8, paddingHorizontal: 24, paddingTop: 12, paddingBottom: 18 },
     // The faces run a little into the stone's sides: no narrower than off slate.
-    slateFoesStrip: { gap: 6, marginHorizontal: -8 },
+    slateFoesStrip: { gap: 6, marginHorizontal: -14 },
     slateHeading: { flexDirection: 'row', alignItems: 'center', gap: 6 },
     slateQuest: { marginTop: 4, paddingVertical: 4 },
     emptyLine: {

@@ -78,11 +78,12 @@ export function SlateYes({ size, style, ...answer }: Answer & { size?: number })
     );
 }
 
-export function SlateNo({ style, ...answer }: Answer) {
+/** Inputs: the answer, and `size` of its words where the usual does not fit its place. */
+export function SlateNo({ size = 18, style, ...answer }: Answer & { size?: number }) {
     const { label, disabled = false, why, accessibilityLabel, testID } = answer;
     return (
         <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel ?? label} {...access(answer)} style={({ pressed }) => [styles.no, pressed && styles.held, style]}>
-            <SlateText role="button" size={18} tone={disabled ? 'quiet' : 'words'} style={[styles.centre, !disabled && styles.underline]} numberOfLines={2}>{label}</SlateText>
+            <SlateText role="button" size={size} tone={disabled ? 'quiet' : 'words'} style={[styles.centre, !disabled && styles.underline]} numberOfLines={2}>{label}</SlateText>
             {disabled && why ? <SlateText role="chip" tone="quiet" style={styles.centre} testID={testID && `${testID}-why`}>{why}</SlateText> : null}
         </Pressable>
     );
