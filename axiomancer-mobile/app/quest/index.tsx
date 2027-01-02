@@ -23,6 +23,7 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { SlateScene, StoneBox, useSlateInk } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { QuestBeads } from '@/components/quest/QuestBeads';
@@ -43,6 +44,7 @@ import {
 } from '@/state/presenters/quest.copy';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useGround } from '@/theme/slate';
 
 /** The card's shape: width over height, and its widest extent in points. */
 const CARD_RATIO = 0.62;
@@ -84,18 +86,21 @@ export function buttonsBelowFold(viewHeight: number, contentHeight: number, offs
  */
 function ScrollCue() {
     const AXM = usePalette();
+    const ink = useSlateInk();
+    const ground = useGround('people');
+    const into = ink ? ground : AXM.bg;
     return (
         <View style={cueStyles.cue} pointerEvents="none" testID="quest-scroll-cue">
             <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" pointerEvents="none" style={StyleSheet.absoluteFill}>
                 <Defs>
                     <LinearGradient id="axmQuestCue" x1="0" y1="0" x2="0" y2="1">
-                        <Stop offset="0" stopColor={AXM.bg} stopOpacity={0} />
-                        <Stop offset="1" stopColor={AXM.bg} stopOpacity={0.96} />
+                        <Stop offset="0" stopColor={into} stopOpacity={0} />
+                        <Stop offset="1" stopColor={into} stopOpacity={0.96} />
                     </LinearGradient>
                 </Defs>
                 <Rect x={0} y={0} width={100} height={100} fill="url(#axmQuestCue)" />
             </Svg>
-            <Text style={[cueStyles.chevron, { color: AXM.sulfur }]} accessibilityElementsHidden>{'▾'}</Text>
+            <Text style={[cueStyles.chevron, { color: ink ? ink.ground.words.color : AXM.sulfur }]} accessibilityElementsHidden>{'▾'}</Text>
         </View>
     );
 }
@@ -115,6 +120,7 @@ export default function QuestScreen() {
     const actions = useGameActions();
     const router = useRouter();
     const reducedMotion = useReducedMotion();
+    const ink = useSlateInk();
     const [size, setSize] = useState(CARD_FALLBACK);
     // The column's scroll: the screen's height, the column's height and how far it is scrolled.
     const [scrollBox, setScrollBox] = useState({ view: 0, content: 0, y: 0, buttons: 0 });
@@ -124,13 +130,14 @@ export default function QuestScreen() {
     }, [active, router]);
 
     if (!active) {
-        return (
-            <ScreenBg scrollable={false}>
-                <View style={styles.inactiveWrap} testID="quest-inactive">
-                    <Text style={styles.inactiveText}>No one is waiting here.</Text>
-                </View>
-            </ScreenBg>
+        const shell = (
+            <View style={styles.inactiveWrap} testID="quest-inactive">
+                <Text style={[styles.inactiveText, ink?.ground.quiet]}>No one is waiting here.</Text>
+            </View>
         );
+        return ink
+            ? <SlateScene screen="people">{shell}</SlateScene>
+            : <ScreenBg scrollable={false}>{shell}</ScreenBg>;
     }
 
     const onButtonsLayout = (e: LayoutChangeEvent) => {
@@ -165,8 +172,8 @@ export default function QuestScreen() {
         : vm.stage === 'turn-in' ? 'quest-turn-in'
             : vm.stage === 'locked' ? 'quest-locked' : 'quest-offer';
 
-    return (
-        <ScreenBg scrollable={false}>
+    const page = (
+        <>
             <View style={styles.scrollFrame}>
             <ScrollView
                 style={styles.scrollOuter}
@@ -180,7 +187,7 @@ export default function QuestScreen() {
                 {vm.active && (
                     <View style={styles.column} testID="quest-column">
                         {vm.paid && (
-                            <Text style={styles.paidLine} testID="quest-paid">
+                            <Text style={[styles.paidLine, ink?.ground.title]} testID="quest-paid">
                                 {questPaidLine([
                                     ...(vm.paid.experience > 0 ? [questXpLine(vm.paid.experience)] : []),
                                     ...(vm.paid.currency > 0 ? [questShillingsLine(vm.paid.currency)] : []),
@@ -217,19 +224,24 @@ export default function QuestScreen() {
                             </View>
                         )}
 
-                        {vm.giver && (
-                            <Text style={styles.giverName} testID="quest-giver-name">{vm.giver.name}</Text>
-                        )}
-                        {vm.stage === 'locked' ? (
-                            <Text style={styles.line} testID="quest-locked-line">{vm.lockedLine}</Text>
+                        {vm.giver && (ink ? (
+                            <StoneBox slate slateStyle={styles.nameSlate} testID="quest-nameplate">
+                                <Text style={[styles.giverName, styles.giverNameSlate, ink.stone.title]} testID="quest-giver-name">{vm.giver.name}</Text>
+                            </StoneBox>
                         ) : (
-                            <Text style={styles.line} testID="quest-giver-line">{vm.giverLine}</Text>
+                            <Text style={styles.giverName} testID="quest-giver-name">{vm.giver.name}</Text>
+                        ))}
+                        {vm.stage === 'locked' ? (
+                            <Text style={[styles.line, ink?.ground.words]} testID="quest-locked-line">{vm.lockedLine}</Text>
+                        ) : (
+                            <Text style={[styles.line, ink?.ground.words]} testID="quest-giver-line">{vm.giverLine}</Text>
                         )}
 
                         <QuestBeads beads={vm.beads} />
 
                         <View style={styles.buttons} onLayout={onButtonsLayout} testID="quest-buttons">
                             <BrassButton
+                                slate="no"
                                 label={QUEST_LEAVE_LABEL}
                                 accessibilityLabel="Leave"
                                 align="center"
@@ -239,6 +251,7 @@ export default function QuestScreen() {
                             />
                             {vm.stage === 'turn-in' && (
                                 <BrassButton
+                                    slate="yes"
                                     label={QUEST_TURN_IN_LABEL}
                                     accessibilityLabel="Turn in the finished work"
                                     align="center"
@@ -249,6 +262,7 @@ export default function QuestScreen() {
                             )}
                             {vm.stage === 'offer' && vm.canAccept && (
                                 <BrassButton
+                                    slate="yes"
                                     label={QUEST_ACCEPT_LABEL}
                                     accessibilityLabel="Accept the work"
                                     align="center"
@@ -271,8 +285,11 @@ export default function QuestScreen() {
                     onPick={actions.claimQuestCard}
                 />
             )}
-        </ScreenBg>
+        </>
     );
+    return ink
+        ? <SlateScene screen="people">{page}</SlateScene>
+        : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 /** The quest column's widest extent, in points (the rest column's width). */
@@ -301,6 +318,8 @@ const useStyles = makeStyles((AXM) => ({
         textAlign: 'center',
         marginTop: 4,
     },
+    nameSlate: { alignSelf: 'stretch', marginTop: 10, paddingTop: 8, paddingBottom: 12 },
+    giverNameSlate: { marginTop: 0 },
     buttons: { flexDirection: 'row', gap: 10 },
     button: { flex: 1 },
     // What the last turn-in paid: one line above the next card, until LEAVE.

@@ -17,6 +17,7 @@ import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { Text, View } from 'react-native';
 
+import { SlateScene, useSlateInk } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { TravelPicture } from '@/components/travel/TravelPicture';
@@ -33,38 +34,41 @@ export default function TravelScreen() {
     const vm = useMemo(() => selectTravelVM({ travel: slice, world }), [slice, world]);
     const actions = useGameActions();
     const router = useRouter();
+    const ink = useSlateInk();
 
     useEffect(() => {
         if (!active) leaveScreen(router);
     }, [active, router]);
 
     if (!vm.active) {
-        return (
-            <ScreenBg scrollable={false} art="event">
-                <View style={styles.inactiveWrap} testID="travel-inactive">
-                    <Text style={styles.prompt}>The road is quiet.</Text>
-                </View>
-            </ScreenBg>
+        const shell = (
+            <View style={styles.inactiveWrap} testID="travel-inactive">
+                <Text style={[styles.prompt, ink?.ground.words]}>The road is quiet.</Text>
+            </View>
         );
+        return ink
+            ? <SlateScene screen="map" art="event">{shell}</SlateScene>
+            : <ScreenBg scrollable={false} art="event">{shell}</ScreenBg>;
     }
 
-    return (
-        <ScreenBg art="event">
+    const page = (
+        <>
             <TravelPicture scene={vm.scene} />
 
             <View style={styles.body}>
                 <Text
-                    style={[styles.question, !vm.open && styles.questionShut]}
+                    style={[styles.question, !vm.open && styles.questionShut, vm.open ? ink?.ground.title : ink?.ground.quiet]}
                     testID={vm.open ? 'travel-question' : 'travel-shut'}
                 >
                     {vm.question}
                 </Text>
-                <Text style={styles.prompt} testID="travel-prompt">{vm.prompt}</Text>
+                <Text style={[styles.prompt, ink?.ground.words]} testID="travel-prompt">{vm.prompt}</Text>
             </View>
 
             <View style={styles.choices}>
                 <BrassButton
                     place="T-02"
+                    slate="yes"
                     label={vm.moveLabel}
                     align="center"
                     disabled={!vm.open}
@@ -73,14 +77,18 @@ export default function TravelScreen() {
                 />
                 <BrassButton
                     place="T-02"
+                    slate="no"
                     label={vm.stayLabel}
                     align="center"
                     onPress={actions.closeTravel}
                     testID="travel-stay"
                 />
             </View>
-        </ScreenBg>
+        </>
     );
+    return ink
+        ? <SlateScene screen="map" art="event" scrollable>{page}</SlateScene>
+        : <ScreenBg art="event">{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({

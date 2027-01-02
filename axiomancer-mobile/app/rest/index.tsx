@@ -29,6 +29,8 @@ import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { LeaveRow } from '@/components/LeaveRow';
 import { StatBar } from '@/components/StatBar';
+import { SlateScene, StoneBox, useSlateInk } from '@/components/people/SlateScene';
+import { SlateBar, SlateNo, SlateRow, SlateText, SlateYes } from '@/components/slate';
 import { CampfireFrames } from '@/components/rest/CampfireFrames';
 import { NightPassing } from '@/components/rest/NightPassing';
 import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
@@ -60,10 +62,13 @@ import { VisitPanel } from '@/components/visit/VisitPanel';
 import { selectVisitVM } from '@/state/presenters/visit.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { mixHex } from '@/theme/palette';
+import { useTheme } from '@/theme/slate';
 
 /** The Carrier's Boots: the last village's shop, come to the fire. Nothing when the engine brings none. */
 function CampShopRow({ onPress }: { onPress: () => void }) {
     const styles = useStyles();
+    const slate = useSlateInk() !== null;
     const boots = useGameState((s) => s.boots);
     const lastVillage = useGameState((s) => s.lastVillage);
     const counters = carrierCounters({ boots, lastVillage });
@@ -73,6 +78,18 @@ function CampShopRow({ onPress }: { onPress: () => void }) {
         return <BootsAskPanel ask={bootsAsk('carrier')} onBack={() => setAsking(false)} onUse={() => { setAsking(false); onPress(); }} />;
     }
     const line = restCampShopLine(counters.villageName, CARRIER_BOOTS_MARKUP);
+    if (slate) {
+        return (
+            <SlateRow
+                label={REST_CAMP_SHOP_LABEL}
+                detail={line}
+                accessibilityLabel={`${REST_CAMP_SHOP_LABEL}. ${line}`}
+                onPress={() => setAsking(true)}
+                style={styles.campShop}
+                testID="rest-camp-shop"
+            />
+        );
+    }
     return (
         <TouchableOpacity
             accessibilityRole="button"
@@ -90,15 +107,38 @@ function CampShopRow({ onPress }: { onPress: () => void }) {
 function OfferCard({ offer, onPress }: { offer: RestChoiceOfferVM; onPress: () => void }) {
     const styles = useStyles();
     const AXM = usePalette();
+    const ink = useSlateInk();
+    const label = offer.enabled
+        ? `${offer.label}. ${offer.desc}`
+        : `${offer.label} unavailable: ${offer.disabledReason}`;
+    const price = offer.price > 0 ? `${offer.price} SHILLINGS` : REST_CHOICE_FREE_LABEL;
+    if (ink) {
+        const tone = offer.enabled ? 'words' : 'quiet';
+        return (
+            <View style={styles.offerCol}>
+                <SlateRow
+                    label={offer.label}
+                    accessibilityLabel={label}
+                    disabled={!offer.enabled}
+                    onPress={onPress}
+                    testID={`rest-choice-offer-${offer.id}`}
+                    right={<SlateText role="count" size={13} tone={tone}>{price}</SlateText>}
+                >
+                    <SlateText role="rules" size={14} tone={tone} style={styles.upper}>{offer.desc}</SlateText>
+                </SlateRow>
+                {!offer.enabled && (
+                    <Text style={[styles.offerReason, ink.ground.words]} testID={`rest-choice-offer-${offer.id}-reason`}>
+                        {offer.disabledReason}
+                    </Text>
+                )}
+            </View>
+        );
+    }
     return (
         <View style={styles.offerCol}>
             <TouchableOpacity
                 accessibilityRole="button"
-                accessibilityLabel={
-                    offer.enabled
-                        ? `${offer.label}. ${offer.desc}`
-                        : `${offer.label} unavailable: ${offer.disabledReason}`
-                }
+                accessibilityLabel={label}
                 accessibilityState={{ disabled: !offer.enabled }}
                 disabled={!offer.enabled}
                 onPress={onPress}
@@ -108,7 +148,7 @@ function OfferCard({ offer, onPress }: { offer: RestChoiceOfferVM; onPress: () =
                 <View style={styles.offerHead}>
                     <Text style={[styles.offerLabel, !offer.enabled && { color: AXM.bone }]}>{offer.label}</Text>
                     <Text style={[styles.offerPrice, !offer.enabled && { color: AXM.bone }]}>
-                        {offer.price > 0 ? `${offer.price} SHILLINGS` : REST_CHOICE_FREE_LABEL}
+                        {price}
                     </Text>
                 </View>
                 <Text style={styles.offerDesc}>{offer.desc}</Text>
@@ -133,6 +173,8 @@ export default function RestScreen() {
     const visit = useMemo(() => selectVisitVM({ visitors, world, player }), [visitors, world, player]);
     const actions = useGameActions();
     const router = useRouter();
+    const ink = useSlateInk();
+    const { bars } = useTheme();
 
     // The night plays only when the pick happens on this mount; a screen that
     // mounts already settled (a resume) opens on the dawn.
@@ -156,39 +198,63 @@ export default function RestScreen() {
     // Inactive shell — visible for a frame while the router unwinds; never a
     // blank screen.
     if (!vm.active) {
-        return (
-            <SafeAreaView style={styles.safe} edges={['top']}>
-                <View style={styles.inactiveWrap} testID="rest-inactive">
-                    <Text style={styles.inactiveText}>No fire here. The night moved on.</Text>
-                </View>
-            </SafeAreaView>
+        const shell = (
+            <View style={styles.inactiveWrap} testID="rest-inactive">
+                <Text style={[styles.inactiveText, ink?.ground.quiet]}>No fire here. The night moved on.</Text>
+            </View>
         );
+        return ink
+            ? <SlateScene screen="people">{shell}</SlateScene>
+            : <SafeAreaView style={styles.safe} edges={['top']}>{shell}</SafeAreaView>;
     }
 
-    return (
-        <SafeAreaView style={styles.safe} edges={['top']}>
-            <ScrollView style={styles.scrollOuter} contentContainerStyle={styles.scroll}>
+    const max = Math.max(1, vm.maxHealth);
+    // The slate bar draws no words, so the row keeps the name and the numbers, and
+    // tints its track when one blow would end it.
+    const alarmed = vm.health / max <= 0.25;
+    const page = (
+            <ScrollView style={[styles.scrollOuter, ink && styles.clear]} contentContainerStyle={styles.scroll}>
                 <View style={styles.column} testID="rest-column">
                     {/* The upgrade screen opens on its figure (T, PR #1579): no
                         title and no purse or VITAE box above it. */}
                     {vm.phase !== 'upgrade-pick' && (
                         <>
-                            <Text style={styles.title} testID="rest-title">{REST_CHOICE_TITLE}</Text>
+                            <Text style={[styles.title, ink?.ground.title]} testID="rest-title">{REST_CHOICE_TITLE}</Text>
 
-                            <View style={styles.purseRow} testID="rest-purse">
-                                <Text style={styles.purseLabel}>{REST_CHOICE_PURSE_LABEL}</Text>
-                                <Text style={styles.purseValue}>{vm.currency}</Text>
+                            <StoneBox slate={ink !== null} style={styles.purseRow} slateStyle={[styles.purseRow, styles.purseSlate]} testID="rest-purse">
+                                <Text style={[styles.purseLabel, ink?.stone.words]}>{REST_CHOICE_PURSE_LABEL}</Text>
+                                <Text style={[styles.purseValue, ink?.stone.title]}>{vm.currency}</Text>
                                 <View style={styles.vitae}>
-                                    <StatBar
-                                        value={vm.health}
-                                        max={Math.max(1, vm.maxHealth)}
-                                        color={AXM.blood}
-                                        label="VITAE"
-                                        height={8}
-                                        alarmAt={0.25}
-                                    />
+                                    {ink ? (
+                                        <>
+                                            <View style={styles.vitaeWords}>
+                                                <SlateText role="eyebrow" size={13}>VITAE</SlateText>
+                                                <SlateText role="count" size={13} style={alarmed && styles.alarmWords} testID={alarmed ? 'statbar-value-alarmed' : 'statbar-value'}>
+                                                    {`${vm.health}/${max}`}
+                                                </SlateText>
+                                            </View>
+                                            <SlateBar
+                                                kind="player"
+                                                value={vm.health}
+                                                max={max}
+                                                height={8}
+                                                accessibilityLabel={`VITAE: ${vm.health} out of ${max}, ${Math.round((vm.health / max) * 100)} percent`}
+                                                style={alarmed && { backgroundColor: mixHex(bars.player, bars.track, 0.6) }}
+                                                testID="rest-vitae"
+                                            />
+                                        </>
+                                    ) : (
+                                        <StatBar
+                                            value={vm.health}
+                                            max={max}
+                                            color={AXM.blood}
+                                            label="VITAE"
+                                            height={8}
+                                            alarmAt={0.25}
+                                        />
+                                    )}
                                 </View>
-                            </View>
+                            </StoneBox>
                         </>
                     )}
 
@@ -198,7 +264,7 @@ export default function RestScreen() {
                             {/* Everything but the two choices sits high; the fire
                               * fills the middle and the choices rest below it. */}
                             {vm.description ? (
-                                <Text style={styles.body} testID="rest-choice-intro">
+                                <Text style={[styles.body, ink?.ground.words]} testID="rest-choice-intro">
                                     {vm.description}
                                 </Text>
                             ) : null}
@@ -226,12 +292,22 @@ export default function RestScreen() {
                                 onConfirm={(cardId) => actions.pickRestChoiceUpgrade(cardId)}
                             />
                             {/* #7: the way back to both offers, like the Anvil's back row. */}
-                            <LeaveRow
-                                label={REST_UPGRADE_BACK_LABEL}
-                                accessibilityLabel={REST_UPGRADE_BACK_A11Y}
-                                onPress={actions.cancelRestChoiceUpgrade}
-                                testID="rest-upgrade-back"
-                            />
+                            {ink ? (
+                                <SlateNo
+                                    label={REST_UPGRADE_BACK_LABEL}
+                                    accessibilityLabel={REST_UPGRADE_BACK_A11Y}
+                                    onPress={actions.cancelRestChoiceUpgrade}
+                                    style={styles.backSlate}
+                                    testID="rest-upgrade-back"
+                                />
+                            ) : (
+                                <LeaveRow
+                                    label={REST_UPGRADE_BACK_LABEL}
+                                    accessibilityLabel={REST_UPGRADE_BACK_A11Y}
+                                    onPress={actions.cancelRestChoiceUpgrade}
+                                    testID="rest-upgrade-back"
+                                />
+                            )}
                         </View>
                     )}
 
@@ -240,40 +316,52 @@ export default function RestScreen() {
                     )}
 
                     {vm.phase === 'outcome' && vm.outcome !== null && !nightPassing && (
-                        <View style={styles.card} testID="rest-outcome">
-                            <Text style={styles.eyebrow}>{REST_OUTCOME_EYEBROW}</Text>
-                            <Text style={[styles.cardTitle, { color: AXM.sulfur }]}>{vm.outcome.label}</Text>
+                        <StoneBox slate={ink !== null} style={styles.card} testID="rest-outcome">
+                            <Text style={[styles.eyebrow, ink?.stone.quiet]}>{REST_OUTCOME_EYEBROW}</Text>
+                            <Text style={[styles.cardTitle, { color: AXM.sulfur }, ink?.stone.title]}>{vm.outcome.label}</Text>
                             <View style={styles.chipRow}>
                                 {vm.outcome.healed > 0 && (
-                                    <Text style={styles.chip}>{restOutcomeHealChip(vm.outcome.healed)}</Text>
+                                    <Text style={[styles.chip, ink && styles.chipSlate, ink?.stone.words]}>{restOutcomeHealChip(vm.outcome.healed)}</Text>
                                 )}
                                 {vm.outcome.upgraded !== null && (
-                                    <Text style={styles.chip} testID="rest-outcome-upgraded">
+                                    <Text style={[styles.chip, ink && styles.chipSlate, ink?.stone.words]} testID="rest-outcome-upgraded">
                                         {restDawnUpgradedChip(vm.outcome.upgraded.fromName)}
                                     </Text>
                                 )}
                             </View>
                             {vm.outcome.eliteReturns.map((line, i) => (
-                                <Text key={`elite-return-${i}`} style={styles.eliteReturn} testID="rest-elite-respawn">
+                                <Text key={`elite-return-${i}`} style={[styles.eliteReturn, ink?.stone.words]} testID="rest-elite-respawn">
                                     {line}
                                 </Text>
                             ))}
                             <CampShopRow onPress={() => router.push(VILLAGE_SHOP_ROUTE)} />
-                            <TouchableOpacity
-                                accessibilityRole="button"
-                                accessibilityLabel="Move on"
-                                onPress={actions.claimRestOutcome}
-                                style={styles.bigButton}
-                                testID="rest-claim"
-                            >
-                                <Text style={styles.bigButtonText}>{REST_OUTCOME_CLAIM_LABEL}</Text>
-                            </TouchableOpacity>
-                        </View>
+                            {ink ? (
+                                <SlateYes
+                                    label={REST_OUTCOME_CLAIM_LABEL}
+                                    accessibilityLabel="Move on"
+                                    onPress={actions.claimRestOutcome}
+                                    style={styles.claimSlate}
+                                    testID="rest-claim"
+                                />
+                            ) : (
+                                <TouchableOpacity
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Move on"
+                                    onPress={actions.claimRestOutcome}
+                                    style={styles.bigButton}
+                                    testID="rest-claim"
+                                >
+                                    <Text style={styles.bigButtonText}>{REST_OUTCOME_CLAIM_LABEL}</Text>
+                                </TouchableOpacity>
+                            )}
+                        </StoneBox>
                     )}
                 </View>
             </ScrollView>
-        </SafeAreaView>
     );
+    return ink
+        ? <SlateScene screen="people">{page}</SlateScene>
+        : <SafeAreaView style={styles.safe} edges={['top']}>{page}</SafeAreaView>;
 }
 
 /** The rest column's widest extent, in points (the main menu's width). */
@@ -313,6 +401,15 @@ const useStyles = makeStyles((AXM) => ({
         padding: 8,
         marginBottom: 10,
     },
+    // The stone takes the border's place.
+    purseSlate: { borderWidth: 0, backgroundColor: 'transparent', paddingHorizontal: 24, paddingTop: 14, paddingBottom: 20 },
+    vitaeWords: { flexDirection: 'row', justifyContent: 'space-between', marginBottom: 2 },
+    alarmWords: { fontWeight: '700' },
+    clear: { backgroundColor: 'transparent' },
+    upper: { textTransform: 'uppercase', marginTop: 2 },
+    chipSlate: { borderWidth: 0, paddingHorizontal: 0, marginRight: 10 },
+    backSlate: { marginTop: 16 },
+    claimSlate: { marginTop: 12 },
     purseLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
     purseValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, color: AXM.sulfur },
     body: {
