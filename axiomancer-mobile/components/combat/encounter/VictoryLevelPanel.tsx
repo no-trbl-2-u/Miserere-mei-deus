@@ -171,9 +171,9 @@ const useStyles = makeStyles((AXM) => ({
     panelStone: {
         position: 'relative',
         alignSelf: 'stretch',
-        paddingHorizontal: 26,
-        paddingTop: 16,
-        paddingBottom: 18,
+        paddingHorizontal: 28,
+        paddingTop: 24,
+        paddingBottom: 20,
         alignItems: 'center',
         gap: 8,
     },

@@ -218,7 +218,7 @@ export function LevelUpModal({
                     <View style={styles.titleRow} testID="levelup-modal-title-row">
                         <FitText
                             text={characterName.toUpperCase()}
-                            style={slate ? [styles.title, { color: slate.ground.title, textShadowColor: 'transparent' }] : styles.title}
+                            style={slate ? [styles.title, styles.titleStone, { color: slate.ground.title }] : styles.title}
                             nominal={TITLE_SIZE}
                             floor={TITLE_FLOOR}
                             letterSpacing={TYPE_ROLES.title.letterSpacing}
@@ -249,7 +249,7 @@ export function LevelUpModal({
                             style={[
                                 styles.pointsValue,
                                 fullyAllocated && styles.pointsValueLit,
-                                slate && { color: slate.stone.title, textShadowColor: 'transparent' },
+                                slate && [styles.titleStone, { color: slate.stone.title }],
                             ]}
                         >
                             {remaining} / {totalPoints}
@@ -503,6 +503,9 @@ const useStyles = makeStyles((AXM) => ({
         textShadowOffset: { width: 1.5, height: 1.5 },
         textShadowRadius: 0,
     },
+    // No blood shadow under a slate title.
+    // A clear one, offset: with no offset the web writes no shadow at all and the red one stays.
+    titleStone: { textShadowColor: 'transparent', textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },
     flavor: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
         fontSize: 15,
