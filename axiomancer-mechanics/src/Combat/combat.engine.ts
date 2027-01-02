@@ -1021,7 +1021,11 @@ function applyRiderToState(
     if (r.damage) {
         // The printed number is the number, scaled by body and VULNERABLE;
         // the foe's GUARD soaks the hit.
-        const base = scaleFor(r.damage, stats, 'body', 'one-shot') + dealBonus + getDamageTakenFlat(enemy);
+        // FROZEN doubles the hit (gear bonus included) and ends, before SHOCK and VULNERABLE.
+        const frozen = state.program?.el.frozen === true;
+        if (frozen && state.program) state = { ...state, program: { ...state.program, el: { ...state.program.el, frozen: false } } };
+        const scaled = scaleFor(r.damage, stats, 'body', 'one-shot') + dealBonus;
+        const base = (frozen ? scaled * 2 : scaled) + getDamageTakenFlat(enemy);
         const warded = soakDealWithWard(state, scalePlayerHit({
             base, vulnMult: getDamageTakenMultiplier(enemy),
         }), events);
@@ -1292,8 +1296,11 @@ function playBottomAction(
         // The next-DEAL bonus (Crimson Pact) joins unscaled, before VULNERABLE, and the first DEAL spends it.
         const pending = gear.program?.nextDealBonus ?? 0;
         if (pending > 0 && gear.program) gear = { ...gear, program: { ...gear.program, nextDealBonus: 0 } };
-        const base = scaleFor(mech.amount, stats, 'body', 'one-shot') + fired.bonus + pending + getDamageTakenFlat(enemy);
-        const sent = scalePlayerHit({ base, vulnMult });
+        // FROZEN doubles the hit (gear and next-DEAL bonus included) and ends, before SHOCK and VULNERABLE.
+        const frozen = gear.program?.el.frozen === true;
+        if (frozen && gear.program) gear = { ...gear, program: { ...gear.program, el: { ...gear.program.el, frozen: false } } };
+        const base = scaleFor(mech.amount, stats, 'body', 'one-shot') + fired.bonus + pending;
+        const sent = scalePlayerHit({ base: (frozen ? base * 2 : base) + getDamageTakenFlat(enemy), vulnMult });
         own.sent += sent;
         const warded = soakDealWithWard(wardState, sent, events);
         wardState = warded.state;

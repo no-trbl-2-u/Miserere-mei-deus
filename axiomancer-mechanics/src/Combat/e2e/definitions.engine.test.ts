@@ -238,14 +238,14 @@ describe('FROZEN: "Take double damage from the next DEAL. Triggers when BLIZZARD
         expect(r.state.program!.el.frozen).toBe(false);
     });
 
-    it('UNTRUE: the grey Blow, PAID or FREE, lands its plain number and leaves FROZEN up', () => {
+    it('the grey Blow, PAID or FREE, is doubled and spends FROZEN', () => {
         const paid = cast(frozen().state, 'grey-strike');
-        expect(dealt(paid.events)).toEqual([5]);
-        expect(paid.state.program!.el.frozen).toBe(true);
-        const free = cast(paid.state, 'grey-strike', null);
-        expect(dealt(free.events)).toEqual([2]);
-        expect(free.state.program!.el.frozen).toBe(true);
-        expect(dealt(cast(free.state, 'df-deal-8').events)).toEqual([16]);
+        expect(dealt(paid.events)).toEqual([10]);
+        expect(paid.state.program!.el.frozen).toBe(false);
+        const free = cast(frozen().state, 'grey-strike', null);
+        expect(dealt(free.events)).toEqual([4]);
+        expect(free.state.program!.el.frozen).toBe(false);
+        expect(dealt(cast(paid.state, 'grey-strike', null).events)).toEqual([2]);
     });
 
     it('a THORNS answer is a DEAL: it is doubled 3 to 6 and spends FROZEN', () => {

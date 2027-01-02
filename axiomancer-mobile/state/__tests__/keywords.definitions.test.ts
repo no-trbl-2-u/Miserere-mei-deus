@@ -47,7 +47,6 @@ const DEFINITIONS: Record<string, string> = {
 const UNTRUE: Readonly<Record<string, string>> = {
     PIP: 'lane cards ignore a die\'s pips',
     SCOUR: 'BLIZZARD, MERCY and FROZEN are never removed',
-    FROZEN: 'a grey card\'s DEAL neither doubles nor spends it',
     VULNERABLE: 'on you it caps at 30%',
     UNBROKEN: 'the clause pays at the start of your next turn',
 };
