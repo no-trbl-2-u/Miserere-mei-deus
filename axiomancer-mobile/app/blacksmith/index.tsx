@@ -34,6 +34,7 @@ import { AccessibilityInfo, ScrollView, Text, useWindowDimensions, View } from '
 import { Haptics, ImpactFeedbackStyle } from '@/lib/platform/haptics';
 
 import { LeaveRow } from '@/components/LeaveRow';
+import { useDangerInk } from '@/components/slate/dangerInk';
 import { BrassPlate } from '@/components/blacksmith/BrassPlate';
 import { BENCH_MAX_WIDTH, BENCH_PAD, BENCH_TABS_H, BENCH_TOP_H, benchLayout } from '@/components/blacksmith/bench-layout';
 import { SmithBench } from '@/components/blacksmith/SmithBench';
@@ -205,6 +206,7 @@ export default function BlacksmithScreen() {
     const AXM = usePalette();
     const ink = useSlateInk();
     const slate = ink !== null;
+    const dangerInk = useDangerInk();
     const slice = useGameState((s) => s.blacksmith);
     const regionPlate = useGameState((s) => mapBackdropFor(s.world?.currentMap?.name));
     const world = useGameState((s) => s.world);
@@ -477,7 +479,7 @@ export default function BlacksmithScreen() {
 
                 {vm.phase === 'card' && vm.refusal !== null && (
                     <StoneBox slate={slate} style={[styles.card, { borderColor: AXM.blood }]} testID="blacksmith-card">
-                        <Text style={[styles.cardTitle, { color: AXM.blood }, ink?.stone.title]}>{vm.refusal.title}</Text>
+                        <Text style={[styles.cardTitle, { color: AXM.blood }, ink && { color: dangerInk }]} testID="blacksmith-refusal-title">{vm.refusal.title}</Text>
                         <Text style={[styles.body, ink?.stone.words]}>{vm.refusal.body}</Text>
                         <View style={styles.wide}>
                             <BrassPlate
@@ -555,7 +557,8 @@ const useStyles = makeStyles((AXM) => ({
     purse: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     // The heading keeps the bench's reckoned height; the stone adds no padding of its own.
     topStone: { paddingTop: 0, paddingBottom: 0, paddingHorizontal: 14 },
-    tabStone: { minHeight: BENCH_TABS_H, paddingVertical: 0, paddingHorizontal: 18 },
+    // Side by side: the row's own sides are named one by one, so these must be too.
+    tabStone: { minHeight: BENCH_TABS_H, paddingTop: 0, paddingBottom: 0, paddingLeft: 18, paddingRight: 18 },
     tabs: { flexDirection: 'row', gap: 6, height: BENCH_TABS_H },
     tab: { flex: 1, paddingHorizontal: 8 },
     // Over the strip below it, so words longer than the picture run on past its foot.
