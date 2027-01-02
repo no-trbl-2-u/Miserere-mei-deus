@@ -110,6 +110,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2621 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2621#issuecomment-8291600861). `PR body:A2`: [tests] The ticked A2 line also claims "Seen on web at 1x, 2x and 2.625x"; no test or command covers it, and `verify:visual` ran with the switch off. `pieces.test.ts` covers the corner maths only; the component is rendered at one small box in `kit.test.tsx`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2027-01-02: looked at and left open: the claim is a web screenshot at three scales; it waits on a browser run with the look switch on.
 
 ### [ ] [process] `paid-line.fit.engine.test.ts:33`: Rummage's longer PAID line needs four rows at 10px and drops to the 8px floor on the 375 hand; no… (PR #2543 review, 2027-01-01)
 - category: process
@@ -553,6 +554,7 @@
 - ease: 8
 - detail: When a result cannot happen: lose a card pays 10 shillings; remove or upgrade a card gains 10; Door-Taker's remove loses 5, hone gains 5, random upgrade gives THORNS 2; a curse moves to the other die; equipment gains 2 (Pedlar) or 4 (Lookout). The full table is in PR #2553.
 - next: T: keep or change.
+- note 2027-01-02: looked at and left open: a loop-call waiting on T's keep-or-change; the build cannot settle it.
 
 ### [x] [finding] `restvisit.content.ts:43`: Camp CONTINUE RESTING answers (also :67, :91) are two evenly rolled outcomes with an empty invented… (PR #2553 review, 2026-12-30)
 - category: finding
@@ -631,6 +633,7 @@
 - ease: 6
 - detail: LOW from the `pass` verdict on #2547 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2547#issuecomment-8215441757). Each camp starts a fresh `rest.campVisit`, as each entry to a village does; `sold this visit` holds only within one visit.
 - next: decide whether "sold" should last the run for the Carrier's Boots; if so keep the bought ids on `lastVillage`.
+- note 2027-01-02: looked at and left open: whether `sold` lasts the run for the Carrier's Boots is a design call for T, not a defect to fix.
 
 ### [x] [bug] `game.migrate.ts`: `lastVillage` keeps card and piece ids the library no longer holds (PR #2547 review, 2026-12-30)
 - category: bug
@@ -652,6 +655,7 @@
 - ease: 8
 - detail: taken without T: the Patron's priced TAKE BOTH button on the cache screen counts as the ask, with no second confirm (A11); only pairs left standing are marked, never an unfound one; a stop glows even when no road reaches it; the dev puzzle board and the run driver still spare with the Pass Boots unasked; `TAKE THE COST`, `WALK PAST` and the panel's heads are working copy.
 - next: stands until T says otherwise.
+- note 2027-01-02: looked at and left open: a loop-call standing until T says otherwise.
 
 ### [ ] [loop-call] Gambler's, Lamplighter's and Carrier's calls (347.9, PR #2547, 2026-12-30)
 - category: process
@@ -659,6 +663,7 @@
 - ease: 8
 - detail: taken without T: the thrown cards never come back in the new offer; the Lamplighter's halving is in `resolveLootCache`, so CLI and sims pay it too; a camp's purchases are not saved across a reload; the terminal client has no camp counter; `THROW THEM BACK`, `Holds:` and the camp `SHOP` line are working copy.
 - next: stands until T says otherwise.
+- note 2027-01-02: looked at and left open: a loop-call standing until T says otherwise.
 
 ### [x] [process] `store.ts:435`: The Warden's wage forfeit zeroes `shillings`, but a spared win still pays `rollSpareReward(...… (PR #2547 review, 2026-12-30)
 - category: process
@@ -736,12 +741,13 @@
 - detail: MED from the `pass` verdict on #2546 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2546#issuecomment-8214547805). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.discard-pick.test.tsx:319`: [tests] `besideCard` is tested directly, but nothing renders CombatBoard to check the call that feeds it into `DiscardPrompt`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] state fixtures carry no boots, so no deep link shows a screen in a pair (347.3 residue, 2026-12-30)
+### [x] [debt] state fixtures carry no boots, so no deep link shows a screen in a pair (347.3 residue, 2026-12-30)
 - category: debt
 - impact: 4
 - ease: 6
 - detail: `StateFixture` has no `boots` field. Checking the cache fee and the hazard ledger in the browser took a temporary source edit to the fixture boot.
 - next: `/iterate`: add an optional `boots` (the `BootsState` shape) to the fixture, validated and applied by the builder.
+- closed 2027-01-02: fixed: `StateFixture.boots` (the `BootsState` shape) is validated and applied by the builder, with a test in `state-fixture.engine.test.ts`.
 
 ### [x] [debt] `DiscardPicker.tsx:45`: `minWidth: 0` drops the 116 floor and `side.width` is never clamped in CombatBoard, so a staged… (PR #2537 review, 2026-12-30)
 - category: debt
@@ -2051,6 +2057,7 @@
 - ease: 8
 - detail: the reveal hides the foe's name (it reads UNKNOWN) and still shows portrait, level and VITAE; armed "next ..." chips stay as the foe's counters; any rest pays off the Sea Boots' price, whichever pair is worn by then; a node whose pool can also open a hazard, rest or cache cannot be walked past; the camp's refusal reads "no upgrade tonight: the price of the Sea Boots".
 - next: T's call; change only what T names.
+- note 2027-01-02: looked at and left open: a loop-call; T's call, change only what T names.
 
 ## Done
 
