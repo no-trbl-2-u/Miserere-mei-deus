@@ -160,3 +160,7 @@ Defaults taken under the loop:
 - The fight's shared slate parts are in `components/combat/encounter/SlateFightParts.tsx`: a stone piece, a marker, and the gold block with two corners cut. 349.12 can fold the block into the kit.
 - A lane seal that stands on a card face (cache, village shop, opened deck card) now stands above the PAID line, with the switch on or off.
 - At 120 wide every row of Full Tally and Transfusion, upgraded or not, reads in Chromium in both looks; no seal is drawn on a hand card.
+
+- Defaults: the price of a gold answer (rest, buy) stands over the button; the village's
+  portraits stay behind the counters as before; `HeaderStone` is the row-shaped heading
+  (`SlateHeader` stacks its words, so it was not used).
