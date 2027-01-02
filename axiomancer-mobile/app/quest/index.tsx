@@ -23,12 +23,14 @@ import { ScrollView, StyleSheet, Text, View } from 'react-native';
 import type { LayoutChangeEvent, NativeScrollEvent, NativeSyntheticEvent } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
-import { SlateScene, StoneBox, useSlateInk } from '@/components/people/SlateScene';
+import { SlateScene, useSlateInk } from '@/components/people/SlateScene';
+import { SlateText } from '@/components/slate';
 import { ScreenBg } from '@/components/ScreenBg';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { QuestBeads } from '@/components/quest/QuestBeads';
 import { QuestCard } from '@/components/quest/QuestCard';
 import { RelicRise } from '@/components/quest/QuestGiverScene';
+import { SlateGiverStage, SlateNameSlab, SlateQuestPanel } from '@/components/quest/SlateQuest';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
@@ -78,6 +80,11 @@ export function buttonsBelowFold(viewHeight: number, contentHeight: number, offs
     if (viewHeight <= 0 || contentHeight <= 0 || buttonsHeight <= 0) return false;
     const buttonsTop = contentHeight - SCROLL_PAD_BOTTOM - buttonsHeight;
     return buttonsTop - offsetY >= viewHeight;
+}
+
+/** True while the column holds more under the screen's foot: slate's cue, its buttons being pinned. */
+export function moreBelow(viewHeight: number, contentHeight: number, offsetY: number): boolean {
+    return viewHeight > 0 && contentHeight - offsetY - viewHeight > SCROLL_PAD_BOTTOM;
 }
 
 /**
@@ -172,6 +179,66 @@ export default function QuestScreen() {
         : vm.stage === 'turn-in' ? 'quest-turn-in'
             : vm.stage === 'locked' ? 'quest-locked' : 'quest-offer';
 
+    const line = vm.stage === 'locked' ? vm.lockedLine : vm.giverLine;
+    const lineTestID = vm.stage === 'locked' ? 'quest-locked-line' : 'quest-giver-line';
+    const paidLine = vm.paid && questPaidLine([
+        ...(vm.paid.experience > 0 ? [questXpLine(vm.paid.experience)] : []),
+        ...(vm.paid.currency > 0 ? [questShillingsLine(vm.paid.currency)] : []),
+        ...vm.paid.itemNames,
+    ]);
+    const relic = vm.paid && vm.paid.itemNames.length > 0 && (
+        <View style={styles.relicRow} pointerEvents="none">
+            <RelicRise
+                key={`${vm.paid.step}-${vm.paid.itemNames[0]}`}
+                itemId={vm.paid.itemIds?.[0] ?? null}
+                name={vm.paid.itemNames[0]!}
+                reducedMotion={reducedMotion}
+            />
+        </View>
+    );
+
+    // Beads and answers. In slate they stand at the screen's foot, outside the
+    // scroll, so the way on is in view at every size.
+    const foot = vm.active && (
+        <>
+            <QuestBeads beads={vm.beads} />
+
+            <View style={styles.buttons} onLayout={onButtonsLayout} testID="quest-buttons">
+                <BrassButton
+                    slate="no"
+                    label={QUEST_LEAVE_LABEL}
+                    accessibilityLabel="Leave"
+                    align="center"
+                    onPress={actions.closeQuest}
+                    style={styles.button}
+                    testID="quest-leave-button"
+                />
+                {vm.stage === 'turn-in' && (
+                    <BrassButton
+                        slate="yes"
+                        label={QUEST_TURN_IN_LABEL}
+                        accessibilityLabel="Turn in the finished work"
+                        align="center"
+                        onPress={actions.turnInQuestStep}
+                        style={[styles.button, ink && styles.buttonYes]}
+                        testID="quest-turn-in-button"
+                    />
+                )}
+                {vm.stage === 'offer' && vm.canAccept && (
+                    <BrassButton
+                        slate="yes"
+                        label={QUEST_ACCEPT_LABEL}
+                        accessibilityLabel="Accept the work"
+                        align="center"
+                        onPress={actions.acceptQuestStep}
+                        style={[styles.button, ink && styles.buttonYes]}
+                        testID="quest-accept-button"
+                    />
+                )}
+            </View>
+        </>
+    );
+
     const page = (
         <>
             <View style={styles.scrollFrame}>
@@ -184,17 +251,20 @@ export default function QuestScreen() {
                 scrollEventThrottle={32}
                 testID="quest-scroll"
             >
-                {vm.active && (
-                    <View style={styles.column} testID="quest-column">
-                        {vm.paid && (
-                            <Text style={[styles.paidLine, ink?.ground.title]} testID="quest-paid">
-                                {questPaidLine([
-                                    ...(vm.paid.experience > 0 ? [questXpLine(vm.paid.experience)] : []),
-                                    ...(vm.paid.currency > 0 ? [questShillingsLine(vm.paid.currency)] : []),
-                                    ...vm.paid.itemNames,
-                                ])}
-                            </Text>
+                {vm.active && (ink ? (
+                    <View style={styles.columnSlate} testID="quest-column">
+                        {paidLine && <SlateText role="chip" size={17} style={styles.paidSlate} testID="quest-paid">{paidLine}</SlateText>}
+                        {vm.giver && <SlateGiverStage giver={vm.giver} turnedAway={vm.stage === 'locked'} />}
+                        {relic}
+                        {vm.giver && <SlateNameSlab name={vm.giver.name} />}
+                        <SlateText role="smallTitle" size={19} style={styles.lineSlate} testID={lineTestID}>{line}</SlateText>
+                        {vm.card && (
+                            <SlateQuestPanel step={vm.card} pay={vm.pay} underway={underway} lit={lit} paid={paid} testID={cardTestID} />
                         )}
+                    </View>
+                ) : (
+                    <View style={styles.column} testID="quest-column">
+                        {paidLine && <Text style={styles.paidLine} testID="quest-paid">{paidLine}</Text>}
 
                         <View style={[styles.cardWrap, { height: size.height }]}>
                             {vm.card && (
@@ -213,70 +283,20 @@ export default function QuestScreen() {
                             )}
                         </View>
 
-                        {vm.paid && vm.paid.itemNames.length > 0 && (
-                            <View style={styles.relicRow} pointerEvents="none">
-                                <RelicRise
-                                    key={`${vm.paid.step}-${vm.paid.itemNames[0]}`}
-                                    itemId={vm.paid.itemIds?.[0] ?? null}
-                                    name={vm.paid.itemNames[0]!}
-                                    reducedMotion={reducedMotion}
-                                />
-                            </View>
-                        )}
+                        {relic}
 
-                        {vm.giver && (ink ? (
-                            <StoneBox slate slateStyle={styles.nameSlate} testID="quest-nameplate">
-                                <Text style={[styles.giverName, styles.giverNameSlate, ink.stone.title]} testID="quest-giver-name">{vm.giver.name}</Text>
-                            </StoneBox>
-                        ) : (
-                            <Text style={styles.giverName} testID="quest-giver-name">{vm.giver.name}</Text>
-                        ))}
-                        {vm.stage === 'locked' ? (
-                            <Text style={[styles.line, ink?.ground.words]} testID="quest-locked-line">{vm.lockedLine}</Text>
-                        ) : (
-                            <Text style={[styles.line, ink?.ground.words]} testID="quest-giver-line">{vm.giverLine}</Text>
-                        )}
+                        {vm.giver && <Text style={styles.giverName} testID="quest-giver-name">{vm.giver.name}</Text>}
+                        <Text style={styles.line} testID={lineTestID}>{line}</Text>
 
-                        <QuestBeads beads={vm.beads} />
-
-                        <View style={styles.buttons} onLayout={onButtonsLayout} testID="quest-buttons">
-                            <BrassButton
-                                slate="no"
-                                label={QUEST_LEAVE_LABEL}
-                                accessibilityLabel="Leave"
-                                align="center"
-                                onPress={actions.closeQuest}
-                                style={styles.button}
-                                testID="quest-leave-button"
-                            />
-                            {vm.stage === 'turn-in' && (
-                                <BrassButton
-                                    slate="yes"
-                                    label={QUEST_TURN_IN_LABEL}
-                                    accessibilityLabel="Turn in the finished work"
-                                    align="center"
-                                    onPress={actions.turnInQuestStep}
-                                    style={styles.button}
-                                    testID="quest-turn-in-button"
-                                />
-                            )}
-                            {vm.stage === 'offer' && vm.canAccept && (
-                                <BrassButton
-                                    slate="yes"
-                                    label={QUEST_ACCEPT_LABEL}
-                                    accessibilityLabel="Accept the work"
-                                    align="center"
-                                    onPress={actions.acceptQuestStep}
-                                    style={styles.button}
-                                    testID="quest-accept-button"
-                                />
-                            )}
-                        </View>
+                        {foot}
                     </View>
-                )}
+                ))}
             </ScrollView>
-            {buttonsBelowFold(scrollBox.view, scrollBox.content, scrollBox.y, scrollBox.buttons) && <ScrollCue />}
+            {(ink
+                ? moreBelow(scrollBox.view, scrollBox.content, scrollBox.y)
+                : buttonsBelowFold(scrollBox.view, scrollBox.content, scrollBox.y, scrollBox.buttons)) && <ScrollCue />}
             </View>
+            {ink && <View style={styles.footSlate}>{foot}</View>}
 
             {vm.cardOffers.length > 0 && (
                 <CombatRewardsOverlay
@@ -318,8 +338,12 @@ const useStyles = makeStyles((AXM) => ({
         textAlign: 'center',
         marginTop: 4,
     },
-    nameSlate: { alignSelf: 'stretch', marginTop: 10, paddingTop: 8, paddingBottom: 12 },
-    giverNameSlate: { marginTop: 0 },
+    // Slate's column grows past the screen when its words need it, and scrolls.
+    columnSlate: { flexGrow: 1, width: '100%', maxWidth: QUEST_COLUMN_MAX_WIDTH, alignSelf: 'center' },
+    lineSlate: { marginTop: 10, marginBottom: 10, paddingHorizontal: 8 },
+    paidSlate: { textAlign: 'center', marginBottom: 6 },
+    footSlate: { width: '100%', maxWidth: QUEST_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 14, paddingBottom: 10 },
+    buttonYes: { flex: 1.9 },
     buttons: { flexDirection: 'row', gap: 10 },
     button: { flex: 1 },
     // What the last turn-in paid: one line above the next card, until LEAVE.

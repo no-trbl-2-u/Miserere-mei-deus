@@ -18,11 +18,9 @@ import { Image, Text, View } from 'react-native';
 
 import { giverFigure } from '@/assets/images/givers';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
-import { useSlateInk } from '@/components/people/SlateScene';
-import { SlatePanel } from '@/components/slate';
 import type { QuestGiverVM, QuestPayVM, QuestStepVM } from '@/state/presenters/quest.engine';
 import { QUEST_PAID_MARK, questShillingsLine, questXpLine } from '@/state/presenters/quest.copy';
-import { HUE, TYPE_ROLES } from '@/theme/axm';
+import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
 export interface QuestCardProps {
@@ -44,24 +42,21 @@ export interface QuestCardProps {
 
 export function QuestCard({ step, pay, giver, turnedAway, underway, lit = false, paid = false, width, height, testID }: QuestCardProps) {
     const styles = useStyles();
-    // In slate the card is one stone: no gold border, no bands of their own colour.
-    const ink = useSlateInk();
-    const Card = ink ? SlatePanel : View;
     return (
         <View style={[styles.outer, { width, height }]} testID={testID}>
-            <Card style={ink ? styles.cardSlate : styles.card}>
-                <View style={[styles.band, ink && styles.bandSlate]}>
-                    <Text style={[styles.name, ink?.stone.title]} numberOfLines={1} testID="quest-card-name">{step.name}</Text>
+            <View style={styles.card}>
+                <View style={styles.band}>
+                    <Text style={styles.name} numberOfLines={1} testID="quest-card-name">{step.name}</Text>
                     {underway && (
                         <View
-                            style={[styles.mark, ink && { backgroundColor: ink.stone.words.color }]}
+                            style={styles.mark}
                             accessible
                             accessibilityLabel="Under way"
                             testID="quest-card-underway"
                         />
                     )}
                 </View>
-                <View style={[styles.art, ink && styles.artSlate]} testID={giver ? (turnedAway ? 'quest-giver-turned-away' : 'quest-giver') : 'quest-card-art'}>
+                <View style={styles.art} testID={giver ? (turnedAway ? 'quest-giver-turned-away' : 'quest-giver') : 'quest-card-art'}>
                     {giver && (
                         <Image
                             source={giverFigure(giver.portrait)}
@@ -75,30 +70,30 @@ export function QuestCard({ step, pay, giver, turnedAway, underway, lit = false,
                 <View style={styles.text}>
                     {step.objectives.map(o => (
                         <View key={o.id} style={styles.objectiveRow} testID={`${testID}-objective-${o.id}`}>
-                            <Text style={[styles.ask, ink?.stone.words]}>{o.description}</Text>
+                            <Text style={styles.ask}>{o.description}</Text>
                             {o.progress !== '' ? (
-                                <Text style={[styles.progress, o.done && styles.progressDone, ink && (o.done ? ink.stone.words : ink.stone.quiet)]}>{o.progress}</Text>
+                                <Text style={[styles.progress, o.done && styles.progressDone]}>{o.progress}</Text>
                             ) : lit && o.done ? (
-                                <Text style={[styles.progressDone, ink?.stone.words]} accessibilityLabel="Done" testID={`${testID}-tick-${o.id}`}>{'✓'}</Text>
+                                <Text style={styles.progressDone} accessibilityLabel="Done" testID={`${testID}-tick-${o.id}`}>{'✓'}</Text>
                             ) : null}
                         </View>
                     ))}
                 </View>
                 {pay && (
-                    <View style={[styles.pay, lit && !ink && styles.payLit]} testID="quest-card-pay">
-                        {lit && <View style={[styles.payRule, ink && { backgroundColor: ink.stone.words.color }]} testID="quest-card-pay-lit" />}
-                        {pay.experience > 0 && <Text style={[styles.xp, ink?.stone.title]}>{questXpLine(pay.experience)}</Text>}
-                        {pay.currency > 0 && <Text style={[styles.xp, ink?.stone.title]}>{questShillingsLine(pay.currency)}</Text>}
+                    <View style={[styles.pay, lit && styles.payLit]} testID="quest-card-pay">
+                        {lit && <View style={styles.payRule} testID="quest-card-pay-lit" />}
+                        {pay.experience > 0 && <Text style={styles.xp}>{questXpLine(pay.experience)}</Text>}
+                        {pay.currency > 0 && <Text style={styles.xp}>{questShillingsLine(pay.currency)}</Text>}
                         {pay.items.map(item => (
                             <View key={item.id} style={styles.item} testID={`quest-card-pay-item-${item.id}`}>
                                 <ItemGlyph category={item.category === 'quest-item' ? 'quest' : item.category} sub={item.sub} itemId={item.id} size={22} />
-                                <Text style={[styles.itemName, ink?.stone.words]} numberOfLines={1}>{item.name}</Text>
+                                <Text style={styles.itemName} numberOfLines={1}>{item.name}</Text>
                             </View>
                         ))}
-                        {paid && <Text style={[styles.paidMark, ink?.stone.title]} testID="quest-card-paid">{QUEST_PAID_MARK}</Text>}
+                        {paid && <Text style={styles.paidMark} testID="quest-card-paid">{QUEST_PAID_MARK}</Text>}
                     </View>
                 )}
-            </Card>
+            </View>
         </View>
     );
 }
@@ -106,11 +101,6 @@ export function QuestCard({ step, pay, giver, turnedAway, underway, lit = false,
 const useStyles = makeStyles((AXM) => ({
     outer: { alignSelf: 'center' },
     card: { flex: 1, borderWidth: 1.5, borderRadius: 4, borderColor: AXM.sulfur, backgroundColor: AXM.bg, overflow: 'hidden' },
-    // Words and art keep clear of the stone's bevel.
-    cardSlate: { flex: 1, paddingHorizontal: 14, paddingTop: 10, paddingBottom: 18 },
-    bandSlate: { backgroundColor: 'transparent' },
-    // The giver stands on near black in every theme (some figures are painted on it).
-    artSlate: { backgroundColor: HUE.black },
     band: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', paddingVertical: 6, paddingHorizontal: 10, backgroundColor: AXM.panelBg },
     name: { flexShrink: 1, fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 18, color: AXM.parchment, textAlign: 'center' },
     mark: { width: 9, height: 9, borderRadius: 5, marginLeft: 8, backgroundColor: AXM.sulfur },
