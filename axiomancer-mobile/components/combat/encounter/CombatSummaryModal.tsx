@@ -138,11 +138,7 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, spareGi
                 </ScrollView>
                 {spareGift && <SparedGiftPanel gift={spareGift} burn={burn} />}
                 <View style={[styles.pinnedRow, lift]} testID="combat-summary-continue-row">
-                    {slate ? (
-                        <SlateYes label={DEFEAT_CONTINUE_LABEL} onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.houseBtn} />
-                    ) : (
-                        <BrassButton label={DEFEAT_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.houseBtn} />
-                    )}
+                    <BrassButton slate="yes" label={DEFEAT_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.houseBtn} />
                 </View>
             </View>
         );

@@ -34,10 +34,11 @@
 import React, { useEffect, useMemo } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
-import { SlateEndingScreen, useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { SlatePanel, SlateRow, SlateYes } from '@/components/slate';
 import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
+import { SlateScene } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import { ItemRewardTradePanel } from '@/components/item-reward/ItemRewardTradePanel';
@@ -88,7 +89,7 @@ export default function ItemRewardScreen() {
             </View>
         );
         return slate
-            ? <SlateEndingScreen art="cache">{inactive}</SlateEndingScreen>
+            ? <SlateScene screen="reward" art="cache">{inactive}</SlateScene>
             : <ScreenBg scrollable={false} art="cache">{inactive}</ScreenBg>;
     }
 
@@ -201,7 +202,7 @@ export default function ItemRewardScreen() {
         </ScrollView>
     );
     return slate
-        ? <SlateEndingScreen art="cache">{page}</SlateEndingScreen>
+        ? <SlateScene screen="reward" art="cache">{page}</SlateScene>
         : <ScreenBg scrollable={false} art="cache">{page}</ScreenBg>;
 }
 

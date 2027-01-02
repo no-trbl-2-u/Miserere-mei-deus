@@ -13,10 +13,10 @@
 import React, { useCallback, useEffect } from 'react';
 import { Text, View } from 'react-native';
 
-import { SlateEndingScreen, useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { SlateScene } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
-import { SlateYes } from '@/components/slate';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { useLocalSearchParams, useRouter } from '@/lib/platform/router';
 import { clearGameOver, isGameOverArmed } from '@/state/game-over';
@@ -59,28 +59,19 @@ export default function GameOverScreen() {
                 {vm.title}
             </Text>
             <Text style={[styles.body, slate && { color: slate.ground.words }]} testID="game-over-body">{vm.body}</Text>
-            {slate ? (
-                <SlateYes
-                    label={vm.buttonLabel}
-                    accessibilityLabel={vm.buttonA11yLabel}
-                    onPress={toCharacterSelect}
-                    style={styles.button}
-                    testID="game-over-new-character"
-                />
-            ) : (
-                <BrassButton
-                    label={vm.buttonLabel}
-                    align="center"
-                    place="G-02"
-                    accessibilityLabel={vm.buttonA11yLabel}
-                    onPress={toCharacterSelect}
-                    style={styles.button}
-                    testID="game-over-new-character"
-                />
-            )}
+            <BrassButton
+                slate="yes"
+                label={vm.buttonLabel}
+                align="center"
+                place="G-02"
+                accessibilityLabel={vm.buttonA11yLabel}
+                onPress={toCharacterSelect}
+                style={styles.button}
+                testID="game-over-new-character"
+            />
         </View>
     );
-    return slate ? <SlateEndingScreen>{page}</SlateEndingScreen> : <ScreenBg scrollable={false}>{page}</ScreenBg>;
+    return slate ? <SlateScene screen="reward">{page}</SlateScene> : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({

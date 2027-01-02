@@ -26,7 +26,7 @@ import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, usePinnedFoot } from '@/co
 import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { legibleInk } from '@/components/card/slate-face';
 import { BrassButton } from '@/components/experience/BrassButton';
-import { SlatePanel, SlateYes } from '@/components/slate';
+import { SlatePanel } from '@/components/slate';
 import { Image } from '@/lib/platform/image';
 import { DEFEAT_SCREEN_CONTINUE_LABEL } from '@/state/presenters/defeat-screen.copy';
 import { selectDefeatVM, type DefeatInput, type DefeatLastRowVM, type DefeatTurnRowVM } from '@/state/presenters/defeat-screen.engine';
@@ -178,11 +178,7 @@ export function DefeatScreen({ headline, defeat, foeArt, causeLine, settled, onC
                 </View>
             </ScrollView>
             <View style={[styles.pinnedRow, lift]} testID="defeat-continue-row">
-                {slate ? (
-                    <SlateYes label={DEFEAT_SCREEN_CONTINUE_LABEL} onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.continue} />
-                ) : (
-                    <BrassButton label={DEFEAT_SCREEN_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.continue} />
-                )}
+                <BrassButton slate="yes" label={DEFEAT_SCREEN_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.continue} />
             </View>
         </View>
     );

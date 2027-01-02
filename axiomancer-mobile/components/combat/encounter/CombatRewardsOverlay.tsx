@@ -363,37 +363,9 @@ export function CombatRewardsOverlay({
     const groundFoot = (
         <View style={[styles.groundFoot, lift]} testID="combat-rewards-foot">
             <View style={styles.groundFootColumn}>
-                {slate ? (
-                    <>
-                        <View style={styles.groundBtnRow}>
-                            <SlateNo label={SPOILS_SKIP_LABEL} accessibilityLabel={SPOILS_SKIP_A11Y} onPress={() => onPick(null)} style={styles.slateAnswer} testID="combat-reward-skip" />
-                            <SlateYes label={SPOILS_TAKE_LABEL} accessibilityLabel={SPOILS_TAKE_A11Y} disabled={!picked} onPress={() => onPick(picked)} style={styles.slateAnswer} testID="combat-reward-confirm" />
-                        </View>
-                        {upgradeRow && (
-                            <SlateRow
-                                label={ELITE_UPGRADE_OPEN_LABEL}
-                                detail={eliteUpgradeNote(upgradeRow.name)}
-                                accessibilityLabel={`Upgrade ${upgradeRow.name} instead of taking a card`}
-                                onPress={() => setUpgrading(true)}
-                                style={styles.groundUpgrade}
-                                testID="combat-reward-upgrade-open"
-                            />
-                        )}
-                        {onRethrow && (
-                            <SlateRow
-                                label={GAMBLER_RETHROW_LABEL}
-                                detail={GAMBLER_RETHROW_NOTE}
-                                accessibilityLabel={`${GAMBLER_RETHROW_LABEL}: ${GAMBLER_RETHROW_NOTE}`}
-                                onPress={() => setAsking(true)}
-                                style={styles.groundUpgrade}
-                                testID="combat-reward-rethrow"
-                            />
-                        )}
-                    </>
-                ) : (
-                <>
                 <View style={styles.groundBtnRow}>
                     <BrassButton
+                        slate="no"
                         label={SPOILS_SKIP_LABEL}
                         align="center"
                         onPress={() => onPick(null)}
@@ -403,6 +375,7 @@ export function CombatRewardsOverlay({
                         labelSize={GROUND_BTN_LABEL_SIZE}
                     />
                     <BrassButton
+                        slate="yes"
                         label={SPOILS_TAKE_LABEL}
                         align="center"
                         disabled={!picked}
@@ -434,8 +407,6 @@ export function CombatRewardsOverlay({
                         accessibilityLabel={`${GAMBLER_RETHROW_LABEL}: ${GAMBLER_RETHROW_NOTE}`}
                         style={styles.groundUpgrade}
                     />
-                )}
-                </>
                 )}
             </View>
         </View>

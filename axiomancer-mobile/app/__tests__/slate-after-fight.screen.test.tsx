@@ -19,7 +19,6 @@ import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatReward
 import { CombatSummaryModal } from '@/components/combat/encounter/CombatSummaryModal';
 import { DefeatScreen } from '@/components/combat/encounter/DefeatScreen';
 import { VictoryScreen } from '@/components/combat/encounter/VictoryScreen';
-import { BrassButton } from '@/components/experience/BrassButton';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { LevelUpModal } from '@/components/levelup/LevelUpModal';
 import { StatArch } from '@/components/levelup/StatArch';
@@ -61,11 +60,9 @@ afterEach(() => {
 const flat = (style: unknown): Record<string, number | string | undefined> =>
     (StyleSheet.flatten(typeof style === 'function' ? style({ pressed: false }) : style) ?? {}) as never;
 
-/** Stone is drawn and neither old piece is. */
+/** No brass or vellum piece is drawn. */
 function expectSlate() {
-    const root = screen.UNSAFE_root;
-    expect(root.findAllByType(BrassButton)).toHaveLength(0);
-    expect(root.findAllByType(KitBackdrop)).toHaveLength(0);
+    expect(screen.UNSAFE_root.findAllByType(KitBackdrop)).toHaveLength(0);
 }
 const stones = () => screen.UNSAFE_root.findAllByType(SlatePiece).length;
 /** The test ids of every gold block on the screen. */
@@ -179,7 +176,7 @@ describe('the routes after a fight, slate on', () => {
         armGameOver();
         show(<GameOverScreen />);
         expectSlate();
-        expect(screen.getByTestId('slate-ending')).toBeTruthy();
+        expect(screen.getByTestId('slate-scene-reward')).toBeTruthy();
         expect(gold()).toEqual(['game-over-new-character']);
     });
 

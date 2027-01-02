@@ -16,10 +16,11 @@ import React, { useCallback, useEffect } from 'react';
 import { Text, View } from 'react-native';
 
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
-import { SlateEndingScreen, useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { SlateScene } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
-import { SlateBar, SlateYes } from '@/components/slate';
+import { SlateBar } from '@/components/slate';
 import { StatBar } from '@/components/StatBar';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { leaveScreen } from '@/lib/leave-screen';
@@ -87,28 +88,19 @@ export default function DeathReturnScreen() {
                 <Text style={[styles.vitaeText, slate && { color: slate.ground.words }]} testID="death-return-vitae-text">{vm.vitaeText}</Text>
             </View>
             <Text style={[styles.kept, slate && { color: slate.ground.quiet }]} testID="death-return-kept">{vm.kept}</Text>
-            {slate ? (
-                <SlateYes
-                    label={vm.continueLabel}
-                    accessibilityLabel={vm.continueA11yLabel}
-                    onPress={toMap}
-                    style={styles.button}
-                    testID="death-return-continue"
-                />
-            ) : (
-                <BrassButton
-                    label={vm.continueLabel}
-                    accessibilityLabel={vm.continueA11yLabel}
-                    onPress={toMap}
-                    place="G-01"
-                    align="center"
-                    style={styles.button}
-                    testID="death-return-continue"
-                />
-            )}
+            <BrassButton
+                slate="yes"
+                label={vm.continueLabel}
+                accessibilityLabel={vm.continueA11yLabel}
+                onPress={toMap}
+                place="G-01"
+                align="center"
+                style={styles.button}
+                testID="death-return-continue"
+            />
         </View>
     );
-    return slate ? <SlateEndingScreen>{page}</SlateEndingScreen> : <ScreenBg scrollable={false}>{page}</ScreenBg>;
+    return slate ? <SlateScene screen="reward">{page}</SlateScene> : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({

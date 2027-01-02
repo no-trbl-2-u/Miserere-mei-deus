@@ -27,7 +27,7 @@ import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatReward
 import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { VictoryLevelPanel } from '@/components/combat/encounter/VictoryLevelPanel';
 import { BrassButton } from '@/components/experience/BrassButton';
-import { SlateLight, SlateYes } from '@/components/slate';
+import { SlateLight } from '@/components/slate';
 import { Image } from '@/lib/platform/image';
 import type { CardUpgradeRowVM } from '@/state/presenters/card-upgrade.engine';
 import type { CombatCardVM } from '@/state/presenters/combat-encounter.engine';
@@ -167,17 +167,14 @@ export function VictoryScreen(props: VictoryScreenProps) {
                 {header}
             </ScrollView>
             <View style={[styles.continueRow, lift]} testID="combat-victory-continue-row">
-                {slate ? (
-                    <SlateYes label={FIGHT_END_CONTINUE_LABEL} onPress={onContinue} testID="combat-victory-continue" style={styles.continue} />
-                ) : (
-                    <BrassButton
-                        label={FIGHT_END_CONTINUE_LABEL}
-                        align="center"
-                        onPress={onContinue}
-                        testID="combat-victory-continue"
-                        style={styles.continue}
-                    />
-                )}
+                <BrassButton
+                    slate="yes"
+                    label={FIGHT_END_CONTINUE_LABEL}
+                    align="center"
+                    onPress={onContinue}
+                    testID="combat-victory-continue"
+                    style={styles.continue}
+                />
             </View>
         </View>
     );

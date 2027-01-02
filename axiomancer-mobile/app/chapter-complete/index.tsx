@@ -14,10 +14,11 @@
 import React, { useEffect, useMemo } from 'react';
 import { Text, View } from 'react-native';
 
-import { SlateEndingScreen, useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { SlateScene } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
-import { SlatePanel, SlateYes } from '@/components/slate';
+import { SlatePanel } from '@/components/slate';
 import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
@@ -74,26 +75,18 @@ export default function ChapterCompleteScreen() {
             ) : (
                 <View style={styles.stats} testID="chapter-complete-stats">{stats}</View>
             )}
-            {slate ? (
-                <SlateYes
-                    label={CHAPTER_COMPLETE_CONTINUE_LABEL}
-                    onPress={actions.continueChapter}
-                    style={styles.button}
-                    testID="chapter-complete-continue"
-                />
-            ) : (
-                <BrassButton
-                    label={CHAPTER_COMPLETE_CONTINUE_LABEL}
-                    onPress={actions.continueChapter}
-                    place="G-01"
-                    align="center"
-                    style={styles.button}
-                    testID="chapter-complete-continue"
-                />
-            )}
+            <BrassButton
+                slate="yes"
+                label={CHAPTER_COMPLETE_CONTINUE_LABEL}
+                onPress={actions.continueChapter}
+                place="G-01"
+                align="center"
+                style={styles.button}
+                testID="chapter-complete-continue"
+            />
         </View>
     );
-    return slate ? <SlateEndingScreen>{page}</SlateEndingScreen> : <ScreenBg scrollable={false}>{page}</ScreenBg>;
+    return slate ? <SlateScene screen="reward">{page}</SlateScene> : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
