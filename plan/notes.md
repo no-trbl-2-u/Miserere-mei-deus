@@ -1,23 +1,3 @@
-- A whole road takes 2.4 seconds to walk and he stands 0.9 before the result; a shorter one takes its share. With reduced motion he only stands.
-- The words of the sign live in `hazard-puzzle.copy.ts`, so this PR waits for T.
-- The hand gallery (`/devart/roads?hand=`) walks after CONFIRM too, with no result panel.
-
-- The three rules lines are the plan's drafts, word for word. New words, so this PR waits for T.
-- The old foot line about time running out stays in `hazard-rules.copy.ts` until 341.9 takes the old puzzle board out.
-
-- `HazardPuzzleBoard` holds the clock, the touches, the walk and the result; the node board and the dev menu each own their session and mount it.
-- The dev menu's move log still records the session's own moves; a touch's stage, die and apply share one time.
-- `scripts/lib/hazard-meadow-line.json` is the winning line the browser walk plays, checked against the engine by a test.
-- A removed line of rules copy, so this PR waits for T.
-
-- The fit is computed from `ABOVE_PLAY` (311), an estimate of the header, meters and tray heights, not a device measurement; a real 360 by 740 and 390 by 844 screenshot with four staged cards would settle it.
-- The strip shrinks before the hint does; the hint drops from two lines to one only when the strip alone cannot make room.
-
-- `components/icons/set-signs.ts` is now `lane-signs.ts`: `LANE_SIGNS` and `laneSign(laneId)`. The five drafts are drawn paths in `lane-sign-drafts.ts`, no library's art; a picked sign changes its row in `LANE_SIGNS`.
-- `cardLane(cardId)` in `lane-set.engine.ts` finds a card's lane; `LaneSeal` takes `laneId`, `size`, and an optional `label` (what a hold and a screen reader say), `onPress` and `style`. The held words grow to the left from the seal and are not kept on the screen, so long words on the first offer tile need a look (344.10).
-- Defaults taken: in the deck the seal stands on the opened card's face and not on the closed row, as the deck's picture shows no seal on a row. A cache's won card wears one too, as a reward. The shop's peeking neighbours, the offer's full-size preview and the upgrade pickers have none. The name shows only while the finger is held.
-- The look-alike test compares ink at 12 points, the satchel cell's sign and the smallest drawn; two signs closer than 0.3 of the lighter one's ink fail. The closest pair of the drafts, the drop and the flame, measures 0.40.
-
 Defaults taken: the sheet covers the page down to the dock; the arch shows "from N" in place of the old "+N"; the browser fit check (`npm run e2e:levelup`) is not wired into CI. The smoke route taps `ascend-strip`, which 342.5 replaces, so it must change that route's `tapTestId`.
 
 - The reopened card pick (`/card-reward`) moves from the vellum panel to the victory screen's dark ground, as the chunk's Owns line asks. The quest's card pick (`app/quest/index.tsx`) keeps the vellum.
@@ -165,3 +145,7 @@ Defaults taken under the loop:
 - A clear or a perfect run wears the title ink in slate, not gold.
 - CONFIRM is the gold block once the goal is reached, and stone until then.
 - The dev-menu puzzle list, log and strip are not dressed: no player sees them.
+
+- BrassButton draws a stone row in slate unless the caller passes `slate="yes"` or `slate="no"`; the village, caches and the post-fight screens take the row until their own chunks say which is which.
+- SlateRow gained `centred`, `detailTestID` and `children`.
+- The boots strip and ask panel on the rest screen are left to the map chunk; the reward overlay and upgrade picker to their own chunks.

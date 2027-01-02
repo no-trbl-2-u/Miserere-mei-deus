@@ -17,7 +17,9 @@ import { SmithDie } from '@/components/blacksmith/SmithDie';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { RemoveCardList } from '@/components/visit/RemoveCardList';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { SlateScene, useSlateInk } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlateTag } from '@/components/slate';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
 import { cardVMsFor } from '@/state/presenters/combat-encounter.engine';
@@ -33,6 +35,7 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
     const styles = useStyles();
     const actions = useGameActions();
     const player = useGameState((s) => s.player);
+    const ink = useSlateInk();
     const { answered, ask } = vm;
 
     const spoken = answered ? [answered.line, answered.finding, ...answered.chips].filter(Boolean).join('. ') : null;
@@ -56,18 +59,17 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
         );
     }
 
-    return (
-        <SafeAreaView style={styles.safe} edges={['top']}>
-            <ScrollView style={styles.safe} contentContainerStyle={styles.scroll}>
+    const page = (
+            <ScrollView style={ink ? styles.fill : styles.safe} contentContainerStyle={styles.scroll}>
                 <View style={styles.column} testID="visit-panel">
-                    <Text style={styles.eyebrow}>{copy.VISIT_EYEBROW}</Text>
-                    <Text style={styles.name} accessibilityRole="header">{vm.name}</Text>
+                    <Text style={[styles.eyebrow, ink?.ground.quiet]}>{copy.VISIT_EYEBROW}</Text>
+                    <Text style={[styles.name, ink?.ground.title]} accessibilityRole="header">{vm.name}</Text>
                     {(!answered || answered.line !== '') && (
-                        <Text style={styles.line} testID="visit-line">{answered ? answered.line : vm.arriving}</Text>
+                        <Text style={[styles.line, ink?.ground.words]} testID="visit-line">{answered ? answered.line : vm.arriving}</Text>
                     )}
 
                     {answered?.finding && (
-                        <Text style={styles.line} testID="visit-finding">{answered.finding}</Text>
+                        <Text style={[styles.line, ink?.ground.words]} testID="visit-finding">{answered.finding}</Text>
                     )}
 
                     {!answered && (
@@ -89,20 +91,23 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
                     {answered && answered.chips.length > 0 && (
                         <View style={styles.chipRow} testID="visit-chips">
                             {answered.chips.map((chip, i) => (
-                                <Text key={`${chip}-${i}`} style={styles.chip}>{chip}</Text>
+                                ink
+                                    ? <SlateTag key={`${chip}-${i}`} label={chip} />
+                                    : <Text key={`${chip}-${i}`} style={styles.chip}>{chip}</Text>
                             ))}
                         </View>
                     )}
 
                     {ask?.kind === 'remove-card' && (
                         <View testID="visit-remove">
-                            <Text style={styles.section}>{copy.VISIT_REMOVE_LABEL}</Text>
+                            <Text style={[styles.section, ink?.ground.quiet]}>{copy.VISIT_REMOVE_LABEL}</Text>
                             <RemoveCardList
                                 cards={ask.cards}
                                 testIDPrefix="visit-remove-card"
                                 onPick={(c) => actions.pickInVisit({ cardId: c.cardId })}
                             />
                             <BrassButton
+                                slate="no"
                                 label={copy.VISIT_REMOVE_STOP_LABEL}
                                 align="center"
                                 accessibilityLabel={copy.VISIT_REMOVE_STOP_LABEL}
@@ -119,7 +124,7 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
 
                     {ask?.kind === 'die' && (
                         <View testID="visit-die">
-                            <Text style={styles.section}>{copy.VISIT_DIE_LABEL}</Text>
+                            <Text style={[styles.section, ink?.ground.quiet]}>{copy.VISIT_DIE_LABEL}</Text>
                             {ask.dice.map((d) => (
                                 <View key={d.die} style={styles.dieRow}>
                                     <SmithDie color={d.die} size={34} testID={`visit-die-${d.die}-cube`} />
@@ -138,8 +143,9 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
 
                     {ask?.kind === 'sale' && (
                         <View testID="visit-sale">
-                            <Text style={styles.section}>{copy.visitSaleLine(ask.name, ask.price)}</Text>
+                            <Text style={[styles.section, ink?.ground.quiet]}>{copy.visitSaleLine(ask.name, ask.price)}</Text>
                             <BrassButton
+                                slate="yes"
                                 label={copy.VISIT_BUY_LABEL}
                                 align="center"
                                 disabled={(player?.currency ?? 0) < ask.price}
@@ -149,6 +155,7 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
                                 testID="visit-buy"
                             />
                             <BrassButton
+                                slate="no"
                                 label={copy.VISIT_DECLINE_LABEL}
                                 align="center"
                                 accessibilityLabel={copy.VISIT_DECLINE_LABEL}
@@ -161,6 +168,7 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
 
                     {answered && !ask && (
                         <BrassButton
+                            slate="yes"
                             label={copy.VISIT_CONTINUE_LABEL}
                             align="center"
                             accessibilityLabel={copy.VISIT_CONTINUE_LABEL}
@@ -171,12 +179,15 @@ export function VisitPanel({ vm }: { vm: VisitVM }) {
                     )}
                 </View>
             </ScrollView>
-        </SafeAreaView>
     );
+    return ink
+        ? <SlateScene screen="people">{page}</SlateScene>
+        : <SafeAreaView style={styles.safe} edges={['top']}>{page}</SafeAreaView>;
 }
 
 const useStyles = makeStyles((AXM) => ({
     safe: { flex: 1, backgroundColor: HUE.black },
+    fill: { flex: 1 },
     scroll: { padding: 14, paddingBottom: 24, flexGrow: 1 },
     column: { width: '100%', maxWidth: COLUMN_MAX_WIDTH, alignSelf: 'center' },
     eyebrow: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },

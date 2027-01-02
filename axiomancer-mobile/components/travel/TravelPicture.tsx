@@ -13,9 +13,11 @@ import { StyleSheet, View } from 'react-native';
 import type { LayoutChangeEvent } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { SlateLight } from '@/components/slate';
 import { Image } from '@/lib/platform/image';
 import type { TravelSceneVM } from '@/state/presenters/travel.engine';
 import { usePalette } from '@/theme/runtime';
+import { useGround, useSlateOn } from '@/theme/slate';
 
 /** The picture box's height. */
 export const TRAVEL_PICTURE_HEIGHT = 360;
@@ -47,11 +49,14 @@ export function cropPlacement(
 
 export function TravelPicture({ scene, height = TRAVEL_PICTURE_HEIGHT }: { scene: TravelSceneVM | null; height?: number }) {
     const AXM = usePalette();
+    const slate = useSlateOn();
+    const ground = useGround('map');
+    const into = slate ? ground : AXM.bg;
     const [width, setWidth] = useState(0);
     const onLayout = (e: LayoutChangeEvent) => setWidth(e.nativeEvent.layout.width);
 
     return (
-        <View style={[styles.box, { height, backgroundColor: AXM.deepBg }]} onLayout={onLayout} testID="travel-art">
+        <View style={[styles.box, { height, backgroundColor: slate ? ground : AXM.deepBg }]} onLayout={onLayout} testID="travel-art">
             {scene?.kind === 'image' && (
                 <Image accessible={false} importantForAccessibility="no" source={scene.source} style={StyleSheet.absoluteFillObject} contentFit="cover" testID="travel-image" />
             )}
@@ -65,13 +70,14 @@ export function TravelPicture({ scene, height = TRAVEL_PICTURE_HEIGHT }: { scene
                     testID="travel-crop"
                 />
             )}
+            {slate && scene && <SlateLight screen="map" testID="travel-light" />}
             {scene && (
                 <View style={styles.fade} pointerEvents="none">
                     <Svg width="100%" height="100%" preserveAspectRatio="none">
                         <Defs>
                             <LinearGradient id="travelFade" x1="0" y1="0" x2="0" y2="1">
-                                <Stop offset="0" stopColor={AXM.bg} stopOpacity={0} />
-                                <Stop offset="1" stopColor={AXM.bg} stopOpacity={1} />
+                                <Stop offset="0" stopColor={into} stopOpacity={0} />
+                                <Stop offset="1" stopColor={into} stopOpacity={1} />
                             </LinearGradient>
                         </Defs>
                         <Rect x="0" y="0" width="100%" height="100%" fill="url(#travelFade)" />

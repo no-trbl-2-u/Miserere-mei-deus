@@ -6,10 +6,12 @@
  */
 
 import React, { useEffect } from 'react';
-import { Text } from 'react-native';
+import { Text, View } from 'react-native';
 import Animated, { useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 
 import { ItemGlyph } from '@/components/inventory/ItemCard';
+import { useSlateInk } from '@/components/people/SlateScene';
+import { SlatePiece } from '@/components/slate';
 import { giverFigure } from '@/assets/images/givers';
 import { resolveJuiceMode } from '@/lib/juice/instant';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -29,6 +31,7 @@ export interface RelicRiseProps {
 /** The turned-in step's relic, rising into view in the column under the card. */
 export function RelicRise({ itemId, name, reducedMotion }: RelicRiseProps) {
     const styles = useStyles();
+    const ink = useSlateInk();
     const instant = resolveJuiceMode({ reducedMotion }) === 'instant';
     const progress = useSharedValue(instant ? 1 : 0);
     useEffect(() => {
@@ -39,9 +42,12 @@ export function RelicRise({ itemId, name, reducedMotion }: RelicRiseProps) {
         transform: [{ translateY: (1 - progress.value) * 24 }],
     }));
     return (
-        <Animated.View style={[styles.relic, lift]} testID="quest-relic-rise">
-            <ItemGlyph category="equipment" sub="Relic" itemId={itemId} />
-            <Text style={styles.relicName} testID="quest-relic-name">{name}</Text>
+        <Animated.View style={[styles.relic, ink && styles.relicSlate, lift]} testID="quest-relic-rise">
+            {ink && <SlatePiece piece="k2-tag" />}
+            <View>
+                <ItemGlyph category="equipment" sub="Relic" itemId={itemId} />
+            </View>
+            <Text style={[styles.relicName, ink?.stone.title]} testID="quest-relic-name">{name}</Text>
         </Animated.View>
     );
 }
@@ -56,5 +62,6 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: AXM.panelBg,
         padding: 10,
     },
+    relicSlate: { borderWidth: 0, backgroundColor: 'transparent', paddingHorizontal: 22, paddingVertical: 14 },
     relicName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 24, color: AXM.sulfur },
 }));

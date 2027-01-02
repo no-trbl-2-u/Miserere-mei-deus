@@ -41,7 +41,9 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { SPOILS_INK } from '@/components/combat/encounter/spoils-ink';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
+import { SlateScene, StoneBox, useSlateInk } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlateLight } from '@/components/slate';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { Image } from '@/lib/platform/image';
 import { isBeforeScene } from '@mechanics';
@@ -50,6 +52,7 @@ import { cutsceneView } from '@/state/presenters/event.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { HUE } from '@/theme/hue';
 import { makeStyles } from '@/theme/runtime';
+import { useGround } from '@/theme/slate';
 
 /** Milliseconds a line takes to fade IN once it becomes the current line. */
 export const FADE_IN_MS = 600;
@@ -80,6 +83,9 @@ export default function CutsceneScreen() {
     const actions = useGameActions();
     const router = useRouter();
     const reducedMotion = useReducedMotion();
+    const ink = useSlateInk();
+    const ground = useGround('other');
+    const into = ink ? ground : HUE.inkBg;
 
     const view = useMemo(() => cutsceneView(slice?.pending?.event), [slice]);
     const beats = view.beats;
@@ -161,30 +167,31 @@ export default function CutsceneScreen() {
     // Inactive shell - visible for a frame while the router unwinds; never a
     // blank screen.
     if (!active) {
-        return (
-            <ScreenBg scrollable={false}>
-                <View style={styles.inactiveWrap} testID="cutscene-inactive">
-                    <Text style={styles.inactiveText}>Nothing here. The road went on.</Text>
-                </View>
-            </ScreenBg>
+        const shell = (
+            <View style={styles.inactiveWrap} testID="cutscene-inactive">
+                <Text style={[styles.inactiveText, ink?.ground.quiet]}>Nothing here. The road went on.</Text>
+            </View>
         );
+        return ink
+            ? <SlateScene screen="other">{shell}</SlateScene>
+            : <ScreenBg scrollable={false}>{shell}</ScreenBg>;
     }
 
     const beat = beats[Math.min(index, beats.length - 1)];
     const size = cutsceneLineSize(beat.line);
 
-    return (
-        <ScreenBg scrollable={false}>
-            <View style={styles.root}>
+    const page = (
+            <View style={[styles.root, ink && { backgroundColor: ground }]}>
                 <View style={styles.picture} pointerEvents="none" testID="cutscene-picture">
                     <Image accessible={false} importantForAccessibility="no" source={view.picture} style={StyleSheet.absoluteFill} contentFit="cover" transition={0} />
-                    {/* Into black below the picture. The Svg sits in a View (RN-web trap, #1398). */}
+                    {ink && <SlateLight screen="other" testID="cutscene-light" />}
+                    {/* Into the ground below the picture. The Svg sits in a View (RN-web trap, #1398). */}
                     <View style={styles.fade}>
                         <Svg width="100%" height="100%" preserveAspectRatio="none">
                             <Defs>
                                 <LinearGradient id="cutsceneFade" x1="0" y1="0" x2="0" y2="1">
-                                    <Stop offset="0.45" stopColor={HUE.inkBg} stopOpacity="0" />
-                                    <Stop offset="1" stopColor={HUE.inkBg} stopOpacity="1" />
+                                    <Stop offset="0.45" stopColor={into} stopOpacity="0" />
+                                    <Stop offset="1" stopColor={into} stopOpacity="1" />
                                 </LinearGradient>
                             </Defs>
                             <Rect x="0" y="0" width="100%" height="100%" fill="url(#cutsceneFade)" />
@@ -201,29 +208,30 @@ export default function CutsceneScreen() {
                     testID="cutscene-advance"
                 >
                     {view.chapter !== null && (
-                        <Text style={styles.chapter} testID="cutscene-chapter">{view.chapter}</Text>
+                        <Text style={[styles.chapter, ink?.ground.words]} testID="cutscene-chapter">{view.chapter}</Text>
                     )}
                     <View style={styles.foot}>
-                        <View style={styles.panel} testID="cutscene-panel">
-                            <KitBackdrop piece="modal-panel-vellum" />
+                        <StoneBox slate={ink !== null} style={styles.panel} slateStyle={styles.panelSlate} testID="cutscene-panel">
+                            {!ink && <KitBackdrop piece="modal-panel-vellum" />}
                             <Animated.View style={[styles.plate, { opacity }]} testID="cutscene-plate">
                                 <Text
-                                    style={[styles.line, { fontSize: size, lineHeight: Math.round(size * 1.23) }]}
+                                    style={[styles.line, { fontSize: size, lineHeight: Math.round(size * 1.23) }, ink?.stone.words]}
                                     testID={`cutscene-line-${index}`}
                                 >
                                     {beat.line}
                                 </Text>
-                                <Text style={styles.count} testID="cutscene-count">{beat.count}</Text>
+                                <Text style={[styles.count, ink?.stone.quiet]} testID="cutscene-count">{beat.count}</Text>
                             </Animated.View>
                             {/* The one narrator, over the panel's top edge and in front of it. */}
                             <View style={styles.narrator} pointerEvents="none" testID="cutscene-narrator">
                                 <Image accessible={false} importantForAccessibility="no" source={view.narrator} style={StyleSheet.absoluteFill} contentFit="contain" transition={0} />
                             </View>
-                        </View>
+                        </StoneBox>
                     </View>
                 </TouchableOpacity>
 
-                {/* SKIP abandons the scene outright. */}
+                {/* SKIP abandons the scene outright. It lies over the painting, so in
+                  * slate it keeps a stone row and not bare underlined words. */}
                 <BrassButton
                     label="SKIP"
                     align="center"
@@ -233,8 +241,10 @@ export default function CutsceneScreen() {
                     accessibilityLabel="Skip the scene"
                 />
             </View>
-        </ScreenBg>
     );
+    return ink
+        ? <SlateScene screen="other">{page}</SlateScene>
+        : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -257,6 +267,8 @@ const useStyles = makeStyles((AXM) => ({
     },
     foot: { flex: 1, justifyContent: 'flex-end', paddingHorizontal: 14, paddingBottom: 14 },
     panel: { minHeight: 150, justifyContent: 'center' },
+    // The stone's own padding goes: the words keep the plate's.
+    panelSlate: { minHeight: 150, justifyContent: 'center', paddingHorizontal: 0, paddingTop: 0, paddingBottom: 0 },
     plate: {
         alignItems: 'center',
         paddingTop: NARRATOR_FEET_OVERLAP + 22,
