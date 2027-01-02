@@ -167,7 +167,7 @@ export function HazardHand(props: HazardHandProps) {
             </View>
             <View style={[at(fit.header), styles.header, { paddingHorizontal: 18 * s }]}>
                 {sl.on ? <SlatePiece piece="k1-panel" scale={0.14 * s} testID="hazard-header-stone" /> : null}
-                <FitText text={title} style={[styles.title, { lineHeight: 32 * s, color: sl.on ? sl.stone.title : AXM.parchment }]} nominal={26 * s} floor={14} wrapStyle={styles.titleRoom} testID="hazard-hand-place" />
+                <FitText text={title} style={[styles.title, { lineHeight: 32 * s, color: sl.on ? sl.stone.title : AXM.parchment }]} nominal={26 * s} floor={14} wrapStyle={sl.on ? [styles.titleRoom, { top: 3 * s }] : styles.titleRoom} testID="hazard-hand-place" />
                 <Text
                     style={{ fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 27 * s, lineHeight: 32 * s, color: sl.on ? (clock.urgent ? sl.read(AXM.blood, 'stone', LARGE) : sl.stone.words) : clock.urgent ? AXM.blood : AXM.sulfur }}
                     accessibilityRole="timer"

@@ -45,7 +45,7 @@ export function HazardHeader({ vm }: { vm: HazardViewModel }) {
                 </View>
                 <View style={{ flexDirection: 'row', gap: 5 }} testID="hazard-ledger">
                     {vm.marks.map((m, i) => (
-                        <LedgerMark key={i} kind={m} size={22} />
+                        <LedgerMark key={i} kind={m} size={22} pendingInk={sl.on ? sl.stone.quiet : undefined} />
                     ))}
                 </View>
             </View>

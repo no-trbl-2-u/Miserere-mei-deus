@@ -25,6 +25,8 @@ export function SegBar({ meter }: { meter: HazardMeterVM }) {
     const sl = useHazardSlate();
     const accent = sl.on ? sl.read(TYPE_ACCENT[meter.key]) : TYPE_ACCENT[meter.key];
     const debt = sl.on ? sl.read(DEBT_ACCENT) : DEBT_ACCENT;
+    // A filled segment stands on its own dark track, where the meter's own colour shows.
+    const fill = TYPE_ACCENT[meter.key];
     const value = sl.on ? sl.stone.words : AXM.parchment;
     const need = sl.on ? sl.stone.quiet : AXM.bone;
     const segs = Math.max(1, meter.need);
@@ -62,8 +64,8 @@ export function SegBar({ meter }: { meter: HazardMeterVM }) {
                             style={[
                                 styles.seg,
                                 {
-                                    borderColor: filled ? accent : meter.debt ? debt : sl.on ? 'transparent' : AXM.ash,
-                                    backgroundColor: filled ? accent : sl.on ? sl.theme.bars.track : 'rgba(0,0,0,0.45)',
+                                    borderColor: filled ? fill : meter.debt ? debt : sl.on ? 'transparent' : AXM.ash,
+                                    backgroundColor: filled ? fill : sl.on ? sl.theme.bars.track : 'rgba(0,0,0,0.45)',
                                 },
                             ]}
                         />
