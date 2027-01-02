@@ -6,7 +6,8 @@
  * fixed height at the bottom, and everything above them is fixed rows plus the
  * triptych. When the rows and the arches at their full height do not fit, the
  * quote goes first, then the summary line, then the arches shorten (their
- * glyph is the first thing they lose). The plus and the minus never shrink.
+ * glyph is the first thing they lose), and on a very short screen at a large
+ * text size the eyebrow over it all goes too. The plus and the minus never shrink.
  */
 
 /** The plus: the wide control. Never smaller than this. */
@@ -32,6 +33,17 @@ export const SHEET_ROWS = {
     consolation: 18,
     footPadBottom: 10,
 } as const;
+
+/**
+ * The rows whose height follows the text size: their words grow with it, so the
+ * sheet draws and counts them at these heights. A smaller text size keeps the
+ * least height.
+ */
+export function textRows(textScale = 1): { binder: number; eyebrow: number; levelRow: number; summary: number; quote: number; vitae: number; reset: number; consolation: number } {
+    const at = (h: number) => Math.ceil(h * Math.max(1, textScale));
+    const r = SHEET_ROWS;
+    return { binder: at(r.binder), eyebrow: at(r.eyebrow), levelRow: at(r.levelRow), summary: at(r.summary), quote: at(r.quote), vitae: at(r.vitae), reset: at(r.reset), consolation: at(r.consolation) };
+}
 
 /** The sheet's side padding, and the gap between two arches. */
 export const SHEET_SIDE_PAD = 16;
@@ -83,6 +95,7 @@ export function controlWidths(width: number): { plus: number; minus: number } {
 }
 
 export interface LevelUpSheetLayout {
+    showEyebrow: boolean;
     showQuote: boolean;
     showSummary: boolean;
     showGlyph: boolean;
@@ -110,26 +123,32 @@ export function levelUpSheetLayout(room: LevelUpSheetRoom): LevelUpSheetLayout {
     const r = SHEET_ROWS;
     const width = archWidth(room.width);
     const { full, least } = archHeights(width, room.textScale);
-    const fixed = (room.insetTop ?? 0) + r.binder + r.padTop + r.eyebrow + r.levelRow + r.title
-        + r.points + r.panelsGap + r.vitae + r.reset + FOOT_HEIGHT;
-    const summary = room.hasSummary ? r.summary : 0;
+    const t = textRows(room.textScale);
+    const fixed = (room.insetTop ?? 0) + t.binder + r.padTop + t.eyebrow + t.levelRow + r.title
+        + r.points + r.panelsGap + t.vitae + t.reset + FOOT_HEIGHT + t.consolation - r.consolation;
+    const summary = room.hasSummary ? t.summary : 0;
     let left = room.height - fixed;
 
     let showQuote = true;
     let showSummary = room.hasSummary;
-    if (left < full + summary + r.quote) showQuote = false;
+    if (left < full + summary + t.quote) showQuote = false;
     if (!showQuote && left < full + summary) showSummary = false;
-    left -= (showQuote ? r.quote : 0) + (showSummary ? summary : 0);
+    left -= (showQuote ? t.quote : 0) + (showSummary ? summary : 0);
+
+    // Arches at their least and still no room: the eyebrow's row pays for the foot.
+    const showEyebrow = left >= least;
+    if (!showEyebrow) left += t.eyebrow;
 
     const archHeight = Math.max(least, Math.min(full, Math.floor(left)));
-    return { showQuote, showSummary, showGlyph: archHeight >= full, archWidth: width, archHeight };
+    return { showEyebrow, showQuote, showSummary, showGlyph: archHeight >= full, archWidth: width, archHeight };
 }
 
 /** Where a panel of the triptych stands in the sheet, left to right. */
 export function triptychRects(room: LevelUpSheetRoom, layout: LevelUpSheetLayout): { x: number; y: number; width: number; height: number }[] {
     const r = SHEET_ROWS;
-    const y = (room.insetTop ?? 0) + r.binder + r.padTop + r.eyebrow + r.levelRow
-        + (layout.showSummary ? r.summary : 0) + r.title + (layout.showQuote ? r.quote : 0) + r.points + r.panelsGap;
+    const t = textRows(room.textScale);
+    const y = (room.insetTop ?? 0) + t.binder + r.padTop + (layout.showEyebrow ? t.eyebrow : 0) + t.levelRow
+        + (layout.showSummary ? t.summary : 0) + r.title + (layout.showQuote ? t.quote : 0) + r.points + r.panelsGap;
     const left = (room.width - layout.archWidth * 3 - ARCH_GAP * 2) / 2;
     return [0, 1, 2].map((i) => ({ x: left + i * (layout.archWidth + ARCH_GAP), y, width: layout.archWidth, height: layout.archHeight }));
 }
