@@ -3636,6 +3636,12 @@
     {
       "kind": "coupling",
       "from": "route:(tabs)/character",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/character",
       "to": "area:World",
       "file": "axiomancer-mobile/state/presenters/tooltip.engine.ts"
     },
