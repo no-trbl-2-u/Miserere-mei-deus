@@ -23,6 +23,8 @@ import { CreditsSheet } from '@/components/settings/CreditsSheet';
 import { RulesGlossarySheet } from '@/components/settings/RulesGlossarySheet';
 import { SlatePiece, SlateYes } from '@/components/slate';
 import { TitleScreen } from '@/components/TitleScreen';
+import { createNewGameState } from '@mechanics';
+import { Image } from '@/lib/platform/image';
 import { createMemorySlotStore } from '@/state/persistence/memorySlotStore';
 import { TITLE_COPY, TITLE_TIMING } from '@/state/presenters/title.engine';
 import { createSettingsStore } from '@/state/settings';
@@ -32,7 +34,7 @@ import { ToastHost } from '@/components/ToastHost';
 import { mockFixedRng } from '@/test-utils/rng';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 import { forceSlate } from '@/theme/slate';
-import { THEME_ORDER } from '@/theme/themes';
+import { THEME_ORDER, THEMES } from '@/theme/themes';
 
 let mockParams: Record<string, string> = {};
 jest.mock('@/lib/platform/router', () => ({
@@ -133,6 +135,18 @@ describe('the save slots under slate', () => {
     });
 });
 
+describe('the save slots with saves, under slate', () => {
+    it('gives the gold bar to the newest save alone', () => {
+        mockParams = { mode: 'load' };
+        const state = createNewGameState({ characterId: 'the-chosen' });
+        const slots = createMemorySlotStore({ initial: { 1: { state, savedAt: 1000 }, 2: { state, savedAt: 9000 }, 3: { state, savedAt: 5000 } } });
+        mount(<SaveSlotsScreen />, slots);
+        expect(screen.getByTestId('save-slot-2-action-picked')).toBeTruthy();
+        expect(screen.queryByTestId('save-slot-1-action-picked')).toBeNull();
+        expect(screen.queryByTestId('save-slot-3-action-picked')).toBeNull();
+    });
+});
+
 describe('the character select under slate', () => {
     it('is stone parts, CONFIRM the one gold block and the picked square on the gold marker', () => {
         mockParams = { slot: '1' };
@@ -143,6 +157,11 @@ describe('the character select under slate', () => {
         expect(goldBlocks()).toEqual(['character-select-confirm']);
         const picked = within(screen.getByTestId('character-select-carousel')).getAllByRole('button').filter((b) => b.props.accessibilityState.selected);
         expect(picked).toHaveLength(1);
+        // The picked square stands on the gold marker, and no other does.
+        const art = (node: (typeof picked)[number]) => node.findAllByType(Image)[0]!.props.source;
+        expect(art(picked[0]!)).toBe(THEMES['slate-on-paper'].markers.gold.art);
+        const others = within(screen.getByTestId('character-select-carousel')).getAllByRole('button').filter((b) => !b.props.accessibilityState.selected);
+        for (const square of others) expect(art(square)).not.toBe(THEMES['slate-on-paper'].markers.gold.art);
         expectNoOldPiece();
     });
 
