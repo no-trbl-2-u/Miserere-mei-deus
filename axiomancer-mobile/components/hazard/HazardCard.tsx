@@ -21,6 +21,7 @@ import type { HazardCardVM } from '@/state/presenters/hazard.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 
 import { DieGlyph, ProgGlyph } from './glyphs';
+import { SlateRim, useHazardSlate } from './slate';
 import { CARD_EDGE, CARD_INK, CARD_INK2, CARD_PAPER, COST_INK, DIE, RARITY_UI, TYPE_INK } from './palette';
 
 export type HazardCardMode = 'hand' | 'play' | 'detail' | 'offer';
@@ -298,6 +299,7 @@ export const HazardCard = React.memo(function HazardCard({
     const rar = RARITY_UI[card.rarity];
     const powered = card.poweredByDieId !== null;
     const powerLabel = DIE[card.kind].label;
+    const slate = useHazardSlate().on;
     const W = mode === 'detail' ? 234 : mode === 'play' ? PLAY_W : mode === 'offer' ? OFFER_W : HAND_W;
     const H = mode === 'detail' ? 330 + (card.utility ? 2 * DETAIL_EFFECT_LINE_H : 0) : mode === 'play' ? 122 : mode === 'offer' ? 132 : 136;
 
@@ -313,10 +315,14 @@ export const HazardCard = React.memo(function HazardCard({
             shadowRadius: dragging ? 14 : powered ? 8 : 5,
             shadowOffset: { width: 0, height: dragging ? 10 : 4 },
             elevation: dragging ? 12 : 4,
-            transform: dragging ? [{ scale: 1.05 }] : [],
+            transform: dragging && !slate ? [{ scale: 1.05 }] : [],
             opacity: card.dead ? 0.82 : 1,
         },
     ];
+    // In slate the card wears a stone frame round its own face, which keeps its size.
+    const framed = (face: React.ReactElement) => (slate
+        ? <SlateRim rim={mode === 'detail' ? 8 : 4} style={{ width: W, transform: dragging ? [{ scale: 1.05 }] : [] }}>{face}</SlateRim>
+        : face);
 
     const overlays = (
         <>
@@ -329,7 +335,7 @@ export const HazardCard = React.memo(function HazardCard({
     );
 
     if (mode === 'play') {
-        return (
+        return framed(
             <View style={frame}>
                 {overlays}
                 <Text numberOfLines={2} style={[styles.name, { fontSize: wordFitSize(card.name, PLAY_W - CARD_SIDES, 14), lineHeight: 15, minHeight: 30 }]}>{card.name}</Text>
@@ -347,7 +353,7 @@ export const HazardCard = React.memo(function HazardCard({
                         <Text style={styles.appliedTag}>✓ LOCKED</Text>
                     </View>
                 )}
-            </View>
+            </View>,
         );
     }
 
@@ -409,7 +415,7 @@ export const HazardCard = React.memo(function HazardCard({
                 </View>
             );
         };
-        return (
+        return framed(
             <View style={frame}>
                 {overlays}
                 <View style={{ alignItems: 'center', paddingTop: 11, paddingHorizontal: 14 }}>
@@ -453,12 +459,12 @@ export const HazardCard = React.memo(function HazardCard({
                         “{card.flavor}”
                     </Text>
                 </View>
-            </View>
+            </View>,
         );
     }
 
     if (mode === 'offer') {
-        return (
+        return framed(
             <View style={[frame, { paddingBottom: 6 }]}>
                 <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 1.5, lineHeight: 15, color: HUE.badgeInk, backgroundColor: rar.c, textAlign: 'center', paddingVertical: 2 }}>
                     {rar.label}
@@ -475,12 +481,12 @@ export const HazardCard = React.memo(function HazardCard({
                         <StatPair force={card.powered.force} escape={card.powered.escape} size={11} />
                     )}
                 </View>
-            </View>
+            </View>,
         );
     }
 
     // hand mode
-    return (
+    return framed(
         <View style={frame}>
             {overlays}
             <Text numberOfLines={3} style={[styles.name, { fontSize: handNameFontSize(card.name, nameInset), lineHeight: 15, minHeight: 30, paddingHorizontal: PIP_CLEAR, paddingRight: Math.max(PIP_CLEAR, nameInset) }]}>{card.name}</Text>
@@ -498,7 +504,7 @@ export const HazardCard = React.memo(function HazardCard({
                 pointerEvents="none"
                 style={{ position: 'absolute', top: 5, right: 5, width: 8, height: 8, backgroundColor: rar.c, transform: [{ rotate: '45deg' }] }}
             />
-        </View>
+        </View>,
     );
 });
 

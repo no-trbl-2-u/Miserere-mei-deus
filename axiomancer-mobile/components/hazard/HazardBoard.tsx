@@ -34,7 +34,10 @@ import { hazardHandCardSpokenLabel, hazardStagedCardSpokenLabel } from '@/state/
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
+import { SlatePiece } from '@/components/slate';
+
 import { HazardCard } from './HazardCard';
+import { useHazardSlate } from './slate';
 import { ApplyButton, PlayButton } from './HazardControls';
 import { HazardHeader } from './HazardHeader';
 import { LiveMeter } from './HazardMeters';
@@ -81,6 +84,8 @@ export const HazardBoard = React.memo(function HazardBoard({
 }: HazardBoardProps) {
     const AXM = usePalette();
     const styles = useStyles();
+    const sl = useHazardSlate();
+    const words = sl.on ? { color: sl.stone.words } : null;
     const playAreaRef = useRef<View | null>(null);
     const trashRef = useRef<View | null>(null);
     const stagedRefs = useRef(new Map<string, View | null>());
@@ -219,7 +224,7 @@ export const HazardBoard = React.memo(function HazardBoard({
     const { overlap, mid, archLift, archRotate } = handFan(vm.hand.length);
 
     return (
-        <View style={styles.root} testID="hazard-board">
+        <View style={[styles.root, sl.on && { backgroundColor: sl.floor }]} testID="hazard-board">
             <HazardHeader vm={vm} />
 
             <LiveMeter vm={vm} />
@@ -232,14 +237,15 @@ export const HazardBoard = React.memo(function HazardBoard({
                 cards scroll, so the dock never leaves the screen */}
             <View
                 ref={playAreaRef}
-                style={[styles.playArea, { borderColor: vm.play.length ? `${HZ.acid}88` : AXM.ash }]}
+                style={[styles.playArea, sl.on ? styles.bare : { borderColor: vm.play.length ? `${HZ.acid}88` : AXM.ash }]}
                 testID="hazard-play-area"
             >
+                {sl.on ? <SlatePiece piece="k1-panel" scale={0.12} testID="hazard-play-stone-panel" /> : null}
                 <View style={styles.playHead}>
-                    <Text style={[styles.playLabel, { color: vm.play.length ? HZ.acid : AXM.bone }]}>
+                    <Text style={[styles.playLabel, { color: sl.on ? (vm.play.length ? sl.read(HZ.acid) : sl.stone.words) : vm.play.length ? HZ.acid : AXM.bone }]}>
                         PLAY AREA — {vm.play.length} STAGED
                     </Text>
-                    <Text style={styles.deckCounts} testID="hazard-deck-counts">
+                    <Text style={[styles.deckCounts, words]} testID="hazard-deck-counts">
                         DECK {vm.deckCount} · DISCARD {vm.discardCount}
                     </Text>
                 </View>
@@ -253,7 +259,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                 >
                     {vm.play.length === 0 ? (
                         <View style={styles.playEmpty}>
-                            <Text style={styles.playEmptyText}>drag cards up from your hand</Text>
+                            <Text style={[styles.playEmptyText, words]}>drag cards up from your hand</Text>
                         </View>
                     ) : (
                         <View style={styles.playCards}>
@@ -284,12 +290,13 @@ export const HazardBoard = React.memo(function HazardBoard({
                             ))}
                         </View>
                     )}
-                    <Text style={styles.playHint} testID="hazard-play-hint">{HAZARD_RESOLVE_HINT}</Text>
+                    <Text style={[styles.playHint, words]} testID="hazard-play-hint">{HAZARD_RESOLVE_HINT}</Text>
                 </ScrollView>
             </View>
 
             {/* hand dock + trash bin + PLAY button */}
-            <View style={styles.dock} testID="hazard-dock">
+            <View style={[styles.dock, sl.on && styles.bareTop]} testID="hazard-dock">
+                {sl.on ? <SlatePiece piece="k4-bar" testID="hazard-dock-stone" /> : null}
                 {/* trash bin — drag a card here to scrap it for its SALVAGE */}
                 <HazardTrashBin binRef={trashRef} dragging={drag.active?.type === 'card'} />
                 <View style={styles.fan} testID="hazard-hand">
@@ -330,6 +337,8 @@ export const HazardBoard = React.memo(function HazardBoard({
 });
 
 const useStyles = makeStyles((AXM) => ({
+    bare: { borderColor: 'transparent', backgroundColor: 'transparent' },
+    bareTop: { borderTopColor: 'transparent' },
     root: { flex: 1, backgroundColor: HUE.inkBg },
     playArea: { flexGrow: 1, flexShrink: 1, minHeight: 0, marginHorizontal: 10, marginVertical: 8, borderWidth: 1.5, borderStyle: 'dashed', backgroundColor: 'rgba(134,168,33,0.04)', paddingHorizontal: 8, paddingVertical: 5 },
     playHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 3 },

@@ -15,7 +15,10 @@ import type { HazardRewardsVM } from '@/state/presenters/hazard.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
+import { SlateMarker, SlateNo, SlatePiece, SlateYes } from '@/components/slate';
+
 import { HazardCard } from './HazardCard';
+import { LARGE, useHazardSlate } from './slate';
 import { BoonIcon } from './glyphs';
 import { HZ } from './palette';
 
@@ -38,22 +41,38 @@ function BoonChip({
 }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const sl = useHazardSlate();
     const c = kind === 'reward' ? HZ.gold : AXM.blood;
+    // On stone a reward reads in the words' ink and a consequence keeps its blood.
+    const mark = kind === 'reward' ? sl.stone.words : sl.read(AXM.blood, 'stone', LARGE);
     return (
         <View>
-            <Pressable
-                onPress={onTap}
-                accessibilityRole="button"
-                accessibilityLabel={`${name}. ${desc}`}
-                testID={testID}
-                style={[styles.boonChip, { borderColor: c, backgroundColor: active ? `${c}22` : 'rgba(0,0,0,0.4)' }]}
-            >
-                <BoonIcon icon={icon} color={c} size={24} />
-            </Pressable>
+            {sl.on ? (
+                <SlateMarker
+                    size={46}
+                    gold={active}
+                    selected={active}
+                    onPress={onTap}
+                    accessibilityLabel={`${name}. ${desc}`}
+                    icon={(ink) => <BoonIcon icon={icon} color={active ? ink : mark} size={24} />}
+                    testID={testID}
+                />
+            ) : (
+                <Pressable
+                    onPress={onTap}
+                    accessibilityRole="button"
+                    accessibilityLabel={`${name}. ${desc}`}
+                    testID={testID}
+                    style={[styles.boonChip, { borderColor: c, backgroundColor: active ? `${c}22` : 'rgba(0,0,0,0.4)' }]}
+                >
+                    <BoonIcon icon={icon} color={c} size={24} />
+                </Pressable>
+            )}
             {active && (
-                <Animated.View entering={FadeIn.duration(140)} style={[styles.tooltip, { borderColor: c }]}>
-                    <Text style={[styles.tooltipName, { color: c }]}>{name.toUpperCase()}</Text>
-                    <Text style={styles.tooltipDesc}>{desc}</Text>
+                <Animated.View entering={FadeIn.duration(140)} style={[styles.tooltip, sl.on ? styles.bare : { borderColor: c }]}>
+                    {sl.on ? <SlatePiece piece="k1-panel" scale={0.1} testID="hazard-tooltip-stone" /> : null}
+                    <Text style={[styles.tooltipName, { color: sl.on ? sl.stone.title : c }]}>{name.toUpperCase()}</Text>
+                    <Text style={[styles.tooltipDesc, sl.on && { color: sl.stone.words }]}>{desc}</Text>
                 </Animated.View>
             )}
         </View>
@@ -72,13 +91,20 @@ export function RewardsOverlay({
     const [tip, setTip] = useState<string | null>(null);
     const [picked, setPicked] = useState<string | null>(null);
     const [previewCard, setPreviewCard] = useState<string | null>(null);
-    const tierColor =
-        rewards.tier === 'perfect' ? HZ.gold : rewards.tier === 'complete' ? AXM.parchment : AXM.blood;
+    const sl = useHazardSlate();
+    const words = sl.on ? { color: sl.stone.words } : null;
+    const floorWords = sl.on ? { color: sl.ground.words } : null;
+    // Gold is for the button in slate, so a perfect run wears the title ink.
+    const tierColor = sl.on
+        ? (rewards.tier === 'failure' ? sl.read(AXM.blood, 'ground', LARGE) : sl.ground.title)
+        : rewards.tier === 'perfect' ? HZ.gold : rewards.tier === 'complete' ? AXM.parchment : AXM.blood;
+
     const hasOffer = rewards.offerCards.length > 0;
     const canConfirm = !hasOffer || picked !== null;
+    const confirmLabel = !hasOffer ? 'ONWARD' : picked !== null ? 'TAKE IT — ONWARD' : 'CHOOSE A CARD';
 
     return (
-        <Animated.View entering={FadeInUp.duration(280)} style={styles.root} testID="hazard-rewards">
+        <Animated.View entering={FadeInUp.duration(280)} style={[styles.root, sl.on && { backgroundColor: sl.floor }]} testID="hazard-rewards">
             <View style={{ alignItems: 'center', paddingTop: 16, paddingBottom: 8 }}>
                 <Image
                     source={TREASURE_CHEST_PALE}
@@ -88,16 +114,17 @@ export function RewardsOverlay({
                     accessibilityElementsHidden
                     importantForAccessibility="no-hide-descendants"
                 />
-                <Text style={styles.eyebrow}>THE RECKONING</Text>
+                <Text style={[styles.eyebrow, floorWords]}>THE RECKONING</Text>
                 <Text style={[styles.title, { color: tierColor }]}>SPOILS &amp; SCARS</Text>
             </View>
 
             <ScrollView contentContainerStyle={{ paddingBottom: 12 }}>
                 {/* boon / consequence ledger */}
-                <View style={styles.ledger}>
+                <View style={[styles.ledger, sl.on && styles.bare]}>
+                    {sl.on ? <SlatePiece piece="k1-panel" scale={0.14} testID="hazard-ledger-stone" /> : null}
                     {rewards.rewards.length > 0 && (
                         <>
-                            <Text style={[styles.ledgerLabel, { color: HZ.gold }]}>✦ REWARDS</Text>
+                            <Text style={[styles.ledgerLabel, { color: HZ.gold }, words]}>✦ REWARDS</Text>
                             <View style={styles.chipRow}>
                                 {rewards.rewards.map((r) => (
                                     <BoonChip
@@ -115,11 +142,11 @@ export function RewardsOverlay({
                         </>
                     )}
                     {rewards.reserveNote !== null && (
-                        <Text style={styles.reserveNote}>⟜ {rewards.reserveNote}</Text>
+                        <Text style={[styles.reserveNote, words]}>⟜ {rewards.reserveNote}</Text>
                     )}
                     {rewards.consequences.length > 0 ? (
                         <>
-                            <Text style={[styles.ledgerLabel, { color: AXM.blood, marginTop: rewards.rewards.length ? 12 : 0 }]}>
+                            <Text style={[styles.ledgerLabel, { color: sl.on ? sl.read(AXM.blood) : AXM.blood, marginTop: rewards.rewards.length ? 12 : 0 }]}>
                                 {rewards.consequencesLabel}
                             </Text>
                             <View style={styles.chipRow}>
@@ -138,24 +165,24 @@ export function RewardsOverlay({
                             </View>
                         </>
                     ) : rewards.sparedNote !== null ? (
-                        <Text style={styles.flawless} testID="hazard-rewards-spared">{rewards.sparedNote}</Text>
+                        <Text style={[styles.flawless, sl.on && { color: sl.read(HZ.acid) }]} testID="hazard-rewards-spared">{rewards.sparedNote}</Text>
                     ) : rewards.penaltyNote === null ? (
-                        <Text style={styles.flawless}>— flawless. no consequences befall you —</Text>
+                        <Text style={[styles.flawless, sl.on && { color: sl.read(HZ.acid) }]}>— flawless. no consequences befall you —</Text>
                     ) : null}
                     {/* The route penalty stands on its own: a one-loss run has
                         a penalty and no consequence chip. */}
                     {rewards.penaltyNote !== null && (
-                        <Text style={styles.penaltyNote} testID="hazard-rewards-penalty">{rewards.penaltyNote}</Text>
+                        <Text style={[styles.penaltyNote, sl.on && { color: sl.read(AXM.blood) }]} testID="hazard-rewards-penalty">{rewards.penaltyNote}</Text>
                     )}
-                    <Text style={styles.tapHint}>TAP AN ICON TO READ IT</Text>
+                    <Text style={[styles.tapHint, words]}>TAP AN ICON TO READ IT</Text>
                 </View>
 
                 {/* card reward pick */}
                 <View style={{ paddingHorizontal: 12, paddingTop: 10 }}>
                     {hasOffer ? (
                         <>
-                            <Text style={styles.offerTitle}>ADD A CARD TO YOUR HAZARD DECK</Text>
-                            <Text style={styles.offerSub}>{rewards.offerSubLabel}</Text>
+                            <Text style={[styles.offerTitle, sl.on && { color: sl.ground.title }]}>ADD A CARD TO YOUR HAZARD DECK</Text>
+                            <Text style={[styles.offerSub, floorWords]}>{rewards.offerSubLabel}</Text>
                             <View style={styles.offerRow}>
                                 {rewards.offerCards.map((card, i) => (
                                     <Animated.View key={card.uid} entering={FadeInDown.delay(150 + i * 120).duration(280)}>
@@ -174,13 +201,18 @@ export function RewardsOverlay({
                                                             card.rarity === 'rare' ? HZ.gold : card.rarity === 'uncommon' ? HUE.blockBlue : HUE.stoneGrey,
                                                         shadowOpacity: picked === card.cardId ? 0.9 : 0.3,
                                                     },
+                                                    // In slate the card has its stone; only the picked one wears gold.
+                                                    sl.on && {
+                                                        borderColor: picked === card.cardId ? sl.theme.gold.fill : 'transparent',
+                                                        shadowOpacity: picked === card.cardId ? 0.9 : 0,
+                                                    },
                                                 ]}
                                             >
                                                 <HazardCard card={card} mode="offer" />
                                             </View>
                                             {picked === card.cardId && (
-                                                <Animated.View entering={ZoomIn.duration(160)} style={styles.pickedBadge}>
-                                                    <Text style={styles.pickedBadgeText}>✓</Text>
+                                                <Animated.View entering={ZoomIn.duration(160)} style={[styles.pickedBadge, sl.on && { backgroundColor: sl.theme.gold.fill }]}>
+                                                    <Text style={[styles.pickedBadgeText, sl.on && { color: sl.theme.gold.ink }]}>✓</Text>
                                                 </Animated.View>
                                             )}
                                         </Pressable>
@@ -189,7 +221,7 @@ export function RewardsOverlay({
                             </View>
                         </>
                     ) : (
-                        <Text style={styles.noSpoils}>{rewards.sparedNote === null ? 'No spoils for the fallen. Only the scars remain.' : 'No spoils for the fallen.'}</Text>
+                        <Text style={[styles.noSpoils, floorWords]}>{rewards.sparedNote === null ? 'No spoils for the fallen. Only the scars remain.' : 'No spoils for the fallen.'}</Text>
                     )}
                 </View>
             </ScrollView>
@@ -197,8 +229,9 @@ export function RewardsOverlay({
             {/* card preview overlay */}
             {previewCard && (
                 <Animated.View entering={FadeIn.duration(200)} style={styles.previewOverlay} testID="hazard-card-preview">
-                    <View style={styles.previewContainer}>
-                        <Text style={styles.previewTitle}>REWARD PREVIEW</Text>
+                    <View style={[styles.previewContainer, sl.on && styles.bare]}>
+                        {sl.on ? <SlatePiece piece="k1-panel" scale={0.18} testID="hazard-preview-stone" /> : null}
+                        <Text style={[styles.previewTitle, sl.on && { color: sl.stone.title }]}>REWARD PREVIEW</Text>
                         
                         {(() => {
                             const card = rewards.offerCards.find(c => c.cardId === previewCard);
@@ -211,12 +244,12 @@ export function RewardsOverlay({
                                     </View>
                                     
                                     <View style={styles.previewInfo}>
-                                        <Text style={styles.previewCardName}>{card.name}</Text>
-                                        <Text style={styles.previewArchetype}>{card.kind.toUpperCase()} CARD</Text>
+                                        <Text style={[styles.previewCardName, words]}>{card.name}</Text>
+                                        <Text style={[styles.previewArchetype, words]}>{card.kind.toUpperCase()} CARD</Text>
                                         {card.keywords && card.keywords.length > 0 && (
                                             <View style={styles.previewKeywords}>
-                                                <Text style={styles.previewKeywordsLabel}>KEYWORDS:</Text>
-                                                <Text style={styles.previewKeywordsList}>
+                                                <Text style={[styles.previewKeywordsLabel, words]}>KEYWORDS:</Text>
+                                                <Text style={[styles.previewKeywordsList, words]}>
                                                     {card.keywords.map((kw) => kw.name).join(', ')}
                                                 </Text>
                                             </View>
@@ -224,28 +257,52 @@ export function RewardsOverlay({
                                     </View>
                                     
                                     <View style={styles.previewActions}>
-                                        <Pressable
-                                            onPress={() => setPreviewCard(null)}
-                                            accessibilityRole="button"
-                                            accessibilityLabel="Cancel card selection"
-                                            testID="hazard-preview-cancel"
-                                            style={[styles.previewBtn, styles.previewCancelBtn]}
-                                        >
-                                            <Text style={[styles.previewBtnText, styles.previewCancelText]}>CANCEL</Text>
-                                        </Pressable>
+                                        {sl.on ? (
+                                            <>
+                                                <SlateNo
+                                                    label="CANCEL"
+                                                    accessibilityLabel="Cancel card selection"
+                                                    onPress={() => setPreviewCard(null)}
+                                                    style={styles.previewAnswer}
+                                                    testID="hazard-preview-cancel"
+                                                />
+                                                <SlateYes
+                                                    label="TAKE THIS CARD"
+                                                    accessibilityLabel="Confirm card selection"
+                                                    onPress={() => {
+                                                        setPicked(card.cardId);
+                                                        setPreviewCard(null);
+                                                    }}
+                                                    style={styles.previewAnswer}
+                                                    testID="hazard-preview-confirm"
+                                                />
+                                            </>
+                                        ) : (
+                                            <>
+                                                <Pressable
+                                                    onPress={() => setPreviewCard(null)}
+                                                    accessibilityRole="button"
+                                                    accessibilityLabel="Cancel card selection"
+                                                    testID="hazard-preview-cancel"
+                                                    style={[styles.previewBtn, styles.previewCancelBtn]}
+                                                >
+                                                    <Text style={[styles.previewBtnText, styles.previewCancelText]}>CANCEL</Text>
+                                                </Pressable>
                                         
-                                        <Pressable
-                                            onPress={() => {
-                                                setPicked(card.cardId);
-                                                setPreviewCard(null);
-                                            }}
-                                            accessibilityRole="button"
-                                            accessibilityLabel="Confirm card selection"
-                                            testID="hazard-preview-confirm"
-                                            style={[styles.previewBtn, styles.previewConfirmBtn]}
-                                        >
-                                            <Text style={[styles.previewBtnText, styles.previewConfirmText]}>TAKE THIS CARD</Text>
-                                        </Pressable>
+                                                <Pressable
+                                                    onPress={() => {
+                                                        setPicked(card.cardId);
+                                                        setPreviewCard(null);
+                                                    }}
+                                                    accessibilityRole="button"
+                                                    accessibilityLabel="Confirm card selection"
+                                                    testID="hazard-preview-confirm"
+                                                    style={[styles.previewBtn, styles.previewConfirmBtn]}
+                                                >
+                                                    <Text style={[styles.previewBtnText, styles.previewConfirmText]}>TAKE THIS CARD</Text>
+                                                </Pressable>
+                                            </>
+                                        )}
                                     </View>
                                 </>
                             );
@@ -256,37 +313,62 @@ export function RewardsOverlay({
 
             {/* confirm / skip */}
             <View style={styles.confirmRow}>
-                <Pressable
-                    onPress={() => {
-                        if (canConfirm) onConfirm(picked);
-                    }}
-                    accessibilityRole="button"
-                    accessibilityState={{ disabled: !canConfirm }}
-                    accessibilityLabel={!hasOffer ? 'ONWARD' : picked !== null ? 'TAKE IT — ONWARD' : 'CHOOSE A CARD'}
-                    testID="hazard-rewards-confirm"
-                    style={[
-                        styles.confirmBtn,
-                        {
-                            borderColor: canConfirm ? AXM.sulfur : AXM.ash,
-                            backgroundColor: canConfirm ? 'rgba(212,192,38,0.14)' : 'rgba(0,0,0,0.3)',
-                        },
-                    ]}
-                >
-                    <Text style={[styles.confirmText, { color: canConfirm ? AXM.sulfur : AXM.bone }]}>
-                        {!hasOffer ? '✠ ONWARD' : picked !== null ? '✠ TAKE IT — ONWARD' : 'CHOOSE A CARD'}
-                    </Text>
-                </Pressable>
-                {rewards.canSkip && hasOffer && (
-                    <Pressable
-                        onPress={() => onConfirm(null)}
-                        accessibilityRole="button"
-                        accessibilityLabel="Skip the card reward"
-                        testID="hazard-rewards-skip"
-                        style={styles.skipBtn}
-                    >
-                        <Text style={styles.skipX}>✕</Text>
-                        <Text style={styles.skipLabel}>SKIP</Text>
-                    </Pressable>
+                {sl.on ? (
+                    <>
+                        <SlateYes
+                            label={!hasOffer ? '✠ ONWARD' : picked !== null ? '✠ TAKE IT — ONWARD' : 'CHOOSE A CARD'}
+                            accessibilityLabel={confirmLabel}
+                            disabled={!canConfirm}
+                            onPress={() => {
+                                if (canConfirm) onConfirm(picked);
+                            }}
+                            style={styles.confirmYes}
+                            testID="hazard-rewards-confirm"
+                        />
+                        {rewards.canSkip && hasOffer && (
+                            <SlateMarker size={54} onPress={() => onConfirm(null)} accessibilityLabel="Skip the card reward" testID="hazard-rewards-skip">
+                                <View style={{ alignItems: 'center' }}>
+                                    <Text style={[styles.skipX, { color: sl.theme.markers.plain.ink }]}>✕</Text>
+                                    <Text style={[styles.skipLabel, { color: sl.theme.markers.plain.ink }]}>SKIP</Text>
+                                </View>
+                            </SlateMarker>
+                        )}
+                    </>
+                ) : (
+                    <>
+                        <Pressable
+                            onPress={() => {
+                                if (canConfirm) onConfirm(picked);
+                            }}
+                            accessibilityRole="button"
+                            accessibilityState={{ disabled: !canConfirm }}
+                            accessibilityLabel={!hasOffer ? 'ONWARD' : picked !== null ? 'TAKE IT — ONWARD' : 'CHOOSE A CARD'}
+                            testID="hazard-rewards-confirm"
+                            style={[
+                                styles.confirmBtn,
+                                {
+                                    borderColor: canConfirm ? AXM.sulfur : AXM.ash,
+                                    backgroundColor: canConfirm ? 'rgba(212,192,38,0.14)' : 'rgba(0,0,0,0.3)',
+                                },
+                            ]}
+                        >
+                            <Text style={[styles.confirmText, { color: canConfirm ? AXM.sulfur : AXM.bone }]}>
+                                {!hasOffer ? '✠ ONWARD' : picked !== null ? '✠ TAKE IT — ONWARD' : 'CHOOSE A CARD'}
+                            </Text>
+                        </Pressable>
+                        {rewards.canSkip && hasOffer && (
+                            <Pressable
+                                onPress={() => onConfirm(null)}
+                                accessibilityRole="button"
+                                accessibilityLabel="Skip the card reward"
+                                testID="hazard-rewards-skip"
+                                style={styles.skipBtn}
+                            >
+                                <Text style={styles.skipX}>✕</Text>
+                                <Text style={styles.skipLabel}>SKIP</Text>
+                            </Pressable>
+                        )}
+                    </>
                 )}
             </View>
         </Animated.View>
@@ -294,6 +376,9 @@ export function RewardsOverlay({
 }
 
 const useStyles = makeStyles((AXM) => ({
+    bare: { borderColor: 'transparent', backgroundColor: 'transparent' },
+    previewAnswer: { flex: 1 },
+    confirmYes: { flex: 1 },
     root: { ...StyleSheet.absoluteFillObject, zIndex: 62, backgroundColor: HUE.overlayBg },
     eyebrow: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
     title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 31, letterSpacing: TYPE_ROLES.title.letterSpacing, marginTop: 2, textShadowColor: HUE.black, textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },

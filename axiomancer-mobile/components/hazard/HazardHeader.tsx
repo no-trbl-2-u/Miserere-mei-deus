@@ -13,7 +13,10 @@ import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
 import { Cracks, LedgerMark } from './glyphs';
+import { SlatePiece } from '@/components/slate';
+
 import { HZ, routeAccent } from './palette';
+import { useHazardSlate } from './slate';
 
 /** The strip's full height, and the least height that holds both its lines, then its title alone. */
 const SCENE_H = 64;
@@ -25,16 +28,19 @@ export function HazardHeader({ vm }: { vm: HazardViewModel }) {
     const styles = useStyles();
     const [sceneHeight, setSceneHeight] = useState(SCENE_H);
     const routeBadgeColor = vm.routeKey ? routeAccent(AXM)[vm.routeKey] : AXM.bone;
+    const sl = useHazardSlate();
+    const words = sl.on ? { color: sl.stone.words } : null;
     return (
         <>
             {/* header — title, route badge, round, O/X ledger */}
-            <View style={styles.header}>
+            <View style={[styles.header, sl.on && styles.bare]}>
+                {sl.on ? <SlatePiece piece="k1-panel" scale={0.14} testID="hazard-header-stone" /> : null}
                 <View>
-                    <Text style={styles.headerTitle}>{vm.title}</Text>
-                    {vm.subtitle ? <Text style={styles.headerSubtitle} testID="hazard-header-subtitle">{vm.subtitle}</Text> : null}
+                    <Text style={[styles.headerTitle, sl.on && { color: sl.stone.title }]}>{vm.title}</Text>
+                    {vm.subtitle ? <Text style={[styles.headerSubtitle, words]} testID="hazard-header-subtitle">{vm.subtitle}</Text> : null}
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 }}>
-                        <Text style={[styles.routeBadge, { backgroundColor: routeBadgeColor }]}>{vm.routeLabel}</Text>
-                        <Text style={styles.roundLabel}>{vm.roundLabel}</Text>
+                        <Text style={[styles.routeBadge, sl.on ? { backgroundColor: sl.theme.bars.track, color: sl.read(routeBadgeColor, 'track') } : { backgroundColor: routeBadgeColor }]}>{vm.routeLabel}</Text>
+                        <Text style={[styles.roundLabel, words]}>{vm.roundLabel}</Text>
                     </View>
                 </View>
                 <View style={{ flexDirection: 'row', gap: 5 }} testID="hazard-ledger">
@@ -45,20 +51,21 @@ export function HazardHeader({ vm }: { vm: HazardViewModel }) {
             </View>
 
             {/* crisis scene strip */}
-            <View style={styles.scene} onLayout={(e) => setSceneHeight(e.nativeEvent.layout.height)} testID="hazard-story-strip">
-                <Cracks seed={7} opacity={0.6} />
+            <View style={[styles.scene, sl.on && styles.bare]} onLayout={(e) => setSceneHeight(e.nativeEvent.layout.height)} testID="hazard-story-strip">
+                {sl.on ? null : <Cracks seed={7} opacity={0.6} />}
                 {/* A line that no longer fits whole is left out, never cut in half. */}
                 {/* A strip too short for the title face takes the smaller title before the line is left out. */}
                 {sceneHeight >= (styles.sceneTitleSmall.lineHeight as number) ? (
-                    <Text style={[styles.sceneTitle, sceneHeight < (styles.sceneTitle.lineHeight as number) && styles.sceneTitleSmall]} numberOfLines={1}>{vm.boardHeadline}</Text>
+                    <Text style={[styles.sceneTitle, sceneHeight < (styles.sceneTitle.lineHeight as number) && styles.sceneTitleSmall, sl.on && { color: sl.ground.title }]} numberOfLines={1}>{vm.boardHeadline}</Text>
                 ) : null}
-                {sceneHeight >= Math.max(SCENE_BOTH_H, (styles.sceneTitle.lineHeight as number) + (styles.sceneNote.lineHeight as number)) ? <Text style={styles.sceneNote} numberOfLines={1}>— {vm.boardNote}</Text> : null}
+                {sceneHeight >= Math.max(SCENE_BOTH_H, (styles.sceneTitle.lineHeight as number) + (styles.sceneNote.lineHeight as number)) ? <Text style={[styles.sceneNote, sl.on && { color: sl.ground.words }]} numberOfLines={1}>— {vm.boardNote}</Text> : null}
             </View>
         </>
     );
 }
 
 const useStyles = makeStyles((AXM) => ({
+    bare: { borderBottomColor: 'transparent', backgroundColor: 'transparent' },
     header: {
         flexDirection: 'row',
         alignItems: 'center',
