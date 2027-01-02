@@ -18,6 +18,7 @@ import React, { useState } from 'react';
 import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 
 import { LaneSeal, SEAL_OVER_LEDGER } from '@/components/card/LaneSeal';
+import { MARK_OVERHANG_LARGE } from '@/components/combat/encounter/FreeFaceMark';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
@@ -218,6 +219,7 @@ export default function VillageShopScreen() {
                     <ShopCarousel
                         count={cards.length}
                         index={cardAt}
+                        headRoom={MARK_OVERHANG_LARGE}
                         onIndex={setCardIndex}
                         renderMain={(w, h) => (
                             <View testID={`village-card-${card.cardId}`}>

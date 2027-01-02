@@ -7,7 +7,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
-import { act, fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 import { StyleSheet } from 'react-native';
 
@@ -18,6 +18,7 @@ import BlacksmithScreen from '@/app/blacksmith/index';
 import CacheScreen from '@/app/cache/index';
 import LabyrinthScreen from '@/app/labyrinth/index';
 import { STONES } from '@/assets/images/slate';
+import { MARK_OVERHANG_LARGE } from '@/components/combat/encounter/FreeFaceMark';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { SlateYes } from '@/components/slate';
 import { Image } from '@/lib/platform/image';
@@ -180,5 +181,19 @@ describe('with the switch off', () => {
         const r = open();
         expect(stones(r)).toHaveLength(0);
         expect(golds(r)).toEqual([]);
+    });
+});
+
+describe('what slate moved out of the way', () => {
+    it('keeps room above the card shop for the mark that stands over a card', () => {
+        mount(villageStore(), <VillageShopScreen />);
+        const r = screen.getByTestId('village-shop-stage');
+        const style = StyleSheet.flatten(r.props.style) as { height: number };
+        const main = screen.getByTestId(`village-card-${CARDS[0]}`).parent!;
+        let holder = main;
+        while ((StyleSheet.flatten(holder.props.style) as { top?: number } | undefined)?.top === undefined) holder = holder.parent!;
+        const box = StyleSheet.flatten(holder.props.style) as { top: number; height: number };
+        expect(box.top).toBe(MARK_OVERHANG_LARGE);
+        expect(style.height).toBe(box.height + MARK_OVERHANG_LARGE);
     });
 });
