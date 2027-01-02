@@ -21,6 +21,7 @@ import { AxmIcon } from '@/components/icons/AxmIcon';
 import { laneSign } from '@/components/icons/lane-signs';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 
 /** The sign's share of the seal. */
 const SIGN_SHARE = 0.5;
@@ -62,6 +63,11 @@ export interface LaneSealProps {
 export function LaneSeal({ laneId, size, label, count, countSide = 'left', wordsShift = 0, onHold, onPress, style }: LaneSealProps) {
     const styles = useStyles();
     const [held, setHeld] = useState(false);
+    // In the slate look the wax stays; its count and its held words take the theme's ground.
+    const slate = useSlateOn();
+    const theme = useTheme();
+    const ground = { backgroundColor: theme.ground.other, borderColor: 'transparent' };
+    const wordInk = { color: theme.inks.ground.words };
     const lane = laneId ? getCardLane(laneId) : undefined;
     const sign = lane ? laneSign(lane.id) : null;
     if (!lane || sign === null) return null;
@@ -77,12 +83,12 @@ export function LaneSeal({ laneId, size, label, count, countSide = 'left', words
         <View style={[styles.root, { width: size, height: size }, style]} testID={`lane-seal-${lane.id}`}>
             {count !== undefined && (
                 <View
-                    style={[styles.count, countSide === 'left' ? { right: under, paddingRight: COUNT_TUCK + 2 } : { left: under, paddingLeft: COUNT_TUCK + 2 }]}
+                    style={[styles.count, countSide === 'left' ? { right: under, paddingRight: COUNT_TUCK + 2 } : { left: under, paddingLeft: COUNT_TUCK + 2 }, slate && ground]}
                     pointerEvents="none"
                     testID={`lane-count-${lane.id}`}
                 >
                     <Text
-                        style={[styles.countText, count === 0 && styles.countNone]}
+                        style={[styles.countText, count === 0 && styles.countNone, slate && wordInk]}
                         numberOfLines={1}
                         allowFontScaling={false}
                     >
@@ -109,7 +115,7 @@ export function LaneSeal({ laneId, size, label, count, countSide = 'left', words
             </Pressable>
             {held && (
                 <View style={[styles.words, { bottom: size + 4, right: -wordsShift }]} pointerEvents="none" testID="lane-seal-words-box">
-                    <Text style={[styles.wordsText, count !== undefined && styles.wordsCount]} numberOfLines={1} testID="lane-seal-words">{words}</Text>
+                    <Text style={[styles.wordsText, count !== undefined && styles.wordsCount, slate && ground, slate && wordInk]} numberOfLines={1} testID="lane-seal-words">{words}</Text>
                 </View>
             )}
         </View>

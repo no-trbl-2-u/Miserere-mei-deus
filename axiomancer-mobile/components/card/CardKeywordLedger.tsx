@@ -20,8 +20,11 @@
 import React from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';
 
+import { SlatePanel } from '@/components/slate';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
+import { legibleInk } from './slate-face';
 
 export interface CardKeywordLedgerEntry {
     name: string;
@@ -63,24 +66,36 @@ export function ledgerMaxHeight(windowHeight: number): number {
 
 export function CardKeywordLedger({ keywords, typeTagFor, maxHeight = LEDGER_MAX_HEIGHT, testID }: CardKeywordLedgerProps) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const theme = useTheme();
+    const stone = theme.inks.stone;
     if (keywords.length === 0) return null;
-    return (
-        <View style={styles.ledger} testID={testID ?? 'card-keyword-ledger'}>
+    // On stone a tag keeps its colour as far as it can still be read there.
+    const tagInk = (tag: string): string | undefined => {
+        const color = KEYWORD_TAG_COLORS[tag];
+        if (!slate) return color;
+        return color ? legibleInk(color, stone.words, theme.stone.face, 4.5) : stone.words;
+    };
+    const list = (
             <ScrollView nestedScrollEnabled style={{ maxHeight }} persistentScrollbar testID="card-keyword-scroll">
                 {keywords.map((k, i) => {
                     const tag = typeTagFor ? typeTagFor(i) : DEFAULT_KEYWORD_TAG;
                     return (
-                        <View key={k.name} style={[styles.row, i > 0 ? styles.rowSep : null]} testID="card-keyword-row">
+                        <View key={k.name} style={[styles.row, i > 0 ? styles.rowSep : null, slate && styles.rowOnStone, slate && i > 0 && { borderTopColor: stone.line }]} testID="card-keyword-row">
                             <View style={styles.head}>
-                                <Text style={[styles.name, k.minor ? styles.nameMinor : null]}>{k.name}</Text>
-                                <Text style={[styles.tag, KEYWORD_TAG_COLORS[tag] ? { color: KEYWORD_TAG_COLORS[tag] } : null]} testID="card-keyword-tag">{tag}</Text>
+                                <Text style={[styles.name, k.minor ? styles.nameMinor : null, slate && { color: k.minor ? stone.quiet : stone.title }]}>{k.name}</Text>
+                                <Text style={[styles.tag, tagInk(tag) ? { color: tagInk(tag) } : null]} testID="card-keyword-tag">{tag}</Text>
                             </View>
-                            <Text style={styles.def}>{k.def}{k.minor ? ' (minor right now)' : ''}</Text>
+                            <Text style={[styles.def, slate && { color: stone.words }]}>{k.def}{k.minor ? ' (minor right now)' : ''}</Text>
                         </View>
                     );
                 })}
             </ScrollView>
-        </View>
+    );
+    return slate ? (
+        <SlatePanel scale={0.14} style={styles.stone} testID={testID ?? 'card-keyword-ledger'}>{list}</SlatePanel>
+    ) : (
+        <View style={styles.ledger} testID={testID ?? 'card-keyword-ledger'}>{list}</View>
     );
 }
 
@@ -94,6 +109,8 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: 'rgba(0,0,0,0.65)',
         overflow: 'hidden',
     },
+    stone: { alignSelf: 'stretch', marginBottom: 8, paddingHorizontal: 12, paddingTop: 8, paddingBottom: 12 },
+    rowOnStone: { paddingHorizontal: 2 },
     row: { alignSelf: 'stretch', paddingHorizontal: 10, paddingVertical: 6 },
     rowSep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(255,255,255,0.14)' },
     head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2, gap: 8 },

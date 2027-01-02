@@ -45,11 +45,13 @@ const TURN: Record<UpgradeCorner, readonly [1 | -1, 1 | -1]> = {
     bottomLeft: [1, -1], bottomRight: [-1, -1], topRight: [-1, 1],
 };
 
-function Scrollwork({ corner, size, inside, paint, children }: {
+function Scrollwork({ corner, size, inside, paint, edge, children }: {
     corner: UpgradeCorner;
     size: number;
     inside: boolean;
     paint: string;
+    /** A dark line under the gold, where the ground would swallow it. */
+    edge?: string;
     /** The gradient `paint` names, in ornament units. */
     children: React.ReactNode;
 }) {
@@ -58,6 +60,18 @@ function Scrollwork({ corner, size, inside, paint, children }: {
         <Svg width={size} height={size} viewBox={`${sx === 1 ? -OUT : -IN} ${sy === 1 ? -OUT : -IN} ${BOX} ${BOX}`} pointerEvents="none">
             <Defs>{children}</Defs>
             <G transform={`scale(${sx} ${sy})`}>
+                {edge ? (
+                    <G testID="combat-card-face-gold-edge">
+                        {(inside ? [ALONG_INSIDE, UP_INSIDE] : [ALONG, UP]).map(({ arm, curl, dot }) => (
+                            <React.Fragment key={arm}>
+                                <Path d={arm} stroke={edge} strokeWidth={5.4} strokeLinecap="round" fill="none" />
+                                <Path d={curl} stroke={edge} strokeWidth={4.6} strokeLinecap="round" fill="none" />
+                                <Circle cx={dot[0]} cy={dot[1]} r={3.2} fill={edge} />
+                            </React.Fragment>
+                        ))}
+                        <Path d={STAR} fill={edge} stroke={edge} strokeWidth={3} strokeLinejoin="round" transform={inside ? STAR_TUCKED : undefined} />
+                    </G>
+                ) : null}
                 {(inside ? [ALONG_INSIDE, UP_INSIDE] : [ALONG, UP]).map(({ arm, curl, dot }) => (
                     <React.Fragment key={arm}>
                         <Path d={arm} stroke={paint} strokeWidth={2.4} strokeLinecap="round" fill="none" />
@@ -97,7 +111,7 @@ function CornerLight({ corner, size, inside, side, x, clock }: {
     );
 }
 
-export const GoldCorners = React.memo(function GoldCorners({ level, width, large }: { level: number; width: number; large: boolean }) {
+export const GoldCorners = React.memo(function GoldCorners({ level, width, large, edge }: { level: number; width: number; large: boolean; edge?: string }) {
     const { clock, moving } = useUpgradeClock();
     const scale = cornerScale(width);
     const size = BOX * scale;
@@ -116,7 +130,7 @@ export const GoldCorners = React.memo(function GoldCorners({ level, width, large
                 const shared = { corner, size, inside };
                 return (
                     <View key={corner} pointerEvents="none" style={[styles.corner, place]} testID={`combat-card-face-gold-${corner}`}>
-                        <Scrollwork {...shared} paint="url(#axmGold)">
+                        <Scrollwork {...shared} paint="url(#axmGold)" edge={edge}>
                             <LinearGradient id="axmGold" gradientUnits="userSpaceOnUse" x1={-OUT} y1={-OUT} x2={IN} y2={IN}>
                                 <Stop offset="0" stopColor={HUE.signGold1} />
                                 <Stop offset="0.35" stopColor={HUE.signGold2} />
