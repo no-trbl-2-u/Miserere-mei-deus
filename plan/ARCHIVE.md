@@ -1189,3 +1189,4 @@
 - 2027-01-02 · 349.11 (alias: BS1k) · Menus and title wear slate behind the switch · 92d25ab3..ceb5a31d (#2632)
 - 2027-01-02 · 349.4 (alias: BS1d) · The fight wears slate behind the switch · 8964a4d8..3fde7f5a (#2634)
 - 2027-01-02 · 349.8 (alias: BS1h) · Village, anvil, caches and labyrinth wear slate behind switch · 195bac77..72d1c211 (#2635)
+- 2027-01-02 · 349.6 (alias: BS1f) · Every screen after a fight wears slate behind the switch · f779ae7b..0770ee3d (#2636)
