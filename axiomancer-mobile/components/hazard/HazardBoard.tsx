@@ -331,8 +331,8 @@ export const HazardBoard = React.memo(function HazardBoard({
 
 const useStyles = makeStyles((AXM) => ({
     root: { flex: 1, backgroundColor: HUE.inkBg },
-    playArea: { flexGrow: 1, flexShrink: 1, minHeight: 0, marginHorizontal: 10, marginVertical: 8, borderWidth: 1.5, borderStyle: 'dashed', backgroundColor: 'rgba(134,168,33,0.04)', paddingHorizontal: 8, paddingVertical: 7 },
-    playHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 },
+    playArea: { flexGrow: 1, flexShrink: 1, minHeight: 0, marginHorizontal: 10, marginVertical: 8, borderWidth: 1.5, borderStyle: 'dashed', backgroundColor: 'rgba(134,168,33,0.04)', paddingHorizontal: 8, paddingVertical: 5 },
+    playHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 3 },
     playLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.button.letterSpacing},
     deckCounts: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.bone},
     playScroll: { flexGrow: 1, flexShrink: 1 },
@@ -341,7 +341,7 @@ const useStyles = makeStyles((AXM) => ({
     playEmptyText: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 16, color: AXM.ash },
     playCards: { flexDirection: 'row', flexWrap: 'wrap', gap: 7, justifyContent: 'center', alignContent: 'flex-start' },
     stagedCol: { alignItems: 'center', gap: 3 },
-    playHint: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.bone, textAlign: 'center', marginTop: 4 },
+    playHint: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.bone, textAlign: 'center', marginTop: 2, lineHeight: 16 },
     dock: { height: 164, flexShrink: 0, borderTopWidth: 1, borderTopColor: AXM.ash },
     fan: { ...StyleSheet.absoluteFillObject, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8 },
 }));
