@@ -117,9 +117,12 @@ export function ProgGlyph({
 export function LedgerMark({
     kind,
     size = 24,
+    pendingInk,
 }: {
     kind: 'O' | 'X' | 'pending';
     size?: number;
+    /** The ring of a round not yet played, where the theme's ash would not show. */
+    pendingInk?: string;
 }) {
     const AXM = usePalette();
     if (kind === 'O') {
@@ -140,7 +143,7 @@ export function LedgerMark({
     }
     return (
         <Svg viewBox="0 0 24 24" width={size} height={size}>
-            <Circle cx={12} cy={12} r={9.5} fill="none" stroke={AXM.ash} strokeWidth={1.6} strokeDasharray="2 2.4" />
+            <Circle cx={12} cy={12} r={9.5} fill="none" stroke={pendingInk ?? AXM.ash} strokeWidth={1.6} strokeDasharray="2 2.4" />
         </Svg>
     );
 }

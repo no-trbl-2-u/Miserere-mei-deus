@@ -11,7 +11,10 @@ import type { HazardViewModel } from '@/state/presenters/hazard.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
+import { SlateMarker } from '@/components/slate';
+
 import { TrayDie } from './HazardControls';
+import { useHazardSlate } from './slate';
 import { TrashGlyph } from './glyphs';
 import { HZ } from './palette';
 import type { DragController } from './hazardDrop';
@@ -19,13 +22,15 @@ import type { DragController } from './hazardDrop';
 export function HazardTray({ vm, drag }: { vm: HazardViewModel; drag: DragController }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const sl = useHazardSlate();
+    const words = sl.on ? { color: sl.ground.words } : null;
     return (
-        <View style={styles.tray}>
+        <View style={[styles.tray, sl.on && styles.bare]}>
             <View style={styles.trayHead}>
-                <Text style={styles.trayLabel}>⬡ MANA DICE — DRAG ONTO A MATCHING CARD</Text>
+                <Text style={[styles.trayLabel, words]}>⬡ MANA DICE — DRAG ONTO A MATCHING CARD</Text>
                 <Text style={styles.trayCount}>
-                    <Text style={{ color: vm.diceReady > 0 ? HZ.acid : AXM.bone }}>{vm.diceReady} READY</Text>
-                    {vm.hexCount > 0 && <Text style={{ color: HZ.purple }}> · {vm.hexCount} ✕</Text>}
+                    <Text style={{ color: vm.diceReady > 0 ? (sl.on ? sl.read(HZ.acid, 'ground') : HZ.acid) : sl.on ? sl.ground.quiet : AXM.bone }}>{vm.diceReady} READY</Text>
+                    {vm.hexCount > 0 && <Text style={{ color: sl.on ? sl.read(HZ.purple, 'ground') : HZ.purple }}> · {vm.hexCount} ✕</Text>}
                 </Text>
             </View>
             <View style={styles.trayDice} testID="hazard-dice-tray">
@@ -54,6 +59,27 @@ export function HazardTrashBin({
 }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const sl = useHazardSlate();
+    if (sl.on) {
+        const marker = sl.theme.markers.plain;
+        const ink = dragging ? sl.read(AXM.blood, 'stone', 3) : marker.ink;
+        return (
+            <View
+                ref={binRef}
+                style={[styles.trashBin, styles.bare]}
+                testID="hazard-trash"
+                accessible
+                accessibilityLabel="Trash bin. Drag a card here to discard it for its salvage benefit."
+            >
+                <SlateMarker size={66} testID="hazard-trash-stone">
+                    <View style={{ alignItems: 'center' }}>
+                        <TrashGlyph size={22} color={ink} />
+                        <Text style={[styles.trashLabel, { color: ink }]}>SCRAP</Text>
+                    </View>
+                </SlateMarker>
+            </View>
+        );
+    }
     return (
         <View
             ref={binRef}
@@ -72,6 +98,7 @@ export function HazardTrashBin({
 }
 
 const useStyles = makeStyles((AXM) => ({
+    bare: { backgroundColor: 'transparent', borderColor: 'transparent' },
     tray: { paddingHorizontal: 12, paddingTop: 5, paddingBottom: 4, backgroundColor: 'rgba(0,0,0,0.35)' },
     trayHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 3 },
     trayLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, lineHeight: 16 },

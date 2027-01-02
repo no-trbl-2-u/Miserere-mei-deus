@@ -24,8 +24,11 @@ import type { HazardCardVM, HazardDieRoll, HazardDieVM } from '@/state/presenter
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
+import { SlateMarker, SlatePiece } from '@/components/slate';
+
 import { PLAY_W } from './HazardCard';
 import type { DragController } from './HazardBoard';
+import { useHazardSlate } from './slate';
 import { HazardDie } from './HazardDie';
 import { DieTumble } from './HazardOverlays';
 import { HZ } from './palette';
@@ -48,6 +51,7 @@ export function TrayDie({
     plain?: boolean;
 }) {
     const styles = useStyles();
+    const sl = useHazardSlate();
     const pan = Gesture.Pan()
         .enabled(die.usable)
         .minDistance(6)
@@ -80,7 +84,7 @@ export function TrayDie({
                 ) : (
                     <HazardDie kind={die.kind} size={size} state={die.state} glow={die.usable && !plain} temporary={die.temporary} />
                 )}
-                {!plain && die.temporary && <Text style={styles.dieTag}>CONJURED</Text>}
+                {!plain && die.temporary && <Text style={[styles.dieTag, sl.on && { color: sl.ground.words }]}>CONJURED</Text>}
             </Animated.View>
         </GestureDetector>
     );
@@ -94,10 +98,13 @@ export function TrayDie({
 export function ApplyButton({ card, onApply }: { card: HazardCardVM; onApply: (uid: string) => void }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const sl = useHazardSlate();
+    const stone = sl.on ? <SlatePiece piece="k2-tag" testID={`hazard-apply-stone-${card.uid}`} /> : null;
     if (card.applied) {
         return (
-            <View style={[styles.applyBtn, styles.applyLocked]} testID={`hazard-applied-${card.uid}`}>
-                <Text style={styles.applyLockedText}>✓ LOCKED</Text>
+            <View style={[styles.applyBtn, styles.applyLocked, sl.on && styles.bare]} testID={`hazard-applied-${card.uid}`}>
+                {stone}
+                <Text style={[styles.applyLockedText, sl.on && { color: sl.read(HZ.acid) }]}>✓ LOCKED</Text>
             </View>
         );
     }
@@ -111,9 +118,10 @@ export function ApplyButton({ card, onApply }: { card: HazardCardVM; onApply: (u
             accessibilityRole="button"
             accessibilityLabel={`Apply ${card.name} — locks it in${card.poweredByDieId ? ', powered' : ''}`}
             testID={`hazard-apply-${card.uid}`}
-            style={[styles.applyBtn, { borderColor: armed ? HZ.acid : AXM.bone }]}
+            style={[styles.applyBtn, sl.on ? styles.bare : { borderColor: armed ? HZ.acid : AXM.bone }]}
         >
-            <Text style={[styles.applyText, { color: armed ? HZ.acid : AXM.parchment }]}>APPLY</Text>
+            {stone}
+            <Text style={[styles.applyText, { color: sl.on ? (armed ? sl.read(HZ.acid) : sl.stone.words) : armed ? HZ.acid : AXM.parchment }]}>APPLY</Text>
         </Pressable>
     );
 }
@@ -140,6 +148,7 @@ export function PlayButton({
 }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const sl = useHazardSlate();
     const pulse = useSharedValue(0);
     React.useEffect(() => {
         pulse.value = enabled
@@ -149,8 +158,17 @@ export function PlayButton({
     const glow = useAnimatedStyle(() => ({
         shadowOpacity: enabled ? 0.35 + pulse.value * 0.45 : 0,
     }));
+    // In slate PLAY is a square stone, gold when it can be pressed; the stone's gold has its own glow.
+    const marker = enabled ? sl.theme.markers.gold : sl.theme.markers.plain;
+    const ink = sl.on ? marker.ink : enabled ? AXM.sulfur : AXM.bone;
+    const words = (
+        <>
+            <Text style={[styles.playText, { color: ink }]}>{label}</Text>
+            <Text style={[styles.playSub, { color: ink }]}>{subLabel}</Text>
+        </>
+    );
     return (
-        <Animated.View style={[styles.playWrap, glow]}>
+        <Animated.View style={[styles.playWrap, sl.on ? styles.noGlow : glow]}>
             <Pressable
                 disabled={!enabled}
                 onPress={onPress}
@@ -164,14 +182,17 @@ export function PlayButton({
                 testID="hazard-play-button"
                 style={[
                     styles.playBtn,
-                    {
+                    sl.on ? styles.bare : {
                         borderColor: enabled ? AXM.sulfur : AXM.ash,
                         backgroundColor: enabled ? 'rgba(212,192,38,0.16)' : 'rgba(0,0,0,0.4)',
                     },
                 ]}
             >
-                <Text style={[styles.playText, { color: enabled ? AXM.sulfur : AXM.bone }]}>{label}</Text>
-                <Text style={[styles.playSub, { color: enabled ? AXM.sulfur : AXM.bone }]}>{subLabel}</Text>
+                {sl.on ? (
+                    <SlateMarker size={78} gold={enabled} testID="hazard-play-stone">
+                        <View style={{ alignItems: 'center' }}>{words}</View>
+                    </SlateMarker>
+                ) : words}
             </Pressable>
         </Animated.View>
     );
@@ -179,6 +200,8 @@ export function PlayButton({
 
 
 const useStyles = makeStyles((AXM) => ({
+    bare: { backgroundColor: 'transparent', borderColor: 'transparent' },
+    noGlow: { shadowOpacity: 0, elevation: 0 },
     dieTag: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bone, textAlign: 'center', marginTop: 2 },
     applyBtn: {
         width: PLAY_W,

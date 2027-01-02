@@ -1184,3 +1184,4 @@
 - 2027-01-01 · 349.2 (alias: BS1b) · Every screen is lettered in Grenze and Grenze Gotisch · 20696977..e570c22b (#2622)
 - 2027-01-01 · 349.3 (alias: BS1c) · The map screen is in slate behind the dev switch · b5b254b0..a78be8bc (#2623)
 - 2027-01-02 · 349.5 (alias: BS1e) · Cards wear one slate frame everywhere behind the switch · 15132644..1b9e7872 (#2628)
+- 2027-01-02 · 349.10 (alias: BS1j) · Hazard screens wear slate behind the switch · 7fbfa9bd..62281f4c (#2629)

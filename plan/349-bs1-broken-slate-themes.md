@@ -78,7 +78,7 @@ Each chunk dresses its screens in slate behind the switch, moves any brown it fi
 - **People and story (349.7):** dialogue, quests, cutscenes, the story, travel, rests and night visitors.
 - **Places to spend (349.8):** the village and its counters, the anvil, caches, the labyrinth.
 - **What you carry (349.9):** the satchel as drawing A: the five glass panes and their colours stay, set in a slate panel, with slate filters and the grid on a slate panel. [T to confirm #2] Also Self, the ledger, the deck list and the foes.
-- **The hazard road (349.10):** only its panels, buttons, header and lettering. The board, the road, its marks and its colours do not change; T plans that art next.
+- **The hazard road (349.10):** only its panels, buttons, header, lettering and card frames (the hazard cards get a slate frame only; their red and blue headers, numbers and layout stay. T, 2027-01-02). The board, the road, its marks and its colours do not change; T plans that art next.
 - **Menus and the title (349.11):** the main menu, saves, character select, Settings, sheets and pop-ups. The title screen as drawing A: Doré's wood brighter and warmed to sepia, the wordmark on a tilted slab in two lines, the psalm, and EMBARK as the gold block. Its lift, timing and words stay. [T to confirm #3]
 
 ### The switch-over (349.12)
@@ -117,7 +117,6 @@ T plays with the default and tries each theme on a preview build, and says what 
 - **A8** With the switch on, every people and story screen is in slate.
 - **A9** With the switch on, the village, its counters, the anvil, caches and the labyrinth are in slate.
 - **A10** With the switch on, the satchel matches drawing A, and Self, the ledger, the deck and the foes are in slate.
-- **A11** With the switch on, the hazard screens wear slate panels, buttons and lettering, and the road board is pixel for pixel as before outside them.
 - **A12** With the switch on, the menus and the title match the pictures; EMBARK is the gold block.
 - **A13** A fresh install and an old one with any saved theme both open in Slate on paper; no brass, vellum or old theme is left in the code, the bundle or Settings.
 - **A14** All five themes pass the contrast test, and the four other themes' pictures of map, fight, reward and dialogue are approved baselines.
@@ -135,16 +134,15 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 11 open · 5 closed · next A17
+Measure: 10 open · 6 closed · next A17
 
 - [ ] **349.4** The fight in slate · M · closes A5 · needs — · alias: BS1d
 - [ ] **349.6** Victory, defeat and level up in slate · M · closes A7 · needs — · alias: BS1f
 - [ ] **349.7** People, story and rests in slate · M · closes A8 · needs — · alias: BS1g
 - [ ] **349.8** Village, anvil, caches and labyrinth in slate · M · closes A9 · needs — · alias: BS1h
 - [ ] **349.9** The satchel, Self, ledger, deck and foes in slate · M · closes A10 · needs — · alias: BS1i
-- [ ] **349.10** The hazard screens' panels in slate · S · closes A11 · needs — · alias: BS1j
 - [ ] **349.11** The menus and the title in slate · M · closes A12 · needs — · alias: BS1k
-- [ ] **349.12** Slate goes live and the old looks are deleted · M · closes A13 · needs 349.4, 349.6, 349.7, 349.8, 349.9, 349.10, 349.11 · alias: BS1l
+- [ ] **349.12** Slate goes live and the old looks are deleted · M · closes A13 · needs 349.4, 349.6, 349.7, 349.8, 349.9, 349.11 · alias: BS1l
 - [ ] **349.13** The other four themes, checked on real screens · M · closes A14 · needs 349.12 · alias: BS1m
 - [ ] **349.14** One Theme choice in Settings · S · closes A15 · needs 349.13 · alias: BS1n
 - [ ] **349.15** T tries the themes on a phone (attended) · S · closes A16 · needs 349.14 · alias: BS1o
