@@ -14,6 +14,8 @@
 import React, { useMemo, useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
+import { useSlateInk } from '@/components/people/SlateScene';
+import { SlateNo, SlatePiece, SlateRow, SlateYes } from '@/components/slate';
 import { LABYRINTH_COPY } from '@/state/presenters/labyrinth.engine';
 import type { LabyrinthGateVM, LabyrinthPocketChipVM } from '@/state/presenters/labyrinth.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -29,6 +31,10 @@ interface GateSocketsProps {
 
 export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsProps) {
     const styles = useStyles();
+    const ink = useSlateInk();
+    const slate = ink !== null;
+    // Slate: each socket and word is a small stone in place of its border.
+    const stone = slate ? <SlatePiece piece="k2-tag" scale={0.1} /> : null;
     // Words the player has laid into the open sockets, in order.
     const [laid, setLaid] = useState<string[]>([]);
 
@@ -48,12 +54,13 @@ export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsP
 
     return (
         <View style={styles.wrap} testID="labyrinth-gate">
-            <Text style={styles.riddle}>{gate.riddle}</Text>
+            <Text style={[styles.riddle, ink?.stone.words]}>{gate.riddle}</Text>
 
             <View style={styles.socketRow}>
                 {gate.preConfirmed.map((word, i) => (
-                    <View key={`pre-${i}`} style={[styles.socket, styles.socketConfirmed]}>
-                        <Text style={styles.socketConfirmedText}>{word}</Text>
+                    <View key={`pre-${i}`} style={[styles.socket, styles.socketConfirmed, slate && styles.stoneBox]}>
+                        {stone}
+                        <Text style={[styles.socketConfirmedText, ink?.stone.quiet]}>{word}</Text>
                     </View>
                 ))}
                 {Array.from({ length: openSockets }, (_, i) => {
@@ -62,12 +69,13 @@ export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsP
                         <Pressable
                             key={`open-${i}`}
                             onPress={() => word !== undefined && takeBack(i)}
-                            style={[styles.socket, word !== undefined && styles.socketLaid]}
+                            style={[styles.socket, word !== undefined && styles.socketLaid, slate && styles.stoneBox]}
                             testID={`labyrinth-socket-${i}`}
                             accessibilityRole="button"
                             accessibilityLabel={word ?? LABYRINTH_COPY.socketEmptyA11y}
                         >
-                            <Text style={word !== undefined ? styles.socketLaidText : styles.socketEmptyText}>
+                            {stone}
+                            <Text style={[word !== undefined ? styles.socketLaidText : styles.socketEmptyText, word !== undefined ? ink?.stone.words : ink?.stone.quiet]}>
                                 {word ?? LABYRINTH_COPY.socketEmpty}
                             </Text>
                         </Pressable>
@@ -82,22 +90,32 @@ export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsP
                         <Pressable
                             key={word}
                             onPress={() => !spent && layWord(word)}
-                            style={[styles.chip, spent && styles.chipSpent]}
+                            style={[styles.chip, spent && styles.chipSpent, slate && [styles.stoneBox, styles.solid]]}
                             testID={`labyrinth-gate-chip-${word}`}
                             accessibilityRole="button"
                             accessibilityLabel={word}
                             accessibilityState={{ disabled: spent }}
                         >
-                            <Text style={styles.chipText}>{word}</Text>
+                            {stone}
+                            <Text style={[styles.chipText, spent ? ink?.stone.quiet : ink?.stone.words]}>{word}</Text>
                         </Pressable>
                     );
                 })}
             </View>
 
             {resultLine !== null && (
-                <Text style={styles.resultLine} testID="labyrinth-gate-line">{resultLine}</Text>
+                <Text style={[styles.resultLine, ink?.stone.words]} testID="labyrinth-gate-line">{resultLine}</Text>
             )}
 
+            {slate ? (
+                <View style={styles.buttonRow}>
+                    <SlateNo label={LABYRINTH_COPY.gateClear} onPress={() => setLaid([])} style={styles.half} testID="labyrinth-gate-clear" />
+                    {/* Gold once every socket is filled; before that it is stone and may still be pressed. */}
+                    {laid.length < openSockets
+                        ? <SlateRow label={LABYRINTH_COPY.gateSubmit} onPress={() => onSubmit([...gate.preConfirmed, ...laid])} centred style={styles.half} testID="labyrinth-gate-submit" />
+                        : <SlateYes label={LABYRINTH_COPY.gateSubmit} onPress={() => onSubmit([...gate.preConfirmed, ...laid])} style={styles.half} testID="labyrinth-gate-submit" />}
+                </View>
+            ) : (
             <View style={styles.buttonRow}>
                 <Pressable
                     onPress={() => setLaid([])}
@@ -118,6 +136,7 @@ export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsP
                     <Text style={styles.submitText}>{LABYRINTH_COPY.gateSubmit}</Text>
                 </Pressable>
             </View>
+            )}
         </View>
     );
 }
@@ -126,6 +145,10 @@ const useStyles = makeStyles((AXM) => ({
     wrap: {
         padding: 14,
     },
+    // Keeps the border's width with its colour gone, so nothing moves.
+    stoneBox: { borderColor: 'transparent', backgroundColor: 'transparent', minHeight: 36, justifyContent: 'center' },
+    solid: { opacity: 1 },
+    half: { flex: 1 },
     riddle: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
         fontSize: 16,

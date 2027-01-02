@@ -21,7 +21,9 @@ import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
+import { useSlateInk } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlatePanel, SlatePiece, SlateRow, SlateText } from '@/components/slate';
 import { ShopCarousel } from '@/components/village/ShopCarousel';
 import { VillageCounterFrame } from '@/components/village/VillageCounterFrame';
 import { useVillageCounter } from '@/components/village/useVillageCounter';
@@ -49,6 +51,7 @@ import { cardLane } from '@/state/presenters/lane-set.engine';
 import type { VillageCounterResult } from '@/state/village/store-actions';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useTheme } from '@/theme/slate';
 
 /** Size for a ware's description line on this screen (the inn's uppercase mono). */
 const DESC_FONT_SIZE = 14;
@@ -79,6 +82,9 @@ export default function VillageShopScreen() {
     const [chosenSide, setChosenSide] = useState<ShopSide>('cards');
     const [cardIndex, setCardIndex] = useState(0);
     const [gearIndex, setGearIndex] = useState(0);
+    const ink = useSlateInk();
+    const slate = ink !== null;
+    const { gold } = useTheme();
 
     /** Words a counter's result: what it cost, or why it was refused. */
     const report = (what: string, result: VillageCounterResult) => {
@@ -128,10 +134,26 @@ export default function VillageShopScreen() {
                     accessibilityLabel="Keep every card"
                     onPress={() => setRemoving(false)}
                     testID="village-remove-cancel"
+                    slate="no"
                 />
             )}
             keeperExtra={removal && !picking && (
                 <>
+                    {slate ? (
+                        <SlateRow
+                            label={VILLAGE_REMOVE_LABEL}
+                            detail={`${removal.price} SHILLINGS`}
+                            detailTestID="village-remove-price"
+                            accessibilityLabel={
+                                removal.enabled
+                                    ? `Remove a card for ${removal.price} shillings`
+                                    : `Card removal unavailable: ${removal.refusal}`
+                            }
+                            disabled={!removal.enabled}
+                            onPress={() => setRemoving(true)}
+                            testID="village-remove"
+                        />
+                    ) : (
                     <Pressable
                         accessibilityRole="button"
                         accessibilityLabel={
@@ -153,18 +175,19 @@ export default function VillageShopScreen() {
                             {removal.price} SHILLINGS
                         </Text>
                     </Pressable>
+                    )}
                     {removal.refusal !== null && (
-                        <Text style={styles.refusal} testID="village-remove-refusal">{removal.refusal}</Text>
+                        <Text style={[styles.refusal, ink?.ground.quiet]} testID="village-remove-refusal">{removal.refusal}</Text>
                     )}
                 </>
             )}
         >
             {note !== null && (
-                <Text style={styles.note} testID="village-note">{note}</Text>
+                <Text style={[styles.note, ink?.ground.words]} testID="village-note">{note}</Text>
             )}
 
             <View style={styles.sideRow}>
-                <Text style={styles.sectionLabel} testID="village-shop-section">
+                <Text style={[styles.sectionLabel, ink?.ground.quiet]} testID="village-shop-section">
                     {picking ? VILLAGE_REMOVE_LABEL : side === 'cards' ? VILLAGE_CARD_SHOP_LABEL : VILLAGE_EQUIPMENT_LABEL}
                 </Text>
                 {!picking && hasCards && hasGear && (
@@ -174,12 +197,18 @@ export default function VillageShopScreen() {
                             side === 'cards' ? `${VILLAGE_SHOP_GEAR_LABEL}: show the weapons and armor` : `${VILLAGE_SHOP_CARDS_LABEL}: show the cards`
                         }
                         onPress={() => setChosenSide(side === 'cards' ? 'gear' : 'cards')}
-                        style={styles.toggle}
+                        style={slate ? styles.toggleStone : styles.toggle}
                         testID="village-shop-toggle"
                     >
-                        <Text style={[styles.toggleHalf, side === 'cards' && styles.toggleOn]}>{VILLAGE_SHOP_CARDS_LABEL}</Text>
-                        <Text style={styles.toggleSlash}> / </Text>
-                        <Text style={[styles.toggleHalf, side === 'gear' && styles.toggleOn]}>{VILLAGE_SHOP_GEAR_LABEL}</Text>
+                        {slate && <SlatePiece piece="k2-tag" scale={0.12} />}
+                        {/* The side that is up wears the gold line: "you are here". */}
+                        <View style={slate && [styles.toggleLine, { borderBottomColor: side === 'cards' ? gold.fill : 'transparent' }]}>
+                            <Text style={[styles.toggleHalf, side === 'cards' && styles.toggleOn, ink?.stone.words]}>{VILLAGE_SHOP_CARDS_LABEL}</Text>
+                        </View>
+                        <Text style={[styles.toggleSlash, ink?.stone.quiet]}> / </Text>
+                        <View style={slate && [styles.toggleLine, { borderBottomColor: side === 'gear' ? gold.fill : 'transparent' }]}>
+                            <Text style={[styles.toggleHalf, side === 'gear' && styles.toggleOn, ink?.stone.words]}>{VILLAGE_SHOP_GEAR_LABEL}</Text>
+                        </View>
                     </Pressable>
                 )}
             </View>
@@ -203,8 +232,12 @@ export default function VillageShopScreen() {
                         testIDPrev="village-shop-peek-prev"
                         testIDNext="village-shop-peek-next"
                     />
+                    {slate && !card.sold && (
+                        <SlateText role="count" size={16} style={styles.slatePrice} testID={`village-card-${card.cardId}-price`}>{`${card.price} SHILLINGS`}</SlateText>
+                    )}
                     <BrassButton
                         label={card.sold ? VILLAGE_CARD_SOLD_LABEL : VILLAGE_CARD_BUY_LABEL}
+                        slate="yes"
                         detail={card.sold ? undefined : `${card.price} SHILLINGS`}
                         disabled={!card.enabled}
                         onPress={() => report(`Bought ${card.name}`, actions.buyVillageCard(card.cardId))}
@@ -214,12 +247,12 @@ export default function VillageShopScreen() {
                                 ? `Buy ${card.name} for ${card.price} shillings`
                                 : `${card.name} unavailable: ${card.refusal ?? VILLAGE_CARD_SOLD_LABEL}`
                         }
-                        style={styles.buy}
+                        style={slate ? undefined : styles.buy}
                         testID={`village-card-${card.cardId}-buy`}
                         testIDDetail={`village-card-${card.cardId}-price`}
                     />
                     {card.refusal !== null && !card.sold && (
-                        <Text style={styles.refusal} testID={`village-card-${card.cardId}-refusal`}>{card.refusal}</Text>
+                        <Text style={[styles.refusal, ink?.ground.quiet]} testID={`village-card-${card.cardId}-refusal`}>{card.refusal}</Text>
                     )}
                 </View>
             )}
@@ -231,19 +264,19 @@ export default function VillageShopScreen() {
                         index={gearAt}
                         onIndex={setGearIndex}
                         renderMain={(w, h) => (
-                            <View style={[styles.gearPanel, { width: w, height: h }]} testID={`village-equipment-${piece.pieceId}-panel`}>
-                                <ItemGlyph category="equipment" sub={piece.sub} itemId={piece.pieceId} size={GEAR_GLYPH_MAIN} />
-                                <Text style={styles.gearName}>{piece.name}</Text>
-                                <Text style={styles.wareDesc}>{piece.sub}</Text>
+                            <GearBox slate={slate} width={w} height={h} testID={`village-equipment-${piece.pieceId}-panel`}>
+                                <ItemGlyph category="equipment" sub={piece.sub} itemId={piece.pieceId} size={GEAR_GLYPH_MAIN} ink={ink?.stone.words.color} />
+                                <Text style={[styles.gearName, ink?.stone.title]}>{piece.name}</Text>
+                                <Text style={[styles.wareDesc, ink?.stone.quiet]}>{piece.sub}</Text>
                                 {piece.effect !== null && (
-                                    <Text style={styles.wareEffect} testID={`village-equipment-${piece.pieceId}-effect`}>{piece.effect}</Text>
+                                    <Text style={[styles.wareEffect, ink?.stone.words]} testID={`village-equipment-${piece.pieceId}-effect`}>{piece.effect}</Text>
                                 )}
-                            </View>
+                            </GearBox>
                         )}
                         renderPeek={(i, w, h) => (
-                            <View style={[styles.gearPanel, { width: w, height: h }]}>
-                                <ItemGlyph category="equipment" sub={gear[i]!.sub} itemId={gear[i]!.pieceId} size={GEAR_GLYPH_PEEK} />
-                            </View>
+                            <GearBox slate={slate} width={w} height={h}>
+                                <ItemGlyph category="equipment" sub={gear[i]!.sub} itemId={gear[i]!.pieceId} size={GEAR_GLYPH_PEEK} ink={ink?.stone.words.color} />
+                            </GearBox>
                         )}
                         counterText={villageShopPosition(gearAt, gear.length)}
                         testIDStage="village-gear-stage"
@@ -251,8 +284,12 @@ export default function VillageShopScreen() {
                         testIDPrev="village-gear-peek-prev"
                         testIDNext="village-gear-peek-next"
                     />
+                    {slate && !piece.sold && (
+                        <SlateText role="count" size={16} style={styles.slatePrice} testID={`village-equipment-${piece.pieceId}-price`}>{`${piece.price} SHILLINGS`}</SlateText>
+                    )}
                     <BrassButton
                         label={piece.sold ? VILLAGE_CARD_SOLD_LABEL : VILLAGE_CARD_BUY_LABEL}
+                        slate="yes"
                         detail={piece.sold ? undefined : `${piece.price} SHILLINGS`}
                         disabled={!piece.enabled}
                         onPress={() => report(`Bought ${piece.name}`, actions.buyVillageEquipment(piece.pieceId))}
@@ -262,23 +299,35 @@ export default function VillageShopScreen() {
                                 ? `Buy ${piece.name} for ${piece.price} shillings`
                                 : `${piece.name} unavailable: ${piece.refusal ?? VILLAGE_CARD_SOLD_LABEL}`
                         }
-                        style={styles.buy}
+                        style={slate ? undefined : styles.buy}
                         testID={`village-equipment-${piece.pieceId}`}
                         testIDDetail={`village-equipment-${piece.pieceId}-price`}
                     />
                     {piece.refusal !== null && !piece.sold && (
-                        <Text style={styles.refusal} testID={`village-equipment-${piece.pieceId}-refusal`}>{piece.refusal}</Text>
+                        <Text style={[styles.refusal, ink?.ground.quiet]} testID={`village-equipment-${piece.pieceId}-refusal`}>{piece.refusal}</Text>
                     )}
                 </View>
             )}
 
             {picking && (
                 <View testID="village-remove-sheet">
-                    <Text style={styles.priceHint} testID="village-remove-next">
+                    <Text style={[styles.priceHint, ink?.ground.words]} testID="village-remove-next">
                         {villageRemovePriceLine(picking.price, picking.nextPrice)}
                     </Text>
-                    <Text style={styles.emptyNote}>{VILLAGE_REMOVE_PICK_HINT}</Text>
-                    {picking.cards.map(c => (
+                    <Text style={[styles.emptyNote, ink?.ground.quiet]}>{VILLAGE_REMOVE_PICK_HINT}</Text>
+                    {picking.cards.map(c => slate ? (
+                        <SlateRow
+                            key={c.cardId}
+                            label={`${c.name}${c.count > 1 ? ` ×${c.count}` : ''}`}
+                            accessibilityLabel={`Remove ${c.name} from the deck`}
+                            onPress={() => {
+                                setRemoving(false);
+                                report(`Removed ${c.name}`, actions.removeVillageCard(c.cardId));
+                            }}
+                            style={styles.removeStone}
+                            testID={`village-remove-card-${c.cardId}`}
+                        />
+                    ) : (
                         <TouchableOpacity
                             key={c.cardId}
                             accessibilityRole="button"
@@ -299,6 +348,20 @@ export default function VillageShopScreen() {
             )}
         </VillageCounterFrame>
     );
+}
+
+/** A weapon or armor on show: the old bordered box, or a stone in slate. */
+function GearBox({ slate, width, height, testID, children }: {
+    slate: boolean;
+    width: number;
+    height: number;
+    testID?: string;
+    children: React.ReactNode;
+}) {
+    const styles = useStyles();
+    const size = { width, height };
+    if (slate) return <SlatePanel style={[styles.gearStone, size]} testID={testID}>{children}</SlatePanel>;
+    return <View style={[styles.gearPanel, size]} testID={testID}>{children}</View>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -324,6 +387,11 @@ const useStyles = makeStyles((AXM) => ({
     // Half off the card's right edge and never under its foot, which the carousel clips.
     cardSeal: { position: 'absolute', right: -CARD_SEAL / 2, bottom: 2 },
     buy: { marginTop: 4 },
+    slatePrice: { textAlign: 'center', marginTop: 4, marginBottom: 6 },
+    toggleStone: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingVertical: 6, paddingHorizontal: 14 },
+    toggleLine: { borderBottomWidth: 3 },
+    removeStone: { marginBottom: 4 },
+    gearStone: { alignItems: 'center', justifyContent: 'center', gap: 4, paddingHorizontal: 14, paddingTop: 12, paddingBottom: 16 },
     // A refused counter names its reason under it, in the inn's reason voice
     // (`/rest` `offerReason`): shown, never hidden.
     refusal: {

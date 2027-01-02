@@ -15,7 +15,9 @@ import React, { useState } from 'react';
 import { Text, View } from 'react-native';
 
 import { BrassButton } from '@/components/experience/BrassButton';
+import { useSlateInk } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlateText } from '@/components/slate';
 import { VillageCounterFrame } from '@/components/village/VillageCounterFrame';
 import { useVillageCounter } from '@/components/village/useVillageCounter';
 import { useGameActions } from '@/state/GameStoreProvider';
@@ -38,6 +40,8 @@ export default function VillageRestScreen() {
     const actions = useGameActions();
     const [note, setNote] = useState<string | null>(null);
     const [scarMended, setScarMended] = useState(false);
+    const ink = useSlateInk();
+    const slate = ink !== null;
 
     if (!vm.active) {
         return (
@@ -62,8 +66,12 @@ export default function VillageRestScreen() {
         >
             {rest && (
                 <View style={styles.offer} testID="village-rest-offer">
-                    <Text style={styles.effect} testID="village-rest-effect">{rest.effect}</Text>
-                    <Text style={styles.desc} testID="village-rest-desc">{vm.keepers.rest}</Text>
+                    <Text style={[styles.effect, ink?.ground.words]} testID="village-rest-effect">{rest.effect}</Text>
+                    <Text style={[styles.desc, ink?.ground.quiet]} testID="village-rest-desc">{vm.keepers.rest}</Text>
+                    {/* The gold answer draws its words alone, so the price stands over it. */}
+                    {slate && (
+                        <SlateText role="count" size={16} style={styles.slatePrice} testID="village-rest-price">{`${rest.price} SHILLINGS`}</SlateText>
+                    )}
                     <BrassButton
                         label={VILLAGE_REST_BUY_LABEL}
                         detail={`${rest.price} SHILLINGS`}
@@ -83,13 +91,14 @@ export default function VillageRestScreen() {
                         }
                         testID="village-rest"
                         testIDDetail="village-rest-price"
-                        style={styles.buy}
+                        style={slate ? undefined : styles.buy}
+                        slate="yes"
                     />
                     {rest.refusal !== null && (
-                        <Text style={styles.refusal} testID="village-rest-refusal">{rest.refusal}</Text>
+                        <Text style={[styles.refusal, ink?.ground.quiet]} testID="village-rest-refusal">{rest.refusal}</Text>
                     )}
-                    {note !== null && <Text style={styles.note} testID="village-note">{note}</Text>}
-                    {scarMended && <Text style={styles.note} testID="village-rest-mended">{VILLAGE_SCAR_MENDED_LINE}</Text>}
+                    {note !== null && <Text style={[styles.note, ink?.ground.words]} testID="village-note">{note}</Text>}
+                    {scarMended && <Text style={[styles.note, ink?.ground.words]} testID="village-rest-mended">{VILLAGE_SCAR_MENDED_LINE}</Text>}
                 </View>
             )}
         </VillageCounterFrame>
@@ -115,6 +124,7 @@ const useStyles = makeStyles((AXM) => ({
         textTransform: 'uppercase',
     },
     buy: { marginTop: 18 },
+    slatePrice: { textAlign: 'center', marginTop: 18, marginBottom: 6 },
     // A refused rest names its reason under the plate, in the inn's reason voice.
     refusal: {
         fontFamily: TYPE_ROLES.narration.fontFamily,

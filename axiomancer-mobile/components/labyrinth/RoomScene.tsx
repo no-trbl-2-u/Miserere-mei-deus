@@ -32,9 +32,12 @@ import {
     LABYRINTH_SCENE_BACKDROPS,
     LABYRINTH_SEALED_DOOR,
 } from '@/assets/images/labyrinth';
+import { useSlateInk } from '@/components/people/SlateScene';
+import { SlateLight, SlateMarker, SlatePiece } from '@/components/slate';
 import type { LabyrinthDoorVM, LabyrinthPoiVM } from '@/state/presenters/labyrinth.engine';
 import { TYPE_ROLES, rnd } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useGround } from '@/theme/slate';
 
 interface RoomSceneProps {
     nodeId: string;
@@ -67,6 +70,8 @@ function PoiNode({
 }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const ink = useSlateInk();
+    const ground = useGround('other');
     const pulse = useSharedValue(1);
 
     useEffect(() => {
@@ -96,10 +101,20 @@ function PoiNode({
             accessibilityRole="button"
             accessibilityLabel={poi.label}
         >
-            <Animated.View style={[styles.poiDot, pulseStyle, poi.inspected && { borderColor: AXM.ash }]}>
-                <View style={[styles.poiCore, poi.inspected && { backgroundColor: AXM.ash }]} />
-            </Animated.View>
-            <Text style={[styles.poiLabel, poi.inspected && { color: AXM.ash }]} numberOfLines={2}>
+            {ink ? (
+                // Gold while it still waits to be tapped, plain stone once read.
+                <Animated.View style={pulseStyle}>
+                    <SlateMarker size={32} gold={!poi.inspected} testID={`labyrinth-poi-${poi.id}-marker`} />
+                </Animated.View>
+            ) : (
+                <Animated.View style={[styles.poiDot, pulseStyle, poi.inspected && { borderColor: AXM.ash }]}>
+                    <View style={[styles.poiCore, poi.inspected && { backgroundColor: AXM.ash }]} />
+                </Animated.View>
+            )}
+            <Text
+                style={[styles.poiLabel, poi.inspected && { color: AXM.ash }, ink && [{ backgroundColor: ground }, poi.inspected ? ink.ground.quiet : ink.ground.words]]}
+                numberOfLines={2}
+            >
                 {poi.label}
             </Text>
         </Pressable>
@@ -117,6 +132,13 @@ export function RoomScene({
 }: RoomSceneProps) {
     const AXM = usePalette();
     const styles = useStyles();
+    const ink = useSlateInk();
+    const slate = ink !== null;
+    const ground = useGround('other');
+    // Slate: no vellum. The procedural room is drawn on the ground in its inks.
+    const paper = slate ? ground : AXM.parchment;
+    const line = ink?.ground.quiet.color ?? AXM.bg;
+    const wall = slate ? <SlatePiece piece="k2-tag" scale={0.1} /> : null;
     const seed = sceneSeed(nodeId);
     const backdrop = LABYRINTH_SCENE_BACKDROPS[nodeId] ?? null;
     const doorImage = LABYRINTH_DOOR_IMAGES[nodeId] ?? null;
@@ -146,10 +168,14 @@ export function RoomScene({
     });
 
     return (
-        <View style={styles.canvas} testID="labyrinth-room-scene">
+        <View style={[styles.canvas, slate && [styles.canvasSlate, { backgroundColor: paper }]]} testID="labyrinth-room-scene">
             {/* ── Backdrop: authored art when present, procedural ink otherwise ── */}
             {backdrop ? (
-                <Image accessible={false} importantForAccessibility="no" source={backdrop} style={styles.backdrop} contentFit="cover" />
+                <>
+                    <Image accessible={false} importantForAccessibility="no" source={backdrop} style={styles.backdrop} contentFit="cover" />
+                    {/* Straight beside the art it colours; the doors and marks come after. */}
+                    {slate && <SlateLight screen="other" testID="labyrinth-room-light" />}
+                </>
             ) : (
                 <Svg
                     viewBox="0 0 360 640"
@@ -158,12 +184,12 @@ export function RoomScene({
                     pointerEvents="none"
                 >
                     {/* Parchment field */}
-                    <Rect x={0} y={0} width={360} height={640} fill={AXM.parchment} />
+                    <Rect x={0} y={0} width={360} height={640} fill={paper} />
                     {/* Ink vignette frame */}
-                    <Rect x={4} y={4} width={352} height={632} fill="none" stroke={AXM.bg} strokeWidth={3} />
+                    <Rect x={4} y={4} width={352} height={632} fill="none" stroke={line} strokeWidth={3} />
                     {/* Back wall + floor line */}
-                    <Line x1={0} y1={300} x2={360} y2={300} stroke={AXM.bg} strokeWidth={1.5} />
-                    <Path d="M0 640 L60 300 M360 640 L300 300" stroke={AXM.bg} strokeWidth={1} opacity={0.6} />
+                    <Line x1={0} y1={300} x2={360} y2={300} stroke={line} strokeWidth={1.5} />
+                    <Path d="M0 640 L60 300 M360 640 L300 300" stroke={line} strokeWidth={1} opacity={0.6} />
                     {/* Cross-hatch ceiling shade */}
                     {Array.from({ length: 14 }, (_, i) => (
                         <Line
@@ -172,7 +198,7 @@ export function RoomScene({
                             y1={0}
                             x2={i * 28 + 20}
                             y2={40 + rnd(i, seed) * 26}
-                            stroke={AXM.bg}
+                            stroke={line}
                             strokeWidth={0.7}
                             opacity={0.35}
                         />
@@ -185,7 +211,7 @@ export function RoomScene({
                             y1={340 + i * 44}
                             x2={336 - rnd(i + 50, seed) * 50}
                             y2={340 + i * 44}
-                            stroke={AXM.bg}
+                            stroke={line}
                             strokeWidth={0.6}
                             opacity={0.3}
                         />
@@ -196,7 +222,7 @@ export function RoomScene({
                         cy={460 + rnd(8, seed) * 120}
                         r={4 + rnd(9, seed) * 7}
                         fill="none"
-                        stroke={AXM.bg}
+                        stroke={line}
                         strokeWidth={1}
                         opacity={0.5}
                     />
@@ -204,8 +230,9 @@ export function RoomScene({
             )}
 
             {/* ── Room display number (the book's corner numeral) ── */}
-            <View style={styles.displayBadge} pointerEvents="none">
-                <Text style={styles.displayText}>{display}</Text>
+            <View style={[styles.displayBadge, slate && styles.stoneBox]} pointerEvents="none">
+                {wall}
+                <Text style={[styles.displayText, ink?.stone.title]}>{display}</Text>
             </View>
 
             {/* ── Door POIs on the back wall ── */}
@@ -218,8 +245,9 @@ export function RoomScene({
                     accessibilityRole="button"
                     accessibilityLabel={`Door ${door.display}${door.gated ? `, ${sealedLabel}` : ''}`}
                 >
-                    <View style={styles.plaque}>
-                        <Text style={styles.plaqueText}>{door.display}</Text>
+                    <View style={[styles.plaque, slate && styles.stoneBox]}>
+                        {wall}
+                        <Text style={[styles.plaqueText, ink?.stone.words]}>{door.display}</Text>
                     </View>
                     {doorImage ? (
                         <View style={styles.doorImageBox}>
@@ -232,12 +260,12 @@ export function RoomScene({
                                 contentFit="contain"
                                 contentPosition="bottom center"
                             />
-                            {door.gated && <Text style={styles.sealedText}>{sealedLabel}</Text>}
+                            {door.gated && <Text style={[styles.sealedText, ink && [{ backgroundColor: ground }, ink.ground.words]]}>{sealedLabel}</Text>}
                         </View>
                     ) : (
-                        <View style={[styles.doorArch, door.gated && styles.doorArchGated]}>
-                            <View style={styles.doorPanel} />
-                            {door.gated && <Text style={styles.sealedText}>{sealedLabel}</Text>}
+                        <View style={[styles.doorArch, door.gated && styles.doorArchGated, ink && { backgroundColor: paper, borderColor: line }]}>
+                            <View style={[styles.doorPanel, ink && { borderColor: line }]} />
+                            {door.gated && <Text style={[styles.sealedText, ink && [{ backgroundColor: ground }, ink.ground.words]]}>{sealedLabel}</Text>}
                         </View>
                     )}
                 </Pressable>
@@ -266,6 +294,9 @@ const useStyles = makeStyles((AXM) => ({
         borderColor: AXM.ash,
         overflow: 'hidden',
     },
+    // Keeps the frame's width with its colour gone, so nothing moves.
+    canvasSlate: { borderColor: 'transparent' },
+    stoneBox: { borderColor: 'transparent', backgroundColor: 'transparent', paddingHorizontal: 12 },
     backdrop: {
         position: 'absolute',
         top: 0,

@@ -20,11 +20,13 @@ import {
     BENCH_DIE_COL, BENCH_FACE_GAP, BENCH_ROW_PAD, BENCH_STRIP_H, type BenchLayout,
 } from '@/components/blacksmith/bench-layout';
 import { SmithDie } from '@/components/blacksmith/SmithDie';
+import { useSlateInk } from '@/components/people/SlateScene';
 import type { DieGearColor } from '@mechanics';
 import type { BlacksmithDieVM, BlacksmithFaceKind, BlacksmithTradeVM } from '@/state/presenters/blacksmith.engine';
 import { STANCE_COLORS } from '@/state/presenters/combat-encounter.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useGround, useInks, useTheme } from '@/theme/slate';
 
 /** How long a face just honed ignores a touch, in milliseconds. */
 export const HONE_REST_MS = 500;
@@ -38,6 +40,10 @@ const hueOf = (color: DieGearColor): string => STANCE_COLORS[color] ?? HUE.fallb
 function Trade({ trade }: { trade: BlacksmithTradeVM }) {
     const styles = useStyles();
     const AXM = usePalette();
+    const ink = useSlateInk();
+    // Slate: the price turns the theme's red when the purse is short.
+    const short = useTheme().bars.foe;
+    const priceInk = ink && (trade.short ? { color: short } : ink.ground.words);
     const [from, to]: readonly [BlacksmithFaceKind, BlacksmithFaceKind] = trade.verb === 'hone'
         ? ['MISS', 'MANA']
         : ['MANA', 'BOON'];
@@ -49,15 +55,15 @@ function Trade({ trade }: { trade: BlacksmithTradeVM }) {
             testID={`blacksmith-trade-${trade.verb}`}
         >
             <FaceArt kind={from} color={HUE.dieHeart} size={STRIP_FACE} />
-            <Text style={styles.arrow}>→</Text>
+            <Text style={[styles.arrow, ink?.ground.words]}>→</Text>
             <FaceArt kind={to} color={HUE.dieHeart} size={STRIP_FACE} />
             <Text
-                style={[styles.price, trade.short && styles.priceShort]}
+                style={[styles.price, trade.short && styles.priceShort, priceInk]}
                 testID={`blacksmith-trade-${trade.verb}-price`}
             >
                 {trade.price}
             </Text>
-            <AxmIcon name="action-coin" size={14} color={trade.short ? AXM.blood : AXM.sulfur} />
+            <AxmIcon name="action-coin" size={14} color={priceInk?.color ?? (trade.short ? AXM.blood : AXM.sulfur)} />
         </View>
     );
 }
@@ -65,11 +71,15 @@ function Trade({ trade }: { trade: BlacksmithTradeVM }) {
 /** The holes a die's BOON faces fill. */
 function Holes({ die }: { die: BlacksmithDieVM }) {
     const styles = useStyles();
+    const ink = useSlateInk();
+    const ground = useGround('people');
+    const line = useInks('ground').quiet;
+    const holeStone = ink && { borderColor: line, backgroundColor: ground };
     return (
         <View style={styles.holes} accessible accessibilityLabel={die.holesA11y} testID={`blacksmith-die-${die.color}-holes`}>
             {Array.from({ length: die.holes }, (_, i) => (
-                <View key={i} style={styles.hole} testID={`blacksmith-die-${die.color}-hole-${i}`}>
-                    {i < die.filled && <Text style={styles.holeFill}>✦</Text>}
+                <View key={i} style={[styles.hole, holeStone]} testID={`blacksmith-die-${die.color}-hole-${i}`}>
+                    {i < die.filled && <Text style={[styles.holeFill, ink?.ground.words]}>✦</Text>}
                 </View>
             ))}
         </View>
@@ -100,13 +110,18 @@ export function SmithBench({ dice, trades, layout, onWork, onExplain }: SmithBen
         onWork(die.color, place, verb);
     };
 
+    // Slate has no bench wood: the rows stand on the ground between thin rules.
+    const slate = useSlateInk() !== null;
+    const rule = useInks('ground').line;
+    const bare = slate && { backgroundColor: 'transparent', borderColor: rule };
+
     return (
-        <View style={styles.bench} testID="blacksmith-bench">
-            <View style={styles.strip} testID="blacksmith-strip">
+        <View style={[styles.bench, bare]} testID="blacksmith-bench">
+            <View style={[styles.strip, bare]} testID="blacksmith-strip">
                 {trades.map((trade) => <Trade key={trade.verb} trade={trade} />)}
             </View>
             {dice.map((die) => (
-                <View key={die.color} style={[styles.row, { height: layout.row }]} testID={`blacksmith-die-${die.color}`}>
+                <View key={die.color} style={[styles.row, { height: layout.row }, slate && { borderColor: rule }]} testID={`blacksmith-die-${die.color}`}>
                     <View style={styles.die}>
                         <SmithDie color={die.color} size={34} testID={`blacksmith-die-${die.color}-cube`} />
                     </View>

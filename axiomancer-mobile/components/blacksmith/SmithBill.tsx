@@ -22,10 +22,13 @@ import { BrassPlate } from '@/components/blacksmith/BrassPlate';
 import { SmithDie } from '@/components/blacksmith/SmithDie';
 import { AxmIcon } from '@/components/icons/AxmIcon';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
+import { useSlateInk } from '@/components/people/SlateScene';
+import { SlatePanel } from '@/components/slate';
 import { Image } from '@/lib/platform/image';
 import type { BlacksmithBillLineVM, BlacksmithBillVM } from '@/state/presenters/blacksmith.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useGround } from '@/theme/slate';
 
 /** The least a finger needs, in points: a line's height and its cross's width. */
 const TOUCH = 44;
@@ -33,17 +36,21 @@ const TOUCH = 44;
 /** What the line is about, at its left end: the die, the card's painting or the iron. */
 function LineMark({ line, where }: { line: BlacksmithBillLineVM; where: 'line' | 'row' }) {
     const styles = useStyles();
+    const ink = useSlateInk();
     if (line.color !== null) return <SmithDie color={line.color} size={17} testID={`blacksmith-bill-${where}-die-${line.color}`} />;
     if (line.cardId !== null) {
-        return <Image accessible={false} source={cardArtFor(line.cardId)} style={styles.cardArt} contentFit="cover" transition={0} />;
+        return <Image accessible={false} source={cardArtFor(line.cardId)} style={[styles.cardArt, ink && styles.clearEdge]} contentFit="cover" transition={0} />;
     }
-    return <ItemGlyph category="equipment" sub="Weapon" itemId={line.pieceId ?? undefined} size={24} />;
+    return <ItemGlyph category="equipment" sub="Weapon" itemId={line.pieceId ?? undefined} size={24} ink={ink?.stone.words.color} />;
 }
 
 function Cross({ small = false }: { small?: boolean }) {
     const styles = useStyles();
+    const slate = useSlateInk() !== null;
+    const ground = useGround('people');
+    // On stone the red cross stands on the dark ground, where it can be seen.
     return (
-        <View style={[styles.cross, small && styles.crossSmall]}>
+        <View style={[styles.cross, small && styles.crossSmall, slate && [styles.clearEdge, { backgroundColor: ground }]]}>
             <Text style={[styles.crossText, small && styles.crossTextSmall]}>✕</Text>
         </View>
     );
@@ -52,13 +59,14 @@ function Cross({ small = false }: { small?: boolean }) {
 function BillLine({ line, onUndo }: { line: BlacksmithBillLineVM; onUndo: () => void }) {
     const styles = useStyles();
     const AXM = usePalette();
+    const ink = useSlateInk();
     return (
         <View style={styles.line} testID={`blacksmith-bill-line-${line.id}`}>
             <View style={styles.what} accessible accessibilityLabel={line.a11yLabel}>
                 <View style={styles.mark}><LineMark line={line} where="line" /></View>
-                <Text style={styles.text}>{line.text}</Text>
-                <Text style={styles.cost} testID={`blacksmith-bill-cost-${line.id}`}>{line.cost}</Text>
-                <AxmIcon name="action-coin" size={13} color={AXM.sulfur} />
+                <Text style={[styles.text, ink?.stone.words]}>{line.text}</Text>
+                <Text style={[styles.cost, ink?.stone.words]} testID={`blacksmith-bill-cost-${line.id}`}>{line.cost}</Text>
+                <AxmIcon name="action-coin" size={13} color={ink?.stone.words.color ?? AXM.sulfur} />
             </View>
             <Pressable
                 accessibilityRole="button"
@@ -76,6 +84,7 @@ function BillLine({ line, onUndo }: { line: BlacksmithBillLineVM; onUndo: () => 
 /** One line folded: its mark and its count, with the cross on its corner. The whole of it is the cross's touch. */
 function FoldedLine({ line, onUndo }: { line: BlacksmithBillLineVM; onUndo: () => void }) {
     const styles = useStyles();
+    const ink = useSlateInk();
     return (
         <Pressable
             accessibilityRole="button"
@@ -85,7 +94,7 @@ function FoldedLine({ line, onUndo }: { line: BlacksmithBillLineVM; onUndo: () =
             testID={`blacksmith-undo-${line.id}`}
         >
             <LineMark line={line} where="row" />
-            {line.count !== '' && <Text style={styles.count} testID={`blacksmith-bill-count-${line.id}`}>{line.count}</Text>}
+            {line.count !== '' && <Text style={[styles.count, ink?.stone.words]} testID={`blacksmith-bill-count-${line.id}`}>{line.count}</Text>}
             <View style={styles.badge}><Cross small /></View>
         </Pressable>
     );
@@ -96,13 +105,13 @@ type OnUndo = (line: BlacksmithBillLineVM['id']) => void;
 /** The bill opened: one line for each thing, whole. */
 export function SmithBillLines({ bill, onUndo }: { bill: BlacksmithBillVM; onUndo: OnUndo }) {
     const styles = useStyles();
-    return (
-        <View style={styles.bill} testID="blacksmith-bill">
-            {bill.lines.map((line) => (
-                <BillLine key={line.id} line={line} onUndo={() => onUndo(line.id)} />
-            ))}
-        </View>
-    );
+    const slate = useSlateInk() !== null;
+    const lines = bill.lines.map((line) => (
+        <BillLine key={line.id} line={line} onUndo={() => onUndo(line.id)} />
+    ));
+    return slate
+        ? <SlatePanel style={styles.billStone} testID="blacksmith-bill">{lines}</SlatePanel>
+        : <View style={styles.bill} testID="blacksmith-bill">{lines}</View>;
 }
 
 export interface SmithFootProps {
@@ -117,9 +126,10 @@ export function SmithFoot({ bill, open, onToggle, onUndo, onSettle }: SmithFootP
     const styles = useStyles();
     const AXM = usePalette();
     const empty = bill.lines.length === 0;
-    return (
-        <View testID="blacksmith-foot">
-            <View style={styles.row} testID="blacksmith-bill-row">
+    const ink = useSlateInk();
+    const slate = ink !== null;
+    const row = (
+        <>
                 {!open && bill.lines.map((line) => (
                     <FoldedLine key={line.id} line={line} onUndo={() => onUndo(line.id)} />
                 ))}
@@ -134,18 +144,26 @@ export function SmithFoot({ bill, open, onToggle, onUndo, onSettle }: SmithFootP
                 >
                     {!empty && (
                         <>
-                            <Text style={styles.cost} testID="blacksmith-bill-total">{bill.total}</Text>
-                            <AxmIcon name="action-coin" size={14} color={AXM.sulfur} />
+                            <Text style={[styles.cost, ink?.stone.words]} testID="blacksmith-bill-total">{bill.total}</Text>
+                            <AxmIcon name="action-coin" size={14} color={ink?.stone.words.color ?? AXM.sulfur} />
                         </>
                     )}
-                    <Text style={styles.chevron}>{open ? '⌄' : '⌃'}</Text>
+                    <Text style={[styles.chevron, ink?.stone.words]}>{open ? '⌄' : '⌃'}</Text>
                 </Pressable>
-            </View>
+        </>
+    );
+    return (
+        <View testID="blacksmith-foot">
+            {slate
+                ? <SlatePanel style={styles.rowStone} testID="blacksmith-bill-row">{row}</SlatePanel>
+                : <View style={styles.row} testID="blacksmith-bill-row">{row}</View>}
             <BrassPlate
                 accessibilityLabel={bill.buttonA11y}
                 label={bill.buttonLabel}
                 onPress={onSettle}
                 testID="blacksmith-settle"
+                // With nothing bought the one button only walks away.
+                slate={empty ? 'no' : 'yes'}
             />
         </View>
     );
@@ -169,6 +187,9 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: AXM.panelBg,
         marginBottom: 8,
     },
+    billStone: { paddingLeft: 14, paddingRight: 4, paddingTop: 10, paddingBottom: 14 },
+    rowStone: { flexDirection: 'row', alignItems: 'center', height: TOUCH + 6, paddingHorizontal: 8, paddingTop: 0, paddingBottom: 0, marginBottom: 8 },
+    clearEdge: { borderColor: 'transparent' },
     folded: { width: TOUCH, height: TOUCH, alignItems: 'center', justifyContent: 'center' },
     badge: { position: 'absolute', right: 1, top: 0 },
     count: {

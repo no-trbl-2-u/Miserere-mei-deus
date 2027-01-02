@@ -39,6 +39,8 @@ import { BENCH_MAX_WIDTH, BENCH_PAD, BENCH_TABS_H, BENCH_TOP_H, benchLayout } fr
 import { SmithBench } from '@/components/blacksmith/SmithBench';
 import { SmithBillLines, SmithFoot } from '@/components/blacksmith/SmithBill';
 import { AxmIcon } from '@/components/icons/AxmIcon';
+import { SlateScene, StoneBox, useSlateInk } from '@/components/people/SlateScene';
+import { HeaderStone } from '@/components/village/HeaderStone';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
 import { SCREEN_FRAME_INSET, ScreenBg } from '@/components/ScreenBg';
 import { Image } from '@/lib/platform/image';
@@ -67,6 +69,7 @@ import { boardGlossView, type BoardGlossView, type BoardTermId } from '@/state/c
 import { specialFaceText } from '@/state/presenters/equipment-effect-line';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useGround } from '@/theme/slate';
 
 /** The room the foot takes below the bench, in points, until the bench has measured its own. */
 const FOOT_H = 146;
@@ -102,6 +105,7 @@ function hapticImpact(style: ImpactFeedbackStyle): void {
  */
 function OfferButton({ offer, onPress }: { offer: BlacksmithOfferVM; onPress: () => void }) {
     const styles = useStyles();
+    const ink = useSlateInk();
     return (
         <View style={styles.offerCol}>
             <BrassPlate
@@ -124,12 +128,12 @@ function OfferButton({ offer, onPress }: { offer: BlacksmithOfferVM; onPress: ()
                 testID={`blacksmith-offer-${offer.id}`}
             />
             {offer.effect.length > 0 && (
-                <Text style={styles.offerEffect} testID={`blacksmith-offer-${offer.id}-effect`}>
+                <Text style={[styles.offerEffect, ink?.ground.quiet]} testID={`blacksmith-offer-${offer.id}-effect`}>
                     {offer.effect}
                 </Text>
             )}
             {!offer.enabled && (
-                <Text style={styles.offerReason} testID={`blacksmith-offer-${offer.id}-reason`}>
+                <Text style={[styles.offerReason, ink?.ground.quiet]} testID={`blacksmith-offer-${offer.id}-reason`}>
                     {offer.reason}
                 </Text>
             )}
@@ -140,17 +144,21 @@ function OfferButton({ offer, onPress }: { offer: BlacksmithOfferVM; onPress: ()
 /** What stands over his picture: his own line, or what the face held does. */
 function PictureWords({ note, smithLine }: { note: BoardGlossView | null; smithLine: string }) {
     const styles = useStyles();
+    const ink = useSlateInk();
+    const ground = useGround('people');
+    // Slate's own dark behind the words, thinned so his face shows through.
+    const scrim = ink && { backgroundColor: `${ground}D9` };
     return (
-        <View style={styles.words} pointerEvents="none" testID={note ? 'blacksmith-face-note' : 'blacksmith-greeting'}>
+        <View style={[styles.words, scrim]} pointerEvents="none" testID={note ? 'blacksmith-face-note' : 'blacksmith-greeting'}>
             {note === null ? (
-                <Text style={styles.greeting} testID="blacksmith-smith-line">{smithLine}</Text>
+                <Text style={[styles.greeting, ink?.ground.words]} testID="blacksmith-smith-line">{smithLine}</Text>
             ) : (
                 <>
-                    <Text style={styles.noteTitle}>{note.title}</Text>
+                    <Text style={[styles.noteTitle, ink?.ground.title]}>{note.title}</Text>
                     {note.sections.map((section) => (
-                        <Text key={section.def} style={styles.noteText}>{section.def}</Text>
+                        <Text key={section.def} style={[styles.noteText, ink?.ground.words]}>{section.def}</Text>
                     ))}
-                    {note.live !== null && <Text style={styles.noteText}>{note.live}</Text>}
+                    {note.live !== null && <Text style={[styles.noteText, ink?.ground.words]}>{note.live}</Text>}
                 </>
             )}
         </View>
@@ -159,11 +167,12 @@ function PictureWords({ note, smithLine }: { note: BoardGlossView | null; smithL
 
 function SwapRow({ swap, onSwap }: { swap: BlacksmithSwapVM; onSwap: () => void }) {
     const styles = useStyles();
+    const ink = useSlateInk();
     return (
         <View style={styles.swap} testID={`blacksmith-swap-${swap.offer.id}`}>
             <View style={styles.swapHead}>
-                <Text style={styles.dieName}>{swap.name}</Text>
-                <Text style={styles.dieFaces}>{swap.faceSummary}</Text>
+                <Text style={[styles.dieName, ink?.ground.words]}>{swap.name}</Text>
+                <Text style={[styles.dieFaces, ink?.ground.quiet]}>{swap.faceSummary}</Text>
             </View>
             <OfferButton offer={swap.offer} onPress={onSwap} />
         </View>
@@ -194,6 +203,8 @@ function SmithFigure({ height }: { height: number }) {
 export default function BlacksmithScreen() {
     const styles = useStyles();
     const AXM = usePalette();
+    const ink = useSlateInk();
+    const slate = ink !== null;
     const slice = useGameState((s) => s.blacksmith);
     const regionPlate = useGameState((s) => mapBackdropFor(s.world?.currentMap?.name));
     const world = useGameState((s) => s.world);
@@ -225,13 +236,14 @@ export default function BlacksmithScreen() {
     // Inactive shell — visible for a frame while the router unwinds; never a
     // blank screen.
     if (!vm.active) {
-        return (
-            <ScreenBg scrollable={false} art="blacksmith" regionPlate={regionPlate}>
-                <View style={styles.inactiveWrap} testID="blacksmith-inactive">
-                    <Text style={styles.inactiveText}>The forge is cold. Nothing keeps you here.</Text>
-                </View>
-            </ScreenBg>
+        const cold = (
+            <View style={styles.inactiveWrap} testID="blacksmith-inactive">
+                <Text style={[styles.inactiveText, ink?.ground.quiet]}>The forge is cold. Nothing keeps you here.</Text>
+            </View>
         );
+        return slate
+            ? <SlateScene screen="people" art="blacksmith" regionPlate={regionPlate}>{cold}</SlateScene>
+            : <ScreenBg scrollable={false} art="blacksmith" regionPlate={regionPlate}>{cold}</ScreenBg>;
     }
 
     const layout = benchLayout(bench?.width ?? screen.width, bench?.height ?? screen.height - FOOT_H);
@@ -264,8 +276,8 @@ export default function BlacksmithScreen() {
         );
     };
 
-    return (
-        <ScreenBg scrollable={false} art="blacksmith" regionPlate={regionPlate}>
+    const room = (
+        <>
             <View
                 style={styles.scrollOuter}
                 onStartShouldSetResponderCapture={() => {
@@ -288,17 +300,17 @@ export default function BlacksmithScreen() {
             >
                 {vm.phase === 'forging' && (
                     <View style={styles.forge} testID="blacksmith-forging">
-                        <View style={styles.topRow}>
-                            <Text style={styles.eyebrow}>THE ANVIL</Text>
+                        <HeaderStone slate={slate} style={styles.topRow} slateStyle={styles.topStone}>
+                            <Text style={[styles.eyebrow, ink?.stone.title]}>THE ANVIL</Text>
                             <View
                                 style={styles.purse}
                                 accessible
                                 accessibilityLabel={`${vm.budget} shillings`}
                             >
-                                <Text style={styles.budgetValue} testID="blacksmith-budget">{vm.budget}</Text>
-                                <AxmIcon name="action-coin" size={16} color={AXM.sulfur} />
+                                <Text style={[styles.budgetValue, ink?.stone.words]} testID="blacksmith-budget">{vm.budget}</Text>
+                                <AxmIcon name="action-coin" size={16} color={ink?.stone.words.color ?? AXM.sulfur} />
                             </View>
-                        </View>
+                        </HeaderStone>
                         <View style={styles.tabs}>
                             {tabs.map((t) => (
                                 <BrassPlate
@@ -309,7 +321,7 @@ export default function BlacksmithScreen() {
                                         touched();
                                         setTab(t);
                                     }}
-                                    style={styles.tab}
+                                    style={[styles.tab, slate && styles.tabStone]}
                                     accessibilityLabel={BLACKSMITH_TAB_A11Y[t]}
                                     testID={`blacksmith-tab-${t}`}
                                 />
@@ -346,7 +358,7 @@ export default function BlacksmithScreen() {
 
                         {tab === 'iron' && vm.iron !== null && (
                             <View style={styles.wide} testID="blacksmith-iron">
-                                <Text style={styles.sectionLabel}>{BLACKSMITH_IRON_SECTION_LABEL}</Text>
+                                <Text style={[styles.sectionLabel, ink?.ground.quiet]}>{BLACKSMITH_IRON_SECTION_LABEL}</Text>
                                 <BrassPlate
                                     accessibilityLabel={
                                         vm.iron.enabled
@@ -363,9 +375,9 @@ export default function BlacksmithScreen() {
                                     }}
                                     testID="blacksmith-iron-offer"
                                 />
-                                <Text style={styles.ironText} testID="blacksmith-iron-text">{vm.iron.text}</Text>
+                                <Text style={[styles.ironText, ink?.ground.words]} testID="blacksmith-iron-text">{vm.iron.text}</Text>
                                 {!vm.iron.enabled && (
-                                    <Text style={styles.offerReason} testID="blacksmith-iron-reason">
+                                    <Text style={[styles.offerReason, ink?.ground.quiet]} testID="blacksmith-iron-reason">
                                         {vm.iron.reason}
                                     </Text>
                                 )}
@@ -374,7 +386,7 @@ export default function BlacksmithScreen() {
 
                         {tab === 'dice' && vm.swaps.length > 0 && (
                             <>
-                                <Text style={styles.sectionLabel}>ON OFFER</Text>
+                                <Text style={[styles.sectionLabel, ink?.ground.quiet]}>ON OFFER</Text>
                                 {vm.swaps.map((swap) => (
                                     <SwapRow
                                         key={swap.offer.id}
@@ -405,13 +417,13 @@ export default function BlacksmithScreen() {
                 )}
 
                 {vm.phase === 'iron-pick' && vm.iron !== null && (
-                    <View style={styles.card} testID="blacksmith-iron-pick">
-                        <Text style={styles.cardTitle}>{vm.iron.name}</Text>
+                    <StoneBox slate={slate} style={styles.card} testID="blacksmith-iron-pick">
+                        <Text style={[styles.cardTitle, ink?.stone.title]}>{vm.iron.name}</Text>
                         {vm.iron.keeperLine !== '' && (
-                            <Text style={styles.smithLine} testID="blacksmith-iron-line">{vm.iron.keeperLine}</Text>
+                            <Text style={[styles.smithLine, ink?.stone.words]} testID="blacksmith-iron-line">{vm.iron.keeperLine}</Text>
                         )}
-                        <Text style={styles.body}>{vm.iron.text}</Text>
-                        <Text style={styles.pickHint}>{BLACKSMITH_IRON_PICK_HINT}</Text>
+                        <Text style={[styles.body, ink?.stone.words]}>{vm.iron.text}</Text>
+                        <Text style={[styles.pickHint, ink?.stone.quiet]}>{BLACKSMITH_IRON_PICK_HINT}</Text>
                         {vm.iron.weapons.map((w) => (
                             <View style={styles.wide} key={`${w.weaponId}:${w.worn}`}>
                                 <BrassPlate
@@ -429,19 +441,19 @@ export default function BlacksmithScreen() {
                             onPress={actions.cancelBlacksmithIron}
                             testID="blacksmith-iron-back"
                         />
-                    </View>
+                    </StoneBox>
                 )}
 
                 {vm.phase === 'iron-confirm' && vm.iron !== null && vm.iron.trade !== null && (
-                    <View style={styles.card} testID="blacksmith-iron-confirm">
-                        <Text style={styles.cardTitle}>{BLACKSMITH_IRON_CONFIRM_TITLE}</Text>
-                        <Text style={styles.body} testID="blacksmith-iron-confirm-line">
+                    <StoneBox slate={slate} style={styles.card} testID="blacksmith-iron-confirm">
+                        <Text style={[styles.cardTitle, ink?.stone.title]}>{BLACKSMITH_IRON_CONFIRM_TITLE}</Text>
+                        <Text style={[styles.body, ink?.stone.words]} testID="blacksmith-iron-confirm-line">
                             {vm.iron.trade.confirmLine}
                         </Text>
                         {vm.iron.trade.landingLine !== '' && (
-                            <Text style={styles.body} testID="blacksmith-iron-landing">{vm.iron.trade.landingLine}</Text>
+                            <Text style={[styles.body, ink?.stone.words]} testID="blacksmith-iron-landing">{vm.iron.trade.landingLine}</Text>
                         )}
-                        <Text style={styles.body}>{vm.iron.text}</Text>
+                        <Text style={[styles.body, ink?.stone.words]}>{vm.iron.text}</Text>
                         <View style={styles.wide}>
                             <BrassPlate
                                 accessibilityLabel={vm.iron.trade.confirmLine}
@@ -451,6 +463,7 @@ export default function BlacksmithScreen() {
                                     actions.confirmBlacksmithIron();
                                 }}
                                 testID="blacksmith-iron-yes"
+                                slate="yes"
                             />
                         </View>
                         <LeaveRow
@@ -459,22 +472,23 @@ export default function BlacksmithScreen() {
                             onPress={actions.cancelBlacksmithIron}
                             testID="blacksmith-iron-back"
                         />
-                    </View>
+                    </StoneBox>
                 )}
 
                 {vm.phase === 'card' && vm.refusal !== null && (
-                    <View style={[styles.card, { borderColor: AXM.blood }]} testID="blacksmith-card">
-                        <Text style={[styles.cardTitle, { color: AXM.blood }]}>{vm.refusal.title}</Text>
-                        <Text style={styles.body}>{vm.refusal.body}</Text>
+                    <StoneBox slate={slate} style={[styles.card, { borderColor: AXM.blood }]} testID="blacksmith-card">
+                        <Text style={[styles.cardTitle, { color: AXM.blood }, ink?.stone.title]}>{vm.refusal.title}</Text>
+                        <Text style={[styles.body, ink?.stone.words]}>{vm.refusal.body}</Text>
                         <View style={styles.wide}>
                             <BrassPlate
                                 accessibilityLabel="Continue"
                                 label="HEAR HIM OUT"
                                 onPress={actions.continueBlacksmithCard}
                                 testID="blacksmith-continue"
+                                slate="yes"
                             />
                         </View>
-                    </View>
+                    </StoneBox>
                 )}
             </ScrollView>
             {vm.phase === 'forging' && open && (
@@ -499,8 +513,11 @@ export default function BlacksmithScreen() {
                     />
                 </View>
             )}
-        </ScreenBg>
+        </>
     );
+    return slate
+        ? <SlateScene screen="people" art="blacksmith" regionPlate={regionPlate}>{room}</SlateScene>
+        : <ScreenBg scrollable={false} art="blacksmith" regionPlate={regionPlate}>{room}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -536,6 +553,9 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
     },
     purse: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+    // The heading keeps the bench's reckoned height; the stone adds no padding of its own.
+    topStone: { paddingTop: 0, paddingBottom: 0, paddingHorizontal: 14 },
+    tabStone: { minHeight: BENCH_TABS_H, paddingVertical: 0, paddingHorizontal: 18 },
     tabs: { flexDirection: 'row', gap: 6, height: BENCH_TABS_H },
     tab: { flex: 1, paddingHorizontal: 8 },
     // Over the strip below it, so words longer than the picture run on past its foot.

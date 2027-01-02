@@ -48,6 +48,9 @@ import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { BootsFind } from '@/components/exploration/BootsFind';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
+import { SlateScene, useSlateInk } from '@/components/people/SlateScene';
+import { SlateLight } from '@/components/slate';
+import { HeaderStone } from '@/components/village/HeaderStone';
 import { ScreenBg } from '@/components/ScreenBg';
 import { Image } from '@/lib/platform/image';
 import { mapBackdropFor } from '@/state/exploration-maps';
@@ -67,6 +70,7 @@ import {
 } from '@/state/presenters/cache.copy';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useGround, useInks } from '@/theme/slate';
 
 /** The cache column's widest extent, in points (the rest column's width). */
 export const CACHE_COLUMN_MAX_WIDTH = 520;
@@ -89,15 +93,17 @@ const GOOD_ICON = 40;
 /** One choice: its label, the action line the node authored, and a brass TAKE. */
 function OfferRow({ offer, first, onPress }: { offer: CacheChoiceOfferVM; first: boolean; onPress: () => void }) {
     const styles = useStyles();
+    const ink = useSlateInk();
+    const rule = useInks('ground').line;
     return (
-        <View style={[styles.offerRow, !first && styles.offerRule]}>
+        <View style={[styles.offerRow, ink && styles.offerRowStone, !first && styles.offerRule, !first && ink && { borderTopColor: rule }]}>
             <View style={styles.offerText}>
-                <Text style={styles.offerLabel}>{offer.label}</Text>
-                <Text style={styles.offerAction} testID={`cache-choice-action-${offer.id}`}>
+                <Text style={[styles.offerLabel, ink?.ground.title]}>{offer.label}</Text>
+                <Text style={[styles.offerAction, ink?.ground.words]} testID={`cache-choice-action-${offer.id}`}>
                     {offer.action}
                 </Text>
                 {offer.holds !== undefined && (
-                    <Text style={styles.offerHolds} testID={`cache-choice-holds-${offer.id}`}>{offer.holds}</Text>
+                    <Text style={[styles.offerHolds, ink?.ground.quiet]} testID={`cache-choice-holds-${offer.id}`}>{offer.holds}</Text>
                 )}
             </View>
             <BrassButton
@@ -116,14 +122,15 @@ function OfferRow({ offer, first, onPress }: { offer: CacheChoiceOfferVM; first:
 /** One good taken: its icon, `+ NAME`, and one line saying what it does. */
 function GoodRow({ good }: { good: CacheGoodVM }) {
     const styles = useStyles();
+    const ink = useSlateInk();
     return (
         <View style={styles.goodRow} testID={`cache-good-${good.itemId}`}>
             <View style={styles.goodIcon}>
                 <ItemGlyph category={good.category} sub={good.sub} itemId={good.itemId} size={GOOD_ICON} />
             </View>
             <View style={styles.goodText}>
-                <Text style={styles.goodName}>{cacheOutcomeItemChip(good.name, good.count)}</Text>
-                {good.line !== null && <Text style={styles.goodLine}>{good.line}</Text>}
+                <Text style={[styles.goodName, ink?.ground.words]}>{cacheOutcomeItemChip(good.name, good.count)}</Text>
+                {good.line !== null && <Text style={[styles.goodLine, ink?.ground.quiet]}>{good.line}</Text>}
             </View>
         </View>
     );
@@ -132,6 +139,9 @@ function GoodRow({ good }: { good: CacheGoodVM }) {
 /** A vertical fade between the screen black and clear, drawn as SVG: dark at the top edge or at the bottom edge. */
 function Fade({ edge, height, strength, testID }: { edge: 'top' | 'bottom'; height: number | `${number}%`; strength: number; testID?: string }) {
     const palette = usePalette();
+    const ink = useSlateInk();
+    const ground = useGround('reward');
+    const black = ink ? ground : palette.bg;
     const id = `cache-fade-${edge}`;
     return (
         <View
@@ -142,8 +152,8 @@ function Fade({ edge, height, strength, testID }: { edge: 'top' | 'bottom'; heig
             <Svg width="100%" height="100%" preserveAspectRatio="none">
                 <Defs>
                     <LinearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-                        <Stop offset="0" stopColor={palette.bg} stopOpacity={edge === 'top' ? strength : 0} />
-                        <Stop offset="1" stopColor={palette.bg} stopOpacity={edge === 'top' ? 0 : strength} />
+                        <Stop offset="0" stopColor={black} stopOpacity={edge === 'top' ? strength : 0} />
+                        <Stop offset="1" stopColor={black} stopOpacity={edge === 'top' ? 0 : strength} />
                     </LinearGradient>
                 </Defs>
                 <Rect x="0" y="0" width="100%" height="100%" fill={`url(#${id})`} />
@@ -164,6 +174,9 @@ export default function CacheScreen() {
     const router = useRouter();
     // Null-safe: the context is null with no SafeAreaProvider (tests, web).
     const inset = useContext(SafeAreaInsetsContext)?.top ?? 0;
+    const ink = useSlateInk();
+    const slate = ink !== null;
+    const ground = useGround('reward');
 
     useEffect(() => {
         if (!vm.active) leaveScreen(router);
@@ -172,13 +185,14 @@ export default function CacheScreen() {
     // Inactive shell — visible for a frame while the router unwinds; never a
     // blank screen.
     if (!vm.active) {
-        return (
-            <ScreenBg scrollable={false} art="cache" regionPlate={regionPlate}>
-                <View style={styles.inactiveWrap} testID="cache-inactive">
-                    <Text style={styles.inactiveText}>The hollow is empty. Whatever lay here is gone.</Text>
-                </View>
-            </ScreenBg>
+        const empty = (
+            <View style={styles.inactiveWrap} testID="cache-inactive">
+                <Text style={[styles.inactiveText, ink?.ground.quiet]}>The hollow is empty. Whatever lay here is gone.</Text>
+            </View>
         );
+        return slate
+            ? <SlateScene screen="reward" art="cache" regionPlate={regionPlate}>{empty}</SlateScene>
+            : <ScreenBg scrollable={false} art="cache" regionPlate={regionPlate}>{empty}</ScreenBg>;
     }
 
     const picture = cachePicture(vm.moment, nodeId);
@@ -199,7 +213,7 @@ export default function CacheScreen() {
             {/* The cache's own flavour line, then the two choices.
               * Nothing on this screen names a reward. */}
             {vm.description ? (
-                <Text style={styles.flavour} testID="cache-choice-intro">
+                <Text style={[styles.flavour, ink && styles.flavourStone, ink?.ground.words]} testID="cache-choice-intro">
                     {vm.description}
                 </Text>
             ) : null}
@@ -224,13 +238,15 @@ export default function CacheScreen() {
         </View>
     );
 
-    return (
-        <ScreenBg scrollable={false}>
+    const column = (
             <View style={styles.column} testID="cache-column">
-                <View style={[styles.band, bandStyle, { marginTop: -inset }]} testID={`cache-band-${vm.moment}`}>
+                <View style={[styles.band, bandStyle, { marginTop: -inset }, slate && { backgroundColor: ground }]} testID={`cache-band-${vm.moment}`}>
                     <View style={styles.bandArt} pointerEvents="none">
                         {wholePicture ? (
-                            <Image source={picture} style={styles.bandWhole} contentFit="cover" transition={0} accessible={false} testID="cache-picture" />
+                            <>
+                                <Image source={picture} style={styles.bandWhole} contentFit="cover" transition={0} accessible={false} testID="cache-picture" />
+                                {slate && <SlateLight screen="reward" testID="cache-light" />}
+                            </>
                         ) : (
                             <>
                                 {behind != null && (
@@ -243,6 +259,8 @@ export default function CacheScreen() {
                                         testID={scene !== null ? 'cache-scene' : undefined}
                                     />
                                 )}
+                                {/* The light lies on the place alone: the chest keeps its colours. */}
+                                {slate && behind != null && <SlateLight screen="reward" testID="cache-light" />}
                                 {showObject && (
                                     <>
                                         <View style={styles.chestShadow} testID="cache-shadow" />
@@ -261,12 +279,12 @@ export default function CacheScreen() {
                         <Fade edge="bottom" height="45%" strength={1} testID="cache-fade-bottom" />
                         <Fade edge="top" height={TOP_FADE_HEIGHT + inset} strength={0.85} testID="cache-fade-top" />
                     </View>
-                    <View style={[styles.topBar, { paddingTop: inset + 12 }]}>
-                        <Text style={styles.eyebrow} testID="cache-eyebrow">
+                    <HeaderStone slate={slate} style={[styles.topBar, { paddingTop: inset + 12 }]} slateStyle={styles.topBarStone}>
+                        <Text style={[styles.eyebrow, ink?.stone.title]} testID="cache-eyebrow">
                             {outcome ? CACHE_OUTCOME_EYEBROW : vm.title}
                         </Text>
-                        <Text style={styles.purse} testID="cache-purse">{cachePurseLine(vm.purse)}</Text>
-                    </View>
+                        <Text style={[styles.purse, ink?.stone.words]} testID="cache-purse">{cachePurseLine(vm.purse)}</Text>
+                    </HeaderStone>
                 </View>
 
                 {/* The choice is never a scroll: the scene gives way instead. */}
@@ -281,7 +299,7 @@ export default function CacheScreen() {
                 <ScrollView style={styles.scrollOuter} contentContainerStyle={styles.scroll}>
                     {vm.phase === 'outcome' && outcome !== null && (
                         <View testID="cache-outcome">
-                            <Text style={styles.outcomeLabel}>{outcome.label}</Text>
+                            <Text style={[styles.outcomeLabel, ink?.ground.title]}>{outcome.label}</Text>
                             {outcome.goods.map((good, i) => (
                                 <GoodRow key={`${good.itemId}:${i}`} good={good} />
                             ))}
@@ -297,7 +315,7 @@ export default function CacheScreen() {
                                         />
                                     </View>
                                     <View style={styles.goodText}>
-                                        <Text style={styles.goodName}>{cacheOutcomeCurrencyChip(outcome.currency)}</Text>
+                                        <Text style={[styles.goodName, ink?.ground.words]}>{cacheOutcomeCurrencyChip(outcome.currency)}</Text>
                                     </View>
                                 </View>
                             )}
@@ -323,12 +341,15 @@ export default function CacheScreen() {
                             onPress={actions.claimLootCacheChoiceOutcome}
                             accessibilityLabel="Move on"
                             testID="cache-claim"
+                            slate="yes"
                         />
                     </View>
                 )}
             </View>
-        </ScreenBg>
     );
+    return slate
+        ? <SlateScene screen="reward">{column}</SlateScene>
+        : <ScreenBg scrollable={false}>{column}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -345,6 +366,7 @@ const useStyles = makeStyles((AXM) => ({
         paddingHorizontal: 14,
         paddingBottom: 12,
     },
+    topBarStone: { paddingHorizontal: 14 },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
         fontSize: 16,
@@ -384,6 +406,9 @@ const useStyles = makeStyles((AXM) => ({
         marginVertical: 12,
     },
     offerRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14 },
+    // Stone parts stand taller than brass ones; the rows give the room back, so the choice still fits unscrolled.
+    offerRowStone: { paddingVertical: 8 },
+    flavourStone: { marginVertical: 6 },
     offerRule: { borderTopWidth: 1, borderTopColor: AXM.ash },
     offerText: { flex: 1, flexShrink: 1 },
     offerLabel: {
