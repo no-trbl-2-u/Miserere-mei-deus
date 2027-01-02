@@ -4,6 +4,7 @@ import { Text, View } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 import { TooltipTarget } from '@/components/tooltip/TooltipTarget';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import type { EquipDelta, SignatureDeltaEntry } from '@mechanics';
 
 /**
@@ -32,11 +33,13 @@ export interface EquipDeltaPanelProps {
 
 export function EquipDeltaPanel({ itemId, delta }: EquipDeltaPanelProps) {
     const styles = useStyles();
+    const slate = useSlateEnding();
     if (delta.isEmpty) return null;
+    const onStone = slate && { color: slate.stone.words };
 
     return (
-        <View style={styles.panel} testID={`equip-delta-${itemId}`}>
-            <Text style={styles.eyebrow}>{MODE_EYEBROW[delta.mode]}</Text>
+        <View style={[styles.panel, slate && styles.panelStone]} testID={`equip-delta-${itemId}`}>
+            <Text style={[styles.eyebrow, slate && { color: slate.stone.quiet }]}>{MODE_EYEBROW[delta.mode]}</Text>
 
             {delta.stats.length > 0 && (
                 <View style={styles.statRow} testID={`equip-delta-stats-${itemId}`}>
@@ -51,8 +54,8 @@ export function EquipDeltaPanel({ itemId, delta }: EquipDeltaPanelProps) {
                                 accessibilityHint="tap to read description"
                                 testID={`equip-delta-stat-${itemId}-${d.stat}`}
                             >
-                                <View style={[styles.chip, positive ? styles.chipPos : styles.chipNeg]}>
-                                    <Text style={[styles.chipText, positive ? styles.chipTextPos : styles.chipTextNeg]}>
+                                <View style={[styles.chip, positive ? styles.chipPos : styles.chipNeg, slate && styles.chipStone]}>
+                                    <Text style={[styles.chipText, positive ? styles.chipTextPos : styles.chipTextNeg, onStone]}>
                                         {positive ? '+' : ''}{d.delta} {d.stat}
                                     </Text>
                                 </View>
@@ -77,10 +80,11 @@ function SignatureRow({
     signatures: EquipDelta['signatures'];
 }) {
     const styles = useStyles();
+    const slate = useSlateEnding();
     if (signatures.gained.length === 0 && signatures.lost.length === 0) return null;
     return (
         <View style={styles.sideBlock} testID={`equip-delta-signatures-${itemId}`}>
-            <Text style={[styles.sideLabel, styles.sideLabelPos]}>SIGNATURE</Text>
+            <Text style={[styles.sideLabel, styles.sideLabelPos, slate && { color: slate.stone.quiet }]}>SIGNATURE</Text>
             <View style={styles.tagWrap}>
                 {signatures.gained.map((s: SignatureDeltaEntry) => (
                     <Tag key={`sig-gain-${s.id}`} positive text={`grants ${s.name ?? s.id}`} testID={`equip-delta-sig-gained-${itemId}-${s.id}`} />
@@ -95,9 +99,10 @@ function SignatureRow({
 
 function Tag({ positive, text, testID }: { positive: boolean; text: string; testID: string }) {
     const styles = useStyles();
+    const slate = useSlateEnding();
     return (
-        <View style={[styles.tag, positive ? styles.tagPos : styles.tagNeg]} testID={testID}>
-            <Text style={[styles.tagText, positive ? styles.tagTextPos : styles.tagTextNeg]}>{text}</Text>
+        <View style={[styles.tag, positive ? styles.tagPos : styles.tagNeg, slate && styles.chipStone]} testID={testID}>
+            <Text style={[styles.tagText, positive ? styles.tagTextPos : styles.tagTextNeg, slate && { color: slate.stone.words }]}>{text}</Text>
         </View>
     );
 }
@@ -111,6 +116,9 @@ const useStyles = makeStyles((AXM) => ({
         borderLeftColor: AXM.heal,
         backgroundColor: AXM.panelBg,
     },
+    // On stone there are no boxes: the sign and the words say gained or lost.
+    panelStone: { borderLeftWidth: 0, backgroundColor: 'transparent', paddingHorizontal: 0 },
+    chipStone: { borderWidth: 0, backgroundColor: 'transparent', paddingHorizontal: 0, marginRight: 8 },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
         fontSize: 13,

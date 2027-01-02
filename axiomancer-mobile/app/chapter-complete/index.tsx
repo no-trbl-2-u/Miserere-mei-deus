@@ -14,8 +14,11 @@
 import React, { useEffect, useMemo } from 'react';
 import { Text, View } from 'react-native';
 
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { SlateScene } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlatePanel } from '@/components/slate';
 import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
@@ -31,6 +34,7 @@ import { makeStyles } from '@/theme/runtime';
 export default function ChapterCompleteScreen() {
     const styles = useStyles();
     const router = useRouter();
+    const slate = useSlateEnding();
     const actions = useGameActions();
     const shown = useGameState((s) => s.travel?.chapterComplete === true);
     const player = useGameState((s) => s.player);
@@ -50,36 +54,39 @@ export default function ChapterCompleteScreen() {
 
     if (!shown) return <View style={styles.empty} testID="chapter-complete-empty" />;
 
-    return (
-        <ScreenBg scrollable={false}>
-            <View style={styles.wrap} testID="chapter-complete">
-                <View style={styles.head}>
-                    <Text style={styles.title} accessibilityRole="header" testID="chapter-complete-title">
-                        {CHAPTER_COMPLETE_TITLE}
-                    </Text>
-                    <Text style={styles.chapter} testID="chapter-complete-chapter">
-                        {chapterCompleteChapterName(world?.currentMap?.name)}
-                    </Text>
-                </View>
-                <View style={styles.stats} testID="chapter-complete-stats">
-                    {rows.map((r) => (
-                        <View key={r.id} style={styles.row} testID={`chapter-complete-row-${r.id}`}>
-                            <Text style={styles.label}>{r.label}</Text>
-                            <Text style={styles.value} testID={`chapter-complete-value-${r.id}`}>{r.value}</Text>
-                        </View>
-                    ))}
-                </View>
-                <BrassButton
-                    label={CHAPTER_COMPLETE_CONTINUE_LABEL}
-                    onPress={actions.continueChapter}
-                    place="G-01"
-                    align="center"
-                    style={styles.button}
-                    testID="chapter-complete-continue"
-                />
+    const stats = rows.map((r) => (
+        <View key={r.id} style={styles.row} testID={`chapter-complete-row-${r.id}`}>
+            <Text style={[styles.label, slate && { color: slate.stone.quiet }]}>{r.label}</Text>
+            <Text style={[styles.value, slate && { color: slate.stone.words }]} testID={`chapter-complete-value-${r.id}`}>{r.value}</Text>
+        </View>
+    ));
+    const page = (
+        <View style={styles.wrap} testID="chapter-complete">
+            <View style={styles.head}>
+                <Text style={[styles.title, slate && { color: slate.ground.title }]} accessibilityRole="header" testID="chapter-complete-title">
+                    {CHAPTER_COMPLETE_TITLE}
+                </Text>
+                <Text style={[styles.chapter, slate && { color: slate.ground.words }]} testID="chapter-complete-chapter">
+                    {chapterCompleteChapterName(world?.currentMap?.name)}
+                </Text>
             </View>
-        </ScreenBg>
+            {slate ? (
+                <SlatePanel style={[styles.stats, styles.statsStone]} testID="chapter-complete-stats">{stats}</SlatePanel>
+            ) : (
+                <View style={styles.stats} testID="chapter-complete-stats">{stats}</View>
+            )}
+            <BrassButton
+                slate="yes"
+                label={CHAPTER_COMPLETE_CONTINUE_LABEL}
+                onPress={actions.continueChapter}
+                place="G-01"
+                align="center"
+                style={styles.button}
+                testID="chapter-complete-continue"
+            />
+        </View>
     );
+    return slate ? <SlateScene screen="reward">{page}</SlateScene> : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -116,5 +123,7 @@ const useStyles = makeStyles((AXM) => ({
         textAlign: 'right',
         fontVariant: ['tabular-nums'],
     },
+    // The stone's bevels need more room than a bare list of rows.
+    statsStone: { paddingHorizontal: 30, paddingTop: 26, paddingBottom: 32 },
     button: { width: '100%', maxWidth: 340 },
 }));

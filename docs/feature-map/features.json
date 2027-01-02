@@ -631,7 +631,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/chapter-complete.screen.test.tsx, axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/TravelGate.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/chapter-complete.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-after-fight.screen.test.tsx, axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -747,7 +747,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/death-return.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugSkipEvent.test.tsx, axiomancer-mobile/components/experience/__tests__/lookGate.newgame.normal.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/death-return.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-after-fight.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugSkipEvent.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -1037,7 +1037,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/devspare.screen.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/CombatSummaryModal.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/SparedGiftPanel.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/devspare.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-after-fight.screen.test.tsx, axiomancer-mobile/components/combat/encounter/__tests__/CombatSummaryModal.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -1182,7 +1182,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/game-over.screen.test.tsx, axiomancer-mobile/components/experience/__tests__/lookGate.newgame.normal.test.tsx, axiomancer-mobile/components/experience/__tests__/lookGate.newgame.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/game-over.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-after-fight.screen.test.tsx, axiomancer-mobile/components/experience/__tests__/lookGate.newgame.normal.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -1269,7 +1269,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/components/inventory/EquipDeltaPanel.test.tsx, axiomancer-mobile/state/e2e/item-reward.screen.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/slate-after-fight.screen.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/components/inventory/EquipDeltaPanel.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -9008,6 +9008,12 @@
       "from": "route:item-reward",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:item-reward",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",

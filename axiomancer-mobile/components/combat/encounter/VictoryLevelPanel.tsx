@@ -20,11 +20,14 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, Text, View } from 'react-native';
 
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { SlatePiece } from '@/components/slate';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { FIGHT_END_PANEL_A11Y_HINT } from '@/state/presenters/fight-end.copy';
 import type { FightEndVM } from '@/state/presenters/fight-end.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { OnSurface } from '@/theme/slate';
 
 /** Where the bar's animation stands: a step filling, a step's "LEVEL n" hold, or the settled end. */
 export type LevelPanelPhase =
@@ -68,6 +71,7 @@ function easingOf(word: string): (t: number) => number {
 
 export function VictoryLevelPanel({ vm, settled = false }: { vm: FightEndVM; settled?: boolean }) {
     const styles = useStyles();
+    const slate = useSlateEnding();
     const reduced = useReducedMotion();
     const still = settled || reduced || !barMoves(vm);
     const [phase, setPhase] = useState<LevelPanelPhase>(() => (still ? SETTLED : { kind: 'fill', step: 0 }));
@@ -112,30 +116,42 @@ export function VictoryLevelPanel({ vm, settled = false }: { vm: FightEndVM; set
     const pct = Math.round(view.fraction * 100);
     const fillWidth = width.interpolate({ inputRange: [0, 1], outputRange: ['0%', '100%'], extrapolate: 'clamp' });
 
+    const levelled = shown.kind === 'hold' || (shown.kind === 'settled' && vm.leveled);
+    const inside = (
+        <>
+            <View
+                style={[styles.track, slate && [styles.trackStone, { backgroundColor: slate.theme.bars.track }]]}
+                testID="victory-xp-bar"
+                accessibilityRole="progressbar"
+                accessibilityValue={{ min: 0, max: 100, now: pct }}
+            >
+                <Animated.View style={[styles.fill, slate && { backgroundColor: slate.theme.bars.xp }, { width: fillWidth }]} testID="victory-xp-fill" />
+            </View>
+            <Text
+                style={[styles.line, levelled && styles.lineLevel, slate && { color: levelled ? slate.stone.title : slate.stone.words }]}
+                testID="victory-level-line"
+                numberOfLines={1}
+            >
+                {view.line}
+            </Text>
+        </>
+    );
+
     return (
         <Pressable
-            style={styles.panel}
+            style={slate ? styles.panelStone : styles.panel}
             onPress={skip}
             testID="victory-level-panel"
             accessibilityRole="button"
             accessibilityLabel={vm.levelLine}
             accessibilityHint={shown.kind === 'settled' ? undefined : FIGHT_END_PANEL_A11Y_HINT}
         >
-            <View
-                style={styles.track}
-                testID="victory-xp-bar"
-                accessibilityRole="progressbar"
-                accessibilityValue={{ min: 0, max: 100, now: pct }}
-            >
-                <Animated.View style={[styles.fill, { width: fillWidth }]} />
-            </View>
-            <Text
-                style={[styles.line, (shown.kind === 'hold' || (shown.kind === 'settled' && vm.leveled)) && styles.lineLevel]}
-                testID="victory-level-line"
-                numberOfLines={1}
-            >
-                {view.line}
-            </Text>
+            {slate ? (
+                <>
+                    <SlatePiece piece="k1-panel" testID="victory-level-stone" />
+                    <OnSurface surface="stone">{inside}</OnSurface>
+                </>
+            ) : inside}
         </Pressable>
     );
 }
@@ -152,6 +168,16 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         gap: 8,
     },
+    panelStone: {
+        position: 'relative',
+        alignSelf: 'stretch',
+        paddingHorizontal: 28,
+        paddingTop: 24,
+        paddingBottom: 20,
+        alignItems: 'center',
+        gap: 8,
+    },
+    trackStone: { height: 10, borderWidth: 0 },
     track: {
         alignSelf: 'stretch',
         height: 8,
