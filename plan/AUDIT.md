@@ -76,6 +76,34 @@
 
 ## Pending
 
+### [ ] [process] `TitleScreen.tsx:250`: The slab is `artWidth + 20` wide and tilted, but `artWidth` is `plate.width`, the full window width… (PR #2632 review, 2027-01-02)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2632 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2632#issuecomment-8302385337). `axiomancer-mobile/components/TitleScreen.tsx:250`: [control] The slab is `artWidth + 20` wide and tilted, but `artWidth` is `plate.width`, the full window width on a 375 phone. It overhangs each screen edge by about 10px.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `menusSlate.test.tsx:121`: The save-slot test runs only on an empty store; the gold bar on the most recent save is never… (PR #2632 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2632 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2632#issuecomment-8302385337). `axiomancer-mobile/components/__tests__/menusSlate.test.tsx:121`: [tests] The save-slot test runs only on an empty store; the gold bar on the most recent save is never exercised.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `menusSlate.test.tsx:144`: The character-select test never checks the gold marker on the picked square or that the second… (PR #2632 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2632 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2632#issuecomment-8302385337). `axiomancer-mobile/components/__tests__/menusSlate.test.tsx:144`: [tests] The character-select test never checks the gold marker on the picked square or that the second roster row scrolls into reach.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `menusSlate.test.tsx:1`: Every test forces the slate on; no test shows the shared components keep their old pieces with the… (PR #2632 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2632 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2632#issuecomment-8302385337). `axiomancer-mobile/components/__tests__/menusSlate.test.tsx:1`: [tests] Every test forces the slate on; no test shows the shared components keep their old pieces with the switch off.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `index.tsx:113`: Slate reply rows cap the label at 3 lines (`SlateButtons.tsx:115`); a long reply is cut with an… (PR #2631 review, 2027-01-02)
 - category: debt
 - impact: 5
