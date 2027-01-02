@@ -78,6 +78,17 @@ describe.each(FACES)('the slate face on $name', (face) => {
     });
 });
 
+it.each(THEME_ORDER)('prints the words on the %s card in that stone ink, never the ground ink', (id) => {
+    forceSlate(id);
+    draw('grey-strike');
+    const ink = THEMES[id].inks.stone.words;
+    expect(flat(screen.getByTestId('combat-card-face-name')).color).toBe(ink);
+    const line = screen.getByTestId('combat-card-face-paid-line');
+    const runs = line.findAll((n: { type: unknown; props: { children?: unknown } }) => n.type === 'Text' && typeof n.props.children === 'string');
+    expect(runs.length).toBeGreaterThan(0);
+    for (const run of runs) expect(flat(run).color).toBe(ink);
+});
+
 it('keeps a Curse as the bone card it is, on no stone', () => {
     forceSlate('slate-on-paper');
     draw(BARNACLE_ID);
