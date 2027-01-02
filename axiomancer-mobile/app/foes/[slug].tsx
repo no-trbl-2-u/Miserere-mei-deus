@@ -19,6 +19,9 @@ import { ARENA_PLATES_SHOWN, arenaAltTextFor, arenaBackdropFor } from '@/assets/
 import { FoePortrait } from '@/components/foes/FoePortrait';
 import { KitBackdrop, KitDivider, KitHeader, VELLUM_INK, VELLUM_OXBLOOD } from '@/components/experience/KitBackdrop';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlateHead } from '@/components/deck/SlateHead';
+import { SlateScene, useSlateInk } from '@/components/people/SlateScene';
+import { SlateLight, SlateMarker, SlatePanel, SlateText } from '@/components/slate';
 import { SectionLabel } from '@/components/SectionLabel';
 import { Image } from '@/lib/platform/image';
 import { leaveScreen } from '@/lib/leave-screen';
@@ -34,6 +37,7 @@ import {
 import { TYPE_ROLES } from '@/theme/axm';
 import { HUE } from '@/theme/hue';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 const SIDE_PAD = 14;
 const MAX_CONTENT = 480;
@@ -47,6 +51,20 @@ function Arrow({ step, glyph, side, id, onStep }: {
     onStep: (step: FoeEntryStep) => void;
 }) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    if (slate) {
+        return (
+            <SlateMarker
+                size={44}
+                icon={(ink) => <SlateText role="title" size={26} ink={ink}>{glyph}</SlateText>}
+                onPress={() => step && onStep(step)}
+                disabled={step === null}
+                accessibilityLabel={step?.accessibilityLabel}
+                style={[styles.slateArrow, side === 'left' ? styles.arrowLeft : styles.arrowRight]}
+                testID={`foe-entry-${id}`}
+            />
+        );
+    }
     return (
         <TouchableOpacity
             accessibilityRole="button"
@@ -65,18 +83,20 @@ function Arrow({ step, glyph, side, id, onStep }: {
 
 function Block({ block, id }: { block: FoeEntryBlockViewModel; id: string }) {
     const styles = useStyles();
+    const ink = useSlateInk()?.stone;
+    const Box = ink ? SlatePanel : View;
     return (
-        <View style={styles.block} testID={`foe-entry-${id}`}>
-            <Text style={styles.blockLabel}>{block.label}</Text>
+        <Box style={ink ? styles.slateBlock : styles.block} testID={`foe-entry-${id}`}>
+            <Text style={[styles.blockLabel, ink?.title]}>{block.label}</Text>
             {block.text !== null ? (
-                <Text style={styles.blockText} testID={`foe-entry-${id}-text`}>{block.text}</Text>
+                <Text style={[styles.blockText, ink?.words]} testID={`foe-entry-${id}-text`}>{block.text}</Text>
             ) : (
                 <View testID={`foe-entry-${id}-locked`}>
-                    {block.notTold !== null && <Text style={styles.blockLocked}>{block.notTold}</Text>}
-                    {block.condition !== null && <Text style={styles.blockLocked}>{block.condition}</Text>}
+                    {block.notTold !== null && <Text style={[styles.blockLocked, ink?.quiet]}>{block.notTold}</Text>}
+                    {block.condition !== null && <Text style={[styles.blockLocked, ink?.quiet]}>{block.condition}</Text>}
                 </View>
             )}
-        </View>
+        </Box>
     );
 }
 
@@ -84,6 +104,8 @@ export default function FoeEntryScreen() {
     const styles = useStyles();
     const AXM = usePalette();
     const router = useRouter();
+    const slate = useSlateOn();
+    const ink = useSlateInk();
     const { slug, region } = useLocalSearchParams<{ slug?: string; region?: string }>();
     const codex = useGameState((s) => s.codex);
     const entry = useMemo(
@@ -95,15 +117,17 @@ export default function FoeEntryScreen() {
     const goBack = () => leaveScreen(router);
     const stepTo = (step: FoeEntryStep) => router.replace(step.href);
 
+    const frame = (children: React.ReactNode) => (slate
+        ? <SlateScene screen="other">{children}</SlateScene>
+        : <ScreenBg scrollable={false}>{children}</ScreenBg>);
+
     if (!entry) {
-        return (
-            <ScreenBg scrollable={false}>
-                <View style={styles.missing} testID="foe-entry-missing">
-                    <TouchableOpacity accessibilityRole="button" accessibilityLabel={FOES_BACK_LABEL} onPress={goBack} testID="foe-entry-back">
-                        <Text style={styles.topText}>{`‹ ${FOES_BACK_LABEL}`}</Text>
-                    </TouchableOpacity>
-                </View>
-            </ScreenBg>
+        return frame(
+            <View style={styles.missing} testID="foe-entry-missing">
+                <TouchableOpacity accessibilityRole="button" accessibilityLabel={FOES_BACK_LABEL} onPress={goBack} testID="foe-entry-back">
+                    <Text style={[styles.topText, ink?.ground.words]}>{`‹ ${FOES_BACK_LABEL}`}</Text>
+                </TouchableOpacity>
+            </View>,
         );
     }
 
@@ -121,8 +145,7 @@ export default function FoeEntryScreen() {
 
     const plate = ARENA_PLATES_SHOWN ? arenaBackdropFor(entry.arenaRegion) : null;
 
-    return (
-        <ScreenBg scrollable={false}>
+    return frame(
             <ScrollView contentContainerStyle={styles.scroll} testID="foe-entry-scroll">
                 <View onTouchStart={onTouchStart} onTouchEnd={onTouchEnd} testID="foe-entry-pager">
                     <View style={styles.headerWrap}>
@@ -134,15 +157,20 @@ export default function FoeEntryScreen() {
                                 hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                                 testID="foe-entry-back"
                             >
-                                <Text style={styles.topText}>{`‹ ${entry.backLabel}`}</Text>
+                                <Text style={[styles.topText, ink?.ground.words]}>{`‹ ${entry.backLabel}`}</Text>
                             </TouchableOpacity>
-                            <Text style={styles.topText} testID="foe-entry-region">{entry.regionName.toUpperCase()}</Text>
+                            <Text style={[styles.topText, ink?.ground.quiet]} testID="foe-entry-region">{entry.regionName.toUpperCase()}</Text>
                         </View>
-                        <KitHeader look="vellum">{entry.heading}</KitHeader>
+                        {slate ? null : <KitHeader look="vellum">{entry.heading}</KitHeader>}
                     </View>
+                    {slate ? (
+                        <SlateHead style={styles.slateHead} testID="foe-entry-slate-head">
+                            <SlateText role="sectionHead" accessibilityRole="header">{entry.heading}</SlateText>
+                        </SlateHead>
+                    ) : null}
 
                     <View style={styles.body}>
-                        <View style={styles.plate} testID="foe-entry-plate" accessibilityLabel={entry.accessibilityLabel}>
+                        <View style={[styles.plate, slate && styles.slatePlate]} testID="foe-entry-plate" accessibilityLabel={entry.accessibilityLabel}>
                             {plate !== null && (
                                 <Image
                                     accessibilityLabel={arenaAltTextFor(entry.arenaRegion)}
@@ -153,41 +181,46 @@ export default function FoeEntryScreen() {
                                     testID="foe-entry-arena"
                                 />
                             )}
+                            {plate !== null && slate ? <SlateLight screen="other" testID="foe-entry-arena-light" /> : null}
                             <FoePortrait
                                 asset={entry.portraitAsset}
                                 silhouette={entry.silhouette}
                                 style={styles.portrait}
                                 testID="foe-entry-portrait"
+                                ink={ink?.ground.quiet.color}
                             />
                             <Arrow step={entry.prev} glyph={'‹'} side="left" id="prev" onStep={stepTo} />
                             <Arrow step={entry.next} glyph={'›'} side="right" id="next" onStep={stepTo} />
                         </View>
 
                         <View style={styles.nameRow}>
-                            <Text style={styles.name} testID="foe-entry-name">{entry.name}</Text>
-                            {entry.rankLabel && (
+                            <Text style={[styles.name, ink?.ground.title]} testID="foe-entry-name">{entry.name}</Text>
+                            {entry.rankLabel && (slate ? (
+                                <SlatePanel piece="k2-tag" style={styles.rank} testID="foe-entry-rank">
+                                    <Text style={[styles.rankText, ink?.stone.title]}>{entry.rankLabel}</Text>
+                                </SlatePanel>
+                            ) : (
                                 <View style={styles.rank} testID="foe-entry-rank">
                                     <KitBackdrop piece="vellum-chip" />
                                     <Text style={styles.rankText}>{entry.rankLabel}</Text>
                                 </View>
-                            )}
+                            ))}
                         </View>
-                        <Text style={styles.place} testID="foe-entry-place">{entry.placeLine}</Text>
+                        <Text style={[styles.place, ink?.ground.quiet]} testID="foe-entry-place">{entry.placeLine}</Text>
 
                         <Block block={entry.description} id="description" />
                         <Block block={entry.story} id="story" />
                         {entry.mercy && <Block block={entry.mercy} id="mercy" />}
 
-                        <KitDivider piece="divider-plain-ink" />
+                        {slate ? null : <KitDivider piece="divider-plain-ink" />}
                         <View style={styles.tally}>
-                            <SectionLabel color={AXM.bone}>
+                            <SectionLabel color={ink ? ink.ground.quiet.color : AXM.bone}>
                                 {entry.tallyLine}
                             </SectionLabel>
                         </View>
                     </View>
                 </View>
-            </ScrollView>
-        </ScreenBg>
+            </ScrollView>,
     );
 }
 
@@ -225,6 +258,10 @@ const useStyles = makeStyles((AXM) => ({
         borderColor: HUE.vellumShadow,
         borderRadius: 3,
     },
+    slateHead: { marginTop: 18 },
+    slateArrow: { position: 'absolute', top: PLATE_HEIGHT / 2 - 22 },
+    slatePlate: { borderWidth: 0, borderRadius: 0 },
+    slateBlock: { marginBottom: 8, paddingHorizontal: 18, paddingTop: 14, paddingBottom: 18 },
     arrowLeft: { left: 6 },
     arrowRight: { right: 6 },
     arrowOff: { opacity: 0.35 },

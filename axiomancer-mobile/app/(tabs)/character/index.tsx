@@ -8,6 +8,7 @@ import { usePlayerPortrait } from '@/components/art/PlayerPortraitImage';
 import { AltarpieceArch } from '@/components/character/AltarpieceArch';
 import { AscendBar } from '@/components/character/AscendBar';
 import { EffectChip } from '@/components/character/EffectChip';
+import { SlateSelfPage, SlateVitae } from '@/components/character/SlateSelf';
 import { BEAD_RADIUS, DOCK_ROOM, ROWS, SLATE_DOCK_ROOM, STAT_GAP, altarpieceLayout, beadsLit, type Rect } from '@/components/character/altarpiece';
 import { archPaintingFor } from '@/components/character/paintings';
 import { LevelUpModal } from '@/components/levelup/LevelUpModal';
@@ -119,11 +120,13 @@ export default function CharacterScreen() {
     [actions],
   );
 
+  const Page = slate ? SlateSelfPage : ScreenBg;
+
   const statValue = (stance: 'heart' | 'body' | 'mind') => vm.base.find((r) => r.stanceKey === stance)?.value ?? 0;
 
   return (
     <View style={styles.page} onLayout={onPageLayout} testID="self-page">
-      <ScreenBg onScrollY={onScrollY}>
+      <Page onScrollY={onScrollY}>
         <View style={styles.altarpiece} testID="self-altarpiece">
           <AltarpieceArch
             portrait={portrait}
@@ -139,6 +142,9 @@ export default function CharacterScreen() {
             onCycle={portraitLocked ? undefined : onCyclePortrait}
           />
 
+          {slate ? (
+            <SlateVitae value={player.health} max={player.maxHealth} width={layout.column} label={vm.a11y.vitae} />
+          ) : (
           <View style={[styles.vitae, { width: layout.column }]} accessible accessibilityLabel={vm.a11y.vitae} testID="self-vitae">
             <View style={styles.vitaeHeader} testID="self-pool-header-vitae">
               <Text style={styles.vitaeGloss} numberOfLines={1}>
@@ -150,6 +156,7 @@ export default function CharacterScreen() {
             </View>
             <StatBar value={player.health} max={player.maxHealth} color={AXM.blood} height={8} look="brass" />
           </View>
+          )}
 
           <View style={[styles.stats, { height: layout.stats[0].height }]} accessibilityLabel={vm.a11y.baseStats} testID="self-stats">
             {vm.base.map((r) => (
@@ -186,7 +193,7 @@ export default function CharacterScreen() {
             </View>
           )}
         </View>
-      </ScreenBg>
+      </Page>
 
       {/* The level-up sheet stands beside the page, not inside its scroll
           view, so it covers the whole page however short the page is.

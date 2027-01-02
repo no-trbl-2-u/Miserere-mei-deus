@@ -9,6 +9,7 @@ import { Text, View } from 'react-native';
 import { LaneSeal } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { DeckPlayLine } from '@/components/deck/DeckPlayLine';
+import { useSlateInk } from '@/components/people/SlateScene';
 import type { DeckCardVM } from '@/state/presenters/deck.engine';
 import { cardLane } from '@/state/presenters/lane-set.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -20,6 +21,7 @@ const SEAL = 32;
 
 export function DeckCardDetail({ card }: { card: DeckCardVM }) {
     const styles = useStyles();
+    const ink = useSlateInk()?.stone;
     return (
         <View style={styles.root} testID={`deck-detail-${card.cardId}`}>
             <View testID="deck-detail-face">
@@ -27,12 +29,12 @@ export function DeckCardDetail({ card }: { card: DeckCardVM }) {
                 <LaneSeal laneId={cardLane(card.cardId)?.id} size={SEAL} style={styles.seal} />
             </View>
             <View style={styles.lines}>
-                <Text style={styles.name}>{card.name}</Text>
+                <Text style={[styles.name, ink?.title]}>{card.name}</Text>
                 {card.lines.map((line, i) => (
                     <DeckPlayLine key={`${line.label}-${i}`} line={line} index={i} />
                 ))}
-                {card.stacksText !== null && <Text style={styles.footnote}>{card.stacksText}</Text>}
-                {card.rule !== null && <Text style={styles.footnote}>{card.rule}</Text>}
+                {card.stacksText !== null && <Text style={[styles.footnote, ink?.quiet]}>{card.stacksText}</Text>}
+                {card.rule !== null && <Text style={[styles.footnote, ink?.quiet]}>{card.rule}</Text>}
             </View>
         </View>
     );

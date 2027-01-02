@@ -8,6 +8,7 @@
 import React, { useRef } from 'react';
 import { Text, View } from 'react-native';
 
+import { useSlateInk } from '@/components/people/SlateScene';
 import { useTooltip } from '@/hooks/useTooltip';
 import type { DeckLineVM, DeckRunVM } from '@/state/presenters/deck.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -18,9 +19,10 @@ export function DeckPlayLine({ line, index }: { line: DeckLineVM; index: number 
     // A nested Text cannot be measured reliably on native, so the gloss is
     // anchored to the line's own block.
     const anchorRef = useRef<View | null>(null);
+    const ink = useSlateInk()?.stone;
     return (
         <View ref={anchorRef} testID={`deck-line-${index}`}>
-            <Text style={styles.lineText}>
+            <Text style={[styles.lineText, ink?.words]}>
                 {line.runs.map((run, i) => (
                     <RunText key={i} run={run} anchorRef={anchorRef} />
                 ))}
@@ -36,13 +38,14 @@ export function DeckPlayLine({ line, index }: { line: DeckLineVM; index: number 
 function RunText({ run, anchorRef }: { run: DeckRunVM; anchorRef: React.RefObject<View | null> }) {
     const styles = useStyles();
     const tooltip = useTooltip();
+    const ink = useSlateInk()?.stone;
     if (run.kind === 'text') return <Text>{run.text}</Text>;
-    if (run.kind === 'label') return <Text style={styles.lineLabel}>{run.text}</Text>;
+    if (run.kind === 'label') return <Text style={[styles.lineLabel, ink?.quiet]}>{run.text}</Text>;
     const show = (pinned: boolean) =>
         tooltip.show({ kind: 'card-keyword', id: run.keyword, anchorRef, pinned });
     return (
         <Text
-            style={[styles.keyword, run.minor ? styles.keywordMinor : null]}
+            style={[styles.keyword, run.minor ? styles.keywordMinor : null, ink && (run.minor ? ink.quiet : ink.words)]}
             onPress={() => show(false)}
             onLongPress={() => show(true)}
             accessibilityRole="link"

@@ -22,7 +22,9 @@ import { Gesture } from 'react-native-gesture-handler';
 import Animated, { useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import { ImpactFeedbackStyle, NotificationFeedbackType } from '@/lib/platform/haptics';
 
+import { SlatePiece } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
+import { useInks, useSlateOn } from '@/theme/slate';
 import { makeStyles } from '@/theme/runtime';
 import { juiceHaptics } from '@/lib/juice';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
@@ -262,12 +264,15 @@ export function useDockDrag({ onDrop, measure = measureNode }: UseDockDragOption
 
 function DockGhost({ payload, style }: { payload: DockDragPayload; style: ReturnType<typeof useAnimatedStyle> }) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const ink = useInks('stone').words;
     return (
-        <Animated.View pointerEvents="none" style={[fixed.ghost, styles.ghost, style]} testID="dock-drag-ghost">
+        <Animated.View pointerEvents="none" style={[fixed.ghost, styles.ghost, slate && styles.slateGhost, style]} testID="dock-drag-ghost">
+            {slate ? <SlatePiece piece="k2-tag" width={GHOST_W} height={GHOST_H} testID="dock-drag-ghost-stone" /> : null}
             <View style={styles.ghostGlyph}>
-                <ItemGlyph category="equipment" sub={payload.sub} itemId={payload.itemId} size={26} />
+                <ItemGlyph category="equipment" sub={payload.sub} itemId={payload.itemId} size={26} ink={slate ? ink : undefined} />
             </View>
-            <Text style={styles.ghostName} numberOfLines={1}>{payload.name}</Text>
+            <Text style={[styles.ghostName, slate && { color: ink }]} numberOfLines={1}>{payload.name}</Text>
         </Animated.View>
     );
 }
@@ -286,6 +291,7 @@ const useStyles = makeStyles((AXM) => ({
         borderColor: AXM.sulfur,
         backgroundColor: AXM.deepBg,
     },
+    slateGhost: { borderColor: 'transparent', backgroundColor: 'transparent', paddingHorizontal: 12 },
     ghostGlyph: {
         width: 30,
         height: 30,
