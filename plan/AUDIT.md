@@ -76,6 +76,27 @@
 
 ## Pending
 
+### [ ] [debt] `LabyrinthAccordion.tsx:160`: Slate `wrapStone` makes the collapsed strip about 10pt taller, but the constants that clear it… (PR #2635 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2635 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2635#issuecomment-8303587842). `axiomancer-mobile/components/labyrinth/LabyrinthAccordion.tsx:160`: [a1:seams] Slate `wrapStone` makes the collapsed strip about 10pt taller, but the constants that clear it (`overlayStack` bottom 54, `displayBadge` bottom 58) did not move, so the accordion overlaps the stones and badge above it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `index.tsx:531`: `overlayStack` stays at `bottom: 54` while the slate accordion strip is taller; toast, remark… (PR #2635 review, 2027-01-02)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2635 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2635#issuecomment-8303587842). `axiomancer-mobile/app/labyrinth/index.tsx:531`: [a4:logic][control] `overlayStack` stays at `bottom: 54` while the slate accordion strip is taller; toast, remark, confirm and sheet stones sit under its top edge at 375 and 1280 (line is outside the diff, so no inline comment).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `slatePlaces.test.tsx:176`: The switch-off test only checks no stones or gold on one render per screen; the shared-component… (PR #2635 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2635 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2635#issuecomment-8303587842). `axiomancer-mobile/components/village/__tests__/slatePlaces.test.tsx:176`: [tests] The switch-off test only checks no stones or gold on one render per screen; the shared-component changes and the labyrinth look moving into the component have no off-path test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `CombatBoard.tsx:838`: On slate, BARE after `secondRowPulse` wipes the pulse border, so the second-die drop target gets no… (PR #2634 review, 2027-01-02)
 - category: finding
 - impact: 5
