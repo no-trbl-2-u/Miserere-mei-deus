@@ -130,7 +130,7 @@ deadline; past it, or past
 | 347 | Dead Men's Boots: nine pairs that each bend one rule of the road | [347-bt1-dead-mens-boots.md](347-bt1-dead-mens-boots.md) | planned (T, 2026-12-29; T's merge approves) | 1 left |
 | 350 | The painted hazard road: real ground, boot prints and stone lamps | [350-hr2-painted-hazard-road.md](350-hr2-painted-hazard-road.md) | planned (T, 2027-01-01; T's merge approves) | 4 left |
 | 348 | Night visitors: someone comes while you sleep, and you answer | [348-nv1-night-visitors.md](348-nv1-night-visitors.md) | planned (T, 2026-12-29; T's merge approves) | 1 left |
-| 349 | Broken slate: one look for the whole game, in five themes the player picks | [349-bs1-broken-slate-themes.md](349-bs1-broken-slate-themes.md) | planned (T, 2026-12-31; T's merge approves) | 10 left |
+| 349 | Broken slate: one look for the whole game, in five themes the player picks | [349-bs1-broken-slate-themes.md](349-bs1-broken-slate-themes.md) | planned (T, 2026-12-31; T's merge approves) | 8 left |
 
 ## How the loop reads this folder
 

@@ -22,7 +22,9 @@ import { isDialogueAppliedEvent } from '@mechanics';
 
 import { KitPressable, KitSurface } from '@/components/experience/KitSurface';
 import { PLACE_PIECES, lookOf } from '@/components/experience/looks';
+import { SlateScene, StoneBox, useSlateInk } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlatePanel, SlateRow, SlateText } from '@/components/slate';
 import { useGameActions, useGameEvents, useGameState } from '@/state/GameStoreProvider';
 import { consequenceLabel, visibleConsequences } from '@/state/presenters/consequence-copy';
 import { DIALOGUE_EYEBROW, DIALOGUE_INACTIVE_TEXT } from '@/state/presenters/dialogue.copy';
@@ -68,6 +70,7 @@ const CHIP_FONT_SIZE = 15;
  *  so before the player taps it, not just via the generic ✓ flash. */
 function ReplyConsequences({ choice }: { choice: EventChoice }) {
     const styles = useStyles();
+    const ink = useSlateInk();
     // Drop consequences with no player-facing label (story flags)
     // before slicing, so they neither render an empty chip nor spend one of
     // the three visible slots.
@@ -80,12 +83,12 @@ function ReplyConsequences({ choice }: { choice: EventChoice }) {
     return (
         <View style={styles.consequenceRow} testID={`dialogue-choice-${choice.id}-consequences`}>
             {shown.map((c, i) => (
-                <Text key={i} style={styles.consequenceChip}>
+                <Text key={i} style={[styles.consequenceChip, ink && styles.consequenceChipSlate, ink?.stone.words]}>
                     {consequenceLabel(c)}
                 </Text>
             ))}
             {overflow > 0 && (
-                <Text style={styles.consequenceChip}>{`+${overflow} more`}</Text>
+                <Text style={[styles.consequenceChip, ink && styles.consequenceChipSlate, ink?.stone.words]}>{`+${overflow} more`}</Text>
             )}
         </View>
     );
@@ -101,6 +104,30 @@ function ReplyRow({
     onPress: () => void;
 }) {
     const styles = useStyles();
+    const ink = useSlateInk();
+    const desc = choice.description.length > 0 && choice.description.toUpperCase() !== choice.label
+        ? choice.description
+        : null;
+    if (ink) {
+        const tone = choice.enabled ? 'words' : 'quiet';
+        return (
+            <SlateRow
+                label={choice.label}
+                accessibilityLabel={`${choice.label}, ${choice.description}`}
+                disabled={!choice.enabled}
+                onPress={onPress}
+                style={styles.replyRowSlate}
+                testID={`dialogue-choice-${choice.id}`}
+                left={<SlateText role="button" tone={tone}>—</SlateText>}
+                right={confirmed ? (
+                    <SlateText role="button" testID={`dialogue-choice-${choice.id}-confirmed`} accessibilityLiveRegion="polite">✓</SlateText>
+                ) : undefined}
+            >
+                {desc !== null && <SlateText role="rules" size={13} tone={tone} style={styles.replyDescSlate}>{desc}</SlateText>}
+                <ReplyConsequences choice={choice} />
+            </SlateRow>
+        );
+    }
     return (
         <KitPressable
             wear={WANTS_ROW_KIT}
@@ -122,10 +149,7 @@ function ReplyRow({
             <Text style={styles.replyMark}>—</Text>
             <View style={styles.flexOne}>
                 <Text style={styles.replyLabel}>{choice.label}</Text>
-                {choice.description.length > 0 &&
-                    choice.description.toUpperCase() !== choice.label && (
-                        <Text style={styles.replyDesc}>{choice.description}</Text>
-                    )}
+                {desc !== null && <Text style={styles.replyDesc}>{desc}</Text>}
                 <ReplyConsequences choice={choice} />
             </View>
             {confirmed && (
@@ -158,6 +182,7 @@ export default function DialogueScreen() {
     );
     const actions = useGameActions();
     const router = useRouter();
+    const ink = useSlateInk();
 
     // When the engine emits `dialogue:applied`, briefly flash a ✓ next
     // to the matching reply so the player sees their pick land before
@@ -204,43 +229,49 @@ export default function DialogueScreen() {
     // Inactive shell — visible for a frame while the router unwinds; never a
     // blank screen.
     if (!hasEvent) {
-        return (
-            <ScreenBg scrollable={false} art="dialogue">
-                <View style={styles.inactiveWrap} testID="dialogue-inactive">
-                    <Text style={styles.inactiveText}>{DIALOGUE_INACTIVE_TEXT}</Text>
-                </View>
-            </ScreenBg>
+        const shell = (
+            <View style={styles.inactiveWrap} testID="dialogue-inactive">
+                <Text style={[styles.inactiveText, ink?.ground.quiet]}>{DIALOGUE_INACTIVE_TEXT}</Text>
+            </View>
         );
+        return ink
+            ? <SlateScene screen="people" art="dialogue">{shell}</SlateScene>
+            : <ScreenBg scrollable={false} art="dialogue">{shell}</ScreenBg>;
     }
 
-    return (
-        <ScreenBg scrollable={false} art="dialogue">
+    const page = (
             <ScrollView
                 style={styles.scrollOuter}
                 contentContainerStyle={styles.scroll}
                 testID="dialogue-scroll"
             >
-                <Text style={styles.eyebrow}>{DIALOGUE_EYEBROW}</Text>
-                <View style={styles.nameplate} testID="dialogue-nameplate">
-                    <Text style={styles.name}>{vm.title}</Text>
-                    {vm.subtitle.length > 0 && <Text style={styles.subtitle}>{vm.subtitle}</Text>}
-                </View>
+                <Text style={[styles.eyebrow, ink?.ground.words]}>{DIALOGUE_EYEBROW}</Text>
+                <StoneBox slate={ink !== null} style={styles.nameplate} slateStyle={styles.nameplateSlate} testID="dialogue-nameplate">
+                    <Text style={[styles.name, ink?.stone.title]}>{vm.title}</Text>
+                    {vm.subtitle.length > 0 && <Text style={[styles.subtitle, ink?.stone.words]}>{vm.subtitle}</Text>}
+                </StoneBox>
 
-                <KitSurface
-                    wear={WANTS_SPEECH_KIT}
-                    piece={SPEECH_PANEL}
-                    style={[styles.speech, WANTS_SPEECH_KIT ? styles.speechKit : styles.speechPlain]}
-                    testID="dialogue-speech"
-                >
-                    <Text style={[styles.speechText, WANTS_SPEECH_KIT && styles.speechTextKit]}>{vm.body}</Text>
-                </KitSurface>
+                {ink ? (
+                    <SlatePanel style={styles.speech} testID="dialogue-speech">
+                        <Text style={[styles.speechText, ink.stone.words]}>{vm.body}</Text>
+                    </SlatePanel>
+                ) : (
+                    <KitSurface
+                        wear={WANTS_SPEECH_KIT}
+                        piece={SPEECH_PANEL}
+                        style={[styles.speech, WANTS_SPEECH_KIT ? styles.speechKit : styles.speechPlain]}
+                        testID="dialogue-speech"
+                    >
+                        <Text style={[styles.speechText, WANTS_SPEECH_KIT && styles.speechTextKit]}>{vm.body}</Text>
+                    </KitSurface>
+                )}
 
                 {/* The eyebrow heads the reply list, so it only renders when
                   * there are replies. Every node offers one that ends the
                   * talk (`dialogue.exits.engine.test.ts`); there is no
                   * separate leave row. */}
                 {vm.choices.length > 0 && (
-                    <Text style={styles.sectionLabel}>{vm.chrome.reckoningEyebrow}</Text>
+                    <Text style={[styles.sectionLabel, ink?.ground.quiet]}>{vm.chrome.reckoningEyebrow}</Text>
                 )}
                 {vm.choices.map(choice => (
                     <ReplyRow
@@ -251,8 +282,10 @@ export default function DialogueScreen() {
                     />
                 ))}
             </ScrollView>
-        </ScreenBg>
     );
+    return ink
+        ? <SlateScene screen="people" art="dialogue">{page}</SlateScene>
+        : <ScreenBg scrollable={false} art="dialogue">{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -289,6 +322,11 @@ const useStyles = makeStyles((AXM) => ({
         color: AXM.parchment,
     },
     subtitle: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 15, color: AXM.bone, marginTop: 2 },
+    nameplateSlate: { marginBottom: 10, paddingTop: 12, paddingBottom: 16 },
+    replyRowSlate: { marginBottom: 6 },
+    replyDescSlate: { textTransform: 'uppercase', marginTop: 3 },
+    // No box round a chip on stone: its words alone.
+    consequenceChipSlate: { borderWidth: 0, paddingHorizontal: 0, marginRight: 8 },
     speech: { marginBottom: 10 },
     speechPlain: {
         borderWidth: 1,

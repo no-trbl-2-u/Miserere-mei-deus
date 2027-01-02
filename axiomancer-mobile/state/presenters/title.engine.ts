@@ -25,6 +25,8 @@ export const TITLE_COPY = Object.freeze({
     psalm: 'Have mercy upon me, O God, according to thy lovingkindness.',
     psalmSource: 'psalm 51',
     footer: 'Your road begins on the coast, at a windmill above the breakwater, where a woman waits in the door.',
+    /** The word on the slate EMBARK block (the old scroll has it in its art). */
+    embark: 'Embark',
     embarkHint: 'begin the pilgrimage',
     embarkLabel: 'Embark on your journey',
     plateLabel: 'Dante alone in a dark wood, a lion on the rock before him, an engraving by Gustave Doré',

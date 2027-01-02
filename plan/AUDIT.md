@@ -76,6 +76,20 @@
 
 ## Pending
 
+### [ ] [debt] `index.tsx:113`: Slate reply rows cap the label at 3 lines (`SlateButtons.tsx:115`); a long reply is cut with an… (PR #2631 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2631 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2631#issuecomment-8301928214). `axiomancer-mobile/app/dialogue/index.tsx:113`: [a2:seams] Slate reply rows cap the label at 3 lines (`SlateButtons.tsx:115`); a long reply is cut with an ellipsis at 375 width and nothing else shows it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `slate-people.screen.test.tsx:243`: The plate test passes a bare price `detail="30"` and asserts it, so it pins a unitless price… (PR #2631 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2631 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2631#issuecomment-8301928214). `axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx:243`: [tests] The plate test passes a bare price `detail="30"` and asserts it, so it pins a unitless price (prices read SHILLINGS).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `RewardsOverlay.tsx:53`: The one-gold-block-per-screen decision does not hold on the rewards screen: an active boon chip… (PR #2629 review, 2027-01-02)
 - category: process
 - impact: 5

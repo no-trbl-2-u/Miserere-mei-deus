@@ -15,8 +15,11 @@
 import React from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { SlatePopup } from '@/components/menu/SlateMenuParts';
+import { SlateNo, SlateText, SlateYes } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useGround, useSlateOn } from '@/theme/slate';
 
 export const CORRUPT_SAVE_COPY = {
     eyebrow: 'THE PAGE WAS TORN',
@@ -37,6 +40,8 @@ export interface CorruptSaveModalProps {
 
 export function CorruptSaveModal({ visible, onConfirm, onCancel }: CorruptSaveModalProps) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const ground = useGround('other');
     return (
         <Modal
             visible={visible}
@@ -47,8 +52,17 @@ export function CorruptSaveModal({ visible, onConfirm, onCancel }: CorruptSaveMo
             onRequestClose={() => undefined}
             testID="corrupt-save-modal"
         >
-            <View style={styles.backdrop} />
+            <View style={[styles.backdrop, slate && { backgroundColor: ground }]} />
             <View style={styles.panelWrap} pointerEvents="box-none">
+                {slate ? (
+                    <SlatePopup>
+                        <SlateText role="eyebrow" tone="quiet">{CORRUPT_SAVE_COPY.eyebrow}</SlateText>
+                        <SlateText role="title" size={27}>{CORRUPT_SAVE_COPY.title}</SlateText>
+                        <SlateText role="rules">{CORRUPT_SAVE_COPY.body}</SlateText>
+                        <SlateYes label={CORRUPT_SAVE_COPY.confirmLabel} onPress={onConfirm} testID="corrupt-save-confirm" />
+                        <SlateNo label={CORRUPT_SAVE_COPY.cancelLabel} onPress={onCancel} testID="corrupt-save-cancel" />
+                    </SlatePopup>
+                ) : (
                 <View style={styles.panel}>
                     <Text style={styles.eyebrow}>{CORRUPT_SAVE_COPY.eyebrow}</Text>
                     <Text style={styles.title}>{CORRUPT_SAVE_COPY.title}</Text>
@@ -78,6 +92,7 @@ export function CorruptSaveModal({ visible, onConfirm, onCancel }: CorruptSaveMo
                         </TouchableOpacity>
                     </View>
                 </View>
+                )}
             </View>
         </Modal>
     );
