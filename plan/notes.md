@@ -164,3 +164,11 @@ Defaults taken under the loop:
 - Defaults: the price of a gold answer (rest, buy) stands over the button; the village's
   portraits stay behind the counters as before; `HeaderStone` is the row-shaped heading
   (`SlateHeader` stacks its words, so it was not used).
+
+- Without a worn relic the hand-over screen's satchel button is the gold one; beside EQUIP it is a stone row.
+- The character page's three small arches live in components/levelup and are dressed here, so the sheet grows out of stone.
+- Screens use the kit's SlateYes, SlateNo and SlateRow directly, not BrassButton.
+
+- The satchel is drawing A: the glass keeps its colours, set in a slate panel. On a window under 780 points tall the stones draw tighter.
+- Self's three small arches are left to 349.6, which dresses them in components/levelup.
+- The head shared by these screens is components/deck/SlateHead.tsx.

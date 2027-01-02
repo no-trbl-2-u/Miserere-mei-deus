@@ -12,6 +12,8 @@ import { AccessibilityInfo, ScrollView, Text, TouchableOpacity, View, useWindowD
 
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
+import { useSlateInk } from '@/components/people/SlateScene';
+import { SlateNo, SlatePanel, SlateYes } from '@/components/slate';
 import type { DockRowId } from '@/state/presenters/loadout';
 import {
     DISCARD_ASK_LABEL,
@@ -24,6 +26,7 @@ import {
 import type { DisplacedChoice, SatchelPanelViewModel, SetPlace } from '@/state/presenters/satchel-panel.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useTheme } from '@/theme/slate';
 
 const PLACE_ART = 40;
 const PLACE_ART_SHORT = 32;
@@ -31,7 +34,7 @@ const CHOICE_ART = 36;
 /** The smallest a button may be to the touch. */
 const TOUCH = 44;
 /** Below this window height the panel closes up, so the swap shows without a scroll. */
-const SHORT_WINDOW = 780;
+export const SHORT_WINDOW = 780;
 
 export interface SatchelPanelProps {
     vm: SatchelPanelViewModel;
@@ -48,6 +51,7 @@ export interface SatchelPanelProps {
 
 function Place({ place, short }: { place: SetPlace; short: boolean }) {
     const styles = useStyles();
+    const ink = useSlateInk()?.stone;
     const art = short ? PLACE_ART_SHORT : PLACE_ART;
     const missing = place.state === 'missing';
     return (
@@ -57,12 +61,12 @@ function Place({ place, short }: { place: SetPlace; short: boolean }) {
             accessibilityLabel={missing ? `${place.sub}, not owned` : `${place.name}, ${PLACE_WORDS[place.state]}`}
             testID={`panel-place-${place.itemId}`}
         >
-            {missing ? <View style={[styles.ring, { width: art, height: art, borderRadius: art / 2 }]} /> : (
+            {missing ? <View style={[styles.ring, { width: art, height: art, borderRadius: art / 2 }, ink && { borderColor: ink.quiet.color }]} /> : (
                 <View style={place.state === 'carried' && !place.open && styles.dim}>
-                    <ItemGlyph category="equipment" sub={place.sub} itemId={place.itemId} size={art} />
+                    <ItemGlyph category="equipment" sub={place.sub} itemId={place.itemId} size={art} ink={ink?.words.color} />
                 </View>
             )}
-            <Text style={[styles.placeWord, short && styles.placeWordShort, place.open ? styles.gain : place.state === 'worn' && styles.bright]}>
+            <Text style={[styles.placeWord, short && styles.placeWordShort, place.open ? styles.gain : place.state === 'worn' && styles.bright, ink && (place.open || place.state === 'worn' ? ink.words : ink.quiet)]}>
                 {PLACE_WORDS[place.state]}
             </Text>
         </View>
@@ -73,12 +77,14 @@ function Choice({ choice, canChoose, onGiveUp }: {
     choice: DisplacedChoice; canChoose: boolean; onGiveUp: (row: DockRowId) => void;
 }) {
     const styles = useStyles();
+    const ink = useSlateInk()?.stone;
+    const { gold } = useTheme();
     const art = (
         <View style={!choice.picked && styles.dim}>
-            <ItemGlyph category="equipment" sub={choice.sub} itemId={choice.itemId} size={CHOICE_ART} />
+            <ItemGlyph category="equipment" sub={choice.sub} itemId={choice.itemId} size={CHOICE_ART} ink={ink?.words.color} />
         </View>
     );
-    const style = [styles.choice, choice.picked && styles.choicePicked];
+    const style = [styles.choice, choice.picked && styles.choicePicked, choice.picked && ink && { borderColor: gold.fill }];
     const testID = `panel-choice-${choice.row}`;
     if (!canChoose) {
         return <View style={style} accessible accessibilityLabel={choice.name} testID={testID}>{art}</View>;
@@ -100,6 +106,7 @@ function Choice({ choice, canChoose, onGiveUp }: {
 export function SatchelPanel({ vm, onAction, onDiscard, discardAsking = false, onGiveUp, onClose }: SatchelPanelProps) {
     const styles = useStyles();
     const { signature, inPlaceOf } = vm;
+    const ink = useSlateInk()?.stone;
     const short = useWindowDimensions().height < SHORT_WINDOW;
     const body = [styles.body, short && styles.bodyShort];
     const discardSays = discardA11y(vm.name, discardAsking);
@@ -109,15 +116,15 @@ export function SatchelPanel({ vm, onAction, onDiscard, discardAsking = false, o
     }, [discardAsking, discardSays]);
     const losses = vm.losses.length === 0 ? null : (
         <View style={inPlaceOf !== null && styles.lossesBeside} testID="panel-losses">
-            {vm.losses.map((line) => <Text key={line} style={styles.loss}>{line}</Text>)}
+            {vm.losses.map((line) => <Text key={line} style={[styles.loss, ink?.title]}>{line}</Text>)}
         </View>
     );
-    return (
-        <View style={styles.panel} onAccessibilityEscape={onClose} testID="satchel-panel">
+    const inside = (
+        <>
             <ScrollView style={styles.scroll} contentContainerStyle={[styles.content, short && styles.contentShort]}>
                 {vm.set !== null && (
                     <View testID="panel-set">
-                        <Text style={styles.heading}>{vm.set.heading}</Text>
+                        <Text style={[styles.heading, ink?.quiet]}>{vm.set.heading}</Text>
                         <View style={styles.places}>
                             {vm.set.places.map((place) => <Place key={place.itemId} place={place} short={short} />)}
                         </View>
@@ -125,29 +132,29 @@ export function SatchelPanel({ vm, onAction, onDiscard, discardAsking = false, o
                 )}
 
                 <View style={styles.nameRow}>
-                    <Text style={styles.name} accessibilityRole="header" testID="panel-name">{vm.name}</Text>
+                    <Text style={[styles.name, ink?.title]} accessibilityRole="header" testID="panel-name">{vm.name}</Text>
                     <View>
-                        {vm.statLines.map((line) => <Text key={line} style={[styles.stat, short && styles.statShort]}>{line}</Text>)}
+                        {vm.statLines.map((line) => <Text key={line} style={[styles.stat, short && styles.statShort, ink?.words]}>{line}</Text>)}
                     </View>
                 </View>
 
                 {signature !== null && (
-                    <Text style={body} testID="panel-signature">
-                        <Text style={styles.signature}>{`${signature.name}, ${signature.cost}◆. `}</Text>
+                    <Text style={[body, ink?.words]} testID="panel-signature">
+                        <Text style={[styles.signature, ink?.title]}>{`${signature.name}, ${signature.cost}◆. `}</Text>
                         {signature.description}
                     </Text>
                 )}
-                {vm.lines.map((line) => <Text key={line} style={body}>{line}</Text>)}
+                {vm.lines.map((line) => <Text key={line} style={[body, ink?.words]}>{line}</Text>)}
 
                 {vm.noKeyLines.map((line) => (
-                    <Text key={line} style={body} testID="panel-no-key">{line}</Text>
+                    <Text key={line} style={[body, ink?.words]} testID="panel-no-key">{line}</Text>
                 ))}
             </ScrollView>
 
             {/* The cost stands outside the scroll, so it is never behind the buttons. */}
             {inPlaceOf !== null ? (
                 <View style={[styles.swap, short && styles.swapShort]} testID="panel-in-place-of">
-                    <Text style={styles.swapWord}>{IN_PLACE_OF}</Text>
+                    <Text style={[styles.swapWord, ink?.quiet]}>{IN_PLACE_OF}</Text>
                     {inPlaceOf.map((choice) => (
                         <Choice key={choice.row} choice={choice} canChoose={vm.canChoose} onGiveUp={onGiveUp} />
                     ))}
@@ -157,7 +164,15 @@ export function SatchelPanel({ vm, onAction, onDiscard, discardAsking = false, o
 
             {(vm.action !== null || vm.canDiscard) && (
                 <View style={[styles.buttons, short && styles.buttonsShort]}>
-                    {vm.action !== null && (
+                    {vm.action !== null && (ink ? (
+                        <SlateYes
+                            label={vm.action.label}
+                            accessibilityLabel={`${vm.action.label} ${vm.name}`}
+                            onPress={onAction}
+                            style={[styles.action, short && styles.actionShort]}
+                            testID="panel-action"
+                        />
+                    ) : (
                         <BrassButton
                             label={vm.action.label}
                             accessibilityLabel={`${vm.action.label} ${vm.name}`}
@@ -166,8 +181,16 @@ export function SatchelPanel({ vm, onAction, onDiscard, discardAsking = false, o
                             style={[styles.action, short && styles.actionShort]}
                             testID="panel-action"
                         />
-                    )}
-                    {vm.canDiscard && (
+                    ))}
+                    {vm.canDiscard && (ink ? (
+                        <SlateNo
+                            label={discardAsking ? DISCARD_ASK_LABEL : DISCARD_LABEL}
+                            accessibilityLabel={discardSays}
+                            onPress={onDiscard}
+                            style={styles.discard}
+                            testID="panel-discard"
+                        />
+                    ) : (
                         <TouchableOpacity
                             style={styles.discard}
                             onPress={onDiscard}
@@ -177,15 +200,23 @@ export function SatchelPanel({ vm, onAction, onDiscard, discardAsking = false, o
                         >
                             <Text style={[styles.discardText, discardAsking && styles.discardAsk]}>{discardAsking ? DISCARD_ASK_LABEL : DISCARD_LABEL}</Text>
                         </TouchableOpacity>
-                    )}
+                    ))}
                 </View>
             )}
+        </>
+    );
+    return (
+        <View style={[styles.panel, ink && styles.panelSlate]} onAccessibilityEscape={onClose} testID="satchel-panel">
+            {ink ? <SlatePanel style={[styles.stone, short && styles.stoneShort]} testID="satchel-panel-stone">{inside}</SlatePanel> : inside}
         </View>
     );
 }
 
 const useStyles = makeStyles((AXM) => ({
     panel: { flex: 1, paddingHorizontal: 16 },
+    panelSlate: { paddingHorizontal: 4 },
+    stone: { flex: 1, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 16 },
+    stoneShort: { paddingTop: 6, paddingBottom: 9 },
     scroll: { flex: 1 },
     content: { paddingTop: 6, paddingBottom: 8, gap: 6 },
     contentShort: { paddingTop: 2, paddingBottom: 2, gap: 3 },

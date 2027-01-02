@@ -21,13 +21,11 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, Text, View } from 'react-native';
 
 import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
-import { SlatePiece } from '@/components/slate';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { FIGHT_END_PANEL_A11Y_HINT } from '@/state/presenters/fight-end.copy';
 import type { FightEndVM } from '@/state/presenters/fight-end.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
-import { OnSurface } from '@/theme/slate';
 
 /** Where the bar's animation stands: a step filling, a step's "LEVEL n" hold, or the settled end. */
 export type LevelPanelPhase =
@@ -128,7 +126,7 @@ export function VictoryLevelPanel({ vm, settled = false }: { vm: FightEndVM; set
                 <Animated.View style={[styles.fill, slate && { backgroundColor: slate.theme.bars.xp }, { width: fillWidth }]} testID="victory-xp-fill" />
             </View>
             <Text
-                style={[styles.line, levelled && styles.lineLevel, slate && { color: levelled ? slate.stone.title : slate.stone.words }]}
+                style={[styles.line, levelled && styles.lineLevel, slate && { color: levelled ? slate.ground.title : slate.ground.words }, slate && styles.lineStone]}
                 testID="victory-level-line"
                 numberOfLines={1}
             >
@@ -139,19 +137,14 @@ export function VictoryLevelPanel({ vm, settled = false }: { vm: FightEndVM; set
 
     return (
         <Pressable
-            style={slate ? styles.panelStone : styles.panel}
+            style={slate ? styles.panelGround : styles.panel}
             onPress={skip}
             testID="victory-level-panel"
             accessibilityRole="button"
             accessibilityLabel={vm.levelLine}
             accessibilityHint={shown.kind === 'settled' ? undefined : FIGHT_END_PANEL_A11Y_HINT}
         >
-            {slate ? (
-                <>
-                    <SlatePiece piece="k1-panel" testID="victory-level-stone" />
-                    <OnSurface surface="stone">{inside}</OnSurface>
-                </>
-            ) : inside}
+            {inside}
         </Pressable>
     );
 }
@@ -168,16 +161,10 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         gap: 8,
     },
-    panelStone: {
-        position: 'relative',
-        alignSelf: 'stretch',
-        paddingHorizontal: 28,
-        paddingTop: 24,
-        paddingBottom: 20,
-        alignItems: 'center',
-        gap: 8,
-    },
-    trackStone: { height: 10, borderWidth: 0 },
+    // Slate: no box. A thick bar on the ground, its line of words under it at the left.
+    panelGround: { alignSelf: 'stretch', paddingVertical: 4, gap: 4 },
+    trackStone: { height: 22, borderWidth: 0 },
+    lineStone: { textAlign: 'left' },
     track: {
         alignSelf: 'stretch',
         height: 8,

@@ -5,12 +5,17 @@ import { AxmIcon } from '@/components/icons/AxmIcon';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { ItemCell } from '@/components/inventory/ItemCell';
+import { SlatePanel, SlateText } from '@/components/slate';
+import { useSlateOn, useTheme } from '@/theme/slate';
 import type { InventoryItemRow } from '@/state/presenters/inventory.engine';
 
 /** Cells across, at every width. */
 export const GRID_COLUMNS = 6;
 /** The space left and right of the grid: 62 pt cells at 390 wide, 57 pt at 360. */
 export const GRID_MARGIN = 9;
+/** In slate the grid stands on a stone panel: its margin and the room inside its bevel. */
+const SLATE_MARGIN = 4;
+const SLATE_INSET = 8;
 /** A cell stops growing here, so a wide window does not spread six pieces across it. */
 export const GRID_MAX_CELL = 72;
 /** The hairline's ivory ink. */
@@ -28,10 +33,14 @@ interface EmptySackProps {
 function EmptySack({ message }: EmptySackProps) {
     const styles = useStyles();
     const AXM = usePalette();
+    const slate = useSlateOn();
+    const quiet = useTheme().inks.stone.quiet;
     return (
         <View style={styles.emptyOuter} testID="inventory-empty">
-            <AxmIcon name="action-bag" size={64} color={AXM.bone} />
-            <Text style={styles.emptyText}>{message}</Text>
+            <AxmIcon name="action-bag" size={64} color={slate ? quiet : AXM.bone} />
+            {slate
+                ? <SlateText role="narration" size={17} tone="quiet" style={styles.slateEmptyText}>{message}</SlateText>
+                : <Text style={styles.emptyText}>{message}</Text>}
         </View>
     );
 }
@@ -42,16 +51,19 @@ function EmptySack({ message }: EmptySackProps) {
  */
 function GridLines({ cell, height }: { cell: number; height: number }) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const { line } = useTheme().inks.stone;
+    const rule = slate ? { backgroundColor: line, opacity: 1 } : null;
     // A hidden tab can measure 0 wide, and rows of no height never reach the foot.
     if (cell <= 0) return null;
     const across = Math.max(0, Math.ceil(height / cell) - 1);
     return (
         <View pointerEvents="none" style={styles.lines} testID="inventory-grid-lines">
             {Array.from({ length: GRID_COLUMNS - 1 }, (_, i) => (
-                <View key={`down-${i}`} style={[styles.lineDown, { left: cell * (i + 1) }]} testID="grid-line-down" />
+                <View key={`down-${i}`} style={[styles.lineDown, { left: cell * (i + 1) }, rule]} testID="grid-line-down" />
             ))}
             {Array.from({ length: across }, (_, i) => (
-                <View key={`across-${i}`} style={[styles.lineAcross, { top: cell * (i + 1) }]} testID="grid-line-across" />
+                <View key={`across-${i}`} style={[styles.lineAcross, { top: cell * (i + 1) }, rule]} testID="grid-line-across" />
             ))}
         </View>
     );
@@ -78,17 +90,22 @@ export function ItemGrid({
 }: ItemGridProps) {
     const styles = useStyles();
     const window = useWindowDimensions();
+    const slate = useSlateOn();
     const [box, setBox] = useState<{ width: number; height: number } | null>(null);
+
+    const Panel = slate ? SlatePanel : View;
+    const panelStyle = slate ? styles.slatePanel : styles.panel;
 
     if (isEmpty) {
         return (
-            <View style={styles.panel}>
+            <Panel style={panelStyle} testID={slate ? 'inventory-grid-stone' : undefined}>
                 <EmptySack message={emptyMessage} />
-            </View>
+            </Panel>
         );
     }
 
-    const cell = gridCellSize(box?.width ?? window.width - 2 * GRID_MARGIN);
+    const margin = slate ? SLATE_MARGIN + SLATE_INSET : GRID_MARGIN;
+    const cell = gridCellSize(box?.width ?? window.width - 2 * margin);
     const rows = Math.ceil(items.length / GRID_COLUMNS);
     const height = Math.max(rows * cell, box?.height ?? 0);
     const onLayout = (e: LayoutChangeEvent) => {
@@ -99,7 +116,7 @@ export function ItemGrid({
     // Contained scroll: the pieces scroll inside this panel rather than
     // scrolling the whole Satchel screen.
     return (
-        <View style={styles.panel}>
+        <Panel style={panelStyle} testID={slate ? 'inventory-grid-stone' : undefined}>
             <View style={styles.scroll} onLayout={onLayout} testID="inventory-grid-box">
                 <ScrollView
                     style={styles.scroll}
@@ -125,7 +142,7 @@ export function ItemGrid({
                     </View>
                 </ScrollView>
             </View>
-        </View>
+        </Panel>
     );
 }
 
@@ -151,6 +168,15 @@ const useStyles = makeStyles((AXM) => ({
     scroll: {
         flex: 1,
     },
+    slatePanel: {
+        flex: 1,
+        marginHorizontal: SLATE_MARGIN,
+        marginTop: 4,
+        paddingHorizontal: SLATE_INSET,
+        paddingTop: 10,
+        paddingBottom: 13,
+    },
+    slateEmptyText: { textAlign: 'center' },
     grid: {
         flexDirection: 'row',
         flexWrap: 'wrap',

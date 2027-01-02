@@ -21,3 +21,6 @@ export function deckColumnWidth(screen: number): number {
     const { side, thumb, gap, between, die, dieGap } = DECK_ROW;
     return (screen - 2 * side - thumb - gap - between - die - dieGap) / 2;
 }
+
+/** In slate a section's rows stand on one stone: its margin and the room inside its bevel. */
+export const SLATE_ROWS = { margin: 4, inset: 6 } as const;

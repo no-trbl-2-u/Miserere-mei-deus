@@ -25,10 +25,12 @@ import {
     placeFigure,
 } from '@/components/character/altarpiece';
 import type { ArchPainting } from '@/components/character/paintings';
+import { SlateLight, SlateMarker, SlateText } from '@/components/slate';
 import { Image } from '@/lib/platform/image';
 import { TYPE_ROLES } from '@/theme/axm';
 import { mixHex } from '@/theme/palette';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useGround, useSlateOn, useTheme } from '@/theme/slate';
 
 /** The name's size, and the least it steps down to before it takes a second line. */
 const NAME_SIZE = 31;
@@ -69,7 +71,23 @@ export function AltarpieceArch({
     const fullWidth = width + BEAD_MARGIN * 2;
     const fullHeight = top + height + BEAD_RADIUS;
     const arch = bigArchPath(width, height, BEAD_MARGIN, top);
+    const slate = useSlateOn();
+    const theme = useTheme();
+    const ground = useGround('other');
     const oldGold = mixHex(AXM.sulfur, AXM.bg, 0.5);
+    // In slate the arch is cut from the theme's stone: gold is not a frame.
+    const skin = slate
+        ? {
+            page: ground,
+            rim: theme.stone.bevel, edge: theme.stone.edge, shine: null,
+            lit: theme.bars.xp, dark: theme.bars.track, litEdge: theme.stone.bevel, darkEdge: theme.stone.edge,
+        }
+        : {
+            page: AXM.bg,
+            rim: oldGold, edge: AXM.sulfur, shine: AXM.parchment,
+            lit: AXM.sulfur, dark: AXM.deepBg, litEdge: oldGold, darkEdge: AXM.ash,
+        };
+    const ink = slate ? theme.inks.ground : null;
 
     const picture = (
         <>
@@ -78,20 +96,23 @@ export function AltarpieceArch({
                     accessible={false}
                     importantForAccessibility="no"
                     source={painting.source}
-                    style={styles.painting}
+                    style={slate ? StyleSheet.absoluteFill : styles.painting}
                     contentFit="cover"
                     contentPosition={{ left: painting.from, top: '50%' }}
                     transition={0}
                     testID="self-painting"
                 />
             )}
+            {/* The light colours the painting at full strength; the ground then lies over both. */}
+            {painting && slate ? <SlateLight screen="other" testID="self-painting-light" /> : null}
+            {painting && slate ? <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.slateDim, { backgroundColor: ground }]} /> : null}
             <Image
                 accessible={false}
                 importantForAccessibility="no"
                 source={portrait.figure.backing}
                 style={box}
                 contentFit="fill"
-                tintColor={AXM.bg}
+                tintColor={skin.page}
                 transition={0}
                 testID="self-portrait-backing"
             />
@@ -106,7 +127,7 @@ export function AltarpieceArch({
             />
         </>
     );
-    const pictureStyle = [styles.picture, { left: BEAD_MARGIN, top, width, height }];
+    const pictureStyle = [styles.picture, { left: BEAD_MARGIN, top, width, height }, slate && { backgroundColor: ground }];
 
     return (
         <View style={{ width: fullWidth, height: fullHeight }} testID="self-arch">
@@ -128,9 +149,9 @@ export function AltarpieceArch({
                 <Svg width={fullWidth} height={fullHeight}>
                     <Defs>
                         <LinearGradient id="self-arch-foot" x1="0" y1="0" x2="0" y2="1">
-                            <Stop offset="0" stopColor={AXM.bg} stopOpacity={0} />
-                            <Stop offset="0.55" stopColor={AXM.bg} stopOpacity={0.82} />
-                            <Stop offset="1" stopColor={AXM.bg} stopOpacity={0.96} />
+                            <Stop offset="0" stopColor={skin.page} stopOpacity={0} />
+                            <Stop offset="0.55" stopColor={skin.page} stopOpacity={0.82} />
+                            <Stop offset="1" stopColor={skin.page} stopOpacity={0.96} />
                         </LinearGradient>
                     </Defs>
                     <Rect
@@ -143,33 +164,42 @@ export function AltarpieceArch({
                     {/* The page's own dark over the picture's two top corners. */}
                     <Path
                         d={`M 0 0 H ${fullWidth} V ${fullHeight} H 0 Z ${arch}`}
-                        fill={AXM.bg}
+                        fill={skin.page}
                         fillRule="evenodd"
                     />
-                    <Path d={arch} fill="none" stroke={oldGold} strokeWidth={7} strokeLinejoin="round" />
-                    <Path d={arch} fill="none" stroke={AXM.sulfur} strokeWidth={4} strokeLinejoin="round" />
-                    <Path d={arch} fill="none" stroke={AXM.parchment} strokeOpacity={0.55} strokeWidth={1} />
+                    <Path d={arch} fill="none" stroke={skin.rim} strokeWidth={7} strokeLinejoin="round" testID="self-arch-rim" />
+                    <Path d={arch} fill="none" stroke={skin.edge} strokeWidth={4} strokeLinejoin="round" testID="self-arch-edge" />
+                    {skin.shine && <Path d={arch} fill="none" stroke={skin.shine} strokeOpacity={0.55} strokeWidth={1} />}
                     {beads.map((b, i) => (
                         <G key={i}>
                             <Circle
                                 cx={b.x + BEAD_MARGIN}
                                 cy={b.y + top}
                                 r={BEAD_RADIUS}
-                                fill={i < lit ? AXM.sulfur : AXM.deepBg}
-                                stroke={i < lit ? oldGold : AXM.ash}
+                                fill={i < lit ? skin.lit : skin.dark}
+                                stroke={i < lit ? skin.litEdge : skin.darkEdge}
                                 strokeWidth={1}
                                 testID={i < lit ? 'self-bead-lit' : 'self-bead-dark'}
                             />
-                            {i < lit && (
+                            {i < lit && !slate && (
                                 <Circle cx={b.x + BEAD_MARGIN - 1.2} cy={b.y + top - 1.2} r={1.2} fill={AXM.parchment} />
                             )}
                         </G>
                     ))}
                 </Svg>
             </View>
-            <View style={[styles.medallion, { left: fullWidth / 2 - MEDALLION / 2 }]} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden testID="self-level">
-                <Text style={[styles.level, medallionType.level]} numberOfLines={1}>{level}</Text>
-                <Text style={[styles.levelCaption, medallionType.caption]} numberOfLines={1}>LVL</Text>
+            <View style={[styles.medallion, slate && styles.slateMedallion, { left: fullWidth / 2 - MEDALLION / 2 }]} pointerEvents="none" importantForAccessibility="no-hide-descendants" accessibilityElementsHidden testID="self-level">
+                {slate ? (
+                    <SlateMarker size={MEDALLION} testID="self-level-stone">
+                        <Text style={[styles.level, medallionType.level, styles.centred, { color: theme.inks.stone.words }]} numberOfLines={1}>{level}</Text>
+                        <SlateText role="eyebrow" size={13} ink={theme.inks.stone.quiet} style={[medallionType.caption, styles.centred]} numberOfLines={1}>LVL</SlateText>
+                    </SlateMarker>
+                ) : (
+                    <>
+                        <Text style={[styles.level, medallionType.level]} numberOfLines={1}>{level}</Text>
+                        <Text style={[styles.levelCaption, medallionType.caption]} numberOfLines={1}>LVL</Text>
+                    </>
+                )}
             </View>
             <View
                 style={[styles.identity, { left: BEAD_MARGIN, width }]}
@@ -180,7 +210,7 @@ export function AltarpieceArch({
             >
                 <FitText
                     text={name}
-                    style={styles.name}
+                    style={[styles.name, ink && { color: ink.title }]}
                     nominal={NAME_SIZE}
                     floor={NAME_FLOOR}
                     numberOfLines={2}
@@ -188,7 +218,7 @@ export function AltarpieceArch({
                 />
                 <FitText
                     text={experience}
-                    style={styles.experience}
+                    style={[styles.experience, ink && { color: ink.words }]}
                     nominal={EXPERIENCE_SIZE}
                     floor={EXPERIENCE_FLOOR}
                     letterSpacing={TYPE_ROLES.eyebrow.letterSpacing}
@@ -216,6 +246,10 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'center',
     },
+    // The stone is its own edge and ground.
+    slateMedallion: { borderWidth: 0, backgroundColor: 'transparent' },
+    slateDim: { opacity: 0.45 },
+    centred: { textAlign: 'center' },
     level: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, color: AXM.sulfur },
     levelCaption: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,

@@ -11,9 +11,11 @@ import React from 'react';
 import { Pressable, Text } from 'react-native';
 
 import { ROWS } from '@/components/character/altarpiece';
+import { SlateYes } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { mixHex } from '@/theme/palette';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 export interface AscendBarProps {
     /** Unspent stat points; 0 when a level is ready instead. */
@@ -33,6 +35,19 @@ export function ascendLine(pendingPoints: number, readyLevel: number): string {
 export function AscendBar({ pendingPoints, readyLevel, width, onPress }: AscendBarProps) {
     const styles = useStyles();
     const line = ascendLine(pendingPoints, readyLevel);
+    const slate = useSlateOn();
+    if (slate) {
+        return (
+            <SlateYes
+                label={`✠ ASCEND  ${line} ›`}
+                accessibilityLabel={`Ascend: ${line}`}
+                onPress={onPress}
+                size={18}
+                style={{ width, minHeight: ROWS.ascend }}
+                testID="ascend-bar"
+            />
+        );
+    }
     return (
         <Pressable
             accessibilityRole="button"

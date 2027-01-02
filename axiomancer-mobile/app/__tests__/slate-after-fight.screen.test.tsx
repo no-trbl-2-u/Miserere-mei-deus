@@ -82,14 +82,29 @@ const victory = (over: Partial<React.ComponentProps<typeof VictoryScreen>> = {})
 );
 
 describe('victory and the offers, slate on', () => {
-    it('stands the level panel on stone with a bone XP bar, and golds only TAKE CARD', () => {
-        show(victory());
+    it('sets the headline on a slab, the foe in its own colours, and a bone XP bar on the ground', () => {
+        show(victory({ headline: 'Victory — the enemy falls' }));
         expectSlate();
-        expect(screen.getByTestId('victory-level-stone', { includeHiddenElements: true })).toBeTruthy();
+        expect(screen.getByTestId('victory-slab').findAllByType(SlatePiece).length).toBeGreaterThan(0);
+        expect(screen.getByTestId('combat-victory-headline').props.accessibilityLabel).toBe('Victory — the enemy falls');
+        expect(screen.getByText('Victory —')).toBeTruthy();
+        expect(screen.getByText('the enemy falls')).toBeTruthy();
+        expect(screen.getByTestId('combat-victory-paid').props.children).toBe('Shillings +15\nXP +40');
+        expect(flat(screen.getByTestId('combat-victory-foe').props.style).filter).toBeUndefined();
+        expect(flat(screen.getByTestId('combat-victory-foe').props.style).opacity).toBeUndefined();
         expect(flat(screen.getByTestId('victory-xp-fill').props.style).backgroundColor).toBe(THEME.bars.xp);
-        expect(screen.getByTestId('combat-victory-light', { includeHiddenElements: true })).toBeTruthy();
+        expect(screen.getByTestId('victory-level-panel').findAllByType(SlatePiece)).toHaveLength(0);
         expect(gold()).toEqual(['combat-reward-confirm']);
         expect(underlined()).toEqual(['combat-reward-skip']);
+    });
+
+    it('gives each offer one frame, and the picked card a gold edge', () => {
+        show(victory());
+        for (const id of OFFERS) expect(flat(screen.getByTestId(`combat-reward-${id}`).props.style).borderWidth).toBe(0);
+        expect(screen.queryByTestId('combat-reward-edge-grey-ward')).toBeNull();
+        fireEvent.press(screen.getByTestId('combat-reward-grey-ward'));
+        expect(flat(screen.getByTestId('combat-reward-edge-grey-ward').props.style).borderColor).toBe(THEME.gold.fill);
+        expect(screen.queryByTestId('combat-reward-edge-grey-strike')).toBeNull();
     });
 
     it('golds CONTINUE when there is no offer', () => {
@@ -213,6 +228,20 @@ describe('the routes after a fight, slate on', () => {
         expect(gold()).toEqual(['item-reward-equip']);
         expect(rows()).toEqual(['item-reward-confirm']);
     });
+
+    it('item reward with nothing to wear: the satchel button is the gold one', () => {
+        const store = createAppStore({ adapter: createMemoryAdapter() });
+        store.setState({
+            itemReward: {
+                queue: [{ source: null, settleFlags: [], item: { id: 'slate-keepsake', name: 'Keepsake', description: 'Kept.', category: 'quest-item' } }],
+            },
+        } as never);
+        inStore(<ItemRewardScreen />, store);
+        expectSlate();
+        expect(screen.queryByTestId('item-reward-equip')).toBeNull();
+        expect(gold()).toEqual(['item-reward-confirm']);
+        expect(rows()).toEqual([]);
+    });
 });
 
 const LEVEL = {
@@ -270,6 +299,12 @@ describe('level up, slate on', () => {
         }
     });
 
+    it.each([1, 1.15, 1.3] as const)('keeps two lines of "keep deliberating" inside the foot row at text size %s', (textScale) => {
+        settingsStore.set({ textScale });
+        render(<LevelUpModal {...LEVEL} room={{ width: 360, height: 676 }} />);
+        expect(2 * (flat(screen.getByText('keep deliberating').props.style).lineHeight as number)).toBeLessThanOrEqual(48);
+    });
+
     it('draws stone arches and buttons, golds only COMMIT, and marks the arch a point went into', () => {
         render(<LevelUpModal {...LEVEL} />);
         expectSlate();
@@ -279,6 +314,8 @@ describe('level up, slate on', () => {
             }
         }
         expect(gold()).toEqual(['levelup-modal-commit']);
+        expect(flat(screen.getByTestId('levelup-modal-binder').props.style).borderBottomColor).toBe(THEME.inks.ground.line);
+        expect(flat(screen.getByTestId('levelup-modal-foot').props.style).borderTopColor).toBe(THEME.inks.ground.line);
         expect(screen.queryByTestId('levelup-modal-row-body-lit')).toBeNull();
         fireEvent.press(screen.getByTestId('levelup-modal-inc-body'));
         expect(flat(screen.getByTestId('levelup-modal-row-body-lit', { includeHiddenElements: true }).props.style).backgroundColor).toBe(THEME.gold.fill);

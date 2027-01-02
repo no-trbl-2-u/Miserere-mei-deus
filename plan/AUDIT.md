@@ -76,6 +76,55 @@
 
 ## Pending
 
+### [ ] [debt] `SatchelPanel.tsx:190`: In slate the "Discard for good?" confirm is drawn by SlateNo at 18pt in a minWidth-88 slot, so it… (PR #2638 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2638 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2638#issuecomment-8304608706). `axiomancer-mobile/components/inventory/SatchelPanel.tsx:190`: [a1:seams] In slate the "Discard for good?" confirm is drawn by SlateNo at 18pt in a minWidth-88 slot, so it likely wraps past `numberOfLines={2}` and clips the destructive confirm (width estimate, not a render).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `index.tsx:261`: Slate tile keeps only `minHeight: 156` while the portrait is `flex: 1` with a `height: 100%` Image… (PR #2638 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2638 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2638#issuecomment-8304608706). `axiomancer-mobile/app/foes/index.tsx:261`: [a3:seams][a3:logic] Slate tile keeps only `minHeight: 156` while the portrait is `flex: 1` with a `height: 100%` Image, so the image can collapse or the stone outgrow its row; no test renders it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `deck-columns.ts:26`: Slate deck rows are 10pt narrower per column than `deckColumnWidth` counts, and the width tests… (PR #2638 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2638 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2638#issuecomment-8304608706). `axiomancer-mobile/components/deck/deck-columns.ts:26`: [a5:seams] Slate deck rows are 10pt narrower per column than `deckColumnWidth` counts, and the width tests cover only the non-slate layout (not measured).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `DeckLedger.tsx:105`: Same cause as the deck-columns row: the slate stone margin and inset (20pt) are not in the column… (PR #2638 review, 2027-01-02)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2638 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2638#issuecomment-8304608706). `axiomancer-mobile/components/deck/DeckLedger.tsx:105`: [control] Same cause as the deck-columns row: the slate stone margin and inset (20pt) are not in the column width the "no word wider than its column" test checks at 360/375.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `slate-carry.screen.test.tsx:104`: "gives the arch the room the slate bar leaves" passes on the merge base (could-not-fail); its… (PR #2638 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2638 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2638#issuecomment-8304608706). `axiomancer-mobile/app/__tests__/slate-carry.screen.test.tsx:104`: [tests] "gives the arch the room the slate bar leaves" passes on the merge base (could-not-fail); its expected size reuses the screen's own `altarpieceLayout` and `SLATE_DOCK_ROOM`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `LevelUpModal.tsx:191`: In slate the binder and foot dividers stay ash: `rule` sets only `borderColor`, but `topBinder`… (PR #2636 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2636 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2636#issuecomment-8303734105). `axiomancer-mobile/components/levelup/LevelUpModal.tsx:191`: [a2:seams] In slate the binder and foot dividers stay ash: `rule` sets only `borderColor`, but `topBinder` (`borderBottomColor`) and `foot` (`borderTopColor`) set side-specific colours that win, so `slate.ground.line` never applies.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `slate-after-fight.screen.test.tsx:196`: The item-reward case covers only the WEAR-plus-satchel branch; the "nothing to wear, satchel is the… (PR #2636 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2636 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2636#issuecomment-8303734105). `axiomancer-mobile/app/__tests__/slate-after-fight.screen.test.tsx:196`: [tests] The item-reward case covers only the WEAR-plus-satchel branch; the "nothing to wear, satchel is the gold answer" branch the PR body names has no test. The slate `EquipDeltaPanel` stat lines are also unasserted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `LabyrinthAccordion.tsx:160`: Slate `wrapStone` makes the collapsed strip about 10pt taller, but the constants that clear it… (PR #2635 review, 2027-01-02)
 - category: debt
 - impact: 5
