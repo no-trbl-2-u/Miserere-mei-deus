@@ -892,7 +892,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/devart-slate.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx, axiomancer-mobile/components/slate/__tests__/kit.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/devart-slate.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx"
       },
       "needsPitch": {
         "value": true,
@@ -3632,6 +3632,12 @@
       "from": "route:(tabs)/character",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/character",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -7056,6 +7062,12 @@
     {
       "kind": "coupling",
       "from": "route:devart/roads",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
       "to": "area:World",
       "file": "axiomancer-mobile/app/devart/roads.tsx"
     },
@@ -7592,6 +7604,12 @@
       "from": "route:devpuzzle",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",

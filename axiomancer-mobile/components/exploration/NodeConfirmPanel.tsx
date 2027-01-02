@@ -8,6 +8,8 @@ import { SHUT_ROAD_HEAD, shutRoadQuestLine } from '@/state/presenters/quest.copy
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { VELLUM_INK, INK_SOFT, VELLUM_OXBLOOD, overlay } from '@/components/exploration/wildsInk';
+import { SlateNodePanel } from '@/components/exploration/SlateMapParts';
+import { useSlateOn } from '@/theme/slate';
 
 interface NodeConfirmPanelProps {
     /** The node the player has selected, or null when nothing is selected. */
@@ -38,6 +40,7 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
     const base = useStyles();
     const vellumStyles = useVellumStyles();
     const AXM = usePalette();
+    const slate = useSlateOn();
     // W-02 the panel and W-03 its two buttons are vellum and ink.
     // A `normal` look keeps today's styles and draws no backdrop.
     const panelVellum = lookOf('W-02') === 'vellum';
@@ -47,6 +50,8 @@ export function NodeConfirmPanel({ selected, shut = null, onConfirm, onCancel, e
     const btn = buttonVellum ? { box: buttonBox, cancelText, confirmText } : null;
     const iconInk = panelVellum ? VELLUM_INK : AXM.parchment;
     const iconInkShut = panelVellum ? VELLUM_OXBLOOD : AXM.bone;
+
+    if (slate) return <SlateNodePanel selected={selected} shut={shut} onConfirm={onConfirm} onCancel={onCancel} emptyMessage={emptyMessage} />;
 
     if (shut !== null) {
         return (

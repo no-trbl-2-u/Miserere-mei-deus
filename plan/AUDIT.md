@@ -76,6 +76,34 @@
 
 ## Pending
 
+### [ ] [tests] `altarpiece.test.ts:71`: `expect(SLATE_DOCK_ROOM).toBe(SLATE_BAR_HEIGHT)` compares two constants and passes on the parent… (PR #2623 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2623 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2623#issuecomment-8300011101). `axiomancer-mobile/components/character/__tests__/altarpiece.test.ts:71`: [tests] `expect(SLATE_DOCK_ROOM).toBe(SLATE_BAR_HEIGHT)` compares two constants and passes on the parent (could-not-fail).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:15`: The ticked A4 line ("matches its picture") names tests that check structure only (test ids, stone… (PR #2623 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2623 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2623#issuecomment-8300011101). `PR body:15`: [tests] The ticked A4 line ("matches its picture") names tests that check structure only (test ids, stone sources, words, presses); the stated Decisions (gold TRAVEL HERE, words ink on hazard and warning text, ground-ink selection ring, two-line map name) are not asserted, and no screenshot is attached.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `slateMap.test.tsx:190`: The screen test asserts only test ids that also exist with the switch off, so the slate tracker… (PR #2623 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2623 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2623#issuecomment-8300011101). `axiomancer-mobile/components/exploration/__tests__/slateMap.test.tsx:190`: [tests] The screen test asserts only test ids that also exist with the switch off, so the slate tracker card and the slate branches in NodeGrid, MapCanvas and WayLamps could render the old look and it would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `levelUpLayout.test.ts:26`: `stacked` rebuilds the production sum from the same `textRows`, so an under-counted row still… (PR #2627 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2627 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2627#issuecomment-8299841134). `axiomancer-mobile/components/levelup/__tests__/levelUpLayout.test.ts:26`: [tests] `stacked` rebuilds the production sum from the same `textRows`, so an under-counted row still passes; nothing in jest measures the heights LevelUpModal applies.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `looks.ts:208`: `lookOf` returns `slate` for every place while the switch is on, but consumers do not follow… (PR #2621 review, 2027-01-01)
 - category: finding
 - impact: 5
@@ -2060,6 +2088,14 @@
 - note 2027-01-02: looked at and left open: a loop-call; T's call, change only what T names.
 
 ## Done
+
+### [x] [HIGH] [ui] hazard board at 375 by 667 covers the APPLY row on the risk route (349.3 PR #2623, run 53213719769)
+- category: ui
+- impact: 4
+- ease: 5
+- detail: verify-mobile's "Hazard playthrough (both routes)" fails on PR #2623 (head ff5272c35): `npm run e2e:hazard -w axiomancer-mobile` aborts at 375 by 667 on the risk route (seed 424243), round 1, with 4 staged cards: hazard-apply-c2..c5 are covered. Reproduced locally; it does not reproduce on origin/main, which lacks the 349.2 Grenze faces this branch stacks on (PR #2622). The vertical stack at 375 by 667: story strip 1px, hazard-meters 142px, tray 102px, hazard-play-area 159px (scroll box 119px, content 166px), hazard-dock 164px. The play area's APPLY row (y 483 to 511) sits past the scroll box (to 487) and the area (to 495), so elementFromPoint falls through to hazard-board. The 349.2 type change enlarged the header, meters and card. The 375 by 667 budget needs about 47px back; which of header, meters or tray gives it up is a layout decision.
+- next: re-budget the hazard board's vertical stack at 375 by 667 (header, meters, tray, or the staged card height) so four staged cards and their APPLY row sit inside hazard-play-area without scroll, keeping scripts/lib/hazard-fit.mjs and the hazard-e2e check unchanged; fix on loop/next-349.2 (the font change's branch) or this one, and rerun `npm run e2e:hazard -w axiomancer-mobile` to confirm.
+- closed 2027-01-02: fixed on main by 349.2 (PR #2622) before this branch merged it; `npm run e2e:hazard -w axiomancer-mobile` passes both routes on the merged tree, with 5 staged cards fitting at 375 by 667.
 
 ### [x] [bug] `boots.engine.ts`: the map does not mark a pair still standing where it was first found (347.4 residue, 2026-12-30)
 - category: bug

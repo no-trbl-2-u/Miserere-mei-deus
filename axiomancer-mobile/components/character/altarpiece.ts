@@ -37,6 +37,8 @@ export const ROWS = {
 
 /** The tab dock's height, for the one frame before the page is measured. */
 export const DOCK_ROOM = 76;
+/** The same for the slate bar, which stands taller. */
+export const SLATE_DOCK_ROOM = 82;
 /** The scroll view's own foot under the page's last row (`ScreenBg`). */
 export const SCROLL_FOOT = 20;
 /** The two lines of type a small arch stacks, in points at the designed text size. */

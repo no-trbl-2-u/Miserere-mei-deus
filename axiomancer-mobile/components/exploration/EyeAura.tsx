@@ -7,6 +7,7 @@ import Svg, { Circle, Defs, Path, RadialGradient, Stop } from 'react-native-svg'
 
 import { HUE } from '@/theme/hue';
 import { usePalette } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 import { EYE_SIZE } from './ErrandEye';
 
 /** The aura's width and height, in points. */
@@ -42,19 +43,22 @@ export function rayPath(): string {
  */
 export function EyeAura({ still }: { still: boolean }) {
     const AXM = usePalette();
+    const slate = useSlateOn();
+    const gold = useTheme().gold.fill;
+    const ink = slate ? gold : AXM.sulfur;
     if (still) {
         return (
             <View
                 pointerEvents="none"
                 testID="errand-eye-ring"
-                style={[styles.ring, { borderColor: AXM.sulfur }]}
+                style={[styles.ring, { borderColor: ink }]}
             />
         );
     }
-    return <TurningAura gold={AXM.sulfur} />;
+    return <TurningAura gold={ink} glow={slate ? gold : HUE.hexAmber} />;
 }
 
-function TurningAura({ gold }: { gold: string }) {
+function TurningAura({ gold, glow: glowInk }: { gold: string; glow: string }) {
     const turn = useSharedValue(0);
     const breath = useSharedValue(0.55);
     React.useEffect(() => {
@@ -74,8 +78,8 @@ function TurningAura({ gold }: { gold: string }) {
                 <Svg width={AURA_SIZE} height={AURA_SIZE} viewBox={`0 0 ${AURA_SIZE} ${AURA_SIZE}`}>
                     <Defs>
                         <RadialGradient id="errandEyeGlow" cx="50%" cy="50%" r="50%">
-                            <Stop offset="35%" stopColor={HUE.hexAmber} stopOpacity={0.85} />
-                            <Stop offset="100%" stopColor={HUE.hexAmber} stopOpacity={0} />
+                            <Stop offset="35%" stopColor={glowInk} stopOpacity={0.85} />
+                            <Stop offset="100%" stopColor={glowInk} stopOpacity={0} />
                         </RadialGradient>
                     </Defs>
                     <Circle cx={MID} cy={MID} r={MID} fill="url(#errandEyeGlow)" />

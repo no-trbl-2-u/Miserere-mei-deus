@@ -5,13 +5,14 @@
 
 import { describe, expect, it } from '@jest/globals';
 
-import { DOCK_HEIGHT } from '@/app/(tabs)/_layout';
+import { DOCK_HEIGHT, SLATE_BAR_HEIGHT } from '@/app/(tabs)/_layout';
 import { PLAYER_PORTRAITS } from '@/assets/images/portraits';
 import {
     BEAD_COUNT,
     BEAD_MARGIN,
     BEAD_RADIUS,
     DOCK_ROOM,
+    SLATE_DOCK_ROOM,
     MEDALLION,
     NAME_BAND,
     ROWS,
@@ -67,6 +68,7 @@ describe('altarpieceLayout at 390 by 844 and 360 by 740 (A10)', () => {
 
     it("guesses the dock's room before the page is measured", () => {
         expect(DOCK_ROOM).toBe(DOCK_HEIGHT);
+        expect(SLATE_DOCK_ROOM).toBe(SLATE_BAR_HEIGHT);
     });
 });
 

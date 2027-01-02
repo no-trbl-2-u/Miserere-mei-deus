@@ -23,7 +23,7 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, StyleSheet, Text, View, type AccessibilityActionEvent, type LayoutChangeEvent } from 'react-native';
+import { Platform, Pressable, StyleSheet, Text, View, type AccessibilityActionEvent, type LayoutChangeEvent } from 'react-native';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
     Easing,
@@ -34,7 +34,7 @@ import Animated, {
     withTiming,
     type SharedValue,
 } from 'react-native-reanimated';
-import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Stop } from 'react-native-svg';
+import Svg, { Circle, Defs, Ellipse, Path, Polygon, RadialGradient, Stop } from 'react-native-svg';
 
 import { cardArtFor } from '@/assets/images/cards';
 import { UPGRADE_FIGURE } from '@/assets/images/keepers';
@@ -56,6 +56,7 @@ import {
 import type { CardUpgradeRowVM } from '@/state/presenters/card-upgrade.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 
 export interface CardUpgradePickerProps {
     rows: readonly CardUpgradeRowVM[];
@@ -108,6 +109,12 @@ const OLD_W = 92;
 const OLD_H = 135;
 const TURN_MS = 220;
 
+/** HOLD's size, and how much of each cut corner is gone. */
+const HOLD_W = 220;
+const HOLD_H = 64;
+const HOLD_CUT = 14;
+const HOLD_BLOCK = `0,0 ${HOLD_W - HOLD_CUT},0 ${HOLD_W},${HOLD_CUT} ${HOLD_W},${HOLD_H} ${HOLD_CUT},${HOLD_H} 0,${HOLD_H - HOLD_CUT}`;
+
 /** `i - pos`, folded into the wheel's nearest turn: [-n/2, n/2). */
 function wrappedDistance(i: number, pos: number, n: number): number {
     'worklet';
@@ -147,6 +154,8 @@ function Bead({ row, index, n, pos, centre, hidden, wheelW, onTurnTo, onTurnBy, 
 }) {
     const styles = useStyles();
     const AXM = usePalette();
+    const slate = useSlateOn();
+    const theme = useTheme();
     const place = useAnimatedStyle(() => {
         const d = wrappedDistance(index, pos.value, n); // worklet-safe: the callee is marked 'worklet'
         const p = beadPlace(d); // worklet-safe: the callee is marked 'worklet'
@@ -186,14 +195,14 @@ function Bead({ row, index, n, pos, centre, hidden, wheelW, onTurnTo, onTurnBy, 
                         : undefined
                 }
                 onAccessibilityAction={centre ? onAction : undefined}
-                style={[styles.bead, { borderColor: row.ringColor || AXM.ash }]}
+                style={[styles.bead, { borderColor: row.ringColor || AXM.ash }, slate && { backgroundColor: theme.ground.other }]}
                 testID={centre ? 'card-upgrade-centre' : `card-upgrade-bead-${row.cardId}`}
             >
                 <Image accessible={false} importantForAccessibility="no" accessibilityElementsHidden source={cardArtFor(row.cardId)} style={styles.beadArt} contentFit="cover" transition={0} />
             </Pressable>
             {count !== null ? (
-                <View style={styles.countMark} pointerEvents="none">
-                    <Text style={styles.countText} testID={`card-upgrade-count-${row.cardId}`}>{count}</Text>
+                <View style={[styles.countMark, slate && { borderColor: 'transparent', backgroundColor: theme.ground.other }]} pointerEvents="none">
+                    <Text style={[styles.countText, slate && { color: theme.inks.ground.words }]} testID={`card-upgrade-count-${row.cardId}`}>{count}</Text>
                 </View>
             ) : null}
         </Animated.View>
@@ -227,6 +236,9 @@ function HoldRing({ progress, gold }: { progress: SharedValue<number>; gold: str
 export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE_FIGURE }: CardUpgradePickerProps) {
     const styles = useStyles();
     const AXM = usePalette();
+    const slate = useSlateOn();
+    const theme = useTheme();
+    const ink = theme.inks.ground;
     const reduced = useReducedMotion();
     const n = rows.length;
 
@@ -351,7 +363,8 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
         if (w > 0 && w !== wheelW) setWheelW(w);
     };
 
-    const gold = AXM.sulfur;
+    const gold = slate ? theme.gold.fill : AXM.sulfur;
+    const glow = slate ? theme.light.reward : gold;
     // The rim through every bead's centre: a quadratic through both ends and the top.
     const centreX = wheelW / 2;
     const centreY = NOTCH_ROOM + CENTRE_BEAD / 2;
@@ -361,16 +374,16 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
 
     return (
         <View style={styles.root} testID="card-upgrade-sheet">
-            {priceLine ? <Text style={styles.priceLine} testID="card-upgrade-price">{priceLine}</Text> : null}
+            {priceLine ? <Text style={[styles.priceLine, slate && { color: ink.words }]} testID="card-upgrade-price">{priceLine}</Text> : null}
 
             {figure !== null ? (
                 <View style={styles.figureSlot} pointerEvents="none" testID="card-upgrade-figure">
                     <Svg style={StyleSheet.absoluteFill} width="100%" height="100%">
                         <Defs>
                             <RadialGradient id="cardUpgradeGlow" cx="50%" cy="50%" r="50%">
-                                <Stop offset="0" stopColor={gold} stopOpacity={0.32} />
-                                <Stop offset="0.6" stopColor={gold} stopOpacity={0.08} />
-                                <Stop offset="1" stopColor={gold} stopOpacity={0} />
+                                <Stop offset="0" stopColor={glow} stopOpacity={0.32} />
+                                <Stop offset="0.6" stopColor={glow} stopOpacity={0.08} />
+                                <Stop offset="1" stopColor={glow} stopOpacity={0} />
                             </RadialGradient>
                         </Defs>
                         {/* Fitted to the slot, so the glow fades out before its edges. */}
@@ -383,16 +396,16 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
             {preview !== null ? (
                 <View style={styles.pair} testID="card-upgrade-preview">
                     <View
-                        style={styles.oldCard}
+                        style={[styles.oldCard, slate && styles.oldCardOnStone]}
                         accessible
                         accessibilityLabel={cardUpgradePairA11yLabel(spokenCardName(preview.before.name, preview.beforeCard.cardId), 'before')}
                         testID="card-upgrade-now"
                     >
                         <CombatCardFace card={preview.beforeCard} width={OLD_W} height={OLD_H} />
-                        <View style={styles.greyWash} pointerEvents="none" />
+                        <View style={[styles.greyWash, slate && { backgroundColor: theme.ground.other, opacity: 0.15 }]} pointerEvents="none" />
                     </View>
                     <View
-                        style={[styles.newCard, { borderColor: gold, shadowColor: gold }]}
+                        style={[styles.newCard, { borderColor: slate ? 'transparent' : gold, shadowColor: gold }]}
                         accessible
                         accessibilityLabel={cardUpgradePairA11yLabel(spokenCardName(preview.after.name, preview.afterCard.cardId), 'after')}
                         testID="card-upgrade-after"
@@ -407,14 +420,14 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
                 </View>
             ) : null}
             {preview?.changeLine ? (
-                <Text style={[styles.changeLine, { color: gold }]} testID="card-upgrade-change">{preview.changeLine}</Text>
+                <Text style={[styles.changeLine, { color: slate ? ink.title : gold }]} testID="card-upgrade-change">{preview.changeLine}</Text>
             ) : null}
-            {preview?.sameLine ? <Text style={styles.sameLine} testID="card-upgrade-same">{preview.sameLine}</Text> : null}
+            {preview?.sameLine ? <Text style={[styles.sameLine, slate && { color: ink.words }]} testID="card-upgrade-same">{preview.sameLine}</Text> : null}
 
             <GestureDetector gesture={pan}>
                 <View style={styles.wheel} onLayout={onWheelLayout} testID="card-upgrade-wheel">
                     <Svg style={StyleSheet.absoluteFill} width="100%" height={WHEEL_H} pointerEvents="none">
-                        <Path d={rimPath} stroke={AXM.bone} strokeOpacity={0.45} strokeWidth={1} strokeDasharray="4 5" fill="none" />
+                        <Path d={rimPath} stroke={slate ? ink.quiet : AXM.bone} strokeOpacity={0.45} strokeWidth={1} strokeDasharray="4 5" fill="none" />
                     </Svg>
                     {rows.map((r, i) => (
                         <Bead
@@ -434,9 +447,9 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
                     {/* The centre's special border: a brass double ring under a gold notch. */}
                     <View
                         pointerEvents="none"
-                        style={[styles.centreRing, { left: centreX - CENTRE_BEAD / 2 - 6, top: centreY - CENTRE_BEAD / 2 - 6, borderColor: AXM.sulfur }]}
+                        style={[styles.centreRing, { left: centreX - CENTRE_BEAD / 2 - 6, top: centreY - CENTRE_BEAD / 2 - 6, borderColor: gold }]}
                     >
-                        <View style={[styles.centreRingInner, { borderColor: AXM.sulfur }]} />
+                        <View style={[styles.centreRingInner, { borderColor: slate ? 'transparent' : AXM.sulfur }]} />
                     </View>
                     {holding ? (
                         <View
@@ -463,8 +476,14 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
                 style={styles.hold}
                 testID="card-upgrade-hold"
             >
-                <KitBackdrop piece={holding ? 'action-button-selected' : 'action-button-idle'} />
-                <Text style={styles.holdText}>{CARD_UPGRADE_HOLD_LABEL}</Text>
+                {slate ? (
+                    <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox={`0 0 ${HOLD_W} ${HOLD_H}`} preserveAspectRatio="none" pointerEvents="none" testID="card-upgrade-hold-block">
+                        <Polygon points={HOLD_BLOCK} fill={holding ? theme.gold.pressed : theme.gold.fill} />
+                    </Svg>
+                ) : (
+                    <KitBackdrop piece={holding ? 'action-button-selected' : 'action-button-idle'} />
+                )}
+                <Text style={[styles.holdText, slate && { color: theme.gold.ink }]}>{CARD_UPGRADE_HOLD_LABEL}</Text>
             </Pressable>
         </View>
     );
@@ -485,6 +504,9 @@ const useStyles = makeStyles((AXM) => ({
         transform: [{ rotate: '-8deg' }],
         zIndex: 0,
     },
+    // On stone the card as it is keeps its ink whole and loses only its colour,
+    // so its words stay readable on every stone.
+    oldCardOnStone: Platform.OS === 'ios' ? { opacity: 0.8 } : { opacity: 1, filter: 'grayscale(1) brightness(0.75)' },
     greyWash: { ...StyleSheet.absoluteFillObject, backgroundColor: AXM.bg, opacity: 0.35 },
     newCard: {
         borderWidth: 2,
@@ -559,8 +581,8 @@ const useStyles = makeStyles((AXM) => ({
     },
     hold: {
         alignSelf: 'center',
-        width: 220,
-        height: 64,
+        width: HOLD_W,
+        height: HOLD_H,
         marginTop: 12,
         alignItems: 'center',
         justifyContent: 'center',

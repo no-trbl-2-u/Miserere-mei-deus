@@ -8,6 +8,8 @@ import { useGameState } from '@/state/GameStoreProvider';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { VELLUM_INK, VELLUM_OXBLOOD, VITAE_RED } from '@/components/exploration/wildsInk';
+import { SlateStatusCard } from '@/components/exploration/SlateMapParts';
+import { useSlateOn } from '@/theme/slate';
 
 interface StatusCardProps {
   /**
@@ -32,6 +34,7 @@ interface StatusCardProps {
 export function StatusCard(props: StatusCardProps = {}) {
   const AXM = usePalette();
   const styles = useStyles();
+  const slate = useSlateOn();
   // Read from engine `state.player` so the card reflects real
   // game state. Test fixtures may still inject props directly —
   // the prop wins when defined, otherwise we fall through to the
@@ -46,6 +49,8 @@ export function StatusCard(props: StatusCardProps = {}) {
   const level = props.level ?? playerLevel;
   const hp = props.hp ?? playerHp;
   const hpMax = props.hpMax ?? playerHpMax;
+
+  if (slate) return <SlateStatusCard name={name} level={level} hp={hp} hpMax={hpMax} mapName={props.mapName} onMapNamePress={props.onMapNamePress} />;
 
   // W-01: T's pick is vellum and ink. `normal` or `brass` keeps
   // today's card below, byte for byte.
