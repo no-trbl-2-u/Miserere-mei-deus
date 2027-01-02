@@ -19,8 +19,8 @@ import { withAllProviders } from '@/test-utils/withAllProviders';
 
 const flat = (node: { props: { style?: unknown } }) => StyleSheet.flatten(node.props.style as ViewStyle) as ViewStyle;
 
-/** The narrowest and widest faces a seal stands on: the shop's smallest and largest, the deck's and the cache's. */
-const SEALED_FACES = [140, 170, 220];
+/** The hand card's width, then the faces a seal stands on: the shop's smallest and largest, the deck's and the cache's. */
+const FACE_WIDTHS = [120, 140, 170, 220];
 
 describe('the seal on a card face', () => {
     const cards = rewardCardVMs(cardLibrary.map((c) => c.id));
@@ -28,7 +28,7 @@ describe('the seal on a card face', () => {
     it('stands above the ledger, which holds every card\'s whole PAID line', () => {
         expect(SEAL_OVER_LEDGER).toBeGreaterThan(PAID_LEDGER_H);
         for (const card of cards) {
-            for (const width of SEALED_FACES) {
+            for (const width of FACE_WIDTHS) {
                 const fit = paidLineFit({ width, line: card.face.paidLine, lead: paidLineLead(13) });
                 const tall = (fit.cap ?? fit.rows) * Math.round(fit.size * PAID_LINE_LEADING);
                 expect({ card: card.name, width, fits: tall <= PAID_LEDGER_H }).toEqual({ card: card.name, width, fits: true });
