@@ -23,13 +23,17 @@ import { ScrollView, Text, View } from 'react-native';
 import { cardArtFor } from '@/assets/images/cards';
 import { AftermathLine, useAftermathReveal } from '@/components/combat/encounter/AftermathLine';
 import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, usePinnedFoot } from '@/components/combat/encounter/pinned-continue';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { legibleInk } from '@/components/card/slate-face';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { SlatePanel, SlateYes } from '@/components/slate';
 import { Image } from '@/lib/platform/image';
 import { DEFEAT_SCREEN_CONTINUE_LABEL } from '@/state/presenters/defeat-screen.copy';
 import { selectDefeatVM, type DefeatInput, type DefeatLastRowVM, type DefeatTurnRowVM } from '@/state/presenters/defeat-screen.engine';
 import { HUE } from '@/theme/hue';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { mixHex } from '@/theme/palette';
 
 export interface DefeatScreenProps {
     /** The engine's headline ("Defeat"). */
@@ -47,32 +51,44 @@ export interface DefeatScreenProps {
 
 function VitaeBar({ left, lost, testID }: { left: number; lost: number; testID: string }) {
     const styles = useStyles();
+    const slate = useSlateEnding();
+    // One theme fills both VITAE bars alike, so what was just lost is that colour dimmed toward the track.
+    const bars = slate?.theme.bars;
     return (
-        <View style={styles.bar} testID={testID}>
-            <View style={[styles.barLeft, { flex: left }]} />
-            <View style={[styles.barLost, { flex: lost }]} />
+        <View style={[styles.bar, bars && { backgroundColor: bars.track }]} testID={testID}>
+            <View style={[styles.barLeft, bars && { backgroundColor: bars.player }, { flex: left }]} testID={`${testID}-left`} />
+            <View style={[styles.barLost, bars && { backgroundColor: mixHex(bars.player, bars.track, 0.55) }, { flex: lost }]} />
             <View style={{ flex: Math.max(0, 1 - left - lost) }} />
         </View>
     );
 }
 
+/** The loss in the theme's VITAE red, moved toward the words' ink until it reads on what it stands on. */
+function lossInk(slate: NonNullable<ReturnType<typeof useSlateEnding>>, surface: 'ground' | 'stone') {
+    const [words, under] = surface === 'ground' ? [slate.ground.words, slate.page] : [slate.stone.words, slate.theme.stone.face];
+    return legibleInk(slate.theme.bars.foe, words, under, 4.5);
+}
+
 function TurnRow({ row, first }: { row: DefeatTurnRowVM; first: boolean }) {
     const styles = useStyles();
+    const slate = useSlateEnding();
+    const words = slate && { color: slate.ground.words };
+    const quiet = slate && { color: slate.ground.quiet };
     return (
         <View
-            style={[styles.row, !first && styles.rowRule]}
+            style={[styles.row, !first && styles.rowRule, !first && slate && { borderTopColor: slate.ground.line }]}
             testID={`defeat-row-${row.turn}`}
             accessible
             accessibilityLabel={row.a11yLabel}
         >
-            <View style={styles.ring}><Text style={styles.ringText}>{row.turn}</Text></View>
+            <View style={[styles.ring, slate && { borderColor: slate.ground.quiet }]}><Text style={[styles.ringText, words]}>{row.turn}</Text></View>
             <View style={styles.rowWords}>
-                <Text style={styles.rowTitle} numberOfLines={2} testID={`defeat-row-${row.turn}-title`}>{row.title}</Text>
-                {row.detail !== '' && <Text style={styles.rowDetail} testID={`defeat-row-${row.turn}-detail`}>{row.detail}</Text>}
+                <Text style={[styles.rowTitle, words]} numberOfLines={2} testID={`defeat-row-${row.turn}-title`}>{row.title}</Text>
+                {row.detail !== '' && <Text style={[styles.rowDetail, quiet]} testID={`defeat-row-${row.turn}-detail`}>{row.detail}</Text>}
             </View>
-            <Text style={[styles.rowLoss, row.lost === 0 && styles.noLoss]} testID={`defeat-row-${row.turn}-loss`}>{row.lossLabel}</Text>
+            <Text style={[styles.rowLoss, row.lost === 0 && styles.noLoss, slate && { color: row.lost === 0 ? slate.ground.quiet : lossInk(slate, 'ground') }]} testID={`defeat-row-${row.turn}-loss`}>{row.lossLabel}</Text>
             <View style={styles.rowVitae}>
-                <Text style={styles.rowLeft} testID={`defeat-row-${row.turn}-left`}>{row.vitaeLeft}</Text>
+                <Text style={[styles.rowLeft, words]} testID={`defeat-row-${row.turn}-left`}>{row.vitaeLeft}</Text>
                 <VitaeBar left={row.barLeft} lost={row.barLost} testID={`defeat-row-${row.turn}-bar`} />
             </View>
         </View>
@@ -81,13 +97,16 @@ function TurnRow({ row, first }: { row: DefeatTurnRowVM; first: boolean }) {
 
 function LastRow({ row }: { row: DefeatLastRowVM }) {
     const styles = useStyles();
-    return (
-        <View style={styles.last} testID="defeat-last" accessible accessibilityLabel={row.a11yLabel}>
+    const slate = useSlateEnding();
+    const words = slate && { color: slate.stone.words };
+    const loss = slate && { color: lossInk(slate, 'stone') };
+    const inside = (
+        <>
             <View style={styles.lastHead}>
-                <View style={[styles.ring, styles.lastRing]}><Text style={styles.ringText}>{row.turn}</Text></View>
-                <Text style={styles.lastTitle} numberOfLines={2} testID="defeat-last-title">{row.title}</Text>
-                <Text style={[styles.lastLoss, row.lost === 0 && styles.noLoss]} testID="defeat-last-loss">{row.lossLabel}</Text>
-                <Text style={[styles.lastLeft, row.vitaeLeft === 0 && styles.lastLeftGone]} testID="defeat-last-left">{row.vitaeLeft}</Text>
+                <View style={[styles.ring, styles.lastRing, loss && { borderColor: loss.color }]}><Text style={[styles.ringText, words]}>{row.turn}</Text></View>
+                <Text style={[styles.lastTitle, words]} numberOfLines={2} testID="defeat-last-title">{row.title}</Text>
+                <Text style={[styles.lastLoss, row.lost === 0 && styles.noLoss, slate && { color: row.lost === 0 ? slate.stone.quiet : lossInk(slate, 'stone') }]} testID="defeat-last-loss">{row.lossLabel}</Text>
+                <Text style={[styles.lastLeft, row.vitaeLeft === 0 && styles.lastLeftGone, slate && { color: row.vitaeLeft === 0 ? lossInk(slate, 'stone') : slate.stone.words }]} testID="defeat-last-left">{row.vitaeLeft}</Text>
             </View>
             {row.curses && (
                 <View style={styles.curses} testID="defeat-last-curses">
@@ -96,11 +115,23 @@ function LastRow({ row }: { row: DefeatLastRowVM }) {
                             <Image source={cardArtFor(id)} style={styles.curse} contentFit="cover" testID={`defeat-last-curse-${i}`} accessible={false} />
                         </View>
                     ))}
-                    {row.curses.more && <Text style={styles.cursesMark} testID="defeat-last-curses-more">{row.curses.more}</Text>}
-                    {row.curses.each && <Text style={styles.cursesMark} testID="defeat-last-curses-each">{row.curses.each}</Text>}
+                    {row.curses.more && <Text style={[styles.cursesMark, words]} testID="defeat-last-curses-more">{row.curses.more}</Text>}
+                    {row.curses.each && <Text style={[styles.cursesMark, words]} testID="defeat-last-curses-each">{row.curses.each}</Text>}
                 </View>
             )}
-            {row.detail !== '' && <Text style={styles.lastDetail} testID="defeat-last-detail">{row.detail}</Text>}
+            {row.detail !== '' && <Text style={[styles.lastDetail, slate && { color: slate.stone.quiet }]} testID="defeat-last-detail">{row.detail}</Text>}
+        </>
+    );
+    if (slate) {
+        return (
+            <View accessible accessibilityLabel={row.a11yLabel} testID="defeat-last">
+                <SlatePanel style={styles.lastStone} testID="defeat-last-stone">{inside}</SlatePanel>
+            </View>
+        );
+    }
+    return (
+        <View style={styles.last} testID="defeat-last" accessible accessibilityLabel={row.a11yLabel}>
+            {inside}
         </View>
     );
 }
@@ -109,42 +140,49 @@ export function DefeatScreen({ headline, defeat, foeArt, causeLine, settled, onC
     const styles = useStyles();
     const reveal = useAftermathReveal(settled);
     const lift = usePinnedFoot();
+    const slate = useSlateEnding();
+    const words = slate && { color: slate.ground.words };
+    const quiet = slate && { color: slate.ground.quiet };
     const vm = useMemo(() => selectDefeatVM(defeat), [defeat]);
     const showRows = vm.rows.length > 0 || vm.last !== null;
     return (
-        <View style={styles.root} testID="combat-summary" {...reveal.tapProps}>
+        <View style={[styles.root, slate && { backgroundColor: slate.page }]} testID="combat-summary" {...reveal.tapProps}>
             <ScrollView style={styles.scroll} contentContainerStyle={styles.scrollContent} testID="defeat-screen-scroll">
                 <View style={styles.panel} testID="defeat-screen">
                     <View style={styles.top}>
-                        <View style={styles.face} testID="defeat-foe" accessible accessibilityRole="image" accessibilityLabel={defeat.foeName}>
+                        <View style={[styles.face, slate && { borderColor: slate.theme.stone.edge, backgroundColor: slate.theme.stone.bevel }]} testID="defeat-foe" accessible accessibilityRole="image" accessibilityLabel={defeat.foeName}>
                             <Image source={foeArt} style={styles.faceArt} contentFit="cover" accessible={false} />
                         </View>
                         <View style={styles.topWords}>
-                            <Text style={styles.headline} accessibilityRole="header" testID="defeat-headline">{headline}</Text>
-                            <Text style={styles.foeName} testID="defeat-foe-name">{defeat.foeName}</Text>
-                            <Text style={styles.turnLine} testID="defeat-turn-line">{vm.turnLine}</Text>
+                            <Text style={[styles.headline, slate && { color: slate.ground.title }]} accessibilityRole="header" testID="defeat-headline">{headline}</Text>
+                            <Text style={[styles.foeName, slate && { color: slate.ground.title }]} testID="defeat-foe-name">{defeat.foeName}</Text>
+                            <Text style={[styles.turnLine, quiet]} testID="defeat-turn-line">{vm.turnLine}</Text>
                         </View>
                     </View>
                     {causeLine ? (
-                        <AftermathLine text={causeLine} reveal={reveal} tone="loss" testID="defeat-cause" style={styles.cause} />
+                        <AftermathLine text={causeLine} reveal={reveal} tone="loss" testID="defeat-cause" style={[styles.cause, words]} />
                     ) : null}
                     {showRows && (
                         <View testID="defeat-turns">
-                            <View style={styles.heads}>
-                                <Text style={styles.head}>{vm.lastTurnsHead}</Text>
-                                <Text style={styles.head}>{vm.vitaeHead}</Text>
+                            <View style={[styles.heads, slate && { borderTopColor: slate.ground.line }]}>
+                                <Text style={[styles.head, quiet]}>{vm.lastTurnsHead}</Text>
+                                <Text style={[styles.head, quiet]}>{vm.vitaeHead}</Text>
                             </View>
                             {vm.rows.map((row, i) => <TurnRow key={row.key} row={row} first={i === 0} />)}
                             {vm.last && <LastRow row={vm.last} />}
                         </View>
                     )}
                     {vm.bootsLine !== null && (
-                        <Text style={styles.lastDetail} testID="defeat-boots-line">{vm.bootsLine}</Text>
+                        <Text style={[styles.lastDetail, quiet]} testID="defeat-boots-line">{vm.bootsLine}</Text>
                     )}
                 </View>
             </ScrollView>
             <View style={[styles.pinnedRow, lift]} testID="defeat-continue-row">
-                <BrassButton label={DEFEAT_SCREEN_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.continue} />
+                {slate ? (
+                    <SlateYes label={DEFEAT_SCREEN_CONTINUE_LABEL} onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.continue} />
+                ) : (
+                    <BrassButton label={DEFEAT_SCREEN_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.continue} />
+                )}
             </View>
         </View>
     );
@@ -187,6 +225,7 @@ const useStyles = makeStyles((AXM) => ({
     barLost: { backgroundColor: HUE.damageRed },
 
     last: { marginTop: 10, borderWidth: 2, borderColor: AXM.sulfur, backgroundColor: AXM.panelBg, padding: 12, gap: 10 },
+    lastStone: { marginTop: 10, paddingHorizontal: 22, paddingTop: 20, paddingBottom: 26, gap: 10 },
     lastHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
     lastRing: { width: 40, height: 40, borderRadius: 20, borderColor: AXM.blood },
     lastTitle: { flex: 1, fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 21, lineHeight: 27, color: AXM.parchment },

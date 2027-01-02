@@ -24,11 +24,13 @@ import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from '
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 import { previewStatAllocation } from '@mechanics';
 
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { FitText } from '@/components/FitText';
 import { GrowingPanel, type PanelRect } from '@/components/levelup/GrowingPanel';
 import { StatArch, type LevelStance } from '@/components/levelup/StatArch';
 import { ARCH_GAP, SHEET_ROWS, SHEET_SIDE_PAD, levelUpSheetLayout, textRows, triptychRects } from '@/components/levelup/levelUpLayout';
 import { pickFlavor } from '@/components/levelup/levelUpFlavor';
+import { SlateNo, SlatePanel, SlatePiece, SlateYes } from '@/components/slate';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
@@ -125,6 +127,7 @@ export function LevelUpModal({
     }, [fullyAllocated, onCommit, spent]);
 
     const flavor = useMemo(() => pickFlavor(toLevel), [toLevel]);
+    const discardLine = `you have spent ${sumSpent} of ${totalPoints} points but not sealed the page. step back, and the marks fade.`;
     // The engine's own VITAE formula previews what the spend buys
     // (body is worth 12 VITAE a point, mind and heart 6), never restated here.
     // Shown as the GAIN: relic bonuses sit on top of the formula, so the gain
@@ -169,6 +172,13 @@ export function LevelUpModal({
     const fade = useAnimatedStyle(() => ({ opacity: progress.value }));
 
     const styles = useStyles();
+    // In slate the sheet keeps every row and its height: only the inks change,
+    // and the boxes become stone.
+    const slate = useSlateEnding();
+    const words = slate && { color: slate.ground.words };
+    const quiet = slate && { color: slate.ground.quiet };
+    const onStone = slate && { color: slate.stone.words };
+    const rule = slate && { borderColor: slate.ground.line };
 
     return (
         <View
@@ -176,39 +186,39 @@ export function LevelUpModal({
             onLayout={onLayout}
             testID="levelup-modal"
         >
-            <Animated.View style={[styles.ground, fade]} pointerEvents="none" />
+            <Animated.View style={[styles.ground, slate && { backgroundColor: slate.page }, fade]} pointerEvents="none" testID="levelup-modal-ground" />
             {/* Top binder */}
-            <Animated.View style={[styles.topBinder, fade]}>
-                <Text style={styles.binderGlyphs}>{'✠ ✠ ✠ ✠ ✠ ✠ ✠ ✠ ✠ ✠'}</Text>
+            <Animated.View style={[styles.topBinder, rule, fade]} testID="levelup-modal-binder">
+                <Text style={[styles.binderGlyphs, quiet]}>{'✠ ✠ ✠ ✠ ✠ ✠ ✠ ✠ ✠ ✠'}</Text>
             </Animated.View>
 
             {/* The panels grow from below the body's edge, so it clips only once they stand. */}
             <View style={[styles.body, growing && styles.bodyGrowing]} testID="levelup-modal-body">
                 <Animated.View style={fade}>
-                    {layout.showEyebrow ? <Text style={styles.eyebrow}>✠ THE LEDGER OPENS</Text> : null}
+                    {layout.showEyebrow ? <Text style={[styles.eyebrow, words]} testID="levelup-modal-eyebrow">✠ THE LEDGER OPENS</Text> : null}
 
                     {/* Level transition */}
-                    <View style={styles.levelRow}>
-                        <Text style={styles.levelFromLabel}>
+                    <View style={styles.levelRow} testID="levelup-modal-level-row">
+                        <Text style={[styles.levelFromLabel, quiet]}>
                             level {fromLevel}
                         </Text>
-                        <View style={styles.levelHairline} />
-                        <Text style={styles.levelToLabel}>
+                        <View style={[styles.levelHairline, slate && { backgroundColor: slate.ground.line }]} />
+                        <Text style={[styles.levelToLabel, words]}>
                             level {toLevel}
                         </Text>
                     </View>
 
                     {summary && layout.showSummary ? (
-                        <Text style={styles.summary} numberOfLines={1} testID="levelup-modal-summary">
+                        <Text style={[styles.summary, quiet]} numberOfLines={1} testID="levelup-modal-summary">
                             {summary}
                         </Text>
                     ) : null}
 
                     {/* Title */}
-                    <View style={styles.titleRow}>
+                    <View style={styles.titleRow} testID="levelup-modal-title-row">
                         <FitText
                             text={characterName.toUpperCase()}
-                            style={styles.title}
+                            style={slate ? [styles.title, { color: slate.ground.title, textShadowColor: 'transparent' }] : styles.title}
                             nominal={TITLE_SIZE}
                             floor={TITLE_FLOOR}
                             letterSpacing={TYPE_ROLES.title.letterSpacing}
@@ -219,7 +229,7 @@ export function LevelUpModal({
 
                     {/* Chronicle flavor */}
                     {layout.showQuote && (
-                        <Text style={[styles.flavor, { height: rows.quote }]} numberOfLines={2} testID="levelup-modal-quote">
+                        <Text style={[styles.flavor, { height: rows.quote }, words]} numberOfLines={2} testID="levelup-modal-quote">
                             “{flavor}”
                         </Text>
                     )}
@@ -229,14 +239,17 @@ export function LevelUpModal({
                         style={[
                             styles.pointsStrip,
                             fullyAllocated && styles.pointsStripLit,
+                            slate && styles.pointsStripStone,
                         ]}
                         testID="levelup-modal-points-strip"
                     >
-                        <Text style={styles.pointsLabel}>POINTS REMAINING</Text>
+                        {slate && <SlatePiece piece="k2-tag" testID="levelup-modal-points-stone" />}
+                        <Text style={[styles.pointsLabel, onStone]}>POINTS REMAINING</Text>
                         <Text
                             style={[
                                 styles.pointsValue,
                                 fullyAllocated && styles.pointsValueLit,
+                                slate && { color: slate.stone.title, textShadowColor: 'transparent' },
                             ]}
                         >
                             {remaining} / {totalPoints}
@@ -270,8 +283,8 @@ export function LevelUpModal({
                 <Animated.View style={fade}>
                     {/* The VITAE this allocation buys */}
                     <View style={[styles.vitaeRow, { height: rows.vitae }]} testID="levelup-modal-vitae">
-                        <Text style={styles.pointsLabel}>MAX VITAE</Text>
-                        <Text style={styles.vitaeValue}>+{vitaeGain}</Text>
+                        <Text style={[styles.pointsLabel, words]}>MAX VITAE</Text>
+                        <Text style={[styles.vitaeValue, words]}>+{vitaeGain}</Text>
                     </View>
 
                     {/* Reset link */}
@@ -288,6 +301,7 @@ export function LevelUpModal({
                                 style={[
                                     styles.resetLabel,
                                     sumSpent === 0 && styles.resetLabelDisabled,
+                                    slate && (sumSpent === 0 ? { color: slate.ground.quiet, opacity: 1 } : [words, styles.underline]),
                                 ]}
                             >
                                 ↺ reset
@@ -298,55 +312,80 @@ export function LevelUpModal({
             </View>
 
             {/* The foot: there from the start, the same place whatever is spent. */}
-            <Animated.View style={[styles.foot, fade]} testID="levelup-modal-foot">
-                <View style={styles.actions}>
-                    <Pressable
-                        onPress={fullyAllocated ? handleCommit : undefined}
-                        accessibilityRole="button"
-                        accessibilityLabel="Commit allocation"
-                        accessibilityState={{ disabled: !fullyAllocated }}
-                        testID="levelup-modal-commit"
-                        style={[
-                            styles.commitBtn,
-                            fullyAllocated ? styles.commitBtnLive : styles.commitBtnGhost,
-                        ]}
-                    >
-                        <Text
+            <Animated.View style={[styles.foot, slate && { backgroundColor: slate.page }, rule, fade]} testID="levelup-modal-foot">
+                {slate ? (
+                    <View style={styles.actions} testID="levelup-modal-actions">
+                        <SlateYes
+                            label="✠ COMMIT"
+                            accessibilityLabel="Commit allocation"
+                            disabled={!fullyAllocated}
+                            onPress={handleCommit}
+                            style={styles.commitStone}
+                            testID="levelup-modal-commit"
+                        />
+                        <SlateNo
+                            label="keep deliberating"
+                            accessibilityLabel="Keep deliberating"
+                            onPress={handleCancel}
+                            style={styles.deliberateStone}
+                            testID="levelup-modal-deliberate"
+                        />
+                    </View>
+                ) : (
+                    <View style={styles.actions} testID="levelup-modal-actions">
+                        <Pressable
+                            onPress={fullyAllocated ? handleCommit : undefined}
+                            accessibilityRole="button"
+                            accessibilityLabel="Commit allocation"
+                            accessibilityState={{ disabled: !fullyAllocated }}
+                            testID="levelup-modal-commit"
                             style={[
-                                styles.commitLabel,
-                                fullyAllocated
-                                    ? styles.commitLabelLive
-                                    : styles.commitLabelGhost,
+                                styles.commitBtn,
+                                fullyAllocated ? styles.commitBtnLive : styles.commitBtnGhost,
                             ]}
                         >
-                            ✠ COMMIT
-                        </Text>
-                        {fullyAllocated && <View style={styles.commitUnderline} />}
-                    </Pressable>
-                    <Pressable
-                        onPress={handleCancel}
-                        accessibilityRole="button"
-                        accessibilityLabel="Keep deliberating"
-                        testID="levelup-modal-deliberate"
-                        style={styles.deliberateBtn}
-                    >
-                        <Text style={styles.deliberateLabel}>keep deliberating</Text>
-                    </Pressable>
-                </View>
+                            <Text
+                                style={[
+                                    styles.commitLabel,
+                                    fullyAllocated
+                                        ? styles.commitLabelLive
+                                        : styles.commitLabelGhost,
+                                ]}
+                            >
+                                ✠ COMMIT
+                            </Text>
+                            {fullyAllocated && <View style={styles.commitUnderline} />}
+                        </Pressable>
+                        <Pressable
+                            onPress={handleCancel}
+                            accessibilityRole="button"
+                            accessibilityLabel="Keep deliberating"
+                            testID="levelup-modal-deliberate"
+                            style={styles.deliberateBtn}
+                        >
+                            <Text style={styles.deliberateLabel}>keep deliberating</Text>
+                        </Pressable>
+                    </View>
+                )}
 
-                <Text style={styles.consolation}>
+                <Text style={[styles.consolation, quiet]} testID="levelup-modal-consolation">
                     the chronicle records each change.
                 </Text>
             </Animated.View>
 
             {showDiscard && (
                 <View style={styles.discardOverlay} testID="levelup-modal-discard">
+                    {slate ? (
+                        <SlatePanel style={styles.discardStone} testID="levelup-modal-discard-stone">
+                            <Text style={[styles.discardEyebrow, { color: slate.stone.title }]}>✠ the ink is still wet</Text>
+                            <Text style={[styles.discardBody, onStone]}>{discardLine}</Text>
+                            <SlateNo label="✠ STEP BACK" accessibilityLabel="Step back" onPress={handleDiscardConfirm} testID="levelup-modal-discard-confirm" />
+                            <SlateYes label="stay on the page" accessibilityLabel="Stay on the page" onPress={handleDiscardCancel} testID="levelup-modal-discard-cancel" />
+                        </SlatePanel>
+                    ) : (
                     <View style={styles.discardInset}>
                         <Text style={styles.discardEyebrow}>✠ the ink is still wet</Text>
-                        <Text style={styles.discardBody}>
-                            you have spent {sumSpent} of {totalPoints} points but
-                            not sealed the page. step back, and the marks fade.
-                        </Text>
+                        <Text style={styles.discardBody}>{discardLine}</Text>
                         <Pressable
                             onPress={handleDiscardConfirm}
                             accessibilityRole="button"
@@ -366,6 +405,7 @@ export function LevelUpModal({
                             <Text style={styles.discardStayLabel}>stay on the page</Text>
                         </Pressable>
                     </View>
+                    )}
                 </View>
             )}
         </View>
@@ -602,6 +642,12 @@ const useStyles = makeStyles((AXM) => ({
         justifyContent: 'center',
         backgroundColor: AXM.overlay, // Using existing overlay token
     },
+    // The stone parts keep the rows' own heights, which the layout counts.
+    pointsStripStone: { position: 'relative', borderWidth: 0, backgroundColor: 'transparent', paddingHorizontal: 18 },
+    underline: { textDecorationLine: 'underline' },
+    commitStone: { flex: 1.4, height: SHEET_ROWS.footButton, minHeight: SHEET_ROWS.footButton, paddingVertical: 0 },
+    deliberateStone: { flex: 1, height: SHEET_ROWS.footButton, minHeight: SHEET_ROWS.footButton, paddingHorizontal: 0, paddingVertical: 0 },
+    discardStone: { marginHorizontal: 24, paddingHorizontal: 28, paddingTop: 24, paddingBottom: 30, gap: 8 },
     discardInset: {
         backgroundColor: AXM.panelBg,
         borderWidth: 1,
