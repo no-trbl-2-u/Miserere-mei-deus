@@ -47,6 +47,7 @@ import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect as SvgRec
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { useSlateOn, useTheme } from '@/theme/slate';
 import { SlateCardSlab } from '@/components/card/SlateCardSlab';
+import { BARE, CutFill, MarkerArt, NO_SHADOW, Stone, onGroundInk, onStoneInk, useFightSlate } from './SlateFightParts';
 import { artWindow, FACE_LINE, legibleInk } from '@/components/card/slate-face';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import type {
@@ -738,6 +739,7 @@ export const StagedCard = React.memo(function StagedCard({
     // gated centrally.
     const popStyle = useJuicePulse(popKey, 0.4);
     const shakeStyle = useJuiceShake(rejectKey, 'low');
+    const slate = useFightSlate();
     const armed = assignedDie !== null;
     const armedColor = armed ? ARMED_ACCENT : AXM.bone;
     // Staged faces track the hand-card proportion.
@@ -748,6 +750,7 @@ export const StagedCard = React.memo(function StagedCard({
     // A program line the engine says cannot be played now: the ribbon names
     // the reason and refuses the tap (a die does not change a FREE refusal).
     const blocked = card.play ? (armed ? card.play.paidBlock : card.play.freeBlock) : null;
+    const applyGold = !blocked && (armed || !!freeProminent);
     const xRange = armed ? card.play?.xRange ?? null : null;
     const stepping = xRange !== null && x !== null;
     const payOff = card.play?.payOff;
@@ -797,6 +800,15 @@ export const StagedCard = React.memo(function StagedCard({
                         height={cardH}
                         accent={armed ? armedColor : null}
                     />
+                    {/* The stone face has no frame line of its own to tint, so an armed
+                        card wears a gold ring round it: this one is ready to APPLY. */}
+                    {slate && armed ? (
+                        <View style={styles.armedEdge} pointerEvents="none" testID="combat-armed-ring">
+                            <View style={[styles.armedRing, { borderColor: slate.gold.fill }]} testID="combat-armed-ring-gold">
+                                <View style={styles.armedInner} />
+                            </View>
+                        </View>
+                    ) : null}
                     {/* die socket notched into the top-right corner: dashed target while
                         empty (highlighted during a die drag), the assigned die once armed. */}
                     {/* testID must NOT share the `combat-die-` prefix (e2e drags dice by prefix) */}
@@ -810,8 +822,9 @@ export const StagedCard = React.memo(function StagedCard({
                                 <CombatDie die={assignedDie} size={compact ? 26 : 32} testID="combat-staged-die-face" assigned nested />
                             </View>
                         ) : (
-                            <View style={[styles.dieSocketEmpty, socketPulse ? { borderColor: AXM.sulfur, backgroundColor: 'rgba(212,192,38,0.18)' } : null]}>
-                                <Text style={[styles.dieSocketGlyph, socketPulse ? { color: AXM.sulfur } : null]}>⬡</Text>
+                            <View style={[styles.dieSocketEmpty, socketPulse ? { borderColor: AXM.sulfur, backgroundColor: 'rgba(212,192,38,0.18)' } : null, slate && BARE]}>
+                                {slate ? <MarkerArt marker={socketPulse ? slate.markers.gold : slate.markers.plain} testID={`slate-socket-${socketPulse ? 'gold' : 'stone'}`} /> : null}
+                                <Text style={[styles.dieSocketGlyph, socketPulse ? { color: AXM.sulfur } : null, slate && { color: socketPulse ? slate.markers.gold.ink : slate.markers.plain.ink }]}>⬡</Text>
                             </View>
                         )}
                     </View>}
@@ -822,7 +835,8 @@ export const StagedCard = React.memo(function StagedCard({
             {/* The second die, under the card and outside its gesture, so a
                 touch here never unstages the card. */}
             {assignedDie && secondAdds !== null ? (
-                <View style={[styles.secondRow, { minWidth: cardW }, socketPulse && !secondDie ? styles.secondRowPulse : null]} testID={`combat-second-${card.uid}`}>
+                <View style={[styles.secondRow, { minWidth: cardW }, socketPulse && !secondDie ? styles.secondRowPulse : null, slate && BARE]} testID={`combat-second-${card.uid}`}>
+                    {slate ? <Stone scale={0.07} testID="slate-second" /> : null}
                     {secondDie ? (
                         <>
                             {([['first', assignedDie], ['second', secondDie]] as const).map(([which, die]) => (
@@ -837,18 +851,19 @@ export const StagedCard = React.memo(function StagedCard({
                                     <CombatDie die={die} size={18} testID={`combat-strip-die-${which}`} assigned nested />
                                 </Pressable>
                             ))}
-                            <Text style={styles.secondAdds} numberOfLines={1} testID={`combat-second-adds-${card.uid}`}>
+                            <Text style={[styles.secondAdds, slate && { color: slate.inks.stone.words }]} numberOfLines={1} testID={`combat-second-adds-${card.uid}`}>
                                 {SECOND_DIE_COPY.staged(secondAdds)}
                             </Text>
                         </>
                     ) : (
                         <>
-                            <View style={styles.secondSocket} testID={`combat-second-socket-${card.uid}`}>
-                                <Text style={styles.secondSocketGlyph}>＋</Text>
+                            <View style={[styles.secondSocket, slate && BARE]} testID={`combat-second-socket-${card.uid}`}>
+                                {slate ? <MarkerArt marker={slate.markers.plain} testID="slate-second-socket" /> : null}
+                                <Text style={[styles.secondSocketGlyph, slate && { color: slate.markers.plain.ink }]}>＋</Text>
                             </View>
                             <View>
-                                <Text style={styles.secondLabel} numberOfLines={1}>{SECOND_DIE_COPY.label}</Text>
-                                <Text style={styles.secondAdds} numberOfLines={1} testID={`combat-second-adds-${card.uid}`}>
+                                <Text style={[styles.secondLabel, slate && { color: slate.inks.stone.words }]} numberOfLines={1}>{SECOND_DIE_COPY.label}</Text>
+                                <Text style={[styles.secondAdds, slate && { color: slate.inks.stone.words }]} numberOfLines={1} testID={`combat-second-adds-${card.uid}`}>
                                     {SECOND_DIE_COPY.staged(secondAdds)}
                                 </Text>
                             </View>
@@ -857,21 +872,24 @@ export const StagedCard = React.memo(function StagedCard({
                 </View>
             ) : null}
             {stepping ? (
-                <View style={[styles.xRow, { width: cardW }]} testID={`combat-x-${card.uid}`}>
+                <View style={[styles.xRow, { width: cardW }, slate && BARE]} testID={`combat-x-${card.uid}`}>
+                    {slate ? <Stone scale={0.08} testID="slate-x" /> : null}
                     {/* The label gives way first; the amount never shrinks, so a
                         two-digit amount is never the part that is cut. */}
                     <View style={styles.xMiddle}>
-                        <Text style={styles.xLabel} numberOfLines={1} testID={`combat-x-label-${card.uid}`}>{PROGRAM_COPY.xLabel}</Text>
-                        <Text style={styles.xAmount} numberOfLines={1} testID={`combat-x-value-${card.uid}`}>{String(x)}</Text>
+                        <Text style={[styles.xLabel, slate && { color: slate.inks.stone.words }]} numberOfLines={1} testID={`combat-x-label-${card.uid}`}>{PROGRAM_COPY.xLabel}</Text>
+                        <Text style={[styles.xAmount, slate && { color: slate.inks.stone.words }]} numberOfLines={1} testID={`combat-x-value-${card.uid}`}>{String(x)}</Text>
                     </View>
                     {/* Each button is its whole touch area: no hitSlop, so
                         neither reaches the other or the ribbon below. */}
                     <View style={styles.xSteps}>
-                        <Pressable onPress={() => onX?.(card.uid, -1)} style={styles.xStep} accessibilityRole="button" accessibilityLabel={PROGRAM_COPY.xLess} testID={`combat-x-less-${card.uid}`}>
-                            <Text style={styles.xStepGlyph}>−</Text>
+                        <Pressable onPress={() => onX?.(card.uid, -1)} style={[styles.xStep, slate && BARE]} accessibilityRole="button" accessibilityLabel={PROGRAM_COPY.xLess} testID={`combat-x-less-${card.uid}`}>
+                            {slate ? <MarkerArt marker={slate.markers.plain} testID="slate-x-less" /> : null}
+                            <Text style={[styles.xStepGlyph, slate && { color: slate.markers.plain.ink }]}>−</Text>
                         </Pressable>
-                        <Pressable onPress={() => onX?.(card.uid, 1)} style={styles.xStep} accessibilityRole="button" accessibilityLabel={PROGRAM_COPY.xMore} testID={`combat-x-more-${card.uid}`}>
-                            <Text style={styles.xStepGlyph}>+</Text>
+                        <Pressable onPress={() => onX?.(card.uid, 1)} style={[styles.xStep, slate && BARE]} accessibilityRole="button" accessibilityLabel={PROGRAM_COPY.xMore} testID={`combat-x-more-${card.uid}`}>
+                            {slate ? <MarkerArt marker={slate.markers.plain} testID="slate-x-more" /> : null}
+                            <Text style={[styles.xStepGlyph, slate && { color: slate.markers.plain.ink }]}>+</Text>
                         </Pressable>
                     </View>
                 </View>
@@ -904,9 +922,14 @@ export const StagedCard = React.memo(function StagedCard({
                     blocked ? { borderColor: AXM.blood, backgroundColor: AXM.bloodSubtle } : null,
                     compact && { paddingVertical: 3 },
                     paying && { opacity: 0 },
+                    slate && BARE,
                 ]}
             >
-                <Text style={[styles.applyText, { color: blocked ? AXM.blood : armed ? armedColor : freeProminent ? AXM.sulfur : AXM.parchment }, (compact || blocked) && { fontSize: 10, letterSpacing: 0.4 }]} numberOfLines={blocked ? 2 : 1} adjustsFontSizeToFit={!blocked}>
+                {/* Gold when it is the thing to tap: an armed card, or the dead tray's only out. */}
+                {slate ? (applyGold
+                    ? <CutFill fill={slate.gold.fill} cut={8} testID="slate-apply-gold" />
+                    : <Stone scale={0.08} testID="slate-apply-stone" />) : null}
+                <Text style={[styles.applyText, { color: blocked ? AXM.blood : armed ? armedColor : freeProminent ? AXM.sulfur : AXM.parchment }, slate && { color: blocked ? onStoneInk(slate, slate.bars.foe) : applyGold ? slate.gold.ink : slate.inks.stone.words }, (compact || blocked) && { fontSize: 10, letterSpacing: 0.4 }]} numberOfLines={blocked ? 2 : 1} adjustsFontSizeToFit={!blocked}>
                     {applyLabel}
                 </Text>
             </Pressable>
@@ -938,6 +961,7 @@ export const CHIP_INFO_MARK_GAP = 5;
 const MomentumChainChip = React.memo(function MomentumChainChip({ vm, onPress }: { vm: CombatMomentumV2VM; onPress?: () => void }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const slate = useFightSlate();
     const { color, length, chain, surgeAt, next, anyOf, broke, surged, a11y } = vm;
     const advancing = next ? [next] : anyOf;
     return (
@@ -953,15 +977,18 @@ const MomentumChainChip = React.memo(function MomentumChainChip({ vm, onPress }:
                 footprint, so the readout stays on the centre line. */}
             <View style={styles.chipInfoGutter} testID="combat-momentum-info-gutter" />
             {broke ? (
-                <Text style={[styles.chainBroke, { color: AXM.blood }]} allowFontScaling={false} testID="combat-momentum-broke">
+                <Text style={[styles.chainBroke, { color: slate ? onGroundInk(slate, slate.bars.foe) : AXM.blood }]} allowFontScaling={false} testID="combat-momentum-broke">
                     ✕ MOMENTUM BROKEN
                 </Text>
             ) : surged ? (
-                <Text style={[styles.wheelCharged, { color: AXM.sulfur, textShadowColor: AXM.sulfur }]} allowFontScaling={false} testID="combat-momentum-surged">
+                <Text style={[styles.wheelCharged, { color: AXM.sulfur, textShadowColor: AXM.sulfur }, slate && [NO_SHADOW, { color: slate.inks.ground.words }]]} allowFontScaling={false} testID="combat-momentum-surged">
                     ✦ MOMENTUM SURGE
                 </Text>
             ) : color === null || length === 0 ? (
-                <Text style={[styles.chainEmpty, { color: AXM.ash }]} allowFontScaling={false} testID="combat-momentum-empty">○ no momentum</Text>
+                <View>
+                    {slate ? <Stone scale={0.07} testID="slate-momentum" /> : null}
+                    <Text style={[styles.chainEmpty, { color: AXM.ash }, slate && [BARE, { color: slate.inks.stone.words }]]} allowFontScaling={false} testID="combat-momentum-empty">○ no momentum</Text>
+                </View>
             ) : (
                 <>
                     {Array.from({ length: surgeAt }, (_u, i) => {
@@ -977,16 +1004,18 @@ const MomentumChainChip = React.memo(function MomentumChainChip({ vm, onPress }:
                                 style={[
                                     styles.chainNode,
                                     { borderColor: filled ? nodeHex : AXM.ash, backgroundColor: filled ? `${nodeHex}30` : 'rgba(0,0,0,0.5)' },
+                                    slate && BARE,
                                 ]}
                             >
-                                <Text style={[styles.wheelGlyph, { color: filled ? nodeHex : AXM.ash, textShadowColor: filled ? nodeHex : 'transparent' }]} allowFontScaling={false}>
+                                {slate ? <MarkerArt marker={slate.markers.plain} testID={`slate-momentum-node-${i}`} /> : null}
+                                <Text style={[styles.wheelGlyph, { color: filled ? nodeHex : AXM.ash, textShadowColor: filled ? nodeHex : 'transparent' }, slate && [NO_SHADOW, { color: filled ? onStoneInk(slate, nodeHex, 3) : slate.inks.stone.quiet }]]} allowFontScaling={false}>
                                     {link ? (CHAIN_GLYPHS[link] ?? '◆') : '·'}
                                 </Text>
                             </View>
                         );
                     })}
                     {advancing.length > 0 ? (
-                        <Text style={[styles.chainNext, { color: AXM.bone }]} allowFontScaling={false} testID="combat-momentum-next">
+                        <Text style={[styles.chainNext, { color: AXM.bone }, slate && { color: slate.inks.ground.words }]} allowFontScaling={false} testID="combat-momentum-next">
                             →
                             {advancing.map((c) => (
                                 <Text key={c} style={{ color: STANCE_COLORS[c] ?? AXM.bone }} testID={`combat-momentum-next-${c}`}>
@@ -998,7 +1027,17 @@ const MomentumChainChip = React.memo(function MomentumChainChip({ vm, onPress }:
                 </>
             )}
             {/* The tap mark. Always drawn, in every chain state. */}
-            <Text style={styles.chipInfoMark} allowFontScaling={false} testID="combat-momentum-info-mark">ⓘ</Text>
+            {/* The info sign is drawn, not typed: not every renderer has the glyph. */}
+            <View style={[styles.chipInfoMark, slate && BARE]} testID="combat-momentum-info-mark">
+                {slate ? <Stone scale={0.06} testID="slate-momentum-info" /> : null}
+                <View>
+                    <Svg width={13} height={13} viewBox="0 0 12 12">
+                        <Circle cx={6} cy={6} r={5} fill="none" stroke={slate ? slate.inks.stone.words : AXM.bone} strokeWidth={1.2} />
+                        <Path d="M6 5.4 V8.8" stroke={slate ? slate.inks.stone.words : AXM.bone} strokeWidth={1.6} strokeLinecap="round" />
+                        <Circle cx={6} cy={3.4} r={0.95} fill={slate ? slate.inks.stone.words : AXM.bone} />
+                    </Svg>
+                </View>
+            </View>
         </Pressable>
     );
 });
@@ -1085,6 +1124,8 @@ export const CombatBoard = React.memo(function CombatBoard({
 }: CombatBoardProps) {
     const AXM = usePalette();
     const styles = useStyles();
+    const slate = useFightSlate();
+    const floorWords = slate && { color: slate.inks.ground.words };
     // Null-safe insets (the context is null with no SafeAreaProvider, e.g. in tests).
     const insets = useContext(SafeAreaInsetsContext);
     const topInset = insets?.top ?? 0;
@@ -1845,7 +1886,7 @@ export const CombatBoard = React.memo(function CombatBoard({
 
     return (
         <View
-            style={styles.root}
+            style={[styles.root, slate && { backgroundColor: slate.ground.fight }]}
             testID="combat-board"
             // Watched, never taken: the touch still does its own work.
             onStartShouldSetResponderCapture={() => { sign.watchTouch(); skill.watchTouch(); return onBoardTouch(); }}
@@ -1884,12 +1925,13 @@ export const CombatBoard = React.memo(function CombatBoard({
                         wrapping animated staged children was measurable drag overhead */}
                     <View
                         ref={(node) => { playAreaRef.current = node; }}
-                        style={[styles.playRegion, cardDragLive && { borderColor: `${AXM.sulfur}99`, backgroundColor: 'rgba(212,192,38,0.05)' }]}
+                        // On stone the drop area is a wash of gold and no dashed box.
+                        style={[styles.playRegion, cardDragLive && { borderColor: `${AXM.sulfur}99`, backgroundColor: 'rgba(212,192,38,0.05)' }, slate && cardDragLive && [BARE, { backgroundColor: `${slate.gold.fill}1f` }]]}
                         testID="combat-play-area"
                         pointerEvents="box-none"
                     >
                         {cardDragLive && (
-                            <Animated.Text entering={PLAY_HINT_ENTERING} style={styles.playHint}>
+                            <Animated.Text entering={PLAY_HINT_ENTERING} style={[styles.playHint, floorWords]}>
                                 release to stage
                             </Animated.Text>
                         )}
@@ -1930,22 +1972,22 @@ export const CombatBoard = React.memo(function CombatBoard({
                         </View>
                         {/* LOUD rejection reason — the a11y label made visible. */}
                         {dropReject.reason && !ask ? (
-                            <Animated.Text entering={REJECT_LINE_ENTERING} style={styles.rejectLine} numberOfLines={2} testID="combat-drop-reject">
+                            <Animated.Text entering={REJECT_LINE_ENTERING} style={[styles.rejectLine, slate && { color: onGroundInk(slate, slate.bars.foe) }]} numberOfLines={2} testID="combat-drop-reject">
                                 ✕ {dropReject.reason}
                             </Animated.Text>
                         ) : null}
                         {!ask && restartLine && !cardDragLive && !dropReject.reason ? (
-                            <Text style={styles.stageHint} numberOfLines={2} testID="combat-restart-notice">
+                            <Text style={[styles.stageHint, floorWords]} numberOfLines={2} testID="combat-restart-notice">
                                 {restartLine}
                             </Text>
                         ) : null}
                         {!ask && secondCue !== null && !cardDragLive && !dropReject.reason ? (
-                            <Text style={styles.stageHint} numberOfLines={1} testID="combat-second-hint">
+                            <Text style={[styles.stageHint, floorWords]} numberOfLines={1} testID="combat-second-hint">
                                 {SECOND_DIE_COPY.hint(secondCue)}
                             </Text>
                         ) : null}
                         {!ask && hint && !cardDragLive && !dropReject.reason ? (
-                            <Text style={styles.stageHint} numberOfLines={hint.id === 'endTurn' ? 2 : 1} testID="combat-stage-hint">
+                            <Text style={[styles.stageHint, floorWords]} numberOfLines={hint.id === 'endTurn' ? 2 : 1} testID="combat-stage-hint">
                                 {hint.line}
                             </Text>
                         ) : null}
@@ -1966,19 +2008,22 @@ export const CombatBoard = React.memo(function CombatBoard({
                             accessibilityHint="Tap to read what a Global is"
                             hitSlop={6}
                         >
-                            <Text style={styles.globalsLabel} allowFontScaling={false}>{PROGRAM_COPY.inPlay}</Text>
+                            <Text style={[styles.globalsLabel, floorWords]} allowFontScaling={false}>{PROGRAM_COPY.inPlay}</Text>
                         </Pressable>
                         {vm.globals.map((g) => (
                             <Pressable
                                 key={g.uid}
                                 onPress={() => { if (g.card) onInspect(g.card); }}
-                                style={[styles.globalChip, { borderColor: g.stanceColor }]}
+                                style={[styles.globalChip, { borderColor: g.stanceColor }, slate && BARE]}
                                 accessibilityRole="button"
                                 accessibilityLabel={g.a11y}
                                 testID={`combat-global-${g.uid}`}
                             >
-                                <Text style={styles.globalChipText} numberOfLines={1} allowFontScaling={false}>
-                                    {g.name} <Text style={styles.globalChipTurns}>{g.turnsLabel}</Text>
+                                {slate ? <Stone scale={0.07} testID={`slate-global-${g.uid}`} /> : null}
+                                {/* The card's own colour, as a line under its name. */}
+                                {slate ? <View style={[styles.globalStripe, { backgroundColor: g.stanceColor }]} pointerEvents="none" /> : null}
+                                <Text style={[styles.globalChipText, slate && { color: slate.inks.stone.words }]} numberOfLines={1} allowFontScaling={false}>
+                                    {g.name} <Text style={[styles.globalChipTurns, slate && { color: slate.inks.stone.words }]}>{g.turnsLabel}</Text>
                                 </Text>
                             </Pressable>
                         ))}
@@ -1991,7 +2036,12 @@ export const CombatBoard = React.memo(function CombatBoard({
                     column, which would hide these tiles. */}
                 {(vm.player.effects.length > 0 || vm.player.guard > 0) && (
                     <View style={styles.statusStrip} pointerEvents="box-none">
-                        {vm.player.guard > 0 ? <Text style={styles.guardChip} testID="combat-guard">🛡 {vm.player.guard}</Text> : null}
+                        {vm.player.guard > 0 ? (
+                            <View>
+                                {slate ? <Stone scale={0.06} testID="slate-guard" /> : null}
+                                <Text style={[styles.guardChip, slate && [BARE, { color: onStoneInk(slate, HUE.guardBlue) }]]} testID="combat-guard">🛡 {vm.player.guard}</Text>
+                            </View>
+                        ) : null}
                         <EffectChips effects={vm.player.effects} onChip={onChip} align="flex-end" />
                     </View>
                 )}
@@ -2052,8 +2102,8 @@ export const CombatBoard = React.memo(function CombatBoard({
                     // The lifted hand and its prompt are all a screen reader reaches.
                     accessibilityViewIsModal={ask !== null} role={ask ? 'dialog' : undefined} aria-modal={ask !== null}
                 >
-                    {/* sulfur shelf glow behind the fan */}
-                    <View style={styles.fanGlow} pointerEvents="none" {...RASTER_LAYER}>
+                    {/* sulfur shelf glow behind the fan; none on slate, where gold means "tap this" */}
+                    {slate ? null : <View style={styles.fanGlow} pointerEvents="none" {...RASTER_LAYER}>
                         <Svg width="100%" height={90} viewBox="0 0 100 30" preserveAspectRatio="none" pointerEvents="none">
                             <Defs>
                                 <RadialGradient id="axmFanGlow" cx="50%" cy="100%" r="80%">
@@ -2063,7 +2113,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                             </Defs>
                             <Circle cx={50} cy={30} r={55} fill="url(#axmFanGlow)" />
                         </Svg>
-                    </View>
+                    </View>}
                     <View style={styles.fan} testID="combat-hand" pointerEvents="box-none" onStartShouldSetResponderCapture={onHandTouch}>
                         {fan.map((card, i) => (
                             <FanCard
@@ -2563,6 +2613,12 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     const rarLabel = RARITY_LABEL[rarBand];
     const level = upgradeLevel(card.cardId);
     const foil = level >= FOIL_LEVEL;
+    // On stone the foil line runs round the painting's window. Its height is the
+    // window's as laid out, since the large face's ledger grows with its line.
+    const [windowH, setWindowH] = useState(0);
+    const foilAtWindow = { left: art.side + FACE_LINE, top: bandH + art.top + FACE_LINE };
+    const foilW = width - 2 * foilAtWindow.left;
+    const foilH = windowH || height - bandH - ledgerH - art.top - art.bottom - 2 * FACE_LINE;
     // The name draws on one line; a name too long for its column steps its font down to fit.
     const nameSize = plateNameSize(card.name, width, large, narrow, large ? rarLabel : '');
     return (
@@ -2626,7 +2682,11 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                     no scrim. Inert cards grey the plate. */}
                 <View style={[styles.plateArtWrap, bone && styles.boneWindow, stone && { paddingHorizontal: art.side, paddingTop: art.top, paddingBottom: art.bottom }]} pointerEvents="none" testID="combat-card-face-art">
                     {stone ? <SlateCardSlab part="art" width={width} /> : null}
-                    <View style={[styles.plateArtFrame, stone && styles.stoneArt]} testID="combat-card-face-art-frame">
+                    <View
+                        style={[styles.plateArtFrame, stone && styles.stoneArt]}
+                        onLayout={stone && foil ? (e) => setWindowH(e.nativeEvent.layout.height) : undefined}
+                        testID="combat-card-face-art-frame"
+                    >
                         <Image
                             accessible={false}
                             importantForAccessibility="no"
@@ -2635,7 +2695,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                             contentFit="cover"
                             transition={0}
                         />
-                        {foil ? <FoilArt width={width} height={height} top={bandH} /> : null}
+                        {foil ? <FoilArt width={width} height={height} top={stone ? foilAtWindow.top : bandH} left={stone ? foilAtWindow.left : 0} /> : null}
                         {f.inert ? <View style={styles.plateInertWash} /> : null}
                         <ArtEdgeFade edge="top" />
                         <ArtEdgeFade edge="bottom" />
@@ -2646,7 +2706,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         ) : null}
                         {/* On stone the foil line runs round the painting, where the window's black lets it read. */}
                         {foil && stone ? (
-                            <FoilFrame width={width - 2 * (art.side + FACE_LINE)} height={height - bandH - ledgerH - art.top - art.bottom - 2 * FACE_LINE} />
+                            <FoilFrame width={foilW} height={foilH} at={{ ...foilAtWindow, cardWidth: width, cardHeight: height }} />
                         ) : null}
                     </View>
                 </View>
@@ -2931,6 +2991,10 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         textShadowColor: 'rgba(0,0,0,0.95)', textShadowRadius: 3,
     },
     stagedCol: { alignItems: 'center' },
+    // A black line either side of the gold, so it reads on a pale stone and on a lit painting alike.
+    armedEdge: { position: 'absolute', top: -5, left: -5, right: -5, bottom: -5, borderWidth: 1, borderColor: HUE.black, borderRadius: 7 },
+    armedRing: { flex: 1, borderWidth: 3, borderRadius: 6 },
+    armedInner: { flex: 1, borderWidth: 1, borderColor: HUE.black, borderRadius: 4 },
     dieSocket: { position: 'absolute', top: -10, right: -10, zIndex: 4 },
     // The second die's row, between a staged card and its ribbon.
     secondRow: {
@@ -3005,10 +3069,9 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     // backing as the empty readout (bare, it reads ~1.5:1 against the bright
     // floor). Fixed width: `chipInfoGutter` mirrors it.
     chipInfoMark: {
-        fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, lineHeight: 17, color: AXM.bone, textAlign: 'center',
-        marginLeft: CHIP_INFO_MARK_GAP, width: CHIP_INFO_MARK_W,
+        marginLeft: CHIP_INFO_MARK_GAP, width: CHIP_INFO_MARK_W, height: 23, alignItems: 'center', justifyContent: 'center',
         backgroundColor: 'rgba(0,0,0,0.55)', borderWidth: 1, borderColor: AXM.ash,
-        borderRadius: 5, paddingVertical: 2, overflow: 'hidden',
+        borderRadius: 5, overflow: 'hidden',
     },
     // The mark's mirror on the leading edge of the chip row.
     chipInfoGutter: { width: CHIP_INFO_MARK_W + CHIP_INFO_MARK_GAP },
@@ -3064,6 +3127,7 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     },
     globalChipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, letterSpacing: 0.4, color: AXM.parchment },
     globalChipTurns: { color: AXM.sulfur },
+    globalStripe: { position: 'absolute', left: 8, right: 8, bottom: 2, height: 2 },
 
     // ── player status strip (in-flow, above the dice; RIGHT-aligned so the
     //    left signature-rune column never covers it) ──

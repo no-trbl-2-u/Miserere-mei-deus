@@ -34,6 +34,7 @@ import Svg, { Circle, ClipPath, Defs, G, LinearGradient as SvgLinearGradient, Pa
 import type { CombatDieVM } from '@/state/presenters/combat-encounter.engine';
 import { spentDieTreatment } from '@/lib/juice';
 import { HUE } from '@/theme/axm';
+import { useFightSlate } from './SlateFightParts';
 import { RASTER_LAYER } from './rasterLayer';
 
 /**
@@ -136,6 +137,8 @@ export function dieFallsThrough(die: Pick<CombatDieVM, 'face' | 'isX' | 'cracked
 const HOLE = { size: 47, left: -4, top: 42, width: 76, height: 24, rim: '0.7,23.3 56.7,23.3 75.3,0.7 18.7,0.7', dieTop: '7.6,17 51.2,17 68.4,2.2 20,2.2' };
 
 function DieHole({ die, size, style }: { die: CombatDieVM; size: number; style?: StyleProp<ViewStyle> }) {
+    // On slate the hole is cut in a stone board, not a wooden one.
+    const slate = useFightSlate();
     const k = size / HOLE.size;
     return (
         <Animated.View
@@ -144,7 +147,7 @@ function DieHole({ die, size, style }: { die: CombatDieVM; size: number; style?:
             testID={`combat-hole-${die.id}`}
         >
             <Svg width={HOLE.width * k} height={HOLE.height * k} viewBox={`0 0 ${HOLE.width} ${HOLE.height}`}>
-                <Polygon points={HOLE.rim} fill={HUE.dieUnderside} stroke={HUE.shelfRim} strokeWidth={1.2} strokeLinejoin="round" />
+                <Polygon points={HOLE.rim} fill={HUE.dieUnderside} stroke={slate ? slate.stone.edge : HUE.shelfRim} strokeWidth={1.2} strokeLinejoin="round" />
                 <Polygon points={HOLE.dieTop} fill={mixHex(die.colorHex, HUE.dieGreyLite, 0.55)} />
             </Svg>
         </Animated.View>

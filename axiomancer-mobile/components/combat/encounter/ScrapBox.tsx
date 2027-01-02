@@ -19,6 +19,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 import { SCRAP_BOX_COPY as COPY } from './scrap-box.copy';
+import { BARE, Stone, useFightSlate } from './SlateFightParts';
 
 export const SCRAP_BOX_W = 118;
 export const SCRAP_BOX_H = 62;
@@ -38,6 +39,8 @@ export const ScrapBox = React.memo(function ScrapBox({ target, open, conviction,
     paidKey: number;
 }) {
     const styles = useStyles();
+    const slate = useFightSlate();
+    const words = slate && { color: slate.inks.stone.words };
     const still = useReducedMotion();
     const grown = useSharedValue(open ? 1 : 0);
     useEffect(() => {
@@ -50,16 +53,17 @@ export const ScrapBox = React.memo(function ScrapBox({ target, open, conviction,
             {/* The outer view keeps its full size, so the drop is measured the
                 same whether the box is still growing or already shutting. */}
             <View ref={target} style={styles.place} pointerEvents="none" testID="combat-trash">
-                <Animated.View style={[styles.box, grow]} testID="combat-scrap-box">
+                <Animated.View style={[styles.box, grow, slate && BARE]} testID="combat-scrap-box">
+                    {slate ? <Stone scale={0.13} testID="slate-scrap-box" /> : null}
                     {open ? (
                         <>
                             <View style={styles.row}>
-                                <Text style={styles.have} allowFontScaling={false}>◆ {conviction}</Text>
-                                <Text style={styles.left} allowFontScaling={false} testID="combat-scrap-left">
+                                <Text style={[styles.have, words]} allowFontScaling={false}>◆ {conviction}</Text>
+                                <Text style={[styles.left, words]} allowFontScaling={false} testID="combat-scrap-left">
                                     {offer.trades ? COPY.trades : COPY.left(offer.paying)}
                                 </Text>
                             </View>
-                            <Text style={styles.here} allowFontScaling={false} numberOfLines={1} testID="combat-scrap-here">{COPY.here}</Text>
+                            <Text style={[styles.here, words]} allowFontScaling={false} numberOfLines={1} testID="combat-scrap-here">{COPY.here}</Text>
                         </>
                     ) : null}
                 </Animated.View>
@@ -71,6 +75,7 @@ export const ScrapBox = React.memo(function ScrapBox({ target, open, conviction,
 
 function PaidRise({ still }: { still: boolean }) {
     const styles = useStyles();
+    const slate = useFightSlate();
     const [done, setDone] = useState(false);
     const t = useSharedValue(0);
     useEffect(() => {
@@ -81,8 +86,8 @@ function PaidRise({ still }: { still: boolean }) {
     const rise = useAnimatedStyle(() => ({ opacity: 1 - t.value * t.value, transform: [{ translateY: -PAID_RISE * t.value }] }));
     if (done) return null;
     return (
-        <Animated.View style={[styles.paid, rise]} pointerEvents="none" testID="combat-scrap-paid">
-            <Text style={styles.paidText} allowFontScaling={false}>{COPY.paid}</Text>
+        <Animated.View style={[styles.paid, rise, slate && { backgroundColor: slate.ground.fight }]} pointerEvents="none" testID="combat-scrap-paid">
+            <Text style={[styles.paidText, slate && { color: slate.inks.ground.words }]} allowFontScaling={false}>{COPY.paid}</Text>
         </Animated.View>
     );
 }

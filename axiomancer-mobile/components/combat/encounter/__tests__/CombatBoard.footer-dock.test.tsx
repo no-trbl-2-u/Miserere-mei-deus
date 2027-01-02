@@ -201,7 +201,7 @@ describe('A4 — the footer dock', () => {
         // Still wider than tall: a thumb target, not a corner disc.
         expect(END_BTN_W).toBeGreaterThan(END_BTN_H);
         expect(within(screen.getByTestId('combat-end-phase')).getByText('END')).toBeTruthy();
-        expect(within(screen.getByTestId('combat-end-phase')).getByText('⧗')).toBeTruthy();
+        expect(within(screen.getByTestId('combat-end-phase')).getByTestId('combat-end-glyph')).toBeTruthy();
         fireEvent.press(screen.getByTestId('combat-end-phase'));
         expect(cbs.onEndPhase).toHaveBeenCalledTimes(1);
     });

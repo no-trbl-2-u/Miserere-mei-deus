@@ -31,9 +31,12 @@ import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { KitBackdrop, KitImage } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
+import { HourglassMark } from './EffectMarks';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import type { CombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import type { BoardGlossLive, BoardTermId } from '@/state/combat/keywords';
+import { SlateBar, SlatePiece } from '@/components/slate';
+import { BARE, CutFill, NO_SHADOW, Stone, useFightSlate } from './SlateFightParts';
 import { EndHourglass } from './EndHourglass';
 import { ExilePile } from './ExilePile';
 import { ROUND_LIMIT_COPY } from './round-limit.copy';
@@ -97,8 +100,16 @@ export function vitaeBarFill(hp: number, maxHp: number): { pct: number; low: boo
 export const VitaeBar = React.memo(function VitaeBar({ hp, maxHp }: { hp: number; maxHp: number }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const slate = useFightSlate();
     const { pct, low } = vitaeBarFill(hp, maxHp);
     const brass = lookOf('S-09') === 'brass';
+    if (slate) {
+        return (
+            <View testID="combat-rail-vitae-bar">
+                <SlateBar kind={low ? 'foe' : 'player'} value={hp} max={maxHp} height={VITAE_BAR_H} accessibilityLabel={`VITAE ${hp} of ${maxHp}`} testID="slate-vitae" />
+            </View>
+        );
+    }
     return (
         <View
             style={[styles.barTrack, brass ? styles.barTrackBare : null]}
@@ -135,6 +146,7 @@ export const EndPhaseButton = React.memo(function EndPhaseButton({ onPress, roun
 }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const slate = useFightSlate();
     const still = useReducedMotion();
     const [heldOpen, setHeldOpen] = useState(false);
     useEffect(() => {
@@ -145,7 +157,13 @@ export const EndPhaseButton = React.memo(function EndPhaseButton({ onPress, roun
     const openHeld = useCallback(() => setHeldOpen(true), []);
     const closeHeld = useCallback(() => setHeldOpen(false), []);
     const running = roundsLeft <= END_GLASS_FROM;
-    const ink = running && roundsLeft <= END_GLASS_RED ? AXM.blood : AXM.sulfur;
+    const last = running && roundsLeft <= END_GLASS_RED;
+    // On stone END is the gold block, "tap this": red for the last rounds, and
+    // without its gold while a phase resolves.
+    const block = !slate ? null
+        : disabled ? { fill: slate.refused.fill, ink: slate.refused.ink }
+            : last ? { fill: slate.bars.foe, ink: slate.gold.ink } : { fill: slate.gold.fill, ink: slate.gold.ink };
+    const ink = block ? block.ink : last ? AXM.blood : AXM.sulfur;
     const spoken = running ? ` ${ROUND_LIMIT_COPY.spoken(roundsLeft)} ${ROUND_LIMIT_COPY.held(ROUND_LIMIT)}` : '';
     return (
         <View style={styles.endWrap} pointerEvents="box-none" testID="combat-end-wrap">
@@ -161,11 +179,13 @@ export const EndPhaseButton = React.memo(function EndPhaseButton({ onPress, roun
                 accessibilityRole="button"
                 accessibilityState={{ disabled }}
                 accessibilityLabel={`End phase — the enemy acts, then the next phase begins.${spoken}${consequence ? ` ${consequence}.` : ''}`}
-                style={[styles.endBtn, { borderColor: ink }, disabled && styles.endBtnDisabled]}
+                style={[styles.endBtn, { borderColor: ink }, disabled && styles.endBtnDisabled, block && [BARE, { opacity: 1 }]]}
             >
+                {block ? <CutFill fill={block.fill} testID="slate-end" /> : null}
                 {running ? (
                     <>
-                        <EndHourglass left={roundsLeft} from={END_GLASS_FROM} color={ink} still={still} />
+                        {/* In a View, so the glass stands over the block behind it. */}
+                        <View><EndHourglass left={roundsLeft} from={END_GLASS_FROM} color={ink} still={still} /></View>
                         <View style={styles.endCountCol}>
                             <Text style={[styles.endCount, { color: ink }]} allowFontScaling={false} testID="combat-end-rounds-left">{roundsLeft}</Text>
                             <Text style={[styles.endLabel, styles.endLabelSmall, { color: ink }]} allowFontScaling={false}>END</Text>
@@ -173,18 +193,19 @@ export const EndPhaseButton = React.memo(function EndPhaseButton({ onPress, roun
                     </>
                 ) : (
                     <>
-                        <Text style={[styles.endGlyph, { color: ink }]} allowFontScaling={false}>⧗</Text>
+                        <View testID="combat-end-glyph"><HourglassMark size={19} color={ink} /></View>
                         <Text style={[styles.endLabel, { color: ink }]} allowFontScaling={false}>END</Text>
                     </>
                 )}
             </Pressable>
             {heldOpen ? (
-                <View style={styles.endHeldWrap} pointerEvents="none" testID="combat-end-held">
-                    <Text style={styles.endHeld} accessibilityLiveRegion="polite">{ROUND_LIMIT_COPY.held(ROUND_LIMIT)}</Text>
+                <View style={[styles.endHeldWrap, slate && BARE]} pointerEvents="none" testID="combat-end-held">
+                    {slate ? <Stone scale={0.1} testID="slate-end-held" /> : null}
+                    <Text style={[styles.endHeld, slate && { color: slate.inks.stone.words }]} accessibilityLiveRegion="polite">{ROUND_LIMIT_COPY.held(ROUND_LIMIT)}</Text>
                 </View>
             ) : consequence ? (
                 <View style={styles.endConsequenceWrap} pointerEvents="none" testID="combat-end-consequence-wrap">
-                    <Text style={styles.endConsequence} testID="combat-end-consequence" numberOfLines={2}>
+                    <Text style={[styles.endConsequence, slate && { color: slate.inks.ground.words }]} testID="combat-end-consequence" numberOfLines={2}>
                         {consequence}
                     </Text>
                 </View>
@@ -208,12 +229,18 @@ export const CombatFooterDock = React.memo(function CombatFooterDock({
     onLayout?: (e: LayoutChangeEvent) => void;
 }) {
     const styles = useStyles();
-    const brass = lookOf('S-06') === 'brass';
+    const slate = useFightSlate();
+    const words = slate && [NO_SHADOW, { color: slate.inks.stone.words }];
+    // The two little cards that stand for the piles: filled, with no frame line.
+    const pileCard = slate && [BARE, { backgroundColor: slate.stone.bevel }];
+    const pileMark = slate && { color: slate.inks.ground.words };
+    const brass = !slate && lookOf('S-06') === 'brass';
     return (
         <View
             style={[
                 styles.dock,
                 brass ? styles.dockBare : null,
+                slate && BARE,
                 { minHeight: dockMinHeight(bottomInset), paddingBottom: bottomInset + DOCK_PAD_V },
             ]}
             testID="combat-rail"
@@ -224,6 +251,7 @@ export const CombatFooterDock = React.memo(function CombatFooterDock({
               * portrait and END rather than pushing them inward. The padding is
               * what holds every cell where it is today. */}
             {brass ? <KitBackdrop piece="nav-dock-dark" /> : null}
+            {slate ? <SlatePiece piece="k4-bar" testID="slate-dock" /> : null}
             <View style={{ marginLeft: DOCK_AVATAR_INSET }} testID="combat-rail-avatar">{avatar}</View>
             <View style={styles.vitaeCol} testID="combat-rail-vitae-col">
                 <View style={styles.vitaeRow}>
@@ -233,14 +261,14 @@ export const CombatFooterDock = React.memo(function CombatFooterDock({
                       * the readout is hidden from the reader rather than
                       * announced twice. */}
                     <Text
-                        style={styles.vitaeText}
+                        style={[styles.vitaeText, words]}
                         numberOfLines={1}
                         allowFontScaling={false}
                         testID="combat-rail-vitae"
                         accessibilityElementsHidden
                         importantForAccessibility="no-hide-descendants"
                     >
-                        ♥ {vm.player.hp}<Text style={styles.vitaeMax}> / {vm.player.maxHp}</Text>
+                        ♥ {vm.player.hp}<Text style={[styles.vitaeMax, words]}> / {vm.player.maxHp}</Text>
                     </Text>
                     <View style={styles.pileRow}>
                         <Pressable
@@ -252,10 +280,10 @@ export const CombatFooterDock = React.memo(function CombatFooterDock({
                             accessibilityHint="Tap to read what the piles are"
                             hitSlop={6}
                         >
-                            <View style={styles.pileGlyph}><Text style={styles.pileGlyphText} allowFontScaling={false}>▮</Text></View>
-                            <Text style={styles.pileCount} allowFontScaling={false} testID="combat-pile-deck-count">{vm.deckCount}</Text>
-                            <View style={[styles.pileGlyph, { transform: [{ rotate: '8deg' }] }]}><Text style={styles.pileGlyphText} allowFontScaling={false}>▯</Text></View>
-                            <Text style={styles.pileCount} allowFontScaling={false} testID="combat-pile-discard-count">{vm.discardCount}</Text>
+                            <View style={[styles.pileGlyph, pileCard]}><Text style={[styles.pileGlyphText, pileMark]} allowFontScaling={false}>▮</Text></View>
+                            <Text style={[styles.pileCount, words]} allowFontScaling={false} testID="combat-pile-deck-count">{vm.deckCount}</Text>
+                            <View style={[styles.pileGlyph, { transform: [{ rotate: '8deg' }] }, pileCard]}><Text style={[styles.pileGlyphText, pileMark]} allowFontScaling={false}>▯</Text></View>
+                            <Text style={[styles.pileCount, words]} allowFontScaling={false} testID="combat-pile-discard-count">{vm.discardCount}</Text>
                         </Pressable>
                         {vm.exileCards.length > 0 ? <ExilePile cards={vm.exileCards} /> : null}
                     </View>

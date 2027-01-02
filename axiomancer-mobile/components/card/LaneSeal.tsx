@@ -22,7 +22,11 @@ import { laneSign } from '@/components/icons/lane-signs';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 import { useSlateOn, useTheme } from '@/theme/slate';
+import { PAID_LEDGER_H } from '@/state/presenters/paid-line.engine';
 
+/** How far above a card face's foot a seal on the face stands: over the
+ *  painting, clear of every row of the PAID line under it. */
+export const SEAL_OVER_LEDGER = PAID_LEDGER_H + 2;
 /** The sign's share of the seal. */
 const SIGN_SHARE = 0.5;
 /** The least a finger is given, whatever size the wax is drawn. */
@@ -88,7 +92,8 @@ export function LaneSeal({ laneId, size, label, count, countSide = 'left', words
                     testID={`lane-count-${lane.id}`}
                 >
                     <Text
-                        style={[styles.countText, count === 0 && styles.countNone, slate && wordInk]}
+                        // A zero stays a shade dimmer on slate too.
+                        style={[styles.countText, count === 0 && styles.countNone, slate && (count === 0 ? { color: theme.inks.ground.quiet } : wordInk)]}
                         numberOfLines={1}
                         allowFontScaling={false}
                     >

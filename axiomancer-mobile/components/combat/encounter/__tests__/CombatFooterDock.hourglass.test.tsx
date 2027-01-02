@@ -54,7 +54,7 @@ describe('A11 — END and the rounds left', () => {
         renderAt(44);
         expect(screen.queryByTestId('combat-end-rounds-left')).toBeNull();
         expect(screen.queryByTestId('combat-end-hourglass')).toBeNull();
-        expect(within(end()).getByText('⧗')).toBeTruthy();
+        expect(within(end()).getByTestId('combat-end-glyph')).toBeTruthy();
         expect(within(end()).getByText('END')).toBeTruthy();
         expect(end().props.accessibilityLabel).toBe('End phase — the enemy acts, then the next phase begins.');
     });
