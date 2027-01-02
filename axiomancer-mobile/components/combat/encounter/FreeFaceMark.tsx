@@ -10,6 +10,9 @@
  *   multiplier   the keyword's glyph with a small hexagon in the colour of the
  *                PAID line's boxed number
  *
+ * On a stone face the mark stands on a small stone tag: the words' ink where it
+ * was ivory on black, and the ivory half of a tile turned to that ink.
+ *
  * No screen explains a mark beside the card: the rules glossary in Settings does.
  * Every mark says the FREE line word for word to a screen reader. A card whose
  * mark is none of these keeps the pill `CombatCardFace` draws.
@@ -20,9 +23,12 @@ import { StyleSheet, Text, View } from 'react-native';
 import Svg, { Path, Polygon } from 'react-native-svg';
 
 import { compactFree } from './free-value';
+import { legibleInk } from '@/components/card/slate-face';
 import { glyphShapeFor } from '@/components/combat/glyphShapes';
 import type { FreeFace, FreeFaceKey } from '@/state/presenters/free-face.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
+import type { Theme } from '@/theme/themes';
+import { Stone, onStoneInk } from './SlateFightParts';
 
 /** A mark this file draws: a tile, a hex, or a multiplier. */
 export type DrawnFreeFace = Extract<FreeFace, { mark: 'tile' | 'hex' | 'multiplier' }>;
@@ -85,7 +91,7 @@ function Hexagon({ width, height, fill, ring, children }: { width: number; heigh
     );
 }
 
-export function FreeFaceMark({ face, ink, large, changed, changedInk }: {
+export function FreeFaceMark({ face, ink: cardInk, large, changed, changedInk, tag }: {
     face: DrawnFreeFace;
     /** The card's own colour: the mark's ring. */
     ink: string;
@@ -94,11 +100,22 @@ export function FreeFaceMark({ face, ink, large, changed, changedInk }: {
     changed?: readonly number[];
     /** The ink a changed amount takes on a dark ground. */
     changedInk?: string;
+    /** The theme while the face is cut from stone: the mark stands on a stone tag. */
+    tag?: Theme | null;
 }) {
     const h = large ? MARK_H_LARGE : MARK_H;
     const k = h / MARK_H;
-    const amountInk = (i: number, onIvory: boolean, plain: string): string =>
-        changedInk && changed?.includes(i) ? (onIvory ? HUE.markUpgradeOnIvory : changedInk) : plain;
+    // On the tag, the card's colour and the upgrade's ink are moved until they read on the stone.
+    const ink = tag ? onStoneInk(tag, cardInk, 3) : cardInk;
+    const light = tag ? tag.inks.stone.words : HUE.markIvory;
+    const dark = tag ? tag.stone.face : HUE.medallionBg;
+    const amountInk = (i: number, onIvory: boolean, plain: string): string => {
+        if (!changedInk || !changed?.includes(i)) return plain;
+        if (!tag) return onIvory ? HUE.markUpgradeOnIvory : changedInk;
+        return onIvory ? legibleInk(HUE.markUpgradeOnIvory, tag.stone.face, light, 4.5) : onStoneInk(tag, changedInk);
+    };
+    const stoneTag = tag ? <Stone scale={large ? 0.12 : 0.1} testID="slate-free-tag" /> : null;
+    const onTag = tag ? styles.onTag : null;
     const frame = {
         pointerEvents: 'none' as const,
         testID: 'combat-card-face-free-corner',
@@ -110,18 +127,19 @@ export function FreeFaceMark({ face, ink, large, changed, changedInk }: {
 
     if (face.mark === 'tile') {
         return (
-            <View {...frame} style={[corner, styles.tile, { minWidth: TILE_W * k, borderRadius: h / 2, borderColor: ink }]}>
+            <View {...frame} style={[corner, styles.tile, { minWidth: TILE_W * k, borderRadius: h / 2, borderColor: ink }, onTag]}>
+                {stoneTag}
                 {face.parts.map((part, i) => {
                     const ivory = i === 1;
-                    const color = ivory ? HUE.medallionBg : HUE.markIvory;
+                    const color = ivory ? dark : light;
                     const amount = compactFree(part.amount);
                     return (
                         <View
                             key={i}
-                            style={[styles.half, { minWidth: (TILE_W / 2) * k - 1.5, backgroundColor: ivory ? HUE.markIvory : HUE.medallionBg }, ivory ? styles.halfRight : styles.halfLeft]}
+                            style={[styles.half, { minWidth: (TILE_W / 2) * k - 1.5, backgroundColor: ivory ? light : tag ? 'transparent' : dark }, ivory ? styles.halfRight : styles.halfLeft, tag && ivory && styles.halfOnTag]}
                             testID={`free-mark-half-${i}`}
                         >
-                            <Glyph keyword={part.keyword} size={GLYPH * k} color={color} />
+                            <View><Glyph keyword={part.keyword} size={GLYPH * k} color={color} /></View>
                             <Amount text={amount} size={(amount.length > 2 ? AMOUNT_LONG : AMOUNT) * k} color={amountInk(i, ivory, color)} />
                         </View>
                     );
@@ -133,8 +151,9 @@ export function FreeFaceMark({ face, ink, large, changed, changedInk }: {
         return (
             <View {...frame} style={[corner, styles.pair]}>
                 {face.amounts.map((amount, i) => (
-                    <Hexagon key={i} width={30 * k} height={h} fill={HUE.markIvory} ring={ink}>
-                        <Text style={[styles.amount, { fontSize: (amount.length > 2 ? 10 : 13) * k, lineHeight: 16 * k, color: amountInk(i, true, HUE.medallionBg) }]} allowFontScaling={false} testID="combat-card-face-free-value">
+                    // Each hexagon is a tag of its own: the stone's face, ringed in the card's colour.
+                    <Hexagon key={i} width={30 * k} height={h} fill={tag ? dark : light} ring={ink}>
+                        <Text style={[styles.amount, { fontSize: (amount.length > 2 ? 10 : 13) * k, lineHeight: 16 * k, color: amountInk(i, !tag, tag ? light : dark) }]} allowFontScaling={false} testID="combat-card-face-free-value">
                             {amount}
                         </Text>
                     </Hexagon>
@@ -146,10 +165,10 @@ export function FreeFaceMark({ face, ink, large, changed, changedInk }: {
         const width = (face.form === 'either' ? 44 : 34) * k;
         return (
             <View {...frame} style={corner}>
-                <Hexagon width={width} height={h} fill={HUE.markIvory} ring={ink}>
-                    <Text style={[styles.amount, { fontSize: 13 * k, lineHeight: 16 * k }]} allowFontScaling={false} testID="combat-card-face-free-value">
+                <Hexagon width={width} height={h} fill={tag ? dark : light} ring={ink}>
+                    <Text style={[styles.amount, { fontSize: 13 * k, lineHeight: 16 * k, color: tag ? light : dark }]} allowFontScaling={false} testID="combat-card-face-free-value">
                         {face.amounts.map((amount, i) => (
-                            <Text key={i} style={{ color: amountInk(i, true, HUE.medallionBg) }}>{i > 0 ? `|${amount}` : amount}</Text>
+                            <Text key={i} style={{ color: amountInk(i, !tag, tag ? light : dark) }}>{i > 0 ? `|${amount}` : amount}</Text>
                         ))}
                     </Text>
                 </Hexagon>
@@ -157,10 +176,12 @@ export function FreeFaceMark({ face, ink, large, changed, changedInk }: {
         );
     }
     return (
-        <View {...frame} style={[corner, styles.multiplier, { borderRadius: h / 2, borderColor: ink }]}>
-            <Glyph keyword={face.keyword} size={GLYPH * k} color={ink} />
+        <View {...frame} style={[corner, styles.multiplier, { borderRadius: h / 2, borderColor: ink }, onTag]}>
+            {stoneTag}
+            <View><Glyph keyword={face.keyword} size={GLYPH * k} color={ink} /></View>
             <Hexagon width={26 * k} height={20 * k} fill={HUE.paidPill} ring={HUE.markIvory}>
-                <Amount text={face.amount} size={AMOUNT * k} color={amountInk(0, false, HUE.markIvory)} />
+                {/* On its own red hexagon, not the stone: the upgrade's ink as it is. */}
+                <Amount text={face.amount} size={AMOUNT * k} color={changedInk && changed?.includes(0) ? changedInk : HUE.markIvory} />
             </Hexagon>
         </View>
     );
@@ -174,6 +195,9 @@ const styles = StyleSheet.create({
     // Each half hugs the split, so a fanned neighbour covers as little of the
     // right half as it can.
     half: { flexDirection: 'row', alignItems: 'center', gap: 1 },
+    // On the stone tag the frame line keeps its width and draws nothing.
+    onTag: { backgroundColor: 'transparent', borderColor: 'transparent', overflow: 'visible' },
+    halfOnTag: { borderTopRightRadius: 4, borderBottomRightRadius: 4 },
     halfLeft: { justifyContent: 'flex-end', paddingLeft: 3, paddingRight: 2 },
     halfRight: { justifyContent: 'flex-start', paddingLeft: 2, paddingRight: 3 },
     pair: { gap: 2 },

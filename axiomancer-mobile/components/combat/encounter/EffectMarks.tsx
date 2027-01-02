@@ -5,7 +5,7 @@
  */
 
 import React from 'react';
-import { Text, type StyleProp, type TextStyle } from 'react-native';
+import { StyleSheet, Text, type StyleProp, type TextStyle } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
 import { KeywordGlyph } from '@/components/keyword-glyphs';
@@ -34,7 +34,9 @@ export function EffectIcon({ effect, size, style }: {
     size: number;
     style?: StyleProp<TextStyle>;
 }) {
-    if (effect.icon === 'hourglass') return <HourglassMark size={size} color={effect.glyph.color} />;
-    if (effect.icon) return <KeywordGlyph keyword={effect.icon} size={size} color={effect.glyph.color} />;
+    // A caller that inks the letter inks a drawn icon the same.
+    const ink = (StyleSheet.flatten(style)?.color as string | undefined) ?? effect.glyph.color;
+    if (effect.icon === 'hourglass') return <HourglassMark size={size} color={ink} />;
+    if (effect.icon) return <KeywordGlyph keyword={effect.icon} size={size} color={ink} />;
     return <Text style={style}>{effect.glyph.glyph}</Text>;
 }

@@ -245,3 +245,43 @@ describe('around the card', () => {
         expect(screen.getAllByTestId('card-slab-art')).toHaveLength(2);
     });
 });
+
+/** One card for each kind of corner mark: the plain pill, the split tile, a hexagon, a multiplier. */
+const MARKED = ['pill', 'tile', 'hex', 'multiplier'].map((mark) => {
+    const ids = CARD_LANES.flatMap((lane) => lane.cardIds);
+    const id = ids.find((cardId) => (rewardCardVMs([cardId])[0]!.face.freeFace?.mark ?? 'pill') === mark && rewardCardVMs([cardId])[0]!.face.freeGlyph)!;
+    return [mark, id] as const;
+});
+
+describe.each(THEME_ORDER)('the corner mark on the %s card', (id) => {
+    it.each(MARKED)('%s: stands on a stone tag at its old size, with no black plate, its numbers readable', (mark, cardId) => {
+        const stone = THEMES[id].stone.face;
+        forceSlate('off');
+        draw(cardId);
+        const before = flat(screen.getByTestId('combat-card-face-free-corner'));
+        screen.unmount();
+        forceSlate(id);
+        draw(cardId);
+        const corner = screen.getByTestId('combat-card-face-free-corner');
+        const after = flat(corner);
+        for (const key of ['top', 'left', 'height', 'minWidth', 'borderWidth'] as const) expect(after[key]).toBe(before[key]);
+        expect([undefined, 'transparent']).toContain(after.backgroundColor);
+        // A hexagon is its own tag; every other mark lies on the painted one.
+        if (mark !== 'hex') expect(screen.getByTestId('slate-free-tag')).toBeTruthy();
+        const numbers = corner.findAll((n: { type: unknown; props: { testID?: string } }) => n.type === 'Text' && n.props.testID === 'combat-card-face-free-value');
+        expect(numbers.length).toBeGreaterThan(0);
+        for (const n of numbers) {
+            let half: typeof n | null = n;
+            // A multiplier's number stands on its own red hexagon.
+            let on = mark === 'multiplier' ? HUE.paidPill : stone;
+            while (half && half !== corner) {
+                if (String(half.props.testID).startsWith('free-mark-half-')) {
+                    const fill = flat(half).backgroundColor;
+                    if (fill && fill !== 'transparent') on = String(fill);
+                }
+                half = half.parent;
+            }
+            expect(contrastOf(String(flat(n).color), on)).toBeGreaterThanOrEqual(4.5);
+        }
+    });
+});

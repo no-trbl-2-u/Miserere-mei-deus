@@ -7,7 +7,7 @@ import React from 'react';
 import { render, screen } from '@testing-library/react-native';
 import { describe, expect, it } from '@jest/globals';
 
-import { GROUND_STOPS, RevealGround, SIDE_FADE } from '@/components/combat/encounter/RevealGround';
+import { GROUND_STOPS, POOL_STOPS, RevealGround, SIDE_FADE } from '@/components/combat/encounter/RevealGround';
 import { REVEAL_GROUND } from '@/theme/reveal-ground';
 
 describe('RevealGround', () => {
@@ -33,6 +33,13 @@ describe('RevealGround', () => {
     it('keys its colour by tier, warm for the boss', () => {
         expect(REVEAL_GROUND.boss).not.toBe(REVEAL_GROUND.fight);
         expect(REVEAL_GROUND.elite).toBe(REVEAL_GROUND.fight);
+    });
+
+    it('stands a dark pool behind the figure, so the glow does not show through its black strokes', () => {
+        expect(POOL_STOPS[0]![1]).toBe(1);
+        expect(POOL_STOPS[POOL_STOPS.length - 1]).toEqual([1, 0]);
+        render(<RevealGround tier="boss" />);
+        expect(JSON.stringify(screen.getByTestId('combat-reveal-pool').props.fill)).toContain('axmRevealPool');
     });
 
     it('mounts one ground per tier', () => {

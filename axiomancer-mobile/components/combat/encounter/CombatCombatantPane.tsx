@@ -235,6 +235,9 @@ function FloatNum({ text, color, dx, dy = 0, delayMs = 0, onDone }: {
 
 // ── Status-effect tiles ──────────────────────────────────────────────────────
 
+/** Each side said, since `BARE` says each side and a side's colour beats `borderColor`. */
+const dottedEdge = (c: string) => ({ borderColor: c, borderTopColor: c, borderRightColor: c, borderBottomColor: c, borderLeftColor: c });
+
 /** Glowing square status tiles with a count badge (reference: icon+number,
  *  no ×/turn text — duration lives in the tooltip + a11y label). */
 export function EffectChips({ effects, onChip, align = 'flex-start', testID }: {
@@ -255,7 +258,7 @@ export function EffectChips({ effects, onChip, align = 'flex-start', testID }: {
                 <Pressable
                     onPress={() => onChip?.(e)}
                     // A one-use effect keeps its dotted edge on stone: it says how the effect ends.
-                    style={[styles.chip, { borderColor: e.glyph.color }, mark === 'once' && styles.chipOnce, slate && [BARE, mark === 'once' && { borderColor: slate.inks.stone.words }]]}
+                    style={[styles.chip, { borderColor: e.glyph.color }, mark === 'once' && styles.chipOnce, slate && [BARE, mark === 'once' && dottedEdge(slate.inks.ground.words)]]}
                     testID={`combat-effect-${e.effectId}`}
                     accessibilityRole="button"
                     accessibilityLabel={effectChipA11y(e)}

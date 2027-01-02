@@ -15,6 +15,7 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2027-01-02 | #2640 | head aacc080a | mobile: CombatEncounterPanel.tsx | mutation over budget | over budget (259s): 3 of 6 tested, 0 survived | - |
 | 2027-01-02 | #2622 | head 507f47a5 | mobile: CombatEncounterPanel.tsx | mutation over budget | over budget (157s) | - |
 | 2027-01-02 | #2622 | 53213579541 | verify-mobile | cancelled by re-stamp | a visual: re-stamp commit landed mid-run | - |
 | 2027-01-01 | #2622 | head 352012c5 | mobile: CombatEncounterPanel.tsx | mutation over budget | over budget (192s) | - |
