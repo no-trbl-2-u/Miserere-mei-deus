@@ -24,6 +24,7 @@ import { KitPressable, KitSurface } from '@/components/experience/KitSurface';
 import { PLACE_PIECES, lookOf } from '@/components/experience/looks';
 import { getPlayerPortrait } from '@/assets/images/portraits';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlateSelect } from '@/components/menu/SlateSelectParts';
 import { SectionLabel } from '@/components/SectionLabel';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import { Image } from '@/lib/platform/image';
@@ -44,6 +45,7 @@ import { FitText } from '@/components/FitText';
 import { longestWord } from '@/lib/text-fit';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 /** The brass card (N-04), the vellum stat tile (N-05) and the vellum CONFIRM (N-06). */
 const [CARD] = PLACE_PIECES['N-04'];
@@ -92,6 +94,13 @@ export default function CharacterSelectScreen() {
         startNewGame(slot, undefined, selected.id, roster, codex);
         router.replace(`/${selectActiveTab(store.getState())}`);
     }, [locked, roster, router, runEnd, selected, slot, slots, startNewGame, store]);
+
+    const slate = useSlateOn();
+    const onBack = () => (runEnd ? router.replace('/saves?mode=load') : leaveScreen(router, TITLE_ROUTE));
+
+    if (slate) {
+        return <SlateSelect vm={vm} canConfirm={canConfirm} onPick={setPickedId} onConfirm={onConfirm} onBack={onBack} />;
+    }
 
     const renderSquare = (sq: CharacterSquareVM) => {
         if (sq.kind === 'locked') {
@@ -143,7 +152,7 @@ export default function CharacterSelectScreen() {
                     </View>
                     <Pressable
                         style={styles.backBtn}
-                        onPress={() => (runEnd ? router.replace('/saves?mode=load') : leaveScreen(router, TITLE_ROUTE))}
+                        onPress={onBack}
                         accessibilityRole="button"
                         accessibilityLabel={COPY.back}
                         testID="character-select-back"

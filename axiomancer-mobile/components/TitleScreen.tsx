@@ -12,6 +12,8 @@ import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import { TITLE_PLATE } from '@/assets/images/title';
 import { EmbarkButton } from '@/components/EmbarkButton';
+import { SlateWoodLight, SlateWordmark, WOOD_BRIGHTNESS } from '@/components/menu/SlateTitleParts';
+import { SlateText, SlateYes } from '@/components/slate';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
 import { Image } from '@/lib/platform/image';
@@ -24,6 +26,7 @@ import {
 } from '@/state/presenters/title.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useGround, useInks, useSlateOn } from '@/theme/slate';
 
 interface TitleScreenProps {
   /** The main menu, shown beneath the same wordmark once EMBARK is pressed. */
@@ -44,6 +47,10 @@ interface TitleScreenProps {
  * unmount between the two.
  *
  * Reduced motion and the e2e instant flag land every value at once.
+ *
+ * Under slate the wood is drawn brighter under the theme's light, the name
+ * rests on a tilted slab in two lines (the splash's one line fades into it over
+ * the lift) and EMBARK is the gold block.
  */
 export function TitleScreen({ menu, startAtMenu = false }: TitleScreenProps) {
   const styles = useStyles();
@@ -104,6 +111,13 @@ export function TitleScreen({ menu, startAtMenu = false }: TitleScreenProps) {
     toMenu.value = instant ? 1 : withTiming(1, { duration: TITLE_TIMING.menuMs });
   };
 
+  const slate = useSlateOn();
+  const ground = useGround('other');
+  const inks = useInks('ground');
+  // The splash's one line hands over to the slab during the lift.
+  const lineStyle = useAnimatedStyle(() => ({ opacity: interpolate(lift.value, [0, 0.6], [1, 0], 'clamp') }));
+  const slabStyle = useAnimatedStyle(() => ({ opacity: interpolate(lift.value, [0.3, 1], [0, 1], 'clamp') }));
+
   const splash = frames.splash;
   const wordmarkStyle = useAnimatedStyle(() => ({
     transform: [
@@ -126,18 +140,22 @@ export function TitleScreen({ menu, startAtMenu = false }: TitleScreenProps) {
   const plate = layout.plate;
 
   return (
-    <View style={styles.container} testID="title-screen">
+    <View style={[styles.container, slate && { backgroundColor: ground }]} testID="title-screen">
       <Animated.View
         style={[styles.plate, { left: plate.left, width: plate.width, height: plate.height }, plateStyle]}
         pointerEvents="none"
         testID="title-plate"
       >
-        <Image
-          source={TITLE_PLATE}
-          style={StyleSheet.absoluteFill}
-          contentFit="cover"
-          accessibilityLabel={TITLE_COPY.plateLabel}
-        />
+        {/* The brightening sits on the picture's own box, so the light beside it still blends. */}
+        <View style={[StyleSheet.absoluteFill, slate && styles.bright]} testID="title-wood">
+          <Image
+            source={TITLE_PLATE}
+            style={StyleSheet.absoluteFill}
+            contentFit="cover"
+            accessibilityLabel={TITLE_COPY.plateLabel}
+          />
+        </View>
+        {slate ? <SlateWoodLight /> : null}
       </Animated.View>
 
       {phase === 'menu' ? (
@@ -161,45 +179,105 @@ export function TitleScreen({ menu, startAtMenu = false }: TitleScreenProps) {
         aria-hidden={phase !== 'title'}
         testID="title-cta"
       >
-        <View style={styles.psalm}>
-          <Text style={styles.psalmLine}>{TITLE_COPY.psalm}</Text>
-          <Text style={styles.psalmSource}>{TITLE_COPY.psalmSource}</Text>
-        </View>
+        {slate ? (
+          <>
+            <View style={styles.psalm}>
+              <SlateText role="narration" size={20} ink={inks.words} style={[styles.centre, styles.onArt]}>{TITLE_COPY.psalm}</SlateText>
+              <SlateText role="count" ink={inks.words} style={[styles.caps, styles.onArt]}>{TITLE_COPY.psalmSource}</SlateText>
+            </View>
+            <SlateYes
+              label={TITLE_COPY.embark}
+              size={28}
+              onPress={handleEmbark}
+              disabled={!ctaLive}
+              accessibilityLabel={TITLE_COPY.embarkLabel}
+              accessibilityHint={TITLE_COPY.embarkHint}
+              style={styles.slateEmbark}
+              testID="title-embark"
+            />
+            <SlateText role="narration" size={15} ink={inks.words} style={[styles.centre, styles.footerBox, styles.onArt]}>{TITLE_COPY.footer}</SlateText>
+          </>
+        ) : (
+          <>
+            <View style={styles.psalm}>
+              <Text style={styles.psalmLine}>{TITLE_COPY.psalm}</Text>
+              <Text style={styles.psalmSource}>{TITLE_COPY.psalmSource}</Text>
+            </View>
 
-        {/* T's parchment "Embark" scroll (plan 121.3) is the call to action. */}
-        <EmbarkButton
-          onPress={handleEmbark}
-          disabled={phase !== 'title' || !ctaLive}
-          accessibilityLabel={TITLE_COPY.embarkLabel}
-          accessibilityHint={TITLE_COPY.embarkHint}
-          style={styles.embark}
-          testID="title-embark"
-        />
+            {/* T's parchment "Embark" scroll (plan 121.3) is the call to action. */}
+            <EmbarkButton
+              onPress={handleEmbark}
+              disabled={phase !== 'title' || !ctaLive}
+              accessibilityLabel={TITLE_COPY.embarkLabel}
+              accessibilityHint={TITLE_COPY.embarkHint}
+              style={styles.embark}
+              testID="title-embark"
+            />
 
-        <Text style={styles.footerText}>{TITLE_COPY.footer}</Text>
+            <Text style={styles.footerText}>{TITLE_COPY.footer}</Text>
+          </>
+        )}
       </Animated.View>
       ) : null}
 
-      {/* The wordmark, last so it draws over the menu's fade. Its resting
-          frame sits in the plate's dark upper band; the lift starts it at the splash's
-          frame. */}
-      <Animated.View
-        style={[styles.wordmarkRow, { top: layout.wordmark.centerY - lineHeight / 2 }, wordmarkStyle]}
-        pointerEvents="none"
-      >
-        <Text
-          style={[styles.wordmark, { fontSize, lineHeight }]}
-          onLayout={onWordmarkLayout}
-          accessibilityRole="header"
-          numberOfLines={1}
-          testID="title-wordmark"
+      {slate ? (
+        <>
+          <Animated.View
+            style={[styles.wordmarkRow, { top: layout.wordmark.centerY - lineHeight / 2 }, wordmarkStyle]}
+            pointerEvents="none"
+            aria-hidden
+            accessibilityElementsHidden
+            importantForAccessibility="no-hide-descendants"
+          >
+            <Animated.View style={lineStyle}>
+              <SlateText
+                role="title"
+                ink={inks.words}
+                style={[styles.onArt, { fontSize, lineHeight }]}
+                onLayout={onWordmarkLayout}
+                numberOfLines={1}
+                testID="title-wordmark-line"
+              >
+                {TITLE_COPY.wordmark}
+              </SlateText>
+            </Animated.View>
+          </Animated.View>
+          <Animated.View
+            style={[styles.slabRow, { top: layout.wordmark.centerY - SLAB_HALF }, wordmarkStyle]}
+            pointerEvents="none"
+          >
+            <Animated.View style={slabStyle}>
+              <SlateWordmark wordmark={TITLE_COPY.wordmark} artWidth={plate.width} />
+            </Animated.View>
+          </Animated.View>
+        </>
+      ) : (
+        <>
+        {/* The wordmark, last so it draws over the menu's fade. Its resting
+            frame sits in the plate's dark upper band; the lift starts it at the splash's
+            frame. */}
+        <Animated.View
+          style={[styles.wordmarkRow, { top: layout.wordmark.centerY - lineHeight / 2 }, wordmarkStyle]}
+          pointerEvents="none"
         >
-          {TITLE_COPY.wordmark}
-        </Text>
-      </Animated.View>
+          <Text
+            style={[styles.wordmark, { fontSize, lineHeight }]}
+            onLayout={onWordmarkLayout}
+            accessibilityRole="header"
+            numberOfLines={1}
+            testID="title-wordmark"
+          >
+            {TITLE_COPY.wordmark}
+          </Text>
+        </Animated.View>
+        </>
+      )}
     </View>
   );
 }
+
+/** Half the slab's height at its full size, so it rests centred on the wordmark's line. */
+const SLAB_HALF = 96;
 
 const useStyles = makeStyles((AXM) => ({
   container: {
@@ -259,6 +337,13 @@ const useStyles = makeStyles((AXM) => ({
     color: AXM.bone,
     textTransform: 'uppercase',
   },
+  bright: { filter: `brightness(${WOOD_BRIGHTNESS})` },
+  slabRow: { position: 'absolute', left: 0, right: 0, alignItems: 'center' },
+  centre: { textAlign: 'center' },
+  caps: { textTransform: 'uppercase' },
+  onArt: { textShadowColor: 'rgba(0,0,0,0.9)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 6 },
+  slateEmbark: { width: '100%', maxWidth: 322, minHeight: 68 },
+  footerBox: { maxWidth: 320 },
   // The scroll's width; its height follows the art's aspect.
   embark: {
     maxWidth: 320,

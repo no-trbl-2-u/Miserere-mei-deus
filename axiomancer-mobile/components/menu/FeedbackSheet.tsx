@@ -14,6 +14,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { Modal, Pressable, StyleSheet, Text, TextInput, TouchableOpacity, View } from 'react-native';
 
 import { OptionRow } from '@/components/menu/OptionRow';
+import { SlatePopup } from '@/components/menu/SlateMenuParts';
+import { SlateNo, SlateText, SlateYes } from '@/components/slate';
 import {
     EMPTY_FEEDBACK_FORM,
     FEEDBACK_COPY,
@@ -26,6 +28,7 @@ import {
 } from '@/state/presenters/settings.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 
 export interface FeedbackSheetProps {
     visible: boolean;
@@ -37,6 +40,8 @@ export interface FeedbackSheetProps {
 export function FeedbackSheet({ visible, onSubmit, onClose, testID = 'feedback-sheet' }: FeedbackSheetProps) {
     const AXM = usePalette();
     const styles = useStyles();
+    const slate = useSlateOn();
+    const theme = useTheme();
     const [form, setForm] = useState<FeedbackFormState>(EMPTY_FEEDBACK_FORM);
     const [status, setStatus] = useState<'idle' | 'sending' | 'failed'>('idle');
     const vm = selectFeedbackViewModel(form);
@@ -64,13 +69,46 @@ export function FeedbackSheet({ visible, onSubmit, onClose, testID = 'feedback-s
     return (
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} testID={testID}>
             <Pressable
-                style={styles.backdrop}
+                style={[styles.backdrop, slate && { backgroundColor: theme.ground.other }]}
                 onPress={onClose}
                 accessibilityRole="button"
                 accessibilityLabel={FEEDBACK_COPY.cancel}
                 testID={`${testID}-backdrop`}
             />
             <View style={styles.panelWrap} pointerEvents="box-none">
+                {slate ? (
+                    <SlatePopup>
+                        <SlateText role="title" size={27}>{FEEDBACK_COPY.title}</SlateText>
+                        <OptionRow<FeedbackKind | 'none'>
+                            label={FEEDBACK_COPY.kindLabel}
+                            options={FEEDBACK_KIND_OPTIONS}
+                            value={form.kind ?? 'none'}
+                            onChange={(kind) => setForm((f) => ({ ...f, kind: kind === 'none' ? null : kind }))}
+                            testID={`${testID}-kind`}
+                            plain
+                        />
+                        <TextInput
+                            style={[styles.slateInput, { backgroundColor: theme.ground.other, color: theme.inks.ground.words }]}
+                            value={vm.text}
+                            onChangeText={(text) => setForm((f) => ({ ...f, text }))}
+                            placeholder={FEEDBACK_COPY.placeholder}
+                            placeholderTextColor={theme.inks.ground.quiet}
+                            multiline
+                            maxLength={FEEDBACK_MAX_CHARS}
+                            textAlignVertical="top"
+                            accessibilityLabel={FEEDBACK_COPY.title}
+                            testID={`${testID}-text`}
+                        />
+                        <SlateText role="count" style={styles.right} testID={`${testID}-count`}>{vm.countLabel}</SlateText>
+                        {status !== 'idle' ? (
+                            <SlateText role="count" style={styles.right} testID={`${testID}-status`}>
+                                {status === 'sending' ? FEEDBACK_COPY.sending : FEEDBACK_COPY.failed}
+                            </SlateText>
+                        ) : null}
+                        <SlateYes label={FEEDBACK_COPY.submit} onPress={submit} disabled={!vm.canSubmit || status === 'sending'} testID={`${testID}-submit`} />
+                        <SlateNo label={FEEDBACK_COPY.cancel} onPress={onClose} testID={`${testID}-cancel`} />
+                    </SlatePopup>
+                ) : (
                 <View style={styles.panel}>
                     <Text style={styles.title}>{FEEDBACK_COPY.title}</Text>
                     <OptionRow<FeedbackKind | 'none'>
@@ -122,6 +160,7 @@ export function FeedbackSheet({ visible, onSubmit, onClose, testID = 'feedback-s
                         </TouchableOpacity>
                     </View>
                 </View>
+                )}
             </View>
         </Modal>
     );
@@ -150,6 +189,8 @@ const useStyles = makeStyles((AXM) => ({
         fontSize: 15,
         padding: 10,
     },
+    slateInput: { minHeight: 120, fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, padding: 10 },
+    right: { textAlign: 'right' },
     count: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.bone, textAlign: 'right' },
     actions: { gap: 8, marginTop: 4 },
     button: { borderWidth: 1, paddingVertical: 10, paddingHorizontal: 12, alignItems: 'center' },
