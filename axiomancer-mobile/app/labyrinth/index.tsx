@@ -35,7 +35,7 @@ import {
     selectLabyrinthViewModel,
 } from '@/state/presenters/labyrinth.engine';
 import { KitPressable } from '@/components/experience/KitSurface';
-import { PLACE_PIECES, useLook } from '@/components/experience/looks';
+import { PLACE_PIECES, lookOf } from '@/components/experience/looks';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
@@ -55,8 +55,8 @@ export default function LabyrinthScreen() {
     const styles = useStyles();
     const ink = useSlateInk();
     const slate = ink !== null;
-    const wantsActKit = useLook('X-01') !== 'normal';
-    const wantsLeaveKit = useLook('X-02') !== 'normal';
+    const wantsActKit = lookOf('X-01') !== 'normal';
+    const wantsLeaveKit = lookOf('X-02') !== 'normal';
     const router = useRouter();
     const actions = useGameActions();
 
