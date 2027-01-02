@@ -17,7 +17,7 @@
 import React, { useState } from 'react';
 import { Pressable, Text, TouchableOpacity, View } from 'react-native';
 
-import { LaneSeal } from '@/components/card/LaneSeal';
+import { LaneSeal, SEAL_OVER_LEDGER } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
@@ -322,7 +322,7 @@ const useStyles = makeStyles((AXM) => ({
     toggleOn: { color: AXM.sulfur },
     toggleSlash: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 14, color: AXM.ash },
     // Half off the card's right edge and never under its foot, which the carousel clips.
-    cardSeal: { position: 'absolute', right: -CARD_SEAL / 2, bottom: 2 },
+    cardSeal: { position: 'absolute', right: -CARD_SEAL / 2, bottom: SEAL_OVER_LEDGER },
     buy: { marginTop: 4 },
     // A refused counter names its reason under it, in the inn's reason voice
     // (`/rest` `offerReason`): shown, never hidden.

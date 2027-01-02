@@ -58,6 +58,8 @@ import {
 import { VitaeSacrificeCallout } from './VitaeSacrificeCallout';
 import { useJuiceIdleBreath, useJuiceNumberPop, useJuicePulse, useJuiceShake } from '@/lib/juice';
 import { EffectIcon, GrowsMark, HourglassMark } from './EffectMarks';
+import { SlateBar, SlateLight } from '@/components/slate';
+import { BARE, MarkerArt, NO_SHADOW, Stone, onStoneInk, useFightSlate } from './SlateFightParts';
 import { badgeMark } from '@/state/combat/effect-kinds';
 import { KeywordGlyph } from '@/components/keyword-glyphs';
 
@@ -115,6 +117,7 @@ function EnemyHpBar({ pct, value, max }: { pct: number; value: number; max: numb
     }, [pct, w, ghost]);
     const fillStyle = useAnimatedStyle(() => ({ width: `${Math.max(0, Math.min(1, w.value)) * 100}%` }));
     const ghostStyle = useAnimatedStyle(() => ({ width: `${Math.max(0, Math.min(1, ghost.value)) * 100}%` }));
+    const slate = useFightSlate();
     return (
         <View
             style={styles.hpBlock}
@@ -123,15 +126,15 @@ function EnemyHpBar({ pct, value, max }: { pct: number; value: number; max: numb
             accessibilityLabel={`Enemy VITAE ${value} of ${max}`}
             accessibilityValue={{ min: 0, max, now: value }}
         >
-            <View style={styles.hpTrack}>
+            <View style={[styles.hpTrack, slate && [BARE, { backgroundColor: slate.bars.track }]]} testID={slate ? 'slate-foe-track' : undefined}>
                 <Animated.View style={[styles.hpGhost, ghostStyle]} />
-                <Animated.View style={[styles.hpFill, { backgroundColor: AXM.blood }, fillStyle]}>
-                    <View style={styles.hpSheen} />
+                <Animated.View style={[styles.hpFill, { backgroundColor: slate ? slate.bars.foe : AXM.blood }, fillStyle]}>
+                    {slate ? null : <View style={styles.hpSheen} />}
                 </Animated.View>
             </View>
             {/* central crest — the ONE big enemy HP number lives here */}
             <View style={styles.crest} pointerEvents="none">
-                <View style={styles.crestShield} {...RASTER_LAYER}>
+                {slate ? <Stone testID="slate-foe-crest" scale={0.12} /> : <View style={styles.crestShield} {...RASTER_LAYER}>
                     <Svg width={62} height={70} viewBox="0 0 62 70">
                         <Path
                             d="M5 3 H57 V38 Q57 48 31 66 Q5 48 5 38 Z"
@@ -146,10 +149,10 @@ function EnemyHpBar({ pct, value, max }: { pct: number; value: number; max: numb
                             strokeWidth={1}
                         />
                     </Svg>
-                </View>
+                </View>}
                 <View style={styles.crestInner}>
-                    <Text style={styles.crestHp} allowFontScaling={false}>{value}</Text>
-                    <Text style={styles.crestMax} allowFontScaling={false}>/{max}</Text>
+                    <Text style={[styles.crestHp, slate && [NO_SHADOW, { color: slate.inks.stone.words }]]} allowFontScaling={false}>{value}</Text>
+                    <Text style={[styles.crestMax, slate && { color: slate.inks.stone.quiet }]} allowFontScaling={false}>/{max}</Text>
                 </View>
             </View>
         </View>
@@ -161,10 +164,11 @@ function EnemyHpBar({ pct, value, max }: { pct: number; value: number; max: numb
  *  real width; the row's width gives the room. */
 function EnemyName({ name }: { name: string }) {
     const styles = useStyles();
+    const slate = useFightSlate();
     return (
         <FitText
             text={name}
-            style={styles.enemyName}
+            style={[styles.enemyName, slate && [NO_SHADOW, { color: slate.inks.stone.title }]]}
             nominal={ENEMY_NAME_SIZE}
             floor={ENEMY_NAME_FLOOR}
             letterSpacing={ENEMY_NAME_SPACING}
@@ -182,6 +186,7 @@ function HudMeter({ glyph, label, value, target, color, testID }: {
     glyph: string; label: string; value: number; target: number; color: string; testID: string;
 }) {
     const styles = useStyles();
+    const slate = useFightSlate();
     const pct = target > 0 ? Math.max(0, Math.min(1, value / target)) : 0;
     return (
         <View
@@ -192,14 +197,16 @@ function HudMeter({ glyph, label, value, target, color, testID }: {
             accessibilityLabel={`${label} ${value}${target > 0 ? ` of ${target}` : ''}`}
             accessibilityValue={{ min: 0, max: target || Math.max(1, value), now: value }}
         >
-            <Text style={styles.altMeterLabel} allowFontScaling={false} numberOfLines={1}>
+            <Text style={[styles.altMeterLabel, slate && { color: slate.inks.ground.words }]} allowFontScaling={false} numberOfLines={1}>
                 {glyph} {label} {value}{target > 0 ? `/${target}` : ''}
             </Text>
-            {target > 0 ? (
+            {target > 0 ? (slate ? (
+                <SlateBar kind="foe" value={value} max={target} height={5} accessibilityLabel={`${label} ${value} of ${target}`} style={styles.altMeterSlate} testID={`${testID}-slate`} />
+            ) : (
                 <View style={styles.altMeterTrack}>
                     <View style={[styles.altMeterFill, { width: `${pct * 100}%`, backgroundColor: color }]} />
                 </View>
-            ) : null}
+            )) : null}
         </View>
     );
 }
@@ -237,6 +244,7 @@ export function EffectChips({ effects, onChip, align = 'flex-start', testID }: {
     testID?: string;
 }) {
     const styles = useStyles();
+    const slate = useFightSlate();
     if (effects.length === 0) return null;
     return (
         <View style={[styles.chipRow, { justifyContent: align }]} pointerEvents="box-none" testID={testID}>
@@ -246,39 +254,41 @@ export function EffectChips({ effects, onChip, align = 'flex-start', testID }: {
                 <View key={e.effectId} style={e.caption ? styles.chipWithCaption : null} pointerEvents="box-none">
                 <Pressable
                     onPress={() => onChip?.(e)}
-                    style={[styles.chip, { borderColor: e.glyph.color }, mark === 'once' && styles.chipOnce]}
+                    // A one-use effect keeps its dotted edge on stone: it says how the effect ends.
+                    style={[styles.chip, { borderColor: e.glyph.color }, mark === 'once' && styles.chipOnce, slate && [BARE, mark === 'once' && { borderColor: slate.inks.stone.words }]]}
                     testID={`combat-effect-${e.effectId}`}
                     accessibilityRole="button"
                     accessibilityLabel={effectChipA11y(e)}
                 >
-                    <View style={[StyleSheet.absoluteFill, { backgroundColor: e.glyph.color, opacity: 0.16 }]} />
-                    <EffectIcon effect={e} size={20} style={[styles.chipGlyph, { color: e.glyph.color, textShadowColor: e.glyph.color }]} />
+                    {slate ? <Stone testID={`slate-effect-${e.effectId}`} /> : <View style={[StyleSheet.absoluteFill, { backgroundColor: e.glyph.color, opacity: 0.16 }]} />}
+                    {/* In a View, so the glyph stands over the stone behind it. */}
+                    <View><EffectIcon effect={e} size={20} style={[styles.chipGlyph, { color: e.glyph.color, textShadowColor: e.glyph.color }, slate && [NO_SHADOW, { color: onStoneInk(slate, e.glyph.color, 3) }]]} /></View>
                     {/* The badge NUMBER is stacks (intensity). The top-left tag says
                         how it ends where the number alone does not: a timer's turns
                         left, or an arrow for one that grows. */}
                     {mark === 'timer' ? (
-                        <View style={styles.chipDur}>
-                            <HourglassMark size={8} color={HUE.white} />
-                            <Text style={styles.chipDurText} allowFontScaling={false}>{e.duration}</Text>
+                        <View style={[styles.chipDur, slate && [BARE, { backgroundColor: slate.ground.fight }]]}>
+                            <HourglassMark size={8} color={slate ? slate.inks.ground.words : HUE.white} />
+                            <Text style={[styles.chipDurText, slate && { color: slate.inks.ground.words }]} allowFontScaling={false}>{e.duration}</Text>
                         </View>
                     ) : mark === 'grows' ? (
-                        <View style={styles.chipDur} testID={`combat-effect-grows-${e.effectId}`}>
-                            <GrowsMark size={9} color={HUE.white} />
+                        <View style={[styles.chipDur, slate && [BARE, { backgroundColor: slate.ground.fight }]]} testID={`combat-effect-grows-${e.effectId}`}>
+                            <GrowsMark size={9} color={slate ? slate.inks.ground.words : HUE.white} />
                         </View>
                     ) : null}
                     {e.badgeIcon ? (
-                        <View style={styles.chipBadge} testID={`combat-effect-badge-icon-${e.effectId}`}>
+                        <View style={[styles.chipBadge, slate && [BARE, { backgroundColor: slate.ground.fight }]]} testID={`combat-effect-badge-icon-${e.effectId}`}>
                             <KeywordGlyph keyword={e.badgeIcon} size={11} />
                         </View>
                     ) : e.noBadge ? null : (
-                        <View style={styles.chipBadge}>
-                            <Text style={styles.chipBadgeText} allowFontScaling={false}>{e.badge ?? `${e.intensity}${e.unit ?? ''}`}</Text>
+                        <View style={[styles.chipBadge, slate && [BARE, { backgroundColor: slate.ground.fight }]]}>
+                            <Text style={[styles.chipBadgeText, slate && { color: slate.inks.ground.words }]} allowFontScaling={false}>{e.badge ?? `${e.intensity}${e.unit ?? ''}`}</Text>
                         </View>
                     )}
                 </Pressable>
                 {e.caption ? (
                     <Text
-                        style={[styles.chipCaption, { color: e.glyph.color }]}
+                        style={[styles.chipCaption, { color: e.glyph.color }, slate && { color: slate.inks.ground.words }]}
                         testID={e.effectId === 'weather-your-inferno' ? 'combat-self-burn' : `combat-caption-${e.effectId}`}
                         numberOfLines={2}
                         allowFontScaling={false}
@@ -318,6 +328,7 @@ export const PlayerMedallion = React.memo(function PlayerMedallion({
     const AXM = usePalette();
     const styles = useStyles();
     const dying = useGameState((st) => st.dying === true);
+    const slate = useFightSlate();
     const [floats, setFloats] = useState<Float[]>([]);
     const idRef = useRef(0);
     const lastSeq = useRef(0);
@@ -434,7 +445,8 @@ export const PlayerMedallion = React.memo(function PlayerMedallion({
                         <Animated.View style={[styles.medallionFlash, flashAnim]} pointerEvents="none" testID="combat-player-flash" />
                     </View>
                     <Svg width={PLAYER_AVATAR_SIZE} height={PLAYER_AVATAR_SIZE} viewBox="0 0 92 92" style={StyleSheet.absoluteFill} pointerEvents="none">
-                        <Circle cx={46} cy={46} r={43.5} stroke={AXM.sulfur} strokeWidth={3.6} fill="none" opacity={0.9} />
+                        {/* "You are here": the hero's ring is the theme's gold on slate. */}
+                        <Circle cx={46} cy={46} r={43.5} stroke={slate ? slate.gold.fill : AXM.sulfur} strokeWidth={3.6} fill="none" opacity={slate ? 1 : 0.9} testID="combat-player-ring" />
                     </Svg>
                     {sacrificeCallout ? (
                         <VitaeSacrificeCallout
@@ -496,6 +508,7 @@ export const CombatCombatantPane = React.memo(function CombatCombatantPane({
 }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const slate = useFightSlate();
 
     const [enemyFloats, setEnemyFloats] = useState<Float[]>([]);
     // Measured height of the HUD's full-width block (name row + VITAE bar +
@@ -683,7 +696,7 @@ export const CombatCombatantPane = React.memo(function CombatCombatantPane({
     return (
         <Animated.View style={[StyleSheet.absoluteFillObject, shakeStyle]} pointerEvents="box-none" testID="combat-combatant-pane">
             {/* ── layer 0: the battlefield scene, enemy figure LARGE ── */}
-            <View style={styles.sceneBand} pointerEvents="none">
+            <View style={[styles.sceneBand, slate && { backgroundColor: slate.ground.fight }]} pointerEvents="none">
                 {/* raster arena backdrop — full-bleed behind the foe (plain black only while plates are off) */}
                 {ARENA_PLATES_SHOWN ? (
                     <Image
@@ -701,6 +714,8 @@ export const CombatCombatantPane = React.memo(function CombatCombatantPane({
                         testID="combat-arena-backdrop"
                     />
                 )}
+                {/* The theme's light on the painting, and on nothing that comes after it: the foe keeps its colours. */}
+                {slate ? <SlateLight screen="fight" testID="combat-arena-light" /> : null}
                 <Animated.View style={[StyleSheet.absoluteFillObject, enemyAnim]} testID="combat-enemy-lunge">
                     <View
                         style={[
@@ -812,6 +827,7 @@ export const CombatCombatantPane = React.memo(function CombatCombatantPane({
                     testID="combat-hud-block"
                 >
                     <View style={styles.hudNameRow} pointerEvents="box-none">
+                        {slate ? <Stone piece="k1-panel" scale={0.16} bleed={{ top: topInset + COMBAT_HUD_PAD_TOP, left: 12, right: 12, bottom: 10 }} testID="slate-foe-head" /> : null}
                         <EnemyName name={enemy.name} />
                     </View>
                     <EnemyHpBar pct={enemy.hpPct} value={enemy.hp} max={enemy.maxHp} />
@@ -849,12 +865,14 @@ export const CombatCombatantPane = React.memo(function CombatCombatantPane({
                                 accessibilityRole="button"
                                 accessibilityLabel={enemy.toll.a11y}
                                 accessibilityState={{ disabled: enemy.toll.block !== null }}
-                                style={[styles.tollButton, enemy.toll.block !== null && styles.tollButtonRefused]}
+                                // On stone a refused toll takes the quiet ink, never a fade.
+                                style={[styles.tollButton, enemy.toll.block !== null && styles.tollButtonRefused, slate && [BARE, { opacity: 1 }]]}
                                 testID="combat-pay-toll"
                             >
-                                <Text style={styles.tollLabel}>{enemy.toll.label}</Text>
+                                {slate ? <Stone testID="slate-toll" /> : null}
+                                <Text style={[styles.tollLabel, slate && { color: enemy.toll.block ? slate.inks.stone.quiet : onStoneInk(slate, slate.bars.foe) }]}>{enemy.toll.label}</Text>
                                 {enemy.toll.block ? (
-                                    <Text style={styles.tollReason} testID="combat-pay-toll-reason">{enemy.toll.block}</Text>
+                                    <Text style={[styles.tollReason, slate && { color: slate.inks.stone.words }]} testID="combat-pay-toll-reason">{enemy.toll.block}</Text>
                                 ) : null}
                             </Pressable>
                         ) : null}
@@ -947,6 +965,7 @@ const useStyles = makeStyles((AXM) => ({
 
     // Slim meters under the VITAE bar (the DoT kill-path foresight).
     altMeter: { marginTop: 4 },
+    altMeterSlate: { marginTop: 2 },
     altMeterLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone,
         textShadowColor: HUE.black, textShadowRadius: 3, textShadowOffset: { width: 0, height: 1 },

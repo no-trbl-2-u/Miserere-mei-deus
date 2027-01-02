@@ -6,7 +6,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
-import { LaneSeal } from '@/components/card/LaneSeal';
+import { LaneSeal, SEAL_OVER_LEDGER } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { DeckPlayLine } from '@/components/deck/DeckPlayLine';
 import { useSlateInk } from '@/components/people/SlateScene';
@@ -43,8 +43,8 @@ export function DeckCardDetail({ card }: { card: DeckCardVM }) {
 const useStyles = makeStyles((AXM) => ({
     // The top padding keeps the face's corner pill off the text above.
     root: { flexDirection: 'row', gap: 14, alignItems: 'flex-start', paddingTop: 10 },
-    // On the face's lower right corner, inside the gap to the lines and the row's own foot.
-    seal: { position: 'absolute', right: -10, bottom: -10 },
+    // On the face's right edge, above the PAID line, inside the gap to the lines.
+    seal: { position: 'absolute', right: -10, bottom: SEAL_OVER_LEDGER },
     lines: { flex: 1, gap: 8 },
     name: { fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 20, lineHeight: 26, color: AXM.parchment },
     footnote: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 15, lineHeight: 21, color: AXM.bone },

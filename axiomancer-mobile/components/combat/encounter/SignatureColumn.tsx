@@ -22,6 +22,7 @@ import { signatureA11y, signatureFoot, type SignatureFoot } from '@/state/presen
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { SKILL_HOLD_DRIFT, SKILL_HOLD_MS, SKILL_TAP_MS, type SkillTouch } from './useSkillHold';
+import { BARE, MarkerArt, NO_SHADOW, Stone, onStoneInk, useFightSlate } from './SlateFightParts';
 
 // ── Geometry ─────────────────────────────────────────────────────────────────
 
@@ -130,6 +131,7 @@ const Skill = React.memo(function Skill({ s, conviction, names, touch, ringed }:
 }) {
     const AXM = usePalette();
     const styles = useSignatureColumnStyles();
+    const slate = useFightSlate();
     const { id } = s;
     const { fill, onTap, onHoldBegin, onHoldFull, onHoldEnd, onAction } = touch;
     const gesture = useMemo(() => Gesture.Simultaneous(
@@ -148,6 +150,9 @@ const Skill = React.memo(function Skill({ s, conviction, names, touch, ringed }:
     // Conviction will not unlock never reads as a wait.
     const refused = !s.affordable && !!s.refused;
     const edge = s.affordable ? AXM.sulfur : refused ? AXM.blood : AXM.ash;
+    // On stone a skill that can be held now stands on the gold marker: tap this.
+    const marker = slate ? (s.affordable ? slate.markers.gold : slate.markers.plain) : null;
+    const corner = slate ? [BARE, { backgroundColor: slate.ground.fight }] : null;
     return (
         <GestureDetector gesture={gesture}>
             <View
@@ -168,21 +173,22 @@ const Skill = React.memo(function Skill({ s, conviction, names, touch, ringed }:
                     style={[styles.sigRune, {
                         borderColor: edge, borderStyle: refused ? 'dashed' : 'solid',
                         opacity: s.affordable ? 1 : refused ? 0.8 : 0.55,
-                    }]}
+                    }, slate && [BARE, { opacity: 1 }]]}
                 >
-                    <Text style={[styles.sigRuneIcon, { color: s.affordable ? AXM.sulfur : AXM.bone }]}>{s.icon}</Text>
+                    {marker ? <MarkerArt marker={marker} testID={`slate-skill-${s.affordable ? 'gold' : 'stone'}-${id}`} /> : null}
+                    <Text style={[styles.sigRuneIcon, { color: s.affordable ? AXM.sulfur : AXM.bone }, slate && marker && { color: s.affordable ? marker.ink : slate.inks.stone.quiet }]}>{s.icon}</Text>
                     {refused && (
-                        <View style={[styles.sigRefusedMark, { borderColor: AXM.blood }]} testID={`combat-signature-refused-${id}`} pointerEvents="none">
-                            <Text style={[styles.sigRefusedText, { color: AXM.blood }]} allowFontScaling={false}>✕</Text>
+                        <View style={[styles.sigRefusedMark, { borderColor: AXM.blood }, corner]} testID={`combat-signature-refused-${id}`} pointerEvents="none">
+                            <Text style={[styles.sigRefusedText, { color: slate ? slate.bars.foe : AXM.blood }]} allowFontScaling={false}>✕</Text>
                         </View>
                     )}
-                    <View style={styles.sigCostBadge}>
-                        <Text style={[styles.sigCostText, { color: s.affordable ? AXM.sulfur : AXM.ash }]} allowFontScaling={false}>◆{s.cost}</Text>
+                    <View style={[styles.sigCostBadge, corner]}>
+                        <Text style={[styles.sigCostText, { color: s.affordable ? AXM.sulfur : AXM.ash }, slate && { color: s.affordable ? slate.inks.ground.words : slate.inks.ground.quiet }]} allowFontScaling={false}>◆{s.cost}</Text>
                     </View>
                 </View>
-                {ringed ? <HoldRing fill={fill} color={AXM.sulfur} /> : null}
+                {ringed ? <HoldRing fill={fill} color={slate ? slate.gold.fill : AXM.sulfur} /> : null}
                 {names ? (
-                    <Text style={styles.sigName} numberOfLines={2} allowFontScaling={false} testID={`combat-skill-name-${id}`}>{s.name}</Text>
+                    <Text style={[styles.sigName, slate && { color: slate.inks.ground.words }]} numberOfLines={2} allowFontScaling={false} testID={`combat-skill-name-${id}`}>{s.name}</Text>
                 ) : null}
             </View>
         </GestureDetector>
@@ -206,9 +212,10 @@ export const SignatureColumn = React.memo(function SignatureColumn({ conviction,
 }) {
     const AXM = usePalette();
     const styles = useSignatureColumnStyles();
+    const slate = useFightSlate();
     // The chip's look is the place's; the skills below it are not a kit place
     // and keep today's rings.
-    const convictionBrass = lookOf('S-04') === 'brass';
+    const convictionBrass = !slate && lookOf('S-04') === 'brass';
     const ringId = touch.open && touch.open.hold !== 'rest' ? touch.open.id : null;
     return (
         <View
@@ -219,7 +226,7 @@ export const SignatureColumn = React.memo(function SignatureColumn({ conviction,
         >
             <View style={styles.convictionPlace}>
             <Pressable
-                style={[styles.convictionChip, convictionBrass ? styles.convictionChipBare : null]}
+                style={[styles.convictionChip, convictionBrass ? styles.convictionChipBare : null, slate && BARE]}
                 testID="combat-conviction"
                 onPress={onConviction}
                 accessibilityRole="button"
@@ -229,11 +236,12 @@ export const SignatureColumn = React.memo(function SignatureColumn({ conviction,
                 {/* 0.17 holds the plate's end ornaments inside the chip's 7pt
                   * side padding, so the chip keeps the width it has today. */}
                 {convictionBrass ? <KitBackdrop piece="combat-badge" scale={0.17} /> : null}
-                <Text style={[styles.convictionText, { color: AXM.sulfur }]} allowFontScaling={false}>◆ {conviction}</Text>
+                {slate ? <Stone bleed={{ left: 3, right: 3 }} testID="slate-conviction" /> : null}
+                <Text style={[styles.convictionText, { color: AXM.sulfur }, slate && { color: slate.inks.stone.words }]} allowFontScaling={false}>◆ {conviction}</Text>
                 {/* Name the economy: every skill below is priced in ◆ and the
                   * enemy telegraph offers '+1◆', so the chip prints the word
                   * CONVICTION rather than leaving it to the a11y label. */}
-                <Text style={styles.convictionCaption}>CONVICTION</Text>
+                <Text style={[styles.convictionCaption, slate && { color: slate.inks.stone.words }]}>CONVICTION</Text>
             </Pressable>
             {children}
             </View>
@@ -275,6 +283,7 @@ function Details({ s, foot, fill, index, names, columnTop, floor }: {
 }) {
     const AXM = usePalette();
     const styles = useSignatureColumnStyles();
+    const slate = useFightSlate();
     const { width: boardW } = useWindowDimensions();
     const [height, setHeight] = useState(0);
     const { top, point } = signatureDetailsPlace(index, names, columnTop, floor, height);
@@ -284,11 +293,13 @@ function Details({ s, foot, fill, index, names, columnTop, floor }: {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- once, as they open
     useEffect(() => { AccessibilityInfo.announceForAccessibility(opening); }, []);
     const fillStyle = useAnimatedStyle(() => ({ width: `${fill.value * 100}%` }));
-    const footColor = foot.tone === 'blocked' ? AXM.blood : foot.tone === 'early' ? AXM.bone
-        : foot.tone === 'holding' ? AXM.parchment : AXM.sulfur;
+    const footColor = slate
+        ? foot.tone === 'blocked' ? onStoneInk(slate, slate.bars.foe) : foot.tone === 'early' ? slate.inks.stone.quiet : slate.inks.stone.words
+        : foot.tone === 'blocked' ? AXM.blood : foot.tone === 'early' ? AXM.bone
+            : foot.tone === 'holding' ? AXM.parchment : AXM.sulfur;
     return (
         <View
-            style={[styles.details, { top, width: Math.min(DETAILS_W, boardW - DETAILS_LEFT - DETAILS_EDGE) }]}
+            style={[styles.details, { top, width: Math.min(DETAILS_W, boardW - DETAILS_LEFT - DETAILS_EDGE) }, slate && BARE]}
             testID="combat-skill-details"
             onLayout={(e) => setHeight(e.nativeEvent.layout.height)}
             accessible
@@ -298,16 +309,18 @@ function Details({ s, foot, fill, index, names, columnTop, floor }: {
             // also reaching a staged card underneath.
             onStartShouldSetResponder={() => true}
         >
-            <View style={[styles.point, { top: point - POINT }]} pointerEvents="none" />
-            <Text style={styles.heading} allowFontScaling={false}>{SIGNATURE_SKILL_COPY.heading}</Text>
+            {slate ? <Stone piece="k1-panel" scale={0.16} testID="slate-skill-details" /> : null}
+            <View style={[styles.point, { top: point - POINT }, slate && { borderRightColor: slate.stone.edge }]} pointerEvents="none" />
+            <Text style={[styles.heading, slate && { color: slate.inks.stone.quiet }]} allowFontScaling={false}>{SIGNATURE_SKILL_COPY.heading}</Text>
             <View style={styles.titleRow}>
-                <Text style={styles.title} testID="combat-skill-details-name">{s.name}</Text>
-                <Text style={styles.price} testID="combat-skill-details-cost">◆ {s.cost}</Text>
+                <Text style={[styles.title, slate && { color: slate.inks.stone.title }]} testID="combat-skill-details-name">{s.name}</Text>
+                <Text style={[styles.price, slate && { color: slate.inks.stone.words }]} testID="combat-skill-details-cost">◆ {s.cost}</Text>
             </View>
-            <Text style={styles.what} testID="combat-skill-details-what">{s.description}</Text>
-            <View style={styles.foot} testID="combat-skill-details-foot">
+            <Text style={[styles.what, slate && { color: slate.inks.stone.words }]} testID="combat-skill-details-what">{s.description}</Text>
+            <View style={[styles.foot, slate && { borderTopColor: slate.inks.stone.line }]} testID="combat-skill-details-foot">
                 {foot.tone === 'holding' || foot.tone === 'early' ? (
-                    <Animated.View style={[styles.footFill, fillStyle]} testID="combat-skill-details-fill" />
+                    // On stone the hold fills a gold strip under the words, never behind them.
+                    <Animated.View style={[styles.footFill, fillStyle, slate && [styles.footStrip, { backgroundColor: slate.gold.fill }]]} testID="combat-skill-details-fill" />
                 ) : null}
                 <Text style={[styles.footText, { color: footColor }]} testID="combat-skill-details-line">{foot.line}</Text>
             </View>
@@ -384,5 +397,6 @@ export const useSignatureColumnStyles = makeStyles((AXM) => ({
     what: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 8 },
     foot: { borderTopWidth: 1, borderTopColor: AXM.divider, paddingVertical: 7, paddingHorizontal: 12, alignItems: 'center', overflow: 'hidden', borderBottomLeftRadius: 5, borderBottomRightRadius: 5 },
     footFill: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: `${AXM.sulfur}8C` },
+    footStrip: { top: undefined, height: 5 },
     footText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 17, lineHeight: 23, textAlign: 'center' },
 }));

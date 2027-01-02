@@ -22,6 +22,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { BARE, onGroundInk, useFightSlate } from './SlateFightParts';
 
 /** How long the callout shows: two pulse cycles. */
 export const SACRIFICE_CALLOUT_MS = 900;
@@ -63,6 +64,8 @@ export function VitaeSacrificeCallout({ cost, vitae, max, size = BOX }: {
     const AXM = usePalette();
     const styles = useStyles();
     const reduced = useReducedMotion();
+    const slate = useFightSlate();
+    const red = slate ? slate.bars.foe : AXM.blood;
     const glow = useSharedValue(1);
     useEffect(() => {
         if (reduced) { glow.value = 1; return; }
@@ -87,7 +90,7 @@ export function VitaeSacrificeCallout({ cost, vitae, max, size = BOX }: {
                     <Circle
                         key={i}
                         cx={CENTER} cy={CENTER} r={FILL_R}
-                        stroke={AXM.blood}
+                        stroke={red}
                         strokeWidth={5}
                         strokeOpacity={0.85}
                         strokeDasharray={`${a.to - a.from} ${FILL_C}`}
@@ -103,11 +106,11 @@ export function VitaeSacrificeCallout({ cost, vitae, max, size = BOX }: {
                 testID={reduced ? 'combat-vitae-outline-static' : 'combat-vitae-outline-pulse'}
             >
                 <Svg width={size} height={size} viewBox={`0 0 ${BOX} ${BOX}`}>
-                    <Circle cx={CENTER} cy={CENTER} r={OUTLINE_R} stroke={AXM.blood} strokeWidth={3} fill="none" />
+                    <Circle cx={CENTER} cy={CENTER} r={OUTLINE_R} stroke={red} strokeWidth={3} fill="none" />
                 </Svg>
             </Animated.View>
             <View style={styles.tag}>
-                <Text style={styles.tagText} allowFontScaling={false}>{PROGRAM_COPY.floorTag(cost)}</Text>
+                <Text style={[styles.tagText, slate && [BARE, { backgroundColor: slate.ground.fight, color: onGroundInk(slate, slate.bars.foe) }]]} allowFontScaling={false} testID="combat-vitae-tag">{PROGRAM_COPY.floorTag(cost)}</Text>
             </View>
         </View>
     );

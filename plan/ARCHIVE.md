@@ -1187,3 +1187,4 @@
 - 2027-01-02 · 349.10 (alias: BS1j) · Hazard screens wear slate behind the switch · 7fbfa9bd..62281f4c (#2629)
 - 2027-01-02 · 349.7 (alias: BS1g) · People, story and rests wear slate behind the switch · b5731a46..93340500 (#2631)
 - 2027-01-02 · 349.11 (alias: BS1k) · Menus and title wear slate behind the switch · 92d25ab3..ceb5a31d (#2632)
+- 2027-01-02 · 349.4 (alias: BS1d) · The fight wears slate behind the switch · 8964a4d8..3fde7f5a (#2634)

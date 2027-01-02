@@ -19,6 +19,7 @@ import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { AFTERMATH_FADE } from '@/state/presenters/aftermath-line.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useInks, useSlateOn } from '@/theme/slate';
 
 export interface AftermathReveal {
     /** The line's opacity, 0 to 1. */
@@ -77,9 +78,12 @@ export interface AftermathLineProps {
 
 export function AftermathLine({ text, reveal, testID, tone = 'win', style }: AftermathLineProps) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    // The inks of whatever it stands on: the screen's ground, or a stone panel.
+    const inks = useInks();
     return (
         <Animated.Text
-            style={[styles.line, tone === 'loss' && styles.loss, { opacity: reveal.opacity }, style]}
+            style={[styles.line, tone === 'loss' && styles.loss, { opacity: reveal.opacity }, style, slate && { color: tone === 'loss' ? inks.quiet : inks.words }]}
             testID={testID}
             onPress={reveal.skip}
         >
