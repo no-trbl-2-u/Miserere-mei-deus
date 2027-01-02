@@ -14,7 +14,6 @@ import { ScrollView, StyleSheet, View, type StyleProp, type ViewStyle } from 're
 import { SafeAreaView } from 'react-native-safe-area-context';
 
 import { screenBackdropFor, type ScreenArtKey } from '@/assets/images/screens';
-import { SCREEN_FRAME_INSET } from '@/components/ScreenBg';
 import { SlateLight, SlatePanel } from '@/components/slate';
 import { Image } from '@/lib/platform/image';
 import { useGround, useInks, useSlateOn } from '@/theme/slate';
@@ -33,9 +32,13 @@ export function SlateScene({ screen, art, scrollable = false, children }: {
             <View style={[styles.fill, { backgroundColor: ground }]} testID={`slate-scene-${screen}`}>
                 {plate != null && (
                     <>
-                        <Image accessible={false} importantForAccessibility="no" source={plate} style={styles.plate} contentFit="cover" testID="screen-backdrop" />
-                        <SlateLight screen={screen} testID="slate-scene-light" />
-                        <View style={[styles.vignette, { borderColor: ground }]} pointerEvents="none" />
+                        {/* The light colours the engraving alone, in its own box; the ground
+                          * then lies over both, so the screen dims the plate as it always has. */}
+                        <View style={StyleSheet.absoluteFill} pointerEvents="none">
+                            <Image accessible={false} importantForAccessibility="no" source={plate} style={StyleSheet.absoluteFill} contentFit="cover" testID="screen-backdrop" />
+                            <SlateLight screen={screen} testID="slate-scene-light" />
+                            <View style={[StyleSheet.absoluteFill, styles.dim, { backgroundColor: ground }]} />
+                        </View>
                     </>
                 )}
                 {scrollable ? (
@@ -79,7 +82,7 @@ export function StoneBox({ slate, style, slateStyle, children, testID }: {
 
 const styles = StyleSheet.create({
     fill: { flex: 1 },
-    plate: { ...StyleSheet.absoluteFillObject, opacity: 0.2 },
-    vignette: { ...StyleSheet.absoluteFillObject, borderWidth: SCREEN_FRAME_INSET, borderRadius: 24 },
+    // `ScreenBg` shows its plate at 0.2.
+    dim: { opacity: 0.8 },
     bottomPad: { height: 20 },
 });
