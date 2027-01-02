@@ -1183,3 +1183,4 @@
 - 2027-01-01 · 349.1 (alias: BS1a) · Five themes and the slate kit stand behind a dev switch · be5d9d28..bf7aa1ff (#2621)
 - 2027-01-01 · 349.2 (alias: BS1b) · Every screen is lettered in Grenze and Grenze Gotisch · 20696977..e570c22b (#2622)
 - 2027-01-01 · 349.3 (alias: BS1c) · The map screen is in slate behind the dev switch · b5b254b0..a78be8bc (#2623)
+- 2027-01-02 · 349.5 (alias: BS1e) · Cards wear one slate frame everywhere behind the switch · 15132644..1b9e7872 (#2628)
