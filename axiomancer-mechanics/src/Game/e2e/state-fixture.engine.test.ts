@@ -330,6 +330,17 @@ describe('createFixtureGameStore (src/test-utils/fixture-store.ts)', () => {
         expect(() => validateStateFixture({ id: 'x', owedCards: [] })).toThrow(/owedCards/);
     });
 
+    it('boots: a fixture carries the run\'s boots, validated, and a fixture without them has none', () => {
+        const boots = { worn: 'lamplighter', left: { 'breakwater:a': 'sea' }, used: ['sea:breakwater'] };
+        const state = buildStateFromFixture({ id: 'x', boots } as never);
+        expect(state.boots).toEqual(boots);
+        expect(state.boots).not.toBe(boots);
+        expect(buildStateFromFixture({ id: 'x' }).boots).toBeUndefined();
+        expect(() => validateStateFixture({ id: 'x', boots: { worn: 'no-such', left: {}, used: [] } })).toThrow(/boots\.worn/);
+        expect(() => validateStateFixture({ id: 'x', boots: { worn: 'own', left: { 'a:b': 'nope' }, used: [] } })).toThrow(/boots\.left/);
+        expect(() => validateStateFixture({ id: 'x', boots: 'own' })).toThrow(/boots/);
+    });
+
     it('"apprentice-staged-quest" stages the fixture questline\'s first node and registers the line', () => {
         const f = getStateFixtureById('apprentice-staged-quest')!;
         expect(f.stagedEvent?.kind).toBe('quest');
