@@ -125,6 +125,14 @@ export const STATE_FIXTURES: readonly StateFixture[] = Object.freeze([
         stagedEvent: FIXTURE_QUEST_EVENT,
     },
     {
+        id: 'wanderer-story-told',
+        description: 'Wanderer (L8) on the Breakwater with four of Chapter 1\'s story beats already told and unread. Story page surfaces (open /story).',
+        seed: 'fixture-wanderer-story-told',
+        preset: 'wanderer',
+        world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w2' },
+        storyBeats: ['bw-lamp', 'bw-sold-light', 'bw-wreck', 'bw-master'],
+    },
+    {
         id: 'apprentice-owed-cards',
         description: 'Apprentice on the Breakwater\'s first fight (bw-w2), won, with its card pick still owed (closed before the answer); the map opens /card-reward.',
         seed: 'fixture-apprentice-owed-cards',

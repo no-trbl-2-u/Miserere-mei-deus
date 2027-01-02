@@ -107,6 +107,11 @@ export interface StateFixture {
      */
     questsActive?: string[];
     /**
+     * Story beat ids already told (`CodexState.storyBeats`), so the Story page
+     * opens with pages to read.
+     */
+    storyBeats?: string[];
+    /**
      * Ask the consumer to fire the current node's authored event on boot,
      * so state-gated screens (`/event`, `/village`, `/dialogue`, `/cutscene`)
      * are reachable without a walk. The engine only records the intent;
