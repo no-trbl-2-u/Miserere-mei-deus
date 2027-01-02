@@ -10,6 +10,8 @@ import type { StyleProp, ViewStyle } from 'react-native';
 
 import { BrassButton } from '@/components/experience/BrassButton';
 import { BootsPicture } from '@/components/exploration/BootsPicture';
+import { SlateNo, SlatePanel, SlateRow, SlateText, SlateYes } from '@/components/slate';
+import { useSlateOn } from '@/theme/slate';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
 import {
     BOOTS_LEAVE_LABEL,
@@ -31,9 +33,54 @@ export function BootsFind({ style }: { style?: StyleProp<ViewStyle> }) {
     const vm = useMemo(() => selectBootsFindVM({ boots, world }), [boots, world]);
     const actions = useGameActions();
     const [open, setOpen] = useState(false);
+    const slate = useSlateOn();
 
     if (vm === null) return null;
     const close = () => setOpen(false);
+    const take = () => {
+        close();
+        actions.swapBoots();
+    };
+
+    if (slate) {
+        return (
+            <View style={[styles.wrap, styles.slateWrap, style]}>
+                <SlateRow
+                    label={bootsStripLabel(vm.name)}
+                    left={<BootsPicture boots={vm.boots} size={36} testID="boots-strip-picture" />}
+                    right={<SlateText role="eyebrow" size={16}>{BOOTS_STRIP_HINT}</SlateText>}
+                    onPress={() => setOpen(true)}
+                    testID="boots-strip"
+                />
+                <Modal visible={open} transparent animationType="fade" onRequestClose={close}>
+                    <View style={styles.scrim}>
+                        <SlatePanel style={styles.slatePanel} testID="boots-panel">
+                            <ScrollView contentContainerStyle={styles.body}>
+                                <SlateText role="title" style={styles.centre}>{vm.name}</SlateText>
+                                {vm.boots !== 'own' && (
+                                    <View style={styles.picture}>
+                                        <BootsPicture boots={vm.boots} size={144} testID="boots-picture" />
+                                    </View>
+                                )}
+                                {vm.finding !== null && (
+                                    <SlateText role="entry" size={18} style={styles.centre} testID="boots-finding">{vm.finding}</SlateText>
+                                )}
+                                {vm.benefit !== null && (
+                                    <SlateText role="rules" size={16} testID="boots-benefit">{bootsBenefitLine(vm.benefit)}</SlateText>
+                                )}
+                                {vm.price !== null && (
+                                    <SlateText role="rules" size={16} testID="boots-price">{bootsPriceLine(vm.price)}</SlateText>
+                                )}
+                                <SlateText role="rules" size={15} tone="quiet">{BOOTS_SWAP_NOTE}</SlateText>
+                            </ScrollView>
+                            <SlateYes label={BOOTS_TAKE_LABEL} onPress={take} testID="boots-take" />
+                            <SlateNo label={BOOTS_LEAVE_LABEL} onPress={close} testID="boots-leave" />
+                        </SlatePanel>
+                    </View>
+                </Modal>
+            </View>
+        );
+    }
 
     return (
         <View style={[styles.wrap, style]}>
@@ -73,10 +120,7 @@ export function BootsFind({ style }: { style?: StyleProp<ViewStyle> }) {
                             label={BOOTS_TAKE_LABEL}
                             align="center"
                             place="K-01"
-                            onPress={() => {
-                                close();
-                                actions.swapBoots();
-                            }}
+                            onPress={take}
                             testID="boots-take"
                         />
                         <BrassButton label={BOOTS_LEAVE_LABEL} align="center" place="K-01" onPress={close} testID="boots-leave" />
@@ -89,6 +133,9 @@ export function BootsFind({ style }: { style?: StyleProp<ViewStyle> }) {
 
 const useStyles = makeStyles((AXM) => ({
     wrap: { marginVertical: 4 },
+    slateWrap: { marginHorizontal: 8 },
+    slatePanel: { width: '100%', maxWidth: 520, maxHeight: '100%', alignSelf: 'center', gap: 8 },
+    centre: { textAlign: 'center' },
     strip: {
         minHeight: 44,
         flexDirection: 'row',

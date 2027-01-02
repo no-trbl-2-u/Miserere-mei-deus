@@ -16,7 +16,7 @@ import { MAP_FOG } from '@/assets/images/map-fog';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { useGround, useInks, useSlateOn } from '@/theme/slate';
-import { SlateMapLight } from '@/components/slate';
+import { SlateMapLight, SlateMarker } from '@/components/slate';
 import type { ExplorationNode, ExplorationEdge } from '@/state/presenters/exploration.engine';
 import type { MapSheet } from '@/state/exploration-maps';
 import { LEGACY_SHEET_SIZE } from '@/state/exploration-maps/sheet';
@@ -1283,10 +1283,14 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
                 accessibilityHint="Frames where you stand and every path open to you"
                 onPress={recenter}
                 hitSlop={8}
-                style={[styles.recenter, { bottom: 10 + free.bottom }]}
+                style={[styles.recenter, slate && styles.recenterSlate, { bottom: 10 + free.bottom }]}
                 testID="map-recenter"
             >
-                <Text style={styles.recenterGlyph}>◎</Text>
+                {slate ? (
+                    <SlateMarker size={32} icon={(ink) => <Text style={[styles.recenterGlyph, { color: ink }]}>◎</Text>} />
+                ) : (
+                    <Text style={styles.recenterGlyph}>◎</Text>
+                )}
             </Pressable>
         </View>
     );
@@ -1329,6 +1333,8 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: 'rgba(10,10,10,0.72)',
         zIndex: 4,
     },
+    // Slate: the stone is drawn by the marker; the box keeps its size and loses its colours.
+    recenterSlate: { borderColor: 'transparent', backgroundColor: 'transparent' },
     recenterGlyph: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
         fontSize: 18,

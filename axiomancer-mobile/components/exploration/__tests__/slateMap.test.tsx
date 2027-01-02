@@ -193,6 +193,8 @@ describe('with the switch on the map wears slate', () => {
         }
         expect(r.queryAllByTestId(/^node-/).length).toBeGreaterThan(0);
         expect(r.getByTestId('quest-tracker-objective')).toBeTruthy();
+        // The recentre button is a stone too.
+        expect((r.getByTestId('map-recenter') as unknown as ReactTestInstance).findAllByType(Image).map((i) => i.props.source)).toContain(PAPER.markers.plain.art);
         // No black band behind the header.
         expect(r.queryByTestId('wilds-black-band')).toBeNull();
     });

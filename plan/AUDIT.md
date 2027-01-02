@@ -2058,14 +2058,15 @@
 - next: T's call; change only what T names.
 - note 2027-01-02: looked at and left open: a loop-call; T's call, change only what T names.
 
-### [ ] [HIGH] [ui] hazard board at 375 by 667 covers the APPLY row on the risk route (349.3 PR #2623, run 53213719769)
+## Done
+
+### [x] [HIGH] [ui] hazard board at 375 by 667 covers the APPLY row on the risk route (349.3 PR #2623, run 53213719769)
 - category: ui
 - impact: 4
 - ease: 5
 - detail: verify-mobile's "Hazard playthrough (both routes)" fails on PR #2623 (head ff5272c35): `npm run e2e:hazard -w axiomancer-mobile` aborts at 375 by 667 on the risk route (seed 424243), round 1, with 4 staged cards: hazard-apply-c2..c5 are covered. Reproduced locally; it does not reproduce on origin/main, which lacks the 349.2 Grenze faces this branch stacks on (PR #2622). The vertical stack at 375 by 667: story strip 1px, hazard-meters 142px, tray 102px, hazard-play-area 159px (scroll box 119px, content 166px), hazard-dock 164px. The play area's APPLY row (y 483 to 511) sits past the scroll box (to 487) and the area (to 495), so elementFromPoint falls through to hazard-board. The 349.2 type change enlarged the header, meters and card. The 375 by 667 budget needs about 47px back; which of header, meters or tray gives it up is a layout decision.
 - next: re-budget the hazard board's vertical stack at 375 by 667 (header, meters, tray, or the staged card height) so four staged cards and their APPLY row sit inside hazard-play-area without scroll, keeping scripts/lib/hazard-fit.mjs and the hazard-e2e check unchanged; fix on loop/next-349.2 (the font change's branch) or this one, and rerun `npm run e2e:hazard -w axiomancer-mobile` to confirm.
-
-## Done
+- closed 2027-01-02: fixed on main by 349.2 (PR #2622) before this branch merged it; `npm run e2e:hazard -w axiomancer-mobile` passes both routes on the merged tree, with 5 staged cards fitting at 375 by 667.
 
 ### [x] [bug] `boots.engine.ts`: the map does not mark a pair still standing where it was first found (347.4 residue, 2026-12-30)
 - category: bug
