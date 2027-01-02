@@ -7062,6 +7062,12 @@
     {
       "kind": "coupling",
       "from": "route:devart/roads",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/roads",
       "to": "area:World",
       "file": "axiomancer-mobile/app/devart/roads.tsx"
     },
@@ -7598,6 +7604,12 @@
       "from": "route:devpuzzle",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
