@@ -82,14 +82,29 @@ const victory = (over: Partial<React.ComponentProps<typeof VictoryScreen>> = {})
 );
 
 describe('victory and the offers, slate on', () => {
-    it('stands the level panel on stone with a bone XP bar, and golds only TAKE CARD', () => {
-        show(victory());
+    it('sets the headline on a slab, the foe in its own colours, and a bone XP bar on the ground', () => {
+        show(victory({ headline: 'Victory — the enemy falls' }));
         expectSlate();
-        expect(screen.getByTestId('victory-level-stone', { includeHiddenElements: true })).toBeTruthy();
+        expect(screen.getByTestId('victory-slab').findAllByType(SlatePiece).length).toBeGreaterThan(0);
+        expect(screen.getByTestId('combat-victory-headline').props.accessibilityLabel).toBe('Victory — the enemy falls');
+        expect(screen.getByText('Victory —')).toBeTruthy();
+        expect(screen.getByText('the enemy falls')).toBeTruthy();
+        expect(screen.getByTestId('combat-victory-paid').props.children).toBe('Shillings +15\nXP +40');
+        expect(flat(screen.getByTestId('combat-victory-foe').props.style).filter).toBeUndefined();
+        expect(flat(screen.getByTestId('combat-victory-foe').props.style).opacity).toBeUndefined();
         expect(flat(screen.getByTestId('victory-xp-fill').props.style).backgroundColor).toBe(THEME.bars.xp);
-        expect(screen.getByTestId('combat-victory-light', { includeHiddenElements: true })).toBeTruthy();
+        expect(screen.getByTestId('victory-level-panel').findAllByType(SlatePiece)).toHaveLength(0);
         expect(gold()).toEqual(['combat-reward-confirm']);
         expect(underlined()).toEqual(['combat-reward-skip']);
+    });
+
+    it('gives each offer one frame, and the picked card a gold edge', () => {
+        show(victory());
+        for (const id of OFFERS) expect(flat(screen.getByTestId(`combat-reward-${id}`).props.style).borderWidth).toBe(0);
+        expect(screen.queryByTestId('combat-reward-edge-grey-ward')).toBeNull();
+        fireEvent.press(screen.getByTestId('combat-reward-grey-ward'));
+        expect(flat(screen.getByTestId('combat-reward-edge-grey-ward').props.style).borderColor).toBe(THEME.gold.fill);
+        expect(screen.queryByTestId('combat-reward-edge-grey-strike')).toBeNull();
     });
 
     it('golds CONTINUE when there is no offer', () => {

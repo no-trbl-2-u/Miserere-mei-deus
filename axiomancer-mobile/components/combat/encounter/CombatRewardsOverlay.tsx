@@ -93,6 +93,14 @@ const SEAL_OVERHANG = 6;
 const OFFER_GAP = 8;
 /** The least room between a seal's held words and the screen's left edge. */
 const WORDS_MARGIN = 4;
+/** Slate: one frame a card, the card's own. The tiles take the width the second outline had. */
+const SLATE_OFFER_GAP = 10;
+const SLATE_PANEL_W = 420;
+const SLATE_PANEL_PAD = 12;
+/** In a stone panel the row keeps its narrow width, three to a short phone. */
+const SLATE_NARROW_W = 86;
+/** How far the picked card is raised. */
+const SLATE_LIFT = 10;
 /** Inspect-preview face size. */
 const PREVIEW_W = 208;
 const PREVIEW_H = 305;
@@ -107,11 +115,12 @@ function PlateButton({ plain, vellumStyle, children, accessibilityLabel, ...rest
 }
 
 /** How far right a tile's held words move, so that they start on the screen: the row is centred on it. */
-function wordsShiftFor(index: number, tiles: number, screenW: number, vellum: boolean): number {
-    const tile = (vellum ? VELLUM_OFFER_W : OFFER_W) + OFFER_TILE_CHROME;
-    const gap = vellum ? 0 : OFFER_GAP;
+function wordsShiftFor(index: number, tiles: number, screenW: number, vellum: boolean, slateW: number | null): number {
+    // A slate tile is its card alone: no frame round it.
+    const tile = slateW ?? (vellum ? VELLUM_OFFER_W : OFFER_W) + OFFER_TILE_CHROME;
+    const gap = slateW !== null ? SLATE_OFFER_GAP : vellum ? 0 : OFFER_GAP;
     const rowLeft = (screenW - (tiles * tile + (tiles - 1) * gap)) / 2;
-    const sealRight = rowLeft + index * (tile + gap) + tile - OFFER_FRAME_BORDER + (vellum ? 0 : SEAL_OVERHANG);
+    const sealRight = rowLeft + index * (tile + gap) + tile - (slateW !== null ? 0 : OFFER_FRAME_BORDER) + (vellum ? 0 : SEAL_OVERHANG);
     return Math.max(0, WORDS_MARGIN + SEAL_WORDS_W - sealRight);
 }
 
@@ -167,6 +176,11 @@ export function CombatRewardsOverlay({
     const under = slate && (ground ? slate.page : slate.theme.stone.face);
     // A panel leaves the row its narrow tiles, whichever stone or vellum it is.
     const compact = v || (!!slate && !ground);
+    const slateW = !slate ? null : ground
+        ? Math.floor((Math.min(screenW, SLATE_PANEL_W) - SLATE_PANEL_PAD * 2 - SLATE_OFFER_GAP * (offers.length - 1)) / Math.max(3, offers.length))
+        : SLATE_NARROW_W;
+    const faceW = slateW ?? (compact ? VELLUM_OFFER_W : OFFER_W);
+    const faceH = slateW !== null ? Math.round((slateW * OFFER_H) / OFFER_W) : compact ? VELLUM_OFFER_H : OFFER_H;
     const lift = usePinnedFoot();
     const upgradeRow = upgradeRows && upgradeRows.length > 0 && onUpgrade ? upgradeRows[0] : null;
 
@@ -216,12 +230,12 @@ export function CombatRewardsOverlay({
     const inside = (
             <>
                 {v && <KitBackdrop piece="modal-panel-vellum" />}
-                <Text style={[styles.title, v && styles.vBody, !laneLine && styles.titleGap, ink && { color: ink.title }]}>{SPOILS_OFFER_TITLE}</Text>
+                <Text style={[styles.title, v && styles.vBody, !laneLine && styles.titleGap, ink && { color: ink.title }, !!slate && ground && styles.slateHeading]}>{SPOILS_OFFER_TITLE}</Text>
                 {laneLine ? (
-                    <Text style={[styles.laneLine, v && styles.vBody, ink && { color: ink.words }]} testID="combat-reward-lane-line">{laneLine}</Text>
+                    <Text style={[styles.laneLine, v && styles.vBody, ink && { color: ink.words }, !!slate && ground && styles.slateHeading]} testID="combat-reward-lane-line">{laneLine}</Text>
                 ) : null}
 
-                <View style={[styles.offerRow, compact && styles.vOfferRow]}>
+                <View style={[styles.offerRow, compact && styles.vOfferRow, !!slate && styles.slateOfferRow]}>
                     {offers.map((card, index) => {
                         const on = picked === card.cardId;
                         // The rarity signals on one tile: the FRAME COLOUR (this
@@ -248,13 +262,18 @@ export function CombatRewardsOverlay({
                                     {
                                         borderColor: on ? pickInk : rarityColor,
                                         backgroundColor: on ? (slate ? `${slate.theme.gold.fill}29` : v ? 'rgba(110,26,16,0.14)' : 'rgba(212,192,38,0.16)') : 'transparent',
-                                        transform: [{ translateY: on ? -6 : 0 }],
+                                        transform: [{ translateY: on ? (slate ? -SLATE_LIFT : -6) : 0 }],
                                         // The held words run over the tiles beside this one.
                                         zIndex: heldTile === card.cardId ? 1 : 0,
                                     },
+                                    !!slate && styles.slateTile,
                                 ]}
                             >
-                                <CombatCardFace card={card} width={compact ? VELLUM_OFFER_W : OFFER_W} height={compact ? VELLUM_OFFER_H : OFFER_H} />
+                                <View>
+                                    {/* The picked card's gold edge lies round it, behind it, so its marks stay whole; it moves nothing. */}
+                                    {slate && on && <View pointerEvents="none" style={[styles.slateEdge, { borderColor: slate.theme.gold.fill }]} testID={`combat-reward-edge-${card.cardId}`} />}
+                                    <CombatCardFace card={card} width={faceW} height={faceH} />
+                                </View>
                                 {/* The NAMED LABEL signal. The 100pt offer face is
                                     too narrow to print the word in its own name
                                     band, and this is the one screen where the
@@ -273,14 +292,14 @@ export function CombatRewardsOverlay({
                                     size={compact ? VELLUM_OFFER_SEAL : OFFER_SEAL}
                                     count={held?.count}
                                     label={held?.line}
-                                    wordsShift={wordsShiftFor(index, offers.length, screenW, compact)}
+                                    wordsShift={wordsShiftFor(index, offers.length, screenW, compact && !slate, slateW)}
                                     onHold={(h) => setHeldTile(h ? card.cardId : null)}
                                     onPress={tap}
                                     style={compact ? styles.vSeal : styles.seal}
                                 />
-                                {on && (
+                                {on && !slate && (
                                     <View style={[styles.pickedBadge, { backgroundColor: pickInk }]}>
-                                        <Text style={[styles.pickedBadgeText, v && { color: AXM.parchment }, slate && { color: slate.theme.gold.ink }]}>✓</Text>
+                                        <Text style={[styles.pickedBadgeText, v && { color: AXM.parchment }]}>✓</Text>
                                     </View>
                                 )}
                             </Pressable>
@@ -557,6 +576,10 @@ const useStyles = makeStyles((AXM) => ({
     upgradeBack: { flex: 0, marginTop: 12 },
     upgradeBackSlate: { marginTop: 12 },
     slateAnswer: { flex: 1 },
+    slateHeading: { alignSelf: 'stretch', textAlign: 'left' },
+    slateOfferRow: { gap: SLATE_OFFER_GAP, paddingTop: SLATE_LIFT },
+    slateTile: { borderWidth: 0, padding: 0, backgroundColor: 'transparent' },
+    slateEdge: { position: 'absolute', top: -3, left: -3, right: -3, bottom: -3, borderWidth: 3, borderRadius: 6 },
     // The kit's panel keeps the vellum panel's padding, so the row of tiles has the room it has today.
     stonePanel: { paddingHorizontal: VELLUM_PANEL_PAD, paddingTop: 36, paddingBottom: 34 },
     previewStone: { width: '100%', maxWidth: 400, flexShrink: 1, paddingHorizontal: 22, paddingTop: 16, paddingBottom: 22 },
