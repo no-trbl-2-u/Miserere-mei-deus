@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2027-01-01 at commit 5aa035efe
-> Pass count: 147
+> Last pass: 2027-01-02 at commit ce8d730cc
+> Pass count: 148
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
@@ -102,6 +102,24 @@
 > village fixture (placeholder content, D88).
 
 ## Pending
+
+### [LOW] /village — the three NPC portraits sit half behind the REST, SHOP and BLACKSMITH buttons, so each figure is cut at the waist by a button bar
+- pass: 148 (commit ce8d730cc)
+- viewport: mobile
+- category: visual
+- observation: on the settlement screen the lantern-bearer, the yellow-robed figure, the red-robed merchant and the purple smith are drawn at different scales and depths, and the gilt action bars run across their bodies; the right-hand figures read as stickers pasted behind the bars, with no clear owner for each button.
+- evidence: mobile/07-village.png, the three button rows
+- suggested fix: give the portraits their own band above the action list, or align one figure to each button row at one scale; presentation only.
+- source: critique:drive
+
+### [LOW] /victory — the level-up panel shows "LEVEL 2" over an empty progress bar, so +70 XP and the level gained do not read as related
+- pass: 148 (commit ce8d730cc)
+- viewport: mobile
+- category: comprehension
+- observation: the reward summary says "XP +70" and the panel below is a gold-framed "LEVEL 2" with a bar that is completely empty; the player cannot tell whether that is the new level, the bar after rollover, or a bug.
+- evidence: mobile/18-victory-levelled.png, the framed LEVEL 2 panel
+- suggested fix: show the bar filling to the rollover point (or label it "Level 1 to 2"), so the XP line and the panel agree.
+- source: critique:drive
 
 ### [LOW] /hazard — the hazard arrival is a black screen with a banner and one button, no art, no hint of what the hazard is
 - pass: 147 (commit 5aa035efe)
