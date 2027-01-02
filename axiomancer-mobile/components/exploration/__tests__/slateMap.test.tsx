@@ -30,18 +30,22 @@ jest.mock('@/lib/platform/router', () => ({
 import { createStartingWorld, giveQuestStep, type GameState } from '@mechanics';
 import { LONG_MAIN_LINE, registerLongChainFixture } from '@mechanics/Game/fixtures';
 import { STONES } from '@/assets/images/slate';
+import { AxmIcon } from '@/components/icons';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, type AppStore } from '@/state/store';
+import { createFixtureStore } from '@/test-utils/fixtureStore';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 import { Image } from '@/lib/platform/image';
 import { forceSlate } from '@/theme/slate';
-import { MARKER_KINDS, THEMES, type MarkerKind } from '@/theme/themes';
+import { MARKER_KINDS, THEMES, THEME_ORDER, type MarkerKind } from '@/theme/themes';
 import { StatusCard } from '@/components/StatusCard';
 import { NodeConfirmPanel } from '@/components/exploration/NodeConfirmPanel';
 import { ExplorationNode } from '@/components/exploration/ExplorationNode';
 import type { ExplorationNode as ExplorationNodeType } from '@/state/presenters/exploration.engine';
+import { selectErrandWay } from '@/state/presenters/quest-tracker.engine';
+import { contrastOf } from '@/theme/palette';
 import ExplorationScreen from '@/app/(tabs)/exploration';
 import TabLayout from '@/app/(tabs)/_layout';
 
@@ -208,24 +212,24 @@ describe('with the switch on the map wears slate', () => {
     });
 
     it('gold is on the goal, the hero\'s ring and nothing else of the resting map\'s header, tracker or other nodes', () => {
-        const store = newStore();
-        withQuest(store);
+        const { store } = createFixtureStore('apprentice-bw-errand');
         const r = mountScreen(store);
         const gold = goldAt(r.UNSAFE_root as ReactTestInstance, PAPER.gold.fill, PAPER.markers.gold.art);
         expect(gold.length).toBeGreaterThan(0);
         const heroRing = gold.filter((ids) => ids.some((id) => /^node-.*-portrait$/.test(id)));
         expect(heroRing.length).toBeGreaterThan(0);
+        const state = store.getState() as unknown as GameState;
+        const goal = selectErrandWay({ world: state.world, quests: state.quests })!.goal;
+        const hero = state.world!.currentMap.currentNode;
+        const onGoal = gold.filter((ids) => ids.includes(`node-${goal}`));
+        expect(onGoal.length).toBeGreaterThan(0);
         for (const ids of gold) {
-            expect(ids).not.toContain('status-card-slate');
-            expect(ids).not.toContain('quest-tracker');
-            expect(ids).not.toContain('wilds-foot-panel');
-            // Otherwise: the hero's ring, the goal node, the errand eye and the lamps on its way.
-            const allowed = ids.some((id) => /^node-.*-portrait$/.test(id) || /^node-/.test(id) || /^errand-eye/.test(id) || /^way-/.test(id));
-            expect(allowed).toBe(true);
+            // The goal's node, the hero's ring, the errand eye and the lamps on its way; nothing else.
+            const allowed = ids.includes(`node-${goal}`)
+                || ids.includes(`node-${hero}-portrait`)
+                || ids.some((id) => id === 'errand-eye' || id.startsWith('way-'));
+            expect({ ids, allowed }).toEqual({ ids, allowed: true });
         }
-        // The goal is the only non-hero node that is gold.
-        const nodes = new Set(gold.flatMap((ids) => ids.filter((id) => /^node-[^-]+/.test(id) && !/-portrait$|-kind$|-slate-mark$/.test(id) && id !== 'node-confirm-panel')));
-        expect(nodes.size).toBeLessThanOrEqual(2);
     });
 
     it('a node that is not the goal wears the plain stone, in every theme but Old colors', () => {
@@ -268,5 +272,20 @@ describe('with the switch on the map wears slate', () => {
         const rest = render(withAllProviders(first.tabBarIcon({ color: 'x', focused: false })).tree);
         expect(rest.queryByTestId('tab-current-gold')).toBeNull();
         expect(sourcesOf(rest)).not.toContain(PAPER.markers.gold.art);
+    });
+
+    it.each(THEME_ORDER)('%s: a tab that is not current has a glyph that reads on the bar\'s stone', (id) => {
+        forceSlate(id);
+        render(withAllProviders(<TabLayout />).tree);
+        const first = (mockTabsScreen.mock.calls[0]![0] as { options: { tabBarIcon: (p: { color: string; focused: boolean }) => React.ReactElement } }).options;
+        const rest = render(withAllProviders(first.tabBarIcon({ color: 'x', focused: false })).tree);
+        const ink = rest.UNSAFE_getByType(AxmIcon).props.color as string;
+        expect(contrastOf(ink, THEMES[id].stone.face)).toBeGreaterThanOrEqual(3);
+    });
+
+    it('takes no nudge from the vellum dock', () => {
+        render(withAllProviders(<TabLayout />).tree);
+        const styled = mockTabsScreen.mock.calls.map((c) => (c[0] as { options: { tabBarItemStyle?: unknown } }).options.tabBarItemStyle);
+        expect(styled.filter((style) => style !== undefined)).toEqual([]);
     });
 });

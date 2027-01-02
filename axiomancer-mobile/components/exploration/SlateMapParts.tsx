@@ -13,6 +13,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { ActionIcon } from '@/components/ActionIcon';
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
+import { EYE_SIZE } from '@/components/exploration/ErrandEye';
 import { SlateBar, SlateMarker, type DrawIcon, SlateNo, SlatePiece, SlateRing, SlateTag, SlateText, SlateYes } from '@/components/slate';
 import { OnSurface, useInks, useTheme } from '@/theme/slate';
 import type { MarkerKind } from '@/theme/themes';
@@ -240,6 +241,7 @@ const styles = StyleSheet.create({
     actions: { flexDirection: 'row', justifyContent: 'flex-end', alignItems: 'center', gap: 8, marginTop: 10 },
     trackerRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, marginTop: 3 },
     rowUnderEye: { alignItems: 'flex-end' },
-    nameBesideEye: { paddingRight: 40 },
+    // The eye's near edge stands this far inside the card's words.
+    nameBesideEye: { paddingRight: EYE_SIZE + 1 },
     sealed: { position: 'absolute', top: 2, right: 2, bottom: 2, left: 2, borderWidth: 2, borderStyle: 'dotted', borderRadius: 999 },
 });
