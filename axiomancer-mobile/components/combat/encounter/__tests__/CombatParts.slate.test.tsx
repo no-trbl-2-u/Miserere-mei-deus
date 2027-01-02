@@ -10,6 +10,7 @@ import { fireEvent, render, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import { AftermathLine, type AftermathReveal } from '@/components/combat/encounter/AftermathLine';
+import { EffectChips } from '@/components/combat/encounter/CombatCombatantPane';
 import { BossTitleCard } from '@/components/combat/encounter/BossTitleCard';
 import { DiscardPrompt } from '@/components/combat/encounter/DiscardPicker';
 import { ExilePile } from '@/components/combat/encounter/ExilePile';
@@ -17,7 +18,7 @@ import { IntentSlip } from '@/components/combat/encounter/IntentSlip';
 import { ScrapBox } from '@/components/combat/encounter/ScrapBox';
 import { SignatureColumn, SignatureDetails } from '@/components/combat/encounter/SignatureColumn';
 import { VitaeSacrificeCallout } from '@/components/combat/encounter/VitaeSacrificeCallout';
-import { rewardCardVMs, type CombatSignatureVM } from '@/state/presenters/combat-encounter.engine';
+import { rewardCardVMs, type CombatEffectChipVM, type CombatSignatureVM } from '@/state/presenters/combat-encounter.engine';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 import { contrastOf } from '@/theme/palette';
 import { forceSlate } from '@/theme/slate';
@@ -111,6 +112,53 @@ describe.each(THEME_ORDER)('the fight parts in %s', (id) => {
         render(<AftermathLine text="It fell." reveal={reveal} testID="line" />);
         expect(flat('line').color).toBe(theme.inks.ground.words);
     });
+});
+
+it.each(THEME_ORDER)('writes the refused x in an ink that reads on the ground it stands on, in %s', (id) => {
+    forceSlate(id);
+    const refused = { ...skill('a', false), refused: 'No' } as unknown as CombatSignatureVM;
+    render(<SignatureColumn conviction={2} signatures={[refused]} touch={touch} names onConviction={() => undefined} />);
+    const ink = screen.getByTestId('combat-signature-refused-a').findAll((n: { type: unknown }) => n.type === 'Text')[0]!;
+    expect(contrastOf(String(StyleSheet.flatten(ink.props.style).color), THEMES[id].ground.fight)).toBeGreaterThanOrEqual(4.5);
+});
+
+it('lays the hold strip along the foot, not across the top', () => {
+    forceSlate('slate-on-paper');
+    render(<SignatureDetails signatures={[skill('a', true)]} conviction={2} touch={{ ...(touch as object), open: { id: 'a', hold: 'holding' } } as never} names floor={0} />);
+    const strip = flat('combat-skill-details-fill');
+    expect(strip.top).toBe('auto');
+    expect(strip.bottom).toBe(0);
+});
+
+it('draws the slip\'s stone to its frame, with no bare strip at the pointer', () => {
+    forceSlate('slate-on-paper');
+    render(<IntentSlip slip={{ kind: 'ATTACK', name: null, line: 'A line.', words: [], holding: null } as never} color="#d8503f" boss={false} top={0} />);
+    const slip = screen.getByTestId('slate-intent-slip').parent!;
+    let node = slip;
+    while (!StyleSheet.flatten(node.props.style)?.borderRadius) node = node.parent!;
+    const style = StyleSheet.flatten(node.props.style) as ViewStyle;
+    expect(style.borderWidth).toBe(0);
+    expect(style.borderLeftWidth).toBe(0);
+});
+
+it.each(THEME_ORDER)('keeps a one-use chip\'s dotted edge and inks its drawn icon, in %s', (id) => {
+    forceSlate(id);
+    const theme = THEMES[id];
+    const chip = {
+        effectId: 'weather-frozen', name: 'Frozen', glyph: { glyph: '✦', color: theme.stone.face }, icon: 'hourglass',
+        intensity: 1, duration: 0, noBadge: true,
+    } as unknown as CombatEffectChipVM;
+    render(<EffectChips effects={[chip]} />);
+    const edge = flat('combat-effect-weather-frozen');
+    expect(edge.borderStyle).toBe('dotted');
+    for (const side of [edge.borderTopColor, edge.borderRightColor, edge.borderBottomColor, edge.borderLeftColor]) {
+        expect(side).toBe(theme.inks.ground.words);
+    }
+    const drawn = screen.getByTestId('effect-mark-hourglass').findAll((n: { props: { fill?: unknown } }) => typeof n.props.fill === 'string');
+    const ink = String(drawn[0]!.props.fill);
+    // The glyph's own colour is the stone's here, so the drawn mark must take the ink.
+    expect(ink).not.toBe(theme.stone.face);
+    expect(contrastOf(ink, theme.stone.face)).toBeGreaterThanOrEqual(3);
 });
 
 it('keeps each part as it was while the switch is off', () => {

@@ -51,10 +51,12 @@ function renderBoard({ staged = [] as string[], shape = (vm: CombatViewModel) =>
         onApply: jest.fn(), onStage: jest.fn(), onUnstage: jest.fn(), onDiscard: jest.fn(),
         onSignature: jest.fn(), onEndPhase: jest.fn(), onInspect: jest.fn(),
     };
-    render(withAllProviders(
-        <SafeAreaInsetsContext.Provider value={INSETS}><CombatBoard {...props} /></SafeAreaInsetsContext.Provider>,
+    const tree = (vm: CombatViewModel) => withAllProviders(
+        <SafeAreaInsetsContext.Provider value={INSETS}><CombatBoard {...props} vm={vm} /></SafeAreaInsetsContext.Provider>,
         { store },
-    ).tree);
+    ).tree;
+    const view = render(tree(props.vm));
+    return { reshape: (next: (vm: CombatViewModel) => CombatViewModel) => view.rerender(tree(next(props.vm))) };
 }
 
 /** Every brass or vellum piece drawn anywhere on screen, by name. */
@@ -101,6 +103,18 @@ describe.each(THEME_ORDER)('the board in %s', (id) => {
         expect(screen.getByTestId('slate-apply-gold')).toBeTruthy();
         expect(screen.queryByTestId('slate-apply-stone')).toBeNull();
     });
+});
+
+it('takes the gold ring off an armed card whose APPLY is refused', async () => {
+    forceSlate('slate-on-paper');
+    const { reshape } = renderBoard({ staged: [UID] });
+    await tapCombatDie('a');
+    expect(screen.getByTestId('combat-armed-ring')).toBeTruthy();
+
+    // The line turns unplayable under the die: the card stays armed, refused.
+    reshape((vm) => ({ ...vm, hand: vm.hand.map((c) => ({ ...c, play: { ...c.play, paidBlock: 'Refused', freeBlock: null } as never })) }));
+    expect(screen.getByTestId(`combat-apply-${UID}`).props.accessibilityLabel).toBe('Cannot apply: Refused');
+    expect(screen.queryByTestId('combat-armed-ring')).toBeNull();
 });
 
 it('draws nothing of slate while the switch is off', async () => {
@@ -167,6 +181,15 @@ describe('the panel around the board', () => {
         expect(flat('slate-withdraw').textDecorationLine).toBe('underline');
         expect(flat('combat-reveal').backgroundColor).toBe(THEMES['slate-on-paper'].ground.fight);
         expect(oldPieces()).toEqual([]);
+    });
+
+    it('drops the log box\'s dark fill, so the stone is behind its ink', () => {
+        forceSlate('pale-stone');
+        mount();
+        enter();
+        act(() => { fireEvent.press(screen.getByTestId('combat-player-medallion')); });
+        act(() => { fireEvent.press(screen.getByTestId('combat-pilgrim-log')); });
+        expect(flat('combat-log-scroll').backgroundColor).toBe('transparent');
     });
 
     it('the momentum plaque and the pilgrim sheet are stone panels with no brackets', () => {

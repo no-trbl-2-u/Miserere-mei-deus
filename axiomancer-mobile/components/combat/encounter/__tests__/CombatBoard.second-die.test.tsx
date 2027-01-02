@@ -7,8 +7,9 @@
  */
 
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
-import { describe, expect, it, jest } from '@jest/globals';
+import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import {
@@ -22,6 +23,8 @@ import { buildCombatViewModel, SECOND_DIE_COPY } from '@/state/presenters/combat
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { tapCombatDie } from '@/test-utils/tapCombatDie';
 import { withAllProviders } from '@/test-utils/withAllProviders';
+import { forceSlate } from '@/theme/slate';
+import { THEMES } from '@/theme/themes';
 
 const INSETS = { top: 47, bottom: 34, left: 0, right: 0 };
 const noopDrag = (): DragController =>
@@ -59,12 +62,15 @@ function renderBoard({ state, store }: ReturnType<typeof fight>) {
             ? (uid, second, first, x) => secondDieOffer(state, uid, second, first, x)
             : undefined,
     };
-    const tree = (stagedUids: string[]) => withAllProviders(
-        <SafeAreaInsetsContext.Provider value={INSETS}><CombatBoard {...props} stagedUids={stagedUids} /></SafeAreaInsetsContext.Provider>,
+    const tree = (stagedUids: string[], drag = props.drag) => withAllProviders(
+        <SafeAreaInsetsContext.Provider value={INSETS}><CombatBoard {...props} drag={drag} stagedUids={stagedUids} /></SafeAreaInsetsContext.Provider>,
         { store },
     ).tree;
     const view = render(tree([UID]));
-    return { onApply, onUnstage, restage: (uids: string[]) => view.rerender(tree(uids)) };
+    const lift = (dieId: string) => view.rerender(tree([UID], {
+        ...noopDrag(), active: { type: 'die', dieId, die: vm.dice.find((d) => d.id === dieId)! },
+    } as DragController));
+    return { onApply, onUnstage, lift, restage: (uids: string[]) => view.rerender(tree(uids)) };
 }
 
 const adds = (state: CombatEncounterState): number => {
@@ -162,5 +168,25 @@ describe('the second die, with the Cradle Hammer worn', () => {
         expect(screen.queryByTestId('combat-drop-reject')).toBeNull();
         fireEvent.press(screen.getByTestId(`combat-apply-${UID}`));
         expect(onApply).toHaveBeenCalledWith(UID, 'a', true);
+    });
+});
+
+describe('the second socket in the slate look', () => {
+    afterEach(() => forceSlate(null));
+
+    it('stands on the gold marker while a second die is dragged, like the first socket', async () => {
+        forceSlate('slate-on-paper');
+        const theme = THEMES['slate-on-paper'];
+        const { lift, restage } = renderBoard(fight());
+        await tapCombatDie('a');
+        expect(screen.getByTestId('slate-second-socket')).toBeTruthy();
+        expect(screen.queryByTestId('slate-second-socket-gold')).toBeNull();
+
+        lift('b');
+        expect(screen.getByTestId('slate-second-socket-gold')).toBeTruthy();
+        expect(StyleSheet.flatten(screen.getByTestId(`combat-second-glyph-${UID}`).props.style).color).toBe(theme.markers.gold.ink);
+
+        restage([UID]);
+        expect(screen.queryByTestId('slate-second-socket-gold')).toBeNull();
     });
 });

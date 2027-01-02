@@ -1362,7 +1362,8 @@ export function CombatEncounterPanel({
                                     </Pressable>
                                     <ScrollView
                                         ref={logScrollRef}
-                                        style={styles.logScroll}
+                                        style={[styles.logScroll, slate && [BARE, { borderColor: slate.inks.stone.line }]]}
+                                        testID="combat-log-scroll"
                                         contentContainerStyle={styles.logScrollContent}
                                         onContentSizeChange={() => logScrollRef.current?.scrollToEnd({ animated: false })}
                                     >

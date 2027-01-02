@@ -344,7 +344,6 @@ const useStyles = makeStyles((AXM) => ({
     // Dimmed while a phase resolves (double-tap guard); every other disabled
     // control on the board uses the same ~0.4 opacity treatment.
     endBtnDisabled: { opacity: 0.4 },
-    endGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 21, lineHeight: 26 },
     endLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 15, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
     endLabelSmall: { fontSize: 13, lineHeight: 15 },
     endCountCol: { alignItems: 'center', justifyContent: 'center' },

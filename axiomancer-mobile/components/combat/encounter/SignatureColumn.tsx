@@ -22,7 +22,7 @@ import { signatureA11y, signatureFoot, type SignatureFoot } from '@/state/presen
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { SKILL_HOLD_DRIFT, SKILL_HOLD_MS, SKILL_TAP_MS, type SkillTouch } from './useSkillHold';
-import { BARE, MarkerArt, NO_SHADOW, Stone, onStoneInk, useFightSlate } from './SlateFightParts';
+import { BARE, MarkerArt, NO_SHADOW, Stone, onGroundInk, onStoneInk, useFightSlate } from './SlateFightParts';
 
 // ── Geometry ─────────────────────────────────────────────────────────────────
 
@@ -179,7 +179,7 @@ const Skill = React.memo(function Skill({ s, conviction, names, touch, ringed }:
                     <Text style={[styles.sigRuneIcon, { color: s.affordable ? AXM.sulfur : AXM.bone }, slate && marker && { color: s.affordable ? marker.ink : slate.inks.stone.quiet }]}>{s.icon}</Text>
                     {refused && (
                         <View style={[styles.sigRefusedMark, { borderColor: AXM.blood }, corner]} testID={`combat-signature-refused-${id}`} pointerEvents="none">
-                            <Text style={[styles.sigRefusedText, { color: slate ? slate.bars.foe : AXM.blood }]} allowFontScaling={false}>✕</Text>
+                            <Text style={[styles.sigRefusedText, { color: slate ? onGroundInk(slate, slate.bars.foe) : AXM.blood }]} allowFontScaling={false}>✕</Text>
                         </View>
                     )}
                     <View style={[styles.sigCostBadge, corner]}>
@@ -397,6 +397,6 @@ export const useSignatureColumnStyles = makeStyles((AXM) => ({
     what: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 8 },
     foot: { borderTopWidth: 1, borderTopColor: AXM.divider, paddingVertical: 7, paddingHorizontal: 12, alignItems: 'center', overflow: 'hidden', borderBottomLeftRadius: 5, borderBottomRightRadius: 5 },
     footFill: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: `${AXM.sulfur}8C` },
-    footStrip: { top: undefined, height: 5 },
+    footStrip: { top: 'auto', height: 5 },
     footText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 17, lineHeight: 23, textAlign: 'center' },
 }));

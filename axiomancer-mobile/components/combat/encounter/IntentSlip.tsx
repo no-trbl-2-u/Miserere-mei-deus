@@ -42,7 +42,7 @@ export const IntentSlip = React.memo(function IntentSlip({ slip, color, boss, to
             onStartShouldSetResponder={() => true}
         >
             <View style={[styles.point, { left: point - POINT_H }, slate && { borderBottomColor: slate.stone.edge }]} pointerEvents="none" />
-            <View style={[styles.slip, { borderLeftColor: color }, slate && BARE]}>
+            <View style={[styles.slip, { borderLeftColor: color }, slate && [BARE, styles.slipOnStone]]}>
                 {slate ? <Stone piece="k1-panel" scale={0.14} testID="slate-intent-slip" /> : null}
                 {/* The sign's colour, as a stripe where the slip's edge was. */}
                 {slate ? <View style={[styles.stripe, { backgroundColor: color }]} pointerEvents="none" /> : null}
@@ -75,6 +75,8 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: AXM.parchment, borderRadius: 4, borderWidth: 1, borderColor: HUE.vellumShadow, borderLeftWidth: 6,
         paddingLeft: 12, paddingRight: 12, paddingVertical: 8,
     },
+    // The stone fills to the pointer's foot: no frame widths, the words where they stood.
+    slipOnStone: { borderWidth: 0, borderLeftWidth: 0, paddingLeft: 18, paddingRight: 13, paddingVertical: 9 },
     kind: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 21, lineHeight: 26, color: HUE.vellumOxblood },
     name: { fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 16, lineHeight: 20, color: HUE.vellumInkSoft },
     line: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 17, lineHeight: 23, color: HUE.vellumInk },

@@ -47,6 +47,7 @@ import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect as SvgRec
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { useSlateOn, useTheme } from '@/theme/slate';
 import { SlateCardSlab } from '@/components/card/SlateCardSlab';
+import type { Theme } from '@/theme/themes';
 import { BARE, CutFill, MarkerArt, NO_SHADOW, Stone, onGroundInk, onStoneInk, useFightSlate } from './SlateFightParts';
 import { artWindow, FACE_LINE, legibleInk } from '@/components/card/slate-face';
 import { makeStyles, usePalette } from '@/theme/runtime';
@@ -802,7 +803,7 @@ export const StagedCard = React.memo(function StagedCard({
                     />
                     {/* The stone face has no frame line of its own to tint, so an armed
                         card wears a gold ring round it: this one is ready to APPLY. */}
-                    {slate && armed ? (
+                    {slate && armed && !blocked ? (
                         <View style={styles.armedEdge} pointerEvents="none" testID="combat-armed-ring">
                             <View style={[styles.armedRing, { borderColor: slate.gold.fill }]} testID="combat-armed-ring-gold">
                                 <View style={styles.armedInner} />
@@ -858,8 +859,9 @@ export const StagedCard = React.memo(function StagedCard({
                     ) : (
                         <>
                             <View style={[styles.secondSocket, slate && BARE]} testID={`combat-second-socket-${card.uid}`}>
-                                {slate ? <MarkerArt marker={slate.markers.plain} testID="slate-second-socket" /> : null}
-                                <Text style={[styles.secondSocketGlyph, slate && { color: slate.markers.plain.ink }]}>＋</Text>
+                                {/* A die in flight that this socket takes stands it on the gold marker. */}
+                                {slate ? <MarkerArt marker={socketPulse ? slate.markers.gold : slate.markers.plain} testID={socketPulse ? 'slate-second-socket-gold' : 'slate-second-socket'} /> : null}
+                                <Text style={[styles.secondSocketGlyph, slate && { color: socketPulse ? slate.markers.gold.ink : slate.markers.plain.ink }]} testID={`combat-second-glyph-${card.uid}`}>＋</Text>
                             </View>
                             <View>
                                 <Text style={[styles.secondLabel, slate && { color: slate.inks.stone.words }]} numberOfLines={1}>{SECOND_DIE_COPY.label}</Text>
@@ -2236,7 +2238,7 @@ export const NARROW_FACE_W = 112;
  * value in white, straddling the face's top-left corner. Rendered by
  * `CombatCardFace` as a sibling of the frame, never inside it.
  */
-function FreeCornerPill({ shape, glyph, value, turns, ink, large, valueInk, line }: {
+function FreeCornerPill({ shape, glyph, value, turns, ink: cardInk, large, valueInk, line, tag }: {
     shape: ReturnType<typeof glyphShapeFor>;
     glyph: string;
     value: string;
@@ -2248,8 +2250,13 @@ function FreeCornerPill({ shape, glyph, value, turns, ink, large, valueInk, line
     valueInk?: string;
     /** The FREE line, word for word, for a screen reader. */
     line: string;
+    /** The theme while the face is cut from stone: the pill is a small stone tag. */
+    tag: Theme | null;
 }) {
     const styles = useStyles();
+    const ink = tag ? onStoneInk(tag, cardInk, 3) : cardInk;
+    const words = tag ? { color: tag.inks.stone.words } : null;
+    const changed = valueInk ? { color: tag ? onStoneInk(tag, valueInk) : valueInk } : null;
     const size = large ? FREE_PILL_GLYPH_LARGE : FREE_PILL_GLYPH;
     return (
         <View
@@ -2263,12 +2270,17 @@ function FreeCornerPill({ shape, glyph, value, turns, ink, large, valueInk, line
                 large && styles.freePillLarge,
                 value ? (large ? styles.freePillValuedLarge : styles.freePillValued) : null,
                 { borderColor: ink },
+                tag && BARE,
             ]}
         >
+            {tag ? <Stone scale={large ? 0.12 : 0.1} testID="slate-free-tag" /> : null}
             {shape ? (
-                <Svg width={size} height={size} viewBox="0 0 24 24" testID="combat-card-face-free-glyph">
-                    <Path d={shape.d} fill={ink} fillRule={shape.evenodd ? 'evenodd' : 'nonzero'} />
-                </Svg>
+                // In a View, so the glyph stands over the stone behind it.
+                <View>
+                    <Svg width={size} height={size} viewBox="0 0 24 24" testID="combat-card-face-free-glyph">
+                        <Path d={shape.d} fill={ink} fillRule={shape.evenodd ? 'evenodd' : 'nonzero'} />
+                    </Svg>
+                </View>
             ) : (
                 <Text
                     style={[styles.freePillGlyph, { fontSize: size * 0.8, lineHeight: size, color: ink }]}
@@ -2280,7 +2292,7 @@ function FreeCornerPill({ shape, glyph, value, turns, ink, large, valueInk, line
             )}
             {value ? (
                 <Text
-                    style={[styles.freePillValue, large && styles.freePillValueLarge, valueInk ? { color: valueInk } : null]}
+                    style={[styles.freePillValue, large && styles.freePillValueLarge, words, changed]}
                     allowFontScaling={false}
                     testID="combat-card-face-free-value"
                 >
@@ -2289,8 +2301,8 @@ function FreeCornerPill({ shape, glyph, value, turns, ink, large, valueInk, line
             ) : null}
             {turns ? (
                 <View style={styles.freePillTurns} testID="combat-card-face-free-turns">
-                    <HourglassMark size={large ? 12 : 9} color={ink} />
-                    <Text style={[styles.freePillValue, large && styles.freePillValueLarge]} allowFontScaling={false}>{turns}</Text>
+                    <View><HourglassMark size={large ? 12 : 9} color={ink} /></View>
+                    <Text style={[styles.freePillValue, large && styles.freePillValueLarge, words]} allowFontScaling={false}>{turns}</Text>
                 </View>
             ) : null}
         </View>
@@ -2302,15 +2314,17 @@ function FreeCornerPill({ shape, glyph, value, turns, ink, large, valueInk, line
  * the FREE pill does, in the card's colour. It says nothing about how long the
  * Global lasts; no face does. The opened card's NO DIE / +DIE rows carry it.
  */
-function GlobalPlate({ ink, large }: { ink: string; large: boolean }) {
+function GlobalPlate({ ink: cardInk, large, tag }: { ink: string; large: boolean; tag: Theme | null }) {
     const styles = useStyles();
+    const ink = tag ? onStoneInk(tag, cardInk) : cardInk;
     return (
         <View
             pointerEvents="none"
             testID="combat-card-face-global-plate"
             accessibilityLabel="Global"
-            style={[styles.freePill, large && styles.freePillLarge, styles.globalPlate, large && styles.globalPlateLarge, { borderColor: ink }]}
+            style={[styles.freePill, large && styles.freePillLarge, styles.globalPlate, large && styles.globalPlateLarge, { borderColor: ink }, tag && BARE]}
         >
+            {tag ? <Stone scale={large ? 0.12 : 0.1} testID="slate-free-tag" /> : null}
             <Text
                 style={[styles.globalPlateText, large && styles.globalPlateTextLarge, { color: ink }]}
                 allowFontScaling={false}
@@ -2759,11 +2773,11 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                 `overflow: hidden` cannot clip the half that straddles it. A
                 Global wears the GLOBAL plate in its place. */}
             {f.isGlobal ? (
-                <GlobalPlate ink={cardInk} large={large} />
+                <GlobalPlate ink={cardInk} large={large} tag={stone ? theme : null} />
             ) : mark ? (
-                <FreeFaceMark face={mark} ink={cardInk} large={large} changed={changed?.freeAmounts} changedInk={changed?.ink} />
+                <FreeFaceMark face={mark} ink={cardInk} large={large} changed={changed?.freeAmounts} changedInk={changed?.ink} tag={stone ? theme : null} />
             ) : hasFree ? (
-                <FreeCornerPill shape={freeShape} glyph={f.freeGlyph} value={freeInner} turns={f.freeTurns} ink={cardInk} large={large} valueInk={changed?.free ? changed.ink : undefined} line={f.freeHeroText} />
+                <FreeCornerPill shape={freeShape} glyph={f.freeGlyph} value={freeInner} turns={f.freeTurns} ink={cardInk} large={large} valueInk={changed?.free ? changed.ink : undefined} line={f.freeHeroText} tag={stone ? theme : null} />
             ) : null}
         </View>
     );
@@ -3127,7 +3141,7 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     },
     globalChipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 12, letterSpacing: 0.4, color: AXM.parchment },
     globalChipTurns: { color: AXM.sulfur },
-    globalStripe: { position: 'absolute', left: 8, right: 8, bottom: 2, height: 2 },
+    globalStripe: { position: 'absolute', left: 8, right: 8, bottom: 0, height: 2 },
 
     // ── player status strip (in-flow, above the dice; RIGHT-aligned so the
     //    left signature-rune column never covers it) ──
