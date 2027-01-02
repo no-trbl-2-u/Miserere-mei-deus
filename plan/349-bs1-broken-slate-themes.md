@@ -112,7 +112,6 @@ T plays with the default and tries each theme on a preview build, and says what 
 
 ## Acceptance
 
-- **A4** With the switch on, the map screen matches its picture: slate header, node panel, tab bar and markers over the map's own sepia, with gold only on the goal, the hero and the current tab.
 - **A5** With the switch on, the fight matches its picture and nothing on it has moved.
 - **A6** With the switch on, a card wears one slate frame in every place cards show, and each mark on it reads on all five stones.
 - **A7** With the switch on, every screen after a fight is in slate, with a bone XP bar.
@@ -137,9 +136,8 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 13 open · 3 closed · next A17
+Measure: 12 open · 4 closed · next A17
 
-- [ ] **349.3** The map screen in slate · M · closes A4 · needs — · alias: BS1c
 - [ ] **349.4** The fight in slate · M · closes A5 · needs — · alias: BS1d
 - [ ] **349.5** One slate card frame everywhere · M · closes A6 · needs — · alias: BS1e
 - [ ] **349.6** Victory, defeat and level up in slate · M · closes A7 · needs 349.5 · alias: BS1f
@@ -148,7 +146,7 @@ Measure: 13 open · 3 closed · next A17
 - [ ] **349.9** The satchel, Self, ledger, deck and foes in slate · M · closes A10 · needs 349.5 · alias: BS1i
 - [ ] **349.10** The hazard screens' panels in slate · S · closes A11 · needs — · alias: BS1j
 - [ ] **349.11** The menus and the title in slate · M · closes A12 · needs — · alias: BS1k
-- [ ] **349.12** Slate goes live and the old looks are deleted · M · closes A13 · needs 349.3, 349.4, 349.6, 349.7, 349.8, 349.9, 349.10, 349.11 · alias: BS1l
+- [ ] **349.12** Slate goes live and the old looks are deleted · M · closes A13 · needs 349.4, 349.6, 349.7, 349.8, 349.9, 349.10, 349.11 · alias: BS1l
 - [ ] **349.13** The other four themes, checked on real screens · M · closes A14 · needs 349.12 · alias: BS1m
 - [ ] **349.14** One Theme choice in Settings · S · closes A15 · needs 349.13 · alias: BS1n
 - [ ] **349.15** T tries the themes on a phone (attended) · S · closes A16 · needs 349.14 · alias: BS1o
