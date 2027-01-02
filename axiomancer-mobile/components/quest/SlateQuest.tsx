@@ -6,8 +6,8 @@
  * its pay.
  */
 
-import React, { useState } from 'react';
-import { StyleSheet, View, type LayoutChangeEvent } from 'react-native';
+import React from 'react';
+import { StyleSheet, View } from 'react-native';
 
 import { giverCutout } from '@/assets/images/givers';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
@@ -30,12 +30,8 @@ export const SLAB_OVERLAP = 30;
 /** The giver standing: its stone behind, the cut figure bottom-aligned in front. */
 export function SlateGiverStage({ giver, turnedAway }: { giver: QuestGiverVM; turnedAway: boolean }) {
     const figure = giverCutout(giver.portrait);
-    const [box, setBox] = useState({ width: 0, height: 0 });
-    const onLayout = ({ nativeEvent: { layout } }: LayoutChangeEvent) => {
-        setBox(was => (was.width === layout.width && was.height === layout.height ? was : { width: layout.width, height: layout.height }));
-    };
     return (
-        <View style={styles.stage} onLayout={onLayout} testID={turnedAway ? 'quest-giver-turned-away' : 'quest-giver'}>
+        <View style={styles.stage} testID={turnedAway ? 'quest-giver-turned-away' : 'quest-giver'}>
             <View style={styles.stone} testID="quest-giver-stone">
                 <SlatePiece piece="k1-panel" />
             </View>
