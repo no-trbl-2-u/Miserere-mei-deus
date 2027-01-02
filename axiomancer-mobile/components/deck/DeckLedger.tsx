@@ -10,13 +10,16 @@ import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { StanceCube } from '@/components/combat/encounter/CombatBoard';
-import { DECK_ROW } from '@/components/deck/deck-columns';
+import { DECK_ROW, SLATE_ROWS } from '@/components/deck/deck-columns';
 import { DeckCardDetail } from '@/components/deck/DeckCardDetail';
 import { DeckGroupHeading, DeckSummaryHeader } from '@/components/deck/DeckSummaryHeader';
 import { DeckThumb } from '@/components/deck/DeckThumb';
+import { useSlateInk } from '@/components/people/SlateScene';
+import { SlatePanel } from '@/components/slate';
 import type { DeckCardVM, DeckViewModel } from '@/state/presenters/deck.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 
 /** The two columns' type. */
 const LINE_SIZE = 15;
@@ -24,20 +27,25 @@ const LINE_H = 20;
 
 export function DeckLedger({ vm }: { vm: DeckViewModel }) {
     const [openId, setOpenId] = useState<string | null>(null);
+    const styles = useStyles();
+    const slate = useSlateOn();
+    const Rows = slate ? SlatePanel : React.Fragment;
     return (
         <View testID="deck-ledger">
             <DeckSummaryHeader vm={vm} />
             {vm.groups.map((group) => (
                 <View key={group.key}>
                     <DeckGroupHeading title={group.title} count={group.count} />
-                    {group.cards.map((card) => (
-                        <Row
-                            key={card.cardId}
-                            card={card}
-                            open={card.cardId === openId}
-                            onPress={() => setOpenId(card.cardId === openId ? null : card.cardId)}
-                        />
-                    ))}
+                    <Rows {...(slate ? { style: styles.stone, testID: `deck-stone-${group.key}` } : {})}>
+                        {group.cards.map((card) => (
+                            <Row
+                                key={card.cardId}
+                                card={card}
+                                open={card.cardId === openId}
+                                onPress={() => setOpenId(card.cardId === openId ? null : card.cardId)}
+                            />
+                        ))}
+                    </Rows>
                 </View>
             ))}
         </View>
@@ -47,8 +55,12 @@ export function DeckLedger({ vm }: { vm: DeckViewModel }) {
 function Row({ card, open, onPress }: { card: DeckCardVM; open: boolean; onPress: () => void }) {
     const styles = useStyles();
     const bone = card.cardType === 'curse';
+    const ink = useSlateInk()?.stone;
+    const { line } = useTheme().inks.stone;
+    // A Curse keeps its bone card and its ink on every stone.
+    const on = bone ? undefined : ink;
     return (
-        <View style={styles.wrap} testID={`deck-row-${card.cardId}`}>
+        <View style={[styles.wrap, ink && { borderBottomColor: line }]} testID={`deck-row-${card.cardId}`}>
             <Pressable
                 style={[styles.row, bone && styles.boneRow]}
                 onPress={onPress}
@@ -62,19 +74,19 @@ function Row({ card, open, onPress }: { card: DeckCardVM; open: boolean; onPress
                 <DeckThumb card={card} style={styles.thumb} />
                 <View style={styles.words}>
                     <View style={styles.nameRow}>
-                        <Text style={[styles.name, bone && styles.boneText]}>{card.name}</Text>
-                        {card.count > 1 && <Text style={[styles.count, bone && styles.boneText]}>×{card.count}</Text>}
+                        <Text style={[styles.name, bone && styles.boneText, on?.words]}>{card.name}</Text>
+                        {card.count > 1 && <Text style={[styles.count, bone && styles.boneText, on?.words]}>×{card.count}</Text>}
                     </View>
                     <View style={styles.columns}>
                         <View style={styles.column}>
-                            <Text style={[styles.noDie, bone && styles.boneText]} testID={`deck-no-die-${card.cardId}`}>{card.freeText}</Text>
+                            <Text style={[styles.noDie, bone && styles.boneText, on?.quiet]} testID={`deck-no-die-${card.cardId}`}>{card.freeText}</Text>
                         </View>
                         <View style={styles.die}>
                             {card.paidText !== null && <StanceCube color={card.stanceColor} size={DECK_ROW.die} />}
                         </View>
                         <View style={styles.column}>
                             {card.paidText !== null && (
-                                <Text style={[styles.withDie, bone && styles.boneText]} testID={`deck-with-die-${card.cardId}`}>{card.paidText}</Text>
+                                <Text style={[styles.withDie, bone && styles.boneText, on?.words]} testID={`deck-with-die-${card.cardId}`}>{card.paidText}</Text>
                             )}
                         </View>
                     </View>
@@ -90,6 +102,7 @@ function Row({ card, open, onPress }: { card: DeckCardVM; open: boolean; onPress
 }
 
 const useStyles = makeStyles((AXM) => ({
+    stone: { marginHorizontal: SLATE_ROWS.margin, paddingHorizontal: SLATE_ROWS.inset, paddingTop: 10, paddingBottom: 14 },
     wrap: { borderBottomWidth: 1, borderBottomColor: AXM.divider },
     row: {
         flexDirection: 'row',

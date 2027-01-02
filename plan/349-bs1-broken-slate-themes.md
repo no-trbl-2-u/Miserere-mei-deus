@@ -112,7 +112,6 @@ T plays with the default and tries each theme on a preview build, and says what 
 
 ## Acceptance
 
-- **A10** With the switch on, the satchel matches drawing A, and Self, the ledger, the deck and the foes are in slate.
 - **A13** A fresh install and an old one with any saved theme both open in Slate on paper; no brass, vellum or old theme is left in the code, the bundle or Settings.
 - **A14** All five themes pass the contrast test, and the four other themes' pictures of map, fight, reward and dialogue are approved baselines.
 - **A15** Settings shows one Theme row with five pictures; picking one repaints the open screen at once and survives a restart.
@@ -129,10 +128,9 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 5 open · 11 closed · next A17
+Measure: 4 open · 12 closed · next A17
 
-- [ ] **349.9** The satchel, Self, ledger, deck and foes in slate · M · closes A10 · needs — · alias: BS1i
-- [ ] **349.12** Slate goes live and the old looks are deleted · M · closes A13 · needs 349.9 · alias: BS1l
+- [ ] **349.12** Slate goes live and the old looks are deleted · M · closes A13 · needs — · alias: BS1l
 - [ ] **349.13** The other four themes, checked on real screens · M · closes A14 · needs 349.12 · alias: BS1m
 - [ ] **349.14** One Theme choice in Settings · S · closes A15 · needs 349.13 · alias: BS1n
 - [ ] **349.15** T tries the themes on a phone (attended) · S · closes A16 · needs 349.14 · alias: BS1o

@@ -6,8 +6,10 @@
 
 import React from 'react';
 import { View, Text, TouchableOpacity } from 'react-native';
+import { SlateText } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 import type { InventoryTab, InventoryTabRow } from '@/state/presenters/inventory.engine';
 
 interface InventoryTabsProps {
@@ -18,6 +20,8 @@ interface InventoryTabsProps {
 
 export function InventoryTabs({ tabs, activeTab, onTabPress }: InventoryTabsProps) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const { gold } = useTheme();
     return (
         <View style={styles.tabRow}>
             {tabs.map((t) => {
@@ -32,10 +36,17 @@ export function InventoryTabs({ tabs, activeTab, onTabPress }: InventoryTabsProp
                         style={styles.tab}
                         testID={`tab-${t.key}`}
                     >
-                        <View style={[styles.words, active && styles.wordsActive]}>
-                            <Text numberOfLines={1} style={[styles.text, active && styles.textActive]}>{t.label}</Text>
-                            <Text numberOfLines={1} style={[styles.text, styles.count, active && styles.textActive]}>{t.count}</Text>
-                        </View>
+                        {slate ? (
+                            <View style={[styles.words, active && { borderBottomColor: gold.fill }]} testID={active ? `tab-${t.key}-gold` : undefined}>
+                                <SlateText role="button" size={18} tone={active ? 'words' : 'quiet'} numberOfLines={1}>{t.label}</SlateText>
+                                <SlateText role="count" size={18} tone={active ? 'words' : 'quiet'} numberOfLines={1}>{t.count}</SlateText>
+                            </View>
+                        ) : (
+                            <View style={[styles.words, active && styles.wordsActive]}>
+                                <Text numberOfLines={1} style={[styles.text, active && styles.textActive]}>{t.label}</Text>
+                                <Text numberOfLines={1} style={[styles.text, styles.count, active && styles.textActive]}>{t.count}</Text>
+                            </View>
+                        )}
                     </TouchableOpacity>
                 );
             })}

@@ -17,6 +17,8 @@ interface FoePortraitProps {
     silhouette: boolean;
     style?: StyleProp<ViewStyle>;
     testID?: string;
+    /** The silhouette's and plain figure's colour where the ground is not parchment. */
+    ink?: string;
 }
 
 /**
@@ -25,19 +27,19 @@ interface FoePortraitProps {
  * file). A foe with no portrait draws a plain figure either way. Never put it
  * on an arena plate: a plate would show the foe before it is met.
  */
-export function FoePortrait({ asset, silhouette, style, testID }: FoePortraitProps) {
+export function FoePortrait({ asset, silhouette, style, testID, ink = HUE.vellumInkSoft }: FoePortraitProps) {
     const source = asset ? ENEMY_ART_BY_KEY[asset] : undefined;
     return (
         <View style={[{ alignItems: 'center', justifyContent: 'center' }, style]} testID={testID}>
             {source === undefined ? (
-                <FoeGlyph name="figure" size={48} color={HUE.vellumInkSoft} />
+                <FoeGlyph name="figure" size={48} color={ink} />
             ) : (
                 <Image
                     accessible={false}
                     source={source}
                     contentFit="contain"
                     transition={0}
-                    tintColor={silhouette ? HUE.vellumInkSoft : undefined}
+                    tintColor={silhouette ? ink : undefined}
                     style={{ width: '100%', height: '100%', opacity: silhouette ? SILHOUETTE_OPACITY : 1 }}
                     testID={testID ? `${testID}-image` : undefined}
                 />

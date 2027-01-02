@@ -18,6 +18,9 @@ import Svg, { Circle, Path } from 'react-native-svg';
 import { FitText } from '@/components/FitText';
 import { AxmIcon } from '@/components/icons/AxmIcon';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
+import { SHORT_WINDOW } from '@/components/inventory/SatchelPanel';
+import { useSlateInk } from '@/components/people/SlateScene';
+import { SlatePanel } from '@/components/slate';
 import type { DockDragController } from '@/components/inventory/useDockDrag';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useTooltip } from '@/hooks/useTooltip';
@@ -27,6 +30,7 @@ import type { DockRowId } from '@/state/presenters/loadout';
 import type { SatchelPane, SatchelWindowViewModel } from '@/state/presenters/satchel-window.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 
 /** The window's side margin and the lead between two panes (pt). */
 const WINDOW_MARGIN = 8;
@@ -45,9 +49,13 @@ const NAME_INSET = 2;
 /** How long a pane takes to change from one piece to the next (ms). */
 const FADE_MS = 180;
 
-/** One pane's width (pt) for a viewport width. */
-export function satchelPaneWidth(viewportWidth: number): number {
-    const inner = Math.min(viewportWidth - WINDOW_MARGIN * 2, WINDOW_MAX_WIDTH);
+/** In slate the panes are set in a stone panel: its own margin and the room inside it. */
+const SLATE_MARGIN = 2;
+const SLATE_INSET = 8;
+
+/** One pane's width (pt) for a viewport width; `side` is what is kept clear on each side. */
+export function satchelPaneWidth(viewportWidth: number, side = WINDOW_MARGIN): number {
+    const inner = Math.min(viewportWidth - side * 2, WINDOW_MAX_WIDTH);
     return Math.max(0, Math.floor((inner - PANE_GAP * 4) / 5));
 }
 
@@ -132,6 +140,8 @@ interface FaceProps {
 function PaneFace({ pane, emptyLabel, width, height, leaving = false }: FaceProps & { leaving?: boolean }) {
     const styles = useStyles();
     const AXM = usePalette();
+    // The glass keeps its colours; its words and sign take the theme's light ink.
+    const ink = useSlateInk()?.ground;
     const { item } = pane;
     const dim = pane.light === 'dark';
     const spring = width * 0.72;
@@ -141,7 +151,7 @@ function PaneFace({ pane, emptyLabel, width, height, leaving = false }: FaceProp
             <PaneGlass pane={pane} width={width} height={height} />
             {pane.sign !== null && (
                 <View style={[styles.sign, { left: width / 2 - 11, top: spring * 0.66 - 11 }]} testID={leaving ? undefined : `pane-sign-${pane.id}`}>
-                    <AxmIcon name={pane.sign} size={SIGN_SIZE} color={AXM.parchment} />
+                    <AxmIcon name={pane.sign} size={SIGN_SIZE} color={ink?.words.color ?? AXM.parchment} />
                 </View>
             )}
             {item !== null && (
@@ -149,7 +159,7 @@ function PaneFace({ pane, emptyLabel, width, height, leaving = false }: FaceProp
                     style={[styles.art, { top: middle - ART_SIZE / 2, left: (width - ART_SIZE) / 2 }, dim && styles.dim]}
                     pointerEvents="none"
                 >
-                    <ItemGlyph category="equipment" sub={item.sub} itemId={item.id} size={ART_SIZE} />
+                    <ItemGlyph category="equipment" sub={item.sub} itemId={item.id} size={ART_SIZE} ink={ink?.words.color} />
                 </View>
             )}
             <View style={styles.foot}>
@@ -158,17 +168,17 @@ function PaneFace({ pane, emptyLabel, width, height, leaving = false }: FaceProp
                         <FitText
                             text={item.name}
                             fitText={longestNamePart(item.name)}
-                            style={styles.name}
+                            style={[styles.name, ink?.words]}
                             nominal={NAME_SIZE}
                             floor={NAME_FLOOR}
                             numberOfLines={3}
                             testID={leaving ? undefined : `pane-name-${pane.id}`}
                         />
                     ) : (
-                        <Text style={[styles.name, styles.emptyName]} testID={leaving ? undefined : `pane-name-${pane.id}`}>{emptyLabel}</Text>
+                        <Text style={[styles.name, styles.emptyName, ink?.words]} testID={leaving ? undefined : `pane-name-${pane.id}`}>{emptyLabel}</Text>
                     )}
                 </View>
-                <Text style={styles.kind} numberOfLines={1}>{pane.kindLabel}</Text>
+                <Text style={[styles.kind, ink?.words]} numberOfLines={1}>{pane.kindLabel}</Text>
             </View>
         </>
     );
@@ -222,7 +232,13 @@ function Pane({
     const paneRef = useRef<View | null>(null);
     const lit = drag?.litRows.has(pane.id) ?? false;
     const refused = drag?.refusal?.row === pane.id;
-    const outline = refused ? AXM.blood : lit ? AXM.sulfur : selected || previewed ? AXM.parchment : null;
+    const slate = useSlateOn();
+    const theme = useTheme();
+    // In slate gold marks the pane picked and the panes that would take a piece.
+    const colors = slate
+        ? { refused: theme.bars.foe, lit: theme.gold.fill, picked: selected ? theme.gold.fill : theme.inks.ground.words }
+        : { refused: AXM.blood, lit: AXM.sulfur, picked: AXM.parchment };
+    const outline = refused ? colors.refused : lit ? colors.lit : selected || previewed ? colors.picked : null;
     const { item } = pane;
     const [leaving, clearLeaving] = useLeavingFace(pane);
 
@@ -284,12 +300,15 @@ function Pane({
 export function SatchelWindow({ vm, selectedRow, onSelectRow, ...rest }: SatchelWindowProps) {
     const styles = useStyles();
     const AXM = usePalette();
-    const { width: viewportWidth } = useWindowDimensions();
-    const paneWidth = satchelPaneWidth(viewportWidth);
+    const { width: viewportWidth, height: viewportHeight } = useWindowDimensions();
+    // The stone takes height a short screen needs for the list under it.
+    const short = viewportHeight < SHORT_WINDOW;
+    const slate = useSlateOn();
+    const ink = useSlateInk()?.ground;
+    const paneWidth = satchelPaneWidth(viewportWidth, slate ? SLATE_MARGIN + SLATE_INSET : WINDOW_MARGIN);
     const refusal = rest.drag?.refusal;
 
-    return (
-        <View style={styles.window} testID="satchel-window">
+    const panes = (
             <View style={styles.panes}>
                 {vm.panes.map((pane, i) => (
                     <Pane
@@ -305,12 +324,17 @@ export function SatchelWindow({ vm, selectedRow, onSelectRow, ...rest }: Satchel
                     />
                 ))}
             </View>
+    );
+
+    return (
+        <View style={[styles.window, slate && styles.slateWindow, slate && short && styles.slateWindowShort]} testID="satchel-window">
+            {slate ? <SlatePanel style={[styles.slatePanel, short && styles.slatePanelShort]} testID="satchel-window-stone">{panes}</SlatePanel> : panes}
             {vm.sets.length > 0 && (
                 <View style={styles.sets}>
                     {vm.sets.map((set) => (
                         <View key={set.laneId} style={styles.set} accessible accessibilityLabel={set.a11yLabel} testID={`satchel-set-${set.laneId}`}>
-                            {set.sign !== null && <AxmIcon name={set.sign} size={14} color={AXM.parchment} />}
-                            <Text style={styles.setText}>
+                            {set.sign !== null && <AxmIcon name={set.sign} size={14} color={ink?.words.color ?? AXM.parchment} />}
+                            <Text style={[styles.setText, ink?.words]}>
                                 {`${set.name} `}
                                 <Text style={styles.setCount}>{set.count}</Text>
                             </Text>
@@ -319,7 +343,7 @@ export function SatchelWindow({ vm, selectedRow, onSelectRow, ...rest }: Satchel
                 </View>
             )}
             {refusal ? (
-                <Text key={refusal.n} style={styles.refusal} accessibilityLiveRegion="assertive" testID="dock-drop-refusal">
+                <Text key={refusal.n} style={[styles.refusal, ink?.words]} accessibilityLiveRegion="assertive" testID="dock-drop-refusal">
                     {refusal.line}
                 </Text>
             ) : null}
@@ -329,6 +353,10 @@ export function SatchelWindow({ vm, selectedRow, onSelectRow, ...rest }: Satchel
 
 const useStyles = makeStyles((AXM) => ({
     window: { marginHorizontal: WINDOW_MARGIN, marginTop: 6, marginBottom: 4 },
+    slateWindow: { marginHorizontal: SLATE_MARGIN },
+    slatePanel: { paddingHorizontal: SLATE_INSET, paddingTop: 10, paddingBottom: 13 },
+    slatePanelShort: { paddingTop: 5, paddingBottom: 8 },
+    slateWindowShort: { marginTop: 1, marginBottom: 0 },
     panes: { flexDirection: 'row', justifyContent: 'center', alignItems: 'flex-end', gap: PANE_GAP },
     sign: {
         position: 'absolute',

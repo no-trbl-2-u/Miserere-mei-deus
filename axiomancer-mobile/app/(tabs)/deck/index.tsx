@@ -19,13 +19,17 @@ import { Text, View } from 'react-native';
 
 import { DeckLedger } from '@/components/deck/DeckLedger';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlateScene } from '@/components/people/SlateScene';
+import { SlatePanel, SlateText } from '@/components/slate';
 import { useGameState } from '@/state/GameStoreProvider';
 import { selectDeckViewModel } from '@/state/presenters/deck.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 export default function DeckScreen() {
     const styles = useStyles();
+    const slate = useSlateOn();
 
     // Slim slices + memo, the house pattern (see MemoirScreen):
     // `useGameState(selectDeckViewModel)` would churn `useSyncExternalStore`
@@ -44,17 +48,20 @@ export default function DeckScreen() {
         [player, flags],
     );
 
+    const empty = slate ? (
+        <SlatePanel style={styles.slateEmpty} testID="deck-empty">
+            <SlateText role="rules">{vm.emptyReason}</SlateText>
+        </SlatePanel>
+    ) : (
+        <View style={styles.emptyPanel} testID="deck-empty">
+            <Text style={styles.emptyText}>{vm.emptyReason}</Text>
+        </View>
+    );
+    const page = vm.empty ? empty : <DeckLedger vm={vm} />;
+
     return (
         <View style={styles.fill}>
-            <ScreenBg>
-                {vm.empty ? (
-                    <View style={styles.emptyPanel} testID="deck-empty">
-                        <Text style={styles.emptyText}>{vm.emptyReason}</Text>
-                    </View>
-                ) : (
-                    <DeckLedger vm={vm} />
-                )}
-            </ScreenBg>
+            {slate ? <SlateScene screen="other" scrollable>{page}</SlateScene> : <ScreenBg>{page}</ScreenBg>}
         </View>
     );
 }
@@ -62,5 +69,6 @@ export default function DeckScreen() {
 const useStyles = makeStyles((AXM) => ({
     fill: { flex: 1 },
     emptyPanel: { padding: 18 },
+    slateEmpty: { margin: 8 },
     emptyText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 23, color: AXM.bone },
 }));

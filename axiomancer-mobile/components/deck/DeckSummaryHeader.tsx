@@ -8,7 +8,9 @@ import React from 'react';
 import { Text, View } from 'react-native';
 
 import { StanceCube } from '@/components/combat/encounter/CombatBoard';
-import { DECK_ROW } from '@/components/deck/deck-columns';
+import { DECK_ROW, SLATE_ROWS } from '@/components/deck/deck-columns';
+import { SlateHead } from '@/components/deck/SlateHead';
+import { useSlateInk } from '@/components/people/SlateScene';
 import { STANCE_COLORS } from '@/state/presenters/combat-encounter.engine';
 import { NO_DIE_HEAD, WITH_DIE_HEAD, type DeckViewModel } from '@/state/presenters/deck.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -20,11 +22,13 @@ function cardCount(n: number): string {
 
 export function DeckSummaryHeader({ vm }: { vm: DeckViewModel }) {
     const styles = useStyles();
+    const ink = useSlateInk()?.stone;
+    const Root = ink ? SlateHead : View;
     const rare = vm.rareCards > 0 ? ` · ${vm.rareCards} rare` : '';
     return (
-        <View style={styles.root} testID="deck-summary">
-            <Text style={styles.title} accessibilityRole="header">The Deck</Text>
-            <Text style={styles.counts}>{`${cardCount(vm.totalCards)} · ${vm.distinctCards} different${rare}`}</Text>
+        <Root style={ink ? undefined : styles.root} testID="deck-summary">
+            <Text style={[styles.title, ink?.title]} accessibilityRole="header">The Deck</Text>
+            <Text style={[styles.counts, ink?.quiet]}>{`${cardCount(vm.totalCards)} · ${vm.distinctCards} different${rare}`}</Text>
             <View
                 style={styles.mix}
                 testID="deck-colour-mix"
@@ -36,25 +40,26 @@ export function DeckSummaryHeader({ vm }: { vm: DeckViewModel }) {
                     <View key={s.stance} style={{ flex: s.count, backgroundColor: s.color }} />
                 ))}
             </View>
-        </View>
+        </Root>
     );
 }
 
 /** A card-type heading: its name, the two column heads over their columns, its copy count. */
 export function DeckGroupHeading({ title, count }: { title: string; count: number }) {
     const styles = useStyles();
+    const ink = useSlateInk()?.ground;
     return (
-        <View style={styles.group} accessibilityRole="header" accessible accessibilityLabel={`${title}, ${cardCount(count)}`}>
-            <Text style={[styles.groupText, styles.groupTitle]}>{title}</Text>
+        <View style={[styles.group, ink && styles.slateGroup]} accessibilityRole="header" accessible accessibilityLabel={`${title}, ${cardCount(count)}`}>
+            <Text style={[styles.groupText, styles.groupTitle, ink?.title]}>{title}</Text>
             <View style={styles.noDie} testID="deck-head-no-die">
-                <Text style={[styles.groupText, styles.noDieText]}>{NO_DIE_HEAD}</Text>
+                <Text style={[styles.groupText, styles.noDieText, ink?.quiet]}>{NO_DIE_HEAD}</Text>
             </View>
             <View style={styles.die}>
                 <StanceCube color={STANCE_COLORS.any} size={DECK_ROW.die} />
             </View>
             <View style={styles.withDie}>
-                <Text style={[styles.groupText, styles.withDieText]}>{WITH_DIE_HEAD}</Text>
-                <Text style={styles.groupCount}>{count}</Text>
+                <Text style={[styles.groupText, styles.withDieText, ink?.words]}>{WITH_DIE_HEAD}</Text>
+                <Text style={[styles.groupCount, ink?.quiet]}>{count}</Text>
             </View>
         </View>
     );
@@ -72,6 +77,8 @@ const useStyles = makeStyles((AXM) => ({
         paddingTop: 14,
         paddingBottom: 6,
     },
+    // In step with the rows inside their stone.
+    slateGroup: { marginHorizontal: SLATE_ROWS.margin, paddingHorizontal: DECK_ROW.side + SLATE_ROWS.inset },
     groupText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 16, color: AXM.bone },
     groupTitle: { width: DECK_ROW.thumb + DECK_ROW.gap },
     noDie: { flex: 1 },
