@@ -10,6 +10,7 @@ import { AccessibilityInfo, BackHandler, Pressable, Text, View } from 'react-nat
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 import { DISCARD_PICK_COPY } from '@/state/presenters/combat-encounter.engine';
+import { BARE, useFightSlate } from './SlateFightParts';
 
 /** The prompt's height: the title line over the button. */
 export const DISCARD_PROMPT_H = 74;
@@ -41,6 +42,7 @@ export function DiscardPrompt({ title, playedName, top, side, onBack }: {
     onBack: () => void;
 }) {
     const styles = useStyles();
+    const slate = useFightSlate();
     useEffect(() => { AccessibilityInfo.announceForAccessibility(`${playedName}. ${title}`); }, [playedName, title]);
     const back = useRef(onBack);
     back.current = onBack;
@@ -51,13 +53,14 @@ export function DiscardPrompt({ title, playedName, top, side, onBack }: {
     return (
         // One view with no box of its own, so the words and the button can stand apart.
         <View style={styles.prompt} pointerEvents="box-none" testID="combat-discard-pick">
-            <Text style={[styles.title, { top }]} accessibilityRole="header" testID="combat-discard-title" numberOfLines={1}>{title}</Text>
+            <Text style={[styles.title, { top }, slate && { color: slate.inks.ground.title }]} accessibilityRole="header" testID="combat-discard-title" numberOfLines={1}>{title}</Text>
             <Pressable
                 onPress={onBack}
-                style={[styles.back, side ? { left: side.left, width: side.width, minWidth: 0, top: side.top } : { alignSelf: 'center', top: top + DISCARD_PROMPT_H - BACK_H }]}
+                // On stone the way out is underlined words, in the same place and size.
+                style={[styles.back, side ? { left: side.left, width: side.width, minWidth: 0, top: side.top } : { alignSelf: 'center', top: top + DISCARD_PROMPT_H - BACK_H }, slate && BARE]}
                 testID="combat-discard-back" accessibilityRole="button" accessibilityLabel={DISCARD_PICK_COPY.back}
             >
-                <Text style={styles.backText}>{DISCARD_PICK_COPY.back}</Text>
+                <Text style={[styles.backText, slate && [styles.underline, { color: slate.inks.ground.words }]]}>{DISCARD_PICK_COPY.back}</Text>
             </Pressable>
         </View>
     );
@@ -66,6 +69,7 @@ export function DiscardPrompt({ title, playedName, top, side, onBack }: {
 const useStyles = makeStyles((AXM) => ({
     prompt: { position: 'absolute', left: 0, right: 0, top: 0 },
     title: { position: 'absolute', left: 0, right: 0, fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 22, lineHeight: 29, color: AXM.parchment, textAlign: 'center' },
+    underline: { textDecorationLine: 'underline' },
     back: { position: 'absolute', minHeight: BACK_H, minWidth: 116, paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: AXM.bone },
     backText: { textAlign: 'center', fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 19, color: AXM.parchment, letterSpacing: TYPE_ROLES.button.letterSpacing },
 }));

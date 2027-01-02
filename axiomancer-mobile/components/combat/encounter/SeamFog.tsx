@@ -20,6 +20,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { usePalette } from '@/theme/runtime';
 
 import { RASTER_LAYER } from './rasterLayer';
+import { useFightSlate } from './SlateFightParts';
 
 /** The arena plate's share of the board's height (percent). */
 export const SCENE_BAND_PCT = 62;
@@ -35,6 +36,9 @@ export const FOG_HEIGHT_PCT = SCENE_BAND_PCT - FOG_TOP_PCT;
 
 export const SeamFog = React.memo(function SeamFog() {
     const AXM = usePalette();
+    // On slate the fog is the theme's fight ground, which the floor under it wears.
+    const slate = useFightSlate();
+    const fog = slate ? slate.ground.fight : AXM.bg;
     return (
         <View
             pointerEvents="none"
@@ -45,9 +49,9 @@ export const SeamFog = React.memo(function SeamFog() {
             <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" pointerEvents="none">
                 <Defs>
                     <LinearGradient id="axmSeamFog" x1="0" y1="0" x2="0" y2="1">
-                        <Stop offset="0" stopColor={AXM.bg} stopOpacity={0} />
-                        <Stop offset="0.55" stopColor={AXM.bg} stopOpacity={0.55} />
-                        <Stop offset="1" stopColor={AXM.bg} stopOpacity={1} />
+                        <Stop offset="0" stopColor={fog} stopOpacity={0} />
+                        <Stop offset="0.55" stopColor={fog} stopOpacity={0.55} />
+                        <Stop offset="1" stopColor={fog} stopOpacity={1} />
                     </LinearGradient>
                 </Defs>
                 <Rect x={0} y={0} width={100} height={100} fill="url(#axmSeamFog)" />

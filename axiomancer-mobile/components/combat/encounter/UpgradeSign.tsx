@@ -249,11 +249,11 @@ function RayLight({ at, color }: { at: 0 | 0.5 | 1; color: string }) {
  * a view round them would be a stacking context, and they would blend with
  * nothing. `top` is where the plate starts on the card.
  */
-export const FoilArt = React.memo(function FoilArt({ width, height, top }: { width: number; height: number; top: number }) {
+export const FoilArt = React.memo(function FoilArt({ width, height, top, left = 0 }: { width: number; height: number; top: number; left?: number }) {
     return (
         <>
             <View pointerEvents="none" style={[styles.window, styles.artBand]} testID="combat-card-face-foil-art">
-                <FoilBand id="axmFoilArt" stops={ART_STOPS} ends={[0.2, 0.78]} cardWidth={width} cardHeight={height} height={height} top={top} />
+                <FoilBand id="axmFoilArt" stops={ART_STOPS} ends={[0.2, 0.78]} cardWidth={width} cardHeight={height} height={height} top={top} left={left} />
             </View>
             <View pointerEvents="none" style={[styles.window, styles.rays]} testID="combat-card-face-foil-rays">
                 <RayLight at={0} color={HUE.foilRayViolet} />
@@ -267,22 +267,27 @@ export const FoilArt = React.memo(function FoilArt({ width, height, top }: { wid
 /** The frame line's thickness under the foil. */
 const LINE = 2;
 
-/** Foil along the frame line: four thin windows on one sliding band. */
-export const FoilFrame = React.memo(function FoilFrame({ width, height }: { width: number; height: number }) {
-    const band = { stops: FRAME_STOPS, ends: [0.3, 0.7] as const, cardWidth: width, cardHeight: height };
+/**
+ * Foil along the frame line: four thin windows on one sliding band. A frame
+ * drawn inside the card names the card and its own place on it (`at`), so its
+ * band passes with the one over the painting.
+ */
+export const FoilFrame = React.memo(function FoilFrame({ width, height, at }: { width: number; height: number; at?: { left: number; top: number; cardWidth: number; cardHeight: number } }) {
+    const { left, top, cardWidth, cardHeight } = at ?? { left: 0, top: 0, cardWidth: width, cardHeight: height };
+    const band = { stops: FRAME_STOPS, ends: [0.3, 0.7] as const, cardWidth, cardHeight };
     return (
         <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.frame]} testID="combat-card-face-foil-frame">
             <View style={[styles.edge, { left: 0, top: 0, width, height: LINE }]}>
-                <FoilBand id="axmFoilTop" {...band} height={LINE} />
+                <FoilBand id="axmFoilTop" {...band} height={LINE} left={left} top={top} />
             </View>
             <View style={[styles.edge, { left: 0, bottom: 0, width, height: LINE }]}>
-                <FoilBand id="axmFoilBottom" {...band} height={LINE} top={height - LINE} />
+                <FoilBand id="axmFoilBottom" {...band} height={LINE} left={left} top={top + height - LINE} />
             </View>
             <View style={[styles.edge, { left: 0, top: 0, width: LINE, height }]}>
-                <FoilBand id="axmFoilLeft" {...band} height={height} />
+                <FoilBand id="axmFoilLeft" {...band} height={height} left={left} top={top} />
             </View>
             <View style={[styles.edge, { right: 0, top: 0, width: LINE, height }]}>
-                <FoilBand id="axmFoilRight" {...band} height={height} left={width - LINE} />
+                <FoilBand id="axmFoilRight" {...band} height={height} left={left + width - LINE} top={top} />
             </View>
         </View>
     );

@@ -43,7 +43,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 import { cachePicture } from '@/assets/images/treasure/cache-pictures';
 import { cacheScene } from '@/assets/images/treasure/cache-scenes';
 import { TREASURE_FALLING_COINS } from '@/assets/images/treasure';
-import { LaneSeal } from '@/components/card/LaneSeal';
+import { LaneSeal, SEAL_OVER_LEDGER } from '@/components/card/LaneSeal';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { BootsFind } from '@/components/exploration/BootsFind';
@@ -435,7 +435,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     cardWrap: { alignItems: 'center', marginTop: 4 },
     // Half off the card's right edge, never under its foot, where the scroll ends.
-    cardSeal: { position: 'absolute', right: -CARD_SEAL / 2, bottom: 2 },
+    cardSeal: { position: 'absolute', right: -CARD_SEAL / 2, bottom: SEAL_OVER_LEDGER },
     footer: { paddingHorizontal: 14, paddingTop: 6, paddingBottom: 18 },
     inactiveWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
     inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 18, lineHeight: 25, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },

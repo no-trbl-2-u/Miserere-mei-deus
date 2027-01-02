@@ -156,3 +156,7 @@ Defaults taken under the loop:
 - Settings choices are words with a gold line under the one set.
 - The slate character select scrolls, so its second roster row is reachable on a short phone.
 - The crash banner and the toast are dressed with the pop-ups; the shared crash report panel is not.
+
+- The fight's shared slate parts are in `components/combat/encounter/SlateFightParts.tsx`: a stone piece, a marker, and the gold block with two corners cut. 349.12 can fold the block into the kit.
+- A lane seal that stands on a card face (cache, village shop, opened deck card) now stands above the PAID line, with the switch on or off.
+- At 120 wide every row of Full Tally and Transfusion, upgraded or not, reads in Chromium in both looks; no seal is drawn on a hand card.
