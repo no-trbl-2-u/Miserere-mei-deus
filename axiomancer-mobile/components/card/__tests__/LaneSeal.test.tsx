@@ -12,7 +12,7 @@ import { fireEvent, render, screen, within } from '@testing-library/react-native
 import { BARNACLE_ID, CARD_LANES, getCardById, nextUpgradeId, rollEncounterDice } from '@mechanics';
 import CacheScreen from '@/app/cache/index';
 import VillageShopScreen from '@/app/village/shop';
-import { LaneSeal } from '@/components/card/LaneSeal';
+import { LaneSeal, SEAL_OVER_LEDGER } from '@/components/card/LaneSeal';
 import { CombatBoard, type DragController } from '@/components/combat/encounter/CombatBoard';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { DeckLedger } from '@/components/deck/DeckLedger';
@@ -30,6 +30,8 @@ import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 import { TYPE_ROLES } from '@/theme/axm';
+import { forceSlate } from '@/theme/slate';
+import { THEMES } from '@/theme/themes';
 
 jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({
@@ -82,6 +84,22 @@ describe('LaneSeal', () => {
         expect(StyleSheet.flatten(digits.props.style).fontFamily).toBe(TYPE_ROLES.count.fontFamily);
         fireEvent(screen.getByTestId('lane-seal-press-merciful'), 'longPress');
         expect(StyleSheet.flatten(screen.getByTestId('lane-seal-words').props.style).fontFamily).toBe(TYPE_ROLES.count.fontFamily);
+    });
+
+    it('in the slate look writes a zero in the quiet ink, dimmer than a count, on the ground', () => {
+        forceSlate('slate-on-paper');
+        const { ground, inks } = THEMES['slate-on-paper'];
+        const ink = (count: number) => {
+            mount(<LaneSeal laneId="merciful" size={36} count={count} />);
+            const plate = screen.getByTestId('lane-count-merciful');
+            const colour = StyleSheet.flatten(within(plate).getByText(String(count)).props.style).color;
+            expect(StyleSheet.flatten(plate.props.style).backgroundColor).toBe(ground.other);
+            screen.unmount();
+            return colour;
+        };
+        expect(ink(0)).toBe(inks.ground.quiet);
+        expect(ink(2)).toBe(inks.ground.words);
+        forceSlate(null);
     });
 
     it('has no number unless one is given', () => {
@@ -174,7 +192,8 @@ describe('a card elsewhere', () => {
         } as never);
         mount(<VillageShopScreen />, store);
         const [laneId, cardId] = ONE_OF_EACH[0]!;
-        expect(within(screen.getByTestId(`village-card-${cardId}`)).getByTestId(`lane-seal-${laneId}`)).toBeTruthy();
+        const seal = within(screen.getByTestId(`village-card-${cardId}`)).getByTestId(`lane-seal-${laneId}`);
+        expect(StyleSheet.flatten(seal.props.style).bottom).toBe(SEAL_OVER_LEDGER);
         fireEvent.press(screen.getByTestId('village-shop-peek-next'));
         const [nextLane, nextCard] = ONE_OF_EACH[1]!;
         expect(within(screen.getByTestId(`village-card-${nextCard}`)).getByTestId(`lane-seal-${nextLane}`)).toBeTruthy();
@@ -189,7 +208,7 @@ describe('a card elsewhere', () => {
         const taken = store.getState().cache!.session!.outcome!.rewardCardId!;
         const lane = cardLane(taken)!;
         const card = within(screen.getByTestId('cache-outcome-card'));
-        expect(card.getByTestId(`lane-seal-${lane.id}`)).toBeTruthy();
+        expect(StyleSheet.flatten(card.getByTestId(`lane-seal-${lane.id}`).props.style).bottom).toBe(SEAL_OVER_LEDGER);
         // The take has already put the card in the deck; the number leaves it out.
         expect(store.getState().player.combatRewardCards).toEqual([taken]);
         expect(card.getByTestId(`lane-count-${lane.id}`)).toHaveTextContent(String(laneStep(taken)));
