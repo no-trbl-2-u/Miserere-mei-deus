@@ -18,8 +18,10 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { SlateNo } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 interface LeaveRowProps {
     /** The line shown in the row, e.g. `'TIP YOUR CAP AND GO'`. */
@@ -33,6 +35,15 @@ interface LeaveRowProps {
 
 export function LeaveRow({ label, accessibilityLabel, onPress, testID }: LeaveRowProps) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    // Slate draws the way out as the kit's underlined words.
+    if (slate) {
+        return (
+            <View style={styles.wrap}>
+                <SlateNo label={label} accessibilityLabel={accessibilityLabel} onPress={onPress} testID={testID} />
+            </View>
+        );
+    }
     return (
         <View style={styles.wrap}>
             <TouchableOpacity

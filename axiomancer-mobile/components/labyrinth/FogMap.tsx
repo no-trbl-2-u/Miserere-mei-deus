@@ -12,10 +12,12 @@ import React from 'react';
 import { Text, View } from 'react-native';
 import Svg, { Circle, Line, Polygon } from 'react-native-svg';
 
+import { useSlateInk } from '@/components/people/SlateScene';
 import { LABYRINTH_COPY } from '@/state/presenters/labyrinth.engine';
 import type { LabyrinthMapVM } from '@/state/presenters/labyrinth.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useGround, useTheme } from '@/theme/slate';
 
 const CELL = 44;
 const PAD = 26;
@@ -23,11 +25,19 @@ const PAD = 26;
 export function FogMap({ map }: { map: LabyrinthMapVM }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const ink = useSlateInk();
+    const ground = useGround('other');
+    const { gold } = useTheme();
+    // Slate: roads and rooms in the ground's inks, gold where you are.
+    const road = ink?.ground.quiet.color ?? AXM.bone;
+    const here = ink ? gold.fill : AXM.sulfur;
+    const room0 = ink ? ground : AXM.panelBg;
+    const rim = ink?.ground.words.color ?? AXM.parchment;
 
     if (map.rooms.length === 0) {
         return (
             <View style={styles.wrap} testID="labyrinth-fog-map">
-                <Text style={styles.empty}>{LABYRINTH_COPY.mapEmpty}</Text>
+                <Text style={[styles.empty, ink?.ground.quiet]}>{LABYRINTH_COPY.mapEmpty}</Text>
             </View>
         );
     }
@@ -61,11 +71,11 @@ export function FogMap({ map }: { map: LabyrinthMapVM }) {
                                 y1={y1}
                                 x2={x2}
                                 y2={y2}
-                                stroke={AXM.bone}
+                                stroke={road}
                                 strokeWidth={1.2}
                                 opacity={0.8}
                             />
-                            <Polygon points={`${p1} ${p2} ${p3}`} fill={AXM.bone} />
+                            <Polygon points={`${p1} ${p2} ${p3}`} fill={road} />
                         </React.Fragment>
                     );
                 })}
@@ -75,13 +85,13 @@ export function FogMap({ map }: { map: LabyrinthMapVM }) {
                         cx={cx(room.col)}
                         cy={cy(room.row)}
                         r={room.current ? 9 : 6}
-                        fill={room.current ? AXM.sulfur : AXM.panelBg}
-                        stroke={room.current ? AXM.sulfur : AXM.parchment}
+                        fill={room.current ? here : room0}
+                        stroke={room.current ? here : rim}
                         strokeWidth={1.5}
                     />
                 ))}
             </Svg>
-            <Text style={styles.hint}>{LABYRINTH_COPY.mapHint}</Text>
+            <Text style={[styles.hint, ink?.ground.quiet]}>{LABYRINTH_COPY.mapHint}</Text>
         </View>
     );
 }

@@ -25,6 +25,9 @@ import { keeperPortrait } from '@/assets/images/keepers';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { SCREEN_FRAME_INSET, ScreenBg } from '@/components/ScreenBg';
 import { AxmIcon } from '@/components/icons';
+import { SlateScene, useSlateInk } from '@/components/people/SlateScene';
+import { SlatePanel } from '@/components/slate';
+import { HeaderStone } from '@/components/village/HeaderStone';
 import { KeeperButton } from '@/components/village/KeeperButton';
 import { VILLAGE_REST_ROUTE, VILLAGE_SHOP_ROUTE } from '@/components/village/useVillageCounter';
 import { Image } from '@/lib/platform/image';
@@ -74,6 +77,8 @@ export default function VillageScreen() {
     );
     const actions = useGameActions();
     const router = useRouter();
+    const ink = useSlateInk();
+    const slate = ink !== null;
 
     useEffect(() => {
         if (!vm.active) leaveScreen(router);
@@ -93,24 +98,26 @@ export default function VillageScreen() {
 
     const counters = villageHubCounters(vm);
 
-    return (
-        <ScreenBg scrollable={false} art="village">
+    const page = (
+        <>
             <ScrollView
                 style={styles.scrollOuter}
-                contentContainerStyle={styles.scroll}
+                contentContainerStyle={[styles.scroll, slate && styles.scrollSlate]}
                 testID="village-scroll"
             >
                 <View style={styles.column} testID="village-column">
-                    <View style={styles.eyebrowRow}>
-                        <AxmIcon name="action-village" size={18} />
-                        <Text style={styles.eyebrow}>{VILLAGE_SETTLEMENT_EYEBROW}</Text>
-                    </View>
-                    <Text style={styles.title}>{vm.villageName.toUpperCase()}</Text>
-                    <Text style={styles.purse} testID="village-purse">
-                        {villagePurseLine(vm.currency, vm.health, vm.maxHealth)}
-                    </Text>
-                    <Text style={styles.hostEyebrow}>{VILLAGE_HOST_EYEBROW}</Text>
-                    <Text style={styles.hostLine} testID="village-host-line">{vm.hostLine}</Text>
+                    <HeaderStone slate={slate} testID="village-header">
+                        <View style={styles.eyebrowRow}>
+                            <AxmIcon name="action-village" size={18} color={ink?.stone.words.color} />
+                            <Text style={[styles.eyebrow, ink?.stone.words]}>{VILLAGE_SETTLEMENT_EYEBROW}</Text>
+                        </View>
+                        <Text style={[styles.title, ink?.stone.title]}>{vm.villageName.toUpperCase()}</Text>
+                        <Text style={[styles.purse, ink?.stone.words]} testID="village-purse">
+                            {villagePurseLine(vm.currency, vm.health, vm.maxHealth)}
+                        </Text>
+                    </HeaderStone>
+                    <Text style={[styles.hostEyebrow, ink?.ground.quiet]}>{VILLAGE_HOST_EYEBROW}</Text>
+                    <Text style={[styles.hostLine, ink?.ground.words]} testID="village-host-line">{vm.hostLine}</Text>
 
                     <View style={styles.stage} testID="village-stage">
                         <View style={styles.host} pointerEvents="none" testID="village-host">
@@ -156,15 +163,21 @@ export default function VillageScreen() {
 
                     {vm.merchants.length > 0 && (
                         <View testID="village-voices">
-                            <Text style={styles.sectionLabel}>{VILLAGE_VOICES_LABEL}</Text>
-                            {vm.merchants.map(merchant => (
-                                <View key={merchant.name} style={styles.merchantCard} testID={`village-merchant-${merchant.name}`}>
-                                    <Text style={styles.merchantName}>{merchant.name}</Text>
-                                    {merchant.line.length > 0 && (
-                                        <Text style={styles.merchantLine}>“{merchant.line}”</Text>
-                                    )}
-                                </View>
-                            ))}
+                            <Text style={[styles.sectionLabel, ink?.ground.quiet]}>{VILLAGE_VOICES_LABEL}</Text>
+                            {vm.merchants.map(merchant => {
+                                const voice = (
+                                    <>
+                                        <Text style={[styles.merchantName, ink?.stone.title]}>{merchant.name}</Text>
+                                        {merchant.line.length > 0 && (
+                                            <Text style={[styles.merchantLine, ink?.stone.words]}>“{merchant.line}”</Text>
+                                        )}
+                                    </>
+                                );
+                                const testID = `village-merchant-${merchant.name}`;
+                                return slate
+                                    ? <SlatePanel key={merchant.name} style={styles.merchantStone} testID={testID}>{voice}</SlatePanel>
+                                    : <View key={merchant.name} style={styles.merchantCard} testID={testID}>{voice}</View>;
+                            })}
                         </View>
                     )}
                 </View>
@@ -180,11 +193,15 @@ export default function VillageScreen() {
                         align="center"
                         accessibilityLabel="Leave the village"
                         testID="village-leave"
+                        slate="no"
                     />
                 </View>
             </View>
-        </ScreenBg>
+        </>
     );
+    return slate
+        ? <SlateScene screen="people" art="village">{page}</SlateScene>
+        : <ScreenBg scrollable={false} art="village">{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -196,6 +213,7 @@ const useStyles = makeStyles((AXM) => ({
     scroll: { padding: 14, paddingTop: SCREEN_FRAME_INSET, paddingBottom: 16 },
     // A phone fills the column edge to edge; a wide window keeps the hub at
     // the main menu's width instead of stretching it across the screen.
+    scrollSlate: { paddingTop: 12 },
     column: { width: '100%', maxWidth: VILLAGE_COLUMN_MAX_WIDTH, alignSelf: 'center' },
     eyebrowRow: {
         flexDirection: 'row',
@@ -267,6 +285,7 @@ const useStyles = makeStyles((AXM) => ({
     // The pinned exit keeps the page's 14pt gutter and clears the
     // vignette below it.
     exitBar: { paddingHorizontal: 14, paddingTop: 8, paddingBottom: SCREEN_FRAME_INSET },
+    merchantStone: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16, marginBottom: 8 },
     inactiveWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
     inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 18, lineHeight: 25, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },
 }));

@@ -14,11 +14,14 @@
  */
 
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { Pressable, ScrollView, Text, View } from 'react-native';
+import { Pressable, ScrollView, Text, View, type StyleProp, type ViewStyle } from 'react-native';
 import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 
+import { SlateScene, useSlateInk } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlateNo, SlatePanel, SlateRow, SlateText, SlateYes } from '@/components/slate';
+import { HeaderStone } from '@/components/village/HeaderStone';
 import { FinalePanel } from '@/components/labyrinth/FinalePanel';
 import { FogMap } from '@/components/labyrinth/FogMap';
 import { GateSockets } from '@/components/labyrinth/GateSockets';
@@ -38,8 +41,6 @@ import { makeStyles } from '@/theme/runtime';
 
 /** The brass button the act rows (X-01) and LEAVE (X-02) wear, idle then held. */
 const [BUTTON, BUTTON_PRESSED] = PLACE_PIECES['X-01'];
-const WANTS_ACT_KIT = lookOf('X-01') !== 'normal';
-const WANTS_LEAVE_KIT = lookOf('X-02') !== 'normal';
 
 /**
  * The /labyrinth route. Purpose: render THE APORIA's three states — act
@@ -52,6 +53,10 @@ const WANTS_LEAVE_KIT = lookOf('X-02') !== 'normal';
  */
 export default function LabyrinthScreen() {
     const styles = useStyles();
+    const ink = useSlateInk();
+    const slate = ink !== null;
+    const wantsActKit = lookOf('X-01') !== 'normal';
+    const wantsLeaveKit = lookOf('X-02') !== 'normal';
     const router = useRouter();
     const actions = useGameActions();
 
@@ -117,22 +122,36 @@ export default function LabyrinthScreen() {
         }
     }, [hasSession, router, store]);
 
+    const page = (content: React.ReactNode) => (slate
+        ? <SlateScene screen="other" art="labyrinth">{content}</SlateScene>
+        : <ScreenBg scrollable={false} art="labyrinth">{content}</ScreenBg>);
+
     // ── Act select ──
     if (vm.kind === 'act-select') {
-        return (
-            <ScreenBg scrollable={false} art="labyrinth">
+        return page(
                 <View style={styles.selectRoot} testID="labyrinth-act-select">
-                    <Text style={styles.title}>{vm.title}</Text>
-                    <Text style={styles.sub}>{vm.sub}</Text>
-                    <Text style={styles.warning}>{vm.warning}</Text>
-                    {vm.acts.map((act) => (
+                    <Text style={[styles.title, ink?.ground.title]}>{vm.title}</Text>
+                    <Text style={[styles.sub, ink?.ground.words]}>{vm.sub}</Text>
+                    <Text style={[styles.warning, ink?.ground.quiet]}>{vm.warning}</Text>
+                    {vm.acts.map((act) => slate ? (
+                        <SlateRow
+                            key={act.id}
+                            label={act.title}
+                            onPress={() => actions.enterLabyrinth(act.id)}
+                            accessibilityLabel={LABYRINTH_COPY.a11y.actOption(act.title, act.completed)}
+                            testID={`labyrinth-act-${act.id}`}
+                        >
+                            <SlateText role="chip" size={14} tone="quiet">{act.riddle}</SlateText>
+                            <SlateText role="button" size={15}>{act.completed ? LABYRINTH_COPY.actDone : LABYRINTH_COPY.enterAct}</SlateText>
+                        </SlateRow>
+                    ) : (
                         <KitPressable
                             key={act.id}
-                            wear={WANTS_ACT_KIT}
+                            wear={wantsActKit}
                             piece={BUTTON}
                             pressedPiece={BUTTON_PRESSED}
                             onPress={() => actions.enterLabyrinth(act.id)}
-                            style={[styles.actCard, WANTS_ACT_KIT ? styles.actCardKit : styles.actCardPlain]}
+                            style={[styles.actCard, wantsActKit ? styles.actCardKit : styles.actCardPlain]}
                             accessibilityRole="button"
                             accessibilityLabel={LABYRINTH_COPY.a11y.actOption(act.title, act.completed)}
                             testID={`labyrinth-act-${act.id}`}
@@ -144,45 +163,50 @@ export default function LabyrinthScreen() {
                             </Text>
                         </KitPressable>
                     ))}
+                    {slate ? (
+                        <SlateNo label={LABYRINTH_COPY.leave} onPress={leave} accessibilityLabel={LABYRINTH_COPY.a11y.leave} testID="labyrinth-leave" />
+                    ) : (
                     <KitPressable
-                        wear={WANTS_LEAVE_KIT}
+                        wear={wantsLeaveKit}
                         piece={BUTTON}
                         pressedPiece={BUTTON_PRESSED}
                         onPress={leave}
-                        style={WANTS_LEAVE_KIT ? [styles.leaveButton, styles.leaveButtonKit] : [styles.leaveButton, styles.leaveButtonPlain]}
+                        style={wantsLeaveKit ? [styles.leaveButton, styles.leaveButtonKit] : [styles.leaveButton, styles.leaveButtonPlain]}
                         accessibilityRole="button"
                         accessibilityLabel={LABYRINTH_COPY.a11y.leave}
                         testID="labyrinth-leave"
                     >
                         <Text style={styles.leaveText}>{LABYRINTH_COPY.leave}</Text>
                     </KitPressable>
+                    )}
                 </View>
-            </ScreenBg>
         );
     }
 
     // ── The Unfounded Door walked ──
     if (vm.kind === 'complete') {
-        return (
-            <ScreenBg scrollable={false} art="labyrinth">
+        return page(
                 <View style={styles.selectRoot} testID="labyrinth-complete">
-                    <Text style={styles.title}>{vm.title}</Text>
-                    <Text style={styles.sub}>{vm.body}</Text>
-                    <Text style={styles.warning}>{vm.lastLine}</Text>
+                    <Text style={[styles.title, ink?.ground.title]}>{vm.title}</Text>
+                    <Text style={[styles.sub, ink?.ground.words]}>{vm.body}</Text>
+                    <Text style={[styles.warning, ink?.ground.quiet]}>{vm.lastLine}</Text>
+                    {slate ? (
+                        <SlateNo label={LABYRINTH_COPY.leave} onPress={leave} accessibilityLabel={LABYRINTH_COPY.a11y.leave} testID="labyrinth-leave" />
+                    ) : (
                     <KitPressable
-                        wear={WANTS_LEAVE_KIT}
+                        wear={wantsLeaveKit}
                         piece={BUTTON}
                         pressedPiece={BUTTON_PRESSED}
                         onPress={leave}
-                        style={WANTS_LEAVE_KIT ? [styles.leaveButton, styles.leaveButtonKit] : [styles.leaveButton, styles.leaveButtonPlain]}
+                        style={wantsLeaveKit ? [styles.leaveButton, styles.leaveButtonKit] : [styles.leaveButton, styles.leaveButtonPlain]}
                         accessibilityRole="button"
                         accessibilityLabel={LABYRINTH_COPY.a11y.leave}
                         testID="labyrinth-leave"
                     >
                         <Text style={styles.leaveText}>{LABYRINTH_COPY.leave}</Text>
                     </KitPressable>
+                    )}
                 </View>
-            </ScreenBg>
         );
     }
 
@@ -201,36 +225,36 @@ export default function LabyrinthScreen() {
         actions.labyrinthMove(selectedDoor.to);
     };
 
-    return (
-        <ScreenBg scrollable={false} art="labyrinth">
+    return page(
             <View style={styles.root} testID="labyrinth-room">
                 {/* ── Header strip ── */}
-                <View style={styles.header}>
+                <HeaderStone slate={slate} style={styles.header} slateStyle={styles.headerStone}>
                     <Pressable
                         onPress={leave}
                         accessibilityRole="button"
                         accessibilityLabel={LABYRINTH_COPY.a11y.leave}
                         testID="labyrinth-leave"
                     >
-                        <Text style={styles.headerAction}>{LABYRINTH_COPY.leave}</Text>
+                        {/* Leaving is underlined words. */}
+                        <Text style={[styles.headerAction, ink?.stone.words, slate && styles.underline]}>{LABYRINTH_COPY.leave}</Text>
                     </Pressable>
-                    <Text style={styles.headerTitle} numberOfLines={1}>{room.actTitle}</Text>
+                    <Text style={[styles.headerTitle, ink?.stone.title]} numberOfLines={1}>{room.actTitle}</Text>
                     <Pressable
                         onPress={() => setShowMap((m) => !m)}
                         accessibilityRole="button"
                         accessibilityLabel={showMap ? LABYRINTH_COPY.a11y.mapHide : LABYRINTH_COPY.a11y.mapShow}
                         testID="labyrinth-map-toggle"
                     >
-                        <Text style={styles.headerAction}>{LABYRINTH_COPY.mapLabel}</Text>
+                        <Text style={[styles.headerAction, ink?.stone.words]}>{LABYRINTH_COPY.mapLabel}</Text>
                     </Pressable>
-                </View>
+                </HeaderStone>
 
                 {/* ── The scene fills everything under the header; every
                        strip (remark, confirm, gate, finale, accordion)
                        floats OVER it — no dead space. ── */}
                 <View style={styles.sceneArea}>
                     {showMap ? (
-                        <View style={styles.mapWrap}>
+                        <View style={[styles.mapWrap, slate && styles.clearEdge]}>
                             <FogMap map={map} />
                         </View>
                     ) : (
@@ -251,33 +275,53 @@ export default function LabyrinthScreen() {
                     <View style={styles.overlayStack} pointerEvents="box-none">
                         {/* ── Waystone / ejection toast ── */}
                         {arrivalToast !== null && (
-                            <View style={styles.toast} testID="labyrinth-arrival-toast">
-                                <Text style={styles.toastText}>{arrivalToast}</Text>
-                            </View>
+                            <Strip slate={slate} style={styles.toast} testID="labyrinth-arrival-toast">
+                                <Text style={[styles.toastText, ink?.stone.words]}>{arrivalToast}</Text>
+                            </Strip>
                         )}
 
                         {/* ── The Sophist's remark on the last inspected POI ── */}
                         {room.lastRemark !== null && (
-                            <View style={styles.remarkStrip} testID="labyrinth-remark">
-                                <Text style={styles.remarkText}>“{room.lastRemark.remark}”</Text>
+                            <Strip slate={slate} style={styles.remarkStrip} testID="labyrinth-remark">
+                                <Text style={[styles.remarkText, ink?.stone.words]}>“{room.lastRemark.remark}”</Text>
                                 {room.lastRemark.pickupLine !== null && (
-                                    <Text style={styles.pickupText}>{room.lastRemark.pickupLine}</Text>
+                                    <Text style={[styles.pickupText, ink?.stone.words]}>{room.lastRemark.pickupLine}</Text>
                                 )}
                                 {room.lastRemark.trapLine !== null && (
-                                    <Text style={styles.trapText}>{room.lastRemark.trapLine}</Text>
+                                    <Text style={[styles.trapText, ink?.stone.title]}>{room.lastRemark.trapLine}</Text>
                                 )}
-                            </View>
+                            </Strip>
                         )}
 
                         {/* ── Door confirm strip ── */}
                         {selectedDoor !== null && (
-                            <View style={styles.confirmStrip} testID="labyrinth-door-confirm">
-                                <Text style={styles.confirmText}>
+                            <Strip slate={slate} style={styles.confirmStrip} testID="labyrinth-door-confirm">
+                                <Text style={[styles.confirmText, ink?.stone.words]}>
                                     {selectedDoor.gated
                                         ? LABYRINTH_COPY.gatedDoorLine
                                         : `${LABYRINTH_COPY.doorConfirmTitle} — ${selectedDoor.display}`}
                                 </Text>
                                 <View style={styles.confirmButtons}>
+                                    {slate ? (
+                                        <>
+                                            <SlateNo
+                                                label={LABYRINTH_COPY.doorStay}
+                                                onPress={() => setSelectedDoor(null)}
+                                                style={styles.half}
+                                                testID="labyrinth-door-stay"
+                                            />
+                                            {!selectedDoor.gated && (
+                                                <SlateYes
+                                                    label={LABYRINTH_COPY.doorGo}
+                                                    onPress={confirmMove}
+                                                    accessibilityLabel={`${LABYRINTH_COPY.doorGo} — ${selectedDoor.display}`}
+                                                    style={styles.half}
+                                                    testID="labyrinth-door-walk"
+                                                />
+                                            )}
+                                        </>
+                                    ) : (
+                                    <>
                                     {!selectedDoor.gated && (
                                         <Pressable
                                             onPress={confirmMove}
@@ -298,13 +342,15 @@ export default function LabyrinthScreen() {
                                     >
                                         <Text style={styles.confirmStayText}>{LABYRINTH_COPY.doorStay}</Text>
                                     </Pressable>
+                                    </>
+                                    )}
                                 </View>
-                            </View>
+                            </Strip>
                         )}
 
                         {/* ── Gate of Assent sockets ── */}
                         {room.gate !== null && (
-                            <ScrollView style={styles.sheet}>
+                            <Sheet slate={slate}>
                                 <GateSockets
                                     gate={room.gate}
                                     pocket={room.pocket}
@@ -319,18 +365,18 @@ export default function LabyrinthScreen() {
                                         );
                                     }}
                                 />
-                            </ScrollView>
+                            </Sheet>
                         )}
 
                         {/* ── Boss room: the reckoning precedes the fight ── */}
                         {finaleVm !== null && (
-                            <ScrollView style={styles.sheet}>
+                            <Sheet slate={slate}>
                                 <FinalePanel
                                     vm={finaleVm}
                                     onFight={() => actions.labyrinthBeginBossEvent()}
                                     onSpeakName={(spoken) => actions.labyrinthSpeakName(spoken)}
                                 />
-                            </ScrollView>
+                            </Sheet>
                         )}
                     </View>
 
@@ -352,7 +398,29 @@ export default function LabyrinthScreen() {
                 </View>
 
             </View>
-        </ScreenBg>
+    );
+}
+
+/** A strip floating over the scene: a bordered box, or a stone in slate. */
+function Strip({ slate, style, children, testID }: {
+    slate: boolean;
+    style: StyleProp<ViewStyle>;
+    children: React.ReactNode;
+    testID: string;
+}) {
+    const styles = useStyles();
+    if (!slate) return <View style={style} testID={testID}>{children}</View>;
+    return <SlatePanel style={styles.stripStone} testID={testID}>{children}</SlatePanel>;
+}
+
+/** The tall sheet the gate and the reckoning scroll in. */
+function Sheet({ slate, children }: { slate: boolean; children: React.ReactNode }) {
+    const styles = useStyles();
+    if (!slate) return <ScrollView style={styles.sheet}>{children}</ScrollView>;
+    return (
+        <SlatePanel style={styles.sheetStone}>
+            <ScrollView style={styles.sheetScroll}>{children}</ScrollView>
+        </SlatePanel>
     );
 }
 
@@ -436,6 +504,13 @@ const useStyles = makeStyles((AXM) => ({
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.sulfur,
     },
+    headerStone: { paddingHorizontal: 14, gap: 8 },
+    underline: { textDecorationLine: 'underline' },
+    clearEdge: { borderColor: 'transparent' },
+    half: { flex: 1 },
+    stripStone: { paddingHorizontal: 18, paddingTop: 12, paddingBottom: 16, gap: 8 },
+    sheetStone: { paddingHorizontal: 8, paddingTop: 10, paddingBottom: 14 },
+    sheetScroll: { maxHeight: 396 },
     sceneArea: {
         flex: 1,
         marginHorizontal: 10,
