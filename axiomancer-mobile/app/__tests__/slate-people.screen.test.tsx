@@ -194,7 +194,9 @@ describe('/rest in slate', () => {
         (globalThis as { __AXM_JUICE_INSTANT__?: unknown }).__AXM_JUICE_INSTANT__ = true;
         mount(<RestScreen />, camp());
         expect(screen.getByTestId('statbar-value-alarmed').props.children).toBe('30/160');
-        expect(screen.getByTestId('rest-campfire-edge')).toBeTruthy();
+        // Screened over the ground, the black the frames are painted on is no disc.
+        expect(flat('rest-campfire-lift').mixBlendMode).toBe('screen');
+        expect(flat('rest-campfire-ground').backgroundColor).toBe(THEME.ground.people);
         const offers = screen.getByTestId('rest-choice-offers').findAllByType(SlatePiece);
         expect(offers.map((p: { props: { piece: string } }) => p.props.piece)).toEqual(['k2-tag', 'k2-tag']);
         expect(screen.UNSAFE_queryAllByType(Polygon)).toHaveLength(0);

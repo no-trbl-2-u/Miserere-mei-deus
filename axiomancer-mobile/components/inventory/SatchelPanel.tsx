@@ -31,6 +31,8 @@ import { useTheme } from '@/theme/slate';
 const PLACE_ART = 40;
 const PLACE_ART_SHORT = 32;
 const CHOICE_ART = 36;
+/** The size of the slate's "Discard for good?" (pt). */
+const ASK_SIZE = 14;
 /** The smallest a button may be to the touch. */
 const TOUCH = 44;
 /** Below this window height the panel closes up, so the swap shows without a scroll. */
@@ -187,7 +189,9 @@ export function SatchelPanel({ vm, onAction, onDiscard, discardAsking = false, o
                             label={discardAsking ? DISCARD_ASK_LABEL : DISCARD_LABEL}
                             accessibilityLabel={discardSays}
                             onPress={onDiscard}
-                            style={styles.discard}
+                            // The question is longer than the word: smaller, and with the whole slot's width.
+                            size={discardAsking ? ASK_SIZE : undefined}
+                            style={[styles.discard, styles.discardSlate]}
                             testID="panel-discard"
                         />
                     ) : (
@@ -256,6 +260,7 @@ const useStyles = makeStyles((AXM) => ({
     actionShort: { minHeight: TOUCH },
     discard: { flex: 1, minWidth: 88, minHeight: TOUCH, alignItems: 'center', justifyContent: 'center' },
     discardText: { ...TYPE_ROLES.button, color: AXM.blood },
+    discardSlate: { paddingHorizontal: 0 },
     // Smaller, so the longer words take two lines inside the same box and Wear does not move.
     discardAsk: { ...TYPE_ROLES.chip, textAlign: 'center' },
 }));

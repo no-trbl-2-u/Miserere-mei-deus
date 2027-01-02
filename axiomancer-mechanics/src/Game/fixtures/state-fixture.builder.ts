@@ -153,6 +153,9 @@ const applyOwedCards = (offers: readonly string[] | undefined) => (state: GameSt
 const applyFlags = (flags: readonly string[] | undefined) => (state: GameState): GameState =>
     flags ? { ...state, flags: dedupe([...state.flags, ...flags]) } : state;
 
+const applyStoryBeats = (ids: readonly string[] | undefined) => (state: GameState): GameState =>
+    ids ? { ...state, codex: { ...state.codex, storyBeats: dedupe([...(state.codex.storyBeats ?? []), ...ids]) } } : state;
+
 const applyBoots = (boots: StateFixture['boots']) => (state: GameState): GameState =>
     boots ? { ...state, boots: { ...boots, left: { ...boots.left }, used: [...boots.used] } } : state;
 
@@ -201,6 +204,7 @@ export function buildStateFromFixture(fixture: StateFixture): GameState {
         applyOwedCards(fixture.owedCards),
         applyFlags(fixture.flags),
         applyBoots(fixture.boots),
+        applyStoryBeats(fixture.storyBeats),
         applyQuestsCompleted(fixture.questsCompleted),
         applyQuestsActive(fixture.questsActive),
         withRewardLanes,

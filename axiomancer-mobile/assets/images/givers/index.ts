@@ -27,6 +27,14 @@ export const GIVER_FIGURES: Record<GiverId, GiverFigureEntry> = {
     'bridge-keeper': { id: 'bridge-keeper', source: require('./bridge-keeper.webp') },
 };
 
+/** Each figure again, cut from its ground and trimmed: what the slate quest screen stands on its stone. */
+const GIVER_CUTOUTS: Record<GiverId, number> = {
+    'fishermen-elder': require('./fishermen-elder.cut.webp'),
+    'lighthouse-keeper': require('./lighthouse-keeper.cut.webp'),
+    'gate-warden': require('./gate-warden.cut.webp'),
+    'bridge-keeper': require('./bridge-keeper.cut.webp'),
+};
+
 /** True when `id` names a giver in the table. */
 export function isGiverId(id: string): id is GiverId {
     return Object.prototype.hasOwnProperty.call(GIVER_FIGURES, id);
@@ -35,4 +43,9 @@ export function isGiverId(id: string): id is GiverId {
 /** The figure source for a giver id; the elder's stands in for an unknown id. */
 export function giverFigure(id: string): number {
     return GIVER_FIGURES[isGiverId(id) ? id : 'fishermen-elder'].source;
+}
+
+/** The cut figure for a giver id; the elder's stands in for an unknown id. */
+export function giverCutout(id: string): number {
+    return GIVER_CUTOUTS[isGiverId(id) ? id : 'fishermen-elder'];
 }

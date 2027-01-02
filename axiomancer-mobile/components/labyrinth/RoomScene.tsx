@@ -32,6 +32,7 @@ import {
     LABYRINTH_SCENE_BACKDROPS,
     LABYRINTH_SEALED_DOOR,
 } from '@/assets/images/labyrinth';
+import { STONE_STRIP_EXTRA } from '@/components/labyrinth/LabyrinthAccordion';
 import { useSlateInk } from '@/components/people/SlateScene';
 import { SlateLight, SlateMarker, SlatePiece } from '@/components/slate';
 import type { LabyrinthDoorVM, LabyrinthPoiVM } from '@/state/presenters/labyrinth.engine';
@@ -230,7 +231,7 @@ export function RoomScene({
             )}
 
             {/* ── Room display number (the book's corner numeral) ── */}
-            <View style={[styles.displayBadge, slate && styles.stoneBox]} pointerEvents="none">
+            <View style={[styles.displayBadge, slate && styles.stoneBox, slate && styles.displayBadgeStone]} pointerEvents="none">
                 {wall}
                 <Text style={[styles.displayText, ink?.stone.title]}>{display}</Text>
             </View>
@@ -315,6 +316,7 @@ const useStyles = makeStyles((AXM) => ({
         paddingHorizontal: 10,
         paddingVertical: 3,
     },
+    displayBadgeStone: { bottom: 58 + STONE_STRIP_EXTRA },
     displayText: {
         fontFamily: TYPE_ROLES.title.fontFamily,
         fontSize: 27,

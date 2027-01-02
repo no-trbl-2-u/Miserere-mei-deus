@@ -43,6 +43,10 @@ export const SLATE_DOCK_ROOM = 82;
 export const SCROLL_FOOT = 20;
 /** The two lines of type a small arch stacks, in points at the designed text size. */
 const STAT_TYPE = 48;
+/** Slate's VITAE line of type, its Ascend label's line and the block's room round it (pt). */
+const SLATE_VITAE_TYPE = 19;
+const SLATE_ASCEND_LINE = 22;
+const SLATE_ASCEND_PAD = 16;
 /** The gap between two small arches. */
 export const STAT_GAP = 8;
 
@@ -63,6 +67,8 @@ export interface AltarpieceRoom {
     textScale?: number;
     /** Whether an affliction or a blessing needs a row of chips. */
     hasEffects: boolean;
+    /** True in slate, whose VITAE line and Ascend block grow with the text. */
+    slate?: boolean;
 }
 
 export interface AltarpieceLayout {
@@ -85,9 +91,15 @@ export interface AltarpieceLayout {
  * The Ascend bar's room is kept when it is absent, so the arch does not change
  * size the moment a point is spent.
  */
-export function altarpieceLayout({ width, height, insetTop, hasEffects, textScale = 1 }: AltarpieceRoom): AltarpieceLayout {
+export function altarpieceLayout({ width, height, insetTop, hasEffects, textScale = 1, slate = false }: AltarpieceRoom): AltarpieceLayout {
     // The small arches grow by what their type grows, so a large text size stays inside them.
-    const r = { ...ROWS, stats: ROWS.stats + Math.ceil(STAT_TYPE * Math.max(0, textScale - 1)) };
+    const grown = Math.max(0, textScale - 1);
+    const r: Record<keyof typeof ROWS, number> = { ...ROWS, stats: ROWS.stats + Math.ceil(STAT_TYPE * grown) };
+    if (slate && grown > 0) {
+        r.vitae = ROWS.vitae + Math.ceil(SLATE_VITAE_TYPE * grown);
+        // Larger words break the Ascend block onto a second line.
+        r.ascend = 2 * Math.ceil(SLATE_ASCEND_LINE * textScale) + SLATE_ASCEND_PAD;
+    }
     const column = Math.floor(Math.min(WIDEST, width - (BEAD_MARGIN + 10) * 2));
     const archTop = MEDALLION - MEDALLION_OVERLAP;
     const fixed = insetTop + r.padTop + archTop + r.gap + r.vitae + r.gap + r.stats + r.gap + r.ascend

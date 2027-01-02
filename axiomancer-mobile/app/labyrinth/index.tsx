@@ -25,7 +25,7 @@ import { HeaderStone } from '@/components/village/HeaderStone';
 import { FinalePanel } from '@/components/labyrinth/FinalePanel';
 import { FogMap } from '@/components/labyrinth/FogMap';
 import { GateSockets } from '@/components/labyrinth/GateSockets';
-import { LabyrinthAccordion } from '@/components/labyrinth/LabyrinthAccordion';
+import { LabyrinthAccordion, STONE_STRIP_EXTRA } from '@/components/labyrinth/LabyrinthAccordion';
 import { RoomScene } from '@/components/labyrinth/RoomScene';
 import { useCombatMode } from '@/state/combat-mode';
 import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
@@ -272,7 +272,7 @@ export default function LabyrinthScreen() {
                         />
                     )}
 
-                    <View style={styles.overlayStack} pointerEvents="box-none">
+                    <View style={[styles.overlayStack, slate && styles.overlayStone]} pointerEvents="box-none">
                         {/* ── Waystone / ejection toast ── */}
                         {arrivalToast !== null && (
                             <Strip slate={slate} style={styles.toast} testID="labyrinth-arrival-toast">
@@ -531,6 +531,7 @@ const useStyles = makeStyles((AXM) => ({
         bottom: 54,
         gap: 8,
     },
+    overlayStone: { bottom: 54 + STONE_STRIP_EXTRA },
     accordionWrap: {
         position: 'absolute',
         left: 0,

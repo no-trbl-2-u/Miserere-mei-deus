@@ -7,7 +7,6 @@
 
 import React, { useEffect, useState } from 'react';
 import { StyleSheet, View } from 'react-native';
-import Svg, { Defs, RadialGradient, Rect, Stop } from 'react-native-svg';
 
 import { CAMPFIRE_05_FRAME_MS, CAMPFIRE_05_FRAMES } from '@/assets/images/screens';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -20,7 +19,8 @@ export const CAMPFIRE_SIZE = 240;
 export function CampfireFrames() {
     const reduced = useReducedMotion();
     const [frame, setFrame] = useState(0);
-    // The frames are painted on black; on a slate ground their edges fade into it.
+    // The frames are painted on black; screened over a slate ground the black
+    // is the ground itself, and only the fire shows.
     const slate = useSlateOn();
     const ground = useGround('people');
 
@@ -35,34 +35,33 @@ export function CampfireFrames() {
         return () => clearInterval(id);
     }, [reduced]);
 
+    const picture = (
+        <Image
+            accessible={false}
+            importantForAccessibility="no"
+            source={CAMPFIRE_05_FRAMES[frame]}
+            style={{ width: CAMPFIRE_SIZE, height: CAMPFIRE_SIZE }}
+            contentFit="contain"
+            testID={`rest-campfire-frame-${frame}`}
+        />
+    );
     return (
         <View
             accessible={false}
             style={{ width: CAMPFIRE_SIZE, height: CAMPFIRE_SIZE }}
             testID="rest-campfire"
         >
-            <Image
-                accessible={false}
-                importantForAccessibility="no"
-                source={CAMPFIRE_05_FRAMES[frame]}
-                style={{ width: CAMPFIRE_SIZE, height: CAMPFIRE_SIZE }}
-                contentFit="contain"
-                testID={`rest-campfire-frame-${frame}`}
-            />
-            {slate && (
-                // In a View of its own: a bare Svg paints under an absolute sibling on web.
-                <View style={StyleSheet.absoluteFill} pointerEvents="none" testID="rest-campfire-edge">
-                    <Svg width="100%" height="100%">
-                        <Defs>
-                            <RadialGradient id="campfireEdge" cx="50%" cy="50%" r="50%">
-                                <Stop offset="0.6" stopColor={ground} stopOpacity={0} />
-                                <Stop offset="1" stopColor={ground} stopOpacity={1} />
-                            </RadialGradient>
-                        </Defs>
-                        <Rect x="0" y="0" width="100%" height="100%" fill="url(#campfireEdge)" />
-                    </Svg>
-                </View>
-            )}
+            {slate ? (
+                <>
+                    {/* A blend only reaches its own siblings, so the ground lies here, under it. */}
+                    <View style={[StyleSheet.absoluteFill, { backgroundColor: ground }]} testID="rest-campfire-ground" />
+                    <View style={styles.lift} testID="rest-campfire-lift">{picture}</View>
+                </>
+            ) : picture}
         </View>
     );
 }
+
+const styles = StyleSheet.create({
+    lift: { mixBlendMode: 'screen' },
+});

@@ -33,5 +33,25 @@
     "license": "open source (T, 2026-10-29, D115); artist's free-material grant in docs/licences/torio-javardry.md",
     "license_note": "Art by torio (とり夫). T, 2026-10-29, D115: all game images are open source. The artist's own licence note is docs/licences/torio-javardry.md.",
     "post_process": "Black ground kept (the quest card's art well is dark); resized to 640x640 and encoded WebP q44 with sharp."
+  },
+  {
+    "generated_by": "compositing",
+    "date": "2027-01-02",
+    "tool": "Python with Pillow, NumPy and SciPy (the cutout)",
+    "prompt": "The four quest giver figures above, cut from their grounds and trimmed to the figure, for the slate quest screen.",
+    "spec_section": "349 (slate), the screens fix",
+    "covers": [
+      "fishermen-elder.cut.webp",
+      "lighthouse-keeper.cut.webp",
+      "gate-warden.cut.webp",
+      "bridge-keeper.cut.webp"
+    ],
+    "used_by": [
+      "assets/images/givers/index.ts (cut-out table)"
+    ],
+    "source": "the four files of the same names in this directory; their own entries above",
+    "license": "as each source figure: open source (T, 2026-10-29, D115); torio's free-material grant in docs/licences/torio-javardry.md",
+    "license_note": "A cutout of a figure already shipped; no new artwork.",
+    "post_process": "Black ground keyed to alpha (silhouette closed so the drawn shadows stay), trimmed to the figure, WebP q82. The lighthouse keeper was already keyed and is only trimmed."
   }
 ]

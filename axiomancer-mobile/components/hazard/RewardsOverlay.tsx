@@ -50,11 +50,11 @@ function BoonChip({
             {sl.on ? (
                 <SlateMarker
                     size={46}
-                    gold={active}
                     selected={active}
+                    style={active ? [styles.chipOpen, { borderColor: sl.ground.words }] : undefined}
                     onPress={onTap}
                     accessibilityLabel={`${name}. ${desc}`}
-                    icon={(ink) => <BoonIcon icon={icon} color={active ? ink : mark} size={24} />}
+                    icon={() => <BoonIcon icon={icon} color={mark} size={24} />}
                     testID={testID}
                 />
             ) : (
@@ -201,18 +201,16 @@ export function RewardsOverlay({
                                                             card.rarity === 'rare' ? HZ.gold : card.rarity === 'uncommon' ? HUE.blockBlue : HUE.stoneGrey,
                                                         shadowOpacity: picked === card.cardId ? 0.9 : 0.3,
                                                     },
-                                                    // In slate the card has its stone; only the picked one wears gold.
-                                                    sl.on && {
-                                                        borderColor: picked === card.cardId ? sl.theme.gold.fill : 'transparent',
-                                                        shadowOpacity: picked === card.cardId ? 0.9 : 0,
-                                                    },
+                                                    // In slate the card has its stone, and gold is the confirm's alone: the
+                                                    // picked card wears a bright ring outside its rim, its lift and a tick.
+                                                    sl.on && [styles.offerStone, { borderColor: picked === card.cardId ? sl.ground.words : 'transparent', shadowOpacity: 0 }],
                                                 ]}
                                             >
                                                 <HazardCard card={card} mode="offer" />
                                             </View>
                                             {picked === card.cardId && (
-                                                <Animated.View entering={ZoomIn.duration(160)} style={[styles.pickedBadge, sl.on && { backgroundColor: sl.theme.gold.fill }]}>
-                                                    <Text style={[styles.pickedBadgeText, sl.on && { color: sl.theme.gold.ink }]}>✓</Text>
+                                                <Animated.View entering={ZoomIn.duration(160)} style={[styles.pickedBadge, sl.on && { backgroundColor: sl.ground.words }]}>
+                                                    <Text style={[styles.pickedBadgeText, sl.on && { color: sl.floor }]}>✓</Text>
                                                 </Animated.View>
                                             )}
                                         </Pressable>
@@ -395,6 +393,9 @@ const useStyles = makeStyles((AXM) => ({
     tapHint: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 8 },
     offerTitle: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 21, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing, textAlign: 'center' },
     offerSub: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 2, textAlign: 'center' },
+    // Room for the card's stone rim (4 points) inside the ring.
+    offerStone: { padding: 6 },
+    chipOpen: { borderWidth: 2, borderRadius: 4 },
     offerRow: { flexDirection: 'row', justifyContent: 'center', gap: 12, marginTop: 10 },
     offerFrame: { borderWidth: 2, padding: 3, shadowColor: HZ.gold, shadowRadius: 10, shadowOffset: { width: 0, height: 0 } },
     pickedBadge: { position: 'absolute', top: -10, right: -10, width: 22, height: 22, borderRadius: 11, backgroundColor: AXM.sulfur, alignItems: 'center', justifyContent: 'center' },

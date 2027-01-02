@@ -62,6 +62,7 @@ export function MenuButton({
             <SlateRow
                 label={label}
                 detail={hint}
+                danger={danger}
                 right={<SlateText role="chip" size={22} tone="quiet">›</SlateText>}
                 onPress={onPress}
                 disabled={disabled}

@@ -16,6 +16,7 @@ import { Pressable, StyleSheet, View, type StyleProp, type ViewStyle } from 'rea
 import Svg, { Polygon } from 'react-native-svg';
 
 import { OnSurface, useTheme } from '@/theme/slate';
+import { useDangerInk } from './dangerInk';
 import { SlatePiece } from './SlatePiece';
 import { SlateText } from './SlateText';
 
@@ -77,7 +78,7 @@ export function SlateYes({ size, style, ...answer }: Answer & { size?: number })
     );
 }
 
-/** Inputs: the answer, and `size` of its words in points, for a row with a height of its own. */
+/** Inputs: the answer, and `size` of its words in points, where the usual does not fit its place. */
 export function SlateNo({ size = 18, style, ...answer }: Answer & { size?: number }) {
     const { label, disabled = false, why, accessibilityLabel, testID } = answer;
     return (
@@ -94,7 +95,9 @@ export function SlateNo({ size = 18, style, ...answer }: Answer & { size?: numbe
  * current one of its set (it gets the gold bar), `centred` words, `children`
  * drawn under them, and `detailTestID` where a test reads the second line by name.
  */
-export function SlateRow({ detail, detailTestID, left, right, picked = false, centred = false, children, style, ...answer }: Answer & {
+export function SlateRow({ detail, detailTestID, left, right, picked = false, centred = false, danger = false, children, style, ...answer }: Answer & {
+    /** True for a row that destroys something: its words and a bar at its side are red. */
+    danger?: boolean;
     detail?: string;
     detailTestID?: string;
     centred?: boolean;
@@ -103,7 +106,8 @@ export function SlateRow({ detail, detailTestID, left, right, picked = false, ce
     right?: React.ReactNode;
     picked?: boolean;
 }) {
-    const { gold, stone } = useTheme();
+    const { gold, stone, bars } = useTheme();
+    const dangerInk = useDangerInk();
     const { label, disabled = false, why, accessibilityLabel, testID } = answer;
     const under = disabled && why ? why : detail;
     return (
@@ -111,9 +115,10 @@ export function SlateRow({ detail, detailTestID, left, right, picked = false, ce
             <SlatePiece piece="k2-tag" scale={0.15} />
             <OnSurface surface="stone">
                 {picked ? <View pointerEvents="none" style={[styles.picked, { backgroundColor: gold.fill, borderColor: stone.bevel }]} testID={testID && `${testID}-picked`} /> : null}
+                {danger ? <View pointerEvents="none" style={[styles.picked, { backgroundColor: bars.foe, borderColor: stone.bevel }]} testID={testID && `${testID}-danger`} /> : null}
                 {left ? <View>{left}</View> : null}
                 <View style={styles.rowWords}>
-                    <SlateText role="button" size={18} tone={disabled ? 'quiet' : 'words'} style={centred && styles.centre} numberOfLines={3}>{label}</SlateText>
+                    <SlateText role="button" size={18} tone={disabled ? 'quiet' : 'words'} ink={danger && !disabled ? dangerInk : undefined} style={centred && styles.centre}>{label}</SlateText>
                     {under ? <SlateText role="chip" size={14} tone={disabled ? 'quiet' : 'words'} style={centred && styles.centre} testID={disabled && why ? testID && `${testID}-why` : detailTestID ?? (testID && `${testID}-detail`)}>{under}</SlateText> : null}
                     {children}
                 </View>

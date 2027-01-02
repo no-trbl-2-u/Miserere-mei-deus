@@ -51,7 +51,7 @@ const FADE_MS = 180;
 
 /** In slate the panes are set in a stone panel: its own margin and the room inside it. */
 const SLATE_MARGIN = 2;
-const SLATE_INSET = 8;
+const SLATE_INSET = 14;
 
 /** One pane's width (pt) for a viewport width; `side` is what is kept clear on each side. */
 export function satchelPaneWidth(viewportWidth: number, side = WINDOW_MARGIN): number {

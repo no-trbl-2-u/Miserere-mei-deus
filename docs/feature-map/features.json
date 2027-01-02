@@ -457,7 +457,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/slate-carry.screen.test.tsx, axiomancer-mobile/components/card/__tests__/LaneSeal.test.tsx, axiomancer-mobile/components/icons/__tests__/lane-signs.test.ts, ..."
+        "source": "axiomancer-mobile/app/__tests__/slate-carry.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-screens-fix.screen.test.tsx, axiomancer-mobile/components/card/__tests__/LaneSeal.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -544,7 +544,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/components/blacksmith/__tests__/bench-layout.test.ts, ..."
+        "source": "axiomancer-mobile/app/__tests__/slate-screens-fix.screen.test.tsx, axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -1095,7 +1095,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/dialogue.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/state/dev/__tests__/story-catalog.test.ts, ..."
+        "source": "axiomancer-mobile/app/__tests__/dialogue.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-screens-fix.screen.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -1327,7 +1327,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts, axiomancer-mobile/components/__tests__/QuestGate.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-screens-fix.screen.test.tsx, axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts, ..."
       },
       "needsPitch": {
         "value": false,
@@ -1443,7 +1443,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/app/__tests__/story.screen.test.tsx"
+        "source": "axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-screens-fix.screen.test.tsx, axiomancer-mobile/app/__tests__/story.screen.test.tsx"
       },
       "needsPitch": {
         "value": false,

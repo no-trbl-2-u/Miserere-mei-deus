@@ -43,20 +43,23 @@ function Trade({ trade }: { trade: BlacksmithTradeVM }) {
     const ink = useSlateInk();
     // Slate: the price turns the theme's red when the purse is short.
     const short = useTheme().bars.foe;
-    const priceInk = ink && (trade.short ? { color: short } : ink.ground.words);
+    // A finished trade takes the quiet ink in slate, and never fades its words.
+    const priceInk = ink && (trade.finished ? ink.ground.quiet : trade.short ? { color: short } : ink.ground.words);
     const [from, to]: readonly [BlacksmithFaceKind, BlacksmithFaceKind] = trade.verb === 'hone'
         ? ['MISS', 'MANA']
         : ['MANA', 'BOON'];
     return (
         <View
-            style={[styles.trade, trade.finished && styles.tradeFinished]}
+            style={[styles.trade, trade.finished && !ink && styles.tradeFinished]}
             accessible
             accessibilityLabel={trade.a11yLabel}
             testID={`blacksmith-trade-${trade.verb}`}
         >
-            <FaceArt kind={from} color={HUE.dieHeart} size={STRIP_FACE} />
-            <Text style={[styles.arrow, ink?.ground.words]}>→</Text>
-            <FaceArt kind={to} color={HUE.dieHeart} size={STRIP_FACE} />
+            <View style={[styles.tradeFaces, trade.finished && ink && styles.tradeFinished]} testID={`blacksmith-trade-${trade.verb}-faces`}>
+                <FaceArt kind={from} color={HUE.dieHeart} size={STRIP_FACE} />
+                <Text style={[styles.arrow, ink?.ground.words]}>→</Text>
+                <FaceArt kind={to} color={HUE.dieHeart} size={STRIP_FACE} />
+            </View>
             <Text
                 style={[styles.price, trade.short && styles.priceShort, priceInk]}
                 testID={`blacksmith-trade-${trade.verb}-price`}
@@ -161,6 +164,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     trade: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     tradeFinished: { opacity: 0.4 },
+    tradeFaces: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     arrow: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, color: AXM.parchment },
     price: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 17, color: AXM.sulfur, marginLeft: 3 },
     priceShort: { color: AXM.blood },

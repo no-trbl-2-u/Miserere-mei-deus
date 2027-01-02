@@ -61,6 +61,7 @@ export function TitleScreen({ menu, startAtMenu = false }: TitleScreenProps) {
 
   const [phase, setPhase] = useState<'title' | 'menu'>(startAtMenu ? 'menu' : 'title');
   const [measuredWidth, setMeasuredWidth] = useState(0);
+  const [slabHeight, setSlabHeight] = useState(SLAB_HEIGHT);
   const frames = titleWordmarkFrames(layout, measuredWidth);
 
   const settled = startAtMenu || instant;
@@ -243,10 +244,10 @@ export function TitleScreen({ menu, startAtMenu = false }: TitleScreenProps) {
             </Animated.View>
           </Animated.View>
           <Animated.View
-            style={[styles.slabRow, { top: layout.wordmark.centerY - SLAB_HALF }, wordmarkStyle]}
+            style={[styles.slabRow, { top: layout.wordmark.centerY - slabHeight / 2 }, wordmarkStyle]}
             pointerEvents="none"
           >
-            <Animated.View style={slabStyle}>
+            <Animated.View style={slabStyle} onLayout={(e) => setSlabHeight(e.nativeEvent.layout.height)} testID="title-slab-box">
               <SlateWordmark wordmark={TITLE_COPY.wordmark} artWidth={plate.width} />
             </Animated.View>
           </Animated.View>
@@ -276,8 +277,8 @@ export function TitleScreen({ menu, startAtMenu = false }: TitleScreenProps) {
   );
 }
 
-/** Half the slab's height at its full size, so it rests centred on the wordmark's line. */
-const SLAB_HALF = 96;
+/** The slab's height at its full size, until its own layout says what it is. */
+const SLAB_HEIGHT = 192;
 
 const useStyles = makeStyles((AXM) => ({
   container: {

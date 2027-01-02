@@ -38,6 +38,10 @@ export interface ShopCarouselProps {
     count: number;
     index: number;
     onIndex: (next: number) => void;
+    /** Points kept clear above the wares, for a mark that stands above a card's top edge. */
+    headRoom?: number;
+    /** The least height of the ware on show, where its words need more than the picture's shape. */
+    least?: number;
     renderMain: (width: number, height: number) => React.ReactNode;
     renderPeek: (i: number, width: number, height: number) => React.ReactNode;
     counterText: string;
@@ -48,7 +52,7 @@ export interface ShopCarouselProps {
 }
 
 export function ShopCarousel({
-    count, index, onIndex, renderMain, renderPeek, counterText,
+    count, index, onIndex, renderMain, renderPeek, counterText, headRoom = 0, least = 0,
     testIDStage, testIDCounter, testIDPrev, testIDNext,
 }: ShopCarouselProps) {
     const styles = useStyles();
@@ -67,10 +71,10 @@ export function ShopCarousel({
     }), []);
 
     const mainW = Math.round(Math.max(MAIN_MIN_W, Math.min(MAIN_MAX_W, stageW * MAIN_SHARE)));
-    const mainH = Math.round(mainW * FACE_RATIO);
+    const mainH = Math.max(Math.round(mainW * FACE_RATIO), least);
     const peekW = Math.round(mainW * PEEK_SHARE);
     const peekH = Math.round(peekW * FACE_RATIO);
-    const peekTop = Math.round((mainH - peekH) / 2);
+    const peekTop = headRoom + Math.round((mainH - peekH) / 2);
     const onLayout = (e: LayoutChangeEvent) => {
         const w = Math.round(e.nativeEvent.layout.width);
         if (w > 0 && w !== stageW) setStageW(w);
@@ -79,7 +83,7 @@ export function ShopCarousel({
     return (
         <View>
             <View
-                style={[styles.stage, { height: mainH }]}
+                style={[styles.stage, { height: mainH + headRoom }]}
                 onLayout={onLayout}
                 testID={testIDStage}
                 {...pan.panHandlers}
@@ -106,7 +110,7 @@ export function ShopCarousel({
                         <View pointerEvents="none">{renderPeek(index + 1, peekW, peekH)}</View>
                     </Pressable>
                 )}
-                <View style={[styles.main, { width: mainW, height: mainH, left: Math.round((stageW - mainW) / 2) }]}>
+                <View style={[styles.main, { top: headRoom, width: mainW, height: mainH, left: Math.round((stageW - mainW) / 2) }]}>
                     {renderMain(mainW, mainH)}
                 </View>
             </View>
@@ -118,7 +122,8 @@ export function ShopCarousel({
 const useStyles = makeStyles((AXM) => ({
     stage: { width: '100%', overflow: 'hidden', marginTop: 8 },
     main: { position: 'absolute', top: 0, alignItems: 'center' },
-    peek: { position: 'absolute', opacity: 0.5, overflow: 'hidden' },
+    // No clip of its own: the stage clips, and a card's top mark stands above its face.
+    peek: { position: 'absolute', opacity: 0.5 },
     counter: {
         fontFamily: TYPE_ROLES.count.fontFamily,
         fontSize: 13,

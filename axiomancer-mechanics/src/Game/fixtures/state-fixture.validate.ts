@@ -157,6 +157,7 @@ export function problemsFor(raw: unknown): string[] {
         ...playerProblems(raw.player),
         ...worldProblems(raw.world),
         ...optional(raw.flags, isStringArray, 'flags', 'an array of strings'),
+        ...optional(raw.storyBeats, isStringArray, 'storyBeats', 'an array of strings'),
         ...optional(raw.questsCompleted, isStringArray, 'questsCompleted', 'an array of strings'),
         ...optional(
             raw.questsActive,

@@ -68,7 +68,7 @@ export default function CharacterScreen() {
   }, []);
   const page = measured ?? { width: window.width, height: window.height - (slate ? SLATE_DOCK_ROOM : DOCK_ROOM) - insets.bottom };
   const textScale = useSetting('textScale');
-  const layout = altarpieceLayout({ ...page, insetTop: insets.top, textScale, hasEffects: vm.showEffects });
+  const layout = altarpieceLayout({ ...page, insetTop: insets.top, textScale, hasEffects: vm.showEffects, slate });
   const scrolled = useRef(0);
   const onScrollY = useCallback((y: number) => { scrolled.current = y; }, []);
 

@@ -77,18 +77,20 @@ function ReplyConsequences({ choice }: { choice: EventChoice }) {
     // The errand a reply starts is told by the reply's own words, so its
     // quest-start chip is dropped.
     const visible = visibleConsequences(choice.consequences).filter((c) => c.kind !== 'quest-start');
+    // A refused reply's chips fade with its words.
+    const stoneInk = choice.enabled ? ink?.stone.words : ink?.stone.quiet;
     if (visible.length === 0) return null;
     const shown = visible.slice(0, 3);
     const overflow = visible.length - shown.length;
     return (
         <View style={styles.consequenceRow} testID={`dialogue-choice-${choice.id}-consequences`}>
             {shown.map((c, i) => (
-                <Text key={i} style={[styles.consequenceChip, ink && styles.consequenceChipSlate, ink?.stone.words]}>
+                <Text key={i} style={[styles.consequenceChip, ink && styles.consequenceChipSlate, stoneInk]}>
                     {consequenceLabel(c)}
                 </Text>
             ))}
             {overflow > 0 && (
-                <Text style={[styles.consequenceChip, ink && styles.consequenceChipSlate, ink?.stone.words]}>{`+${overflow} more`}</Text>
+                <Text style={[styles.consequenceChip, ink && styles.consequenceChipSlate, stoneInk]}>{`+${overflow} more`}</Text>
             )}
         </View>
     );

@@ -316,7 +316,8 @@ export const HazardCard = React.memo(function HazardCard({
             shadowOffset: { width: 0, height: dragging ? 10 : 4 },
             elevation: dragging ? 12 : 4,
             transform: dragging && !slate ? [{ scale: 1.05 }] : [],
-            opacity: card.dead ? 0.82 : 1,
+            // In slate a see-through face would show the stone rim behind it, so a dead card is veiled instead.
+            opacity: card.dead && !slate ? 0.82 : 1,
         },
     ];
     // In slate the card wears a stone frame round its own face, which keeps its size.
@@ -331,6 +332,7 @@ export const HazardCard = React.memo(function HazardCard({
             {card.rarity === 'rare' && (
                 <View pointerEvents="none" style={[StyleSheet.absoluteFillObject, { borderWidth: 4, borderColor: `${c.c}33` }]} />
             )}
+            {card.dead && slate && <View pointerEvents="none" style={[StyleSheet.absoluteFillObject, styles.deadVeil]} testID="hazard-card-dead-veil" />}
         </>
     );
 
@@ -509,6 +511,7 @@ export const HazardCard = React.memo(function HazardCard({
 });
 
 const styles = StyleSheet.create({
+    deadVeil: { backgroundColor: HUE.black, opacity: 0.18 },
     frame: {
         backgroundColor: CARD_PAPER,
         borderWidth: 1.5,
