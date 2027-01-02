@@ -48,7 +48,7 @@ export function SlateStatusCard({ name, level, hp, hpMax, mapName, onMapNamePres
     const pct = hpMax > 0 ? Math.max(0, Math.min(1, hp / hpMax)) : 0;
     const alarmed = pct <= 0.25;
     const words = (
-        <SlateText role="title" numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.6} testID="status-card-map-name">{mapName}</SlateText>
+        <SlateText role="title" size={24} numberOfLines={2} testID="status-card-map-name">{mapName}</SlateText>
     );
     return (
         <View style={styles.header} testID="status-card-slate">
