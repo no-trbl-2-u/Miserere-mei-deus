@@ -45,6 +45,9 @@ import Animated, {
 import Svg, { Circle, Defs, LinearGradient, Path, RadialGradient, Rect as SvgRect, Stop } from 'react-native-svg';
 
 import { HUE, TYPE_ROLES } from '@/theme/axm';
+import { useSlateOn, useTheme } from '@/theme/slate';
+import { SlateCardSlab } from '@/components/card/SlateCardSlab';
+import { artWindow, FACE_LINE, legibleInk } from '@/components/card/slate-face';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import type {
     CombatViewModel, CombatCardVM, CombatDieVM,
@@ -61,7 +64,7 @@ import { HourglassMark } from './EffectMarks';
 import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, struckDiscard, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
 import type { PaidPill } from '@/state/presenters/free-face.engine';
 import type { GlyphKeyword } from '@/state/presenters/keyword-glyph.engine';
-import { KeywordGlyph } from '@/components/keyword-glyphs';
+import { glyphColor, KeywordGlyph } from '@/components/keyword-glyphs';
 import { fitCardNameSize } from '@/components/combat/encounter/card-name-fit';
 import { useSetting, type CardTextMode } from '@/state/settings';
 // The ONE mobile source for the rarity band. The face never
@@ -2124,10 +2127,12 @@ function darkenHex(hex: string, f: number): string {
 }
 
 // The stance cube — a small isometric die that flags "this line costs a die",
-// tinted the card's stance colour.
-export function StanceCube({ color, size }: { color: string; size: number }) {
+// tinted the card's stance colour. `edge` rings it where the ground under it is
+// too close to its colour.
+export function StanceCube({ color, size, edge }: { color: string; size: number; edge?: string }) {
     return (
         <Svg width={size} height={size} viewBox="0 0 24 24">
+            {edge ? <Path d="M12 3 L21 8 V16 L12 21 L3 16 V8Z" fill={edge} stroke={edge} strokeWidth={3} strokeLinejoin="round" testID="stance-cube-edge" /> : null}
             <Path d="M12 3 L21 8 L12 13 L3 8Z" fill={color} />
             <Path d="M3 8 L12 13 L12 21 L3 16Z" fill={darkenHex(color, 0.68)} />
             <Path d="M21 8 L12 13 L12 21 L21 16Z" fill={darkenHex(color, 0.42)} />
@@ -2285,13 +2290,17 @@ export interface CardFaceChanged {
  * every keyword that has one. `rows` caps it (the small face); left out, it
  * wraps as far as it needs (the large face).
  */
-function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, changed, pills, struck }: {
+function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, changed, pills, struck, struckInk, changedPlate }: {
     line: string;
     mode: CardTextMode;
     size: number;
     ink: string;
-    /** Overrides each glyph's own colour. */
-    glyphInk?: string;
+    /** Overrides each glyph's own colour, for all of them or keyword by keyword. */
+    glyphInk?: string | ((keyword: GlyphKeyword) => string);
+    /** A struck cost's ink, where the tag's red cannot be read. */
+    struckInk?: string;
+    /** The ground a changed number takes, where its ink cannot be read on the face. */
+    changedPlate?: string;
     rows?: number;
     style: StyleProp<ViewStyle>;
     testID: string;
@@ -2319,7 +2328,9 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
         const runStyle = [
             caps ? styles.paidRunCaps : styles.paidRunSerif,
             { fontSize: size, lineHeight: rowH, color: lit ? changed.ink : ink },
+            lit && changedPlate ? { backgroundColor: changedPlate } : null,
             out ? styles.paidStruck : null,
+            out && struckInk ? { color: struckInk, textDecorationColor: struckInk } : null,
         ];
         const litId = lit ? 'combat-card-face-changed-number' : out ? 'combat-card-face-struck' : undefined;
         const boxes = (pills ?? []).filter((p) => p.start < cursor && p.end > start);
@@ -2353,8 +2364,8 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
         const out = !!struck && struck.start < cursor && struck.end > start;
         return (
             <View key={key} style={{ marginHorizontal: GLYPH_GAP }} testID="combat-card-face-glyph">
-                <KeywordGlyph keyword={keyword} size={Math.round(GLYPH_EM * size)} color={glyphInk} />
-                {out ? <View style={styles.paidStruckBar} testID="combat-card-face-struck" /> : null}
+                <KeywordGlyph keyword={keyword} size={Math.round(GLYPH_EM * size)} color={typeof glyphInk === 'function' ? glyphInk(keyword) : glyphInk} />
+                {out ? <View style={[styles.paidStruckBar, struckInk ? { backgroundColor: struckInk } : null]} testID="combat-card-face-struck" /> : null}
             </View>
         );
     };
@@ -2502,6 +2513,11 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     const paidPills = f.freeFace && 'pills' in f.freeFace ? f.freeFace.pills : undefined;
     // A Curse wears the Bone look: ink on bone, the painting in a dark window.
     const bone = card.cardType === 'curse';
+    // In the slate look every face but a Curse's is cut from the theme's stone.
+    const slate = useSlateOn();
+    const theme = useTheme();
+    const stone = slate && !bone;
+    const onStone = theme.inks.stone.words;
     // The card's own colour: the pill's ring and glyph match the frame.
     const cardInk = f.inert ? AXM.ash : (accent ?? band);
     // The ledger ink: the armed read tint, else parchment. The one armed
@@ -2509,8 +2525,14 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     // `AXM.bone` are both greys that read near-illegible as the PAID line's
     // body text (plain "DEAL 5" at 10px); neither may reach the words.
     const legibleAccent = accent && accent !== AXM.bone && accent !== HUE.stoneGrey ? accent : undefined;
-    const ledgerInk = bone ? HUE.curseInk : legibleAccent ?? AXM.parchment;
-    const glyphInk = bone ? HUE.curseInk : legibleAccent;
+    const ledgerInk = bone ? HUE.curseInk : stone ? onStone : legibleAccent ?? AXM.parchment;
+    const glyphInk = bone ? HUE.curseInk
+        : stone ? (keyword: GlyphKeyword) => legibleInk(glyphColor(keyword), onStone, theme.stone.face, 3)
+            : legibleAccent;
+    const struckInk = stone ? legibleInk(HUE.damageRed, onStone, theme.stone.face, 4.5) : undefined;
+    const changedPlate = stone ? CARD_FACE_BLACK : undefined;
+    const cubeEdge = stone ? HUE.badgeInk : undefined;
+    const art = artWindow(width);
     // Every face prints the whole PAID line. The small face wraps it to three rows
     // at 10pt (`paidLineFit` shrinks a line too long for that); the large face
     // prints it bigger and lets it wrap.
@@ -2545,7 +2567,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     const nameSize = plateNameSize(card.name, width, large, narrow, large ? rarLabel : '');
     return (
         <View style={[styles.faceOuter, bone && styles.boneGround, { width, height, shadowColor: accent ?? band }]}>
-            <View style={[styles.faceCard, bone && styles.boneGround, { borderColor: accent ?? (bone ? HUE.curseInk : band) }]} testID={bone ? 'combat-card-face-bone' : undefined}>
+            <View style={[styles.faceCard, bone && styles.boneGround, { borderColor: accent ?? (bone ? HUE.curseInk : band) }, stone && styles.stoneCard]} testID={bone ? 'combat-card-face-bone' : stone ? 'combat-card-face-slate' : undefined}>
                 {/* ① NAME BAND — horizontal blackletter on solid ink, one line, shrunk to fit.
                     A fanned card's name runs on under its right-hand neighbour;
                     the tap reads it whole. When the free pill sits over the
@@ -2556,12 +2578,14 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         styles.plateBand,
                         bone && styles.boneGround,
                         narrow && styles.plateBandNarrow,
+                        stone && styles.stoneRow,
                         { height: bandH },
                         hasPill ? { paddingTop: large ? FREE_PILL_BAND_PAD_LARGE : FREE_PILL_BAND_PAD } : null,
                     ]}
                     pointerEvents="none"
                     testID="combat-card-face-band"
                 >
+                    {stone ? <SlateCardSlab part="head" width={width} /> : null}
                     {/* The spacer carries the rarity WORD for a screen reader, so
                         a face that is NOT wrapped in a labelled pressable (the
                         staged card, the drag ghost) still announces it. Where
@@ -2576,7 +2600,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         testID="combat-card-face-rarity-a11y"
                     />
                     <Text
-                        style={[styles.plateName, large && styles.plateNameLarge, narrow && styles.plateNameNarrow, bone && styles.boneText, { fontSize: nameSize }]}
+                        style={[styles.plateName, large && styles.plateNameLarge, narrow && styles.plateNameNarrow, bone && styles.boneText, stone && { color: onStone }, { fontSize: nameSize }]}
                         numberOfLines={1}
                         allowFontScaling={false}
                         testID="combat-card-face-name"
@@ -2589,7 +2613,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         column on "UNCOMMON" would clip the name. */}
                     {large ? (
                         <Text
-                            style={[styles.plateRarityLabel, { color: bone ? HUE.curseInk : rarColor }]}
+                            style={[styles.plateRarityLabel, { color: bone ? HUE.curseInk : rarColor }, stone && styles.stoneRarity]}
                             numberOfLines={1}
                             allowFontScaling={false}
                             testID="combat-card-face-rarity"
@@ -2600,8 +2624,9 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                 </View>
                 {/* ② ART PLATE — seamless: no mat, no frame, no rules; no wash,
                     no scrim. Inert cards grey the plate. */}
-                <View style={[styles.plateArtWrap, bone && styles.boneWindow]} pointerEvents="none" testID="combat-card-face-art">
-                    <View style={styles.plateArtFrame} testID="combat-card-face-art-frame">
+                <View style={[styles.plateArtWrap, bone && styles.boneWindow, stone && { paddingHorizontal: art.side, paddingTop: art.top, paddingBottom: art.bottom }]} pointerEvents="none" testID="combat-card-face-art">
+                    {stone ? <SlateCardSlab part="art" width={width} /> : null}
+                    <View style={[styles.plateArtFrame, stone && styles.stoneArt]} testID="combat-card-face-art-frame">
                         <Image
                             accessible={false}
                             importantForAccessibility="no"
@@ -2616,8 +2641,12 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         <ArtEdgeFade edge="bottom" />
                         {f.typeTag && !f.isGlobal ? (
                             <View style={styles.typeTag} testID="combat-card-face-type-tag">
-                                <Text style={[styles.typeTagText, large && styles.typeTagTextLarge]} numberOfLines={1} allowFontScaling={false}>{f.typeTag}</Text>
+                                <Text style={[styles.typeTagText, large && styles.typeTagTextLarge, stone && { color: theme.inks.ground.words }]} numberOfLines={1} allowFontScaling={false}>{f.typeTag}</Text>
                             </View>
+                        ) : null}
+                        {/* On stone the foil line runs round the painting, where the window's black lets it read. */}
+                        {foil && stone ? (
+                            <FoilFrame width={width - 2 * (art.side + FACE_LINE)} height={height - bandH - ledgerH - art.top - art.bottom - 2 * FACE_LINE} />
                         ) : null}
                     </View>
                 </View>
@@ -2626,44 +2655,46 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                     needs. A Global's duration is not on the face. */}
                 {large ? (
                     <View
-                        style={[styles.plateLedger, styles.plateLedgerLarge, bone && styles.boneGround, { minHeight: ledgerH }]}
+                        style={[styles.plateLedger, styles.plateLedgerLarge, bone && styles.boneGround, stone && styles.stoneRow, { minHeight: ledgerH }]}
                         pointerEvents="none"
                         testID="combat-card-face-ledger"
                     >
+                        {stone ? <SlateCardSlab part="foot" width={width} /> : null}
                         <View style={styles.paidGroupLarge}>
                             {f.dieless ? null : (
                                 <View style={[styles.paidLead, { height: paidRowH }]} testID="combat-card-face-cube">
-                                    <StanceCube color={band} size={ledgerCube} />
+                                    <StanceCube color={band} size={ledgerCube} edge={cubeEdge} />
                                     <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>:</Text>
                                 </View>
                             )}
                             <View style={styles.paidColumn}>
-                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={glyphInk} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
+                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={glyphInk} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} struckInk={struckInk} changedPlate={changedPlate} />
                             </View>
                         </View>
                     </View>
                 ) : (
                     <View
-                        style={[styles.plateLedger, styles.plateLedgerSmall, bone && styles.boneGround, { height: ledgerH }]}
+                        style={[styles.plateLedger, styles.plateLedgerSmall, bone && styles.boneGround, stone && styles.stoneRow, { height: ledgerH }]}
                         pointerEvents="none"
                         testID="combat-card-face-ledger"
                     >
+                        {stone ? <SlateCardSlab part="foot" width={width} /> : null}
                         {/* The die leads the line: `<die>: <PAID line>`, the text beside it. */}
                         {f.dieless ? null : (
                             <View style={[styles.paidLead, styles.paidLeadSmall, { height: paidRowH }]} testID="combat-card-face-cube">
-                                <StanceCube color={band} size={ledgerCube} />
+                                <StanceCube color={band} size={ledgerCube} edge={cubeEdge} />
                                 <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>
                                     :
                                 </Text>
                             </View>
                         )}
-                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={glyphInk} rows={smallFit?.cap ?? PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} />
+                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={glyphInk} rows={smallFit?.cap ?? PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} struck={struck} struckInk={struckInk} changedPlate={changedPlate} />
                     </View>
                 )}
                 {children}
             </View>
-            {foil ? <FoilFrame width={width} height={height} /> : null}
-            {level > 0 ? <GoldCorners level={level} width={width} large={large} /> : null}
+            {foil && !stone ? <FoilFrame width={width} height={height} /> : null}
+            {level > 0 ? <GoldCorners level={level} width={width} large={large} edge={stone ? HUE.black : undefined} /> : null}
             {/* The free corner pill — a sibling of the frame, so the frame's
                 `overflow: hidden` cannot clip the half that straddles it. A
                 Global wears the GLOBAL plate in its place. */}
@@ -2746,6 +2777,8 @@ export const FanCard = React.memo(function FanCard({
     choice?: FanChoice | null;
 }) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const theme = useTheme();
     const uid = card.uid;
     const tag = choice ? null : stuck ?? cardTagText(card);
     // Raise above the neighbours while in flight — on the outer node, the one
@@ -2803,7 +2836,7 @@ export const FanCard = React.memo(function FanCard({
                             accessibilityLabel={choice.pickable ? DISCARD_PICK_COPY.pickA11y(card.name) : DISCARD_PICK_COPY.cannotA11y(card.name)}
                         >
                             <HandCard card={card} standing={false} grey={!choice.pickable} tag={null} />
-                            {choice.picked ? <View style={styles.cardPicked} pointerEvents="none" /> : null}
+                            {choice.picked ? <View style={[styles.cardPicked, slate && { borderColor: theme.gold.fill }]} pointerEvents="none" testID="combat-card-picked" /> : null}
                         </Pressable>
                     ) : <HandCard card={card} standing={standing} grey={stuck !== null} tag={tag} />}
                 </Animated.View>
@@ -2818,10 +2851,12 @@ export const FanCard = React.memo(function FanCard({
  */
 export function CardTag({ text }: { text: string | null }) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const theme = useTheme();
     if (!text) return null;
     return (
-        <View style={styles.cardTag} pointerEvents="none" testID="combat-card-tag">
-            <Text style={styles.cardTagText} allowFontScaling={false}>{text}</Text>
+        <View style={[styles.cardTag, slate && { backgroundColor: theme.bars.foe }]} pointerEvents="none" testID="combat-card-tag">
+            <Text style={[styles.cardTagText, slate && { color: theme.gold.ink }]} allowFontScaling={false}>{text}</Text>
         </View>
     );
 }
@@ -3055,6 +3090,13 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
         shadowOpacity: 0.5, shadowRadius: 6, shadowOffset: { width: 0, height: 3 }, elevation: 6,
     },
     faceCard: { flex: 1, borderWidth: 1.5, borderRadius: 4, backgroundColor: CARD_FACE_BLACK, overflow: 'hidden' },
+    // On stone the frame line is the stone's own, so its width is kept as padding;
+    // the rows are clear so the stone shows, and the painting keeps its black.
+    stoneCard: { borderWidth: 0, padding: FACE_LINE, backgroundColor: 'transparent' },
+    stoneRow: { backgroundColor: 'transparent' },
+    stoneArt: { backgroundColor: CARD_FACE_BLACK },
+    // The rarity word keeps its colour on a black chip of its own width.
+    stoneRarity: { marginLeft: 0, paddingHorizontal: 3, borderRadius: 3, backgroundColor: CARD_FACE_BLACK },
     // ① The name band — horizontal blackletter, fixed height for one line, no rule under it.
     plateBand: {
         flexDirection: 'row', alignItems: 'center', paddingHorizontal: 6, gap: 5,
