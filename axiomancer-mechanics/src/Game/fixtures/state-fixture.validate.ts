@@ -19,6 +19,7 @@ import { getCharacterDefinition } from '../../Character/roster';
 import { getEquipmentPieceById } from '../../Items/equipment.library';
 import { getRelicById } from '../../Items/relic.library';
 import { getMapDefinition, MapNotFoundError } from '../../World/map.registry';
+import { BOOTS_PAIR_IDS } from '../../World/boots';
 import { findQuestlineStep } from './quest-nodes';
 import type { ContinentName, MapName } from '../../World/map.library';
 import type { StateFixture } from './state-fixture.types';
@@ -127,6 +128,23 @@ function worldProblems(world: unknown): string[] {
     return [...nodeProblems, ...completedProblems, ...settledProblems];
 }
 
+const isBootsId = (v: unknown): boolean =>
+    v === 'own' || (typeof v === 'string' && (BOOTS_PAIR_IDS as readonly string[]).includes(v));
+
+function bootsProblems(raw: unknown): string[] {
+    if (raw === undefined) return [];
+    if (!isRecord(raw)) return ['boots: expected an object'];
+    return [
+        ...(isBootsId(raw.worn) ? [] : ["boots.worn: expected 'own' or a boots pair id"]),
+        ...(isRecord(raw.left) && Object.values(raw.left).every(isBootsId)
+            ? []
+            : ['boots.left: expected an object of boots ids keyed by node']),
+        ...(isStringArray(raw.used) ? [] : ['boots.used: expected an array of strings']),
+        ...optional(raw.unpaidWins, isFiniteNumber, 'boots.unpaidWins', 'a number'),
+        ...optional(raw.campOwed, v => typeof v === 'boolean', 'boots.campOwed', 'a boolean'),
+    ];
+}
+
 /** Every violation in `raw`, as `path: message` strings. Empty = valid. */
 export function problemsFor(raw: unknown): string[] {
     if (!isRecord(raw)) return ['fixture: expected an object'];
@@ -155,6 +173,7 @@ export function problemsFor(raw: unknown): string[] {
         ),
         ...optional(raw.arrive, v => typeof v === 'boolean', 'arrive', 'a boolean'),
         ...optional(raw.stagedEvent, v => isRecord(v) && typeof v.kind === 'string', 'stagedEvent', 'a map event payload'),
+        ...bootsProblems(raw.boots),
         ...optional(raw.stagedDialogue, v => isRecord(v) && typeof v.rootId === 'string' && isRecord(v.nodes), 'stagedDialogue', 'a dialogue tree'),
     ];
 }

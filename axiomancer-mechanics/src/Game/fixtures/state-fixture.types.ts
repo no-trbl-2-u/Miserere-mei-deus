@@ -19,6 +19,7 @@ import type { BaseStats } from '../../Character/types';
 import type { ContinentName, MapName } from '../../World/map.library';
 import type { MapEventPayload } from '../../World/MapEvents/types';
 import type { DialogueTree } from '../../NPCs/types';
+import type { BootsState } from '../../World/boots';
 
 /** Player overrides layered over the preset (or the new-game player). */
 export interface StateFixturePlayer {
@@ -135,4 +136,9 @@ export interface StateFixture {
      * reaches `/dialogue`. Mobile only; the CLI ignores it.
      */
     stagedDialogue?: DialogueTree;
+    /**
+     * The run's boots (`GameState.boots`): the pair worn, pairs left standing on
+     * nodes and once-a-map uses spent, so a deep link shows a screen in a pair.
+     */
+    boots?: BootsState;
 }
