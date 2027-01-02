@@ -22,6 +22,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { ConfirmSheet } from '@/components/menu/ConfirmSheet';
 import { SaveSlotRow } from '@/components/menu/SaveSlotRow';
+import { SlateHeader, SlateScreen } from '@/components/menu/SlateMenuParts';
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
 import { TITLE_ROUTE, leaveScreen } from '@/lib/leave-screen';
@@ -39,6 +40,7 @@ import { entryRoute } from '@/state/run-end';
 import { selectActiveTab } from '@/state/presenters/navigation.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 /** A pending destructive choice awaiting the sheet's answer. */
 type Pending = { kind: 'overwrite' | 'clear'; slot: SaveSlotId } | null;
@@ -95,17 +97,28 @@ export default function SaveSlotsScreen() {
         }
     }, [beginRun, clearSlot, pending]);
 
+    const slate = useSlateOn();
+    const Screen = slate ? SlateScreen : ScreenBg;
+    const title = mode === 'new' ? SAVE_SLOTS_COPY.titleNew : SAVE_SLOTS_COPY.titleLoad;
+    const subtitle = mode === 'new' ? SAVE_SLOTS_COPY.subtitleNew : SAVE_SLOTS_COPY.subtitleLoad;
+
     return (
-        <ScreenBg>
+        <Screen>
+            {slate ? (
+                <SlateHeader
+                    eyebrow={SAVE_SLOTS_COPY.eyebrow}
+                    title={title}
+                    subtitle={subtitle}
+                    closeLabel={SAVE_SLOTS_COPY.back}
+                    onClose={() => leaveScreen(router, TITLE_ROUTE)}
+                    closeTestID="saves-back"
+                />
+            ) : (
             <View style={styles.headerRow}>
                 <View style={styles.headerText}>
                     <SectionLabel color={AXM.bone}>{SAVE_SLOTS_COPY.eyebrow}</SectionLabel>
-                    <Text style={styles.title}>
-                        {mode === 'new' ? SAVE_SLOTS_COPY.titleNew : SAVE_SLOTS_COPY.titleLoad}
-                    </Text>
-                    <Text style={styles.subtitle}>
-                        {mode === 'new' ? SAVE_SLOTS_COPY.subtitleNew : SAVE_SLOTS_COPY.subtitleLoad}
-                    </Text>
+                    <Text style={styles.title}>{title}</Text>
+                    <Text style={styles.subtitle}>{subtitle}</Text>
                 </View>
                 <Pressable
                     style={styles.backBtn}
@@ -117,6 +130,7 @@ export default function SaveSlotsScreen() {
                     <Text style={styles.backLabel}>✕</Text>
                 </Pressable>
             </View>
+            )}
 
             <View style={styles.list} testID={`saves-${mode}`}>
                 {rows.map((row) => (
@@ -134,7 +148,7 @@ export default function SaveSlotsScreen() {
                 onCancel={() => setPending(null)}
                 testID="saves-confirm"
             />
-        </ScreenBg>
+        </Screen>
     );
 }
 

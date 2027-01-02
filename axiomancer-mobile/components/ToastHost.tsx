@@ -14,15 +14,18 @@
 import React, { useEffect, useRef } from 'react';
 import { View, Text } from 'react-native';
 
+import { SlatePanel, SlateText } from '@/components/slate';
 import { useGameEvents, useGameState, useGameStore } from '@/state/GameStoreProvider';
 import { selectInventoryToast } from '@/state/presenters/inventory-feedback.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 const TOAST_TTL_MS = 3000;
 
 export function ToastHost() {
     const styles = useStyles();
+    const slate = useSlateOn();
     const store = useGameStore();
     const toast = useGameState((s) => s.notifications?.toast ?? { text: null, id: 0 });
     const lastClearedIdRef = useRef<number>(toast.id);
@@ -76,15 +79,23 @@ export function ToastHost() {
             accessibilityLabel="Game notification"
             accessibilityRole="alert"
         >
-            <View style={styles.toast}>
-                <Text 
-                    style={styles.text}
-                    accessibilityRole="text"
-                    accessibilityLabel={`Notification: ${toast.text}`}
-                >
-                    {toast.text}
-                </Text>
-            </View>
+            {slate ? (
+                <SlatePanel piece="k2-tag" style={styles.slateToast} testID="toast-slate">
+                    <SlateText role="rules" size={14} accessibilityRole="text" accessibilityLabel={`Notification: ${toast.text}`}>
+                        {toast.text}
+                    </SlateText>
+                </SlatePanel>
+            ) : (
+                <View style={styles.toast}>
+                    <Text
+                        style={styles.text}
+                        accessibilityRole="text"
+                        accessibilityLabel={`Notification: ${toast.text}`}
+                    >
+                        {toast.text}
+                    </Text>
+                </View>
+            )}
         </View>
     );
 }
@@ -106,6 +117,7 @@ const useStyles = makeStyles((AXM) => ({
         zIndex: 100,
         elevation: 100,
     },
+    slateToast: { marginHorizontal: 12, paddingHorizontal: 18, paddingTop: 8, paddingBottom: 11 },
     toast: {
         paddingVertical: 6,
         paddingHorizontal: 12,

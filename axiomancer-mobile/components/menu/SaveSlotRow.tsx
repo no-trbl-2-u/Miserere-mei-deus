@@ -7,6 +7,10 @@
  * any non-empty slot. Confirmation for the destructive verbs is the SCREEN's
  * job (it owns the sheet); this row only reports the tap.
  *
+ * Under slate the row is a stone panel: the verb is a stone row (gold bar on
+ * the most recent save, which also gets a gold line under its numeral) and
+ * DELETE SAVE is underlined words.
+ *
  * Inputs: `row` (a `SaveSlotRowVM`), `onAction`, `onClear`.
  */
 
@@ -15,11 +19,13 @@ import { Pressable, Text, View } from 'react-native';
 
 import { VELLUM_INK, VELLUM_OXBLOOD } from '@/components/experience/KitBackdrop';
 import { KitPressable, KitSurface } from '@/components/experience/KitSurface';
-import { PLACE_PIECES, lookOf } from '@/components/experience/looks';
+import { PLACE_PIECES, lookOf, useLook } from '@/components/experience/looks';
+import { SlateNo, SlatePanel, SlateRow, SlateText } from '@/components/slate';
 import type { SaveSlotRowVM } from '@/state/presenters/main-menu.engine';
 import { SAVE_SLOTS_COPY } from '@/state/presenters/main-menu.engine';
 import { TYPE_ROLES } from '@/theme/axm';
-import { makeStyles } from '@/theme/runtime';
+import { makeStyles, useTextScale } from '@/theme/runtime';
+import { useTheme } from '@/theme/slate';
 
 /** The vellum row (N-01) and the vellum button (N-02) the slot rows wear. */
 const [ROW] = PLACE_PIECES['N-01'];
@@ -28,6 +34,8 @@ const WEAR_ROW = lookOf('N-01') !== 'normal';
 const WEAR_BUTTON = lookOf('N-02') !== 'normal';
 /** The row piece is drawn smaller than its default, so its side corners leave room for text on a phone. */
 const ROW_SCALE = 0.3;
+/** The least width the slate row's words take at the default text size. */
+const SLATE_WORDS_MIN = 105;
 
 export interface SaveSlotRowProps {
     row: SaveSlotRowVM;
@@ -39,6 +47,48 @@ export function SaveSlotRow({ row, onAction, onClear }: SaveSlotRowProps) {
     const styles = useStyles();
     const torn = row.status === 'unreadable';
     const hasAction = row.action !== 'none';
+    const slate = useLook('N-01') === 'slate';
+    const { gold } = useTheme();
+    const textScale = useTextScale();
+    if (slate) {
+        return (
+            <SlatePanel
+                style={styles.slateRow}
+                testID={`save-slot-${row.id}`}
+                accessibilityLabel={`Chronicle ${row.numeral}: ${row.detail}${row.stamp ? `, ${row.stamp}` : ''}`}
+            >
+                <View style={styles.slateNumeral} testID={`save-slot-${row.id}-numeral`}>
+                    <View style={[styles.slateUnderline, { borderBottomColor: row.mostRecent ? gold.fill : 'transparent' }]} testID={row.mostRecent ? `save-slot-${row.id}-recent` : undefined}>
+                        <SlateText role="bigNumber" size={24} tone="title">{row.numeral}</SlateText>
+                    </View>
+                </View>
+                {/* The words keep room for a place's name; where they cannot, the verbs drop below. */}
+                <View style={[styles.text, { minWidth: SLATE_WORDS_MIN * textScale }]}>
+                    <SlateText role={torn ? 'narration' : 'rules'} size={16} numberOfLines={3}>{row.detail}</SlateText>
+                    {row.stamp ? <SlateText role="count" tone="quiet">{row.stamp}</SlateText> : null}
+                </View>
+                <View style={styles.slateVerbs}>
+                    {hasAction ? (
+                        <SlateRow
+                            label={row.actionLabel}
+                            picked={row.action === 'load' && row.mostRecent}
+                            onPress={() => onAction(row)}
+                            accessibilityLabel={`${row.actionLabel} chronicle ${row.numeral}`}
+                            testID={`save-slot-${row.id}-action`}
+                        />
+                    ) : null}
+                    {row.clearable ? (
+                        <SlateNo
+                            label={SAVE_SLOTS_COPY.clearAction}
+                            onPress={() => onClear(row)}
+                            accessibilityLabel={`${SAVE_SLOTS_COPY.clearAction} chronicle ${row.numeral}`}
+                            testID={`save-slot-${row.id}-clear`}
+                        />
+                    ) : null}
+                </View>
+            </SlatePanel>
+        );
+    }
     return (
         <KitSurface
             wear={WEAR_ROW}
@@ -114,6 +164,10 @@ const useStyles = makeStyles((AXM) => ({
     rootKit: { paddingVertical: 16, paddingHorizontal: 34 },
     recent: { borderColor: AXM.sulfur },
     torn: { borderColor: AXM.blood, borderStyle: 'dashed' },
+    slateRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 10, paddingHorizontal: 18, paddingTop: 14, paddingBottom: 18 },
+    slateNumeral: { minWidth: 40, alignItems: 'center' },
+    slateUnderline: { borderBottomWidth: 3 },
+    slateVerbs: { width: 144, flexGrow: 1, gap: 2 },
     numeralBox: {
         width: 44,
         height: 48,
