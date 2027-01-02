@@ -188,10 +188,17 @@ describe('SCOUR: "Remove statuses from the caster equal to SCOUR."', () => {
         expect(stripped(lay(['df-inferno-3', 'df-storm-2'], 2).events)).toEqual(['INFERNO', 'STORM']);
     });
 
-    it('UNTRUE: SCOUR 9 leaves BLIZZARD and MERCY on the foe', () => {
+    it('SCOUR 9 takes BLIZZARD then MERCY off the foe', () => {
         const r = lay(['df-blizzard-3', 'df-mercy-3'], 9);
-        expect(stripped(r.events)).toEqual([]);
-        expect(r.state.program!.el.blizzard).toBe(3);
+        expect(stripped(r.events)).toEqual(['BLIZZARD', 'MERCY']);
+        expect(r.state.program!.el.blizzard).toBe(0);
+        expect(r.state.program!.mercy.total).toBe(0);
+        expect(r.state.program!.mercy.clock).toBe(0);
+    });
+
+    it('SCOUR 1 takes one of BLIZZARD and MERCY and leaves the other', () => {
+        const r = lay(['df-blizzard-3', 'df-mercy-3'], 1);
+        expect(stripped(r.events)).toEqual(['BLIZZARD']);
         expect(r.state.program!.mercy.total).toBe(3);
     });
 
@@ -204,11 +211,12 @@ describe('SCOUR: "Remove statuses from the caster equal to SCOUR."', () => {
         expect(one.state.program!.el.infFoe).toBeGreaterThan(0);
     });
 
-    it('UNTRUE: SCOUR 9 also leaves FROZEN on the foe', () => {
+    it('SCOUR takes FROZEN off the foe', () => {
         const s = round(cast(open([HIT(5), word({ enemyCleanse: 9 })]), 'df-blizzard-40').state).state;
         expect(s.program!.el.frozen).toBe(true);
         const r = resolveThreatPhase(s, rng);
-        expect(r.state.program!.el.frozen).toBe(true);
+        expect(stripped(r.events)).toContain('FROZEN');
+        expect(r.state.program!.el.frozen).toBe(false);
     });
 
     it('no live foe reaches the older threat cleanse that spares the last affliction', () => {

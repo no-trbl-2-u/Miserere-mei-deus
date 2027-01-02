@@ -39,6 +39,7 @@ import { lookupEffect, applyEffect } from '../Effects';
 import { applyDamage, heal, isDefeated } from './health';
 import { foeInferno, initElementState, weatherEvents } from './combat.elements';
 import { programRecordDamage } from './combat.card-program';
+import { clearMercy } from './combat.mercy';
 import { wordsOf } from './combat.enemy-words';
 import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
 import type {
@@ -137,7 +138,8 @@ export function enemyWordsAfterPlay(
 
 /**
  * SCOUR: strips up to `n` statuses off the foe, in a fixed order (its LEECH,
- * its INFERNO, its STORM, then its afflictions newest first). The last one
+ * its INFERNO, its STORM, then its afflictions newest first, then its
+ * BLIZZARD, its FROZEN and its MERCY). Each counts as one status; the last one
  * goes too. The INFERNO on you is yours, so it stays.
  */
 function scour(state: CombatEncounterState, n: number, events: CombatEvent[]): CombatEncounterState {
@@ -167,9 +169,31 @@ function scour(state: CombatEncounterState, n: number, events: CombatEvent[]): C
         }
         const afflictions = s.enemy.effects.filter(ae => lookupEffect(ae.effectId)?.type === 'debuff');
         const newest = afflictions[afflictions.length - 1];
-        if (!newest) break;
-        s = { ...s, enemy: { ...s.enemy, effects: s.enemy.effects.filter(ae => ae !== newest) } };
-        stripped.push(newest.effectId);
+        if (newest) {
+            s = { ...s, enemy: { ...s.enemy, effects: s.enemy.effects.filter(ae => ae !== newest) } };
+            stripped.push(newest.effectId);
+            continue;
+        }
+        if (l && el.blizzard > 0) {
+            const next = { ...el, blizzard: 0, upBlizzard: false };
+            events.push(...weatherEvents(el, next));
+            s = { ...s, program: { ...l, el: next } };
+            stripped.push('BLIZZARD');
+            continue;
+        }
+        if (l && el.frozen) {
+            const next = { ...el, frozen: false };
+            events.push(...weatherEvents(el, next));
+            s = { ...s, program: { ...l, el: next } };
+            stripped.push('FROZEN');
+            continue;
+        }
+        if (l && l.mercy.total > 0) {
+            s = { ...s, program: { ...l, mercy: clearMercy(l.mercy) } };
+            stripped.push('MERCY');
+            continue;
+        }
+        break;
     }
     if (stripped.length > 0) {
         events.push({ kind: 'enemy-word', word: 'scour', op: 'stripped', amount: stripped.length, stripped });
