@@ -30,7 +30,7 @@ import { BrassButton } from '@/components/experience/BrassButton';
 import { QuestBeads } from '@/components/quest/QuestBeads';
 import { QuestCard } from '@/components/quest/QuestCard';
 import { RelicRise } from '@/components/quest/QuestGiverScene';
-import { SlateGiverStage, SlateNameSlab, SlateQuestPanel } from '@/components/quest/SlateQuest';
+import { SLAB_OVERLAP, SlateGiverStage, SlateNameSlab, SlateQuestPanel } from '@/components/quest/SlateQuest';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
@@ -187,7 +187,7 @@ export default function QuestScreen() {
         ...vm.paid.itemNames,
     ]);
     const relic = vm.paid && vm.paid.itemNames.length > 0 && (
-        <View style={styles.relicRow} pointerEvents="none">
+        <View style={[styles.relicRow, ink && styles.relicSlate]} pointerEvents="none">
             <RelicRise
                 key={`${vm.paid.step}-${vm.paid.itemNames[0]}`}
                 itemId={vm.paid.itemIds?.[0] ?? null}
@@ -342,6 +342,8 @@ const useStyles = makeStyles((AXM) => ({
     columnSlate: { flexGrow: 1, width: '100%', maxWidth: QUEST_COLUMN_MAX_WIDTH, alignSelf: 'center' },
     lineSlate: { marginTop: 10, marginBottom: 10, paddingHorizontal: 8 },
     paidSlate: { textAlign: 'center', marginBottom: 6 },
+    // The name slab rides up over whatever stands above it: the risen relic keeps clear of it.
+    relicSlate: { marginBottom: SLAB_OVERLAP + 6 },
     footSlate: { width: '100%', maxWidth: QUEST_COLUMN_MAX_WIDTH, alignSelf: 'center', paddingHorizontal: 14, paddingBottom: 10 },
     buttonYes: { flex: 1.9 },
     buttons: { flexDirection: 'row', gap: 10 },

@@ -23,7 +23,7 @@ const SLAB_TILT = '-2.5deg';
 /** How far the giver's head stands above the stone's top edge, in points. */
 export const HEAD_ROOM = 22;
 /** The least the giver's stage may be, in points; it takes what the screen has spare. */
-export const STAGE_MIN_HEIGHT = 230;
+export const STAGE_MIN_HEIGHT = 175;
 /** How far the slab rides up over the giver's feet, in points. */
 export const SLAB_OVERLAP = 30;
 
@@ -139,14 +139,14 @@ const styles = StyleSheet.create({
         marginTop: -SLAB_OVERLAP, marginHorizontal: -26, paddingLeft: 48, paddingRight: 40, paddingTop: 14, paddingBottom: 20,
         transform: [{ rotate: SLAB_TILT }], zIndex: 1,
     },
-    panel: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 22 },
+    panel: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingHorizontal: 24, paddingTop: 16, paddingBottom: 22 },
     words: { flex: 1 },
     nameRow: { flexDirection: 'row', alignItems: 'center' },
     name: { flexShrink: 1 },
     mark: { width: 9, height: 9, borderRadius: 5, marginLeft: 8 },
     objective: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 10, marginTop: 4 },
     ask: { flex: 1 },
-    pay: { width: 92, alignItems: 'center', gap: 6, paddingTop: 2 },
+    pay: { width: 92, alignItems: 'center', gap: 6, paddingTop: 4 },
     payRule: { alignSelf: 'stretch', height: 2 },
     item: { alignItems: 'center', gap: 2 },
     centre: { textAlign: 'center' },
