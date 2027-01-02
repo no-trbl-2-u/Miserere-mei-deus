@@ -4,7 +4,7 @@
  * SURGE (bottom) row. Four render modes:
  *
  *  hand   — compact, docked in the fan (90×136)
- *  play   — staged in the play area, shrunk (70×112)
+ *  play   — staged in the play area, shrunk (74×122)
  *  detail — the tap-to-read view (234×330)
  *  offer  — rewards-modal pick (96 wide)
  *
