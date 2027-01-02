@@ -116,7 +116,7 @@ function StatPair({
             style={{ flexDirection: 'row', alignItems: 'center', gap: 2, opacity: val === 0 ? 0.3 : 1 }}
         >
             <ProgGlyph kind={kind} size={size} color={TYPE_INK[kind]} />
-            <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: size + 4, lineHeight: size + 5, color: val < 0 ? COST_INK : TYPE_INK[kind] }}>
+            <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: size + 4, lineHeight: size + 4, color: val < 0 ? COST_INK : TYPE_INK[kind] }}>
                 {hazardSignedNumber(val)}
             </Text>
         </View>
@@ -128,8 +128,44 @@ function StatPair({
     );
 }
 
-/** A FREE/MANA row used by hand + play modes. Hybrid cards (purple/gold)
- *  show BOTH their numbers and a compact utility tag. */
+/** The card widths, and what the frame's borders and padding take from one. */
+export const HAND_W = 90;
+export const PLAY_W = 70 + 4;
+export const OFFER_W = 96;
+export const CARD_SIDES = 3 + 8;
+/** What the rows box's borders and a row's padding take from the width inside the frame. */
+const ROWS_BORDERS = 2;
+
+/** A FREE/MANA row: its stat mark and size, and the width it has to draw in. */
+export const ROW_FIT = {
+    hand: { stat: 12, gap: 4, pad: 4, free: 10, socket: 13, room: HAND_W - CARD_SIDES - ROWS_BORDERS - 2 * 4 },
+    play: { stat: 10, gap: 3, pad: 2, free: 10, socket: 13, room: PLAY_W - CARD_SIDES - ROWS_BORDERS - 2 * 2 },
+} as const;
+
+/** How wide `text` draws in the chip face at `size` points. */
+export function chipWidth(text: string, size: number): number {
+    return [...text].reduce((sum, ch) => sum + effectGlyphEm(ch), 0) * size;
+}
+
+/** How wide a `StatPair` of these numbers draws: each mark, 2 px, its number, and the gap between. */
+export function statPairWidth(force: number, escape: number, size: number, gap: number): number {
+    return [force, escape].reduce((sum, n) => sum + size + 2 + chipWidth(hazardSignedNumber(n), size + 4), gap);
+}
+
+/** The least a staged card's utility line is set at. */
+const PLAY_EFFECT_FLOOR = 9;
+const PLAY_EFFECT_SIZE = 10;
+
+/** Staged-card utility line size, shared by both rows: the longest fits on one line. */
+export function playEffectFontSize(...labels: (string | null)[]): number {
+    const sizes = labels.filter((l): l is string => l !== null && l !== '')
+        .map((label) => Math.floor((ROW_FIT.play.room / chipWidth(label, 1)) * 2) / 2);
+    return Math.max(PLAY_EFFECT_FLOOR, Math.min(PLAY_EFFECT_SIZE, ...sizes));
+}
+
+/** A FREE/MANA row used by hand + play modes. The half's mark (FREE, or the die's
+ *  socket) stands on its own line above the numbers: beside them it ran off the card.
+ *  Hybrid cards (purple/gold) show BOTH their numbers and a compact utility tag. */
 function Row({
     card,
     bottom,
@@ -143,37 +179,37 @@ function Row({
     const powered = card.poweredByDieId !== null;
     const active = bottom ? powered : !powered;
     const effectLabel = bottom ? card.poweredEffectLabel : card.freeEffectLabel;
-    const effectSize = compact ? 12 : handEffectFontSize(card.freeEffectLabel, card.poweredEffectLabel);
+    const fit = compact ? ROW_FIT.play : ROW_FIT.hand;
+    const effectSize = (compact ? playEffectFontSize : handEffectFontSize)(card.freeEffectLabel, card.poweredEffectLabel);
     return (
         <View
             style={{
-                paddingVertical: compact ? 2 : 3,
-                paddingHorizontal: compact ? 4 : 6,
+                alignItems: 'center',
+                paddingVertical: 1,
+                paddingHorizontal: fit.pad,
                 backgroundColor: bottom ? `${c.c}22` : 'rgba(255,255,255,0.07)',
                 borderTopWidth: bottom ? 1 : 0,
                 borderTopColor: `${c.c}77`,
                 opacity: active ? 1 : 0.5,
             }}
         >
-            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 4 }}>
-                <StatPair
-                    force={bottom ? card.powered.force : card.free.force}
-                    escape={bottom ? card.powered.escape : card.free.escape}
-                    size={compact ? 10 : 12}
-                    gap={compact ? 5 : 8}
-                />
-                {bottom ? (
-                    <ManaSocket kind={card.kind} filled={powered} size={compact ? 15 : 17} pulse={!powered && card.dieAvailable} />
-                ) : (
-                    <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: compact ? 12 : 13, letterSpacing: 1, color: CARD_INK2 }}>FREE</Text>
-                )}
-            </View>
+            {bottom ? (
+                <ManaSocket kind={card.kind} filled={powered} size={fit.socket} pulse={!powered && card.dieAvailable} />
+            ) : (
+                <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: fit.free, lineHeight: fit.free, color: CARD_INK2 }}>FREE</Text>
+            )}
+            <StatPair
+                force={bottom ? card.powered.force : card.free.force}
+                escape={bottom ? card.powered.escape : card.free.escape}
+                size={fit.stat}
+                gap={fit.gap}
+            />
             {card.utility && effectLabel !== null && (
                 <Text
                     numberOfLines={1}
-                    style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: effectSize, letterSpacing: EFFECT_SPACING, color: bottom ? c.dark : CARD_INK, marginTop: 1 }}
+                    style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: effectSize, lineHeight: compact ? 11 : 14, letterSpacing: EFFECT_SPACING, color: bottom ? c.dark : CARD_INK }}
                 >
-                    {compact ? `⬡ ${effectLabel}` : effectLabel}
+                    {effectLabel}
                 </Text>
             )}
         </View>
@@ -189,7 +225,7 @@ const PIP_CLEAR = 9;
 
 const HAND_NAME_SIZE = 14;
 /** Hand-mode text width: the 90px card less its 1.5px borders and 4px padding. */
-const HAND_TEXT_W = 90 - 3 - 8;
+const HAND_TEXT_W = 90 - 3 - 8; // `HAND_W` less `CARD_SIDES`
 /** The name's letter spacing (`styles.name`). */
 const NAME_SPACING = 0;
 /** Hand-mode name size. A name wraps at its spaces, but a word cannot break, so a
@@ -197,9 +233,13 @@ const NAME_SPACING = 0;
  *  name until it fits ("CLIFFRUNN / ER", "BALAN" under the next card). Computed, not
  *  `adjustsFontSizeToFit`, which react-native-web ignores. */
 export function handNameFontSize(name: string, nameInset = 0): number {
-    const room = HAND_TEXT_W - PIP_CLEAR - Math.max(PIP_CLEAR, nameInset);
+    return wordFitSize(name, HAND_TEXT_W - PIP_CLEAR - Math.max(PIP_CLEAR, nameInset), HAND_NAME_SIZE);
+}
+
+/** The largest whole size up to `max` at which every word of `name` fits `room`. */
+export function wordFitSize(name: string, room: number, max: number): number {
     const sizes = name.trim().split(/\s+/).map((word) => Math.floor((room - word.length * NAME_SPACING) / cardNameWidth(word, 1)));
-    return Math.min(HAND_NAME_SIZE, ...sizes);
+    return Math.min(max, ...sizes);
 }
 
 const HAND_EFFECT_SIZE = 13;
@@ -230,11 +270,16 @@ export function handEffectFontSize(...labels: (string | null)[]): number {
  *  section prints it on its own line, so the card grows by two of them. */
 export const DETAIL_EFFECT_LINE_H = 19;
 
-/** Hand-mode medallion size. A utility card prints an effect line under each stat row,
- *  two lines the 136px frame cannot fit beside a 30px medallion, so its medallion shrinks
- *  to the play-mode size and the paid row's effect line stays inside the frame. */
+/** Hand- and play-mode medallion size. A utility card prints an effect line under each
+ *  stat row, and the frame cannot hold a medallion beside them, so it wears none: its
+ *  colour is on the border, the stripe and the socket. */
 export function handArtSize(utility: boolean): number {
-    return utility ? 20 : 30;
+    return utility ? 0 : 26;
+}
+
+/** The staged card's medallion, by the same rule. */
+export function playArtSize(utility: boolean): number {
+    return utility ? 0 : 18;
 }
 
 export const HazardCard = React.memo(function HazardCard({
@@ -253,8 +298,8 @@ export const HazardCard = React.memo(function HazardCard({
     const rar = RARITY_UI[card.rarity];
     const powered = card.poweredByDieId !== null;
     const powerLabel = DIE[card.kind].label;
-    const W = mode === 'detail' ? 234 : mode === 'play' ? 70 : mode === 'offer' ? 96 : 90;
-    const H = mode === 'detail' ? 330 + (card.utility ? 2 * DETAIL_EFFECT_LINE_H : 0) : mode === 'play' ? 112 : mode === 'offer' ? 132 : 136;
+    const W = mode === 'detail' ? 234 : mode === 'play' ? PLAY_W : mode === 'offer' ? OFFER_W : HAND_W;
+    const H = mode === 'detail' ? 330 + (card.utility ? 2 * DETAIL_EFFECT_LINE_H : 0) : mode === 'play' ? 122 : mode === 'offer' ? 132 : 136;
 
     const frame = [
         styles.frame,
@@ -287,10 +332,12 @@ export const HazardCard = React.memo(function HazardCard({
         return (
             <View style={frame}>
                 {overlays}
-                <Text numberOfLines={2} style={[styles.name, { fontSize: 14, lineHeight: 15, minHeight: 30 }]}>{card.name}</Text>
-                <View style={{ alignItems: 'center', marginVertical: 2 }}>
-                    <CardArt kind={card.kind} size={20} />
-                </View>
+                <Text numberOfLines={2} style={[styles.name, { fontSize: wordFitSize(card.name, PLAY_W - CARD_SIDES, 14), lineHeight: 15, minHeight: 30 }]}>{card.name}</Text>
+                {playArtSize(card.utility) > 0 && (
+                    <View style={{ alignItems: 'center' }}>
+                        <CardArt kind={card.kind} size={playArtSize(card.utility)} />
+                    </View>
+                )}
                 <View style={[styles.rowsBox]}>
                     <Row card={card} compact />
                     <Row card={card} bottom compact />
@@ -413,17 +460,17 @@ export const HazardCard = React.memo(function HazardCard({
     if (mode === 'offer') {
         return (
             <View style={[frame, { paddingBottom: 6 }]}>
-                <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 1.5, color: HUE.badgeInk, backgroundColor: rar.c, textAlign: 'center', paddingVertical: 2 }}>
+                <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, letterSpacing: 1.5, lineHeight: 15, color: HUE.badgeInk, backgroundColor: rar.c, textAlign: 'center', paddingVertical: 2 }}>
                     {rar.label}
                 </Text>
                 <View pointerEvents="none" style={[StyleSheet.absoluteFillObject, { backgroundColor: `${c.c}1c` }]} />
-                <Text numberOfLines={2} style={[styles.name, { fontSize: 16, lineHeight: 18, minHeight: 36, paddingTop: 4 }]}>{card.name}</Text>
-                <View style={{ alignItems: 'center', marginVertical: 4 }}>
-                    <CardArt kind={card.kind} size={42} />
+                <Text numberOfLines={2} style={[styles.name, { fontSize: wordFitSize(card.name, OFFER_W - CARD_SIDES, 16), lineHeight: 18, minHeight: 36, paddingTop: 4 }]}>{card.name}</Text>
+                <View style={{ alignItems: 'center', marginVertical: 2 }}>
+                    <CardArt kind={card.kind} size={36} />
                 </View>
                 <View style={{ alignItems: 'center', paddingBottom: 2 }}>
                     {card.utility ? (
-                        <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, letterSpacing: 0.6, color: c.dark }}>{card.freeEffectLabel}</Text>
+                        <Text style={{ fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 14, lineHeight: 16, letterSpacing: 0.6, color: c.dark }}>{card.freeEffectLabel}</Text>
                     ) : (
                         <StatPair force={card.powered.force} escape={card.powered.escape} size={11} />
                     )}
@@ -436,10 +483,12 @@ export const HazardCard = React.memo(function HazardCard({
     return (
         <View style={frame}>
             {overlays}
-            <Text numberOfLines={3} style={[styles.name, { fontSize: handNameFontSize(card.name, nameInset), minHeight: 28, paddingHorizontal: PIP_CLEAR, paddingRight: Math.max(PIP_CLEAR, nameInset) }]}>{card.name}</Text>
-            <View style={{ alignItems: 'center', marginVertical: card.utility ? 1 : 3 }}>
-                <CardArt kind={card.kind} size={handArtSize(card.utility)} />
-            </View>
+            <Text numberOfLines={3} style={[styles.name, { fontSize: handNameFontSize(card.name, nameInset), lineHeight: 15, minHeight: 30, paddingHorizontal: PIP_CLEAR, paddingRight: Math.max(PIP_CLEAR, nameInset) }]}>{card.name}</Text>
+            {handArtSize(card.utility) > 0 && (
+                <View style={{ alignItems: 'center', marginVertical: 1 }}>
+                    <CardArt kind={card.kind} size={handArtSize(card.utility)} />
+                </View>
+            )}
             <View style={styles.rowsBox}>
                 <Row card={card} />
                 <Row card={card} bottom />

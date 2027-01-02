@@ -1,7 +1,7 @@
 import React from 'react';
 import { StyleSheet } from 'react-native';
 import { render, fireEvent } from '@testing-library/react-native';
-import { CURRENT_NODE_SIZE, ExplorationNode, NODE_MIN_SCREEN, NODE_SIZE, nodeCounterScale } from '../ExplorationNode';
+import { CURRENT_NODE_SIZE, ExplorationNode, NODE_LABEL_W, NODE_MIN_SCREEN, NODE_SIZE, nodeCounterScale } from '../ExplorationNode';
 import { MapCameraContext } from '../mapSheetContext';
 import { canvasSizeOf, minScaleFor } from '../MapCanvas';
 import { ALL_MAP_LAYOUTS } from '@/state/exploration-maps';
@@ -64,6 +64,15 @@ describe('ExplorationNode', () => {
         );
 
         expect(getByText('Test Node')).toBeDefined();
+    });
+
+    it('gives the label room wider than the node, taking no touches', () => {
+        const { getByTestId } = render(<ExplorationNode node={mockNode} onNodePress={mockOnNodePress} isSelected={true} />);
+        const room = getByTestId('node-node-1-label');
+        expect(StyleSheet.flatten(room.props.style).width).toBe(NODE_LABEL_W);
+        expect(NODE_LABEL_W).toBeGreaterThan(NODE_SIZE * 3);
+        expect(room.props.pointerEvents).toBe('none');
+        expect(StyleSheet.flatten(getByTestId('node-node-1').props.style).width).toBe(NODE_SIZE);
     });
 
     it('does not show the label when not selected', () => {

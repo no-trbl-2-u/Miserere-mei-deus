@@ -18,7 +18,7 @@ import { HZ, routeAccent } from './palette';
 /** The strip's full height, and the least height that holds both its lines, then its title alone. */
 const SCENE_H = 64;
 export const SCENE_BOTH_H = 44;
-export const SCENE_TITLE_H = 26;
+export const SCENE_TITLE_H = 20;
 
 export function HazardHeader({ vm }: { vm: HazardViewModel }) {
     const AXM = usePalette();
@@ -49,7 +49,7 @@ export function HazardHeader({ vm }: { vm: HazardViewModel }) {
                 <Cracks seed={7} opacity={0.6} />
                 {/* A line that no longer fits whole is left out, never cut in half. */}
                 {/* A strip too short for the title face takes the smaller title before the line is left out. */}
-                {sceneHeight >= SCENE_TITLE_H ? (
+                {sceneHeight >= (styles.sceneTitleSmall.lineHeight as number) ? (
                     <Text style={[styles.sceneTitle, sceneHeight < (styles.sceneTitle.lineHeight as number) && styles.sceneTitleSmall]} numberOfLines={1}>{vm.boardHeadline}</Text>
                 ) : null}
                 {sceneHeight >= Math.max(SCENE_BOTH_H, (styles.sceneTitle.lineHeight as number) + (styles.sceneNote.lineHeight as number)) ? <Text style={styles.sceneNote} numberOfLines={1}>— {vm.boardNote}</Text> : null}
@@ -64,15 +64,15 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'space-between',
         paddingHorizontal: 12,
-        paddingTop: 8,
-        paddingBottom: 9,
+        paddingTop: 6,
+        paddingBottom: 6,
         borderBottomWidth: 1,
         borderBottomColor: AXM.ash,
     },
     headerTitle: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 19, lineHeight: 20, color: AXM.parchment},
-    headerSubtitle: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, marginTop: 2 },
-    routeBadge: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bg, paddingHorizontal: 5, paddingVertical: 1, overflow: 'hidden' },
-    roundLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
+    headerSubtitle: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, marginTop: 1, lineHeight: 16 },
+    routeBadge: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bg, paddingHorizontal: 5, paddingVertical: 1, overflow: 'hidden', lineHeight: 16 },
+    roundLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, lineHeight: 17 },
     scene: { flexBasis: SCENE_H, flexGrow: 0, flexShrink: 1000, minHeight: 0, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: AXM.ash, backgroundColor: HZ.stone, alignItems: 'center', justifyContent: 'center' },
     sceneTitleSmall: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 17, lineHeight: 20 },
     sceneTitle: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 23, lineHeight: 26, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing, textShadowColor: HUE.black, textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },

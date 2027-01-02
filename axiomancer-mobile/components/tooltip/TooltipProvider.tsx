@@ -88,8 +88,10 @@ interface ActiveTooltip {
     body: string;
     footnote?: string;
     accent?: TooltipAccent;
-    left: number;
-    top: number;
+    /** The anchor as measured, in window points. */
+    x: number;
+    y: number;
+    h: number;
     anchorKey: string;
 }
 
@@ -130,20 +132,15 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
     }, [clearTimer]);
 
     const positionTooltip = useCallback(
-        (x: number, y: number, h: number): { left: number; top: number } => {
+        (x: number, y: number, h: number, height: number): { left: number; top: number } => {
             const dims = windowSize ?? Dimensions.get('window');
             const flipBelow = y < TOP_FLIP_THRESHOLD;
-            let top = flipBelow
-                ? y + h + ANCHOR_GAP
-                : y - TOOLTIP_ESTIMATED_HEIGHT - ANCHOR_GAP;
-            // Re-flip back above if the below position would bleed
-            // off the bottom edge.
-            if (
-                flipBelow &&
-                top + TOOLTIP_ESTIMATED_HEIGHT > dims.height - BOTTOM_FLIP_PADDING
-            ) {
-                top = y - TOOLTIP_ESTIMATED_HEIGHT - ANCHOR_GAP;
-            }
+            const below = y + h + ANCHOR_GAP;
+            const above = y - height - ANCHOR_GAP;
+            const fitsBelow = below + height <= dims.height - BOTTOM_FLIP_PADDING;
+            // Below a high anchor unless it would bleed off the bottom; below
+            // any anchor whose tooltip is too tall to stand above it.
+            let top = (flipBelow && fitsBelow) || (above < EDGE_MARGIN && fitsBelow) ? below : above;
             // Clamp top to the safe vertical band.
             if (top < EDGE_MARGIN) top = EDGE_MARGIN;
 
@@ -200,7 +197,6 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
                     return;
                 }
 
-                const { left, top } = positionTooltip(x, y, h);
                 clearTimer();
                 activeKeyRef.current = anchorKey;
                 pinnedRef.current = pinned;
@@ -209,8 +205,9 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
                     body: content.body,
                     footnote: content.footnote,
                     accent: content.accent,
-                    left,
-                    top,
+                    x,
+                    y,
+                    h,
                     anchorKey,
                 });
                 if (!pinned) {
@@ -222,8 +219,14 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
 
             ref.measureInWindow((x, y, w, h) => measure(x, y, w, h, false));
         },
-        [store, hide, positionTooltip, clearTimer],
+        [store, hide, clearTimer],
     );
+
+    // Placed by the panel's own height once it is laid out; the estimate holds
+    // for the first frame.
+    const [measured, setMeasured] = useState<{ key: string; height: number } | null>(null);
+    const height = active && measured?.key === active.anchorKey ? measured.height : TOOLTIP_ESTIMATED_HEIGHT;
+    const place = active ? positionTooltip(active.x, active.y, active.h, height) : null;
 
     useEffect(() => {
         return () => {
@@ -236,7 +239,7 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
     return (
         <TooltipContext.Provider value={value}>
             {children}
-            {active ? (
+            {active && place ? (
                 <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
                     <Pressable
                         style={StyleSheet.absoluteFill}
@@ -250,8 +253,9 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
                         body={active.body}
                         footnote={active.footnote}
                         accent={active.accent}
-                        left={active.left}
-                        top={active.top}
+                        left={place.left}
+                        top={place.top}
+                        onHeight={(next) => setMeasured({ key: active.anchorKey, height: next })}
                     />
                 </View>
             ) : null}

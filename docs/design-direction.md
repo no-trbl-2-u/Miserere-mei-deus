@@ -37,9 +37,9 @@ where it comes from in the code today and what replaces it.
 |---|---|---|
 | Near-black warm brown background | The default theme `ashen-gold` in `axiomancer-mobile/theme/palette.ts`: `bg #0b0a09`, `panelBg #15110c`, `dockBg #100c08` | The art's own grounds: the void black the portraits and enemies stand on, the neutral grey of the Doré plates, or the vellum page. None of the art sits on brown-black (see "What the art does"). |
 | Muted gold accent on everything | `sulfur #dcb04a` on labels, borders, numbers and selected states | One accent per screen, on its one bold element (part 3), drawn from the hue of the figure the screen is about. Brass stays where T's kit put it, as a material, not as a text colour. |
-| Gothic or blackletter titles | `FONTS.gothic`, Pirata One, about 181 uses | T's font ballot retires Pirata One. Titles go to Uncial Antiqua, an uncial (a rounded early-manuscript hand), set in mixed case and never tracked. |
-| Condensed ALL-CAPS buttons | `FONTS.sans`, Bebas Neue, about 243 uses, nearly always capitals with 1 to 2 points of letter spacing | Buttons in Uncial Antiqua, title case, normal width, no added tracking. Hierarchy comes from size and the kit piece behind the word, not from capitals. |
-| Tiny letter-spaced mono labels | `FONTS.mono`, JetBrains Mono, about 220 uses, mostly labels and numbers | Small labels in Marcellus SC (true small capitals, at 12 pt or larger); big numbers in Spectral, small counts in Grenze. Monospace stays only in debug. |
+| Gothic or blackletter titles | `FONTS.gothic`, Pirata One, about 181 uses | Pirata One is retired. Titles are Grenze Gotisch (spec 349), at 20 pt or more and never tracked. |
+| Condensed ALL-CAPS buttons | `FONTS.sans`, Bebas Neue, about 243 uses, nearly always capitals with 1 to 2 points of letter spacing | Buttons in Grenze semibold, normal width, little or no added tracking. Hierarchy comes from size and the kit piece behind the word. |
+| Tiny letter-spaced mono labels | `FONTS.mono`, JetBrains Mono, about 220 uses, mostly labels and numbers | Small labels in Grenze semibold and numbers in Grenze, 13 pt or more. Monospace stays only in debug. |
 
 Counts are from spec 156's read of origin/main on 2026-11-06.
 
@@ -318,31 +318,33 @@ T's own pieces (`experience/provenance.json`: owner-supplied, T).
 
 ### Type
 
-T's ballot picks (`plan/ballots/fonts.md`, voted 2026-11-06), with how to
-set each so it does not fall back into the tells. Spec 156.2 builds the roles;
-this is how to use them.
+Two faces (spec 349): Grenze Gotisch bold for titles, and Grenze (regular,
+semibold, bold) for everything else. `axiomancer-mobile/theme/axm.ts` holds
+the sizes; this is how to use the roles. Grenze Gotisch is never set under
+20 pt (a title stepped below it takes `smallTitle`), and no role but the card
+rules is under 13 pt.
 
 | Role | Face | Set it like this |
 |---|---|---|
-| title (screen titles, place names) | Uncial Antiqua | Mixed case, no tracking. Large; the screen's title may be its bold thing. An uncial is a rounded manuscript hand, not blackletter. |
-| eyebrow (small labels above titles) | Marcellus SC | True small capitals, 12 pt or more, at most a little tracking. Replaces the mono and Bebas eyebrows. |
-| sectionHead | MedievalSharp | Mixed case, no tracking. |
-| narration (omens) | Eagle Lake | Sentence case, generous line height, with margins. A drop capital may open a long omen (part 5). |
-| spoken (dialogue line) | Eagle Lake | As narration. |
-| rules | Rosarivo | Sentence case, book-like line length. |
-| button | Uncial Antiqua | Title case, no tracking, normal width. Only the screen's one primary action looks primary. |
-| chip (chips, tabs, tags) | Uncial Antiqua | Title case, small, no tracking. |
-| mapName | Uncial Antiqua | Mixed case. |
-| bigNumber | Spectral | Old-style or lining by context; never monospace. |
+| title (screen titles, place names, the wordmark) | Grenze Gotisch | Large; the screen's title may be its bold thing. |
+| smallTitle (a title under 20 pt) | Grenze bold | Names in rows and panels. |
+| eyebrow (small labels above titles) | Grenze semibold | At most a little tracking. |
+| sectionHead | Grenze Gotisch | Mixed case, no tracking. |
+| narration (omens) | Grenze | Sentence case, generous line height, with margins. A drop capital may open a long omen (part 5). |
+| spoken (dialogue line) | Grenze | As narration. |
+| rules | Grenze | Sentence case, book-like line length. |
+| button | Grenze semibold | Normal width. Only the screen's one primary action looks primary. |
+| chip (chips, tabs, tags) | Grenze semibold | Small, no tracking. |
+| mapName (map labels) | Grenze bold | Mixed case. |
+| bigNumber | Grenze bold | Never monospace. |
 | count (small counts, stats) | Grenze | Proportional figures; no tracking. |
-| cardName | Uncial Antiqua | Mixed case. |
-| cardRules | Rosarivo | Sentence case. |
-| foeName | Uncial Antiqua | Mixed case. |
-| entry (quest and ledger) | Fondamento | Sentence case; a ledger entry may be rubricated (its key word in the accent). |
+| cardName | Grenze bold | Mixed case. |
+| cardRules | Grenze | Sentence case. |
+| foeName | Grenze Gotisch | Mixed case. |
+| entry (quest and ledger) | Grenze | Sentence case; a ledger entry may be rubricated (its key word in the accent). |
 
-Uncial Antiqua carries six places. That is T's call and it is a strong
-identity, but one display face everywhere is its own tell. Keep it varied by
-size and by what sits behind it, and keep body text in the book faces.
+The display face is kept to titles, section heads and foe names; keep it
+varied by size and by what sits behind it.
 
 Letter spacing: none of T's picks is a condensed capital face, so the 1 to 2
 point tracking goes everywhere (spec 156, "Letter spacing follows the face").

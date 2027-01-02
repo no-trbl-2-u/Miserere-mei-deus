@@ -200,7 +200,7 @@ const useStyles = makeStyles((AXM) => ({
     nameRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', columnGap: 10 },
     name: { ...TYPE_ROLES.title, flexShrink: 1, fontSize: 24, lineHeight: 31, color: AXM.parchment },
     stat: { ...TYPE_ROLES.rules, fontSize: 16, lineHeight: 21, textAlign: 'right', color: AXM.heal },
-    statShort: { lineHeight: 15 },
+    statShort: { lineHeight: 18 },
     gain: { color: AXM.heal },
     body: { ...TYPE_ROLES.rules, fontSize: 16, lineHeight: 22, color: AXM.bone },
     bodyShort: { fontSize: 15, lineHeight: 19 },

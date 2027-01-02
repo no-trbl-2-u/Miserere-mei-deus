@@ -3,8 +3,9 @@ import { render, within } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 
-import { HAZARD_DECK } from '@mechanics';
-import { HazardCard, CardArt, DETAIL_EFFECT_LINE_H, handArtSize, handEffectFontSize, handNameFontSize } from '../HazardCard';
+import { HAZARD_CRACK_CARD, HAZARD_DECK } from '@mechanics';
+import { HazardCard, CardArt, DETAIL_EFFECT_LINE_H, handArtSize, playArtSize, ROW_FIT, chipWidth, statPairWidth, playEffectFontSize, handEffectFontSize, handNameFontSize, wordFitSize, CARD_SIDES, OFFER_W, PLAY_W } from '../HazardCard';
+import { cardNameWidth } from '@/components/combat/encounter/card-name-fit';
 import { cardVMFromId } from '@/state/presenters/hazard.engine';
 import type { HazardCardVM } from '@/state/presenters/hazard.engine';
 
@@ -160,20 +161,53 @@ describe('handNameFontSize', () => {
 });
 
 describe('handArtSize', () => {
-    // A utility card prints an effect line under both stat rows. With the 30px
-    // medallion the paid row's line ran past the 136px frame and was cut in half
-    // (measured in the web build: 5px over; at 20px it sits 9px clear).
-    it('shrinks the medallion on a utility card so both effect lines fit the frame', () => {
-        expect(handArtSize(true)).toBeLessThanOrEqual(20);
-        expect(handArtSize(false)).toBe(30);
+    // A utility card prints an effect line under both stat rows, and each half's
+    // mark stands on its own line: no medallion fits beside them in the frame.
+    it('drops the medallion on a utility card so both effect lines fit the frame', () => {
+        expect(handArtSize(true)).toBe(0);
+        expect(handArtSize(false)).toBe(26);
+        expect(playArtSize(true)).toBe(0);
+        expect(playArtSize(false)).toBe(18);
     });
 
-    it('draws the smaller medallion on a utility card in hand mode', () => {
+    it.each(['hand', 'play'] as const)('draws no medallion on a utility card in %s mode', (mode) => {
         const utilityCard = { ...mockCardVM, utility: true, freeEffectLabel: 'DRAW 1', poweredEffectLabel: 'DRAW 2' };
-        const { toJSON } = render(<HazardCard card={utilityCard} mode="hand" />);
+        const { toJSON } = render(<HazardCard card={utilityCard} mode={mode} />);
         const json = JSON.stringify(toJSON());
-        expect(json).toContain('"width":20,"height":20');
-        expect(json).not.toContain('"width":30,"height":30');
+        expect(json).not.toContain('"width":26,"height":26');
+        expect(json).not.toContain('"width":18,"height":18');
+    });
+});
+
+// A FREE mark beside the numbers ran off the card's edge. Every width a row
+// draws is held to the room it has, for every card the game can deal.
+describe.each(['hand', 'play'] as const)('%s card rows fit the card', (mode) => {
+    const fit = ROW_FIT[mode];
+    const cards = [...HAZARD_DECK, HAZARD_CRACK_CARD].map((def) => cardVMFromId(def.id));
+
+    it.each(cards.map((vm) => [vm.name, vm] as const))('%s', (_, vm) => {
+        expect(chipWidth('FREE', fit.free)).toBeLessThanOrEqual(fit.room);
+        expect(fit.free).toBeGreaterThanOrEqual(10);
+        expect(fit.socket).toBeLessThanOrEqual(fit.room);
+        for (const pair of [vm.free, vm.powered]) {
+            expect(statPairWidth(pair.force, pair.escape, fit.stat, fit.gap)).toBeLessThanOrEqual(fit.room);
+        }
+        const labels = [vm.freeEffectLabel, vm.poweredEffectLabel];
+        const size = (mode === 'play' ? playEffectFontSize : handEffectFontSize)(...labels);
+        for (const label of labels) {
+            if (vm.utility && label !== null) expect(chipWidth(label, size)).toBeLessThanOrEqual(fit.room);
+        }
+    });
+
+    it('holds two-digit numbers', () => {
+        expect(statPairWidth(12, 12, fit.stat, fit.gap)).toBeLessThanOrEqual(fit.room);
+    });
+
+    it('stacks the FREE mark above its numbers, never beside them', () => {
+        const { getByText } = render(<HazardCard card={cards[0]} mode={mode} />);
+        let row = getByText('FREE').parent;
+        while (row && !StyleSheet.flatten(row.props.style)?.paddingHorizontal) row = row.parent;
+        expect(StyleSheet.flatten(row!.props.style).flexDirection ?? 'column').toBe('column');
     });
 });
 
@@ -274,5 +308,16 @@ describe('cost cards', () => {
         expect(view.getByLabelText(`FORCE 6, ESCAPE ${MINUS}3`)).toBeTruthy();
         expect(view.queryAllByTestId('stat-cost-force')).toHaveLength(0);
         expect(view.getAllByTestId('stat-cost-escape')).toHaveLength(2);
+    });
+});
+
+describe('the staged and offered card names', () => {
+    const names = ['CLIFFRUNNER', "WAYFARER'S", 'BREAKNECK', 'SCRAMBLE', "PILGRIM'S"];
+    it.each(names)('%s fits one line of either card', (name) => {
+        for (const [width, max] of [[PLAY_W, 14], [OFFER_W, 16]] as const) {
+            const size = wordFitSize(name, width - CARD_SIDES, max);
+            expect(cardNameWidth(name, size)).toBeLessThanOrEqual(width - CARD_SIDES);
+            expect(size).toBeGreaterThanOrEqual(9);
+        }
     });
 });

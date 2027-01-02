@@ -149,7 +149,7 @@ export default function CharacterScreen() {
             <StatBar value={player.health} max={player.maxHealth} color={AXM.blood} height={8} look="brass" />
           </View>
 
-          <View style={styles.stats} accessibilityLabel={vm.a11y.baseStats} testID="self-stats">
+          <View style={[styles.stats, { height: layout.stats[0].height }]} accessibilityLabel={vm.a11y.baseStats} testID="self-stats">
             {vm.base.map((r) => (
               <TooltipTarget
                 key={r.stanceKey}
@@ -224,7 +224,7 @@ const useStyles = makeStyles((AXM) => ({
   },
   vitaeValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.parchment },
   vitaeMax: { color: AXM.bone },
-  stats: { marginTop: ROWS.gap, height: ROWS.stats, flexDirection: 'row', gap: STAT_GAP },
+  stats: { marginTop: ROWS.gap, flexDirection: 'row', gap: STAT_GAP },
   row: { marginTop: ROWS.gap },
   effects: { marginTop: ROWS.gap, flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', gap: 6 },
 }));

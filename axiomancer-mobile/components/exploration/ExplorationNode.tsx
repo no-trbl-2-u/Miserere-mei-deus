@@ -210,15 +210,22 @@ export function ExplorationNode({ node: n, onNodePress, isSelected, isGoal = fal
                 {n.leftBoots !== undefined && <BootsMark boots={n.leftBoots} worn={false} here={here} testID={`node-${n.id}-boots-left`} />}
             </Animated.View>
             {isSelected && (
-                <View style={[styles.nodeLabel, { backgroundColor: slate ? theme.stone.face : AXM.nodeBg }]}>
-                    <Text style={[styles.nodeLabelText, { color: slate ? stoneInks.words : AXM.parchment }]}>
-                        {n.label}
-                    </Text>
+                // Wider than the node, so a long word stays whole; it takes no
+                // touches, so the node's target is the mark alone.
+                <View style={styles.nodeLabelRoom} pointerEvents="none" testID={`node-${n.id}-label`}>
+                    <View style={[styles.nodeLabel, { backgroundColor: slate ? theme.stone.face : AXM.nodeBg }]}>
+                        <Text style={[styles.nodeLabelText, { color: slate ? stoneInks.words : AXM.parchment }]}>
+                            {n.label}
+                        </Text>
+                    </View>
                 </View>
             )}
         </AnimatedTouchable>
     );
 }
+
+/** The selected node's label may be this wide: room for its longest word at the largest text size. */
+export const NODE_LABEL_W = 150;
 
 const useStyles = makeStyles((AXM) => ({
     nodeWrap: {
@@ -270,8 +277,9 @@ const useStyles = makeStyles((AXM) => ({
     },
     // Slate: a road back whose place acts again has a heavier ring, where Old colors gave it gold.
     roadBackActs: { borderWidth: 5 },
+    // Centred on the node by the wrap's `alignItems`, overhanging both sides.
+    nodeLabelRoom: { width: NODE_LABEL_W, alignItems: 'center', marginTop: 2 },
     nodeLabel: {
-        marginTop: 2,
         paddingHorizontal: 4,
         paddingVertical: 1,
         backgroundColor: AXM.nodeBg,
@@ -280,5 +288,6 @@ const useStyles = makeStyles((AXM) => ({
         fontFamily: TYPE_ROLES.mapName.fontFamily,
         fontSize: 13,
         textTransform: 'uppercase',
+        textAlign: 'center',
     },
 }));

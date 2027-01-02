@@ -37,6 +37,8 @@ export interface TapTooltipProps {
     /** Stat/stance accent for title + border tint. */
     accent?: TooltipAccent;
     testID?: string;
+    /** The drawn panel's height, once laid out. */
+    onHeight?: (height: number) => void;
 }
 
 export function TapTooltip({
@@ -47,6 +49,7 @@ export function TapTooltip({
     top,
     accent = 'neutral',
     testID,
+    onHeight,
 }: TapTooltipProps) {
     const AXM = usePalette();
     const styles = useStyles();
@@ -70,6 +73,7 @@ export function TapTooltip({
         <View
             style={[styles.root, { left, top, borderColor }]}
             testID={testID ?? 'tap-tooltip'}
+            onLayout={(e) => onHeight?.(e.nativeEvent.layout.height)}
         >
             <Text style={[styles.title, { color: titleColor }]} testID="tap-tooltip-title">
                 {title}

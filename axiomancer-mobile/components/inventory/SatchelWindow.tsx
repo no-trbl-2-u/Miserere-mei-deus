@@ -351,7 +351,7 @@ const useStyles = makeStyles((AXM) => ({
         textAlign: 'center',
     },
     emptyName: { color: AXM.bone },
-    kind: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, lineHeight: 17, color: AXM.parchment, opacity: 0.8 },
+    kind: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, lineHeight: 14, color: AXM.parchment, opacity: 0.8 },
     sets: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 16, rowGap: 2, marginTop: 6 },
     set: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     setText: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: TYPE_ROLES.eyebrow.fontSize, color: AXM.parchment },

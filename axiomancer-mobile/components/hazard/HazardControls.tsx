@@ -180,7 +180,7 @@ export function PlayButton({
 const useStyles = makeStyles((AXM) => ({
     dieTag: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bone, textAlign: 'center', marginTop: 2 },
     applyBtn: {
-        width: 70,
+        width: 74,
         borderWidth: 1.5,
         borderColor: AXM.bone,
         backgroundColor: 'rgba(0,0,0,0.4)',
