@@ -57,8 +57,8 @@ export function rankToRarity(rank: CardRank): CardRarity {
  * and its PAID line is one upgrade step stronger to pay for leaving
  * (`spellPaidScale`, `checkSpellLaw`). A Global stays in play and affects the combat: FREE
  * for 3 turns, PAID for the rest of combat, one copy of each in play. A
- * Curse is a dead card that holds a hand slot until played; it cannot be
- * scrapped.
+ * Curse is a dead card that holds a hand slot until it leaves your hand; it
+ * cannot be scrapped.
  */
 export type CardType = 'attack' | 'skill' | 'spell' | 'global' | 'curse';
 

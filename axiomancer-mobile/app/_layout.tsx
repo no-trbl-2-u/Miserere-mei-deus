@@ -27,6 +27,7 @@ import { ErrorBoundary } from '@/components/ErrorBoundary';
 import { SaveSlotsProvider } from '@/state/SaveSlotsProvider';
 import { SettingsProvider, settingsStore } from '@/state/settings';
 import { devSettingsStore } from '@/state/dev/dev-settings';
+import { hydrateTheme } from '@/theme/slate';
 import { PrevSessionCrashPrompt } from '@/components/PrevSessionCrashPrompt';
 import { HardwareBackHandler } from '@/components/HardwareBackHandler';
 import { SessionBackGuard } from '@/components/SessionBackGuard';
@@ -80,6 +81,7 @@ import LabyrinthScreen from './labyrinth/index';
 import DevArtGallery from './devart/index';
 import DevRoomGallery from './devart/rooms';
 import DevRoadGallery from './devart/roads';
+import DevSlateGallery from './devart/slate';
 import DevHazardPuzzles from './devpuzzle/index';
 import DevDefeatPreview from './devdefeat/index';
 import DevVictoryPreview from './devvictory/index';
@@ -123,9 +125,9 @@ const persistenceAdapter = createAsyncStorageAdapter();
 // They are a UX preference, not gameplay state — a new game never resets them.
 const settingsHydrated = settingsStore.hydrate();
 
-// Dev settings (the play-log switch) have their own key and hydrate only in
-// a dev-tools build; a production launch never reads them.
-const devSettingsHydrated = isDevToolsEnabled() ? devSettingsStore.hydrate() : Promise.resolve();
+// Dev settings (the play-log switch) and the slate theme have their own keys
+// and hydrate only in a dev-tools build; a production launch never reads them.
+const devSettingsHydrated = isDevToolsEnabled() ? Promise.all([devSettingsStore.hydrate(), hydrateTheme()]) : Promise.resolve();
 
 // State-fixture boot (`state/fixtures.ts`): when a dev build
 // is asked for a fixture (`?fixture=<id>` or `__AXM_FIXTURE__`), the
@@ -472,6 +474,11 @@ function RootLayout() {
             <Stack.Screen
               name="devart/roads"
               component={DevRoadGallery}
+              options={{ headerShown: false, presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen
+              name="devart/slate"
+              component={DevSlateGallery}
               options={{ headerShown: false, presentation: 'fullScreenModal' }}
             />
             <Stack.Screen

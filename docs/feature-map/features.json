@@ -872,6 +872,35 @@
       }
     },
     {
+      "id": "route:devart/slate",
+      "name": "Devart Slate",
+      "kind": "dev-route",
+      "group": "dev",
+      "source": "axiomancer-mobile/app/devart/slate.tsx",
+      "named": false,
+      "reachable": {
+        "value": true,
+        "source": "flow path from route:index: route:index -> route:settings -> route:dev -> route:devart/slate"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:settings -> route:dev -> route:devart/slate"
+      },
+      "driven": {
+        "value": false,
+        "source": null
+      },
+      "tested": {
+        "value": true,
+        "source": "axiomancer-mobile/app/__tests__/devart-slate.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx, axiomancer-mobile/components/slate/__tests__/kit.test.tsx, ..."
+      },
+      "needsPitch": {
+        "value": true,
+        "missing": "no braindump/ pitch file and no plan/*.decisions.md D-number names it (\"Devart Slate\")",
+        "source": null
+      }
+    },
+    {
       "id": "route:devdefeat",
       "name": "Devdefeat",
       "kind": "dev-route",
@@ -3865,6 +3894,12 @@
     {
       "kind": "coupling",
       "from": "route:(tabs)/deck",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
     },
@@ -4017,6 +4052,12 @@
       "from": "route:(tabs)/exploration",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/exploration",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -4333,6 +4374,12 @@
     {
       "kind": "coupling",
       "from": "route:(tabs)/inventory",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/actions.ts"
     },
@@ -4435,6 +4482,12 @@
     {
       "kind": "coupling",
       "from": "route:(tabs)/memoir",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/memoir",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/presenters/memoir.engine.ts"
     },
@@ -4515,6 +4568,12 @@
       "from": "route:(tabs)/settings",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/settings",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -4855,6 +4914,12 @@
     {
       "kind": "coupling",
       "from": "route:blacksmith",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
     },
@@ -5163,6 +5228,12 @@
       "from": "route:cache",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -5533,6 +5604,12 @@
     {
       "kind": "coupling",
       "from": "route:card-reward",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:card-reward",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
     },
@@ -5613,6 +5690,12 @@
       "from": "route:chapter-complete",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:chapter-complete",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -5715,6 +5798,12 @@
       "from": "route:character-select",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:character-select",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -6349,6 +6438,12 @@
     {
       "kind": "coupling",
       "from": "route:combat-encounter",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/actions.ts"
     },
@@ -6475,6 +6570,12 @@
     {
       "kind": "coupling",
       "from": "route:cutscene",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cutscene",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/presenters/event.engine.ts"
     },
@@ -6513,6 +6614,12 @@
       "from": "route:death-return",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:death-return",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -6801,6 +6908,12 @@
       "from": "route:dev",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/logging.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:dev",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -7104,6 +7217,144 @@
     },
     {
       "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/state/actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Enemy",
+      "file": "axiomancer-mobile/state/presenters/exploration.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/exploration.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/quest-tracker.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:NPCs",
+      "file": "axiomancer-mobile/state/actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:NPCs",
+      "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/actions.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/boots.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/exploration.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/presenters/quest-tracker.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devart/slate",
+      "to": "area:World",
+      "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
       "from": "route:devdefeat",
       "to": "area:Cards",
       "file": "axiomancer-mobile/assets/images/cards/index.ts"
@@ -7263,6 +7514,12 @@
       "from": "route:devdefeat",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devdefeat",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -7807,6 +8064,12 @@
     {
       "kind": "coupling",
       "from": "route:devspare",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devspare",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
     },
@@ -8179,6 +8442,12 @@
     {
       "kind": "coupling",
       "from": "route:devvictory",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
     },
@@ -8229,6 +8498,12 @@
       "from": "route:dialogue",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:dialogue",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -8295,6 +8570,12 @@
       "from": "route:game-over",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:game-over",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -8385,6 +8666,12 @@
       "from": "route:hazard",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:hazard",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -8599,6 +8886,12 @@
     {
       "kind": "coupling",
       "from": "route:index",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:index",
       "to": "area:World",
       "file": "axiomancer-mobile/state/SaveSlotsProvider.tsx"
     },
@@ -8745,6 +9038,12 @@
       "from": "route:labyrinth",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:labyrinth",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -9075,6 +9374,12 @@
       "from": "route:quest",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -9463,6 +9768,12 @@
     {
       "kind": "coupling",
       "from": "route:rest",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
       "to": "area:NPCs",
       "file": "axiomancer-mobile/state/store.ts"
     },
@@ -9577,6 +9888,12 @@
     {
       "kind": "coupling",
       "from": "route:saves",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:saves",
       "to": "area:World",
       "file": "axiomancer-mobile/state/SaveSlotsProvider.tsx"
     },
@@ -9637,6 +9954,12 @@
     {
       "kind": "coupling",
       "from": "route:settings",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:settings",
       "to": "area:World",
       "file": "axiomancer-mobile/lib/puzzleAttempts.ts"
     },
@@ -9675,6 +9998,12 @@
       "from": "route:travel",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:travel",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -9771,6 +10100,12 @@
       "from": "route:village",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -9879,6 +10214,12 @@
       "from": "route:village/rest",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/rest",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -10185,6 +10526,12 @@
       "from": "route:village/shop",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",
@@ -11701,6 +12048,12 @@
     {
       "kind": "flow",
       "from": "route:dev",
+      "to": "route:devart/slate",
+      "file": "axiomancer-mobile/components/DebugRunControls.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:dev",
       "to": "route:devframes",
       "file": "axiomancer-mobile/components/DebugRunControls.tsx"
     },
@@ -12013,6 +12366,90 @@
     {
       "kind": "flow",
       "from": "route:devart/rooms",
+      "to": "route:village",
+      "file": "axiomancer-mobile/components/EventGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:blacksmith",
+      "file": "axiomancer-mobile/components/BlacksmithGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:cache",
+      "file": "axiomancer-mobile/components/CacheGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:card-reward",
+      "file": "axiomancer-mobile/components/OwedRewardGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:chapter-complete",
+      "file": "axiomancer-mobile/components/TravelGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:combat-encounter",
+      "file": "axiomancer-mobile/components/CombatGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:cutscene",
+      "file": "axiomancer-mobile/components/EventGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:dialogue",
+      "file": "axiomancer-mobile/components/EventGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:hazard",
+      "file": "axiomancer-mobile/components/HazardGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:item-reward",
+      "file": "axiomancer-mobile/components/item-reward/ItemRewardGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:labyrinth",
+      "file": "axiomancer-mobile/components/LabyrinthGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:quest",
+      "file": "axiomancer-mobile/components/QuestGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:rest",
+      "file": "axiomancer-mobile/components/RestGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
+      "to": "route:travel",
+      "file": "axiomancer-mobile/components/TravelGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:devart/slate",
       "to": "route:village",
       "file": "axiomancer-mobile/components/EventGate.tsx"
     },

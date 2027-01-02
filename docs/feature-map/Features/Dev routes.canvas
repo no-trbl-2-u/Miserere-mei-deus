@@ -59,10 +59,20 @@
 			"color": "1"
 		},
 		{
+			"id": "route:devart/slate",
+			"type": "file",
+			"file": "Features/Devart Slate.md",
+			"x": 340,
+			"y": 170,
+			"width": 260,
+			"height": 90,
+			"color": "1"
+		},
+		{
 			"id": "route:devdefeat",
 			"type": "file",
 			"file": "Features/Devdefeat.md",
-			"x": 340,
+			"x": 640,
 			"y": 170,
 			"width": 260,
 			"height": 90,
@@ -72,8 +82,8 @@
 			"id": "route:devframes",
 			"type": "file",
 			"file": "Features/Devframes.md",
-			"x": 640,
-			"y": 170,
+			"x": 40,
+			"y": 300,
 			"width": 260,
 			"height": 90,
 			"color": "1"
@@ -82,7 +92,7 @@
 			"id": "route:devlevelup",
 			"type": "file",
 			"file": "Features/Devlevelup.md",
-			"x": 40,
+			"x": 340,
 			"y": 300,
 			"width": 260,
 			"height": 90,
@@ -92,7 +102,7 @@
 			"id": "route:devpuzzle",
 			"type": "file",
 			"file": "Features/The hazard puzzle demos.md",
-			"x": 340,
+			"x": 640,
 			"y": 300,
 			"width": 260,
 			"height": 90,
@@ -102,8 +112,8 @@
 			"id": "route:devspare",
 			"type": "file",
 			"file": "Features/Devspare.md",
-			"x": 640,
-			"y": 300,
+			"x": 40,
+			"y": 430,
 			"width": 260,
 			"height": 90,
 			"color": "1"
@@ -112,7 +122,7 @@
 			"id": "route:devvictory",
 			"type": "file",
 			"file": "Features/Devvictory.md",
-			"x": 40,
+			"x": 340,
 			"y": 430,
 			"width": 260,
 			"height": 90,
@@ -210,6 +220,12 @@
 			"id": "flow:route:dev->route:devart/rooms",
 			"fromNode": "route:dev",
 			"toNode": "route:devart/rooms",
+			"color": "5"
+		},
+		{
+			"id": "flow:route:dev->route:devart/slate",
+			"fromNode": "route:dev",
+			"toNode": "route:devart/slate",
 			"color": "5"
 		},
 		{

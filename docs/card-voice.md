@@ -86,6 +86,7 @@ returned from EXILE). T approved them on 2026-11-01 ("For now, approve them all"
 | `played`, `discarded` | a card's past action | `Return the last MERCY card you played to your hand`, `If discarded, THORNS 2` |
 | `card`, `cards`, `deck`, `return` | cards and where they go | `Return 1 random card from EXILE to your deck`, `STORM 1× cards in your hand` |
 | `random` | a random pick | `Return 1 random card from EXILE to your deck` |
+| `curses`, `stay` | what an effect leaves where it is | `Return 1 random card from EXILE to your deck. Curses stay in EXILE` |
 | `debuffs`, `remove` | clearing statuses | `Remove all your debuffs, RADIANCE 5`, `Remove your INFERNO` |
 | `element`, `elements`, `swap` | the foe's elemental stacks | `DRAW 1, CONVICTION 2 for each element the foe has`, `Swap 2 of the foe's elements, DRAW 2` |
 | `attack`, `attacks`, `hit` | the foe's attack and what hits | `REFLECT 50% if the foe attacks`, `your THORNS hit 2× while GUARD HOLDS` |

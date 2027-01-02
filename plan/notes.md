@@ -147,3 +147,9 @@ Defaults taken: seated portraits are the Biwa Priest and the Hooded Pilgrim, fly
 - Warden: a spared win is a won fight, so its wage is forfeit too; each use owes one wage, kept after the boots come off.
 - Patron: both offers is a third button beside the two single takes, so the fee can be declined.
 - No pair is laid. 347.5 adds the Warden's way in (`restByWardenBoots` has no button yet).
+
+Defaults taken in the build:
+- A theme also holds a "refused" fill and ink, and a quiet ink, each an opaque colour measured at 4.5:1, so no slate word fades by opacity.
+- Pale stone's light is a plain grey wash: the spec gives its map as grey and names no colour for its paintings.
+- In Old colors every kind of map node has its own marker; five hues the art branch had no cut of were made with the same recolour script.
+- The switch is honoured only with dev tools on, so a player's build cannot turn it on.
