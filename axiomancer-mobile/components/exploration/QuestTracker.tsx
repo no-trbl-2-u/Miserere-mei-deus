@@ -11,6 +11,8 @@ import { lookOf } from '@/components/experience/looks';
 import { ErrandEye, EYE_RISE } from '@/components/exploration/ErrandEye';
 import { EyeAura } from '@/components/exploration/EyeAura';
 import { VELLUM_INK, INK_SOFT, VELLUM_OXBLOOD, overlay } from '@/components/exploration/wildsInk';
+import { SlateTrackerCard } from '@/components/exploration/SlateMapParts';
+import { useSlateOn } from '@/theme/slate';
 
 /**
  * The exploration screen's quest tracker (phase MQ1c): each active quest's
@@ -49,7 +51,10 @@ function QuestTrackerBody({ vm, eye }: { vm: ReturnType<typeof selectQuestTracke
     const vellum = lookOf('W-04') === 'vellum';
     const styles = vellum ? overlay(base, inked) : base;
     const router = useRouter();
-    const card = (
+    const slate = useSlateOn();
+    const card = slate ? (
+        <SlateTrackerCard vm={vm} onPress={() => router.push('/(tabs)/memoir')} underEye={eye !== null} />
+    ) : (
         <Pressable
             onPress={() => router.push('/(tabs)/memoir')}
             accessibilityRole="button"

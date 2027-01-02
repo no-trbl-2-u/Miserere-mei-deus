@@ -8,7 +8,7 @@ import { usePlayerPortrait } from '@/components/art/PlayerPortraitImage';
 import { AltarpieceArch } from '@/components/character/AltarpieceArch';
 import { AscendBar } from '@/components/character/AscendBar';
 import { EffectChip } from '@/components/character/EffectChip';
-import { BEAD_RADIUS, DOCK_ROOM, ROWS, STAT_GAP, altarpieceLayout, beadsLit, type Rect } from '@/components/character/altarpiece';
+import { BEAD_RADIUS, DOCK_ROOM, ROWS, SLATE_DOCK_ROOM, STAT_GAP, altarpieceLayout, beadsLit, type Rect } from '@/components/character/altarpiece';
 import { archPaintingFor } from '@/components/character/paintings';
 import { LevelUpModal } from '@/components/levelup/LevelUpModal';
 import { StatArch } from '@/components/levelup/StatArch';
@@ -20,6 +20,7 @@ import { characterPortraitKey } from '@/state/presenters/character-select.engine
 import { selectCharacterViewModel } from '@/state/presenters/character.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 /** Outside a safe-area provider (a test, a preview) the page has no insets. */
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -56,6 +57,7 @@ export default function CharacterScreen() {
   // is laid out, then what it measured (the window above the dock).
   const window = useWindowDimensions();
   const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
+  const slate = useSlateOn();
   const [measured, setMeasured] = useState<{ width: number; height: number } | null>(null);
   const onPageLayout = useCallback((e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
@@ -63,7 +65,7 @@ export default function CharacterScreen() {
     if (!(width > 0 && height > 0)) return;
     setMeasured((prev) => (prev && prev.width === width && prev.height === height ? prev : { width, height }));
   }, []);
-  const page = measured ?? { width: window.width, height: window.height - DOCK_ROOM - insets.bottom };
+  const page = measured ?? { width: window.width, height: window.height - (slate ? SLATE_DOCK_ROOM : DOCK_ROOM) - insets.bottom };
   const textScale = useSetting('textScale');
   const layout = altarpieceLayout({ ...page, insetTop: insets.top, textScale, hasEffects: vm.showEffects });
   const scrolled = useRef(0);

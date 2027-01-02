@@ -19,6 +19,7 @@ import Animated, {
 } from 'react-native-reanimated';
 
 import { HUE } from '@/theme/hue';
+import { useSlateOn, useTheme } from '@/theme/slate';
 import { NODE_SIZE, nodeCounterScale } from './ExplorationNode';
 import { pointAlong, roadPathOf, type RoadPath, type RoadPoint } from './roadPath';
 
@@ -99,12 +100,20 @@ export function lampCounterScale(camera: number): number {
 
 type AnimatedStyle = ReturnType<typeof useAnimatedStyle>;
 
+/** The lamps' colours in the slate look: the theme's gold, the way to the goal. Null leaves today's. */
+function useLampColours(): { flame: string; halo: string; glow: string } | null {
+    const slate = useSlateOn();
+    const { gold } = useTheme();
+    return slate ? { flame: gold.fill, halo: `${gold.fill}73`, glow: `${gold.fill}3d` } : null;
+}
+
 function LampView({ lamp, passage, scale, lit, grow }: {
     lamp: Lamp; passage: boolean; scale: number; lit: SharedValue<number>; grow: AnimatedStyle;
 }) {
     const size = passage ? PASSAGE_LAMP_SIZE : LAMP_SIZE;
     const flame = size * 0.5;
     const { at } = lamp;
+    const lamps = useLampColours();
     // The way runs a little past its end, so the last lamp comes up whole.
     const burn = useAnimatedStyle(() => ({ opacity: lampStrength(lit.value * (1 + LAMP_FADE), at) })); // worklet-safe: lampStrength is a worklet
     return (
@@ -112,12 +121,13 @@ function LampView({ lamp, passage, scale, lit, grow }: {
             testID="way-lamp"
             style={[
                 styles.lamp,
+                lamps && { backgroundColor: lamps.halo },
                 { width: size, height: size, borderRadius: size / 2, left: lamp.x * scale - size / 2, top: lamp.y * scale - size / 2 },
                 grow,
                 burn,
             ]}
         >
-            <View style={[styles.flame, { width: flame, height: flame, borderRadius: flame / 2 }]} />
+            <View style={[styles.flame, { width: flame, height: flame, borderRadius: flame / 2 }, lamps && { backgroundColor: lamps.flame }]} />
         </Animated.View>
     );
 }
@@ -126,6 +136,7 @@ function LampView({ lamp, passage, scale, lit, grow }: {
 function GoalGlow({ goal, scale, camera, lit, still }: {
     goal: RoadPoint; scale: number; camera: SharedValue<number>; lit: SharedValue<number>; still: boolean;
 }) {
+    const lamps = useLampColours();
     const breath = useSharedValue(1);
     React.useEffect(() => {
         if (still) return;
@@ -139,9 +150,9 @@ function GoalGlow({ goal, scale, camera, lit, still }: {
     return (
         <Animated.View
             testID="way-goal"
-            style={[styles.goal, { left: goal.x * scale - GOAL_SIZE / 2, top: goal.y * scale - GOAL_SIZE / 2 }, glow]}
+            style={[styles.goal, lamps && { backgroundColor: lamps.glow }, { left: goal.x * scale - GOAL_SIZE / 2, top: goal.y * scale - GOAL_SIZE / 2 }, glow]}
         >
-            <View style={styles.goalInner} />
+            <View style={[styles.goalInner, lamps && { backgroundColor: lamps.halo }]} />
         </Animated.View>
     );
 }
