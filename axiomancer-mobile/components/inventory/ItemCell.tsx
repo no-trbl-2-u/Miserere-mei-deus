@@ -3,6 +3,7 @@ import { Pressable, Text, View } from 'react-native';
 
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 import { AxmIcon } from '@/components/icons/AxmIcon';
 import { laneSign } from '@/components/icons/lane-signs';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
@@ -34,6 +35,11 @@ export function cellLabel(item: InventoryItemRow): string {
 export function ItemCell({ item, size, onTap }: ItemCellProps) {
     const styles = useStyles();
     const AXM = usePalette();
+    const slate = useSlateOn();
+    const { stone, inks } = useTheme();
+    const ink = slate ? inks.stone.words : undefined;
+    // In slate the corner mark is a plain patch of the stone, with no ring.
+    const patch = slate ? { backgroundColor: stone.face, borderColor: stone.face } : null;
     const [focused, setFocused] = useState(false);
     const sign = item.set ? laneSign(item.set.laneId) : null;
 
@@ -45,20 +51,20 @@ export function ItemCell({ item, size, onTap }: ItemCellProps) {
                 onPress={onTap}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
-                style={[styles.cell, focused && styles.focused]}
+                style={[styles.cell, focused && styles.focused, focused && slate && { borderColor: stone.edge }]}
                 testID={`item-${item.id}`}
             >
                 {/* The art takes no pointer: a browser would drag the picture itself and cancel the cell's pan. */}
                 <View pointerEvents="none" testID={`item-art-${item.id}`}>
-                    <ItemGlyph category={item.category} sub={item.sub} itemId={item.id} size={CELL_ART_SIZE} />
+                    <ItemGlyph category={item.category} sub={item.sub} itemId={item.id} size={CELL_ART_SIZE} ink={ink} />
                 </View>
                 {item.quantity > 1 ? (
-                    <View style={styles.corner} pointerEvents="none">
-                        <Text style={styles.count}>{item.quantity}</Text>
+                    <View style={[styles.corner, patch]} pointerEvents="none">
+                        <Text style={[styles.count, slate && { color: ink }]}>{item.quantity}</Text>
                     </View>
                 ) : sign !== null ? (
-                    <View style={styles.corner} pointerEvents="none" testID={`item-sign-${item.id}`}>
-                        <AxmIcon name={sign} size={SIGN_SIZE} color={AXM.parchment} />
+                    <View style={[styles.corner, patch]} pointerEvents="none" testID={`item-sign-${item.id}`}>
+                        <AxmIcon name={sign} size={SIGN_SIZE} color={ink ?? AXM.parchment} />
                     </View>
                 ) : null}
             </Pressable>

@@ -1,11 +1,15 @@
 import React, { useCallback, useMemo, useState } from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, useWindowDimensions } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlateHead } from '@/components/deck/SlateHead';
+import { SlateScene } from '@/components/people/SlateScene';
+import { SlateText } from '@/components/slate';
 import { InventoryTabs } from '@/components/inventory/InventoryTabs';
 import { ItemGrid } from '@/components/inventory/ItemGrid';
-import { SatchelPanel } from '@/components/inventory/SatchelPanel';
+import { SatchelPanel, SHORT_WINDOW } from '@/components/inventory/SatchelPanel';
 import { SatchelWindow } from '@/components/inventory/SatchelWindow';
 import { SetRow } from '@/components/inventory/SetRow';
 import { useDiscardAsk } from '@/components/inventory/useDiscardAsk';
@@ -30,6 +34,9 @@ import { selectSatchelWindow } from '@/state/presenters/satchel-window.engine';
 
 export default function InventoryScreen() {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const { gold } = useTheme();
+    const short = useWindowDimensions().height < SHORT_WINDOW;
     const [activeTab, setActiveTab] = useState<InventoryTab>('equipment');
     // The set row's pick. It holds together with a picked row below.
     const [setFilter, setSetFilter] = useState<SetFilter>('all');
@@ -173,10 +180,8 @@ export default function InventoryScreen() {
     // "75 SHILLINGS": the count large, the unit in the face's small capitals.
     const [purseCount, purseUnit = ''] = vm.purseLine.split(' ');
 
-    return (
-        // Non-scrolling page — the header / window / tabs stay fixed and only
-        // the item list scrolls, inside its own panel (below).
-        <ScreenBg scrollable={false}>
+    const page = (
+        <>
             {/* While Discard is asking, a tap that no control takes lands here and puts it away. */}
             <View
                 style={styles.frame}
@@ -186,13 +191,23 @@ export default function InventoryScreen() {
                 onResponderRelease={disarm}
                 testID="satchel-frame"
             >
-            <View style={styles.header}>
-                <Text style={styles.title}>Satchel</Text>
-                <Text style={styles.purse} numberOfLines={1} adjustsFontSizeToFit testID="satchel-purse">
-                    <Text style={styles.purseCount}>{purseCount}</Text>
-                    {` ${purseUnit.toLowerCase()}`}
-                </Text>
-            </View>
+            {slate ? (
+                <SlateHead style={[styles.slateHeader, short && styles.slateHeaderShort]} testID="satchel-slate-head">
+                    <SlateText role="title" size={28}>Satchel</SlateText>
+                    <SlateText role="eyebrow" style={styles.slatePurse} numberOfLines={1} adjustsFontSizeToFit testID="satchel-purse">
+                        <SlateText role="bigNumber" size={22}>{purseCount}</SlateText>
+                        {` ${purseUnit.toLowerCase()}`}
+                    </SlateText>
+                </SlateHead>
+            ) : (
+                <View style={styles.header}>
+                    <Text style={styles.title}>Satchel</Text>
+                    <Text style={styles.purse} numberOfLines={1} adjustsFontSizeToFit testID="satchel-purse">
+                        <Text style={styles.purseCount}>{purseCount}</Text>
+                        {` ${purseUnit.toLowerCase()}`}
+                    </Text>
+                </View>
+            )}
 
             <SatchelWindow
                 vm={windowVm}
@@ -246,19 +261,28 @@ export default function InventoryScreen() {
                     </View>
                 )}
                 {drag.satchelLit ? (
-                    <View pointerEvents="none" style={styles.satchelLit} testID="satchel-drop-lit" />
+                    <View pointerEvents="none" style={[styles.satchelLit, slate && { borderColor: gold.fill }]} testID="satchel-drop-lit" />
                 ) : null}
             </View>
             {ghost}
             </View>
-        </ScreenBg>
+        </>
     );
+
+    // Non-scrolling page: the header, window and tabs stay fixed and only the
+    // item list scrolls, inside its own panel.
+    return slate
+        ? <SlateScene screen="other">{page}</SlateScene>
+        : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
     // The screen's own frame: the drag ghost is placed inside it.
     frame: { flex: 1 },
     satchel: { flex: 1 },
+    slateHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', columnGap: 12, paddingTop: 8, paddingBottom: 14 },
+    slatePurse: { flexShrink: 1 },
+    slateHeaderShort: { marginTop: 0, paddingTop: 3, paddingBottom: 8 },
     covered: { opacity: 0 },
     panel: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 },
     // Lit while a worn piece is dragged: letting it go here takes it off.
