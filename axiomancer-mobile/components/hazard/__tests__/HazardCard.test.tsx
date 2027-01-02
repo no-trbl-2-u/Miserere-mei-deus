@@ -4,7 +4,8 @@ import { StyleSheet } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 
 import { HAZARD_DECK } from '@mechanics';
-import { HazardCard, CardArt, DETAIL_EFFECT_LINE_H, handArtSize, handEffectFontSize, handNameFontSize } from '../HazardCard';
+import { HazardCard, CardArt, DETAIL_EFFECT_LINE_H, handArtSize, handEffectFontSize, handNameFontSize, wordFitSize, CARD_SIDES, OFFER_W, PLAY_W } from '../HazardCard';
+import { cardNameWidth } from '@/components/combat/encounter/card-name-fit';
 import { cardVMFromId } from '@/state/presenters/hazard.engine';
 import type { HazardCardVM } from '@/state/presenters/hazard.engine';
 
@@ -274,5 +275,16 @@ describe('cost cards', () => {
         expect(view.getByLabelText(`FORCE 6, ESCAPE ${MINUS}3`)).toBeTruthy();
         expect(view.queryAllByTestId('stat-cost-force')).toHaveLength(0);
         expect(view.getAllByTestId('stat-cost-escape')).toHaveLength(2);
+    });
+});
+
+describe('the staged and offered card names', () => {
+    const names = ['CLIFFRUNNER', "WAYFARER'S", 'BREAKNECK', 'SCRAMBLE', "PILGRIM'S"];
+    it.each(names)('%s fits one line of either card', (name) => {
+        for (const [width, max] of [[PLAY_W, 14], [OFFER_W, 16]] as const) {
+            const size = wordFitSize(name, width - CARD_SIDES, max);
+            expect(cardNameWidth(name, size)).toBeLessThanOrEqual(width - CARD_SIDES);
+            expect(size).toBeGreaterThanOrEqual(9);
+        }
     });
 });

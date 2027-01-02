@@ -48,10 +48,9 @@ describe('TYPE_ROLES', () => {
     expect(LOADED_FACE_NAMES.filter((f) => !used.has(f))).toEqual([]);
   });
 
-  it('loads the title and body faces first', () => {
-    expect(Object.keys(CORE_FACES)).toEqual(
-      expect.arrayContaining([TYPE_ROLES.title.fontFamily, TYPE_ROLES.rules.fontFamily]),
-    );
+  it('loads every face a role uses before the splash hides', () => {
+    const used = [...new Set(Object.values(TYPE_ROLES).map((r) => r.fontFamily))];
+    expect(Object.keys(CORE_FACES)).toEqual(expect.arrayContaining(used));
     expect(Object.keys(CORE_FACES).filter((k) => k in SECONDARY_FACES)).toEqual([]);
     for (const asset of [...Object.values(CORE_FACES), ...Object.values(SECONDARY_FACES)]) {
       expect(asset).toBeDefined();

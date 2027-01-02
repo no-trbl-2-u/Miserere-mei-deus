@@ -18,7 +18,7 @@ import { HZ, routeAccent } from './palette';
 /** The strip's full height, and the least height that holds both its lines, then its title alone. */
 const SCENE_H = 64;
 export const SCENE_BOTH_H = 44;
-export const SCENE_TITLE_H = 26;
+export const SCENE_TITLE_H = 20;
 
 export function HazardHeader({ vm }: { vm: HazardViewModel }) {
     const AXM = usePalette();
@@ -49,7 +49,7 @@ export function HazardHeader({ vm }: { vm: HazardViewModel }) {
                 <Cracks seed={7} opacity={0.6} />
                 {/* A line that no longer fits whole is left out, never cut in half. */}
                 {/* A strip too short for the title face takes the smaller title before the line is left out. */}
-                {sceneHeight >= SCENE_TITLE_H ? (
+                {sceneHeight >= (styles.sceneTitleSmall.lineHeight as number) ? (
                     <Text style={[styles.sceneTitle, sceneHeight < (styles.sceneTitle.lineHeight as number) && styles.sceneTitleSmall]} numberOfLines={1}>{vm.boardHeadline}</Text>
                 ) : null}
                 {sceneHeight >= Math.max(SCENE_BOTH_H, (styles.sceneTitle.lineHeight as number) + (styles.sceneNote.lineHeight as number)) ? <Text style={styles.sceneNote} numberOfLines={1}>— {vm.boardNote}</Text> : null}
