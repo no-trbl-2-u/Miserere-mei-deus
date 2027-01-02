@@ -2,6 +2,7 @@
  * ConfirmSheet — the one modal the menu chrome uses for irreversible
  * choices (overwrite a chronicle, clear a chronicle). Styled after
  * `CorruptSaveModal`: blood-edged panel, lowercase ritual body, two verbs.
+ * Under slate it is a stone panel with the gold yes and the underlined no.
  *
  * Inputs: `visible`, `title`, `body`, `confirmLabel`, `cancelLabel`,
  * `onConfirm`, `onCancel`. Copy is passed in — this component prints, it
@@ -11,8 +12,11 @@
 import React from 'react';
 import { Modal, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { SlatePopup } from '@/components/menu/SlateMenuParts';
+import { SlateNo, SlateText, SlateYes } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useGround, useSlateOn } from '@/theme/slate';
 
 export interface ConfirmSheetProps {
     visible: boolean;
@@ -29,10 +33,20 @@ export function ConfirmSheet({
     visible, title, body, confirmLabel, cancelLabel, onConfirm, onCancel, testID = 'confirm-sheet',
 }: ConfirmSheetProps) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const ground = useGround('other');
     return (
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onCancel} testID={testID}>
-            <View style={styles.backdrop} />
+            <View style={[styles.backdrop, slate && { backgroundColor: ground }]} />
             <View style={styles.panelWrap} pointerEvents="box-none">
+                {slate ? (
+                    <SlatePopup>
+                        <SlateText role="title" size={27}>{title}</SlateText>
+                        <SlateText role="rules">{body}</SlateText>
+                        <SlateYes label={confirmLabel} onPress={onConfirm} testID={`${testID}-confirm`} />
+                        <SlateNo label={cancelLabel} onPress={onCancel} testID={`${testID}-cancel`} />
+                    </SlatePopup>
+                ) : (
                 <View style={styles.panel}>
                     <Text style={styles.title}>{title}</Text>
                     <Text style={styles.body}>{body}</Text>
@@ -57,6 +71,7 @@ export function ConfirmSheet({
                         </TouchableOpacity>
                     </View>
                 </View>
+                )}
             </View>
         </Modal>
     );

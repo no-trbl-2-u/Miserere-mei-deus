@@ -116,7 +116,6 @@ T plays with the default and tries each theme on a preview build, and says what 
 - **A7** With the switch on, every screen after a fight is in slate, with a bone XP bar.
 - **A9** With the switch on, the village, its counters, the anvil, caches and the labyrinth are in slate.
 - **A10** With the switch on, the satchel matches drawing A, and Self, the ledger, the deck and the foes are in slate.
-- **A12** With the switch on, the menus and the title match the pictures; EMBARK is the gold block.
 - **A13** A fresh install and an old one with any saved theme both open in Slate on paper; no brass, vellum or old theme is left in the code, the bundle or Settings.
 - **A14** All five themes pass the contrast test, and the four other themes' pictures of map, fight, reward and dialogue are approved baselines.
 - **A15** Settings shows one Theme row with five pictures; picking one repaints the open screen at once and survives a restart.
@@ -133,14 +132,13 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 9 open · 7 closed · next A17
+Measure: 8 open · 8 closed · next A17
 
 - [ ] **349.4** The fight in slate · M · closes A5 · needs — · alias: BS1d
 - [ ] **349.6** Victory, defeat and level up in slate · M · closes A7 · needs — · alias: BS1f
 - [ ] **349.8** Village, anvil, caches and labyrinth in slate · M · closes A9 · needs — · alias: BS1h
 - [ ] **349.9** The satchel, Self, ledger, deck and foes in slate · M · closes A10 · needs — · alias: BS1i
-- [ ] **349.11** The menus and the title in slate · M · closes A12 · needs — · alias: BS1k
-- [ ] **349.12** Slate goes live and the old looks are deleted · M · closes A13 · needs 349.4, 349.6, 349.8, 349.9, 349.11 · alias: BS1l
+- [ ] **349.12** Slate goes live and the old looks are deleted · M · closes A13 · needs 349.4, 349.6, 349.8, 349.9 · alias: BS1l
 - [ ] **349.13** The other four themes, checked on real screens · M · closes A14 · needs 349.12 · alias: BS1m
 - [ ] **349.14** One Theme choice in Settings · S · closes A15 · needs 349.13 · alias: BS1n
 - [ ] **349.15** T tries the themes on a phone (attended) · S · closes A16 · needs 349.14 · alias: BS1o

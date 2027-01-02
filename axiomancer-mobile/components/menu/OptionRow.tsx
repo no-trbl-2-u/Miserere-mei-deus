@@ -6,7 +6,9 @@
  * `testID`, `radio`. Generic over the option value; the row never inspects it
  * beyond equality. Three brass looks, each its own place in the look table:
  * segmented buttons (O-03), radio rings (`radio`, O-04) and, for a plain
- * ON / OFF pair of booleans, the kit's toggle (O-05).
+ * ON / OFF pair of booleans, the kit's toggle (O-05). Under slate all three
+ * are words with a gold line under the one set, on a stone panel (`plain`
+ * draws no panel: it already sits on a sheet's).
  */
 
 import React from 'react';
@@ -14,7 +16,9 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import type { OptionVM } from '@/state/presenters/settings.engine';
 import { KitBackdrop, KitImage } from '@/components/experience/KitBackdrop';
-import { LOOKS } from '@/components/experience/looks';
+import { useLook } from '@/components/experience/looks';
+import { SlateChoice } from '@/components/menu/SlateMenuParts';
+import { SlatePanel, SlateText } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
@@ -42,9 +46,37 @@ export function OptionRow<V extends string | number | boolean>({
 }: OptionRowProps<V>) {
     const styles = useStyles();
     const isToggle = options.length === 2 && options.every((o) => typeof o.value === 'boolean');
-    const toggle = isToggle && !plain && LOOKS['O-05'] === 'brass';
-    const rings = !isToggle && radio && !plain && LOOKS['O-04'] === 'brass';
-    const segmentKit = !isToggle && !rings && !plain && LOOKS['O-03'] === 'brass';
+    const segmentLook = useLook('O-03');
+    const ringLook = useLook('O-04');
+    const toggleLook = useLook('O-05');
+    const toggle = isToggle && !plain && toggleLook === 'brass';
+    const rings = !isToggle && radio && !plain && ringLook === 'brass';
+    const segmentKit = !isToggle && !rings && !plain && segmentLook === 'brass';
+    if (segmentLook === 'slate') {
+        const body = (
+            <>
+                <View>
+                    <SlateText role="eyebrow">{label}</SlateText>
+                    {hint ? <SlateText role="narration" size={14} tone="quiet">{hint}</SlateText> : null}
+                </View>
+                <View style={styles.segments} accessibilityRole="radiogroup" testID={`${testID}-choices`}>
+                    {options.map((opt) => (
+                        <SlateChoice
+                            key={String(opt.value)}
+                            label={opt.label}
+                            spoken={`${label}: ${opt.label}`}
+                            selected={opt.value === value}
+                            onPress={() => onChange(opt.value)}
+                            testID={`${testID}-${String(opt.value)}`}
+                        />
+                    ))}
+                </View>
+            </>
+        );
+        return plain
+            ? <View style={styles.slateBare} testID={testID}>{body}</View>
+            : <SlatePanel style={styles.slatePanel} testID={testID}>{body}</SlatePanel>;
+    }
     return (
         <View style={styles.root} testID={testID}>
             <View style={styles.text}>
@@ -121,6 +153,8 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: AXM.panelBg,
         gap: 8,
     },
+    slatePanel: { paddingHorizontal: 18, paddingTop: 12, paddingBottom: 16, gap: 4 },
+    slateBare: { gap: 4 },
     text: {},
     label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.parchment },
     hint: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 2 },

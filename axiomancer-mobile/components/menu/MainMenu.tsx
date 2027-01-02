@@ -14,10 +14,12 @@ import React from 'react';
 import { Text, View } from 'react-native';
 
 import { MenuButton } from '@/components/menu/MenuButton';
+import { SlateText } from '@/components/slate';
 import { useSaveSlotSummaries } from '@/state/SaveSlotsProvider';
 import { MAIN_MENU_COPY, selectMainMenuViewModel } from '@/state/presenters/main-menu.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useGround, useInks, useSlateOn } from '@/theme/slate';
 
 export interface MainMenuProps {
     onContinue: () => void;
@@ -38,13 +40,25 @@ export function MainMenu({ onContinue, onNewGame, onLoadGame, onSettings, now = 
     const styles = useStyles();
     const summaries = useSaveSlotSummaries();
     const vm = selectMainMenuViewModel(summaries, now());
+    const slate = useSlateOn();
+    const ground = useGround('other');
+    const inks = useInks('ground');
 
     return (
-        <View style={[styles.root, embedded && styles.rootEmbedded]} testID="main-menu">
+        <View style={[styles.root, slate && { backgroundColor: ground }, embedded && styles.rootEmbedded]} testID="main-menu">
             <View style={styles.column} testID="main-menu-column">
                 <View style={styles.header}>
-                    <Text style={styles.eyebrow}>{MAIN_MENU_COPY.eyebrow}</Text>
-                    {embedded ? null : <Text style={styles.title}>{MAIN_MENU_COPY.title}</Text>}
+                    {slate ? (
+                        <>
+                            <SlateText role="eyebrow" ink={inks.words} style={styles.onArt}>{MAIN_MENU_COPY.eyebrow}</SlateText>
+                            {embedded ? null : <SlateText role="title" size={36} ink={inks.title}>{MAIN_MENU_COPY.title}</SlateText>}
+                        </>
+                    ) : (
+                        <>
+                            <Text style={styles.eyebrow}>{MAIN_MENU_COPY.eyebrow}</Text>
+                            {embedded ? null : <Text style={styles.title}>{MAIN_MENU_COPY.title}</Text>}
+                        </>
+                    )}
                 </View>
                 <View style={styles.buttons}>
                     {vm.continue.enabled ? (
@@ -114,4 +128,6 @@ const useStyles = makeStyles((AXM) => ({
         textAlign: 'center',
     },
     buttons: { gap: 10 },
+    // Keeps the slate eyebrow readable where it lies on the title's engraving.
+    onArt: { textShadowColor: 'rgba(0,0,0,0.9)', textShadowOffset: { width: 0, height: 1 }, textShadowRadius: 5 },
 }));

@@ -10,9 +10,12 @@
 import React from 'react';
 import { Modal, Pressable, ScrollView, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 
+import { SlatePopup } from '@/components/menu/SlateMenuParts';
+import { SlateNo, SlateText } from '@/components/slate';
 import { SETTINGS_COPY, selectCredits } from '@/state/presenters/settings.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useGround, useSlateOn } from '@/theme/slate';
 
 export interface CreditsSheetProps {
     visible: boolean;
@@ -22,18 +25,40 @@ export interface CreditsSheetProps {
 
 export function CreditsSheet({ visible, onClose, testID = 'credits-sheet' }: CreditsSheetProps) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const ground = useGround('other');
     const groups = selectCredits();
 
     return (
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} testID={testID}>
             <Pressable
-                style={styles.backdrop}
+                style={[styles.backdrop, slate && { backgroundColor: ground }]}
                 onPress={onClose}
                 accessibilityRole="button"
                 accessibilityLabel={SETTINGS_COPY.creditsClose}
                 testID={`${testID}-backdrop`}
             />
             <View style={styles.panelWrap} pointerEvents="box-none">
+                {slate ? (
+                    <SlatePopup style={styles.slatePopup}>
+                        <SlateText role="title" size={27}>{SETTINGS_COPY.credits}</SlateText>
+                        <ScrollView style={styles.list} contentContainerStyle={styles.listContent} testID={`${testID}-list`}>
+                            {groups.map((group) => (
+                                <View key={group.id} style={styles.group} testID={`${testID}-group-${group.id}`}>
+                                    <SlateText role="eyebrow" tone="title">{group.title}</SlateText>
+                                    {group.lines.map((line) => (
+                                        <View key={`${line.creator}|${line.licence}`} style={styles.entry} testID={`${testID}-line`}>
+                                            <SlateText role="rules" size={16}>{line.creator}</SlateText>
+                                            <SlateText role="rules" size={14} tone="quiet">{line.licence}</SlateText>
+                                            <SlateText role="rules" size={14} tone="quiet">{line.use}</SlateText>
+                                        </View>
+                                    ))}
+                                </View>
+                            ))}
+                        </ScrollView>
+                        <SlateNo label={SETTINGS_COPY.creditsClose} onPress={onClose} testID={`${testID}-close`} />
+                    </SlatePopup>
+                ) : (
                 <View style={styles.panel}>
                     <Text style={styles.title}>{SETTINGS_COPY.credits}</Text>
                     <ScrollView style={styles.list} contentContainerStyle={styles.listContent} testID={`${testID}-list`}>
@@ -60,6 +85,7 @@ export function CreditsSheet({ visible, onClose, testID = 'credits-sheet' }: Cre
                         <Text style={styles.closeLabel}>{SETTINGS_COPY.creditsClose}</Text>
                     </TouchableOpacity>
                 </View>
+                )}
             </View>
         </Modal>
     );
@@ -79,6 +105,7 @@ const useStyles = makeStyles((AXM) => ({
         gap: 10,
     },
     title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 27, color: AXM.parchment },
+    slatePopup: { flexShrink: 1 },
     list: { flexGrow: 0 },
     listContent: { gap: 16 },
     group: { gap: 10 },

@@ -1240,7 +1240,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/MainMenu.test.tsx, axiomancer-mobile/components/__tests__/TitleScreen.test.tsx, axiomancer-mobile/lib/__tests__/deckEvents.test.ts, ..."
+        "source": "axiomancer-mobile/components/__tests__/MainMenu.test.tsx, axiomancer-mobile/components/__tests__/TitleScreen.test.tsx, axiomancer-mobile/components/__tests__/menusSlate.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -1385,7 +1385,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/character-select.live-roster.screen.test.tsx, axiomancer-mobile/app/__tests__/game-over.screen.test.tsx, axiomancer-mobile/components/experience/__tests__/lookGate.newgame.normal.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/character-select.live-roster.screen.test.tsx, axiomancer-mobile/app/__tests__/game-over.screen.test.tsx, axiomancer-mobile/components/__tests__/menusSlate.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -1414,7 +1414,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/settings/__tests__/SettingsBody.test.tsx, axiomancer-mobile/scripts/critique-drive.test.mjs, axiomancer-mobile/state/e2e/app-routes.engine.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/menusSlate.test.tsx, axiomancer-mobile/components/settings/__tests__/SettingsBody.test.tsx, axiomancer-mobile/scripts/critique-drive.test.mjs, ..."
       },
       "needsPitch": {
         "value": false,

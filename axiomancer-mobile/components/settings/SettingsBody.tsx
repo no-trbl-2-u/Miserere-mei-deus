@@ -6,6 +6,9 @@
  * which lives in the theme runtime and is rendered through the same
  * `<ThemeSwitcher>` component.
  *
+ * Under slate the screen stands on the theme's ground with a stone header, and
+ * each row is a stone piece; the theme list keeps its own look.
+ *
  * RULES GLOSSARY opens a sheet of the rules a card's short lines lean on.
  * CREDITS opens a sheet of whose icons, art, music and fonts are in the game.
  *
@@ -26,7 +29,9 @@ import { MenuButton } from '@/components/menu/MenuButton';
 import { OptionRow } from '@/components/menu/OptionRow';
 import { StepperRow } from '@/components/menu/StepperRow';
 import { KitDivider, KitHeader } from '@/components/experience/KitBackdrop';
-import { LOOKS } from '@/components/experience/looks';
+import { useLook } from '@/components/experience/looks';
+import { SlateHeader, SlateScreen, SlateSection } from '@/components/menu/SlateMenuParts';
+import { SlateText } from '@/components/slate';
 import { CreditsSheet } from '@/components/settings/CreditsSheet';
 import { RulesGlossarySheet } from '@/components/settings/RulesGlossarySheet';
 import { ScreenBg } from '@/components/ScreenBg';
@@ -68,11 +73,15 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
     useSaveSlotSummaries();
     const inRun = slots.getActiveSlot() !== null;
     const vm = selectSettingsViewModel(settings, inRun);
-    const kit = LOOKS['O-01'] === 'brass';
+    const look = useLook('O-01');
+    const slate = look === 'slate';
+    const kit = look === 'brass';
     // A section heading: the kit's plate under brass, else today's label. The
     // theme list below the first heading is not the kit's (O-02).
     const heading = (text: string, variant?: 'star' | 'quatrefoil', divider?: 'divider-ornate-brass' | 'divider-plain-brass' | 'divider-short-brass') =>
-        kit ? (
+        slate ? (
+            <SlateSection label={text} />
+        ) : kit ? (
             <>
                 {divider ? <KitDivider piece={divider} /> : null}
                 <KitHeader variant={variant}>{text}</KitHeader>
@@ -92,8 +101,23 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
         void returnToTitle().then(() => router.replace('/?menu=1'));
     }, [returnToTitle, router]);
 
+    const Screen = slate ? SlateScreen : ScreenBg;
+    const note = (text: string, testID?: string) => (slate
+        ? <SlateText role="narration" size={14} style={styles.slateNote} testID={testID}>{text}</SlateText>
+        : <Text style={styles.note} testID={testID}>{text}</Text>);
+
     return (
-        <ScreenBg>
+        <Screen>
+            {slate ? (
+                <SlateHeader
+                    eyebrow={SETTINGS_COPY.eyebrow}
+                    title={SETTINGS_COPY.title}
+                    subtitle={SETTINGS_COPY.subtitle}
+                    closeLabel={SETTINGS_COPY.back}
+                    onClose={showClose ? () => leaveScreen(router, TITLE_ROUTE) : undefined}
+                    closeTestID="settings-back"
+                />
+            ) : (
             <View style={styles.headerRow}>
                 <View style={styles.headerText}>
                     <SectionLabel color={AXM.bone}>{SETTINGS_COPY.eyebrow}</SectionLabel>
@@ -112,6 +136,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                     </Pressable>
                 ) : null}
             </View>
+            )}
 
             <View style={styles.body} testID="settings-screen">
                 {heading(SETTINGS_COPY.sections.appearance)}
@@ -183,7 +208,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                     level={vm.sfxVolume / 100}
                     track="quatrefoil"
                 />
-                <Text style={styles.note}>{SETTINGS_COPY.soundNote}</Text>
+                {note(SETTINGS_COPY.soundNote)}
 
                 {vm.inRun ? (
                     <>
@@ -226,7 +251,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                             testID="settings-feedback"
                             place="O-07"
                         />
-                        {thanks ? <Text style={styles.note} testID="settings-feedback-thanks">{FEEDBACK_COPY.thanks}</Text> : null}
+                        {thanks ? note(FEEDBACK_COPY.thanks, 'settings-feedback-thanks') : null}
                     </>
                 ) : null}
 
@@ -270,7 +295,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                 onCancel={() => setConfirmReset(false)}
                 testID="settings-reset-confirm"
             />
-        </ScreenBg>
+        </Screen>
     );
 }
 
@@ -297,6 +322,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     backLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 19, color: AXM.bone },
     body: { paddingHorizontal: 12, paddingTop: 6, gap: 8 },
+    slateNote: { paddingHorizontal: 4 },
     sectionGap: { marginTop: 14 },
     note: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 13, color: AXM.bone, paddingHorizontal: 2 },
 }));
