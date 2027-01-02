@@ -78,7 +78,7 @@ export function SlateYes({ size, style, ...answer }: Answer & { size?: number })
     );
 }
 
-/** Inputs: the answer, and `size` of its words where the usual does not fit its place. */
+/** Inputs: the answer, and `size` of its words in points, where the usual does not fit its place. */
 export function SlateNo({ size = 18, style, ...answer }: Answer & { size?: number }) {
     const { label, disabled = false, why, accessibilityLabel, testID } = answer;
     return (

@@ -27,7 +27,7 @@ import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatReward
 import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { VictoryLevelPanel } from '@/components/combat/encounter/VictoryLevelPanel';
 import { BrassButton } from '@/components/experience/BrassButton';
-import { SlateLight } from '@/components/slate';
+import { VictorySlateHead } from '@/components/combat/encounter/VictorySlateHead';
 import { Image } from '@/lib/platform/image';
 import type { CardUpgradeRowVM } from '@/state/presenters/card-upgrade.engine';
 import type { CombatCardVM } from '@/state/presenters/combat-encounter.engine';
@@ -80,28 +80,39 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
     const AXM = usePalette();
     const vm = useMemo(() => selectFightEndVM(paid), [paid]);
     const slate = useSlateEnding();
-    const page = slate?.page ?? AXM.deepBg;
-    const plate = arena != null && (
-        <Image accessible={false} importantForAccessibility="no" source={arena} style={slate ? StyleSheet.absoluteFill : styles.arena} contentFit="cover" testID="combat-victory-arena" />
-    );
+    const aftermath = line ? <AftermathLine text={line} reveal={reveal} testID="combat-victory-line" style={slate && { color: slate.ground.words }} /> : null;
+    const level = <VictoryLevelPanel vm={vm} settled={settled} />;
+    if (slate) {
+        return (
+            <View style={styles.header} testID="combat-victory">
+                <VictorySlateHead
+                    headline={headline}
+                    paidLine={vm.paidLine}
+                    chapter={chapter}
+                    purseLine={fightEndPurseLine(purse)}
+                    foeArt={foeArt}
+                    foeLabel={fightEndFoeA11yLabel(foeName)}
+                />
+                <View style={styles.words}>
+                    {aftermath}
+                    {level}
+                </View>
+            </View>
+        );
+    }
     return (
         <View style={styles.header} testID="combat-victory">
             <View style={styles.band} testID="combat-victory-band">
-                {slate && arena != null ? (
-                    // The light colours the plate alone, at full strength in its own box; the ground then lies over it.
-                    <View style={StyleSheet.absoluteFill} pointerEvents="none">
-                        {plate}
-                        <SlateLight screen="reward" testID="combat-victory-light" />
-                        <View style={[StyleSheet.absoluteFill, styles.arenaDim, { backgroundColor: page }]} />
-                    </View>
-                ) : plate}
+                {arena != null && (
+                    <Image accessible={false} importantForAccessibility="no" source={arena} style={styles.arena} contentFit="cover" testID="combat-victory-arena" />
+                )}
                 {/* The plate fades into the ground at its foot. */}
                 <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" pointerEvents="none">
                     <Defs>
                         <LinearGradient id="axmVictoryBand" x1="0" y1="0" x2="0" y2="1">
-                            <Stop offset={0} stopColor={page} stopOpacity={0.35} />
-                            <Stop offset={0.6} stopColor={page} stopOpacity={0.2} />
-                            <Stop offset={1} stopColor={page} stopOpacity={1} />
+                            <Stop offset={0} stopColor={AXM.deepBg} stopOpacity={0.35} />
+                            <Stop offset={0.6} stopColor={AXM.deepBg} stopOpacity={0.2} />
+                            <Stop offset={1} stopColor={AXM.deepBg} stopOpacity={1} />
                         </LinearGradient>
                     </Defs>
                     <Rect x={0} y={0} width={100} height={100} fill="url(#axmVictoryBand)" />
@@ -118,15 +129,15 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
                     {!HAS_IMAGE_FILTER && <View style={styles.foeWash} pointerEvents="none" />}
                 </View>
                 <View style={styles.bandRow}>
-                    <Text style={[styles.chapter, slate && { color: slate.ground.words }]} numberOfLines={1} testID="combat-victory-chapter">{chapter}</Text>
-                    <Text style={[styles.purse, slate && { color: slate.ground.words }]} numberOfLines={1} testID="combat-victory-purse">{fightEndPurseLine(purse)}</Text>
+                    <Text style={styles.chapter} numberOfLines={1} testID="combat-victory-chapter">{chapter}</Text>
+                    <Text style={styles.purse} numberOfLines={1} testID="combat-victory-purse">{fightEndPurseLine(purse)}</Text>
                 </View>
             </View>
             <View style={styles.words}>
-                <Text style={[styles.headline, slate && { color: slate.ground.title }]} accessibilityRole="header" testID="combat-victory-headline">{headline}</Text>
-                <Text style={[styles.paid, slate && { color: slate.ground.words }]} testID="combat-victory-paid">{vm.paidLine}</Text>
-                {line ? <AftermathLine text={line} reveal={reveal} testID="combat-victory-line" style={slate && { color: slate.ground.words }} /> : null}
-                <VictoryLevelPanel vm={vm} settled={settled} />
+                <Text style={styles.headline} accessibilityRole="header" testID="combat-victory-headline">{headline}</Text>
+                <Text style={styles.paid} testID="combat-victory-paid">{vm.paidLine}</Text>
+                {aftermath}
+                {level}
             </View>
         </View>
     );
@@ -188,7 +199,6 @@ const useStyles = makeStyles((AXM) => ({
     header: { width: '100%', alignItems: 'center' },
     band: { width: '100%', height: 250, overflow: 'hidden', alignItems: 'center', justifyContent: 'flex-end' },
     arena: { ...StyleSheet.absoluteFillObject, opacity: 0.55 },
-    arenaDim: { opacity: 0.45 },
     bandRow: {
         position: 'absolute', top: 14, left: 16, right: 16,
         flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', gap: 12,

@@ -76,6 +76,27 @@
 
 ## Pending
 
+### [ ] [debt] `VictorySlateHead.tsx:93`: The foe rises 70 (56 tight) over the slab but the slab keeps only 40 (34 tight) under its words, so… (PR #2639 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2639 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2639#issuecomment-8305089969). `axiomancer-mobile/components/combat/encounter/VictorySlateHead.tsx:93`: [a1:seams][control] The foe rises 70 (56 tight) over the slab but the slab keeps only 40 (34 tight) under its words, so the foe can paint over the second headline line; on a short window the paid row can also sit over the slab's dropped left end. Arithmetic only, not rendered.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `CombatRewardsOverlay.tsx:295`: In the slate stone panel the seal has no overhang (`vSeal`) but `wordsShiftFor` is passed… (PR #2639 review, 2027-01-02)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2639 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2639#issuecomment-8305089969). `axiomancer-mobile/components/combat/encounter/CombatRewardsOverlay.tsx:295`: [a1:logic][a1:seams][control] In the slate stone panel the seal has no overhang (`vSeal`) but `wordsShiftFor` is passed `vellum=false` and adds `SEAL_OVERHANG` (6), so held words shift 6 too little and can start about 2px off the left edge.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `slate-after-fight.screen.test.tsx:85`: The short-screen branch (window under 760 high) of the victory head has no test. (PR #2639 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2639 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2639#issuecomment-8305089969). `axiomancer-mobile/app/__tests__/slate-after-fight.screen.test.tsx:85`: [tests] The short-screen branch (window under 760 high) of the victory head has no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [debt] `SatchelPanel.tsx:190`: In slate the "Discard for good?" confirm is drawn by SlateNo at 18pt in a minWidth-88 slot, so it… (PR #2638 review, 2027-01-02)
 - category: debt
 - impact: 5
