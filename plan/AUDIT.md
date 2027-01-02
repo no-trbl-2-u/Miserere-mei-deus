@@ -76,6 +76,13 @@
 
 ## Pending
 
+### [ ] [process] `RewardsOverlay.tsx:53`: The one-gold-block-per-screen decision does not hold on the rewards screen: an active boon chip… (PR #2629 review, 2027-01-02)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2629 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2629#issuecomment-8301303468). `axiomancer-mobile/components/hazard/RewardsOverlay.tsx:53`: [control] The one-gold-block-per-screen decision does not hold on the rewards screen: an active boon chip, the picked offer card border and the gold SlateYes confirm can all show gold at once; the test counts only SlateYes.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `CombatBoard.tsx:2570`: On stone `stoneCard` sets `borderWidth: 0` and `ledgerInk` ignores the armed accent, so a staged… (PR #2628 review, 2027-01-02)
 - category: debt
 - impact: 5

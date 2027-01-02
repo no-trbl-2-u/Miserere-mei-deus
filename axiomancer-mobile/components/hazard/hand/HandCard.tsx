@@ -15,6 +15,7 @@ import type { HazardHalf, HazardHalfVM, HazardHandCardVM } from '@/state/present
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 
 import { CARD_INK, DIE } from '../palette';
+import { SlateRim, useHazardSlate } from '../slate';
 
 import { DiePlace, HalfEffects, HalfValues, PlayedBadge, effectsWidth, valuesWidth } from './HandMarks';
 
@@ -62,6 +63,9 @@ export interface FoldedCardProps {
     onHold: (uid: string) => void;
 }
 
+/** How far the slate frame runs past a card, in design points: inside the gaps round the columns. */
+const RIM = 3.5;
+
 /** A locked card on one line: its lock, its name and what it gave. A touch opens it to be read. */
 export const FoldedCard = React.memo(function FoldedCard({ card, width, height, scale: s, onTouch, onHold }: FoldedCardProps) {
     const gave = card.die.state === 'used' ? card.die : card.free;
@@ -69,7 +73,8 @@ export const FoldedCard = React.memo(function FoldedCard({ card, width, height, 
     const room = (FOLD_PAPER - 4) * s;
     const size = (at: number, drawn: number) => at * Math.min(1, room / Math.max(1, drawn));
     const base = FOLD_VALUE_SIZE * s;
-    return (
+    const slate = useHazardSlate().on;
+    const line = (
         <Pressable
             onPress={() => onTouch(card.uid, gave.half)}
             onLongPress={() => onHold(card.uid)}
@@ -98,12 +103,14 @@ export const FoldedCard = React.memo(function FoldedCard({ card, width, height, 
             </View>
         </Pressable>
     );
+    return slate ? <SlateRim rim={RIM * s}>{line}</SlateRim> : line;
 });
 
 export const HandCard = React.memo(function HandCard({ card, width, height, nameHeight, freeWidth, scale: s, refused, onTouch, onHold }: HandCardProps) {
     const color = DIE[card.kind].c;
     const nameSize = NAME_SIZE * s;
-    return (
+    const slate = useHazardSlate().on;
+    const face = (
         <View style={{ width, height, borderRadius: 4 * s, backgroundColor: PAPER[card.kind] }}>
             <View style={[styles.name, { height: nameHeight, backgroundColor: color, borderTopLeftRadius: 4 * s, borderTopRightRadius: 4 * s }]}>
                 <Text
@@ -144,6 +151,7 @@ export const HandCard = React.memo(function HandCard({ card, width, height, name
             ))}
         </View>
     );
+    return slate ? <SlateRim rim={RIM * s}>{face}</SlateRim> : face;
 });
 
 function Half({ half, kind, width, scale: s, refused }: { half: HazardHalfVM; kind: HazardColor; width: number; scale: number; refused: number }) {

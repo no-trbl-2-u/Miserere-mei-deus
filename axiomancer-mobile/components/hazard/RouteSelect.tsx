@@ -15,7 +15,10 @@ import type { HazardRouteKey } from '@mechanics';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
+import { SlatePiece } from '@/components/slate';
+
 import { HazardCard } from './HazardCard';
+import { LARGE, useHazardSlate } from './slate';
 import { Cracks, ProgGlyph } from './glyphs';
 import { HZ, routeAccent, TYPE_ACCENT } from './palette';
 
@@ -33,17 +36,19 @@ function LadderRow({
     glyph: 'force' | 'escape' | 'passage';
 }) {
     const styles = useStyles();
+    const sl = useHazardSlate();
+    const ink = sl.on ? sl.read(accent) : accent;
     return (
         <View style={styles.ladderRow}>
             <View style={styles.ladderLabel}>
-                <ProgGlyph kind={glyph} size={12} color={accent} />
-                <Text style={[styles.ladderLabelText, { color: accent }]}>{label}</Text>
+                <ProgGlyph kind={glyph} size={12} color={ink} />
+                <Text style={[styles.ladderLabelText, { color: ink }]}>{label}</Text>
             </View>
             <View style={styles.ladderCells}>
                 {values.map((n, i) => (
-                    <View key={i} style={styles.ladderCell}>
-                        <Text style={styles.ladderRound}>R{ROMAN[i]} </Text>
-                        <Text style={[styles.ladderValue, { color: accent }]}>{n}</Text>
+                    <View key={i} style={[styles.ladderCell, sl.on && styles.bare]}>
+                        <Text style={[styles.ladderRound, sl.on && { color: sl.stone.words }]}>R{ROMAN[i]} </Text>
+                        <Text style={[styles.ladderValue, { color: ink }]}>{n}</Text>
                     </View>
                 ))}
             </View>
@@ -62,6 +67,12 @@ function RoutePanel({
     const styles = useStyles();
     const safe = route.key === 'safe';
     const accent = routeAccent(AXM)[route.key];
+    const sl = useHazardSlate();
+    const words = sl.on ? { color: sl.stone.words } : null;
+    const name = sl.on ? { color: sl.stone.title } : null;
+    const read = (hex: string, min?: number) => (sl.on ? sl.read(hex, 'stone', min) : hex);
+    // A small filled label stands on the bar's dark track, in a colour that reads there.
+    const tag = (hex: string) => (sl.on ? { backgroundColor: sl.theme.bars.track, color: sl.read(hex, 'track') } : { backgroundColor: hex });
     return (
         <Pressable
             accessibilityRole="button"
@@ -70,30 +81,31 @@ function RoutePanel({
             onPress={() => onPick(route.key)}
             style={[
                 styles.routePanel,
-                {
+                sl.on ? styles.bare : {
                     borderColor: safe ? AXM.ash : accent,
                     backgroundColor: safe ? HUE.hzRouteSafeBg : HUE.hzRouteRiskBg,
                 },
             ]}
         >
-            {!safe && <Cracks seed={4} opacity={0.4} />}
+            {sl.on ? <SlatePiece piece="k1-panel" scale={0.18} testID={`hazard-route-stone-${route.key}`} /> : null}
+            {!safe && !sl.on && <Cracks seed={4} opacity={0.4} />}
             <View style={styles.routeTop}>
                 <View>
                     <Text
                         style={[
                             styles.badge,
-                            { backgroundColor: route.badgeTone === 'sulfur' ? AXM.sulfur : AXM.bone },
+                            tag(route.badgeTone === 'sulfur' ? AXM.sulfur : AXM.bone),
                         ]}
                     >
                         {route.badge}
                     </Text>
-                    <Text style={styles.routeName}>{route.name}</Text>
+                    <Text style={[styles.routeName, name]}>{route.name}</Text>
                 </View>
                 <View style={styles.reqChips}>
                     {route.ladder.map((row) => (
-                        <View key={row.key} style={[styles.reqChip, { borderColor: TYPE_ACCENT[row.key] }]}>
-                            <ProgGlyph kind={row.key} size={16} color={TYPE_ACCENT[row.key]} />
-                            <Text style={[styles.reqChipText, { color: TYPE_ACCENT[row.key] }]}>
+                        <View key={row.key} style={[styles.reqChip, { borderColor: TYPE_ACCENT[row.key] }, sl.on && styles.bare]}>
+                            <ProgGlyph kind={row.key} size={16} color={read(TYPE_ACCENT[row.key])} />
+                            <Text style={[styles.reqChipText, { color: read(TYPE_ACCENT[row.key]) }]}>
                                 {row.key === 'passage' ? 'PASSAGE' : row.key.toUpperCase()}
                             </Text>
                         </View>
@@ -101,9 +113,9 @@ function RoutePanel({
                 </View>
             </View>
 
-            <Text style={styles.routeDesc}>{route.description}</Text>
+            <Text style={[styles.routeDesc, words]}>{route.description}</Text>
 
-            <Text style={styles.eyebrow}>THRESHOLD · PER ROUND{route.dual ? ' · BOTH REQUIRED' : ''}</Text>
+            <Text style={[styles.eyebrow, words]}>THRESHOLD · PER ROUND{route.dual ? ' · BOTH REQUIRED' : ''}</Text>
             <View style={{ gap: 4 }}>
                 {route.ladder.map((row) => (
                     <LadderRow
@@ -117,26 +129,28 @@ function RoutePanel({
             </View>
 
             <View style={styles.chipsRow}>
-                <View style={[styles.rewardChip, { borderColor: safe ? AXM.bone : HZ.gold, backgroundColor: safe ? 'transparent' : 'rgba(194,161,78,0.08)' }]}>
-                    <Text style={[styles.chipLabel, { color: safe ? AXM.bone : HZ.gold }]}>REWARD</Text>
-                    <Text style={styles.chipValue}>{route.rewardLabel}</Text>
+                <View style={[styles.rewardChip, { borderColor: safe ? AXM.bone : HZ.gold, backgroundColor: safe ? 'transparent' : 'rgba(194,161,78,0.08)' }, sl.on && styles.bare]}>
+                    <Text style={[styles.chipLabel, { color: safe ? AXM.bone : HZ.gold }, words]}>REWARD</Text>
+                    <Text style={[styles.chipValue, words]}>{route.rewardLabel}</Text>
                 </View>
-                <View style={[styles.failChip, { borderColor: safe ? HUE.hzRouteSafeFailEdge : AXM.blood }]}>
-                    <Text style={[styles.chipLabel, { color: safe ? HUE.hzRouteSafeFailText : AXM.blood }]}>FAIL</Text>
-                    <Text style={styles.chipValueMono}>{route.penaltyLabel}</Text>
+                <View style={[styles.failChip, { borderColor: safe ? HUE.hzRouteSafeFailEdge : AXM.blood }, sl.on && styles.bare]}>
+                    <Text style={[styles.chipLabel, { color: read(safe ? HUE.hzRouteSafeFailText : AXM.blood) }]}>FAIL</Text>
+                    <Text style={[styles.chipValueMono, words]}>{route.penaltyLabel}</Text>
                 </View>
             </View>
 
             <View
                 style={[
                     styles.cta,
-                    {
+                    sl.on ? styles.bare : {
                         borderColor: safe ? AXM.parchment : accent,
                         backgroundColor: safe ? AXM.bg : `${accent}1f`,
                     },
                 ]}
             >
-                <Text style={[styles.ctaText, { color: safe ? AXM.parchment : accent }]}>{route.ctaLabel}</Text>
+                {/* The two routes are a choice among equals: a stone each, no gold. */}
+                {sl.on ? <SlatePiece piece="k2-tag" testID={`hazard-route-cta-stone-${route.key}`} /> : null}
+                <Text style={[styles.ctaText, { color: sl.on ? sl.read(safe ? sl.stone.words : accent, 'stone', LARGE) : safe ? AXM.parchment : accent }]}>{route.ctaLabel}</Text>
             </View>
         </Pressable>
     );
@@ -200,28 +214,33 @@ export function RouteSelect({
     onPick: (key: HazardRouteKey) => void;
     onInspect?: (card: HazardCardVM) => void;
 }) {
+    const AXM = usePalette();
     const styles = useStyles();
+    const sl = useHazardSlate();
+    const words = sl.on ? { color: sl.ground.words } : null;
+    const blood = sl.on ? { color: sl.read(AXM.blood, 'ground') } : null;
     const { width } = useWindowDimensions();
     const overlap = routeFanOverlap(vm.hand.length, Math.min(width, ROUTE_COLUMN_MAX_WIDTH) - FAN_SIDE_PAD);
     return (
-        <Animated.View entering={FadeIn.duration(220)} style={styles.root} testID="hazard-route-select">
-            <View style={styles.topStrip}>
-                <Text style={styles.topStripSide}>{TOP_STRIP_SIDE_LEFT}</Text>
-                <Text style={[styles.topStripMid, { letterSpacing: topStripMidSpacing(width) }]} numberOfLines={1}>{TOP_STRIP_MID}</Text>
-                <Text style={styles.topStripSide}>{TOP_STRIP_SIDE_RIGHT}</Text>
+        <Animated.View entering={FadeIn.duration(220)} style={[styles.root, sl.on && { backgroundColor: sl.floor }]} testID="hazard-route-select">
+            <View style={[styles.topStrip, sl.on && styles.bare]}>
+                <Text style={[styles.topStripSide, blood]}>{TOP_STRIP_SIDE_LEFT}</Text>
+                <Text style={[styles.topStripMid, { letterSpacing: topStripMidSpacing(width) }, words]} numberOfLines={1}>{TOP_STRIP_MID}</Text>
+                <Text style={[styles.topStripSide, blood]}>{TOP_STRIP_SIDE_RIGHT}</Text>
             </View>
             <ScrollView contentContainerStyle={{ paddingBottom: 24 }}>
                 <View style={styles.column} testID="hazard-route-column">
-                    <Animated.View entering={FadeInDown.delay(60).duration(300)} style={styles.header}>
-                        <Text style={styles.headerEyebrow}>✠ HAZARD · {vm.totalRounds} ROUNDS</Text>
-                        <Text style={styles.title}>{vm.title}</Text>
-                        {vm.subtitle ? <Text style={styles.subtitle} testID="hazard-route-subtitle">{vm.subtitle}</Text> : null}
-                        <Text style={styles.scenario}>{vm.scenario}</Text>
+                    <Animated.View entering={FadeInDown.delay(60).duration(300)} style={[styles.header, sl.on && styles.bare]}>
+                        {sl.on ? <SlatePiece piece="k1-panel" scale={0.16} testID="hazard-header-stone" /> : null}
+                        <Text style={[styles.headerEyebrow, sl.on && { color: sl.read(AXM.blood) }]}>✠ HAZARD · {vm.totalRounds} ROUNDS</Text>
+                        <Text style={[styles.title, sl.on && { color: sl.stone.title }]}>{vm.title}</Text>
+                        {vm.subtitle ? <Text style={[styles.subtitle, sl.on && { color: sl.stone.words }]} testID="hazard-route-subtitle">{vm.subtitle}</Text> : null}
+                        <Text style={[styles.scenario, sl.on && { color: sl.stone.words }]}>{vm.scenario}</Text>
                     </Animated.View>
 
                     {/* opening hand preview — fanned, non-interactive */}
                     <Animated.View entering={FadeInUp.delay(160).duration(320)}>
-                        <Text style={styles.handLabel}>{HAZARD_HAND_LABEL}</Text>
+                        <Text style={[styles.handLabel, words]}>{HAZARD_HAND_LABEL}</Text>
                         <View style={styles.handPreview} testID="hazard-opening-hand">
                             {vm.hand.map((card, i) => {
                                 const n = vm.hand.length;
@@ -256,7 +275,7 @@ export function RouteSelect({
                         </View>
                     </Animated.View>
 
-                    <Text style={styles.chooseLabel}>✠ CHOOSE YOUR ROUTE</Text>
+                    <Text style={[styles.chooseLabel, words]}>✠ CHOOSE YOUR ROUTE</Text>
                     <View style={{ gap: 10, paddingHorizontal: 12 }}>
                         {vm.routeChoices.map((route, i) => (
                             <Animated.View key={route.key} entering={FadeInUp.delay(320 + i * 120).duration(320)}>
@@ -271,6 +290,7 @@ export function RouteSelect({
 }
 
 const useStyles = makeStyles((AXM) => ({
+    bare: { borderColor: 'transparent', borderBottomColor: 'transparent', backgroundColor: 'transparent' },
     root: { ...StyleSheet.absoluteFillObject, backgroundColor: HUE.routeBg, zIndex: 50 },
     // A phone fills the column edge to edge; a wide window keeps each
     // route's thresholds and badges beside its name instead of across the screen.

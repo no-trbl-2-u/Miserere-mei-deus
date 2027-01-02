@@ -14,12 +14,21 @@ import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
 import { ProgGlyph } from './glyphs';
+import { SlatePiece } from '@/components/slate';
+
 import { DEBT_ACCENT, HZ, TYPE_ACCENT } from './palette';
+import { useHazardSlate } from './slate';
 
 export function SegBar({ meter }: { meter: HazardMeterVM }) {
     const AXM = usePalette();
     const styles = useStyles();
-    const accent = TYPE_ACCENT[meter.key];
+    const sl = useHazardSlate();
+    const accent = sl.on ? sl.read(TYPE_ACCENT[meter.key]) : TYPE_ACCENT[meter.key];
+    const debt = sl.on ? sl.read(DEBT_ACCENT) : DEBT_ACCENT;
+    // A filled segment stands on its own dark track, where the meter's own colour shows.
+    const fill = TYPE_ACCENT[meter.key];
+    const value = sl.on ? sl.stone.words : AXM.parchment;
+    const need = sl.on ? sl.stone.quiet : AXM.bone;
     const segs = Math.max(1, meter.need);
     return (
         <View
@@ -34,14 +43,14 @@ export function SegBar({ meter }: { meter: HazardMeterVM }) {
                     <ProgGlyph kind={meter.key} size={13} color={accent} />
                     <Text style={[styles.meterLabel, { color: accent }]}>{meter.label}</Text>
                     {meter.debt && (
-                        <Text testID={`hazard-meter-${meter.key}-debt`} style={[styles.debtTag, { borderColor: DEBT_ACCENT, color: DEBT_ACCENT }]}>
+                        <Text testID={`hazard-meter-${meter.key}-debt`} style={[styles.debtTag, { borderColor: debt, color: debt }]}>
                             DEBT
                         </Text>
                     )}
                 </View>
-                <Text style={[styles.meterValue, { color: meter.debt ? DEBT_ACCENT : meter.met ? accent : AXM.parchment }]}>
+                <Text style={[styles.meterValue, { color: meter.debt ? debt : meter.met ? accent : value }]}>
                     {meter.valueLabel}
-                    <Text style={{ color: AXM.bone }}> / {meter.need}</Text>
+                    <Text style={{ color: need }}> / {meter.need}</Text>
                     {meter.met ? ' ✓' : ''}
                 </Text>
             </View>
@@ -55,8 +64,8 @@ export function SegBar({ meter }: { meter: HazardMeterVM }) {
                             style={[
                                 styles.seg,
                                 {
-                                    borderColor: filled ? accent : meter.debt ? DEBT_ACCENT : AXM.ash,
-                                    backgroundColor: filled ? accent : 'rgba(0,0,0,0.45)',
+                                    borderColor: filled ? fill : meter.debt ? debt : sl.on ? 'transparent' : AXM.ash,
+                                    backgroundColor: filled ? fill : sl.on ? sl.theme.bars.track : 'rgba(0,0,0,0.45)',
                                 },
                             ]}
                         />
@@ -69,6 +78,9 @@ export function SegBar({ meter }: { meter: HazardMeterVM }) {
 
 export function LiveMeter({ vm }: { vm: HazardViewModel }) {
     const styles = useStyles();
+    const sl = useHazardSlate();
+    const words = sl.on ? { color: sl.stone.words } : null;
+    const line = sl.on ? { backgroundColor: sl.stone.line } : null;
     // Memoized expensive calculation for threshold ladder text
     const ladderText = useMemo(() => {
         return vm.thresholdLadder
@@ -76,26 +88,27 @@ export function LiveMeter({ vm }: { vm: HazardViewModel }) {
             .join('   ');
     }, [vm.thresholdLadder]);
     return (
-        <View style={styles.meterPanel} testID="hazard-meters">
+        <View style={[styles.meterPanel, sl.on && styles.bare]} testID="hazard-meters">
+            {sl.on ? <SlatePiece piece="k1-panel" scale={0.09} testID="hazard-meters-stone" /> : null}
             {vm.meters.map((meter, i) => (
                 <React.Fragment key={meter.key}>
                     <SegBar meter={meter} />
                     {vm.bothRequired && i === 0 && (
                         <View style={styles.bothRow}>
-                            <View style={styles.bothLine} />
-                            <Text style={styles.bothText}>BOTH REQUIRED</Text>
-                            <View style={styles.bothLine} />
+                            <View style={[styles.bothLine, line]} />
+                            <Text style={[styles.bothText, words]}>BOTH REQUIRED</Text>
+                            <View style={[styles.bothLine, line]} />
                         </View>
                     )}
                 </React.Fragment>
             ))}
-            {vm.meterDetail !== null && <Text style={styles.meterDetail}>{vm.meterDetail}</Text>}
+            {vm.meterDetail !== null && <Text style={[styles.meterDetail, words]}>{vm.meterDetail}</Text>}
             {/* full ladder + momentum (REC#1 / REC#2) */}
             <View style={styles.metaRow}>
-                <Text style={styles.ladderText}>
+                <Text style={[styles.ladderText, words]}>
                     {ladderText}
                 </Text>
-                {vm.momentumNote !== null && <Text style={styles.momentum}>⟜ {vm.momentumNote}</Text>}
+                {vm.momentumNote !== null && <Text style={[styles.momentum, words]}>⟜ {vm.momentumNote}</Text>}
             </View>
         </View>
     );
@@ -103,6 +116,7 @@ export function LiveMeter({ vm }: { vm: HazardViewModel }) {
 
 
 const useStyles = makeStyles((AXM) => ({
+    bare: { backgroundColor: 'transparent', borderBottomColor: 'transparent' },
     meterPanel: { paddingHorizontal: 12, paddingVertical: 5, backgroundColor: 'rgba(6,5,4,0.82)', borderBottomWidth: 1, borderBottomColor: AXM.ash },
     meterHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 2 },
     meterLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, lineHeight: 17 },

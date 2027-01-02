@@ -160,3 +160,8 @@ Defaults taken under the loop:
 - A selected node is ringed in the ground ink, not gold.
 - Built on the 349.2 branch before PR #2622 merged; main has since been merged in.
 - The boots ask and finding, the chapel step, the tap toast, the event badge and the recentre button are dressed too.
+
+- The stone frame on a hazard card is `SlateRim` (`components/hazard/slate.tsx`): the card piece's outer edge drawn behind the card; 349.12 can fold it with the combat card's frame.
+- A clear or a perfect run wears the title ink in slate, not gold.
+- CONFIRM is the gold block once the goal is reached, and stone until then.
+- The dev-menu puzzle list, log and strip are not dressed: no player sees them.
