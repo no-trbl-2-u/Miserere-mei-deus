@@ -8,7 +8,8 @@
  * fill CONTINUE / NEW GAME wear), `place` (which look-table place the row
  * belongs to: M-01 on the main menu, O-07 in Settings), `testID`.
  * The row wears the kit's brass button when its place's look is brass;
- * 'normal' keeps the bordered row.
+ * 'normal' keeps the bordered row. Under slate it is a stone row, and the
+ * headline verb with no printed hint is the gold block.
  * Output: a pressable row; no state of its own.
  */
 
@@ -16,7 +17,8 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
-import { LOOKS } from '@/components/experience/looks';
+import { useLook } from '@/components/experience/looks';
+import { SlateRow, SlateText, SlateYes } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
@@ -42,7 +44,34 @@ export function MenuButton({
     accessibilityHint,
 }: MenuButtonProps) {
     const styles = useStyles();
-    const kit = LOOKS[place] === 'brass';
+    const look = useLook(place);
+    if (look === 'slate') {
+        if (primary && !hint) {
+            return (
+                <SlateYes
+                    label={label}
+                    onPress={onPress}
+                    disabled={disabled}
+                    accessibilityLabel={accessibilityLabel}
+                    accessibilityHint={accessibilityHint}
+                    testID={testID}
+                />
+            );
+        }
+        return (
+            <SlateRow
+                label={label}
+                detail={hint}
+                right={<SlateText role="chip" size={22} tone="quiet">›</SlateText>}
+                onPress={onPress}
+                disabled={disabled}
+                accessibilityLabel={accessibilityLabel}
+                accessibilityHint={accessibilityHint ?? hint}
+                testID={testID}
+            />
+        );
+    }
+    const kit = look === 'brass';
     return (
         <Pressable
             style={({ pressed }) => [

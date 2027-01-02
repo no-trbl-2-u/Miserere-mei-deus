@@ -89,11 +89,15 @@ export function SlateNo({ style, ...answer }: Answer) {
 
 /**
  * Inputs: the answer, `detail` (a second line, such as a price), `left` and
- * `right` (a portrait, a glyph, a count), and `picked`, for the row that is the
- * current one of its set: it gets the gold bar.
+ * `right` (a portrait, a glyph, a count), `picked`, for the row that is the
+ * current one of its set (it gets the gold bar), `centred` words, `children`
+ * drawn under them, and `detailTestID` where a test reads the second line by name.
  */
-export function SlateRow({ detail, left, right, picked = false, style, ...answer }: Answer & {
+export function SlateRow({ detail, detailTestID, left, right, picked = false, centred = false, children, style, ...answer }: Answer & {
     detail?: string;
+    detailTestID?: string;
+    centred?: boolean;
+    children?: React.ReactNode;
     left?: React.ReactNode;
     right?: React.ReactNode;
     picked?: boolean;
@@ -108,8 +112,9 @@ export function SlateRow({ detail, left, right, picked = false, style, ...answer
                 {picked ? <View pointerEvents="none" style={[styles.picked, { backgroundColor: gold.fill, borderColor: stone.bevel }]} testID={testID && `${testID}-picked`} /> : null}
                 {left ? <View>{left}</View> : null}
                 <View style={styles.rowWords}>
-                    <SlateText role="button" size={18} tone={disabled ? 'quiet' : 'words'} numberOfLines={3}>{label}</SlateText>
-                    {under ? <SlateText role="chip" size={14} tone={disabled ? 'quiet' : 'words'} testID={testID && (disabled && why ? `${testID}-why` : `${testID}-detail`)}>{under}</SlateText> : null}
+                    <SlateText role="button" size={18} tone={disabled ? 'quiet' : 'words'} style={centred && styles.centre} numberOfLines={3}>{label}</SlateText>
+                    {under ? <SlateText role="chip" size={14} tone={disabled ? 'quiet' : 'words'} style={centred && styles.centre} testID={disabled && why ? testID && `${testID}-why` : detailTestID ?? (testID && `${testID}-detail`)}>{under}</SlateText> : null}
+                    {children}
                 </View>
                 {right ? <View>{right}</View> : null}
             </OnSurface>

@@ -145,3 +145,7 @@ Defaults taken under the loop:
 - A clear or a perfect run wears the title ink in slate, not gold.
 - CONFIRM is the gold block once the goal is reached, and stone until then.
 - The dev-menu puzzle list, log and strip are not dressed: no player sees them.
+
+- BrassButton draws a stone row in slate unless the caller passes `slate="yes"` or `slate="no"`; the village, caches and the post-fight screens take the row until their own chunks say which is which.
+- SlateRow gained `centred`, `detailTestID` and `children`.
+- The boots strip and ask panel on the rest screen are left to the map chunk; the reward overlay and upgrade picker to their own chunks.

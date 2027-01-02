@@ -17,9 +17,11 @@ import React, { useEffect, useState } from 'react';
 import { Modal, Pressable, ScrollView, Text, View } from 'react-native';
 
 import { CrashReportPanel } from '@/components/CrashReportPanel';
+import { SlateNo, SlatePanel, SlateText } from '@/components/slate';
 import { getPrevSessionCrash, getPrevSessionLogTail, type CrashInfo } from '@/state/logging';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useGround, useSlateOn } from '@/theme/slate';
 
 /** Crash-tail read is async AsyncStorage I/O — poll a few ticks after
  *  mount rather than wiring a bespoke subscription for a one-shot check. */
@@ -28,6 +30,8 @@ const POLL_ATTEMPTS = 10;
 
 export function PrevSessionCrashPrompt() {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const ground = useGround('other');
     const [crash, setCrash] = useState<CrashInfo | null>(null);
     const [dismissed, setDismissed] = useState(false);
     const [expanded, setExpanded] = useState(false);
@@ -55,9 +59,10 @@ export function PrevSessionCrashPrompt() {
 
     const logTail = getPrevSessionLogTail() ?? [];
 
+    const Banner = slate ? SlatePanel : View;
     return (
         <>
-            <View style={styles.banner} testID="prev-crash-banner">
+            <Banner {...(slate ? { piece: 'k2-tag' as const } : {})} style={slate ? styles.slateBanner : styles.banner} testID="prev-crash-banner">
                 <Pressable
                     style={styles.bannerBody}
                     accessibilityRole="button"
@@ -65,9 +70,13 @@ export function PrevSessionCrashPrompt() {
                     testID="prev-crash-view"
                     onPress={() => setExpanded(true)}
                 >
-                    <Text style={styles.bannerText}>
-                        ⚠ previous session crashed — view / copy report
-                    </Text>
+                    {slate ? (
+                        <SlateText role="rules" size={14}>⚠ previous session crashed — view / copy report</SlateText>
+                    ) : (
+                        <Text style={styles.bannerText}>
+                            ⚠ previous session crashed — view / copy report
+                        </Text>
+                    )}
                 </Pressable>
                 <Pressable
                     style={styles.bannerDismiss}
@@ -76,9 +85,9 @@ export function PrevSessionCrashPrompt() {
                     testID="prev-crash-dismiss"
                     onPress={() => setDismissed(true)}
                 >
-                    <Text style={styles.bannerDismissLabel}>✕</Text>
+                    {slate ? <SlateText role="button" size={16}>✕</SlateText> : <Text style={styles.bannerDismissLabel}>✕</Text>}
                 </Pressable>
-            </View>
+            </Banner>
             <Modal
                 visible={expanded}
                 animationType="slide"
@@ -86,8 +95,22 @@ export function PrevSessionCrashPrompt() {
                 onRequestClose={() => setExpanded(false)}
                 testID="prev-crash-modal"
             >
-                <View style={styles.modalRoot}>
+                <View style={[styles.modalRoot, slate && { backgroundColor: ground }]}>
                     {/* Above the scroll, so a long report never hides the way out of it. */}
+                    {slate ? (
+                        <SlatePanel style={styles.slateModalHeader}>
+                            <SlateText role="title" size={27} style={styles.slateModalTitle}>the previous chronicle&apos;s tear</SlateText>
+                            <SlateNo
+                                label="close"
+                                accessibilityLabel="Close"
+                                testID="prev-crash-close"
+                                onPress={() => {
+                                    setExpanded(false);
+                                    setDismissed(true);
+                                }}
+                            />
+                        </SlatePanel>
+                    ) : (
                     <View style={styles.modalHeader}>
                         <Text style={styles.modalTitle}>the previous chronicle&apos;s tear</Text>
                         <Pressable
@@ -103,6 +126,7 @@ export function PrevSessionCrashPrompt() {
                             <Text style={styles.closeButtonLabel}>close</Text>
                         </Pressable>
                     </View>
+                    )}
                     <ScrollView contentContainerStyle={styles.modalContent} testID="prev-crash-report">
                         <Text style={styles.modalKind} testID="prev-crash-kind">{crash.kind}</Text>
                         <CrashReportPanel
@@ -127,6 +151,9 @@ const useStyles = makeStyles((AXM) => ({
         paddingVertical: 6,
         paddingHorizontal: 10,
     },
+    slateBanner: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 16, paddingTop: 8, paddingBottom: 10 },
+    slateModalHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 12, paddingTop: 40 },
+    slateModalTitle: { flexShrink: 1 },
     bannerBody: { flex: 1 },
     bannerText: {
         fontFamily: TYPE_ROLES.rules.fontFamily,

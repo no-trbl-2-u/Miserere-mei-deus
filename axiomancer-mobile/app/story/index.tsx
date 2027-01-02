@@ -13,6 +13,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import { KitDivider, KitHeader } from '@/components/experience/KitBackdrop';
+import { SlateScene, StoneBox, useSlateInk } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
 import { leaveScreen } from '@/lib/leave-screen';
@@ -31,6 +32,7 @@ export default function StoryScreen() {
     const router = useRouter();
     const store = useGameStore();
     const codex = useGameState((s) => s.codex);
+    const ink = useSlateInk();
     const vm = useMemo(() => selectStoryPage({ codex }), [codex]);
     // The marks drawn are the beats unread when the page opened; they stay for the visit.
     const [unreadAtOpen] = useState<ReadonlySet<string>>(() => new Set(vm.unreadIds));
@@ -50,8 +52,7 @@ export default function StoryScreen() {
         scroll.current?.scrollTo({ y: Math.max(0, y - 12), animated: false });
     };
 
-    return (
-        <ScreenBg scrollable={false}>
+    const page = (
             <ScrollView
                 ref={scroll}
                 contentContainerStyle={styles.scroll}
@@ -66,15 +67,21 @@ export default function StoryScreen() {
                         hitSlop={{ top: 10, bottom: 10, left: 10, right: 10 }}
                         testID="story-back"
                     >
-                        <Text style={styles.topText}>{`‹ ${vm.backLabel}`}</Text>
+                        <Text style={[styles.topText, ink && styles.underline, ink?.ground.words]}>{`‹ ${vm.backLabel}`}</Text>
                     </TouchableOpacity>
                 </View>
                 <View style={styles.headerWrap}>
-                    <KitHeader look="vellum">{vm.title}</KitHeader>
+                    {ink ? (
+                        <StoneBox slate slateStyle={styles.headerSlate} testID="story-header">
+                            <Text style={[styles.headerTitle, ink.stone.title]} accessibilityRole="header" accessibilityLabel={`Section: ${vm.title}`}>{vm.title}</Text>
+                        </StoneBox>
+                    ) : (
+                        <KitHeader look="vellum">{vm.title}</KitHeader>
+                    )}
                 </View>
 
                 {vm.chapters.length === 0 ? (
-                    <Text style={styles.emptyLine} testID="story-empty">{vm.emptyLine}</Text>
+                    <Text style={[styles.emptyLine, ink?.ground.words]} testID="story-empty">{vm.emptyLine}</Text>
                 ) : (
                     vm.chapters.map((chapter) => (
                         <View
@@ -83,8 +90,12 @@ export default function StoryScreen() {
                             onLayout={(e) => { chapterY.current[chapter.key] = e.nativeEvent.layout.y; }}
                             testID={`story-chapter-${chapter.key}`}
                         >
-                            <SectionLabel color={AXM.bone}>{chapter.heading}</SectionLabel>
-                            <KitDivider piece="divider-plain-ink" />
+                            <SectionLabel color={ink ? ink.ground.title.color : AXM.bone}>{chapter.heading}</SectionLabel>
+                            {ink ? (
+                                <View style={[styles.divider, { backgroundColor: ink.ground.quiet.color }]} />
+                            ) : (
+                                <KitDivider piece="divider-plain-ink" />
+                            )}
                             {chapter.beats.map((beat) => (
                                 <View
                                     key={beat.id}
@@ -93,21 +104,23 @@ export default function StoryScreen() {
                                     testID={`story-beat-${beat.id}`}
                                 >
                                     <View style={styles.beatTitleRow}>
-                                        <Text style={styles.beatTitle} testID={`story-beat-${beat.id}-title`}>{beat.title}</Text>
+                                        <Text style={[styles.beatTitle, ink?.ground.words]} testID={`story-beat-${beat.id}-title`}>{beat.title}</Text>
                                         {unreadAtOpen.has(beat.id) && (
-                                            <Text style={styles.unread} testID={`story-beat-${beat.id}-unread`}>{STORY_UNREAD_LABEL}</Text>
+                                            <Text style={[styles.unread, ink?.ground.title]} testID={`story-beat-${beat.id}-unread`}>{STORY_UNREAD_LABEL}</Text>
                                         )}
                                     </View>
-                                    <Text style={styles.beatBody} testID={`story-beat-${beat.id}-body`}>{beat.body}</Text>
-                                    {beat.newest && <View style={styles.rule} testID="story-end-rule" />}
+                                    <Text style={[styles.beatBody, ink?.ground.words]} testID={`story-beat-${beat.id}-body`}>{beat.body}</Text>
+                                    {beat.newest && <View style={[styles.rule, ink && { backgroundColor: ink.ground.words.color }]} testID="story-end-rule" />}
                                 </View>
                             ))}
                         </View>
                     ))
                 )}
             </ScrollView>
-        </ScreenBg>
     );
+    return ink
+        ? <SlateScene screen="other">{page}</SlateScene>
+        : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -120,6 +133,10 @@ const useStyles = makeStyles((AXM) => ({
         color: AXM.bone,
     },
     headerWrap: { paddingHorizontal: SIDE_PAD },
+    headerSlate: { paddingTop: 10, paddingBottom: 14, alignItems: 'center' },
+    headerTitle: { fontFamily: TYPE_ROLES.sectionHead.fontFamily, fontSize: 22, lineHeight: 28, textAlign: 'center' },
+    underline: { textDecorationLine: 'underline' },
+    divider: { height: 1, marginVertical: 6 },
     chapter: { paddingHorizontal: SIDE_PAD, marginTop: 18 },
     beat: { marginTop: 14 },
     beatTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },

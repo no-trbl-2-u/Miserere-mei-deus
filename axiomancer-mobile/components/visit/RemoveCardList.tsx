@@ -3,8 +3,10 @@
 import React from 'react';
 import { Text, TouchableOpacity, View } from 'react-native';
 
+import { SlateRow } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 export interface RemoveCardListProps {
     cards: readonly { cardId: string; name: string; count: number }[];
@@ -14,6 +16,23 @@ export interface RemoveCardListProps {
 
 export function RemoveCardList({ cards, onPick, testIDPrefix }: RemoveCardListProps) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    if (slate) {
+        return (
+            <View>
+                {cards.map((c) => (
+                    <SlateRow
+                        key={c.cardId}
+                        label={`${c.name}${c.count > 1 ? ` ×${c.count}` : ''}`}
+                        accessibilityLabel={`Remove ${c.name} from the deck`}
+                        onPress={() => onPick(c)}
+                        style={styles.rowSlate}
+                        testID={`${testIDPrefix}-${c.cardId}`}
+                    />
+                ))}
+            </View>
+        );
+    }
     return (
         <View>
             {cards.map((c) => (
@@ -42,5 +61,6 @@ const useStyles = makeStyles((AXM) => ({
         padding: 8,
         marginBottom: 4,
     },
+    rowSlate: { marginBottom: 4 },
     name: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 16, color: AXM.parchment },
 }));
