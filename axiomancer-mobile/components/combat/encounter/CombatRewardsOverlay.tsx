@@ -45,7 +45,10 @@ import { MARK_OVERHANG_LARGE } from '@/components/combat/encounter/FreeFaceMark'
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
-import { lookOf } from '@/components/experience/looks';
+import { useLook } from '@/components/experience/looks';
+import { legibleInk } from '@/components/card/slate-face';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { SlateNo, SlatePanel, SlateRow, SlateYes } from '@/components/slate';
 import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL, usePinnedFoot } from '@/components/combat/encounter/pinned-continue';
 import { SpoilsButton } from '@/components/combat/encounter/SpoilsButton';
 import { OFFER_FRAME_BORDER, OFFER_FRAME_PAD, OFFER_TILE_CHROME, SPOILS_INK, VELLUM_OFFER_H, VELLUM_OFFER_W, VELLUM_PANEL_PAD } from '@/components/combat/encounter/spoils-ink';
@@ -94,14 +97,12 @@ const WORDS_MARGIN = 4;
 const PREVIEW_W = 208;
 const PREVIEW_H = 305;
 
-/** The offer panel (P-03) and its buttons (P-04) read their looks from the
- *  table, so flipping a place to normal restores today's code path. */
-const VELLUM_PANEL = lookOf('P-03') === 'vellum';
-const VELLUM_BUTTONS = lookOf('P-04') === 'vellum';
-
 /** A button on the vellum plate when P-04 wears it, else today's bordered one. */
 function PlateButton({ plain, vellumStyle, children, accessibilityLabel, ...rest }: PressableProps & { accessibilityLabel: string; plain: StyleProp<ViewStyle>; vellumStyle?: StyleProp<ViewStyle> }) {
-    if (VELLUM_BUTTONS) return <SpoilsButton accessibilityLabel={accessibilityLabel} {...rest} style={vellumStyle}>{children as React.ReactNode}</SpoilsButton>;
+    // The offer's buttons (P-04) read their look from the table, so flipping the
+    // place to normal restores today's code path.
+    const vellum = useLook('P-04') === 'vellum';
+    if (vellum) return <SpoilsButton accessibilityLabel={accessibilityLabel} {...rest} style={vellumStyle}>{children as React.ReactNode}</SpoilsButton>;
     return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} {...rest} style={plain}>{children as React.ReactNode}</Pressable>;
 }
 
@@ -155,12 +156,34 @@ export function CombatRewardsOverlay({
     const [heldTile, setHeldTile] = useState<string | null>(null);
     const { width: screenW, height: screenH } = useWindowDimensions();
     const previewCard = preview ? offers.find((o) => o.cardId === preview) ?? null : null;
-    const v = VELLUM_PANEL && !ground;
-    const vb = VELLUM_BUTTONS && !ground;
+    // The offer panel (P-03) and its buttons (P-04), from the same table.
+    const vellumPanel = useLook('P-03') === 'vellum';
+    const vellumButtons = useLook('P-04') === 'vellum';
+    const v = vellumPanel && !ground;
+    const vb = vellumButtons && !ground;
+    const slate = useSlateEnding();
+    // The offer stands on the ground after a fight, and on a stone panel elsewhere.
+    const ink = slate && (ground ? slate.ground : slate.stone);
+    const under = slate && (ground ? slate.page : slate.theme.stone.face);
+    // A panel leaves the row its narrow tiles, whichever stone or vellum it is.
+    const compact = v || (!!slate && !ground);
     const lift = usePinnedFoot();
     const upgradeRow = upgradeRows && upgradeRows.length > 0 && onUpgrade ? upgradeRows[0] : null;
 
     if (upgrading && upgradeRow && onUpgrade) {
+        if (slate) {
+            // No box: the upgrade screen draws its own parts straight on the ground.
+            return (
+                <View style={[styles.backdrop, { backgroundColor: slate.page }]} testID="combat-rewards">
+                    <ScrollView style={styles.upgradeScroll} contentContainerStyle={styles.upgradeScrollContent} testID="combat-reward-upgrade-scroll">
+                        <View testID="combat-reward-upgrade-sheet">
+                            <CardUpgradePicker rows={[upgradeRow]} figure={UPGRADE_FIGURE} onConfirm={onUpgrade} />
+                            <SlateNo label={ELITE_UPGRADE_BACK_LABEL} accessibilityLabel="Back to the offered cards" onPress={() => setUpgrading(false)} style={styles.upgradeBackSlate} testID="combat-reward-upgrade-back" />
+                        </View>
+                    </ScrollView>
+                </View>
+            );
+        }
         return (
             // A solid ground: the fight's VITAE bar does not show through above
             // the upgrade screen (T, PR #1579).
@@ -190,15 +213,15 @@ export function CombatRewardsOverlay({
         );
     }
 
-    const panel = (
-            <View style={ground ? styles.groundPanel : v ? styles.vPanel : [styles.panel, { borderColor: AXM.sulfur }]} testID="combat-rewards-panel">
+    const inside = (
+            <>
                 {v && <KitBackdrop piece="modal-panel-vellum" />}
-                <Text style={[styles.title, v && styles.vBody, !laneLine && styles.titleGap]}>{SPOILS_OFFER_TITLE}</Text>
+                <Text style={[styles.title, v && styles.vBody, !laneLine && styles.titleGap, ink && { color: ink.title }]}>{SPOILS_OFFER_TITLE}</Text>
                 {laneLine ? (
-                    <Text style={[styles.laneLine, v && styles.vBody]} testID="combat-reward-lane-line">{laneLine}</Text>
+                    <Text style={[styles.laneLine, v && styles.vBody, ink && { color: ink.words }]} testID="combat-reward-lane-line">{laneLine}</Text>
                 ) : null}
 
-                <View style={[styles.offerRow, v && styles.vOfferRow]}>
+                <View style={[styles.offerRow, compact && styles.vOfferRow]}>
                     {offers.map((card, index) => {
                         const on = picked === card.cardId;
                         // The rarity signals on one tile: the FRAME COLOUR (this
@@ -206,6 +229,8 @@ export function CombatRewardsOverlay({
                         // the gold) and the NAMED LABEL (the caption below).
                         const band = rarityFor(card);
                         const rarityColor = RARITY_COLOR[band];
+                        const pickInk = slate ? slate.theme.gold.fill : v ? SPOILS_INK.accent : AXM.sulfur;
+                        const wordInk = ink && under ? legibleInk(rarityColor, ink.words, under, 4.5) : v ? SPOILS_INK.body : rarityColor;
                         const lane = cardLane(card.cardId);
                         const held = heldLane(card.cardId, deck);
                         // First tap selects; a tap on the selected tile reads it.
@@ -221,22 +246,22 @@ export function CombatRewardsOverlay({
                                 style={[
                                     styles.offerFrame,
                                     {
-                                        borderColor: on ? (v ? SPOILS_INK.accent : AXM.sulfur) : rarityColor,
-                                        backgroundColor: on ? (v ? 'rgba(110,26,16,0.14)' : 'rgba(212,192,38,0.16)') : 'transparent',
+                                        borderColor: on ? pickInk : rarityColor,
+                                        backgroundColor: on ? (slate ? `${slate.theme.gold.fill}29` : v ? 'rgba(110,26,16,0.14)' : 'rgba(212,192,38,0.16)') : 'transparent',
                                         transform: [{ translateY: on ? -6 : 0 }],
                                         // The held words run over the tiles beside this one.
                                         zIndex: heldTile === card.cardId ? 1 : 0,
                                     },
                                 ]}
                             >
-                                <CombatCardFace card={card} width={v ? VELLUM_OFFER_W : OFFER_W} height={v ? VELLUM_OFFER_H : OFFER_H} />
+                                <CombatCardFace card={card} width={compact ? VELLUM_OFFER_W : OFFER_W} height={compact ? VELLUM_OFFER_H : OFFER_H} />
                                 {/* The NAMED LABEL signal. The 100pt offer face is
                                     too narrow to print the word in its own name
                                     band, and this is the one screen where the
                                     player is choosing BETWEEN cards — the band
                                     has to be a word here, not a hue to decode. */}
                                 <Text
-                                    style={[styles.offerRarity, { color: v ? SPOILS_INK.body : rarityColor }, v && styles.vRarity]}
+                                    style={[styles.offerRarity, { color: wordInk }, v && styles.vRarity]}
                                     numberOfLines={1}
                                     allowFontScaling={false}
                                     testID={`combat-reward-rarity-${card.cardId}`}
@@ -245,17 +270,17 @@ export function CombatRewardsOverlay({
                                 </Text>
                                 <LaneSeal
                                     laneId={held?.laneId}
-                                    size={v ? VELLUM_OFFER_SEAL : OFFER_SEAL}
+                                    size={compact ? VELLUM_OFFER_SEAL : OFFER_SEAL}
                                     count={held?.count}
                                     label={held?.line}
-                                    wordsShift={wordsShiftFor(index, offers.length, screenW, v)}
+                                    wordsShift={wordsShiftFor(index, offers.length, screenW, compact)}
                                     onHold={(h) => setHeldTile(h ? card.cardId : null)}
                                     onPress={tap}
-                                    style={v ? styles.vSeal : styles.seal}
+                                    style={compact ? styles.vSeal : styles.seal}
                                 />
                                 {on && (
-                                    <View style={[styles.pickedBadge, { backgroundColor: v ? SPOILS_INK.accent : AXM.sulfur }]}>
-                                        <Text style={[styles.pickedBadgeText, v && { color: AXM.parchment }]}>✓</Text>
+                                    <View style={[styles.pickedBadge, { backgroundColor: pickInk }]}>
+                                        <Text style={[styles.pickedBadgeText, v && { color: AXM.parchment }, slate && { color: slate.theme.gold.ink }]}>✓</Text>
                                     </View>
                                 )}
                             </Pressable>
@@ -263,7 +288,26 @@ export function CombatRewardsOverlay({
                     })}
                 </View>
 
-                {!ground && (
+                {!ground && slate && (
+                <>
+                <View style={styles.btnRow} testID="combat-rewards-buttons">
+                    <SlateNo label={SPOILS_SKIP_LABEL} accessibilityLabel={SPOILS_SKIP_A11Y} onPress={() => onPick(null)} style={styles.slateAnswer} testID="combat-reward-skip" />
+                    <SlateYes label={SPOILS_TAKE_LABEL} size={GROUND_BTN_LABEL_SIZE} accessibilityLabel={SPOILS_TAKE_A11Y} disabled={!picked} onPress={() => onPick(picked)} style={styles.slateAnswer} testID="combat-reward-confirm" />
+                </View>
+                {upgradeRow && (
+                    <SlateRow
+                        label={ELITE_UPGRADE_OPEN_LABEL}
+                        detail={eliteUpgradeNote(upgradeRow.name)}
+                        accessibilityLabel={`Upgrade ${upgradeRow.name} instead of taking a card`}
+                        onPress={() => setUpgrading(true)}
+                        style={styles.groundUpgrade}
+                        testID="combat-reward-upgrade-open"
+                    />
+                )}
+                </>
+                )}
+
+                {!ground && !slate && (
                 <>
                 <View style={styles.btnRow} testID="combat-rewards-buttons">
                     <PlateButton
@@ -303,8 +347,16 @@ export function CombatRewardsOverlay({
                 )}
                 </>
                 )}
-            </View>
+            </>
     );
+    const panel = slate && !ground ? (
+        <SlatePanel style={[styles.vPanel, styles.stonePanel]} testID="combat-rewards-panel">{inside}</SlatePanel>
+    ) : (
+        <View style={ground ? styles.groundPanel : v ? styles.vPanel : [styles.panel, { borderColor: AXM.sulfur }]} testID="combat-rewards-panel">
+            {inside}
+        </View>
+    );
+
 
     // The ground's foot: the column's last row, outside the scroll, so the
     // buttons are in view however long the page above them is.
@@ -313,6 +365,7 @@ export function CombatRewardsOverlay({
             <View style={styles.groundFootColumn}>
                 <View style={styles.groundBtnRow}>
                     <BrassButton
+                        slate="no"
                         label={SPOILS_SKIP_LABEL}
                         align="center"
                         onPress={() => onPick(null)}
@@ -322,6 +375,7 @@ export function CombatRewardsOverlay({
                         labelSize={GROUND_BTN_LABEL_SIZE}
                     />
                     <BrassButton
+                        slate="yes"
                         label={SPOILS_TAKE_LABEL}
                         align="center"
                         disabled={!picked}
@@ -329,7 +383,8 @@ export function CombatRewardsOverlay({
                         testID="combat-reward-confirm"
                         accessibilityLabel={SPOILS_TAKE_A11Y}
                         style={styles.groundBtn}
-                        labelSize={GROUND_BTN_LABEL_SIZE}
+                        // The gold block keeps its own size, beside words it can match.
+                        labelSize={slate ? undefined : GROUND_BTN_LABEL_SIZE}
                     />
                 </View>
                 {upgradeRow && (
@@ -379,25 +434,31 @@ export function CombatRewardsOverlay({
                         maxHeight={ledgerMaxHeight(screenH)}
                         testID="combat-reward-preview-keywords"
                     />
-                    <View style={[styles.previewPanel, { borderColor: previewCard.face.categoryColor }]} testID="combat-reward-preview-panel">
+                    <PreviewPanel slate={!!slate} borderColor={previewCard.face.categoryColor}>
                         <ScrollView contentContainerStyle={styles.previewScroll} testID="combat-reward-preview-scroll">
                             <CombatCardFace card={previewCard} width={PREVIEW_W} height={PREVIEW_H} large />
                             {/* The face carries only KEYWORD · value, so the preview states the two plays itself —
                                 "nothing is committed to the run unread" still has to hold. */}
-                            <View style={styles.previewPlays}>
-                                <Text style={styles.previewPlayLine}>
-                                    <Text style={styles.previewPlayTag}>◇ NO DIE  </Text>
+                            <View style={[styles.previewPlays, slate && { borderTopColor: slate.stone.line }]}>
+                                <Text style={[styles.previewPlayLine, slate && { color: slate.stone.words }]}>
+                                    <Text style={[styles.previewPlayTag, slate && { color: slate.stone.quiet }]}>◇ NO DIE  </Text>
                                     {previewCard.detail.freePill}
                                 </Text>
-                                <Text style={styles.previewPlayLine}>
-                                    <Text style={[styles.previewPlayTag, { color: previewCard.face.categoryColor }]}>◆ +DIE  </Text>
+                                <Text style={[styles.previewPlayLine, slate && { color: slate.stone.words }]}>
+                                    <Text style={[styles.previewPlayTag, { color: slate ? legibleInk(previewCard.face.categoryColor, slate.stone.words, slate.theme.stone.face, 4.5) : previewCard.face.categoryColor }]}>◆ +DIE  </Text>
                                     {previewCard.detail.diePaidLine ?? previewCard.detail.outcomeLine}
                                 </Text>
                             </View>
                             {previewCard.flavor ? (
-                                <Text style={styles.previewFlavor} testID="combat-reward-preview-flavor">{previewCard.flavor}</Text>
+                                <Text style={[styles.previewFlavor, slate && { color: slate.stone.quiet }]} testID="combat-reward-preview-flavor">{previewCard.flavor}</Text>
                             ) : null}
                         </ScrollView>
+                        {slate ? (
+                        <View style={styles.previewActions}>
+                            <SlateNo label="BACK" accessibilityLabel="Back to the offers" onPress={() => setPreview(null)} style={styles.slateAnswer} testID="combat-reward-preview-close" />
+                            <SlateYes label="CHOOSE THIS" size={18} accessibilityLabel={`Choose ${previewCard.name}`} onPress={() => { setPicked(previewCard.cardId); setPreview(null); }} style={styles.slateAnswer} testID="combat-reward-preview-select" />
+                        </View>
+                        ) : (
                         <View style={styles.previewActions}>
                             <Pressable
                                 onPress={() => setPreview(null)}
@@ -421,7 +482,8 @@ export function CombatRewardsOverlay({
                                 <Text style={[styles.previewBtnText, { color: AXM.sulfur }]}>CHOOSE THIS</Text>
                             </Pressable>
                         </View>
-                    </View>
+                        )}
+                    </PreviewPanel>
                     </View>
                 </View>
             )}
@@ -430,7 +492,7 @@ export function CombatRewardsOverlay({
 
     if (ground) {
         return (
-            <View style={[styles.groundBackdrop, { backgroundColor: AXM.deepBg }]} testID="combat-rewards">
+            <View style={[styles.groundBackdrop, { backgroundColor: slate?.page ?? AXM.deepBg }]} testID="combat-rewards">
                 <ScrollView style={styles.groundScroll} contentContainerStyle={[styles.groundScrollContent, !header && styles.groundScrollBare]} testID="combat-rewards-scroll">
                     {header}
                     {panel}
@@ -442,11 +504,18 @@ export function CombatRewardsOverlay({
     }
 
     return (
-        <View style={[styles.backdrop, v && styles.vBackdrop]} testID="combat-rewards">
+        <View style={[styles.backdrop, compact && styles.vBackdrop]} testID="combat-rewards">
             {panel}
             {previewLayer}
         </View>
     );
+}
+
+/** The opened card's panel: stone in slate, else a box in the card's colour. */
+function PreviewPanel({ slate, borderColor, children }: { slate: boolean; borderColor: string; children: React.ReactNode }) {
+    const styles = useStyles();
+    if (slate) return <SlatePanel style={styles.previewStone} testID="combat-reward-preview-panel">{children}</SlatePanel>;
+    return <View style={[styles.previewPanel, { borderColor }]} testID="combat-reward-preview-panel">{children}</View>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -486,6 +555,11 @@ const useStyles = makeStyles((AXM) => ({
     upgradeScroll: { width: '100%', maxWidth: 420, maxHeight: '100%', flexGrow: 0 },
     upgradeScrollContent: { flexGrow: 1, justifyContent: 'center' },
     upgradeBack: { flex: 0, marginTop: 12 },
+    upgradeBackSlate: { marginTop: 12 },
+    slateAnswer: { flex: 1 },
+    // The kit's panel keeps the vellum panel's padding, so the row of tiles has the room it has today.
+    stonePanel: { paddingHorizontal: VELLUM_PANEL_PAD, paddingTop: 36, paddingBottom: 34 },
+    previewStone: { width: '100%', maxWidth: 400, flexShrink: 1, paddingHorizontal: 22, paddingTop: 16, paddingBottom: 22 },
     btnNote: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, color: AXM.bone, letterSpacing: 0.3, marginTop: 3, textAlign: 'center' },
     // Vellum & Ink. The panel art is 741x437 drawn at 0.3: 42pt of side
     // ornament, 26pt of top and bottom. The panel pads 40pt a side to clear it, and

@@ -1,6 +1,7 @@
 import React from 'react';
 import { Text, View } from 'react-native';
 
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { EquipDeltaPanel } from '@/components/inventory/EquipDeltaPanel';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
@@ -29,14 +30,19 @@ export interface ItemRewardTradePanelProps {
 
 export function ItemRewardTradePanel({ itemId, delta, trade }: ItemRewardTradePanelProps) {
     const styles = useStyles();
+    const slate = useSlateEnding();
     if (trade === null) return null;
 
     return (
-        <View style={styles.block} testID={`item-reward-trade-${itemId}`}>
-            <Text style={styles.eyebrow}>IF YOU WEAR IT</Text>
+        <View style={[styles.block, slate && [styles.blockStone, { borderTopColor: slate.stone.line }]]} testID={`item-reward-trade-${itemId}`}>
+            <Text style={[styles.eyebrow, slate && { color: slate.stone.quiet }]}>IF YOU WEAR IT</Text>
             {delta !== null && <EquipDeltaPanel itemId={itemId} delta={delta} />}
             <Text
-                style={trade.name === null ? styles.freeNote : styles.tradeNote}
+                style={[
+                    trade.name === null ? styles.freeNote : styles.tradeNote,
+                    // The loss is said by its words; the stone's ink keeps them readable on every theme.
+                    slate && { color: slate.stone.words },
+                ]}
                 testID="item-reward-trade-note"
             >
                 {trade.note}
@@ -55,6 +61,7 @@ const useStyles = makeStyles((AXM) => ({
         paddingHorizontal: 10,
         marginTop: 10,
     },
+    blockStone: { borderWidth: 0, borderTopWidth: 1, borderRadius: 0, backgroundColor: 'transparent', paddingHorizontal: 0 },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
         fontSize: 13,

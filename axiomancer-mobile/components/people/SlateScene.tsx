@@ -19,14 +19,16 @@ import { Image } from '@/lib/platform/image';
 import { useGround, useInks, useSlateOn } from '@/theme/slate';
 import type { Inks, ScreenKind } from '@/theme/themes';
 
-export function SlateScene({ screen, art, scrollable = false, children }: {
+export function SlateScene({ screen, art, regionPlate, scrollable = false, children }: {
     screen: ScreenKind;
     art?: ScreenArtKey;
+    /** The plate of the place the screen stands in; wins over `art`, as on `ScreenBg`. */
+    regionPlate?: number | null;
     scrollable?: boolean;
     children: React.ReactNode;
 }) {
     const ground = useGround(screen);
-    const plate = screenBackdropFor(art);
+    const plate = regionPlate ?? screenBackdropFor(art);
     return (
         <SafeAreaView style={[styles.fill, { backgroundColor: ground }]} edges={['top']}>
             <View style={[styles.fill, { backgroundColor: ground }]} testID={`slate-scene-${screen}`}>

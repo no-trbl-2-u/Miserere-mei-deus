@@ -14,6 +14,8 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { useSlateInk } from '@/components/people/SlateScene';
+import { SlatePiece, SlateRow, SlateText } from '@/components/slate';
 import { a11yLines } from '@/state/presenters/a11y-labels';
 import { LABYRINTH_COPY } from '@/state/presenters/labyrinth.engine';
 import type { LabyrinthRoomVM } from '@/state/presenters/labyrinth.engine';
@@ -36,9 +38,12 @@ export function LabyrinthAccordion({
 }: LabyrinthAccordionProps) {
     const styles = useStyles();
     const [expanded, setExpanded] = useState(false);
+    const ink = useSlateInk();
+    const slate = ink !== null;
 
     return (
-        <View style={styles.wrap} testID="labyrinth-accordion">
+        <View style={[styles.wrap, slate && styles.wrapStone]} testID="labyrinth-accordion">
+            {slate && <SlatePiece piece="k1-panel" />}
             <Pressable
                 onPress={() => setExpanded((e) => !e)}
                 style={styles.strip}
@@ -47,36 +52,49 @@ export function LabyrinthAccordion({
                 accessibilityLabel={`${room.display} ${room.name}`}
                 accessibilityState={{ expanded }}
             >
-                <Text style={styles.stripNumber}>{room.display}</Text>
-                <Text style={styles.stripName} numberOfLines={1}>{room.name}</Text>
-                <Text style={styles.stripChevron}>{expanded ? '▾' : '▴'}</Text>
+                <Text style={[styles.stripNumber, ink?.stone.words]}>{room.display}</Text>
+                <Text style={[styles.stripName, ink?.stone.title]} numberOfLines={1}>{room.name}</Text>
+                <Text style={[styles.stripChevron, ink?.stone.words]}>{expanded ? '▾' : '▴'}</Text>
             </Pressable>
 
             {expanded && (
                 <ScrollView style={styles.body} contentContainerStyle={styles.bodyContent}>
-                    <Text style={styles.sectionLabel}>{LABYRINTH_COPY.narrationLabel}</Text>
-                    <Text style={styles.narration}>{room.narration}</Text>
+                    <Text style={[styles.sectionLabel, ink?.stone.quiet]}>{LABYRINTH_COPY.narrationLabel}</Text>
+                    <Text style={[styles.narration, ink?.stone.words]}>{room.narration}</Text>
 
-                    <Text style={styles.sectionLabel}>{LABYRINTH_COPY.riddleLabel}</Text>
-                    <Text style={styles.riddle}>{room.riddle}</Text>
+                    <Text style={[styles.sectionLabel, ink?.stone.quiet]}>{LABYRINTH_COPY.riddleLabel}</Text>
+                    <Text style={[styles.riddle, ink?.stone.words]}>{room.riddle}</Text>
 
-                    <Text style={styles.sectionLabel}>{LABYRINTH_COPY.pocketLabel}</Text>
+                    <Text style={[styles.sectionLabel, ink?.stone.quiet]}>{LABYRINTH_COPY.pocketLabel}</Text>
                     {room.pocket.length === 0 ? (
-                        <Text style={styles.pocketEmpty}>{LABYRINTH_COPY.pocketEmpty}</Text>
+                        <Text style={[styles.pocketEmpty, ink?.stone.words]}>{LABYRINTH_COPY.pocketEmpty}</Text>
                     ) : (
                         <View style={styles.chipRow}>
                             {room.pocket.map((chip, i) => (
-                                <View key={`${chip.word}-${i}`} style={styles.chip}>
-                                    <Text style={styles.chipWord}>{chip.word}</Text>
-                                    <Text style={styles.chipSource}>{chip.source}</Text>
+                                <View key={`${chip.word}-${i}`} style={[styles.chip, slate && styles.chipStone]}>
+                                    {slate && <SlatePiece piece="k2-tag" scale={0.1} />}
+                                    <Text style={[styles.chipWord, ink?.stone.words]}>{chip.word}</Text>
+                                    <Text style={[styles.chipSource, ink?.stone.quiet]}>{chip.source}</Text>
                                 </View>
                             ))}
                         </View>
                     )}
 
-                    <Text style={styles.sectionLabel}>{LABYRINTH_COPY.hintsLabel}</Text>
-                    <Text style={styles.debtLine}>{room.debtLine}</Text>
-                    {room.hints.map((hint) => (
+                    <Text style={[styles.sectionLabel, ink?.stone.quiet]}>{LABYRINTH_COPY.hintsLabel}</Text>
+                    <Text style={[styles.debtLine, ink?.stone.quiet]}>{room.debtLine}</Text>
+                    {room.hints.map((hint) => slate ? (
+                        <SlateRow
+                            key={hint.tier}
+                            label={hint.label}
+                            detail={hint.desc}
+                            right={<SlateText role="count" size={13} tone={hint.affordable ? 'words' : 'quiet'}>{`${hint.price} ${LABYRINTH_COPY.hintPriceSuffix}`}</SlateText>}
+                            disabled={!hint.affordable}
+                            onPress={() => onBuyHint(hint.tier)}
+                            accessibilityLabel={a11yLines(hint.label, hint.desc, `${hint.price} ${LABYRINTH_COPY.hintPriceSuffix}`)}
+                            style={styles.hintStone}
+                            testID={`labyrinth-hint-${hint.tier}`}
+                        />
+                    ) : (
                         <Pressable
                             key={hint.tier}
                             onPress={() => hint.affordable && onBuyHint(hint.tier)}
@@ -96,13 +114,13 @@ export function LabyrinthAccordion({
                         </Pressable>
                     ))}
                     {hintLine !== null && (
-                        <Text style={styles.hintLine} testID="labyrinth-hint-line">{hintLine}</Text>
+                        <Text style={[styles.hintLine, ink?.stone.words]} testID="labyrinth-hint-line">{hintLine}</Text>
                     )}
 
                     {room.settle && (
                         <>
-                            <Text style={styles.sectionLabel}>{LABYRINTH_COPY.settleLabel}</Text>
-                            <Text style={styles.narration}>
+                            <Text style={[styles.sectionLabel, ink?.stone.quiet]}>{LABYRINTH_COPY.settleLabel}</Text>
+                            <Text style={[styles.narration, ink?.stone.words]}>
                                 {room.settle.outstanding === 0
                                     ? LABYRINTH_COPY.settleNothingOwed
                                     : LABYRINTH_COPY.settleLine(
@@ -110,7 +128,9 @@ export function LabyrinthAccordion({
                                         room.settle.pricePerPoint,
                                     )}
                             </Text>
-                            {room.settle.canAfford && onSettleDebt && (
+                            {room.settle.canAfford && onSettleDebt && (slate ? (
+                                <SlateRow label={LABYRINTH_COPY.settleButton} onPress={onSettleDebt} centred testID="labyrinth-settle" />
+                            ) : (
                                 <Pressable
                                     onPress={onSettleDebt}
                                     style={styles.settleButton}
@@ -122,7 +142,7 @@ export function LabyrinthAccordion({
                                         {LABYRINTH_COPY.settleButton}
                                     </Text>
                                 </Pressable>
-                            )}
+                            ))}
                         </>
                     )}
                 </ScrollView>
@@ -137,6 +157,9 @@ const useStyles = makeStyles((AXM) => ({
         borderTopColor: AXM.ash,
         backgroundColor: AXM.panelBg,
     },
+    wrapStone: { borderTopColor: 'transparent', backgroundColor: 'transparent', paddingHorizontal: 8, paddingTop: 4, paddingBottom: 6 },
+    chipStone: { borderColor: 'transparent', paddingHorizontal: 14 },
+    hintStone: { marginBottom: 6 },
     strip: {
         flexDirection: 'row',
         alignItems: 'center',

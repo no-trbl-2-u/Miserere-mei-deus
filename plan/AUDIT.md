@@ -76,6 +76,83 @@
 
 ## Pending
 
+### [ ] [debt] `LabyrinthAccordion.tsx:160`: Slate `wrapStone` makes the collapsed strip about 10pt taller, but the constants that clear it… (PR #2635 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2635 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2635#issuecomment-8303587842). `axiomancer-mobile/components/labyrinth/LabyrinthAccordion.tsx:160`: [a1:seams] Slate `wrapStone` makes the collapsed strip about 10pt taller, but the constants that clear it (`overlayStack` bottom 54, `displayBadge` bottom 58) did not move, so the accordion overlaps the stones and badge above it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `index.tsx:531`: `overlayStack` stays at `bottom: 54` while the slate accordion strip is taller; toast, remark… (PR #2635 review, 2027-01-02)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2635 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2635#issuecomment-8303587842). `axiomancer-mobile/app/labyrinth/index.tsx:531`: [a4:logic][control] `overlayStack` stays at `bottom: 54` while the slate accordion strip is taller; toast, remark, confirm and sheet stones sit under its top edge at 375 and 1280 (line is outside the diff, so no inline comment).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `slatePlaces.test.tsx:176`: The switch-off test only checks no stones or gold on one render per screen; the shared-component… (PR #2635 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2635 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2635#issuecomment-8303587842). `axiomancer-mobile/components/village/__tests__/slatePlaces.test.tsx:176`: [tests] The switch-off test only checks no stones or gold on one render per screen; the shared-component changes and the labyrinth look moving into the component have no off-path test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `CombatBoard.tsx:838`: On slate, BARE after `secondRowPulse` wipes the pulse border, so the second-die drop target gets no… (PR #2634 review, 2027-01-02)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2634 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2634#issuecomment-8303074401). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:838`: [a3:logic][a3:seams] On slate, BARE after `secondRowPulse` wipes the pulse border, so the second-die drop target gets no highlight
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `CombatBoard.tsx:805`: Gold armed ring is gated on `slate && armed` only, so a blocked armed card shows "ready to APPLY"… (PR #2634 review, 2027-01-02)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2634 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2634#issuecomment-8303074401). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:805`: [a3:logic][a3:seams] Gold armed ring is gated on `slate && armed` only, so a blocked armed card shows "ready to APPLY" gold over a refused ribbon
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `SignatureColumn.tsx:400`: `footStrip` `top: undefined` is dropped on web, so the hold strip draws across the top of the foot (PR #2634 review, 2027-01-02)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2634 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2634#issuecomment-8303074401). `axiomancer-mobile/components/combat/encounter/SignatureColumn.tsx:400`: [a1:logic] `footStrip` `top: undefined` is dropped on web, so the hold strip draws across the top of the foot
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `CombatCombatantPane.tsx:258`: On slate the one-use chip's dotted edge is invisible: per-side BARE colours beat the `borderColor`… (PR #2634 review, 2027-01-02)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2634 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2634#issuecomment-8303074401). `axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx:258`: [a4:logic] On slate the one-use chip's dotted edge is invisible: per-side BARE colours beat the `borderColor` override
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `CombatCombatantPane.tsx:265`: `EffectIcon` ignores `style` for icon chips, so they skip the slate legibility ink (PR #2634 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2634 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2634#issuecomment-8303074401). `axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx:265`: [a4:seams] `EffectIcon` ignores `style` for icon chips, so they skip the slate legibility ink
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `IntentSlip.tsx:45`: BARE keeps the 6pt and 1pt border widths, leaving bare strips, a 1pt gap at the pointer and a… (PR #2634 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2634 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2634#issuecomment-8303074401). `axiomancer-mobile/components/combat/encounter/IntentSlip.tsx:45`: [a1:seams] BARE keeps the 6pt and 1pt border widths, leaving bare strips, a 1pt gap at the pointer and a misplaced stripe
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `CombatEncounterPanel.tsx:1370`: Log ink is chosen for stone but `logScroll` keeps its opaque dark panel fill, so Pale stone gives… (PR #2634 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2634 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2634#issuecomment-8303074401). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1370`: [a2:seams] Log ink is chosen for stone but `logScroll` keeps its opaque dark panel fill, so Pale stone gives dark on dark
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `LaneSeal.on-face.test.tsx:33`: Cache and shop `SEAL_OVER_LEDGER` offsets and the slate zero-count seal branch have no test that… (PR #2634 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2634 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2634#issuecomment-8303074401). `axiomancer-mobile/components/card/__tests__/LaneSeal.on-face.test.tsx:33`: [tests] Cache and shop `SEAL_OVER_LEDGER` offsets and the slate zero-count seal branch have no test that fails if reverted
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `TitleScreen.tsx:250`: The slab is `artWidth + 20` wide and tilted, but `artWidth` is `plate.width`, the full window width… (PR #2632 review, 2027-01-02)
 - category: process
 - impact: 5

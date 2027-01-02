@@ -22,7 +22,9 @@ import { ScrollView, Text, View } from 'react-native';
 import { keeperPortrait, type KeeperRole } from '@/assets/images/keepers';
 import { usePinnedFoot } from '@/components/combat/encounter/pinned-continue';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { SlateScene, useSlateInk } from '@/components/people/SlateScene';
 import { SCREEN_FRAME_INSET, ScreenBg } from '@/components/ScreenBg';
+import { HeaderStone } from '@/components/village/HeaderStone';
 import { Image } from '@/lib/platform/image';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
@@ -59,19 +61,21 @@ export function VillageCounterFrame({
 }: VillageCounterFrameProps) {
     const styles = useStyles();
     const lift = usePinnedFoot(SCREEN_FRAME_INSET);
-    return (
-        <ScreenBg scrollable={false} art="village">
+    const ink = useSlateInk();
+    const slate = ink !== null;
+    const shell = (
+        <>
             <ScrollView
                 key={page}
                 style={styles.scrollOuter}
-                contentContainerStyle={styles.scroll}
+                contentContainerStyle={[styles.scroll, slate && styles.scrollSlate]}
                 testID={`${testIDPrefix}-scroll`}
             >
                 <View style={styles.column} testID={`${testIDPrefix}-column`}>
-                    <View style={styles.headRow}>
-                        <Text style={styles.title} testID={`${testIDPrefix}-title`}>{title}</Text>
-                        <Text style={styles.purse} testID="village-purse">{purse}</Text>
-                    </View>
+                    <HeaderStone slate={slate} style={styles.headRow} testID={`${testIDPrefix}-head`}>
+                        <Text style={[styles.title, ink?.stone.title]} testID={`${testIDPrefix}-title`}>{title}</Text>
+                        <Text style={[styles.purse, ink?.stone.words]} testID="village-purse">{purse}</Text>
+                    </HeaderStone>
                     <View style={styles.wares}>{children}</View>
                     <View style={styles.keeperRow} testID={`${testIDPrefix}-keeper`}>
                         <View style={styles.keeperBox} pointerEvents="none">
@@ -85,8 +89,8 @@ export function VillageCounterFrame({
                             />
                         </View>
                         <View style={styles.keeperWords}>
-                            <Text style={styles.keeperEyebrow}>{keeperEyebrow}</Text>
-                            <Text style={styles.keeperLine} testID={`${testIDPrefix}-keeper-line`}>{keeperLine}</Text>
+                            <Text style={[styles.keeperEyebrow, ink?.ground.quiet]}>{keeperEyebrow}</Text>
+                            <Text style={[styles.keeperLine, ink?.ground.words]} testID={`${testIDPrefix}-keeper-line`}>{keeperLine}</Text>
                             {keeperExtra ? <View style={styles.keeperExtra}>{keeperExtra}</View> : null}
                         </View>
                     </View>
@@ -100,17 +104,23 @@ export function VillageCounterFrame({
                             onPress={onBack}
                             align="center"
                             testID={testIDBack}
+                            slate="no"
                         />
                     )}
                 </View>
             </View>
-        </ScreenBg>
+        </>
     );
+    return slate
+        ? <SlateScene screen="people" art="village">{shell}</SlateScene>
+        : <ScreenBg scrollable={false} art="village">{shell}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
     scrollOuter: { flex: 1 },
     scroll: { padding: 14, paddingTop: SCREEN_FRAME_INSET, paddingBottom: 16, flexGrow: 1 },
+    // No vignette frame in slate: the heading may start higher.
+    scrollSlate: { paddingTop: 12 },
     // The column fills the scroller's height, so the keeper stands at the foot
     // when the wares are short (the paid rest) and below them when long (the Shop).
     column: { width: '100%', maxWidth: COUNTER_COLUMN_MAX_WIDTH, alignSelf: 'center', flexGrow: 1 },

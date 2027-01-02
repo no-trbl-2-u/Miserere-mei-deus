@@ -17,6 +17,8 @@ import Svg, { Circle, Path, Rect } from 'react-native-svg';
 
 import { TREASURE_FALLING_COINS } from '@/assets/images/treasure';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { SlatePanel } from '@/components/slate';
 import type { SparedBurn, SparedBurnPhase } from '@/components/combat/encounter/useSparedBurn';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import { Image } from '@/lib/platform/image';
@@ -57,8 +59,11 @@ const EMBERS: readonly (readonly [x: number, y: number, drift: number, size: num
 /** The back of a card: a frame, a rule inside it, a lozenge and a ring. `outline` draws the lines alone, faint. */
 function CardBack({ outline = false }: { outline?: boolean }) {
     const AXM = usePalette();
-    const edge = outline ? AXM.ash : HUE.sparedCardEdge;
-    const line = outline ? AXM.ash : HUE.sparedCardLine;
+    const slate = useSlateEnding();
+    const faint = slate?.stone.quiet ?? AXM.ash;
+    const edge = outline ? faint : slate?.theme.stone.edge ?? HUE.sparedCardEdge;
+    const line = outline ? faint : slate?.stone.quiet ?? HUE.sparedCardLine;
+    const back = slate?.theme.stone.bevel ?? HUE.sparedCard;
     return (
         <Svg
             width={CARD_W}
@@ -67,7 +72,7 @@ function CardBack({ outline = false }: { outline?: boolean }) {
             opacity={outline ? 0.7 : 1}
             testID={outline ? 'spared-card-outline' : 'spared-card-back'}
         >
-            <Rect x={1} y={1} width={CARD_W - 2} height={CARD_H - 2} rx={4} fill={outline ? 'none' : HUE.sparedCard} stroke={edge} strokeWidth={outline ? 1.2 : 2} />
+            <Rect x={1} y={1} width={CARD_W - 2} height={CARD_H - 2} rx={4} fill={outline ? 'none' : back} stroke={edge} strokeWidth={outline ? 1.2 : 2} />
             <Rect x={6.5} y={6.5} width={CARD_W - 13} height={CARD_H - 13} fill="none" stroke={line} strokeWidth={1} />
             <Path d={`M${CARD_W / 2} 8 L${CARD_W - 8} ${CARD_H / 2} L${CARD_W / 2} ${CARD_H - 8} L8 ${CARD_H / 2} Z`} fill="none" stroke={line} strokeWidth={1} />
             <Circle cx={CARD_W / 2} cy={CARD_H / 2} r={11} fill="none" stroke={edge} strokeWidth={outline ? 1.2 : 2} />
@@ -77,10 +82,11 @@ function CardBack({ outline = false }: { outline?: boolean }) {
 
 /** The burnt edge: a ragged lit line, the panel's ground under it. */
 function CharredEdge() {
+    const slate = useSlateEnding();
     const jag = 'M0 5 L6 2 L12 6 L19 3 L25 7 L31 2 L38 5 L44 1 L51 6 L57 3 L64 7 L69 2 L74 5';
     return (
         <Svg width={CARD_W} height={CHAR_H} viewBox={`0 0 ${CARD_W} ${CHAR_H}`} testID="spared-card-edge">
-            <Path d={`${jag} V${CHAR_H} H0 Z`} fill={HUE.sparedGround} />
+            <Path d={`${jag} V${CHAR_H} H0 Z`} fill={slate?.theme.stone.face ?? HUE.sparedGround} />
             <Path d={jag} fill="none" stroke={HUE.sparedEmber} strokeWidth={1.6} />
         </Svg>
     );
@@ -131,11 +137,12 @@ function CardLeft({ burn: { phase, progress } }: { burn: SparedBurn }) {
 
 function GiftPicture({ picture }: { picture: SpareGiftPicture }) {
     const styles = useStyles();
+    const slate = useSlateEnding();
     if (picture.kind === 'card') {
         return <CombatCardFace card={picture.card} width={GIFT_CARD_W} height={GIFT_CARD_H} />;
     }
     return (
-        <View style={styles.light}>
+        <View style={[styles.light, slate && { backgroundColor: slate.theme.stone.bevel }]}>
             {picture.kind === 'item' ? (
                 <ItemGlyph category={picture.category} sub={picture.sub} itemId={picture.itemId} size={ITEM_ART} />
             ) : (
@@ -149,23 +156,29 @@ function GiftPicture({ picture }: { picture: SpareGiftPicture }) {
 
 export function SparedGiftPanel({ gift, burn }: { gift: SpareGiftVM; burn: SparedBurn }) {
     const styles = useStyles();
+    const slate = useSlateEnding();
+    const halves = (
+        <>
+            <View style={styles.gift} accessible accessibilityRole="image" accessibilityLabel={gift.giftLabel} testID="combat-summary-spare-reward">
+                <View style={styles.picture} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID={`spared-gift-${gift.picture.kind}`}>
+                    <GiftPicture picture={gift.picture} />
+                </View>
+                <Text style={[styles.name, gift.picture.kind === 'shillings' && styles.amount, slate && { color: slate.stone.title }]} testID="spared-gift-name">{gift.name}</Text>
+            </View>
+            <View style={[styles.rule, slate && { backgroundColor: slate.stone.line }]} />
+            <View style={styles.left} accessible accessibilityRole="image" accessibilityLabel={gift.leftLabel} testID="combat-summary-spare-left">
+                <View style={styles.picture} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
+                    <CardLeft burn={burn} />
+                </View>
+                <Text style={[styles.leftName, slate && { color: slate.stone.words }]} testID="spared-left-name">{gift.leftName}</Text>
+            </View>
+        </>
+    );
     return (
         <View style={styles.row} testID="combat-summary-spared-panel">
-            <View style={styles.panel}>
-                <View style={styles.gift} accessible accessibilityRole="image" accessibilityLabel={gift.giftLabel} testID="combat-summary-spare-reward">
-                    <View style={styles.picture} pointerEvents="none" accessibilityElementsHidden importantForAccessibility="no-hide-descendants" testID={`spared-gift-${gift.picture.kind}`}>
-                        <GiftPicture picture={gift.picture} />
-                    </View>
-                    <Text style={[styles.name, gift.picture.kind === 'shillings' && styles.amount]} testID="spared-gift-name">{gift.name}</Text>
-                </View>
-                <View style={styles.rule} />
-                <View style={styles.left} accessible accessibilityRole="image" accessibilityLabel={gift.leftLabel} testID="combat-summary-spare-left">
-                    <View style={styles.picture} accessibilityElementsHidden importantForAccessibility="no-hide-descendants">
-                        <CardLeft burn={burn} />
-                    </View>
-                    <Text style={styles.leftName} testID="spared-left-name">{gift.leftName}</Text>
-                </View>
-            </View>
+            {slate
+                ? <SlatePanel style={styles.panelStone} testID="spared-stone">{halves}</SlatePanel>
+                : <View style={styles.panel}>{halves}</View>}
         </View>
     );
 }
@@ -184,6 +197,7 @@ const useStyles = makeStyles((AXM) => ({
         paddingHorizontal: 8,
         paddingVertical: 8,
     },
+    panelStone: { width: '100%', maxWidth: 420, flexDirection: 'row', paddingHorizontal: 14, paddingTop: 14, paddingBottom: 18 },
     gift: { flex: 5, alignItems: 'center', paddingHorizontal: 4 },
     left: { flex: 4, alignItems: 'center', paddingHorizontal: 4 },
     rule: { width: StyleSheet.hairlineWidth, alignSelf: 'stretch', marginVertical: 10, backgroundColor: AXM.ash },

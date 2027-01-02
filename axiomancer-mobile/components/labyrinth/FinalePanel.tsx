@@ -12,6 +12,8 @@
 import React, { useState } from 'react';
 import { Pressable, Text, TextInput, View } from 'react-native';
 
+import { useSlateInk } from '@/components/people/SlateScene';
+import { SlateRow, SlateYes } from '@/components/slate';
 import { LABYRINTH_COPY } from '@/state/presenters/labyrinth.engine';
 import type { LabyrinthFinaleVM } from '@/state/presenters/labyrinth.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -27,6 +29,8 @@ interface FinalePanelProps {
 export function FinalePanel({ vm, onFight, onSpeakName }: FinalePanelProps) {
     const AXM = usePalette();
     const styles = useStyles();
+    const ink = useSlateInk();
+    const slate = ink !== null;
     const [spoken, setSpoken] = useState('');
     const [refused, setRefused] = useState(false);
 
@@ -37,16 +41,16 @@ export function FinalePanel({ vm, onFight, onSpeakName }: FinalePanelProps) {
     };
 
     return (
-        <View style={styles.wrap} testID="labyrinth-finale">
-            <Text style={styles.title}>{vm.title}</Text>
-            <Text style={styles.intro}>{vm.intro}</Text>
+        <View style={[styles.wrap, slate && styles.bare]} testID="labyrinth-finale">
+            <Text style={[styles.title, ink?.stone.title]}>{vm.title}</Text>
+            <Text style={[styles.intro, ink?.stone.words]}>{vm.intro}</Text>
             {vm.stacksLine !== null && (
-                <Text style={styles.stacks} testID="labyrinth-finale-stacks">{vm.stacksLine}</Text>
+                <Text style={[styles.stacks, ink?.stone.words]} testID="labyrinth-finale-stacks">{vm.stacksLine}</Text>
             )}
 
             {vm.isFinale && (
-                <View style={styles.naming}>
-                    <Text style={styles.namePrompt}>{vm.namePrompt}</Text>
+                <View style={[styles.naming, ink && { borderTopColor: ink.stone.quiet.color }]}>
+                    <Text style={[styles.namePrompt, ink?.stone.quiet]}>{vm.namePrompt}</Text>
                     {vm.namingOpen && (
                         <>
                             <TextInput
@@ -56,17 +60,20 @@ export function FinalePanel({ vm, onFight, onSpeakName }: FinalePanelProps) {
                                     setRefused(false);
                                 }}
                                 placeholder={LABYRINTH_COPY.finaleNamePlaceholder}
-                                placeholderTextColor={AXM.ash}
+                                placeholderTextColor={ink?.stone.quiet.color ?? AXM.ash}
                                 autoCapitalize="characters"
                                 autoCorrect={false}
-                                style={styles.nameInput}
+                                style={[styles.nameInput, ink && [styles.nameLine, { color: ink.stone.words.color, borderColor: ink.stone.quiet.color }]]}
                                 testID="labyrinth-name-input"
                             />
                             {refused && (
-                                <Text style={styles.refused} testID="labyrinth-name-refused">
+                                <Text style={[styles.refused, ink?.stone.title]} testID="labyrinth-name-refused">
                                     {LABYRINTH_COPY.finaleNameWrong}
                                 </Text>
                             )}
+                            {slate ? (
+                                <SlateRow label={LABYRINTH_COPY.finaleNameSpeak} onPress={speak} centred testID="labyrinth-name-speak" />
+                            ) : (
                             <Pressable
                                 onPress={speak}
                                 style={styles.speakButton}
@@ -76,11 +83,15 @@ export function FinalePanel({ vm, onFight, onSpeakName }: FinalePanelProps) {
                             >
                                 <Text style={styles.speakText}>{LABYRINTH_COPY.finaleNameSpeak}</Text>
                             </Pressable>
+                            )}
                         </>
                     )}
                 </View>
             )}
 
+            {slate ? (
+                <SlateYes label={vm.fightLabel} onPress={onFight} testID="labyrinth-finale-fight" />
+            ) : (
             <Pressable
                 onPress={onFight}
                 style={styles.fightButton}
@@ -90,6 +101,7 @@ export function FinalePanel({ vm, onFight, onSpeakName }: FinalePanelProps) {
             >
                 <Text style={styles.fightText}>{vm.fightLabel}</Text>
             </Pressable>
+            )}
         </View>
     );
 }
@@ -102,6 +114,9 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: AXM.panelBg,
         gap: 10,
     },
+    // The sheet's stone is the box.
+    bare: { borderWidth: 0, backgroundColor: 'transparent' },
+    nameLine: { borderWidth: 0, borderBottomWidth: 2 },
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
         fontSize: 29,

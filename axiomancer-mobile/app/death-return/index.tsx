@@ -16,8 +16,11 @@ import React, { useCallback, useEffect } from 'react';
 import { Text, View } from 'react-native';
 
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { SlateScene } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
+import { SlateBar } from '@/components/slate';
 import { StatBar } from '@/components/StatBar';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { leaveScreen } from '@/lib/leave-screen';
@@ -32,6 +35,7 @@ export default function DeathReturnScreen() {
     const styles = useStyles();
     const AXM = usePalette();
     const router = useRouter();
+    const slate = useSlateEnding();
     const params = useLocalSearchParams<{ preview?: string }>();
     const maxHealth = useGameState((s) => s.player?.maxHealth);
     const vm = selectDeathReturnVM(maxHealth);
@@ -52,17 +56,27 @@ export default function DeathReturnScreen() {
 
     if (!shown) return <View style={styles.empty} testID="death-return-empty" />;
 
-    return (
-        <ScreenBg scrollable={false}>
-            <View style={styles.wrap} testID="death-return">
-                <View style={styles.figure} testID="death-return-figure">
-                    <PlayerPortraitImage width="100%" height="100%" fit="contain" contentPosition="center" />
-                </View>
-                <Text style={styles.title} accessibilityRole="header" testID="death-return-title">
-                    {vm.title}
-                </Text>
-                <Text style={styles.body} testID="death-return-body">{vm.body}</Text>
-                <View style={styles.vitae} testID="death-return-vitae">
+    const page = (
+        <View style={styles.wrap} testID="death-return">
+            <View style={styles.figure} testID="death-return-figure">
+                <PlayerPortraitImage width="100%" height="100%" fit="contain" contentPosition="center" />
+            </View>
+            <Text style={[styles.title, slate && { color: slate.ground.title }]} accessibilityRole="header" testID="death-return-title">
+                {vm.title}
+            </Text>
+            <Text style={[styles.body, slate && { color: slate.ground.words }]} testID="death-return-body">{vm.body}</Text>
+            <View style={styles.vitae} testID="death-return-vitae">
+                {slate ? (
+                    <SlateBar
+                        kind="player"
+                        value={vm.vitae}
+                        max={vm.maxVitae}
+                        height={10}
+                        accessibilityLabel={vm.vitaeText}
+                        style={styles.vitaeBar}
+                        testID="death-return-vitae-bar"
+                    />
+                ) : (
                     <StatBar
                         value={vm.vitae}
                         max={vm.maxVitae}
@@ -70,21 +84,23 @@ export default function DeathReturnScreen() {
                         height={10}
                         alarmAt={0.25}
                     />
-                    <Text style={styles.vitaeText} testID="death-return-vitae-text">{vm.vitaeText}</Text>
-                </View>
-                <Text style={styles.kept} testID="death-return-kept">{vm.kept}</Text>
-                <BrassButton
-                    label={vm.continueLabel}
-                    accessibilityLabel={vm.continueA11yLabel}
-                    onPress={toMap}
-                    place="G-01"
-                    align="center"
-                    style={styles.button}
-                    testID="death-return-continue"
-                />
+                )}
+                <Text style={[styles.vitaeText, slate && { color: slate.ground.words }]} testID="death-return-vitae-text">{vm.vitaeText}</Text>
             </View>
-        </ScreenBg>
+            <Text style={[styles.kept, slate && { color: slate.ground.quiet }]} testID="death-return-kept">{vm.kept}</Text>
+            <BrassButton
+                slate="yes"
+                label={vm.continueLabel}
+                accessibilityLabel={vm.continueA11yLabel}
+                onPress={toMap}
+                place="G-01"
+                align="center"
+                style={styles.button}
+                testID="death-return-continue"
+            />
+        </View>
     );
+    return slate ? <SlateScene screen="reward">{page}</SlateScene> : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({
@@ -121,5 +137,6 @@ const useStyles = makeStyles((AXM) => ({
         color: AXM.bone,
         textAlign: 'center',
     },
+    vitaeBar: { alignSelf: 'stretch' },
     button: { width: '100%', maxWidth: 300, marginTop: 6 },
 }));

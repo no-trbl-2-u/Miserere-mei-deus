@@ -20,7 +20,9 @@ import type { SpareGiftVM, SpareSummaryLine } from '@/state/presenters/spare-rew
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
-import { lookOf } from '@/components/experience/looks';
+import { useLook } from '@/components/experience/looks';
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { SlatePanel, SlateYes } from '@/components/slate';
 import { SpoilsButton } from '@/components/combat/encounter/SpoilsButton';
 import { OUTCOME_INK, SPOILS_INK } from '@/components/combat/encounter/spoils-ink';
 import { makeStyles, usePalette } from '@/theme/runtime';
@@ -34,11 +36,6 @@ const OUTCOME_COLOR: Record<string, string> = {
     victory: HUE.boonGreen, mercy: HUE.tickPurple,
     defeat: HUE.defeatRed, retreat: HUE.retreatBone,
 };
-
-/** The panel (P-01) and CONTINUE (P-02) read their looks from the table, so
- *  flipping a place to normal restores today's code path. */
-const VELLUM_PANEL = lookOf('P-01') === 'vellum';
-const VELLUM_CONTINUE = lookOf('P-02') === 'vellum';
 
 export interface CombatSummaryModalProps {
     summary: CombatSummary;
@@ -67,32 +64,43 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, spareGi
         },
     }), [skipBurn, reveal.tapProps]);
     const AXM = usePalette();
+    // The panel (P-01) and CONTINUE (P-02) read their looks from the table, so
+    // flipping a place to normal restores today's code path.
+    const vellumPanel = useLook('P-01') === 'vellum';
+    const vellumContinue = useLook('P-02') === 'vellum';
+    const slate = useSlateEnding();
+    // A spared foe stands on the ground in slate; anything else stands on stone.
+    const ink = slate && (summary.outcome === 'mercy' ? slate.ground : slate.stone);
+    const words = ink && { color: ink.words };
+    const quiet = ink && { color: ink.quiet };
+    const named = ink && { color: ink.title };
+    const figure = ink?.words;
     // A spared foe wears the house look: the dark ground in place of the
     // vellum panel, and CONTINUE on the brass plate. A foe that falls ends on
     // the victory screen and a lost fight on the defeat screen; neither
     // reaches this panel.
     const house = summary.outcome === 'mercy';
-    const v = VELLUM_PANEL && !house;
+    const v = vellumPanel && !house;
     const color = v ? (OUTCOME_INK[summary.outcome] ?? SPOILS_INK.body) : (OUTCOME_COLOR[summary.outcome] ?? AXM.parchment);
-    const btnColor = VELLUM_CONTINUE ? (OUTCOME_INK[summary.outcome] ?? SPOILS_INK.body) : color;
+    const btnColor = vellumContinue ? (OUTCOME_INK[summary.outcome] ?? SPOILS_INK.body) : color;
     const content = (
         <>
-            <Text style={[styles.headline, v && styles.vHeadline, { color }]}>{summary.headline}</Text>
+            <Text style={[styles.headline, v && styles.vHeadline, { color }, named]}>{summary.headline}</Text>
 
-            {summary.rows.length > 0 && <Text style={[styles.rowsHead, v && styles.vRowsHead]}>DAMAGE BY CARD</Text>}
+            {summary.rows.length > 0 && <Text style={[styles.rowsHead, v && styles.vRowsHead, quiet]}>DAMAGE BY CARD</Text>}
             <View style={styles.rows}>
                 {summary.rows.length === 0 && (
                     <>
-                        <Text style={[styles.noRows, v && styles.vSoft]}>No status effects contributed.</Text>
-                        <Text style={[styles.coach, v && styles.vCoach]}>POWER a status card with a die each turn — DoT wears the enemy down and control skips its turns. Basic strikes alone will not close it.</Text>
+                        <Text style={[styles.noRows, v && styles.vSoft, quiet]}>No status effects contributed.</Text>
+                        <Text style={[styles.coach, v && styles.vCoach, quiet]}>POWER a status card with a die each turn — DoT wears the enemy down and control skips its turns. Basic strikes alone will not close it.</Text>
                     </>
                 )}
                 {summary.rows.slice(0, 6).map(row => (
-                    <View key={row.cardId} style={[styles.row, v && styles.vRow]} testID={`combat-summary-row-${row.cardId}`}>
-                        <Text style={[styles.rowName, v && styles.vBody]} numberOfLines={1}>{row.name}</Text>
-                        <Text style={[styles.rowVal, v && styles.vRowVal]}>
+                    <View key={row.cardId} style={[styles.row, v && styles.vRow, ink && { borderBottomColor: ink.line }]} testID={`combat-summary-row-${row.cardId}`}>
+                        <Text style={[styles.rowName, v && styles.vBody, words]} numberOfLines={1}>{row.name}</Text>
+                        <Text style={[styles.rowVal, v && styles.vRowVal, words]}>
                             {row.dotDamage > 0 ? `${row.dotDamage} dmg` : `${row.damageDealt} dmg`}
-                            {(row.plays ?? 0) > 0 && <Text style={{ color: v ? SPOILS_INK.soft : AXM.bone }}> · {playsLabel(row.plays ?? 0)}</Text>}
+                            {(row.plays ?? 0) > 0 && <Text style={{ color: ink?.quiet ?? (v ? SPOILS_INK.soft : AXM.bone) }}> · {playsLabel(row.plays ?? 0)}</Text>}
                         </Text>
                     </View>
                 ))}
@@ -100,23 +108,23 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, spareGi
 
             <View style={styles.totals}>
                 {summary.totalDotDamage > 0 && (
-                    <Text style={[styles.total, v && styles.vTotal]} testID="combat-summary-dot-total">Total DoT damage: <Text style={{ color: v ? SPOILS_INK.body : AXM.parchment }}>{summary.totalDotDamage}</Text></Text>
+                    <Text style={[styles.total, v && styles.vTotal, quiet]} testID="combat-summary-dot-total">Total DoT damage: <Text style={{ color: figure ?? (v ? SPOILS_INK.body : AXM.parchment) }}>{summary.totalDotDamage}</Text></Text>
                 )}
-                <Text style={[styles.total, v && styles.vTotal]}>Direct damage: <Text style={{ color: v ? SPOILS_INK.body : AXM.parchment }}>{summary.directDamage}</Text></Text>
+                <Text style={[styles.total, v && styles.vTotal, quiet]}>Direct damage: <Text style={{ color: figure ?? (v ? SPOILS_INK.body : AXM.parchment) }}>{summary.directDamage}</Text></Text>
                 {shillings > 0 && (
-                    <Text style={[styles.total, v && styles.vTotal]} testID="combat-summary-shillings">{summaryShillingsLabel} <Text style={{ color: v ? SPOILS_INK.accent : AXM.sulfur }}>{summaryShillingsValue(shillings)}</Text></Text>
+                    <Text style={[styles.total, v && styles.vTotal, quiet]} testID="combat-summary-shillings">{summaryShillingsLabel} <Text style={{ color: figure ?? (v ? SPOILS_INK.accent : AXM.sulfur) }}>{summaryShillingsValue(shillings)}</Text></Text>
                 )}
                 {spareLines?.map(line => (
-                    <Text key={line.key} style={[styles.total, v && styles.vTotal]} testID={`combat-summary-spare-${line.key}`}>{line.label} <Text style={{ color: v ? SPOILS_INK.accent : AXM.sulfur }}>{line.value}</Text></Text>
+                    <Text key={line.key} style={[styles.total, v && styles.vTotal, quiet]} testID={`combat-summary-spare-${line.key}`}>{line.label} <Text style={{ color: figure ?? (v ? SPOILS_INK.accent : AXM.sulfur) }}>{line.value}</Text></Text>
                 ))}
             </View>
 
             {mercyLine && (
-                <AftermathLine text={mercyLine} reveal={reveal} testID="combat-summary-mercy-line" style={[styles.mercyLine, v && { color: SPOILS_INK.body }]} />
+                <AftermathLine text={mercyLine} reveal={reveal} testID="combat-summary-mercy-line" style={[styles.mercyLine, v && { color: SPOILS_INK.body }, words]} />
             )}
 
             {summary.bestCard.length > 0 && (
-                <Text style={[styles.best, { color }]} testID="combat-summary-best">★ Best card: {summary.bestCard}</Text>
+                <Text style={[styles.best, { color }, named]} testID="combat-summary-best">★ Best card: {summary.bestCard}</Text>
             )}
         </>
     );
@@ -124,14 +132,24 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, spareGi
     // victory screen's is.
     if (house) {
         return (
-            <View style={[styles.backdrop, styles.houseBackdrop]} testID="combat-summary" {...sparedTap}>
+            <View style={[styles.backdrop, styles.houseBackdrop, slate && { backgroundColor: slate.page }]} testID="combat-summary" {...sparedTap}>
                 <ScrollView style={styles.houseScroll} contentContainerStyle={styles.houseScrollContent} testID="combat-summary-scroll">
                     <View style={styles.housePanel}>{content}</View>
                 </ScrollView>
                 {spareGift && <SparedGiftPanel gift={spareGift} burn={burn} />}
                 <View style={[styles.pinnedRow, lift]} testID="combat-summary-continue-row">
-                    <BrassButton label={DEFEAT_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.houseBtn} />
+                    <BrassButton slate="yes" label={DEFEAT_CONTINUE_LABEL} align="center" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" style={styles.houseBtn} />
                 </View>
+            </View>
+        );
+    }
+    if (slate) {
+        return (
+            <View style={styles.backdrop} testID="combat-summary" {...reveal.tapProps}>
+                <SlatePanel style={styles.stonePanel} testID="combat-summary-stone">
+                    {content}
+                    <SlateYes label="CONTINUE" onPress={onClose} testID="combat-summary-close" accessibilityLabel="Continue" />
+                </SlatePanel>
             </View>
         );
     }
@@ -140,7 +158,7 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, spareGi
             <View style={v ? styles.vPanel : [styles.panel, { borderColor: color }]}>
                 {v && <KitBackdrop piece="modal-panel-vellum" />}
                 {content}
-                {VELLUM_CONTINUE ? (
+                {vellumContinue ? (
                     <SpoilsButton onPress={onClose} testID="combat-summary-close" accessibilityRole="button" accessibilityLabel="Continue" style={styles.vBtn}>
                         <Text style={[styles.btnText, { color: btnColor }]}>CONTINUE</Text>
                     </SpoilsButton>
@@ -157,6 +175,7 @@ export function CombatSummaryModal({ summary, shillings = 0, spareLines, spareGi
 const useStyles = makeStyles((AXM) => ({
     backdrop: { ...({ position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 } as const), backgroundColor: 'rgba(0,0,0,0.82)', alignItems: 'center', justifyContent: 'center', padding: 20, zIndex: 50 },
     panel: { width: '100%', maxWidth: 420, borderWidth: 2, backgroundColor: AXM.panelBg, padding: 16 },
+    stonePanel: { width: '100%', maxWidth: 420, paddingHorizontal: 30, paddingTop: 26, paddingBottom: 32 },
     headline: { fontFamily: TYPE_ROLES.sectionHead.fontFamily, fontSize: 24, textAlign: 'center', marginBottom: 12 },
     rowsHead: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 13, color: AXM.bone, marginBottom: 4 },
     rows: { gap: 5, marginBottom: 10 },

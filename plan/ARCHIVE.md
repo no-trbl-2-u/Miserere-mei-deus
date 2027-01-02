@@ -1188,3 +1188,4 @@
 - 2027-01-02 · 349.7 (alias: BS1g) · People, story and rests wear slate behind the switch · b5731a46..93340500 (#2631)
 - 2027-01-02 · 349.11 (alias: BS1k) · Menus and title wear slate behind the switch · 92d25ab3..ceb5a31d (#2632)
 - 2027-01-02 · 349.4 (alias: BS1d) · The fight wears slate behind the switch · 8964a4d8..3fde7f5a (#2634)
+- 2027-01-02 · 349.8 (alias: BS1h) · Village, anvil, caches and labyrinth wear slate behind switch · 195bac77..72d1c211 (#2635)

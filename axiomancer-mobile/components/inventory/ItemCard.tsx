@@ -25,10 +25,13 @@ export interface ItemGlyphProps {
     glyphs?: ItemGlyphTable;
     /** Draw size in points; defaults to the inventory's 28 (32 for weapon and shield). */
     size?: number;
+    /** The drawn glyph's colour; defaults to parchment. A stone ground passes its own ink. */
+    ink?: string;
 }
 
-export function ItemGlyph({ category, sub, itemId, glyphs, size }: ItemGlyphProps) {
+export function ItemGlyph({ category, sub, itemId, glyphs, size, ink }: ItemGlyphProps) {
     const AXM = usePalette();
+    const line = ink ?? AXM.parchment;
     // T's sheet picture wins when the id has one. A test's fixture glyph table
     // opts out: it names its own icons.
     const sprite = glyphs === undefined ? getItemSprite(itemId) : null;
@@ -50,20 +53,20 @@ export function ItemGlyph({ category, sub, itemId, glyphs, size }: ItemGlyphProp
         // Accents only ride the production table: a test's fixture table names
         // its own icons, so the shipped accents would not fit them.
         const accents = glyphs === undefined ? getItemGlyphAccents(itemId) : [];
-        return <AxmIcon name={byId} size={size ?? 28} color={AXM.parchment} accents={accents} />;
+        return <AxmIcon name={byId} size={size ?? 28} color={line} accents={accents} />;
     }
     if (category === 'equipment' && sub === 'Weapon') {
-        return <ActionIcon kind="sword" size={size ?? 32} color={AXM.parchment} />;
+        return <ActionIcon kind="sword" size={size ?? 32} color={line} />;
     }
     if (category === 'equipment' && (sub === 'Armor' || sub === 'Shield')) {
-        return <ActionIcon kind="shield" size={size ?? 32} color={AXM.parchment} />;
+        return <ActionIcon kind="shield" size={size ?? 32} color={line} />;
     }
     // The icon is chosen by the slot kind the presenter labels 'Relic'.
     if (category === 'equipment' && sub === 'Relic') {
-        return <AxmIcon name="category-relic" size={size ?? 28} color={AXM.parchment} />;
+        return <AxmIcon name="category-relic" size={size ?? 28} color={line} />;
     }
     if (category === 'consumable') {
-        return <AxmIcon name="category-consumable" size={size ?? 28} color={AXM.parchment} />;
+        return <AxmIcon name="category-consumable" size={size ?? 28} color={line} />;
     }
     if (category === 'material') {
         return (
@@ -77,16 +80,16 @@ export function ItemGlyph({ category, sub, itemId, glyphs, size }: ItemGlyphProp
             >
                 <Path
                     d="M14 4 L24 10 L24 20 L14 26 L4 20 L4 10 Z"
-                    stroke={AXM.parchment}
+                    stroke={line}
                     strokeWidth={1.5}
                     fill="none"
                 />
-                <Path d="M14 4 L14 26 M4 10 L24 20 M24 10 L4 20" stroke={AXM.parchment} strokeWidth={0.7} />
+                <Path d="M14 4 L14 26 M4 10 L24 20 M24 10 L4 20" stroke={line} strokeWidth={0.7} />
             </Svg>
         );
     }
     if (category === 'quest') {
-        return <AxmIcon name="category-quest" size={size ?? 28} color={AXM.parchment} />;
+        return <AxmIcon name="category-quest" size={size ?? 28} color={line} />;
     }
     return <AxmIcon name="mark-unknown" size={size ?? 28} color={AXM.bone} />;
 }

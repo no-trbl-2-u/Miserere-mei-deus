@@ -13,7 +13,9 @@
 import React, { useCallback, useEffect } from 'react';
 import { Text, View } from 'react-native';
 
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
 import { BrassButton } from '@/components/experience/BrassButton';
+import { SlateScene } from '@/components/people/SlateScene';
 import { ScreenBg } from '@/components/ScreenBg';
 import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { useLocalSearchParams, useRouter } from '@/lib/platform/router';
@@ -35,6 +37,7 @@ export default function GameOverScreen() {
     const params = useLocalSearchParams<{ slot?: string; preview?: string }>();
     const slot = readSlot(params.slot);
     const vm = selectGameOverVM();
+    const slate = useSlateEnding();
     const shown = isGameOverArmed() || (params.preview === '1' && isDevToolsEnabled());
 
     const toCharacterSelect = useCallback(() => {
@@ -50,25 +53,25 @@ export default function GameOverScreen() {
 
     if (!shown) return <View style={styles.empty} testID="game-over-empty" />;
 
-    return (
-        <ScreenBg scrollable={false}>
-            <View style={styles.wrap} testID="game-over">
-                <Text style={styles.title} accessibilityRole="header" testID="game-over-title">
-                    {vm.title}
-                </Text>
-                <Text style={styles.body} testID="game-over-body">{vm.body}</Text>
-                <BrassButton
-                    label={vm.buttonLabel}
-                    align="center"
-                    place="G-02"
-                    accessibilityLabel={vm.buttonA11yLabel}
-                    onPress={toCharacterSelect}
-                    style={styles.button}
-                    testID="game-over-new-character"
-                />
-            </View>
-        </ScreenBg>
+    const page = (
+        <View style={styles.wrap} testID="game-over">
+            <Text style={[styles.title, slate && { color: slate.ground.title }]} accessibilityRole="header" testID="game-over-title">
+                {vm.title}
+            </Text>
+            <Text style={[styles.body, slate && { color: slate.ground.words }]} testID="game-over-body">{vm.body}</Text>
+            <BrassButton
+                slate="yes"
+                label={vm.buttonLabel}
+                align="center"
+                place="G-02"
+                accessibilityLabel={vm.buttonA11yLabel}
+                onPress={toCharacterSelect}
+                style={styles.button}
+                testID="game-over-new-character"
+            />
+        </View>
     );
+    return slate ? <SlateScene screen="reward">{page}</SlateScene> : <ScreenBg scrollable={false}>{page}</ScreenBg>;
 }
 
 const useStyles = makeStyles((AXM) => ({

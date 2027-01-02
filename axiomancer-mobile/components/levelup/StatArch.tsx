@@ -14,6 +14,8 @@ import React from 'react';
 import { Pressable, Text, View } from 'react-native';
 import Svg, { Path } from 'react-native-svg';
 
+import { useSlateEnding } from '@/components/combat/encounter/slate-ending';
+import { SlatePiece } from '@/components/slate';
 import { StanceGlyph } from '@/components/StanceGlyph';
 import { ARCH_PARTS, MINUS_SIZE, PLUS_SIZE, archRise, controlWidths } from '@/components/levelup/levelUpLayout';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -80,12 +82,21 @@ export function StatArch({
 }: StatArchProps) {
     const styles = useStyles();
     const AXM = usePalette();
+    // In slate each arch is a stone of the same size; a point put into it draws a gold bar (it is picked).
+    const slate = useSlateEnding();
+    const words = slate && { color: slate.stone.words };
+    const quiet = slate && { color: slate.stone.quiet };
+    const named = slate && { color: slate.stone.title };
+    const glyphInk = slate?.stone.words ?? AXM.parchment;
     const lit = spent > 0;
     const stroke = lit ? 2 : 1;
     const buttons = controlWidths(width);
     if (small) {
         return (
             <View style={[styles.arch, { width, height }]} testID={testID}>
+                {slate ? (
+                    <SlatePiece piece="k1-panel" width={width} height={height} testID={testID && `${testID}-stone`} />
+                ) : (
                 <Svg width={width} height={height} style={styles.ground} pointerEvents="none">
                     <Path
                         d={archPath(width, height, 1.5)}
@@ -95,19 +106,26 @@ export function StatArch({
                         strokeWidth={1.5}
                     />
                 </Svg>
+                )}
                 {/* Positioned, so the web draws it over the ground and not under it. */}
                 <View style={[styles.smallBody, { paddingTop: Math.round(archRise(width) * 0.5) }]}>
                     <View style={styles.smallGlyph} testID={testID ? `${testID}-glyph` : undefined}>
-                        <StanceGlyph kind={stance} size={SMALL_ARCH.glyph} color={AXM.parchment} />
+                        <StanceGlyph kind={stance} size={SMALL_ARCH.glyph} color={glyphInk} />
                     </View>
-                    <Text style={styles.smallNumber} numberOfLines={1}>{current}</Text>
-                    <Text style={styles.smallName} numberOfLines={1}>{stance.toUpperCase()}</Text>
+                    <Text style={[styles.smallNumber, named]} numberOfLines={1}>{current}</Text>
+                    <Text style={[styles.smallName, words]} numberOfLines={1}>{stance.toUpperCase()}</Text>
                 </View>
             </View>
         );
     }
     return (
         <View style={[styles.arch, { width, height }]} testID={testID}>
+            {slate ? (
+                <>
+                    <SlatePiece piece="k1-panel" width={width} height={height} testID={testID && `${testID}-stone`} />
+                    {lit && <View pointerEvents="none" style={[styles.litBar, { backgroundColor: slate.theme.gold.fill }]} testID={testID && `${testID}-lit`} />}
+                </>
+            ) : (
             <Svg width={width} height={height} style={styles.ground} pointerEvents="none">
                 <Path
                     d={archPath(width, height, stroke)}
@@ -116,16 +134,17 @@ export function StatArch({
                     strokeWidth={stroke}
                 />
             </Svg>
+            )}
             <View style={[styles.body, { paddingTop: archRise(width) + 4 }]}>
                 {showGlyph && (
                     <View style={styles.glyph}>
-                        <StanceGlyph kind={stance} size={ARCH_PARTS.glyph} color={AXM.parchment} />
+                        <StanceGlyph kind={stance} size={ARCH_PARTS.glyph} color={glyphInk} />
                     </View>
                 )}
-                <Text style={styles.name} numberOfLines={1}>{stance.toUpperCase()}</Text>
-                <Text style={styles.number} numberOfLines={1}>{current + spent}</Text>
+                <Text style={[styles.name, words]} numberOfLines={1}>{stance.toUpperCase()}</Text>
+                <Text style={[styles.number, named]} numberOfLines={1}>{current + spent}</Text>
                 {/* The line is kept when empty, so a spent point moves nothing. */}
-                <Text style={styles.from} numberOfLines={1}>{lit ? `from ${current}` : ''}</Text>
+                <Text style={[styles.from, quiet]} numberOfLines={1}>{lit ? `from ${current}` : ''}</Text>
                 {controls && (
                     <View style={styles.controls}>
                         <Pressable
@@ -139,9 +158,11 @@ export function StatArch({
                                 styles.plus,
                                 { width: buttons.plus },
                                 controls.canInc ? styles.plusLive : styles.btnDead,
+                                slate && styles.btnStone,
                             ]}
                         >
-                            <Text style={[styles.btnGlyph, { color: controls.canInc ? AXM.sulfur : AXM.ash }]}>+</Text>
+                            {slate && <SlatePiece piece="k2-tag" testID={testID && `${testID}-inc-stone`} />}
+                            <Text style={[styles.btnGlyph, { color: slate ? (controls.canInc ? slate.stone.words : slate.stone.quiet) : controls.canInc ? AXM.sulfur : AXM.ash }]}>+</Text>
                         </Pressable>
                         <Pressable
                             onPress={controls.canDec ? controls.onDec : undefined}
@@ -154,9 +175,11 @@ export function StatArch({
                                 styles.minus,
                                 { width: buttons.minus },
                                 controls.canDec ? styles.minusLive : styles.btnDead,
+                                slate && styles.btnStone,
                             ]}
                         >
-                            <Text style={[styles.btnGlyph, { color: controls.canDec ? AXM.parchment : AXM.ash }]}>−</Text>
+                            {slate && <SlatePiece piece="k2-tag" testID={testID && `${testID}-dec-stone`} />}
+                            <Text style={[styles.btnGlyph, { color: slate ? (controls.canDec ? slate.stone.words : slate.stone.quiet) : controls.canDec ? AXM.parchment : AXM.ash }]}>−</Text>
                         </Pressable>
                     </View>
                 )}
@@ -235,6 +258,8 @@ const useStyles = makeStyles((AXM) => ({
     minus: { height: MINUS_SIZE.height, borderWidth: 1, borderStyle: 'dashed' },
     minusLive: { borderColor: AXM.parchment },
     btnDead: { borderColor: AXM.ash },
+    btnStone: { position: 'relative', borderWidth: 0, backgroundColor: 'transparent' },
+    litBar: { position: 'absolute', left: 14, right: 14, bottom: 4, height: 4 },
     btnGlyph: {
         fontFamily: TYPE_ROLES.button.fontFamily,
         fontSize: 26,

@@ -5,7 +5,9 @@
  * Inputs: `label`, an optional `sub` line (the price), `onPress`, `disabled`,
  * `selected` (the lit plate), `testID`, `accessibilityLabel`. Output: a
  * pressable plate; no state of its own. A refused button dims and refuses the
- * press; the screen prints its reason beside it.
+ * press; the screen prints its reason beside it. While slate is on, `slate`
+ * says which of the kit's answers it is: a stone `row` (the default, a choice
+ * among equals), the gold `yes` or the underlined `no`.
  *
  * This is a local twin of the village hub's plate on purpose (168.5 builds
  * beside 168.3, which owns `MenuButton` and the kit files). A later cleanup
@@ -17,8 +19,10 @@ import { Pressable, Text, View } from 'react-native';
 import type { StyleProp, ViewStyle } from 'react-native';
 
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
+import { SlateNo, SlateRow, SlateYes } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 export interface BrassPlateProps {
     label: string;
@@ -32,12 +36,20 @@ export interface BrassPlateProps {
     subTestID?: string;
     accessibilityLabel?: string;
     style?: StyleProp<ViewStyle>;
+    slate?: 'row' | 'yes' | 'no';
 }
 
 export function BrassPlate({
-    label, sub, onPress, disabled = false, selected = false, testID, subTestID, accessibilityLabel, style,
+    label, sub, onPress, disabled = false, selected = false, testID, subTestID, accessibilityLabel, style, slate = 'row',
 }: BrassPlateProps) {
     const styles = useStyles();
+    const slateOn = useSlateOn();
+    if (slateOn) {
+        const answer = { label, onPress, disabled, testID, accessibilityLabel: accessibilityLabel ?? label, style };
+        if (slate === 'yes') return <SlateYes {...answer} />;
+        if (slate === 'no') return <SlateNo {...answer} />;
+        return <SlateRow {...answer} detail={sub} detailTestID={subTestID} picked={selected} centred />;
+    }
     return (
         <Pressable
             accessibilityRole="button"
