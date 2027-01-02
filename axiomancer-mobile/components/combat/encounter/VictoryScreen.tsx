@@ -181,7 +181,7 @@ const useStyles = makeStyles((AXM) => ({
     chapter: {
         flexShrink: 1,
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 14,
+        fontSize: 16,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
     },
@@ -196,7 +196,7 @@ const useStyles = makeStyles((AXM) => ({
     words: { width: '100%', maxWidth: 420, paddingHorizontal: 16, alignItems: 'center', gap: 8 },
     headline: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 26,
+        fontSize: 31,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         color: AXM.sulfur,
         textAlign: 'center',

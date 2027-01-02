@@ -138,7 +138,7 @@ describe('what the tag says', () => {
     });
 
     it('fits the card at 360 wide: no word is wider than it', () => {
-        // Rosarivo's widest mean advance, on the tag's 12pt line less its padding.
+        // A wide mean advance, on the tag's 12pt line less its padding.
         const widest = (text: string) => Math.max(...text.split(' ').map((w) => w.length)) * 12 * 0.62;
         for (const text of [PROGRAM_COPY.stuckTangled('heart'), PROGRAM_COPY.stuckNoDie, PROGRAM_COPY.stuckLimit, PROGRAM_COPY.discardTag(0)]) {
             expect(widest(text)).toBeLessThanOrEqual(HAND_CARD_W - 8);

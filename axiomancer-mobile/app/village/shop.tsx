@@ -51,7 +51,7 @@ import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
 /** Size for a ware's description line on this screen (the inn's uppercase mono). */
-const DESC_FONT_SIZE = 12;
+const DESC_FONT_SIZE = 14;
 
 /** The gear side's glyph, large on the chosen piece and small on a neighbour. */
 const GEAR_GLYPH_MAIN = 64;
@@ -305,7 +305,7 @@ const useStyles = makeStyles((AXM) => ({
     sideRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 10, marginTop: 8 },
     sectionLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
         flexShrink: 1,
@@ -318,9 +318,9 @@ const useStyles = makeStyles((AXM) => ({
         paddingVertical: 4,
         paddingHorizontal: 10,
     },
-    toggleHalf: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.bone },
+    toggleHalf: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.bone },
     toggleOn: { color: AXM.sulfur },
-    toggleSlash: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, color: AXM.ash },
+    toggleSlash: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 14, color: AXM.ash },
     // Half off the card's right edge and never under its foot, which the carousel clips.
     cardSeal: { position: 'absolute', right: -CARD_SEAL / 2, bottom: 2 },
     buy: { marginTop: 4 },
@@ -328,15 +328,15 @@ const useStyles = makeStyles((AXM) => ({
     // (`/rest` `offerReason`): shown, never hidden.
     refusal: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 11,
-        lineHeight: 15,
+        fontSize: 13,
+        lineHeight: 18,
         color: AXM.bone,
         marginTop: 2,
         marginBottom: 6,
         textAlign: 'center',
     },
-    note: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: AXM.sulfur, marginTop: 4 },
-    priceHint: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 11, color: AXM.sulfur, marginTop: 10, marginBottom: 4 },
+    note: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 14, color: AXM.sulfur, marginTop: 4 },
+    priceHint: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.sulfur, marginTop: 10, marginBottom: 4 },
     gearPanel: {
         alignItems: 'center',
         justifyContent: 'center',
@@ -346,7 +346,7 @@ const useStyles = makeStyles((AXM) => ({
         borderColor: AXM.bone,
         backgroundColor: AXM.bg,
     },
-    gearName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 16, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing, textAlign: 'center' },
+    gearName: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 19, color: AXM.parchment, letterSpacing: TYPE_ROLES.smallTitle.letterSpacing, textAlign: 'center' },
     removeButton: {
         borderWidth: 2,
         borderColor: AXM.bone,
@@ -355,8 +355,8 @@ const useStyles = makeStyles((AXM) => ({
         paddingHorizontal: 10,
     },
     removeButtonRefused: { borderColor: AXM.ash },
-    removeLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.parchment },
-    removePrice: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 12, color: AXM.sulfur, marginTop: 2 },
+    removeLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.parchment },
+    removePrice: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.sulfur, marginTop: 2 },
     removePriceRefused: { color: AXM.bone, opacity: 0.6 },
     removeRow: {
         borderWidth: 1,
@@ -365,8 +365,8 @@ const useStyles = makeStyles((AXM) => ({
         padding: 8,
         marginBottom: 4,
     },
-    removeName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 13, color: AXM.parchment },
-    emptyNote: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 12, color: AXM.bone, marginBottom: 6 },
+    removeName: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 16, color: AXM.parchment },
+    emptyNote: { fontFamily: TYPE_ROLES.narration.fontFamily, fontSize: 14, color: AXM.bone, marginBottom: 6 },
     wareDesc: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: DESC_FONT_SIZE, color: AXM.bone, textTransform: 'uppercase', textAlign: 'center' },
     // The effect line is the piece's load-bearing text, so it takes full parchment.
     wareEffect: {

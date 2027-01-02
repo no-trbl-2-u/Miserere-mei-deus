@@ -164,7 +164,7 @@ export default function FoesScreen() {
                     </View>
 
                     <View style={styles.body} testID={`foes-region-${region.id}`}>
-                        <SectionLabel size={10} color={AXM.bone}>{region.countLine}</SectionLabel>
+                        <SectionLabel color={AXM.bone}>{region.countLine}</SectionLabel>
                         <KitDivider piece="divider-plain-ink" />
                         {region.locked ? (
                             <Text style={styles.lockedLine} testID="foes-region-locked">{region.lockedLine}</Text>
@@ -188,13 +188,16 @@ const useStyles = makeStyles((AXM) => ({
     topRow: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingHorizontal: 6, marginBottom: 6 },
     topText: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
     tabs: { flexDirection: 'row', gap: 4, paddingHorizontal: SIDE_PAD, marginTop: 10 },
     tab: {
-        flex: 1,
+        // A tab is as wide as its word, so a long region keeps its letters.
+        flexGrow: 1,
+        flexShrink: 1,
+        flexBasis: 'auto',
         minWidth: 0,
         flexDirection: 'row',
         alignItems: 'center',
@@ -210,7 +213,7 @@ const useStyles = makeStyles((AXM) => ({
     tabText: {
         flexShrink: 1,
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         letterSpacing: 0,
         color: VELLUM_INK,
     },
@@ -231,7 +234,7 @@ const useStyles = makeStyles((AXM) => ({
     tileTop: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', alignSelf: 'stretch' },
     tileNumber: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         color: HUE.vellumInkSoft,
     },
     marks: { flexDirection: 'row', gap: 2 },
@@ -239,8 +242,8 @@ const useStyles = makeStyles((AXM) => ({
     portrait: { flex: 1, alignSelf: 'stretch', marginVertical: 2 },
     tileName: {
         fontFamily: TYPE_ROLES.cardName.fontFamily,
-        fontSize: 13,
-        lineHeight: 16,
+        fontSize: 14,
+        lineHeight: 17,
         color: VELLUM_INK,
         alignSelf: 'stretch',
         textAlign: 'center',
@@ -254,13 +257,13 @@ const useStyles = makeStyles((AXM) => ({
     },
     pipText: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 8,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.chip.letterSpacing,
         color: VELLUM_OXBLOOD,
     },
     lockedLine: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 15,
+        fontSize: 17,
         color: AXM.bone,
         textAlign: 'center',
         marginTop: 28,

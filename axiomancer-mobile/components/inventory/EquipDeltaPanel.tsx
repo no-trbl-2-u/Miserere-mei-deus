@@ -113,7 +113,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 8,
+        fontSize: 13,
         color: AXM.bone,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         marginBottom: 4,
@@ -127,7 +127,7 @@ const useStyles = makeStyles((AXM) => ({
     sideBlock: { marginTop: 6 },
     sideLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 7,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         marginBottom: 3,
     },
@@ -136,13 +136,13 @@ const useStyles = makeStyles((AXM) => ({
     chip: { paddingVertical: 1, paddingHorizontal: 4, borderWidth: 1 },
     chipPos: { backgroundColor: AXM.healSubtle, borderColor: AXM.heal },
     chipNeg: { backgroundColor: AXM.bloodSubtle, borderColor: AXM.blood },
-    chipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9},
+    chipText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13},
     chipTextPos: { color: AXM.heal },
     chipTextNeg: { color: AXM.blood },
     tag: { paddingVertical: 1, paddingHorizontal: 4, borderWidth: 1 },
     tagPos: { backgroundColor: AXM.healSubtle, borderColor: AXM.heal },
     tagNeg: { backgroundColor: AXM.bloodSubtle, borderColor: AXM.blood },
-    tagText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 9},
+    tagText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13},
     tagTextPos: { color: AXM.heal },
     tagTextNeg: { color: AXM.blood },
 }));

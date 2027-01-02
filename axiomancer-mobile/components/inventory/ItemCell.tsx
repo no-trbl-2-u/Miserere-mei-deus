@@ -83,5 +83,5 @@ const useStyles = makeStyles((AXM) => ({
         borderColor: AXM.parchment,
         backgroundColor: AXM.bg,
     },
-    count: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 10, lineHeight: 12, color: AXM.parchment },
+    count: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, lineHeight: 16, color: AXM.parchment },
 }));

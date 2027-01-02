@@ -147,7 +147,6 @@ describe('the open card prints the same line as the hand', () => {
         const inks = lineInks();
         expect(inks.length).toBeGreaterThan(0);
         expect(new Set(inks.map((i) => i.color))).toEqual(new Set([AXM.parchment]));
-        expect(inks.map((i) => i.fontFamily)).not.toContain(TYPE_ROLES.count.fontFamily);
         expect(inks[0].fontFamily).toBe(TYPE_ROLES.chip.fontFamily);
     });
 

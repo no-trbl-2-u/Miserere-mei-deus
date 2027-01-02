@@ -37,6 +37,8 @@ export interface TapTooltipProps {
     /** Stat/stance accent for title + border tint. */
     accent?: TooltipAccent;
     testID?: string;
+    /** The drawn panel's height, once laid out. */
+    onHeight?: (height: number) => void;
 }
 
 export function TapTooltip({
@@ -47,6 +49,7 @@ export function TapTooltip({
     top,
     accent = 'neutral',
     testID,
+    onHeight,
 }: TapTooltipProps) {
     const AXM = usePalette();
     const styles = useStyles();
@@ -70,6 +73,7 @@ export function TapTooltip({
         <View
             style={[styles.root, { left, top, borderColor }]}
             testID={testID ?? 'tap-tooltip'}
+            onLayout={(e) => onHeight?.(e.nativeEvent.layout.height)}
         >
             <Text style={[styles.title, { color: titleColor }]} testID="tap-tooltip-title">
                 {title}
@@ -97,20 +101,20 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: AXM.panelBg,
     },
     title: {
-        fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 12,
-        letterSpacing: TYPE_ROLES.title.letterSpacing,
+        fontFamily: TYPE_ROLES.smallTitle.fontFamily,
+        fontSize: 15,
+        letterSpacing: TYPE_ROLES.smallTitle.letterSpacing,
         marginBottom: 4,
     },
     body: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
-        lineHeight: 17,
+        fontSize: 15,
+        lineHeight: 20,
         color: AXM.parchment,
     },
     footnote: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         color: AXM.bone,
         marginTop: 4,
     },

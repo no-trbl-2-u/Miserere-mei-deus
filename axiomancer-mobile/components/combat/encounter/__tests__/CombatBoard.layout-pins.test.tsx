@@ -135,11 +135,11 @@ describe('UK1c — a brass place keeps the box it has today', () => {
 
     it('the conviction chip keeps its padding, so the rune column below it does not move', () => {
         renderBoard();
-        pin('combat-conviction', { paddingHorizontal: 7, paddingVertical: 3, borderRadius: 6, borderWidth: 1 });
+        pin('combat-conviction', { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, borderWidth: 1 });
         // The chip's height is a published constant the rune column's anchor is
         // computed from; it is the chip's padding and border that make it true.
         expect(SIG_CONVICTION_CHIP_H).toBe(38);
-        expect(2 * 1 + 2 * 3 + 18 + 1 + 11).toBe(SIG_CONVICTION_CHIP_H);
+        expect(2 * 1 + 2 * 2 + 18 + 0 + 14).toBe(SIG_CONVICTION_CHIP_H);
         pin('combat-signature-bar', { position: 'absolute', left: 6, alignItems: 'center', gap: 6, zIndex: 30 });
         expect(SIG_RUNE_SIZE).toBe(44);
         expect(SIG_COLUMN_GAP).toBe(6);

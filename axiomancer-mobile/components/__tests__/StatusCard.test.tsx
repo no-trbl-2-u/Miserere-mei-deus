@@ -126,3 +126,12 @@ describe('StatusCard: structural landmarks', () => {
         expect(mount(<StatusCard mapName="" />).queryByTestId('status-card-map-name')).toBeNull();
     });
 });
+
+describe('StatusCard: the place name', () => {
+    it('is set in Grenze Gotisch', () => {
+        const card = mount(<StatusCard mapName="The Breakwater" />);
+        const place = StyleSheet.flatten(card.getByTestId('status-card-map-name').props.style);
+        expect(place.fontFamily).toMatch(/^GrenzeGotisch_/);
+        expect(place.fontSize).toBeGreaterThanOrEqual(20);
+    });
+});

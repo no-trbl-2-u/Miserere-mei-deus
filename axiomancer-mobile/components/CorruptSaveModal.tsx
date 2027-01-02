@@ -104,22 +104,22 @@ const useStyles = makeStyles((AXM) => ({
     },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.blood,
     },
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 22,
+        fontSize: 27,
         color: AXM.parchment,
         marginTop: 6,
     },
     body: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         color: AXM.bone,
         marginTop: 12,
-        lineHeight: 18,
+        lineHeight: 21,
     },
     actions: {
         marginTop: 18,
@@ -142,7 +142,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     buttonLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 13,
+        fontSize: 16,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
     },
     confirmLabel: { color: AXM.blood },

@@ -44,6 +44,6 @@ const useStyles = makeStyles((AXM) => ({
     // On the face's lower right corner, inside the gap to the lines and the row's own foot.
     seal: { position: 'absolute', right: -10, bottom: -10 },
     lines: { flex: 1, gap: 8 },
-    name: { fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 18, lineHeight: 23, color: AXM.parchment },
-    footnote: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, lineHeight: 18, color: AXM.bone },
+    name: { fontFamily: TYPE_ROLES.cardName.fontFamily, fontSize: 20, lineHeight: 26, color: AXM.parchment },
+    footnote: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 15, lineHeight: 21, color: AXM.bone },
 }));

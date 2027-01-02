@@ -58,6 +58,6 @@ describe('triptychRects', () => {
         expect(mind.x + mind.width).toBeLessThanOrEqual(360);
         const lower = triptychRects({ ...room, insetTop: 0 }, layout)[0];
         expect(heart.y - lower.y).toBe(24);
-        expect(heart.y - triptychRects(room, { ...layout, showQuote: false, showSummary: false })[0].y).toBe(56);
+        expect(heart.y - triptychRects(room, { ...layout, showQuote: false, showSummary: false })[0].y).toBe(64);
     });
 });

@@ -287,16 +287,16 @@ const useStyles = makeStyles((AXM) => ({
     cardWrap: { alignItems: 'center', justifyContent: 'center' },
     giverName: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 24,
-        lineHeight: 28,
+        fontSize: 29,
+        lineHeight: 34,
         color: AXM.parchment,
         textAlign: 'center',
         marginTop: 10,
     },
     line: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
-        lineHeight: 19,
+        fontSize: 15,
+        lineHeight: 22,
         color: AXM.parchment,
         textAlign: 'center',
         marginTop: 4,
@@ -306,7 +306,7 @@ const useStyles = makeStyles((AXM) => ({
     // What the last turn-in paid: one line above the next card, until LEAVE.
     paidLine: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 14,
+        fontSize: 17,
         color: AXM.sulfur,
         textAlign: 'center',
         marginBottom: 8,
@@ -314,5 +314,5 @@ const useStyles = makeStyles((AXM) => ({
     // The turned-in relic sits in the column under the card, never over its rows.
     relicRow: { alignItems: 'center', marginTop: 10 },
     inactiveWrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 24 },
-    inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },
+    inactiveText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 18, lineHeight: 25, color: AXM.parchment, opacity: 0.55, textAlign: 'center' },
 }));

@@ -56,12 +56,12 @@ function RunText({ run, anchorRef }: { run: DeckRunVM; anchorRef: React.RefObjec
 }
 
 const useStyles = makeStyles((AXM) => ({
-    lineLabel: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bone },
-    lineText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 15, lineHeight: 19, color: AXM.parchment },
+    lineLabel: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 16, color: AXM.bone },
+    lineText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 17, lineHeight: 22, color: AXM.parchment },
     keyword: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 15,
-        lineHeight: 19,
+        fontSize: 17,
+        lineHeight: 22,
         color: AXM.parchment,
         textDecorationLine: 'underline',
     },

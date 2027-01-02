@@ -76,15 +76,15 @@ const useStyles = makeStyles((AXM) => ({
     wrap: { flex: 1, alignItems: 'center', justifyContent: 'center', padding: 28, gap: 18 },
     title: {
         fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 28,
+        fontSize: 34,
         letterSpacing: TYPE_ROLES.title.letterSpacing,
         color: AXM.parchment,
         textAlign: 'center',
     },
     body: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 14,
-        lineHeight: 21,
+        fontSize: 16,
+        lineHeight: 24,
         color: AXM.bone,
         textAlign: 'center',
     },

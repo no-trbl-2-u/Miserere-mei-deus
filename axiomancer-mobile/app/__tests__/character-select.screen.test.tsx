@@ -139,25 +139,25 @@ describe('/character-select', () => {
         expect(screen.getByTestId('character-select-playstyle').props.children).toBe('Talks first.');
     });
 
-    // A17. Measured on a rendered export at 390: "Suppliant's", the longest word
-    // of "Suppliant's Ring", is 100.03 wide at 16 points; the plate's text column is
-    // 97.59 (85.6 at 360). At 16 the word broke after "Suppliant" and left "'s".
+    // A17. "Suppliant's", the longest word of "Suppliant's Ring", is 82.2 wide at 19
+    // points in Grenze bold; a plate narrower than it must step the name down, not
+    // break the word.
     it.each([
-        [97.59375, 16],
-        [85.59375, 16],
+        [76, 19],
+        [64, 19],
     ])('steps the relic name down until "Suppliant\'s" fits a %d plate, so it breaks only between words', (plate, nominal) => {
         mount({ slot: '2' });
         act(() => { fireEvent.press(screen.getByTestId('character-select-square-fixture-bard')); });
         const layout = (width: number) => ({ nativeEvent: { layout: { x: 0, y: 0, width, height: 20 } } });
         act(() => {
-            fireEvent(screen.getByTestId('character-select-relic-name-probe', { includeHiddenElements: true }), 'layout', layout(100.03125));
+            fireEvent(screen.getByTestId('character-select-relic-name-probe', { includeHiddenElements: true }), 'layout', layout(82.1875));
             fireEvent(screen.getByTestId('character-select-relic-name'), 'layout', layout(plate));
         });
         const drawn = screen.getByTestId('character-select-relic-name');
         const size = (StyleSheet.flatten(drawn.props.style) as { fontSize: number }).fontSize;
         expect(drawn.props.children).toBe("Suppliant's Ring");
         expect(size).toBeLessThan(nominal);
-        expect(100.03125 * (size / nominal)).toBeLessThanOrEqual(plate);
+        expect(82.1875 * (size / nominal)).toBeLessThanOrEqual(plate);
         expect(drawn.props.numberOfLines).toBe(3);
     });
 

@@ -55,7 +55,7 @@ const useStyles = makeStyles((AXM) => ({
     content: { padding: 12, paddingBottom: 48 },
     heading: {
         fontFamily: TYPE_ROLES.sectionHead.fontFamily,
-        fontSize: 18,
+        fontSize: 22,
         color: AXM.sulfur,
         marginBottom: 12,
         textAlign: 'center',
@@ -72,7 +72,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     label: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         color: AXM.bone,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         marginTop: 4,

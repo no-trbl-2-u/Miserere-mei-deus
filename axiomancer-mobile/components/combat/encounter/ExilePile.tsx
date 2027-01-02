@@ -78,7 +78,7 @@ const useStyles = makeStyles((AXM) => ({
         flexDirection: 'row', alignItems: 'center', gap: 3, flexShrink: 0, height: 20,
         paddingHorizontal: 4, borderRadius: 3, borderWidth: 1, borderColor: AXM.ash,
     },
-    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, lineHeight: 15, color: AXM.bone },
+    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, lineHeight: 18, color: AXM.bone },
     count: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, lineHeight: 16, color: AXM.parchment },
     backdrop: { ...StyleSheet.absoluteFillObject, backgroundColor: AXM.bg, opacity: 0.85 },
     panelWrap: { flex: 1, justifyContent: 'center', alignItems: 'center', paddingHorizontal: 12, paddingVertical: 48 },
@@ -89,7 +89,7 @@ const useStyles = makeStyles((AXM) => ({
     head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingLeft: 14 },
     title: { fontFamily: TYPE_ROLES.sectionHead.fontFamily, fontSize: TYPE_ROLES.sectionHead.fontSize, color: AXM.parchment },
     close: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
-    closeText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 18, color: AXM.parchment },
+    closeText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 21, color: AXM.parchment },
     // The top padding keeps the first face's corner pill inside the scroll's edge.
     list: { paddingHorizontal: 14, paddingTop: 8, paddingBottom: 18, gap: 18 },
 }));

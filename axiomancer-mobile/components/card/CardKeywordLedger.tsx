@@ -97,8 +97,8 @@ const useStyles = makeStyles((AXM) => ({
     row: { alignSelf: 'stretch', paddingHorizontal: 10, paddingVertical: 6 },
     rowSep: { borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(255,255,255,0.14)' },
     head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 2, gap: 8 },
-    name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 12, letterSpacing: TYPE_ROLES.title.letterSpacing, color: AXM.sulfur, flexShrink: 1 },
+    name: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 15, letterSpacing: TYPE_ROLES.smallTitle.letterSpacing, color: AXM.sulfur, flexShrink: 1 },
     nameMinor: { color: AXM.ash },
-    tag: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 8.5, flexShrink: 0, color: AXM.bone },
-    def: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 11.5, color: AXM.parchment, lineHeight: 16 },
+    tag: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, flexShrink: 0, color: AXM.bone },
+    def: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.parchment, lineHeight: 18 },
 }));

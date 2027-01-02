@@ -61,6 +61,6 @@ const useStyles = makeStyles(() => ({
     pips: { flexDirection: 'row', gap: 3, alignItems: 'center' },
     pip: { width: 7, height: 7, borderRadius: 1, borderWidth: StyleSheet.hairlineWidth },
     pipSmall: { width: 5, height: 5, borderRadius: 1, borderWidth: StyleSheet.hairlineWidth },
-    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-    labelSmall: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
+    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
+    labelSmall: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
 }));

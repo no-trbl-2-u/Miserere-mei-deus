@@ -31,14 +31,14 @@ export const SIG_HUD_GAP = 8;
 export const SIG_TRAY_CLEARANCE = 10;
 // The column's own geometry (`sigColumn`, `convictionChip`, `sigRune` below),
 // named so its height for N skills can be computed without a layout pass. The
-// chip is its 1pt border twice, 3pt padding twice, the 18pt value line and
-// the caption's 1pt margin plus 11pt line. A skill is 44pt (the touch-target
+// chip is its 1pt border twice, 2pt padding twice, the 18pt value line and
+// the caption's 14pt line. A skill is 44pt (the touch-target
 // floor) at a 6pt gap, plus two lines of name where there is room for them.
 export const SIG_RUNE_SIZE = 44;
 export const SIG_COLUMN_GAP = 6;
 export const SIG_CONVICTION_CHIP_H = 38;
 /** The room under a skill for its name: two lines, whatever the name takes. */
-export const SIG_NAME_H = 23;
+export const SIG_NAME_H = 29;
 const SIG_NAME_W = 66;
 
 const skillStep = (names: boolean) => SIG_RUNE_SIZE + (names ? SIG_NAME_H : 0) + SIG_COLUMN_GAP;
@@ -321,7 +321,7 @@ export const useSignatureColumnStyles = makeStyles((AXM) => ({
     convictionPlace: { zIndex: 1 },
     convictionChip: {
         borderWidth: 1, borderColor: AXM.sulfur, borderRadius: 6, backgroundColor: 'rgba(0,0,0,0.6)',
-        paddingHorizontal: 7, paddingVertical: 3,
+        paddingHorizontal: 7, paddingVertical: 2,
     },
     // The plate replaces the drawn chip. The 1pt border's WIDTH stays, because
     // the chip is sized by its padding and content: dropping the border would
@@ -334,9 +334,9 @@ export const useSignatureColumnStyles = makeStyles((AXM) => ({
     },
     convictionText: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 15, lineHeight: 18, textAlign: 'center' },
     // The CONVICTION caption — small enough to stay chrome, large enough to
-    // read: 9px, the floor the HUD clock line was raised past, and it scales
+    // read: 13px, the type floor, and it scales
     // with the system text size, so the chip widens rather than shrinks it.
-    convictionCaption: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, lineHeight: 11, letterSpacing: 0.4, color: AXM.bone, textAlign: 'center', marginTop: 1 },
+    convictionCaption: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, lineHeight: 14, letterSpacing: 0.4, color: AXM.bone, textAlign: 'center', marginTop: 0 },
     skill: { alignItems: 'center' },
     sigRune: {
         width: SIG_RUNE_SIZE, height: SIG_RUNE_SIZE, borderRadius: SIG_RUNE_SIZE / 2, borderWidth: 1.5, backgroundColor: 'rgba(0,0,0,0.6)',
@@ -350,21 +350,21 @@ export const useSignatureColumnStyles = makeStyles((AXM) => ({
     },
     sigName: {
         width: SIG_NAME_W, height: SIG_NAME_H, paddingTop: 1, textAlign: 'center',
-        fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 10, lineHeight: 11, color: AXM.parchment,
+        fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, lineHeight: 14, color: AXM.parchment,
         textShadowColor: 'rgba(0,0,0,0.95)', textShadowRadius: 3,
     },
     sigCostBadge: {
         position: 'absolute', right: -4, bottom: -3, backgroundColor: 'rgba(0,0,0,0.92)', borderRadius: 7,
         borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)', paddingHorizontal: 3, paddingVertical: 0,
     },
-    sigCostText: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 9, lineHeight: 12 },
+    sigCostText: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, lineHeight: 17 },
     // The refused mark sits opposite the cost badge, inside the skill's box, so
     // the column's measured height does not move.
     sigRefusedMark: {
         position: 'absolute', left: -4, top: -3, backgroundColor: 'rgba(0,0,0,0.92)', borderRadius: 7,
         borderWidth: 1, paddingHorizontal: 3, paddingVertical: 0,
     },
-    sigRefusedText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 9, lineHeight: 12 },
+    sigRefusedText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, lineHeight: 17 },
 
     // Over the column (30), the tray (31) and the staged cards.
     details: {
@@ -377,12 +377,12 @@ export const useSignatureColumnStyles = makeStyles((AXM) => ({
         borderTopWidth: POINT, borderBottomWidth: POINT, borderRightWidth: POINT,
         borderTopColor: 'transparent', borderBottomColor: 'transparent', borderRightColor: AXM.sulfur,
     },
-    heading: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, lineHeight: 14, letterSpacing: 0.4, color: AXM.bone, paddingHorizontal: 12 },
+    heading: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, lineHeight: 17, letterSpacing: 0.4, color: AXM.bone, paddingHorizontal: 12 },
     titleRow: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between', gap: 8, paddingHorizontal: 12 },
-    title: { flexShrink: 1, fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 18, lineHeight: 24, color: AXM.parchment },
+    title: { flexShrink: 1, fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 20, lineHeight: 27, color: AXM.parchment },
     price: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 16, lineHeight: 20, color: AXM.sulfur },
-    what: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, lineHeight: 19, color: AXM.parchment, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 8 },
+    what: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 22, color: AXM.parchment, paddingHorizontal: 12, paddingTop: 4, paddingBottom: 8 },
     foot: { borderTopWidth: 1, borderTopColor: AXM.divider, paddingVertical: 7, paddingHorizontal: 12, alignItems: 'center', overflow: 'hidden', borderBottomLeftRadius: 5, borderBottomRightRadius: 5 },
     footFill: { position: 'absolute', left: 0, top: 0, bottom: 0, backgroundColor: `${AXM.sulfur}8C` },
-    footText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 15, lineHeight: 20, textAlign: 'center' },
+    footText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 17, lineHeight: 23, textAlign: 'center' },
 }));

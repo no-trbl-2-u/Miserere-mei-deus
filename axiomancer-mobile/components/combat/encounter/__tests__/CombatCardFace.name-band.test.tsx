@@ -27,6 +27,8 @@ import {
     useCombatBoardStyles,
 } from '@/components/combat/encounter/CombatBoard';
 import { cardNameWidth } from '@/components/combat/encounter/card-name-fit';
+import { textWidth } from '@/test-utils/fontAdvance';
+import { TYPE_ROLES } from '@/theme/axm';
 import { HUE } from '@/theme/axm';
 import { buildCombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
@@ -165,11 +167,11 @@ describe('CombatCardFace name band: one line, shrunk to fit', () => {
     });
 
     it('the large face reserves at least the width the rarity word was measured at in a render', () => {
-        // Measured off a 208 pt large face in a browser: "COMMON" drew 65 pt wide, plus the label's
-        // 6 pt margin and the band's 5 pt gap, so the name column loses 76 pt, not less.
+        // "COMMON" in the label's face at 12 pt, plus the label's 6 pt margin and the band's 5 pt
+        // gap: the name column loses that much, not less.
         const withoutWord = nameColumnWidth(208, true, false, '');
         const withWord = nameColumnWidth(208, true, false, 'COMMON');
-        expect(withoutWord - withWord).toBeGreaterThanOrEqual(76);
+        expect(withoutWord - withWord).toBeGreaterThanOrEqual(textWidth(TYPE_ROLES.chip.fontFamily, 'COMMON', 12) + 6 + 5);
         // So the longest name's size on that face is the one that kept it whole (no ellipsis) in the render.
         const size = plateNameSize('Stir the Thundersnow', 208, true, false, 'COMMON');
         expect(cardNameWidth('Stir the Thundersnow', size)).toBeLessThanOrEqual(withWord);

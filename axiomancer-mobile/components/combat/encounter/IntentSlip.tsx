@@ -69,12 +69,12 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: AXM.parchment, borderRadius: 4, borderWidth: 1, borderColor: HUE.vellumShadow, borderLeftWidth: 6,
         paddingLeft: 12, paddingRight: 12, paddingVertical: 8,
     },
-    kind: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 18, lineHeight: 22, color: HUE.vellumOxblood },
-    name: { fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 15, lineHeight: 19, color: HUE.vellumInkSoft },
-    line: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 15, lineHeight: 20, color: HUE.vellumInk },
-    words: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, lineHeight: 17, color: HUE.vellumOxblood, marginTop: 4 },
+    kind: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 21, lineHeight: 26, color: HUE.vellumOxblood },
+    name: { fontFamily: TYPE_ROLES.entry.fontFamily, fontSize: 16, lineHeight: 20, color: HUE.vellumInkSoft },
+    line: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 17, lineHeight: 23, color: HUE.vellumInk },
+    words: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 16, lineHeight: 21, color: HUE.vellumOxblood, marginTop: 4 },
     holding: {
-        fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, lineHeight: 17, color: HUE.vellumInkSoft,
+        fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 15, lineHeight: 20, color: HUE.vellumInkSoft,
         marginTop: 6, paddingTop: 6, borderTopWidth: 1, borderTopColor: HUE.vellumShadow,
     },
 }));

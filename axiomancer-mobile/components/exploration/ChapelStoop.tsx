@@ -48,11 +48,11 @@ export function ChapelStoop() {
 const useStyles = makeStyles((AXM) => ({
     wrap: { marginVertical: 4, backgroundColor: AXM.bg, borderWidth: 1, borderColor: AXM.ash },
     button: { minHeight: 44, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14 },
-    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 14, color: AXM.sulfur },
+    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 16, color: AXM.sulfur },
     line: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 14,
-        lineHeight: 20,
+        fontSize: 16,
+        lineHeight: 23,
         color: AXM.parchment,
         textAlign: 'center',
         padding: 12,

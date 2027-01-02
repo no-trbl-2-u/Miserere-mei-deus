@@ -10,7 +10,7 @@ interface SectionLabelProps {
   style?: object;
 }
 
-export const SectionLabel = React.memo(function SectionLabel({ children, color, size = 11, style }: SectionLabelProps) {
+export const SectionLabel = React.memo(function SectionLabel({ children, color, size = 13, style }: SectionLabelProps) {
   const AXM = usePalette();
   return (
     <Text

@@ -200,8 +200,8 @@ const useStyles = makeStyles((AXM) => ({
     heapArt: { position: 'absolute', left: -HEAP.left * HEAP_ART, top: -HEAP.top * HEAP_ART, width: HEAP_ART, height: HEAP_ART },
     name: {
         fontFamily: TYPE_ROLES.cardName.fontFamily,
-        fontSize: 17,
-        lineHeight: 21,
+        fontSize: 19,
+        lineHeight: 23,
         color: AXM.sulfur,
         textAlign: 'center',
         marginTop: 2,
@@ -209,8 +209,8 @@ const useStyles = makeStyles((AXM) => ({
     amount: { fontFamily: TYPE_ROLES.count.fontFamily },
     leftName: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 15,
-        lineHeight: 21,
+        fontSize: 17,
+        lineHeight: 24,
         color: AXM.bone,
         textAlign: 'center',
         marginTop: 2,

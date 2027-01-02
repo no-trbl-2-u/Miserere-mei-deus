@@ -92,12 +92,12 @@ const useStyles = makeStyles((AXM) => ({
     line: {
         alignSelf: 'stretch',
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 15,
-        lineHeight: 21,
+        fontSize: 17,
+        lineHeight: 24,
         color: AXM.parchment,
         textAlign: 'center',
         paddingHorizontal: 12,
         paddingVertical: 8,
     },
-    loss: { fontStyle: 'italic', fontSize: 14, lineHeight: 19, color: AXM.bone },
+    loss: { fontStyle: 'italic', fontSize: 16, lineHeight: 22, color: AXM.bone },
 }));

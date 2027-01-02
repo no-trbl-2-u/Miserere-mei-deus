@@ -39,8 +39,8 @@ const PANE_HEIGHTS = [224, 240, 256, 240, 224] as const;
 const FOOT_HEIGHT = 62;
 const ART_SIZE = 60;
 const SIGN_SIZE = 15;
-const NAME_SIZE = 12;
-const NAME_FLOOR = 8;
+const NAME_SIZE = 13;
+const NAME_FLOOR = 10;
 const NAME_INSET = 2;
 /** How long a pane takes to change from one piece to the next (ms). */
 const FADE_MS = 180;
@@ -351,7 +351,7 @@ const useStyles = makeStyles((AXM) => ({
         textAlign: 'center',
     },
     emptyName: { color: AXM.bone },
-    kind: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, lineHeight: 14, color: AXM.parchment, opacity: 0.8 },
+    kind: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, lineHeight: 14, color: AXM.parchment, opacity: 0.8 },
     sets: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 16, rowGap: 2, marginTop: 6 },
     set: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     setText: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: TYPE_ROLES.eyebrow.fontSize, color: AXM.parchment },
@@ -359,7 +359,7 @@ const useStyles = makeStyles((AXM) => ({
     setCount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: TYPE_ROLES.count.fontSize },
     refusal: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         color: AXM.blood,
         textAlign: 'center',
         marginTop: 4,

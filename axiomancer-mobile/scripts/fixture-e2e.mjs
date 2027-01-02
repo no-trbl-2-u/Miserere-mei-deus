@@ -292,7 +292,7 @@ async function caseDeckLinesUncut(browser, baseUrl, width) {
         await page.goto(`${baseUrl}/deck?fixture=deck-full`, { waitUntil: 'networkidle', timeout: 30000 })
         await page.getByTestId('deck-ledger').waitFor({ state: 'visible', timeout: 20000 }).catch(() => fail(`${label}: the deck never rendered`))
         await page.evaluate(() => document.fonts.ready)
-        const face = await page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Rosarivo_400Regular') && f.status === 'loaded'))
+        const face = await page.evaluate(() => [...document.fonts].some((f) => f.family.includes('Grenze_400Regular') && f.status === 'loaded'))
         if (!face) fail(`${label}: the rules face is not loaded, so nothing here is measured`)
         const summary = await page.getByTestId('deck-summary').innerText()
         const different = Number(summary.match(/(\d+) different/)?.[1])

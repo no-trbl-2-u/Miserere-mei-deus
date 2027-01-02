@@ -163,7 +163,7 @@ const useStyles = makeStyles((AXM) => ({
     content: { padding: 12, paddingBottom: 48 },
     heading: {
         fontFamily: TYPE_ROLES.sectionHead.fontFamily,
-        fontSize: 18,
+        fontSize: 22,
         color: AXM.sulfur,
         marginBottom: 12,
         textAlign: 'center',
@@ -178,7 +178,7 @@ const useStyles = makeStyles((AXM) => ({
     player: { flex: 1 },
     readout: {
         fontFamily: TYPE_ROLES.count.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.bone,
         marginTop: 8,
     },
@@ -192,13 +192,13 @@ const useStyles = makeStyles((AXM) => ({
         marginBottom: 8,
     },
     controlOn: { borderColor: AXM.sulfur },
-    controlLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
+    controlLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
     controlLabelOn: { color: AXM.sulfur },
     note: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         color: AXM.ash,
-        lineHeight: 15,
+        lineHeight: 20,
         marginTop: 12,
     },
 }));

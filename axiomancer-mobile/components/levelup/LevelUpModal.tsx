@@ -18,6 +18,7 @@
  */
 
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
+import { useSetting } from '@/state/settings';
 import { Pressable, Text, View, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import Animated, { Easing, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
@@ -34,7 +35,7 @@ import { makeStyles } from '@/theme/runtime';
 import { STANCES } from '@/state/presenters/stances';
 
 /** The name's size, and the least it steps down to before it fits one line. */
-const TITLE_SIZE = 28;
+const TITLE_SIZE = 34;
 const TITLE_FLOOR = 16;
 /** Outside a safe-area provider (a test, a preview) the sheet pads by nothing. */
 const NO_INSETS = { top: 0, bottom: 0, left: 0, right: 0 };
@@ -140,7 +141,9 @@ export function LevelUpModal({
         setSize((prev) => (prev && prev.width === width && prev.height === height ? prev : { width, height }));
     }, []);
     const insets = useContext(SafeAreaInsetsContext) ?? NO_INSETS;
+    const textScale = useSetting('textScale');
     const room = {
+        textScale,
         width: size?.width ?? window.width,
         height: size?.height ?? window.height,
         insetTop: insets.top,
@@ -379,7 +382,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     ground: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, backgroundColor: AXM.deepBg },
     topBinder: {
-        height: SHEET_ROWS.binder,
+        minHeight: SHEET_ROWS.binder,
         borderBottomWidth: 1,
         borderBottomColor: AXM.ash,
         alignItems: 'center',
@@ -388,7 +391,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     binderGlyphs: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 8,
+        fontSize: 13,
         color: AXM.sulfur,
     },
     // Fixed rows over the triptych; clipped rather than pushed past the foot.
@@ -401,9 +404,9 @@ const useStyles = makeStyles((AXM) => ({
     bodyGrowing: { overflow: 'visible' },
     eyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         lineHeight: SHEET_ROWS.eyebrow,
-        height: SHEET_ROWS.eyebrow,
+        minHeight: SHEET_ROWS.eyebrow,
         color: AXM.sulfur,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         textAlign: 'center',
@@ -413,19 +416,19 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'center',
         gap: 10,
-        height: SHEET_ROWS.levelRow,
+        minHeight: SHEET_ROWS.levelRow,
     },
     levelFromLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
     summary: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         lineHeight: SHEET_ROWS.summary,
-        height: SHEET_ROWS.summary,
+        minHeight: SHEET_ROWS.summary,
         color: AXM.bone,
         textAlign: 'center',
     },
@@ -436,7 +439,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     levelToLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
     },
@@ -458,8 +461,8 @@ const useStyles = makeStyles((AXM) => ({
     },
     flavor: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 13,
-        lineHeight: 18,
+        fontSize: 15,
+        lineHeight: 21,
         height: SHEET_ROWS.quote,
         paddingTop: 4,
         color: AXM.parchment,
@@ -483,7 +486,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     pointsLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.sulfur,
     },
@@ -519,7 +522,7 @@ const useStyles = makeStyles((AXM) => ({
     resetBtn: { paddingHorizontal: 12, paddingVertical: 4 },
     resetLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.bone,
     },
     resetLabelDisabled: { opacity: 0.3 },
@@ -555,7 +558,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     commitLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 16,
+        fontSize: 19,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
     },
     commitLabelGhost: { color: AXM.bone },
@@ -576,14 +579,14 @@ const useStyles = makeStyles((AXM) => ({
     },
     deliberateLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 13,
+        fontSize: 16,
         color: AXM.bone,
     },
     consolation: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 9,
+        fontSize: 13,
         lineHeight: SHEET_ROWS.consolation,
-        height: SHEET_ROWS.consolation,
+        minHeight: SHEET_ROWS.consolation,
         color: AXM.bone,
         textAlign: 'center',
     },
@@ -607,14 +610,14 @@ const useStyles = makeStyles((AXM) => ({
     },
     discardEyebrow: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.blood,
     },
     discardBody: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 13,
-        lineHeight: 18,
+        fontSize: 15,
+        lineHeight: 21,
         color: AXM.parchment,
         marginTop: 4,
     },
@@ -629,7 +632,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     discardConfirmLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 14,
+        fontSize: 17,
         color: AXM.parchment,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
     },
@@ -641,7 +644,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     discardStayLabel: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.bone,
     },
 }));

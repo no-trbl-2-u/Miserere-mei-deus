@@ -54,8 +54,8 @@ const useStyles = makeStyles((AXM) => ({
         borderTopColor: AXM.ash,
     },
     labelCol: { flex: 1 },
-    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 10, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
-    sub: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 9, color: AXM.ash, marginTop: 2 },
+    label: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
+    sub: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, color: AXM.ash, marginTop: 2 },
     button: {
         borderWidth: 1,
         borderColor: AXM.rust,
@@ -63,5 +63,5 @@ const useStyles = makeStyles((AXM) => ({
         paddingHorizontal: 14,
         backgroundColor: AXM.rustSubtle,
     },
-    buttonLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 14, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.rust },
+    buttonLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 17, letterSpacing: TYPE_ROLES.button.letterSpacing, color: AXM.rust },
 }));

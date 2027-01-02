@@ -54,7 +54,7 @@ const useStyles = makeStyles((AXM) => ({
         borderBottomColor: 'transparent',
     },
     wordsActive: { borderBottomColor: AXM.parchment },
-    text: { ...TYPE_ROLES.eyebrow, fontSize: 15, lineHeight: 19, color: AXM.bone },
+    text: { ...TYPE_ROLES.eyebrow, fontSize: 17, lineHeight: 22, color: AXM.bone },
     // The count face: the small capitals draw a zero as a letter O.
     count: { fontFamily: TYPE_ROLES.count.fontFamily },
     textActive: { color: AXM.parchment },

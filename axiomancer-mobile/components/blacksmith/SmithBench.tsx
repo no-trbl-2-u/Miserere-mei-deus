@@ -160,7 +160,7 @@ const useStyles = makeStyles((AXM) => ({
     die: { width: BENCH_DIE_COL },
     dieFaces: { flexShrink: 0 },
     head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', height: 22 },
-    name: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 15, lineHeight: 20, letterSpacing: TYPE_ROLES.title.letterSpacing },
+    name: { fontFamily: TYPE_ROLES.smallTitle.fontFamily, fontSize: 18, lineHeight: 24, letterSpacing: TYPE_ROLES.smallTitle.letterSpacing },
     holes: { flexDirection: 'row', gap: 4 },
     hole: {
         width: 18,
@@ -172,6 +172,6 @@ const useStyles = makeStyles((AXM) => ({
         alignItems: 'center',
         justifyContent: 'center',
     },
-    holeFill: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 11, lineHeight: 14, color: AXM.parchment },
+    holeFill: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, lineHeight: 17, color: AXM.parchment },
     faces: { flexDirection: 'row', gap: BENCH_FACE_GAP },
 }));

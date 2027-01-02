@@ -46,7 +46,7 @@ export interface StatArchProps {
 }
 
 /** What a small arch stacks, in points. */
-const SMALL_ARCH = { glyph: 22, number: 28, name: 14 } as const;
+const SMALL_ARCH = { glyph: 22, number: 31, name: 17 } as const;
 
 /** The outline of a pointed arch `w` wide and `h` tall, inset by half the stroke. */
 export function archPath(w: number, h: number, stroke: number): string {
@@ -172,16 +172,16 @@ const useStyles = makeStyles((AXM) => ({
     smallGlyph: { width: SMALL_ARCH.glyph, height: SMALL_ARCH.glyph, alignItems: 'center', justifyContent: 'center' },
     smallNumber: {
         fontFamily: TYPE_ROLES.bigNumber.fontFamily,
-        fontSize: 25,
+        fontSize: 28,
         lineHeight: SMALL_ARCH.number,
-        height: SMALL_ARCH.number,
+        minHeight: SMALL_ARCH.number,
         color: AXM.sulfur,
     },
     smallName: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         lineHeight: SMALL_ARCH.name,
-        height: SMALL_ARCH.name,
+        minHeight: SMALL_ARCH.name,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
@@ -199,24 +199,24 @@ const useStyles = makeStyles((AXM) => ({
     },
     name: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         lineHeight: ARCH_PARTS.name,
-        height: ARCH_PARTS.name,
+        minHeight: ARCH_PARTS.name,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.parchment,
     },
     number: {
         fontFamily: TYPE_ROLES.bigNumber.fontFamily,
-        fontSize: 32,
+        fontSize: 35,
         lineHeight: ARCH_PARTS.number,
-        height: ARCH_PARTS.number,
+        minHeight: ARCH_PARTS.number,
         color: AXM.sulfur,
     },
     from: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 10,
+        fontSize: 13,
         lineHeight: ARCH_PARTS.from,
-        height: ARCH_PARTS.from,
+        minHeight: ARCH_PARTS.from,
         color: AXM.bone,
     },
     controls: {
@@ -237,7 +237,7 @@ const useStyles = makeStyles((AXM) => ({
     btnDead: { borderColor: AXM.ash },
     btnGlyph: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 22,
-        lineHeight: 24,
+        fontSize: 26,
+        lineHeight: 28,
     },
 }));

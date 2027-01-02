@@ -128,8 +128,8 @@ const useStyles = makeStyles((AXM) => ({
     },
     riddle: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 14,
-        lineHeight: 20,
+        fontSize: 16,
+        lineHeight: 23,
         fontStyle: 'italic',
         color: AXM.sulfur,
         marginBottom: 12,
@@ -156,7 +156,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     socketConfirmedText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.bone,
     },
@@ -166,13 +166,13 @@ const useStyles = makeStyles((AXM) => ({
     },
     socketLaidText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.sulfur,
     },
     socketEmptyText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.ash,
     },
     chipRow: {
@@ -192,12 +192,12 @@ const useStyles = makeStyles((AXM) => ({
     },
     chipText: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 13,
+        fontSize: 16,
         color: AXM.parchment,
     },
     resultLine: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 13,
+        fontSize: 15,
         fontStyle: 'italic',
         color: AXM.parchment,
         marginBottom: 10,
@@ -215,7 +215,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     clearText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.bone,
     },
@@ -231,7 +231,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     submitText: {
         fontFamily: TYPE_ROLES.button.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         letterSpacing: TYPE_ROLES.button.letterSpacing,
         color: AXM.sulfur,
     },

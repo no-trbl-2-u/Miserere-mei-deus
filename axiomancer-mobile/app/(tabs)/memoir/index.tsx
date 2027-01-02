@@ -27,7 +27,7 @@ const LEDGER_VELLUM = lookOf('L-01') === 'vellum';
  */
 function LedgerHeading({ children, variant = 'star', right }: { children: string; variant?: 'star' | 'quatrefoil'; right?: React.ReactNode }) {
     if (LEDGER_VELLUM) return <KitHeader look="vellum" variant={variant} right={right}>{children}</KitHeader>;
-    return <SectionLabel size={10}>{children}</SectionLabel>;
+    return <SectionLabel>{children}</SectionLabel>;
 }
 
 function QuestCard({ quest }: { quest: MemoirQuestRow }) {
@@ -124,7 +124,7 @@ export default function MemoirScreen() {
             <ScrollView contentContainerStyle={styles.scroll}>
                 {/* Header */}
                 <View style={styles.header}>
-                    <SectionLabel size={10} color={AXM.bone}>
+                    <SectionLabel color={AXM.bone}>
                         {vm.headerEyebrow}
                     </SectionLabel>
                     <Text style={styles.subline}>{vm.headerSubline}</Text>
@@ -194,7 +194,7 @@ export default function MemoirScreen() {
                         <>
                             {vm.quests.active.length > 0 && (
                                 <View style={styles.questGroup}>
-                                    <SectionLabel size={9} color={AXM.bone}>
+                                    <SectionLabel color={AXM.bone}>
                                         {vm.questsActiveEyebrow}
                                     </SectionLabel>
                                     {vm.quests.active.map((q) => (
@@ -204,7 +204,7 @@ export default function MemoirScreen() {
                             )}
                             {vm.quests.completed.length > 0 && (
                                 <View style={styles.questGroup}>
-                                    <SectionLabel size={9} color={AXM.bone}>
+                                    <SectionLabel color={AXM.bone}>
                                         {vm.questsCompletedEyebrow}
                                     </SectionLabel>
                                     {vm.quests.completed.map((q) => (
@@ -214,7 +214,7 @@ export default function MemoirScreen() {
                             )}
                             {vm.quests.forgotten.length > 0 && (
                                 <View style={styles.questGroup}>
-                                    <SectionLabel size={9} color={AXM.bone}>
+                                    <SectionLabel color={AXM.bone}>
                                         {vm.questsForgottenEyebrow}
                                     </SectionLabel>
                                     {vm.quests.forgotten.map((q) => (
@@ -262,7 +262,7 @@ export default function MemoirScreen() {
                     ) : (
                         <View style={styles.remainsEyebrowRow}>
                             <AxmIcon name="action-tombstone" size={14} color={AXM.bone} />
-                            <SectionLabel size={10}>{vm.remainsEyebrow}</SectionLabel>
+                            <SectionLabel>{vm.remainsEyebrow}</SectionLabel>
                         </View>
                     )}
                     <Text style={styles.remainsLine} testID="memoir-death-line">
@@ -273,7 +273,7 @@ export default function MemoirScreen() {
                     </Text>
                     {vm.remains.showKeepsakes && (
                         <View style={styles.questGroup} testID="memoir-keepsakes">
-                            <SectionLabel size={9} color={AXM.bone}>
+                            <SectionLabel color={AXM.bone}>
                                 {vm.remainsKeepsakesEyebrow}
                             </SectionLabel>
                             {vm.remains.keepsakes.map((label, index) => (
@@ -298,7 +298,7 @@ const useStyles = makeStyles((AXM) => ({
     header: { padding: 14, paddingBottom: 4 },
     subline: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.bone,
         marginTop: 2,
     },
@@ -310,7 +310,7 @@ const useStyles = makeStyles((AXM) => ({
     section: { padding: 14, paddingTop: 12 },
     emptyLine: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.bone,
         marginTop: 6,
         textTransform: 'uppercase',
@@ -323,28 +323,28 @@ const useStyles = makeStyles((AXM) => ({
     },
     chronicleLabel: {
         fontFamily: TYPE_ROLES.eyebrow.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.eyebrow.letterSpacing,
         color: AXM.bone,
     },
     chronicleBody: {
         fontFamily: TYPE_ROLES.entry.fontFamily,
-        fontSize: 13,
+        fontSize: 14,
         color: AXM.parchment,
-        lineHeight: 17,
+        lineHeight: 18,
         marginTop: 1,
     },
-    foesTotals: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 6, textAlign: 'left' },
+    foesTotals: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 6, textAlign: 'left' },
     storyRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
     storyTitle: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.bone,
         flexShrink: 1,
     },
     storyUnread: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
-        fontSize: 8,
+        fontSize: 13,
         letterSpacing: TYPE_ROLES.chip.letterSpacing,
         color: AXM.sulfur,
         flexShrink: 0,
@@ -352,7 +352,7 @@ const useStyles = makeStyles((AXM) => ({
     foesStrip: { flexDirection: 'row', gap: 12, marginTop: 8 },
     foesFace: { width: 72, alignItems: 'center' },
     foesPortrait: { width: 56, height: 56 },
-    foesName: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, color: AXM.bone, marginTop: 2 },
+    foesName: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone, marginTop: 2 },
     questGroup: { marginTop: 6 },
     questCard: {
         marginTop: 4,
@@ -364,37 +364,37 @@ const useStyles = makeStyles((AXM) => ({
     },
     questCardCompleted: { opacity: 0.55 },
     questName: {
-        fontFamily: TYPE_ROLES.title.fontFamily,
-        fontSize: 14,
+        fontFamily: TYPE_ROLES.smallTitle.fontFamily,
+        fontSize: 17,
         color: AXM.parchment,
-        letterSpacing: TYPE_ROLES.title.letterSpacing,
+        letterSpacing: TYPE_ROLES.smallTitle.letterSpacing,
     },
     questDescription: {
         fontFamily: TYPE_ROLES.entry.fontFamily,
-        fontSize: 12,
+        fontSize: 13,
         color: AXM.bone,
         marginTop: 2,
-        lineHeight: 15,
+        lineHeight: 16,
     },
     objectiveList: { marginTop: 4, gap: 2 },
     objectiveLine: {
         fontFamily: TYPE_ROLES.entry.fontFamily,
-        fontSize: 11,
+        fontSize: 13,
         color: AXM.bone,
     },
     objectiveDone: { color: AXM.sulfur, textDecorationLine: 'line-through' },
     remainsLine: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
-        fontSize: 12,
+        fontSize: 14,
         color: AXM.bone,
         marginTop: 6,
-        lineHeight: 15,
+        lineHeight: 18,
     },
     keepsakeLine: {
         fontFamily: TYPE_ROLES.entry.fontFamily,
-        fontSize: 13,
+        fontSize: 14,
         color: AXM.parchment,
         marginTop: 4,
-        lineHeight: 17,
+        lineHeight: 18,
     },
 }));

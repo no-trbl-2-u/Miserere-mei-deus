@@ -283,9 +283,9 @@ const useStyles = makeStyles((AXM) => ({
     // windows; its cells never wrap.
     vitaeCol: { flex: 1, minWidth: 0, maxWidth: DOCK_VITAE_MAX_WIDTH, gap: 4 },
     vitaeRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 6 },
-    vitaeText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 16, lineHeight: 20, color: AXM.parchment, flexShrink: 0 },
+    vitaeText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 18, lineHeight: 23, color: AXM.parchment, flexShrink: 0 },
     // The maximum rides quieter than the live value.
-    vitaeMax: { color: AXM.parchment, fontSize: 13 },
+    vitaeMax: { color: AXM.parchment, fontSize: 14 },
     barTrack: {
         height: VITAE_BAR_H, borderRadius: VITAE_BAR_H / 2, overflow: 'hidden',
         backgroundColor: 'rgba(0,0,0,0.6)', borderWidth: 1, borderColor: AXM.divider,
@@ -302,7 +302,7 @@ const useStyles = makeStyles((AXM) => ({
     pileRow: { flexDirection: 'row', alignItems: 'center', gap: 4, flexShrink: 0 },
     piles: { flexDirection: 'row', alignItems: 'center', gap: 3, flexShrink: 0 },
     pileGlyph: { width: 13, height: 17, borderRadius: 2, borderWidth: 1, borderColor: AXM.ash, backgroundColor: 'rgba(0,0,0,0.5)', alignItems: 'center', justifyContent: 'center' },
-    pileGlyphText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 7, color: AXM.ash, lineHeight: 9 },
+    pileGlyphText: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.ash, lineHeight: 17 },
     pileCount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 13, color: AXM.parchment, marginRight: 4 },
 
     // `marginLeft: 'auto'` takes the room the capped VITAE column leaves, so
@@ -316,9 +316,9 @@ const useStyles = makeStyles((AXM) => ({
     // Dimmed while a phase resolves (double-tap guard); every other disabled
     // control on the board uses the same ~0.4 opacity treatment.
     endBtnDisabled: { opacity: 0.4 },
-    endGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 18, lineHeight: 22 },
-    endLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-    endLabelSmall: { fontSize: 11, lineHeight: 13 },
+    endGlyph: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 21, lineHeight: 26 },
+    endLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 15, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
+    endLabelSmall: { fontSize: 13, lineHeight: 15 },
     endCountCol: { alignItems: 'center', justifyContent: 'center' },
     endCount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 17, lineHeight: 20, textAlign: 'center' },
     // The line a hold opens stands over the hand's cards, so it carries its own
@@ -328,13 +328,13 @@ const useStyles = makeStyles((AXM) => ({
         backgroundColor: 'rgba(7,5,9,0.94)', borderWidth: 1, borderColor: AXM.sulfur, borderRadius: 6,
         paddingHorizontal: 8, paddingVertical: 6,
     },
-    endHeld: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, lineHeight: 17, color: AXM.parchment, textAlign: 'center' },
+    endHeld: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 15, lineHeight: 20, color: AXM.parchment, textAlign: 'center' },
     // The honest END consequence floats ABOVE the button. Anchored to the
     // button's RIGHT edge, so the 140pt line runs inward across the board
     // rather than past the screen's right edge, where the board clips.
     endConsequenceWrap: { position: 'absolute', top: -34, right: 0, width: 140, alignItems: 'center' },
     endConsequence: {
-        fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 8.5,
+        fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13,
         letterSpacing: 0.4, color: AXM.sulfur, textAlign: 'center',
         textShadowColor: 'rgba(0,0,0,0.95)', textShadowRadius: 3,
     },
