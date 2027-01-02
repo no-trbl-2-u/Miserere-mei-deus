@@ -19,21 +19,27 @@ import { TYPE_ROLES } from '@/theme/axm';
 import { usePalette } from '@/theme/runtime';
 
 import { ProgGlyph } from './glyphs';
+import { SlatePiece } from '@/components/slate';
+
 import { TYPE_ACCENT } from './palette';
+import { useHazardSlate } from './slate';
 
 export const HazardStatKey = React.memo(function HazardStatKey() {
     const AXM = usePalette();
+    const sl = useHazardSlate();
+    const accent = (key: keyof typeof TYPE_ACCENT) => (sl.on ? sl.read(TYPE_ACCENT[key]) : TYPE_ACCENT[key]);
     return (
         <View style={styles.root} testID="hazard-stat-key">
             <View style={styles.chips}>
                 {HAZARD_STAT_KEY.rows.map((row) => (
-                    <View key={row.key} style={[styles.chip, { borderColor: AXM.divider }]}>
-                        <ProgGlyph kind={row.key} size={14} color={TYPE_ACCENT[row.key]} />
-                        <Text style={[styles.label, { color: TYPE_ACCENT[row.key] }]}>{row.label}</Text>
+                    <View key={row.key} style={[styles.chip, { borderColor: sl.on ? 'transparent' : AXM.divider }]}>
+                        {sl.on ? <SlatePiece piece="k2-tag" testID={`hazard-stat-stone-${row.key}`} /> : null}
+                        <ProgGlyph kind={row.key} size={14} color={accent(row.key)} />
+                        <Text style={[styles.label, { color: accent(row.key) }]}>{row.label}</Text>
                     </View>
                 ))}
             </View>
-            <Text style={[styles.caption, { color: AXM.bone }]}>{HAZARD_STAT_KEY.caption}</Text>
+            <Text style={[styles.caption, { color: sl.on ? sl.ground.words : AXM.bone }]}>{HAZARD_STAT_KEY.caption}</Text>
         </View>
     );
 });

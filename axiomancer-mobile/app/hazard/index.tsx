@@ -14,6 +14,7 @@ import { leaveScreen } from '@/lib/leave-screen';
 import { useRouter } from '@/lib/platform/router';
 
 import { HazardBoard } from '@/components/hazard/HazardBoard';
+import { useHazardSlate } from '@/components/hazard/slate';
 import {
     CardDetailOverlay,
     DiceRollOverlay,
@@ -61,6 +62,8 @@ export default function HazardScreen() {
     const router = useRouter();
 
     const [detailCard, setDetailCard] = useState<HazardCardVM | null>(null);
+    const sl = useHazardSlate();
+    const ground = sl.on ? { backgroundColor: sl.floor } : null;
 
     // Screen-level drag controller and ghost (shared with the puzzle board).
     const { drag, ghost } = useHazardDrag();
@@ -91,21 +94,21 @@ export default function HazardScreen() {
     // already shown it, and a long one pushed PLAY off a short screen.
     const line = vm.play.length === 0 ? (hazard?.line ?? null) : null;
     const lineView = line ? (
-        <Text style={styles.line} testID="hazard-node-line">{line}</Text>
+        <Text style={[styles.line, sl.on && { color: sl.ground.words }]} testID="hazard-node-line">{line}</Text>
     ) : null;
 
     if (puzzle !== null) {
         return (
-            <View style={styles.root}>
+            <View style={[styles.root, ground]}>
                 <HazardPuzzleNodeBoard play={puzzle} clockPaused={clockPaused} />
             </View>
         );
     }
 
-    if (!vm.active) return <View style={styles.root} testID="hazard-empty" />;
+    if (!vm.active) return <View style={[styles.root, ground]} testID="hazard-empty" />;
 
     return (
-        <View style={styles.root}>
+        <View style={[styles.root, ground]}>
             {vm.phase !== 'route-select' && lineView}
             {vm.phase !== 'route-select' && (
                 <HazardBoard
