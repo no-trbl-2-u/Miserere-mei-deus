@@ -24,6 +24,7 @@ import type { HazardCardVM, HazardDieRoll, HazardDieVM } from '@/state/presenter
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
+import { PLAY_W } from './HazardCard';
 import type { DragController } from './HazardBoard';
 import { HazardDie } from './HazardDie';
 import { DieTumble } from './HazardOverlays';
@@ -180,7 +181,7 @@ export function PlayButton({
 const useStyles = makeStyles((AXM) => ({
     dieTag: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 13, color: AXM.bone, textAlign: 'center', marginTop: 2 },
     applyBtn: {
-        width: 74,
+        width: PLAY_W,
         borderWidth: 1.5,
         borderColor: AXM.bone,
         backgroundColor: 'rgba(0,0,0,0.4)',

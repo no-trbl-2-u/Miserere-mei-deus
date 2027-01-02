@@ -11,8 +11,11 @@ import { selectTabBadges } from '@/state/presenters/navigation.engine';
 import { KitBackdrop, kitScale, unstretchedInset } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { INK_SOFT, VELLUM_OXBLOOD } from '@/components/exploration/wildsInk';
+import { SlateMarker, SlatePiece } from '@/components/slate';
+import { useInks, useSlateOn } from '@/theme/slate';
 import ExplorationScreen from './exploration/index';
 import CharacterScreen from './character/index';
+import { SLATE_DOCK_ROOM } from '@/components/character/altarpiece';
 import MemoirScreen from './memoir/index';
 import InventoryScreen from './inventory/index';
 import DeckScreen from './deck/index';
@@ -81,6 +84,11 @@ export const DOCK_HEIGHT = 76;
 const DOCK_PAD_TOP = Math.ceil(unstretchedInset('nav-dock-vellum')!.top) + 2;
 const DOCK_PAD_BOTTOM = Math.ceil(unstretchedInset('nav-dock-vellum')!.bottom) + 2;
 
+/** The slate bar: its height before the inset, the painted piece's scale, and the gold stone of the current tab. */
+export const SLATE_BAR_HEIGHT = SLATE_DOCK_ROOM;
+const SLATE_BAR_SCALE = 0.2;
+const SLATE_TAB_STONE = 46;
+
 const TAB_ICONS: Record<string, { name: AxmIconName; label: string }> = {
   eye: { name: 'action-eye', label: 'Exploration tab' },
   sword: { name: 'action-sword', label: 'Combat tab' },
@@ -112,8 +120,20 @@ function TabIconWithBadge({
 }) {
   const styles = useStyles();
   const AXM = usePalette();
+  const slate = useSlateOn();
+  const inks = useInks('stone');
   const icon = TAB_ICONS[kind];
   if (!icon) return null;
+  if (slate) {
+    // The current tab is the gold stone; the rest are plain glyphs in the theme's ink.
+    const glyph = (ink: string, px: number) => <AxmIcon name={icon.name} size={px} color={ink} label={icon.label} />;
+    return (
+      <View style={styles.iconContainer} testID={focused ? 'tab-current-gold' : undefined}>
+        {focused ? <SlateMarker size={SLATE_TAB_STONE} gold icon={glyph} /> : glyph(inks.words, TAB_ICON_SIZE)}
+        {badge && <TabBadge text={badge.text} kind={badge.kind} />}
+      </View>
+    );
+  }
   return (
     <View style={styles.iconContainer}>
       {/* W-06: on the vellum dock the selected tab is marked by its oxblood ink
@@ -140,6 +160,9 @@ export default function TabLayout() {
   // most actions). Slim-slice + memo mirrors the character / event
   // screen pattern.
   // The context, not the hook: a tree with no provider (a test) reads no inset.
+  const slate = useSlateOn();
+  // The slate bar takes nothing from the vellum dock: no nudge, no inked tint.
+  const vellumDock = VELLUM_DOCK && !slate;
   const bottomInset = useContext(SafeAreaInsetsContext)?.bottom ?? 0;
   const player = useGameState((s) => s.player);
   const eventSlice = useGameState((s) => s.event);
@@ -158,18 +181,28 @@ export default function TabLayout() {
     <Tabs
       screenOptions={{
         headerShown: false,
-        tabBarStyle: VELLUM_DOCK
+        tabBarStyle: slate
+          ? [styles.tabBar, styles.tabBarSlate, { height: SLATE_BAR_HEIGHT + bottomInset, paddingBottom: 6 + bottomInset }]
+          : vellumDock
           ? [styles.tabBar, styles.tabBarVellum, { height: DOCK_HEIGHT + bottomInset, paddingBottom: DOCK_PAD_BOTTOM + bottomInset }]
           : styles.tabBar,
         // The vellum dock inks the tabs: oxblood for the selected one, iron-gall
         // brown for the rest. Nothing is drawn behind the selection.
-        tabBarActiveTintColor: VELLUM_DOCK ? VELLUM_OXBLOOD : AXM.sulfur,
-        tabBarInactiveTintColor: VELLUM_DOCK ? INK_SOFT : AXM.bone,
+        tabBarActiveTintColor: vellumDock ? VELLUM_OXBLOOD : AXM.sulfur,
+        tabBarInactiveTintColor: vellumDock ? INK_SOFT : AXM.bone,
         // T (W-06): icons only. Each screen sets tabBarAccessibilityLabel to its name.
         tabBarShowLabel: false,
         // The art is pinned to the top DOCK_HEIGHT points, edge to edge; the inset
         // below it stays empty, so nothing is drawn behind the bar.
-        ...(VELLUM_DOCK
+        ...(slate
+          ? {
+              tabBarBackground: () => (
+                <View style={[styles.dockArt, { height: SLATE_BAR_HEIGHT + bottomInset }]} pointerEvents="none" testID="tab-slate-bar">
+                  <SlatePiece piece="k4-bar" scale={SLATE_BAR_SCALE} bleed={{ left: 4, right: 4 }} height={SLATE_BAR_HEIGHT + bottomInset} />
+                </View>
+              ),
+            }
+          : vellumDock
           ? {
               tabBarBackground: () => (
                 <View style={styles.dockArt} pointerEvents="none" testID="tab-dock-art">
@@ -196,7 +229,7 @@ export default function TabLayout() {
             />
           ),
           // Exploration is the unconditional leftmost tab.
-          tabBarItemStyle: VELLUM_DOCK ? { paddingLeft: DOCK_END_NUDGE } : undefined,
+          tabBarItemStyle: vellumDock ? { paddingLeft: DOCK_END_NUDGE } : undefined,
         }}
       />
       <Tabs.Screen
@@ -277,7 +310,7 @@ export default function TabLayout() {
         options={{
           title: TAB_TITLES.settings,
           tabBarAccessibilityLabel: TAB_TITLES.settings,
-          tabBarItemStyle: VELLUM_DOCK ? { paddingRight: DOCK_END_NUDGE } : undefined,
+          tabBarItemStyle: vellumDock ? { paddingRight: DOCK_END_NUDGE } : undefined,
           tabBarIcon: ({ color, focused }) => (
             <TabIconWithBadge kind="gear" color={color} size={TAB_ICON_SIZE} focused={focused} badge={null} />
           ),
@@ -313,6 +346,16 @@ const useStyles = makeStyles((AXM) => ({
     left: 0,
     right: 0,
     height: DOCK_HEIGHT,
+  },
+  // The slate bar is drawn by its piece, so the bar itself is bare; the icons stand in the flat band below the crack.
+  tabBarSlate: {
+    backgroundColor: 'transparent',
+    borderTopWidth: 0,
+    borderTopColor: 'transparent',
+    elevation: 0,
+    shadowOpacity: 0,
+    paddingTop: 22,
+    paddingHorizontal: 8,
   },
   iconContainer: {
     position: 'relative',

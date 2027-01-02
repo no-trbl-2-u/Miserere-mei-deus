@@ -153,3 +153,10 @@ Defaults taken in the build:
 - Pale stone's light is a plain grey wash: the spec gives its map as grey and names no colour for its paintings.
 - In Old colors every kind of map node has its own marker; five hues the art branch had no cut of were made with the same recolour script.
 - The switch is honoured only with dev tools on, so a player's build cannot turn it on.
+
+Defaults taken under the loop:
+- TRAVEL HERE is the gold yes block; the resting-map gold test covers goal, hero ring, errand eye and lamps, and the current tab.
+- Hazard and warning words use the words ink, not red, which fails contrast on stone.
+- A selected node is ringed in the ground ink, not gold.
+- Built on the 349.2 branch before PR #2622 merged; main has since been merged in.
+- The boots ask and finding, the chapel step, the tap toast, the event badge and the recentre button are dressed too.

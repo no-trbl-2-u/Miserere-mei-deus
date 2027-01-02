@@ -27,6 +27,8 @@ import { selectIsInCombat, wardenBootsCanRest } from '@mechanics';
 import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
 import { bootsAsk } from '@/state/presenters/boots.engine';
 import { lookOf } from '@/components/experience/looks';
+import { SlateGround } from '@/components/slate';
+import { useSlateOn } from '@/theme/slate';
 import { BAND_BLACK } from '@/components/exploration/wildsInk';
 import { ChapelStoop } from '@/components/exploration/ChapelStoop';
 import { BootsFind } from '@/components/exploration/BootsFind';
@@ -47,9 +49,12 @@ export default function ExplorationScreen() {
     // card, so a card that is not vellum draws no band.
     // WITHOUT the band the map runs up under the whole card, which is the other
     // half of the comparison: the card over the map's own lines.
-    const vellumTop = lookOf('W-01') === 'vellum';
+    const slate = useSlateOn();
+    const vellumOnly = lookOf('W-01') === 'vellum';
+    // The slate header floats over the map as the vellum card does, with no black band.
+    const vellumTop = vellumOnly || slate;
     const bandSwitch = useDevSetting('wildsBlackBand');
-    const bandOn = bandSwitch && vellumTop;
+    const bandOn = bandSwitch && vellumOnly;
     // The measured height of the status card, to halve it for the band.
     const [cardHeight, setCardHeight] = useState(0);
     // The foot's measured height: the map frames and parks its button above it.
@@ -328,6 +333,7 @@ export default function ExplorationScreen() {
                 nodes={vm.nodes}
                 onNodePress={onNodePress}
                 selectedNodeId={selectedNodeId}
+                goalId={errand?.goal ?? null}
             />
         </MapCanvas>
     );
@@ -379,61 +385,65 @@ export default function ExplorationScreen() {
         />
     );
 
-    return (
-        <ScreenBg scrollable={false}>
-            <View style={styles.stage} testID="wilds-stage">
-                <View style={styles.frame} testID="wilds-map-frame">
-                    {vellumTop ? (
-                        <>
-                            {/* The map runs the whole stage, up under the status card and
-                                down to the tab bar; the card and the foot float over it. */}
-                            <View style={StyleSheet.absoluteFill}>{canvas}</View>
-                            <View
-                                style={styles.top}
-                                pointerEvents="box-none"
-                                testID="wilds-top-card"
-                                onLayout={(e) => setCardHeight(e.nativeEvent.layout.height)}
-                            >
-                                {/* Toggle on: the black runs from the screen's top to the card's
-                                    vertical middle, so the map shows behind its lower half
-                                    (T, 2026-11-08: "the top half of the top section"). */}
-                                {bandOn && (
-                                    <View
-                                        style={[styles.band, { height: cardHeight / 2 }]}
-                                        testID="wilds-black-band"
-                                        pointerEvents="none"
-                                    />
-                                )}
-                                {status}
-                            </View>
-                            {descriptionLine}
-                        </>
-                    ) : (
-                        <>
+    const stage = (
+        <View style={styles.stage} testID="wilds-stage">
+            <View style={styles.frame} testID="wilds-map-frame">
+                {vellumTop ? (
+                    <>
+                        {/* The map runs the whole stage, up under the status card and
+                            down to the tab bar; the card and the foot float over it. */}
+                        <View style={StyleSheet.absoluteFill}>{canvas}</View>
+                        <View
+                            style={styles.top}
+                            pointerEvents="box-none"
+                            testID="wilds-top-card"
+                            onLayout={(e) => setCardHeight(e.nativeEvent.layout.height)}
+                        >
+                            {/* Toggle on: the black runs from the screen's top to the card's
+                                vertical middle, so the map shows behind its lower half
+                                (T, 2026-11-08: "the top half of the top section"). */}
+                            {bandOn && (
+                                <View
+                                    style={[styles.band, { height: cardHeight / 2 }]}
+                                    testID="wilds-black-band"
+                                    pointerEvents="none"
+                                />
+                            )}
                             {status}
-                            <View style={styles.fill}>
-                                {canvas}
-                                {descriptionLine}
-                            </View>
+                        </View>
+                        {descriptionLine}
+                    </>
+                ) : (
+                    <>
+                        {status}
+                        <View style={styles.fill}>
+                            {canvas}
+                            {descriptionLine}
+                        </View>
+                    </>
+                )}
+                <View
+                    style={styles.foot}
+                    pointerEvents="box-none"
+                    testID="wilds-foot"
+                    onLayout={(e) => setFootHeight(e.nativeEvent.layout.height)}
+                >
+                    {selectedOption === null && shutNode === null && (
+                        <>
+                            <ChapelStoop />
+                            <BootsFind />
                         </>
                     )}
-                    <View
-                        style={styles.foot}
-                        pointerEvents="box-none"
-                        testID="wilds-foot"
-                        onLayout={(e) => setFootHeight(e.nativeEvent.layout.height)}
-                    >
-                        {selectedOption === null && shutNode === null && (
-                            <>
-                                <ChapelStoop />
-                                <BootsFind />
-                            </>
-                        )}
-                        {foot}
-                    </View>
+                    {foot}
                 </View>
-                <MapOverlays />
             </View>
+            <MapOverlays />
+        </View>
+    );
+
+    return (
+        <ScreenBg scrollable={false}>
+            {slate ? <SlateGround screen="map">{stage}</SlateGround> : stage}
 
             {vm.eventCallout && (
                 <EventBadge eventCallout={vm.eventCallout} />

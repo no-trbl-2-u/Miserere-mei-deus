@@ -9,11 +9,13 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import React from 'react';
-import { processColor } from 'react-native';
+import { processColor, StyleSheet } from 'react-native';
 import { FoeGlyph } from '@/components/foes/FoeGlyph';
 
 import FoesScreen from '@/app/foes/index';
-import MemoirScreen from '@/app/(tabs)/memoir/index';
+import MemoirScreen, { FOE_FACE_MAX_W } from '@/app/(tabs)/memoir/index';
+import { TYPE_ROLES } from '@/theme/axm';
+import { textWidth } from '@/test-utils/fontAdvance';
 import { selectBestiary } from '@mechanics';
 import { HUE } from '@/theme/hue';
 import { createAppStore } from '@/state/store';
@@ -198,6 +200,23 @@ describe('the journal tab\'s FOES row', () => {
         expect(screen.getByTestId('memoir-foes-last-quay-crab')).toBeTruthy();
         fireEvent.press(screen.getByTestId('memoir-foes-open'));
         expect(mockPush).toHaveBeenCalledWith('/foes');
+    });
+
+    it('gives each foe an equal share and two lines, so no name is cut', () => {
+        mountJournal();
+        const face = screen.getByTestId('memoir-foes-last-coralback');
+        expect(StyleSheet.flatten(face.props.style)).toMatchObject({ flex: 1, maxWidth: FOE_FACE_MAX_W });
+        expect(within(face).getByText('Coralback').props.numberOfLines).toBe(2);
+        // A third of the row on a 360 phone, less the gaps: every name's longest
+        // run fits it at the largest text size.
+        const share = (300 - 2 * 12) / 3;
+        const names = selectBestiary(storeWith(MIXED).getState()).regions.flatMap((r) => r.entries.map((e) => e.name));
+        expect(names.length).toBeGreaterThan(20);
+        for (const name of names) {
+            for (const part of name.split(/\s+|(?<=-)/)) {
+                expect([part, textWidth(TYPE_ROLES.eyebrow.fontFamily, part, 13 * 1.3) <= share]).toEqual([part, true]);
+            }
+        }
     });
 
     it('reads No foe met yet. when none is met', () => {
