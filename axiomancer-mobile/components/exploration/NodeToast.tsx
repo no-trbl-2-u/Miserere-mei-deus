@@ -6,8 +6,10 @@ import Animated, {
     withTiming,
     Easing,
 } from 'react-native-reanimated';
+import { SlatePanel, SlateText } from '@/components/slate';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useSlateOn } from '@/theme/slate';
 
 interface NodeToastProps {
     tip: string;
@@ -20,6 +22,7 @@ interface NodeToastProps {
  */
 export function NodeToast({ tip }: NodeToastProps) {
     const styles = useStyles();
+    const slate = useSlateOn();
     const opacity = useSharedValue(0);
     
     useEffect(() => {
@@ -31,10 +34,16 @@ export function NodeToast({ tip }: NodeToastProps) {
     return (
         <Animated.View
             pointerEvents="none"
-            style={[styles.nodeToast, animStyle]}
+            style={[styles.nodeToast, slate && styles.slateToast, animStyle]}
             testID="exploration-node-toast"
         >
-            <Text style={styles.nodeToastText}>{tip}</Text>
+            {slate ? (
+                <SlatePanel piece="k2-tag" scale={0.15} style={styles.slatePanel}>
+                    <SlateText role="entry" size={14} style={styles.slateText}>{tip}</SlateText>
+                </SlatePanel>
+            ) : (
+                <Text style={styles.nodeToastText}>{tip}</Text>
+            )}
         </Animated.View>
     );
 }
@@ -53,6 +62,9 @@ const useStyles = makeStyles((AXM) => ({
         padding: 10,
         alignItems: 'center',
     },
+    slateToast: { backgroundColor: 'transparent', borderWidth: 0, padding: 0, alignItems: 'stretch' },
+    slatePanel: { paddingHorizontal: 20, paddingTop: 12, paddingBottom: 16 },
+    slateText: { textAlign: 'center' },
     nodeToastText: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
         fontSize: 14,

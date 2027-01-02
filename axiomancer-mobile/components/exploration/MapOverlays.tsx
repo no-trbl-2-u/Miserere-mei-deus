@@ -19,6 +19,7 @@ import React from 'react';
 import { Text, View, Platform } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useInks, useSlateOn } from '@/theme/slate';
 import { MAP_GESTURE_LINE } from '@/state/presenters/exploration.engine';
 import type { MapPointer } from '@/state/presenters/exploration.engine';
 
@@ -43,12 +44,14 @@ export function detectMapPointer(): MapPointer {
 
 export function MapOverlays({ pointer }: MapOverlaysProps = {}) {
     const styles = useStyles();
+    const slate = useSlateOn();
+    const ground = useInks('ground');
     const gestureLine = MAP_GESTURE_LINE[pointer ?? detectMapPointer()];
     return (
         <View style={styles.strip} testID="map-gesture-strip">
             {/* Gesture line. Naming the gesture here keeps "the sheet
                 moves" on screen for the whole run. */}
-            <Text style={styles.gestures} testID="map-gesture-line">{gestureLine}</Text>
+            <Text style={[styles.gestures, slate && { color: ground.words }]} testID="map-gesture-line">{gestureLine}</Text>
         </View>
     );
 }

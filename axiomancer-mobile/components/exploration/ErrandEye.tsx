@@ -4,6 +4,7 @@ import { Pressable, View } from 'react-native';
 import { AxmIcon } from '@/components/icons';
 import { ERRAND_EYE_LABEL, ERRAND_EYE_LIT_LABEL } from '@/state/presenters/quest.copy';
 import { makeStyles, usePalette } from '@/theme/runtime';
+import { useSlateOn, useTheme } from '@/theme/slate';
 import { VELLUM_INK, VELLUM_OXBLOOD } from './wildsInk';
 
 /** The eye's width and height, in points. */
@@ -20,6 +21,10 @@ export const EYE_RISE = 24;
 export function ErrandEye({ lit, onPress }: { lit: boolean; onPress: () => void }) {
     const styles = useStyles();
     const AXM = usePalette();
+    const slate = useSlateOn();
+    const { gold, stone, inks } = useTheme();
+    // Slate: the way to the goal is gold: a gold ring at rest, a gold disc while the lamps burn.
+    const slated = slate ? [{ borderColor: lit ? stone.edge : gold.fill, backgroundColor: lit ? gold.fill : stone.face }] : null;
     return (
         <Pressable
             onPress={onPress}
@@ -28,10 +33,10 @@ export function ErrandEye({ lit, onPress }: { lit: boolean; onPress: () => void 
             accessibilityLabel={lit ? ERRAND_EYE_LIT_LABEL : ERRAND_EYE_LABEL}
             accessibilityState={{ selected: lit }}
             testID="errand-eye"
-            style={[styles.eye, lit && styles.eyeLit]}
+            style={[styles.eye, lit && styles.eyeLit, slated]}
         >
             <View pointerEvents="none">
-                <AxmIcon name="action-eye" size={31} color={lit ? VELLUM_INK : AXM.parchment} />
+                <AxmIcon name="action-eye" size={31} color={slate ? (lit ? gold.ink : inks.stone.words) : lit ? VELLUM_INK : AXM.parchment} />
             </View>
         </Pressable>
     );

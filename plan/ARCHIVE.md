@@ -1182,3 +1182,4 @@
 - 2026-12-30 · 348.8 · Simulated players answer night visitors, with a dated report · d12ff442..692f924f (#2560)
 - 2027-01-01 · 349.1 (alias: BS1a) · Five themes and the slate kit stand behind a dev switch · be5d9d28..bf7aa1ff (#2621)
 - 2027-01-01 · 349.2 (alias: BS1b) · Every screen is lettered in Grenze and Grenze Gotisch · 20696977..e570c22b (#2622)
+- 2027-01-01 · 349.3 (alias: BS1c) · The map screen is in slate behind the dev switch · b5b254b0..a78be8bc (#2623)

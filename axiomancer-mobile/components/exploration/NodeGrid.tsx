@@ -7,9 +7,11 @@ interface NodeGridProps {
     onNodePress: (node: ExplorationNodeType) => void;
     /** The node the player has tapped but not yet confirmed (or null). */
     selectedNodeId: string | null;
+    /** The node the errand leads to: the slate look draws it in gold. */
+    goalId?: string | null;
 }
 
-export function NodeGrid({ nodes, onNodePress, selectedNodeId }: NodeGridProps) {
+export function NodeGrid({ nodes, onNodePress, selectedNodeId, goalId = null }: NodeGridProps) {
     return (
         <>
             {/* Node markers */}
@@ -19,6 +21,7 @@ export function NodeGrid({ nodes, onNodePress, selectedNodeId }: NodeGridProps) 
                     node={n}
                     onNodePress={onNodePress}
                     isSelected={n.id === selectedNodeId}
+                    isGoal={n.id === goalId}
                 />
             ))}
         </>
