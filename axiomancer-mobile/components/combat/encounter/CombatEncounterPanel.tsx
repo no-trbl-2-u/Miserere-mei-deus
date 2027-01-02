@@ -95,6 +95,7 @@ import { BootsAskPanel } from '@/components/exploration/BootsAskPanel';
 import { BOOTS_WALK_PAST } from '@/state/presenters/boots.copy';
 import type { BootsAsk } from '@/state/presenters/boots.engine';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
+import { BARE, CutFill, MarkerArt, NO_SHADOW, Stone, onGroundInk, onStoneInk, useFightSlate } from './SlateFightParts';
 import { lookOf } from '@/components/experience/looks';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { boardGlossView, MOMENTUM_GLOSS } from '@/state/combat/keywords';
@@ -393,6 +394,7 @@ export function CombatEncounterPanel({
 }: CombatEncounterPanelProps) {
     const styles = useStyles();
     const AXM = usePalette();
+    const slate = useFightSlate();
     const { width: screenW, height: screenH } = useWindowDimensions();
     // Hero card width in the inspect modal (reference: the card IS the screen) —
     // sized so keyword panels + the full card fit a ~844pt viewport together.
@@ -908,7 +910,14 @@ export function CombatEncounterPanel({
     const showReveal = live.phase === 'reveal';
     // The commit pair's look is the place's. The reveal's own column, portrait
     // and threat list are not kit places and keep today's code.
-    const revealBrass = lookOf('S-01') === 'brass';
+    const revealBrass = !slate && lookOf('S-01') === 'brass';
+    // What a plaque, a panel and a floor line write in on slate.
+    const onStone = slate && { color: slate.inks.stone.words };
+    const onStoneTitle = slate && [NO_SHADOW, { color: slate.inks.stone.title }];
+    const onFloor = slate && { color: slate.inks.ground.words };
+    const stoneHue = (hue: string) => (slate ? onStoneInk(slate, hue) : hue);
+    // Gold never writes: on slate a plaque's own accent is the title ink.
+    const accent = slate ? slate.inks.stone.title : AXM.sulfur;
     const revealVM = buildRevealVM(nodeId, { name: vm.enemy.name, level: vm.enemy.level ?? 1, hp: vm.enemy.hp }, unread);
     // The log toggle/sheet never shows over the
     // reveal (nothing has happened yet) or once the fight is over (the
@@ -968,18 +977,21 @@ export function CombatEncounterPanel({
                 </View>
             )}
             {showReveal && !revealVM.bossCard && (
-                <View style={styles.reveal} testID="combat-reveal">
+                <View style={[styles.reveal, slate && { backgroundColor: slate.ground.fight }]} testID="combat-reveal">
                     <View style={styles.revealCol} testID="combat-reveal-column">
-                        <Text style={styles.revealName} numberOfLines={2} adjustsFontSizeToFit>{revealVM.name}</Text>
+                        <Text style={[styles.revealName, slate && { color: slate.inks.ground.title }]} numberOfLines={2} adjustsFontSizeToFit>{revealVM.name}</Text>
                         <Text style={styles.revealStats} testID="combat-reveal-stats">
-                            <Text style={styles.revealStatWord}>LEVEL </Text>
-                            <Text style={styles.revealStatNum}>{revealVM.level}</Text>
-                            <Text style={styles.revealStatWord}>{'   '}</Text>
-                            <Text style={styles.revealStatNum}>{revealVM.vitae}</Text>
-                            <Text style={styles.revealStatWord}> VITAE</Text>
+                            <Text style={[styles.revealStatWord, onFloor]}>LEVEL </Text>
+                            <Text style={[styles.revealStatNum, onFloor]}>{revealVM.level}</Text>
+                            <Text style={[styles.revealStatWord, onFloor]}>{'   '}</Text>
+                            <Text style={[styles.revealStatNum, onFloor]}>{revealVM.vitae}</Text>
+                            <Text style={[styles.revealStatWord, onFloor]}> VITAE</Text>
                         </Text>
                         {revealVM.chip && (
-                            <Text style={styles.revealChip} testID="combat-reveal-chip">{revealVM.chip}</Text>
+                            <View>
+                                {slate ? <Stone scale={0.09} bleed={{ top: -8 }} testID="slate-reveal-chip" /> : null}
+                                <Text style={[styles.revealChip, slate && [BARE, onStone]]} testID="combat-reveal-chip">{revealVM.chip}</Text>
+                            </View>
                         )}
                         <Animated.View
                             entering={inkInstant ? undefined : (inkDone
@@ -1003,10 +1015,11 @@ export function CombatEncounterPanel({
                             testID="combat-enter"
                             accessibilityRole="button"
                             accessibilityLabel="Enter combat and roll your first dice"
-                            style={[styles.revealBtn, revealBrass ? styles.revealBtnBare : { borderColor: AXM.sulfur }]}
+                            style={[styles.revealBtn, revealBrass ? styles.revealBtnBare : { borderColor: AXM.sulfur }, slate && BARE]}
                         >
                             {revealBrass ? <KitBackdrop piece="action-button-selected" /> : null}
-                            <Text style={[styles.revealBtnText, { color: revealBrass ? AXM.bg : AXM.sulfur }]}>ENTER COMBAT ›</Text>
+                            {slate ? <CutFill fill={slate.gold.fill} testID="slate-enter" /> : null}
+                            <Text style={[styles.revealBtnText, { color: revealBrass ? AXM.bg : AXM.sulfur }, slate && { color: slate.gold.ink }]}>ENTER COMBAT ›</Text>
                         </Pressable>
                         {walkPast && (
                             <Pressable
@@ -1014,10 +1027,10 @@ export function CombatEncounterPanel({
                                 testID="combat-walk-past"
                                 accessibilityRole="button"
                                 accessibilityLabel={BOOTS_WALK_PAST}
-                                style={[styles.withdrawBtn, revealBrass ? styles.withdrawBtnBare : null]}
+                                style={[styles.withdrawBtn, revealBrass ? styles.withdrawBtnBare : null, slate && BARE]}
                             >
                                 {revealBrass ? <KitBackdrop piece="action-button-idle" /> : null}
-                                <Text style={[styles.withdrawBtnText, { color: AXM.bone }]}>{BOOTS_WALK_PAST}</Text>
+                                <Text style={[styles.withdrawBtnText, { color: AXM.bone }, slate && [styles.underline, onFloor]]} testID={slate ? 'slate-walk-past' : undefined}>{BOOTS_WALK_PAST}</Text>
                             </Pressable>
                         )}
                         {/* The retreat: the reveal is the commit gate, so the choice
@@ -1028,10 +1041,10 @@ export function CombatEncounterPanel({
                                 testID="combat-withdraw"
                                 accessibilityRole="button"
                                 accessibilityLabel="Withdraw from this encounter"
-                                style={[styles.withdrawBtn, revealBrass ? styles.withdrawBtnBare : null]}
+                                style={[styles.withdrawBtn, revealBrass ? styles.withdrawBtnBare : null, slate && BARE]}
                             >
                                 {revealBrass ? <KitBackdrop piece="action-button-idle" /> : null}
-                                <Text style={[styles.withdrawBtnText, { color: AXM.bone }]}>WITHDRAW</Text>
+                                <Text style={[styles.withdrawBtnText, { color: AXM.bone }, slate && [styles.underline, onFloor]]} testID={slate ? 'slate-withdraw' : undefined}>WITHDRAW</Text>
                             </Pressable>
                         )}
                     </View>
@@ -1049,12 +1062,13 @@ export function CombatEncounterPanel({
             {/* the mercy check, at the blow that would fell a normal or elite foe. No reward shows here. */}
             {mercyPromptOpen && (
                 <View style={styles.backdrop} testID="combat-mercy">
-                    <View style={[styles.modal, { borderColor: HUE.tickPurple }]}>
-                        <Text style={styles.modalTitle}>{MERCY_CHECK_PROMPT.title}</Text>
-                        <Text style={styles.modalSub}>{MERCY_CHECK_PROMPT.sub}</Text>
+                    <View style={[styles.modal, { borderColor: HUE.tickPurple }, slate && BARE]}>
+                        {slate ? <Stone piece="k1-panel" scale={0.22} testID="slate-mercy" /> : null}
+                        <Text style={[styles.modalTitle, onStoneTitle]}>{MERCY_CHECK_PROMPT.title}</Text>
+                        <Text style={[styles.modalSub, onStone]}>{MERCY_CHECK_PROMPT.sub}</Text>
                         <View style={styles.modalBtns}>
-                            <Pressable onPress={() => onMercyCheck('spare')} testID="combat-mercy-spare" accessibilityRole="button" accessibilityLabel={MERCY_CHECK_PROMPT.spare} style={[styles.modalBtn, { borderColor: HUE.boonGreen }]}><Text style={[styles.modalBtnText, { color: HUE.boonGreen }]}>{MERCY_CHECK_PROMPT.spare}</Text></Pressable>
-                            <Pressable onPress={() => onMercyCheck('finish')} testID="combat-mercy-finish" accessibilityRole="button" accessibilityLabel={MERCY_CHECK_PROMPT.finish} style={[styles.modalBtn, { borderColor: AXM.blood }]}><Text style={[styles.modalBtnText, { color: AXM.blood }]}>{MERCY_CHECK_PROMPT.finish}</Text></Pressable>
+                            <Pressable onPress={() => onMercyCheck('spare')} testID="combat-mercy-spare" accessibilityRole="button" accessibilityLabel={MERCY_CHECK_PROMPT.spare} style={[styles.modalBtn, { borderColor: HUE.boonGreen }, slate && BARE]}>{slate ? <Stone scale={0.11} testID="slate-mercy-spare" /> : null}<Text style={[styles.modalBtnText, { color: stoneHue(HUE.boonGreen) }]}>{MERCY_CHECK_PROMPT.spare}</Text></Pressable>
+                            <Pressable onPress={() => onMercyCheck('finish')} testID="combat-mercy-finish" accessibilityRole="button" accessibilityLabel={MERCY_CHECK_PROMPT.finish} style={[styles.modalBtn, { borderColor: AXM.blood }, slate && BARE]}>{slate ? <Stone scale={0.11} testID="slate-mercy-finish" /> : null}<Text style={[styles.modalBtnText, { color: slate ? stoneHue(slate.bars.foe) : AXM.blood }]}>{MERCY_CHECK_PROMPT.finish}</Text></Pressable>
                         </View>
                     </View>
                 </View>
@@ -1133,32 +1147,33 @@ export function CombatEncounterPanel({
                             {/* (3) the NO-DIE / +DIE fork. The face is bare, so this is the
                                 only place a player can read what the card actually does. Keywords bold out of the sentence and are defined
                                 in the ledger at the top. */}
-                            <View style={styles.detailPlays}>
+                            <View style={[styles.detailPlays, slate && [BARE, styles.detailPlaysStone]]}>
+                                {slate ? <Stone piece="k1-panel" scale={0.14} testID="slate-detail-plays" /> : null}
                                 <View style={styles.detailPlayRow}>
-                                    <Text style={styles.detailPlayTag}>{`◇ ${detailCard.detail.freeTag}`}</Text>
-                                    <Text style={styles.detailPlayText}>{detailCard.detail.freePill}</Text>
+                                    <Text style={[styles.detailPlayTag, onStone]}>{`◇ ${detailCard.detail.freeTag}`}</Text>
+                                    <Text style={[styles.detailPlayText, onStone]}>{detailCard.detail.freePill}</Text>
                                 </View>
-                                {detailCard.detail.rule ? null : <View style={[styles.detailPlayRow, styles.detailPlayRowSep]}>
-                                    <Text style={[styles.detailPlayTag, { color: detailCard.face.categoryColor }]}>{`◆ ${detailCard.detail.paidTag}`}</Text>
+                                {detailCard.detail.rule ? null : <View style={[styles.detailPlayRow, styles.detailPlayRowSep, slate && { borderTopColor: slate.inks.stone.line }]}>
+                                    <Text style={[styles.detailPlayTag, { color: stoneHue(detailCard.face.categoryColor) }]}>{`◆ ${detailCard.detail.paidTag}`}</Text>
                                     <View style={styles.detailPlayBody}>
                                         <OutcomeText
                                             text={detailCard.detail.diePaidLine ?? detailCard.detail.outcomeLine}
                                             names={detailCard.detail.keywords.map(k => k.name)}
-                                            base={styles.detailPlayText}
-                                            bold={[styles.detailPlayText, styles.detailPlayBold, { color: detailCard.face.categoryColor }]}
+                                            base={[styles.detailPlayText, onStone]}
+                                            bold={[styles.detailPlayText, styles.detailPlayBold, { color: stoneHue(detailCard.face.categoryColor) }]}
                                         />
                                     </View>
                                 </View>}
                             </View>
-                            {detailCard.detail.rule ? <Text style={styles.detailStacks} testID="combat-card-detail-rule">{detailCard.detail.rule}</Text> : null}
+                            {detailCard.detail.rule ? <Text style={[styles.detailStacks, onFloor]} testID="combat-card-detail-rule">{detailCard.detail.rule}</Text> : null}
                             {/* STACKS stays: whether a status stacks is exactly why a
                                 player replays a card mid-fight.
                                 The ▲/—/▼ legend rides the triplet itself and the
                                 Color Law hint rides the ◆ tag of the row it qualifies.
                                 The VM still carries both for the DECK screen, which is
                                 read out of combat and can afford full sentences. */}
-                            {detailCard.detail.stacksText ? <Text style={styles.detailStacks}>{detailCard.detail.stacksText}</Text> : null}
-                            {playHintUnlearned(hintFlags, 'stage') && !restartNotice ? <Text style={styles.detailStacks} testID="combat-card-detail-play-hint">{PLAY_HINT_COPY.stage}</Text> : null}
+                            {detailCard.detail.stacksText ? <Text style={[styles.detailStacks, onFloor]}>{detailCard.detail.stacksText}</Text> : null}
+                            {playHintUnlearned(hintFlags, 'stage') && !restartNotice ? <Text style={[styles.detailStacks, onFloor]} testID="combat-card-detail-play-hint">{PLAY_HINT_COPY.stage}</Text> : null}
 
                             {/* No flavor text here: mid-fight the player is deciding which
                                 die to spend. `card.flavor` still rides the VM; the DECK
@@ -1176,9 +1191,10 @@ export function CombatEncounterPanel({
                         accessibilityRole="button"
                         accessibilityLabel="Close card detail"
                         hitSlop={10}
-                        style={[styles.detailClose, { borderColor: detailCard.face.categoryColor }]}
+                        style={[styles.detailClose, { borderColor: detailCard.face.categoryColor }, slate && BARE]}
                     >
-                        <Text style={[styles.detailCloseText, { color: detailCard.face.categoryColor }]}>✕</Text>
+                        {slate ? <MarkerArt marker={slate.markers.plain} testID="slate-detail-close" /> : null}
+                        <Text style={[styles.detailCloseText, { color: detailCard.face.categoryColor }, slate && { color: slate.markers.plain.ink }]}>✕</Text>
                     </Pressable>
                 </Pressable>
             )}
@@ -1197,31 +1213,34 @@ export function CombatEncounterPanel({
                         accessibilityRole="button"
                         accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, tipEffect.note, meta)}
                     >
-                        <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }]}>
+                        <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }, slate && BARE]}>
+                            {slate ? <Stone piece="k1-panel" scale={0.24} testID="slate-tip" /> : null}
                             {/* corner brackets */}
+                            {slate ? null : <>
                             <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: tipEffect.glyph.color }]} pointerEvents="none" />
                             <View style={[styles.tipCorner, styles.tipCornerTr, { borderColor: tipEffect.glyph.color }]} pointerEvents="none" />
                             <View style={[styles.tipCorner, styles.tipCornerBl, { borderColor: tipEffect.glyph.color }]} pointerEvents="none" />
                             <View style={[styles.tipCorner, styles.tipCornerBr, { borderColor: tipEffect.glyph.color }]} pointerEvents="none" />
+                            </>}
                             <GlyphBurst color={tipEffect.glyph.color} glyph={tipEffect.glyph.glyph} effect={tipEffect} />
-                            <Text style={[styles.tipName, { color: tipEffect.glyph.color, textShadowColor: tipEffect.glyph.color }]}>
+                            <Text style={[styles.tipName, { color: tipEffect.glyph.color, textShadowColor: tipEffect.glyph.color }, slate && [NO_SHADOW, { color: stoneHue(tipEffect.glyph.color) }]]}>
                                 {tipEffect.glyph.label.toUpperCase()}
                             </Text>
-                            {tipEffect.gloss && <Text style={styles.tipGloss}>{tipEffect.gloss}</Text>}
-                            {tipEffect.note ? <Text style={styles.tipMeta} testID="combat-effect-tip-note">{tipEffect.note}</Text> : null}
-                            {meta ? <Text style={styles.tipMeta} testID="combat-effect-tip-meta">{meta}</Text> : null}
+                            {tipEffect.gloss && <Text style={[styles.tipGloss, onStone]}>{tipEffect.gloss}</Text>}
+                            {tipEffect.note ? <Text style={[styles.tipMeta, onStone]} testID="combat-effect-tip-note">{tipEffect.note}</Text> : null}
+                            {meta ? <Text style={[styles.tipMeta, onStone]} testID="combat-effect-tip-meta">{meta}</Text> : null}
                             <View style={styles.tipBadgeWrap} pointerEvents="none">
-                                <Svg width={128} height={30} viewBox="0 0 128 30">
+                                {slate ? <Stone scale={0.08} testID="slate-tip-badge" /> : <Svg width={128} height={30} viewBox="0 0 128 30">
                                     <Polygon
                                         points="14,1 114,1 127,15 114,29 14,29 1,15"
                                         fill={AXM.panelBg}
                                         stroke={cat.color}
                                         strokeWidth={1.5}
                                     />
-                                </Svg>
+                                </Svg>}
                                 <View style={StyleSheet.absoluteFill}>
                                     <View style={styles.tipBadgeInner}>
-                                        <Text style={[styles.tipBadgeText, { color: cat.color }]} allowFontScaling={false}>{cat.label}</Text>
+                                        <Text style={[styles.tipBadgeText, { color: stoneHue(cat.color) }]} allowFontScaling={false}>{cat.label}</Text>
                                     </View>
                                 </View>
                             </View>
@@ -1239,23 +1258,26 @@ export function CombatEncounterPanel({
                     accessibilityRole="button"
                     accessibilityLabel={dismissA11y(COMBAT_BADGE_COMBO, momentumGloss.title, momentumGloss.def, momentumGloss.surge, momentumGloss.meta)}
                 >
-                    <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
+                    <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }, slate && BARE]}>
+                            {slate ? <Stone piece="k1-panel" scale={0.24} testID="slate-tip" /> : null}
+                        {slate ? null : <>
                         <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                         <View style={[styles.tipCorner, styles.tipCornerTr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                         <View style={[styles.tipCorner, styles.tipCornerBl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                         <View style={[styles.tipCorner, styles.tipCornerBr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
-                        <GlyphBurst color={AXM.sulfur} glyph="✦" />
-                        <Text style={[styles.tipName, { color: AXM.sulfur, textShadowColor: AXM.sulfur }]}>{momentumGloss.title}</Text>
-                        <Text style={styles.tipGloss} testID="combat-momentum-info-def">{momentumGloss.def}</Text>
-                        <Text style={styles.tipGloss} testID="combat-momentum-info-surge">{momentumGloss.surge}</Text>
-                        <Text style={styles.tipMeta}>{momentumGloss.meta}</Text>
+                        </>}
+                        <GlyphBurst color={accent} glyph="✦" />
+                        <Text style={[styles.tipName, { color: AXM.sulfur, textShadowColor: AXM.sulfur }, onStoneTitle]}>{momentumGloss.title}</Text>
+                        <Text style={[styles.tipGloss, onStone]} testID="combat-momentum-info-def">{momentumGloss.def}</Text>
+                        <Text style={[styles.tipGloss, onStone]} testID="combat-momentum-info-surge">{momentumGloss.surge}</Text>
+                        <Text style={[styles.tipMeta, onStone]}>{momentumGloss.meta}</Text>
                         <View style={styles.tipBadgeWrap} pointerEvents="none">
-                            <Svg width={128} height={30} viewBox="0 0 128 30">
+                            {slate ? <Stone scale={0.08} testID="slate-tip-badge" /> : <Svg width={128} height={30} viewBox="0 0 128 30">
                                 <Polygon points="14,1 114,1 127,15 114,29 14,29 1,15" fill={AXM.panelBg} stroke={AXM.sulfur} strokeWidth={1.5} />
-                            </Svg>
+                            </Svg>}
                             <View style={StyleSheet.absoluteFill}>
                                 <View style={styles.tipBadgeInner}>
-                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>{COMBAT_BADGE_COMBO}</Text>
+                                    <Text style={[styles.tipBadgeText, { color: accent }]} allowFontScaling={false}>{COMBAT_BADGE_COMBO}</Text>
                                 </View>
                             </View>
                         </View>
@@ -1276,27 +1298,30 @@ export function CombatEncounterPanel({
                         accessibilityRole="button"
                         accessibilityLabel={dismissA11y(COMBAT_BADGE_GLOSSARY, ...boardGlossA11yParts(view))}
                     >
-                        <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
+                        <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }, slate && BARE]}>
+                            {slate ? <Stone piece="k1-panel" scale={0.24} testID="slate-tip" /> : null}
+                            {slate ? null : <>
                             <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                             <View style={[styles.tipCorner, styles.tipCornerTr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                             <View style={[styles.tipCorner, styles.tipCornerBl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                             <View style={[styles.tipCorner, styles.tipCornerBr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
-                            <GlyphBurst color={AXM.sulfur} glyph={GLOSS_GLYPH[gloss.ids[0]]} />
-                            <Text style={[styles.tipName, { color: AXM.sulfur, textShadowColor: AXM.sulfur }]} testID="combat-gloss-title">{view.title}</Text>
+                            </>}
+                            <GlyphBurst color={accent} glyph={GLOSS_GLYPH[gloss.ids[0]]} />
+                            <Text style={[styles.tipName, { color: AXM.sulfur, textShadowColor: AXM.sulfur }, onStoneTitle]} testID="combat-gloss-title">{view.title}</Text>
                             {view.sections.map((s, i) => (
                                 <View key={i}>
-                                    {s.title ? <Text style={[styles.tipName, { color: AXM.sulfur, textShadowColor: AXM.sulfur }]}>{s.title}</Text> : null}
-                                    <Text style={styles.tipGloss} testID={`combat-gloss-def-${i}`}>{s.more ? `${s.def} ${s.more}` : s.def}</Text>
+                                    {s.title ? <Text style={[styles.tipName, { color: AXM.sulfur, textShadowColor: AXM.sulfur }, onStoneTitle]}>{s.title}</Text> : null}
+                                    <Text style={[styles.tipGloss, onStone]} testID={`combat-gloss-def-${i}`}>{s.more ? `${s.def} ${s.more}` : s.def}</Text>
                                 </View>
                             ))}
-                            {view.live ? <Text style={styles.tipMeta} testID="combat-gloss-live">{view.live}</Text> : null}
+                            {view.live ? <Text style={[styles.tipMeta, onStone]} testID="combat-gloss-live">{view.live}</Text> : null}
                             <View style={styles.tipBadgeWrap} pointerEvents="none">
-                                <Svg width={128} height={30} viewBox="0 0 128 30">
+                                {slate ? <Stone scale={0.08} testID="slate-tip-badge" /> : <Svg width={128} height={30} viewBox="0 0 128 30">
                                     <Polygon points="14,1 114,1 127,15 114,29 14,29 1,15" fill={AXM.panelBg} stroke={AXM.sulfur} strokeWidth={1.5} />
-                                </Svg>
+                                </Svg>}
                                 <View style={StyleSheet.absoluteFill}>
                                     <View style={styles.tipBadgeInner}>
-                                        <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>{COMBAT_BADGE_GLOSSARY}</Text>
+                                        <Text style={[styles.tipBadgeText, { color: accent }]} allowFontScaling={false}>{COMBAT_BADGE_GLOSSARY}</Text>
                                     </View>
                                 </View>
                             </View>
@@ -1319,7 +1344,8 @@ export function CombatEncounterPanel({
                         accessibilityRole="button"
                         accessibilityLabel={COMBAT_PILGRIM_DISMISS_A11Y}
                     >
-                        <View style={styles.pilgrimWrap} onStartShouldSetResponder={() => true}>
+                        <View style={[styles.pilgrimWrap, slate && BARE]} onStartShouldSetResponder={() => true}>
+                            {slate ? <Stone piece="k1-panel" scale={0.24} testID="slate-pilgrim" /> : null}
                             {pilgrimLog && logAvailable ? (
                                 // The persistent combat log: the whole fight, newest at the bottom.
                                 <View style={styles.pilgrimLogView} testID="combat-log">
@@ -1329,9 +1355,10 @@ export function CombatEncounterPanel({
                                         accessibilityRole="button"
                                         accessibilityLabel={COMBAT_LOG_CLOSE_A11Y}
                                         hitSlop={8}
-                                        style={styles.logButton}
+                                        style={[styles.logButton, slate && BARE]}
                                     >
-                                        <Text style={styles.logButtonText}>{COMBAT_LOG_BACK_TEXT}</Text>
+                                        {slate ? <Stone scale={0.07} testID="slate-log-back" /> : null}
+                                        <Text style={[styles.logButtonText, onStone]}>{COMBAT_LOG_BACK_TEXT}</Text>
                                     </Pressable>
                                     <ScrollView
                                         ref={logScrollRef}
@@ -1340,7 +1367,7 @@ export function CombatEncounterPanel({
                                         onContentSizeChange={() => logScrollRef.current?.scrollToEnd({ animated: false })}
                                     >
                                         {logHistory.map((entry) => (
-                                            <Text key={entry.id} style={[styles.logLine, { color: entry.color }]}>{entry.text}</Text>
+                                            <Text key={entry.id} style={[styles.logLine, { color: stoneHue(entry.color) }]}>{entry.text}</Text>
                                         ))}
                                     </ScrollView>
                                 </View>
@@ -1348,28 +1375,32 @@ export function CombatEncounterPanel({
                             <ScrollView contentContainerStyle={styles.pilgrimStack} showsVerticalScrollIndicator={false}>
                                 <View style={styles.pilgrimHead}>
                                     <View
-                                        style={styles.pilgrimPortrait}
+                                        style={[styles.pilgrimPortrait, slate && { borderColor: slate.gold.fill }]}
                                         testID="combat-pilgrim-portrait"
                                         accessible={dying}
                                         accessibilityLabel={dying ? 'Dying' : undefined}
                                     ><PlayerPortraitImage width={56} height={68} fit="cover" skullWhenDying /></View>
                                     <View style={{ flex: 1 }}>
-                                        <Text style={styles.pilgrimName}>{vm.player.name}</Text>
-                                        <Text style={styles.pilgrimVitae}>LVL {p.level ?? 1}   ♥ {vm.player.hp} / {vm.player.maxHp} VITAE{vm.player.guard > 0 ? `   🛡 ${vm.player.guard}` : ''}</Text>
+                                        <Text style={[styles.pilgrimName, onStoneTitle]}>{vm.player.name}</Text>
+                                        <Text style={[styles.pilgrimVitae, onStone]}>LVL {p.level ?? 1}   ♥ {vm.player.hp} / {vm.player.maxHp} VITAE{vm.player.guard > 0 ? `   🛡 ${vm.player.guard}` : ''}</Text>
                                     </View>
-                                    <Text style={[styles.pilgrimConviction, { color: AXM.sulfur }]}>◆ {vm.conviction}</Text>
+                                    <Text style={[styles.pilgrimConviction, { color: AXM.sulfur }, onStone]}>◆ {vm.conviction}</Text>
                                 </View>
                                 <View style={styles.pilgrimStatRow}>
                                     {([['HEART', stats.heart, STANCE_COLORS.heart], ['BODY', stats.body, STANCE_COLORS.body], ['MIND', stats.mind, STANCE_COLORS.mind]] as const).map(([label, val, color]) => (
-                                        <View key={label} style={[styles.pilgrimStat, { borderColor: `${color}88` }]}>
-                                            <Text style={[styles.pilgrimStatVal, { color }]}>{val}</Text>
-                                            <Text style={styles.pilgrimStatLabel}>{label}</Text>
+                                        <View key={label} style={[styles.pilgrimStat, { borderColor: `${color}88` }, slate && BARE]}>
+                                            {slate ? <Stone scale={0.1} testID={`slate-stat-${label}`} /> : null}
+                                            <Text style={[styles.pilgrimStatVal, { color: stoneHue(color) }]}>{val}</Text>
+                                            <Text style={[styles.pilgrimStatLabel, onStone]}>{label}</Text>
                                         </View>
                                     ))}
                                 </View>
 
                                 <View style={styles.pilgrimMetaRow}>
-                                    <Text style={styles.pilgrimMetaChip} allowFontScaling={false}>XP {p.experience ?? 0} / {p.experienceToNextLevel ?? 0}</Text>
+                                    <View>
+                                        {slate ? <Stone scale={0.07} testID="slate-xp" /> : null}
+                                        <Text style={[styles.pilgrimMetaChip, slate && [BARE, onStone]]} allowFontScaling={false}>XP {p.experience ?? 0} / {p.experienceToNextLevel ?? 0}</Text>
+                                    </View>
                                     {logAvailable ? (
                                         <Pressable
                                             onPress={() => setPilgrimLog(true)}
@@ -1377,23 +1408,25 @@ export function CombatEncounterPanel({
                                             accessibilityRole="button"
                                             accessibilityLabel={COMBAT_LOG_TOGGLE_A11Y}
                                             hitSlop={8}
-                                            style={[styles.logButton, styles.logButtonEnd]}
+                                            style={[styles.logButton, styles.logButtonEnd, slate && BARE]}
                                         >
-                                            <Text style={styles.logButtonText}>{COMBAT_LOG_TOGGLE_TEXT}</Text>
+                                            {slate ? <Stone scale={0.07} testID="slate-log" /> : null}
+                                            <Text style={[styles.logButtonText, onStone]}>{COMBAT_LOG_TOGGLE_TEXT}</Text>
                                         </Pressable>
                                     ) : null}
                                 </View>
 
-                                <Text style={styles.pilgrimSection}>STATUS EFFECTS</Text>
-                                {vm.player.effects.length === 0 && <Text style={styles.pilgrimEmpty}>clear — nothing afflicts or blesses you</Text>}
+                                <Text style={[styles.pilgrimSection, onStoneTitle]}>STATUS EFFECTS</Text>
+                                {vm.player.effects.length === 0 && <Text style={[styles.pilgrimEmpty, slate && { color: slate.inks.stone.quiet }]}>clear — nothing afflicts or blesses you</Text>}
                                 {vm.player.effects.map((e) => (
-                                    <View key={e.effectId} style={styles.pilgrimRow}>
-                                        <EffectIcon effect={e} size={18} style={[styles.pilgrimRowIcon, { color: e.glyph.color }]} />
+                                    <View key={e.effectId} style={[styles.pilgrimRow, slate && BARE]}>
+                                        {slate ? <Stone scale={0.1} testID={`slate-status-${e.effectId}`} /> : null}
+                                        <View><EffectIcon effect={e} size={18} style={[styles.pilgrimRowIcon, { color: stoneHue(e.glyph.color) }]} /></View>
                                         <View style={{ flex: 1 }}>
-                                            <Text style={[styles.pilgrimRowName, { color: e.glyph.color }]}>{e.glyph.label}{e.effectId.startsWith('armed-')
+                                            <Text style={[styles.pilgrimRowName, { color: stoneHue(e.glyph.color) }]}>{e.glyph.label}{e.effectId.startsWith('armed-')
                                                 ? (e.badge ? `  ·  ${e.badge}` : '')
                                                 : `  ·  ×${e.intensity}${e.duration > 0 ? ` · ${e.duration} turns` : ''}`}</Text>
-                                            {e.gloss ? <Text style={styles.pilgrimRowDef}>{e.gloss}</Text> : null}
+                                            {e.gloss ? <Text style={[styles.pilgrimRowDef, onStone]}>{e.gloss}</Text> : null}
                                         </View>
                                     </View>
                                 ))}
@@ -1406,9 +1439,10 @@ export function CombatEncounterPanel({
                             accessibilityRole="button"
                             accessibilityLabel="Close pilgrim details"
                             hitSlop={10}
-                            style={[styles.detailClose, { borderColor: AXM.sulfur }]}
+                            style={[styles.detailClose, { borderColor: AXM.sulfur }, slate && BARE]}
                         >
-                            <Text style={[styles.detailCloseText, { color: AXM.sulfur }]}>✕</Text>
+                            {slate ? <MarkerArt marker={slate.markers.plain} testID="slate-pilgrim-close" /> : null}
+                            <Text style={[styles.detailCloseText, { color: AXM.sulfur }, slate && { color: slate.markers.plain.ink }]}>✕</Text>
                         </Pressable>
                     </Pressable>
                 );
@@ -1489,8 +1523,8 @@ export function CombatEncounterPanel({
                         <>
                             <CombatDie die={ghostPayload.die} size={DIE_GHOST_SIZE} testID="combat-drag-ghost-die" />
                             {/* ✕ ineligible cue — lights while hovering an illegal target */}
-                            <Animated.View style={[styles.ghostXBadge, dieGhostXStyle]} testID="combat-drag-ghost-x">
-                                <Text style={styles.ghostXGlyph} allowFontScaling={false}>✕</Text>
+                            <Animated.View style={[styles.ghostXBadge, dieGhostXStyle, slate && [BARE, { backgroundColor: slate.ground.fight }]]} testID="combat-drag-ghost-x">
+                                <Text style={[styles.ghostXGlyph, slate && { color: onGroundInk(slate, slate.bars.foe) }]} allowFontScaling={false}>✕</Text>
                             </Animated.View>
                         </>
                     )}
@@ -1658,6 +1692,9 @@ const useStyles = makeStyles((AXM) => ({
     // The only line that says what withdrawing costs: readable bone (AA on
     // every theme's bg), kept under WITHDRAW by size alone. Never `ash`.
 
+    underline: { textDecorationLine: 'underline' },
+    // The rows stand clear of the stone's bevel.
+    detailPlaysStone: { paddingHorizontal: 8, paddingVertical: 4 },
     ghost: { position: 'absolute', top: 0, left: 0, zIndex: 999 },
     // ✕ badge riding the die ghost while it hovers an illegal target.
     ghostXBadge: {

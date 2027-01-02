@@ -16,6 +16,7 @@ import Svg, { Defs, LinearGradient, Path, Polygon, Stop } from 'react-native-svg
 import { HUE } from '@/theme/axm';
 import { combatDieFootprint } from './CombatDie';
 import { RASTER_LAYER } from './rasterLayer';
+import { useFightSlate } from './SlateFightParts';
 
 /** A tray die's front face, in points, and a banked one's on its small shelf. */
 export const TRAY_DIE_SIZE = 47;
@@ -73,6 +74,11 @@ export function shelfRows<T>(dice: readonly T[], screenW: number, size = TRAY_DI
 
 /** The board under `n` dice, placed from the first die's box. */
 export const DiceShelf = React.memo(function DiceShelf({ n, size, gap }: { n: number; size: number; gap: number }) {
+    // On slate the board is a slab of the theme's stone, cut to the same shape.
+    const slate = useFightSlate();
+    const wood = slate
+        ? { deep: slate.stone.bevel, lit: slate.stone.face, rim: slate.stone.edge, grain: slate.stone.bevel }
+        : { deep: HUE.shelfWoodDeep, lit: HUE.shelfWood, rim: HUE.shelfRim, grain: HUE.shelfGrain };
     const k = size / TRAY_DIE_SIZE;
     const w = shelfWidth(n, size, gap);
     const h = (FRONT - BACK) * k;
@@ -89,15 +95,15 @@ export const DiceShelf = React.memo(function DiceShelf({ n, size, gap }: { n: nu
             <Svg width={w} height={h}>
                 <Defs>
                     <LinearGradient id="axmShelfWood" x1="0" y1="0" x2="0" y2="1">
-                        <Stop offset="0" stopColor={HUE.shelfWoodDeep} />
-                        <Stop offset="1" stopColor={HUE.shelfWood} />
+                        <Stop offset="0" stopColor={wood.deep} />
+                        <Stop offset="1" stopColor={wood.lit} />
                     </LinearGradient>
                 </Defs>
                 <Polygon
                     points={`${lean},0.75 ${w - 0.75},0.75 ${w - lean},${h - 0.75} 0.75,${h - 0.75}`}
-                    fill="url(#axmShelfWood)" stroke={HUE.shelfRim} strokeWidth={1} strokeLinejoin="round"
+                    fill="url(#axmShelfWood)" stroke={wood.rim} strokeWidth={1} strokeLinejoin="round"
                 />
-                <Path d={grain} stroke={HUE.shelfGrain} strokeWidth={0.8} opacity={0.7} />
+                <Path d={grain} stroke={wood.grain} strokeWidth={0.8} opacity={0.7} />
             </Svg>
         </View>
     );

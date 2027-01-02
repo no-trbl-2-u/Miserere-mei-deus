@@ -12,6 +12,7 @@ import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { REVEAL_GROUND, type RevealGroundTier } from '@/theme/reveal-ground';
 import { usePalette } from '@/theme/runtime';
+import { useFightSlate } from './SlateFightParts';
 
 /** Opacity stops, top to foot: 0 at both ends. */
 export const GROUND_STOPS: readonly (readonly [number, number])[] = [
@@ -22,8 +23,12 @@ export const GROUND_STOPS: readonly (readonly [number, number])[] = [
 export const SIDE_FADE = 8;
 
 export const RevealGround = React.memo(function RevealGround({ tier }: { tier: RevealGroundTier }) {
-    const color = REVEAL_GROUND[tier];
     const AXM = usePalette();
+    // On slate the ground is the fight's own, lit with the theme's light; the
+    // tier still says itself in its chip.
+    const slate = useFightSlate();
+    const color = slate ? slate.light.fight : REVEAL_GROUND[tier];
+    const edge = slate ? slate.ground.fight : AXM.bg;
     return (
         <View pointerEvents="none" style={StyleSheet.absoluteFill} testID={`combat-reveal-ground-${tier}`}>
             <Svg width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" pointerEvents="none">
@@ -34,12 +39,12 @@ export const RevealGround = React.memo(function RevealGround({ tier }: { tier: R
                         ))}
                     </LinearGradient>
                     <LinearGradient id="axmRevealGroundL" x1="0" y1="0" x2="1" y2="0">
-                        <Stop offset={0} stopColor={AXM.bg} stopOpacity={1} />
-                        <Stop offset={1} stopColor={AXM.bg} stopOpacity={0} />
+                        <Stop offset={0} stopColor={edge} stopOpacity={1} />
+                        <Stop offset={1} stopColor={edge} stopOpacity={0} />
                     </LinearGradient>
                     <LinearGradient id="axmRevealGroundR" x1="0" y1="0" x2="1" y2="0">
-                        <Stop offset={0} stopColor={AXM.bg} stopOpacity={0} />
-                        <Stop offset={1} stopColor={AXM.bg} stopOpacity={1} />
+                        <Stop offset={0} stopColor={edge} stopOpacity={0} />
+                        <Stop offset={1} stopColor={edge} stopOpacity={1} />
                     </LinearGradient>
                 </Defs>
                 <Rect x={0} y={0} width={100} height={100} fill="url(#axmRevealGround)" />

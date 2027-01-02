@@ -16,6 +16,7 @@ import { RevealGround } from '@/components/combat/encounter/RevealGround';
 import { Image } from '@/lib/platform/image';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { useFightSlate } from './SlateFightParts';
 
 export interface BossTitleCardProps {
     readonly name: string;
@@ -33,34 +34,40 @@ export interface BossTitleCardProps {
 
 function Rules({ testID }: { testID: string }) {
     const styles = useStyles();
+    const slate = useFightSlate();
+    // On slate the two rules are thin lines of the ground's own, not gold.
+    const line = slate && { backgroundColor: slate.inks.ground.line };
     return (
         <View style={styles.rules} testID={testID}>
-            <View style={styles.rule} />
-            <View style={styles.rule} />
+            <View style={[styles.rule, line]} />
+            <View style={[styles.rule, line]} />
         </View>
     );
 }
 
 export function BossTitleCard({ name, place, eyebrow, level, vitae, hint, art, instant, onPress }: BossTitleCardProps) {
     const styles = useStyles();
+    const slate = useFightSlate();
+    const title = slate && { color: slate.inks.ground.title };
+    const words = slate && { color: slate.inks.ground.words };
     return (
         <Pressable
-            style={styles.card}
+            style={[styles.card, slate && { backgroundColor: slate.ground.fight }]}
             onPress={onPress}
             testID="combat-reveal-boss-card"
             accessibilityRole="button"
             accessibilityLabel={`${name}. ${place}. ${eyebrow}. Level ${level}. ${vitae} VITAE. ${hint}`}
         >
             <Rules testID="combat-reveal-boss-rules-top" />
-            <Text style={styles.eyebrow} testID="combat-reveal-boss-eyebrow">{eyebrow}</Text>
-            <Text style={styles.name} testID="combat-reveal-boss-name">{name}</Text>
-            <Text style={styles.place} testID="combat-reveal-boss-place">{place}</Text>
+            <Text style={[styles.eyebrow, words]} testID="combat-reveal-boss-eyebrow">{eyebrow}</Text>
+            <Text style={[styles.name, title]} testID="combat-reveal-boss-name">{name}</Text>
+            <Text style={[styles.place, words]} testID="combat-reveal-boss-place">{place}</Text>
             <Text style={styles.stats} testID="combat-reveal-boss-stats">
-                <Text style={styles.statWord}>LEVEL </Text>
-                <Text style={styles.statNum}>{level}</Text>
-                <Text style={styles.statWord}>{'   '}</Text>
-                <Text style={styles.statNum}>{vitae}</Text>
-                <Text style={styles.statWord}> VITAE</Text>
+                <Text style={[styles.statWord, words]}>LEVEL </Text>
+                <Text style={[styles.statNum, words]}>{level}</Text>
+                <Text style={[styles.statWord, words]}>{'   '}</Text>
+                <Text style={[styles.statNum, words]}>{vitae}</Text>
+                <Text style={[styles.statWord, words]}> VITAE</Text>
             </Text>
             <View style={styles.stage} testID="combat-reveal-frame-boss">
                 <RevealGround tier="boss" />
@@ -78,7 +85,7 @@ export function BossTitleCard({ name, place, eyebrow, level, vitae, hint, art, i
                     />
                 </Animated.View>
             </View>
-            <Text style={styles.hint} testID="combat-reveal-boss-hint">{hint}</Text>
+            <Text style={[styles.hint, words]} testID="combat-reveal-boss-hint">{hint}</Text>
             <Rules testID="combat-reveal-boss-rules-foot" />
         </Pressable>
     );

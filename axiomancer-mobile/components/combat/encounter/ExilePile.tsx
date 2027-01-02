@@ -15,16 +15,19 @@ import type { CombatCardVM } from '@/state/presenters/combat-encounter.engine';
 import { openedCardVM } from '@/state/presenters/deck.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
+import { BARE, Stone, useFightSlate } from './SlateFightParts';
 
 export function ExilePile({ cards }: { cards: readonly CombatCardVM[] }) {
     const styles = useStyles();
+    const slate = useFightSlate();
+    const words = slate && { color: slate.inks.stone.words };
     const [open, setOpen] = useState(false);
     const close = () => setOpen(false);
     const spoken = `EXILE, ${cards.length} ${cards.length === 1 ? 'card' : 'cards'}`;
     return (
         <>
             <Pressable
-                style={styles.button}
+                style={[styles.button, slate && BARE]}
                 testID="combat-exile"
                 onPress={() => setOpen(true)}
                 accessibilityRole="button"
@@ -32,14 +35,15 @@ export function ExilePile({ cards }: { cards: readonly CombatCardVM[] }) {
                 // The chip is as short as the VITAE row; the slop makes it a thumb target.
                 hitSlop={{ top: 14, bottom: 14, left: 4, right: 8 }}
             >
-                <Text style={styles.label} allowFontScaling={false}>EXILE</Text>
-                <Text style={styles.count} allowFontScaling={false} testID="combat-exile-count">{cards.length}</Text>
+                {slate ? <Stone scale={0.05} testID="slate-exile" /> : null}
+                <Text style={[styles.label, words]} allowFontScaling={false}>EXILE</Text>
+                <Text style={[styles.count, words]} allowFontScaling={false} testID="combat-exile-count">{cards.length}</Text>
             </Pressable>
             <Modal visible={open} transparent animationType="fade" onRequestClose={close}>
                 {/* A modal draws over the app's tooltip layer, so the list carries its own. */}
                 <TooltipProvider>
                     <Pressable
-                        style={styles.backdrop}
+                        style={[styles.backdrop, slate && { backgroundColor: slate.ground.fight }]}
                         onPress={close}
                         testID="combat-exile-backdrop"
                         accessible={false}
@@ -47,9 +51,10 @@ export function ExilePile({ cards }: { cards: readonly CombatCardVM[] }) {
                         accessibilityLabel="Close"
                     />
                     <View style={styles.panelWrap} pointerEvents="box-none">
-                        <View style={styles.panel} testID="combat-exile-list">
+                        <View style={[styles.panel, slate && BARE]} testID="combat-exile-list">
+                            {slate ? <Stone piece="k1-panel" scale={0.18} testID="slate-exile-list" /> : null}
                             <View style={styles.head}>
-                                <Text style={styles.title} accessibilityRole="header">EXILE {cards.length}</Text>
+                                <Text style={[styles.title, slate && { color: slate.inks.stone.title }]} accessibilityRole="header">EXILE {cards.length}</Text>
                                 <Pressable
                                     style={styles.close}
                                     onPress={close}
@@ -57,7 +62,7 @@ export function ExilePile({ cards }: { cards: readonly CombatCardVM[] }) {
                                     accessibilityRole="button"
                                     accessibilityLabel="Close"
                                 >
-                                    <Text style={styles.closeText}>✕</Text>
+                                    <Text style={[styles.closeText, words]}>✕</Text>
                                 </Pressable>
                             </View>
                             <ScrollView contentContainerStyle={styles.list}>

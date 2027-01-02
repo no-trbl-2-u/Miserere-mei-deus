@@ -16,15 +16,17 @@ import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { glyphColor } from '@/components/keyword-glyphs';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
-import { RARITY_COLOR } from '@/state/presenters/card-rarity.engine';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { GLYPH_KEYWORDS } from '@/state/presenters/keyword-glyph.engine';
+import { createSettingsStore } from '@/state/settings';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 import { HUE } from '@/theme/hue';
 import { contrastOf } from '@/theme/palette';
 import { forceSlate } from '@/theme/slate';
 import { THEMES, THEME_ORDER } from '@/theme/themes';
 import { BARNACLE_ID } from '@mechanics';
+
+const NO_STORAGE = { getItem: async () => null, setItem: async () => undefined, removeItem: async () => undefined };
 
 afterEach(() => forceSlate(null));
 
@@ -119,19 +121,103 @@ describe.each(THEME_ORDER)('every mark on the %s stone', (id) => {
         for (const keyword of GLYPH_KEYWORDS) expect(contrastOf(legibleInk(glyphColor(keyword), words, face, 3), face)).toBeGreaterThanOrEqual(3);
         for (const tag of Object.values(KEYWORD_TAG_COLORS)) expect(contrastOf(legibleInk(tag, words, face, 4.5), face)).toBeGreaterThanOrEqual(4.5);
     });
+});
 
-    it('keeps the marks that carry their own ground readable there', () => {
-        // The die cube and the gold corners are ringed dark; the rarity word and an upgrade's number sit on black.
-        for (const die of [HUE.dieHeart, HUE.dieBody, HUE.dieMind]) expect(contrastOf(die, HUE.badgeInk)).toBeGreaterThanOrEqual(3);
-        for (const die of [HUE.dieHeart, HUE.dieBody, HUE.dieMind]) expect(contrastOf(die, HUE.medallionBg)).toBeGreaterThanOrEqual(3);
-        for (const gold of [HUE.signGold1, HUE.signGold2, HUE.signGold3, HUE.signGold4]) expect(contrastOf(gold, HUE.black)).toBeGreaterThanOrEqual(3);
-        for (const rarity of Object.values(RARITY_COLOR)) expect(contrastOf(rarity, HUE.black)).toBeGreaterThanOrEqual(4.5);
-        expect(contrastOf(theme.gold.fill, HUE.black)).toBeGreaterThanOrEqual(4.5);
-        expect(contrastOf(HUE.markIvory, HUE.paidPill)).toBeGreaterThanOrEqual(4.5);
-        expect(contrastOf(HUE.curseInk, HUE.curseBone)).toBeGreaterThanOrEqual(4.5);
-        // The wax seal stands off the stone by its face or by its dark rim.
-        expect(Math.max(contrastOf(HUE.waxFace, face), contrastOf(HUE.waxEdge, face))).toBeGreaterThanOrEqual(3);
+/**
+ * Each mark read off the card as it is drawn in a theme: its applied colour
+ * against the ground it is applied on, so a face that stopped dressing a mark
+ * fails here.
+ */
+describe.each(THEME_ORDER)('the drawn marks on a %s card', (id) => {
+    const theme = THEMES[id];
+    const stone = theme.stone.face;
+    type Drawn = { type: unknown; props: Record<string, unknown>; findAll: (test: (n: Drawn) => boolean) => Drawn[] };
+    const within = (testID: string) => screen.getAllByTestId(testID)[0] as unknown as Drawn;
+    /** An SVG prop as drawn: a hex, or the renderer's packed ARGB number. */
+    const hex = (value: unknown): string | null => {
+        if (typeof value === 'string') return value.startsWith('#') ? value : null;
+        const payload = (value as { payload?: unknown } | null | undefined)?.payload;
+        return typeof payload === 'number' ? `#${(payload % 0x1000000).toString(16).padStart(6, '0')}` : null;
+    };
+    const painted = (node: Drawn, key: 'fill' | 'stroke'): string[] =>
+        node.findAll((n) => hex(n.props[key]) !== null).map((n) => hex(n.props[key])!);
+
+    function drawMarks(mode: 'words' | 'glyphs', large: boolean) {
+        forceSlate(id);
+        const [card] = rewardCardVMs([FOIL]);
+        const line = card!.face.paidLine;
+        const word = /[A-Z]{3,}/.exec(line)!;
+        const settings = createSettingsStore({ storage: NO_STORAGE, initial: { cardText: mode } });
+        const face = large ? FACES[3]! : FACES[2]!;
+        render(withAllProviders(
+            <CombatCardFace card={card!} width={face.width} height={face.height} large={large} struck={{ start: word.index, end: word.index + word[0].length }} />,
+            { settings },
+        ).tree);
+    }
+
+    it('the struck cost, the die cube and the gold corners', () => {
+        drawMarks('words', false);
+        const struck = flat(screen.getAllByTestId('combat-card-face-struck')[0]!);
+        expect(contrastOf(String(struck.color), stone)).toBeGreaterThanOrEqual(4.5);
+        // The cube stands inside a dark ring, and reads against it.
+        const ring = within('stance-cube-edge').props as { stroke?: unknown; fill?: unknown };
+        expect(hex(ring.stroke)).toBe(HUE.badgeInk);
+        const faces = painted(within('combat-card-face-cube'), 'fill');
+        expect(faces.length).toBeGreaterThan(0);
+        expect(Math.max(...faces.map((c) => contrastOf(c, HUE.badgeInk)))).toBeGreaterThanOrEqual(3);
+        // Every gold corner is lined in black.
+        for (const edge of screen.getAllByTestId('combat-card-face-gold-edge')) {
+            const strokes = painted(edge as unknown as Drawn, 'stroke');
+            expect(strokes.length).toBeGreaterThan(0);
+            expect(new Set(strokes)).toEqual(new Set([HUE.black]));
+        }
     });
+
+    it('every keyword glyph, in the ink it is drawn with', () => {
+        drawMarks('glyphs', false);
+        const glyphs = screen.getAllByTestId('combat-card-face-glyph') as unknown as Drawn[];
+        expect(glyphs.length).toBeGreaterThan(0);
+        for (const glyph of glyphs) {
+            const inks = glyph.findAll((n) => typeof n.props.color === 'string').map((n) => String(n.props.color));
+            expect(inks.length).toBeGreaterThan(0);
+            for (const ink of inks) expect(contrastOf(ink, stone)).toBeGreaterThanOrEqual(3);
+        }
+    });
+
+    it('the rarity word, on its black chip', () => {
+        drawMarks('words', true);
+        const word = flat(screen.getByTestId('combat-card-face-rarity'));
+        expect(word.backgroundColor).toBe(HUE.black);
+        expect(contrastOf(String(word.color), String(word.backgroundColor))).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it('the ledger tag of every keyword', () => {
+        forceSlate(id);
+        const tags = Object.keys(KEYWORD_TAG_COLORS);
+        render(<CardKeywordLedger keywords={tags.map((name) => ({ name, def: 'A rule.' }))} typeTagFor={(i) => tags[i]!} />);
+        for (const node of screen.getAllByTestId('card-keyword-tag')) expect(contrastOf(String(flat(node).color), stone)).toBeGreaterThanOrEqual(4.5);
+    });
+
+    it('the wax seal and its number', () => {
+        forceSlate(id);
+        const lane = CARD_LANES[0]!;
+        render(<LaneSeal laneId={lane.id} size={32} count={2} />);
+        const wax = painted(screen.getByTestId(`lane-seal-press-${lane.id}`) as unknown as Drawn, 'stroke');
+        const fill = painted(screen.getByTestId(`lane-seal-press-${lane.id}`) as unknown as Drawn, 'fill');
+        // The wax stands off the stone by its face or by its dark rim.
+        expect(Math.max(...[...wax, ...fill].map((c) => contrastOf(c, stone)))).toBeGreaterThanOrEqual(3);
+        const number = flat(screen.getByText('2'));
+        expect(contrastOf(String(number.color), String(flat(screen.getByTestId(`lane-count-${lane.id}`)).backgroundColor))).toBeGreaterThanOrEqual(4.5);
+    });
+});
+
+it.each(THEME_ORDER)('prints a zero seal count dimmer than a real one on %s, and still readable', (id) => {
+    forceSlate(id);
+    const lane = CARD_LANES[0]!;
+    render(<><LaneSeal laneId={lane.id} size={32} count={0} /><LaneSeal laneId={lane.id} size={32} count={3} /></>);
+    const zero = String(flat(screen.getByText('0')).color);
+    expect(zero).not.toBe(flat(screen.getByText('3')).color);
+    expect(contrastOf(zero, THEMES[id].ground.other)).toBeGreaterThanOrEqual(4.5);
 });
 
 describe('around the card', () => {

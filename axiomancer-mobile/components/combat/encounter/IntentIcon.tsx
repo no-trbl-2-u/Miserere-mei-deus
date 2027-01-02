@@ -23,6 +23,7 @@ import {
 } from '@/state/presenters/combat-encounter.engine';
 import { INTENT_SLIP_COPY } from '@/state/presenters/intent-slip.copy';
 import { SIGN_SIZE } from './telegraph-place';
+import { BARE, MarkerArt, NO_SHADOW, Stone, onGroundInk, onStoneInk, useFightSlate } from './SlateFightParts';
 
 /** One a11y sentence for a fork: condition + both outcomes (+ taken). */
 function branchA11y(branch: NonNullable<CombatIntentVM['branch']>): string {
@@ -39,7 +40,10 @@ export function IntentIcon({ intent, onPress, open = false }: {
 }) {
     const styles = useStyles();
     // The badge's look is the place's, never hard-coded here.
-    const brass = lookOf('S-03') === 'brass';
+    const slate = useFightSlate();
+    const brass = !slate && lookOf('S-03') === 'brass';
+    // The kind's colour, kept as far as it reads on the stone.
+    const stoneInk = slate ? onStoneInk(slate, intent.color, 3) : null;
     // A `phases` foe's five kinds draw as one large icon with no name, pill or
     // number (phase EN2b). The label names the kind only, so a DANGER the
     // player has not seen is not spoiled for a screen reader either.
@@ -54,8 +58,9 @@ export function IntentIcon({ intent, onPress, open = false }: {
                 accessibilityHint={INTENT_SLIP_COPY.signHint}
                 onPress={onPress}
             >
-                <View testID="combat-intent-disc" style={[styles.bigDisc, { borderColor: intent.color, backgroundColor: `${intent.color}2e` }]}>
-                    <Text style={[styles.bigIcon, { color: intent.color, textShadowColor: intent.color }]} testID="combat-intent-icon">{intent.icon}</Text>
+                <View testID="combat-intent-disc" style={[styles.bigDisc, { borderColor: intent.color, backgroundColor: `${intent.color}2e` }, slate && BARE]}>
+                    {slate ? <MarkerArt marker={slate.markers.plain} testID="slate-intent-sign" /> : null}
+                    <Text style={[styles.bigIcon, { color: intent.color, textShadowColor: intent.color }, stoneInk !== null && [NO_SHADOW, { color: stoneInk }]]} testID="combat-intent-icon">{intent.icon}</Text>
                 </View>
             </Pressable>
         );
@@ -93,17 +98,19 @@ export function IntentIcon({ intent, onPress, open = false }: {
             accessibilityLabel={a11y}
         >
             <View
-                style={[styles.disc, brass ? styles.discBare : { borderColor: intent.color, backgroundColor: `${intent.color}2e` }]}
+                style={[styles.disc, brass ? styles.discBare : { borderColor: intent.color, backgroundColor: `${intent.color}2e` }, slate && BARE]}
                 testID="combat-intent-ring"
             >
                 {/* The ring carries the threat's kind, not decoration: oxblood
                   * for a hit, brass for a guard or a buff — today's colour
                   * split, in the kit's two rings (T, 2026-11-06). */}
                 {brass ? <KitBackdrop piece={intent.damage > 0 ? 'combat-intent-oxblood' : 'combat-intent-brass'} /> : null}
-                <Text style={[styles.icon, { color: intent.color, textShadowColor: intent.color }]}>{intent.icon}</Text>
+                {slate ? <MarkerArt marker={slate.markers.plain} testID="slate-intent-disc" /> : null}
+                <Text style={[styles.icon, { color: intent.color, textShadowColor: intent.color }, stoneInk !== null && [NO_SHADOW, { color: stoneInk }]]}>{intent.icon}</Text>
             </View>
             {(intent.damage > 0 || intent.debuffs || intent.branch) && (
-                <View style={[styles.pill, brass ? styles.pillBare : null]}>
+                <View style={[styles.pill, brass ? styles.pillBare : null, slate && BARE]}>
+                    {slate ? <Stone scale={0.07} testID="slate-intent-pill" /> : null}
                     {/* 0.12 keeps the plate's end ornaments inside the pill's
                       * own 5pt side padding, so the art fits the box rather
                       * than the box growing to fit the art. */}
@@ -112,21 +119,21 @@ export function IntentIcon({ intent, onPress, open = false }: {
                       * the number is damage it will deal to the player. ♥ means
                       * only the player's VITAE; a minus means something is
                       * coming off it. */}
-                    {intent.damage > 0 && <Text style={[styles.pillText, { color: intent.color }]} allowFontScaling={false}>−{hit}</Text>}
-                    {intent.debuffs && <Text style={styles.debuffMark} allowFontScaling={false}>☠</Text>}
+                    {intent.damage > 0 && <Text style={[styles.pillText, { color: stoneInk ?? intent.color }]} allowFontScaling={false}>−{hit}</Text>}
+                    {intent.debuffs && <Text style={[styles.debuffMark, slate && { color: onStoneInk(slate, HUE.tickPurple) }]} allowFontScaling={false}>☠</Text>}
                     {/* The fork glyph marks a committed branch phase */}
-                    {intent.branch && <Text style={[styles.pillText, { color: intent.color }]} allowFontScaling={false}>⑂</Text>}
+                    {intent.branch && <Text style={[styles.pillText, { color: stoneInk ?? intent.color }]} allowFontScaling={false}>⑂</Text>}
                 </View>
             )}
             {blizzardLine ? (
-                <Text style={[styles.wallMathBlizzard, { color: INTENT_BLIZZARD_COLOR }]} testID="combat-intent-blizzard" allowFontScaling={false}>
+                <Text style={[styles.wallMathBlizzard, { color: slate ? onGroundInk(slate, INTENT_BLIZZARD_COLOR) : INTENT_BLIZZARD_COLOR }]} testID="combat-intent-blizzard" allowFontScaling={false}>
                     {blizzardLine}
                 </Text>
             ) : null}
             {willDeny ? (
-                <Text style={styles.wallMathDenied} testID="combat-intent-wallmath" allowFontScaling={false}>DENIED</Text>
+                <Text style={[styles.wallMathDenied, slate && { color: slate.inks.ground.words }]} testID="combat-intent-wallmath" allowFontScaling={false}>DENIED</Text>
             ) : intent.damage > 0 && netDamage !== hit ? (
-                <Text style={styles.wallMathNet} testID="combat-intent-wallmath" allowFontScaling={false}>→{netDamage}</Text>
+                <Text style={[styles.wallMathNet, slate && { color: slate.inks.ground.words }]} testID="combat-intent-wallmath" allowFontScaling={false}>→{netDamage}</Text>
             ) : null}
         </View>
     );
