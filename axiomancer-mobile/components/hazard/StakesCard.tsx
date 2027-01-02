@@ -14,7 +14,11 @@ import { PLACE_PIECES, lookOf } from '@/components/experience/looks';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
+import { SlateYes, SlatePanel } from '@/components/slate';
+import { contrastOf } from '@/theme/palette';
+
 import { TYPE_INK } from './palette';
+import { useHazardSlate } from './slate';
 import { RoadLampIcon, RoadStepIcon } from './road/RoadPieces';
 
 /** The vellum panel the stakes card wears (H-01). */
@@ -27,48 +31,72 @@ const PICTURE_INK = WANTS_KIT ? { step: TYPE_INK.force, lamp: TYPE_INK.escape } 
 export function StakesCard({ stakes, onFace }: { stakes: HazardStakesVM; onFace: () => void }) {
     const AXM = usePalette();
     const styles = useStyles();
-    return (
-        <View style={styles.root} testID="hazard-stakes">
-            <ScrollView contentContainerStyle={styles.scroll}>
-                <KitSurface
-                    wear={WANTS_KIT}
-                    piece={PANEL}
-                    style={[styles.card, WANTS_KIT ? styles.cardKit : [styles.cardPlain, { borderColor: AXM.blood }]]}
-                >
-                    <Text style={[styles.place, WANTS_KIT && styles.placeKit]} testID="hazard-stakes-place">{stakes.place}</Text>
-                    {stakes.storyLine ? (
-                        <Text style={[styles.story, WANTS_KIT && styles.valueKit]} testID="hazard-node-line">{stakes.storyLine}</Text>
-                    ) : null}
-                    {stakes.goalLine ? (
-                        <View style={styles.goal} accessible accessibilityLabel={stakes.goalLine} testID="hazard-stakes-goal">
-                            {stakes.goalParts.map((part) => (
-                                <View key={part.text} style={styles.goalPart}>
-                                    {part.picture === 'step' ? <RoadStepIcon size={GOAL_PICTURE} color={PICTURE_INK.step} /> : null}
-                                    {part.picture === 'lamp' ? <RoadLampIcon size={GOAL_PICTURE} color={PICTURE_INK.lamp} /> : null}
-                                    <Text style={[styles.value, WANTS_KIT && styles.valueKit]}>{part.text}</Text>
-                                </View>
-                            ))}
+    const sl = useHazardSlate();
+    // The step and the lamp keep one of their two drawn colourings, whichever reads better on the stone.
+    const pick = (road: string, card: string) => (contrastOf(road, sl.theme.stone.face) >= contrastOf(card, sl.theme.stone.face) ? road : card);
+    const ink = sl.on ? { step: pick(HUE.roadStep, TYPE_INK.force), lamp: pick(HUE.roadLamp, TYPE_INK.escape) } : PICTURE_INK;
+    const words = sl.on ? { color: sl.stone.words } : null;
+    const kit = WANTS_KIT && !sl.on;
+    const body = (
+        <>
+            <Text style={[styles.place, kit && styles.placeKit, sl.on && { color: sl.stone.title }]} testID="hazard-stakes-place">{stakes.place}</Text>
+            {stakes.storyLine ? (
+                <Text style={[styles.story, kit && styles.valueKit, words]} testID="hazard-node-line">{stakes.storyLine}</Text>
+            ) : null}
+            {stakes.goalLine ? (
+                <View style={styles.goal} accessible accessibilityLabel={stakes.goalLine} testID="hazard-stakes-goal">
+                    {stakes.goalParts.map((part) => (
+                        <View key={part.text} style={styles.goalPart}>
+                            {part.picture === 'step' ? <RoadStepIcon size={GOAL_PICTURE} color={ink.step} /> : null}
+                            {part.picture === 'lamp' ? <RoadLampIcon size={GOAL_PICTURE} color={ink.lamp} /> : null}
+                            <Text style={[styles.value, kit && styles.valueKit, words]}>{part.text}</Text>
                         </View>
-                    ) : null}
-                    {stakes.timeLine ? (
-                        <Text style={[styles.value, WANTS_KIT && styles.valueKit]} testID="hazard-stakes-time">{stakes.timeLine}</Text>
-                    ) : null}
-                    {stakes.rulesLines?.map((line) => (
-                        <Text key={line.id} style={[styles.rules, WANTS_KIT && styles.valueKit]} testID={`hazard-stakes-${line.id}`}>{line.text}</Text>
                     ))}
-                    {stakes.unlockLine ? (
-                        <Text style={[styles.rules, WANTS_KIT && styles.valueKit]} testID="hazard-puzzle-unlocks">{stakes.unlockLine}</Text>
-                    ) : null}
-                </KitSurface>
-                <Pressable
-                    accessibilityRole="button"
-                    accessibilityLabel={stakes.cta}
-                    testID="hazard-stakes-face"
-                    onPress={onFace}
-                    style={[styles.cta, { borderColor: AXM.parchment }]}
-                >
-                    <Text style={[styles.ctaText, { color: AXM.parchment }]}>{stakes.cta.toUpperCase()} {'›'}</Text>
-                </Pressable>
+                </View>
+            ) : null}
+            {stakes.timeLine ? (
+                <Text style={[styles.value, kit && styles.valueKit, words]} testID="hazard-stakes-time">{stakes.timeLine}</Text>
+            ) : null}
+            {stakes.rulesLines?.map((line) => (
+                <Text key={line.id} style={[styles.rules, kit && styles.valueKit, words]} testID={`hazard-stakes-${line.id}`}>{line.text}</Text>
+            ))}
+            {stakes.unlockLine ? (
+                <Text style={[styles.rules, kit && styles.valueKit, words]} testID="hazard-puzzle-unlocks">{stakes.unlockLine}</Text>
+            ) : null}
+        </>
+    );
+    return (
+        <View style={[styles.root, sl.on && { backgroundColor: sl.floor }]} testID="hazard-stakes">
+            <ScrollView contentContainerStyle={styles.scroll}>
+                {sl.on ? (
+                    <SlatePanel style={styles.card} testID="hazard-stakes-stone">{body}</SlatePanel>
+                ) : (
+                    <KitSurface
+                        wear={WANTS_KIT}
+                        piece={PANEL}
+                        style={[styles.card, WANTS_KIT ? styles.cardKit : [styles.cardPlain, { borderColor: AXM.blood }]]}
+                    >
+                        {body}
+                    </KitSurface>
+                )}
+                {sl.on ? (
+                    <SlateYes
+                        label={`${stakes.cta.toUpperCase()} ›`}
+                        accessibilityLabel={stakes.cta}
+                        onPress={onFace}
+                        testID="hazard-stakes-face"
+                    />
+                ) : (
+                    <Pressable
+                        accessibilityRole="button"
+                        accessibilityLabel={stakes.cta}
+                        testID="hazard-stakes-face"
+                        onPress={onFace}
+                        style={[styles.cta, { borderColor: AXM.parchment }]}
+                    >
+                        <Text style={[styles.ctaText, { color: AXM.parchment }]}>{stakes.cta.toUpperCase()} {'›'}</Text>
+                    </Pressable>
+                )}
             </ScrollView>
         </View>
     );

@@ -32,7 +32,10 @@ import { a11yLines, dismissA11y } from '@/state/presenters/a11y-labels';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
+import { SlatePiece, SlateYes } from '@/components/slate';
+
 import { HazardCard } from './HazardCard';
+import { LARGE, useHazardSlate } from './slate';
 import { HazardDie } from './HazardDie';
 import { HazardStatKey } from './HazardStatKey';
 import { LedgerMark, ProgGlyph } from './glyphs';
@@ -97,6 +100,9 @@ export function DiceRollOverlay({
 }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const sl = useHazardSlate();
+    const words = sl.on ? { color: sl.ground.words } : null;
+    const badge = routeAccent(AXM)[routeKey];
     useEffect(() => {
         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined);
         const t = setTimeout(onDone, DICE_ROLL_OVERLAY_MS);
@@ -104,18 +110,18 @@ export function DiceRollOverlay({
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
     return (
-        <Animated.View entering={FadeIn.duration(160)} style={styles.rollRoot} testID="hazard-dice-roll">
+        <Animated.View entering={FadeIn.duration(160)} style={[styles.rollRoot, sl.on && { backgroundColor: sl.floor }]} testID="hazard-dice-roll">
             <View style={{ alignItems: 'center', paddingTop: 70 }}>
-                <Text style={[styles.rollBadge, { backgroundColor: routeAccent(AXM)[routeKey] }]}>{routeLabel}</Text>
-                <Text style={styles.rollTitle}>CASTING THE DICE</Text>
-                <Text style={styles.rollSub}>— fate clatters on cold stone. this cast must last.</Text>
+                <Text style={[styles.rollBadge, sl.on ? { backgroundColor: sl.theme.bars.track, color: sl.read(badge, 'track') } : { backgroundColor: badge }]}>{routeLabel}</Text>
+                <Text style={[styles.rollTitle, sl.on && { color: sl.ground.title }]}>CASTING THE DICE</Text>
+                <Text style={[styles.rollSub, words]}>— fate clatters on cold stone. this cast must last.</Text>
             </View>
             <View style={styles.rollDice}>
                 {dice.map((d, i) => (
                     <TumblingDie key={d.id} die={d} index={i} />
                 ))}
             </View>
-            <Text style={styles.rollFooter}>⬡ ⬡ ⬡ ⬡ &nbsp; SETTLING…</Text>
+            <Text style={[styles.rollFooter, words]}>⬡ ⬡ ⬡ ⬡ &nbsp; SETTLING…</Text>
         </Animated.View>
     );
 }
@@ -161,9 +167,12 @@ export function ResolveFlashOverlay({
 }) {
     const AXM = usePalette();
     const styles = useStyles();
+    const sl = useHazardSlate();
+    const blood = sl.on ? sl.read(AXM.blood, 'ground', LARGE) : AXM.blood;
+    const words = sl.on ? { color: sl.ground.words } : null;
     return (
         <Pressable
-            style={styles.flashRoot}
+            style={[styles.flashRoot, sl.on && { backgroundColor: `${sl.floor}f2` }]}
             onPress={onDone}
             testID="hazard-resolve-flash"
             accessibilityRole="button"
@@ -175,38 +184,40 @@ export function ResolveFlashOverlay({
                 'TAP TO CONTINUE',
             )}
         >
-            <Text style={styles.flashEyebrow}>
+            <Text style={[styles.flashEyebrow, words]}>
                 ROUND {flash.roundRoman} {flash.cleared ? '— CLEARED' : '— FAILED'}
             </Text>
             <View style={{ marginVertical: 14 }}>
                 <Stamp cleared={flash.cleared} />
             </View>
-            <Text style={[styles.flashVerdict, { color: flash.cleared ? AXM.parchment : AXM.blood }]}>
+            <Text style={[styles.flashVerdict, { color: flash.cleared ? (sl.on ? sl.ground.title : AXM.parchment) : blood }]}>
                 {flash.verdict}
             </Text>
             <View style={styles.flashStats}>
                 {flash.stats.map((stat) => {
-                    const accent = TYPE_ACCENT[stat.key];
+                    const accent = sl.on ? sl.read(TYPE_ACCENT[stat.key]) : TYPE_ACCENT[stat.key];
+                    const value = sl.on ? (stat.ok ? sl.stone.words : sl.read(AXM.blood)) : stat.ok ? AXM.parchment : AXM.blood;
                     return (
-                        <View key={stat.key} style={[styles.flashStat, { borderColor: stat.ok ? accent : AXM.blood }]}>
+                        <View key={stat.key} style={[styles.flashStat, sl.on ? styles.bare : { borderColor: stat.ok ? accent : AXM.blood }]}>
+                            {sl.on ? <SlatePiece piece="k2-tag" testID={`hazard-flash-stone-${stat.key}`} /> : null}
                             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 4 }}>
                                 <ProgGlyph kind={stat.key} size={13} color={accent} />
                                 <Text style={[styles.flashStatLabel, { color: accent }]}>{stat.label}</Text>
                             </View>
-                            <Text style={[styles.flashStatValue, { color: stat.ok ? AXM.parchment : AXM.blood }]}>
+                            <Text style={[styles.flashStatValue, { color: value }]}>
                                 {stat.got}
-                                <Text style={styles.flashStatNeed}> / {stat.need}</Text> {stat.ok ? '✓' : '✕'}
+                                <Text style={[styles.flashStatNeed, sl.on && { color: sl.stone.quiet }]}> / {stat.need}</Text> {stat.ok ? '✓' : '✕'}
                             </Text>
                         </View>
                     );
                 })}
             </View>
             {flash.carryNote !== null && (
-                <Animated.Text entering={FadeIn.delay(500)} style={styles.flashCarry}>
+                <Animated.Text entering={FadeIn.delay(500)} style={[styles.flashCarry, words]}>
                     ⟜ {flash.carryNote}
                 </Animated.Text>
             )}
-            <Text style={styles.tapToContinue}>TAP TO CONTINUE</Text>
+            <Text style={[styles.tapToContinue, words]}>TAP TO CONTINUE</Text>
         </Pressable>
     );
 }
@@ -224,8 +235,12 @@ export function OutcomeOverlay({
 }) {
     const AXM = usePalette();
     const styles = useStyles();
-    const color =
-        outcome.tier === 'perfect' ? HZ.gold : outcome.tier === 'complete' ? AXM.parchment : AXM.blood;
+    const sl = useHazardSlate();
+    const words = sl.on ? { color: sl.ground.words } : null;
+    // Gold is for the button in slate, so a clear wears the title ink.
+    const color = sl.on
+        ? (outcome.tier === 'failure' ? sl.read(AXM.blood, 'ground', LARGE) : sl.ground.title)
+        : outcome.tier === 'perfect' ? HZ.gold : outcome.tier === 'complete' ? AXM.parchment : AXM.blood;
     useEffect(() => {
         Haptics.notificationAsync(
             outcome.tier === 'failure'
@@ -234,7 +249,7 @@ export function OutcomeOverlay({
         ).catch(() => undefined);
     }, [outcome.tier]);
     return (
-        <Animated.View entering={FadeIn.duration(260)} style={styles.outcomeRoot} testID="hazard-outcome">
+        <Animated.View entering={FadeIn.duration(260)} style={[styles.outcomeRoot, sl.on && { backgroundColor: sl.floor }]} testID="hazard-outcome">
             <View style={{ flexDirection: 'row', gap: 16, marginBottom: 20 }}>
                 {outcome.marks.map((m, i) => (
                     <Animated.View key={i} entering={FadeIn.delay(150 + i * 180).duration(220)}>
@@ -248,22 +263,26 @@ export function OutcomeOverlay({
             >
                 {outcome.word}
             </Animated.Text>
-            <Animated.Text entering={FadeIn.delay(800)} style={styles.outcomeSub}>
+            <Animated.Text entering={FadeIn.delay(800)} style={[styles.outcomeSub, words]}>
                 {outcome.sub}
             </Animated.Text>
-            <Animated.Text entering={FadeIn.delay(950)} style={styles.outcomeLine}>
+            <Animated.Text entering={FadeIn.delay(950)} style={[styles.outcomeLine, words]}>
                 {outcome.line}
             </Animated.Text>
             <Animated.View entering={FadeIn.delay(1100)}>
-                <Pressable
-                    onPress={onContinue}
-                    accessibilityRole="button"
-                    accessibilityLabel={outcome.ctaLabel}
-                    testID="hazard-outcome-continue"
-                    style={[styles.outcomeCta, { borderColor: color }]}
-                >
-                    <Text style={[styles.outcomeCtaText, { color }]}>{outcome.ctaLabel}</Text>
-                </Pressable>
+                {sl.on ? (
+                    <SlateYes label={outcome.ctaLabel} onPress={onContinue} style={styles.outcomeYes} testID="hazard-outcome-continue" />
+                ) : (
+                    <Pressable
+                        onPress={onContinue}
+                        accessibilityRole="button"
+                        accessibilityLabel={outcome.ctaLabel}
+                        testID="hazard-outcome-continue"
+                        style={[styles.outcomeCta, { borderColor: color }]}
+                    >
+                        <Text style={[styles.outcomeCtaText, { color }]}>{outcome.ctaLabel}</Text>
+                    </Pressable>
+                )}
             </Animated.View>
         </Animated.View>
     );
@@ -283,9 +302,10 @@ export function OutcomeOverlay({
  */
 export function CardDetailOverlay({ card, onClose }: { card: HazardCardVM; onClose: () => void }) {
     const styles = useStyles();
+    const sl = useHazardSlate();
     return (
         <Pressable
-            style={styles.detailRoot}
+            style={[styles.detailRoot, sl.on && { backgroundColor: `${sl.floor}f5` }]}
             onPress={onClose}
             testID="hazard-card-detail"
             accessibilityRole="button"
@@ -321,12 +341,14 @@ export function CardDetailOverlay({ card, onClose }: { card: HazardCardVM; onClo
                     </View>
                 </Pressable>
             </ScrollView>
-            <Text style={[styles.tapToContinue, { paddingBottom: 12 }]}>TAP ANYWHERE TO CLOSE</Text>
+            <Text style={[styles.tapToContinue, { paddingBottom: 12 }, sl.on && { color: sl.ground.words }]}>TAP ANYWHERE TO CLOSE</Text>
         </Pressable>
     );
 }
 
 const useStyles = makeStyles((AXM) => ({
+    bare: { borderColor: 'transparent', backgroundColor: 'transparent' },
+    outcomeYes: { marginTop: 30, minWidth: 180 },
     rollRoot: { ...StyleSheet.absoluteFillObject, zIndex: 55, backgroundColor: HUE.rollBg, alignItems: 'center' },
     rollBadge: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 17, color: AXM.bg, paddingHorizontal: 12, paddingVertical: 3, overflow: 'hidden' },
     rollTitle: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 31, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing, marginTop: 14 },
