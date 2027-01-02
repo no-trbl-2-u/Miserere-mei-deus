@@ -383,7 +383,8 @@ export function CombatRewardsOverlay({
                         testID="combat-reward-confirm"
                         accessibilityLabel={SPOILS_TAKE_A11Y}
                         style={styles.groundBtn}
-                        labelSize={GROUND_BTN_LABEL_SIZE}
+                        // The gold block keeps its own size, beside words it can match.
+                        labelSize={slate ? undefined : GROUND_BTN_LABEL_SIZE}
                     />
                 </View>
                 {upgradeRow && (
