@@ -718,7 +718,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/DebugTriggerEncounter.test.tsx, axiomancer-mobile/components/__tests__/EventGate.test.tsx, axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugTriggerEncounter.test.tsx, axiomancer-mobile/components/__tests__/EventGate.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -892,7 +892,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/devart-slate.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx, axiomancer-mobile/components/slate/__tests__/kit.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/devart-slate.screen.test.tsx, axiomancer-mobile/components/__tests__/DebugRunControls.test.tsx"
       },
       "needsPitch": {
         "value": true,
@@ -1095,7 +1095,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/dialogue.screen.test.tsx, axiomancer-mobile/state/dev/__tests__/story-catalog.test.ts, axiomancer-mobile/state/e2e/option-description-size.S5-talk-C17.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/dialogue.screen.test.tsx, axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/state/dev/__tests__/story-catalog.test.ts, ..."
       },
       "needsPitch": {
         "value": false,
@@ -1327,7 +1327,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts, axiomancer-mobile/components/__tests__/QuestGate.test.tsx, axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/assets/images/givers/__tests__/givers.test.ts, axiomancer-mobile/components/__tests__/QuestGate.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -1356,7 +1356,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/RestGate.test.tsx, axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/components/__tests__/RestGate.test.tsx, axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -1443,7 +1443,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/story.screen.test.tsx"
+        "source": "axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/app/__tests__/story.screen.test.tsx"
       },
       "needsPitch": {
         "value": false,
@@ -1472,7 +1472,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/travel.screen.test.tsx, axiomancer-mobile/assets/images/travel/__tests__/travel-scenes.test.ts, axiomancer-mobile/components/__tests__/SessionBackGuard.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/slate-people.screen.test.tsx, axiomancer-mobile/app/__tests__/travel.screen.test.tsx, axiomancer-mobile/assets/images/travel/__tests__/travel-scenes.test.ts, ..."
       },
       "needsPitch": {
         "value": false,
@@ -9986,6 +9986,12 @@
       "from": "route:story",
       "to": "area:Log",
       "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:story",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/theme/slate.tsx"
     },
     {
       "kind": "coupling",

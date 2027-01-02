@@ -8,8 +8,10 @@
 import React from 'react';
 import { View } from 'react-native';
 
+import { useSlateInk } from '@/components/people/SlateScene';
 import type { QuestBeadVM } from '@/state/presenters/quest.engine';
 import { makeStyles } from '@/theme/runtime';
+import { useGround, useTheme } from '@/theme/slate';
 
 export interface QuestBeadsProps {
     beads: readonly QuestBeadVM[];
@@ -17,6 +19,10 @@ export interface QuestBeadsProps {
 
 export function QuestBeads({ beads }: QuestBeadsProps) {
     const styles = useStyles();
+    // In slate gold is "you are here" alone: a finished bead takes the words' ink.
+    const ink = useSlateInk()?.ground;
+    const ground = useGround('people');
+    const { gold } = useTheme();
     if (beads.length === 0) return null;
     const current = beads.find(b => b.state === 'current')?.step ?? 1;
     return (
@@ -27,7 +33,7 @@ export function QuestBeads({ beads }: QuestBeadsProps) {
             accessibilityLabel={`Step ${current} of ${beads.length}`}
             testID="quest-beads"
         >
-            <View style={styles.line} />
+            <View style={[styles.line, ink && { backgroundColor: ink.quiet.color }]} />
             {beads.map(b => (
                 <View key={b.step} style={styles.slot}>
                     <View
@@ -35,6 +41,7 @@ export function QuestBeads({ beads }: QuestBeadsProps) {
                             styles.bead,
                             b.done && styles.beadDone,
                             b.state === 'current' && styles.beadCurrent,
+                            ink && { backgroundColor: b.done ? ink.words.color : ground, borderColor: b.state === 'current' ? gold.fill : b.done ? ink.words.color : ink.quiet.color },
                         ]}
                         testID={`quest-bead-${b.step}-${b.state}${b.done ? '-done' : ''}`}
                     />
