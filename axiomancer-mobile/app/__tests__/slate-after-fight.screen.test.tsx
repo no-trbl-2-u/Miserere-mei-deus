@@ -228,6 +228,20 @@ describe('the routes after a fight, slate on', () => {
         expect(gold()).toEqual(['item-reward-equip']);
         expect(rows()).toEqual(['item-reward-confirm']);
     });
+
+    it('item reward with nothing to wear: the satchel button is the gold one', () => {
+        const store = createAppStore({ adapter: createMemoryAdapter() });
+        store.setState({
+            itemReward: {
+                queue: [{ source: null, settleFlags: [], item: { id: 'slate-keepsake', name: 'Keepsake', description: 'Kept.', category: 'quest-item' } }],
+            },
+        } as never);
+        inStore(<ItemRewardScreen />, store);
+        expectSlate();
+        expect(screen.queryByTestId('item-reward-equip')).toBeNull();
+        expect(gold()).toEqual(['item-reward-confirm']);
+        expect(rows()).toEqual([]);
+    });
 });
 
 const LEVEL = {
@@ -294,6 +308,8 @@ describe('level up, slate on', () => {
             }
         }
         expect(gold()).toEqual(['levelup-modal-commit']);
+        expect(flat(screen.getByTestId('levelup-modal-binder').props.style).borderBottomColor).toBe(THEME.inks.ground.line);
+        expect(flat(screen.getByTestId('levelup-modal-foot').props.style).borderTopColor).toBe(THEME.inks.ground.line);
         expect(screen.queryByTestId('levelup-modal-row-body-lit')).toBeNull();
         fireEvent.press(screen.getByTestId('levelup-modal-inc-body'));
         expect(flat(screen.getByTestId('levelup-modal-row-body-lit', { includeHiddenElements: true }).props.style).backgroundColor).toBe(THEME.gold.fill);

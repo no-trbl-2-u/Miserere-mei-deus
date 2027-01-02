@@ -178,7 +178,8 @@ export function LevelUpModal({
     const words = slate && { color: slate.ground.words };
     const quiet = slate && { color: slate.ground.quiet };
     const onStone = slate && { color: slate.stone.words };
-    const rule = slate && { borderColor: slate.ground.line };
+    // Each edge by its own name: the sheet's styles set these, and they beat `borderColor`.
+    const rule = slate && { borderTopColor: slate.ground.line, borderBottomColor: slate.ground.line };
 
     return (
         <View
