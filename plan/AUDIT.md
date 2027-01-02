@@ -76,6 +76,27 @@
 
 ## Pending
 
+### [ ] [debt] `CombatBoard.tsx:2570`: On stone `stoneCard` sets `borderWidth: 0` and `ledgerInk` ignores the armed accent, so a staged… (PR #2628 review, 2027-01-02)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2628 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2628#issuecomment-8300323356). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:2570`: [a2:seams] On stone `stoneCard` sets `borderWidth: 0` and `ledgerInk` ignores the armed accent, so a staged card loses its armed ring and tint; only the shadow is left, and no test covers it (tests run with slate off).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatCardFace.slate.test.tsx:123`: The "own ground" test runs `contrastOf` on unchanged HUE and RARITY_COLOR constants and renders… (PR #2628 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2628 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2628#issuecomment-8300323356). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCardFace.slate.test.tsx:123`: [tests] The "own ground" test runs `contrastOf` on unchanged HUE and RARITY_COLOR constants and renders nothing; it passes even if the dark edges or black grounds were dropped.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatCardFace.slate.test.tsx:118`: "Readable on all five stones" is checked by `legibleInk` maths on constants, not on rendered… (PR #2628 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2628 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2628#issuecomment-8300323356). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCardFace.slate.test.tsx:118`: [tests] "Readable on all five stones" is checked by `legibleInk` maths on constants, not on rendered glyphs, tags, struck costs or seals per theme.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `altarpiece.test.ts:71`: `expect(SLATE_DOCK_ROOM).toBe(SLATE_BAR_HEIGHT)` compares two constants and passes on the parent… (PR #2623 review, 2027-01-02)
 - category: tests
 - impact: 5
