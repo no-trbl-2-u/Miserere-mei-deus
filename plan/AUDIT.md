@@ -76,6 +76,13 @@
 
 ## Pending
 
+### [ ] [tests] `levelUpLayout.test.ts:26`: `stacked` rebuilds the production sum from the same `textRows`, so an under-counted row still… (PR #2627 review, 2027-01-02)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2627 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2627#issuecomment-8299841134). `axiomancer-mobile/components/levelup/__tests__/levelUpLayout.test.ts:26`: [tests] `stacked` rebuilds the production sum from the same `textRows`, so an under-counted row still passes; nothing in jest measures the heights LevelUpModal applies.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `looks.ts:208`: `lookOf` returns `slate` for every place while the switch is on, but consumers do not follow… (PR #2621 review, 2027-01-01)
 - category: finding
 - impact: 5
