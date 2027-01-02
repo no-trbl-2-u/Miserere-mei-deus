@@ -328,6 +328,8 @@ export function LevelUpModal({
                             label="keep deliberating"
                             accessibilityLabel="Keep deliberating"
                             onPress={handleCancel}
+                            // Two lines of it must stand inside the foot's row at every text size.
+                            size={Math.min(18, Math.floor(195 / textScale) / 10)}
                             style={styles.deliberateStone}
                             testID="levelup-modal-deliberate"
                         />

@@ -299,6 +299,12 @@ describe('level up, slate on', () => {
         }
     });
 
+    it.each([1, 1.15, 1.3] as const)('keeps two lines of "keep deliberating" inside the foot row at text size %s', (textScale) => {
+        settingsStore.set({ textScale });
+        render(<LevelUpModal {...LEVEL} room={{ width: 360, height: 676 }} />);
+        expect(2 * (flat(screen.getByText('keep deliberating').props.style).lineHeight as number)).toBeLessThanOrEqual(48);
+    });
+
     it('draws stone arches and buttons, golds only COMMIT, and marks the arch a point went into', () => {
         render(<LevelUpModal {...LEVEL} />);
         expectSlate();
