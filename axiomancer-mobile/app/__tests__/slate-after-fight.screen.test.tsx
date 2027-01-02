@@ -69,9 +69,10 @@ function expectSlate() {
 }
 const stones = () => screen.UNSAFE_root.findAllByType(SlatePiece).length;
 /** The test ids of every gold block on the screen. */
-const gold = () => screen.UNSAFE_root.findAllByType(SlateYes).map((n) => n.props.testID as string);
-const underlined = () => screen.UNSAFE_root.findAllByType(SlateNo).map((n) => n.props.testID as string);
-const rows = () => screen.UNSAFE_root.findAllByType(SlateRow).map((n) => n.props.testID as string);
+const ids = (type: React.ElementType) => screen.UNSAFE_root.findAllByType(type).map((n: { props: { testID?: string } }) => n.props.testID);
+const gold = () => ids(SlateYes);
+const underlined = () => ids(SlateNo);
+const rows = () => ids(SlateRow);
 
 const show = (ui: React.ReactElement) => render(withAllProviders(ui).tree);
 
