@@ -197,3 +197,19 @@ describe('what slate moved out of the way', () => {
         expect(style.height).toBe(box.height + MARK_OVERHANG_LARGE);
     });
 });
+
+describe('a long gear line on its stone', () => {
+    beforeEach(() => forceSlate('slate-on-paper'));
+    afterEach(() => forceSlate(null));
+
+    it('makes the stone tall enough for the words it measures', () => {
+        const handle = createFixtureStore('wanderer-staged-village');
+        arriveFromFixture(handle);
+        mount(handle.store, <VillageShopScreen />);
+        fireEvent.press(screen.getByTestId('village-shop-toggle'));
+        const words = screen.getByTestId(/^village-equipment-.*-panel-words$/);
+        act(() => { words.props.onLayout({ nativeEvent: { layout: { height: 500 } } }); });
+        const stage = StyleSheet.flatten(screen.getByTestId('village-gear-stage').props.style) as { height: number };
+        expect(stage.height).toBe(528);
+    });
+});

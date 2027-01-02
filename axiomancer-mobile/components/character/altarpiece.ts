@@ -94,7 +94,7 @@ export interface AltarpieceLayout {
 export function altarpieceLayout({ width, height, insetTop, hasEffects, textScale = 1, slate = false }: AltarpieceRoom): AltarpieceLayout {
     // The small arches grow by what their type grows, so a large text size stays inside them.
     const grown = Math.max(0, textScale - 1);
-    const r = { ...ROWS, stats: ROWS.stats + Math.ceil(STAT_TYPE * grown) };
+    const r: Record<keyof typeof ROWS, number> = { ...ROWS, stats: ROWS.stats + Math.ceil(STAT_TYPE * grown) };
     if (slate && grown > 0) {
         r.vitae = ROWS.vitae + Math.ceil(SLATE_VITAE_TYPE * grown);
         // Larger words break the Ascend block onto a second line.

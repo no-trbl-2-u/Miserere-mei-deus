@@ -59,6 +59,9 @@ const DESC_FONT_SIZE = 14;
 
 /** The gear side's glyph, large on the chosen piece and small on a neighbour. */
 const GEAR_GLYPH_MAIN = 64;
+/** The slate gear stone's foot, and the room its words leave to its top and foot together (pt). */
+const GEAR_STONE_FOOT = 16;
+const GEAR_STONE_ROOM = 12 + GEAR_STONE_FOOT;
 const GEAR_GLYPH_PEEK = 36;
 
 /** The lane seal on the chosen card. */
@@ -83,6 +86,7 @@ export default function VillageShopScreen() {
     const [chosenSide, setChosenSide] = useState<ShopSide>('cards');
     const [cardIndex, setCardIndex] = useState(0);
     const [gearIndex, setGearIndex] = useState(0);
+    const [gearWords, setGearWords] = useState(0);
     const ink = useSlateInk();
     const slate = ink !== null;
     const { gold } = useTheme();
@@ -264,9 +268,10 @@ export default function VillageShopScreen() {
                     <ShopCarousel
                         count={gear.length}
                         index={gearAt}
+                        least={slate ? gearWords + GEAR_STONE_ROOM : 0}
                         onIndex={setGearIndex}
                         renderMain={(w, h) => (
-                            <GearBox slate={slate} width={w} height={h} testID={`village-equipment-${piece.pieceId}-panel`}>
+                            <GearBox slate={slate} width={w} height={h} testID={`village-equipment-${piece.pieceId}-panel`} onWords={setGearWords}>
                                 <ItemGlyph category="equipment" sub={piece.sub} itemId={piece.pieceId} size={GEAR_GLYPH_MAIN} ink={ink?.stone.words.color} />
                                 <Text style={[styles.gearName, ink?.stone.title]}>{piece.name}</Text>
                                 <Text style={[styles.wareDesc, ink?.stone.quiet]}>{piece.sub}</Text>
@@ -353,16 +358,24 @@ export default function VillageShopScreen() {
 }
 
 /** A weapon or armor on show: the old bordered box, or a stone in slate. */
-function GearBox({ slate, width, height, testID, children }: {
+function GearBox({ slate, width, height, testID, onWords, children }: {
     slate: boolean;
     width: number;
     height: number;
     testID?: string;
+    /** Told how tall the stone's glyph and words stand, so the stone can be made to hold them. */
+    onWords?: (height: number) => void;
     children: React.ReactNode;
 }) {
     const styles = useStyles();
     const size = { width, height };
-    if (slate) return <SlatePanel style={[styles.gearStone, size]} testID={testID}>{children}</SlatePanel>;
+    if (slate) {
+        return (
+            <SlatePanel style={[styles.gearStone, size]} testID={testID}>
+                <View style={styles.gearWords} onLayout={onWords && ((e) => onWords(Math.ceil(e.nativeEvent.layout.height)))} testID={testID && `${testID}-words`}>{children}</View>
+            </SlatePanel>
+        );
+    }
     return <View style={[styles.gearPanel, size]} testID={testID}>{children}</View>;
 }
 
@@ -393,7 +406,8 @@ const useStyles = makeStyles((AXM) => ({
     toggleStone: { flexDirection: 'row', alignItems: 'center', minHeight: 44, paddingVertical: 6, paddingHorizontal: 14 },
     toggleLine: { borderBottomWidth: 3 },
     removeStone: { marginBottom: 4 },
-    gearStone: { alignItems: 'center', justifyContent: 'center', gap: 4, paddingHorizontal: 14, paddingTop: 12, paddingBottom: 16 },
+    gearStone: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 14, paddingTop: 12, paddingBottom: GEAR_STONE_FOOT },
+    gearWords: { alignSelf: 'stretch', alignItems: 'center', gap: 4 },
     // A refused counter names its reason under it, in the inn's reason voice
     // (`/rest` `offerReason`): shown, never hidden.
     refusal: {

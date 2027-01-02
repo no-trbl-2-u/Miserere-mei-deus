@@ -193,8 +193,8 @@ describe('one gold answer on the rewards, and faces that hide their rims', () =>
         expect(chipArt()).toEqual(plain);
         fireEvent.press(screen.getByTestId('hazard-offer-strike'));
         fireEvent.press(screen.getByTestId('hazard-preview-confirm'));
-        const ring = screen.getByTestId('hazard-offer-strike').findAll((node) => {
-            const style = StyleSheet.flatten(node.props.style) as { borderColor?: string; padding?: number } | undefined;
+        const ring = screen.getByTestId('hazard-offer-strike').findAll((node: { props: { style?: unknown } }) => {
+            const style = StyleSheet.flatten(node.props.style as never) as { borderColor?: string; padding?: number } | undefined;
             return style?.padding === 6 && style.borderColor !== undefined;
         });
         expect(ring.length).toBeGreaterThan(0);
@@ -205,7 +205,7 @@ describe('one gold answer on the rewards, and faces that hide their rims', () =>
     it('veils a dead card and leaves its face solid, so its rim does not show through', () => {
         render(<HazardCard card={{ ...CARD, dead: true }} mode="play" />);
         expect(screen.getByTestId('hazard-card-dead-veil')).toBeTruthy();
-        const seeThrough = screen.root.findAll((node) => (StyleSheet.flatten(node.props.style) as { opacity?: number } | undefined)?.opacity === 0.82);
+        const seeThrough = screen.root.findAll((node: { props: { style?: unknown } }) => (StyleSheet.flatten(node.props.style as never) as { opacity?: number } | undefined)?.opacity === 0.82);
         expect(seeThrough).toHaveLength(0);
     });
 

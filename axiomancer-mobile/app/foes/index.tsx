@@ -92,7 +92,6 @@ function FoeTile({ tile, width, onOpen }: { tile: FoeTileViewModel; width: numbe
                     silhouette={tile.silhouette}
                     style={styles.portrait}
                     testID={`foes-tile-${tile.slug}-portrait`}
-                    ink={ink?.quiet.color}
                 />
             )}
             <Text numberOfLines={ink ? 2 : 1} style={[styles.tileName, ink?.words]} testID={`foes-tile-${tile.slug}-name`}>{tile.name}</Text>
